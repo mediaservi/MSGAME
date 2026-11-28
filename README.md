@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v20.2**
+**Versión actual: v20.3**
 
 ## Cómo se juega
 
@@ -48,7 +48,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v20.2)
+## Cambios de la versión actual (v20.3)
+- **Créditos finales en siete juegos más:** PALOTERAPIA, PUNTERÍA, PATOPESCA, BOLERA, GRAFFER, SHATEKI y las carreras muestran al acabar la partida quién lo ha ideado, el coworker, sus referencias e inspiración y los autores de modelos, música y efectos (es/en/ca).
+- **README · fichas de juego** de PALOTERAPIA, PUNTERÍA, PATOPESCA, LA FORTUNA, BOLERA, GRAFFER, SHATEKI y CITY RUNNER, con su dirección directa y sus créditos.
+
+## Cambios de la v20.2
 - **LA FORTUNA · la plaza de la feria y tres puestos:** el juego abre ahora en una plaza de feria circense con tres puestos para elegir (apuntando, con las flechas o tocando): **LA ADIVINA**, **LA RULETA** y **LA TRAGAPERRAS**. Los tres reparten la misma lista de premios, con el mismo sorteo seguro y las mismas existencias. Las guirnaldas y las bombillas de los puestos laten con la música; un botón «◀ FERIA» (o Escape) vuelve a la plaza.
 - **LA TRAGAPERRAS:** máquina antigua vista de frente, con tres rodillos de figuras medievales (corona, gorro de bufón, escudo, cáliz, dragón, yelmo, herradura y bolsa de monedas) y palanca. Tres figuras iguales cuando toca premio.
 - **LA ADIVINA:** la hechicera, en su carpa, baraja, descubre tres cartas de tarot y la bola de cristal se enciende hasta mostrar el premio.
@@ -1930,6 +1934,86 @@ Sigue de la v7.3:
 - **Coworker:** Claude, la IA de Anthropic.
 - **Referencias e inspiración:** las casetas de tiro de las ferias de pueblo, el tiro con hacha y con arco de los campamentos nórdicos, los dardos de taberna (la partida de 301), el barreño de feria, los tartazos de teatrillo y los bomberos de barrio.
 - **Assets:** personajes y modelos 3D, fondos e ilustraciones · mediaservi. Música (Pixabay): «Ancient Wind» · harumachimusic (sala de inicio), «Against All Gods» · joelfazhari (hachas), «Irish Jig» · musictown (dardos), «Comedy Circus» · top_sue (barreño), «Show» · kulakovka (tartazos), «Fire» · alexrockbeat (bomberos). Efectos de sonido · biblioteca de Pixabay y Freesound («Dart Thud 3» · CosmicEmbers, CC BY 3.0; «Splats» · jjxmf y «Air Puff» · waymonds, CC0); detalle en `packs/diana/fx/CREDITOS.md`. Fuentes: Luckiest Guy (Apache 2.0), Barlow Semi Condensed y Sedgwick Ave Display (OFL).
+
+### PALOTERAPIA
+- **Dirección directa:** [msgame.mediaservi.com/paloterapia/](https://msgame.mediaservi.com/paloterapia/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +7
+- **De qué va:** golpear lo que sale antes de que se esconda, en cinco ambientes: HALLOWEEN, ZOMBIES, ALIENS, SPORTS y DISCO.
+- **Jugadores y controles:** por turnos o a la vez; ratón, dedo, la mano ante la cámara o el móvil como mando.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** las casetas de feria de dar con el mazo, las noches de disfraces, los estadios y las pistas de baile.
+- **Assets:** personajes y escenarios · mediaservi. Música · psychronic, slimeyfox, reganati, bombinsound, sound4stock, hd-studio, lnplusmusic, tolsetmusic y serhii_kliets (licencia de contenido de Pixabay; detalle en `packs/musica/CREDITOS.md`).
+
+### PUNTERÍA
+- **Dirección directa:** [msgame.mediaservi.com/punteria/](https://msgame.mediaservi.com/punteria/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +7 (HAUNTED y GALAXY) y +12 (WESTERN, ALPINE, ZOMBIELAND y WARFRONT)
+- **De qué va:** galería de tiro con seis escenas; antes de empezar, la tarjeta de reglas enseña a qué se dispara y a qué no.
+- **Jugadores y controles:** por turnos o a la vez; ratón, dedo o el móvil como mando (apuntar, disparar y recargar).
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** las casetas de tiro de las ferias y el cine del Oeste, de casas encantadas y de aventuras.
+- **Assets:** personajes y modelos 3D · mediaservi; personajes de ZOMBIELAND · Robert Pinero (uso citando al autor); animales y fusil · Quaternius (CC0). Música · grumpynora, kaazoom, music_for_creators, soundtracklegends, monume, villatic_music y moodmode (licencia de contenido de Pixabay; detalle en `packs/musica/CREDITOS.md`). Efectos de ZOMBIELAND · Cyber Apps; detalle en `packs/zombieland/CREDITOS.md`.
+
+### PATOPESCA
+- **Dirección directa:** [msgame.mediaservi.com/patopesca/](https://msgame.mediaservi.com/patopesca/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +3
+- **De qué va:** pescar patitos de goma por el aro antes de que se acabe el tiempo; cada color vale distinto y el pirata resta.
+- **Jugadores y controles:** por turnos; ratón, dedo o el móvil como mando.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** la caseta de pescar patitos de las ferias.
+- **Assets:** escena dibujada por código; patitos · mediaservi. Música (Pixabay) · «Comedy Cartoon Background Music» de FreeBeatsOfficial y «Bienvenue au cirque» de Jean-Paul V; detalle en `packs/patopesca/CREDITOS.md` y `packs/circo/CREDITOS.md`.
+
+### LA FORTUNA
+- **Dirección directa:** [msgame.mediaservi.com/fortuna/](https://msgame.mediaservi.com/fortuna/)
+- **Sellos:** 👤 para eventos · todas las edades
+- **De qué va:** una plaza de feria con tres puestos que reparten la misma lista de premios, con existencias reales: LA ADIVINA (tres cartas y la bola de cristal), LA RULETA y LA TRAGAPERRAS (tres rodillos y palanca).
+- **Jugadores y controles:** uno tras otro; ratón, dedo, teclado, mando de la tele o el móvil como mando.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** las ferias circenses de antes, las tómbolas, las carpas de adivina y las máquinas de rodillos de salón.
+- **Assets:** plaza, puestos, máquina, carpa, cartas y símbolos · mediaservi; la hechicera es el modelo 3D de WONDERWALK. Música y efectos · Pixabay y Freesound (CC0 y CC BY); detalle en `packs/fortuna/CREDITOS.md`.
+
+### BOLERA
+- **Dirección directa:** [msgame.mediaservi.com/bolera/](https://msgame.mediaservi.com/bolera/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +3
+- **De qué va:** una partida de bolos de diez cuadros.
+- **Jugadores y controles:** por turnos; ratón, dedo, teclado o el móvil como mando.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** las boleras de barrio de toda la vida.
+- **Assets:** pista y bolos dibujados por código. Música · TRONIK FM, la radio de la sala (temas de Pixabay, cada uno con su autor; detalle en `packs/radio/CREDITOS.md`).
+
+### GRAFFER
+- **Dirección directa:** [msgame.mediaservi.com/graffer/](https://msgame.mediaservi.com/graffer/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +3
+- **De qué va:** pintar murales con espray sobre la pared; los murales se guardan y salen luego en otros juegos.
+- **Jugadores y controles:** ratón, dedo o el móvil como espray.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** los murales y el arte urbano de barrio.
+- **Assets:** paredes y esprays dibujados por código. Música · kromaspere, shimafm y u_98o9hlkn7r (licencia de contenido de Pixabay; detalle en `packs/musica/CREDITOS.md`).
+
+### SHATEKI
+- **Dirección directa:** [msgame.mediaservi.com/shateki/](https://msgame.mediaservi.com/shateki/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +7
+- **De qué va:** tumbar a corchazos los premios del estante: solo cuenta lo que cae.
+- **Jugadores y controles:** por turnos; ratón, dedo o el móvil como mando.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** el shateki, el tiro con corcho de los festivales japoneses.
+- **Assets:** modelos 3D · mediaservi. Música (Pixabay) · «The Rising Sun» de kaazoom, diamond_tunes y oldways_music; detalle en `packs/shateki/CREDITOS.md`.
+
+### CITY RUNNER
+- **Dirección directa:** [msgame.mediaservi.com/runner/](https://msgame.mediaservi.com/runner/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +3
+- **De qué va:** carrera a pie por la ciudad esquivando obstáculos al ritmo de la música.
+- **Jugadores y controles:** ratón, dedo, teclado, el cuerpo ante la cámara o el móvil como mando.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** las carreras populares de ciudad.
+- **Assets:** corredora, animaciones y ciudad · Quaternius (CC0); detalle en `packs/racer/CREDITOS.md`. Música · kulakovka (licencia de contenido de Pixabay; detalle en `packs/musica/CREDITOS.md`).
 
 ## Licencia
 
