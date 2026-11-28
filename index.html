@@ -3942,7 +3942,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '19.7';
+    const APP_VERSION = '19.8';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -9858,7 +9858,7 @@ body.gm-modos #gmUI{display:none!important}
           cinta(x, c.sub, W / 2 + 6, TOP + 8 + lh + 4, { f: F[c.g][2] || 'Bungee', s: 26, mw: W - 150, bg: COL[c.g][1], c: '#12091f', rot: -.08, tr: .08 }); return true; }
         /* v19.4 · NORMA de Josep (28-11): la carátula que ya trae su título lo conserva tal cual, sin rótulo encima. Como mucho, un realce de contraste en la franja del título para que se lea en pequeño: lo claro se queda claro y lo de alrededor se oscurece un poco, con los bordes difuminados */
         /* el logo propio del juego (el de su cartel, recortado) encima de su sitio, más grande y con un filo oscuro alrededor para que se lea en pequeño; sin cambiarle la letra ni los colores */
-        const TLPOS = { diana: [.5, .735, .93], ekchuah: [.5, .165, .98] };
+        const TLPOS = { diana: [.5, .157, .93], ekchuah: [.5, .165, .98] };   /* v19.8 · DIANA: carátula nueva sin rótulo pintado, con el título arriba sobre el dintel */
         function logoPropio(x, c, art) { const im = TL[c.g], Pz = TLPOS[c.g]; if (!im || !Pz) return false; const ah = H - TOP, k = Math.max(W / art.width, ah / art.height), dw = art.width * k, dh = art.height * k, X0 = (W - dw) / 2, Y0 = TOP + (ah - dh) / 2, lw = W * Pz[2], lh = lw * im.height / im.width, lx = X0 + Pz[0] * dw - lw / 2, ly = Y0 + Pz[1] * dh - lh / 2;
           x.save(); x.beginPath(); x.rect(0, TOP, W, ah); x.clip(); x.shadowColor = 'rgba(8,4,0,.95)'; x.shadowBlur = 10; for (let i = 0; i < 3; i++) x.drawImage(im, lx, ly, lw, lh); x.shadowBlur = 0; x.shadowColor = 'transparent'; x.drawImage(im, lx, ly, lw, lh); x.restore(); return true; }
         const TFRANJA = { diana: [.05, .62, .95, .85], ekchuah: [.05, .02, .95, .31], runas: [.06, .01, .94, .21] };
