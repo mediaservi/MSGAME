@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v18.96**
+**Versión actual: v18.97**
 
 ## Cómo se juega
 
@@ -48,7 +48,12 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v18.96)
+## Cambios de la versión actual (v18.97)
+- **DIANA · el arco va con la mirilla:** al mover el punto de mira, el arco entero lo acompaña y la línea de la flecha, prolongada, pasa siempre por el centro de la mirilla.
+- **Las hachas se clavan de canto:** como las ve quien las lanza, con el filo dentro de la madera y el mango hacia fuera; rectas o apenas torcidas en los dos ángulos, nunca tumbadas de perfil.
+- **Hachas con el color de la escena:** mango de madera curtida, cuero oscuro y hierro forjado, en lugar del naranja y el gris claro de juguete.
+
+## Cambios de la v18.96
 - **DIANA · el arco apunta al centro:** la flecha nace en la esquina de abajo a la derecha, junto a la cara, y apunta al centro de la diana; la pala del arco queda justo a la derecha de la diana y el brazo entra por abajo, así que el perro se ve también con el arco en la mano.
 - **Recorte limpio:** fuera el borde verde que quedaba pegado a las plumas, la cuerda y la mano.
 - **La flecha sale de la punta:** al soltar, la flecha vuela desde la punta que se ve, no desde otro sitio.
