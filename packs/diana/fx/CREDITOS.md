@@ -1,0 +1,25 @@
+# DIANA · efectos de sonido (packs/diana/fx)
+
+Añadidos el 28-11-2026 (v18.99), elegidos por Josep. Cortados y nivelados con `ffmpeg`.
+
+| Archivo | Suena en | Origen · autor · licencia |
+|---|---|---|
+| `tartazo-1…3.mp3` | TARTAZOS: la tarta al estamparse | «Splats» · jjxmf · Freesound 551449 · CC0 |
+| `harinazo.mp3` | TARTAZOS: el saco de harina | «Air Puff» · waymonds · Freesound 817695 · CC0 |
+| `dardoclava-2.mp3` | DARDOS: el dardo en el corcho | «Dart Thud 3» · CosmicEmbers · Freesound 387479 · **CC BY 3.0** (hay que citarlo: está en los créditos del juego) |
+| `arcotensa.mp3`, `arcosuelta.mp3` | HACHAS Y ARCO: tensar y soltar | «Bow sound» · u_2c8g87fmmx · Pixabay 596323 |
+| `risas.mp3` | TARTAZOS y AL BARREÑO: el público | «Laughs» · freesound_community · Pixabay 6112 |
+| `ooh.mp3` | DARDOS: «¡te pasaste!» | «Crowd disappointment reaction» · universfield · Pixabay 352718 |
+| `ovacion.mp3` | fin de ronda y 301 cerrado | «Applause cheer» · driken5482 · Pixabay 236786 |
+| `pasado.mp3` | DARDOS: «¡te pasaste!» | «Failed» · u_3bsnvt0dsu · Pixabay 295059 |
+| `queja-1.mp3` | TARTAZOS: queja de quien recibe | «Grunting» · kuzu420 · Pixabay 228447 |
+| `queja-2.mp3` | TARTAZOS: «¡eh!» | «Eh» · pacomoya · Pixabay 13143 |
+| `cristal.mp3` | BOMBEROS: la ventana que revienta | «Window breaking» · freesound_community · Pixabay 105533 |
+| `camion.mp3` | BOMBEROS: el camión que llega | «Fire truck in the distance» · anasounds · Pixabay 297528 |
+
+Pixabay: licencia de contenido de Pixabay (uso libre, sin atribución obligatoria).
+
+## Recibidos y no usados
+- «Darts impacting dart board» · Gridmaw · Freesound 706968 y «Help» · 21100306 · Freesound 595445: licencia **CC BY-NC 4.0** (no comercial). MSGAME se usa también en eventos comerciales, así que no entran.
+- «Dart Thud 2» · CosmicEmbers · Freesound 387480: licencia sin comprobar (la página no cargó).
+- «Man in some light pain» (Pixabay 66030) y «Ambulance» (Pixabay 312230): sin sitio claro en el juego.

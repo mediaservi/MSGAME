@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v18.98**
+**Versión actual: v18.99**
 
 ## Cómo se juega
 
@@ -48,7 +48,12 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v18.98)
+## Cambios de la versión actual (v18.99)
+- **DIANA · sonidos grabados** en lugar de los sintéticos: la tarta al estamparse (tres tomas), el saco de harina, el dardo en el corcho, el arco al soltar y al volver a tensar, las risas y el «oooh» del público, la ovación del final, el aviso de «¡te pasaste!», las quejas de quien recibe un tartazo, el cristal de la ventana que revienta y el camión de bomberos que llega.
+- Las reacciones del público no se pisan: como mucho una cada 2,5 segundos.
+- Créditos de los sonidos en `packs/diana/fx/CREDITOS.md` y en los títulos finales.
+
+## Cambios de la v18.98
 - **DIANA · TARTAZOS · personajes enteros asomándose:** por los agujeros ya no salen caras recortadas en círculo, sino los personajes 3D de la casa de cintura para arriba (rey, reina, bufón, aldeano, aldeana, borracho, herrero y sirvienta): suben desde abajo o se inclinan desde un lado, se balancean y, si les das, se echan atrás. No se repite el mismo personaje en dos agujeros a la vez.
 - **La criada ya no tuerce el cuello:** se vuelve con todo el cuerpo: llega de perfil, queda de frente al dejar la tarta y se va de perfil.
 - **El hacha, empuñada:** en primera persona se ve el brazo derecho con guante, brazal y piel sujetando el hacha (ilustración pintada, a juego con el brazo del arco).
@@ -1869,7 +1874,7 @@ Sigue de la v7.3:
 - **Una idea de:** Josep · mediaservi.com
 - **Coworker:** Claude, la IA de Anthropic.
 - **Referencias e inspiración:** las casetas de tiro de las ferias de pueblo, el tiro con hacha y con arco de los campamentos nórdicos, los dardos de taberna (la partida de 301), el barreño de feria, los tartazos de teatrillo y los bomberos de barrio.
-- **Assets:** personajes y modelos 3D, fondos e ilustraciones · mediaservi. Música (Pixabay): «Against All Gods» · joelfazhari (hachas), «Irish Jig» · musictown (dardos), «Comedy Circus» · top_sue (barreño), «Show» · kulakovka (tartazos), «Fire» · alexrockbeat (bomberos). Efectos de sonido · biblioteca de Pixabay. Fuentes: Luckiest Guy (Apache 2.0), Barlow Semi Condensed y Sedgwick Ave Display (OFL).
+- **Assets:** personajes y modelos 3D, fondos e ilustraciones · mediaservi. Música (Pixabay): «Against All Gods» · joelfazhari (hachas), «Irish Jig» · musictown (dardos), «Comedy Circus» · top_sue (barreño), «Show» · kulakovka (tartazos), «Fire» · alexrockbeat (bomberos). Efectos de sonido · biblioteca de Pixabay y Freesound («Dart Thud 3» · CosmicEmbers, CC BY 3.0; «Splats» · jjxmf y «Air Puff» · waymonds, CC0); detalle en `packs/diana/fx/CREDITOS.md`. Fuentes: Luckiest Guy (Apache 2.0), Barlow Semi Condensed y Sedgwick Ave Display (OFL).
 
 ## Licencia
 
