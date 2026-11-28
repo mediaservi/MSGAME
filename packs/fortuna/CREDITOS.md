@@ -1,0 +1,37 @@
+# LA FORTUNA · sonidos, músicas e imágenes (packs/fortuna, juegos/fortuna)
+
+Añadidos el 28-11-2026 (v19.6), elegidos por Josep (los marcó uno a uno en la lista «Audios pendientes · MSGAME»). Todo de Pixabay (licencia de contenido de Pixabay: uso libre, sin atribución obligatoria). Cortados y nivelados con `ffmpeg`.
+
+## En uso (la ruleta)
+| Archivo | Suena en | Origen · autor |
+|---|---|---|
+| `fx/redoble.mp3` | mientras la rueda frena (acaba al pararse) | «Drum roll 2» · lazychillzone · 228358 |
+| `fx/premio.mp3` | al tocar premio | «Brass fanfare with timpani and windchimes» · u_ss015dykrt · 146260 |
+| `fx/sinpremio.mp3` | cuando no toca («Sigue intentándolo») | «Wah wah sad trombone» · freesound_community · 6347 |
+| `fx/agotado.mp3` | premios agotados | «That awkward moment» · kuzu420 · 240358 |
+
+## Guardados para la plaza y las dos modalidades nuevas (aún sin usar)
+| Archivo | Para | Origen · autor |
+|---|---|---|
+| `plaza/musica.mp3` | música de la plaza | «Circus music loop» · sonican · 362929 |
+| `plaza/ambiente.mp3` | ambiente de noche | «Night ambiance field/forest/hill» · oxidvideos · 406602 |
+| `plaza/organillo.mp3` | organillo lejano | «Random awful quality jazzy accordion piece» · freesound_community · 20348 |
+| `adivina/musica.mp3` | música de la carpa | «Emotional nostalgia music for drama» · sonican · 558475 |
+| `fx/barajar.mp3` | barajar | «Playing cards on a wooden table» · freesound_community · 55088 |
+| `fx/carta.mp3` | volver una carta | «Flipcard» · freesound_community · 91468 |
+| `fx/bola.mp3` | la bola se enciende | «Magic spell» · koiroylers · 353606 |
+| `fx/revela.mp3` | revelación | «Clean logo reveal» · universfield · 139678 |
+| `fx/hmm-1…5.mp3` | voz de la hechicera | «Hmms various 1» · freesound_community · 7175 |
+| `fx/risa.mp3` | risa de la hechicera | «Soft laughing» · freesound_community · 6445 |
+| `slot/musica.mp3` | música de la caseta | «Dark circus» · top_sue · 480944 |
+| `fx/palanca.mp3` | bajar la palanca | «Rattle 1» · freesound_community · 107616 |
+| `fx/rodillos.mp3` | rodillos girando (también sirve para el rodillo que se para: Josep marcó las dos piezas con este audio) | «Spinning reel» · freesound_community · 27903 |
+| `fx/premio-chico.mp3`, `fx/premio-chico-2.mp3` | premio pequeño | «You win sequence 1 y 2» · floraphonic · 183948 / 183949 |
+| `fx/pierde.mp3` | sin premio | «Spin fail» · u_3bsnvt0dsu · 295088 |
+| `fx/monedas.mp3` | monedas | «Clinking coins 4» · alexzavesa · 468430 |
+| `fx/ruleta-frena.mp3`, `fx/giro.mp3` | giro de rueda | «Wheel spin click slow down» · freesound_community · 101152; «Spin» · victorabdo · 232536 |
+
+El premio gordo de la tragaperras usa la misma fanfarria que el premio de la ruleta (`fx/premio.mp3`): Josep marcó las dos piezas con ese audio.
+
+## Imágenes (generadas con Gemini para mediaservi)
+`juegos/fortuna/plaza.webp` y `puesto-adivina.webp`, `puesto-ruleta.webp`, `puesto-slot.webp`: la plaza de feria y los tres puestos, para la pantalla principal (aún sin montar en el juego).

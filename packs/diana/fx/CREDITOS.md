@@ -19,6 +19,18 @@ Añadidos el 28-11-2026 (v18.99), elegidos por Josep. Cortados y nivelados con `
 | `quejarey.mp3` | TARTAZOS: el rey refunfuña al recibir | «Man talking unintelligibly 2» · sdking79 · Pixabay 546037 |
 | `socorro.mp3` | BOMBEROS: un vecino pide socorro a lo lejos (con tres fuegos o más) | «Help help 2» · u_q2b5lx2vqb · Pixabay 322551 |
 | `trueno-1…4.mp3` | HACHAS Y ARCO: los truenos de la tormenta (sin el último tramo del original, por orden de Josep) | «Thunder sounds (long)» · freesound_community · Pixabay 73277 |
+| `hachavuela.mp3` | el hacha girando en el aire | «Simple whoosh» · dragon-studio · Pixabay 382724 |
+| `dardovuela.mp3` | el dardo al lanzarlo | «Bamboo whoosh» · denielcz · Pixabay 429156 |
+| `diana100.mp3` | pleno en la diana y BULL | «Tada military 1» · floraphonic · Pixabay 183974 |
+| `fallo.mp3` | tiro fallado | «Error mistake, incorrect answer» · lesiakower · Pixabay 437420 |
+| `cuervo-1…2.mp3` | AL BARREÑO: el cuervo | «Crow sound effect HD» · u_a4gfvwagf1 · Pixabay 336784 |
+| `ardilla.mp3` | AL BARREÑO: la ardilla que se lleva la bola | «Squirrel» · freesound_community · Pixabay 89831 |
+| `asiento.mp3` | AL BARREÑO: el asiento que se suelta | «Old wooden door» · universfield · Pixabay 402153 |
+| `burbujas.mp3` | AL BARREÑO: Bonifacio bajo el agua | «Bubbles» · freesound_community · Pixabay 108320 |
+| `explosion.mp3` | BOMBEROS: el fuego que revienta | «Fire spell impact» · dragon-studio · Pixabay 393921 |
+| `chispazo.mp3` | BOMBEROS: el fuego eléctrico | «Electric» · freesound_community · Pixabay 90746 |
+| `apagado.mp3` | BOMBEROS: fuego apagado | «Fire extinguishing» · musicholder · Pixabay 212651 |
+| `clic.mp3` | botones | «UI click wooden» · chisper · Pixabay 634791 |
 | `cristal.mp3` | BOMBEROS: la ventana que revienta | «Window breaking» · freesound_community · Pixabay 105533 |
 | `camion.mp3` | BOMBEROS: el camión que llega | «Fire truck in the distance» · anasounds · Pixabay 297528 |
 

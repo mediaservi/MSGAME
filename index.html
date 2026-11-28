@@ -3942,7 +3942,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '19.5';
+    const APP_VERSION = '19.6';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -7979,6 +7979,7 @@ body.gm-modos #gmUI{display:none!important}
         const FPIDS = G.match && G.match.own ? G.match.ids.slice() : null; let tk = 0; if (FPIDS) use(FPIDS[0]);
         const COLS = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#00acc1', '#1e88e5', '#5e35b1', '#d81b60', '#7cb342', '#f4511e', '#3949ab', '#00897b'];
         const tick = v => SFX.play('tick', v);
+        try { SFX.pack('packs/fortuna/fx/', { ftroll: ['redoble'], ftwin: ['premio'], ftnada: ['sinpremio'], bad: ['agotado'] }); } catch (e) {}   /* v19.6 · la ruleta, con sonidos grabados: redoble mientras frena, fanfarria al premio, trombón triste si no toca y aviso de premios agotados */
         const FT_T = '"Luckiest Guy","Lilita One","Arial Black",sans-serif', FT_B = '"Barlow Semi Condensed","Arial Narrow","Segoe UI",sans-serif';   // letra de feria: títulos y listas
         /* v9.9 · Luckiest Guy y Lilita One ya van declaradas con @font-face (fuentes/) */
         try { if ($g('ftQR') && $g('ftQR').checked && location.protocol !== 'file:' && !document.querySelector('#padQR canvas, #padQR img')) link(); } catch (e) {}
@@ -7991,14 +7992,14 @@ body.gm-modos #gmUI{display:none!important}
           const S = segs(), s = S.find(x => x.it === it); const m = (s.a1 - s.a0) * .12, tgt = s.a0 + m + FT.rnd() * (s.a1 - s.a0 - m * 2);
           // la aguja está arriba (-90°): el ángulo de la rueda debe dejar «tgt» bajo la aguja
           const want = -Math.PI / 2 - tgt, base = g.ang, turns = 5 + Math.floor(FT.rnd() * 3); let end = want; while (end < base + turns * Math.PI * 2) end += Math.PI * 2;
-          g.sp = { from: base, to: end, t: 0, dur: 5.5 + FT.rnd() * 2, it, S, who: typeof G.firer === 'number' && PLS[G.firer] && PLS[G.firer].conn ? PLS[G.firer] : null }; const wi = typeof G.firer === 'number' ? G.firer : undefined; send({ t: 'hit', s: .6 }, wi); send({ t: 'prize', v: '…' }, wi); SFX.play('impulso');
+          g.sp = { from: base, to: end, t: 0, dur: 5.5 + FT.rnd() * 2, it, S, who: typeof G.firer === 'number' && PLS[G.firer] && PLS[G.firer].conn ? PLS[G.firer] : null }; const wi = typeof G.firer === 'number' ? G.firer : undefined; send({ t: 'hit', s: .6 }, wi); send({ t: 'prize', v: '…' }, wi); SFX.play('impulso'); { const sp0 = g.sp; setTimeout(() => { if (g.sp === sp0 && G.phase === 'play' && SFX.packed('ftroll')) SFX.play('ftroll'); }, Math.max(0, (sp0.dur - 5.5) * 1000)); }   /* el redoble acaba justo cuando se para la rueda */
         }
         g.fire = spin; g.click = spin;
         g.update = dt => { g.t += dt; g.flap = Math.max(0, g.flap - dt * 6);
           if (g.sp) { const s = g.sp; s.t += dt; const k = Math.min(1, s.t / s.dur), e = 1 - Math.pow(1 - k, 4); g.ang = s.from + (s.to - s.from) * e;
             const S = s.S.length ? s.S : segs(), rel = ((-Math.PI / 2 - g.ang) % (Math.PI * 2) + Math.PI * 4) % (Math.PI * 2), seg = S.findIndex(x => rel >= x.a0 && rel < x.a1);
             const peg = Math.floor(rel / (Math.PI * 2 / 24)) + seg * 100; if (peg !== g.lastPeg) { g.lastPeg = peg; g.flap = 1; tick(1 - k); }
-            if (k >= 1) { g.sp = null; g.ang = s.to % (Math.PI * 2); g.res = s.it; g.resT = g.t; g.resWho = s.who || (FPIDS ? PLS[act] : null); FT.take(s.it, g.resWho ? g.resWho.n : '', g.resWho ? g.resWho.c : ''); g.fw = 0; g.score++; if (FPIDS) { tk = (tk + 1) % FPIDS.length; use(FPIDS[tk]); setTimeout(stateToPad, 50); } flashT = .08; { const wi = s.who ? PLS.indexOf(s.who) : undefined; send({ t: 'hit', s: 1 }, wi); send({ t: 'prize', v: s.it.e + ' ' + s.it.n }, wi); } SFX.play('frena'); setTimeout(() => SFX.play('prize'), 160);
+            if (k >= 1) { g.sp = null; g.ang = s.to % (Math.PI * 2); g.res = s.it; g.resT = g.t; g.resWho = s.who || (FPIDS ? PLS[act] : null); FT.take(s.it, g.resWho ? g.resWho.n : '', g.resWho ? g.resWho.c : ''); g.fw = 0; g.score++; if (FPIDS) { tk = (tk + 1) % FPIDS.length; use(FPIDS[tk]); setTimeout(stateToPad, 50); } flashT = .08; { const wi = s.who ? PLS.indexOf(s.who) : undefined; send({ t: 'hit', s: 1 }, wi); send({ t: 'prize', v: s.it.e + ' ' + s.it.n }, wi); } SFX.play('frena'); { const nada = !s.it.q && s.it.e !== '🔁', k = nada ? 'ftnada' : 'ftwin'; setTimeout(() => SFX.play(SFX.packed(k) ? k : 'prize'), 160); }
               for (let i = 0; i < 160; i++) g.conf.push({ x: W / 2, y: H * .45, vx: R(-1, 1) * W * .5, vy: R(-1.2, .1) * H * .8, c: pick(COLS), r: R(0, 6), s: R(4, 10), l: R(1.5, 3) }); } }
           g.conf.forEach(c => { c.vy += H * .9 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.r += dt * 8; c.l -= dt; }); g.conf = g.conf.filter(c => c.l > 0 && c.y < H + 20);
           if (g.res && g.t - g.resT < 7) { const n = Math.round(dt * 140); for (let i = 0; i < n; i++) g.glit.push({ x: R(0, W), y: -10, vy: R(.12, .3) * H, sw: R(0, 6), ss: R(1.5, 3.5), s: R(2, 5) * H / 720, c: pick(['#ffd23f', '#fff6c2', '#ffffff', '#ff7ad9', '#7af0ff', '#c3ff7a', '#ffb347']), tw: R(0, 6) });
