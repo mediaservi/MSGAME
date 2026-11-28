@@ -3942,7 +3942,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '19.8';
+    const APP_VERSION = '19.9';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -6266,7 +6266,7 @@ body.gm-modos #gmUI{display:none!important}
         function addDuck(r, u) { const k = pickKind(); g.ducks.push({ r, u, kind: k[0], col: k[1], pts: k[2], ph: R(0, 6) }); }
         for (let r = 0; r < 2; r++) for (let i = 0; i < 7; i++) addDuck(r, i / 7 + R(-.02, .02));
         const ux = u => W * .04 + (u % 1 + 1) % 1 * W * .92;
-        const duckXY = d => { const rw = ROW(d.r), D = D0() * rw.k, bob = Math.sin(g.t * 3 + d.ph) * D * .05 + (audioMetrics.beatHit ? -D * .05 : 0); return [ux(d.u), rw.y - D * .05 + bob, D, rw.dir]; };
+        const duckXY = d => { const rw = ROW(d.r), D = D0() * rw.k, bob = Math.sin(g.t * 3 + d.ph) * D * .05 - D * .05 * Math.sin(Math.PI * (1 - (g.salto || 0))); return [ux(d.u)   /* v19.9 · el saltito al compás era de un solo fotograma (un tirón: los patos temblaban); ahora sube y baja suave */, rw.y - D * .05 + bob, D, rw.dir]; };
         const ringOf = d => { const [X, Y, D, dir] = duckXY(d); return [X + dir * D * .24, Y - D * .76]; };
         function target() { const row = pad.y > H * .66 ? 1 : 0;   /* v18.64 · el aro de los patitos de delante quedaba justo por encima del corte: apuntabas delante y el anzuelo bajaba a la fila de atrás */ let best = null, bd = 1e9; g.ducks.forEach(d => { if (d.r !== row || d.caught) return; const [rx] = ringOf(d), dd = Math.abs(rx - pad.x); if (dd < bd) { bd = dd; best = d; } }); return { row, best, bd }; }
         function fire() { if (G.phase !== 'play' || g.hook.st !== 'idle') return; const tg = target(); g.hook.st = 'drop'; g.hook.t = 0; g.hook.row = tg.row; g.hook.x = pad.x; g.hook.fijo = tg.best && tg.bd < D0() * ROW(tg.row).k * .22 * df[1] + 6 ? tg.best : null;   /* v18.66 · el patito que brilla al lanzar es el que se pesca, aunque se mueva mientras baja el anzuelo */ g.shots++; SFX.play('swing', 0, 150); send({ t: 'hit', s: .3 }); }
@@ -6274,7 +6274,7 @@ body.gm-modos #gmUI{display:none!important}
         g.update = dt => {
           g.t += dt; if (g.t > g.dur) return end(g); MUS.parte(g.dur - g.t <= 20 ? 'tension' : 'juego');   /* v13.6 · música: tensión en los últimos 20 s */
           const sp = .045 * df[0] * (1 + g.t / 70);
-          g.ducks.forEach(d => { if (!d.caught) d.u += (d.r ? -1 : 1) * sp * dt * (d.r ? 1.15 : 1); });
+          if (audioMetrics.beatHit && !(g.salto > 0)) g.salto = 1; g.salto = Math.max(0, (g.salto || 0) - dt * 3.6); g.ducks.forEach(d => { if (!d.caught) d.u += (d.r ? -1 : 1) * sp * dt * (d.r ? 1.15 : 1); });
           const hk = g.hook; hk.t += dt;
           if (hk.st === 'idle') hk.x = pad.x;
           else if (hk.st === 'drop' && hk.t > .22) { const rw = ROW(hk.row), D = D0() * rw.k; let got = null; g.ducks.forEach(d => { if (d.r !== hk.row || d.caught) return; const [rx, ry] = ringOf(d); if (Math.abs(rx - hk.x) < D * .22 * df[1] + 6) got = d; }); if (hk.fijo && !hk.fijo.caught) got = hk.fijo; hk.fijo = null;
