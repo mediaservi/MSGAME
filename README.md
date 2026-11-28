@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v18.97**
+**Versión actual: v18.98**
 
 ## Cómo se juega
 
@@ -48,7 +48,15 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v18.97)
+## Cambios de la versión actual (v18.98)
+- **DIANA · TARTAZOS · personajes enteros asomándose:** por los agujeros ya no salen caras recortadas en círculo, sino los personajes 3D de la casa de cintura para arriba (rey, reina, bufón, aldeano, aldeana, borracho, herrero y sirvienta): suben desde abajo o se inclinan desde un lado, se balancean y, si les das, se echan atrás. No se repite el mismo personaje en dos agujeros a la vez.
+- **La criada ya no tuerce el cuello:** se vuelve con todo el cuerpo: llega de perfil, queda de frente al dejar la tarta y se va de perfil.
+- **El hacha, empuñada:** en primera persona se ve el brazo derecho con guante, brazal y piel sujetando el hacha (ilustración pintada, a juego con el brazo del arco).
+- **Viento a la vista:** con el arco, bajo el marcador, un indicador discreto dice hacia dónde sopla y cuánto.
+- **Créditos finales:** al acabar cada ronda suben junto a la puntuación, sin tapar los botones: personajes, idea, coworker, referencias e inspiración, música, sonidos y fuentes, y «FIN». En español, inglés y catalán.
+- **Detalle:** el rótulo «Elige tu arma en el banco» ya no se queda detrás de la pantalla final.
+
+## Cambios de la v18.97
 - **DIANA · el arco va con la mirilla:** al mover el punto de mira, el arco entero lo acompaña y la línea de la flecha, prolongada, pasa siempre por el centro de la mirilla.
 - **Las hachas se clavan de canto:** como las ve quien las lanza, con el filo dentro de la madera y el mango hacia fuera; rectas o apenas torcidas en los dos ángulos, nunca tumbadas de perfil.
 - **Hachas con el color de la escena:** mango de madera curtida, cuero oscuro y hierro forjado, en lugar del naranja y el gris claro de juguete.
@@ -1852,6 +1860,16 @@ Sigue de la v7.3:
 - <img src="logos/sello-claude.png" alt="" width="28" align="top"> **Coworker:** Claude, la IA de Anthropic. El diseño, el código, las texturas y las escenas 3D de ENCESTA están creados en un 95 % por Claude a partir de la idea de Josep.
 - **Referencias e inspiración:** las máquinas de feria de bolas y de canastas, y las canchas de barrio con vallas y muros pintados.
 - **Assets:** modelos 3D de las máquinas de bolas y balón de neón · mediaservi. Texturas, grafitis de la casa y escenas · dibujados por código. Muro de ladrillo · biblioteca de paredes de GRAFFER. Murales del muro · los que pinta cada jugador en GRAFFER.
+
+### DIANA
+- **Dirección directa:** [msgame.mediaservi.com/diana/](https://msgame.mediaservi.com/diana/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +6
+- **De qué va:** cinco formas de acertar al centro en un cartucho. HACHAS Y ARCO en un campamento vikingo, con viento; DARDOS de taberna a 301; AL BARREÑO, la caseta de feria que tira a Bonifacio al agua; TARTAZOS a los personajes que asoman; y BOMBEROS, con la manguera contra los fuegos.
+- **Jugadores y controles:** por turnos; ratón, dedo, teclado, mando de la tele o el móvil como mando. Apuntar y lanzar; en BOMBEROS se mantiene pulsado.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** las casetas de tiro de las ferias de pueblo, el tiro con hacha y con arco de los campamentos nórdicos, los dardos de taberna (la partida de 301), el barreño de feria, los tartazos de teatrillo y los bomberos de barrio.
+- **Assets:** personajes y modelos 3D, fondos e ilustraciones · mediaservi. Música (Pixabay): «Against All Gods» · joelfazhari (hachas), «Irish Jig» · musictown (dardos), «Comedy Circus» · top_sue (barreño), «Show» · kulakovka (tartazos), «Fire» · alexrockbeat (bomberos). Efectos de sonido · biblioteca de Pixabay. Fuentes: Luckiest Guy (Apache 2.0), Barlow Semi Condensed y Sedgwick Ave Display (OFL).
 
 ## Licencia
 
