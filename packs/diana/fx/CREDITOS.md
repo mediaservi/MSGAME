@@ -12,8 +12,10 @@ Añadidos el 28-11-2026 (v18.99), elegidos por Josep. Cortados y nivelados con `
 | `ooh.mp3` | DARDOS: «¡te pasaste!» | «Crowd disappointment reaction» · universfield · Pixabay 352718 |
 | `ovacion.mp3` | fin de ronda y 301 cerrado | «Applause cheer» · driken5482 · Pixabay 236786 |
 | `pasado.mp3` | DARDOS: «¡te pasaste!» | «Failed» · u_3bsnvt0dsu · Pixabay 295059 |
-| `queja-1.mp3` | TARTAZOS: queja de quien recibe | «Grunting» · kuzu420 · Pixabay 228447 |
-| `queja-2.mp3` | TARTAZOS: «¡eh!» | «Eh» · pacomoya · Pixabay 13143 |
+| `quejam.mp3` | TARTAZOS: queja de la reina, la aldeana y la sirvienta (voz de mujer) | «Grunting» · kuzu420 · Pixabay 228447 |
+| `queja.mp3` | TARTAZOS: «¡eh!» de los personajes masculinos | «Eh» · pacomoya · Pixabay 13143 |
+| `dardoclava-1.mp3` | DARDOS: el dardo en el corcho (segunda toma) | «Dart throw» · scratchonix · Pixabay 380649 |
+| `dardorebota.mp3` | DARDOS: el dardo que falla y rebota | «Bounce» · u_57dzwigavg · Pixabay 492161 |
 | `cristal.mp3` | BOMBEROS: la ventana que revienta | «Window breaking» · freesound_community · Pixabay 105533 |
 | `camion.mp3` | BOMBEROS: el camión que llega | «Fire truck in the distance» · anasounds · Pixabay 297528 |
 

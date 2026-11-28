@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v19.0**
+**Versión actual: v19.1**
 
 ## Cómo se juega
 
@@ -48,7 +48,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v19.0)
+## Cambios de la versión actual (v19.1)
+- **DIANA · TARTAZOS:** cada personaje se queja con su voz: de mujer la reina, la aldeana y la sirvienta; de hombre los demás.
+- **DIANA · DARDOS:** segunda toma del dardo al clavarse y sonido de rebote cuando el dardo falla.
+
+## Cambios de la v19.0
 - **DIANA · música en la sala de inicio:** antes de elegir modalidad suena «Ancient Wind» (harumachimusic, Pixabay), suave y en bucle.
 - **TARTAZOS · Bonifacio, con los brazos en su sitio:** el personaje que asomaba en cruz es Bonifacio, el mismo del barreño, ahora con su modelo con esqueleto. En los créditos y textos se llama Bonifacio.
 
