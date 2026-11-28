@@ -16,6 +16,8 @@ Añadidos el 28-11-2026 (v18.99), elegidos por Josep. Cortados y nivelados con `
 | `queja.mp3` | TARTAZOS: «¡eh!» de los personajes masculinos | «Eh» · pacomoya · Pixabay 13143 |
 | `dardoclava-1.mp3` | DARDOS: el dardo en el corcho (segunda toma) | «Dart throw» · scratchonix · Pixabay 380649 |
 | `dardorebota.mp3` | DARDOS: el dardo que falla y rebota | «Bounce» · u_57dzwigavg · Pixabay 492161 |
+| `quejarey.mp3` | TARTAZOS: el rey refunfuña al recibir | «Man talking unintelligibly 2» · sdking79 · Pixabay 546037 |
+| `socorro.mp3` | BOMBEROS: un vecino pide socorro a lo lejos (con tres fuegos o más) | «Help help 2» · u_q2b5lx2vqb · Pixabay 322551 |
 | `cristal.mp3` | BOMBEROS: la ventana que revienta | «Window breaking» · freesound_community · Pixabay 105533 |
 | `camion.mp3` | BOMBEROS: el camión que llega | «Fire truck in the distance» · anasounds · Pixabay 297528 |
 
