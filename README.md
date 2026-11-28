@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v18.95**
+**Versión actual: v18.96**
 
 ## Cómo se juega
 
@@ -48,7 +48,12 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v18.95)
+## Cambios de la versión actual (v18.96)
+- **DIANA · el arco apunta al centro:** la flecha nace en la esquina de abajo a la derecha, junto a la cara, y apunta al centro de la diana; la pala del arco queda justo a la derecha de la diana y el brazo entra por abajo, así que el perro se ve también con el arco en la mano.
+- **Recorte limpio:** fuera el borde verde que quedaba pegado a las plumas, la cuerda y la mano.
+- **La flecha sale de la punta:** al soltar, la flecha vuela desde la punta que se ve, no desde otro sitio.
+
+## Cambios de la v18.95
 - **DIANA · el arco, visto por los ojos del arquero:** una sola ilustración pintada, sin piezas sueltas: el brazo izquierdo estirado hacia delante empuña el arco y la flecha, entera, se aleja en escorzo desde las plumas (junto a la cara) hasta la punta, que queda debajo de la diana. Acompaña a la mira, respira, se acerca al tensar y, al soltar, baja y vuelve con otra flecha.
 - **El perro y el herrero, con el color de la escena:** más cálidos, menos saturados y algo más oscuros, como el atardecer del campamento.
 
