@@ -18,6 +18,7 @@ Añadidos el 28-11-2026 (v18.99), elegidos por Josep. Cortados y nivelados con `
 | `dardorebota.mp3` | DARDOS: el dardo que falla y rebota | «Bounce» · u_57dzwigavg · Pixabay 492161 |
 | `quejarey.mp3` | TARTAZOS: el rey refunfuña al recibir | «Man talking unintelligibly 2» · sdking79 · Pixabay 546037 |
 | `socorro.mp3` | BOMBEROS: un vecino pide socorro a lo lejos (con tres fuegos o más) | «Help help 2» · u_q2b5lx2vqb · Pixabay 322551 |
+| `trueno-1…4.mp3` | HACHAS Y ARCO: los truenos de la tormenta (sin el último tramo del original, por orden de Josep) | «Thunder sounds (long)» · freesound_community · Pixabay 73277 |
 | `cristal.mp3` | BOMBEROS: la ventana que revienta | «Window breaking» · freesound_community · Pixabay 105533 |
 | `camion.mp3` | BOMBEROS: el camión que llega | «Fire truck in the distance» · anasounds · Pixabay 297528 |
 
