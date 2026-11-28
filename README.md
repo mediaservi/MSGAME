@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v19.6**
+**Versión actual: v19.7**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v19.6)
+## Cambios de la versión actual (v19.7)
+- **LA FORTUNA · el QR ya no sale por defecto:** el código para unirse desde el móvil solo aparece si se activa en las opciones del juego («Mostrar en pantalla el QR para unirse desde el móvil»). Quien ya lo tuviera activado o desactivado a mano conserva su elección.
+
+## Cambios de la v19.6
 - **DIANA · ya no queda ningún sonido sintético a la vista:** grabados el hacha y el dardo en el aire, el pleno en la diana, el tiro fallado, el cuervo y la ardilla del barreño, el asiento que se suelta, las burbujas, la explosión, el chispazo y el fuego apagado de BOMBEROS, y el clic de los botones.
 - **LA FORTUNA · la ruleta con sonidos grabados:** redoble mientras la rueda frena (acaba justo al pararse), fanfarria al tocar premio, trombón triste cuando no toca y aviso de premios agotados.
 - Guardados en `packs/fortuna/` las músicas y efectos de la plaza y de las dos modalidades nuevas (la adivina y la tragaperras), y en `juegos/fortuna/` la plaza y los tres puestos: todavía no se usan.
