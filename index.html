@@ -1970,7 +1970,7 @@ body.gm-modos #gmUI{display:none!important}
   </div>
 
   <script src="lib/ambiente.js?v=12.12"></script>
-  <script src="lib/msaudio.js?v=12.21"></script>
+  <script src="lib/msaudio.js?v=19.5"></script>
   <script>window.ZXP && ZXP(0.2);</script>
   <script>
     /* ---- v7.2 · Dos webs con el mismo motor: VJSHOW (visuales) y MSGAME (juegos), cada una en su dirección ---- */
@@ -2487,6 +2487,7 @@ body.gm-modos #gmUI{display:none!important}
         const b0 = raw(30, 150); GA.av = (GA.av === undefined ? b0 : GA.av) * .93 + b0 * .07;
         audioMetrics.bass = Math.min(1, rel('b', b0, .85, 1.2) * params.gainBass); audioMetrics.lowMid = rel('l', raw(150, 500), .8, 1.1); audioMetrics.mid = rel('m', raw(500, 2000), .75, 1.1); audioMetrics.treble = rel('t', raw(2000, 8000), .7, 1);
         audioMetrics.beatDetected = b0 > GA.av * 1.1 && b0 > (AV.b || 0) * 1.05;
+        { const pu = GA.pulso ? GA.pulso() : null; if (pu != null) { audioMetrics.bass = Math.min(1, Math.max(audioMetrics.bass * .3, pu) * params.gainBass); audioMetrics.beatDetected = pu > .82; } }   /* v19.5 · con música dinámica (tiene compás conocido), los graves laten clavados al golpe del tema, no a lo que mide el espectro: en LA FORTUNA el fondo iba a su aire */
         const B0 = audioMetrics.bands; let mx = .05; const tmp = GA.tb || (GA.tb = new Float32Array(64)); for (let i = 0; i < 64; i++) { const lo = 40 * Math.pow(300, i / 64), hi = 40 * Math.pow(300, (i + 1) / 64), i0 = Math.max(1, Math.floor(lo / hz)), i1 = Math.max(i0, Math.min(d.length - 1, Math.ceil(hi / hz))); let t = 0; for (let j = i0; j <= i1; j++) t += d[j]; tmp[i] = t / ((i1 - i0 + 1) * 255); if (tmp[i] > mx) mx = tmp[i]; }
         P.s = Math.max(mx, P.s * .997); for (let i = 0; i < 64; i++) B0[i] = Math.max(Math.pow(Math.max(0, Math.min(1, (tmp[i] / P.s - .3) / .7)), 1.3), B0[i] * .85);
       } else if (isMicActive && analyser) {
@@ -3941,7 +3942,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '19.4';
+    const APP_VERSION = '19.5';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -8007,7 +8008,7 @@ body.gm-modos #gmUI{display:none!important}
         function wrapTxt(s, maxW) { const ws = s.split(' '), L = []; let cur = ''; ws.forEach(w2 => { const t = cur ? cur + ' ' + w2 : w2; if (x.measureText(t).width > maxW && cur) { L.push(cur); cur = w2; } else cur = t; }); if (cur) L.push(cur); if (L.length > 2) L.splice(1, L.length - 1, L.slice(1).join(' ')); return L; }
         g.draw = () => {
           const bass = audioMetrics.bass || 0, beat = audioMetrics.beatHit, wide = W / H > 1.25;
-          x.save(); const fim = JBG.get('fortuna'); if (fim) { JBG.cover(x, fim, 0, 0, W, H, 1 + bass * .015); x.fillStyle = 'rgba(5,0,15,.35)'; x.fillRect(0, 0, W, H); } else { const bgG = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W, H) / 2); bgG.addColorStop(0, 'rgba(40,10,70,.82)'); bgG.addColorStop(1, 'rgba(5,0,15,.94)'); x.fillStyle = bgG; x.fillRect(0, 0, W, H); }
+          x.save(); const fim = JBG.get('fortuna'); if (fim) { JBG.cover(x, fim, 0, 0, W, H, 1 + bass * .03); x.fillStyle = 'rgba(5,0,15,.35)'; x.fillRect(0, 0, W, H); } else { const bgG = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W, H) / 2); bgG.addColorStop(0, 'rgba(40,10,70,.82)'); bgG.addColorStop(1, 'rgba(5,0,15,.94)'); x.fillStyle = bgG; x.fillRect(0, 0, W, H); }
           x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 18; i++) { const bx = (i * 0.137 % 1) * W, by = (i * 0.311 % 1) * H, br = H * (.05 + (i % 4) * .03) * (1 + bass * .5); const gg = x.createRadialGradient(bx, by, 0, bx, by, br); gg.addColorStop(0, `hsla(${(i * 47 + g.t * 20) % 360},90%,60%,${.12 + bass * .12})`); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gg; x.fillRect(bx - br, by - br, br * 2, br * 2); } x.restore();
           const port = W / H < 1.05, s0 = Math.round((port ? Math.min(W * 1.6, H) : Math.min(W, H * 1.78)) / 64), cx = W / 2; let cy, Rr, bR, bx, by, lgX, lgY, lgW, lgH, tY;
           const lim = flogo('corner'), lar = lim ? lim.naturalHeight / lim.naturalWidth : .13, showL = !($g('ftLogoOn') && !$g('ftLogoOn').checked);
@@ -8846,10 +8847,10 @@ body.gm-modos #gmUI{display:none!important}
       /* v18.76 · toma de la música del juego para el análisis (suelos y luces que laten con lo que suena): en los temas de archivo, por captura del propio reproductor, sin tocar su salida; en la música dinámica, colgada de su control de volumen */
       const MAN = window.__musAn = { an: null, d: null, sr: 44100, g: 1, on: () => false };
       function musTap(a) { try { if (!a || !a.captureStream) return; const C = MAN.c || (MAN.c = new (window.AudioContext || window.webkitAudioContext)()); if (C.state === 'suspended') C.resume().catch(() => {});
-        const st = a.captureStream(), go = () => { try { if (MUS.a !== a) return; if (MAN.src) try { MAN.src.disconnect(); } catch (e) {} const an = MAN.ae || (MAN.ae = C.createAnalyser()); an.fftSize = 2048; an.smoothingTimeConstant = .5; an.minDecibels = -75; an.maxDecibels = -5; MAN.src = C.createMediaStreamSource(st); MAN.src.connect(an); MAN.an = an; MAN.d = new Uint8Array(an.frequencyBinCount); MAN.sr = C.sampleRate; MAN.g = 1; MAN.av = undefined; MAN.pk = null; MAN.avs = null; MAN.on = () => MUS.a === a && !a.paused; } catch (e) {} };
+        const st = a.captureStream(), go = () => { try { if (MUS.a !== a) return; if (MAN.src) try { MAN.src.disconnect(); } catch (e) {} const an = MAN.ae || (MAN.ae = C.createAnalyser()); an.fftSize = 2048; an.smoothingTimeConstant = .5; an.minDecibels = -75; an.maxDecibels = -5; MAN.src = C.createMediaStreamSource(st); MAN.src.connect(an); MAN.an = an; MAN.d = new Uint8Array(an.frequencyBinCount); MAN.sr = C.sampleRate; MAN.g = 1; MAN.av = undefined; MAN.pk = null; MAN.avs = null; MAN.on = () => MUS.a === a && !a.paused; MAN.pulso = null; } catch (e) {} };
         if (st.getAudioTracks().length) go(); else st.addEventListener('addtrack', go, { once: true }); } catch (e) {} }
       function musTapDin() { try { const bm = window.MSAudio && MSAudio.bm; if (!bm) return; if (MAN.bm !== bm) { const an = bm.context.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .5; an.minDecibels = -75; an.maxDecibels = -5; bm.connect(an); MAN.bm = bm; MAN.ad = an; MAN.dd = new Uint8Array(an.frequencyBinCount); }
-        MAN.an = MAN.ad; MAN.d = MAN.dd; MAN.sr = bm.context.sampleRate; MAN.g = 1 / Math.max(.08, bm.gain.value); MAN.av = undefined; MAN.pk = null; MAN.avs = null; MAN.on = () => !!(MUS.dm && MUS.dm.suena()); } catch (e) {} }
+        MAN.an = MAN.ad; MAN.d = MAN.dd; MAN.sr = bm.context.sampleRate; MAN.g = 1 / Math.max(.08, bm.gain.value); MAN.av = undefined; MAN.pk = null; MAN.avs = null; MAN.on = () => !!(MUS.dm && MUS.dm.suena()); MAN.pulso = () => MUS.dm && MUS.dm.pulso ? MUS.dm.pulso() : null; } catch (e) {} }
       const MUS = { a: null, cur: '', miss: new Set(), want: '', intro: { 'packs/zombieland/musica_bucle': 'packs/zombieland/musica_entrada' }, hold: false, on: () => !PADMODE && !window.APP_MUTED && gsVal(gsPlay(), 'm'),   // v9.1 · en el móvil que hace de mando no suena música: solo la réplica de los efectos
         cands(id, o) {   // sonidos/ingame_<nombre>.mp3: música propia de cada juego y variante (y alternativas si falta)
           const L = { hit: [{ halloween: 'halloween', zombies: 'zombies', aliens: 'aliens', sports: 'sports', disco: 'disco' }[o.theme] || 'sports'],

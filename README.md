@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v19.4**
+**Versión actual: v19.5**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v19.4)
+## Cambios de la versión actual (v19.5)
+- **LA FORTUNA · el fondo late con la música:** las luces y el fondo iban a su aire. Ahora siguen el compás exacto del tema que suena (el golpe se saca del reloj de audio y de la rejilla del tema, no de lo que mide el espectro). Vale para todos los juegos con música dinámica.
+
+## Cambios de la v19.4
 - **Cada juego conserva el logo de su título:** las carátulas de DIANA y EL MISTERIO DE EK CHUAH llevan ya su propio logo (el de su cartel), no un rótulo de letra genérica encima; va algo más grande y con un filo oscuro alrededor para que se lea en pequeño. El monitor de la sala y el menú del cartucho enseñan ese mismo logo.
 - **RUNAS:** su carátula conserva el título del cartel, con un realce de contraste en esa franja.
 - **DIANA · créditos finales:** encabezados por el logo del juego.
