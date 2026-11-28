@@ -35,3 +35,6 @@ El premio gordo de la tragaperras usa la misma fanfarria que el premio de la rul
 
 ## Imágenes (generadas con Gemini para mediaservi)
 `juegos/fortuna/plaza.webp` y `puesto-adivina.webp`, `puesto-ruleta.webp`, `puesto-slot.webp`: la plaza de feria y los tres puestos, para la pantalla principal (aún sin montar en el juego).
+
+## Imágenes (juegos/fortuna/)
+La plaza, los tres puestos, la máquina, la carpa, las cartas de tarot y los símbolos de los rodillos están generados con Gemini (Nano Banana) para MSGAME. La hechicera es el modelo 3D de WONDERWALK (`packs/modelos/a3D-hechicera-rig.glb`), renderizado.
