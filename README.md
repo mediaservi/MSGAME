@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v20.3**
+**Versión actual: v20.4**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v20.3)
+## Cambios de la versión actual (v20.4)
+- **ACCESOS DIRECTOS en la información:** al final de la ventana de información aparece la dirección general de MSGAME y la de cada juego, escrita entera y con botón COPIAR; la del juego que está abierto sale la primera y resaltada (es/en/ca).
+
+## Cambios de la v20.3
 - **Créditos finales en siete juegos más:** PALOTERAPIA, PUNTERÍA, PATOPESCA, BOLERA, GRAFFER, SHATEKI y las carreras muestran al acabar la partida quién lo ha ideado, el coworker, sus referencias e inspiración y los autores de modelos, música y efectos (es/en/ca).
 - **README · fichas de juego** de PALOTERAPIA, PUNTERÍA, PATOPESCA, LA FORTUNA, BOLERA, GRAFFER, SHATEKI y CITY RUNNER, con su dirección directa y sus créditos.
 
