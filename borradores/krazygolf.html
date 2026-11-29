@@ -57,6 +57,7 @@
 <script src="../lib/three.min.js"></script>
 <script src="../lib/msaudio.js"></script>
 <script src="../lib/idioma.js?v=18.60"></script>
+<script src="../lib/creditos.js?v=23.6"></script>
 <script src="../lib/mevi2d.js?v=12.79"></script>
 <script>
 'use strict';
@@ -341,7 +342,7 @@ const EMB = /[?&]emb=1/.test(location.search), PH = { on: false, x: .5, y: .5, d
 if (window.MSAudio) MSAudio.mudo = () => { try { return EMB && !!parent.APP_MUTED; } catch (e) { return false; } };
 const avisa = m => { if (EMB) { try { parent.postMessage(m, location.origin); } catch (e) {} } };
 function puntos() { const LH = E.modo === 'sim' ? SM.ruta.map(i => CAMPO[i]) : HOYOS; return LH.reduce((s, h, i) => { const g = E.tarjeta[i]; return s + (g === undefined ? 0 : Math.max(0, h.par + 4 - g) * 100 + (g === 1 ? 300 : 0)); }, 0); }
-function finPartida() { E.finT = E.t; if (E.modo !== 'sim') musica('final'); setTimeout(() => suena('cartas-abanico', { v: .7 }), 300); avisa({ t: 'pts', v: puntos() }); }
+function finPartida() { E.finT = E.t; try { MSCRED.ficha(JI.LG, { titulo: 'KRAZYGOLF', puntos: puntos(), color: '#ffd23f', color2: '#fff4d2', ancho: 19, refs: { es: ['Los minigolf de jardín de toda la vida', 'Los campos de golf junto al mar'], en: ['Old-school garden minigolf courses', 'Seaside golf links'], ca: ['Els minigolfs de jardí de tota la vida', 'Els camps de golf vora el mar'] }, modelos: ['Minigolf Kit · Kenney (CC0)', 'Furniture Bits · Kay Lousberg (CC0)'], musica: ['«Funny Bouncy Cartoon Mischief» · alex-morgan · Pixabay'], fx: ['freesound_community · floraphonic · ribhavagrawal · Pixabay'], fuentes: ['Lilita One · Juan Montoreano (OFL)', 'Fredericka the Great · Tart Workshop (OFL)'] }); } catch (e) {}   /* v23.6 · títulos de crédito finales */ if (E.modo !== 'sim') musica('final'); setTimeout(() => suena('cartas-abanico', { v: .7 }), 300); avisa({ t: 'pts', v: puntos() }); }
 addEventListener('message', e => { const m = e.data; if (e.origin !== location.origin || !m || typeof m !== 'object') return;
   if (m.t === 'pad') { PH.x = +m.x || 0; PH.y = +m.y || 0; PH.down = !!m.d; PH.g = +m.g || 0; PH.t = performance.now(); PH.on = true; }
   else if (m.t === 'raton') PH.on = false; else if (m.t === 'pausa') { E.pausa = !!m.v; if (window.MSAudio) MSAudio.pausa(E.pausa); }
@@ -373,7 +374,7 @@ function tick(now) { const dt = E.pausa ? 0 : Math.min(.033, (now - t0) / 1000);
 function baja(px, py, tel) { const q = BOT.find(b => px >= b[0] && px <= b[0] + b[2] && py >= b[1] && py <= b[1] + b[3]);
   if (E.fase === 'titulo') { if (q) { E.modo = q[4]; E.h = 0; E.tarjeta = []; suena('ficha', {}, () => pita(520, .1)); if (E.modo === 'sim') E.fase = 'simsel'; else { avisa({ t: 'modo', v: E.modo }); empiezaHoyo(); } } return; }
   if (E.fase === 'simsel') { if (q) { suena('ficha', {}, () => pita(520, .1)); if (q[4] === 'menu') { E.fase = 'titulo'; E.modo = 'krazy'; musica('para'); } else { avisa({ t: 'modo', v: 'sim' + q[4] }); simEmpieza(q[4]); } } return; }
-  if (E.fase === 'tarjeta') { if (q) { suena('ficha'); musica('para'); if (EMB) { E.finT = 1e9; avisa({ t: 'fin', v: puntos() }); } E.fase = 'titulo'; G3.on = false; } return; }
+  if (E.fase === 'tarjeta') { if (q) { suena('ficha'); musica('para'); if (EMB) { E.finT = 1e9; avisa({ t: 'fin', v: puntos() }); } E.fase = 'titulo'; G3.on = false; try { MSCRED.quita(); } catch (e) {} } return; }
   if (E.modo === 'sim') return simBaja(px, py, tel);
   if (E.fase === 'apunta') { if (tel) { const p = aP(px, py); E.a0 = null; E.tel = true; E.arr = [2 * E.bola.x - p[0], 2 * E.bola.y - p[1]]; } else { E.tel = false; E.a0 = aP(px, py); E.arr = [E.bola.x, E.bola.y]; } } }   /* con el ratón o el dedo se arrastra desde cualquier sitio: cuenta el gesto, no dónde se empieza. Con el móvil, la flecha va de la bola al puntero */
 function mueve(px, py, tel) { if (E.modo === 'sim' && E.fase !== 'titulo' && E.fase !== 'tarjeta' && E.fase !== 'simsel') return simMueve(px, py, tel); if (!E.arr || E.fase !== 'apunta') return; const p = aP(px, py); if (tel && E.tel) E.arr = [2 * E.bola.x - p[0], 2 * E.bola.y - p[1]]; else if (!tel && E.a0) E.arr = [E.bola.x + p[0] - E.a0[0], E.bola.y + p[1] - E.a0[1]]; }
@@ -381,5 +382,5 @@ function sube(tel) { if (E.modo === 'sim' && E.fase !== 'titulo' && E.fase !== '
 cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); PH.on = false; baja(e.clientX, e.clientY); }); cv.addEventListener('pointermove', e => { if (!PH.on) mueve(e.clientX, e.clientY); }); cv.addEventListener('pointerup', () => sube()); cv.addEventListener('pointercancel', () => { E.arr = null; SM.hold = null; if (E.fase === 'swing') E.fase = 'apunta'; });
 addEventListener('keydown', e => { if (simTecla(e.key, true)) e.preventDefault(); }); addEventListener('keyup', e => { simTecla(e.key, false); });
 window.__kg = E; window.__kgH = HOYOS; window.__g3 = G3; </script>
-<script src="krazygolf-sim.js?v=18.66"></script>
+<script src="krazygolf-sim.js?v=23.6"></script>
 <script>'use strict'; window.__sm = SM; { const mm = (location.search.match(/[?&]modo=(\w+)/) || [])[1]; if (mm === 'krazy' || mm === 'clasico') { E.modo = mm; E.h = 0; E.tarjeta = []; empiezaHoyo(); } else if (mm === 'sim3' || mm === 'sim9') { E.modo = 'sim'; simEmpieza(+mm.slice(3)); } else if (mm === 'sim') { E.modo = 'sim'; E.fase = 'simsel'; } }   /* v18.63 · ?modo=sim abre la elección de recorrido del SIMULATOR */ requestAnimationFrame(tick);</script></body></html>

@@ -109,6 +109,7 @@
   </div>
 </div>
 <script src="../lib/idioma.js?v=18.60"></script>
+<script src="../lib/creditos.js?v=23.6"></script>
 <script src="../lib/msaudio.js?v=18.85"></script>
 <script src="../lib/vikingo3d.js?v=18.89b"></script>
 <script>
@@ -486,9 +487,9 @@ function botonCam() { const b = $('bCam'); b.textContent = T(CAM.quiere ? 'camSi
 function leyenda() { $('leyenda').innerHTML = TODAS.map(k => `<div class="runa"><canvas width="120" height="120" data-r="${k}"></canvas><b>${T('r_' + k)}</b></div>`).join('');
   $('leyenda').querySelectorAll('canvas').forEach(c => glifo(c.getContext('2d'), c.dataset.r, 60, 60, 96, null, 9)); }
 function inicio() { E.fase = 'ini'; musicaMenu(); $('ini').classList.add('on'); $('fin').classList.remove('on'); leyenda(); niveles(); botonCam(); if (CAM.quiere) abreCam(); else estado(T('sinCam')); setTimeout(() => $('bJugar').focus(), 50); }
-function empieza() { ac(); musica(); Object.assign(E, { fase: 'cuenta', cuenta: 0, t: 0, pts: 0, vidas: NIV[E.niv].vidas, combo: 0, comboT: 0, superE: 0, superAv: false, enem: [], part: [], trazos: [], rayos: [], textos: [], jefes: 0, sigue: 1.5, nuevas: false, ultima: false, mevi: null, pausa: false });
+function empieza() { try { MSCRED.quita(); } catch (e) {} ac(); musica(); Object.assign(E, { fase: 'cuenta', cuenta: 0, t: 0, pts: 0, vidas: NIV[E.niv].vidas, combo: 0, comboT: 0, superE: 0, superAv: false, enem: [], part: [], trazos: [], rayos: [], textos: [], jefes: 0, sigue: 1.5, nuevas: false, ultima: false, mevi: null, pausa: false });
   $('ini').classList.remove('on'); $('fin').classList.remove('on'); manda({ t: 'pts', v: 0 }); }
-function acaba() { if (E.fase !== 'juego') return; E.fase = 'fin';
+function acaba() { if (E.fase !== 'juego') return; E.fase = 'fin'; try { MSCRED.ficha(LG, { titulo: 'RUNAS', puntos: E.pts, fuente: 'UA,serif', color: '#8fe9ff', color2: '#eaf6ff', con: { es: ['El vikingo sabio'], en: ['The wise Viking'], ca: ['El víking savi'] }, refs: { es: ['Las runas del futhark antiguo', 'Las auroras boreales y los fiordos del norte', 'Las piedras rúnicas escandinavas'], en: ['The runes of the Elder Futhark', 'The northern lights and the fjords of the north', 'The Scandinavian runestones'], ca: ['Les runes del futhark antic', 'Les aurores boreals i els fiords del nord', 'Les pedres rúniques escandinaves'] }, modelos: ['Vikingo sabio, lobo y oso · mediaservi'], ilus: ['mediaservi'], musica: ['«Epic Eagle Flight» · juliush · Pixabay', '«The Northmen Saga» · onecinematicstudio · Pixabay'], fx: ['coghezzi · universfield · dragon-studio · Pixabay'], fuentes: ['Uncial Antiqua · Astigmatic (OFL)', 'Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}   /* v23.6 · títulos de crédito finales */
   /* v18.89 · la música de cierre se oye entera: dentro de la consola el juego espera a que acabe (o la funde a los diez segundos) antes de dar paso a la clasificación */
   const mf = MACT; if (mf) { mf.final(); MACT = null; } else paraMusica();
   Object.values(VAR).forEach(acabaTrazo); texto(T('fin'), W / 2, H * .45, '#ffd23f', 2.4); E.tFin = 0;

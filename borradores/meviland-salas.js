@@ -1249,7 +1249,7 @@ function panelFin(tipo) {
   suena('mus', 'menu', { bucle: true, vol: .42, entra: 1.5 }); J.fase = 'fin'; $('fTit').textContent = t('f_' + tipo); $('fTxt').textContent = t('fd_' + tipo);
   const seg = Math.round((performance.now() - J.t0) / 1000), filas = [[t('dPuntos'), J.pts], [t('dLlaves'), J.llaves.length + ' / ' + necesarias()], [t('dSalas'), J.salasOk + ' / ' + J.salasN]];
   if (J.modo === 2) filas.push([t('dPatos'), J.patos + ' / 4']); filas.push([t('dTiempo'), Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0')]);
-  $('fDl').innerHTML = filas.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); abre('pFin'); manda({ t: 'pts', v: J.pts });
+  $('fDl').innerHTML = filas.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); abre('pFin'); try { MSCRED.ficha(LG, { titulo: 'MEVILAND', puntos: J.pts, color: '#ffd76a', color2: '#f4ecff', ancho: 20, con: { es: ['Mevi', 'El Señor Brócoli · El Profesor Búho', 'El Maestro de Ceremonias', 'El Gusano de Gominola · El Chef Fantasma'], en: ['Mevi', 'Mr Broccoli · Professor Owl', 'The Master of Ceremonies', 'The Gummy Worm · The Ghost Chef'], ca: ['Mevi', 'El Senyor Bròquil · El Professor Mussol', 'El Mestre de Cerimònies', 'El Cuc de Llaminadura · El Xef Fantasma'] }, refs: { es: ['El Castell de Montsoriu (Montseny)', 'Las ferias y los desfiles de pueblo'], en: ['Montsoriu Castle (Montseny)', 'Village fairs and parades'], ca: ['El Castell de Montsoriu (Montseny)', 'Les fires i les cercaviles de poble'] }, modelos: ['Personajes y objetos · mediaservi', 'Árboles · Quaternius (CC0)'], musica: ['«Echoes of Brass 1» · surprising_media · Pixabay', '«Circus Comes to Town» · moonpub · Pixabay'], fx: ['floraphonic · freesound_community · Pixabay', 'Chispas · Kenney (CC0)'], fuentes: ['Bowlby One · Vernon Adams (OFL)', 'Berkshire Swash · Astigmatic (OFL)', 'Dancing Script · Impallari Type (OFL)', 'UnifrakturMaguntia · j. «mach» wust (OFL)'] }); } catch (e) {}   /* v23.6 · títulos de crédito finales */ manda({ t: 'pts', v: J.pts });
   if (BOT) window.__MEVILAND_FIN = { tipo, pts: J.pts, llaves: J.llaves.slice(), salas: J.salasOk + '/' + J.salasN, patos: J.patos };
 }
 
@@ -1289,8 +1289,8 @@ $('bPausa').onclick = () => JUEGO.pausa(); $('bSigue').onclick = () => JUEGO.pau
 const seguroSalir = v => { $('salirSeg').classList.toggle('on', v); $('bSalir').style.display = v ? 'none' : ''; if (v) $('bSalNo').focus(); };   /* v18.59 · Salir pregunta antes de perder la partida */
 $('bSalir').onclick = () => seguroSalir(true); $('bSalNo').onclick = () => seguroSalir(false);
 $('bSalSi').onclick = () => { seguroSalir(false); PAUSA = false; AU.ac && AU.ac.resume(); if (EMB) manda(J.pts > 0 ? { t: 'fin', v: J.pts } : { t: 'sal' }); else menu(); };
-$('bOtra').onclick = () => { abre('pIni'); textosUI(); empieza(J.modo); };
-$('bMenu').onclick = () => { if (EMB) manda({ t: 'fin', v: J.pts }); else menu(); };
+$('bOtra').onclick = () => { try { MSCRED.quita(); } catch (e) {} abre('pIni'); textosUI(); empieza(J.modo); };
+$('bMenu').onclick = () => { try { MSCRED.quita(); } catch (e) {} if (EMB) manda({ t: 'fin', v: J.pts }); else menu(); };
 $('bVoz').onclick = () => { VOZ.on = !VOZ.on; try { localStorage.setItem('MEVILAND_VOZ', VOZ.on ? '1' : '0'); } catch (e) {} if (!VOZ.on) callaVoz(); $('bVoz').textContent = VOZ.on ? '🔊' : '🔇'; };
 /* v18.50 · cambio de idioma (botones del juego suelto o, dentro de MSGAME, el de la consola): pantalla en UL, voces en LG */
 function ponIdioma(l) { UL = l; LG = window.MSIDIOMA ? MSIDIOMA.base(l) : l; TRD = UL !== LG && window.MSIDIOMA ? MSIDIOMA.traductor(LG, UL) : null; window.LG_MANO = true; if (J.fase === 'menu') setTimeout(menu, 0); textosUI(); }

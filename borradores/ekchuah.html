@@ -143,6 +143,7 @@
   </div>
 </div>
 <script src="../lib/idioma.js?v=18.60"></script>
+<script src="../lib/creditos.js?v=23.6"></script>
 <script>
 'use strict';
 /* ---------- textos (español, inglés y catalán) ---------- */
@@ -250,7 +251,7 @@ function intro() { mus('portada', .4); panel(''); E.esc = 'video'; reproduce('in
 function eligeGuia() { saltar(false); E.esc = 'guias'; panel('guias'); }
 function conGuia(gu) { E.guia = gu; $('reNom').textContent = T(gu) + ': '; SND.boton(); panel(''); const im = '../juegos/ekchuah/guia-' + gu + '.webp'; $('hudGui').style.backgroundImage = 'url(' + im + ')'; $('reGui').src = im; $('finGui').src = im;
   E.esc = 'video'; reproduce(gu, () => { E.esc = 'video'; reproduce('tunel', () => empiezaJuego()); saltar(true, () => { const v = vid('tunel'); v.currentTime = Math.max(0, v.duration - .05); }, 'saltarIntro'); }); saltar(true, () => { const v = vid(gu); v.currentTime = Math.max(0, v.duration - .05); }, 'saltarIntro'); }
-function empiezaJuego() { saltar(false); E.ant = 3; antorchas(); puntos(0); $('hud').classList.add('on'); prueba('alux'); }
+function empiezaJuego() { try { MSCRED.quita(); } catch (e) {} saltar(false); E.ant = 3; antorchas(); puntos(0); $('hud').classList.add('on'); prueba('alux'); }
 function prueba(k) { mus(TRAMO[k] || 'acertijo'); const P = PRUEBA[k]; E.prueba = k; E.armado = false; E.tPrueba = 0; E.tMax = P.t; E.esc = 'prueba'; saltar(false); marcosCal();
   const v = reproduce(k, () => { E.armado = true; E.congelado = true; aviso(T(P.msg), 2600); });
   E.congelado = false; v.ontimeupdate = () => { if (actual === v && E.prueba === k && !E.armado && v.duration && v.currentTime >= v.duration - 3) { E.armado = true; aviso(T(P.msg), 2600); } }; }
@@ -261,7 +262,7 @@ function fallo(clave) { if (E.bloq > 0) return; E.bloq = 1.1; SND.piedra(); smp(
 function recarga() { musApaga(false); SND.bien(); smp('piedra-puerta', .6); E.ant = 3; antorchas(); panel(''); E.esc = 'prueba'; E.armado = true; E.tPrueba = 0; aviso(T(PRUEBA[E.prueba].msg), 2400); }
 function agotado() { const P = PRUEBA[E.prueba]; if (P.alAgotar) { const z = P.zonas.find(q => q.id === P.alAgotar); aviso(T('porIzq'), 2400); acierto(z); return; } aviso(T('tiempo'), 1200); setTimeout(() => fallo(P.malAgotar), 500); }
 function final() { mus('cierre', 2.5); saltar(false); E.esc = 'fin'; E.armado = false; const bonus = E.ant * 100; puntos(bonus); $('finPts').textContent = E.pts; $('finAnt').textContent = E.ant + ' / 3'; $('finRuta').textContent = T(RUTA[E.ruta] || 'rutaSol');
-  $('finTit').textContent = T(E.ruta === 'jade' ? 'rangoJade' : 'rangoSol');   /* v18.40 · el rango lo da la ruta (antes, cuatro títulos según los puntos) */ panel('fin'); SND.bien(); manda({ t: 'pts', v: E.pts }); }
+  $('finTit').textContent = T(E.ruta === 'jade' ? 'rangoJade' : 'rangoSol');   /* v18.40 · el rango lo da la ruta (antes, cuatro títulos según los puntos) */ panel('fin'); SND.bien(); try { MSCRED.ficha(LG, { titulo: 'EK CHUAH', puntos: E.pts, color: '#ffe08a', color2: '#f3e7c4', ancho: 20, refs: { es: ['La mitología maya', 'Ek Chuah, dios del cacao y de los mercaderes', 'Las ciudades mayas de la selva'], en: ['Maya mythology', 'Ek Chuah, god of cacao and merchants', 'The Maya cities of the jungle'], ca: ['La mitologia maia', 'Ek Chuah, déu del cacau i dels mercaders', 'Les ciutats maies de la selva'] }, ilus: ['mediaservi'], musica: ['«The Jungle Citadel» · onecinematicstudio · Pixabay', '«Temple of the Sun» · onecinematicstudio · Pixabay'], fx: ['sergequadrado · fronbondi_skegs · freesound_community · Pixabay'] }); } catch (e) {}   /* v23.6 · títulos de crédito finales */ manda({ t: 'pts', v: E.pts }); }
 function otraVez() { SND.boton(); E.pts = 0; E.ruta = ''; puntos(0); E.ant = 3; antorchas(); panel(''); prueba('alux'); }
 $('empezar').addEventListener('click', e => { e.stopPropagation(); ac(); SND.boton(); intro(); });
 document.querySelectorAll('.card').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); conGuia(b.dataset.g); }));
