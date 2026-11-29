@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v22.2**
+**Versión actual: v22.4**
 
 ## Cómo se juega
 
@@ -48,7 +48,14 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v22.2)
+## Cambios de la versión actual (v22.4)
+- **LA FORTUNA · ajustes de premios en pantalla propia:** ya no van dentro de la pantalla del monitor. En el menú del juego, «⚙ Ajustes de premios» abre una pantalla completa con la lista de premios y existencias, las plantillas, las jugadas por jugador, el premio único y los logos. «Cerrar» o Escape vuelven al menú.
+
+## Cambios de la v22.3
+- **MODO DEMO** (AJUSTES → Modo demo): con la sala quieta un rato (30 s, 1, 2 o 5 minutos), juega sola un jugador automático que apunta y dispara de verdad. Desde la sala, **DEMO SHOW**: un pase por los mejores juegos (PUNTERÍA, CITY RUNNER, PALOTERAPIA, PATOPESCA, DUSTY RUN, SHATEKI, ENCESTA y BOLERA), unos 24 segundos de cada uno con su título de presentación. Con un cartucho puesto, la demo es solo de ese juego. Cualquier tecla, toque o movimiento (también de un móvil enlazado) la corta. La partida se para antes de acabar y no entra en los récords. LA FORTUNA no se enseña en demo: repartiría premios.
+- **CITY RUNNER · la caca deja rastro:** al pisarla, durante unos segundos lleva las suelas manchadas de marrón y va dejando huellas en la calle, cada vez más flojas.
+
+## Cambios de la v22.2
 - **Siempre la última versión, sin caché vieja:** el enlace de revisión de beta pregunta a GitHub cuál es el último commit y salta solo a su dirección fija (nunca sale una copia antigua); la web publicada compara su fecha con la del servidor y, si hay una versión más nueva, se recarga una vez con ella.
 
 ## Cambios de la v22.1

@@ -252,6 +252,13 @@
       x.fillStyle = '#3a1258'; for (let k = 0; k < 7; k++) { const yy = cy + r * (.05 + k * .14), hh = r * (.025 + k * .012) * (1 + bass * .6); x.fillRect(W / 2 - r, yy, r * 2, hh); } x.restore();
       x.fillStyle = '#3a1d52'; x.fillRect(0, hy, W, H - hy); }
 
+    /* v22.3 · si pisa la caca: durante unos segundos lleva las suelas manchadas y va dejando huellas marrones en la calle, cada vez más flojas */
+    const cacaM = new T.MeshBasicMaterial({ color: 0x4a2b12, transparent: true, opacity: .9, depthWrite: false }), hueG = new T.CircleGeometry(.5, 20), HUE = [], SUE = ['ball_l', 'ball_r'].map(n => { const h = cor.getObjectByName(n), m = new T.Mesh(new T.SphereGeometry(.075, 12, 8), new T.MeshStandardMaterial({ color: 0x4a2b12, roughness: .9 })); m.scale.set(1, .32, 1.7); m.visible = false; sc.add(m); return { h, m }; });
+    let hueT = 0, hueL = 1;
+    function huellas(d, dt, juega) { const k = Math.max(0, Math.min(1, (g.caca || 0) / 7)), enSuelo = !(g.jt >= 0) && !(g.slip > 0);
+      SUE.forEach(s => { s.m.visible = k > 0 && !!s.h && cor.visible; if (s.m.visible) { s.h.getWorldPosition(V); s.m.position.set(V.x, Math.max(.03, V.y - .045), V.z); s.m.scale.set(.6 + .4 * k, .32, 1.1 + .6 * k); } });
+      if (k > 0 && juega && enSuelo) { hueT -= dt; if (hueT <= 0) { hueT = .24 / Math.min(1.55, .9 + ((g.speed || 1) - 1) * .55); hueL = -hueL; const m = new T.Mesh(hueG, cacaM.clone()); m.material.opacity = .25 + .6 * k; m.rotation.x = -Math.PI / 2; m.rotation.z = hueL * .12; m.scale.set(.13, .3, 1); m.position.set(rx + hueL * .13, .022, .15); sc.add(m); HUE.push(m); if (HUE.length > 40) { const v = HUE.shift(); sc.remove(v); v.material.dispose(); } } }
+      for (let i = HUE.length - 1; i >= 0; i--) { const m = HUE[i]; m.position.z += d; if (m.position.z > Z0 + 2) { sc.remove(m); m.material.dispose(); HUE.splice(i, 1); } } }
     let t0 = performance.now(), dF = 0, rx = 0;
     const V = new T.Vector3();
     function draw() {
@@ -278,6 +285,7 @@
       else { pon('Sprint_Loop', .14); if (A.Sprint_Loop) A.Sprint_Loop.setEffectiveTimeScale(Math.min(1.55, .9 + (g.speed - 1) * .55)); }
       if (RS.ok) { RS.ph = (RS.ph || 0) + dt * (juega ? 1.6 * Math.min(1.55, .9 + ((g.speed || 1) - 1) * .55) : .5); const fi = (g.jt >= 0 && juega) ? 5 : Math.floor(RS.ph * RS.n) % RS.n; RS.tx.offset.x = fi / RS.n; RS.pl.rotation.z = g.slip > 0 ? Math.sin((g.t || 0) * 20) * .15 : 0; if (RS.bib) { RS.bib.position.y = 1.78 * .66 + Math.abs(Math.sin(RS.ph * Math.PI * 2)) * .025; RS.bib.position.x = Math.sin(RS.ph * Math.PI * 2) * .012; } }
       if (fase !== 'pause') mix.update(dt);
+      huellas(d, dt, juega);
       traje.set(C.col());
       // los objetos
       const vistos = new Set();
