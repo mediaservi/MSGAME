@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v21.0**
+**Versión actual: v21.2**
 
 ## Cómo se juega
 
@@ -48,7 +48,13 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v21.0)
+## Cambios de la versión actual (v21.2)
+- **LA FORTUNA · la plaza, viva por capas** (sin seguir la música): estrellas que titilan y alguna fugaz, dos focos de circo que barren el cielo, la noria y el tiovivo con sus luces en marcha, fuegos artificiales lejanos tras la feria, luciérnagas sobre los adoquines y, de vez en cuando, un globo que se escapa.
+
+## Cambios de la v21.1
+- **LA FORTUNA · el presentador en la plaza:** el maestro de ceremonias del circo está de pie junto a la entrada de la carpa grande, apoyado en el suelo con su sombra; espera mirando a su alrededor y saluda con la mano.
+
+## Cambios de la v21.0
 - **LA FORTUNA · cohetes al celebrar:** cuando toca premio, unos tres segundos de cohetes con sus estallidos grabados (los de WONDERWALK) en los tres puestos. Sin premio no hay cohetes.
 
 ## Cambios de la v20.9

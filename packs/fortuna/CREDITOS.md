@@ -44,3 +44,6 @@ La plaza, los tres puestos, la máquina, la carpa, las cartas de tarot y los sí
 
 ## Cohetes (v21.0)
 `fx/cohete-1.mp3` a `cohete-5.mp3` son los estallidos de WONDERWALK (`packs/wonderwalk/sfx/piro-1.mp3` a `piro-5.mp3`, de la grabación de pirotecnia de Josep); detalle en `packs/wonderwalk/CREDITOS.md`.
+
+## Presentador (v21.1)
+`juegos/fortuna/presentador.webp`: tira de 65 fotogramas (200×300, 8 por segundo: Idle y Wave_One_Hand) renderizada del modelo 3D de mediaservi `packs/meviland/maestro.glb`.
