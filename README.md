@@ -50,6 +50,7 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 
 ## Cambios de la versión actual (v24.0)
 - **LA FORTUNA · la lista de premios, en los tres puestos:** el panel «PREMIOS DISPONIBLES» (lo que queda de cada premio) sale también en la carpa de la adivina y en la tragaperras, a la izquierda, igual que en la ruleta. En vertical no se muestra, como en la ruleta.
+- **LA FORTUNA · ruleta:** el QR sube un poco y ya no queda pisado por el botón de volver a la feria.
 - **WONDERWALK · pantalla de la lista en el móvil de pie:** el rótulo, los objetos, el bocadillo de Mevi y el botón van agrupados en el centro y más grandes, sin el hueco de en medio. En pantallas pequeñas, los botones morados tienen el alto de un dedo y la letra más grande (título, lista, repesca y final).
 - **MODO DEMO en los juegos que faltaban:** WONDERWALK, RUNAS, KRAZYGOLF, EL MISTERIO DE EK CHUAH y DIANA entran en el DEMO SHOW, cada uno con su jugador automático:
   - WONDERWALK pasa el cuento, descubre los escondites, guarda solo lo de la lista y espanta ladrones, zarzas y niebla.

@@ -8129,11 +8129,11 @@ body.gm-modos #gmUI{display:none!important}
           if (!port) { const colW = Math.min(W * .26, cx - Rr * 1.2 - s0 * 2.4), rowH = s0 * 1.75;
             if (colW > W * .13) {
               const qrOn = !!($g('ftQR') && $g('ftQR').checked), qr = qrOn ? document.querySelector('#padQR canvas, #padQR img') : null, qS = qr && qr.width ? Math.min(H * .2, colW * .55) : 0;
-              let px = s0 * 1.4, py = Math.max(H * .15, showL && lim ? lgY + lgH + s0 * 1.4 : 0); const yMax = H - (qS ? qS + s0 * 4.6 : s0 * 2.4);
+              let px = s0 * 1.4, py = Math.max(H * .15, showL && lim ? lgY + lgH + s0 * 1.4 : 0); const yMax = H - (qS ? qS + s0 * 6.8 : s0 * 4.2);   /* v24.0 · deja sitio al botón de volver a la feria */
               const panel = (X, Y, w, h) => { x.save(); x.fillStyle = 'rgba(6,4,16,.55)'; x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 1; x.beginPath(); x.roundRect ? x.roundRect(X, Y, w, h, s0 * .6) : x.rect(X, Y, w, h); x.fill(); x.stroke(); x.restore(); };
               // premios disponibles: «6× 🍡 Snack», en 1 o 2 columnas y tan grandes como quepan sin pisar el QR
               premiosDisp(px, py, colW, yMax, s0);
-              if (qS) { const qy = H - qS - s0 * 2.4; const qm = Math.max(8, qS * .08); x.fillStyle = '#fff'; x.fillRect(px - qm, qy - qm, qS + qm * 2, qS + qm * 2); try { x.drawImage(qr, px, qy, qS, qS); } catch (e) {} ft(TT('ESCANEA Y JUEGA'), px + qS + s0 * .8, qy + qS * .3, s0 * .7, '#ffd23f', 'left', '#ff8a00', FT_T, colW - qS - s0); ft(TT('únete desde tu móvil'), px + qS + s0 * .8, qy + qS * .3 + s0 * 1.1, s0 * .55, '#fff', 'left', null, FT_B, colW - qS - s0); }
+              if (qS) { const qy = H - qS - s0 * 4.6; const qm = Math.max(8, qS * .08); x.fillStyle = '#fff'; x.fillRect(px - qm, qy - qm, qS + qm * 2, qS + qm * 2); try { x.drawImage(qr, px, qy, qS, qS); } catch (e) {} ft(TT('ESCANEA Y JUEGA'), px + qS + s0 * .8, qy + qS * .3, s0 * .7, '#ffd23f', 'left', '#ff8a00', FT_T, colW - qS - s0); ft(TT('únete desde tu móvil'), px + qS + s0 * .8, qy + qS * .3 + s0 * 1.1, s0 * .55, '#fff', 'left', null, FT_B, colW - qS - s0); }
               // entregados
               px = W - colW - s0 * 1.4; py = H * .08; const yMax2 = FPIDS ? by - bR * 1.75 - s0 * 2.4 : by - bR * 1.3;
               // agrupados por jugador (el premio más reciente arriba): nombre y en una línea «3× 🍬 Caramelo · 1× 🏷️ Oferta»; si no cabe, se desplaza solo
