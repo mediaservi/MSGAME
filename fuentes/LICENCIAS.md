@@ -39,3 +39,5 @@ En `fuentes/txt/`, también bajo **SIL Open Font License 1.1** y del mismo orige
 ## Rótulos DYMO de las baldas (v12.34)
 
 Los nombres de los juegos de las baldas de la sala se dibujaron una vez con la letra **Dymo** (© Esselte New Media, 1997; descarga gratuita de dymo.com) y se guardan como imagen en `juegos/dymo.webp`. El archivo de la fuente **no** se incluye en el repositorio ni se sirve con la app.
+
+- `rye.woff2` · **Rye** (Sorkin Type Co) · SIL Open Font License 1.1 · letra de cartel de circo para los títulos y rótulos de LA FORTUNA.
