@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v22.4**
+**Versión actual: v22.5**
 
 ## Cómo se juega
 
@@ -48,7 +48,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v22.4)
+## Cambios de la versión actual (v22.5)
+- **LA FORTUNA · los premios ya no salen en el monitor:** en el menú del juego queda solo el botón «⚙ Ajustes de premios», que abre su pantalla propia (en la v22.4 el monitor seguía desplegando la lista).
+- **LA FORTUNA · plaza:** el perro pasea por la capa frontal y el gato va por la línea del presentador, escondiéndose tras las casetas: asoma cuando el perro ya ha pasado, como si se persiguieran, y a ratos da media vuelta; nunca se cruzan. A lo lejos, una paloma se posa en la farola, en la punta de la carpa grande y en la carpa pequeña, y vuela de una a otra.
+
+## Cambios de la v22.4
 - **LA FORTUNA · ajustes de premios en pantalla propia:** ya no van dentro de la pantalla del monitor. En el menú del juego, «⚙ Ajustes de premios» abre una pantalla completa con la lista de premios y existencias, las plantillas, las jugadas por jugador, el premio único y los logos. «Cerrar» o Escape vuelven al menú.
 
 ## Cambios de la v22.3
