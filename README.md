@@ -2129,6 +2129,46 @@ Sigue de la v7.3:
 - **Referencias e inspiración:** las carreras populares de ciudad.
 - **Assets:** corredora, animaciones y ciudad · Quaternius (CC0); detalle en `packs/racer/CREDITOS.md`. Música · kulakovka (licencia de contenido de Pixabay; detalle en `packs/musica/CREDITOS.md`).
 
+### RUNAS
+- **Dirección directa:** [msgame.mediaservi.com/runas/](https://msgame.mediaservi.com/runas/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +6
+- **De qué va:** dibuja runas en el aire para deshacer las que caen de la aurora boreal hacia el cristal que guarda un vikingo sabio, en un claro de bosque nórdico junto a un fiordo. Tormenta final y supermagia.
+- **Jugadores y controles:** hasta 4 a la vez; la mano delante de la cámara, el móvil como mando, el ratón o el dedo.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** las runas del futhark antiguo, las auroras boreales y los fiordos del norte, y las piedras rúnicas escandinavas.
+- **Assets:** vikingo sabio, lobo, oso e ilustraciones · mediaservi. Música (Pixabay): «Epic Eagle Flight» · juliush y «The Northmen Saga» · onecinematicstudio; detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · coghezzi, universfield y dragon-studio; detalle en `packs/comun/fx/fx.json`. Fuentes: Uncial Antiqua (OFL), Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
+
+### EL MISTERIO DE EK CHUAH
+- **Dirección directa:** [msgame.mediaservi.com/ekchuah/](https://msgame.mediaservi.com/ekchuah/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +6
+- **De qué va:** aventura de vídeo interactivo en un templo maya: se elige guía, se entra al templo y se superan las pruebas del cetro solar antes de que se apaguen las tres antorchas. Dos rutas, la del cacao y la del jade.
+- **Jugadores y controles:** ratón, dedo o el móvil como mando.
+- **Una idea de:** Josep · mediaservi.com (guion y material)
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** la mitología maya, Ek Chuah (dios del cacao y de los mercaderes) y las ciudades mayas de la selva.
+- **Assets:** vídeos e ilustraciones · mediaservi. Música (Pixabay): «The Jungle Citadel» y «Temple of the Sun» · onecinematicstudio. Efectos de sonido (Pixabay) · sergequadrado, fronbondi_skegs y freesound_community; detalle en `packs/comun/fx/fx.json`.
+
+### MEVILAND
+- **Dirección directa:** [msgame.mediaservi.com/meviland/](https://msgame.mediaservi.com/meviland/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +6
+- **De qué va:** el reino de fantasía de Mevi, en 3D y en primera persona: la gran plaza de la muralla al atardecer y cuatro mundos (Fantasía, Absurdo, Golosinas y Feria) con doce pruebas, puertas trampa y cuatro finales, uno secreto.
+- **Jugadores y controles:** ratón, dedo, teclado o el móvil como mando.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** el Castell de Montsoriu (Montseny), en recreación libre, y las ferias y los desfiles de pueblo.
+- **Assets:** personajes y objetos · mediaservi; árboles · Quaternius (CC0); chispas · Kenney (CC0). Música (Pixabay): «Echoes of Brass 1» · surprising_media y «Circus Comes to Town» · moonpub. Efectos de sonido (Pixabay) · floraphonic y freesound_community. Fuentes: Bowlby One, Berkshire Swash, Dancing Script y UnifrakturMaguntia (OFL). Detalle en `packs/meviland/CREDITOS.md`.
+
+### KRAZYGOLF
+- **Dirección directa:** [msgame.mediaservi.com/krazygolf/](https://msgame.mediaservi.com/krazygolf/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +6
+- **De qué va:** tres formas de jugar al golf en un cartucho: KRAZY (en casa, con pelotas absurdas), CLÁSICO (minigolf de jardín) y SIMULATOR (campo de 3 o 9 hoyos con viento, arena y agua).
+- **Jugadores y controles:** por turnos; ratón, dedo o el móvil como mando.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** los minigolf de jardín de toda la vida y los campos de golf junto al mar.
+- **Assets:** modelos 3D · Kenney, Minigolf Kit (CC0) y Kay Lousberg, KayKit Furniture Bits (CC0). Música (Pixabay): «Funny Bouncy Cartoon Mischief» · alex-morgan. Efectos de sonido (Pixabay) · freesound_community, floraphonic y ribhavagrawal. Fuentes del título: Lilita One y Fredericka the Great (OFL). Detalle en `packs/krazygolf/CREDITOS.md`.
+
 ## Licencia
 
 Código abierto bajo la licencia **GNU GPL v3** (ver `LICENSE`): puedes usarlo, modificarlo y distribuirlo, también en eventos comerciales, siempre que las versiones modificadas que distribuyas sigan siendo abiertas con esta misma licencia.
