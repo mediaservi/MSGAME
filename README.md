@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v24.3**
+**Versión actual: v24.4**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v24.3)
+## Cambios de la versión actual (v24.4)
+- **Icono de pestaña y de app:** vuelve el isotipo original de MSGAME con su color. Se retira el icono en estilo de placa de noviembre.
+
+## Cambios de la v24.3
 - **DIANA y RUNAS · aviso «Gira el móvil»:** con la pantalla de pie quedaban en una franja pequeña; ahora sale un aviso a pantalla completa (español, inglés y catalán) que desaparece al poner el móvil en horizontal.
 
 ## Cambios de la v24.2
@@ -625,7 +628,7 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 ### v18.35
 - Pegatina nueva de juego (diseño de Josep): una sola placa morada con cuántos juegan y la edad recomendada, abajo a la derecha de cada carátula y de la etiqueta de cada cartucho. Sustituye al «1–4» de la esquina izquierda y al sello cuadrado de edad. Iconos «display_group» y «child_care» de Material Symbols (Apache-2.0).
 - Carátulas y etiquetas: los títulos, variantes y lemas de la parte de abajo suben para que la pegatina no los pise.
-- Icono nuevo de la app (pestaña del navegador y app instalada), en el estilo de placa de la familia AVHUB: placa con degradado negro a morado, filete negro y sombra verde, con la calavera de MSGAME rellena en magenta.
+Icono de pestaña y de app: el isotipo original de la app, con su color. El icono en estilo de placa de noviembre de 2026 se retiró el 29-11-2026 por decisión de Josep.
 
 ### v18.34
 - WONDERWALK · Mevi en 3D: la protagonista es ahora el modelo 3D con esqueleto (el mismo de mediaservi.com) en todo el juego: camina, espera, apunta con la varita al frente, levanta el brazo con cada rayo y baila en el banquete. Conserva la varita en la mano y la mochila a la espalda.
