@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v20.6**
+**Versión actual: v20.7**
 
 ## Cómo se juega
 
@@ -48,7 +48,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v20.6)
+## Cambios de la versión actual (v20.7)
+- **LA FORTUNA · tres sonidos más en la ruleta y la tragaperras:** el «giro» suena al lanzar la ruleta y al arrancar los rodillos; «otra tirada» suena con el premio pequeño; y los premios de verdad alternan dos fanfarrias.
+- **LA FORTUNA · la adivina:** la hechicera, de cuerpo entero tras la mesa y con los brazos relajados (las manos quedaban en una postura rara).
+
+## Cambios de la v20.6
 - **LA FORTUNA · fondo fijo y público:** el fondo ya no late con la música en ninguna de sus pantallas (las bombillas solo titilan a su aire) y el público reacciona al resultado: ovación con premio, «oooh» o risas sin él.
 - **LA FORTUNA · efectos que no se oían:** el giro de los rodillos, la palanca, la baraja, las cartas y la frenada estaban grabados muy bajos y la música los tapaba; nivelados con el resto, y la música de los puestos algo más baja. El giro de los rodillos dura ahora lo que la tirada.
 - **LA FORTUNA · la adivina:** al entrar en la carpa (y en la tragaperras) calla la música de la plaza y suena solo la del puesto. Las lámparas de gas y las velas tienen llama viva. La mesa, la bola y las velas son ahora una capa recortada por delante de la hechicera, que es más pequeña y cabe entre las cortinas sin llegar a las velas: ya no se ve un recuadro pegado ni asoma por encima de la mesa.
