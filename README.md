@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v23.6**
+**Versión actual: v23.7**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v23.6)
+## Cambios de la versión actual (v23.7)
+- **LA FORTUNA · pantalla de gestión de premios rehecha para usarla con prisas:** a la izquierda la lista de premios, una línea por premio, con botones − y + para la cantidad y lo que queda bien grande; a la derecha, por orden de uso, «En la feria» (un botón grande para empezar tanda, jugadas por jugador, un premio por persona y el QR), «Plantillas», «Aspecto» y, aparte y en rojo, la «Zona de peligro». Fuera los párrafos largos y los ajustes de jugadores y música, que ya están en el menú del juego.
+
+## Cambios de la v23.6
 - **Títulos de crédito finales en RUNAS, EL MISTERIO DE EK CHUAH, MEVILAND y KRAZYGOLF:** al acabar la partida suben por una columna lateral, sin tapar los botones: puntuación, personajes, idea, coworker, referencias e inspiración y los recursos con su autor y licencia. En español, inglés y catalán (`lib/creditos.js`).
 - **KRAZYGOLF SIMULATOR:** la bola suena al caer al agua.
 
