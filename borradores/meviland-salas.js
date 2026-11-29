@@ -1361,4 +1361,6 @@ function portada() {
   MU.upd = dt => { ondula(gu, MU.tt, .14, 3); };
   window.__PORTADA = true;
 }
-
+/* v24.0 · MODO DEMO: la consola pregunta aquí adónde apuntar (0..1) y si toca pulsar. Empieza la partida sola y va barriendo la escena con el puntero */
+{ let tb = 0; window.MSBOT = () => { const n = performance.now(); try { if (J.fase === 'menu' && n - tb > 3000) { tb = n; empieza(J.modo); } } catch (e) {}
+  return { x: .5 + .34 * Math.sin(n / 1700), y: .52 + .12 * Math.sin(n / 1100), f: 1, cada: 1300 }; }; }

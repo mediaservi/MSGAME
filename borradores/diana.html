@@ -769,6 +769,10 @@ raton.x = W / 2; raton.y = H / 2;
 { const md = (location.search.match(/[?&]modo=(\w+)/) || [])[1]; if (md && NIV[md]) E.niv = md; }
 menu(); requestAnimationFrame(tick);
 { const q = (location.search.match(/[?&]juega=(\w+)/) || [])[1]; if (q && MODOS[q]) empieza(q); }
+/* v24.0 · MODO DEMO: la consola pregunta aquí adónde apuntar (0..1) y si toca lanzar. Elige DARDOS y tira al centro, con el pulso de una mano de verdad */
+{ let tb = 0; window.MSBOT = () => { const n = performance.now();
+  if (E.fase !== 'juego') { if (E.fase !== 'fin' && n - tb > 2400) { const L = [...document.querySelectorAll('.modo')].filter(b => b.offsetParent), b = L[1] || L[0]; if (b) { tb = n; b.click(); } } return { x: .5, y: .5, f: 0 }; }
+  return { x: .5 + .03 * Math.sin(n / 700), y: .44 + .03 * Math.cos(n / 900), f: 1, cada: 1600 }; }; }
 window.DIANA = E;
 </script>
 </body>

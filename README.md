@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v23.9**
+**Versión actual: v24.0**
 
 ## Cómo se juega
 
@@ -48,7 +48,19 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v23.9)
+## Cambios de la versión actual (v24.0)
+- **LA FORTUNA · la lista de premios, en los tres puestos:** el panel «PREMIOS DISPONIBLES» (lo que queda de cada premio) sale también en la carpa de la adivina y en la tragaperras, a la izquierda, igual que en la ruleta. En vertical no se muestra, como en la ruleta.
+- **WONDERWALK · pantalla de la lista en el móvil de pie:** el rótulo, los objetos, el bocadillo de Mevi y el botón van agrupados en el centro y más grandes, sin el hueco de en medio. En pantallas pequeñas, los botones morados tienen el alto de un dedo y la letra más grande (título, lista, repesca y final).
+- **MODO DEMO en los juegos que faltaban:** WONDERWALK, RUNAS, KRAZYGOLF, EL MISTERIO DE EK CHUAH y DIANA entran en el DEMO SHOW, cada uno con su jugador automático:
+  - WONDERWALK pasa el cuento, descubre los escondites, guarda solo lo de la lista y espanta ladrones, zarzas y niebla.
+  - RUNAS traza la runa del espectro que va más abajo.
+  - KRAZYGOLF elige KRAZY, apunta al hoyo, carga la flecha y golpea.
+  - EL MISTERIO DE EK CHUAH elige guía, salta los vídeos tras unos segundos y apunta a la zona buena de cada prueba.
+  - DIANA elige DARDOS y tira al centro con algo de pulso.
+  - MEVILAND, con su cartucho puesto, empieza sola y barre la escena con el puntero (jugador básico).
+  - Con la demo en marcha, cualquier toque sobre el juego la corta (antes, en estos juegos, el toque se quedaba dentro del juego).
+
+## Cambios de la v23.9
 - **WONDERWALK, repaso general:** la hechicera espera a un lado del camino y ya no tapa a Mevi mientras revisa la mochila; las etiquetas del marcador (chispa y camino al castillo) son más grandes; en catalán, el aviso del objeto encontrado concuerda con el objeto («toca-la per agafar-la», «toca’l per agafar-lo»); en los créditos finales figuran el coworker y los personajes propios.
 
 ## Cambios de la v23.8
@@ -102,7 +114,7 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **LA FORTUNA · ajustes de premios en pantalla propia:** ya no van dentro de la pantalla del monitor. En el menú del juego, «⚙ Ajustes de premios» abre una pantalla completa con la lista de premios y existencias, las plantillas, las jugadas por jugador, el premio único y los logos. «Cerrar» o Escape vuelven al menú.
 
 ## Cambios de la v22.3
-- **MODO DEMO** (AJUSTES → Modo demo): con la sala quieta un rato (30 s, 1, 2 o 5 minutos), juega sola un jugador automático que apunta y dispara de verdad. Desde la sala, **DEMO SHOW**: un pase por los mejores juegos (PUNTERÍA, CITY RUNNER, PALOTERAPIA, PATOPESCA, DUSTY RUN, SHATEKI, ENCESTA y BOLERA), unos 24 segundos de cada uno con su título de presentación. Con un cartucho puesto, la demo es solo de ese juego. Cualquier tecla, toque o movimiento (también de un móvil enlazado) la corta. La partida se para antes de acabar y no entra en los récords. LA FORTUNA no se enseña en demo: repartiría premios.
+- **MODO DEMO** (AJUSTES → Modo demo): con la sala quieta un rato (30 s, 1, 2 o 5 minutos), juega sola un jugador automático que apunta y dispara de verdad. Desde la sala, **DEMO SHOW**: un pase por los mejores juegos (PUNTERÍA, CITY RUNNER, PALOTERAPIA, PATOPESCA, DUSTY RUN, SHATEKI, ENCESTA, BOLERA, WONDERWALK, RUNAS, KRAZYGOLF, EL MISTERIO DE EK CHUAH y DIANA), unos 24 segundos de cada uno (50 en los cinco últimos, que tienen portada propia) con su título de presentación. Con un cartucho puesto, la demo es solo de ese juego. Cualquier tecla, toque o movimiento (también de un móvil enlazado) la corta. La partida se para antes de acabar y no entra en los récords. LA FORTUNA no se enseña en demo: repartiría premios.
 - **CITY RUNNER · la caca deja rastro:** al pisarla, durante unos segundos lleva las suelas manchadas de marrón y va dejando huellas en la calle, cada vez más flojas.
 
 ## Cambios de la v22.2

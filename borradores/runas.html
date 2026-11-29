@@ -500,6 +500,14 @@ $('bJugar').onclick = empieza; $('bOtra').onclick = () => inicio(); $('bSal').on
 $('bCam').onclick = () => { CAM.quiere = !CAM.quiere; guarda(); botonCam(); if (CAM.quiere) abreCam(); else { cierraCam(); estado(T('sinCam')); } };
 { const md = (location.search.match(/[?&]modo=(\w+)/) || [])[1]; if (md && NIV[md]) E.niv = md; }
 tam(); inicio(); requestAnimationFrame(tick);
+/* v24.0 · MODO DEMO: la consola pregunta aquí adónde apuntaría un buen jugador (0..1) y si lleva el trazo pulsado. Traza la primera runa del espectro que va más abajo */
+{ let B = null; window.MSBOT = () => { const n = performance.now(), en = (p, d) => ({ x: .39 + p[0] * .22, y: .34 + p[1] * .36, d: d ? 1 : 0, f: 0 });
+  if (E.fase === 'ini') { B = null; return { x: .5, y: .5, f: 1, cada: 2500 }; }
+  if (E.fase !== 'juego') { B = null; return { x: .5, y: .55, f: 0 }; }
+  if (!B) { let o = null; E.enem.forEach(q => { if (q.runas && q.runas.length && q.y > 0 && (!o || q.y > o.y)) o = q; }); if (!o) return { x: .5, y: .55, f: 0 };
+    const k = o.runas[0], P = k === 'O' || !RUNAS[k] || !RUNAS[k].p ? Array.from({ length: 29 }, (_, i) => [.5 + Math.cos(-Math.PI / 2 + i / 28 * TAU) * .5, .5 + Math.sin(-Math.PI / 2 + i / 28 * TAU) * .5]) : RUNAS[k].p; B = { P, t0: n + 260 }; }
+  const P = B.P, u = (n - B.t0) / 720; if (u < 0) return en(P[0], 0); if (u >= 1) { if (u > 1.35) B = null; return en(P[P.length - 1], 0); }
+  const f = u * (P.length - 1), i = Math.min(P.length - 2, Math.floor(f)), t = f - i; return en([P[i][0] + (P[i + 1][0] - P[i][0]) * t, P[i][1] + (P[i + 1][1] - P[i][1]) * t], 1); }; }
 /* para las pruebas: dibujar un trazo con puntos (0–1) como si fuera una varita */
 window.RUNAS = { E, CAM, reconoce, prueba(P, id) { const v = varita(id || 'prueba', '#fff'); [v.x, v.y] = P[0]; empiezaTrazo(v); P.slice(1).forEach(p => { [v.x, v.y] = p; sigueTrazo(v); }); acabaTrazo(v); }, empieza, supermagia };
 </script>

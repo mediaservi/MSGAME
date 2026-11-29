@@ -283,6 +283,11 @@ function dispara(u, v) { if (E.esc === 'ini' || E.esc === 'fin' || E.esc === 're
   for (let i = 0; i < 18; i++) { const a = Math.random() * 6.283, s = Math.random() * H * .25; PAR.push({ x: u * W, y: v * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, d: .4 + Math.random() * .4, c: Math.random() < .6 ? '#ffd23f' : '#fff', r: 1 + Math.random() * 2.5 }); }
   if (E.esc !== 'prueba' || !E.armado || E.bloq > 0) return; const P = PRUEBA[E.prueba], z = P.zonas.find(q => enZona(q, u, v));
   if (z) { if (z.mal) fallo(z.mal); else acierto(z); } else if (P.malFuera) fallo(P.malFuera); }
+/* v24.0 · MODO DEMO: la consola pregunta aquí adónde apuntaría un buen jugador (0..1) y si toca disparar. En las pruebas apunta a la zona buena; fuera de ellas, pasa las pantallas (empezar, guía y saltar el vídeo tras unos segundos) */
+{ let tb = 0, tv = 0, era = ''; window.MSBOT = () => { const n = performance.now(); if (E.esc !== era) { era = E.esc; tv = n; }
+  if (E.esc === 'prueba') { const P = PRUEBA[E.prueba], z = P && P.zonas.find(q => !q.mal); if (z) return { x: (z.r[0] + z.r[2]) / 200, y: (z.r[1] + z.r[3]) / 200, f: E.armado && !(E.bloq > 0) && n - tv > 1400 ? 1 : 0, cada: 900 }; }
+  if (n - tb > 1800) { const vis = b => b && b.offsetParent, b = [$('empezar'), document.querySelector('button.card[data-g]')].find(vis) || (n - tv > 6000 && $('saltar').classList.contains('on') ? $('saltar') : null); if (b) { tb = n; try { b.click(); } catch (e) {} } }
+  return { x: .5 + .2 * Math.sin(n / 1300), y: .55 + .1 * Math.sin(n / 900), f: 0 }; }; }
 /* un toque en un botón lo pulsa; en el resto de la pantalla, dispara el cetro */
 function toque(cx, cy, btn) { const r = st.getBoundingClientRect(), u = (cx - r.left) / r.width, v = (cy - r.top) / r.height; if (btn) { const b = document.elementFromPoint(cx, cy); const bt = b && b.closest ? b.closest('button') : null; if (bt && bt.offsetParent) { bt.click(); return; } } if (u < 0 || u > 1 || v < 0 || v > 1) return; dispara(u, v); }
 st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); PTR.x = (e.clientX - r.left) / r.width; PTR.y = (e.clientY - r.top) / r.height; });
