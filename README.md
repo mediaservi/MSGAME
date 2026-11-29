@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v22.8**
+**Versión actual: v22.9**
 
 ## Cómo se juega
 
@@ -48,7 +48,12 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v22.8)
+## Cambios de la versión actual (v22.9)
+- **PUNTERÍA suena a cada cosa** (24 sonidos nuevos en `packs/punteria/`). Cada escena dispara y recarga con su arma: revólver en WESTERN, rifle de cerrojo en ALPINE y HAUNTED, láser en GALAXY y fusil de asalto con cargador en WARFRONT (ZOMBIELAND conserva los suyos).
+- **Cada figura cae con su sonido**: la lata, la vaca, el oso (gruñe a cada disparo), el jabalí, la nave, el alien, el robot, la baba, el murciélago, la rata, el esqueleto, el fantasma, la araña, la calabaza y el avión tocado; tras las explosiones de WARFRONT caen cascotes.
+- **Y con su efecto**: el esqueleto se desmonta en huesos, la calabaza revienta en trozos, el robot suelta chispazos y tornillos, la lata sale volando dando vueltas y las naves estallan.
+
+## Cambios de la v22.8
 - **CITY RUNNER: la caca ya mancha de verdad.** No se veía: las suelas manchadas estaban puestas en el modelo 3D, que va oculto tras el sprite de la corredora, y la calle corre tan deprisa que una huella por zancada salía de pantalla al instante. Ahora las zapatillas del sprite se tiñen de marrón y deja un reguero de huellas (una cada 42 cm, a pie cambiado) que se va aclarando en 7 segundos.
 
 ## Cambios de la v22.7
