@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="es" class="h-full bg-slate-950 text-slate-100" data-app="msgame">
 <head>
+<script>
+/* v22.2 · SIEMPRE LA ÚLTIMA VERSIÓN, sin pelearse con la caché.
+   · Enlace de revisión (raw.githack.com/…/beta/…): su red guarda copia de la rama unos minutos. Al abrir, se pregunta a GitHub cuál es el último commit de esa rama
+     y se salta a la dirección de ese commit, que nunca cambia y por tanto nunca sale vieja. Con ?fijo=1 no salta.
+   · Web publicada (GitHub Pages): se compara la fecha de esta copia con la del servidor, pidiéndola sin caché; si hay una más nueva, se recarga una vez con ella. */
+(function () { try {
+  var L = location, m = L.pathname.match(/^\/mediaservi\/([^\/]+)\/(beta|main|beta-anterior)\/(.*)$/);
+  if (/(^|\.)githack\.com$/.test(L.hostname)) { if (m && !/[?&]fijo=1/.test(L.search)) fetch('https://api.github.com/repos/mediaservi/' + m[1] + '/commits/' + m[2], { cache: 'no-store', headers: { Accept: 'application/vnd.github.sha' } }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (sha) { if (/^[0-9a-f]{40}$/.test(sha)) L.replace('/mediaservi/' + m[1] + '/' + sha + '/' + m[3] + L.search + L.hash); }).catch(function () {}); return; }
+  if (L.protocol !== 'https:' || /^(localhost|127\.)/.test(L.hostname)) return;
+  var mia = Date.parse(document.lastModified) || 0;
+  fetch(L.pathname + '?_=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function (r) { var suya = Date.parse(r.headers.get('last-modified') || '') || 0, k = 'MS_FRESCA';
+    if (r.ok && suya && mia && suya - mia > 5000 && sessionStorage.getItem(k) !== String(suya)) { sessionStorage.setItem(k, String(suya)); var q = L.search.replace(/([?&])_v=\d+&?/, '$1').replace(/[?&]$/, ''); L.replace(L.pathname + q + (q ? '&' : '?') + '_v=' + suya + L.hash); } }).catch(function () {});
+} catch (e) {} })();
+</script>
   <meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
   <script>/* MSGAME · silencio (v18.90; v18.93: sin promesas falsas; en línea desde la v18.92: ningún archivo bloquea el primer pintado) · GPL-3.0 · mediaservi.com
    Cuando la página deja de verse (pestaña en segundo plano, pantalla o proyector en reposo, app de la tele cerrada),
@@ -3944,7 +3958,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '22.1';
+    const APP_VERSION = '22.2';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
