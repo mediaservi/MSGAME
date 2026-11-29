@@ -3958,7 +3958,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '22.5';
+    const APP_VERSION = '22.6';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -8310,7 +8310,10 @@ body.gm-modos #gmUI{display:none!important}
           { const s0 = fS0(), port = W / H < 1.05; if (lee && t > AD_T[4]) ft(TT(FRASES[AD.fr]), W / 2, H - s0 * (port ? 7.5 : 4.2), s0 * (port ? 1.15 : 1.25), '#fff', 'center', '#b9a2ff', FT_T, W * .9); }
           cabecera('LA ADIVINA', lee ? '' : TT('QUE LA ADIVINA TE LEA LAS CARTAS') + ' · ' + pista()); }
         function pildora() { const s0 = fS0(), X = s0 * 1.2, hh = s0 * 1.7, Y = H - s0 * 2.2, lab = '◀ ' + TT('FERIA'), en = enPildora(), off = ocupado(); x.save(); x.font = `${s0 * .95}px ${FT_T}`; const w = x.measureText(lab).width + s0 * 1.6; x.globalAlpha = off ? .35 : 1; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 8; x.fillStyle = en && !off ? '#ffd23f' : 'rgba(20,10,30,.78)'; x.beginPath(); x.roundRect ? x.roundRect(X, Y, w, hh, hh / 2) : x.rect(X, Y, w, hh); x.fill(); x.shadowBlur = 0; x.strokeStyle = '#ffd23f'; x.lineWidth = Math.max(1.5, s0 * .1); x.stroke(); x.fillStyle = en && !off ? '#3a1c08' : '#ffd23f'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lab, X + w / 2, Y + hh * .54); x.restore(); }
-        g.draw = () => { if (g.modo === 'plaza') dPlaza(); else if (g.modo === 'slot') dSlot(); else if (g.modo === 'adivina') dAdiv(); else drawRuleta(); if (g.modo !== 'plaza') pildora();
+        /* v22.6 · el QR para unirse con el móvil, si está activado en los ajustes, sale también en la plaza, en la carpa y en la tragaperras (antes solo en la ruleta), para que quien pasea por la feria pueda apuntarse */
+        function qrPinta() { if (!($g('ftQR') && $g('ftQR').checked)) return; const qr = document.querySelector('#padQR canvas, #padQR img'); if (!qr || !(qr.width || qr.naturalWidth)) return; const port = W / H < 1.05, s0 = fS0(), q = port ? Math.min(W * .24, H * .13) : Math.min(H * .19, W * .12), m = q * .08, X = W - q - m * 2 - s0 * 1.2, Y = port ? H * .2 : H * .27, lab = TT('ÚNETE CON EL MÓVIL'), fs = Math.max(9, q * .1);
+          x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = q * .12; x.fillStyle = '#fff'; x.beginPath(); x.roundRect ? x.roundRect(X, Y, q + m * 2, q + m * 2 + fs * 1.7, m * 1.4) : x.rect(X, Y, q + m * 2, q + m * 2 + fs * 1.7); x.fill(); x.shadowBlur = 0; x.imageSmoothingEnabled = false; try { x.drawImage(qr, X + m, Y + m, q, q); } catch (e) {} x.imageSmoothingEnabled = true; x.font = `700 ${fs}px ${FT_B}`; let k = fs; while (x.measureText(lab).width > q && k > 6) { k *= .94; x.font = `700 ${k}px ${FT_B}`; } x.fillStyle = '#1a1020'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lab, X + m + q / 2, Y + m * 1.4 + q + fs * .7); x.restore(); }
+        g.draw = () => { if (g.modo === 'plaza') dPlaza(); else if (g.modo === 'slot') dSlot(); else if (g.modo === 'adivina') dAdiv(); else drawRuleta(); if (g.modo !== 'plaza') pildora(); if (g.modo !== 'ruleta' && !g.res) qrPinta();
           if (g.mt < .35) { x.fillStyle = `rgba(6,3,10,${1 - g.mt / .35})`; x.fillRect(0, 0, W, H); } drawPremio(); };
         return g;
       }
