@@ -115,6 +115,15 @@
     // plátano tirado en el suelo
     G['🍌'] = () => { const cu = new T.CatmullRomCurve3([new T.Vector3(-.26, .1, 0), new T.Vector3(-.12, .04, 0), new T.Vector3(.06, .04, 0), new T.Vector3(.22, .1, .02), new T.Vector3(.27, .14, .02)]), b = new T.Mesh(new T.TubeGeometry(cu, 24, .055, 12), mat({ color: 0xffd400, roughness: .55 })), g = new T.Group();
       [[-.27, .1], [.28, .145]].forEach(([x, y]) => { const t = new T.Mesh(new T.SphereGeometry(.03, 10, 8), mat({ color: 0x4a3418 })); t.position.set(x, y, x > 0 ? .02 : 0); g.add(t); }); g.add(b); g.scale.setScalar(1.6); return g; };
+    /* v21.8 · CITY RUNNER: lo que hay que esquivar en el suelo */
+    // pastel: bizcocho con nata, cobertura rosa que chorrea y una guinda
+    G['🍰'] = () => { const g = new T.Group(), b = new T.Mesh(new T.CylinderGeometry(.3, .31, .2, 36), mat({ color: 0xb9782f, roughness: .9, envMapIntensity: .15 })), n = new T.Mesh(new T.CylinderGeometry(.305, .305, .05, 36), mat({ color: 0xe8d9c4, roughness: .7, envMapIntensity: .15 })), c = new T.Mesh(new T.CylinderGeometry(.315, .315, .07, 36), mat({ color: 0xe8327c, roughness: .5, envMapIntensity: .2 })), gu = new T.Mesh(new T.SphereGeometry(.06, 16, 12), mat({ color: 0xb00d22, roughness: .3, envMapIntensity: .3 }));
+      b.position.y = .1; n.position.y = .1; c.position.y = .235; gu.position.y = .32; g.add(b, n, c, gu); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, d = new T.Mesh(new T.SphereGeometry(.05, 10, 8), c.material); d.position.set(Math.cos(a) * .3, .2 - (i % 3) * .025, Math.sin(a) * .3); d.scale.y = 1.5 + (i % 3) * .4; g.add(d); const m = new T.Mesh(new T.SphereGeometry(.045, 10, 8), n.material); m.position.set(Math.cos(a + .35) * .22, .285, Math.sin(a + .35) * .22); g.add(m); } g.scale.setScalar(1.25); return g; };
+    // botella de licor: vidrio verde, etiqueta crema y tapón
+    G['🍾'] = () => { const g = new T.Group(), v = new T.Mesh(lath([[0, 0], [.12, 0], [.125, .02], [.125, .36], [.11, .43], [.05, .52], [.042, .7], [.05, .71], [.05, .74], [0, .74]], 32), mat({ color: 0x0c4a1e, roughness: .18, metalness: .1, envMapIntensity: .35 })), et = new T.Mesh(new T.CylinderGeometry(.128, .128, .16, 32, 1, true), mat({ color: 0xf3e6c0, roughness: .8 })), fr = new T.Mesh(new T.CylinderGeometry(.13, .13, .03, 32, 1, true), mat({ color: 0xa3121c, roughness: .6 })), tp = new T.Mesh(new T.CylinderGeometry(.045, .04, .07, 16), mat({ color: 0xc9a05a, roughness: .9 }));
+      et.position.y = .2; fr.position.y = .2; tp.position.y = .775; g.add(v, et, fr, tp); g.rotation.z = .12; g.scale.setScalar(1.25); return g; };
+    // caca de perro: tres rosquillas marrones en espiral y su puntita
+    G['💩'] = () => { const g = new T.Group(), m = mat({ color: 0x3a2110, roughness: .8, envMapIntensity: .1 }); [[.2, .085, .075], [.14, .07, .2], [.08, .058, .305]].forEach(([r, tb, y]) => { const a = new T.Mesh(new T.TorusGeometry(r, tb, 14, 28), m); a.rotation.x = Math.PI / 2; a.position.y = y; g.add(a); const c = new T.Mesh(new T.SphereGeometry(r, 16, 10), m); c.scale.y = tb / r; c.position.y = y; g.add(c); }); const p = new T.Mesh(new T.ConeGeometry(.06, .13, 14), m); p.position.y = .42; p.rotation.z = .25; g.add(p); g.scale.setScalar(1.2); return g; };
     // muro: barrera de hormigón con franjas rojas y blancas y un filo de neón
     const fr = C.cvTex(512, 128, (q, w, h) => { q.fillStyle = '#d9d6cf'; q.fillRect(0, 0, w, h); for (let i = -1; i < 9; i++) { q.fillStyle = '#d7262b'; q.beginPath(); q.moveTo(i * 64, h); q.lineTo(i * 64 + 32, h); q.lineTo(i * 64 + 64, 0); q.lineTo(i * 64 + 32, 0); q.closePath(); q.fill(); }
       for (let i = 0; i < 2500; i++) { q.fillStyle = `rgba(0,0,0,${Math.random() * .08})`; q.fillRect(Math.random() * w, Math.random() * h, 2, 2); } });
@@ -264,7 +273,7 @@
       if (fase === 'over') pon('Dance_Loop', .3);
       else if (!juega) pon('Idle_Loop');
       else if (g.jt >= 0) pon('Jump_Loop', .08);
-      else if (g.slip > 0) pon('Roll', .08);
+      else if (g.slip > 0 && !g.patina) pon('Roll', .08);   /* v21.8 · con el pastel patina de lado sin caerse; con la caca rueda por el suelo */
       else if (g.inv > 1.15) pon('Hit_Chest', .06);
       else { pon('Sprint_Loop', .14); if (A.Sprint_Loop) A.Sprint_Loop.setEffectiveTimeScale(Math.min(1.55, .9 + (g.speed - 1) * .55)); }
       if (RS.ok) { RS.ph = (RS.ph || 0) + dt * (juega ? 1.6 * Math.min(1.55, .9 + ((g.speed || 1) - 1) * .55) : .5); const fi = (g.jt >= 0 && juega) ? 5 : Math.floor(RS.ph * RS.n) % RS.n; RS.tx.offset.x = fi / RS.n; RS.pl.rotation.z = g.slip > 0 ? Math.sin((g.t || 0) * 20) * .15 : 0; if (RS.bib) { RS.bib.position.y = 1.78 * .66 + Math.abs(Math.sin(RS.ph * Math.PI * 2)) * .025; RS.bib.position.x = Math.sin(RS.ph * Math.PI * 2) * .012; } }
