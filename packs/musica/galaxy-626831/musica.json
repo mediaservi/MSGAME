@@ -1,0 +1,20 @@
+{
+ "bpm": 82.5,
+ "tiempo": 0.72727,
+ "fase": 0.697,
+ "entrada": [
+  0,
+  6.515
+ ],
+ "juego": [
+  6.515,
+  41.424
+ ],
+ "final": [
+  50.152,
+  56.714
+ ],
+ "fundido": 0.25,
+ "nota": "Música de PUNTERÍA · GALAXY. Corte automático (v23.0): entrada = 8 tiempos; juego = bucle de 12 compases; final = el cierre del tema.",
+ "fuente": "«jonasblakewood-action-rock-rock-music-626831» (Pixabay)"
+}

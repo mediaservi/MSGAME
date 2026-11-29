@@ -813,7 +813,7 @@ function abrePortal() {
   const P = MU.plaza; MU.portal = true;   /* v18.62 · los paseantes dejan libre el paso del portón (antes la cabeza de alguno asomaba al pie de la vista final) */
   viaje(new T.Vector3(0, 3.2, -5.8), new T.Vector3(0, 4.2, P.pz), 2.8, () => {}, new T.Vector3(MU.cp.x >= 0 ? 10 : -10, 3.6, -3));   /* v18.59 · rodea la fuente por un lado (antes la cruzaba por dentro) */
   if (window.cargaExtra) cargaExtra(['rey', 'reina']); if (P.patio) P.patio.userData.enciende();
-  P.puerta.userData.abre = .16; fx('victoria'); confeti(new T.Vector3(0, 6, P.pz + 5), LITE ? 40 : 110); di(t('portalAbre')); meviGesto('senala');
+  P.puerta.userData.abre = .16; fx('victoria'); suena('fx1', 'portal', { vol: .7, entra: .05 }); confeti(new T.Vector3(0, 6, P.pz + 5), LITE ? 40 : 110); di(t('portalAbre')); meviGesto('senala');
   const hz = brillo('#fff0c0', 9, 0); hz.position.set(0, 3.4, P.pz + 2.4); MU.g.add(hz); let k = 0; anim((dt, tt) => { k = Math.min(1, k + dt / 2.5); hz.material.opacity = k * (.16 + Math.sin(tt * 3) * .04); if (Math.random() < dt * 20 * k) chispas(new T.Vector3(rnd(-.4, .4), rnd(.3, 6.5), P.pz + 2.2), 1, ['#fff0c0', '#ffd23f', '#ffffff'], { vel: 1.2, g: -.4, vida: 1.1, tam: .22 }); });
   ORDEN_T.forEach(k2 => { P.arcos[k2].A.userData.no = true; });
   setTimeout(() => selecciona([P.portal], 1.4, () => { fx('nivel'); di(t('portalCruza')); P.puerta.userData.abre = 1; viaje(new T.Vector3(0, 2.4, P.pz + 4), new T.Vector3(0, 3.6, P.pz - 14), 1.5, () => viaje(new T.Vector3(0, 2.4, P.pz - 5), new T.Vector3(0, 4.4, P.pz - 16), 1.6, () => {})); setTimeout(() => final(), 2900);   /* se cruza el portón andando y se entra en la plaza interior */ }, id => { P.hoverPortal = !!id; P.puerta.userData.abre = id ? .3 : .16; }), BOT ? 300 : 2500);
@@ -1239,7 +1239,7 @@ function final() {
     }; if (tipo === 'bola') { plaza({ noche: true, radio: 15 }); monta(); } else patioCastillo({ f: monta, publico: tipo !== 'desfile' });
     meviGesto('salta'); fx('victoria');
     if (tipo === 'desfile') { /* el desfile dura lo que su música (el tema de circo) y termina con su último golpe */
-      const pm = suena('mus', 'desfile', { vol: .6, entra: .05 }); let td = 0; anim(dt => { td += dt; const a = pm && pm.a, acaba = a && !a.paused && a.duration ? a.currentTime > a.duration - .2 : a && a.ended ? true : td > 50; if ((acaba || td > 62) && J.fase === 'final') panelFin(tipo); }); if (BOT) setTimeout(() => { if (J.fase === 'final') panelFin(tipo); }, 1500);
+      const pm = suena('mus', 'desfile', { vol: .6, entra: .05 }); suena('amb', 'gentio', { bucle: true, vol: .26, entra: 1.2 }); let td = 0; anim(dt => { td += dt; const a = pm && pm.a, acaba = a && !a.paused && a.duration ? a.currentTime > a.duration - .2 : a && a.ended ? true : td > 50; if ((acaba || td > 62) && J.fase === 'final') panelFin(tipo); }); if (BOT) setTimeout(() => { if (J.fase === 'final') panelFin(tipo); }, 1500);
       secuencia([[t('des1'), 'senala'], [t('des2'), 'feliz'], [t('des3'), 'saluda'], [t('fin_desfile'), 'feliz']], () => {}); return; }
     setTimeout(() => { if (J.fase !== 'final') return; di(t('fin_' + tipo)); meviGesto('feliz'); }, 1200);
     setTimeout(() => { if (J.fase !== 'final') return; panelFin(tipo); }, BOT ? 1500 : tipo === 'bola' ? 15000 : 11500);

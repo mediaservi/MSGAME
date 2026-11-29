@@ -1,0 +1,20 @@
+{
+ "bpm": 122.34,
+ "tiempo": 0.49044,
+ "fase": 0.45,
+ "entrada": [
+  0,
+  8.297
+ ],
+ "juego": [
+  8.297,
+  220.165
+ ],
+ "final": [
+  226.05,
+  239.374
+ ],
+ "fundido": 0.25,
+ "nota": "Música de PALOTERAPIA · DISCO. Corte automático (v23.0): entrada = 16 tiempos; juego = bucle de 108 compases; final = el cierre del tema.",
+ "fuente": "«djovan-waka-waka-moon-545771» (Pixabay)"
+}

@@ -1,0 +1,20 @@
+{
+ "bpm": 123.02,
+ "tiempo": 0.48773,
+ "fase": 0.427,
+ "entrada": [
+  0,
+  4.329
+ ],
+ "juego": [
+  4.329,
+  58.954
+ ],
+ "final": [
+  58.954,
+  65.805
+ ],
+ "fundido": 0.25,
+ "nota": "Música de PUNTERÍA · ZOMBIELAND. Corte automático (v23.0): entrada = 8 tiempos; juego = bucle de 28 compases; final = el cierre del tema.",
+ "fuente": "«maksymmalko-halloween-background-music-scary-horror-thriller-creepy-249667» (Pixabay)"
+}

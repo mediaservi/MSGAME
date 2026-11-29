@@ -1,0 +1,20 @@
+{
+ "bpm": 121.98,
+ "tiempo": 0.49188,
+ "fase": 0.471,
+ "entrada": [
+  0,
+  4.406
+ ],
+ "juego": [
+  4.406,
+  75.238
+ ],
+ "final": [
+  77.205,
+  84.404
+ ],
+ "fundido": 0.25,
+ "nota": "Música de PUNTERÍA · WARFRONT. Corte automático (v23.0): entrada = 8 tiempos; juego = bucle de 36 compases; final = el cierre del tema.",
+ "fuente": "«apalonbeats-war-633784» (Pixabay)"
+}

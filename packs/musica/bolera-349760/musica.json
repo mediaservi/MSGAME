@@ -1,0 +1,20 @@
+{
+ "bpm": 71.99,
+ "tiempo": 0.83345,
+ "fase": 0.035,
+ "entrada": [
+  0,
+  13.37
+ ],
+ "juego": [
+  13.37,
+  93.381
+ ],
+ "final": [
+  93.381,
+  104.182
+ ],
+ "fundido": 0.25,
+ "nota": "Música de la BOLERA. Corte automático (v23.0): entrada = 16 tiempos; juego = bucle de 24 compases; final = el cierre del tema.",
+ "fuente": "«tunetank-surf-rock-music-349760» (Pixabay)"
+}

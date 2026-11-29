@@ -1,0 +1,20 @@
+{
+ "bpm": 148.24,
+ "tiempo": 0.40475,
+ "fase": 0.034,
+ "entrada": [
+  0,
+  6.51
+ ],
+ "juego": [
+  6.51,
+  97.174
+ ],
+ "final": [
+  97.174,
+  105.862
+ ],
+ "fundido": 0.25,
+ "nota": "Música de la BOLERA. Corte automático (v23.0): entrada = 16 tiempos; juego = bucle de 56 compases; final = el cierre del tema.",
+ "fuente": "«nickpanek-echoes-of-the-surf-surfer-rock-instrumental-235888» (Pixabay)"
+}

@@ -1,0 +1,20 @@
+{
+ "bpm": 110.0,
+ "tiempo": 0.54545,
+ "fase": 0.523,
+ "entrada": [
+  0,
+  9.25
+ ],
+ "juego": [
+  9.25,
+  140.159
+ ],
+ "final": [
+  146.705,
+  159.976
+ ],
+ "fundido": 0.25,
+ "nota": "Música de PALOTERAPIA · DISCO. Corte automático (v23.0): entrada = 16 tiempos; juego = bucle de 60 compases; final = el cierre del tema.",
+ "fuente": "«9jackjack8-carefree-disco-groove-upbeat-619611» (Pixabay)"
+}

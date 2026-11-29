@@ -198,7 +198,7 @@ function pulso() { const ac = AU.ac; if (!ac || !MUS.on || MUS.golpeT === undefi
 
 /* ---------- música y ambiente grabados (los temas de Josep): suenan en continuo desde su archivo, por canales ----------
    suena('mus', 'menu', { bucle: true }) · suena('mus', null) lo apaga con un fundido · PISTAS.mus.a es el elemento de audio */
-const PISTAS = {}, PISTA_URL = { menu: '../packs/meviland/musica/menu.mp3?v=18.43', desfile: '../packs/meviland/musica/desfile.mp3?v=18.43', piro: '../packs/wonderwalk/sfx/pirotecnia.mp3' };
+const PISTAS = {}, PISTA_URL = { menu: '../packs/meviland/musica/menu.mp3?v=18.43', desfile: '../packs/meviland/musica/desfile.mp3?v=18.43', piro: '../packs/wonderwalk/sfx/pirotecnia.mp3', gentio: '../packs/comun/fx/gentio.mp3', portal: '../packs/comun/fx/portal.mp3' }   /* v23.0 */;
 function suena(canal, n, o) {
   o = o || {}; const ac = au(), act = PISTAS[canal]; if (!ac) return null; if (act && act.n === n) return act;
   if (act) { const g = act.g, a = act.a; try { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setValueAtTime(g.gain.value, ac.currentTime); g.gain.linearRampToValueAtTime(0, ac.currentTime + (o.corte || .9)); } catch (e) {} setTimeout(() => { try { a.pause(); } catch (e) {} }, (o.corte || .9) * 1000 + 80); PISTAS[canal] = null; }

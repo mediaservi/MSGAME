@@ -39,3 +39,18 @@ Temas elegidos por Josep (Drive, una carpeta por juego), nivelados y cortados co
 | `../diana/bomberos/` | DIANA · BOMBEROS | «Fire» · alexrockbeat · Pixabay 591020 |
 | `../ekchuah/aventura.mp3` | EK CHUAH · portada, acertijo y galerías | «The Jungle Citadel · Epic Tribal & Adventure Music» · onecinematicstudio · Pixabay 529077 |
 | `../ekchuah/templo.mp3` | EK CHUAH · santuario, final y cierre | «Temple of the Sun · Grand Ethnic & Solar Orchestral Music» · onecinematicstudio · Pixabay 529083 |
+| `galaxy-626831/` | PUNTERÍA · GALAXY (v23.0, corte automático) | `jonasblakewood-action-rock-rock-music-626831.mp3` |
+| `alpine-572308/` | PUNTERÍA · ALPINE (v23.0, corte automático) | `art_roseman-german-bavarian-oktoberfest-572308.mp3` |
+| `warfront-633784/` | PUNTERÍA · WARFRONT (v23.0, corte automático) | `apalonbeats-war-633784.mp3` |
+| `zombieland-249667/` | PUNTERÍA · ZOMBIELAND (v23.0, corte automático) | `maksymmalko-halloween-background-music-scary-horror-thriller-creepy-249667.mp3` |
+| `basket-298839/` | ENCESTA · BASKET (v23.0, corte automático) | `tuck9-the-horn-of-war-298839.mp3` |
+| `bolera-591326/` | BOLERA (v23.0, corte automático) | `alex-morgan-surf-rock-591326.mp3` |
+| `bolera-349760/` | BOLERA (v23.0, corte automático) | `tunetank-surf-rock-music-349760.mp3` |
+| `bolera-478141/` | BOLERA (v23.0, corte automático) | `top_sue-rock-and-roll-478141.mp3` |
+| `bolera-235888/` | BOLERA (v23.0, corte automático) | `nickpanek-echoes-of-the-surf-surfer-rock-instrumental-235888.mp3` |
+| `bolera-471143/` | BOLERA (v23.0, corte automático) | `gr0za-instrumental-instrumental-music-471143.mp3` |
+| `disco-626295/` | PALOTERAPIA · DISCO (v23.0, corte automático) | `sub_clair-disco-626295.mp3` |
+| `disco-617561/` | PALOTERAPIA · DISCO (v23.0, corte automático) | `atlasaudio-disco-party-617561.mp3` |
+| `disco-619611/` | PALOTERAPIA · DISCO (v23.0, corte automático) | `9jackjack8-carefree-disco-groove-upbeat-619611.mp3` |
+| `disco-593401/` | PALOTERAPIA · DISCO (v23.0, corte automático) | `electroanimals-disco-593401.mp3` |
+| `disco-545771/` | PALOTERAPIA · DISCO (v23.0, corte automático) | `djovan-waka-waka-moon-545771.mp3` |

@@ -1124,5 +1124,414 @@
   "juegos": [
    "todos: fin de partida ganada"
   ]
+ },
+ "spray-agita": {
+  "archivo": "spray-agita.mp3",
+  "dur": 1.23,
+  "autor": "freesound_community",
+  "titulo": "spray-paint-shake-seven",
+  "id": "87908",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "GRAFFER"
+  ]
+ },
+ "spray-pinta": {
+  "archivo": "spray-pinta.mp3",
+  "dur": 0.65,
+  "autor": "freesound_community",
+  "titulo": "spray-paint",
+  "id": "86162",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "GRAFFER (sin montar)"
+  ]
+ },
+ "pato-cuac": {
+  "archivo": "pato-cuac.mp3",
+  "dur": 0.55,
+  "autor": "freesound_community",
+  "titulo": "squeaky-toy-1",
+  "id": "6059",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "PATOPESCA"
+  ]
+ },
+ "chapuzon": {
+  "archivo": "chapuzon.mp3",
+  "dur": 0.68,
+  "autor": "freesound_community",
+  "titulo": "water-splash",
+  "id": "102492",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "PATOPESCA"
+  ]
+ },
+ "cana": {
+  "archivo": "cana.mp3",
+  "dur": 0.31,
+  "autor": "spinopel",
+  "titulo": "fishing-rod-whoosh",
+  "id": "411640",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "PATOPESCA"
+  ]
+ },
+ "aro-metal": {
+  "archivo": "aro-metal.mp3",
+  "dur": 0.73,
+  "autor": "floraphonic",
+  "titulo": "metal-hit-10",
+  "id": "193281",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BALLHOP"
+  ]
+ },
+ "pelota-pared-1": {
+  "archivo": "pelota-pared-1.mp3",
+  "dur": 0.34,
+  "autor": "freesound_community",
+  "titulo": "ball",
+  "id": "101479",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BALLHOP"
+  ]
+ },
+ "pelota-pared-2": {
+  "archivo": "pelota-pared-2.mp3",
+  "dur": 0.29,
+  "autor": "freesound_community",
+  "titulo": "ball",
+  "id": "101479",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BALLHOP"
+  ]
+ },
+ "corcho": {
+  "archivo": "corcho.mp3",
+  "dur": 0.39,
+  "autor": "vadim_makes_sound",
+  "titulo": "champagne-cork-pop",
+  "id": "631968",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "SHATEKI"
+  ]
+ },
+ "premio-cae": {
+  "archivo": "premio-cae.mp3",
+  "dur": 0.31,
+  "autor": "freesound_community",
+  "titulo": "loud-thud",
+  "id": "45719",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "SHATEKI"
+  ]
+ },
+ "balon-bote-1": {
+  "archivo": "balon-bote-1.mp3",
+  "dur": 0.37,
+  "autor": "freesound_community",
+  "titulo": "rubber-ball-bouncing",
+  "id": "98700",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "ENCESTA"
+  ]
+ },
+ "balon-bote-2": {
+  "archivo": "balon-bote-2.mp3",
+  "dur": 0.29,
+  "autor": "freesound_community",
+  "titulo": "rubber-ball-bouncing",
+  "id": "98700",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "ENCESTA"
+  ]
+ },
+ "balon-aro-1": {
+  "archivo": "balon-aro-1.mp3",
+  "dur": 1.33,
+  "autor": "freesound_community",
+  "titulo": "basketball",
+  "id": "85872",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "ENCESTA"
+  ]
+ },
+ "balon-aro-2": {
+  "archivo": "balon-aro-2.mp3",
+  "dur": 1.1,
+  "autor": "freesound_community",
+  "titulo": "basketball",
+  "id": "85872",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "ENCESTA"
+  ]
+ },
+ "balon-red": {
+  "archivo": "balon-red.mp3",
+  "dur": 0.89,
+  "autor": "stereogenicstudio",
+  "titulo": "swish-swoosh-woosh-sfx-17",
+  "id": "357183",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "ENCESTA"
+  ]
+ },
+ "bolera-canal": {
+  "archivo": "bolera-canal.mp3",
+  "dur": 2.04,
+  "autor": "freesound_community",
+  "titulo": "bowling-ball",
+  "id": "90863",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BOLERA"
+  ]
+ },
+ "bolera-retorno": {
+  "archivo": "bolera-retorno.mp3",
+  "dur": 2.43,
+  "autor": "freesound_community",
+  "titulo": "bowling-ball",
+  "id": "90863",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BOLERA"
+  ]
+ },
+ "bolera-maquina": {
+  "archivo": "bolera-maquina.mp3",
+  "dur": 3.03,
+  "autor": "freesound_community",
+  "titulo": "machine-for-a-bottles",
+  "id": "108167",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BOLERA"
+  ]
+ },
+ "zapatilla-cae": {
+  "archivo": "zapatilla-cae.mp3",
+  "dur": 0.47,
+  "autor": "freesound_community",
+  "titulo": "land2",
+  "id": "43790",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "CITY RUNNER"
+  ]
+ },
+ "resbalon": {
+  "archivo": "resbalon.mp3",
+  "dur": 0.34,
+  "autor": "floraphonic",
+  "titulo": "cartoon-yoink-2",
+  "id": "183916",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "CITY RUNNER"
+  ]
+ },
+ "pisa-caca": {
+  "archivo": "pisa-caca.mp3",
+  "dur": 1.04,
+  "autor": "floraphonic",
+  "titulo": "slime-squish-11",
+  "id": "219046",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "CITY RUNNER"
+  ]
+ },
+ "hipo": {
+  "archivo": "hipo.mp3",
+  "dur": 1.65,
+  "autor": "superv007",
+  "titulo": "cartoon-stomach-growling-sfx",
+  "id": "357010",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "CITY RUNNER"
+  ]
+ },
+ "aguila-grito": {
+  "archivo": "aguila-grito.mp3",
+  "dur": 1.91,
+  "autor": "koiroylers",
+  "titulo": "eagle",
+  "id": "355831",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "PUNTERÍA"
+  ]
+ },
+ "puerta-madera": {
+  "archivo": "puerta-madera.mp3",
+  "dur": 0.91,
+  "autor": "universfield",
+  "titulo": "old-wooden-door",
+  "id": "402153",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "PUNTERÍA"
+  ]
+ },
+ "bola-agua": {
+  "archivo": "bola-agua.mp3",
+  "dur": 0.97,
+  "autor": "freesound_community",
+  "titulo": "water-splash",
+  "id": "46402",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "KRAZYGOLF (sin montar)"
+  ]
+ },
+ "bola-banda": {
+  "archivo": "bola-banda.mp3",
+  "dur": 0.42,
+  "autor": "ribhavagrawal",
+  "titulo": "hit-by-a-wood",
+  "id": "230542",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "KRAZYGOLF"
+  ]
+ },
+ "runa-enciende": {
+  "archivo": "runa-enciende.mp3",
+  "dur": 2.53,
+  "autor": "coghezzi",
+  "titulo": "sacred-rune-lock-holy-magic-seal-activation",
+  "id": "533277",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "RUNAS"
+  ]
+ },
+ "magia-acierto": {
+  "archivo": "magia-acierto.mp3",
+  "dur": 2.43,
+  "autor": "universfield",
+  "titulo": "magic-spell",
+  "id": "278824",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "RUNAS"
+  ]
+ },
+ "magia-fallo": {
+  "archivo": "magia-fallo.mp3",
+  "dur": 1.33,
+  "autor": "dragon-studio",
+  "titulo": "earth-spell",
+  "id": "393923",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "RUNAS"
+  ]
+ },
+ "piedra-puerta": {
+  "archivo": "piedra-puerta.mp3",
+  "dur": 2.64,
+  "autor": "freesound_community",
+  "titulo": "stones-falling",
+  "id": "6375",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "EK CHUAH"
+  ]
+ },
+ "trampa": {
+  "archivo": "trampa.mp3",
+  "dur": 1.57,
+  "autor": "fronbondi_skegs",
+  "titulo": "sfx-brutally-slow-guillotine-chop-sound-effect",
+  "id": "358690",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "EK CHUAH"
+  ]
+ },
+ "tesoro-arpa": {
+  "archivo": "tesoro-arpa.mp3",
+  "dur": 1.85,
+  "autor": "sergequadrado",
+  "titulo": "harp-glissando-ascending-short",
+  "id": "103885",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "EK CHUAH"
+  ]
+ },
+ "portal": {
+  "archivo": "portal.mp3",
+  "dur": 2.01,
+  "autor": "floraphonic",
+  "titulo": "scifi-anime-whoosh-26",
+  "id": "201458",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "MEVILAND"
+  ]
+ },
+ "gentio": {
+  "archivo": "gentio.mp3",
+  "dur": 12.04,
+  "autor": "freesound_community",
+  "titulo": "crowd-at-concert",
+  "id": "6183",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "MEVILAND"
+  ],
+  "bucle": true
  }
 }
