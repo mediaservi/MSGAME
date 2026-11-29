@@ -3958,7 +3958,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '24.1';
+    const APP_VERSION = '24.2';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -6688,7 +6688,7 @@ body.gm-modos #gmUI{display:none!important}
           if (g.st === 'meter' || g.st === 'aim') { const [ax, ay] = proj2(new THREE.Vector3(aimBall.position.x, laneY(AZ), AZ), cam), [bx, by] = proj2(new THREE.Vector3(aimBall.position.x * .6, laneY(-3), -3), cam); x.save(); x.setLineDash([6, 8]); x.strokeStyle = 'rgba(255,255,255,.45)'; x.lineWidth = 2; x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); x.stroke(); x.restore(); }
           g.balls.forEach(b => { if (!b.tr || b.tr.length < 3) return; x.save(); x.globalCompositeOperation = 'lighter'; x.lineCap = 'round'; let q0 = proj2(b.tr[0], cam); for (let i = 1; i < b.tr.length; i++) { const q1 = proj2(b.tr[i], cam), k = i / b.tr.length; x.strokeStyle = b.fire ? `rgba(255,120,20,${k * .7})` : pcol; x.globalAlpha = k * .55; x.lineWidth = Math.max(2, H * .016 * k); x.beginPath(); x.moveTo(q0[0], q0[1]); x.lineTo(q1[0], q1[1]); x.stroke(); q0 = q1; } x.restore(); });
           if (g.st === 'meter') meterV(g.meter);
-          hud(g, TT('BOLAS') + ' ' + g.left); if (g.t < 6 && g.st === 'aim') txt(TT(opt.diff === 'easy' ? (W < H && pad.src !== 'phone' ? 'APUNTA Y TOCA PARA LANZAR' : 'APUNTA Y PULSA «LANZAR»') : pad.src === 'phone' ? 'APUNTA Y PULSA «LANZAR» DOS VECES: FUERZA Y LANZAMIENTO' : W < H ? 'DESLIZA HACIA ARRIBA PARA LANZAR' : GU_TOUCH ? 'APUNTA CON ◀ ▶ Y PULSA «LANZAR» DOS VECES · O DESLIZA HACIA ARRIBA' : 'APUNTA · OK / CLIC: FUERZA · OK / CLIC: LANZAR · O DESLIZA HACIA ARRIBA'), W / 2, H * .94, Math.round(Math.min(H / 44, W / 26)), '#fff', 'center');  ticketDraw(g); };
+          hud(g, TT('BOLAS') + ' ' + g.left); if (g.t < 6 && g.st === 'aim') txt(TT(opt.diff === 'easy' ? (W < H && pad.src !== 'phone' ? 'APUNTA Y TOCA PARA LANZAR' : 'APUNTA Y PULSA «LANZAR»') : pad.src === 'phone' ? 'APUNTA Y PULSA «LANZAR» DOS VECES: FUERZA Y LANZAMIENTO' : W < H ? 'DESLIZA HACIA ARRIBA PARA LANZAR' : GU_TOUCH ? 'APUNTA CON ◀ ▶ Y PULSA «LANZAR» DOS VECES · O DESLIZA HACIA ARRIBA' : 'APUNTA · OK / CLIC: FUERZA · OK / CLIC: LANZAR · O DESLIZA HACIA ARRIBA'), W / 2, H * (GU_TOUCH && W < H ? .8 : .94), Math.round(Math.min(H / 44, W / 26)), '#fff', 'center');   /* v24.2 · en el móvil de pie, por encima de los botones táctiles (los pisaban) */  ticketDraw(g); };
         return g; }
       /* ---------------- SHATEKI · galería de tiro de corchos (Osaka) ---------------- */
       /* v11.6 · caseta de feria japonesa en 3D: gradas rojas llenas de premios, rifle de corchos visto por su mira (sin cruceta) y un leve temblor de pulso.
@@ -7020,7 +7020,7 @@ body.gm-modos #gmUI{display:none!important}
           if (g.st === 'meter') meterV(g.meter, [.46, .56]);
           hud(g, TT('NIVEL') + ' ' + (g.lv + 1) + ' · ' + TT('META') + ' ' + g.target);
           if (g.msgT > 0) txt(TT('¡NIVEL') + ' ' + (g.lv + 1) + '!', W / 2, H * .42, Math.round(H / 10), '#56f700', 'center', '#56f700');
-          if (g.t < 5 && g.lv === 0 && g.st === 'aim') txt(TT(pad.src === 'phone' ? 'APUNTA Y PULSA «LANZAR» DOS VECES: FUERZA Y LANZAMIENTO' : W < H ? 'DESLIZA HACIA ARRIBA PARA LANZAR' : GU_TOUCH ? 'APUNTA CON ◀ ▶ Y PULSA «LANZAR» DOS VECES · O DESLIZA HACIA ARRIBA' : 'APUNTA · OK / CLIC: FUERZA · OK / CLIC: LANZAR · O DESLIZA HACIA ARRIBA'), W / 2, H * .94, Math.round(Math.min(H / 44, W / 26)), '#fff', 'center');  ticketDraw(g); };
+          if (g.t < 5 && g.lv === 0 && g.st === 'aim') txt(TT(pad.src === 'phone' ? 'APUNTA Y PULSA «LANZAR» DOS VECES: FUERZA Y LANZAMIENTO' : W < H ? 'DESLIZA HACIA ARRIBA PARA LANZAR' : GU_TOUCH ? 'APUNTA CON ◀ ▶ Y PULSA «LANZAR» DOS VECES · O DESLIZA HACIA ARRIBA' : 'APUNTA · OK / CLIC: FUERZA · OK / CLIC: LANZAR · O DESLIZA HACIA ARRIBA'), W / 2, H * (GU_TOUCH && W < H ? .8 : .94), Math.round(Math.min(H / 44, W / 26)), '#fff', 'center');   /* v24.2 · en el móvil de pie, por encima de los botones táctiles (los pisaban) */  ticketDraw(g); };
         return g; }
       /* v12.43 · BEAT RACER en 3D (RUNNER y DIRTY): el módulo packs/racer/racer3d.js y sus modelos se cargan al jugar; mientras llegan, se juega en 2D */
       function RACER3D(opt, g, R3) { if (window.__no3d) return;
