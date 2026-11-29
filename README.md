@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v20.4**
+**Versión actual: v20.5**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v20.4)
+## Cambios de la versión actual (v20.5)
+- **LA FORTUNA · plaza:** los rótulos de los tres puestos quedan centrados dentro de su tabla de madera y pintados en claro con filete oscuro, para que se lean. Las farolas ya no laten con la música: tiemblan como una llama; y en la entrada de la carpa grande solo se intuye movimiento dentro. Las guirnaldas y las bombillas de los puestos siguen al ritmo.
+
+## Cambios de la v20.4
 - **ACCESOS DIRECTOS en la información:** al final de la ventana de información aparece la dirección general de MSGAME y la de cada juego, escrita entera y con botón COPIAR; la del juego que está abierto sale la primera y resaltada (es/en/ca).
 
 ## Cambios de la v20.3
