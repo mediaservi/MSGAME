@@ -38,3 +38,6 @@ El premio gordo de la tragaperras usa la misma fanfarria que el premio de la rul
 
 ## Imágenes (juegos/fortuna/)
 La plaza, los tres puestos, la máquina, la carpa, las cartas de tarot y los símbolos de los rodillos están generados con Gemini (Nano Banana) para MSGAME. La hechicera es el modelo 3D de WONDERWALK (`packs/modelos/a3D-hechicera-rig.glb`), renderizado.
+
+## Público (v20.6)
+`fx/publico-ovacion.mp3`, `publico-ooh.mp3` y `publico-risas.mp3` son los mismos de DIANA (`packs/diana/fx/ovacion.mp3`, `ooh.mp3` y `risas.mp3`); origen y licencia en `packs/diana/fx/CREDITOS.md`.
