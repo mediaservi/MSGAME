@@ -47,3 +47,6 @@ La plaza, los tres puestos, la máquina, la carpa, las cartas de tarot y los sí
 
 ## Presentador (v21.1)
 `juegos/fortuna/presentador.webp`: tira de 65 fotogramas (200×300, 8 por segundo: Talk_with_Hands_Open y Wave_One_Hand) renderizada del modelo 3D de mediaservi `packs/meviland/maestro.glb`.
+
+## Perro y gato (v21.6)
+`juegos/fortuna/perro-anda.webp` (8 fotogramas) y `gato-anda.webp` (14), de 300×200 y de perfil mirando a la derecha: renderizados de los modelos 3D de mediaservi (`juegos/hit3d/perro.glb`, clip `dog_walk`; `gato-opt.glb` de Drive, clip `cat_walk`).

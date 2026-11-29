@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v21.4**
+**Versión actual: v21.6**
 
 ## Cómo se juega
 
@@ -48,7 +48,14 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v21.4)
+## Cambios de la versión actual (v21.6)
+- **LA FORTUNA · plaza:** en primer plano pasean el perro y el gato, cada uno a su hora y sin coincidir nunca, siempre andando de cara.
+
+## Cambios de la v21.5
+- **LA TRAGAPERRAS · tres tiradas por persona y premio más difícil:** cada jugador tiene tres monedas, a la vista junto a la máquina; cada tirada gasta una y tiene una probabilidad de premio de 1 entre 4. Si toca, se entrega el premio y pasa el turno; si se acaban las tres sin premio, «¡otra vez será!» y pasa el turno. El nombre de quien juega sale grabado en la chapa de latón de la máquina.
+- **LA ADIVINA · ojos vivos:** la hechicera parpadea, mira a quien juega, baja la vista a las cartas y a la bola, abre los ojos de asombro al ver el premio y sonríe con ellos al darlo.
+
+## Cambios de la v21.4
 - **LA FORTUNA · plaza:** los dos focos salen ahora de detrás de la gran carpa. Todo lo del cielo (focos, estrellas, fuegos lejanos y el globo) queda por detrás de las carpas, la noria, las guirnaldas y los cortinajes.
 
 ## Cambios de la v21.3
@@ -90,7 +97,7 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 
 ## Cambios de la v20.2
 - **LA FORTUNA · la plaza de la feria y tres puestos:** el juego abre ahora en una plaza de feria circense con tres puestos para elegir (apuntando, con las flechas o tocando): **LA ADIVINA**, **LA RULETA** y **LA TRAGAPERRAS**. Los tres reparten la misma lista de premios, con el mismo sorteo seguro y las mismas existencias. Las guirnaldas y las bombillas de los puestos laten con la música; un botón «◀ FERIA» (o Escape) vuelve a la plaza.
-- **LA TRAGAPERRAS:** máquina antigua vista de frente, con tres rodillos de figuras medievales (corona, gorro de bufón, escudo, cáliz, dragón, yelmo, herradura y bolsa de monedas) y palanca. Tres figuras iguales cuando toca premio.
+- **LA TRAGAPERRAS:** máquina antigua vista de frente, con tres rodillos de figuras medievales (corona, gorro de bufón, escudo, cáliz, dragón, yelmo, herradura y bolsa de monedas) y palanca. Tres figuras iguales cuando toca premio; tres tiradas por persona.
 - **LA ADIVINA:** la hechicera, en su carpa, baraja, descubre tres cartas de tarot y la bola de cristal se enciende hasta mostrar el premio.
 - Cada puesto con su música y sus efectos grabados (palanca, rodillos, monedas, baraja, cartas, bola).
 - Interfaz de los tres puestos en español, inglés y catalán.
