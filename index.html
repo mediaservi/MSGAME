@@ -3958,7 +3958,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '24.0';
+    const APP_VERSION = '24.1';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -7485,6 +7485,7 @@ body.gm-modos #gmUI{display:none!important}
       })();
       function Shooter(opt) {
         const sc = SCN[opt.scene] || SCN.western, sid = opt.scene in SCN ? opt.scene : 'western', df = { easy: [.55, 2.2, 3, 2.5, 240, 2, 40, 4, 2, .05, 1.5], normal: (sid === 'western' || sid === 'haunted' || sid === 'warfront' ? [1, 1.3, 8, 1.4, 160, 3, 30, 4, 2, .02, 1.5] : [1, 1.2, 10, 1.15, 130, 3, 30, 6, 1.5, .015, 1.5]), hard: [1.3, .85, 14, 1, 90, 4, 25, 7, 1, .01, 1.5] }[opt.diff] || (sid === 'western' || sid === 'haunted' || sid === 'warfront' ? [1, 1.3, 8, 1.4, 160, 3, 30, 4, 2, .02, 1.5] : [1, 1.2, 10, 1.15, 130, 3, 30, 6, 1.5, .015, 1.5]);   /* en MEDIO, las escenas donde te disparan desde las ventanas (blancos estrechos) llevan su propio ajuste */   /* v18.64 · NORMA DE DIFICULTAD: cada nivel fija, además de [velocidad, tiempo a la vista, energía que quita cada daño], [el tiempo mínimo a la vista, los segundos que tarda en doblarse la velocidad, los blancos a la vez al empezar, cada cuántos segundos cabe uno más, el máximo, lo que cura cada acierto y el margen de acierto]. Antes la rampa, el mínimo y el tope eran iguales en los tres niveles y a los dos minutos FÁCIL era como MEDIO */
+        const calma = opt.diff === 'easy' && sid === 'western'; if (calma) { df[6] = 75; df[7] = 3; }   /* v24.1 · WESTERN en FÁCIL: salían demasiados a la vez. Dos figuras el primer minuto largo y tres como mucho (antes, tres a los 40 s y cuatro a los 80 s), y cada una tarda la mitad más en aparecer */
         const g = { id: 'shoot', name: 'PUNTERÍA', score: 0, combo: 0, maxc: 0, hits: 0, shots: 0, energy: 100, t: 0, dur: opt.dur, T: [], ammo: 6, rel: 0, holes: [], spawnT: 0, flash: 0, wave: 1 };
         const SPIDS = G.match && G.match.sim ? G.match.ids.slice() : [act], SK = ['ammo', 'rel', 'flash', 'combo', 'maxc', 'score', 'hits', 'shots', 'esc'];
         g.ps = SPIDS.map(i => ({ i, ammo: 6, rel: 0, flash: 0, combo: 0, maxc: 0, score: 0, hits: 0, shots: 0, esc: 0 }));
@@ -7683,7 +7684,7 @@ body.gm-modos #gmUI{display:none!important}
           g.ps.forEach(q => withP(q, () => { if (g.rel > 0) { g.rel -= dt; if (g.rel <= 0) { g.ammo = 6; SFX.play('ready'); pop(TT('¡LISTO!'), g.ps.length > 1 ? pad.x : W / 2, g.ps.length > 1 ? pad.y - H * .08 : H * .7, '#56f700', 16); } }
             if (pad.shake > .7 && g.ammo < 6) reload(); g.flash = Math.max(0, g.flash - dt); })); agg(); g.spawnT -= dt;
           const per = 60 / clamp(params.bpm || 120, 70, 180), cap = Math.min(df[7], df[5] + Math.floor(g.t / df[6]));
-          if ((audioMetrics.beatHit && g.spawnT < per * .2) || g.spawnT < -per * 1.6) { g.spawnT = per * (1.4 / df[0]); if (g.T.filter(o => !o.dead).length < cap) spawn(); }
+          if ((audioMetrics.beatHit && g.spawnT < per * .2) || g.spawnT < -per * 1.6) { g.spawnT = per * (1.4 / df[0]) * (calma ? 1.5 : 1); if (g.T.filter(o => !o.dead).length < cap) spawn(); }
           for (let i = g.T.length - 1; i >= 0; i--) { const o = g.T[i]; o.t += dt;
             if (o.dead && (PKA[o.e0] || (p3(o) && p3(o).n))) { o.td = (o.td || 0) + dt; o.dy = 0; if (o.win && o.td > .3) o.y += o.D * 1.4 * dt; o.alpha = o.td < 1.2 ? 1 : 1 - (o.td - 1.2) / .5; if (o.alpha <= 0) g.T.splice(i, 1); continue; }   /* v12.50 · los dibujados: le dan, cae al suelo y se desvanece */
             if (o.dead) { o.vy = (o.vy || 0) + H * 1.6 * dt; o.y += o.vy * dt; o.a += dt * 8; o.alpha -= dt * 1.6; if (o.alpha <= 0) g.T.splice(i, 1); continue; }

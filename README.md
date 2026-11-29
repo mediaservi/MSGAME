@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v24.0**
+**Versión actual: v24.1**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v24.0)
+## Cambios de la versión actual (v24.1)
+- **PUNTERÍA · WESTERN en FÁCIL, con menos gente a la vez:** dos figuras a la vista durante el primer minuto largo y tres como mucho (antes, tres a los 40 segundos y cuatro a los 80), y cada figura nueva tarda la mitad más en asomar. El resto de escenas y niveles no cambia.
+
+## Cambios de la v24.0
 - **LA FORTUNA · la lista de premios, en los tres puestos:** el panel «PREMIOS DISPONIBLES» (lo que queda de cada premio) sale también en la carpa de la adivina y en la tragaperras, a la izquierda, igual que en la ruleta. En vertical no se muestra, como en la ruleta.
 - **LA FORTUNA · ruleta:** el QR sube un poco y ya no queda pisado por el botón de volver a la feria.
 - **WONDERWALK · pantalla de la lista en el móvil de pie:** el rótulo, los objetos, el bocadillo de Mevi y el botón van agrupados en el centro y más grandes, sin el hueco de en medio. En pantallas pequeñas, los botones morados tienen el alto de un dedo y la letra más grande (título, lista, repesca y final).
