@@ -3943,7 +3943,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '21.2';
+    const APP_VERSION = '21.3';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -8192,8 +8192,8 @@ body.gm-modos #gmUI{display:none!important}
           for (let i = 0; i < 7; i++) { const hx = ((i * .173 + g.t * .008 * (1 + i % 3)) % 1.2 - .1) * W, hy = H * (.5 + .08 * Math.sin(i * 2.1 + g.t * .13)); luz(hx, hy, H * .3, .045, '255,190,130'); }   /* la bruma cálida que se pasea por la plaza */
           x.restore();
           /* v21.1 · el presentador del circo, de pie en los adoquines junto a la entrada de la carpa grande: espera y saluda */
-          if (!port && fok('presentador')) { const SEQ = [[0, 32], [32, 33], [0, 32], [0, 32], [32, 33]],   /* espera mirando alrededor y saluda; la reverencia se quitó: el modelo se deformaba en el hombro */ tot = SEQ.reduce((a, q) => a + q[1], 0); let f = Math.floor(g.t * 8) % tot, fr = 0; for (const q of SEQ) { if (f < q[1]) { fr = q[0] + f; break; } f -= q[1]; }
-            const ph = sc.dh * .27, pw = ph * 200 / 300, px = sc.ox + .324 * sc.dw, py = sc.oy + .703 * sc.dh, pie = .935;
+          if (!port && fok('presentador')) { const SEQ = [[28, 28, 1], [0, 32], [28, 36, 1], [32, 33], [28, 20, 1], [0, 32]], tot = SEQ.reduce((a, q) => a + q[1], 0); let f = Math.floor(g.t * 8) % tot, fr = 28; for (const q of SEQ) { if (f < q[1]) { fr = q[2] ? q[0] : q[0] + f; break; } f -= q[1]; }   /* v21.3 · gestos pequeños: casi siempre quieto (solo respira), a ratos habla abriendo las manos y a ratos saluda. Sin giros de cuerpo: el modelo se deforma */
+            const ph = sc.dh * .27 * (1 + .004 * Math.sin(g.t * 1.5)), pw = sc.dh * .27 * 200 / 300, px = sc.ox + .324 * sc.dw, py = sc.oy + .703 * sc.dh, pie = .935;
             x.save(); x.fillStyle = 'rgba(10,5,2,.5)'; x.filter = 'blur(' + Math.max(2, ph * .02) + 'px)'; x.beginPath(); x.ellipse(px, py, pw * .26, ph * .028, 0, 0, 6.283); x.fill(); x.restore();
             x.save(); x.filter = 'brightness(.86) saturate(.9)'; x.drawImage(FIM.presentador, (fr % 12) * 200, Math.floor(fr / 12) * 300, 200, 300, px - pw / 2, py - ph * pie, pw, ph); x.restore(); }
           GEO.forEach((q, i) => { const m = FMOD[i], on = i === g.sel, k = on ? 1.05 + .012 * Math.sin(g.t * 4) : 1, h = q.h * k, w = q.w * k, X0 = q.cx - w / 2, Y0 = q.fy - h, key = 'puesto-' + m[0];
