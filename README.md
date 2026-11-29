@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v21.8**
+**Versión actual: v21.9**
 
 ## Cómo se juega
 
@@ -48,7 +48,12 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v21.8)
+## Cambios de la versión actual (v21.9)
+- **LA FORTUNA · tope de jugadas por jugador** (para ferias): en ⚙ Opciones, «Jugadas por jugador» (0 = sin límite). Quien gasta las suyas ya no puede tirar en ninguno de los tres puestos hasta que se pulse «👥 Poner jugadas a cero» (o «Borrar premios entregados»). Se cuenta por el nombre del jugador; «vuelve a tirar» no cuenta. En pantalla se ve «JUGADAS n / tope».
+- **LA FORTUNA · carátula** con la letra de cartel de circo en lugar de la de bombillas, más legible en la estantería.
+- **LA FORTUNA · plaza:** el perro y el gato, a escala con los puestos; el presentador solo respira y saluda, y el saludo se funde con el reposo sin saltos.
+
+## Cambios de la v21.8
 - **CITY RUNNER · tres cosas que esquivar** en lugar de la bomba y el plátano: el **pastel** (si lo pisa, patina de lado), la **botella** (va más lenta y la imagen se ve torcida y doble unos segundos) y la **caca de perro** (patina, se cae rodando y pierde energía). Los tres se saltan. Reglas y textos de ayuda actualizados (es/en/ca).
 
 ## Cambios de la v21.7
