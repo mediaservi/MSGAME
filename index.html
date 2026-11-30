@@ -8091,7 +8091,7 @@ body.gm-modos #gmUI{display:none!important}
             em(x, '⚡', W * .2, H * .5, 30, -.3); em(x, '⭐', W * .82, H * .52, 28);
           }
         };
-        const ENC = new Image(); ENC.src = 'juegos/encesta_apaisada.webp?v=' + APP_VERSION;   /* v25.2 · ENCESTA (y sus modos BALLHOP y BASKET): en menús, récords y tarjetas para compartir va el arte de su carátula */
+        const ENC = new Image(); ENC.crossOrigin = 'anonymous'; ENC.src = 'juegos/encesta_apaisada.webp?v=' + APP_VERSION;   /* v25.2 · ENCESTA (y sus modos BALLHOP y BASKET): en menús, récords y tarjetas para compartir va el arte de su carátula */
         function art(k) { if ((k === 'hoop' || k === 'ballhop' || k === 'basket') && ENC.complete && ENC.naturalWidth) { if (cache['enc']) return cache['enc']; const c = document.createElement('canvas'); c.width = 320; c.height = 240; c.getContext('2d').drawImage(ENC, 0, 0, 320, 240); try { return (cache['enc'] = c.toDataURL('image/jpeg', .9)); } catch (e) {} }
           if (cache[k]) return cache[k]; const c = document.createElement('canvas'); c.width = 320; c.height = 240; const x = c.getContext('2d'); try { (P[k] || P.hit)(x, 320, 240); } catch (e) {} const vg = x.createRadialGradient(160, 120, 80, 160, 120, 220); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.45)'); x.fillStyle = vg; x.fillRect(0, 0, 320, 240); let u = ''; try { u = c.toDataURL('image/jpeg', .86); } catch (e) {} return (cache[k] = u); }
         return { art };
@@ -10117,7 +10117,7 @@ body.gm-modos #gmUI{display:none!important}
         const SAGA = { hit: 'juegos/logo_paloterapia.svg', meviland: 'juegos/logo_meviland.webp?v=18.43' }, SG = {}; let ASPA = false;
         /* v13.8 · logo A (sin aspa): en el sitio de las aspas, el personaje principal de cada temática (render de su modelo 3D); se actualiza cuando cambie el personaje del juego */
         const FIG = { halloween: 'juegos/fig_hit_halloween.webp', zombies: 'juegos/fig_hit_zombies.webp', aliens: 'juegos/fig_hit_aliens.webp', sports: 'juegos/fig_hit_sports.webp', disco: 'juegos/fig_hit_disco.webp' }, FG = {};   // logo propio de una saga en sus carátulas y cartuchos, p. ej. { hit: 'juegos/logo_paloterapia.svg' }; vacío hasta que se apruebe
-        const trae = (M, O) => Object.keys(M).map(g => O[g] ? 0 : new Promise(r => { const im = new Image(); im.onload = () => { O[g] = im; r(); }; im.onerror = () => r(); im.src = M[g] + '?v=' + APP_VERSION; }));
+        const trae = (M, O) => Object.keys(M).map(g => O[g] ? 0 : new Promise(r => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { O[g] = im; r(); }; im.onerror = () => r(); im.src = M[g] + '?v=' + APP_VERSION; }));
         const TLOGO = { diana: 'juegos/diana/titulo.webp?v=19.4', ekchuah: 'juegos/ekchuah/titulo.webp?v=19.4', hoop: 'juegos/encesta/titulo.webp' }, TL = {};   /* v25.2 · ENCESTA: su rótulo de balón (Nano) en el monitor y en los menús, sea cual sea el modo */   /* v19.4 · el logo propio de cada juego, recortado: es el que va en su carátula */
         const sagas = () => Promise.all(trae(SAGA, SG).concat(trae(FIG, FG)).concat(trae(TLOGO, TL)));
         const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
