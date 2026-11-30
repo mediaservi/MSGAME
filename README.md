@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v25.0**
+**Versión actual: v25.1**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v25.0)
+## Cambios de la versión actual (v25.1)
+- **ENCESTA, un solo cartucho:** en la estantería ya no hay un cartucho de BALLHOP y otro de BASKET, sino uno de ENCESTA con su carátula partida en diagonal (BALLHOP arriba y BASKET abajo, con el título ENCESTA y la cinta «6 MODOS DE JUEGO»). Al abrirlo, en Opciones se elige el modo entre los seis: BALLHOP, BASKET, STREET, MUERTE SÚBITA, TRIPLES y 4 EN RAYA. Los accesos directos de siempre (/encesta/, ?juego=ballhop y ?juego=basket) siguen funcionando.
+
+## Cambios de la v25.0
 - **ENCESTA · nuevo modo 4 EN RAYA:** partida por turnos contra la máquina. La canasta recorre siete columnas; al lanzar se queda quieta y, si encestas, tu ficha roja cae en esa columna de un tablero de 7 × 6 que se ve en pantalla (a la izquierda en horizontal y arriba en vertical), con la caída animada y una flecha que marca la columna. La máquina elige columna (si puede, gana; si no, suele taparte), espera a que la canasta llegue y tira con su propio pulso, más fino en DIFÍCIL; su balón es dorado. Tienes un reloj de tiro (15 s en FÁCIL, 12 en NORMAL y 9 en DIFÍCIL). Gana quien haga cuatro en línea; si el tablero se llena, empate. Puntos: 10 por cada ficha tuya, 100 por ganar y 30 por empatar, con tabla de récords propia. Textos en español, inglés y catalán.
 
 ## Cambios de la v24.9
