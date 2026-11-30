@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v27.3**
+**Versión actual: v27.4**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v27.3)
+## Cambios de la versión actual (v27.4)
+- **KRAZYGOLF SIMULATOR, swing con el móvil:** con el botón Golpear pulsado, el giroscopio del móvil mide el swing. En el momento de más giro manda un único golpe con su fuerza y su desvío, y el móvil vibra. Ya no depende de cómo se coja el móvil ni de la puntería en pantalla.
+
+## Cambios de la v27.3
 - **KRAZYGOLF SIMULATOR, mandos nuevos:**
   - Con ratón o dedo: tiras hacia abajo para cargar la fuerza, que se ve en la barra, y empujas hacia arriba para golpear. Si empujas torcido, la bola se curva.
   - Con teclado o con el mando de la tele, golpe de tres pulsaciones: la primera empieza, la segunda fija la fuerza y la tercera, en la zona verde, saca la bola recta. Si llegas pronto se va a la derecha y si llegas tarde, a la izquierda. La zona verde es más ancha en FÁCIL y más estrecha en DIFÍCIL.
