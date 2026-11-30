@@ -9061,7 +9061,8 @@ body.gm-modos #gmUI{display:none!important}
         const e = gestosEst(); if (e && e.modo === 'cerca') return [['cerca', 'Ponte delante: la mira sigue lo más cercano'], ['empuja', 'Empuja la mano hacia la pantalla para ' + v]];
         const L = [['palma', 'Enseña la palma a la cámara'], [id === 'race' ? 'manolados' : id === 'hit' ? 'manogolpe' : 'mueve', id === 'race' ? 'Mueve la mano a izquierda y derecha' : id === 'hit' ? 'Mueve rápido la mano para cortar' : 'Mueve la mano: la mira la sigue'], ['pellizca', 'Junta pulgar e índice para ' + v]];
         if (id === 'shoot') L.push(['fuera', 'Para recargar, dispara fuera de la pantalla']); return L; }
-      function drawGuia() { if (GUIA.pag === 0 && GUIA.reg) reglasPinta(x, W, H, GUIA.t, G.cur.name, GUIA.reg, TT, GUIA.dur); else guiaPinta(x, W, H, GUIA.t, G.cur.name, GUIA.tipos.map(k => [k, guiaPasos(k, G.cur.id)]), TT, GUIA.dur); }
+      function nomVar() { const id = G.cur && G.cur.id, se = id === 'shoot' ? $g('shScene') : id === 'hit' ? $g('hhTheme') : null, n = String(G.cur.name || ''); if (!se || !se.selectedOptions[0]) return n; const v = se.selectedOptions[0].textContent.replace(/^[^A-Za-zÀ-ÿ0-9]+/u, '').split(' · ')[0].trim().toUpperCase(); return v && !n.toUpperCase().includes(v) ? n + ' · ' + v : n; }   /* v25.9 · en REGLAS y CÓMO SE JUEGA, la modalidad elegida (PUNTERÍA · ZOMBIELAND, PALOTERAPIA · HALLOWEEN) */
+      function drawGuia() { const nv = nomVar(); if (GUIA.pag === 0 && GUIA.reg) reglasPinta(x, W, H, GUIA.t, nv, GUIA.reg, TT, GUIA.dur); else guiaPinta(x, W, H, GUIA.t, nv, GUIA.tipos.map(k => [k, guiaPasos(k, G.cur.id)]), TT, GUIA.dur); }
       function drawCal() {
         calTick(); if (calStep < 0) return;
         const s = Math.round(Math.min(H / 30, W / 24)), cx = W / 2, cy = H / 2, now = performance.now(); x.save(); x.fillStyle = 'rgba(0,0,0,.72)'; x.fillRect(0, 0, W, H); x.restore();

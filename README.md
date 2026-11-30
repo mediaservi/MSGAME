@@ -49,6 +49,7 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
 ## Cambios de la versión actual (v25.9)
+- **REGLAS y CÓMO SE JUEGA dicen la modalidad:** debajo del título sale el juego con la variante elegida, por ejemplo «PUNTERÍA · ZOMBIELAND» o «PALOTERAPIA · HALLOWEEN».
 - **PUNTERÍA y PALOTERAPIA, menú del monitor al día:** a la izquierda sale su carátula global, la nueva que las agrupa, y no la de la variante que estuviera elegida por defecto.
 - **Tarjetas de variante nuevas:** cada escenario o temática es un banner con la captura real de fondo, un héroe del propio juego a la izquierda y el rótulo de la variante con su letra y sus colores de siempre (WESTERN, ZOMBIELAND, HALLOWEEN…). Fuera los emojis.
 - **Hay que elegir la variante:** si pulsas JUGAR sin haber elegido escenario o temática, el juego no arranca con la de por defecto: se queda en el paso 2 con todas las variantes a la vista y el aviso «Elige el escenario para jugar». Al tocar una, arranca con ella.
