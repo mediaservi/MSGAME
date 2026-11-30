@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v27.9**
+**Versión actual: v28.0**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v27.9)
+## Cambios de la versión actual (v28.0)
+- **WONDERWALK con teclado y mando de la tele:** las flechas mueven el puntero, que se ve en pantalla, e Intro (u OK) toca donde apunta. En las pantallas de menú, Intro pulsa el botón que hay debajo del puntero o, si no hay ninguno, el primero. P o la barra espaciadora pausan.
+
+## Cambios de la v27.9
 - **WONDERWALK en DIFÍCIL:** la cuenta de la mochila arriba a la izquierda lleva una mochila dibujada en lugar del emoji.
 
 ## Cambios de la v27.8
