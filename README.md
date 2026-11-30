@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v26.3**
+**Versión actual: v26.4**
 
 ## Cómo se juega
 
@@ -48,7 +48,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v26.3)
+## Cambios de la versión actual (v26.4)
+- **WONDERWALK, Mevi echa a andar de verdad al final del cuento:** tras recibir la varita, Mevi se deslizaba un tramo sin mover las piernas y después daba pasos casi sin avanzar. Ahora espera quieta mientras le hablan y luego camina por el camino hacia el castillo, con el paso al ritmo de lo que avanza; la cámara se queda en su sitio para que se la vea alejarse.
+- **WONDERWALK, sin bulto en la axila:** el brazo de la varita va cerca de su postura natural (abierto y hacia abajo) y es el codo el que sube la varita, tanto en el paseo como al alzarla en el cuento.
+
+## Cambios de la v26.3
 - **WONDERWALK, la mano de Mevi rehecha:** el esqueleto de dedos tenía el pulgar enganchado al meñique y el pulgar de verdad pegado a los otros dedos, por eso el puño salía deforme. Modelo nuevo con el pulgar en su sitio y los pesos suavizados: los cuatro dedos se cierran sobre la varita por un lado y el pulgar la rodea por el otro, sin picos ni desgarros en el guante.
 
 ## Cambios de la v26.2
