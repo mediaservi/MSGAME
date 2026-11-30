@@ -3960,7 +3960,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '26.9';
+    const APP_VERSION = '27.0';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -6236,7 +6236,7 @@ body.gm-modos #gmUI{display:none!important}
         // ruedas (se aplastan al aterrizar)
         const th = w * .28 * (1 - sq * .18), tw = w * .2 * (1 + sq * .12);
         [-1, 1].forEach(sd => { const tx = sd * w * .36 - tw / 2; const tg = c.createLinearGradient(tx, 0, tx + tw, 0); tg.addColorStop(0, '#0b0b0c'); tg.addColorStop(.35, '#2c2d30'); tg.addColorStop(.7, '#18191b'); tg.addColorStop(1, '#070708'); c.fillStyle = tg; rr2(c, tx, -th, tw, th, w * .045); c.fill();
-          c.save(); rr2(c, tx, -th, tw, th, w * .045); c.clip(); c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = Math.max(1, w * .012); const off = (t * st.speed * w * 1.2) % (w * .045); for (let yy = -th - w * .05 + off; yy < 0; yy += w * .045) { c.beginPath(); c.moveTo(tx, yy); c.lineTo(tx + tw, yy + w * .015); c.stroke(); }
+          c.save(); rr2(c, tx, -th, tw, th, w * .045); c.clip(); const P = w * .06, off = (t * st.speed * w * 1.6) % P; c.lineWidth = Math.max(1.5, w * .018); for (let yy = -th - P + off; yy < P; yy += P) { c.strokeStyle = 'rgba(0,0,0,.55)'; c.beginPath(); c.moveTo(tx, yy); c.lineTo(tx + tw * .5, yy + w * .022); c.lineTo(tx + tw, yy); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.16)'; c.beginPath(); c.moveTo(tx, yy + w * .012); c.lineTo(tx + tw * .5, yy + w * .034); c.lineTo(tx + tw, yy + w * .012); c.stroke(); }   /* v26.9 · tacos en V bien marcados: se ve girar la rueda */
           c.fillStyle = `rgba(120,90,55,${.25 + st.dirt * .5})`; c.fillRect(tx, -th * .55, tw, th * .55); c.restore(); });
         c.translate(0, body - w * .06); c.rotate(st.lean * .25);
         const P2 = (pts) => { c.beginPath(); pts.forEach(([a, b], i) => i ? c.lineTo(a * w, b * w) : c.moveTo(a * w, b * w)); c.closePath(); };

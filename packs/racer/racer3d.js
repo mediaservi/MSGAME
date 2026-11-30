@@ -76,10 +76,11 @@
     /* ruedas: neumático de sección redonda, llanta negra de doce radios con su aro y el disco detrás */
     const perf = []; for (let i = 0; i <= 14; i++) { const a = -Math.PI * .5 + i / 14 * Math.PI, sx = Math.sin(a), k = Math.pow(Math.abs(sx), .45) * Math.sign(sx); perf.push(new T.Vector2(RW - .15 + Math.pow(Math.cos(a), .55) * .15, k * .12)); }
     const gNeu = new T.LatheGeometry(perf, 40); gNeu.rotateZ(Math.PI / 2); const gBar = new T.CylinderGeometry(.238, .238, .19, 36, 1, true); gBar.rotateZ(Math.PI / 2); const gDis = new T.CylinderGeometry(.17, .17, .02, 28); gDis.rotateZ(Math.PI / 2);
-    const gRad = new T.BoxGeometry(.016, .205, .03), gAro = new T.TorusGeometry(.232, .009, 8, 40); gAro.rotateY(Math.PI / 2); const gBuj = new T.CylinderGeometry(.05, .058, .04, 20); gBuj.rotateZ(Math.PI / 2);
+    const gRad = new T.BoxGeometry(.016, .205, .03), gAro = new T.TorusGeometry(.232, .009, 8, 40); gAro.rotateY(Math.PI / 2); const gBuj = new T.CylinderGeometry(.05, .058, .04, 20); gBuj.rotateZ(Math.PI / 2); const gTac = new T.BoxGeometry(.13, .035, .06), mTac = new T.MeshStandardMaterial({ color: 0x3d3833, roughness: .95 });
     const mLl = new T.MeshStandardMaterial({ color: 0x101013, roughness: .28, metalness: .7, envMapIntensity: 1.1, side: T.DoubleSide }), ruedas = [];
     [[1, ZW], [-1, ZW], [1, -ZW], [-1, -ZW]].forEach(([s, z]) => { const w = new T.Group(); w.position.set(s * .795, RW, z); const m = (ge, ma, x) => { const o = new T.Mesh(ge, ma); o.position.x = x || 0; o.castShadow = true; w.add(o); return o; };
       m(gNeu, goma); m(gBar, mLl); m(gDis, plata, s * .02); m(gAro, plata, s * .1); m(gBuj, mLl, s * .1); for (let i = 0; i < 12; i++) { const r = m(gRad, mLl, s * .085), a = i / 12 * Math.PI * 2; r.position.y = Math.cos(a) * .135; r.position.z = Math.sin(a) * .135; r.rotation.x = a; }
+      for (let i = 0; i < 24; i++) { const t = m(gTac, mTac), a = i / 24 * Math.PI * 2; t.position.y = Math.cos(a) * (RW - .004); t.position.z = Math.sin(a) * (RW - .004); t.rotation.x = a; t.position.x = (i % 2 ? .035 : -.035); }   /* v26.9 · tacos de la banda de rodadura: desde atrás se ve girar la rueda */
       g.add(w); ruedas.push(w); });
     g.userData.ruedas = ruedas; return g; }
   let M = null, P = null;
