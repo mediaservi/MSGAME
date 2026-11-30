@@ -50,7 +50,9 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 
 ## Cambios de la versión actual (v25.7)
 - **WONDERWALK, la varita de la carátula también en el juego:** la varita 3D pasa a ser la de la carátula, una rama de dos hebras trenzadas con una horquilla arriba que sujeta un cristal violeta con su brillo. Antes era una varita recta de madera con anillas de oro y punta blanca. La hechicera entrega esa misma varita en el cuento, así que el primer plano, la entrega y el paseo la enseñan igual que la carátula.
-- **Mevi la coge con el puño:** mientras lleva la varita, la mano abierta del modelo se sustituye por un puño con los cuatro dedos cerrados alrededor de la rama y el pulgar encima, y la varita sale del puño hacia arriba. Antes la varita le salía de la mano como un dedo más.
+- **Mevi cierra la mano alrededor de la varita:** los dedos de su propio guante se curvan hasta hacer un puño y la rama pasa en diagonal por dentro, sin piezas añadidas. Antes la varita le salía de la mano abierta como un dedo más. Sin la varita, la mano vuelve a estar abierta.
+- **El altavoz silencia todo:** música, efectos y voz, en todas las pantallas del juego. Antes solo callaba la voz del cuento. También obedece al silencio de la consola MSGAME.
+- **Los ladrones del cuento andan seguidos:** siguen un recorrido suave y giran poco a poco al meterse en el bosque. Antes avanzaban a tramos y giraban de golpe.
 - **Los ladrones encapuchados ya pisan el suelo:** en el cuento andaban unos 65 cm por el aire, porque su altura se medía con el modelo en reposo. Ahora se mide con los pies ya animados.
 - **En el cuento, los ladrones llegan de frente:** vienen andando desde el fondo del camino hacia la cámara y se meten en el bosque. Antes lo cruzaban de lado.
 
