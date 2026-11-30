@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v25.2**
+**Versión actual: v25.3**
 
 ## Cómo se juega
 
@@ -24,7 +24,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 ## Juegos
 
-- **PALOTERAPIA:** corta y golpea al ritmo con sable láser, espada o bate; 5 temáticas.
+- **PALOTERAPIA:** corta y golpea al ritmo con sable láser, espada o bate; un cartucho con 5 temáticas (HALLOWEEN, ZOMBIES, ALIENS, SPORTS y DISCO).
 - **PUNTERÍA:** galería de tiro con el móvil como pistola y 6 escenarios.
 - **CITY RUNNER y DUSTY RUN:** carreras al ritmo en 3D, a pie (CITY RUNNER) o en todoterreno (DUSTY RUN).
 - **GRAFFER:** pinta las formas sin salirte y cuidado con la policía.
@@ -48,7 +48,13 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v25.2)
+## Cambios de la versión actual (v25.3)
+- **PALOTERAPIA, un solo cartucho con carátula definitiva** (Nano Banana, aprobada por Josep). El rótulo PALOTERAPIA tiene letras de madera de bate con cinta de agarre y la T es un bate entero. Debajo, la espada láser y la espada medieval chocan en duelo sobre el zombi, el espantapájaros y el alienígena, con un degradado circular violeta y cian detrás. Al pie, la placa «5 TEMÁTICAS». Las cinco temáticas (HALLOWEEN, ZOMBIES, ALIENS, SPORTS y DISCO) se eligen en el menú del juego.
+- **Estantería:** PALOTERAPIA ocupa el hueco estrella de la balda de arriba. Los huecos que dejan sus variantes pasan a ENCESTA, DIANA, RUNAS, DUSTY RUN y LA FORTUNA.
+- **Accesos directos y recomendaciones:** ?juego=zombies (o /halloween/, /aliens/…) abre el cartucho de PALOTERAPIA con esa temática elegida, y lo mismo para ENCESTA con /basket/. Cuando Mevi recomienda una temática, el aura sale en el cartucho único y la tele pone el avance de esa temática.
+- **El mismo arte en todas partes:** el rótulo sale en el monitor y en la cabecera del menú, y el arte de la carátula, en los récords y en las tarjetas para compartir. Los enlaces directos lo muestran como imagen de vista previa.
+
+## Cambios de la v25.2
 - **ENCESTA estrena carátula definitiva**, hecha con Nano Banana y aprobada por Josep. Arriba, una canasta de neón con el balón entrando. En el centro, el rótulo ENCESTA en 3D con las letras hechas de piel de balón de baloncesto, con la placa «6 MODOS». Abajo, la diana de BALLHOP con sus aros de neón y la bola subiendo por la rampa. El fondo lleva un degradado violeta, cian y magenta con luces desenfocadas. Se pinta tal cual, sin el realce de color de las demás carátulas.
 - **El mismo arte en todas partes:** el rótulo de balón sale en el monitor y en la cabecera del menú del juego, sea cual sea el modo; el arte de la carátula, en los menús, en las tablas de récords y en las tarjetas para compartir de ENCESTA (y de sus modos BALLHOP y BASKET). Los enlaces directos /encesta/, /ballhop/ y /basket/ lo muestran como imagen de vista previa al compartirlos.
 
