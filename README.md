@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v25.3**
+**Versión actual: v25.4**
 
 ## Cómo se juega
 
@@ -25,7 +25,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 ## Juegos
 
 - **PALOTERAPIA:** corta y golpea al ritmo con sable láser, espada o bate; un cartucho con 5 temáticas (HALLOWEEN, ZOMBIES, ALIENS, SPORTS y DISCO).
-- **PUNTERÍA:** galería de tiro con el móvil como pistola y 6 escenarios.
+- **PUNTERÍA:** galería de tiro con el móvil como pistola; un cartucho con 6 escenarios (WESTERN, GALAXY, ZOMBIELAND, HAUNTED, ALPINE y WARFRONT).
 - **CITY RUNNER y DUSTY RUN:** carreras al ritmo en 3D, a pie (CITY RUNNER) o en todoterreno (DUSTY RUN).
 - **GRAFFER:** pinta las formas sin salirte y cuidado con la policía.
 - **LA FORTUNA:** ruleta de premios para eventos, con existencias reales.
@@ -48,7 +48,15 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v25.3)
+## Cambios de la versión actual (v25.4)
+- **PUNTERÍA, un solo cartucho con carátula definitiva** (Nano Banana, aprobada por Josep):
+  - Rótulo PUNTERÍA en chapa de feria con bordes dorados, remaches y agujeros de bala; los aros de una sola diana, en melocotón pastel, cruzan las letras como arcos suaves. El acento de la Í es un punto de mira de neón. Debajo, la placa «6 ESCENARIOS».
+  - Escena: feria nocturna con nuestros personajes: el bandido del oeste con su revólver, la chica zombi, el soldado, el platillo con el marcianito y el abuelo, que no va armado: lleva su cayado de pastor, porque es a quien hay que defender.
+  - Los seis escenarios (WESTERN, GALAXY, ZOMBIELAND, HAUNTED, ALPINE y WARFRONT) se eligen en el menú del juego.
+- **Estantería:** PUNTERÍA va junto a PALOTERAPIA en la balda estrella. Los huecos que dejan sus variantes pasan a BOLERA, PATOPESCA, GRAFFER, SHATEKI, CITY RUNNER, EK CHUAH y WONDERWALK.
+- **Accesos directos, recomendaciones y arte:** /western/, ?juego=galaxy… abren el cartucho con ese escenario elegido. El rótulo sale en el monitor y en el menú, y el arte de la carátula en los récords, las tarjetas para compartir y las vistas previas de los enlaces.
+
+## Cambios de la v25.3
 - **PALOTERAPIA, un solo cartucho con carátula definitiva** (Nano Banana, aprobada por Josep). El rótulo PALOTERAPIA tiene letras de madera de bate con cinta de agarre y la T es un bate entero. Debajo, la espada láser y la espada medieval chocan en duelo sobre el zombi, el espantapájaros y el alienígena, con un degradado circular violeta y cian detrás. Al pie, la placa «5 TEMÁTICAS». Las cinco temáticas (HALLOWEEN, ZOMBIES, ALIENS, SPORTS y DISCO) se eligen en el menú del juego.
 - **Estantería:** PALOTERAPIA ocupa el hueco estrella de la balda de arriba. Los huecos que dejan sus variantes pasan a ENCESTA, DIANA, RUNAS, DUSTY RUN y LA FORTUNA.
 - **Accesos directos y recomendaciones:** ?juego=zombies (o /halloween/, /aliens/…) abre el cartucho de PALOTERAPIA con esa temática elegida, y lo mismo para ENCESTA con /basket/. Cuando Mevi recomienda una temática, el aura sale en el cartucho único y la tele pone el avance de esa temática.
