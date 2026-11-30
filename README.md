@@ -50,7 +50,7 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 
 ## Cambios de la versión actual (v25.2)
 - **ENCESTA estrena carátula definitiva**, hecha con Nano Banana y aprobada por Josep. Arriba, una canasta de neón con el balón entrando. En el centro, el rótulo ENCESTA en 3D con las letras hechas de piel de balón de baloncesto, con la placa «6 MODOS». Abajo, la diana de BALLHOP con sus aros de neón y la bola subiendo por la rampa. El fondo lleva un degradado violeta, cian y magenta con luces desenfocadas. Se pinta tal cual, sin el realce de color de las demás carátulas.
-- **El mismo arte en todas partes:** en los menús, en las tablas de récords y en las tarjetas para compartir de ENCESTA (y de sus modos BALLHOP y BASKET). Los enlaces directos /encesta/, /ballhop/ y /basket/ lo muestran como imagen de vista previa al compartirlos.
+- **El mismo arte en todas partes:** el rótulo de balón sale en el monitor y en la cabecera del menú del juego, sea cual sea el modo; el arte de la carátula, en los menús, en las tablas de récords y en las tarjetas para compartir de ENCESTA (y de sus modos BALLHOP y BASKET). Los enlaces directos /encesta/, /ballhop/ y /basket/ lo muestran como imagen de vista previa al compartirlos.
 
 ## Cambios de la v25.1
 - **ENCESTA, un solo cartucho:** en la estantería ya no hay un cartucho de BALLHOP y otro de BASKET, sino uno de ENCESTA con su carátula partida en diagonal (BALLHOP arriba y BASKET abajo, con el título ENCESTA y la cinta «6 MODOS DE JUEGO»). Al abrirlo, en Opciones se elige el modo entre los seis: BALLHOP, BASKET, STREET, MUERTE SÚBITA, TRIPLES y 4 EN RAYA. Los accesos directos de siempre (/encesta/, ?juego=ballhop y ?juego=basket) siguen funcionando.
