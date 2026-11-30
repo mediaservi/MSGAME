@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v26.5**
+**Versión actual: v26.6**
 
 ## Cómo se juega
 
@@ -48,7 +48,14 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v26.5)
+## Cambios de la versión actual (v26.6)
+- **PUNTERÍA, todo a su tamaño:** repaso de proporciones en los seis escenarios. En WESTERN la lata y la botella dejan de ser tan altas como una puerta, la gallina mide lo que una gallina y la vaca crece; en ALPINE el pato, la oca y el gallo ya no son como lobos; en ZOMBIELAND los zombis encajan con las criptas y la rata y el perro bajan de talla; en HAUNTED, el gato, la araña y la calabaza; en GALAXY, el robot; en WARFRONT, la oca.
+- **Asomados a su escala:** quien asoma por una ventana sale al mismo tamaño que quien sale por la puerta de al lado (antes, casi el doble).
+- **Bien apoyados:** las figuras 3D de una sola imagen (botella, lata, gallina, pato, oca, araña, calabaza) apoyan en su propio borde: ya no se hunden en el barril ni flotan sobre el suelo, y las que andan dan saltitos en vez de balancearse en el aire. Posaderos de WESTERN y HAUNTED recolocados sobre barriles, bancos y almenas.
+- **Cada cosa por su camino:** en WARFRONT la oca y el médico van por la calle, con su perspectiva, en lugar de cruzar la pantalla a cualquier altura; en GALAXY ya no asoman cabezas gigantes por los paneles de la cúpula y el robot no pisa las rocas del primer plano.
+- **El sheriff, persona y no gigante;** el fantasma jefe, algo más contenido. Revisados en pantalla los seis jefes.
+
+## Cambios de la v26.5
 - **WONDERWALK, la puerta secreta ya no se atraviesa:** la hechicera esperaba junto a la bisagra y entraba en diagonal a través de la hoja abierta. Ahora espera fuera del barrido de la puerta, da un paso de lado hasta ponerse frente al hueco y entra por el centro; Mevi la sigue por el mismo sitio. Los dos pasan andando, a su paso, en lugar de cruzar como una exhalación.
 - **WONDERWALK, el banquete se llena de gente:** veinte invitados más en el gran salón, sentados en las sillas que quedaban vacías, junto a los muros, al lado de los tronos y bailando en la alfombra. Son los vecinos del castillo con otra ropa y otros tonos de piel cada uno. Van en una versión ligera de los modelos para que el salón siga yendo fluido; en equipos lentos salen diez.
 
