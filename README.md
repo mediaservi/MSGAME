@@ -49,6 +49,8 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
 ## Cambios de la versión actual (v25.8)
+- **WONDERWALK, un solo rótulo en todas partes:** el blanco caligráfico del juego (Berkshire Swash con volumen) pasa a la carátula, al monitor y al menú de MSGAME y al póster del juego en MSP-KLUB. Sustituye al rótulo dorado de piedra. El dibujo de la carátula no cambia.
+- **Mevi lleva la varita bien cogida:** los dedos se cierran hacia la palma (antes se doblaban hacia el dorso y la mano quedaba al revés) y la muñeca gira para que la varita quede de pie y no se le meta en la cabeza.
 - **Mevi cierra la mano alrededor de la varita:** los dedos de su propio guante se curvan hasta hacer un puño y la rama pasa en diagonal por dentro, sin piezas añadidas. Antes la varita le salía de la mano abierta como un dedo más. Sin la varita, la mano vuelve a estar abierta.
 - **El altavoz silencia todo:** música, efectos y voz, en todas las pantallas del juego. Antes solo callaba la voz del cuento. También obedece al silencio de la consola MSGAME.
 - **Los ladrones del cuento andan seguidos:** siguen un recorrido suave y giran poco a poco al meterse en el bosque. Antes avanzaban a tramos y giraban de golpe.
