@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v26.6**
+**Versión actual: v26.7**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v26.6)
+## Cambios de la versión actual (v26.7)
+- **WONDERWALK, créditos al día:** los títulos de crédito del final decían cosas que ya no eran verdad. Ahora reflejan lo que el juego usa hoy: todos los personajes son propios; de terceros quedan la naturaleza y los objetos (Quaternius), el mobiliario del gran salón (KayKit) y las partículas (Kenney). La música que figura es la que suena («Medieval Folk Music», «Medieval Happy Music» y la del banquete; «Journey Preparation» dejó de sonar hace tiempo) y se añaden los autores de los efectos y de los fuegos. `packs/wonderwalk/CREDITOS.md`, puesto al día con lo mismo.
+
+## Cambios de la v26.6
 - **PUNTERÍA, todo a su tamaño:** repaso de proporciones en los seis escenarios. En WESTERN la lata y la botella dejan de ser tan altas como una puerta, la gallina mide lo que una gallina y la vaca crece; en ALPINE el pato, la oca y el gallo ya no son como lobos; en ZOMBIELAND los zombis encajan con las criptas y la rata y el perro bajan de talla; en HAUNTED, el gato, la araña y la calabaza; en GALAXY, el robot; en WARFRONT, la oca.
 - **Asomados a su escala:** quien asoma por una ventana sale al mismo tamaño que quien sale por la puerta de al lado (antes, casi el doble).
 - **Bien apoyados:** las figuras 3D de una sola imagen (botella, lata, gallina, pato, oca, araña, calabaza) apoyan en su propio borde: ya no se hunden en el barril ni flotan sobre el suelo, y las que andan dan saltitos en vez de balancearse en el aire. Posaderos de WESTERN y HAUNTED recolocados sobre barriles, bancos y almenas.

@@ -9,21 +9,26 @@ Recursos de terceros que usa el juego (carpeta `packs/wonderwalk/`). Lo demás �
 | `sfx/rayo1-3.mp3`, `hielo.mp3`, `fuego.mp3` | Impactos de hechizo (*Basic Spell Impacts*), recortados a 1,5 s | lentikula · [itch.io](https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx) | CC0 1.0 (dominio público), según su página: «I release this pack under a CC0 license, so you can use it in whatever project without attribution» (el zip no trae archivo de licencia; comprobado el 13-11-2026) |
 | `sfx/musica.mp3` | Banda sonora del paseo: «Medieval Folk Music» | watermelon_beats (Pixabay) | Licencia de contenido de Pixabay (uso libre, también comercial, sin atribución obligatoria) |
 | `sfx/cueva.mp3` | Música de las cuevas de sal: «Medieval Happy Music» | Tunetank (Pixabay) | Licencia de contenido de Pixabay (uso libre, también comercial, sin atribución obligatoria) |
+| `sfx/banquete.mp3` | Música del banquete: «Medieval: King’s Feast», según los créditos del propio juego (la fuente no quedó anotada al añadirla; pendiente de confirmar con Josep) | RandomMind | Por confirmar |
 | `sfx/varita.mp3`, `sfx/magia.mp3` | Sonido de la varita y de la fiesta: «Healing Magic 2» (entero y recortado) | Yodguard (Pixabay) | Licencia de contenido de Pixabay |
 
 El título usa el tipo de letra **Berkshire Swash** (Astigmatic, SIL Open Font License 1.1), en `fuentes/berkshire-swash.woff2`. El cuento de entrada y los rótulos a pluma usan **Dancing Script** (The Dancing Script Project Authors, SIL Open Font License 1.1), en `fuentes/dancing-script-700.woff2`.
 
-Los ladrones 3D usan el personaje encapuchado de **KayKit Character Pack: Adventurers** (`kaykit/Rogue_Hooded.glb`) y las animaciones de **KayKit Character Animations** (andar sigiloso, golpe, recoger y correr), reunidas en `kaykit/rig_medium_clips.glb`. Autor: Kay Lousberg · [kaylousberg.com](https://kaylousberg.com). Licencia CC0 1.0 (dominio público).
+## Personajes (al día el 30-11-2026, v26.7)
+
+**Todos los personajes que se ven son propios de mediaservi:** Mevi (`borradores/personajes/mevi-dedos.glb`), la hechicera del camino, los ladrones encapuchados, los soldados, el rey y la reina, Adalés y el príncipe, y los vecinos del banquete (aldeano, aldeana, bufón, herrero y sirvienta, en `packs/modelos/a3D-*-rig.glb` y sus versiones ligeras `a3D-*-lite.glb`). Sus animaciones están en `mixamo-clips.glb`.
+
+De **KayKit** (Kay Lousberg · [kaylousberg.com](https://kaylousberg.com), CC0 1.0) quedan el mobiliario del gran salón (`salon/`) y, solo de reserva por si un personaje propio no llega a cargar, el encapuchado `kaykit/Rogue_Hooded.glb`, los aventureros `Mage`, `Barbarian`, `Ranger` y `Rogue` y sus animaciones (`rig_medium_clips.glb`, `rig_medium_fiesta.glb`). En una partida normal no se ven.
 
 ## v12.61 · objetos 3D
 
 | Carpeta | Qué es | Autor | Licencia |
 |---|---|---|---|
 | `props/` | Llave dorada y plateada, candelero y vela, pergaminos, moneda, cáliz, pociones, zanahoria, jarra, libro, botella y el morral de la mochila de Mevi (*Fantasy Props MegaKit, Standard*). Solo los modelos que usa el juego; texturas de color reducidas a 512 px y sin mapas de relieve | Quaternius · quaternius.com | CC0 1.0 (dominio público) |
-| `kaykit/Knight.glb` | Los dos soldados de la puerta principal y los del salón (hasta la v12.65 fue el guardián del camino) | Kay Lousberg · KayKit Adventurers 2.0 | CC0 1.0 (dominio público) |
+| `kaykit/Knight.glb` | Fue el soldado hasta la v18.25; hoy los soldados son personajes propios y este modelo queda solo de reserva | Kay Lousberg · KayKit Adventurers 2.0 | CC0 1.0 (dominio público) |
 | `salon/` | El gran salón del banquete (v12.63): suelo, muros con arcos, columnas, estandartes, antorchas, mesas largas con mantel, sillas, platos con comida, velas, barriles, cofre y monedas | Kay Lousberg · KayKit Dungeon Pack 1.1 | CC0 1.0 (dominio público) |
-| `kaykit/Mage.glb`, `Barbarian.glb`, `Ranger.glb`, `Rogue.glb` | La maga es la hechicera del camino (v12.66; `hechicera.webp` es una imagen suya para el cuento); el explorador y la pícara son el rey y la reina; además, aldeanos y bufón del banquete | Kay Lousberg · KayKit Adventurers 2.0 | CC0 1.0 (dominio público) |
-| `kaykit/rig_medium_fiesta.glb` | Animaciones del banquete (aplaudir, saludar, sentarse, saltar…), sacadas de KayKit Character Animations 1.1 solo con lo que se usa | Kay Lousberg · KayKit | CC0 1.0 (dominio público) |
+| `kaykit/Mage.glb`, `Barbarian.glb`, `Ranger.glb`, `Rogue.glb` | Fueron la hechicera, el rey, la reina, los aldeanos y el bufón hasta la v16.8–v18.25; hoy son personajes propios y estos modelos quedan solo de reserva | Kay Lousberg · KayKit Adventurers 2.0 | CC0 1.0 (dominio público) |
+| `kaykit/rig_medium_fiesta.glb` | Animaciones del banquete para los modelos de reserva (KayKit Character Animations 1.1) | Kay Lousberg · KayKit | CC0 1.0 (dominio público) |
 | `mevi.webp` y `juegos/wonderwalk.webp` | Mevi recortada del cartel propio de WONDERWALK (material de mediaservi) y carátula montada con una imagen del propio juego | mediaservi.com | Propio |
 
 ## Inspiración y referencias (v12.67)
