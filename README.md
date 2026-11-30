@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v27.2**
+**Versión actual: v27.3**
 
 ## Cómo se juega
 
@@ -48,7 +48,13 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v27.2)
+## Cambios de la versión actual (v27.3)
+- **KRAZYGOLF SIMULATOR, mandos nuevos:**
+  - Con ratón o dedo: tiras hacia abajo para cargar la fuerza, que se ve en la barra, y empujas hacia arriba para golpear. Si empujas torcido, la bola se curva.
+  - Con teclado o con el mando de la tele, golpe de tres pulsaciones: la primera empieza, la segunda fija la fuerza y la tercera, en la zona verde, saca la bola recta. Si llegas pronto se va a la derecha y si llegas tarde, a la izquierda. La zona verde es más ancha en FÁCIL y más estrecha en DIFÍCIL.
+  - El OK del mando de la tele ya golpea.
+
+## Cambios de la v27.2
 - **PALOTERAPIA:** los zombis, las calabazas y los esqueletos que vienen andando se ven a su tamaño junto al fondo, con los pies donde estaban. Darles sigue igual de difícil.
 - **CITY RUNNER:** el pastel, la botella y la caca pasan a medir lo que tocan junto a la corredora.
 - **SHATEKI:** el rifle 3D sale siempre en primer plano, también en el modo ligero; antes ahí se veía un rifle de recambio que parecía apoyado entre las baldas.
