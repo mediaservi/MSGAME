@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v24.9**
+**Versión actual: v25.0**
 
 ## Cómo se juega
 
@@ -31,7 +31,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 - **LA FORTUNA:** ruleta de premios para eventos, con existencias reales.
 - **BOLERA:** bolos con física real y pantallas con visuales.
 - **PATOPESCA:** la pesca de patitos de la feria.
-- **ENCESTA:** cinco modos en un cartucho: BALLHOP (rampa con aros, con música dinámica), BASKET (canasta de recreativa), STREET (cancha de barrio con tus grafitis de GRAFFER), MUERTE SÚBITA (un balón cada vez, un fallo y fuera) y TRIPLES (concurso desde cinco posiciones con balón dorado).
+- **ENCESTA:** seis modos en un cartucho: BALLHOP (rampa con aros, con música dinámica), BASKET (canasta de recreativa), STREET (cancha de barrio con tus grafitis de GRAFFER), MUERTE SÚBITA (un balón cada vez, un fallo y fuera) TRIPLES (concurso desde cinco posiciones con balón dorado) y 4 EN RAYA (encesta tus fichas contra la máquina).
 - **SHATEKI:** galería de tiro japonesa en 3D con rifle de corchos; solo te llevas lo que cae del estante.
 - **WONDERWALK** *(en desarrollo)*: paseo hasta el castillo buscando los objetos de tu lista.
 - **KRAZYGOLF** *(en desarrollo)*: minigolf clásico en 3D o en modo KRAZY.
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v24.9)
+## Cambios de la versión actual (v25.0)
+- **ENCESTA · nuevo modo 4 EN RAYA:** partida por turnos contra la máquina. La canasta recorre siete columnas; al lanzar se queda quieta y, si encestas, tu ficha roja cae en esa columna de un tablero de 7 × 6 que se ve en pantalla (a la izquierda en horizontal y arriba en vertical), con la caída animada y una flecha que marca la columna. La máquina elige columna (si puede, gana; si no, suele taparte), espera a que la canasta llegue y tira con su propio pulso, más fino en DIFÍCIL; su balón es dorado. Tienes un reloj de tiro (15 s en FÁCIL, 12 en NORMAL y 9 en DIFÍCIL). Gana quien haga cuatro en línea; si el tablero se llena, empate. Puntos: 10 por cada ficha tuya, 100 por ganar y 30 por empatar, con tabla de récords propia. Textos en español, inglés y catalán.
+
+## Cambios de la v24.9
 - **ENCESTA · nuevo modo TRIPLES:** concurso de triples desde cinco posiciones alrededor del arco (esquina izquierda, ala izquierda, frente, ala derecha y esquina derecha), con cinco balones en cada una. Cada canasta vale 1 y el balón dorado, el último de cada posición, vale 2: máximo 30 puntos. La canasta se desplaza sola a cada posición y el rótulo grande anuncia cuál es. Hay 60 segundos (75 en FÁCIL, 50 en DIFÍCIL); si completas las cinco posiciones antes, termina. El fondo se convierte en un videowall LED de pabellón con un ecualizador que late con la música y dos cintas LED que corren con la posición, el balón y el marcador, y que se encienden en dorado al encestar. Tabla de récords propia. Textos en español, inglés y catalán.
 
 ## Cambios de la v24.8
