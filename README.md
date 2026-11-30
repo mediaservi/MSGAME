@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v25.8**
+**Versión actual: v25.9**
 
 ## Cómo se juega
 
@@ -48,7 +48,12 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v25.8)
+## Cambios de la versión actual (v25.9)
+- **PUNTERÍA y PALOTERAPIA, menú del monitor al día:** a la izquierda sale su carátula global, la nueva que las agrupa, y no la de la variante que estuviera elegida por defecto.
+- **Tarjetas de variante nuevas:** cada escenario o temática es un banner con la captura real de fondo, un héroe del propio juego a la izquierda y el rótulo de la variante con su letra y sus colores de siempre (WESTERN, ZOMBIELAND, HALLOWEEN…). Fuera los emojis.
+- **Hay que elegir la variante:** si pulsas JUGAR sin haber elegido escenario o temática, el juego no arranca con la de por defecto: se queda en el paso 2 con todas las variantes a la vista y el aviso «Elige el escenario para jugar». Al tocar una, arranca con ella.
+
+## Cambios de la v25.8
 - **Los ladrones ya no van a saltos:** su animación de andar sigiloso traía el avance dentro; la cadera iba hacia delante y, al repetirse, volvía de golpe atrás. Ahora andan en el sitio y el juego los mueve al ritmo de su paso, así que no patinan.
 - **WONDERWALK, un solo rótulo en todas partes:** el blanco caligráfico del juego (Berkshire Swash con volumen) pasa a la carátula, al monitor y al menú de MSGAME y al póster del juego en MSP-KLUB. Sustituye al rótulo dorado de piedra. El dibujo de la carátula no cambia.
 - **Mevi lleva la varita bien cogida:** los dedos se cierran hacia la palma (antes se doblaban hacia el dorso y la mano quedaba al revés) y la muñeca gira para que la varita quede de pie y no se le meta en la cabeza.
