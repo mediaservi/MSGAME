@@ -50,7 +50,7 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 
 ## Cambios de la versión actual (v26.1)
 - **WONDERWALK, Mevi empuña la varita con su propia mano:** el guante se cierra en un puño de verdad (dedos hacia la palma, pulgar arriba) y la varita pasa por dentro. La muñeca se coloca sola para llevarla de pie, algo vencida hacia fuera y hacia delante, y la inclina al frente al lanzar un rayo: ya no se le mete en la cara ni sale atravesada. Sin varita, la mano vuelve a estar abierta.
-- **WONDERWALK, pirotecnia:** mientras la grabación de los fuegos se descarga ya no suena la pirotecnia sintetizada antigua; esa queda solo de reserva por si la grabación falla.
+- **WONDERWALK, pirotecnia:** la grabación de los fuegos se descarga al abrir el juego, así que suena desde los primeros cohetes del cuento. Ya no se cuela la pirotecnia sintetizada antigua mientras carga; esa queda solo de reserva por si la grabación falla.
 
 ## Cambios de la v26.0
 - **PUNTERÍA, jefes nuevos en los seis escenarios** (muñecos 3D de Josep, sin fondo): EL SHERIFF con dos revólveres (WESTERN), la nave nodriza con su piloto y sus láseres (GALAXY), el fantasma de gelatina (HAUNTED), el oso rugiendo (ALPINE) y el helicóptero que dispara (WARFRONT). El sheriff y el fantasma caminan; los demás van cambiando de pose.
