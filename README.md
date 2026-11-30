@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v25.9**
+**Versión actual: v26.0**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v25.9)
+## Cambios de la versión actual (v26.0)
+- **PUNTERÍA, los que andan pisan el suelo:** zombis, esqueleto, rata, perro y demás personajes animados que caminan apoyan en cada paso el pie más bajo justo sobre su sombra. Antes flotaban un palmo por encima.
+
+## Cambios de la v25.9
 - **REGLAS y CÓMO SE JUEGA dicen la modalidad:** debajo del título sale el juego con la variante elegida, por ejemplo «PUNTERÍA · ZOMBIELAND» o «PALOTERAPIA · HALLOWEEN».
 - **PUNTERÍA y PALOTERAPIA, menú del monitor al día:** a la izquierda sale su carátula global, la nueva que las agrupa, y no la de la variante que estuviera elegida por defecto.
 - **Tarjetas de variante nuevas:** cada escenario o temática es un banner con la captura real de fondo, un héroe del propio juego a la izquierda y el rótulo de la variante con su letra y sus colores de siempre (WESTERN, ZOMBIELAND, HALLOWEEN…). Fuera los emojis.
