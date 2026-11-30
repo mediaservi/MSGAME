@@ -3960,7 +3960,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '27.4';
+    const APP_VERSION = '27.5';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -7097,7 +7097,7 @@ body.gm-modos #gmUI{display:none!important}
           else if (TRI) { if (g.msgT > 0 && g.rack === 0) { txt(TT(TP[Math.min(g.pos, 4)][2]), W / 2, H * .42, Math.round(Math.min(H / 12, W / 16)), '#ffd23f', 'center', '#ff8a00'); txt(TT('POSICIÓN') + ' ' + (Math.min(g.pos, 4) + 1) + '/5', W / 2, H * .5, Math.round(Math.min(H / 26, W / 30)), '#fff', 'center'); } else if (g.rack === 4 && !g.moving) txt(TT('¡BALÓN DORADO! VALE 2'), W / 2, H * .3, Math.round(Math.min(H / 26, W / 22)), '#ffd23f', 'center', '#ff8a00'); }
           else if (g.msgT > 0) txt(TT('¡NIVEL') + ' ' + (g.lv + 1) + '!', W / 2, H * .42, Math.round(H / 10), '#56f700', 'center', '#56f700');
           if (TRI && g.t < 5 && !g.shots) txt(TT('CINCO POSICIONES · EL BALÓN DORADO VALE DOBLE'), W / 2, H * .3, Math.round(Math.min(H / 30, W / 20)), '#ffd23f', 'center', '#ff8a00');
-          if (MUERTE && g.t < 5 && !g.hits) txt(TT('UN BALÓN CADA VEZ · UN FALLO Y FUERA'), W / 2, H * .3, Math.round(Math.min(H / 30, W / 20)), '#ffd23f', 'center', '#ff3b3b');
+          if (MUERTE && g.t < 5 && !g.hits) txt(TT('UN BALÓN CADA VEZ · UN FALLO Y FUERA'), W / 2, W < H ? H * .21 : H * .3,   /* v27.5 · de pie, por encima de la recreativa: antes tapaba su marcador */ Math.round(Math.min(H / 30, W / 20)), '#ffd23f', 'center', '#ff3b3b');
           if (g.t < 5 && g.lv === 0 && g.st === 'aim') txt(TT(pad.src === 'phone' ? 'APUNTA Y PULSA «LANZAR» DOS VECES: FUERZA Y LANZAMIENTO' : W < H ? 'DESLIZA HACIA ARRIBA PARA LANZAR' : GU_TOUCH ? 'APUNTA CON ◀ ▶ Y PULSA «LANZAR» DOS VECES · O DESLIZA HACIA ARRIBA' : 'APUNTA · OK / CLIC: FUERZA · OK / CLIC: LANZAR · O DESLIZA HACIA ARRIBA'), W / 2, H * (GU_TOUCH && W < H ? .8 : .94), Math.round(Math.min(H / 44, W / 26)), '#fff', 'center');   /* v24.2 · en el móvil de pie, por encima de los botones táctiles (los pisaban) */  ticketDraw(g); };
         return g; }
       /* v12.43 · BEAT RACER en 3D (RUNNER y DIRTY): el módulo packs/racer/racer3d.js y sus modelos se cargan al jugar; mientras llegan, se juega en 2D */
