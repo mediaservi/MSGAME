@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v25.6**
+**Versión actual: v25.7**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v25.6)
+## Cambios de la versión actual (v25.7)
+- **WONDERWALK, la varita de la carátula también en el juego:** la varita 3D de Mevi pasa a ser la de la carátula, una rama de dos hebras trenzadas con una horquilla arriba que sujeta un cristal violeta con su brillo. Antes era una varita recta de madera con anillas de oro y punta blanca. Como el cuento de la intro se rueda con el mismo modelo, la entrega de la hechicera, el primer plano y el paseo la enseñan igual que la carátula.
+
+## Cambios de la v25.6
 - **WONDERWALK estrena rótulo** (Nano Banana, aprobado por Josep): letras de piedra dorada de castillo con un remolino de magia verde y violeta que sale de la varita, y la cinta «EL CAMINO AL CASTILLO». En la carátula va arriba, sobre la luna, y ya no tapa la cara de Mevi. El mismo rótulo sale en el monitor y en la cabecera del menú. El cartel apaisado sigue en las pantallas de la BOLERA.
 
 ## Cambios de la v25.5
