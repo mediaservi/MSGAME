@@ -49,6 +49,8 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
 ## Cambios de la versión actual (v26.0)
+- **PUNTERÍA, jefes nuevos en los seis escenarios** (muñecos 3D de Josep, sin fondo): EL SHERIFF con dos revólveres (WESTERN), la nave nodriza con su piloto y sus láseres (GALAXY), el fantasma de gelatina (HAUNTED), el oso rugiendo (ALPINE) y el helicóptero que dispara (WARFRONT). El sheriff y el fantasma caminan; los demás van cambiando de pose.
+- **Hombre lobo y avión nuevos:** el hombre lobo de ZOMBIELAND y el avión de WARFRONT (biplaza con artillero) sustituyen a los dibujos anteriores.
 - **ZOMBIELAND, jefe nuevo (prueba):** EL ZOMBI GIGANTE deja de ser un emoji: es el muñeco 3D de Josep (bata de laboratorio y piel radiactiva), sin fondo, que pasa de pose en pose (amenaza, ruge, puñetazos) con un pequeño golpe en cada cambio con fundido, respira y avanza por el suelo a pasos pesados.
 - **PUNTERÍA, los que andan pisan el suelo:** zombis, esqueleto, rata, perro y demás personajes animados que caminan apoyan en cada paso el pie más bajo justo sobre su sombra. Antes flotaban un palmo por encima.
 
