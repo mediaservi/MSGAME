@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v25.7**
+**Versión actual: v25.8**
 
 ## Cómo se juega
 
@@ -48,13 +48,16 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v25.7)
-- **WONDERWALK, la varita de la carátula también en el juego:** la varita 3D pasa a ser la de la carátula, una rama de dos hebras trenzadas con una horquilla arriba que sujeta un cristal violeta con su brillo. Antes era una varita recta de madera con anillas de oro y punta blanca. La hechicera entrega esa misma varita en el cuento, así que el primer plano, la entrega y el paseo la enseñan igual que la carátula.
+## Cambios de la versión actual (v25.8)
 - **Mevi cierra la mano alrededor de la varita:** los dedos de su propio guante se curvan hasta hacer un puño y la rama pasa en diagonal por dentro, sin piezas añadidas. Antes la varita le salía de la mano abierta como un dedo más. Sin la varita, la mano vuelve a estar abierta.
 - **El altavoz silencia todo:** música, efectos y voz, en todas las pantallas del juego. Antes solo callaba la voz del cuento. También obedece al silencio de la consola MSGAME.
 - **Los ladrones del cuento andan seguidos:** siguen un recorrido suave y giran poco a poco al meterse en el bosque. Antes avanzaban a tramos y giraban de golpe.
 - **Los ladrones encapuchados ya pisan el suelo:** en el cuento andaban unos 65 cm por el aire, porque su altura se medía con el modelo en reposo. Ahora se mide con los pies ya animados.
 - **En el cuento, los ladrones llegan de frente:** vienen andando desde el fondo del camino hacia la cámara y se meten en el bosque. Antes lo cruzaban de lado.
+- **Carga la versión nueva:** dentro de MSGAME, WONDERWALK se pedía con la misma dirección que en la v25.7 y el navegador podía seguir enseñando la copia guardada. Ahora se pide con la dirección de la v25.8 y se carga de nuevo.
+
+## Cambios de la v25.7
+- **WONDERWALK, la varita de la carátula también en el juego:** la varita 3D pasa a ser la de la carátula, una rama de dos hebras trenzadas con una horquilla arriba que sujeta un cristal violeta con su brillo. Antes era una varita recta de madera con anillas de oro y punta blanca. La hechicera entrega esa misma varita en el cuento, así que el primer plano, la entrega y el paseo la enseñan igual que la carátula.
 
 ## Cambios de la v25.6
 - **WONDERWALK estrena rótulo** (Nano Banana, aprobado por Josep): letras de piedra dorada de castillo con un remolino de magia verde y violeta que sale de la varita, y la cinta «EL CAMINO AL CASTILLO». En la carátula va arriba, sobre la luna, y ya no tapa la cara de Mevi. El mismo rótulo sale en el monitor y en la cabecera del menú. El cartel apaisado sigue en las pantallas de la BOLERA.
