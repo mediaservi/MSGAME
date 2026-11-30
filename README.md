@@ -52,6 +52,7 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **WONDERWALK, la varita de la carátula también en el juego:** la varita 3D pasa a ser la de la carátula, una rama de dos hebras trenzadas con una horquilla arriba que sujeta un cristal violeta con su brillo. Antes era una varita recta de madera con anillas de oro y punta blanca. La hechicera entrega esa misma varita en el cuento, así que el primer plano, la entrega y el paseo la enseñan igual que la carátula.
 - **Mevi la coge con el puño:** mientras lleva la varita, la mano abierta del modelo se sustituye por un puño con los dedos cerrados alrededor de la rama y el pulgar encima. Antes la varita le salía de la mano como un dedo más.
 - **Los ladrones encapuchados ya pisan el suelo:** en el cuento andaban unos 65 cm por el aire, porque su altura se medía con el modelo en reposo. Ahora se mide con los pies ya animados.
+- **En el cuento, los ladrones llegan de frente:** vienen andando desde el fondo del camino hacia la cámara y se meten en el bosque. Antes lo cruzaban de lado.
 
 ## Cambios de la v25.6
 - **WONDERWALK estrena rótulo** (Nano Banana, aprobado por Josep): letras de piedra dorada de castillo con un remolino de magia verde y violeta que sale de la varita, y la cinta «EL CAMINO AL CASTILLO». En la carátula va arriba, sobre la luna, y ya no tapa la cara de Mevi. El mismo rótulo sale en el monitor y en la cabecera del menú. El cartel apaisado sigue en las pantallas de la BOLERA.
