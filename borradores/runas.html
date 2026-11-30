@@ -68,7 +68,7 @@
   .runa canvas{position:static;width:calc(var(--u)*6);height:calc(var(--u)*6)}
   .runa b{font:700 calc(var(--u)*1.25)/1 BSC,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e8e4ff}
   .modos{display:flex;gap:calc(var(--u)*2.2);font:700 calc(var(--u)*1.35)/1.35 BSC,sans-serif;color:#d8d4ef;text-align:center;max-width:82%}
-  .modos div{flex:1}.modos i{display:block;font-style:normal;font-size:calc(var(--u)*2.3);margin-bottom:calc(var(--u)*.2)}
+  .modos div{flex:1}.modos i{display:block;font-style:normal;font-size:calc(var(--u)*2.3);margin-bottom:calc(var(--u)*.2);color:#e8d8ff}.modos i svg{width:1em;height:1em;filter:drop-shadow(0 0 calc(var(--u)*.3) #b46bff)}
   .fila{display:flex;gap:calc(var(--u)*1.2);align-items:center;margin-top:calc(var(--u)*.6)}
   button{font:700 calc(var(--u)*1.7)/1 BSC,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#14062a;background:linear-gradient(#fff6b0,#ffd23f 55%,#e09a00);border:calc(var(--u)*.22) solid #5a2a00;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.9) calc(var(--u)*2.4);cursor:pointer;box-shadow:0 calc(var(--u)*.4) 0 #5a2a00}
   button:hover,button:focus-visible{outline:calc(var(--u)*.3) solid #3bf3ff;outline-offset:calc(var(--u)*.2)}
@@ -88,9 +88,9 @@
     <div class="sub" data-t="sub"></div>
     <div class="runas" id="leyenda"></div>
     <div class="modos">
-      <div><i>🤏</i><span data-t="mMano"></span></div>
-      <div><i>📱</i><span data-t="mMovil"></span></div>
-      <div><i>🖱️</i><span data-t="mRaton"></span></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 11.5V7a1.5 1.5 0 0 1 3 0v7.5c0 3.6-2.6 6.5-6 6.5-2.2 0-3.6-.9-4.8-2.6L4.4 15.6a1.6 1.6 0 0 1 2.6-1.8L8 15"/></svg></i><span data-t="mMano"></span></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg></i><span data-t="mMovil"></span></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 3v6"/></svg></i><span data-t="mRaton"></span></div>
     </div>
     <div class="fila">
       <div class="cam"><canvas id="cvCam" width="384" height="216"></canvas></div>
