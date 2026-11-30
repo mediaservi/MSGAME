@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v27.0**
+**Versión actual: v27.1**
 
 ## Cómo se juega
 
@@ -48,7 +48,13 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v27.0)
+## Cambios de la versión actual (v27.1)
+- **KRAZYGOLF SIMULATOR, vuelo de verdad:** la bola ya no hace una parábola en el vacío. Tiene aire, sustentación por el efecto y un efecto que se va perdiendo. Cada palo sale con su ángulo y sus revoluciones: el driver sube unos 32 m y cae a unos 40°, y los hierros cortos caen más verticales. El efecto lateral curva la bola sola, más con las maderas, y el viento empuja de verdad.
+- **Bote y rodado con efecto:** el primer bote frena según el efecto y la firmeza del suelo. El driver rueda unos 15-20 m, el hierro 8 se para en 2-3 m y el wedge casi en seco. El green rueda como uno de verdad (velocidad de torneo) y la calle, el rough y la arena frenan cada uno a su medida.
+- **Hoyo reglamentario:** la bola entra si pasa lo bastante despacio por encima de la copa, sin imán. En FÁCIL sigue la ayuda de siempre.
+- **A paso fijo:** en una tele lenta la bola vuela a su velocidad real, no a cámara lenta.
+
+## Cambios de la v27.0
 - **DUSTY RUN, ruedas que se ven girar:** el todoterreno lleva tacos en la banda de rodadura, así que desde atrás se ve rodar la rueda. En la versión 2D, la goma lleva un dibujo en V bien marcado que corre con la velocidad.
 
 ## Cambios de la v26.9
