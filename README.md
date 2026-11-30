@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v25.4**
+**Versión actual: v25.5**
 
 ## Cómo se juega
 
@@ -48,7 +48,14 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v25.4)
+## Cambios de la versión actual (v25.5)
+- **Carteles en todas partes:** WONDERWALK, MEVILAND, EK CHUAH, DIANA, RUNAS, LA FORTUNA y KRAZYGOLF muestran su cartel en los menús, las tablas de récords y las tarjetas para compartir. Antes salía un dibujo genérico (WONDERWALK enseñaba calabazas y un sable).
+- **RUNAS, más a la vista:**
+  - En la estantería pasa a la balda de arriba de la derecha, la que se ve entera.
+  - En las listas de juegos va justo después de MEVILAND, EK CHUAH y WONDERWALK.
+  - Mevi lo recomienda entre los juegos estrella («¿Te atreves con las runas?», «¡Magia nórdica!»), en español, inglés y catalán.
+
+## Cambios de la v25.4
 - **PUNTERÍA, un solo cartucho con carátula definitiva** (Nano Banana, aprobada por Josep):
   - Rótulo PUNTERÍA en chapa de feria con bordes dorados, remaches y agujeros de bala; los aros de una sola diana, en melocotón pastel, cruzan las letras como arcos suaves. El acento de la Í es un punto de mira de neón. Debajo, la placa «6 ESCENARIOS».
   - Escena: feria nocturna con nuestros personajes: el bandido del oeste con su revólver, la chica zombi, el soldado, el platillo con el marcianito y el abuelo, que no va armado: lleva su cayado de pastor, porque es a quien hay que defender.
