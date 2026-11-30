@@ -28,3 +28,9 @@ Todos descargados de Pixabay (licencia de contenido de Pixabay: uso libre, tambi
 | cargador | gun-reload-504026 | dragon-studio |
 | avion | small-propeller-plane-flyby-341994 | kalsstockmedia |
 | cascotes | explosion-with-debris-494320 | dragon-studio |
+
+## Animales y lata dibujados por Josep (v26.9)
+
+Hojas de sprites de Josep para mediaservi.com (fondo azul), recortadas, giradas para mirar a la izquierda y montadas en tiras en `juegos/hit3d/`: gato negro (`m-gato-anim`), perro (`m-perro2-anim`), rata (`m-rata-anim`), murciélago (`m-murcielago-anim`), lata (`m-lata-anim`), águila (`aguila-vuela`), lobo (`m-lobo2-anim`), jabalí (`m-jabali2-anim`), oso (`oso2-anim`), hombre lobo (`hlobo-anim`) y armiño (`armino-anim`). Cada tira lleva primero los fotogramas en movimiento y después los de caer; en lobo, jabalí, oso, hombre lobo y águila la caída se ha hecho girando o aplastando su último fotograma.
+
+Desde esta versión, los personajes de Robert Pinero (ZOMBIELAND) y los animales de Quaternius (lobo, zorro y perros) solo se ven de reserva mientras cargan las tiras nuevas.

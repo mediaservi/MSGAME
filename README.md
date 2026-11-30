@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v26.8**
+**Versión actual: v26.9**
 
 ## Cómo se juega
 
@@ -48,7 +48,12 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v26.8)
+## Cambios de la versión actual (v26.9)
+- **PUNTERÍA, animales nuevos de Josep:** el gato negro, el perro, la rata, el murciélago, la lata, el águila, el lobo, el jabalí, el oso y el hombre lobo son ahora los dibujos de Josep, animados: andan, corren o vuelan y, al darles, caen. La lata salta y rueda con el impacto. El oso va de pie, a su tamaño junto al abuelo.
+- **ALPINE, el armiño:** un animal nuevo, pequeño y rápido.
+- **Créditos de PUNTERÍA al día:** los personajes y animales son de mediaservi; Quaternius queda para el fusil y los animales de reserva, y Robert Pinero para los personajes de reserva de ZOMBIELAND.
+
+## Cambios de la v26.8
 - **DUSTY RUN:** en la vista 2D la pista era más ancha que el camino de tierra del fondo y las vallas caían sobre los arbustos; ahora la pista se ciñe al camino.
 - **PATOPESCA:** los patos ya no asoman fuera de la pila por los extremos.
 - **PALOTERAPIA:** la araña cuelga de su hilo en vez de flotar en el aire.
