@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v25.5**
+**Versión actual: v25.6**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v25.5)
+## Cambios de la versión actual (v25.6)
+- **WONDERWALK estrena rótulo** (Nano Banana, aprobado por Josep): letras de piedra dorada de castillo con un remolino de magia verde y violeta que sale de la varita, y la cinta «EL CAMINO AL CASTILLO». En la carátula va arriba, sobre la luna, y ya no tapa la cara de Mevi. El mismo rótulo sale en el monitor y en la cabecera del menú. El cartel apaisado sigue en las pantallas de la BOLERA.
+
+## Cambios de la v25.5
 - **Carteles en todas partes:** WONDERWALK, MEVILAND, EK CHUAH, DIANA, RUNAS, LA FORTUNA y KRAZYGOLF muestran su cartel en los menús, las tablas de récords y las tarjetas para compartir. Antes salía un dibujo genérico (WONDERWALK enseñaba calabazas y un sable).
 - **RUNAS, más a la vista:**
   - En la estantería pasa a la balda de arriba de la derecha, la que se ve entera.
