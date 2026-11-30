@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v26.2**
+**Versión actual: v26.3**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v26.2)
+## Cambios de la versión actual (v26.3)
+- **WONDERWALK, la mano de Mevi rehecha:** el esqueleto de dedos tenía el pulgar enganchado al meñique y el pulgar de verdad pegado a los otros dedos, por eso el puño salía deforme. Modelo nuevo con el pulgar en su sitio y los pesos suavizados: los cuatro dedos se cierran sobre la varita por un lado y el pulgar la rodea por el otro, sin picos ni desgarros en el guante.
+
+## Cambios de la v26.2
 - **WONDERWALK, la mano y la varita ya no se meten en la cabeza de Mevi:** Mevi es cabezona y de brazo corto, y con la varita delante del pecho la mano quedaba bajo la barbilla y la varita cruzaba la cara. Ahora lleva el brazo de la varita abierto hacia su derecha, con la varita de pie al lado de la cabeza y a la vista desde la cámara del paseo; al recibirla de la hechicera la alza por fuera, junto a la cabeza, y al lanzar un rayo la inclina al frente.
 - **Seguro contra atravesar la cabeza:** el juego mide el volumen de la cabeza de Mevi y, en cualquier postura (paseo, rayo, cuento, fiesta), aparta el brazo y vence la varita lo justo para que ni la mano ni la varita entren en ella.
 
