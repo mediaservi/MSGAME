@@ -49,6 +49,7 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
 ## Cambios de la versión actual (v26.0)
+- **ZOMBIELAND, jefe nuevo (prueba):** EL ZOMBI GIGANTE deja de ser un emoji: es el dibujo de Josep (bata de laboratorio y piel radiactiva), sin croma, que cambia de pose con fundido, respira y avanza por el suelo a pasos pesados.
 - **PUNTERÍA, los que andan pisan el suelo:** zombis, esqueleto, rata, perro y demás personajes animados que caminan apoyan en cada paso el pie más bajo justo sobre su sombra. Antes flotaban un palmo por encima.
 
 ## Cambios de la v25.9
