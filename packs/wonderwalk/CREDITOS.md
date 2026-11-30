@@ -9,7 +9,7 @@ Recursos de terceros que usa el juego (carpeta `packs/wonderwalk/`). Lo demás �
 | `sfx/rayo1-3.mp3`, `hielo.mp3`, `fuego.mp3` | Impactos de hechizo (*Basic Spell Impacts*), recortados a 1,5 s | lentikula · [itch.io](https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx) | CC0 1.0 (dominio público), según su página: «I release this pack under a CC0 license, so you can use it in whatever project without attribution» (el zip no trae archivo de licencia; comprobado el 13-11-2026) |
 | `sfx/musica.mp3` | Banda sonora del paseo: «Medieval Folk Music» | watermelon_beats (Pixabay) | Licencia de contenido de Pixabay (uso libre, también comercial, sin atribución obligatoria) |
 | `sfx/cueva.mp3` | Música de las cuevas de sal: «Medieval Happy Music» | Tunetank (Pixabay) | Licencia de contenido de Pixabay (uso libre, también comercial, sin atribución obligatoria) |
-| `sfx/banquete.mp3` | Música del banquete: «Medieval: King’s Feast», según los créditos del propio juego (la fuente no quedó anotada al añadirla; pendiente de confirmar con Josep) | RandomMind | Por confirmar |
+| `sfx/banquete.mp3` | Música del banquete: «Medieval: King’s Feast» (autoría confirmada por Josep el 30-11-2026; la licencia no quedó anotada al añadirla) | RandomMind | Sin anotar |
 | `sfx/varita.mp3`, `sfx/magia.mp3` | Sonido de la varita y de la fiesta: «Healing Magic 2» (entero y recortado) | Yodguard (Pixabay) | Licencia de contenido de Pixabay |
 
 El título usa el tipo de letra **Berkshire Swash** (Astigmatic, SIL Open Font License 1.1), en `fuentes/berkshire-swash.woff2`. El cuento de entrada y los rótulos a pluma usan **Dancing Script** (The Dancing Script Project Authors, SIL Open Font License 1.1), en `fuentes/dancing-script-700.woff2`.
