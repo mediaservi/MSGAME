@@ -17,3 +17,5 @@ Elegidos por Josep en Pixabay (licencia de contenido de Pixabay: uso gratuito, t
 | suspiro.mp3 | «Woman sigh» (freesound_community) | la dama se retira a salvo |
 | risa.mp3 | «Girl laugh» (lexieva) | Annie se asoma |
 | quejido1-4.mp3 | «4 different types of women grunting» (jesuschristisgod) | le das a Annie |
+
+Desde la v27.2, la vaca y el perro del juego son los nuevos de Josep (`juegos/hit3d/vaca-anim.webp` y `m-perro2-anim.webp`); las tiras de vaca y perro de esta carpeta quedan sin uso.
