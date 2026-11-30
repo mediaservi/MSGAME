@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v24.7**
+**Versión actual: v24.8**
 
 ## Cómo se juega
 
@@ -31,7 +31,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 - **LA FORTUNA:** ruleta de premios para eventos, con existencias reales.
 - **BOLERA:** bolos con física real y pantallas con visuales.
 - **PATOPESCA:** la pesca de patitos de la feria.
-- **ENCESTA:** tres modos en un cartucho: BALLHOP (rampa con aros, con música dinámica), BASKET (canasta de recreativa) y STREET (cancha de barrio con tus grafitis de GRAFFER).
+- **ENCESTA:** cuatro modos en un cartucho: BALLHOP (rampa con aros, con música dinámica), BASKET (canasta de recreativa), STREET (cancha de barrio con tus grafitis de GRAFFER) y MUERTE SÚBITA (un balón cada vez, un fallo y fuera).
 - **SHATEKI:** galería de tiro japonesa en 3D con rifle de corchos; solo te llevas lo que cae del estante.
 - **WONDERWALK** *(en desarrollo)*: paseo hasta el castillo buscando los objetos de tu lista.
 - **KRAZYGOLF** *(en desarrollo)*: minigolf clásico en 3D o en modo KRAZY.
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v24.7)
+## Cambios de la versión actual (v24.8)
+- **ENCESTA · nuevo modo MUERTE SÚBITA:** un balón cada vez y un fallo te deja fuera. En cada ronda el aro se mueve más rápido y más lejos; desde la ronda 11 también se acerca y se aleja. Hay reloj de tiro (15 s en FÁCIL, 11 en NORMAL y 8 en DIFÍCIL), con cuenta atrás en grande los últimos segundos. El marcador LED muestra la ronda, el reloj y el récord. Cuenta la racha más larga, con su propia tabla de récords, separada de la de BASKET. En grupo, cada jugador tira hasta que falla y gana la racha más larga. Se juega en la canasta de recreativa, con la luz en rojo. Disponible en español, inglés y catalán.
+
+## Cambios de la v24.7
 - **Carátulas nuevas de WONDERWALK y MEVILAND:** WONDERWALK estrena cartel con Mevi lanzando el remolino mágico, el castillo de Cardona, la luna, la hechicera y el ladrón; en 16:9, con los lados desenfocados para las pantallas de la BOLERA. MEVILAND, con Mevi y el Maestro ante la fuente con la estatua de bronce de Mevi coronada y el castillo al atardecer.
 
 ## Cambios de la v24.6
