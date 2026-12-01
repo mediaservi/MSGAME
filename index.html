@@ -3960,7 +3960,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '29.6';
+    const APP_VERSION = '29.7';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -11182,6 +11182,7 @@ body.gm-modos #gmUI{display:none!important}
       function buildCase(c) { if (CASE.g) S.remove(CASE.g); const g = new T.Group(), lid = new T.Group(); CASE.g = g; CASE.lid = lid; const w = BOX.w, h = BOX.h, inner = toon({ color: 0x2a2833, ht: .8 });
         inkm(rbox(w, h, .012, .005), M.black, 0, 0, -.019, g); plane(w - .024, h - .024, inner, 0, 0, -.0128, g);
         [[-1, 0], [1, 0]].forEach(([s]) => inkm(new T.BoxGeometry(.012, h, .02), M.black, s * (w / 2 - .006), 0, -.003, g)); [[-1], [1]].forEach(([s]) => inkm(new T.BoxGeometry(w - .024, .012, .02), M.black, 0, s * (h / 2 - .006), -.003, g));
+        inkm(new T.CylinderGeometry(.0175, .0175, h - .003, 24), M.black, -w / 2, 0, CASE.HZ, g);   /* v29.7 · el lomo: une la tapa y la base por la bisagra, para que al abrir la caja no quede una rendija por la que se ve el fondo */
         lid.position.set(-w / 2, 0, CASE.HZ); g.add(lid); inkm(rbox(w, h, .018, .005), M.black, w / 2, 0, .009, lid); plane(w - .004, h - .004, MAT.cover[c.i], w / 2, 0, .0186, lid);
         const man = plane(w - .03, h - .03, toon({ map: ctex(manualCanvas(c)), ht: .6 }), w / 2, 0, -.0006, lid); man.rotation.y = Math.PI;
         CASE.CP = new T.Vector3(0, -.02, -.0035); const cart = cartMesh(c); cart.position.copy(CASE.CP); cart.scale.setScalar(CASE.CS); g.add(cart); CASE.cart = cart;
