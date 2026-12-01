@@ -561,6 +561,7 @@ body.gm-modos #gmUI{display:none!important}
 #gmModos .mo-box.ap1 .mo-t{font-size:min(clamp(18px,3.6vh,40px),7.6vw)}#gmModos .mo-box.ap1 .mo-rot img{max-height:clamp(1.6rem,6.5vh,3.6rem)}#gmModos .mo-box.ap1 .mo-vc{min-height:clamp(40px,7.5vh,84px)}#gmModos .mo-box.ap1 .mo-hint{display:none}#gmModos .mo-box.ap1 .mo-row{padding-top:5px;padding-bottom:5px;gap:4px 10px}
 #gmModos .mo-box.ap2 .mo-st:not(:empty){font-size:12px}#gmModos .mo-box.ap2 .mo-vt{margin-bottom:3px}#gmModos .mo-box.ap2 .mo-vc{min-height:clamp(34px,6vh,64px)}#gmModos .mo-box.ap2 .mo-op{flex-direction:row;gap:.4em}#gmModos .mo-box.ap2 .mo-op svg{width:20px;height:20px}#gmModos .mo-box.ap2 .mo-var{padding:4px 8px}
 #gmModos .mo-box:is(.ap1,.ap2) .mo-vc.ball{flex-direction:row;justify-content:center;align-items:center;gap:.35em}#gmModos .mo-box:is(.ap1,.ap2) .mo-vc.ball .mo-vh{position:static;transform:none;height:1.7em;flex:none}
+#gmModos .mo-box.ap2 .mo-vc small{display:none}#gmModos .mo-box.ap2 .mo-vi{font-size:1.4em}#gmModos .mo-box.ap2 .mo-rows{gap:6px}#gmModos .mo-box.ap2 .mo-pl{font-size:clamp(15px,2.4vh,24px)}#gmModos .mo-box.ap2 .mo-st:is(:empty,.ok){display:none}
 #gmModos .mo-nv{grid-area:nv;display:flex;gap:4px;justify-self:end}
 #gmModos .mo-nb{-webkit-appearance:none;appearance:none;margin:0;border:2px solid #1d2b53;border-radius:999px;background:#fffaf0;color:#1d2b53;padding:.32em .7em;font:800 clamp(11px,1.6vh,16px)/1 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;opacity:.75}
 #gmModos .mo-nb[aria-checked="true"]{background:#1d2b53;color:#fff;opacity:1;box-shadow:0 0 0 2px var(--pc)}
@@ -3999,7 +4000,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '30.7';
+    const APP_VERSION = '30.8';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
