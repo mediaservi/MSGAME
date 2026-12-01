@@ -214,16 +214,16 @@ function puntosFigura(tipo, n) { let P;
 function montaFigura() { E.sil.forEach(s => { s.vida = Math.min(s.vida, s.t); }); const n = 14 + 4 * E.J.length, s = Math.min(.27, A * .36); E.fig = { cx: A / 2, cy: .4, s, luz: puntosFigura(CFG.fig, n).map(p => ({ x: A / 2 + p[0] * s, y: .4 + p[1] * s, c: null, t: 0 })) }; E.figOk = false; }
 
 /* ---------------- sonido (cohetes y estallidos sintetizados; música y público de la biblioteca común) ---------------- */
-let M = null, FX = null, ruidoB = null;
+let M = null, FX = null;
 function ctxA() { if (!window.MSAudio) return null; MSAudio.mudo = () => MUDO; MSAudio.despierta(); return MSAudio.ctx || null; }
-function ruido(c) { if (ruidoB) return ruidoB; const b = c.createBuffer(1, c.sampleRate * 1.5, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return ruidoB = b; }
-function sale(v) { const c = ctxA(); if (!c || !MSAudio.bf) return; const t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = ruido(c); f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(700, t); f.frequency.exponentialRampToValueAtTime(3200, t + .55);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32 * (v || 1), t + .05); g.gain.exponentialRampToValueAtTime(.001, t + .7); s.connect(f); f.connect(g); g.connect(MSAudio.bf); s.start(t, R(0, .7), .75); }
-function pum(v, grave) { const c = ctxA(); if (!c || !MSAudio.bf) return; const t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = ruido(c); f.type = 'lowpass'; f.frequency.setValueAtTime(grave ? 900 : 2400, t); f.frequency.exponentialRampToValueAtTime(140, t + .8);
-  g.gain.setValueAtTime(.9 * (v || 1), t); g.gain.exponentialRampToValueAtTime(.001, t + 1.1); s.connect(f); f.connect(g); g.connect(MSAudio.bf); s.start(t, R(0, .3), 1.2);
-  const o = c.createOscillator(), go = c.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(38, t + .35); go.gain.setValueAtTime(.55 * (v || 1), t); go.gain.exponentialRampToValueAtTime(.001, t + .4); o.connect(go); go.connect(MSAudio.bf); o.start(t); o.stop(t + .45); }
-function crepita(v) { const c = ctxA(); if (!c || !MSAudio.bf) return; const t0 = c.currentTime + .25; for (let k = 0; k < 14; k++) { const t = t0 + R(0, .9), s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = ruido(c); f.type = 'highpass'; f.frequency.value = 2500; g.gain.setValueAtTime(.18 * (v || 1), t); g.gain.exponentialRampToValueAtTime(.001, t + .04); s.connect(f); f.connect(g); g.connect(MSAudio.bf); s.start(t, R(0, 1), .05); } }
-function silbido() { const c = ctxA(); if (!c || !MSAudio.bf) return; const t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(2400, t); o.frequency.exponentialRampToValueAtTime(900, t + .9); g.gain.setValueAtTime(.0, t); g.gain.linearRampToValueAtTime(.08, t + .05); g.gain.exponentialRampToValueAtTime(.001, t + .95); o.connect(g); g.connect(MSAudio.bf); o.start(t); o.stop(t + 1); }
+/* v29.8 · pirotecnia grabada (packs/traca/fx, elegida por Josep): la salida del cohete y cuatro estallidos; sustituye al sonido sintetizado */
+const PFX = { b: {} };
+function pfxCarga() { const c = ctxA(); if (!c) return; ['sale', 'pum-1', 'pum-2', 'pum-3', 'pum-4'].forEach(n => { if (PFX.b[n] !== undefined) return; PFX.b[n] = null; fetch('../packs/traca/fx/' + n + '.mp3').then(r => r.arrayBuffer()).then(a => c.decodeAudioData(a)).then(b => { PFX.b[n] = b; }).catch(() => {}); }); }
+function suenaB(n, v, r) { const c = ctxA(), b = PFX.b[n]; if (!c || !b || !MSAudio.bf) { pfxCarga(); return; } const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = r || 1; g.gain.value = v; s.connect(g); g.connect(MSAudio.bf); s.start(); }
+function sale(v) { suenaB('sale', .55 * (v || 1), R(.92, 1.12)); }
+function pum(v, grave) { suenaB('pum-' + (1 + (Math.random() * 4 | 0)), .9 * (v || 1), grave ? R(.8, .88) : R(.95, 1.08)); }
+function crepita() {}
+function silbido() { suenaB('sale', .35, 1.25); }
 /* la traca final, con la grabación de pirotecnia de la biblioteca (packs/wonderwalk/sfx): fondo de cohetes y estallidos sueltos */
 const PIRO = { b: {}, fondo: null };
 function piroCarga() { const c = ctxA(); if (!c) return; ['pirotecnia', 'piro-1', 'piro-2', 'piro-3', 'piro-4', 'piro-5'].forEach(n => { if (PIRO.b[n] !== undefined) return; PIRO.b[n] = null; fetch('../packs/wonderwalk/sfx/' + n + '.mp3').then(r => r.arrayBuffer()).then(a => c.decodeAudioData(a)).then(b => { PIRO.b[n] = b; }).catch(() => {}); }); }
@@ -283,7 +283,7 @@ let AVT = 0;
 function empieza() { if (E.reclamo) saleReclamo(); if (E.fase === 'aviso') return; E.fase = 'aviso'; $('ini').classList.remove('on'); $('fin').classList.remove('on'); try { MSCRED.quita(); } catch (e) {} $('aviso').classList.add('on'); clearTimeout(AVT); AVT = setTimeout(cierraAviso, 9000); }
 function cierraAviso() { if (E.fase !== 'aviso') return; clearTimeout(AVT); $('aviso').classList.remove('on'); arranca(); }
 $('aviso').addEventListener('pointerdown', e => { e.stopPropagation(); setTimeout(cierraAviso, 120); });
-function arranca() { piroCarga(); nuevosJugadores(CFG.n); E.sil = []; E.coh = []; E.txt = []; E.fig = null; E.figOk = false; E.foto = ''; E.t = 0; E.traca = 0; E.cuenta = 3.2; E.fase = 'cuenta'; E.fin = 0; E.ayuda = 7;
+function arranca() { piroCarga(); pfxCarga(); nuevosJugadores(CFG.n); E.sil = []; E.coh = []; E.txt = []; E.fig = null; E.figOk = false; E.foto = ''; E.t = 0; E.traca = 0; E.cuenta = 3.2; E.fase = 'cuenta'; E.fin = 0; E.ayuda = 7;
   for (let k = 0; k < Math.min(5, 2 + CFG.n); k++) nuevaSilueta(); $('ini').classList.remove('on'); $('fin').classList.remove('on'); try { MSCRED.quita(); } catch (e) {} musica('empieza'); manda({ t: 'pts', v: 0 }); bluffy('a', 2); }
 function acaba() { E.fase = 'fin'; musica('final'); if (CFG.noche && M2) setTimeout(() => { try { M2.para(2.5); } catch (e) {} }, 6000); setTimeout(piroPara, 600); const L = E.J.slice().sort((a, b) => b.pts - a.pts);
   $('finTit').textContent = E.J.length > 1 ? (L[0].pts === L[1].pts ? T('empate') : T('gana', { n: L[0].i + 1 })) : T('fin');
@@ -292,13 +292,13 @@ function acaba() { E.fase = 'fin'; musica('final'); if (CFG.noche && M2) setTime
   $('fin').classList.add('on'); $('bOtra').focus(); fx('victoria', { v: .6 });
   try { MSCRED.ficha(LG, { titulo: 'TRACA', puntos: total(), color: '#ffc43a', color2: '#fff1d0', ancho: 20, fuente: 'LG, sans-serif', con: { es: ['Bluffy, el gato del antifaz'], en: ['Bluffy, the masked cat'], ca: ['Bluffy, el gat de l\'antifaç'] },
     refs: { es: ['Las tracas y castillos de fuegos de las fiestas mediterráneas', 'Los pirotécnicos de las fiestas de pueblo'], en: ['The firework displays of Mediterranean festivals', 'Village fiesta pyrotechnicians'], ca: ['Les traques i castells de focs de les festes mediterrànies', 'Els pirotècnics de les festes de poble'] },
-    ilus: ['Bluffy, carátula y rótulo: mediaservi con Nano Banana'], musica: CFG.noche ? [NOCHE[1], NOCHE2[1]] : [TEMA[1]], fx: ['Pirotecnia de la traca final: «Cohetes silbadores, explosiones» · impacrecords · Pixabay', 'Cohetes y estallidos sintetizados en el juego', 'freesound_community · universfield · pw23check · creatorshome · Pixabay'], fuentes: ['Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
+    ilus: ['Bluffy, carátula y rótulo: mediaservi con Nano Banana'], musica: CFG.noche ? [NOCHE[1], NOCHE2[1]] : [TEMA[1]], fx: ['Cohetes y estallidos: dragon-studio · u_xg7ssi08yr · Pixabay', 'Pirotecnia de la traca final: «Cohetes silbadores, explosiones» · impacrecords · Pixabay', 'freesound_community · universfield · pw23check · creatorshome · Pixabay'], fuentes: ['Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
   if (EMB) setTimeout(() => { if (E.fase === 'fin') manda({ t: 'fin', v: total() }); }, 14000); }
 function fin2() { if (EMB) manda({ t: 'fin', v: total() }); }
 
 /* ---------------- modo reclamo (sin jugadores) ---------------- */
 let QRH = false;
-function entraReclamo() { if (E.reclamo) return; E.reclamo = true; E.fase = 'reclamo'; nuevosJugadores(4); E.sil = []; E.fig = null; $('ini').classList.remove('on'); $('reclamo').classList.add('on');
+function entraReclamo() { if (E.reclamo) return; pfxCarga(); E.reclamo = true; E.fase = 'reclamo'; nuevosJugadores(4); E.sil = []; E.fig = null; $('ini').classList.remove('on'); $('reclamo').classList.add('on');
   if (!QRH && window.QRCode) { QRH = true; const u = decodeURIComponent((location.search.match(/[?&]qr=([^&]+)/) || [])[1] || '') || 'https://msgame.mediaservi.com/?juego=traca'; try { new QRCode($('qr'), { text: u, width: 256, height: 256, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} } }
 function saleReclamo() { E.reclamo = false; $('reclamo').classList.remove('on'); E.coh = []; nuevosJugadores(CFG.n); }
 function actividad() { E.quieto = 0; if (E.reclamo) { saleReclamo(); E.fase = 'ini'; $('ini').classList.add('on'); } }
