@@ -3960,7 +3960,7 @@ body.gm-modos #gmUI{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '28.1';
+    const APP_VERSION = '28.2';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -6469,7 +6469,7 @@ body.gm-modos #gmUI{display:none!important}
           if (!isB && (g.st === 'aim' || g.st === 'meter')) { const ax = g.st === 'meter' ? g.ax : aimX(); x.save(); x.setLineDash([6, 8]); x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 2; const a = isB ? P3(0, .2, 0) : P3(ax * .55, .05, .02), b = isB ? P3(ax, .75, 1) : P3(ax * .8, .05, .75); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); x.setLineDash([]); x.restore(); if (isB) { const [X, Y, p] = P3(ax, .75, 1); x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 2; x.beginPath(); x.arc(X, Y, .03 * p, 0, 6.283); x.stroke(); } }
           if (g.st === 'meter') { const s = hudS(), mw = W * .32, mx = W / 2 - mw / 2, my = H * .9; x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(mx - 3, my - 3, mw + 6, s * .9 + 6); const gg = x.createLinearGradient(mx, 0, mx + mw, 0); gg.addColorStop(0, '#56f700'); gg.addColorStop(.7, '#ffd23f'); gg.addColorStop(1, '#ff3b3b'); x.fillStyle = gg; x.fillRect(mx, my, mw * g.meter, s * .9); if (isB) { x.strokeStyle = '#fff'; x.lineWidth = 2; x.strokeRect(mx + mw * .45, my - 2, mw * .1, s * .9 + 4); } txt(TT('FUERZA'), W / 2, my - s * 1.1, s * .55, '#fff', 'center'); }
           hud(g, isB ? '🏀' : TT('BOLAS') + ' ' + g.left);
-          if (g.t < 5 && g.st === 'aim') txt(TT(pad.src === 'phone' ? 'APUNTA Y PULSA «LANZAR» DOS VECES: FUERZA Y LANZAMIENTO' : W < H ? 'DESLIZA HACIA ARRIBA PARA LANZAR' : GU_TOUCH ? 'APUNTA CON ◀ ▶ Y PULSA «LANZAR» DOS VECES · O DESLIZA HACIA ARRIBA' : 'APUNTA · OK / CLIC: FUERZA · OK / CLIC: LANZAR · O DESLIZA HACIA ARRIBA'), W / 2, H * .85, Math.round(Math.min(H / 42, W / 24)), '#fff', 'center');
+          if (g.t < 5 && g.st === 'aim') txt(TT(pad.src === 'phone' ? 'APUNTA Y PULSA «LANZAR» DOS VECES: FUERZA Y LANZAMIENTO' : W < H ? 'DESLIZA HACIA ARRIBA PARA LANZAR' : GU_TOUCH ? 'APUNTA CON ◀ ▶ Y PULSA «LANZAR» DOS VECES · O DESLIZA HACIA ARRIBA' : 'APUNTA · OK / CLIC: FUERZA · OK / CLIC: LANZAR · O DESLIZA HACIA ARRIBA'), W / 2, H * (GU_TOUCH && W < H ? .77 : .85),   /* v28.2 · de pie, por encima de los botones táctiles */ Math.round(Math.min(H / 42, W / 24)), '#fff', 'center');
         };
         return g;
       }
