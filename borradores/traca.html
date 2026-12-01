@@ -130,7 +130,7 @@
 const TX = {
   es: { sub: 'Fuegos artificiales al ritmo de la música', jugar: '¡A jugar!', restablecer: 'Restablecer', jugadores: 'Jugadores y nivel', figura: 'Figura final', modo: 'Modo',
     corazon: 'Corazón', estrella: 'Estrella', logo: 'Logo', normal: 'Normal', noche: 'Nochevieja', facil: 'Fácil', medio: 'Medio', dificil: 'Difícil', jug: 'J{n}',
-    mMovil: 'Móvil: desliza hacia arriba para lanzar y toca para que estalle', mRaton: 'Ratón o dedo: arrastra hacia arriba desde tu mortero y toca para que estalle', mTecla: 'Teclado o mando: flechas para apuntar, mantén Espacio (o A) y suelta',
+    mMovil: 'Móvil: apunta y suelta el dedo donde quieras que estalle', mRaton: 'Ratón o dedo: toca el cielo donde quieras que estalle', ayuda: 'Toca el cielo donde quieras que estalle tu cohete', pts: 'pts', mTecla: 'Teclado o mando: flechas para apuntar, mantén Espacio (o A) y suelta',
     reglas1: 'Haz estallar tus cohetes dentro de las siluetas del cielo', reglas2: 'Al golpe de la música vale el doble', reglas3: 'Al final, encended entre todos la figura gigante',
     golpe: '¡AL GOLPE! ×2', combo: 'COMBO ×{n}', traca: '¡TRACA FINAL!', figTxt: '¡Encended la figura entre todos!', completa: '¡FIGURA COMPLETA! +{n}', feliz: '¡FELIZ AÑO NUEVO!',
     palmera: 'PALMERA', crisantemo: 'CRISANTEMO', fugaces: 'ESTRELLAS FUGACES', tarde: 'Tarde', reclamo: 'Escanea y lanza el tuyo', pausa: 'PAUSA',
@@ -138,7 +138,7 @@ const TX = {
     fin: '¡TRACA!', otra: 'Otra vez', salir: 'Salir', foto: 'Guardar foto', puntos: 'puntos', gana: 'Gana el jugador {n}', empate: '¡Empate!', ya: '¡YA!', listos: '¿Listos?' },
   en: { sub: 'Fireworks to the beat of the music', jugar: 'Play!', restablecer: 'Reset', jugadores: 'Players and level', figura: 'Final figure', modo: 'Mode',
     corazon: 'Heart', estrella: 'Star', logo: 'Logo', normal: 'Normal', noche: "New Year's Eve", facil: 'Easy', medio: 'Medium', dificil: 'Hard', jug: 'P{n}',
-    mMovil: 'Phone: swipe up to launch and tap to burst', mRaton: 'Mouse or finger: drag up from your mortar and tap to burst', mTecla: 'Keyboard or gamepad: arrows to aim, hold Space (or A) and release',
+    mMovil: 'Phone: aim and lift your finger where you want it to burst', mRaton: 'Mouse or finger: tap the sky where you want it to burst', ayuda: 'Tap the sky where you want your rocket to burst', pts: 'pts', mTecla: 'Keyboard or gamepad: arrows to aim, hold Space (or A) and release',
     reglas1: 'Burst your rockets inside the shapes in the sky', reglas2: 'On the beat of the music it counts double', reglas3: 'At the end, light up the giant figure together',
     golpe: 'ON THE BEAT! ×2', combo: 'COMBO ×{n}', traca: 'GRAND FINALE!', figTxt: 'Light up the figure together!', completa: 'FIGURE COMPLETE! +{n}', feliz: 'HAPPY NEW YEAR!',
     palmera: 'PALM TREE', crisantemo: 'CHRYSANTHEMUM', fugaces: 'SHOOTING STARS', tarde: 'Too late', reclamo: 'Scan and launch yours', pausa: 'PAUSE',
@@ -146,7 +146,7 @@ const TX = {
     fin: 'GRAND FINALE!', otra: 'Play again', salir: 'Exit', foto: 'Save photo', puntos: 'points', gana: 'Player {n} wins', empate: "It's a tie!", ya: 'GO!', listos: 'Ready?' },
   ca: { sub: 'Focs artificials al ritme de la música', jugar: 'A jugar!', restablecer: 'Restableix', jugadores: 'Jugadors i nivell', figura: 'Figura final', modo: 'Mode',
     corazon: 'Cor', estrella: 'Estrella', logo: 'Logo', normal: 'Normal', noche: 'Cap d\'any', facil: 'Fàcil', medio: 'Mitjà', dificil: 'Difícil', jug: 'J{n}',
-    mMovil: 'Mòbil: llisca cap amunt per llançar i toca perquè esclati', mRaton: 'Ratolí o dit: arrossega cap amunt des del teu morter i toca perquè esclati', mTecla: 'Teclat o comandament: fletxes per apuntar, mantén Espai (o A) i deixa anar',
+    mMovil: 'Mòbil: apunta i aixeca el dit on vulguis que esclati', mRaton: 'Ratolí o dit: toca el cel on vulguis que esclati', ayuda: 'Toca el cel on vulguis que esclati el teu coet', pts: 'pts', mTecla: 'Teclat o comandament: fletxes per apuntar, mantén Espai (o A) i deixa anar',
     reglas1: 'Fes esclatar els coets dins de les siluetes del cel', reglas2: 'Al cop de la música val el doble', reglas3: 'Al final, enceneu entre tots la figura gegant',
     golpe: 'AL COP! ×2', combo: 'COMBO ×{n}', traca: 'TRACA FINAL!', figTxt: 'Enceneu la figura entre tots!', completa: 'FIGURA COMPLETA! +{n}', feliz: 'BON ANY NOU!',
     palmera: 'PALMERA', crisantemo: 'CRISANTEM', fugaces: 'ESTELS FUGAÇOS', tarde: 'Tard', reclamo: 'Escaneja i llança el teu', pausa: 'PAUSA',
@@ -180,7 +180,7 @@ carga('fondo', '../juegos/traca/fondo.webp'); 'adilop'.split('').forEach(l => ca
 const ok = i => i && i.complete && i.naturalWidth > 0;
 
 /* ---------------- estado ---------------- */
-const E = { luz: { c: '#ffd9a0', v: 0, x: 0, y: 0 }, fase: 'ini', t: 0, dur: 75, pausa: false, J: [], coh: [], par: [], sil: [], txt: [], fig: null, figOk: false, traca: 0, bot: 0, reclamo: false, quieto: 0, flash: 0, bl: { pose: 'a', t: 0 }, foto: '', fin: 0, cuenta: 0, nombre: '' };
+const E = { ayuda: 0, luz: { c: '#ffd9a0', v: 0, x: 0, y: 0 }, fase: 'ini', t: 0, dur: 75, pausa: false, J: [], coh: [], par: [], sil: [], txt: [], fig: null, figOk: false, traca: 0, bot: 0, reclamo: false, quieto: 0, flash: 0, bl: { pose: 'a', t: 0 }, foto: '', fin: 0, cuenta: 0, nombre: '' };
 let CIELO = null, ESTRELLAS = []; const RIM = { c: null };
 for (let i = 0; i < 160; i++) ESTRELLAS.push([Math.random(), Math.random() * .62, R(.4, 1.6), R(0, TAU)]);
 const SUELO = () => .86;   // altura del pretil donde van los morteros (fracción de H)
@@ -242,6 +242,12 @@ function pulso() { let p = null; try { if (M && M.pulso) p = M.pulso(); } catch 
 
 /* ---------------- cohetes y estallidos ---------------- */
 const ESP = ['palmera', 'crisantemo', 'fugaces'];
+/* v29.4 · apuntar tocando: el cohete sale del mortero más cercano y estalla justo donde se toca o se hace clic */
+function apunta(j, tx, ty) { const g = 1.15, y0 = j.y - .03, ty2 = Math.min(ty, j.y - .12), h = Math.max(.06, y0 - ty2), vy = -Math.sqrt(2 * g * h), t = -vy / g; return { vx: (tx - j.x) / t, vy, g, ty: ty2 }; }
+function lanzaA(j, tx, ty, src) { if (E.fase !== 'juego' && E.fase !== 'figura') return; const nv = NIV[j.niv] || NIV.medio; if (E.coh.filter(c => c.j === j && !c.fuera).length >= nv.max) return;
+  const a = apunta(j, tx, ty), c = { j, x: j.x, y: j.y - .03, vx: a.vx, vy: a.vy, g: a.g, t: 0, src: src || '', esp: j.esp, traza: [], aim: true }; j.esp = Math.random() < .14 ? ESP[Math.random() * 3 | 0] : null; E.coh.push(c);
+  sale(1); if (c.esp === 'fugaces') silbido(); for (let k = 0; k < 14; k++) E.par.push({ x: j.x + R(-.01, .01), y: j.y - .02, vx: R(-.15, .15), vy: R(-.25, -.05), v: R(.3, .6), m: .6, c: '#ffd9a0', s: R(1, 2.2), g: .5, d: .9 });
+  manda({ t: 'vib', v: 30 }); bluffy('d', .6); E.ayuda = 0; }
 function lanza(j, ang, pot, src) { if (E.fase !== 'juego' && !E.reclamo && E.fase !== 'traca') return; const nv = NIV[j.niv] || NIV.medio; if (E.coh.filter(c => c.j === j && !c.fuera).length >= nv.max) return;
   const g = 1.15, h = (.2 + pot * .55) * Math.min(1, j.y - .06), vy = -Math.sqrt(2 * g * h), a = lim(ang, -.62, .62);
   const c = { j, x: j.x, y: j.y - .03, vx: Math.tan(a) * -vy * .85, vy, g, t: 0, src: src || '', esp: j.esp, traza: [] }; j.esp = Math.random() < .14 ? ESP[Math.random() * 3 | 0] : null; E.coh.push(c);
@@ -257,7 +263,7 @@ function estalla(c, auto) { if (c.fuera) return; c.fuera = true; const j = c.j, 
   if (E.fase === 'figura' && E.fig && !E.figOk) { const rad = .085 * nv.marg; let n = 0; E.fig.luz.forEach(l => { if (!l.c && Math.hypot(l.x - c.x, l.y - c.y) < rad) { l.c = col; l.t = E.t; n++; } });
     if (n) { const v = n * 50 * (golpe ? 2 : 1); j.pts += v; pop(c.x, c.y - .04, '+' + v, col); if (golpe) pop(c.x, c.y - .09, T('golpe'), '#fff'); bluffy('i', 1); fx('pop', { v: .6 }); }
     if (E.fig.luz.every(l => l.c)) completaFigura(); return; }
-  if (auto && !nv.apice) { j.cad = 0; pop(c.x, c.y - .03, T('tarde'), 'rgba(255,255,255,.7)', .7); return; }
+  if (auto && !nv.apice && !c.aim) { j.cad = 0; pop(c.x, c.y - .03, T('tarde'), 'rgba(255,255,255,.7)', .7); return; }
   let hit = null; for (const s of E.sil) { if (s.hit) continue; const k = s.r * nv.marg, cs = Math.cos(-s.rot), sn = Math.sin(-s.rot), dx = (c.x - s.x) / k, dy = (c.y - s.y) / k; if (dentro(POLI[s.f], dx * cs - dy * sn, dx * sn + dy * cs)) { hit = s; break; } }
   if (!hit) { j.cad = 0; return; }
   j.cad++; const mult = 1 + .5 * Math.min(4, j.cad - 1), base = c.esp ? 200 : 100, v = Math.round(base * (golpe ? 2 : 1) * mult / 10) * 10; j.pts += v; hit.hit = { c: col, t: 0 };
@@ -275,7 +281,7 @@ let AVT = 0;
 function empieza() { if (E.reclamo) saleReclamo(); if (E.fase === 'aviso') return; E.fase = 'aviso'; $('ini').classList.remove('on'); $('fin').classList.remove('on'); try { MSCRED.quita(); } catch (e) {} $('aviso').classList.add('on'); clearTimeout(AVT); AVT = setTimeout(cierraAviso, 9000); }
 function cierraAviso() { if (E.fase !== 'aviso') return; clearTimeout(AVT); $('aviso').classList.remove('on'); arranca(); }
 $('aviso').addEventListener('pointerdown', e => { e.stopPropagation(); setTimeout(cierraAviso, 120); });
-function arranca() { piroCarga(); nuevosJugadores(CFG.n); E.sil = []; E.coh = []; E.txt = []; E.fig = null; E.figOk = false; E.foto = ''; E.t = 0; E.traca = 0; E.cuenta = 3.2; E.fase = 'cuenta'; E.fin = 0;
+function arranca() { piroCarga(); nuevosJugadores(CFG.n); E.sil = []; E.coh = []; E.txt = []; E.fig = null; E.figOk = false; E.foto = ''; E.t = 0; E.traca = 0; E.cuenta = 3.2; E.fase = 'cuenta'; E.fin = 0; E.ayuda = 7;
   for (let k = 0; k < Math.min(5, 2 + CFG.n); k++) nuevaSilueta(); $('ini').classList.remove('on'); $('fin').classList.remove('on'); try { MSCRED.quita(); } catch (e) {} musica('empieza'); manda({ t: 'pts', v: 0 }); bluffy('a', 2); }
 function acaba() { E.fase = 'fin'; musica('final'); setTimeout(piroPara, 600); const L = E.J.slice().sort((a, b) => b.pts - a.pts);
   $('finTit').textContent = E.J.length > 1 ? (L[0].pts === L[1].pts ? T('empate') : T('gana', { n: L[0].i + 1 })) : T('fin');
@@ -299,9 +305,8 @@ function actividad() { E.quieto = 0; if (E.reclamo) { saleReclamo(); E.fase = 'i
 const enW = (cx, cy) => { const r = st.getBoundingClientRect(); return [(cx - r.left) / r.height, (cy - r.top) / r.height]; };
 const GEST = {};
 function cercano(px) { let b = null, d = 1e9; E.J.forEach(j => { const e = Math.abs(j.x - px); if (e < d) { d = e; b = j; } }); return b; }
-function soltar(g, j, src) { const dx = g.x - g.x0, dy = g.y - g.y0, L = Math.hypot(dx, dy);
-  if (dy < -.05 && L > .06) { lanza(j, Math.atan2(dx, -dy), lim((L - .05) / .4, 0, 1), src); return; }
-  if (L < .04) { let b = null, d = 1e9; E.coh.forEach(c => { if (c.fuera || c.src !== src) return; const e = Math.hypot(c.x - g.x, c.y - g.y) + (c.j === j ? 0 : .3); if (e < d) { d = e; b = c; } }); if (b) estalla(b, false); } }
+function soltar(g, j, src) { let b = null, d = .09; E.coh.forEach(c => { if (c.fuera || c.src !== src) return; const e = Math.hypot(c.x - g.x, c.y - g.y); if (e < d) { d = e; b = c; } });
+  if (b) { estalla(b, false); return; } j = cercano(g.x) || j; lanzaA(j, g.x, g.y, src); }
 st.addEventListener('pointerdown', e => { if (e.target.closest('button,.pan.on,#reclamo')) return; actividad(); if (window.MSAudio) MSAudio.despierta(); if (E.fase !== 'juego' && E.fase !== 'figura') return; const [px, py] = enW(e.clientX, e.clientY); GEST[e.pointerId] = { x0: px, y0: py, x: px, y: py, j: cercano(px) }; });
 st.addEventListener('pointermove', e => { const g = GEST[e.pointerId]; if (!g) return; [g.x, g.y] = enW(e.clientX, e.clientY); });
 const suelta = e => { const g = GEST[e.pointerId]; if (!g) return; delete GEST[e.pointerId]; if (g.j) soltar(g, g.j, 'raton'); };
@@ -337,7 +342,7 @@ window.MSBOT = () => { const s = E.sil.find(o => !o.hit) || (E.fig && E.fig.luz.
 /* ---------------- bucle ---------------- */
 let ult = performance.now();
 function paso(dt) {
-  mandos(); E.flash = Math.max(0, E.flash - dt * 1.8); E.luz.v = Math.max(0, E.luz.v - dt * 1.6); E.bl.t -= dt; if (E.bl.t <= 0 && E.bl.pose !== 'a' && E.bl.pose !== 'p') bluffy(E.fase === 'juego' || E.fase === 'figura' ? 'p' : 'a', 99);
+  mandos(); if (E.fase === 'juego' && E.ayuda > 0) E.ayuda -= dt; E.flash = Math.max(0, E.flash - dt * 1.8); E.luz.v = Math.max(0, E.luz.v - dt * 1.1); E.bl.t -= dt; if (E.bl.t <= 0 && E.bl.pose !== 'a' && E.bl.pose !== 'p') bluffy(E.fase === 'juego' || E.fase === 'figura' ? 'p' : 'a', 99);
   E.J.forEach(j => { if (j.cargando) j.carga = Math.min(1, j.carga + dt / 1.1); });
   if (E.fase === 'ini') { E.quieto += dt; if (E.quieto > 25 && !EMB) entraReclamo(); }
   if (E.fase === 'cuenta') { E.cuenta -= dt; if (E.cuenta <= 0) E.fase = 'juego'; }
@@ -361,9 +366,42 @@ function pintaCielo() { if (CIELO && CIELO.w === W && CIELO.h === H) return; con
   /* el fondo pintado: la azotea de noche; el borde del pretil (al 80,5 % de la imagen) queda a la altura de los morteros */
   if (ok(IMG.fondo)) { const i = IMG.fondo, iw = i.naturalWidth, ih = i.naturalHeight, P = .805; let k = Math.max(W / iw, H / ih);
     if (SUELO() * H / (P * k * ih) > 1) k = SUELO() * H / (P * ih); if ((1 - SUELO()) * H > (1 - P) * k * ih) k = (1 - SUELO()) * H / ((1 - P) * ih);
-    const w = iw * k, h = ih * k, y0 = SUELO() * H - P * h, x0 = (W - w) * (A < 1 ? .3 : .5); g.drawImage(i, x0, y0, w, h); }
+    const w = iw * k, h = ih * k, y0 = SUELO() * H - P * h, x0 = (W - w) * (A < 1 ? .3 : .5); g.drawImage(i, x0, y0, w, h); VIVO.monta(g, x0, y0, w, h); }
   CIELO = { c, w: W, h: H }; if (!ok(IMG.fondo)) CIELO.w = -1; }
-function pinta() { pintaCielo(); x.drawImage(CIELO.c, 0, 0, W, H); const U = H, P = pulso();
+/* v29.4 · fondo vivo: luces de las ventanas que titilan (velas en el centro, gente que pasa por delante en el resto), reflejos en el mar y nubes muy suaves */
+const VIVO = { luz: null, tiles: [], mar: null, marC: null, rayas: [], nubes: [], nx: [],
+  monta(g, x0, y0, w, h) { this.luz = null; this.tiles = []; this.mar = null; if (LITE) return; const cw = g.canvas.width, ch = g.canvas.height, k = cw / W;
+    let d; try { d = g.getImageData(0, 0, cw, ch); } catch (e) { return; } const px = d.data, L = document.createElement('canvas'); L.width = cw; L.height = ch; const lg = L.getContext('2d'), ld = lg.createImageData(cw, ch), lp = ld.data;
+    const M = document.createElement('canvas'); M.width = cw; M.height = ch; const mg = M.getContext('2d'), md = mg.createImageData(cw, ch), mp = md.data; let mx0 = 1e9, mx1 = 0, my0 = 1e9, my1 = 0;
+    for (let yy = 0; yy < ch; yy++) { const fy = (yy / k - y0) / h; for (let xx = 0; xx < cw; xx++) { const o = (yy * cw + xx) * 4, r = px[o], gg = px[o + 1], b = px[o + 2], fx = (xx / k - x0) / w;
+      if (fy > .45 && fy < .8) { const lum = .3 * r + .59 * gg + .11 * b, m = Math.min(1, Math.max(0, (lum - 135) / 80)) * Math.min(1, Math.max(0, (r - b - 20) / 60));
+        if (m > 0) { lp[o] = r; lp[o + 1] = gg; lp[o + 2] = b; lp[o + 3] = m * 255; const q = 1 - .35 * m; px[o] = r * q; px[o + 1] = gg * q; px[o + 2] = b * q; } }
+      if (fy > .58 && fy < .72 && fx > .5 && b > r + 12 && .3 * r + .59 * gg + .11 * b < 130) { mp[o] = mp[o + 1] = mp[o + 2] = 255; mp[o + 3] = 255; if (xx < mx0) mx0 = xx; if (xx > mx1) mx1 = xx; if (yy < my0) my0 = yy; if (yy > my1) my1 = yy; } } }
+    g.putImageData(d, 0, 0); lg.putImageData(ld, 0, 0); this.luz = L;
+    const TC = 36, TR = 14, tw = cw / TC, th = ch / TR;
+    for (let r2 = 0; r2 < TR; r2++) for (let c2 = 0; c2 < TC; c2++) { let sum = 0; const sx = Math.floor(c2 * tw), sy = Math.floor(r2 * th), ex = Math.floor((c2 + 1) * tw), ey = Math.floor((r2 + 1) * th);
+      for (let yy = sy; yy < ey; yy += 2) for (let xx = sx; xx < ex; xx += 2) sum += lp[(yy * cw + xx) * 4 + 3]; if (sum < 600) continue;
+      const fx = ((sx + ex) / 2 / k - x0) / w, fy = ((sy + ey) / 2 / k - y0) / h; this.tiles.push({ sx, sy, sw: ex - sx, sh: ey - sy, vela: fx > .46 && fx < .78 && fy > .58 && fy < .84, f: Math.random() * 100, cada: R(6, 16) }); }
+    mg.putImageData(md, 0, 0); if (mx1 > mx0) { this.mar = M; this.marC = document.createElement('canvas'); this.marC.width = cw; this.marC.height = ch; this.rayas = []; for (let n = 0; n < 70; n++) this.rayas.push({ x: R(mx0, mx1), y: R(my0, my1), w: R(6, 26) * k, f: R(0, 6.3), v: R(.6, 1.6) }); } },
+  nubesListas() { if (this.nubes.length) return; for (let n = 0; n < 5; n++) { const c = document.createElement('canvas'); c.width = 480; c.height = 140; const g = c.getContext('2d');
+      for (let b = 0; b < 9; b++) { const cx = R(70, 410), cy = R(55, 95), r = R(35, 70), gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, 'rgba(170,185,230,.20)'); gr.addColorStop(1, 'rgba(170,185,230,0)'); g.fillStyle = gr; g.fillRect(0, 0, 480, 140); }
+      this.nubes.push(c); this.nx.push({ x: Math.random(), y: R(.03, .2), v: R(.004, .01), s: R(.8, 1.5) }); } },
+  pinta(tt, dt) { const k = cv.width / W;
+    // nubes que pasan despacio por el cielo
+    this.nubesListas(); this.nx.forEach((n, i) => { n.x += n.v * (dt || 0); if (n.x > 1.25) n.x = -.35; const c = this.nubes[i], w = W * .32 * n.s, h = w * c.height / c.width; x.globalAlpha = .22 + Math.min(.3, E.flash * 1.5); x.drawImage(c, n.x * W - w / 2, n.y * H, w, h); }); x.globalAlpha = 1;
+    if (!this.luz) return;
+    // luces: velas que titilan en el centro; en el resto, alguna luz que parpadea como si pasara alguien por delante
+    x.save(); x.globalCompositeOperation = 'lighter';
+    this.tiles.forEach(t => { let f; if (t.vela) f = 1 + .45 * Math.sin(tt * 9.1 + t.f) * Math.sin(tt * 5.3 + t.f * 1.7) + .2 * Math.sin(tt * 13 + t.f);
+      else { const ph = (tt + t.f) % t.cada; f = 1 + .06 * Math.sin(tt * .7 + t.f); if (ph < .7) f *= .15 + .85 * Math.abs(Math.cos(ph / .7 * Math.PI)); }
+      x.globalAlpha = Math.max(0, Math.min(1, .35 * f)); x.drawImage(this.luz, t.sx, t.sy, t.sw, t.sh, t.sx / k, t.sy / k, t.sw / k, t.sh / k); });
+    x.restore();
+    // reflejos en el mar, que toman el color de los estallidos
+    if (this.mar) { const g = this.marC.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, this.marC.width, this.marC.height); const col = E.luz.v > .05 ? E.luz.c : '#cfe2ff';
+      this.rayas.forEach(r => { const a = Math.pow(Math.max(0, Math.sin(tt * r.v + r.f)), 3); if (a < .02) return; g.globalAlpha = a * (.5 + Math.min(.5, E.luz.v)); g.fillStyle = col; g.fillRect(r.x + Math.sin(tt * .8 + r.f) * 6 * k, r.y, r.w, Math.max(1, 1.6 * k)); });
+      g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(this.mar, 0, 0); x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .7; x.drawImage(this.marC, 0, 0, W, H); x.restore(); } } };
+let ULT2 = performance.now();
+function pinta() { pintaCielo(); x.drawImage(CIELO.c, 0, 0, W, H); const U = H, P = pulso(); { const n = performance.now(); VIVO.pinta(n / 1000, Math.min(.1, (n - ULT2) / 1000)); ULT2 = n; }
   // estrellas
   x.fillStyle = '#fff'; const tt = performance.now() / 1000; ESTRELLAS.forEach(s => { x.globalAlpha = .15 + .2 * Math.sin(tt * 1.3 + s[3]); x.fillRect(s[0] * W, s[1] * H, s[2], s[2]); }); x.globalAlpha = 1;
   if (E.flash > 0) { x.fillStyle = 'rgba(255,230,190,' + (E.flash * .35) + ')'; x.fillRect(0, 0, W, H * SUELO()); }
@@ -380,30 +418,41 @@ function pinta() { pintaCielo(); x.drawImage(CIELO.c, 0, 0, W, H); const U = H, 
   E.par.forEach(p => { const a = Math.min(1, p.v / (p.m * .5)) * (p.tw ? (.6 + .4 * Math.sin(p.v * 40)) : 1); if (a <= 0) return; x.globalAlpha = a; x.strokeStyle = p.c; x.lineWidth = p.s; x.beginPath(); const q = p.tr ? 3 : 1.4; x.moveTo((p.px || p.x) * U - (p.x - (p.px || p.x)) * U * (q - 1), (p.py || p.y) * U - (p.y - (p.py || p.y)) * U * (q - 1)); x.lineTo(p.x * U, p.y * U); x.stroke(); });
   E.coh.forEach(c => { x.globalAlpha = 1; x.strokeStyle = c.esp ? '#ffffff' : c.j.c; x.lineWidth = Math.max(2, U * .004); x.beginPath(); c.traza.forEach((p, i) => i ? x.lineTo(p[0] * U, p[1] * U) : x.moveTo(p[0] * U, p[1] * U)); x.stroke(); x.fillStyle = '#fff'; x.beginPath(); x.arc(c.x * U, c.y * U, U * .006, 0, TAU); x.fill(); });
   x.restore(); x.globalAlpha = 1;
+  /* el filo del pretil recoge la luz de cada estallido: más fuerte debajo de la explosión y apagándose hacia los lados */
+  if (E.luz.v > .02) { const yS = H * SUELO(), cx = E.luz.x * U, a = Math.min(1, E.luz.v), rad = W * .55, gr = x.createRadialGradient(cx, yS, 0, cx, yS, rad); gr.addColorStop(0, E.luz.c); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = a * .75; x.fillStyle = gr; x.fillRect(0, yS - Math.max(2, H * .004), W, Math.max(4, H * .012)); x.globalAlpha = a * .22; x.fillRect(0, yS, W, H * .07); x.restore(); }
   // morteros
   E.J.forEach(j => { const mx = j.x * U, my = j.y * U, s = U * .045; x.save(); x.translate(mx, my);
-    x.fillStyle = '#3a2a1e'; x.fillRect(-s * .9, -s * .35, s * 1.8, s * .35); x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(-s * .9, -s * .35, s * 1.8, s * .06);
-    x.rotate(j.ang); const gr = x.createLinearGradient(-s * .4, 0, s * .4, 0); gr.addColorStop(0, '#2a2a30'); gr.addColorStop(.5, '#6d6d78'); gr.addColorStop(1, '#2a2a30'); x.fillStyle = gr; x.fillRect(-s * .38, -s * 1.5, s * .76, s * 1.2);
-    x.fillStyle = j.c; x.fillRect(-s * .42, -s * 1.1, s * .84, s * .22); x.fillStyle = '#111'; x.beginPath(); x.ellipse(0, -s * 1.5, s * .38, s * .1, 0, 0, TAU); x.fill();
-    if (j.esp) { x.strokeStyle = '#fff'; x.lineWidth = 2; x.shadowColor = '#fff'; x.shadowBlur = 10; x.beginPath(); x.ellipse(0, -s * 1.5, s * .48, s * .16, 0, 0, TAU); x.stroke(); x.shadowBlur = 0; }
-    const nv = NIV[j.niv] || NIV.medio; if (j.cargando || (KJ === j.i && E.J.length > 1 && (E.fase === 'juego' || E.fase === 'figura') && Math.abs(j.ang) > .01)) { x.setLineDash([4, 6]); x.strokeStyle = j.c; x.lineWidth = 2; x.globalAlpha = .8; x.beginPath(); x.moveTo(0, -s * 1.6); x.lineTo(0, -s * 1.6 - U * (.08 + (j.carga || 0) * .2)); x.stroke(); x.setLineDash([]); x.globalAlpha = 1; }
+    const bw = x.createLinearGradient(0, -s * .4, 0, 0); bw.addColorStop(0, '#6b4a30'); bw.addColorStop(1, '#3a2617'); x.fillStyle = bw; x.beginPath(); x.roundRect ? x.roundRect(-s * .85, -s * .4, s * 1.7, s * .4, s * .08) : x.rect(-s * .85, -s * .4, s * 1.7, s * .4); x.fill();
+    x.rotate(j.ang);
+    /* tubo en el color del jugador: brillo metálico en vertical */
+    const tg = x.createLinearGradient(-s * .42, 0, s * .42, 0); tg.addColorStop(0, 'rgba(0,0,0,.55)'); tg.addColorStop(.3, 'rgba(255,255,255,.35)'); tg.addColorStop(.45, 'rgba(255,255,255,.1)'); tg.addColorStop(1, 'rgba(0,0,0,.6)');
+    x.fillStyle = j.c; x.beginPath(); x.rect(-s * .4, -s * 1.55, s * .8, s * 1.25); x.fill(); x.fillStyle = tg; x.fill();
+    x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(-s * .46, -s * .52, s * .92, s * .14); x.fillRect(-s * .46, -s * 1.5, s * .92, s * .12);
+    x.fillStyle = '#0b0b10'; x.beginPath(); x.ellipse(0, -s * 1.55, s * .4, s * .11, 0, 0, TAU); x.fill();
+    x.globalCompositeOperation = 'lighter'; x.globalAlpha = .35 + .25 * Math.sin(tt * 3 + j.i); x.fillStyle = j.c; x.shadowColor = j.c; x.shadowBlur = s * .6; x.beginPath(); x.ellipse(0, -s * 1.57, s * .3, s * .07, 0, 0, TAU); x.fill(); x.shadowBlur = 0; x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    if (j.esp) { x.strokeStyle = '#fff'; x.lineWidth = 2; x.shadowColor = '#fff'; x.shadowBlur = 10; x.beginPath(); x.ellipse(0, -s * 1.55, s * .5, s * .16, 0, 0, TAU); x.stroke(); x.shadowBlur = 0; }
+    if (j.cargando) { x.setLineDash([4, 6]); x.strokeStyle = j.c; x.lineWidth = 2; x.globalAlpha = .8; x.beginPath(); x.moveTo(0, -s * 1.6); x.lineTo(0, -s * 1.6 - U * (.08 + (j.carga || 0) * .2)); x.stroke(); x.setLineDash([]); x.globalAlpha = 1; }
     x.restore();
     if (j.cargando) { x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(mx - s, my + s * .15, s * 2, s * .22); x.fillStyle = j.c; x.fillRect(mx - s, my + s * .15, s * 2 * j.carga, s * .22); }
-    if (!E.reclamo && E.fase !== 'ini') { x.font = '400 ' + Math.max(14, U * .032) + 'px LG,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'top'; x.fillStyle = j.c; x.shadowColor = '#000'; x.shadowBlur = 6; x.fillText(String(j.pts), mx, my + s * .45); x.font = '700 ' + Math.max(11, U * .018) + 'px BSC,sans-serif'; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(T('jug', { n: j.i + 1 }) + ' · ' + T(j.niv), mx, my + s * .45 + Math.max(15, U * .034)); x.shadowBlur = 0; } });
-  // guía del gesto (ratón, dedo o móvil)
-  const guias = Object.values(GEST).concat(PAD.g ? [Object.assign({ j: E.J[0] }, PAD.g)] : []);
-  guias.forEach(g => { const j = g.j; if (!j) return; const dx = g.x - g.x0, dy = g.y - g.y0, L = Math.hypot(dx, dy); if (dy > -.03 || L < .04) return; const nv = NIV[j.niv] || NIV.medio, a = lim(Math.atan2(dx, -dy), -.62, .62), pot = lim((L - .05) / .4, 0, 1), h = (.2 + pot * .55) * Math.min(1, j.y - .06);
-    const gg = 1.15, vy = -Math.sqrt(2 * gg * h), vx = Math.tan(a) * -vy * .85, tA = -vy / gg, n = 18, hasta = nv.guia > 0 ? nv.guia : .18; x.fillStyle = j.c;
-    for (let k = 1; k <= n * hasta; k++) { const t = tA * k / n, px = j.x + vx * t, py = j.y - .03 + vy * t + gg * t * t / 2; x.globalAlpha = .9 - k / n * .6; x.beginPath(); x.arc(px * U, py * U, Math.max(2, U * .0045), 0, TAU); x.fill(); } x.globalAlpha = 1; });
+    if (!E.reclamo && E.fase !== 'ini') { x.font = '400 ' + Math.max(14, U * .032) + 'px LG,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'top'; x.fillStyle = j.c; x.shadowColor = '#000'; x.shadowBlur = 6; x.fillText(j.pts + ' ' + T('pts'), mx, my + s * .45); x.font = '700 ' + Math.max(11, U * .018) + 'px BSC,sans-serif'; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(T('jug', { n: j.i + 1 }) + ' · ' + T(j.niv), mx, my + s * .45 + Math.max(15, U * .034)); x.shadowBlur = 0; } });
+  // guía: arco punteado del mortero al punto donde se apunta (ratón, dedo o móvil)
+  const guias = Object.values(GEST).concat(PAD.g ? [Object.assign({}, PAD.g)] : []);
+  guias.forEach(g => { const j = cercano(g.x); if (!j || g.y > j.y - .06) return; const a2 = apunta(j, g.x, g.y), tA = -a2.vy / a2.g, n = 22; x.fillStyle = j.c;
+    for (let k = 1; k <= n; k++) { const t = tA * k / n, px = j.x + a2.vx * t, py = j.y - .03 + a2.vy * t + a2.g * t * t / 2; x.globalAlpha = .35 + .6 * k / n; x.beginPath(); x.arc(px * U, py * U, Math.max(2, U * .004), 0, TAU); x.fill(); }
+    x.globalAlpha = .9; x.strokeStyle = j.c; x.lineWidth = Math.max(2, U * .003); x.beginPath(); x.arc(g.x * U, a2.ty * U, U * .025, 0, TAU); x.stroke(); x.globalAlpha = 1; });
   // Bluffy, el presentador
   const bi = IMG[E.bl.pose] || IMG.a; if (ok(bi)) { const bh = U * (A < 1 ? .16 : .22), bw = bh * bi.naturalWidth / bi.naturalHeight, bx = Math.max(U * .01, E.J.length && E.J[0].x * U - U * .09 - bw), salto = E.bl.pose === 'l' || E.bl.pose === 'o' ? Math.abs(Math.sin(tt * 7)) * U * .025 : Math.sin(tt * 2) * U * .003;
     const px = Math.min(bx, U * .02 + W * .02), py = H * SUELO() - bh * .96 - salto; x.drawImage(bi, px, py, bw, bh);
     /* luz de contra: cada estallido ilumina a Bluffy por la espalda con su color, por el lado de donde viene la luz */
     if (E.luz.v > .02) { const rw = Math.ceil(bw) + 2, rh = Math.ceil(bh) + 2; if (!RIM.c) RIM.c = document.createElement('canvas'); const rc = RIM.c; if (rc.width !== rw || rc.height !== rh) { rc.width = rw; rc.height = rh; } const g = rc.getContext('2d');
-      let lx = E.luz.x * U - (px + bw / 2), ly = Math.min(E.luz.y * U - (py + bh * .3), -bh * .4); const L = Math.hypot(lx, ly) || 1; lx /= L; ly /= L; const k = Math.max(2, bh * .04);
+      let lx = E.luz.x * U - (px + bw / 2), ly = Math.min(E.luz.y * U - (py + bh * .3), -bh * .4); const L = Math.hypot(lx, ly) || 1; lx /= L; ly /= L; const k = Math.max(2, bh * .07);
       g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, rw, rh); g.drawImage(bi, 1, 1, bw, bh); g.globalCompositeOperation = 'destination-out'; g.drawImage(bi, 1 - lx * k, 1 - ly * k, bw, bh);
       g.globalCompositeOperation = 'source-in'; g.fillStyle = E.luz.c; g.fillRect(0, 0, rw, rh);
-      x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = Math.min(1, E.luz.v); x.shadowColor = E.luz.c; x.shadowBlur = bh * .06; x.drawImage(rc, px - 1, py - 1); x.globalAlpha = Math.min(.55, E.luz.v * .45); x.drawImage(rc, px - 1, py - 1); x.restore(); } }
+      x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = Math.min(1, E.luz.v * 1.3); x.shadowColor = E.luz.c; x.shadowBlur = bh * .1; x.drawImage(rc, px - 1, py - 1); x.drawImage(rc, px - 1, py - 1); x.shadowBlur = 0; x.globalAlpha = Math.min(.8, E.luz.v * .7); x.drawImage(rc, px - 1, py - 1); x.restore();
+      /* y un baño suave del color de la luz sobre todo Bluffy */
+      g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, rw, rh); g.drawImage(bi, 1, 1, bw, bh); g.globalCompositeOperation = 'source-in'; g.fillStyle = E.luz.c; g.fillRect(0, 0, rw, rh);
+      x.save(); x.globalCompositeOperation = 'soft-light'; x.globalAlpha = Math.min(.6, E.luz.v * .5); x.drawImage(rc, px - 1, py - 1); x.restore(); } }
   // textos
   x.textAlign = 'center'; x.textBaseline = 'middle';
   E.txt.forEach(t => { const a = Math.min(1, (1.6 - t.t) * 2); x.globalAlpha = a; x.font = '400 ' + Math.max(16, U * .04 * t.k) + 'px LG,sans-serif'; x.lineWidth = Math.max(3, U * .006); x.strokeStyle = 'rgba(0,0,0,.8)'; const yy = (t.y - t.t * .05) * U; x.strokeText(t.s, t.x * U, yy); x.fillStyle = t.c; x.fillText(t.s, t.x * U, yy); }); x.globalAlpha = 1;
@@ -413,6 +462,9 @@ function pinta() { pintaCielo(); x.drawImage(CIELO.c, 0, 0, W, H); const U = H, 
     x.globalAlpha = .25 + P * .75; x.strokeStyle = '#ffd23f'; x.lineWidth = Math.max(2, U * .004); x.beginPath(); x.arc(W / 2, U * .06, fs * (.85 + P * .25), 0, TAU); x.stroke(); x.globalAlpha = 1;
     if (E.fase === 'figura' && !E.figOk) { x.font = '700 ' + Math.max(13, U * .026) + 'px BSC,sans-serif'; x.fillStyle = '#ffd23f'; x.fillText(T('figTxt'), W / 2, U * .12); }
     if (CFG.noche && E.fase !== 'cuenta' && E.dur - E.t <= 10) { const n = Math.max(0, Math.ceil(E.dur - E.t)); x.font = '400 ' + (U * .28) + 'px LG,sans-serif'; x.globalAlpha = .85; x.fillStyle = '#fff'; x.shadowColor = '#ffd23f'; x.shadowBlur = 30; x.fillText(String(n), W / 2, U * .42); x.shadowBlur = 0; x.globalAlpha = 1; } }
+  if ((E.fase === 'juego' || E.fase === 'cuenta') && E.ayuda > 0 && !E.reclamo) { const a = Math.min(1, E.ayuda); x.globalAlpha = a; const fs = Math.max(16, U * .034); x.font = '700 ' + fs + 'px BSC,sans-serif'; const tx = T('ayuda'), tw = x.measureText(tx).width;
+    x.fillStyle = 'rgba(5,6,22,.72)'; x.fillRect(W / 2 - tw / 2 - fs, H * SUELO() - fs * 3.4, tw + fs * 2, fs * 1.9); x.fillStyle = '#ffd23f'; x.fillText(tx, W / 2, H * SUELO() - fs * 2.45);
+    const s0 = E.sil.find(o => !o.hit); if (s0 && E.fase === 'juego') { const r = U * (.03 + .015 * Math.sin(tt * 5)); x.strokeStyle = '#ffd23f'; x.lineWidth = 3; x.beginPath(); x.arc(s0.x * U, s0.y * U, r, 0, TAU); x.stroke(); x.beginPath(); x.arc(s0.x * U, s0.y * U, r * 1.8, 0, TAU); x.globalAlpha = a * .4; x.stroke(); } x.globalAlpha = 1; }
   if (E.fase === 'cuenta') { const n = Math.ceil(E.cuenta - .2); x.font = '400 ' + (U * .14) + 'px LG,sans-serif'; x.fillStyle = '#ffd23f'; x.shadowColor = '#ff8a00'; x.shadowBlur = 24; x.fillText(n > 0 ? String(n) : T('ya'), W / 2, U * .4); x.shadowBlur = 0;
     x.font = '700 ' + Math.max(14, U * .028) + 'px BSC,sans-serif'; x.fillStyle = '#fff'; [T('reglas1'), T('reglas2'), T('reglas3')].forEach((s, k) => x.fillText(s, W / 2, U * (.56 + k * .045))); }
   if (E.pausa) { x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, 0, W, H); x.font = '400 ' + (U * .1) + 'px LG,sans-serif'; x.fillStyle = '#fff'; x.fillText(T('pausa'), W / 2, H / 2); }

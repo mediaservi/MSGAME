@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v29.3**
+**Versión actual: v29.4**
 
 ## Cómo se juega
 
@@ -49,7 +49,13 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v29.3)
+## Cambios de la versión actual (v29.4)
+- **TRACA, más fácil de entender:** se apunta tocando el cielo (o haciendo clic): el cohete sale del mortero más cercano y estalla justo ahí; un arco punteado enseña la trayectoria. Al empezar, un aviso explica cómo se juega y señala la primera silueta.
+- **Morteros nuevos:** tubo vertical del color del jugador, con brillo en la boca; el marcador pone «0 pts».
+- **Fondo nuevo y vivo:** sin las chispas fijas sobre los tejados; las velas del centro titilan, en otras ventanas parece que pasa gente por delante, el mar brilla con reflejos y pasan nubes muy suaves.
+- **Luz de los estallidos:** más visible en Bluffy y también sobre el filo del pretil y en el mar.
+
+## Cambios de la v29.3
 - **Mevi y TRACA:** la tercera recomendación cambia a «¿Fuegos al ritmo de la música? ¡Te espero en TRACA!» (en los tres idiomas) y, en inglés, Mevi pronuncia bien «TRACA».
 
 ## Cambios de la v29.2
