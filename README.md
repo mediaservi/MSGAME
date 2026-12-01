@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v30.6**
+**Versión actual: v30.7**
 
 ## Cómo se juega
 
@@ -49,7 +49,23 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v30.6)
+## Cambios de la versión actual (v30.7)
+
+- **Menú del juego en un solo paso, como en DIANA:** al pulsar JUGAR se abre a pantalla completa «¿Cómo jugáis?» con todo junto:
+  - arriba, las variantes del cartucho con su imagen: arma y temática en PALOTERAPIA, escenario en PUNTERÍA, modo en ENCESTA, bola en la BOLERA, personaje en las carreras y modo en GRAFFER;
+  - en cada jugador, su mando y su nivel (fácil, medio o difícil);
+  - el monitor ya no pide las variantes y JUGAR empieza siempre, sin el paso SIGUIENTE (la pestaña de opciones queda solo para ajustes extra).
+- **Enlazar el móvil en el momento:** si alguien elige Móvil y aún no lo tiene enlazado, no se empieza. Su código QR se hace grande, se avisa de que falta enlazarlo, y lo mismo pasa con «Otra vez» o en el turno siguiente.
+- **BALLHOP:**
+  - se cambia a BASKET o MUERTE SÚBITA tocando o pulsando la máquina de al lado o su rótulo, sin que cuente como tiro;
+  - la bola que se cuela suena (golpe en el agujero y puntos);
+  - las bolas de la bandeja descansan en un canal de verdad, y la que vuelve se ve salir por la boca del fondo y rodar hasta la fila.
+- **Más nitidez en ordenadores normales:**
+  - los niveles de calidad bajan menos (1600, 1280 y 1024 puntos);
+  - el 3D, si va justo, primero quita sombras y como mucho baja un 25 % de resolución;
+  - se escala con suavizado.
+
+## Cambios de la v30.6
 
 - **Volúmenes equilibrados:** se ha medido la sonoridad de cada música y de cada frase de Mevi, y cada archivo se ajusta a la misma referencia.
   - Ya no hay que tocar el volumen al pasar de la sala a un juego: todas las músicas (sala, cartucho, juegos, TRONIK FM y la que suena cuando Mevi enseña un juego) suenan igual de fuertes.

@@ -988,7 +988,8 @@
   "juegos": [
    "todos: sumar puntos",
    "PUNTERÍA y PALOTERAPIA (acierto)",
-   "ENCESTA"
+   "ENCESTA",
+   "BALLHOP (puntos)"
   ]
  },
  "ruleta-clic": {
@@ -1243,7 +1244,8 @@
   "origen": "Pixabay",
   "etiquetas": [],
   "juegos": [
-   "SHATEKI"
+   "SHATEKI",
+   "BALLHOP (bola que cae en un agujero)"
   ]
  },
  "balon-bote-1": {
@@ -1436,8 +1438,7 @@
   "origen": "Pixabay",
   "etiquetas": [],
   "juegos": [
-   "KRAZYGOLF",
-   "BALLHOP (bola que cae en un agujero)"
+   "KRAZYGOLF"
   ]
  },
  "runa-enciende": {

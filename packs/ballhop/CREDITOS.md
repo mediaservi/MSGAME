@@ -15,6 +15,7 @@ Hecha por código (mediaservi), con el aspecto de las recreativas de bolas (aros
 |---|---|---|---|
 | `packs/comun/fx/aro-metal.mp3` | Golpes en los aros y las copas | floraphonic | Pixabay |
 | `packs/comun/fx/pelota-pared-1/2.mp3` | Golpes en barandillas, paredes, red y fondo | freesound_community | Pixabay |
-| `packs/comun/fx/bola-banda.mp3` | La bola cae en un agujero | ribhavagrawal | Pixabay |
+| `packs/comun/fx/premio-cae.mp3` | La bola cae en un agujero (desde v30.7) | freesound_community | Pixabay |
+| `packs/comun/fx/puntos.mp3` | Puntos al colarse la bola (desde v30.7) | liecio | Pixabay |
 | `packs/comun/fx/bolera-retorno.mp3` | La bola vuelve a la bandeja | freesound_community | Pixabay |
 | `sonidos/fx_roll.mp3` | La bola rueda por la madera (en bucle) | Pendiente de confirmar (sonido base de MSGAME, el mismo de BOLERA) | — |
