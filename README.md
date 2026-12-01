@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v28.9**
+**Versión actual: v29.0**
 
 ## Cómo se juega
 
@@ -49,7 +49,13 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v28.9)
+## Cambios de la versión actual (v29.0)
+- **TRACA:**
+  - Bluffy, recortado de nuevo: sin el borde rojo del fondo original.
+  - Luz de contra: cada estallido ilumina a Bluffy por la espalda con el color del cohete, por el lado de donde viene la luz.
+  - Traca final con la grabación de pirotecnia de la biblioteca: fondo de cohetes y estallidos sueltos.
+
+## Cambios de la v28.9
 - **TRACA, juego nuevo:** fuegos artificiales sobre una azotea mediterránea de noche, para 1 a 4 jugadores, cada uno con su mortero y su color.
   - Se lanza deslizando hacia arriba (con el dedo, el ratón o el móvil) y se hace estallar con un toque; con el teclado o el mando, se apunta con las flechas y se mantiene Espacio o A.
   - Puntos al estallar dentro de una silueta (estrella, corazón, círculo, rombo o luna); el doble si coincide con el golpe de la música y combo si se encadenan aciertos. De vez en cuando sale un cohete especial (palmera, crisantemo o estrellas fugaces) que vale más.
@@ -2376,7 +2382,7 @@ Sigue de la v7.3:
 - **Una idea de:** Josep · mediaservi.com
 - **Coworker:** Claude, la IA de Anthropic.
 - **Referencias e inspiración:** las tracas y castillos de fuegos de las fiestas mediterráneas y los pirotécnicos de las fiestas de pueblo.
-- **Assets:** Bluffy, carátula, rótulo y fondo · mediaservi. Música (Pixabay), uno de estos temas al azar: «Disco» · electroanimals, «Disco Party» · atlasaudio y «Disco» · sub_clair; detalle en `packs/musica/CREDITOS.md`. Cohetes, estallidos y chisporroteo, sintetizados en el juego; efectos de público y victoria (Pixabay) · freesound_community, universfield, pw23check y creatorshome; detalle en `packs/comun/fx/fx.json`. Fuentes: Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
+- **Assets:** Bluffy, carátula, rótulo y fondo · mediaservi. Música (Pixabay), uno de estos temas al azar: «Disco» · electroanimals, «Disco Party» · atlasaudio y «Disco» · sub_clair; detalle en `packs/musica/CREDITOS.md`. Traca final: «Cohetes silbadores, explosiones» · impacrecords (Pixabay); detalle en `packs/wonderwalk/CREDITOS.md`. Cohetes, estallidos y chisporroteo, sintetizados en el juego; efectos de público y victoria (Pixabay) · freesound_community, universfield, pw23check y creatorshome; detalle en `packs/comun/fx/fx.json`. Fuentes: Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
 
 ### EL MISTERIO DE EK CHUAH
 - **Dirección directa:** [msgame.mediaservi.com/ekchuah/](https://msgame.mediaservi.com/ekchuah/)

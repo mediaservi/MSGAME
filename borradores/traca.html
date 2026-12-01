@@ -180,8 +180,8 @@ carga('fondo', '../juegos/traca/fondo.webp'); 'adilop'.split('').forEach(l => ca
 const ok = i => i && i.complete && i.naturalWidth > 0;
 
 /* ---------------- estado ---------------- */
-const E = { fase: 'ini', t: 0, dur: 75, pausa: false, J: [], coh: [], par: [], sil: [], txt: [], fig: null, figOk: false, traca: 0, bot: 0, reclamo: false, quieto: 0, flash: 0, bl: { pose: 'a', t: 0 }, foto: '', fin: 0, cuenta: 0, nombre: '' };
-let CIELO = null, ESTRELLAS = [];
+const E = { luz: { c: '#ffd9a0', v: 0, x: 0, y: 0 }, fase: 'ini', t: 0, dur: 75, pausa: false, J: [], coh: [], par: [], sil: [], txt: [], fig: null, figOk: false, traca: 0, bot: 0, reclamo: false, quieto: 0, flash: 0, bl: { pose: 'a', t: 0 }, foto: '', fin: 0, cuenta: 0, nombre: '' };
+let CIELO = null, ESTRELLAS = []; const RIM = { c: null };
 for (let i = 0; i < 160; i++) ESTRELLAS.push([Math.random(), Math.random() * .62, R(.4, 1.6), R(0, TAU)]);
 const SUELO = () => .86;   // altura del pretil donde van los morteros (fracción de H)
 function colocaMorteros() { const n = E.J.length || 1, x0 = Math.max(A * .2, (A < 1 ? .16 : .22) * .8 + .06), x1 = A * (A < 1 ? .87 : .93); E.J.forEach((j, i) => { j.x = n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (n - 1); j.y = SUELO(); }); }
@@ -224,6 +224,12 @@ function pum(v, grave) { const c = ctxA(); if (!c || !MSAudio.bf) return; const 
   const o = c.createOscillator(), go = c.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(38, t + .35); go.gain.setValueAtTime(.55 * (v || 1), t); go.gain.exponentialRampToValueAtTime(.001, t + .4); o.connect(go); go.connect(MSAudio.bf); o.start(t); o.stop(t + .45); }
 function crepita(v) { const c = ctxA(); if (!c || !MSAudio.bf) return; const t0 = c.currentTime + .25; for (let k = 0; k < 14; k++) { const t = t0 + R(0, .9), s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = ruido(c); f.type = 'highpass'; f.frequency.value = 2500; g.gain.setValueAtTime(.18 * (v || 1), t); g.gain.exponentialRampToValueAtTime(.001, t + .04); s.connect(f); f.connect(g); g.connect(MSAudio.bf); s.start(t, R(0, 1), .05); } }
 function silbido() { const c = ctxA(); if (!c || !MSAudio.bf) return; const t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(2400, t); o.frequency.exponentialRampToValueAtTime(900, t + .9); g.gain.setValueAtTime(.0, t); g.gain.linearRampToValueAtTime(.08, t + .05); g.gain.exponentialRampToValueAtTime(.001, t + .95); o.connect(g); g.connect(MSAudio.bf); o.start(t); o.stop(t + 1); }
+/* la traca final, con la grabación de pirotecnia de la biblioteca (packs/wonderwalk/sfx): fondo de cohetes y estallidos sueltos */
+const PIRO = { b: {}, fondo: null };
+function piroCarga() { const c = ctxA(); if (!c) return; ['pirotecnia', 'piro-1', 'piro-2', 'piro-3', 'piro-4', 'piro-5'].forEach(n => { if (PIRO.b[n] !== undefined) return; PIRO.b[n] = null; fetch('../packs/wonderwalk/sfx/' + n + '.mp3').then(r => r.arrayBuffer()).then(a => c.decodeAudioData(a)).then(b => { PIRO.b[n] = b; }).catch(() => {}); }); }
+function piroFondo(seg) { const c = ctxA(), b = PIRO.b.pirotecnia; if (!c || !b || !MSAudio.bf) return; piroPara(); const s = c.createBufferSource(), g = c.createGain(), t = c.currentTime; s.buffer = b; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.85, t + .4); g.gain.setValueAtTime(.85, t + Math.max(.5, seg - 1.2)); g.gain.linearRampToValueAtTime(0, t + seg + .6); s.connect(g); g.connect(MSAudio.bf); s.start(t, R(0, Math.max(0, b.duration - seg - 2)), seg + 1); PIRO.fondo = { s, g }; }
+function piroPara() { if (!PIRO.fondo) return; try { const c = ctxA(), t = c.currentTime; PIRO.fondo.g.gain.cancelScheduledValues(t); PIRO.fondo.g.gain.setTargetAtTime(0, t, .2); PIRO.fondo.s.stop(t + 1); } catch (e) {} PIRO.fondo = null; }
+function piroPum() { const c = ctxA(), b = PIRO.b['piro-' + (1 + (Math.random() * 5 | 0))]; if (!c || !b || !MSAudio.bf) return; const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = R(.5, .9); s.connect(g); g.connect(MSAudio.bf); s.start(); }
 function fx(n, o) { if (!window.MSAudio) return; FX = FX || MSAudio.fx(['../packs/comun/fx/']); try { FX.suena(n, o || {}); } catch (e) {} }
 const TEMAS = [['disco-593401', '«Disco» · electroanimals · Pixabay'], ['disco-617561', '«Disco Party» · atlasaudio · Pixabay'], ['disco-626295', '«Disco» · sub_clair · Pixabay']];
 let TEMA = TEMAS[0];
@@ -245,7 +251,8 @@ function estalla(c, auto) { if (c.fuera) return; c.fuera = true; const j = c.j, 
   const N = Math.round((c.esp === 'crisantemo' ? 150 : c.esp === 'palmera' ? 14 : c.esp === 'fugaces' ? 12 : 85) * (LITE ? .5 : 1));
   for (let k = 0; k < N; k++) { const a = k / N * TAU + R(-.05, .05), v = c.esp === 'palmera' ? R(.32, .4) : c.esp === 'fugaces' ? R(.55, .75) : R(.22, .36) * (k % 3 ? 1 : .7);
     E.par.push({ x: c.x, y: c.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, v: c.esp === 'palmera' ? R(1.6, 2) : R(1.1, 1.6), m: c.esp === 'palmera' ? 2 : 1.4, c: k % 5 ? col : '#fff6d8', s: c.esp === 'palmera' ? 3.2 : c.esp === 'fugaces' ? 2.6 : R(1.4, 2.4), g: c.esp === 'palmera' ? .32 : .22, d: c.esp === 'fugaces' ? .985 : .955, tr: c.esp === 'palmera' || c.esp === 'fugaces' || c.esp === 'crisantemo', tw: c.esp === 'crisantemo' }); }
-  E.flash = Math.max(E.flash, .22); pum(E.reclamo ? .45 : 1, c.esp === 'palmera'); if (c.esp === 'crisantemo' || Math.random() < .4) crepita(E.reclamo ? .5 : 1);
+  E.luz = { c: c.esp ? '#fff3d6' : col, v: Math.min(1.4, (E.luz.v || 0) * .5 + (c.esp ? 1.3 : 1)), x: c.x, y: c.y };
+  E.flash = Math.max(E.flash, .22); if (c.src === 'bot' && E.traca > 0 && Math.random() < .4) piroPum(); pum(E.reclamo ? .45 : 1, c.esp === 'palmera'); if (c.esp === 'crisantemo' || Math.random() < .4) crepita(E.reclamo ? .5 : 1);
   if (E.reclamo || c.src === 'bot') return; manda({ t: 'vib', v: 60 });
   if (E.fase === 'figura' && E.fig && !E.figOk) { const rad = .085 * nv.marg; let n = 0; E.fig.luz.forEach(l => { if (!l.c && Math.hypot(l.x - c.x, l.y - c.y) < rad) { l.c = col; l.t = E.t; n++; } });
     if (n) { const v = n * 50 * (golpe ? 2 : 1); j.pts += v; pop(c.x, c.y - .04, '+' + v, col); if (golpe) pop(c.x, c.y - .09, T('golpe'), '#fff'); bluffy('i', 1); fx('pop', { v: .6 }); }
@@ -258,7 +265,7 @@ function estalla(c, auto) { if (c.fuera) return; c.fuera = true; const j = c.j, 
   bluffy(golpe || c.esp ? 'l' : 'i', 1.1); manda({ t: 'pts', v: total() }); }
 function pop(xx, yy, s, c, k) { E.txt.push({ x: xx, y: yy, s, c, t: 0, k: k || 1 }); }
 const total = () => E.J.reduce((s, j) => s + j.pts, 0);
-function completaFigura() { E.figOk = true; const b = 300; E.J.forEach(j => j.pts += b); pop(A / 2, .74, T('completa', { n: b }), '#ffd23f', 1.3); E.traca = 3.2; bluffy('o', 3); fx('gentio', { v: .55, dur: 5 }); manda({ t: 'pts', v: total() }); setTimeout(foto, 1400); }
+function completaFigura() { E.figOk = true; const b = 300; E.J.forEach(j => j.pts += b); pop(A / 2, .74, T('completa', { n: b }), '#ffd23f', 1.3); E.traca = 3.2; piroFondo(3.6); bluffy('o', 3); fx('gentio', { v: .55, dur: 5 }); manda({ t: 'pts', v: total() }); setTimeout(foto, 1400); }
 function foto() { try { E.foto = cv.toDataURL('image/jpeg', .85); } catch (e) { E.foto = ''; } }
 function bluffy(p, s) { E.bl.pose = p; E.bl.t = s || 1; }
 
@@ -268,16 +275,16 @@ let AVT = 0;
 function empieza() { if (E.reclamo) saleReclamo(); if (E.fase === 'aviso') return; E.fase = 'aviso'; $('ini').classList.remove('on'); $('fin').classList.remove('on'); try { MSCRED.quita(); } catch (e) {} $('aviso').classList.add('on'); clearTimeout(AVT); AVT = setTimeout(cierraAviso, 9000); }
 function cierraAviso() { if (E.fase !== 'aviso') return; clearTimeout(AVT); $('aviso').classList.remove('on'); arranca(); }
 $('aviso').addEventListener('pointerdown', e => { e.stopPropagation(); setTimeout(cierraAviso, 120); });
-function arranca() { nuevosJugadores(CFG.n); E.sil = []; E.coh = []; E.txt = []; E.fig = null; E.figOk = false; E.foto = ''; E.t = 0; E.traca = 0; E.cuenta = 3.2; E.fase = 'cuenta'; E.fin = 0;
+function arranca() { piroCarga(); nuevosJugadores(CFG.n); E.sil = []; E.coh = []; E.txt = []; E.fig = null; E.figOk = false; E.foto = ''; E.t = 0; E.traca = 0; E.cuenta = 3.2; E.fase = 'cuenta'; E.fin = 0;
   for (let k = 0; k < Math.min(5, 2 + CFG.n); k++) nuevaSilueta(); $('ini').classList.remove('on'); $('fin').classList.remove('on'); try { MSCRED.quita(); } catch (e) {} musica('empieza'); manda({ t: 'pts', v: 0 }); bluffy('a', 2); }
-function acaba() { E.fase = 'fin'; musica('final'); const L = E.J.slice().sort((a, b) => b.pts - a.pts);
+function acaba() { E.fase = 'fin'; musica('final'); setTimeout(piroPara, 600); const L = E.J.slice().sort((a, b) => b.pts - a.pts);
   $('finTit').textContent = E.J.length > 1 ? (L[0].pts === L[1].pts ? T('empate') : T('gana', { n: L[0].i + 1 })) : T('fin');
   $('podio').innerHTML = L.map((j, k) => '<div class="' + (k === 0 ? 'p1' : '') + '" style="--c:' + j.c + '"><span>' + T('jug', { n: j.i + 1 }) + '</span><b>' + j.pts + '</b><span>' + T('puntos') + '</span></div>').join('');
   const f = $('foto'); if (E.foto) { f.src = E.foto; f.style.display = 'block'; } else f.style.display = 'none'; $('bFoto').style.display = E.foto ? '' : 'none';
   $('fin').classList.add('on'); $('bOtra').focus(); fx('victoria', { v: .6 });
   try { MSCRED.ficha(LG, { titulo: 'TRACA', puntos: total(), color: '#ffc43a', color2: '#fff1d0', ancho: 20, fuente: 'LG, sans-serif', con: { es: ['Bluffy, el gato del antifaz'], en: ['Bluffy, the masked cat'], ca: ['Bluffy, el gat de l\'antifaç'] },
     refs: { es: ['Las tracas y castillos de fuegos de las fiestas mediterráneas', 'Los pirotécnicos de las fiestas de pueblo'], en: ['The firework displays of Mediterranean festivals', 'Village fiesta pyrotechnicians'], ca: ['Les traques i castells de focs de les festes mediterrànies', 'Els pirotècnics de les festes de poble'] },
-    ilus: ['Bluffy, carátula y rótulo: mediaservi con Nano Banana'], musica: [TEMA[1]], fx: ['Cohetes y estallidos sintetizados en el juego', 'freesound_community · universfield · pw23check · creatorshome · Pixabay'], fuentes: ['Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
+    ilus: ['Bluffy, carátula y rótulo: mediaservi con Nano Banana'], musica: [TEMA[1]], fx: ['Pirotecnia de la traca final: «Cohetes silbadores, explosiones» · impacrecords · Pixabay', 'Cohetes y estallidos sintetizados en el juego', 'freesound_community · universfield · pw23check · creatorshome · Pixabay'], fuentes: ['Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
   if (EMB) setTimeout(() => { if (E.fase === 'fin') manda({ t: 'fin', v: total() }); }, 14000); }
 function fin2() { if (EMB) manda({ t: 'fin', v: total() }); }
 
@@ -330,13 +337,13 @@ window.MSBOT = () => { const s = E.sil.find(o => !o.hit) || (E.fig && E.fig.luz.
 /* ---------------- bucle ---------------- */
 let ult = performance.now();
 function paso(dt) {
-  mandos(); E.flash = Math.max(0, E.flash - dt * 1.8); E.bl.t -= dt; if (E.bl.t <= 0 && E.bl.pose !== 'a' && E.bl.pose !== 'p') bluffy(E.fase === 'juego' || E.fase === 'figura' ? 'p' : 'a', 99);
+  mandos(); E.flash = Math.max(0, E.flash - dt * 1.8); E.luz.v = Math.max(0, E.luz.v - dt * 1.6); E.bl.t -= dt; if (E.bl.t <= 0 && E.bl.pose !== 'a' && E.bl.pose !== 'p') bluffy(E.fase === 'juego' || E.fase === 'figura' ? 'p' : 'a', 99);
   E.J.forEach(j => { if (j.cargando) j.carga = Math.min(1, j.carga + dt / 1.1); });
   if (E.fase === 'ini') { E.quieto += dt; if (E.quieto > 25 && !EMB) entraReclamo(); }
   if (E.fase === 'cuenta') { E.cuenta -= dt; if (E.cuenta <= 0) E.fase = 'juego'; }
   if (E.fase === 'juego' || E.fase === 'figura') { E.t += dt;
     if (E.fase === 'juego' && E.t >= E.dur - 15) { E.fase = 'figura'; montaFigura(); pop(A / 2, .73, T('figTxt'), '#fff', 1.1); bluffy('d', 3); }
-    if (E.t >= E.dur) { E.fase = 'traca'; E.traca = CFG.noche ? 4.5 : (E.figOk ? 2.5 : 3); if (CFG.noche) { pop(A / 2, .3, T('feliz'), '#ffd23f', 2); fx('gentio', { v: .6, dur: 5 }); bluffy('o', 5); } } }
+    if (E.t >= E.dur) { E.fase = 'traca'; E.traca = CFG.noche ? 4.5 : (E.figOk ? 2.5 : 3); piroFondo(E.traca + .6); if (CFG.noche) { pop(A / 2, .3, T('feliz'), '#ffd23f', 2); fx('gentio', { v: .6, dur: 5 }); bluffy('o', 5); } } }
   if (E.fase === 'traca') { E.traca -= dt; if (E.traca <= 0) { if (!E.foto) foto(); acaba(); } }
   // la traca: cohetes automáticos en ráfaga
   if (E.traca > 0 || E.reclamo) { E.bot -= dt; if (E.bot <= 0) { E.bot = E.reclamo ? R(.35, .9) : R(.06, .16); const j = E.J[Math.random() * E.J.length | 0]; if (j) { const rec = E.reclamo; E.reclamo = true; lanza(j, R(-.45, .45), R(.4, 1), 'bot'); E.reclamo = rec; } } }
@@ -390,7 +397,13 @@ function pinta() { pintaCielo(); x.drawImage(CIELO.c, 0, 0, W, H); const U = H, 
     for (let k = 1; k <= n * hasta; k++) { const t = tA * k / n, px = j.x + vx * t, py = j.y - .03 + vy * t + gg * t * t / 2; x.globalAlpha = .9 - k / n * .6; x.beginPath(); x.arc(px * U, py * U, Math.max(2, U * .0045), 0, TAU); x.fill(); } x.globalAlpha = 1; });
   // Bluffy, el presentador
   const bi = IMG[E.bl.pose] || IMG.a; if (ok(bi)) { const bh = U * (A < 1 ? .16 : .22), bw = bh * bi.naturalWidth / bi.naturalHeight, bx = Math.max(U * .01, E.J.length && E.J[0].x * U - U * .09 - bw), salto = E.bl.pose === 'l' || E.bl.pose === 'o' ? Math.abs(Math.sin(tt * 7)) * U * .025 : Math.sin(tt * 2) * U * .003;
-    x.drawImage(bi, Math.min(bx, U * .02 + W * .02), H * SUELO() - bh * .96 - salto, bw, bh); }
+    const px = Math.min(bx, U * .02 + W * .02), py = H * SUELO() - bh * .96 - salto; x.drawImage(bi, px, py, bw, bh);
+    /* luz de contra: cada estallido ilumina a Bluffy por la espalda con su color, por el lado de donde viene la luz */
+    if (E.luz.v > .02) { const rw = Math.ceil(bw) + 2, rh = Math.ceil(bh) + 2; if (!RIM.c) RIM.c = document.createElement('canvas'); const rc = RIM.c; if (rc.width !== rw || rc.height !== rh) { rc.width = rw; rc.height = rh; } const g = rc.getContext('2d');
+      let lx = E.luz.x * U - (px + bw / 2), ly = Math.min(E.luz.y * U - (py + bh * .3), -bh * .4); const L = Math.hypot(lx, ly) || 1; lx /= L; ly /= L; const k = Math.max(2, bh * .04);
+      g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, rw, rh); g.drawImage(bi, 1, 1, bw, bh); g.globalCompositeOperation = 'destination-out'; g.drawImage(bi, 1 - lx * k, 1 - ly * k, bw, bh);
+      g.globalCompositeOperation = 'source-in'; g.fillStyle = E.luz.c; g.fillRect(0, 0, rw, rh);
+      x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = Math.min(1, E.luz.v); x.shadowColor = E.luz.c; x.shadowBlur = bh * .06; x.drawImage(rc, px - 1, py - 1); x.globalAlpha = Math.min(.55, E.luz.v * .45); x.drawImage(rc, px - 1, py - 1); x.restore(); } }
   // textos
   x.textAlign = 'center'; x.textBaseline = 'middle';
   E.txt.forEach(t => { const a = Math.min(1, (1.6 - t.t) * 2); x.globalAlpha = a; x.font = '400 ' + Math.max(16, U * .04 * t.k) + 'px LG,sans-serif'; x.lineWidth = Math.max(3, U * .006); x.strokeStyle = 'rgba(0,0,0,.8)'; const yy = (t.y - t.t * .05) * U; x.strokeText(t.s, t.x * U, yy); x.fillStyle = t.c; x.fillText(t.s, t.x * U, yy); }); x.globalAlpha = 1;
