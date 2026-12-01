@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v30.4**
+**Versión actual: v30.5**
 
 ## Cómo se juega
 
@@ -49,7 +49,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v30.4)
+## Cambios de la versión actual (v30.5)
+- **ENCESTA · portadas al día:** la carátula del cartucho, la imagen apaisada de las tarjetas para compartir, la imagen de enlace y la portada del modo BALLHOP enseñan ya la máquina nueva (aros de chapa, copas con luz, arco con red y marcador) en lugar de los aros de neón.
+- **BALLHOP · en una fila de la feria:** a los lados de la máquina hay dos recreativas de BASKET (BASKET a la izquierda y MUERTE SÚBITA a la derecha), con su nombre encima. Para cambiar de juego: con ◀ ▶ del mando o del teclado, al pasar el borde del pasillo se ilumina la máquina de al lado y OK entra; con el ratón o el dedo, se toca la máquina en el borde de la pantalla. La tecla contraria vuelve al pasillo.
+
+## Cambios de la v30.4
 - **ENCESTA · BALLHOP con aspecto de recreativa de verdad:** una sola máquina grande. Aros altos de chapa blanca con remaches y los números impresos delante (el del 10 en forma de U, con los brazos hasta arriba, y el del 20 dentro). Las copas del 30, 40, 50 y 100 son cilindros con su número y una luz de color dentro (verde, rosa, azul y amarilla), con un foco de luz sobre el 50. Arco tubular amarillo con red en los lados y el techo, tablero de baldosas azules y marcador LED arriba con los puntos, el multiplicador (1X o 2X) y las bolas que quedan.
 - **BALLHOP · mueble:** barandillas acolchadas con cantos cromados y tornillos; las bolas de madera esperan en fila en la bandeja de la barandilla derecha y a la izquierda hay una consola con el rótulo. Pasillo de 2 m.
 - **BALLHOP · física ajustada a la nueva diana:** en las copas solo se entra si la bola cae dentro por arriba; lo que no entra baja por la U hasta el 10. Flojo, 10; medio, 20 o 30; bien medido, 40 o 50; los rebotes en el fondo a veces entran en el 50 o el 100.
