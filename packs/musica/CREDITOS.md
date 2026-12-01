@@ -54,3 +54,5 @@ Temas elegidos por Josep (Drive, una carpeta por juego), nivelados y cortados co
 | `disco-619611/` | PALOTERAPIA · DISCO (v23.0, corte automático) · TRACA (v29.5) | `9jackjack8-carefree-disco-groove-upbeat-619611.mp3` |
 | `disco-593401/` | PALOTERAPIA · DISCO (v23.0, corte automático) · TRACA (v28.9) | `electroanimals-disco-593401.mp3` |
 | `disco-545771/` | PALOTERAPIA · DISCO (v23.0, corte automático) · TRACA (v29.5) | `djovan-waka-waka-moon-545771.mp3` |
+| `nochevieja-438714/` | TRACA · modo Nochevieja, la partida (v29.6) | `starlight_music-a-new-year-438714.mp3` |
+| `nochevieja-456631/` | TRACA · modo Nochevieja, cuenta atrás y traca de las 12 (v29.6) | `artmylife-new-year-456631.mp3` |

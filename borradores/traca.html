@@ -232,10 +232,12 @@ function piroPara() { if (!PIRO.fondo) return; try { const c = ctxA(), t = c.cur
 function piroPum() { const c = ctxA(), b = PIRO.b['piro-' + (1 + (Math.random() * 5 | 0))]; if (!c || !b || !MSAudio.bf) return; const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = R(.5, .9); s.connect(g); g.connect(MSAudio.bf); s.start(); }
 function fx(n, o) { if (!window.MSAudio) return; FX = FX || MSAudio.fx(['../packs/comun/fx/']); try { FX.suena(n, o || {}); } catch (e) {} }
 const TEMAS = [['disco-593401', '«Disco» · electroanimals · Pixabay'], ['disco-617561', '«Disco Party» · atlasaudio · Pixabay'], ['disco-626295', '«Disco» · sub_clair · Pixabay'], ['disco-545771', '«Waka Waka Moon» · djovan · Pixabay'], ['disco-619611', '«Carefree Disco Groove» · 9jackjack8 · Pixabay']];
-let TEMA = TEMAS[0];
+const NOCHE = ['nochevieja-438714', '«A New Year» · starlight_music · Pixabay'], NOCHE2 = ['nochevieja-456631', '«New Year» · artmylife · Pixabay'];
+let TEMA = TEMAS[0], M2 = null, CUENTA_M = false;
 function musica(q) { if (!window.MSAudio) return; MSAudio.mudo = () => MUDO; MSAudio.despierta();
-  if (q === 'empieza') { if (M) M.para(.3); TEMA = TEMAS[Math.random() * TEMAS.length | 0]; M = MSAudio.musica('../packs/musica/' + TEMA[0] + '/'); M.empieza(); }
-  else if (q === 'final' && M) M.final(); else if (q === 'para' && M) M.para(.8); }
+  if (q === 'empieza') { if (M) M.para(.3); if (M2) { M2.para(.3); M2 = null; } CUENTA_M = false; TEMA = CFG.noche ? NOCHE : TEMAS[Math.random() * TEMAS.length | 0]; M = MSAudio.musica('../packs/musica/' + TEMA[0] + '/'); M.empieza(); }
+  else if (q === 'cuenta' && !CUENTA_M) { CUENTA_M = true; if (M) M.para(.6); M2 = MSAudio.musica('../packs/musica/' + NOCHE2[0] + '/'); M2.empieza('juego', { ya: true }); M = M2; }
+  else if (q === 'final' && M) { if (M2 && M === M2) return; M.final(); } else if (q === 'para' && M) M.para(.8); }
 /* el golpe de la música: el pulso del tema que suena; sin música, un pulso propio a 116 BPM */
 let T0 = performance.now();
 function pulso() { let p = null; try { if (M && M.pulso) p = M.pulso(); } catch (e) {} if (p === null || p === undefined) { const f = ((performance.now() - T0) / 1000 / (60 / 116)) % 1; p = Math.pow(Math.max(0, 1 - f * 2.4), 2); } return p; }
@@ -283,14 +285,14 @@ function cierraAviso() { if (E.fase !== 'aviso') return; clearTimeout(AVT); $('a
 $('aviso').addEventListener('pointerdown', e => { e.stopPropagation(); setTimeout(cierraAviso, 120); });
 function arranca() { piroCarga(); nuevosJugadores(CFG.n); E.sil = []; E.coh = []; E.txt = []; E.fig = null; E.figOk = false; E.foto = ''; E.t = 0; E.traca = 0; E.cuenta = 3.2; E.fase = 'cuenta'; E.fin = 0; E.ayuda = 7;
   for (let k = 0; k < Math.min(5, 2 + CFG.n); k++) nuevaSilueta(); $('ini').classList.remove('on'); $('fin').classList.remove('on'); try { MSCRED.quita(); } catch (e) {} musica('empieza'); manda({ t: 'pts', v: 0 }); bluffy('a', 2); }
-function acaba() { E.fase = 'fin'; musica('final'); setTimeout(piroPara, 600); const L = E.J.slice().sort((a, b) => b.pts - a.pts);
+function acaba() { E.fase = 'fin'; musica('final'); if (CFG.noche && M2) setTimeout(() => { try { M2.para(2.5); } catch (e) {} }, 6000); setTimeout(piroPara, 600); const L = E.J.slice().sort((a, b) => b.pts - a.pts);
   $('finTit').textContent = E.J.length > 1 ? (L[0].pts === L[1].pts ? T('empate') : T('gana', { n: L[0].i + 1 })) : T('fin');
   $('podio').innerHTML = L.map((j, k) => '<div class="' + (k === 0 ? 'p1' : '') + '" style="--c:' + j.c + '"><span>' + T('jug', { n: j.i + 1 }) + '</span><b>' + j.pts + '</b><span>' + T('puntos') + '</span></div>').join('');
   const f = $('foto'); if (E.foto) { f.src = E.foto; f.style.display = 'block'; } else f.style.display = 'none'; $('bFoto').style.display = E.foto ? '' : 'none';
   $('fin').classList.add('on'); $('bOtra').focus(); fx('victoria', { v: .6 });
   try { MSCRED.ficha(LG, { titulo: 'TRACA', puntos: total(), color: '#ffc43a', color2: '#fff1d0', ancho: 20, fuente: 'LG, sans-serif', con: { es: ['Bluffy, el gato del antifaz'], en: ['Bluffy, the masked cat'], ca: ['Bluffy, el gat de l\'antifaç'] },
     refs: { es: ['Las tracas y castillos de fuegos de las fiestas mediterráneas', 'Los pirotécnicos de las fiestas de pueblo'], en: ['The firework displays of Mediterranean festivals', 'Village fiesta pyrotechnicians'], ca: ['Les traques i castells de focs de les festes mediterrànies', 'Els pirotècnics de les festes de poble'] },
-    ilus: ['Bluffy, carátula y rótulo: mediaservi con Nano Banana'], musica: [TEMA[1]], fx: ['Pirotecnia de la traca final: «Cohetes silbadores, explosiones» · impacrecords · Pixabay', 'Cohetes y estallidos sintetizados en el juego', 'freesound_community · universfield · pw23check · creatorshome · Pixabay'], fuentes: ['Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
+    ilus: ['Bluffy, carátula y rótulo: mediaservi con Nano Banana'], musica: CFG.noche ? [NOCHE[1], NOCHE2[1]] : [TEMA[1]], fx: ['Pirotecnia de la traca final: «Cohetes silbadores, explosiones» · impacrecords · Pixabay', 'Cohetes y estallidos sintetizados en el juego', 'freesound_community · universfield · pw23check · creatorshome · Pixabay'], fuentes: ['Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
   if (EMB) setTimeout(() => { if (E.fase === 'fin') manda({ t: 'fin', v: total() }); }, 14000); }
 function fin2() { if (EMB) manda({ t: 'fin', v: total() }); }
 
@@ -348,6 +350,7 @@ function paso(dt) {
   if (E.fase === 'cuenta') { E.cuenta -= dt; if (E.cuenta <= 0) E.fase = 'juego'; }
   if (E.fase === 'juego' || E.fase === 'figura') { E.t += dt;
     if (E.fase === 'juego' && E.t >= E.dur - 15) { E.fase = 'figura'; montaFigura(); pop(A / 2, .73, T('figTxt'), '#fff', 1.1); bluffy('d', 3); }
+    if (CFG.noche && E.t >= E.dur - 10.3) musica('cuenta');
     if (E.t >= E.dur) { E.fase = 'traca'; E.traca = CFG.noche ? 4.5 : (E.figOk ? 2.5 : 3); piroFondo(E.traca + .6); if (CFG.noche) { pop(A / 2, .3, T('feliz'), '#ffd23f', 2); fx('gentio', { v: .6, dur: 5 }); bluffy('o', 5); } } }
   if (E.fase === 'traca') { E.traca -= dt; if (E.traca <= 0) { if (!E.foto) foto(); acaba(); } }
   // la traca: cohetes automáticos en ráfaga
