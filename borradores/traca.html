@@ -184,7 +184,7 @@ const E = { ayuda: 0, luz: { c: '#ffd9a0', v: 0, x: 0, y: 0 }, fase: 'ini', t: 0
 let CIELO = null, ESTRELLAS = []; const RIM = { c: null }, SOM = { c: null };
 for (let i = 0; i < 160; i++) ESTRELLAS.push([Math.random(), Math.random() * .62, R(.4, 1.6), R(0, TAU)]);
 const SUELO = () => .86;   // altura del pretil donde van los morteros (fracción de H)
-function colocaMorteros() { const n = E.J.length || 1, x0 = Math.max(A * .2, (A < 1 ? .16 : .22) * .8 + .06), x1 = A * (A < 1 ? .87 : .93); E.J.forEach((j, i) => { j.x = n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (n - 1); j.y = SUELO(); }); }
+function colocaMorteros() { const n = E.J.length || 1, g = A < 1 ? .085 : .14, iz = Math.floor(n / 2), de = n - iz, a0 = A * .03, a1 = A / 2 - g, b0 = A / 2 + g, b1 = A * .97; E.J.forEach((j, i) => { j.x = i < iz ? a0 + (a1 - a0) * (i + .5) / iz : b0 + (b1 - b0) * (i - iz + .5) / de; j.y = SUELO(); }); E.dmin = 9; for (let i = 1; i < n; i++) E.dmin = Math.min(E.dmin, E.J[i].x - E.J[i - 1].x); }   /* v30.0 · Bluffy en el centro: morteros repartidos a los dos lados */
 function nuevosJugadores(n) { E.J = []; for (let i = 0; i < n; i++) E.J.push({ i, c: PCOL[i], niv: CFG.niv[i] || 'medio', pts: 0, cad: 0, ang: 0, carga: 0, cargando: false, esp: null, x: 0, y: 0, encendidas: 0 }); colocaMorteros(); }
 
 /* ---------------- siluetas ---------------- */
@@ -285,7 +285,7 @@ function cierraAviso() { if (E.fase !== 'aviso') return; clearTimeout(AVT); $('a
 $('aviso').addEventListener('pointerdown', e => { e.stopPropagation(); setTimeout(cierraAviso, 120); });
 function arranca() { piroCarga(); pfxCarga(); nuevosJugadores(CFG.n); E.sil = []; E.coh = []; E.txt = []; E.fig = null; E.figOk = false; E.foto = ''; E.t = 0; E.traca = 0; E.cuenta = 3.2; E.fase = 'cuenta'; E.fin = 0; E.ayuda = 7;
   for (let k = 0; k < Math.min(5, 2 + CFG.n); k++) nuevaSilueta(); $('ini').classList.remove('on'); $('fin').classList.remove('on'); try { MSCRED.quita(); } catch (e) {} musica('empieza'); manda({ t: 'pts', v: 0 }); bluffy('a', 2); }
-function acaba() { E.fase = 'fin'; musica('final'); if (CFG.noche && M2) setTimeout(() => { try { M2.para(2.5); } catch (e) {} }, 6000); setTimeout(piroPara, 600); const L = E.J.slice().sort((a, b) => b.pts - a.pts);
+function acaba() { E.fase = 'fin'; musica('final'); setTimeout(piroPara, 600); const L = E.J.slice().sort((a, b) => b.pts - a.pts);
   $('finTit').textContent = E.J.length > 1 ? (L[0].pts === L[1].pts ? T('empate') : T('gana', { n: L[0].i + 1 })) : T('fin');
   $('podio').innerHTML = L.map((j, k) => '<div class="' + (k === 0 ? 'p1' : '') + '" style="--c:' + j.c + '"><span>' + T('jug', { n: j.i + 1 }) + '</span><b>' + j.pts + '</b><span>' + T('puntos') + '</span></div>').join('');
   const f = $('foto'); if (E.foto) { f.src = E.foto; f.style.display = 'block'; } else f.style.display = 'none'; $('bFoto').style.display = E.foto ? '' : 'none';
@@ -294,7 +294,7 @@ function acaba() { E.fase = 'fin'; musica('final'); if (CFG.noche && M2) setTime
     refs: { es: ['Las tracas y castillos de fuegos de las fiestas mediterráneas', 'Los pirotécnicos de las fiestas de pueblo'], en: ['The firework displays of Mediterranean festivals', 'Village fiesta pyrotechnicians'], ca: ['Les traques i castells de focs de les festes mediterrànies', 'Els pirotècnics de les festes de poble'] },
     ilus: ['Bluffy, carátula y rótulo: mediaservi con Nano Banana'], musica: CFG.noche ? [NOCHE[1], NOCHE2[1]] : [TEMA[1]], fx: ['Cohetes y estallidos: dragon-studio · u_xg7ssi08yr · Pixabay', 'Pirotecnia de la traca final: «Cohetes silbadores, explosiones» · impacrecords · Pixabay', 'freesound_community · universfield · pw23check · creatorshome · Pixabay'], fuentes: ['Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
   if (EMB) setTimeout(() => { if (E.fase === 'fin') manda({ t: 'fin', v: total() }); }, 14000); }
-function fin2() { if (EMB) manda({ t: 'fin', v: total() }); }
+function fin2() { if (EMB) manda({ t: 'fin', v: total(), sigue: true }); }   /* v30.0 · «sigue»: la consola deja este marco oculto y la música suena mientras se apunta el nombre */
 
 /* ---------------- modo reclamo (sin jugadores) ---------------- */
 let QRH = false;
@@ -336,6 +336,7 @@ addEventListener('message', e => { const m = e.data; if (!m || typeof m !== 'obj
   else if (m.t === 'fire') { actividad(); if (E.fase === 'aviso') { cierraAviso(); return; } if (E.fase === 'ini') { empieza(); return; } if (!jugando()) return; const j = E.J[0]; const fly = E.coh.find(c => c.j === j && !c.fuera && (c.src === 'movil' || c.src === 'fire')); if (fly) { estalla(fly, false); return; }
     const dx = PAD.x - j.x, h = lim(j.y - PAD.y, .15, .8); lanza(j, Math.atan2(dx / (h * 2.2), 1), lim((h - .2) / .55, 0, 1), 'fire'); }
   else if (m.t === 'pausa') E.pausa = !!m.v;
+  else if (m.t === 'calla') { musica('para'); piroPara(); }
   else if (m.t === 'jug') E.nombre = String(m.n || '').slice(0, 14);
   else if (m.t === 'raton') PAD.g = null; });
 /* modo DEMO de la consola: adónde apuntaría un buen jugador */
@@ -438,16 +439,16 @@ function pinta() { pintaCielo(); x.drawImage(CIELO.c, 0, 0, W, H); const U = H, 
     if (j.cargando) { x.setLineDash([4, 6]); x.strokeStyle = j.c; x.lineWidth = 2; x.globalAlpha = .8; x.beginPath(); x.moveTo(0, -s * 1.6); x.lineTo(0, -s * 1.6 - U * (.08 + (j.carga || 0) * .2)); x.stroke(); x.setLineDash([]); x.globalAlpha = 1; }
     x.restore();
     if (j.cargando) { x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(mx - s, my + s * .15, s * 2, s * .22); x.fillStyle = j.c; x.fillRect(mx - s, my + s * .15, s * 2 * j.carga, s * .22); }
-    if (!E.reclamo && E.fase !== 'ini') { x.font = '400 ' + Math.max(14, U * .032) + 'px LG,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'top'; x.fillStyle = j.c; x.shadowColor = '#000'; x.shadowBlur = 6; x.fillText(j.pts + ' ' + T('pts'), mx, my + s * .45); x.font = '700 ' + Math.max(11, U * .018) + 'px BSC,sans-serif'; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(T('jug', { n: j.i + 1 }) + ' · ' + T(j.niv), mx, my + s * .45 + Math.max(15, U * .034)); x.shadowBlur = 0; } });
+    if (!E.reclamo && E.fase !== 'ini') { const dm = (E.dmin || 9) * U, f1 = Math.max(12, Math.min(Math.max(14, U * .032), dm * .45)); x.font = '400 ' + f1 + 'px LG,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'top'; x.fillStyle = j.c; x.shadowColor = '#000'; x.shadowBlur = 6; x.fillText(j.pts + (dm > U * .16 ? ' ' + T('pts') : ''), mx, my + s * .45); if (dm > U * .16) x.font = '700 ' + Math.max(11, U * .018) + 'px BSC,sans-serif'; x.fillStyle = 'rgba(255,255,255,.8)'; if (dm > U * .16) x.fillText(T('jug', { n: j.i + 1 }) + ' · ' + T(j.niv), mx, my + s * .45 + Math.max(15, U * .034)); x.shadowBlur = 0; } });
   // guía: arco punteado del mortero al punto donde se apunta (ratón, dedo o móvil)
   const guias = Object.values(GEST).concat(PAD.g ? [Object.assign({}, PAD.g)] : []);
   guias.forEach(g => { const j = cercano(g.x); if (!j || g.y > j.y - .06) return; const a2 = apunta(j, g.x, g.y), tA = -a2.vy / a2.g, n = 22; x.fillStyle = j.c;
     for (let k = 1; k <= n; k++) { const t = tA * k / n, px = j.x + a2.vx * t, py = j.y - .03 + a2.vy * t + a2.g * t * t / 2; x.globalAlpha = .35 + .6 * k / n; x.beginPath(); x.arc(px * U, py * U, Math.max(2, U * .004), 0, TAU); x.fill(); }
     x.globalAlpha = .9; x.strokeStyle = j.c; x.lineWidth = Math.max(2, U * .003); x.beginPath(); x.arc(g.x * U, a2.ty * U, U * .025, 0, TAU); x.stroke(); x.globalAlpha = 1; });
   // Bluffy, el presentador
-  const bi = IMG[E.bl.pose] || IMG.a; if (ok(bi)) { const bh = U * (A < 1 ? .16 : .22), bw = bh * bi.naturalWidth / bi.naturalHeight, bx = Math.max(U * .01, E.J.length && E.J[0].x * U - U * .09 - bw), salto = E.bl.pose === 'l' || E.bl.pose === 'o' ? Math.abs(Math.sin(tt * 7)) * U * .025 : Math.sin(tt * 2) * U * .003;
+  const bi = IMG[E.bl.pose] || IMG.a; if (ok(bi)) { const bh = U * (A < 1 ? .16 : .22), bw = bh * bi.naturalWidth / bi.naturalHeight, bx = W / 2 - bw / 2, salto = E.bl.pose === 'l' || E.bl.pose === 'o' ? Math.abs(Math.sin(tt * 7)) * U * .025 : Math.sin(tt * 2) * U * .003;
     /* v29.9 · los pies, a media altura de la albardilla del pretil (no flotando sobre el filo); en reposo, sentado mirando los fuegos */
-    const base = H * SUELO() + H * .014, px = Math.min(bx, U * .02 + W * .02), py = base - bh - salto, fx0 = px + bw / 2;
+    const base = H * SUELO() + H * .014, px = bx, py = base - bh - salto, fx0 = px + bw / 2;
     /* sombra de contacto bajo los pies: más pequeña y suave cuando salta */
     { const k = 1 - Math.min(.6, salto / (U * .03)); const rx = bw * .4 * (.7 + .3 * k), ry = bh * .035; x.save(); x.translate(fx0, base); x.scale(1, ry / rx); const sg0 = x.createRadialGradient(0, 0, 0, 0, 0, rx); sg0.addColorStop(0, 'rgba(0,0,0,' + (.75 * k) + ')'); sg0.addColorStop(.6, 'rgba(0,0,0,' + (.45 * k) + ')'); sg0.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = sg0; x.beginPath(); x.arc(0, 0, rx, 0, TAU); x.fill(); x.restore(); }
     /* sombra proyectada por la luz de cada estallido: alargada y hacia el lado contrario de la explosión */
@@ -473,8 +474,8 @@ function pinta() { pintaCielo(); x.drawImage(CIELO.c, 0, 0, W, H); const U = H, 
     x.globalAlpha = .25 + P * .75; x.strokeStyle = '#ffd23f'; x.lineWidth = Math.max(2, U * .004); x.beginPath(); x.arc(W / 2, U * .06, fs * (.85 + P * .25), 0, TAU); x.stroke(); x.globalAlpha = 1;
     if (E.fase === 'figura' && !E.figOk) { x.font = '700 ' + Math.max(13, U * .026) + 'px BSC,sans-serif'; x.fillStyle = '#ffd23f'; x.fillText(T('figTxt'), W / 2, U * .12); }
     if (CFG.noche && E.fase !== 'cuenta' && E.dur - E.t <= 10) { const n = Math.max(0, Math.ceil(E.dur - E.t)); x.font = '400 ' + (U * .28) + 'px LG,sans-serif'; x.globalAlpha = .85; x.fillStyle = '#fff'; x.shadowColor = '#ffd23f'; x.shadowBlur = 30; x.fillText(String(n), W / 2, U * .42); x.shadowBlur = 0; x.globalAlpha = 1; } }
-  if ((E.fase === 'juego' || E.fase === 'cuenta') && E.ayuda > 0 && !E.reclamo) { const a = Math.min(1, E.ayuda); x.globalAlpha = a; const fs = Math.max(16, U * .034); x.font = '700 ' + fs + 'px BSC,sans-serif'; const tx = T('ayuda'), tw = x.measureText(tx).width;
-    x.fillStyle = 'rgba(5,6,22,.72)'; x.fillRect(W / 2 - tw / 2 - fs, H * SUELO() - fs * 3.4, tw + fs * 2, fs * 1.9); x.fillStyle = '#ffd23f'; x.fillText(tx, W / 2, H * SUELO() - fs * 2.45);
+  if ((E.fase === 'juego' || E.fase === 'cuenta') && E.ayuda > 0 && !E.reclamo) { const a = Math.min(1, E.ayuda); x.globalAlpha = a; let fs = Math.max(16, U * .034); x.font = '700 ' + fs + 'px BSC,sans-serif'; const tx = T('ayuda'); let tw = x.measureText(tx).width; if (tw > W * .86) { fs *= W * .86 / tw; x.font = '700 ' + fs + 'px BSC,sans-serif'; tw = x.measureText(tx).width; } const yb = H * SUELO() - U * (A < 1 ? .16 : .22) - fs * 1.4;   /* v30.0 · por encima de Bluffy, que ahora está en el centro */
+    x.fillStyle = 'rgba(5,6,22,.72)'; x.fillRect(W / 2 - tw / 2 - fs, yb - fs * .95, tw + fs * 2, fs * 1.9); x.fillStyle = '#ffd23f'; x.fillText(tx, W / 2, yb);
     const s0 = E.sil.find(o => !o.hit); if (s0 && E.fase === 'juego') { const r = U * (.03 + .015 * Math.sin(tt * 5)); x.strokeStyle = '#ffd23f'; x.lineWidth = 3; x.beginPath(); x.arc(s0.x * U, s0.y * U, r, 0, TAU); x.stroke(); x.beginPath(); x.arc(s0.x * U, s0.y * U, r * 1.8, 0, TAU); x.globalAlpha = a * .4; x.stroke(); } x.globalAlpha = 1; }
   if (E.fase === 'cuenta') { const n = Math.ceil(E.cuenta - .2); x.font = '400 ' + (U * .14) + 'px LG,sans-serif'; x.fillStyle = '#ffd23f'; x.shadowColor = '#ff8a00'; x.shadowBlur = 24; x.fillText(n > 0 ? String(n) : T('ya'), W / 2, U * .4); x.shadowBlur = 0;
     x.font = '700 ' + Math.max(14, U * .028) + 'px BSC,sans-serif'; x.fillStyle = '#fff'; [T('reglas1'), T('reglas2'), T('reglas3')].forEach((s, k) => x.fillText(s, W / 2, U * (.56 + k * .045))); }
