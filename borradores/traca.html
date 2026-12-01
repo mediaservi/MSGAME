@@ -372,38 +372,65 @@ function pintaCielo() { if (CIELO && CIELO.w === W && CIELO.h === H) return; con
     if (SUELO() * H / (P * k * ih) > 1) k = SUELO() * H / (P * ih); if ((1 - SUELO()) * H > (1 - P) * k * ih) k = (1 - SUELO()) * H / ((1 - P) * ih);
     const w = iw * k, h = ih * k, y0 = SUELO() * H - P * h, x0 = (W - w) * (A < 1 ? .3 : .5); g.drawImage(i, x0, y0, w, h); VIVO.monta(g, x0, y0, w, h); }
   CIELO = { c, w: W, h: H }; if (!ok(IMG.fondo)) CIELO.w = -1; }
-/* v29.4 · fondo vivo: luces de las ventanas que titilan (velas en el centro, gente que pasa por delante en el resto), reflejos en el mar y nubes muy suaves */
-const VIVO = { luz: null, tiles: [], mar: null, marC: null, rayas: [], nubes: [], nx: [],
-  monta(g, x0, y0, w, h) { this.luz = null; this.tiles = []; this.mar = null; if (LITE) return; const cw = g.canvas.width, ch = g.canvas.height, k = cw / W;
-    let d; try { d = g.getImageData(0, 0, cw, ch); } catch (e) { return; } const px = d.data, L = document.createElement('canvas'); L.width = cw; L.height = ch; const lg = L.getContext('2d'), ld = lg.createImageData(cw, ch), lp = ld.data;
-    const M = document.createElement('canvas'); M.width = cw; M.height = ch; const mg = M.getContext('2d'), md = mg.createImageData(cw, ch), mp = md.data; let mx0 = 1e9, mx1 = 0, my0 = 1e9, my1 = 0;
-    for (let yy = 0; yy < ch; yy++) { const fy = (yy / k - y0) / h; for (let xx = 0; xx < cw; xx++) { const o = (yy * cw + xx) * 4, r = px[o], gg = px[o + 1], b = px[o + 2], fx = (xx / k - x0) / w;
-      if (fy > .45 && fy < .8) { const lum = .3 * r + .59 * gg + .11 * b, m = Math.min(1, Math.max(0, (lum - 135) / 80)) * Math.min(1, Math.max(0, (r - b - 20) / 60));
-        if (m > 0) { lp[o] = r; lp[o + 1] = gg; lp[o + 2] = b; lp[o + 3] = m * 255; const q = 1 - .35 * m; px[o] = r * q; px[o + 1] = gg * q; px[o + 2] = b * q; } }
-      if (fy > .58 && fy < .72 && fx > .5 && b > r + 12 && .3 * r + .59 * gg + .11 * b < 130) { mp[o] = mp[o + 1] = mp[o + 2] = 255; mp[o + 3] = 255; if (xx < mx0) mx0 = xx; if (xx > mx1) mx1 = xx; if (yy < my0) my0 = yy; if (yy > my1) my1 = yy; } } }
-    g.putImageData(d, 0, 0); lg.putImageData(ld, 0, 0); this.luz = L;
-    const TC = 36, TR = 14, tw = cw / TC, th = ch / TR;
-    for (let r2 = 0; r2 < TR; r2++) for (let c2 = 0; c2 < TC; c2++) { let sum = 0; const sx = Math.floor(c2 * tw), sy = Math.floor(r2 * th), ex = Math.floor((c2 + 1) * tw), ey = Math.floor((r2 + 1) * th);
-      for (let yy = sy; yy < ey; yy += 2) for (let xx = sx; xx < ex; xx += 2) sum += lp[(yy * cw + xx) * 4 + 3]; if (sum < 600) continue;
-      const fx = ((sx + ex) / 2 / k - x0) / w, fy = ((sy + ey) / 2 / k - y0) / h; this.tiles.push({ sx, sy, sw: ex - sx, sh: ey - sy, vela: fx > .46 && fx < .78 && fy > .58 && fy < .84, f: Math.random() * 100, cada: R(6, 16) }); }
-    mg.putImageData(md, 0, 0); if (mx1 > mx0) { this.mar = M; this.marC = document.createElement('canvas'); this.marC.width = cw; this.marC.height = ch; this.rayas = []; for (let n = 0; n < 70; n++) this.rayas.push({ x: R(mx0, mx1), y: R(my0, my1), w: R(6, 26) * k, f: R(0, 6.3), v: R(.6, 1.6) }); } },
+/* v30.1 · fondo vivo, rehecho: las ventanas se avivan y se apagan con un campo suave (sin cuadros), la luz principal titila como una vela,
+   de vez en cuando pasa alguien por delante de una ventana, y el mar ondula de verdad (la propia foto del agua se mece) con destellos del color de los fuegos */
+const VIVO = { L: null, bb: null, T: null, D: null, F: null, F2: null, pas: [], foco: null, mar: null, mbb: null, S: null, SW: null, nubes: [], nx: [],
+  monta(g, x0, y0, w, h) { Object.assign(this, { L: null, mar: null, pas: [] }); if (LITE) return; const cw = g.canvas.width, ch = g.canvas.height, k = cw / W;
+    let d; try { d = g.getImageData(0, 0, cw, ch); } catch (e) { return; } const px = d.data, P = (fx, fy) => [(x0 + fx * w) * k, (y0 + fy * h) * k];
+    /* 1 · capa de luz de las ventanas: solo los píxeles cálidos y brillantes de la ciudad */
+    const L = document.createElement('canvas'); L.width = cw; L.height = ch; const lg = L.getContext('2d'), ld = lg.createImageData(cw, ch), lp = ld.data; let bx0 = 1e9, bx1 = -1, by0 = 1e9, by1 = -1; const pts = [];
+    for (let yy = 0; yy < ch; yy++) { const fy = (yy / k - y0) / h; if (fy < .33 || fy > .805) continue; for (let xx = 0; xx < cw; xx++) { const o = (yy * cw + xx) * 4, r = px[o], gg = px[o + 1], b = px[o + 2];
+      const lum = .3 * r + .59 * gg + .11 * b, m = Math.min(1, Math.max(0, (lum - 120) / 90)) * Math.min(1, Math.max(0, (r - b - 25) / 70)); if (m <= .04) continue;
+      lp[o] = Math.min(255, r * 1.1); lp[o + 1] = gg; lp[o + 2] = b * .8; lp[o + 3] = m * 255; if (xx < bx0) bx0 = xx; if (xx > bx1) bx1 = xx; if (yy < by0) by0 = yy; if (yy > by1) by1 = yy; if (m > .6 && (xx + yy) % 7 === 0) pts.push([xx, yy]); } }
+    if (bx1 > bx0) { lg.putImageData(ld, 0, 0); const bw = bx1 - bx0 + 1, bh = by1 - by0 + 1, c = n => { const q = document.createElement('canvas'); q.width = bw; q.height = bh; return q; };
+      this.L = c(); this.L.getContext('2d').drawImage(L, bx0, by0, bw, bh, 0, 0, bw, bh); this.bb = { x: bx0, y: by0, w: bw, h: bh }; this.T = c(); this.D = c();
+      const fw = 72, fh = Math.max(8, Math.round(fw * bh / bw)); this.F = document.createElement('canvas'); this.F.width = fw; this.F.height = fh; this.F2 = document.createElement('canvas'); this.F2.width = fw; this.F2.height = fh;
+      /* la luz principal de la escena (el farol que brilla detrás del tejado, en el centro) es la que titila como una vela */
+      const [fxp, fyp] = P(.283, .70); this.foco = { x: (fxp - bx0) / bw, y: (fyp - by0) / bh, r: .085 * w * k / bw };
+      for (let n = 0; n < 7 && pts.length; n++) { const q = pts[(Math.random() * pts.length) | 0]; this.pas.push({ x: (q[0] - bx0) / bw, y: (q[1] - by0) / bh, v: (Math.random() < .5 ? -1 : 1) * R(.004, .012), r: R(.006, .011), t: R(0, 30), cada: R(9, 22) }); } }
+    /* 2 · el mar: dentro del contorno del agua de la foto y solo los píxeles azules (los tejados que lo tapan quedan fuera) */
+    const M = document.createElement('canvas'); M.width = cw; M.height = ch; const mg = M.getContext('2d'); mg.beginPath();
+    [[.545, .597], [1.01, .592], [1.01, .69], [.86, .69], [.74, .66], [.68, .625], [.545, .612]].forEach((q, i) => { const [a2, b2] = P(q[0], q[1]); i ? mg.lineTo(a2, b2) : mg.moveTo(a2, b2); }); mg.closePath(); mg.fill();
+    const md = mg.getImageData(0, 0, cw, ch), mp = md.data; let mx0 = 1e9, mx1 = -1, my0 = 1e9, my1 = -1;
+    /* por columnas: el agua empieza en el horizonte y acaba donde aparece el primer tejado; lo que hay debajo de un tejado no es mar */
+    const mar = (o) => { const r = px[o], gg = px[o + 1], b = px[o + 2]; return b > r + 40 && b > 100 && gg > 55 && r < 120; };
+    for (let xx = 0; xx < cw; xx++) { let dentro = false, fallos = 0, cortado = false; for (let yy = 0; yy < ch; yy++) { const o = (yy * cw + xx) * 4; if (!mp[o + 3]) { if (dentro) cortado = true; continue; }
+        if (cortado) { mp[o + 3] = 0; continue; } dentro = true; if (mar(o)) { fallos = 0; if (xx < mx0) mx0 = xx; if (xx > mx1) mx1 = xx; if (yy < my0) my0 = yy; if (yy > my1) my1 = yy; } else if (++fallos > 2 * k) { cortado = true; mp[o + 3] = 0; for (let q = 1; q <= fallos; q++) mp[o - q * cw * 4 + 3] = 0; } else mp[o + 3] = 0; } }
+    if (mx1 > mx0 && my1 > my0) { mg.putImageData(md, 0, 0); const sw = mx1 - mx0 + 1, sh = my1 - my0 + 1, c = () => { const q = document.createElement('canvas'); q.width = sw; q.height = sh; return q; };
+      /* borde suave: la máscara se reduce y se vuelve a ampliar */ const sm = document.createElement('canvas'); sm.width = Math.max(4, sw >> 2); sm.height = Math.max(2, sh >> 2); const sg = sm.getContext('2d'); sg.imageSmoothingEnabled = true; sg.drawImage(M, mx0, my0, sw, sh, 0, 0, sm.width, sm.height);
+      this.mar = c(); const m2 = this.mar.getContext('2d'); m2.imageSmoothingEnabled = true; m2.drawImage(sm, 0, 0, sw, sh); m2.globalCompositeOperation = 'destination-in'; m2.drawImage(M, mx0, my0, sw, sh, 0, 0, sw, sh);
+      this.S = c(); this.S.getContext('2d').drawImage(g.canvas, mx0, my0, sw, sh, 0, 0, sw, sh); this.SW = c(); this.mbb = { x: mx0, y: my0, w: sw, h: sh }; } },
   nubesListas() { if (this.nubes.length) return; for (let n = 0; n < 5; n++) { const c = document.createElement('canvas'); c.width = 480; c.height = 140; const g = c.getContext('2d');
       for (let b = 0; b < 9; b++) { const cx = R(70, 410), cy = R(55, 95), r = R(35, 70), gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, 'rgba(170,185,230,.20)'); gr.addColorStop(1, 'rgba(170,185,230,0)'); g.fillStyle = gr; g.fillRect(0, 0, 480, 140); }
       this.nubes.push(c); this.nx.push({ x: Math.random(), y: R(.03, .2), v: R(.004, .01), s: R(.8, 1.5) }); } },
   pinta(tt, dt) { const k = cv.width / W;
-    // nubes que pasan despacio por el cielo
     this.nubesListas(); this.nx.forEach((n, i) => { n.x += n.v * (dt || 0); if (n.x > 1.25) n.x = -.35; const c = this.nubes[i], w = W * .32 * n.s, h = w * c.height / c.width; x.globalAlpha = .22 + Math.min(.3, E.flash * 1.5); x.drawImage(c, n.x * W - w / 2, n.y * H, w, h); }); x.globalAlpha = 1;
-    if (!this.luz) return;
-    // luces: velas que titilan en el centro; en el resto, alguna luz que parpadea como si pasara alguien por delante
-    x.save(); x.globalCompositeOperation = 'lighter';
-    this.tiles.forEach(t => { let f; if (t.vela) f = 1 + .45 * Math.sin(tt * 9.1 + t.f) * Math.sin(tt * 5.3 + t.f * 1.7) + .2 * Math.sin(tt * 13 + t.f);
-      else { const ph = (tt + t.f) % t.cada; f = 1 + .06 * Math.sin(tt * .7 + t.f); if (ph < .7) f *= .15 + .85 * Math.abs(Math.cos(ph / .7 * Math.PI)); }
-      x.globalAlpha = Math.max(0, Math.min(1, .35 * f)); x.drawImage(this.luz, t.sx, t.sy, t.sw, t.sh, t.sx / k, t.sy / k, t.sw / k, t.sh / k); });
-    x.restore();
-    // reflejos en el mar, que toman el color de los estallidos
-    if (this.mar) { const g = this.marC.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, this.marC.width, this.marC.height); const col = E.luz.v > .05 ? E.luz.c : '#cfe2ff';
-      this.rayas.forEach(r => { const a = Math.pow(Math.max(0, Math.sin(tt * r.v + r.f)), 3); if (a < .02) return; g.globalAlpha = a * (.5 + Math.min(.5, E.luz.v)); g.fillStyle = col; g.fillRect(r.x + Math.sin(tt * .8 + r.f) * 6 * k, r.y, r.w, Math.max(1, 1.6 * k)); });
-      g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(this.mar, 0, 0); x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .7; x.drawImage(this.marC, 0, 0, W, H); x.restore(); } } };
+    if (this.mar) this.pintaMar(tt, k);
+    if (!this.L) return; const B = this.bb, F = this.F, fg = F.getContext('2d'), fw = F.width, fh = F.height, im = fg.createImageData(fw, fh), ip = im.data, fo = this.foco;
+    /* campo suave de brillo: cada zona respira despacio; alrededor del farol, llama de vela */
+    const vela = .55 + .25 * Math.sin(tt * 8.3) * Math.sin(tt * 5.1 + 1.3) + .15 * Math.sin(tt * 13.7) + .1 * Math.sin(tt * 21 + .7);
+    for (let j = 0; j < fh; j++) for (let i = 0; i < fw; i++) { const u = i / (fw - 1), v = j / (fh - 1); let a = .1 + .07 * Math.sin(tt * .45 + u * 9.1 + v * 3.7) * Math.sin(tt * .31 + u * 4.3 - v * 6.2);
+      const r = Math.hypot(u - fo.x, (v - fo.y) * B.h / B.w) / fo.r; if (r < 1) a += (1 - r * r) * vela * .75;
+      const o = (j * fw + i) * 4; ip[o] = ip[o + 1] = ip[o + 2] = 255; ip[o + 3] = Math.max(0, Math.min(1, a)) * 255; }
+    fg.putImageData(im, 0, 0);
+    const T = this.T, tg = T.getContext('2d'); tg.globalCompositeOperation = 'copy'; tg.drawImage(this.L, 0, 0); tg.globalCompositeOperation = 'destination-in'; tg.imageSmoothingEnabled = true; tg.drawImage(F, 0, 0, B.w, B.h);
+    x.save(); x.globalCompositeOperation = 'lighter'; x.drawImage(T, B.x / k, B.y / k, B.w / k, B.h / k); x.restore();
+    /* alguien pasa por delante de una ventana: una sombra que cruza despacio, solo sobre la luz */
+    const F2 = this.F2, f2 = F2.getContext('2d'); f2.clearRect(0, 0, fw, fh); let hay = false;
+    this.pas.forEach(p => { const ph = (tt + p.t) % p.cada; if (ph > 2.6) return; hay = true; const cx = (p.x + p.v * (ph - 1.3) * 10) * fw, cy = p.y * fh, rr = Math.max(1.2, p.r * fw * 1.6), gr = f2.createRadialGradient(cx, cy, 0, cx, cy, rr); const al = Math.sin(ph / 2.6 * Math.PI); gr.addColorStop(0, 'rgba(0,0,0,' + (.85 * al) + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); f2.fillStyle = gr; f2.fillRect(cx - rr, cy - rr * 2, rr * 2, rr * 4); });
+    if (hay) { const D = this.D, dg = D.getContext('2d'); dg.globalCompositeOperation = 'copy'; dg.imageSmoothingEnabled = true; dg.drawImage(F2, 0, 0, B.w, B.h); dg.globalCompositeOperation = 'destination-in'; dg.drawImage(this.L, 0, 0); x.save(); x.globalAlpha = .7; x.drawImage(D, B.x / k, B.y / k, B.w / k, B.h / k); x.restore(); } },
+  /* el agua: la propia foto del mar se mece fila a fila; encima, destellos de luna y, con los estallidos, un reguero de su color bajo el fuego */
+  pintaMar(tt, k) { const M = this.mbb, SW = this.SW, g = SW.getContext('2d'), S = this.S, h = M.h, w = M.w;
+    g.globalCompositeOperation = 'copy'; g.drawImage(S, 0, 0); g.globalCompositeOperation = 'source-over';
+    for (let y = 0; y < h; y += 2) { const p = y / h, amp = (.6 + p * 2.2) * k, dx = Math.sin(tt * 1.25 + y * .33) * amp + Math.sin(tt * .7 + y * .11) * amp * .6; g.drawImage(S, 0, y, w, 2, dx, y, w, 2); }
+    g.globalCompositeOperation = 'lighter'; const lit = E.luz.v > .04, lx = (E.luz.x * U_() * k) - M.x;
+    for (let n = 0; n < 70; n++) { const sx = ((n * 97.31) % 1) * w, sy = (((n * 53.17) % 1) ** 1.3) * h, a = Math.pow(Math.max(0, Math.sin(tt * (1.1 + (n % 5) * .3) + n * 2.1)), 4); if (a < .04) continue;
+      const near = lit ? Math.max(0, 1 - Math.abs(sx - lx) / (w * .2)) : 0, ww = (3 + (sy / h) * 9) * k, hh = Math.max(.8, k * (.6 + sy / h)), gr = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+      gr.addColorStop(0, near > .05 ? E.luz.c : '#dbe8ff'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.translate(sx + Math.sin(tt * .8 + n) * 3 * k, sy); g.scale(ww, hh); g.globalAlpha = Math.min(1, a * (.22 + near * 1.6 * E.luz.v)); g.fillStyle = gr; g.fillRect(-1, -1, 2, 2); g.restore(); }
+    if (lit) { g.fillStyle = E.luz.c; for (let y = 0; y < h; y += 2 * k) { const p = y / h, a = Math.pow(Math.max(0, Math.sin(tt * 3.1 + y * .9 / k) * Math.sin(tt * 1.7 + y * .37 / k)), 2); if (a < .05) continue; const ww = w * (.03 + .08 * p) * (.6 + a); g.globalAlpha = Math.min(.9, a * E.luz.v * (.8 + p)); g.fillRect(lx - ww / 2 + Math.sin(tt * 2 + y) * 4 * k, y, ww, Math.max(1, k * (.7 + p))); } }
+    g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(this.mar, 0, 0); g.globalCompositeOperation = 'source-over';
+    x.drawImage(SW, M.x / k, M.y / k, w / k, h / k); } };
+const U_ = () => H;
 let ULT2 = performance.now();
 function pinta() { pintaCielo(); x.drawImage(CIELO.c, 0, 0, W, H); const U = H, P = pulso(); { const n = performance.now(); VIVO.pinta(n / 1000, Math.min(.1, (n - ULT2) / 1000)); ULT2 = n; }
   // estrellas
@@ -474,11 +501,11 @@ function pinta() { pintaCielo(); x.drawImage(CIELO.c, 0, 0, W, H); const U = H, 
     x.globalAlpha = .25 + P * .75; x.strokeStyle = '#ffd23f'; x.lineWidth = Math.max(2, U * .004); x.beginPath(); x.arc(W / 2, U * .06, fs * (.85 + P * .25), 0, TAU); x.stroke(); x.globalAlpha = 1;
     if (E.fase === 'figura' && !E.figOk) { x.font = '700 ' + Math.max(13, U * .026) + 'px BSC,sans-serif'; x.fillStyle = '#ffd23f'; x.fillText(T('figTxt'), W / 2, U * .12); }
     if (CFG.noche && E.fase !== 'cuenta' && E.dur - E.t <= 10) { const n = Math.max(0, Math.ceil(E.dur - E.t)); x.font = '400 ' + (U * .28) + 'px LG,sans-serif'; x.globalAlpha = .85; x.fillStyle = '#fff'; x.shadowColor = '#ffd23f'; x.shadowBlur = 30; x.fillText(String(n), W / 2, U * .42); x.shadowBlur = 0; x.globalAlpha = 1; } }
-  if ((E.fase === 'juego' || E.fase === 'cuenta') && E.ayuda > 0 && !E.reclamo) { const a = Math.min(1, E.ayuda); x.globalAlpha = a; let fs = Math.max(16, U * .034); x.font = '700 ' + fs + 'px BSC,sans-serif'; const tx = T('ayuda'); let tw = x.measureText(tx).width; if (tw > W * .86) { fs *= W * .86 / tw; x.font = '700 ' + fs + 'px BSC,sans-serif'; tw = x.measureText(tx).width; } const yb = H * SUELO() - U * (A < 1 ? .16 : .22) - fs * 1.4;   /* v30.0 · por encima de Bluffy, que ahora está en el centro */
+  if (E.fase === 'juego' && E.ayuda > 0 && !E.reclamo) { const a = Math.min(1, E.ayuda); x.globalAlpha = a; let fs = Math.max(16, U * .034); x.font = '700 ' + fs + 'px BSC,sans-serif'; const tx = T('ayuda'); let tw = x.measureText(tx).width; if (tw > W * .86) { fs *= W * .86 / tw; x.font = '700 ' + fs + 'px BSC,sans-serif'; tw = x.measureText(tx).width; } const yb = H * SUELO() - U * (A < 1 ? .16 : .22) - fs * 1.4;   /* v30.0 · por encima de Bluffy, que ahora está en el centro */
     x.fillStyle = 'rgba(5,6,22,.72)'; x.fillRect(W / 2 - tw / 2 - fs, yb - fs * .95, tw + fs * 2, fs * 1.9); x.fillStyle = '#ffd23f'; x.fillText(tx, W / 2, yb);
     const s0 = E.sil.find(o => !o.hit); if (s0 && E.fase === 'juego') { const r = U * (.03 + .015 * Math.sin(tt * 5)); x.strokeStyle = '#ffd23f'; x.lineWidth = 3; x.beginPath(); x.arc(s0.x * U, s0.y * U, r, 0, TAU); x.stroke(); x.beginPath(); x.arc(s0.x * U, s0.y * U, r * 1.8, 0, TAU); x.globalAlpha = a * .4; x.stroke(); } x.globalAlpha = 1; }
   if (E.fase === 'cuenta') { const n = Math.ceil(E.cuenta - .2); x.font = '400 ' + (U * .14) + 'px LG,sans-serif'; x.fillStyle = '#ffd23f'; x.shadowColor = '#ff8a00'; x.shadowBlur = 24; x.fillText(n > 0 ? String(n) : T('ya'), W / 2, U * .4); x.shadowBlur = 0;
-    x.font = '700 ' + Math.max(14, U * .028) + 'px BSC,sans-serif'; x.fillStyle = '#fff'; [T('reglas1'), T('reglas2'), T('reglas3')].forEach((s, k) => x.fillText(s, W / 2, U * (.56 + k * .045))); }
+    x.font = '700 ' + Math.max(14, U * .028) + 'px BSC,sans-serif'; x.fillStyle = '#fff'; [T('reglas1'), T('reglas2'), T('reglas3')].forEach((s, k) => x.fillText(s, W / 2, U * (.5 + k * .045))); }
   if (E.pausa) { x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, 0, W, H); x.font = '400 ' + (U * .1) + 'px LG,sans-serif'; x.fillStyle = '#fff'; x.fillText(T('pausa'), W / 2, H / 2); }
 }
 function bucle(n) { const dt = Math.min(.05, (n - ult) / 1000); ult = n; if (!E.pausa) paso(dt); pinta(); requestAnimationFrame(bucle); }
