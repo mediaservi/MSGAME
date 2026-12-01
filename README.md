@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v28.7**
+**Versión actual: v28.8**
 
 ## Cómo se juega
 
@@ -48,7 +48,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v28.7)
+## Cambios de la versión actual (v28.8)
+- **GRAFFER, el agente a pie dibujado:** el policía que cruza andando ya no es un emoji. Ahora es un agente dibujado, de uniforme azul marino, con gorra, placa y cinturón, que mueve brazos y piernas al andar. El recibo de la multa pagada también está dibujado.
+
+## Cambios de la v28.7
 - **DIANA:** mientras carga el cuervo 3D, se ve un cuervo dibujado en lugar del emoji.
 
 ## Cambios de la v28.6
