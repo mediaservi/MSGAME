@@ -849,7 +849,8 @@
    "KRAZYGOLF",
    "BOLERA",
    "ENCESTA",
-   "PUNTERÍA"
+   "PUNTERÍA",
+   "TRACA"
   ]
  },
  "oveja-1": {
@@ -1530,7 +1531,8 @@
   "origen": "Pixabay",
   "etiquetas": [],
   "juegos": [
-   "MEVILAND"
+   "MEVILAND",
+   "TRACA"
   ],
   "bucle": true
  }

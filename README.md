@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v28.8**
+**Versión actual: v28.9**
 
 ## Cómo se juega
 
@@ -38,6 +38,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 - **DIANA** *(en desarrollo)*: hachas y arco, dardos, el barreño de feria, tartazos y bomberos: cinco formas de acertar al centro.
 - **MEVILAND** *(nuevo)*: el reino de fantasía de Mevi, en 3D y en primera persona; la gran plaza de la muralla al atardecer, cuatro mundos (Fantasía, Absurdo, Golosinas y Feria) con tres salas cada uno, doce pruebas, puertas trampa y cuatro finales, uno secreto.
 - **RUNAS** *(nuevo)*: dibuja runas en el aire con la mano delante de la cámara (o con el móvil o el ratón) para deshacer las runas que caen de la aurora boreal hacia el cristal que guarda un vikingo sabio, en un claro de bosque nórdico junto a un fiordo; hasta 4 a la vez, tormenta final y supermagia con los dos brazos arriba.
+- **TRACA** *(estreno)*: fuegos artificiales al ritmo de la música, presentado por Bluffy, el gato del antifaz. Cada jugador lanza cohetes desde su mortero y los hace estallar dentro de las siluetas del cielo; al golpe de la música vale el doble y, en los últimos 15 segundos, se enciende entre todos una figura gigante. Hasta 4 a la vez.
 
 ## Requisitos mínimos
 
@@ -48,7 +49,17 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v28.8)
+## Cambios de la versión actual (v28.9)
+- **TRACA, juego nuevo:** fuegos artificiales sobre una azotea mediterránea de noche, para 1 a 4 jugadores, cada uno con su mortero y su color.
+  - Se lanza deslizando hacia arriba (con el dedo, el ratón o el móvil) y se hace estallar con un toque; con el teclado o el mando, se apunta con las flechas y se mantiene Espacio o A.
+  - Puntos al estallar dentro de una silueta (estrella, corazón, círculo, rombo o luna); el doble si coincide con el golpe de la música y combo si se encadenan aciertos. De vez en cuando sale un cohete especial (palmera, crisantemo o estrellas fugaces) que vale más.
+  - En los últimos 15 segundos, la figura gigante (corazón, estrella o logo) se enciende entre todos: si se completa, traca final, +300 para cada uno y una foto para guardar.
+  - FÁCIL, MEDIO o DIFÍCIL por jugador; modo Nochevieja con cuenta atrás de 10 segundos; modo reclamo con fuegos solos y un QR grande cuando nadie juega.
+  - Antes de cada partida, un aviso de seguridad: los menores nunca deben manejar fuego ni pirotecnia sin la supervisión de un adulto.
+  - Presenta Bluffy, el gato del antifaz, que reacciona a los aciertos. Carátula, rótulo y fondo nuevos. Dirección directa: `/traca/`.
+  - En la estantería, en la balda de arriba, y entre las recomendaciones de Mevi.
+
+## Cambios de la v28.8
 - **GRAFFER, el agente a pie dibujado:** el policía que cruza andando ya no es un emoji. Ahora es un agente dibujado, de uniforme azul marino, con gorra, placa y cinturón, que mueve brazos y piernas al andar. El recibo de la multa pagada también está dibujado.
 
 ## Cambios de la v28.7
@@ -2354,6 +2365,18 @@ Sigue de la v7.3:
 - **Coworker:** Claude, la IA de Anthropic.
 - **Referencias e inspiración:** las runas del futhark antiguo, las auroras boreales y los fiordos del norte, y las piedras rúnicas escandinavas.
 - **Assets:** vikingo sabio, lobo, oso e ilustraciones · mediaservi. Música (Pixabay): «Epic Eagle Flight» · juliush y «The Northmen Saga» · onecinematicstudio; detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · coghezzi, universfield y dragon-studio; detalle en `packs/comun/fx/fx.json`. Fuentes: Uncial Antiqua (OFL), Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
+
+### TRACA
+- **Dirección directa:** [msgame.mediaservi.com/traca/](https://msgame.mediaservi.com/traca/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +7
+- **De qué va:** fuegos artificiales al ritmo de la música sobre una azotea mediterránea de noche. Cada jugador lanza cohetes desde su mortero y los hace estallar dentro de las siluetas del cielo; al final, entre todos, se enciende una figura gigante. Modo Nochevieja y modo reclamo con QR.
+- **Jugadores y controles:** hasta 4 a la vez; el móvil como mando, el ratón o el dedo, el teclado o un mando de consola.
+- **Aviso:** antes de cada partida recuerda que los menores nunca deben manejar fuego ni pirotecnia sin la supervisión de un adulto.
+- **Con:** Bluffy, el gato del antifaz.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** las tracas y castillos de fuegos de las fiestas mediterráneas y los pirotécnicos de las fiestas de pueblo.
+- **Assets:** Bluffy, carátula, rótulo y fondo · mediaservi. Música (Pixabay), uno de estos temas al azar: «Disco» · electroanimals, «Disco Party» · atlasaudio y «Disco» · sub_clair; detalle en `packs/musica/CREDITOS.md`. Cohetes, estallidos y chisporroteo, sintetizados en el juego; efectos de público y victoria (Pixabay) · freesound_community, universfield, pw23check y creatorshome; detalle en `packs/comun/fx/fx.json`. Fuentes: Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
 
 ### EL MISTERIO DE EK CHUAH
 - **Dirección directa:** [msgame.mediaservi.com/ekchuah/](https://msgame.mediaservi.com/ekchuah/)

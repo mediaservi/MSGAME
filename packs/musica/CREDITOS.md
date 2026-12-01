@@ -49,8 +49,8 @@ Temas elegidos por Josep (Drive, una carpeta por juego), nivelados y cortados co
 | `bolera-478141/` | BOLERA (v23.0, corte automático) | `top_sue-rock-and-roll-478141.mp3` |
 | `bolera-235888/` | BOLERA (v23.0, corte automático) | `nickpanek-echoes-of-the-surf-surfer-rock-instrumental-235888.mp3` |
 | `bolera-471143/` | BOLERA (v23.0, corte automático) | `gr0za-instrumental-instrumental-music-471143.mp3` |
-| `disco-626295/` | PALOTERAPIA · DISCO (v23.0, corte automático) | `sub_clair-disco-626295.mp3` |
-| `disco-617561/` | PALOTERAPIA · DISCO (v23.0, corte automático) | `atlasaudio-disco-party-617561.mp3` |
+| `disco-626295/` | PALOTERAPIA · DISCO (v23.0, corte automático) · TRACA (v28.9) | `sub_clair-disco-626295.mp3` |
+| `disco-617561/` | PALOTERAPIA · DISCO (v23.0, corte automático) · TRACA (v28.9) | `atlasaudio-disco-party-617561.mp3` |
 | `disco-619611/` | PALOTERAPIA · DISCO (v23.0, corte automático) | `9jackjack8-carefree-disco-groove-upbeat-619611.mp3` |
-| `disco-593401/` | PALOTERAPIA · DISCO (v23.0, corte automático) | `electroanimals-disco-593401.mp3` |
+| `disco-593401/` | PALOTERAPIA · DISCO (v23.0, corte automático) · TRACA (v28.9) | `electroanimals-disco-593401.mp3` |
 | `disco-545771/` | PALOTERAPIA · DISCO (v23.0, corte automático) | `djovan-waka-waka-moon-545771.mp3` |
