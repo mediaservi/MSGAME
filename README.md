@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v29.8**
+**Versión actual: v29.9**
 
 ## Cómo se juega
 
@@ -49,7 +49,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v29.8)
+## Cambios de la versión actual (v29.9)
+- **TRACA · Bluffy en su sitio:** pisa la albardilla del pretil (ya no flota sobre el filo) y, mientras se juega, se queda sentado mirando los fuegos. Lleva sombra bajo los pies y, con cada estallido, una sombra alargada sobre el pretil hacia el lado contrario de la explosión.
+
+## Cambios de la v29.8
 - **TRACA suena a pirotecnia de verdad:** la salida de los cohetes y los estallidos son grabaciones (cuatro estallidos distintos, con chisporroteo) en lugar del sonido sintetizado.
 
 ## Cambios de la v29.7

@@ -181,7 +181,7 @@ const ok = i => i && i.complete && i.naturalWidth > 0;
 
 /* ---------------- estado ---------------- */
 const E = { ayuda: 0, luz: { c: '#ffd9a0', v: 0, x: 0, y: 0 }, fase: 'ini', t: 0, dur: 75, pausa: false, J: [], coh: [], par: [], sil: [], txt: [], fig: null, figOk: false, traca: 0, bot: 0, reclamo: false, quieto: 0, flash: 0, bl: { pose: 'a', t: 0 }, foto: '', fin: 0, cuenta: 0, nombre: '' };
-let CIELO = null, ESTRELLAS = []; const RIM = { c: null };
+let CIELO = null, ESTRELLAS = []; const RIM = { c: null }, SOM = { c: null };
 for (let i = 0; i < 160; i++) ESTRELLAS.push([Math.random(), Math.random() * .62, R(.4, 1.6), R(0, TAU)]);
 const SUELO = () => .86;   // altura del pretil donde van los morteros (fracción de H)
 function colocaMorteros() { const n = E.J.length || 1, x0 = Math.max(A * .2, (A < 1 ? .16 : .22) * .8 + .06), x1 = A * (A < 1 ? .87 : .93); E.J.forEach((j, i) => { j.x = n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (n - 1); j.y = SUELO(); }); }
@@ -344,7 +344,7 @@ window.MSBOT = () => { const s = E.sil.find(o => !o.hit) || (E.fig && E.fig.luz.
 /* ---------------- bucle ---------------- */
 let ult = performance.now();
 function paso(dt) {
-  mandos(); if (E.fase === 'juego' && E.ayuda > 0) E.ayuda -= dt; E.flash = Math.max(0, E.flash - dt * 1.8); E.luz.v = Math.max(0, E.luz.v - dt * 1.1); E.bl.t -= dt; if (E.bl.t <= 0 && E.bl.pose !== 'a' && E.bl.pose !== 'p') bluffy(E.fase === 'juego' || E.fase === 'figura' ? 'p' : 'a', 99);
+  mandos(); if (E.fase === 'juego' && E.ayuda > 0) E.ayuda -= dt; E.flash = Math.max(0, E.flash - dt * 1.8); E.luz.v = Math.max(0, E.luz.v - dt * 1.1); E.bl.t -= dt; if (E.bl.t <= 0 && E.bl.pose !== 'a' && E.bl.pose !== 'p') bluffy(E.fase === 'juego' || E.fase === 'figura' ? 'i' : 'a', 99);
   E.J.forEach(j => { if (j.cargando) j.carga = Math.min(1, j.carga + dt / 1.1); });
   if (E.fase === 'ini') { E.quieto += dt; if (E.quieto > 25 && !EMB) entraReclamo(); }
   if (E.fase === 'cuenta') { E.cuenta -= dt; if (E.cuenta <= 0) E.fase = 'juego'; }
@@ -446,7 +446,15 @@ function pinta() { pintaCielo(); x.drawImage(CIELO.c, 0, 0, W, H); const U = H, 
     x.globalAlpha = .9; x.strokeStyle = j.c; x.lineWidth = Math.max(2, U * .003); x.beginPath(); x.arc(g.x * U, a2.ty * U, U * .025, 0, TAU); x.stroke(); x.globalAlpha = 1; });
   // Bluffy, el presentador
   const bi = IMG[E.bl.pose] || IMG.a; if (ok(bi)) { const bh = U * (A < 1 ? .16 : .22), bw = bh * bi.naturalWidth / bi.naturalHeight, bx = Math.max(U * .01, E.J.length && E.J[0].x * U - U * .09 - bw), salto = E.bl.pose === 'l' || E.bl.pose === 'o' ? Math.abs(Math.sin(tt * 7)) * U * .025 : Math.sin(tt * 2) * U * .003;
-    const px = Math.min(bx, U * .02 + W * .02), py = H * SUELO() - bh * .96 - salto; x.drawImage(bi, px, py, bw, bh);
+    /* v29.9 · los pies, a media altura de la albardilla del pretil (no flotando sobre el filo); en reposo, sentado mirando los fuegos */
+    const base = H * SUELO() + H * .014, px = Math.min(bx, U * .02 + W * .02), py = base - bh - salto, fx0 = px + bw / 2;
+    /* sombra de contacto bajo los pies: más pequeña y suave cuando salta */
+    { const k = 1 - Math.min(.6, salto / (U * .03)); const rx = bw * .4 * (.7 + .3 * k), ry = bh * .035; x.save(); x.translate(fx0, base); x.scale(1, ry / rx); const sg0 = x.createRadialGradient(0, 0, 0, 0, 0, rx); sg0.addColorStop(0, 'rgba(0,0,0,' + (.75 * k) + ')'); sg0.addColorStop(.6, 'rgba(0,0,0,' + (.45 * k) + ')'); sg0.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = sg0; x.beginPath(); x.arc(0, 0, rx, 0, TAU); x.fill(); x.restore(); }
+    /* sombra proyectada por la luz de cada estallido: alargada y hacia el lado contrario de la explosión */
+    if (E.luz.v > .02) { if (!SOM.c) SOM.c = document.createElement('canvas'); const sc = SOM.c, sw = Math.ceil(bw), sh = Math.ceil(bh); if (sc.width !== sw || sc.height !== sh) { sc.width = sw; sc.height = sh; } const sg = sc.getContext('2d');
+      sg.globalCompositeOperation = 'source-over'; sg.clearRect(0, 0, sw, sh); sg.drawImage(bi, 0, 0, bw, bh); sg.globalCompositeOperation = 'source-in'; sg.fillStyle = '#000'; sg.fillRect(0, 0, sw, sh);
+      const dir = fx0 >= E.luz.x * U ? 1 : -1, len = .35 + .5 * Math.min(1, E.luz.v); x.save(); x.globalAlpha = Math.min(.75, E.luz.v * .7); x.translate(fx0, base); x.transform(1, 0, -dir * len, -.13, 0, 0); x.drawImage(sc, -bw / 2, -bh - salto, bw, bh); x.restore(); }
+    x.drawImage(bi, px, py, bw, bh);
     /* luz de contra: cada estallido ilumina a Bluffy por la espalda con su color, por el lado de donde viene la luz */
     if (E.luz.v > .02) { const rw = Math.ceil(bw) + 2, rh = Math.ceil(bh) + 2; if (!RIM.c) RIM.c = document.createElement('canvas'); const rc = RIM.c; if (rc.width !== rw || rc.height !== rh) { rc.width = rw; rc.height = rh; } const g = rc.getContext('2d');
       let lx = E.luz.x * U - (px + bw / 2), ly = Math.min(E.luz.y * U - (py + bh * .3), -bh * .4); const L = Math.hypot(lx, ly) || 1; lx /= L; ly /= L; const k = Math.max(2, bh * .07);
