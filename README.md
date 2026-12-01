@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v30.5**
+**Versión actual: v30.6**
 
 ## Cómo se juega
 
@@ -49,7 +49,15 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v30.5)
+## Cambios de la versión actual (v30.6)
+
+- **Volúmenes equilibrados:** se ha medido la sonoridad de cada música y de cada frase de Mevi, y cada archivo se ajusta a la misma referencia.
+  - Ya no hay que tocar el volumen al pasar de la sala a un juego: todas las músicas (sala, cartucho, juegos, TRONIK FM y la que suena cuando Mevi enseña un juego) suenan igual de fuertes.
+  - La voz de Mevi queda un poco por encima de la música, en vez de muy por encima.
+  - Los juegos que se abren dentro de MSGAME (TRACA, RUNAS, KRAZY GOLF) también se ajustan.
+- **SALIR y PAUSA siempre a mano:** los botones de arriba a la derecha aparecen con cualquier toque o movimiento en toda la pantalla, también en pantallas táctiles de ordenador y en los juegos 3D. Antes solo salían al mover el ratón sobre los juegos 2D y, sin teclado, no había forma de salir.
+
+## Cambios de la v30.5
 - **ENCESTA · portadas al día:** la carátula del cartucho, la imagen apaisada de las tarjetas para compartir, la imagen de enlace y la portada del modo BALLHOP enseñan ya la máquina nueva (aros de chapa, copas con luz, arco con red y marcador) en lugar de los aros de neón.
 - **BALLHOP · en una fila de la feria:** a los lados de la máquina hay dos recreativas de BASKET (BASKET a la izquierda y MUERTE SÚBITA a la derecha), con su nombre encima. Para cambiar de juego: con ◀ ▶ del mando o del teclado, al pasar el borde del pasillo se ilumina la máquina de al lado y OK entra; con el ratón o el dedo, se toca la máquina en el borde de la pantalla. La tecla contraria vuelve al pasillo.
 
