@@ -1,3 +1,4 @@
+const ICO = { on: '<svg viewBox="0 0 24 24" width="1.5em" height="1.5em" fill="currentColor" style="vertical-align:-.15em"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', off: '<svg viewBox="0 0 24 24" width="1.5em" height="1.5em" fill="currentColor" style="vertical-align:-.15em"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', mundo: '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-.15em"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>' };   /* v28.6 · iconos dibujados en lugar de emojis */
 /* MEVILAND · plaza, tierras, salas, puertas y finales · MSGAME · mediaservi.com · GPL-3.0 */
 'use strict';
 
@@ -1262,7 +1263,7 @@ function textosUI() {
   const niv = $('niv'); niv.innerHTML = ''; [0, 1, 2].forEach(m => { const d = document.createElement('div'); d.className = 'modo m' + m + (m === J.modo ? ' sel' : ''); d.tabIndex = 0; d.dataset.m = m; d.innerHTML = `<b>${t('m' + m)}</b><em>${t('m' + m + 'e')}</em><span>${t('m' + m + 'd')}</span><div class="ll">${'<i></i>'.repeat(m + 2)}</div>`; d.querySelectorAll('.ll i').forEach(i => { i.style.backgroundImage = `url(${TEX.llave})`; }); d.onclick = () => empieza(m); d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); empieza(m); } }; niv.appendChild(d); });
   document.querySelectorAll('#lenguas button').forEach(b => b.classList.toggle('sel', b.dataset.lang === LG));
   $('pie').textContent = 'MEVILAND · MSGAME v18.64 2026 ' + trd(({ es: 'es un proyecto hecho con', en: 'is a project made with', ca: 'és un projecte fet amb' })[LG]) + ' 𑣲 by mediaservi.com';
-  $('bVoz').textContent = VOZ.on ? '🔊' : '🔇'; $('bIdioma').textContent = '🌐 ' + UL.toUpperCase(); $('bIdioma').title = t('idioma'); $('tIdioma').textContent = '🌐 ' + t('idioma'); $('bIdiVuelve').textContent = t('volver');
+  $('bVoz').innerHTML = VOZ.on ? ICO.on : ICO.off; $('bIdioma').innerHTML = ICO.mundo + ' ' + UL.toUpperCase(); $('bIdioma').title = t('idioma'); $('tIdioma').innerHTML = ICO.mundo + ' ' + t('idioma'); $('bIdiVuelve').textContent = t('volver');
 }
 function menu() {
   J.fase = 'menu'; hud(false); barra(null); meta(null); musica(null); suena('amb', null); suena('mus', 'menu', { bucle: true, vol: .42 }); textosUI();   /* en los menús, el tema de metales */ $('cargaBox').style.display = 'none'; $('niv').style.display = 'flex'; $('lenguas').style.display = 'none'; $('bIdioma').style.display = ''; abre('pIni');
@@ -1291,7 +1292,7 @@ $('bSalir').onclick = () => seguroSalir(true); $('bSalNo').onclick = () => segur
 $('bSalSi').onclick = () => { seguroSalir(false); PAUSA = false; AU.ac && AU.ac.resume(); if (EMB) manda(J.pts > 0 ? { t: 'fin', v: J.pts } : { t: 'sal' }); else menu(); };
 $('bOtra').onclick = () => { try { MSCRED.quita(); } catch (e) {} abre('pIni'); textosUI(); empieza(J.modo); };
 $('bMenu').onclick = () => { try { MSCRED.quita(); } catch (e) {} if (EMB) manda({ t: 'fin', v: J.pts }); else menu(); };
-$('bVoz').onclick = () => { VOZ.on = !VOZ.on; try { localStorage.setItem('MEVILAND_VOZ', VOZ.on ? '1' : '0'); } catch (e) {} if (!VOZ.on) callaVoz(); $('bVoz').textContent = VOZ.on ? '🔊' : '🔇'; };
+$('bVoz').onclick = () => { VOZ.on = !VOZ.on; try { localStorage.setItem('MEVILAND_VOZ', VOZ.on ? '1' : '0'); } catch (e) {} if (!VOZ.on) callaVoz(); $('bVoz').innerHTML = VOZ.on ? ICO.on : ICO.off; };
 /* v18.50 · cambio de idioma (botones del juego suelto o, dentro de MSGAME, el de la consola): pantalla en UL, voces en LG */
 function ponIdioma(l) { UL = l; LG = window.MSIDIOMA ? MSIDIOMA.base(l) : l; TRD = UL !== LG && window.MSIDIOMA ? MSIDIOMA.traductor(LG, UL) : null; window.LG_MANO = true; if (J.fase === 'menu') setTimeout(menu, 0); textosUI(); }
 /* con traducción automática: se piden de una vez todos los textos y las frases de Mevi; al llegar, se repintan los menús */
