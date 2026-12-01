@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v30.1**
+**Versión actual: v30.2**
 
 ## Cómo se juega
 
@@ -49,7 +49,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v30.1)
+## Cambios de la versión actual (v30.2)
+- **TRACA · cómo se juega, al día:** la ficha del cartucho (es/en/ca) y el mando del móvil explican el control real: tocar el cielo donde quieres que estalle el cohete (en el móvil, apuntar y soltar), en lugar del antiguo «desliza hacia arriba».
+
+## Cambios de la v30.1
 - **TRACA · fondo vivo rehecho:** las ventanas se avivan con un brillo suave y continuo (sin cuadros), el farol del centro titila como una vela y, de vez en cuando, alguien pasa por delante de una ventana; el mar ondula con la propia imagen del agua, solo dentro del agua (los tejados quedan quietos), con destellos de luna y un reguero del color de cada estallido.
 - **TRACA:** el aviso «Toca el cielo…» sale cuando empieza la partida y las reglas de la cuenta atrás suben para no tapar a Bluffy.
 
