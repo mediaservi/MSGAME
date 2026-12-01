@@ -1195,7 +1195,7 @@
   "origen": "Pixabay",
   "etiquetas": [],
   "juegos": [
-   "BALLHOP"
+   "BALLHOP (aros y copas de la diana)"
   ]
  },
  "pelota-pared-1": {
@@ -1327,7 +1327,8 @@
   "origen": "Pixabay",
   "etiquetas": [],
   "juegos": [
-   "BOLERA"
+   "BOLERA",
+   "BALLHOP (bola que vuelve a la bandeja)"
   ]
  },
  "bolera-maquina": {
@@ -1435,7 +1436,8 @@
   "origen": "Pixabay",
   "etiquetas": [],
   "juegos": [
-   "KRAZYGOLF"
+   "KRAZYGOLF",
+   "BALLHOP (bola que cae en un agujero)"
   ]
  },
  "runa-enciende": {

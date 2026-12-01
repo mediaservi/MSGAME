@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v30.2**
+**Versión actual: v30.3**
 
 ## Cómo se juega
 
@@ -31,7 +31,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 - **LA FORTUNA:** ruleta de premios para eventos, con existencias reales.
 - **BOLERA:** bolos con física real y pantallas con visuales.
 - **PATOPESCA:** la pesca de patitos de la feria.
-- **ENCESTA:** seis modos en un cartucho: BALLHOP (rampa con aros, con música dinámica), BASKET (canasta de recreativa), STREET (cancha de barrio con tus grafitis de GRAFFER), MUERTE SÚBITA (un balón cada vez, un fallo y fuera) TRIPLES (concurso desde cinco posiciones con balón dorado) y 4 EN RAYA (encesta tus fichas contra la máquina).
+- **ENCESTA:** seis modos en un cartucho: BALLHOP (máquina de bolas de feria con física real y música dinámica), BASKET (canasta de recreativa), STREET (cancha de barrio con tus grafitis de GRAFFER), MUERTE SÚBITA (un balón cada vez, un fallo y fuera) TRIPLES (concurso desde cinco posiciones con balón dorado) y 4 EN RAYA (encesta tus fichas contra la máquina).
 - **SHATEKI:** galería de tiro japonesa en 3D con rifle de corchos; solo te llevas lo que cae del estante.
 - **WONDERWALK** *(en desarrollo)*: paseo hasta el castillo buscando los objetos de tu lista.
 - **KRAZYGOLF** *(en desarrollo)*: minigolf clásico en 3D o en modo KRAZY.
@@ -49,7 +49,14 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v30.2)
+## Cambios de la versión actual (v30.3)
+- **ENCESTA · BALLHOP rehecho:** una máquina de bolas de feria como las de verdad. Pasillo de madera de 2,4 m inclinado 10° con su joroba de salto, bolas de 7,6 cm y diana inclinada con tres aros en relieve (10, 20 y 30), las copas del 40 y el 50 en el centro y las dos de 100 en las esquinas de arriba, con su red y su mampara al fondo. Mueble rojo con cubierta blanca, barandillas cromadas, bombillas de feria y rótulo; a los lados, otras dos máquinas iguales, como en una fila de la feria. Ya no hay aros de neón sueltos ni las máquinas de los lados de antes.
+- **BALLHOP · física de verdad:** la bola rueda por la pendiente, salta en la joroba, bota en el tablero, choca con los labios de los aros, las copas, las paredes y el fondo, y solo entra en un agujero si pasa por encima con la velocidad justa; si no, baja rodando hasta el 10 o se sale. Los tiros flojos caen en el 10, los buenos suben a los aros de dentro y a las copas, y el 100 se puede fallar. Las bolas chocan entre sí y se puede tirar a banda contra las barandillas deslizando en diagonal.
+- **BALLHOP · cámara y bandeja:** al lanzar, la cámara acompaña a la bola hasta la diana y vuelve para la siguiente. Las bolas jugadas bajan por dentro de la máquina y salen a la bandeja de delante; las que quedan esperan en la misma bandeja, a la derecha. Se oye la bola rodar por la madera.
+- **BALLHOP · se mantiene:** FÁCIL con un toque, medidor de fuerza en MEDIO y DIFÍCIL, deslizar en el móvil, bola de fuego, agujero caliente, tapas en los 100, bola extra, ticket al final y la música dinámica.
+- **Créditos de BALLHOP** al día (máquina, música y efectos) y avisos traducidos («¡BOLA DE FUEGO!», «¡NO LLEGÓ!»).
+
+## Cambios de la v30.2
 - **TRACA · cómo se juega, al día:** la ficha del cartucho (es/en/ca) y el mando del móvil explican el control real: tocar el cielo donde quieres que estalle el cohete (en el móvil, apuntar y soltar), en lugar del antiguo «desliza hacia arriba».
 
 ## Cambios de la v30.1

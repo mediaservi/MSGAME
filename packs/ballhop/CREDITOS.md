@@ -1,4 +1,4 @@
-# Créditos · música de BALLHOP
+# Créditos de BALLHOP
 
 | Archivo | Qué es | Autor | Licencia |
 |---|---|---|---|
@@ -6,3 +6,15 @@
 | `musica.mp3` (86,6 s–final) | «Bienvenue au cirque» (n.º 309565), desde el segundo 62: tensión de las últimas bolas y cierre | Jean-Paul V (Pixabay) | Licencia de contenido de Pixabay |
 
 Cortes en `musica.json` (palabra clave MÚSICA): entrada, juego, tension y final.
+
+## Máquina 3D (v30.3)
+Hecha por código (mediaservi), con las medidas de las máquinas de feria reales: pasillo de 2,4 m a 10°, frente a 69 cm, bolas de 7,6 cm y 9 bolas por partida en MEDIO. Ya no se carga ningún modelo descargado (el antiguo `packs/modelos/a3D-skeeball.glb` queda solo como guía de diseño).
+
+## Efectos de sonido
+| Archivo | Uso en BALLHOP | Autor | Origen |
+|---|---|---|---|
+| `packs/comun/fx/aro-metal.mp3` | Golpes en los aros y las copas | floraphonic | Pixabay |
+| `packs/comun/fx/pelota-pared-1/2.mp3` | Golpes en barandillas, paredes, red y fondo | freesound_community | Pixabay |
+| `packs/comun/fx/bola-banda.mp3` | La bola cae en un agujero | ribhavagrawal | Pixabay |
+| `packs/comun/fx/bolera-retorno.mp3` | La bola vuelve a la bandeja | freesound_community | Pixabay |
+| `sonidos/fx_roll.mp3` | La bola rueda por la madera (en bucle) | Pendiente de confirmar (sonido base de MSGAME, el mismo de BOLERA) | — |
