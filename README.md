@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v30.3**
+**Versión actual: v30.4**
 
 ## Cómo se juega
 
@@ -49,10 +49,16 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v30.3)
+## Cambios de la versión actual (v30.4)
+- **ENCESTA · BALLHOP con aspecto de recreativa de verdad:** una sola máquina grande. Aros altos de chapa blanca con remaches y los números impresos delante (el del 10 en forma de U, con los brazos hasta arriba, y el del 20 dentro). Las copas del 30, 40, 50 y 100 son cilindros con su número y una luz de color dentro (verde, rosa, azul y amarilla), con un foco de luz sobre el 50. Arco tubular amarillo con red en los lados y el techo, tablero de baldosas azules y marcador LED arriba con los puntos, el multiplicador (1X o 2X) y las bolas que quedan.
+- **BALLHOP · mueble:** barandillas acolchadas con cantos cromados y tornillos; las bolas de madera esperan en fila en la bandeja de la barandilla derecha y a la izquierda hay una consola con el rótulo. Pasillo de 2 m.
+- **BALLHOP · física ajustada a la nueva diana:** en las copas solo se entra si la bola cae dentro por arriba; lo que no entra baja por la U hasta el 10. Flojo, 10; medio, 20 o 30; bien medido, 40 o 50; los rebotes en el fondo a veces entran en el 50 o el 100.
+- **BALLHOP · cámara:** encuadre de recreativa detrás de la bola, que se acerca a la diana mientras la bola vuela.
+
+## Cambios de la v30.3
 - **ENCESTA · BALLHOP rehecho:** una máquina de bolas de feria como las de verdad. Pasillo de madera de 2,4 m inclinado 10° con su joroba de salto, bolas de 7,6 cm y diana inclinada con tres aros en relieve (10, 20 y 30), las copas del 40 y el 50 en el centro y las dos de 100 en las esquinas de arriba, con su red y su mampara al fondo. Mueble rojo con cubierta blanca, barandillas cromadas, bombillas de feria y rótulo; a los lados, otras dos máquinas iguales, como en una fila de la feria. Ya no hay aros de neón sueltos ni las máquinas de los lados de antes.
 - **BALLHOP · física de verdad:** la bola rueda por la pendiente, salta en la joroba, bota en el tablero, choca con los labios de los aros, las copas, las paredes y el fondo, y solo entra en un agujero si pasa por encima con la velocidad justa; si no, baja rodando hasta el 10 o se sale. Los tiros flojos caen en el 10, los buenos suben a los aros de dentro y a las copas, y el 100 se puede fallar. Las bolas chocan entre sí y se puede tirar a banda contra las barandillas deslizando en diagonal.
-- **BALLHOP · cámara y bandeja:** al lanzar, la cámara acompaña a la bola hasta la diana y vuelve para la siguiente. Las bolas jugadas bajan por dentro de la máquina y salen a la bandeja de delante; las que quedan esperan en la misma bandeja, a la derecha. Se oye la bola rodar por la madera.
+- **BALLHOP · cámara y sonido:** al lanzar, la cámara acompaña a la bola hasta la diana y vuelve para la siguiente. Se oye la bola rodar por la madera.
 - **BALLHOP · se mantiene:** FÁCIL con un toque, medidor de fuerza en MEDIO y DIFÍCIL, deslizar en el móvil, bola de fuego, agujero caliente, tapas en los 100, bola extra, ticket al final y la música dinámica.
 - **Créditos de BALLHOP** al día (máquina, música y efectos) y avisos traducidos («¡BOLA DE FUEGO!», «¡NO LLEGÓ!»).
 

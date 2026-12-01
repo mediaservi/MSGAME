@@ -7,8 +7,8 @@
 
 Cortes en `musica.json` (palabra clave MÚSICA): entrada, juego, tension y final.
 
-## Máquina 3D (v30.3)
-Hecha por código (mediaservi), con las medidas de las máquinas de feria reales: pasillo de 2,4 m a 10°, frente a 69 cm, bolas de 7,6 cm y 9 bolas por partida en MEDIO. Ya no se carga ningún modelo descargado (el antiguo `packs/modelos/a3D-skeeball.glb` queda solo como guía de diseño).
+## Máquina 3D (v30.4)
+Hecha por código (mediaservi), con el aspecto de las recreativas de bolas (aros de chapa, copas con luz, arco con red y marcador LED) y medidas de las máquinas reales: pasillo de 2 m a 10°, frente a 69 cm, bolas de madera de 7,6 cm y 9 bolas por partida en MEDIO. Ya no se carga ningún modelo descargado (el antiguo `packs/modelos/a3D-skeeball.glb` queda solo como guía de diseño).
 
 ## Efectos de sonido
 | Archivo | Uso en BALLHOP | Autor | Origen |
