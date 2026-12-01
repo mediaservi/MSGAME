@@ -231,7 +231,7 @@ function piroFondo(seg) { const c = ctxA(), b = PIRO.b.pirotecnia; if (!c || !b 
 function piroPara() { if (!PIRO.fondo) return; try { const c = ctxA(), t = c.currentTime; PIRO.fondo.g.gain.cancelScheduledValues(t); PIRO.fondo.g.gain.setTargetAtTime(0, t, .2); PIRO.fondo.s.stop(t + 1); } catch (e) {} PIRO.fondo = null; }
 function piroPum() { const c = ctxA(), b = PIRO.b['piro-' + (1 + (Math.random() * 5 | 0))]; if (!c || !b || !MSAudio.bf) return; const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = R(.5, .9); s.connect(g); g.connect(MSAudio.bf); s.start(); }
 function fx(n, o) { if (!window.MSAudio) return; FX = FX || MSAudio.fx(['../packs/comun/fx/']); try { FX.suena(n, o || {}); } catch (e) {} }
-const TEMAS = [['disco-593401', '«Disco» · electroanimals · Pixabay'], ['disco-617561', '«Disco Party» · atlasaudio · Pixabay'], ['disco-626295', '«Disco» · sub_clair · Pixabay']];
+const TEMAS = [['disco-593401', '«Disco» · electroanimals · Pixabay'], ['disco-617561', '«Disco Party» · atlasaudio · Pixabay'], ['disco-626295', '«Disco» · sub_clair · Pixabay'], ['disco-545771', '«Waka Waka Moon» · djovan · Pixabay'], ['disco-619611', '«Carefree Disco Groove» · 9jackjack8 · Pixabay']];
 let TEMA = TEMAS[0];
 function musica(q) { if (!window.MSAudio) return; MSAudio.mudo = () => MUDO; MSAudio.despierta();
   if (q === 'empieza') { if (M) M.para(.3); TEMA = TEMAS[Math.random() * TEMAS.length | 0]; M = MSAudio.musica('../packs/musica/' + TEMA[0] + '/'); M.empieza(); }

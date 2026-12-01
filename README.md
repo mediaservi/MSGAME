@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v29.4**
+**Versión actual: v29.5**
 
 ## Cómo se juega
 
@@ -49,7 +49,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v29.4)
+## Cambios de la versión actual (v29.5)
+- **TRACA, más música:** suenan los cinco temas disco de PALOTERAPIA, uno al azar en cada partida, y el golpe de cada uno marca cuándo vale el doble.
+
+## Cambios de la v29.4
 - **TRACA, más fácil de entender:** se apunta tocando el cielo (o haciendo clic): el cohete sale del mortero más cercano y estalla justo ahí; un arco punteado enseña la trayectoria. Al empezar, un aviso explica cómo se juega y señala la primera silueta.
 - **Morteros nuevos:** tubo vertical del color del jugador, con brillo en la boca; el marcador pone «0 pts».
 - **Fondo nuevo y vivo:** sin las chispas fijas sobre los tejados; las velas del centro titilan, en otras ventanas parece que pasa gente por delante, el mar brilla con reflejos y pasan nubes muy suaves.
@@ -2397,7 +2400,7 @@ Sigue de la v7.3:
 - **Una idea de:** Josep · mediaservi.com
 - **Coworker:** Claude, la IA de Anthropic.
 - **Referencias e inspiración:** las tracas y castillos de fuegos de las fiestas mediterráneas y los pirotécnicos de las fiestas de pueblo.
-- **Assets:** Bluffy, carátula, rótulo y fondo · mediaservi. Música (Pixabay), uno de estos temas al azar: «Disco» · electroanimals, «Disco Party» · atlasaudio y «Disco» · sub_clair; detalle en `packs/musica/CREDITOS.md`. Traca final: «Cohetes silbadores, explosiones» · impacrecords (Pixabay); detalle en `packs/wonderwalk/CREDITOS.md`. Cohetes, estallidos y chisporroteo, sintetizados en el juego; efectos de público y victoria (Pixabay) · freesound_community, universfield, pw23check y creatorshome; detalle en `packs/comun/fx/fx.json`. Fuentes: Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
+- **Assets:** Bluffy, carátula, rótulo y fondo · mediaservi. Música (Pixabay), uno de estos temas al azar: «Disco» · electroanimals, «Disco Party» · atlasaudio, «Disco» · sub_clair, «Waka Waka Moon» · djovan y «Carefree Disco Groove» · 9jackjack8; detalle en `packs/musica/CREDITOS.md`. Traca final: «Cohetes silbadores, explosiones» · impacrecords (Pixabay); detalle en `packs/wonderwalk/CREDITOS.md`. Cohetes, estallidos y chisporroteo, sintetizados en el juego; efectos de público y victoria (Pixabay) · freesound_community, universfield, pw23check y creatorshome; detalle en `packs/comun/fx/fx.json`. Fuentes: Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
 
 ### EL MISTERIO DE EK CHUAH
 - **Dirección directa:** [msgame.mediaservi.com/ekchuah/](https://msgame.mediaservi.com/ekchuah/)
