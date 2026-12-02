@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v31.7**
+**Versión actual: v31.8**
 
 ## Cómo se juega
 
@@ -50,14 +50,8 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v31.7)
-- **Juego nuevo: VERDAD O MENTIRA** *(estreno)*. Concurso de preguntas para grupos en showrooms y eventos: sale una frase y dos respuestas, una a cada lado de la pantalla.
-  - **Todos a la vez:** cada jugador contesta con dos pulsadores grandes en su móvil (que enseñan las dos respuestas), con las flechas del teclado o del mando de la tele, o tocando un lado de la pantalla. Con la cámara, la sala entera vota poniéndose en el lado de su respuesta y se ve el recuento en vivo a cada lado.
-  - **Puntos:** acertar suma 100 y la rapidez hasta 50 más; una pregunta comodín por ronda vale el triple. 10 preguntas por ronda (ajustable). Al final, podio con los tres mejores, con su nombre y su color, y los créditos.
-  - **Nivel por jugador:** FÁCIL, MEDIO o DIFÍCIL cambian el tiempo que tiene cada uno para contestar.
-  - **Modo equipos:** izquierda contra derecha; gana la media más alta.
-  - **Preguntas:** 10 packs de fábrica en español, inglés y catalán (ciencia, cine, geografía, música, deporte, cuerpo humano, animales, historia, tecnología y curiosidades) y TODO MEZCLADO. En AJUSTES, dentro del juego: editor de preguntas, plantillas propias para cada evento (marca, producto, cumpleaños) e importación desde Excel (pegar las filas o abrir un CSV); también se descarga la lista en CSV.
-  - En la balda de arriba de la estantería, con carátula propia, y en la dirección directa [msgame.mediaservi.com/verdad/](https://msgame.mediaservi.com/verdad/).
+## Cambios de la versión actual (v31.8)
+- **Mevi, sin los chistes que no convencían:** fuera 8 chistes (el tomate, el dino-ronquido, el mando sin pilas, el mar salado, el café ex-preso, el píxel aburrido, el balón y los árboles) y el comentario del ¡GOL!, en los tres idiomas y con sus voces. Quedan 22 chistes y 18 comentarios, todos con voz.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).

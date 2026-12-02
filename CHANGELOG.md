@@ -2,6 +2,15 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v31.7
+- **Juego nuevo: VERDAD O MENTIRA** *(estreno)*. Concurso de preguntas para grupos en showrooms y eventos: sale una frase y dos respuestas, una a cada lado de la pantalla.
+  - **Todos a la vez:** cada jugador contesta con dos pulsadores grandes en su móvil (que enseñan las dos respuestas), con las flechas del teclado o del mando de la tele, o tocando un lado de la pantalla. Con la cámara, la sala entera vota poniéndose en el lado de su respuesta y se ve el recuento en vivo a cada lado.
+  - **Puntos:** acertar suma 100 y la rapidez hasta 50 más; una pregunta comodín por ronda vale el triple. 10 preguntas por ronda (ajustable). Al final, podio con los tres mejores, con su nombre y su color, y los créditos.
+  - **Nivel por jugador:** FÁCIL, MEDIO o DIFÍCIL cambian el tiempo que tiene cada uno para contestar.
+  - **Modo equipos:** izquierda contra derecha; gana la media más alta.
+  - **Preguntas:** 10 packs de fábrica en español, inglés y catalán (ciencia, cine, geografía, música, deporte, cuerpo humano, animales, historia, tecnología y curiosidades) y TODO MEZCLADO. En AJUSTES, dentro del juego: editor de preguntas, plantillas propias para cada evento (marca, producto, cumpleaños) e importación desde Excel (pegar las filas o abrir un CSV); también se descarga la lista en CSV.
+  - En la balda de arriba de la estantería, con carátula propia, y en la dirección directa [msgame.mediaservi.com/verdad/](https://msgame.mediaservi.com/verdad/).
+
 ## Cambios de la v31.6
 - **Mevi dice en voz alta los chistes y comentarios nuevos:** las 58 frases nuevas (24 chistes con su remate y 10 comentarios) ya tienen voz en español, inglés y catalán, con la misma voz y al mismo volumen que el resto. La caché de voces se renueva para que se oigan.
 
