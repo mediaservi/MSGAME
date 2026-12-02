@@ -2,6 +2,10 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v31.4
+- **Carga ligera: la consola de la foto ya se puede tocar.** Como en la sala 3D: la pantalla del monitor lleva a las carátulas, JUGAR abre uno de los juegos destacados, EXPULSAR suena, y JUGADORES y RÉCORDS abren su pantalla. También con el teclado o el mando de la tele (se marcan en amarillo al pasar).
+- **Menú del cartucho en el móvil de pie:** revisado en 390 × 844 y en 360 × 640 con PALOTERAPIA, PUNTERÍA y WONDERWALK; no queda nada cortado ni fuera de la pantalla.
+
 ## Cambios de la v31.3
 - **WONDERWALK, más reto y más claro:**
   - **Por turnos, cada jugador con su nivel:** antes el segundo jugador heredaba el nivel que había elegido el primero. En la portada sale «Turno de …» con el nombre y el color del jugador, y su nivel ya marcado.
