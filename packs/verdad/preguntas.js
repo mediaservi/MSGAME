@@ -1,0 +1,147 @@
+/* MSGAME · VERDAD O MENTIRA · packs de preguntas de fábrica (es · en · ca) · mediaservi.com · GPL-3.0
+   Cada pack: { id, n: [es, en, ca], q: [...] }. Cada pregunta es una de estas dos formas:
+     [true|false, 'frase es', 'frase en', 'frase ca']                 → afirmación: a la izquierda VERDAD y a la derecha MENTIRA
+     [0|1, ['pregunta es', 'izquierda', 'derecha'], [en…], [ca…]]     → dos respuestas: 0 = la buena es la de la izquierda, 1 = la de la derecha
+   En la partida, las preguntas de dos respuestas cambian de lado al azar (se puede apagar en AJUSTES). */
+window.VM_PACKS = [
+  { id: 'ciencia', n: ['CIENCIA', 'SCIENCE', 'CIÈNCIA'], q: [
+    [true, 'El agua hierve a 100 °C al nivel del mar.', 'Water boils at 100 °C at sea level.', "L'aigua bull a 100 °C al nivell del mar."],
+    [0, ['¿Qué planeta es más grande?', 'Júpiter', 'Saturno'], ['Which planet is bigger?', 'Jupiter', 'Saturn'], ['Quin planeta és més gran?', 'Júpiter', 'Saturn']],
+    [true, 'La luz del Sol tarda unos 8 minutos en llegar a la Tierra.', 'Sunlight takes about 8 minutes to reach the Earth.', 'La llum del Sol triga uns 8 minuts a arribar a la Terra.'],
+    [0, ['¿Cuál es el símbolo químico del oro?', 'Au', 'Ag'], ['What is the chemical symbol for gold?', 'Au', 'Ag'], ["Quin és el símbol químic de l'or?", 'Au', 'Ag']],
+    [false, 'El sonido viaja más rápido que la luz.', 'Sound travels faster than light.', 'El so viatja més ràpid que la llum.'],
+    [1, ['¿Qué gas toman las plantas para hacer la fotosíntesis?', 'Oxígeno', 'Dióxido de carbono'], ['Which gas do plants take in for photosynthesis?', 'Oxygen', 'Carbon dioxide'], ['Quin gas agafen les plantes per fer la fotosíntesi?', 'Oxigen', 'Diòxid de carboni']],
+    [true, 'Un rayo puede caer dos veces en el mismo sitio.', 'Lightning can strike the same place twice.', 'Un llamp pot caure dues vegades al mateix lloc.'],
+    [1, ['¿Cuál es el planeta más cercano al Sol?', 'Venus', 'Mercurio'], ['Which planet is closest to the Sun?', 'Venus', 'Mercury'], ['Quin és el planeta més proper al Sol?', 'Venus', 'Mercuri']],
+    [true, 'El diamante y el grafito están hechos del mismo elemento.', 'Diamond and graphite are made of the same element.', 'El diamant i el grafit estan fets del mateix element.'],
+    [1, ['¿Qué pesa más, a igual volumen?', 'El hielo', 'El agua líquida'], ['Which is heavier for the same volume?', 'Ice', 'Liquid water'], ['Què pesa més, amb el mateix volum?', 'El gel', "L'aigua líquida"]],
+    [false, 'En la Luna no hay gravedad.', 'There is no gravity on the Moon.', 'A la Lluna no hi ha gravetat.'],
+    [0, ['¿Cuántos planetas tiene el sistema solar?', 'Ocho', 'Nueve'], ['How many planets are there in the solar system?', 'Eight', 'Nine'], ['Quants planetes té el sistema solar?', 'Vuit', 'Nou']]
+  ] },
+  { id: 'cine', n: ['CINE', 'MOVIES', 'CINEMA'], q: [
+    [true, 'Los hermanos Lumière hicieron una de las primeras proyecciones públicas de cine en 1895.', 'The Lumière brothers held one of the first public film screenings in 1895.', 'Els germans Lumière van fer una de les primeres projeccions públiques de cinema el 1895.'],
+    [0, ['¿Cuántas imágenes por segundo se usan normalmente en el cine?', '24', '60'], ['How many frames per second are normally used in cinema?', '24', '60'], ["Quantes imatges per segon s'usen normalment al cinema?", '24', '60']],
+    [false, 'Las primeras películas ya tenían diálogos con sonido.', 'The very first films already had spoken dialogue.', 'Les primeres pel·lícules ja tenien diàlegs amb so.'],
+    [0, ['¿Qué se usa en el rodaje para marcar el inicio de cada toma?', 'La claqueta', 'El trípode'], ['What is used on set to mark the start of each take?', 'The clapperboard', 'The tripod'], ["Què s'usa al rodatge per marcar l'inici de cada presa?", 'La claqueta', 'El trípode']],
+    [true, 'Un cameo es una aparición breve de alguien famoso en una película.', 'A cameo is a brief appearance by someone famous in a film.', 'Un cameo és una aparició breu d’algú famós en una pel·lícula.'],
+    [0, ['¿Quién dirigió «Viaje a la Luna» (1902)?', 'Georges Méliès', 'Charles Chaplin'], ['Who directed «A Trip to the Moon» (1902)?', 'Georges Méliès', 'Charles Chaplin'], ['Qui va dirigir «Viatge a la Lluna» (1902)?', 'Georges Méliès', 'Charles Chaplin']],
+    [true, 'El croma verde sirve para cambiar el fondo de una escena.', 'A green screen is used to replace the background of a scene.', "El croma verd serveix per canviar el fons d'una escena."],
+    [0, ['¿Quién escribe el guion de una película?', 'El guionista', 'El montador'], ['Who writes the script of a film?', 'The screenwriter', 'The editor'], ["Qui escriu el guió d'una pel·lícula?", 'El guionista', 'El muntador']],
+    [true, 'Charles Chaplin fue una estrella del cine mudo.', 'Charles Chaplin was a silent film star.', 'Charles Chaplin va ser una estrella del cinema mut.'],
+    [0, ['¿En qué ciudad se entrega la Concha de Oro de cine?', 'San Sebastián', 'Sevilla'], ['In which city is the Golden Shell film award given?', 'San Sebastián', 'Seville'], ["A quina ciutat es lliura la Conquilla d'Or de cinema?", 'Sant Sebastià', 'Sevilla']],
+    [false, 'Las películas en blanco y negro se dejaron de rodar en 1920.', 'Black and white films stopped being made in 1920.', 'Les pel·lícules en blanc i negre es van deixar de rodar el 1920.'],
+    [1, ['¿Cómo se llama la fase en la que se cortan y ordenan los planos?', 'El casting', 'El montaje'], ['What is the stage where shots are cut and put in order?', 'Casting', 'Editing'], ["Com es diu la fase en què es tallen i s'ordenen els plans?", 'El càsting', 'El muntatge']]
+  ] },
+  { id: 'geografia', n: ['GEOGRAFÍA', 'GEOGRAPHY', 'GEOGRAFIA'], q: [
+    [0, ['¿Cuál es el río más largo de la península ibérica?', 'El Tajo', 'El Ebro'], ['Which is the longest river in the Iberian Peninsula?', 'The Tagus', 'The Ebro'], ['Quin és el riu més llarg de la península Ibèrica?', 'El Tajo', "L'Ebre"]],
+    [true, 'Canberra es la capital de Australia.', 'Canberra is the capital of Australia.', "Canberra és la capital d'Austràlia."],
+    [1, ['¿Cuál es el océano más grande?', 'El Atlántico', 'El Pacífico'], ['Which is the largest ocean?', 'The Atlantic', 'The Pacific'], ["Quin és l'oceà més gran?", "L'Atlàntic", 'El Pacífic']],
+    [true, 'El Everest es la montaña más alta sobre el nivel del mar.', 'Everest is the highest mountain above sea level.', "L'Everest és la muntanya més alta sobre el nivell del mar."],
+    [0, ['¿Qué país tiene forma de bota en el mapa?', 'Italia', 'Grecia'], ['Which country is shaped like a boot on the map?', 'Italy', 'Greece'], ['Quin país té forma de bota al mapa?', 'Itàlia', 'Grècia']],
+    [true, 'El Sáhara es el desierto cálido más grande del mundo.', 'The Sahara is the largest hot desert in the world.', 'El Sàhara és el desert càlid més gran del món.'],
+    [1, ['¿Cuál es la capital de Canadá?', 'Toronto', 'Ottawa'], ['What is the capital of Canada?', 'Toronto', 'Ottawa'], ['Quina és la capital del Canadà?', 'Toronto', 'Ottawa']],
+    [false, 'El río Amazonas desemboca en el océano Pacífico.', 'The Amazon River flows into the Pacific Ocean.', "El riu Amazones desemboca a l'oceà Pacífic."],
+    [0, ['¿En qué continente está la mayor parte de Egipto?', 'África', 'Asia'], ['On which continent is most of Egypt?', 'Africa', 'Asia'], ["A quin continent hi ha la major part d'Egipte?", 'Àfrica', 'Àsia']],
+    [false, 'Islandia está cubierta casi entera de hielo.', 'Iceland is almost entirely covered in ice.', 'Islàndia està coberta gairebé tota de gel.'],
+    [1, ['¿Cuál es la capital de Portugal?', 'Oporto', 'Lisboa'], ['What is the capital of Portugal?', 'Porto', 'Lisbon'], ['Quina és la capital de Portugal?', 'Porto', 'Lisboa']],
+    [true, 'Las islas Canarias están en el océano Atlántico.', 'The Canary Islands are in the Atlantic Ocean.', "Les illes Canàries són a l'oceà Atlàntic."]
+  ] },
+  { id: 'musica', n: ['MÚSICA', 'MUSIC', 'MÚSICA'], q: [
+    [true, 'Un piano de cola normal tiene 88 teclas.', 'A standard piano has 88 keys.', 'Un piano normal té 88 tecles.'],
+    [0, ['¿Cuántas líneas tiene un pentagrama?', 'Cinco', 'Siete'], ['How many lines does a musical staff have?', 'Five', 'Seven'], ['Quantes línies té un pentagrama?', 'Cinc', 'Set']],
+    [true, 'Beethoven siguió componiendo cuando ya estaba sordo.', 'Beethoven kept composing after he became deaf.', 'Beethoven va continuar component quan ja era sord.'],
+    [0, ['¿Cuál de estos instrumentos es de cuerda?', 'El violín', 'La trompeta'], ['Which of these is a string instrument?', 'The violin', 'The trumpet'], ["Quin d'aquests instruments és de corda?", 'El violí', 'La trompeta']],
+    [false, 'Una orquesta sinfónica la dirige el violinista más joven.', 'A symphony orchestra is led by its youngest violinist.', 'Una orquestra simfònica la dirigeix el violinista més jove.'],
+    [0, ['¿Cuántas notas tiene la escala do, re, mi, fa, sol, la, si?', 'Siete', 'Doce'], ['How many notes are in the scale do, re, mi, fa, sol, la, ti?', 'Seven', 'Twelve'], ["Quantes notes té l'escala do, re, mi, fa, sol, la, si?", 'Set', 'Dotze']],
+    [true, 'El tempo indica lo rápida o lenta que va la música.', 'The tempo tells how fast or slow the music goes.', 'El tempo indica com de ràpida o lenta va la música.'],
+    [0, ['¿De qué país es originario el flamenco?', 'España', 'México'], ['Which country does flamenco come from?', 'Spain', 'Mexico'], ["De quin país és originari el flamenc?", 'Espanya', 'Mèxic']],
+    [true, 'La guitarra eléctrica necesita un amplificador para sonar fuerte.', 'An electric guitar needs an amplifier to sound loud.', 'La guitarra elèctrica necessita un amplificador per sonar fort.'],
+    [0, ['¿Cuál de estos compositores era austriaco?', 'Mozart', 'Chopin'], ['Which of these composers was Austrian?', 'Mozart', 'Chopin'], ["Quin d'aquests compositors era austríac?", 'Mozart', 'Chopin']],
+    [false, 'Un dúo es un grupo de tres músicos.', 'A duo is a group of three musicians.', 'Un duet és un grup de tres músics.'],
+    [0, ['¿Qué instrumento suena con tubos y tiene teclados y pedales?', 'El órgano', 'El arpa'], ['Which instrument sounds through pipes and has keyboards and pedals?', 'The organ', 'The harp'], ['Quin instrument sona amb tubs i té teclats i pedals?', "L'orgue", "L'arpa"]]
+  ] },
+  { id: 'deporte', n: ['DEPORTE', 'SPORT', 'ESPORT'], q: [
+    [0, ['¿Cuántos jugadores tiene en el campo un equipo de fútbol?', 'Once', 'Nueve'], ['How many players does a football team have on the pitch?', 'Eleven', 'Nine'], ['Quants jugadors té al camp un equip de futbol?', 'Onze', 'Nou']],
+    [true, 'Los Juegos Olímpicos modernos empezaron en Atenas en 1896.', 'The modern Olympic Games began in Athens in 1896.', 'Els Jocs Olímpics moderns van començar a Atenes el 1896.'],
+    [0, ['¿En qué deporte se hace un mate?', 'Baloncesto', 'Tenis'], ['In which sport do you do a slam dunk?', 'Basketball', 'Tennis'], ['En quin esport es fa una esmaixada a la cistella?', 'Bàsquet', 'Tennis']],
+    [true, 'Un maratón mide algo más de 42 kilómetros.', 'A marathon is just over 42 kilometres long.', 'Una marató fa una mica més de 42 quilòmetres.'],
+    [0, ['¿Cuántos aros hay en el símbolo olímpico?', 'Cinco', 'Seis'], ['How many rings are there in the Olympic symbol?', 'Five', 'Six'], ['Quantes anelles hi ha al símbol olímpic?', 'Cinc', 'Sis']],
+    [true, 'En voleibol, cada equipo puede tocar el balón hasta tres veces antes de pasarlo.', 'In volleyball, each team may touch the ball up to three times before sending it over.', 'En voleibol, cada equip pot tocar la pilota fins a tres vegades abans de passar-la.'],
+    [0, ['¿Cuánto dura un partido de fútbol sin prórroga?', '90 minutos', '60 minutos'], ['How long is a football match without extra time?', '90 minutes', '60 minutes'], ['Quant dura un partit de futbol sense pròrroga?', '90 minuts', '60 minuts']],
+    [false, 'En golf gana quien da más golpes.', 'In golf, the player with the most strokes wins.', 'En golf guanya qui fa més cops.'],
+    [0, ['¿En qué deporte se lucha sobre un tatami?', 'Judo', 'Natación'], ['In which sport do you compete on a tatami?', 'Judo', 'Swimming'], ['En quin esport es lluita sobre un tatami?', 'Judo', 'Natació']],
+    [false, 'El balonmano se juega con los pies.', 'Handball is played with the feet.', "L'handbol es juga amb els peus."],
+    [0, ['¿Cuántos puntos vale un triple en baloncesto?', 'Tres', 'Dos'], ['How many points is a three-pointer worth in basketball?', 'Three', 'Two'], ['Quants punts val un triple en bàsquet?', 'Tres', 'Dos']],
+    [true, 'El Comité Olímpico Internacional reconoce el ajedrez como deporte.', 'The International Olympic Committee recognises chess as a sport.', "El Comitè Olímpic Internacional reconeix els escacs com a esport."]
+  ] },
+  { id: 'cuerpo', n: ['CUERPO HUMANO', 'HUMAN BODY', 'COS HUMÀ'], q: [
+    [true, 'En reposo, el corazón de un adulto late entre 60 y 100 veces por minuto.', "At rest, an adult's heart beats between 60 and 100 times a minute.", "En repòs, el cor d'un adult batega entre 60 i 100 vegades per minut."],
+    [0, ['¿Cuál es el hueso más largo del cuerpo?', 'El fémur', 'El húmero'], ['Which is the longest bone in the body?', 'The femur', 'The humerus'], ["Quin és l'os més llarg del cos?", 'El fèmur', "L'húmer"]],
+    [false, 'Los adultos tienen más huesos que los bebés.', 'Adults have more bones than babies.', 'Els adults tenen més ossos que els nadons.'],
+    [0, ['¿Qué órganos filtran la sangre y producen la orina?', 'Los riñones', 'Los pulmones'], ['Which organs filter the blood and make urine?', 'The kidneys', 'The lungs'], ["Quins òrgans filtren la sang i produeixen l'orina?", 'Els ronyons', 'Els pulmons']],
+    [true, 'La piel es el órgano más grande del cuerpo.', 'The skin is the largest organ of the body.', "La pell és l'òrgan més gran del cos."],
+    [0, ['¿Cuántos dientes tiene un adulto con las muelas del juicio?', '32', '28'], ['How many teeth does an adult have, wisdom teeth included?', '32', '28'], ['Quantes dents té un adult amb els queixals del seny?', '32', '28']],
+    [true, 'Los glóbulos rojos llevan el oxígeno por la sangre.', 'Red blood cells carry oxygen in the blood.', "Els glòbuls vermells porten l'oxigen per la sang."],
+    [0, ['¿Dónde está el hueso más pequeño del cuerpo?', 'En el oído', 'En el pie'], ['Where is the smallest bone in the body?', 'In the ear', 'In the foot'], ["On és l'os més petit del cos?", "A l'orella", 'Al peu']],
+    [false, 'Solo usamos el 10 % del cerebro.', 'We only use 10 % of our brain.', 'Només fem servir el 10 % del cervell.'],
+    [0, ['¿Qué sentido está sobre todo en la lengua?', 'El gusto', 'El olfato'], ['Which sense is mainly on the tongue?', 'Taste', 'Smell'], ['Quin sentit és sobretot a la llengua?', 'El gust', "L'olfacte"]],
+    [true, 'Las uñas y el pelo están hechos de queratina.', 'Nails and hair are made of keratin.', 'Les ungles i els cabells estan fets de queratina.'],
+    [1, ['¿Cuántos pulmones tenemos?', 'Uno', 'Dos'], ['How many lungs do we have?', 'One', 'Two'], ['Quants pulmons tenim?', 'Un', 'Dos']]
+  ] },
+  { id: 'animales', n: ['ANIMALES', 'ANIMALS', 'ANIMALS'], q: [
+    [true, 'El pulpo tiene tres corazones.', 'An octopus has three hearts.', 'El pop té tres cors.'],
+    [0, ['¿Cuál es el animal terrestre más rápido?', 'El guepardo', 'El león'], ['Which is the fastest land animal?', 'The cheetah', 'The lion'], ["Quin és l'animal terrestre més ràpid?", 'El guepard', 'El lleó']],
+    [false, 'Los murciélagos son aves.', 'Bats are birds.', 'Els ratpenats són ocells.'],
+    [0, ['¿Cuál de estos animales es un mamífero?', 'El delfín', 'El tiburón'], ['Which of these animals is a mammal?', 'The dolphin', 'The shark'], ["Quin d'aquests animals és un mamífer?", 'El dofí', 'El tauró']],
+    [true, 'La jirafa tiene siete vértebras en el cuello, como las personas.', 'A giraffe has seven neck vertebrae, just like people.', 'La girafa té set vèrtebres al coll, com les persones.'],
+    [1, ['¿Cuántas patas tiene una araña?', 'Seis', 'Ocho'], ['How many legs does a spider have?', 'Six', 'Eight'], ['Quantes potes té una aranya?', 'Sis', 'Vuit']],
+    [false, 'El pingüino emperador vive en el Polo Norte.', 'The emperor penguin lives at the North Pole.', "El pingüí emperador viu al pol Nord."],
+    [0, ['¿Cuál es el animal más grande del mundo?', 'La ballena azul', 'El elefante africano'], ['Which is the largest animal in the world?', 'The blue whale', 'The African elephant'], ["Quin és l'animal més gran del món?", 'La balena blava', "L'elefant africà"]],
+    [true, 'Las abejas se avisan de dónde hay flores con una especie de baile.', 'Bees tell each other where flowers are with a kind of dance.', "Les abelles s'avisen d'on hi ha flors amb una mena de ball."],
+    [0, ['¿Qué come sobre todo el panda gigante?', 'Bambú', 'Pescado'], ['What does the giant panda mainly eat?', 'Bamboo', 'Fish'], ['Què menja sobretot el panda gegant?', 'Bambú', 'Peix']],
+    [false, 'Los camellos guardan agua en sus jorobas.', 'Camels store water in their humps.', 'Els camells guarden aigua a les gepes.'],
+    [1, ['¿Cómo se llama la cría del caballo?', 'Ternero', 'Potro'], ['What is a baby horse called?', 'A calf', 'A foal'], ['Com es diu la cria del cavall?', 'Vedell', 'Poltre']]
+  ] },
+  { id: 'historia', n: ['HISTORIA', 'HISTORY', 'HISTÒRIA'], q: [
+    [true, 'Cristóbal Colón llegó a América en 1492.', 'Christopher Columbus reached America in 1492.', 'Cristòfor Colom va arribar a Amèrica el 1492.'],
+    [0, ['¿Qué civilización construyó las pirámides de Guiza?', 'La egipcia', 'La romana'], ['Which civilisation built the pyramids of Giza?', 'The Egyptians', 'The Romans'], ['Quina civilització va construir les piràmides de Gizeh?', "L'egípcia", 'La romana']],
+    [false, 'La Gran Muralla china se ve a simple vista desde la Luna.', 'The Great Wall of China can be seen with the naked eye from the Moon.', 'La Gran Muralla xinesa es veu a ull nu des de la Lluna.'],
+    [0, ['¿En qué año pisó el ser humano la Luna por primera vez?', '1969', '1975'], ['In what year did humans first walk on the Moon?', '1969', '1975'], ['En quin any va trepitjar l’ésser humà la Lluna per primer cop?', '1969', '1975']],
+    [true, 'La imprenta de tipos móviles de Gutenberg es del siglo XV.', "Gutenberg's movable-type printing press dates from the 15th century.", 'La impremta de tipus mòbils de Gutenberg és del segle XV.'],
+    [0, ['¿Qué ciudad era la capital del Imperio romano?', 'Roma', 'Atenas'], ['Which city was the capital of the Roman Empire?', 'Rome', 'Athens'], ["Quina ciutat era la capital de l'Imperi romà?", 'Roma', 'Atenes']],
+    [false, 'Los vikingos llevaban cascos con cuernos en la batalla.', 'Vikings wore horned helmets in battle.', 'Els víkings portaven cascos amb banyes a la batalla.'],
+    [1, ['¿Quién pintó La Gioconda?', 'Miguel Ángel', 'Leonardo da Vinci'], ['Who painted the Mona Lisa?', 'Michelangelo', 'Leonardo da Vinci'], ['Qui va pintar La Gioconda?', 'Miquel Àngel', 'Leonardo da Vinci']],
+    [true, 'La Revolución francesa empezó en 1789.', 'The French Revolution began in 1789.', 'La Revolució francesa va començar el 1789.'],
+    [0, ['¿Qué cayó en 1989?', 'El muro de Berlín', 'El Coliseo de Roma'], ['What fell in 1989?', 'The Berlin Wall', 'The Colosseum in Rome'], ['Què va caure el 1989?', 'El mur de Berlín', 'El Colosseu de Roma']],
+    [false, 'Napoleón era mucho más bajito que la gente de su época.', 'Napoleon was much shorter than most people of his time.', 'Napoleó era molt més baixet que la gent de la seva època.'],
+    [0, ['¿Qué se inventó antes?', 'El teléfono', 'La televisión'], ['Which was invented first?', 'The telephone', 'Television'], ['Què es va inventar abans?', 'El telèfon', 'La televisió']]
+  ] },
+  { id: 'tecnologia', n: ['TECNOLOGÍA', 'TECHNOLOGY', 'TECNOLOGIA'], q: [
+    [true, 'WWW son las siglas de World Wide Web.', 'WWW stands for World Wide Web.', 'WWW són les sigles de World Wide Web.'],
+    [0, ['¿Qué significa la «e» de e-mail?', 'Electrónico', 'Exprés'], ['What does the «e» in e-mail stand for?', 'Electronic', 'Express'], ['Què vol dir la «e» d’e-mail?', 'Electrònic', 'Exprés']],
+    [true, 'Un byte son 8 bits.', 'A byte is 8 bits.', 'Un byte són 8 bits.'],
+    [0, ['¿Qué pieza es el «cerebro» del ordenador?', 'El procesador', 'El ratón'], ['Which part is the «brain» of the computer?', 'The processor', 'The mouse'], ["Quina peça és el «cervell» de l'ordinador?", 'El processador', 'El ratolí']],
+    [false, 'Una bombilla LED gasta más que una incandescente para dar la misma luz.', 'An LED bulb uses more power than an incandescent bulb for the same light.', 'Una bombeta LED gasta més que una d’incandescència per fer la mateixa llum.'],
+    [0, ['¿Qué es un píxel?', 'El punto más pequeño de una imagen digital', 'Un tipo de batería'], ['What is a pixel?', 'The smallest dot of a digital image', 'A type of battery'], ['Què és un píxel?', "El punt més petit d'una imatge digital", 'Un tipus de bateria']],
+    [true, 'El código QR se inventó para seguir piezas en las fábricas de coches.', 'The QR code was invented to track parts in car factories.', 'El codi QR es va inventar per seguir peces a les fàbriques de cotxes.'],
+    [0, ['¿Qué imagen tiene más píxeles?', '4K', 'Full HD'], ['Which picture has more pixels?', '4K', 'Full HD'], ['Quina imatge té més píxels?', '4K', 'Full HD']],
+    [true, 'El GPS sabe dónde estás gracias a señales de satélites.', 'GPS knows where you are thanks to satellite signals.', 'El GPS sap on ets gràcies a senyals de satèl·lits.'],
+    [1, ['¿Qué memoria se borra al apagar el ordenador?', 'El disco SSD', 'La memoria RAM'], ['Which memory is wiped when the computer is switched off?', 'The SSD drive', 'The RAM'], ["Quina memòria s'esborra en apagar l'ordinador?", 'El disc SSD', 'La memòria RAM']],
+    [false, 'El primer mensaje SMS se envió en los años setenta.', 'The first text message (SMS) was sent in the seventies.', 'El primer missatge SMS es va enviar als anys setanta.'],
+    [0, ['¿Qué ondas usa el wifi para transmitir?', 'Ondas de radio', 'Ondas de sonido'], ['What kind of waves does wifi use?', 'Radio waves', 'Sound waves'], ['Quines ones fa servir el wifi per transmetre?', 'Ones de ràdio', 'Ones de so']]
+  ] },
+  { id: 'curiosidades', n: ['CURIOSIDADES', 'FUN FACTS', 'CURIOSITATS'], q: [
+    [true, 'La miel bien guardada puede durar miles de años sin estropearse.', 'Well-stored honey can last thousands of years without going off.', 'La mel ben guardada pot durar milers d’anys sense fer-se malbé.'],
+    [0, ['¿Cuántos colores tiene el arcoíris según la tradición?', 'Siete', 'Cinco'], ['How many colours does the rainbow have by tradition?', 'Seven', 'Five'], ["Quants colors té l'arc de Sant Martí segons la tradició?", 'Set', 'Cinc']],
+    [true, 'En Venus, un día dura más que un año.', 'On Venus, a day lasts longer than a year.', 'A Venus, un dia dura més que un any.'],
+    [0, ['¿Qué fruta flota en el agua?', 'La manzana', 'La uva'], ['Which fruit floats in water?', 'The apple', 'The grape'], ["Quina fruita sura a l'aigua?", 'La poma', 'El raïm']],
+    [true, 'La planta del plátano es una hierba gigante, no un árbol.', 'The banana plant is a giant herb, not a tree.', 'La planta del plàtan és una herba gegant, no un arbre.'],
+    [1, ['¿Cuántos lados tiene un hexágono?', 'Ocho', 'Seis'], ['How many sides does a hexagon have?', 'Eight', 'Six'], ['Quants costats té un hexàgon?', 'Vuit', 'Sis']],
+    [true, 'Las tortugas no tienen dientes.', 'Turtles have no teeth.', 'Les tortugues no tenen dents.'],
+    [0, ['¿Qué ocupa más superficie en la Tierra?', 'El agua', 'La tierra firme'], ["What covers more of the Earth's surface?", 'Water', 'Dry land'], ['Què ocupa més superfície a la Terra?', "L'aigua", 'La terra ferma']],
+    [false, 'Un año bisiesto tiene 365 días.', 'A leap year has 365 days.', 'Un any de traspàs té 365 dies.'],
+    [0, ['¿Cuántos minutos tiene un día?', '1440', '1000'], ['How many minutes are there in a day?', '1440', '1000'], ['Quants minuts té un dia?', '1440', '1000']],
+    [true, 'Los copos de nieve suelen tener seis puntas.', 'Snowflakes usually have six points.', 'Els flocs de neu solen tenir sis puntes.'],
+    [1, ['¿En qué unidad se mide la temperatura en casi todo el mundo?', 'Grados Fahrenheit', 'Grados Celsius'], ['Which unit is used for temperature in most of the world?', 'Degrees Fahrenheit', 'Degrees Celsius'], ['En quina unitat es mesura la temperatura a gairebé tot el món?', 'Graus Fahrenheit', 'Graus Celsius']]
+  ] }
+];

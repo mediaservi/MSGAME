@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v31.6**
+**Versión actual: v31.7**
 
 ## Cómo se juega
 
@@ -38,7 +38,8 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 - **DIANA** *(en desarrollo)*: hachas y arco, dardos, el barreño de feria, tartazos y bomberos: cinco formas de acertar al centro.
 - **MEVILAND** *(nuevo)*: el reino de fantasía de Mevi, en 3D y en primera persona; la gran plaza de la muralla al atardecer, cuatro mundos (Fantasía, Absurdo, Golosinas y Feria) con tres salas cada uno, doce pruebas, puertas trampa y cuatro finales, uno secreto.
 - **RUNAS** *(nuevo)*: dibuja runas en el aire con la mano delante de la cámara (o con el móvil o el ratón) para deshacer las runas que caen de la aurora boreal hacia el cristal que guarda un vikingo sabio, en un claro de bosque nórdico junto a un fiordo; hasta 4 a la vez, tormenta final y supermagia con los dos brazos arriba.
-- **TRACA** *(estreno)*: fuegos artificiales al ritmo de la música, presentado por Bluffy, el gato del antifaz. Cada jugador lanza cohetes desde su mortero y los hace estallar dentro de las siluetas del cielo; al golpe de la música vale el doble y, en los últimos 15 segundos, se enciende entre todos una figura gigante. Hasta 4 a la vez.
+- **VERDAD O MENTIRA** *(estreno)*: concurso de preguntas para grupos; sale una frase y dos respuestas, una a cada lado de la pantalla. Se contesta con el móvil, el teclado o el mando de la tele y, con la cámara, la sala entera vota poniéndose en el lado de su respuesta. Packs de preguntas de fábrica y plantillas propias para cada evento, con importación desde Excel.
+- **TRACA** *(nuevo)*: fuegos artificiales al ritmo de la música, presentado por Bluffy, el gato del antifaz. Cada jugador lanza cohetes desde su mortero y los hace estallar dentro de las siluetas del cielo; al golpe de la música vale el doble y, en los últimos 15 segundos, se enciende entre todos una figura gigante. Hasta 4 a la vez.
 
 ## Requisitos mínimos
 
@@ -49,8 +50,14 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v31.6)
-- **Mevi dice en voz alta los chistes y comentarios nuevos:** las 58 frases nuevas (24 chistes con su remate y 10 comentarios) ya tienen voz en español, inglés y catalán, con la misma voz y al mismo volumen que el resto. La caché de voces se renueva para que se oigan.
+## Cambios de la versión actual (v31.7)
+- **Juego nuevo: VERDAD O MENTIRA** *(estreno)*. Concurso de preguntas para grupos en showrooms y eventos: sale una frase y dos respuestas, una a cada lado de la pantalla.
+  - **Todos a la vez:** cada jugador contesta con dos pulsadores grandes en su móvil (que enseñan las dos respuestas), con las flechas del teclado o del mando de la tele, o tocando un lado de la pantalla. Con la cámara, la sala entera vota poniéndose en el lado de su respuesta y se ve el recuento en vivo a cada lado.
+  - **Puntos:** acertar suma 100 y la rapidez hasta 50 más; una pregunta comodín por ronda vale el triple. 10 preguntas por ronda (ajustable). Al final, podio con los tres mejores, con su nombre y su color, y los créditos.
+  - **Nivel por jugador:** FÁCIL, MEDIO o DIFÍCIL cambian el tiempo que tiene cada uno para contestar.
+  - **Modo equipos:** izquierda contra derecha; gana la media más alta.
+  - **Preguntas:** 10 packs de fábrica en español, inglés y catalán (ciencia, cine, geografía, música, deporte, cuerpo humano, animales, historia, tecnología y curiosidades) y TODO MEZCLADO. En AJUSTES, dentro del juego: editor de preguntas, plantillas propias para cada evento (marca, producto, cumpleaños) e importación desde Excel (pegar las filas o abrir un CSV); también se descarga la lista en CSV.
+  - En la balda de arriba de la estantería, con carátula propia, y en la dirección directa [msgame.mediaservi.com/verdad/](https://msgame.mediaservi.com/verdad/).
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -167,6 +174,17 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 - **Coworker:** Claude, la IA de Anthropic.
 - **Referencias e inspiración:** las runas del futhark antiguo, las auroras boreales y los fiordos del norte, y las piedras rúnicas escandinavas.
 - **Assets:** vikingo sabio, lobo, oso e ilustraciones · mediaservi. Música (Pixabay): «Epic Eagle Flight» · juliush y «The Northmen Saga» · onecinematicstudio; detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · coghezzi, universfield y dragon-studio; detalle en `packs/comun/fx/fx.json`. Fuentes: Uncial Antiqua (OFL), Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
+
+### VERDAD O MENTIRA
+- **Dirección directa:** [msgame.mediaservi.com/verdad/](https://msgame.mediaservi.com/verdad/)
+- **Sellos:** 👤 1–4 jugadores con móvil y la sala entera con la cámara · edad recomendada +7
+- **De qué va:** concurso de preguntas para showrooms, eventos y fiestas. Sale una frase y dos respuestas, una a cada lado de la pantalla; acertar suma 100 puntos y la rapidez hasta 50 más, y la pregunta comodín vale el triple. Podio final con los tres mejores. Modo equipos (izquierda contra derecha).
+- **Jugadores y controles:** todos a la vez; dos pulsadores grandes en el móvil, las flechas del teclado o del mando de la tele, el ratón o el dedo y, con la cámara (Intel RealSense o cualquier webcam), la sala vota con el cuerpo: cada uno al lado de su respuesta. La imagen se procesa en el equipo y no se graba ni se envía.
+- **Preguntas:** 10 packs de fábrica (es, en, ca) y plantillas propias para cada evento, con editor e importación desde Excel en AJUSTES.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** los concursos de preguntas de la tele y los juegos de preguntas de las fiestas y los cumpleaños.
+- **Assets:** escenario, rótulo, carátula e iconos dibujados por código · mediaservi; preguntas de fábrica · mediaservi. Música (Pixabay): «Carefree Disco Groove» · 9jackjack8 (tema común de MSGAME); detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · liecio, pw23check, universfield, soundreality, creatorshome y freesound_community; detalle en `packs/comun/fx/fx.json`. Fuentes: Lilita One y Barlow Semi Condensed (OFL).
 
 ### TRACA
 - **Dirección directa:** [msgame.mediaservi.com/traca/](https://msgame.mediaservi.com/traca/)

@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v31.6
+- **Mevi dice en voz alta los chistes y comentarios nuevos:** las 58 frases nuevas (24 chistes con su remate y 10 comentarios) ya tienen voz en español, inglés y catalán, con la misma voz y al mismo volumen que el resto. La caché de voces se renueva para que se oigan.
+
 ## Cambios de la v31.5
 - **Mevi con mucho más humor y sin repetirse:** 30 chistes (antes 6) y 19 comentarios (antes 9), en español, inglés y catalán, para todas las edades. Cada sesión los baraja y no vuelve a uno hasta haberlos contado todos; los últimos que contó van al final de la baraja de la sesión siguiente, así que ya no empieza siempre por el mismo.
 
