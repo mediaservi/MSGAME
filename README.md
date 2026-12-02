@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v31.2**
+**Versión actual: v31.3**
 
 ## Cómo se juega
 
@@ -49,7 +49,15 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v31.2)
+## Cambios de la versión actual (v31.3)
+- **WONDERWALK, más reto y más claro:**
+  - **Por turnos, cada jugador con su nivel:** antes el segundo jugador heredaba el nivel que había elegido el primero. En la portada sale «Turno de …» con el nombre y el color del jugador, y su nivel ya marcado.
+  - **El narrador lee los avisos** (el ladrón, la zarza, la niebla, el cruce…) con la voz que toca por idioma, si las voces están encendidas y no está contando el cuento.
+  - **Letra legible:** los avisos ya no bajan de 16 px (si no caben, se parten en dos líneas) y ningún texto del juego baja de 14 px. La ayuda de la portada ya no pisa los botones de nivel.
+  - **Más reto en NORMAL y DIFÍCIL:** el paso es algo más vivo, hay más objetos parecidos a los de la lista y un ladrón más; en DIFÍCIL, también una zarza más. FÁCIL no cambia.
+  - **Perfil ligero en la tele:** en el navegador de una tele (o en un aparato con muy poca memoria) empieza directamente en la calidad más baja, sin esperar a ir a tirones.
+
+## Cambios de la v31.2
 - **EL MISTERIO DE EK CHUAH, más claro y más justo:**
   - **Instrucción fija en cada prueba:** mientras se puede disparar, arriba queda la orden con un dibujo (el cetro lanzando el rayo a la diana del color del blanco), y se lee en voz alta una vez con la voz que toca por idioma. Si se apagan las voces en la consola o el juego está en silencio, no habla.
   - **Reintentar cuesta 100 puntos** (nunca baja de cero) y el cartel lo avisa: perder las tres antorchas ya no sale gratis.
