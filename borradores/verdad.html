@@ -170,7 +170,7 @@
 <script src="../lib/idioma.js?v=18.60"></script>
 <script src="../lib/creditos.js?v=23.6"></script>
 <script src="../lib/msaudio.js?v=30.6"></script>
-<script src="../packs/verdad/preguntas.js?v=31.7"></script>
+<script src="../packs/verdad/preguntas.js?v=31.9"></script>
 <script>
 'use strict';
 /* ---------------- textos (es · en · ca) ---------------- */
@@ -273,8 +273,13 @@ function au() { if (!window.MSAudio) return false; MSAudio.mudo = mudo; MSAudio.
 function musica(q) { if (!au()) return; if (q === 'empieza') { if (M) M.para(.3); M = MSAudio.musica('../packs/musica/' + TEMA[0] + '/'); M.empieza(); } else if (q === 'final' && M) M.final(); else if (q === 'para' && M) M.para(.8); }
 function fx(n, o) { if (!au()) return; FX = FX || MSAudio.fx(['../packs/comun/fx/']); try { FX.suena(n, o || {}); } catch (e) {} }
 function vozDe(l) { try { const vs = speechSynthesis.getVoices(), pre = l === 'ca' ? 'ca' : l === 'en' ? 'en' : 'es'; return vs.find(v => v.lang.toLowerCase().startsWith(pre)) || null; } catch (e) { return null; } }
-function habla(t) { try { if (!vocesOk() || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/[«»¡!¿]/g, '')), v = vozDe(LG); if (v) u.voice = v; u.lang = LG === 'ca' ? 'ca-ES' : LG === 'en' ? 'en-GB' : 'es-ES'; u.rate = 1.05; speechSynthesis.speak(u); } catch (e) {} }
-function calla() { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
+/* v31.9 · las preguntas de fábrica suenan con la voz de Mevi (packs/verdad/voz/<idioma>/<huella>.mp3); las propias, con la voz del navegador */
+const VZV = '31.9', VZ = {}; let VA = null;
+function vzHuella(t2) { let h = 0x811c9dc5; for (let i = 0; i < t2.length; i++) { const c = t2.charCodeAt(i); h ^= c & 255; h = Math.imul(h, 0x01000193) >>> 0; h ^= c >> 8; h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+function vzCarga(l) { if (VZ[l] !== undefined) return; VZ[l] = null; fetch('../packs/verdad/voz/' + l + '.json?v=' + VZV).then(r => r.ok ? r.json() : {}).then(j => { VZ[l] = j || {}; }).catch(() => { VZ[l] = {}; }); }
+['es', 'en', 'ca'].forEach(vzCarga);
+function habla(t) { try { if (!vocesOk()) return; calla(); const h = vzHuella(String(t).trim()), m = VZ[LG]; if (m && m[h]) { VA = new Audio('../packs/verdad/voz/' + LG + '/' + h + '.mp3?v=' + VZV); VA.volume = .95; VA.play().catch(() => {}); return; } if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(String(t).replace(/[«»¡!¿]/g, '')), v = vozDe(LG); if (v) u.voice = v; u.lang = LG === 'ca' ? 'ca-ES' : LG === 'en' ? 'en-GB' : 'es-ES'; u.rate = 1.05; speechSynthesis.speak(u); } catch (e) {} }
+function calla() { try { if (VA) { VA.pause(); VA = null; } } catch (e) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
 
 /* ---------------- la ronda ---------------- */
 function baraja(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -331,7 +336,7 @@ function camara(now) { const v = CAM.v; if (!CAM.on || !v || v.readyState < 2 ||
 
 /* ---------------- entrada: ratón y dedo, teclado, mando de la tele, mandos de juego y móviles ---------------- */
 function accion() { if (E.fase === 'intro') { saleIntro(); return; } if (E.fase === 'reglas') { arranca(); return; } if (E.fase === 'ini') { empieza(); return; } if (E.fase === 'res' && E.t > 1.2) { siguiente(); return; } if (E.fase === 'anun' && E.t > .8) entraPreg(); }
-function pausa(v, local) { if (!['cuenta', 'anun', 'preg', 'res'].includes(E.fase) && v) return; if (E.pausa === v) return; E.pausa = v; try { MSAudio.pausa(v); } catch (e) {} try { v ? speechSynthesis.pause() : speechSynthesis.resume(); } catch (e) {} if (local) manda({ t: 'pausa', v }); }
+function pausa(v, local) { if (!['cuenta', 'anun', 'preg', 'res'].includes(E.fase) && v) return; if (E.pausa === v) return; E.pausa = v; try { MSAudio.pausa(v); } catch (e) {} try { v ? speechSynthesis.pause() : speechSynthesis.resume(); } catch (e) {} try { if (VA) v ? VA.pause() : VA.play().catch(() => {}); } catch (e) {} if (local) manda({ t: 'pausa', v }); }
 addEventListener('keydown', e => { if ($('aj').classList.contains('on')) { if (e.key === 'Escape') { e.preventDefault(); cierraAj(); } return; } const k = e.key;
   if (k === 'p' || k === 'P' || k === 'MediaPlayPause') { pausa(!E.pausa, true); e.preventDefault(); return; } if (k === 'm' || k === 'M') { MUDO = !MUDO; $('ctl').classList.toggle('mudo', MUDO); try { MSAudio.aplica(); } catch (x2) {} if (MUDO) calla(); return; }
   if (E.pausa) return;
@@ -363,7 +368,7 @@ function fnt(px, f) { return (f === 'LI' ? '400 ' : '700 ') + Math.round(px) + '
 function cabe(t, w, h, px, min, f, maxL) { t = String(t); for (let s = px; s >= min; s = Math.floor(s * .92)) { x.font = fnt(s, f); const L = lineas(t, w); if (L.length * s * 1.16 <= h && L.length <= (maxL || 9) && L.every(l => x.measureText(l).width <= w)) return { L, s }; } x.font = fnt(min, f); return { L: lineas(t, w), s: min }; }
 function lineas(t, w) { const P = t.split(/\s+/), L = []; let c = ''; P.forEach(p => { const n = c ? c + ' ' + p : p; if (x.measureText(n).width <= w || !c) c = n; else { L.push(c); c = p; } }); if (c) L.push(c); return L; }
 function txtB(B, X, Y, al) { x.textAlign = al || 'center'; x.textBaseline = 'middle'; const lh = B.s * 1.16, y0 = Y - (B.L.length - 1) * lh / 2; B.L.forEach((l, i) => x.fillText(l, X, y0 + i * lh)); }
-function pintaFondo() { if (FONDO && FONDO.w === W && FONDO.h === H) return; const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * DPR)); c.height = Math.max(1, Math.round(H * DPR)); const g = c.getContext('2d'); g.scale(DPR, DPR);
+function pintaFondo() { if (FONDO && FONDO.w === W && FONDO.h === H) return; const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * DPR)); c.height = Math.max(1, Math.round(H * DPR)); const g = c.getContext('2d'); g.scale(DPR, DPR); if (PL.ok) { plFondo(g); FONDO = { c, w: W, h: H }; return; }
   let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#120c3a'); gr.addColorStop(.62, '#0a0824'); gr.addColorStop(1, '#05040f'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   // los dos lados del plató: luz cian a la izquierda y magenta a la derecha
   [[0, CI], [W, CD]].forEach(([px, c]) => { const r = g.createRadialGradient(px, H * .55, 0, px, H * .55, Math.max(W, H) * .6); r.addColorStop(0, c + '55'); r.addColorStop(1, c + '00'); g.fillStyle = r; g.fillRect(0, 0, W, H); });
@@ -383,6 +388,61 @@ function pintaLogo(X, Y, w, t) { const k = w / 1000; x.save(); x.translate(X - w
   pin('VERDAD', 500, 128, 140, ['#e9feff', '#3bf3ff', '#0a8fb0'], -.052); pin('MENTIRA', 500, 300, 130, ['#ffe3f0', '#ff4f9a', '#a3125a'], .035);
   x.beginPath(); x.arc(500, 172, 40, 0, TAU); const g = x.createLinearGradient(0, 132, 0, 212); g.addColorStop(0, '#fff6c4'); g.addColorStop(.55, ORO); g.addColorStop(1, '#d98a00'); x.fillStyle = g; x.fill(); x.lineWidth = 10; x.strokeStyle = '#120a2e'; x.stroke();
   x.font = '400 70px LI,"Arial Black",sans-serif'; x.fillStyle = '#2a1600'; x.fillText('O', 500, 197); x.restore(); }
+/* v31.9 · EL PLATÓ: fondo de televisión de Josep; Mevi presenta en el centro (recuadro magenta, delante de la pantalla)
+   y dos de la familia concursan, uno en el lado azul (VERDAD) y otro en el rojo (MENTIRA), casi quietos.
+   La pantalla del fondo lleva el rótulo del programa; durante la pregunta, la cuenta atrás.
+   Todo se pinta en el mismo lienzo, así que las paredes de la sala inmersiva lo copian. */
+const PL = { img: new Image(), ok: false, st: 0, fase: '', tf: 0, mv: { x: .5, obj: .5, t: 0, anim: '' }, reac: null };
+PL.img.onload = () => { PL.ok = true; FONDO = null; }; PL.img.src = '../juegos/verdad/plato' + (LITE ? '-lite' : '') + '.webp?v=31.9';
+/* recuadros en fracciones de la imagen (marcados por Josep): [x0, y0, x1, y1] */
+const PLZ = { iw: 1376, ih: 768, pant: [.393, .395, .606, .599], mevi: [.385, .379, .614, .871], izq: [.11, .435, .19, .72], der: [.81, .437, .89, .73] };
+const plApaisado = () => PL.ok && W / H >= 1.3;
+function plCub() { const s = Math.max(W / PLZ.iw, H / PLZ.ih), ox = (W - PLZ.iw * s) / 2, oy = (H - PLZ.ih * s) / 2; return { s, X: f => ox + f * PLZ.iw * s, Y: f => oy + f * PLZ.ih * s }; }
+function plFondo(g) { const C = plCub(); g.drawImage(PL.img, C.X(0), C.Y(0), PLZ.iw * C.s, PLZ.ih * C.s); const v = g.createRadialGradient(W / 2, H * .5, Math.min(W, H) * .35, W / 2, H * .5, Math.max(W, H) * .75); v.addColorStop(0, 'rgba(5,4,20,0)'); v.addColorStop(1, 'rgba(5,4,20,.45)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+/* la pantalla del fondo: el rótulo del programa, latiendo, con un barrido de luz (no durante la pregunta, que lleva el reloj) */
+function plPantalla(t) { if (!PL.ok) return; const C = plCub(), [a, b, c, d] = PLZ.pant, X0 = C.X(a), Y0 = C.Y(b), w = C.X(c) - X0, h = C.Y(d) - Y0;
+  x.save(); rr(X0 + w * .03, Y0 + h * .05, w * .94, h * .86, Math.min(w, h) * .06); x.clip();
+  const g = x.createLinearGradient(0, Y0, 0, Y0 + h); g.addColorStop(0, 'rgba(40,20,110,.55)'); g.addColorStop(1, 'rgba(20,8,60,.25)'); x.fillStyle = g; x.fillRect(X0, Y0, w, h);
+  const bx = X0 + ((t * .35) % 1.6 - .3) * w; const sw = x.createLinearGradient(bx - w * .15, 0, bx + w * .15, 0); sw.addColorStop(0, 'rgba(255,255,255,0)'); sw.addColorStop(.5, 'rgba(255,255,255,.10)'); sw.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = sw; x.fillRect(X0, Y0, w, h);
+  if (E.fase !== 'preg' && E.fase !== 'res') { x.globalAlpha = .92; pintaLogo(X0 + w / 2, Y0 + h * .36, w * .8 * (1 + .025 * Math.sin(t * 2.2)), t); x.globalAlpha = 1; }
+  x.restore(); }
+/* --- los personajes en 3D (cámara ortográfica en píxeles: lo que se ve es exactamente el recuadro) --- */
+function plCarga() { if (PL.st || LITE) return; PL.st = 1; const sc = u => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+  const FAMS = ['josep', 'sonia', 'hector', 'jaume', 'roser'], el = FAMS.slice().sort(() => Math.random() - .5).slice(0, 2);
+  (window.THREE ? Promise.resolve() : sc('../lib/three.min.js')).then(() => window.MeshoptDecoder ? 0 : sc('../lib/meshopt.js')).then(() => window.THREE.GLTFLoader ? 0 : sc('../lib/gltf.js')).then(() => window.MEVICARA ? 0 : sc('../lib/mevicara.js?v=31.9').catch(() => {}))
+    .then(() => { const ld = u => new Promise((ok, ko) => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); L.load(u, ok, undefined, ko); }); return Promise.all([ld('../packs/comun/mevi/mevi.glb?v=31.9'), ...el.map(n => ld('../juegos/diana/fam-' + n + '.glb?v=31.9'))]); })
+    .then(gs => { const T = THREE, cv3 = document.createElement('canvas'), r = new T.WebGLRenderer({ canvas: cv3, alpha: true, antialias: true, premultipliedAlpha: false }); r.setClearColor(0, 0); r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+      const S = new T.Scene(); S.add(new T.HemisphereLight(0xe8e0ff, 0x30204a, 1.6)); const li = new T.DirectionalLight(0x5fd8ff, 2.2); li.position.set(-1, .6, 1); S.add(li); const ld2 = new T.DirectionalLight(0xff5fa0, 2.2); ld2.position.set(1, .6, 1); S.add(ld2); const fr = new T.DirectionalLight(0xffffff, 1.1); fr.position.set(0, .4, 1); S.add(fr);
+      const P = gs.map((g, i) => { const m = g.scene; m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; if (o.material) { o.material.metalness = 0; o.material.roughness = Math.max(.55, o.material.roughness || .8); } } }); const bx = new T.Box3().setFromObject(m), sz = bx.getSize(new T.Vector3()); const piv = new T.Group(); m.position.set(-(bx.min.x + bx.max.x) / 2, -bx.min.y, -(bx.min.z + bx.max.z) / 2); piv.add(m); S.add(piv);
+        const mx = new T.AnimationMixer(m), A = {}; g.animations.forEach(c => { A[c.name] = mx.clipAction(c); }); return { piv, alto: sz.y, mx, A, act: null, hop: 0, sac: 0, k: i ? { josep: 1, sonia: .95, hector: 1, jaume: .93, roser: .86 }[el[i - 1]] || 1 : 1 }; });
+      const pon = (p, n, f) => { const a = p.A[n]; if (!a || p.act === a) return; a.reset(); a.setLoop(f ? T.LoopOnce : T.LoopRepeat); a.clampWhenFinished = !!f; a.play(); if (p.act) p.act.crossFadeTo(a, .35, false); p.act = a; p.anim = n; };
+      try { if (window.MEVICARA) P[0].cara = MEVICARA(T, P[0].piv.children[0], '../packs/comun/mevi/caras.png?v=31.9'); } catch (e) {}   /* ojos y boca de Mevi, como en la sala */
+      P.forEach((p, i) => pon(p, i ? 'mira' : 'reposo'));
+      // los rig de Mixamo no dan su tamaño real con la caja de la malla: se mide con los huesos ya en pose (pies en el suelo, altura de verdad)
+      P.forEach(p => { p.mx.update(0.01); p.piv.updateMatrixWorld(true); let y0 = Infinity, y1 = -Infinity; const v = new T.Vector3(); p.piv.traverse(o => { if (o.isBone) { o.getWorldPosition(v); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } }); if (isFinite(y0) && y1 > y0) { p.piv.children[0].position.y -= y0; p.alto = (y1 - y0) * (p === P[0] ? 1.55 : 1.07); } });   /* Mevi lleva la cabeza muy grande, por encima del último hueso */
+      Object.assign(PL, { st: 2, T, r, S, cv3, cam: new T.OrthographicCamera(0, 1, 0, -1, -3000, 3000), P, pon, w: 0, h: 0, ult: performance.now() }); })
+    .catch(e => { PL.st = 3; console.warn('plató 3D', e); }); }
+/* Mevi y la familia reaccionan a la partida: aquí se lee la fase y se decide la animación */
+function plDirige(dt) { const [m, a, b] = PL.P, f = E.fase; if (f !== PL.fase) { PL.fase = f; PL.tf = 0;
+    if (f === 'intro' || f === 'ini') PL.pon(m, 'saluda'); else if (f === 'cuenta') PL.pon(m, 'invita'); else if (f === 'anun') PL.pon(m, 'salta'); else if (f === 'preg') { PL.mv.obj = .5; PL.pon(m, 'senala'); }
+    else if (f === 'res' && E.Q[E.i]) { const q = E.Q[E.i], bien = J.some(j => j.r === q.ok); PL.pon(m, bien ? 'feliz' : 'reposo'); (q.ok ? b : a).hop = 1; (q.ok ? a : b).sac = 1; } }
+  PL.tf += dt; const mv = PL.mv;
+  // Mevi pasea por su recuadro cuando no presenta la pregunta; se para mirando al público
+  if ((f === 'ini' || f === 'reglas' || f === 'res' && PL.tf > 2.4 || f === 'intro' && PL.tf > 3) && Math.abs(mv.obj - mv.x) < .004) { mv.t -= dt; if (mv.t <= 0) { mv.obj = .44 + Math.random() * .12; mv.t = 3 + Math.random() * 4; } }
+  const d = mv.obj - mv.x, paso = .045 * dt; if (Math.abs(d) > .004) { mv.x += Math.sign(d) * Math.min(Math.abs(d), paso); if (m.anim !== 'andar') PL.pon(m, 'andar'); m.ry = Math.sign(d) * 1.1; } else { m.ry = 0; if (m.anim === 'andar') PL.pon(m, f === 'preg' ? 'senala' : 'reposo'); }
+  if ((m.anim === 'saluda' || m.anim === 'invita' || m.anim === 'senala' || m.anim === 'feliz' || m.anim === 'salta') && PL.tf > 3.2 && f !== 'preg') PL.pon(m, 'reposo');
+  [a, b].forEach(p => { p.hop = Math.max(0, p.hop - dt * .7); p.sac = Math.max(0, p.sac - dt * .7); }); }
+function pl3D(t) { if (!plApaisado() || LITE || E.fase === 'podio' || E.fase === 'fin') return; if (PL.st === 0) plCarga(); if (PL.st !== 2) return;
+  const now = performance.now(), dt = Math.min(.05, (now - PL.ult) / 1000); PL.ult = now; if (!E.pausa) { plDirige(dt); PL.P.forEach(p => p.mx.update(dt)); } const cara = PL.P[0].cara; if (cara) { try { cara.parpa(t); cara.habla(t, !!(VA && !VA.paused)); } catch (e) {} }
+  if (PL.w !== W || PL.h !== H) { PL.w = W; PL.h = H; PL.r.setPixelRatio(DPR); PL.r.setSize(W, H, false); Object.assign(PL.cam, { left: 0, right: W, top: 0, bottom: -H }); PL.cam.updateProjectionMatrix(); }
+  const C = plCub(), [m, a, b] = PL.P, sitio = (p, cx, pie, alto, ry, sombra) => { const k = alto / p.alto; p.piv.scale.setScalar(k); p.piv.position.set(cx, -(pie - Math.abs(Math.sin((1 - p.hop) * Math.PI * 3)) * p.hop * alto * .12), 0); p.piv.rotation.y = ry + (p.sac > 0 ? Math.sin(p.sac * 30) * .12 * p.sac : 0);
+      x.save(); x.fillStyle = 'rgba(0,0,0,.38)'; x.beginPath(); x.ellipse(cx, pie, alto * .2, alto * .035, 0, 0, TAU); x.fill(); x.restore(); };
+  // Mevi: recuadro magenta, de pie un poco por encima del borde de abajo
+  const ALTO = PLZ.ih * C.s, mAlto = ALTO * .18   /* a escala del plató: un atril mide ~0,14 de la imagen (≈1 m); una persona ≈1,7 m y Mevi, más cerca de la cámara, ≈1,1 m */, mPie = Math.min(C.Y(.8), H * .86);
+  sitio(m, C.X(PL.mv.x), mPie, mAlto, (m.ry || 0) * (Math.abs(PL.mv.obj - PL.mv.x) > .004 ? 1 : 0));
+  // la familia: azul a la izquierda (mira hacia el centro) y rojo a la derecha
+  [[a, PLZ.izq, .45], [b, PLZ.der, -.45]].forEach(([p, z, ry]) => { const alto = ALTO * .175 * p.k, cx = lim(C.X((z[0] + z[2]) / 2), alto * .3, W - alto * .3); sitio(p, cx, C.Y(z[3]), alto, ry); });
+  PL.r.render(PL.S, PL.cam); x.drawImage(PL.cv3, 0, 0, W, H); }
 /* una persona dibujada (icono de recuento de la sala) */
 function persona(X, Y, s, c) { x.fillStyle = c; x.beginPath(); x.arc(X, Y - s * .62, s * .2, 0, TAU); x.fill(); rr(X - s * .26, Y - s * .38, s * .52, s * .5, s * .2); x.fill(); }
 function check(X, Y, s, c) { x.strokeStyle = c; x.lineWidth = Math.max(2, s * .18); x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(X - s * .4, Y); x.lineTo(X - s * .1, Y + s * .3); x.lineTo(X + s * .42, Y - s * .32); x.stroke(); }
@@ -392,6 +452,9 @@ function confeti(ok) { const de = ok === 1; return { x: de ? R(W * .55, W) : R(0
 /* el reparto de la pantalla, de un móvil de pie a una sala inmersiva */
 function reparto() { const port = W / H < .95, pad = Math.max(10, Math.min(W, H) * .025), top = Math.max(56, H * .085), chips = Math.max(46, Math.min(H * .13, 120)) * (port && J.length > 2 ? 1.7 : 1);
   if (port) { const qh = (H - top - chips - pad * 4) * .46, ah = (H - top - chips - pad * 4) * .42, aw = (W - pad * 3) / 2, ty = top + qh + pad; return { port, pad, top, chips, q: [pad, top, W - pad * 2, qh - Math.min(W, H) * .1], tm: [W / 2, top + qh - Math.min(W, H) * .045, Math.min(W, H) * .07], a: [pad, ty + pad, aw, ah], b: [pad * 2 + aw, ty + pad, aw, ah] }; }
+  // v31.9 · en el plató (apaisado): la pregunta arriba, sobre la pantalla; las respuestas a los pies de cada concursante; el reloj en la pantalla
+  if (plApaisado()) { const C = plCub(), yP = Math.min(C.Y(.745), H - chips - pad * 2 - 56), ah = Math.max(56, H - chips - pad * 2.5 - yP), aw = Math.min(W * .34, H * 1.1), qh = Math.max(70, Math.min(C.Y(.37), H * .4) - top - pad * .6), qw = Math.min(W * .7, H * 1.9), sr = (C.Y(PLZ.pant[3]) - C.Y(PLZ.pant[1])) * .22;
+    return { port, pad, top, chips, q: [(W - qw) / 2, top, qw, qh], tm: [W / 2, C.Y(.445), Math.max(24, Math.min(sr, H * .07))], a: [pad, yP, aw, ah], b: [W - pad - aw, yP, aw, ah] }; }
   const aw = Math.min((W - pad * 2) * .37, H * 1.25), ah = (H - top - chips - pad * 3) * .5, qw = Math.min(W - pad * 2, H * 2.1, W - pad * 2), qh = (H - top - chips - pad * 3) * .42, ay = top + qh + pad * 2, gap = W - pad * 2 - aw * 2;
   return { port, pad, top, chips, q: [(W - qw) / 2, top, qw, qh], tm: [W / 2, ay + ah / 2, Math.min(gap * .38, ah * .38, H * .11)], a: [pad, ay, aw, ah], b: [W - pad - aw, ay, aw, ah] }; }
 function pintaRespuesta(B, lado, txt, q, t) { const [X, Y, w, h] = B, c = lado ? CD : CI, res = E.fase === 'res', bien = res && q.ok === lado, mal = res && !bien, u = Math.min(W, H);
@@ -444,7 +507,7 @@ function pintaPodio(t) { const cred = innerWidth / innerHeight >= 1.25, aw = cre
     x.restore(); });
   if (L.length > 3) { x.font = fnt(Math.max(13, u * .025), 'B'); x.fillStyle = 'rgba(255,255,255,.8)'; x.textAlign = 'center'; x.fillText(L.slice(3).map((j, k) => (k + 4) + '. ' + j.n + ' ' + j.pts).join('   ·   '), cx, base + Math.max(16, u * .035)); }
   if (!L.length) { x.font = fnt(Math.max(16, u * .04), 'B'); x.fillStyle = '#fff'; x.fillText(T('sinJug'), cx, H * .5); } }
-function pinta(t) { pintaFondo(); x.drawImage(FONDO.c, 0, 0, W, H); focos(t); const u = Math.min(W, H);
+function pinta(t) { pintaFondo(); x.drawImage(FONDO.c, 0, 0, W, H); if (PL.ok) { plPantalla(t); pl3D(t); } else focos(t); const u = Math.min(W, H);
   if (E.fase === 'intro') { const k = lim(E.tIntro / .9, 0, 1), e2 = 1 - Math.pow(1 - k, 3), w = Math.min(W * .86, H * 1.9) * (0.6 + .4 * e2); x.globalAlpha = k; pintaLogo(W / 2, H * .46, w, t); x.globalAlpha = 1;
     if (E.tIntro > 1) { x.font = fnt(Math.max(16, u * .045), 'LI'); x.fillStyle = ORO; x.textAlign = 'center'; x.globalAlpha = lim(E.tIntro - 1, 0, 1); x.fillText(T('sub'), W / 2, H * .46 + w * .2); x.globalAlpha = 1; } }
   else if (E.fase === 'cuenta') { const n = Math.ceil(E.cuenta), s = Math.max(60, u * .3) * (1 + (E.cuenta % 1) * .25); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = fnt(s, 'LI'); x.fillStyle = ORO; x.shadowColor = ORO; x.shadowBlur = 30; x.fillText(n > 3 ? T('listos') : n > 0 ? String(n) : T('ya'), W / 2, H * .45); x.shadowBlur = 0;

@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v31.8
+- **Mevi, sin los chistes que no convencían:** fuera 8 chistes (el tomate, el dino-ronquido, el mando sin pilas, el mar salado, el café ex-preso, el píxel aburrido, el balón y los árboles) y el comentario del ¡GOL!, en los tres idiomas y con sus voces. Quedan 22 chistes y 18 comentarios, todos con voz.
+
 ## Cambios de la v31.7
 - **Juego nuevo: VERDAD O MENTIRA** *(estreno)*. Concurso de preguntas para grupos en showrooms y eventos: sale una frase y dos respuestas, una a cada lado de la pantalla.
   - **Todos a la vez:** cada jugador contesta con dos pulsadores grandes en su móvil (que enseñan las dos respuestas), con las flechas del teclado o del mando de la tele, o tocando un lado de la pantalla. Con la cámara, la sala entera vota poniéndose en el lado de su respuesta y se ve el recuento en vivo a cada lado.
