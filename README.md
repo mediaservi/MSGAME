@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v31.4**
+**Versión actual: v31.6**
 
 ## Cómo se juega
 
@@ -49,8 +49,8 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v31.5)
-- **Mevi con mucho más humor y sin repetirse:** 30 chistes (antes 6) y 19 comentarios (antes 9), en español, inglés y catalán, para todas las edades. Cada sesión los baraja y no vuelve a uno hasta haberlos contado todos; los últimos que contó van al final de la baraja de la sesión siguiente, así que ya no empieza siempre por el mismo.
+## Cambios de la versión actual (v31.6)
+- **Mevi dice en voz alta los chistes y comentarios nuevos:** las 58 frases nuevas (24 chistes con su remate y 10 comentarios) ya tienen voz en español, inglés y catalán, con la misma voz y al mismo volumen que el resto. La caché de voces se renueva para que se oigan.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).

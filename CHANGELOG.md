@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v31.5
+- **Mevi con mucho más humor y sin repetirse:** 30 chistes (antes 6) y 19 comentarios (antes 9), en español, inglés y catalán, para todas las edades. Cada sesión los baraja y no vuelve a uno hasta haberlos contado todos; los últimos que contó van al final de la baraja de la sesión siguiente, así que ya no empieza siempre por el mismo.
+
 ## Cambios de la v31.4
 - **Carga ligera: la consola de la foto ya se puede tocar.** Como en la sala 3D: la pantalla del monitor lleva a las carátulas, JUGAR abre uno de los juegos destacados, EXPULSAR suena, y JUGADORES y RÉCORDS abren su pantalla. También con el teclado o el mando de la tele (se marcan en amarillo al pasar).
 - **Menú del cartucho en el móvil de pie:** revisado en 390 × 844 y en 360 × 640 con PALOTERAPIA, PUNTERÍA y WONDERWALK; no queda nada cortado ni fuera de la pantalla.
