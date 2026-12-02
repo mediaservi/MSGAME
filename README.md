@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v31.0**
+**Versión actual: v31.1**
 
 ## Cómo se juega
 
@@ -49,7 +49,14 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v31.0)
+## Cambios de la versión actual (v31.1)
+- **PUNTERÍA, los jefes a su tamaño y pisando el suelo:**
+  - ALPINE: el oso de pie mide unas dos veces y media un jabalí y algo más que el cazador (antes era tan alto como la cabaña).
+  - ZOMBIELAND: el zombi gigante sigue siendo un gigante, pero ya no dobla la altura de las criptas.
+  - GALAXY: la nave nodriza es algo más pequeña y vuela por encima de la base; antes parecía apoyar las patas en la cúpula.
+  - Los jefes que andan (SHERIFF, GRAN FANTASMA, OSO y ZOMBI GIGANTE) llevan una sombra en los pies, sobre la misma línea de suelo que el resto de personajes.
+
+## Cambios de la v31.0
 - **Contador de visitas anónimo y sin cookies**, el mismo de la portada de AVHUB: al abrir MSGAME en su dirección publicada manda al panel solo el sitio, la página, las etiquetas utm del enlace y el dominio de procedencia. Sin cookies, sin identificadores, sin guardar nada en el navegador; respeta «Do Not Track» y «Global Privacy Control»; no cuenta en beta, en local ni dentro de un marco. Va en `credito.js`, común a todas las apps.
 - **Aviso legal y PRIVACY.md al día:** ya no dicen «sin analítica», sino que solo se cuentan las visitas de forma anónima (es/en/ca).
 
