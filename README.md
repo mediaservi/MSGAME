@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v31.9**
+**Versión actual: v32.0**
 
 ## Cómo se juega
 
@@ -50,14 +50,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v31.9)
-- **VERDAD O MENTIRA en un plató de televisión:**
-  - El fondo es un plató con un lado azul (VERDAD) y otro rojo (MENTIRA); en la pantalla grande del fondo sale el rótulo del programa y, durante la pregunta, la cuenta atrás.
-  - **Mevi presenta:** pasea por el centro del plató, saluda, señala la pregunta y se alegra con los aciertos. Parpadea y mueve la boca cuando habla.
-  - **Dos de la familia concursan**, uno en cada lado y elegidos al azar en cada partida: el del lado de la respuesta buena da saltitos y el otro se lleva un susto.
-  - La pregunta va arriba, sobre la pantalla, y cada respuesta a los pies de su concursante. En móvil de pie se mantiene el reparto de siempre.
-- **240 preguntas** (antes 120): 24 por tema, en español, inglés y catalán.
-- **Las preguntas, con la voz de Mevi** en español y en inglés. El catalán sigue con la voz del navegador hasta que esté grabado. Las preguntas propias (AJUSTES) usan la voz del navegador.
+## Cambios de la versión actual (v32.0)
+- **VERDAD O MENTIRA estrena imagen de programa de televisión:**
+  - **Rótulo nuevo** con volumen: VERDAD en cian, MENTIRA en magenta y la O en un medallón dorado con bombillas de concurso. Sale en la portada del juego, en el menú y en la pantalla del plató.
+  - **Carátula y cartucho nuevos:** Mevi presentando en el plató, con dos de la familia como concursantes y el rótulo arriba.
+- **Personajes a la escala del plató:** una persona mide como 1,6 veces el atril y Mevi algo menos, cada miembro de la familia con su estatura.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).

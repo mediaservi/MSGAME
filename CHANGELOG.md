@@ -2,6 +2,15 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v31.9
+- **VERDAD O MENTIRA en un plató de televisión:**
+  - El fondo es un plató con un lado azul (VERDAD) y otro rojo (MENTIRA); en la pantalla grande del fondo sale el rótulo del programa y, durante la pregunta, la cuenta atrás.
+  - **Mevi presenta:** pasea por el centro del plató, saluda, señala la pregunta y se alegra con los aciertos. Parpadea y mueve la boca cuando habla.
+  - **Dos de la familia concursan**, uno en cada lado y elegidos al azar en cada partida: el del lado de la respuesta buena da saltitos y el otro se lleva un susto.
+  - La pregunta va arriba, sobre la pantalla, y cada respuesta a los pies de su concursante. En móvil de pie se mantiene el reparto de siempre.
+- **240 preguntas** (antes 120): 24 por tema, en español, inglés y catalán.
+- **Las preguntas, con la voz de Mevi** en español y en inglés. El catalán sigue con la voz del navegador hasta que esté grabado. Las preguntas propias (AJUSTES) usan la voz del navegador.
+
 ## Cambios de la v31.8
 - **Mevi, sin los chistes que no convencían:** fuera 8 chistes (el tomate, el dino-ronquido, el mando sin pilas, el mar salado, el café ex-preso, el píxel aburrido, el balón y los árboles) y el comentario del ¡GOL!, en los tres idiomas y con sus voces. Quedan 22 chistes y 18 comentarios, todos con voz.
 
