@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v32.0**
+**Versión actual: v32.1**
 
 ## Cómo se juega
 
@@ -50,11 +50,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v32.0)
-- **VERDAD O MENTIRA estrena imagen de programa de televisión:**
-  - **Rótulo nuevo** con volumen: VERDAD en cian, MENTIRA en magenta y la O en un medallón dorado con bombillas de concurso. Sale en la portada del juego, en el menú y en la pantalla del plató.
-  - **Carátula y cartucho nuevos:** Mevi presentando en el plató, con dos de la familia como concursantes y el rótulo arriba.
-- **Personajes a la escala del plató:** una persona mide como 1,6 veces el atril y Mevi algo menos, cada miembro de la familia con su estatura.
+## Cambios de la versión actual (v32.1)
+- **VERDAD O MENTIRA, la pantalla del plató es una pantalla LED:** con su rejilla de puntos, muestra la pregunta en curso, la cuenta atrás en grande (verde, amarilla y roja al final) con su barra, y los jugadores con su puntuación y la marca de quien ya ha respondido. Al resolver, la respuesta correcta y los puntos ganados.
+- **Respuestas más grandes:** las tarjetas llegan hasta abajo y el texto se ve mucho mayor; la pregunta sube arriba del todo. La información de los jugadores pasa a la pantalla LED.
+- **Concursantes en su sitio:** ya no giran el cuerpo ni dan pasos; solo mueven la cabeza y las manos, cada uno a su ritmo y desfasados.
+- **Carátula:** Josep mira hacia el centro del plató, hacia Mevi.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).

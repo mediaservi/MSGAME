@@ -2,6 +2,12 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v32.0
+- **VERDAD O MENTIRA estrena imagen de programa de televisión:**
+  - **Rótulo nuevo** con volumen: VERDAD en cian, MENTIRA en magenta y la O en un medallón dorado con bombillas de concurso. Sale en la portada del juego, en el menú y en la pantalla del plató.
+  - **Carátula y cartucho nuevos:** Mevi presentando en el plató, con dos de la familia como concursantes y el rótulo arriba.
+- **Personajes a la escala del plató:** una persona mide como 1,6 veces el atril y Mevi algo menos, cada miembro de la familia con su estatura.
+
 ## Cambios de la v31.9
 - **VERDAD O MENTIRA en un plató de televisión:**
   - El fondo es un plató con un lado azul (VERDAD) y otro rojo (MENTIRA); en la pantalla grande del fondo sale el rótulo del programa y, durante la pregunta, la cuenta atrás.
