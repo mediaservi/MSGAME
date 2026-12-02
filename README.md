@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v31.1**
+**Versión actual: v31.2**
 
 ## Cómo se juega
 
@@ -49,7 +49,19 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v31.1)
+## Cambios de la versión actual (v31.2)
+- **EL MISTERIO DE EK CHUAH, más claro y más justo:**
+  - **Instrucción fija en cada prueba:** mientras se puede disparar, arriba queda la orden con un dibujo (el cetro lanzando el rayo a la diana del color del blanco), y se lee en voz alta una vez con la voz que toca por idioma. Si se apagan las voces en la consola o el juego está en silencio, no habla.
+  - **Reintentar cuesta 100 puntos** (nunca baja de cero) y el cartel lo avisa: perder las tres antorchas ya no sale gratis.
+  - **Los puntos no se borran:** «Jugar de nuevo» empieza otra expedición, pero a la consola y a los récords llega la mejor de las que hayas hecho.
+  - **Relevo de turno:** con varios jugadores, la portada dice de quién es el turno, con su nombre y su color, y el marcador lleva el nombre. Cada jugador juega con su nivel, que se ve en el marcador (FÁCIL, NORMAL o DIFÍCIL).
+  - **Pausa y silencio a la vista:** dos botones redondos arriba a la derecha mientras se juega (también la tecla M para el silencio). La pausa del juego pausa la sala, y la de la sala, el juego.
+  - **Portada limpia:** dentro de la consola ya no salen los botones de idioma ni de pantalla completa (los pone la consola), ni avisos de la partida anterior.
+  - **Letra:** carga su tipografía (Barlow Semi Condensed) y ningún texto baja de 13 a 16 px en pantallas pequeñas.
+  - **Móvil de pie:** pide girarlo para jugar a pantalla completa, con la opción de seguir en vertical.
+  - El final dice **«¡AVENTURA COMPLETADA!»** (en inglés y catalán, igual).
+
+## Cambios de la v31.1
 - **PUNTERÍA, los jefes a su tamaño y pisando el suelo:**
   - ALPINE: el oso de pie mide unas dos veces y media un jabalí y algo más que el cazador (antes era tan alto como la cabaña).
   - ZOMBIELAND: el zombi gigante sigue siendo un gigante, pero ya no dobla la altura de las criptas.
