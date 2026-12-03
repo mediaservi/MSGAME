@@ -1089,6 +1089,7 @@ SALAS.rio = { dur: [50, 45, 42], crea(ctx) {
   const pos = rio.geometry.attributes.position, base = pos.array.slice();
   const txB = lz(256, 64, (q, w, h) => { q.fillStyle = '#ffd9a0'; q.fillRect(0, 0, w, h); q.strokeStyle = '#d9a05a'; q.lineWidth = 3; for (let x = 0; x < w; x += 16) { q.beginPath(); q.moveTo(x, 0); q.lineTo(x, h); q.stroke(); } for (let y = 0; y < h; y += 16) { q.beginPath(); q.moveTo(0, y); q.lineTo(w, y); q.stroke(); } }, [12, 1]);
   [-.75, -5.65].forEach(z => { const o = caja(30, .5, .8, mat('#fff', { map: txB, roughness: .7 })); o.position.set(0, .25, z); sombra(o); g.add(o); });
+  MEVI.modo = 'fija'; MEVI.fijo.set(MU.cam && CAM.aspect < 1 ? .9 : 2.2, .5, -.75); MEVI.salto = true;   /* v33.1 · Mevi de pie encima de la orilla de galleta, no metida dentro del muro */
     piruleta(g, 6, -9.6, 4.2, '#ff4f9a', '#fff'); piruleta(g, 9.5, -8.6, 3.2, '#5fb8ff', '#fff'); baston(g, -5, -9.2, 3.8, .4); arbolAlgodon(g, 12, -10, 1.6, '#c9b3ff');
   const gu = pon(g, 'gusano', 1.6, -4.6, .5, -6.4, { ry: .4 }); anim((dt, tt) => ondula(gu, tt, .12, 2.4));
   const nC = [3, 4, 5][ctx.modo]; let obj = ri(nC), cuenta = 0; const C = [];
