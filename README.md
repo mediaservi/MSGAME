@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v32.6**
+**Versión actual: v32.7**
 
 ## Cómo se juega
 
@@ -50,11 +50,8 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v32.6)
-- **VERDAD O MENTIRA, reacciones claras:** al resolver, el concursante del lado de la respuesta correcta celebra con los brazos arriba y da dos saltitos; el del otro lado baja la cabeza, encoge los hombros y dice que no con la cabeza.
-- **Sombras:** los concursantes y Mevi tienen sombra de contacto difuminada bajo los pies.
-- **Focos con vida:** los focos del techo titilan y lanzan destellos en estrella, las cabezas móviles dibujan haces de luz que barren el estudio y dejan su charco de luz en el suelo, y las luces de suelo junto a los atriles respiran. En la cuenta atrás los haces se agitan; al resolver, destellan todos y los haces apuntan al lado de la respuesta correcta.
-- **Pantalla del fondo integrada:** ocupa el hueco real de la pantalla del plató (esquinas de arriba redondeadas) con un fondo translúcido que deja ver el panel, en lugar de un rectángulo negro encima. El punto de píxel es más fino, para que la letra se lea bien de lejos.
+## Cambios de la versión actual (v32.7)
+- **VERDAD O MENTIRA, haces de luz bien visibles:** los haces de las cabezas móviles del plató son más anchos y luminosos y barren el estudio despacio, cada uno a su ritmo, como en la primera versión del juego. Adornan el fondo sin tapar la pregunta ni las respuestas.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
