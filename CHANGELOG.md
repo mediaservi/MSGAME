@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.4
+- **WONDERWALK · banquete:** los invitados que bailan o saltan ya no se trasladan de golpe a otra posición al repetir su animación; cada uno se queda en su sitio.
+
 ## Cambios de la v33.3
 - **WONDERWALK sin voz en los avisos:** el narrador ya no lee en voz alta lo que pasa por el camino (lo que se coge, lo que no, el ladrón, la zarza…). Los avisos vuelven a ser solo texto, como antes; el narrador sigue contando el cuento.
 
