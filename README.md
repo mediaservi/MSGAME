@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v32.3**
+**Versión actual: v32.4**
 
 ## Cómo se juega
 
@@ -50,9 +50,9 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v32.3)
-- **VERDAD O MENTIRA, concursantes con vida:** los dos personajes de la familia ya no están quietos. Alternan tres reposos distintos y, de vez en cuando, saludan o hacen un gesto de explicar, sin girar el cuerpo ni moverse del sitio. Nunca hacen la misma animación a la vez, y cada uno va a su ritmo.
-- **Reacciones:** al empezar saludan, uno detrás del otro. Al resolver, el del lado correcto baila contento y el otro se lleva las manos a la cabeza. Mientras se piensa la pregunta, solo reposos, sin distraer.
+## Cambios de la versión actual (v32.4)
+- **VERDAD O MENTIRA, reacciones en su sitio:** al resolver, celebra con los brazos arriba el concursante del lado de la respuesta correcta, y el del otro lado hace un «¡ay!». Antes la celebración salía en el lado contrario.
+- **Mevi sin manchas en el plató:** su textura se carga igual que en la sala, y desaparecen las rayas y manchas del cuello, la ingle y las piernas. Los concursantes de la familia también salen más limpios.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).

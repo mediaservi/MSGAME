@@ -2,6 +2,10 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v32.3
+- **VERDAD O MENTIRA, concursantes con vida:** los dos personajes de la familia ya no están quietos. Alternan tres reposos distintos y, de vez en cuando, saludan o hacen un gesto de explicar, sin girar el cuerpo ni moverse del sitio. Nunca hacen la misma animación a la vez, y cada uno va a su ritmo.
+- **Reacciones:** al empezar saludan, uno detrás del otro. Al resolver, el del lado correcto baila contento y el otro se lleva las manos a la cabeza. Mientras se piensa la pregunta, solo reposos, sin distraer.
+
 ## Cambios de la v32.2
 - **VERDAD O MENTIRA, Mevi en primer plano:** baja hasta el borde de la pantalla, entre las dos respuestas, y sale casi el doble de grande; la familia sigue al fondo, a escala del plató.
 - **Pantalla LED:** si el nombre del jugador no cabe, la letra se ajusta antes de recortarlo.
