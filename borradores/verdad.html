@@ -283,8 +283,9 @@ function vozDe(l) { try { const vs = speechSynthesis.getVoices(), pre = l === 'c
 const VZV = '33.0', VZ = {}; let VA = null;
 function vzHuella(t2) { let h = 0x811c9dc5; for (let i = 0; i < t2.length; i++) { const c = t2.charCodeAt(i); h ^= c & 255; h = Math.imul(h, 0x01000193) >>> 0; h ^= c >> 8; h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
 function vzCarga(l) { if (VZ[l] !== undefined) return; VZ[l] = null; fetch('../packs/verdad/voz/' + l + '.json?v=' + VZV).then(r => r.ok ? r.json() : {}).then(j => { VZ[l] = j || {}; }).catch(() => { VZ[l] = {}; }); }
-['es', 'en', 'ca'].forEach(vzCarga);
-function habla(t) { try { if (!vocesOk()) return; calla(); const h = vzHuella(String(t).trim()), m = VZ[LG]; if (m && m[h]) { VA = new Audio('../packs/verdad/voz/' + LG + '/' + h + '.mp3?v=' + VZV); VA.volume = .95; VA.play().catch(() => {}); return; } if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(String(t).replace(/[«»¡!¿]/g, '')), v = vozDe(LG); if (v) u.voice = v; u.lang = LG === 'ca' ? 'ca-ES' : LG === 'en' ? 'en-GB' : 'es-ES'; u.rate = 1.05; speechSynthesis.speak(u); } catch (e) {} }
+const VOZ_NO = { ca: true };   /* v34.3 · las voces en catalán de las preguntas, retiradas hasta regrabarlas y repasarlas una a una (Josep, 03-12): en catalán el concurso va sin voz, ni grabada ni del navegador */
+['es', 'en'].forEach(vzCarga);
+function habla(t) { try { if (!vocesOk() || VOZ_NO[LG]) return; calla(); const h = vzHuella(String(t).trim()), m = VZ[LG]; if (m && m[h]) { VA = new Audio('../packs/verdad/voz/' + LG + '/' + h + '.mp3?v=' + VZV); VA.volume = .95; VA.play().catch(() => {}); return; } if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(String(t).replace(/[«»¡!¿]/g, '')), v = vozDe(LG); if (v) u.voice = v; u.lang = LG === 'ca' ? 'ca-ES' : LG === 'en' ? 'en-GB' : 'es-ES'; u.rate = 1.05; speechSynthesis.speak(u); } catch (e) {} }
 function calla() { try { if (VA) { VA.pause(); VA = null; } } catch (e) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
 
 /* ---------------- la ronda ---------------- */

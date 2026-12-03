@@ -2,6 +2,11 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v34.2
+- **WONDERWALK · pantalla de la lista:** Mevi sale ahora en 3D de cuerpo entero (antes era el busto 2D cortado), saluda y dice la frase con su voz grabada en catalán, castellano e inglés, moviendo la boca mientras habla. Se calla al pulsar para empezar el paseo.
+- **WONDERWALK · texto del nivel Difícil en castellano:** «Apréndetela» pasa a «Toma buena nota: por el camino no la verás.».
+- **Panel LCD:** al cambiar de idioma con un mensaje a medias, el panel lo vuelve a escribir en el idioma nuevo; ya no mezcla idiomas («PRUEBA TAMBIÉ…» en catalán).
+
 ## Cambios de la v34.1
 - **Vista previa al compartir:** msgame.mediaservi.com tiene por fin imagen al pegar el enlace en LinkedIn, WhatsApp y otras redes (`juegos/msgame_og.jpg`, 1200×630: la sala con Mevi delante de la consola). Antes apuntaba al icono con una ruta relativa, que las redes no leen.
 
