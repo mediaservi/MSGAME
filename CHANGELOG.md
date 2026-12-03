@@ -2,6 +2,11 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.7
+- **Voces de Mevi en catalán:** 22 frases de la sala regrabadas con la pronunciación corregida.
+- **MEVILAND en catalán:** Mevi ya dice bien «Benvinguts» y «benvinguda» en el saludo, en la porta sorpresa y en el pergamino.
+- **Fuera en catalán:** los chistes del pez y de la escoba y el comentario de la estantería y las recetas de la abuela.
+
 ## Cambios de la v33.6
 - **MEVILAND · Mevi ya no se pisa:** si todavía está diciendo una frase, la siguiente espera a que acabe en lugar de cortarla o hablar encima.
 
