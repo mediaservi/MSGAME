@@ -2,6 +2,17 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.1
+- **LA PARED, juego nuevo:** una pared con un hueco en forma de postura avanza desde el fondo del plató y hay que ponerse en esa postura antes de que llegue.
+  - **Puntos:** si encajas, pasas y sumas de 100 a 300 puntos según el encaje. Si no, «¡ZAS!»: golpe de cómic, temblor y estrellas, y la pared te arrastra. A los tres arrastrones se acaba.
+  - **Velocidad:** cada pared llega un 4 % antes (FÁCIL 7 s, MEDIO 5,5 s, DIFÍCIL 4,5 s; nunca menos de 2,2 s).
+  - **Posturas por nivel:** en FÁCIL solo los brazos; en MEDIO también las piernas abiertas; en DIFÍCIL, brazos en diagonal y rodillas arriba. Entre ellas salen posturas de baile conocidas, sin nombrarlas. En FÁCIL y MEDIO, una sombra de la postura ayuda a colocarse.
+  - **Controles:** con la cámara, tu cuerpo es la silueta. Con el móvil, se mantiene el botón y se apunta para cada brazo, y un toque corto cambia las piernas. Con el teclado o el mando, ←/→ eligen brazo o piernas y ↑/↓ los mueven. También se juega tocando la silueta en la pantalla.
+  - **Jugadores:** 1 o 2 a la vez, con huecos dobles; con más, por turnos y podio final.
+  - **Modo libre:** sin puntos ni vidas, en bucle para showroom.
+  - **Final:** un ticket con la postura más absurda de la partida, dibujada (nunca la imagen de la cámara).
+  - **Pendiente de Josep:** fondo del plató, música propia, carátula, rótulo y voces de Mevi. Mientras tanto, el plató, la carátula y el rótulo están dibujados por código, y suena el tema SPORTS de PALOTERAPIA.
+
 ## Cambios de la v33.0
 - **VERDAD O MENTIRA, la voz de Mevi completa en los tres idiomas:** las 240 preguntas suenan con su voz grabada en español, inglés y catalán. Ya no se usa la voz del navegador.
 
