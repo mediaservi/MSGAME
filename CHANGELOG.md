@@ -2,6 +2,12 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v32.1
+- **VERDAD O MENTIRA, la pantalla del plató es una pantalla LED:** con su rejilla de puntos, muestra la pregunta en curso, la cuenta atrás en grande (verde, amarilla y roja al final) con su barra, y los jugadores con su puntuación y la marca de quien ya ha respondido. Al resolver, la respuesta correcta y los puntos ganados.
+- **Respuestas más grandes:** las tarjetas llegan hasta abajo y el texto se ve mucho mayor; la pregunta sube arriba del todo. La información de los jugadores pasa a la pantalla LED.
+- **Concursantes en su sitio:** ya no giran el cuerpo ni dan pasos; solo mueven la cabeza y las manos, cada uno a su ritmo y desfasados.
+- **Carátula:** Josep mira hacia el centro del plató, hacia Mevi.
+
 ## Cambios de la v32.0
 - **VERDAD O MENTIRA estrena imagen de programa de televisión:**
   - **Rótulo nuevo** con volumen: VERDAD en cian, MENTIRA en magenta y la O en un medallón dorado con bombillas de concurso. Sale en la portada del juego, en el menú y en la pantalla del plató.

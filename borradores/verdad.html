@@ -422,7 +422,7 @@ function plPantalla(t) { if (!PL.ok) return; const C = plCub(), [a, b, c, d] = P
     const n = Math.max(1, J.length), zona = h * .93 - hd * 1.6, rh = Math.min(zona / n, h * .3), y1 = Y0 + hd * 1.6 + (zona - rh * n) / 2, px = X0 + iz + w * .04, pw = w - iz - w * .08;
     J.forEach((j, i) => { const yy = y1 + rh * (i + .5), r = rh * .28; x.fillStyle = j.c; glow(j.c, r); x.beginPath(); x.arc(px + r, yy, r, 0, TAU); x.fill(); x.shadowBlur = 0;
       if (f === 'preg' && j.r >= 0) check(px + r, yy, r * 1.4, '#04030c'); else if (f === 'res') (j.d > 0 ? check : cruz)(px + r, yy, r * 1.4, '#04030c');
-      x.font = Math.round(rh * .62) + 'px JR,monospace'; x.textAlign = 'left'; x.fillStyle = '#e8e8ff'; glow('#b9b4ff', 6); let nm = j.n; const sc = String(j.pts) + (f === 'res' && j.d ? ' +' + j.d : ''); x.font = Math.round(rh * .62) + 'px JR,monospace'; const sw = x.measureText(sc).width; while (nm.length > 2 && x.measureText(nm).width > pw - r * 3 - sw - 12) nm = nm.slice(0, -1); x.fillText(nm, px + r * 2.6, yy + rh * .04);
+      x.font = Math.round(rh * .62) + 'px JR,monospace'; x.textAlign = 'left'; x.fillStyle = '#e8e8ff'; glow('#b9b4ff', 6); let nm = j.n; const sc = String(j.pts) + (f === 'res' && j.d ? ' +' + j.d : ''); let fz = rh * .62; x.font = Math.round(fz) + 'px JR,monospace'; const cabeN = () => x.measureText(nm).width <= pw - r * 3 - x.measureText(sc).width - 12; while (!cabeN() && fz > rh * .38) { fz *= .92; x.font = Math.round(fz) + 'px JR,monospace'; } while (nm.length > 2 && !cabeN()) nm = nm.slice(0, -1); x.fillText(nm, px + r * 2.6, yy + rh * .04);
       x.textAlign = 'right'; x.fillStyle = f === 'res' && j.d ? ORO : j.c; glow(x.fillStyle, 8); x.fillText(sc, px + pw, yy + rh * .04); x.shadowBlur = 0; });
   } else if (f !== 'intro' && f !== 'ini' && f !== 'reglas') { x.globalAlpha = .95; pintaLogo(X0 + w / 2, Y0 + h * .5, w * .9 * (1 + .025 * Math.sin(t * 2.2)), t); x.globalAlpha = 1; }
   // la rejilla de puntos LED y un barrido de brillo
@@ -464,7 +464,7 @@ function pl3D(t) { if (!plApaisado() || LITE || E.fase === 'podio' || E.fase ===
   const C = plCub(), [m, a, b] = PL.P, sitio = (p, cx, pie, alto, ry, sombra) => { const k = alto / p.alto; p.piv.scale.setScalar(k); p.piv.position.set(cx, -(pie - Math.abs(Math.sin((1 - p.hop) * Math.PI * 3)) * p.hop * alto * .12), 0); p.piv.rotation.y = ry + (p.sac > 0 ? Math.sin(p.sac * 30) * .12 * p.sac : 0);
       x.save(); x.fillStyle = 'rgba(0,0,0,.38)'; x.beginPath(); x.ellipse(cx, pie, alto * .2, alto * .035, 0, 0, TAU); x.fill(); x.restore(); };
   // Mevi: recuadro magenta, de pie un poco por encima del borde de abajo
-  const ALTO = PLZ.ih * C.s, mAlto = ALTO * .18   /* a escala del plató: un atril mide ~0,14 de la imagen (≈1 m); una persona ≈1,7 m y Mevi, más cerca de la cámara, ≈1,1 m */, mPie = Math.min(C.Y(.8), H * .86);
+  const ALTO = PLZ.ih * C.s, mAlto = Math.min(ALTO * .34, H * .36)   /* v32.2 · Mevi en primer plano: abajo, entre las dos respuestas y más grande (la familia sigue a escala del plató, al fondo) */, mPie = H * .975;
   sitio(m, C.X(PL.mv.x), mPie, mAlto, (m.ry || 0) * (Math.abs(PL.mv.obj - PL.mv.x) > .004 ? 1 : 0));
   // la familia: azul a la izquierda (mira hacia el centro) y rojo a la derecha
   [[a, PLZ.izq, .45], [b, PLZ.der, -.45]].forEach(([p, z, ry]) => { const alto = ALTO * .175 * p.k, cx = lim(C.X((z[0] + z[2]) / 2), alto * .3, W - alto * .3); sitio(p, cx, C.Y(z[3]), alto, ry); });
