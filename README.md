@@ -51,8 +51,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v34.1)
-- **Vista previa al compartir:** msgame.mediaservi.com tiene por fin imagen al pegar el enlace en LinkedIn, WhatsApp y otras redes (`juegos/msgame_og.jpg`, 1200×630: la sala con Mevi delante de la consola). Antes apuntaba al icono con una ruta relativa, que las redes no leen.
+## Cambios de la versión actual (v34.2)
+- **WONDERWALK · pantalla de la lista:** Mevi sale ahora en 3D de cuerpo entero (antes era el busto 2D cortado), saluda y dice la frase con su voz grabada en catalán, castellano e inglés, moviendo la boca mientras habla. Se calla al pulsar para empezar el paseo.
+- **WONDERWALK · texto del nivel Difícil en castellano:** «Apréndetela» pasa a «Toma buena nota: por el camino no la verás.».
+- **Panel LCD:** al cambiar de idioma con un mensaje a medias, el panel lo vuelve a escribir en el idioma nuevo; ya no mezcla idiomas («PRUEBA TAMBIÉ…» en catalán).
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).

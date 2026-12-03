@@ -4020,7 +4020,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '34.1';
+    const APP_VERSION = '34.2';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -4707,6 +4707,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       else { const n = (ledIdle / 2 - 1) % (LED_APPS.length + 1), a = LED_APPS[n - 1]; m.textContent = a ? tr('PRUEBA TAMBIÉN') + ' ' + a[0] + ': ' + tr(a[1]) : LED_INICIO; } ledRun(); }
     $('ledMsg').addEventListener('animationiteration', () => { if (ledTemp) { if (++ledN >= 2) ledIdleMsg(); } else ledIdleMsg(); });
     window.addEventListener('resize', ledRun);
+    window.addEventListener('msgame-idioma', () => { if (!ledTemp) { ledIdle = Math.max(0, ledIdle - 1); ledIdleMsg(); } });   /* v34.2 · al cambiar de idioma con un mensaje en pantalla, el panel lo reescribe entero (antes quedaba «PRUEBA TAMBIÉN» en castellano con el resto en catalán) */
 
     /* --- Capa Texto: 12 tipos --- */
     const TXT_STYLES = ["subtitle", "starwars", "wordzoom", "extrude", "persp", "blurslide", "kinetic", "type", "pop", "smoke", "led", "neon", "credits", "karaoke", "glitch", "bounce", "wave", "ticker", "pulse", "outline", "zoom", "fog", "perspmulti", "flip3d", "explode"];
@@ -5073,7 +5074,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
         document.querySelectorAll('#langMenu [data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === l)); total = done = 0; lastPct = -1; refresh();
         if (!NATIVE.includes(l)) { const C = cache[l] || (cache[l] = loadC(l)); D.forEach((v, k) => { if (!C[k]) need(k, true); }); }
         await makeTr(); if (lang !== l) return;
-        if (tr) refresh(); fitSoon(); }
+        if (tr) refresh(); fitSoon(); try { window.dispatchEvent(new Event('msgame-idioma')); } catch (e) {} }   /* v34.2 · aviso de cambio de idioma: lo que se escribe por código (el panel LCD) se vuelve a escribir entero en el idioma nuevo */
       function pick() { for (const x of (navigator.languages || [navigator.language || 'en'])) { const c = String(x).toLowerCase().split('-')[0]; if (LANGS.some(l => l[0] === c)) return c; } return 'en'; }
       function init() {
         const m = $('langMenu'); m.innerHTML = LANGS.map(l => `<button class="chip tv-focusable" data-l="${l[0]}">${l[1]}</button>`).join('');

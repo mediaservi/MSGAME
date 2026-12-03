@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v34.1
+- **Vista previa al compartir:** msgame.mediaservi.com tiene por fin imagen al pegar el enlace en LinkedIn, WhatsApp y otras redes (`juegos/msgame_og.jpg`, 1200×630: la sala con Mevi delante de la consola). Antes apuntaba al icono con una ruta relativa, que las redes no leen.
+
 ## Cambios de la v34.0
 - **WONDERWALK · la varita en la mano:** cuando la hechicera le da la varita y Mevi la alza, la mano ya no salta entre la varita recta y la varita inclinada a 45°. Mevi la alza un poco más separada de la cabeza, el gesto ya no se suelta de un fotograma a otro y el giro de la varita se suaviza. El agarre de los dedos no cambia.
 
