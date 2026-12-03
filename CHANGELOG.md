@@ -2,6 +2,11 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.8
+- **Voces de Mevi en catalán:** 9 frases más de la sala regrabadas con la pronunciación corregida.
+- **Fuera en catalán:** el chiste del cero y el ocho y el comentario «Saps què? Avui em sento amb sort».
+- **Saludo en catalán:** el bocadillo dice ahora «Cucut! Soc la Mevi.».
+
 ## Cambios de la v33.7
 - **Voces de Mevi en catalán:** 22 frases de la sala regrabadas con la pronunciación corregida.
 - **MEVILAND en catalán:** Mevi ya dice bien «Benvinguts» y «benvinguda» en el saludo, en la porta sorpresa y en el pergamino.
