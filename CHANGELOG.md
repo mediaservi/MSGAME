@@ -2,6 +2,11 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v34.4
+- **VERDAD O MENTIRA pasa a llamarse TV SHOW:** el cartucho, la carátula, el rótulo, los menús, los récords y el mando del móvil. Rótulo nuevo de aire de tele musical de los 80: «TV» en bloque con estampados y «show» pintado a rotulador encima (`juegos/verdad/titulo.webp`), y carátula nueva con él (`juegos/verdad.webp`).
+- **TV SHOW · menú de concursos:** dentro del juego se elige concurso. VERDAD o MENTIRA es el que se juega y su nombre sale en el idioma de la interfaz (TRUE or FALSE, VERITAT o MENTIDA); otros tres aparecen anunciados como PRONTO, con su descripción al tocarlos.
+- **Dirección directa nueva:** `/tvshow/` y `?juego=tvshow`; `/verdad/` y `?juego=verdad` siguen funcionando.
+
 ## Cambios de la v34.3
 - **VERDAD O MENTIRA en catalán, sin voz:** las preguntas grabadas en catalán se pronunciaban mal, así que en catalán el concurso ya no las lee (ni con la voz grabada ni con la del navegador) hasta regrabarlas y repasarlas una a una. En español e inglés sigue igual.
 

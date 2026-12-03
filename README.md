@@ -51,10 +51,8 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v34.4)
-- **VERDAD O MENTIRA pasa a llamarse TV SHOW:** el cartucho, la carátula, el rótulo, los menús, los récords y el mando del móvil. Rótulo nuevo de aire de tele musical de los 80: «TV» en bloque con estampados y «show» pintado a rotulador encima (`juegos/verdad/titulo.webp`), y carátula nueva con él (`juegos/verdad.webp`).
-- **TV SHOW · menú de concursos:** dentro del juego se elige concurso. VERDAD o MENTIRA es el que se juega y su nombre sale en el idioma de la interfaz (TRUE or FALSE, VERITAT o MENTIDA); ¿CUÁNTO?, EN ORDEN y LA APUESTA aparecen anunciados como PRONTO, con su descripción al tocarlos.
-- **Dirección directa nueva:** `/tvshow/` y `?juego=tvshow`; `/verdad/` y `?juego=verdad` siguen funcionando.
+## Cambios de la versión actual (v34.5)
+- **TV SHOW · los tres concursos que vienen:** el menú anuncia ahora LETRA A LETRA (una definición por letra: acierta o salta, contra el reloj), LA CLAVE (deducir la palabra oculta con pistas de letras) y EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi), elegidos por Josep. Sustituyen a los tres provisionales de la v34.4.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -174,7 +172,7 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 
 ### TV SHOW
 - **Dirección directa:** [msgame.mediaservi.com/tvshow/](https://msgame.mediaservi.com/tvshow/) (sigue valiendo /verdad/)
-- **Concursos:** VERDAD o MENTIRA (jugable; su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA). Anunciados como PRONTO: ¿CUÁNTO? (se pregunta una cifra y gana quien más se acerca), EN ORDEN (cuatro cosas que hay que ordenar) y LA APUESTA (diez fichas para repartir entre cuatro respuestas).
+- **Concursos:** VERDAD o MENTIRA (jugable; su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA). Anunciados como PRONTO: LETRA A LETRA (una definición por letra: acierta o salta, contra el reloj), LA CLAVE (deducir la palabra oculta con pistas de letras) y EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi).
 - **Sellos:** 👤 1–4 jugadores con móvil y la sala entera con la cámara · edad recomendada +7
 - **De qué va:** concurso de preguntas para showrooms, eventos y fiestas. Sale una frase y dos respuestas, una a cada lado de la pantalla; acertar suma 100 puntos y la rapidez hasta 50 más, y la pregunta comodín vale el triple. Podio final con los tres mejores. Modo equipos (izquierda contra derecha).
 - **Jugadores y controles:** todos a la vez; dos pulsadores grandes en el móvil, las flechas del teclado o del mando de la tele, el ratón o el dedo y, con la cámara (Intel RealSense o cualquier webcam), la sala vota con el cuerpo: cada uno al lado de su respuesta. La imagen se procesa en el equipo y no se graba ni se envía.
