@@ -2,6 +2,10 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v32.2
+- **VERDAD O MENTIRA, Mevi en primer plano:** baja hasta el borde de la pantalla, entre las dos respuestas, y sale casi el doble de grande; la familia sigue al fondo, a escala del plató.
+- **Pantalla LED:** si el nombre del jugador no cabe, la letra se ajusta antes de recortarlo.
+
 ## Cambios de la v32.1
 - **VERDAD O MENTIRA, la pantalla del plató es una pantalla LED:** con su rejilla de puntos, muestra la pregunta en curso, la cuenta atrás en grande (verde, amarilla y roja al final) con su barra, y los jugadores con su puntuación y la marca de quien ya ha respondido. Al resolver, la respuesta correcta y los puntos ganados.
 - **Respuestas más grandes:** las tarjetas llegan hasta abajo y el texto se ve mucho mayor; la pregunta sube arriba del todo. La información de los jugadores pasa a la pantalla LED.
