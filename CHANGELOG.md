@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v34.0
+- **WONDERWALK · la varita en la mano:** cuando la hechicera le da la varita y Mevi la alza, la mano ya no salta entre la varita recta y la varita inclinada a 45°. Mevi la alza un poco más separada de la cabeza, el gesto ya no se suelta de un fotograma a otro y el giro de la varita se suaviza. El agarre de los dedos no cambia.
+
 ## Cambios de la v33.9
 - **Voces de Mevi en catalán:** regrabadas las 2 últimas frases de la sala (PUNTERÍA HAUNTED y el saludo «Cucut! Soc la Mevi»). Repaso completo: todas las voces de la sala en catalán dadas por buenas.
 

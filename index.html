@@ -64,7 +64,11 @@
   <title>MSGAME · mediaservi GAME SYSTEM</title>
   <meta name="description" content="MSGAME, el mediaservi GAME SYSTEM: juegos de fiesta clásicos en una pantalla o en salas inmersivas, con el móvil como mando y sin instalar nada.">
   <meta name="theme-color" content="#030712">
-  <meta property="og:title" content="MSGAME · mediaservi GAME SYSTEM"><meta property="og:description" content="Juegos de fiesta en una pantalla o en salas inmersivas, con el móvil como mando."><meta property="og:type" content="website"><meta property="og:image" content="icon-512.png">
+  <meta property="og:title" content="MSGAME · mediaservi GAME SYSTEM"><meta property="og:description" content="Juegos de fiesta en una pantalla o en salas inmersivas, con el móvil como mando."><meta property="og:type" content="website"><meta property="og:image" content="https://msgame.mediaservi.com/juegos/msgame_og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://msgame.mediaservi.com/">
+<meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logos/msgame-pestana.svg?v=p1" type="image/svg+xml"><link rel="icon" href="icon-192.png?v=a1" type="image/png"><link rel="apple-touch-icon" href="icon-192.png?v=a1">
 
   <!-- v18.0 · pantalla de carga al estilo ZX Spectrum: rayas en el borde con los colores de MSGAME y la calavera y el logo que se van construyendo por líneas mientras carga; «LOADING» en el idioma de cada uno. Va lo primero del documento para que se vea en cuanto llega algo, también con el móvil en GSM -->
@@ -4016,7 +4020,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '34.0';
+    const APP_VERSION = '34.1';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
