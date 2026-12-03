@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.0
+- **VERDAD O MENTIRA, la voz de Mevi completa en los tres idiomas:** las 240 preguntas suenan con su voz grabada en español, inglés y catalán. Ya no se usa la voz del navegador.
+
 ## Cambios de la v32.9
 - **VERDAD O MENTIRA en catalán con la voz de Mevi:** las primeras 60 frases (de 240) ya suenan con su voz grabada. El resto sigue con la voz del navegador hasta que estén los otros tres bloques.
 
