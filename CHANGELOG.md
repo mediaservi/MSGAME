@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.3
+- **WONDERWALK sin voz en los avisos:** el narrador ya no lee en voz alta lo que pasa por el camino (lo que se coge, lo que no, el ladrón, la zarza…). Los avisos vuelven a ser solo texto, como antes; el narrador sigue contando el cuento.
+
 ## Cambios de la v33.2
 - **MEVILAND · El Riu de Xocolata:** Mevi ya no se queda metida dentro del muro de galleta de la orilla; ahora está de pie encima de la orilla, a la derecha (en el móvil de pie, más al centro).
 
