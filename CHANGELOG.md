@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v32.9
+- **VERDAD O MENTIRA en catalán con la voz de Mevi:** las primeras 60 frases (de 240) ya suenan con su voz grabada. El resto sigue con la voz del navegador hasta que estén los otros tres bloques.
+
 ## Cambios de la v32.8
 - **VERDAD O MENTIRA con música de programa de televisión** (temas elegidos por Josep):
   - **Menú:** una sintonía de presentación que suena en bucle. Es también la música de su cartucho.

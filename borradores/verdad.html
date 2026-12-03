@@ -280,7 +280,7 @@ function musica(q) { if (!au()) return; if (q === 'empieza') { if (M0) M0.para(.
 function fx(n, o) { if (!au()) return; FX = FX || MSAudio.fx(['../packs/comun/fx/']); try { FX.suena(n, o || {}); } catch (e) {} }
 function vozDe(l) { try { const vs = speechSynthesis.getVoices(), pre = l === 'ca' ? 'ca' : l === 'en' ? 'en' : 'es'; return vs.find(v => v.lang.toLowerCase().startsWith(pre)) || null; } catch (e) { return null; } }
 /* v31.9 · las preguntas de fábrica suenan con la voz de Mevi (packs/verdad/voz/<idioma>/<huella>.mp3); las propias, con la voz del navegador */
-const VZV = '32.9', VZ = {}; let VA = null;
+const VZV = '33.0', VZ = {}; let VA = null;
 function vzHuella(t2) { let h = 0x811c9dc5; for (let i = 0; i < t2.length; i++) { const c = t2.charCodeAt(i); h ^= c & 255; h = Math.imul(h, 0x01000193) >>> 0; h ^= c >> 8; h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
 function vzCarga(l) { if (VZ[l] !== undefined) return; VZ[l] = null; fetch('../packs/verdad/voz/' + l + '.json?v=' + VZV).then(r => r.ok ? r.json() : {}).then(j => { VZ[l] = j || {}; }).catch(() => { VZ[l] = {}; }); }
 ['es', 'en', 'ca'].forEach(vzCarga);
