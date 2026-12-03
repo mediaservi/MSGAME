@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.2
+- **MEVILAND · El Riu de Xocolata:** Mevi ya no se queda metida dentro del muro de galleta de la orilla; ahora está de pie encima de la orilla, a la derecha (en el móvil de pie, más al centro).
+
 ## Cambios de la v33.1
 - **LA PARED, juego nuevo:** una pared con un hueco en forma de postura avanza desde el fondo del plató y hay que ponerse en esa postura antes de que llegue.
   - **Puntos:** si encajas, pasas y sumas de 100 a 300 puntos según el encaje. Si no, «¡ZAS!»: golpe de cómic, temblor y estrellas, y la pared te arrastra. A los tres arrastrones se acaba.
