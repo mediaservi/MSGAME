@@ -47,8 +47,8 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>VERDAD O MENTIRA · MSGAME</title>
-<!-- VERDAD O MENTIRA · concurso de preguntas para grupos: sale una frase y dos respuestas, una a cada lado de la pantalla. Cualquier número de personas:
+<title>TV SHOW · MSGAME</title>
+<!-- TV SHOW (v34.4; antes VERDAD O MENTIRA) · el cartucho reúne varios concursos de plató; el primero, VERDAD o MENTIRA · concurso de preguntas para grupos: sale una frase y dos respuestas, una a cada lado de la pantalla. Cualquier número de personas:
      cada jugador con su móvil (dos pulsadores grandes), el teclado o el mando de la tele, y con la cámara la sala entera vota poniéndose en el lado de su respuesta.
      Packs de preguntas de fábrica (packs/verdad/preguntas.js) y plantillas propias para cada evento, con importación desde Excel · MSGAME · mediaservi.com · GPL-3.0
      Escenario, rótulo e iconos dibujados por código en el propio juego. -->
@@ -72,6 +72,11 @@
   button:hover,button:focus-visible{outline:calc(var(--u)*.28) solid #3bf3ff;outline-offset:calc(var(--u)*.18)}
   button.sec{color:#dfe3ff;background:linear-gradient(#2c2a55,#17153a);border-color:#0a0920;box-shadow:0 calc(var(--u)*.32) 0 #0a0920}
   button.sec.on{color:#1a1000;background:linear-gradient(#fff3b0,#ffd23f 55%,#e09a00);border-color:#5a3a00;box-shadow:0 calc(var(--u)*.32) 0 #5a3a00}
+  button.conc{display:flex;flex-direction:column;gap:calc(var(--u)*.25);align-items:center;justify-content:center;padding:calc(var(--u)*.55) calc(var(--u)*1.1);min-width:calc(var(--u)*11)}
+  button.conc small{font:700 max(10px,calc(var(--u)*.85))/1 BSC,sans-serif;letter-spacing:.12em;padding:.2em .6em;border-radius:99px;background:rgba(255,255,255,.14);color:#c9c4ea}
+  button.conc[aria-disabled=true]{opacity:.62}
+  #concD{min-height:1.2em}
+  @media (max-aspect-ratio:1/1){#concs{gap:6px}button.conc{min-width:0;flex:1 1 40%;padding:8px 6px}}
   button.jg{display:flex;flex-direction:column;gap:calc(var(--u)*.3);align-items:center;padding:calc(var(--u)*.5) calc(var(--u)*.8);min-width:calc(var(--u)*8);max-width:max(132px,calc(var(--u)*14))}
   button.jg i{display:block;width:calc(var(--u)*2.2);height:calc(var(--u)*.5);border-radius:99px;background:var(--c)}
   button.jg span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -128,8 +133,9 @@
   <canvas id="cv"></canvas>
   <div class="pan" id="intro"><button id="saltar" class="sec" data-t="saltar"></button></div>
   <div class="pan" id="ini">
-    <svg class="logo" id="logoIni" viewBox="0 0 1000 320" role="img" aria-label="VERDAD O MENTIRA"></svg>
-    <div class="sub" data-t="sub"></div>
+    <svg class="logo" id="logoIni" viewBox="0 0 1000 320" role="img" aria-label="TV SHOW"></svg>
+    <div class="fila" id="concs" role="group"></div>
+    <div class="sub" id="concD" aria-live="polite"></div>
     <div class="modos">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M9 14h2.6M12.4 14H15M9 11l1.3-1.3M15 11l-1.3-1.3"/></svg><span data-t="mMovil"></span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="2.5"/><path d="M8.5 12.5 6 12.5M6 12.5l1.6-1.6M6 12.5l1.6 1.6M15.5 12.5H18M18 12.5l-1.6-1.6M18 12.5l-1.6 1.6"/></svg><span data-t="mTecla"></span></div>
@@ -176,7 +182,7 @@
 'use strict';
 /* ---------------- textos (es · en · ca) ---------------- */
 const TX = {
-  es: { sub: 'El concurso de las dos respuestas', jugar: '¡A jugar!', ajustes: 'Ajustes', restablecer: 'Restablecer', jugadores: 'Jugadores y nivel', preguntas: 'Preguntas', modo: 'Modo', salaT: 'La sala vota',
+  es: { vom: 'VERDAD o MENTIRA', cuanto: '¿CUÁNTO?', orden: 'EN ORDEN', apuesta: 'LA APUESTA', pronto: 'PRONTO', dCuanto: 'Se pregunta una cifra: gana quien más se acerca', dOrden: 'Cuatro cosas que hay que poner en orden', dApuesta: 'Reparte tus fichas entre cuatro respuestas', sub: 'El concurso de las dos respuestas', jugar: '¡A jugar!', ajustes: 'Ajustes', restablecer: 'Restablecer', jugadores: 'Jugadores y nivel', preguntas: 'Preguntas', modo: 'Modo', salaT: 'La sala vota',
     individual: 'Cada uno', equipos: 'Equipos', camSi: 'Cámara: sí', camNo: 'Cámara: no', facil: 'Fácil', medio: 'Medio', dificil: 'Difícil', jug: 'Jugador {n}', saltar: 'Saltar intro',
     mMovil: 'Móvil: dos pulsadores, izquierda y derecha', mTecla: 'Teclado o mando de la tele: flechas izquierda y derecha', mCam: 'Con la cámara: ponte en el lado de tu respuesta',
     reglasT: 'REGLAS', reglas1: 'Sale una pregunta y dos respuestas: una a cada lado de la pantalla.', reglas2: 'Acierta y suma 100 puntos, y hasta 50 más si contestas rápido. La comodín vale el triple.', reglas3: 'Con la cámara, la sala vota con el cuerpo: cada uno al lado de su respuesta.', empezar: 'Empezar',
@@ -191,7 +197,7 @@ const TX = {
     preg: 'Pregunta', izq: 'Izquierda', der: 'Derecha', buena: 'Buena', subir: 'Subir', bajar: 'Bajar', quitar: 'Quitar', vacia: 'La lista está vacía: carga una plantilla, importa desde Excel o añade preguntas.', tplNow: 'Cargada: {n} · {k} preguntas',
     guardada: 'Plantilla guardada: {n}', borrada: 'Plantilla borrada: {n}', poneNom: 'Escribe un nombre', fabT: 'De fábrica', misT: 'Mis plantillas', abriendo: 'Abriendo la cámara…', cargando: 'Cargando el detector de personas…', camOk: 'Cámara lista: {n} personas a la vista', sinCam: 'Sin cámara: se juega con el móvil y el teclado', sinPerm: 'Sin permiso para la cámara', errDet: 'No se pudo cargar el detector',
     privado: 'La imagen se procesa en este equipo: no se graba ni se envía.', ajTit: 'AJUSTES DE PREGUNTAS', esperando: 'Esperando la pregunta…', sinJug: 'Sin respuestas' },
-  en: { sub: 'The two-answer quiz show', jugar: 'Play!', ajustes: 'Settings', restablecer: 'Reset', jugadores: 'Players and level', preguntas: 'Questions', modo: 'Mode', salaT: 'The room votes',
+  en: { vom: 'TRUE or FALSE', cuanto: 'HOW MUCH?', orden: 'IN ORDER', apuesta: 'THE BET', pronto: 'SOON', dCuanto: 'A number is asked: the closest guess wins', dOrden: 'Four things to put in the right order', dApuesta: 'Split your chips among four answers', sub: 'The two-answer quiz show', jugar: 'Play!', ajustes: 'Settings', restablecer: 'Reset', jugadores: 'Players and level', preguntas: 'Questions', modo: 'Mode', salaT: 'The room votes',
     individual: 'Solo', equipos: 'Teams', camSi: 'Camera: on', camNo: 'Camera: off', facil: 'Easy', medio: 'Medium', dificil: 'Hard', jug: 'Player {n}', saltar: 'Skip intro',
     mMovil: 'Phone: two buttons, left and right', mTecla: 'Keyboard or TV remote: left and right arrows', mCam: 'With the camera: stand on the side of your answer',
     reglasT: 'RULES', reglas1: 'A question appears with two answers, one on each side of the screen.', reglas2: 'Get it right for 100 points, plus up to 50 more for answering fast. The wildcard question counts triple.', reglas3: 'With the camera, the room votes with their bodies: everyone moves to the side of their answer.', empezar: 'Start',
@@ -206,7 +212,7 @@ const TX = {
     preg: 'Question', izq: 'Left', der: 'Right', buena: 'Right one', subir: 'Up', bajar: 'Down', quitar: 'Remove', vacia: 'The list is empty: load a template, import from Excel or add questions.', tplNow: 'Loaded: {n} · {k} questions',
     guardada: 'Template saved: {n}', borrada: 'Template deleted: {n}', poneNom: 'Type a name', fabT: 'Factory', misT: 'My templates', abriendo: 'Opening the camera…', cargando: 'Loading the people detector…', camOk: 'Camera ready: {n} people in view', sinCam: 'No camera: play with phones and the keyboard', sinPerm: 'No permission for the camera', errDet: 'The detector could not be loaded',
     privado: 'The image is processed on this computer: nothing is recorded or sent.', ajTit: 'QUESTION SETTINGS', esperando: 'Waiting for the question…', sinJug: 'No answers' },
-  ca: { sub: 'El concurs de les dues respostes', jugar: 'A jugar!', ajustes: 'Ajustos', restablecer: 'Restableix', jugadores: 'Jugadors i nivell', preguntas: 'Preguntes', modo: 'Mode', salaT: 'La sala vota',
+  ca: { vom: 'VERITAT o MENTIDA', cuanto: 'QUANT?', orden: 'EN ORDRE', apuesta: "L'APOSTA", pronto: 'AVIAT', dCuanto: "Es pregunta una xifra: guanya qui més s'hi acosta", dOrden: 'Quatre coses que cal posar en ordre', dApuesta: 'Reparteix les teves fitxes entre quatre respostes', sub: 'El concurs de les dues respostes', jugar: 'A jugar!', ajustes: 'Ajustos', restablecer: 'Restableix', jugadores: 'Jugadors i nivell', preguntas: 'Preguntes', modo: 'Mode', salaT: 'La sala vota',
     individual: 'Cadascú', equipos: 'Equips', camSi: 'Càmera: sí', camNo: 'Càmera: no', facil: 'Fàcil', medio: 'Mitjà', dificil: 'Difícil', jug: 'Jugador {n}', saltar: "Salta l'intro",
     mMovil: 'Mòbil: dos polsadors, esquerra i dreta', mTecla: 'Teclat o comandament de la tele: fletxes esquerra i dreta', mCam: 'Amb la càmera: posa’t al costat de la teva resposta',
     reglasT: 'REGLES', reglas1: 'Surt una pregunta i dues respostes: una a cada costat de la pantalla.', reglas2: "Encerta i suma 100 punts, i fins a 50 més si contestes ràpid. La pregunta comodí val el triple.", reglas3: 'Amb la càmera, la sala vota amb el cos: cadascú al costat de la seva resposta.', empezar: 'Comença',
@@ -309,7 +315,7 @@ function resuelve() { calla(); const q = E.Q[E.i]; E.fase = 'res'; E.t = 0; let 
 const mejor = () => J.reduce((m, j) => Math.max(m, j.pts), 0);
 const equipo = e => { const L = J.filter(j => j.eq === e && j.resp > 0); return L.length ? Math.round(L.reduce((s, j) => s + j.pts, 0) / L.length) : 0; };
 function podio() { E.fase = 'podio'; E.t = 0; calla(); musica('final'); fx('victoria', { v: .7 }); setTimeout(() => fx('gentio', { v: .45, dur: 5 }), 600); paneles(); $('bOtra').focus(); aMoviles();
-  try { MSCRED.ficha(LG, { titulo: 'VERDAD O MENTIRA', puntos: mejor(), color: ORO, color2: '#fff4d2', ancho: 20, fuente: 'LI, sans-serif', con: { es: ['El público de la sala'], en: ['The audience in the room'], ca: ['El públic de la sala'] },
+  try { MSCRED.ficha(LG, { titulo: 'TV SHOW · ' + T('vom'), puntos: mejor(), color: ORO, color2: '#fff4d2', ancho: 20, fuente: 'LI, sans-serif', con: { es: ['El público de la sala'], en: ['The audience in the room'], ca: ['El públic de la sala'] },
     refs: { es: ['Los concursos de preguntas de la tele', 'Los juegos de preguntas de las fiestas y los cumpleaños'], en: ['TV quiz shows', 'Party and birthday quiz games'], ca: ['Els concursos de preguntes de la tele', 'Els jocs de preguntes de les festes i els aniversaris'] },
     ilus: ['Escenario, rótulo, carátula e iconos: dibujados por código · mediaservi', 'Preguntas de fábrica: mediaservi'], musica: [TEMA[1], '«TV Show Introduction» · apalonbeats · Pixabay', '«TV Show Intro» · lnplusmusic · Pixabay'], fx: ['liecio · pw23check · universfield · soundreality · creatorshome · freesound_community · Pixabay'], fuentes: ['Lilita One · Juan Montoreano (OFL)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
   if (EMB) { clearTimeout(E.finT); E.finT = setTimeout(() => { if (E.fase === 'podio') fin2(); }, 30000); } }
@@ -386,13 +392,13 @@ function pintaFondo() { if (FONDO && FONDO.w === W && FONDO.h === H) return; con
   FONDO = { c, w: W, h: H }; }
 function focos(t) { if (LITE) return; x.save(); x.globalCompositeOperation = 'lighter'; [[.18, CI, 1], [.82, CD, -1], [.5, ORO, .6]].forEach(([fx2, c, s], i) => { const a = Math.sin(t * .6 + i * 2) * .35 * s, X = W * fx2, len = H * 1.1; x.save(); x.translate(X, -H * .05); x.rotate(a); const g = x.createLinearGradient(0, 0, 0, len); g.addColorStop(0, c + '40'); g.addColorStop(1, c + '00'); x.fillStyle = g; x.beginPath(); x.moveTo(-W * .01, 0); x.lineTo(W * .01, 0); x.lineTo(W * .09, len); x.lineTo(-W * .09, len); x.fill(); x.restore(); }); x.restore(); }
 /* el rótulo, igual que en la carátula y el menú: VERDAD (cian) · O (oro, en un sello) · MENTIRA (magenta) */
-function logoSVG() { return '<image href="../juegos/verdad/titulo.webp?v=31.9" x="0" y="-10" width="1000" height="340" preserveAspectRatio="xMidYMid meet"/>'; }
+function logoSVG() { return '<image href="../juegos/verdad/titulo.webp?v=34.4" x="0" y="-10" width="1000" height="340" preserveAspectRatio="xMidYMid meet"/>'; }
 function logoSVGviejo() { return '<defs><linearGradient id="gV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9feff"/><stop offset=".5" stop-color="#3bf3ff"/><stop offset="1" stop-color="#0a8fb0"/></linearGradient><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3f0"/><stop offset=".5" stop-color="#ff4f9a"/><stop offset="1" stop-color="#a3125a"/></linearGradient><linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#d98a00"/></linearGradient></defs>'
   + '<g font-family="LI,Arial Black,sans-serif" text-anchor="middle" stroke="#120a2e" stroke-width="16" paint-order="stroke" stroke-linejoin="round"><text x="500" y="128" font-size="140" fill="url(#gV)" transform="rotate(-3 500 90)">VERDAD</text>'
   + '<text x="500" y="300" font-size="130" fill="url(#gM)" transform="rotate(2 500 255)">MENTIRA</text>'
   + '<circle cx="500" cy="172" r="40" fill="url(#gO)" stroke="#120a2e" stroke-width="10"/><text x="500" y="197" font-size="70" fill="#2a1600" stroke-width="0">O</text></g>'; }
 /* v31.9 · el rótulo del programa (juegos/verdad/titulo.webp, con volumen y la O de bombillas); el dibujado de antes queda de respaldo */
-const TIT = new Image(); TIT.src = '../juegos/verdad/titulo.webp?v=31.9';
+const TIT = new Image(); TIT.src = '../juegos/verdad/titulo.webp?v=34.4';
 function pintaLogo(X, Y, w, t) { if (TIT.complete && TIT.naturalWidth) { const h = w * .4, ww = h * TIT.naturalWidth / TIT.naturalHeight; x.drawImage(TIT, X - ww / 2, Y - h / 2, ww, h); return; } const k = w / 1000; x.save(); x.translate(X - w / 2, Y - 160 * k); x.scale(k, k); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
   const pin = (s, px, py, fs, gs, rot) => { x.save(); x.translate(500, py - fs * .4); x.rotate(rot); x.translate(-500, -(py - fs * .4)); x.font = '400 ' + fs + 'px LI,"Arial Black",sans-serif'; x.lineWidth = 16; x.strokeStyle = '#120a2e'; x.strokeText(s, px, py); const g = x.createLinearGradient(0, py - fs * .8, 0, py); gs.forEach((c, i) => g.addColorStop(i / (gs.length - 1), c)); x.fillStyle = g; x.fillText(s, px, py); x.restore(); };
   pin('VERDAD', 500, 128, 140, ['#e9feff', '#3bf3ff', '#0a8fb0'], -.052); pin('MENTIRA', 500, 300, 130, ['#ffe3f0', '#ff4f9a', '#a3125a'], .035);
@@ -619,7 +625,11 @@ function bucle(n) { const dt = Math.min(.05, (n - ult) / 1000); ult = n; camara(
 /* ---------------- paneles y menú ---------------- */
 function paneles() { ['intro', 'ini', 'reglas', 'fin'].forEach(k => $(k).classList.toggle('on', E.fase === k || (k === 'fin' && E.fase === 'podio'))); if (E.fase === 'ini') { menu(); if (CFG.cam) abreCam(); } }
 function boton(html, on, fn, cls) { const b = document.createElement('button'); b.type = 'button'; b.className = (cls || 'sec') + (on ? ' on' : ''); b.innerHTML = html; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.onclick = () => { fn(); guarda(); menu(); }; return b; }
-function menu() { const Jg = $('jugs'); Jg.innerHTML = '';
+/* v34.4 · TV SHOW: los concursos del cartucho. De momento se juega VERDAD o MENTIRA; los otros tres salen anunciados (PRONTO) con su descripción */
+const CONCS = [['vom', 'sub', true], ['cuanto', 'dCuanto', false], ['orden', 'dOrden', false], ['apuesta', 'dApuesta', false]]; let concT = 0;
+function concursos() { const C = $('concs'); C.innerHTML = ''; CONCS.forEach(([k, d, ok]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sec conc' + (ok ? ' on' : ''); b.innerHTML = '<span>' + esc(T(k)) + '</span>' + (ok ? '' : '<small>' + esc(T('pronto')) + '</small>'); b.setAttribute('aria-pressed', ok ? 'true' : 'false'); if (!ok) b.setAttribute('aria-disabled', 'true');
+    b.onclick = () => { clearTimeout(concT); $('concD').textContent = ok ? T(d) : T(k) + ' · ' + T(d) + ' · ' + T('pronto'); if (!ok) concT = setTimeout(() => { $('concD').textContent = T('sub'); }, 3200); }; C.appendChild(b); }); $('concD').textContent = T('sub'); }
+function menu() { concursos(); const Jg = $('jugs'); Jg.innerHTML = '';
   J.forEach(j => { const b = boton('<i></i><span>' + esc(j.n) + '</span><em>' + esc(T(j.nv)) + (CFG.eq && J.length > 1 ? ' · ' + esc(T(j.eq ? 'der' : 'izq')) : '') + '</em>', true, () => { if (CFG.eq && J.length > 1) j.eq = 1 - j.eq; else { j.nv = NIVS[(NIVS.indexOf(j.nv) + 1) % 3]; j.nvTocado = true; } }, 'sec jg'); b.style.setProperty('--c', j.c); Jg.appendChild(b); });
   const ops = opcionesPack(); if (!ops.includes(CFG.pack)) CFG.pack = 'mezcla'; $('pk').textContent = nomPack(CFG.pack);
   const Mo = $('modsel'); Mo.innerHTML = ''; [[false, 'individual'], [true, 'equipos']].forEach(m => Mo.appendChild(boton(esc(T(m[1])), CFG.eq === m[0], () => { CFG.eq = m[0]; })));
@@ -638,7 +648,7 @@ let ajSel = '';
 function abreAj() { if (!LISTA.length) { LISTA = filasDe(CFG.pack).map(f => f.slice(0, 5)); LTPL = nomPack(CFG.pack); guardaLista(); } $('aj').classList.add('on'); pintaAj(); setTimeout(() => $('ajX').focus(), 30); }
 function cierraAj() { $('aj').classList.remove('on'); if (LISTA.length) CFG.pack = 'lista'; guarda(); menu(); try { $('bAj').focus(); } catch (e) {} }
 $('ajX').onclick = cierraAj;
-function pintaAj() { $('ajTit').textContent = 'VERDAD O MENTIRA · ' + T('ajTit'); $('ajNow').textContent = T('tplNow', { n: LTPL || '—', k: LISTA.length });
+function pintaAj() { $('ajTit').textContent = T('vom') + ' · ' + T('ajTit'); $('ajNow').textContent = T('tplNow', { n: LTPL || '—', k: LISTA.length });
   const l = $('lista'); l.innerHTML = LISTA.length ? LISTA.map((f, i) => '<div class="fq ok' + (f[3] ? 1 : 0) + '" data-i="' + i + '"><i>' + (i + 1) + '</i><input class="q" value="' + esc(f[0]) + '" maxlength="160" aria-label="' + esc(T('preg')) + '"><input class="a" value="' + esc(f[1]) + '" maxlength="60" aria-label="' + esc(T('izq')) + '"><input class="b" value="' + esc(f[2]) + '" maxlength="60" aria-label="' + esc(T('der')) + '"><div class="acc"><button type="button" class="sec on" data-a="ok">' + esc(T('buena')) + ': ' + esc(T(f[3] ? 'der' : 'izq')) + '</button><button type="button" class="sec' + (f[4] ? ' on' : '') + '" data-a="x3">×3</button><button type="button" class="sec" data-a="up" aria-label="' + esc(T('subir')) + '"' + (i ? '' : ' disabled') + '>&#9650;</button><button type="button" class="sec" data-a="dn" aria-label="' + esc(T('bajar')) + '"' + (i < LISTA.length - 1 ? '' : ' disabled') + '>&#9660;</button><button type="button" class="sec" data-a="x" aria-label="' + esc(T('quitar')) + '">&#10005;</button></div></div>').join('') : '<p class="vac">' + esc(T('vacia')) + '</p>';
   const s = $('ajSel'); s.innerHTML = '<optgroup label="' + esc(T('fabT')) + '">' + PACKS.map(p => '<option value="' + p.id + '">' + esc(nomPack(p.id)) + ' · ' + p.q.length + '</option>').join('') + '<option value="mezcla">' + esc(T('mezcla')) + '</option></optgroup>' + (Object.keys(TPL).length ? '<optgroup label="' + esc(T('misT')) + '">' + Object.keys(TPL).map(k => '<option value="my:' + esc(k) + '">' + esc(k) + ' · ' + TPL[k].length + '</option>').join('') + '</optgroup>' : ''); if (ajSel) s.value = ajSel;
   $('ajNom').placeholder = T('nomTpl'); $('vN').textContent = CFG.n; $('vSeg').textContent = CFG.seg + ' s'; $('tX3').textContent = T(CFG.x3 ? 'x3Si' : 'x3No'); $('tX3').classList.toggle('on', CFG.x3); $('tMez').textContent = T(CFG.mez ? 'mezSi' : 'mezNo'); $('tMez').classList.toggle('on', CFG.mez); }

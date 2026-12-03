@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v34.3
+- **VERDAD O MENTIRA en catalán, sin voz:** las preguntas grabadas en catalán se pronunciaban mal, así que en catalán el concurso ya no las lee (ni con la voz grabada ni con la del navegador) hasta regrabarlas y repasarlas una a una. En español e inglés sigue igual.
+
 ## Cambios de la v34.2
 - **WONDERWALK · pantalla de la lista:** Mevi sale ahora en 3D de cuerpo entero (antes era el busto 2D cortado), saluda y dice la frase con su voz grabada en catalán, castellano e inglés, moviendo la boca mientras habla. Se calla al pulsar para empezar el paseo.
 - **WONDERWALK · texto del nivel Difícil en castellano:** «Apréndetela» pasa a «Toma buena nota: por el camino no la verás.».

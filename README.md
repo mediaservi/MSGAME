@@ -38,7 +38,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 - **DIANA** *(en desarrollo)*: hachas y arco, dardos, el barreño de feria, tartazos y bomberos: cinco formas de acertar al centro.
 - **MEVILAND** *(nuevo)*: el reino de fantasía de Mevi, en 3D y en primera persona; la gran plaza de la muralla al atardecer, cuatro mundos (Fantasía, Absurdo, Golosinas y Feria) con tres salas cada uno, doce pruebas, puertas trampa y cuatro finales, uno secreto.
 - **RUNAS** *(nuevo)*: dibuja runas en el aire con la mano delante de la cámara (o con el móvil o el ratón) para deshacer las runas que caen de la aurora boreal hacia el cristal que guarda un vikingo sabio, en un claro de bosque nórdico junto a un fiordo; hasta 4 a la vez, tormenta final y supermagia con los dos brazos arriba.
-- **VERDAD O MENTIRA** *(estreno)*: concurso de preguntas para grupos; sale una frase y dos respuestas, una a cada lado de la pantalla. Se contesta con el móvil, el teclado o el mando de la tele y, con la cámara, la sala entera vota poniéndose en el lado de su respuesta. Packs de preguntas de fábrica y plantillas propias para cada evento, con importación desde Excel.
+- **TV SHOW** *(antes VERDAD O MENTIRA)*: cartucho de concursos de plató. El primero, VERDAD o MENTIRA, es un concurso de preguntas para grupos; sale una frase y dos respuestas, una a cada lado de la pantalla. Se contesta con el móvil, el teclado o el mando de la tele y, con la cámara, la sala entera vota poniéndose en el lado de su respuesta. Packs de preguntas de fábrica y plantillas propias para cada evento, con importación desde Excel.
 - **LA PARED** *(estreno)*: una pared con un hueco en forma de postura se acerca desde el fondo del plató y hay que ponerse en esa postura para pasar. Con la cámara (tu cuerpo es la silueta), el móvil, el teclado, el mando o tocando la pantalla; 1 o 2 a la vez y, con más, por turnos. Modo libre para showroom.
 - **TRACA** *(nuevo)*: fuegos artificiales al ritmo de la música, presentado por Bluffy, el gato del antifaz. Cada jugador lanza cohetes desde su mortero y los hace estallar dentro de las siluetas del cielo; al golpe de la música vale el doble y, en los últimos 15 segundos, se enciende entre todos una figura gigante. Hasta 4 a la vez.
 
@@ -51,8 +51,10 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v34.3)
-- **VERDAD O MENTIRA en catalán, sin voz:** las preguntas grabadas en catalán se pronunciaban mal, así que en catalán el concurso ya no las lee (ni con la voz grabada ni con la del navegador) hasta regrabarlas y repasarlas una a una. En español e inglés sigue igual.
+## Cambios de la versión actual (v34.4)
+- **VERDAD O MENTIRA pasa a llamarse TV SHOW:** el cartucho, la carátula, el rótulo, los menús, los récords y el mando del móvil. Rótulo nuevo de aire de tele musical de los 80: «TV» en bloque con estampados y «show» pintado a rotulador encima (`juegos/verdad/titulo.webp`), y carátula nueva con él (`juegos/verdad.webp`).
+- **TV SHOW · menú de concursos:** dentro del juego se elige concurso. VERDAD o MENTIRA es el que se juega y su nombre sale en el idioma de la interfaz (TRUE or FALSE, VERITAT o MENTIDA); ¿CUÁNTO?, EN ORDEN y LA APUESTA aparecen anunciados como PRONTO, con su descripción al tocarlos.
+- **Dirección directa nueva:** `/tvshow/` y `?juego=tvshow`; `/verdad/` y `?juego=verdad` siguen funcionando.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -170,8 +172,9 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 - **Referencias e inspiración:** las runas del futhark antiguo, las auroras boreales y los fiordos del norte, y las piedras rúnicas escandinavas.
 - **Assets:** vikingo sabio, lobo, oso e ilustraciones · mediaservi. Música (Pixabay): «Epic Eagle Flight» · juliush y «The Northmen Saga» · onecinematicstudio; detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · coghezzi, universfield y dragon-studio; detalle en `packs/comun/fx/fx.json`. Fuentes: Uncial Antiqua (OFL), Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
 
-### VERDAD O MENTIRA
-- **Dirección directa:** [msgame.mediaservi.com/verdad/](https://msgame.mediaservi.com/verdad/)
+### TV SHOW
+- **Dirección directa:** [msgame.mediaservi.com/tvshow/](https://msgame.mediaservi.com/tvshow/) (sigue valiendo /verdad/)
+- **Concursos:** VERDAD o MENTIRA (jugable; su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA). Anunciados como PRONTO: ¿CUÁNTO? (se pregunta una cifra y gana quien más se acerca), EN ORDEN (cuatro cosas que hay que ordenar) y LA APUESTA (diez fichas para repartir entre cuatro respuestas).
 - **Sellos:** 👤 1–4 jugadores con móvil y la sala entera con la cámara · edad recomendada +7
 - **De qué va:** concurso de preguntas para showrooms, eventos y fiestas. Sale una frase y dos respuestas, una a cada lado de la pantalla; acertar suma 100 puntos y la rapidez hasta 50 más, y la pregunta comodín vale el triple. Podio final con los tres mejores. Modo equipos (izquierda contra derecha).
 - **Jugadores y controles:** todos a la vez; dos pulsadores grandes en el móvil, las flechas del teclado o del mando de la tele, el ratón o el dedo y, con la cámara (Intel RealSense o cualquier webcam), la sala vota con el cuerpo: cada uno al lado de su respuesta. La imagen se procesa en el equipo y no se graba ni se envía.
