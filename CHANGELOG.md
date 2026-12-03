@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v32.7
+- **VERDAD O MENTIRA, haces de luz bien visibles:** los haces de las cabezas móviles del plató son más anchos y luminosos y barren el estudio despacio, cada uno a su ritmo, como en la primera versión del juego. Adornan el fondo sin tapar la pregunta ni las respuestas.
+
 ## Cambios de la v32.6
 - **VERDAD O MENTIRA, reacciones claras:** al resolver, el concursante del lado de la respuesta correcta celebra con los brazos arriba y da dos saltitos; el del otro lado baja la cabeza, encoge los hombros y dice que no con la cabeza.
 - **Sombras:** los concursantes y Mevi tienen sombra de contacto difuminada bajo los pies.

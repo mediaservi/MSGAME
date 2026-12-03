@@ -56,3 +56,6 @@ Temas elegidos por Josep (Drive, una carpeta por juego), nivelados y cortados co
 | `disco-545771/` | PALOTERAPIA · DISCO (v23.0, corte automático) · TRACA (v29.5) | `djovan-waka-waka-moon-545771.mp3` |
 | `nochevieja-438714/` | TRACA · modo Nochevieja, la partida (v29.6) | `starlight_music-a-new-year-438714.mp3` |
 | `nochevieja-456631/` | TRACA · modo Nochevieja, cuenta atrás y traca de las 12 (v29.6) | `artmylife-new-year-456631.mp3` |
+| `verdad-295900/` | VERDAD O MENTIRA (la partida, v32.8) | `kulakovka-tv-show-295900.mp3` |
+| `verdad-menu-597065/` | VERDAD O MENTIRA (menú y cartucho, v32.8) | `apalonbeats-tv-show-introduction-intro-music-597065.mp3` |
+| `verdad-podio-612805/` | VERDAD O MENTIRA (podio, v32.8) | `lnplusmusic-tv-show-intro-music-612805.mp3` |

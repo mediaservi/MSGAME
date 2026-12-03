@@ -1,0 +1,11 @@
+{
+ "bpm": 128.0,
+ "tiempo": 0.4688,
+ "fase": 2.432,
+ "entrada": [0, 17.43],
+ "juego": [17.43, 32.43],
+ "final": [32.43, 44.62],
+ "fundido": 0.25,
+ "nota": "Música del podio de VERDAD O MENTIRA (sintonía de cierre). Juego = bucle de 8 compases; final = el cierre del tema.",
+ "fuente": "«lnplusmusic-tv-show-intro-music-612805» (Pixabay)"
+}

@@ -268,10 +268,15 @@ const mudo = () => MUDO || (EMB && (() => { try { return !!parent.APP_MUTED; } c
 const vocesOk = () => { if (mudo()) return false; try { if (EMB && parent.MS_VOCES === false) return false; } catch (e) {} try { return localStorage.getItem('MSGAME_VOCES') !== '0'; } catch (e) { return true; } };
 
 /* ---------------- sonido: música común y efectos de la biblioteca de MSGAME ---------------- */
-let M = null, FX = null;
-const TEMA = ['disco-619611', '«Carefree Disco Groove» · 9jackjack8 · Pixabay'];
+let M = null, FX = null, M0 = null, MP = null;
+/* v32.8 · música propia de programa de televisión (elegida por Josep): menú, partida y podio */
+const TEMA = ['verdad-295900', '«TV Show» · kulakovka · Pixabay'], TEMA_MENU = 'verdad-menu-597065', TEMA_PODIO = 'verdad-podio-612805';
+const FMENU = { intro: 1, ini: 1, reglas: 1 };
+function musicaMenu() { if (!FMENU[E.fase] || !au()) return; M0 = M0 || MSAudio.musica('../packs/musica/' + TEMA_MENU + '/'); if (!M0.suena()) M0.empieza('juego', { ya: true }); }
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { if (FMENU[E.fase] && !(M0 && M0.suena())) musicaMenu(); }, true));
+setInterval(() => { if (FMENU[E.fase]) { if (!(M0 && M0.suena())) musicaMenu(); } else if (M0 && M0.suena()) M0.para(.8); }, 600);
 function au() { if (!window.MSAudio) return false; MSAudio.mudo = mudo; MSAudio.despierta(); return true; }
-function musica(q) { if (!au()) return; if (q === 'empieza') { if (M) M.para(.3); M = MSAudio.musica('../packs/musica/' + TEMA[0] + '/'); M.empieza(); } else if (q === 'final' && M) M.final(); else if (q === 'para' && M) M.para(.8); }
+function musica(q) { if (!au()) return; if (q === 'empieza') { if (M0) M0.para(.4); if (MP) MP.para(.3); if (M) M.para(.3); M = MSAudio.musica('../packs/musica/' + TEMA[0] + '/'); M.empieza(); } else if (q === 'final') { if (M) M.para(.6); MP = MSAudio.musica('../packs/musica/' + TEMA_PODIO + '/'); MP.empieza(); } else if (q === 'para') { if (M) M.para(.8); if (MP) MP.para(.8); } }
 function fx(n, o) { if (!au()) return; FX = FX || MSAudio.fx(['../packs/comun/fx/']); try { FX.suena(n, o || {}); } catch (e) {} }
 function vozDe(l) { try { const vs = speechSynthesis.getVoices(), pre = l === 'ca' ? 'ca' : l === 'en' ? 'en' : 'es'; return vs.find(v => v.lang.toLowerCase().startsWith(pre)) || null; } catch (e) { return null; } }
 /* v31.9 · las preguntas de fábrica suenan con la voz de Mevi (packs/verdad/voz/<idioma>/<huella>.mp3); las propias, con la voz del navegador */
@@ -305,7 +310,7 @@ const equipo = e => { const L = J.filter(j => j.eq === e && j.resp > 0); return 
 function podio() { E.fase = 'podio'; E.t = 0; calla(); musica('final'); fx('victoria', { v: .7 }); setTimeout(() => fx('gentio', { v: .45, dur: 5 }), 600); paneles(); $('bOtra').focus(); aMoviles();
   try { MSCRED.ficha(LG, { titulo: 'VERDAD O MENTIRA', puntos: mejor(), color: ORO, color2: '#fff4d2', ancho: 20, fuente: 'LI, sans-serif', con: { es: ['El público de la sala'], en: ['The audience in the room'], ca: ['El públic de la sala'] },
     refs: { es: ['Los concursos de preguntas de la tele', 'Los juegos de preguntas de las fiestas y los cumpleaños'], en: ['TV quiz shows', 'Party and birthday quiz games'], ca: ['Els concursos de preguntes de la tele', 'Els jocs de preguntes de les festes i els aniversaris'] },
-    ilus: ['Escenario, rótulo, carátula e iconos: dibujados por código · mediaservi', 'Preguntas de fábrica: mediaservi'], musica: [TEMA[1]], fx: ['liecio · pw23check · universfield · soundreality · creatorshome · freesound_community · Pixabay'], fuentes: ['Lilita One · Juan Montoreano (OFL)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
+    ilus: ['Escenario, rótulo, carátula e iconos: dibujados por código · mediaservi', 'Preguntas de fábrica: mediaservi'], musica: [TEMA[1], '«TV Show Introduction» · apalonbeats · Pixabay', '«TV Show Intro» · lnplusmusic · Pixabay'], fx: ['liecio · pw23check · universfield · soundreality · creatorshome · freesound_community · Pixabay'], fuentes: ['Lilita One · Juan Montoreano (OFL)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
   if (EMB) { clearTimeout(E.finT); E.finT = setTimeout(() => { if (E.fase === 'podio') fin2(); }, 30000); } }
 function fin2() { clearTimeout(E.finT); musica('para'); try { MSCRED.quita(); } catch (e) {} if (EMB) manda({ t: 'fin', v: mejor(), ps: J.filter(j => j.resp > 0 || J.length === 1).map(j => ({ i: j.k, s: j.pts })) }); else { E.fase = 'ini'; paneles(); } }
 /* el móvil de cada jugador: la pregunta y sus dos respuestas en los dos pulsadores */
