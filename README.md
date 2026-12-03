@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v33.7**
+**Versión actual: v33.9**
 
 ## Cómo se juega
 
@@ -39,6 +39,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 - **MEVILAND** *(nuevo)*: el reino de fantasía de Mevi, en 3D y en primera persona; la gran plaza de la muralla al atardecer, cuatro mundos (Fantasía, Absurdo, Golosinas y Feria) con tres salas cada uno, doce pruebas, puertas trampa y cuatro finales, uno secreto.
 - **RUNAS** *(nuevo)*: dibuja runas en el aire con la mano delante de la cámara (o con el móvil o el ratón) para deshacer las runas que caen de la aurora boreal hacia el cristal que guarda un vikingo sabio, en un claro de bosque nórdico junto a un fiordo; hasta 4 a la vez, tormenta final y supermagia con los dos brazos arriba.
 - **VERDAD O MENTIRA** *(estreno)*: concurso de preguntas para grupos; sale una frase y dos respuestas, una a cada lado de la pantalla. Se contesta con el móvil, el teclado o el mando de la tele y, con la cámara, la sala entera vota poniéndose en el lado de su respuesta. Packs de preguntas de fábrica y plantillas propias para cada evento, con importación desde Excel.
+- **LA PARED** *(estreno)*: una pared con un hueco en forma de postura se acerca desde el fondo del plató y hay que ponerse en esa postura para pasar. Con la cámara (tu cuerpo es la silueta), el móvil, el teclado, el mando o tocando la pantalla; 1 o 2 a la vez y, con más, por turnos. Modo libre para showroom.
 - **TRACA** *(nuevo)*: fuegos artificiales al ritmo de la música, presentado por Bluffy, el gato del antifaz. Cada jugador lanza cohetes desde su mortero y los hace estallar dentro de las siluetas del cielo; al golpe de la música vale el doble y, en los últimos 15 segundos, se enciende entre todos una figura gigante. Hasta 4 a la vez.
 
 ## Requisitos mínimos
@@ -50,10 +51,8 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v33.7)
-- **MEVILAND · Mevi ya no se pisa:** si todavía está diciendo una frase, la siguiente espera a que acabe en lugar de cortarla o hablar encima.
-- **MEVILAND en catalán:** Mevi ya dice bien «Benvinguts» y «benvinguda» en el saludo, en la porta sorpresa y en el pergamino.
-*(Esta entrega a main lleva solo los arreglos de MEVILAND; el resto de cambios desde la v33.3 sigue en pruebas en beta.)*
+## Cambios de la versión actual (v33.9)
+- **Voces de Mevi en catalán:** regrabadas las 2 últimas frases de la sala (PUNTERÍA HAUNTED y el saludo «Cucut! Soc la Mevi»). Repaso completo: todas las voces de la sala en catalán dadas por buenas.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -181,6 +180,16 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 - **Coworker:** Claude, la IA de Anthropic.
 - **Referencias e inspiración:** los concursos de preguntas de la tele y los juegos de preguntas de las fiestas y los cumpleaños.
 - **Assets:** escenario, rótulo, carátula e iconos dibujados por código · mediaservi; preguntas de fábrica · mediaservi. Música (Pixabay): «Carefree Disco Groove» · 9jackjack8 (tema común de MSGAME); detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · liecio, pw23check, universfield, soundreality, creatorshome y freesound_community; detalle en `packs/comun/fx/fx.json`. Fuentes: Lilita One y Barlow Semi Condensed (OFL).
+
+### LA PARED
+- **Dirección directa:** [msgame.mediaservi.com/pared/](https://msgame.mediaservi.com/pared/)
+- **Sellos:** 👤 1–4 jugadores (1 o 2 a la vez; con más, por turnos) · edad recomendada +3
+- **De qué va:** una pared con un hueco en forma de postura se acerca desde el fondo del plató. Ponte en esa postura antes de que llegue: si encajas, pasas y sumas de 100 a 300 puntos; si no, la pared te arrastra. A los tres arrastrones se acaba. Al final, ticket con tu postura más absurda.
+- **Jugadores y controles:** con la cámara (Intel RealSense o cualquier webcam), tu cuerpo es la silueta; la imagen se procesa en el equipo y no se graba ni se envía. Con el móvil: mantén el botón y apunta para cada brazo, y con un toque corto cambias las piernas. Con el teclado, el mando de la tele o un mando de juego: ←/→ eligen brazo o piernas y ↑/↓ los mueven. También tocando la silueta en la pantalla. Modo libre sin puntos para showroom.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Referencias e inspiración:** los concursos de la tele en los que hay que pasar por el hueco de la pared.
+- **Assets:** plató, pared, siluetas, rótulo, carátula y ticket dibujados por código · mediaservi. Música (Pixabay): «Sport Sports Rock» · lnplusmusic (tema SPORTS de PALOTERAPIA, provisional); detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · soundreality, freesound_community, universfield, pw23check, liecio, alexis_gaming_cam y floraphonic; detalle en `packs/comun/fx/fx.json`. Fuentes: Lilita One y Barlow Semi Condensed (OFL).
 
 ### TRACA
 - **Dirección directa:** [msgame.mediaservi.com/traca/](https://msgame.mediaservi.com/traca/)

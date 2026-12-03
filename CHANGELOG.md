@@ -2,8 +2,41 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.8
+- **Voces de Mevi en catalán:** 9 frases más de la sala regrabadas con la pronunciación corregida.
+- **Fuera en catalán:** el chiste del cero y el ocho y el comentario «Saps què? Avui em sento amb sort».
+- **Saludo en catalán:** el bocadillo dice ahora «Cucut! Soc la Mevi.».
+
+## Cambios de la v33.7
+- **Voces de Mevi en catalán:** 22 frases de la sala regrabadas con la pronunciación corregida.
+- **MEVILAND en catalán:** Mevi ya dice bien «Benvinguts» y «benvinguda» en el saludo, en la porta sorpresa y en el pergamino.
+- **Fuera en catalán:** los chistes del pez y de la escoba y el comentario de la estantería y las recetas de la abuela.
+
+## Cambios de la v33.6
+- **MEVILAND · Mevi ya no se pisa:** si todavía está diciendo una frase, la siguiente espera a que acabe en lugar de cortarla o hablar encima.
+
+## Cambios de la v33.5
+- **Mevi en catalán:** en la sala ya no cuenta cinco chistes cuyo juego de palabras no funciona en catalán (el perro con el taladro, el seis y el siete, los patos empatados, los átomos y el joystick). En español e inglés siguen igual.
+
+## Cambios de la v33.4
+- **WONDERWALK · banquete:** los invitados que bailan o saltan ya no se trasladan de golpe a otra posición al repetir su animación; cada uno se queda en su sitio.
+
+## Cambios de la v33.3
+- **WONDERWALK sin voz en los avisos:** el narrador ya no lee en voz alta lo que pasa por el camino (lo que se coge, lo que no, el ladrón, la zarza…). Los avisos vuelven a ser solo texto, como antes; el narrador sigue contando el cuento.
+
 ## Cambios de la v33.2
-- **MEVILAND · El Riu de Xocolata:** Mevi ya no se queda metida dentro del muro de galleta de la orilla; ahora está de pie encima de la orilla, a la derecha (en el móvil de pie, más al centro). *(LA PARED, la v33.1, sigue en pruebas en beta.)*
+- **MEVILAND · El Riu de Xocolata:** Mevi ya no se queda metida dentro del muro de galleta de la orilla; ahora está de pie encima de la orilla, a la derecha (en el móvil de pie, más al centro).
+
+## Cambios de la v33.1
+- **LA PARED, juego nuevo:** una pared con un hueco en forma de postura avanza desde el fondo del plató y hay que ponerse en esa postura antes de que llegue.
+  - **Puntos:** si encajas, pasas y sumas de 100 a 300 puntos según el encaje. Si no, «¡ZAS!»: golpe de cómic, temblor y estrellas, y la pared te arrastra. A los tres arrastrones se acaba.
+  - **Velocidad:** cada pared llega un 4 % antes (FÁCIL 7 s, MEDIO 5,5 s, DIFÍCIL 4,5 s; nunca menos de 2,2 s).
+  - **Posturas por nivel:** en FÁCIL solo los brazos; en MEDIO también las piernas abiertas; en DIFÍCIL, brazos en diagonal y rodillas arriba. Entre ellas salen posturas de baile conocidas, sin nombrarlas. En FÁCIL y MEDIO, una sombra de la postura ayuda a colocarse.
+  - **Controles:** con la cámara, tu cuerpo es la silueta. Con el móvil, se mantiene el botón y se apunta para cada brazo, y un toque corto cambia las piernas. Con el teclado o el mando, ←/→ eligen brazo o piernas y ↑/↓ los mueven. También se juega tocando la silueta en la pantalla.
+  - **Jugadores:** 1 o 2 a la vez, con huecos dobles; con más, por turnos y podio final.
+  - **Modo libre:** sin puntos ni vidas, en bucle para showroom.
+  - **Final:** un ticket con la postura más absurda de la partida, dibujada (nunca la imagen de la cámara).
+  - **Pendiente de Josep:** fondo del plató, música propia, carátula, rótulo y voces de Mevi. Mientras tanto, el plató, la carátula y el rótulo están dibujados por código, y suena el tema SPORTS de PALOTERAPIA.
 
 ## Cambios de la v33.0
 - **VERDAD O MENTIRA, la voz de Mevi completa en los tres idiomas:** las 240 preguntas suenan con su voz grabada en español, inglés y catalán. Ya no se usa la voz del navegador.
