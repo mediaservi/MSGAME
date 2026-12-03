@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.9
+- **Voces de Mevi en catalán:** regrabadas las 2 últimas frases de la sala (PUNTERÍA HAUNTED y el saludo «Cucut! Soc la Mevi»). Repaso completo: todas las voces de la sala en catalán dadas por buenas.
+
 ## Cambios de la v33.8
 - **Voces de Mevi en catalán:** 9 frases más de la sala regrabadas con la pronunciación corregida.
 - **Fuera en catalán:** el chiste del cero y el ocho y el comentario «Saps què? Avui em sento amb sort».
