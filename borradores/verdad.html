@@ -448,7 +448,7 @@ function plPantalla(t) { if (!PL.ok) return; const C = plCub(), [a, b, c, d] = P
 function plCarga() { if (PL.st || LITE) return; PL.st = 1; const sc = u => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
   const FAMS = ['josep', 'sonia', 'hector', 'jaume', 'roser'], el = FAMS.slice().sort(() => Math.random() - .5).slice(0, 2);
   (window.THREE ? Promise.resolve() : sc('../lib/three.min.js')).then(() => window.MeshoptDecoder ? 0 : sc('../lib/meshopt.js')).then(() => window.THREE.GLTFLoader ? 0 : sc('../lib/gltf.js')).then(() => window.MEVICARA ? 0 : sc('../lib/mevicara.js?v=31.9').catch(() => {}))
-    .then(() => { const ld = u => new Promise((ok, ko) => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); L.load(u, ok, undefined, ko); }); return Promise.all([ld('../packs/comun/mevi/mevi.glb?v=31.9'), ...el.map(n => ld('../juegos/diana/fam-' + n + '.glb?v=31.9')), ld('../packs/wonderwalk/mixamo-clips.glb?v=32.3')]); })
+    .then(() => { const ld = u => new Promise((ok, ko) => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); L.load(u, ok, undefined, ko); }); return Promise.all([ld('../packs/comun/mevi/mevi.glb?v=34.6'), ...el.map(n => ld('../juegos/diana/fam-' + n + '.glb?v=31.9')), ld('../packs/wonderwalk/mixamo-clips.glb?v=32.3')]); })
     .then(gs => { const MC = gs.pop();
       /* v32.3 · los concursantes toman gestos de Mixamo (los de Mevi y los de la biblioteca común): solo rotaciones, así no se desplazan ni giran el cuerpo */
       const ANF = {}; [...gs[0].animations.filter(c => /^(reposo|saluda|invita)$/.test(c.name)), ...MC.animations.filter(c => /^(Idle_A|Idle_B|Cheering|Waving)$/.test(c.name))].forEach(c => { const k = c.clone(); k.tracks = k.tracks.filter(t => /quaternion$/.test(t.name)); ANF[c.name] = k; });
@@ -465,19 +465,26 @@ function plCarga() { if (PL.st || LITE) return; PL.st = 1; const sc = u => new P
     .catch(e => { PL.st = 3; console.warn('plató 3D', e); }); }
 /* Mevi y la familia reaccionan a la partida: aquí se lee la fase y se decide la animación */
 function plDirige(dt) { const [m, a, b] = PL.P, f = E.fase; if (f !== PL.fase) { PL.fase = f; PL.tf = 0;
-    if (f === 'intro' || f === 'ini') PL.pon(m, 'saluda'); else if (f === 'cuenta') PL.pon(m, 'invita'); else if (f === 'anun') PL.pon(m, 'salta'); else if (f === 'preg') { PL.mv.obj = .5; PL.pon(m, 'senala'); }
-    else if (f === 'res' && E.Q[E.i]) { const q = E.Q[E.i], bien = J.some(j => j.r === q.ok); PL.pon(m, bien ? 'feliz' : 'reposo'); plFam(q.ok ? b : a, 'Cheering', 4); (q.ok ? b : a).brinco = 1.3; plFam(q.ok ? a : b, 'Idle_B', 4); (q.ok ? a : b).pena = 3.6;   /* v32.6 · el del lado correcto celebra con los brazos arriba; el otro baja la cabeza y dice que no */ }
+    if (f === 'intro' || f === 'ini') plGesto(m, ['saluda'], 3.2); else if (f === 'cuenta') plGesto(m, ['invita'], 3.2); else if (f === 'anun') plGesto(m, GES.anun); else if (f === 'reglas') plGesto(m, GES.habla); else if (f === 'preg') { PL.mv.obj = .5; plGesto(m, ['senala'], 3.4); }
+    else if (f === 'res' && E.Q[E.i]) { const q = E.Q[E.i], bien = J.some(j => j.r === q.ok); PL.bien = bien; plGesto(m, bien ? GES.bien : GES.mal); plFam(q.ok ? b : a, 'Cheering', 4); (q.ok ? b : a).brinco = 1.3; plFam(q.ok ? a : b, 'Idle_B', 4); (q.ok ? a : b).pena = 3.6;   /* v32.6 · el del lado correcto celebra con los brazos arriba; el otro baja la cabeza y dice que no */ }
     else if (f === 'intro' || f === 'ini') { plFam(a, 'Waving', 1.4, 1.2); plFam(b, 'saluda', 1.4, 2.6); } }
   PL.tf += dt; const mv = PL.mv;
   // Mevi pasea por su recuadro cuando no presenta la pregunta; se para mirando al público
-  if ((f === 'ini' || f === 'reglas' || f === 'res' && PL.tf > 2.4 || f === 'intro' && PL.tf > 3) && Math.abs(mv.obj - mv.x) < .004) { mv.t -= dt; if (mv.t <= 0) { mv.obj = .44 + Math.random() * .12; mv.t = 3 + Math.random() * 4; } }
-  const d = mv.obj - mv.x, paso = .045 * dt; if (Math.abs(d) > .004) { mv.x += Math.sign(d) * Math.min(Math.abs(d), paso); if (m.anim !== 'andar') PL.pon(m, 'andar'); m.ry = Math.sign(d) * 1.1; } else { m.ry = 0; if (m.anim === 'andar') PL.pon(m, f === 'preg' ? 'senala' : 'reposo'); }
-  if ((m.anim === 'saluda' || m.anim === 'invita' || m.anim === 'senala' || m.anim === 'feliz' || m.anim === 'salta') && PL.tf > 3.2 && f !== 'preg') PL.pon(m, 'reposo');
+  if ((f === 'ini' || f === 'reglas' || f === 'res' && PL.tf > 2.4 || f === 'intro' && PL.tf > 3) && Math.abs(mv.obj - mv.x) < .004 && !(m.gt > 0)) { mv.t -= dt; if (mv.t <= 0) { mv.obj = .44 + Math.random() * .12; mv.t = 3 + Math.random() * 4; } }
+  const d = mv.obj - mv.x, paso = .045 * dt; if (Math.abs(d) > .004) { mv.x += Math.sign(d) * Math.min(Math.abs(d), paso); if (m.anim !== 'andar') { PL.pon(m, 'andar'); m.gt = 0; } m.ry = Math.sign(d) * 1.1; } else { m.ry = 0; if (m.anim === 'andar') { if (f === 'preg') plGesto(m, ['senala'], 3.4); else { PL.pon(m, 'reposo'); m.esp = .8 + Math.random() * 1.6; } } }
+  /* v34.6 · Mevi ya no repite siempre lo mismo: cada gesto dura lo suyo, vuelve al reposo y, tras una pausa corta, hace otro distinto de la bolsa de esa fase (no sale dos veces el mismo hasta agotarla) */
+  if (m.gt > 0) { m.gt -= dt; if (m.gt <= 0 && m.anim !== 'andar') { PL.pon(m, 'reposo'); m.esp = (f === 'preg' ? .6 : 1.4) + Math.random() * (f === 'preg' ? 1.2 : 2.6); } }
+  else if (m.anim === 'reposo') { m.esp = (m.esp === undefined ? 2 : m.esp) - dt; if (m.esp <= 0) plGesto(m, f === 'preg' ? GES.preg : f === 'reglas' ? GES.habla : f === 'res' ? (PL.bien ? GES.bien : GES.mal) : f === 'fin' || f === 'podio' ? GES.bien : GES.ocio); }
   // concursantes: reposo variado y, de vez en cuando, un gesto; nunca los dos con la misma animación a la vez
   [a, b].forEach((p, i) => { const o = i ? a : b; if (p.dif > 0) { p.dif -= dt; if (p.dif <= 0) { plFam(p, p.pend, p.pendT); } return; }
     p.tg -= dt; if (p.tg > 0) return;
     if (p.una || !/^(Idle_A|Idle_B|reposo)$/.test(p.anim) || f === 'preg' || Math.random() < .45) { plFam(p, ['Idle_A', 'Idle_B', 'reposo'].filter(n => n !== p.anim && n !== o.anim)[Math.random() * 2 | 0] || 'Idle_A', 4 + Math.random() * 4); }
     else plFam(p, ['Waving', 'saluda', 'invita'].filter(n => n !== o.anim)[Math.random() * 2 | 0], 2.6); }); }
+/* v34.6 · los gestos de Mevi por fase (clips de Mixamo revisados uno a uno: en ninguno le entran las manos en la cabeza ni en el cuerpo) */
+const GES = { ocio: ['contenta', 'balancea', 'mira', 'asiente', 'baila', 'habla', 'timida', 'habla2', 'aburrida', 'saluda'], habla: ['habla', 'habla2', 'asiente', 'duda'], preg: ['habla', 'senala', 'habla2', 'mira', 'duda', 'asiente'], anun: ['salta', 'sorpresa', 'emocion', 'aplaude'], bien: ['feliz', 'aplaude', 'emocion', 'rie', 'baila', 'asiente'], mal: ['triste', 'niega', 'duda', 'sorpresa'] };
+const GBOL = new Map();
+function plGesto(m, lista, dur) { let b = GBOL.get(lista); const hay = lista.filter(n => m.A[n]); if (!hay.length) return; if (!b || !b.length) { b = hay.slice().sort(() => Math.random() - .5); if (b.length > 1 && b[b.length - 1] === m.ult) b.unshift(b.pop()); GBOL.set(lista, b); }
+  let n = b.pop(); if (n === m.anim && b.length) { const o = b.pop(); b.push(n); n = o; } m.ult = n; m.vel = 1; PL.pon(m, n); const L = m.A[n].getClip().duration; m.gt = dur || (L < 1.5 ? L * 3 : L < 2.4 ? L * 2 : Math.min(L, 5.6)) - .15; }
 /* pone una animación a un concursante durante «t» segundos (con «d», tras una espera); los gestos se hacen una vez, el reposo en bucle */
 function plFam(p, n, t, d) { if (d) { p.dif = d; p.pend = n; p.pendT = t; return; } const o = PL.P[1] === p ? PL.P[2] : PL.P[1];
   if (o.anim === n) n = { Cheering: 'Waving', Waving: 'saluda', saluda: 'Waving', invita: 'Waving', Idle_A: 'Idle_B', Idle_B: 'Idle_A', reposo: 'Idle_A' }[n];

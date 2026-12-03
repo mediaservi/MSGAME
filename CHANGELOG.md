@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v34.5
+- **TV SHOW · los tres concursos que vienen:** el menú anuncia ahora LETRA A LETRA (una definición por letra: acierta o salta, contra el reloj), LA CLAVE (deducir la palabra oculta con pistas de letras) y EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi), elegidos por Josep. Sustituyen a los tres provisionales de la v34.4.
+
 ## Cambios de la v34.4
 - **VERDAD O MENTIRA pasa a llamarse TV SHOW:** el cartucho, la carátula, el rótulo, los menús, los récords y el mando del móvil. Rótulo nuevo de aire de tele musical de los 80: «TV» en bloque con estampados y «show» pintado a rotulador encima (`juegos/verdad/titulo.webp`), y carátula nueva con él (`juegos/verdad.webp`).
 - **TV SHOW · menú de concursos:** dentro del juego se elige concurso. VERDAD o MENTIRA es el que se juega y su nombre sale en el idioma de la interfaz (TRUE or FALSE, VERITAT o MENTIDA); otros tres aparecen anunciados como PRONTO, con su descripción al tocarlos.

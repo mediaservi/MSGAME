@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v34.1**
+**Versión actual: v34.6**
 
 ## Cómo se juega
 
@@ -51,8 +51,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v34.5)
-- **TV SHOW · los tres concursos que vienen:** el menú anuncia ahora LETRA A LETRA (una definición por letra: acierta o salta, contra el reloj), LA CLAVE (deducir la palabra oculta con pistas de letras) y EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi), elegidos por Josep. Sustituyen a los tres provisionales de la v34.4.
+## Cambios de la versión actual (v34.6)
+- **Mevi tiene 16 gestos nuevos:** asiente, tímida, aburrida, aplaude, emoción, contenta, ríe, mira alrededor, triste, niega, duda, baila, sorpresa, habla (dos distintos) y se balancea. Son animaciones de Mixamo revisadas una a una sobre su cuerpo: solo han entrado las que no le meten las manos en la cabeza ni en el tronco (se han descartado once, entre ellas Arm Stretching, Cheering, Hip Hop Dancing y Blow A Kiss). Van dentro de `packs/comun/mevi/mevi.glb` (23 animaciones en total).
+- **TV SHOW · Mevi ya no repite siempre lo mismo:** cada fase tiene su bolsa de gestos (espera, explicar, pregunta, anuncio, acierto y fallo) y no sale dos veces el mismo hasta agotarla; entre gesto y gesto vuelve al reposo.
+- **Sala · Mevi varía mientras espera:** cada postura de la sala rota ahora entre cuatro gestos distintos.
+- **Juego nuevo · BURBUJAS** (sección «Juegos», junto a LA PARED): revienta burbujas con el cuerpo delante de la cámara, con el móvil, con el dedo en la pantalla o con el mando. Burbujas normales (10 puntos), doradas y rápidas (50), globos con confeti (20) y la gigante que regala Mevi (100, con lluvia de burbujas); lluvia al ritmo de la música y aviso de los últimos segundos. 1–4 jugadores a la vez, tres niveles, modo fácil (basta pasar por encima), modo libre para showroom y logo propio en las burbujas. Dirección directa `/burbujas/` y `?juego=burbujas`. Está en beta para revisión de Josep.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -191,6 +194,15 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 - **Coworker:** Claude, la IA de Anthropic.
 - **Referencias e inspiración:** los concursos de la tele en los que hay que pasar por el hueco de la pared.
 - **Assets:** plató, pared, siluetas, rótulo, carátula y ticket dibujados por código · mediaservi. Música (Pixabay): «Sport Sports Rock» · lnplusmusic (tema SPORTS de PALOTERAPIA, provisional); detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · soundreality, freesound_community, universfield, pw23check, liecio, alexis_gaming_cam y floraphonic; detalle en `packs/comun/fx/fx.json`. Fuentes: Lilita One y Barlow Semi Condensed (OFL).
+
+### BURBUJAS
+- **Dirección directa:** [msgame.mediaservi.com/burbujas/](https://msgame.mediaservi.com/burbujas/)
+- **Sellos:** 👤 1–4 jugadores a la vez · edad recomendada +3
+- **De qué va:** el plató se llena de burbujas y hay que reventar todas las que puedas antes de que se acabe el tiempo. Las normales dan 10 puntos, las doradas (rápidas) 50 y los globos, que explotan con confeti, 20. De vez en cuando Mevi regala una burbuja gigante: 100 puntos y lluvia de burbujas.
+- **Jugadores y controles:** con la cámara (cualquier webcam), tu silueta revienta las burbujas al tocarlas; la imagen se procesa en el equipo y no se graba ni se envía. Con el móvil: mueve el puntero y pulsa «Reventar». También con el dedo o el ratón en la pantalla, con el teclado o con un mando de juego. Modo FÁCIL (basta pasar por encima) y modo libre sin puntos para showroom, con tu logo dentro de las burbujas.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Assets:** plató, burbujas, globos, rótulo y carátula dibujados por código · mediaservi. Mevi · mediaservi.com. Música (Pixabay): «Carefree Disco Groove (Upbeat)» · 9jackjack8 (provisional); detalle en `packs/musica/CREDITOS.md`. Efectos de sonido de la biblioteca común; detalle en `packs/comun/fx/fx.json`. Fuentes: Lilita One y Barlow Semi Condensed (OFL).
 
 ### TRACA
 - **Dirección directa:** [msgame.mediaservi.com/traca/](https://msgame.mediaservi.com/traca/)
