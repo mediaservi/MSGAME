@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v32.5
+- **VERDAD O MENTIRA, todo mezclado por defecto:** el juego empieza con las preguntas de todos los temas mezcladas. Si tenías guardado el tema de fábrica anterior (Ciencia), pasa a mezcla una sola vez. Si eliges otro tema, se respeta. RESTABLECER también vuelve a todo mezclado.
+
 ## Cambios de la v32.4
 - **VERDAD O MENTIRA, reacciones en su sitio:** al resolver, celebra con los brazos arriba el concursante del lado de la respuesta correcta, y el del otro lado hace un «¡ay!». Antes la celebración salía en el lado contrario.
 - **Mevi sin manchas en el plató:** su textura se carga igual que en la sala, y desaparecen las rayas y manchas del cuello, la ingle y las piernas. Los concursantes de la familia también salen más limpios.

@@ -407,9 +407,12 @@ function plFondo(g) { const C = plCub(); g.drawImage(PL.img, C.X(0), C.Y(0), PLZ
 /* v32.1 · la pantalla del fondo es una pantalla LED de verdad: rejilla de puntos y brillo; durante la partida lleva la pregunta en curso,
    la cuenta atrás y los jugadores con su puntuación; entre preguntas, el rótulo del programa */
 let LEDP = null;
-function ledRejilla(c) { if (LEDP && LEDP.c === c) return LEDP.p; const k = document.createElement('canvas'); k.width = k.height = c; const g = k.getContext('2d'); g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 0, c, c); g.clearRect(.5, .5, c - 1.4, c - 1.4); LEDP = { c, p: x.createPattern(k, 'repeat') }; return LEDP.p; }
+function ledRejilla(c) { if (LEDP && LEDP.c === c) return LEDP.p; const k = document.createElement('canvas'); k.width = k.height = c; const g = k.getContext('2d'); const l = Math.max(.6, c * .26); g.fillStyle = 'rgba(0,0,0,.42)'; g.fillRect(0, 0, c, c); g.clearRect(l / 2, l / 2, c - l, c - l);   /* v32.6 · punto de píxel más fino: se ve la rejilla pero la letra se lee de lejos */ LEDP = { c, p: x.createPattern(k, 'repeat') }; return LEDP.p; }
 function plPantalla(t) { if (!PL.ok) return; const C = plCub(), [a, b, c, d] = PLZ.pant, X0 = C.X(a) + (C.X(c) - C.X(a)) * .035, Y0 = C.Y(b) + (C.Y(d) - C.Y(b)) * .06, w = (C.X(c) - C.X(a)) * .93, h = (C.Y(d) - C.Y(b)) * .78, f = E.fase, q = E.Q[E.i];
-  x.save(); rr(X0, Y0, w, h, Math.min(w, h) * .05); x.clip(); x.fillStyle = '#04030c'; x.fillRect(X0, Y0, w, h);
+  /* v32.6 · la imagen ocupa el hueco real de la pantalla (arriba redondeado, abajo recto) con un fondo translúcido que deja ver el panel: integrada, no pegada */
+  const FX0 = C.X(.3935), FY0 = C.Y(.4035), FW = C.X(.6058) - FX0, FH = C.Y(.5935) - FY0, RA = 24 * C.s, RB = 2 * C.s;
+  x.save(); x.beginPath(); x.moveTo(FX0, FY0 + RA); x.arcTo(FX0, FY0, FX0 + RA, FY0, RA); x.lineTo(FX0 + FW - RA, FY0); x.arcTo(FX0 + FW, FY0, FX0 + FW, FY0 + RA, RA); x.lineTo(FX0 + FW, FY0 + FH - RB); x.arcTo(FX0 + FW, FY0 + FH, FX0 + FW - RB, FY0 + FH, RB); x.lineTo(FX0 + RB, FY0 + FH); x.arcTo(FX0, FY0 + FH, FX0, FY0 + FH - RB, RB); x.closePath(); x.clip();
+  { const gF = x.createRadialGradient(FX0 + FW / 2, FY0 + FH / 2, FH * .2, FX0 + FW / 2, FY0 + FH / 2, FW * .62); gF.addColorStop(0, 'rgba(3,2,12,.84)'); gF.addColorStop(1, 'rgba(3,2,12,.6)'); x.fillStyle = gF; x.fillRect(FX0, FY0, FW, FH); }
   const glow = (col, bl) => { x.shadowColor = col; x.shadowBlur = bl; };
   if ((f === 'preg' || f === 'res') && q) {
     const hd = h * .16; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = Math.round(hd * .95) + 'px JR,monospace'; x.fillStyle = ORO; glow(ORO, hd * .5); x.fillText(T('pregunta', { n: E.i + 1, t: E.Q.length }).toUpperCase() + (q.x3 ? '  ×3' : ''), X0 + w * .04, Y0 + hd * .75);
@@ -426,7 +429,7 @@ function plPantalla(t) { if (!PL.ok) return; const C = plCub(), [a, b, c, d] = P
       x.textAlign = 'right'; x.fillStyle = f === 'res' && j.d ? ORO : j.c; glow(x.fillStyle, 8); x.fillText(sc, px + pw, yy + rh * .04); x.shadowBlur = 0; });
   } else if (f !== 'intro' && f !== 'ini' && f !== 'reglas') { x.globalAlpha = .95; pintaLogo(X0 + w / 2, Y0 + h * .5, w * .9 * (1 + .025 * Math.sin(t * 2.2)), t); x.globalAlpha = 1; }
   // la rejilla de puntos LED y un barrido de brillo
-  x.shadowBlur = 0; x.fillStyle = ledRejilla(Math.max(3, Math.round(h / 70))); x.fillRect(X0, Y0, w, h);
+  x.shadowBlur = 0; x.fillStyle = ledRejilla(Math.max(2, Math.round(h / 110))); x.fillRect(FX0, FY0, FW, FH);
   const bx = X0 + ((t * .25) % 1.6 - .3) * w, sw2 = x.createLinearGradient(bx - w * .12, 0, bx + w * .12, 0); sw2.addColorStop(0, 'rgba(255,255,255,0)'); sw2.addColorStop(.5, 'rgba(255,255,255,.06)'); sw2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = sw2; x.fillRect(X0, Y0, w, h);
   x.restore(); }
 /* --- los personajes en 3D (cámara ortográfica en píxeles: lo que se ve es exactamente el recuadro) --- */
@@ -436,7 +439,7 @@ function plCarga() { if (PL.st || LITE) return; PL.st = 1; const sc = u => new P
     .then(() => { const ld = u => new Promise((ok, ko) => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); L.load(u, ok, undefined, ko); }); return Promise.all([ld('../packs/comun/mevi/mevi.glb?v=31.9'), ...el.map(n => ld('../juegos/diana/fam-' + n + '.glb?v=31.9')), ld('../packs/wonderwalk/mixamo-clips.glb?v=32.3')]); })
     .then(gs => { const MC = gs.pop();
       /* v32.3 · los concursantes toman gestos de Mixamo (los de Mevi y los de la biblioteca común): solo rotaciones, así no se desplazan ni giran el cuerpo */
-      const ANF = {}; [...gs[0].animations.filter(c => /^(reposo|saluda|invita)$/.test(c.name)), ...MC.animations.filter(c => /^(Idle_A|Idle_B|Cheering|Waving|Hit_A)$/.test(c.name))].forEach(c => { const k = c.clone(); k.tracks = k.tracks.filter(t => /quaternion$/.test(t.name)); ANF[c.name] = k; });
+      const ANF = {}; [...gs[0].animations.filter(c => /^(reposo|saluda|invita)$/.test(c.name)), ...MC.animations.filter(c => /^(Idle_A|Idle_B|Cheering|Waving)$/.test(c.name))].forEach(c => { const k = c.clone(); k.tracks = k.tracks.filter(t => /quaternion$/.test(t.name)); ANF[c.name] = k; });
       const T = THREE, cv3 = document.createElement('canvas'), r = new T.WebGLRenderer({ canvas: cv3, alpha: true, antialias: true, premultipliedAlpha: false }); r.setClearColor(0, 0); r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
       const S = new T.Scene(); S.add(new T.HemisphereLight(0xe8e0ff, 0x30204a, 1.6)); const li = new T.DirectionalLight(0x5fd8ff, 2.2); li.position.set(-1, .6, 1); S.add(li); const ld2 = new T.DirectionalLight(0xff5fa0, 2.2); ld2.position.set(1, .6, 1); S.add(ld2); const fr = new T.DirectionalLight(0xffffff, 1.1); fr.position.set(0, .4, 1); S.add(fr);
       const P = gs.map((g, i) => { const m = g.scene; m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; if (o.material) { o.material.metalness = 0; o.material.roughness = Math.max(.55, o.material.roughness || .8); const tx = o.material.map; if (tx) { tx.generateMipmaps = false; tx.minFilter = T.LinearFilter; tx.needsUpdate = true; } }   /* v32.4 · textura sin mipmaps, como en la sala: sin manchas en cuello, ingle y piernas */ } }); const bx = new T.Box3().setFromObject(m), sz = bx.getSize(new T.Vector3()); const piv = new T.Group(); m.position.set(-(bx.min.x + bx.max.x) / 2, -bx.min.y, -(bx.min.z + bx.max.z) / 2); piv.add(m); S.add(piv);
@@ -451,7 +454,7 @@ function plCarga() { if (PL.st || LITE) return; PL.st = 1; const sc = u => new P
 /* Mevi y la familia reaccionan a la partida: aquí se lee la fase y se decide la animación */
 function plDirige(dt) { const [m, a, b] = PL.P, f = E.fase; if (f !== PL.fase) { PL.fase = f; PL.tf = 0;
     if (f === 'intro' || f === 'ini') PL.pon(m, 'saluda'); else if (f === 'cuenta') PL.pon(m, 'invita'); else if (f === 'anun') PL.pon(m, 'salta'); else if (f === 'preg') { PL.mv.obj = .5; PL.pon(m, 'senala'); }
-    else if (f === 'res' && E.Q[E.i]) { const q = E.Q[E.i], bien = J.some(j => j.r === q.ok); PL.pon(m, bien ? 'feliz' : 'reposo'); plFam(q.ok ? b : a, 'Cheering', 4); plFam(q.ok ? a : b, 'Hit_A', 3);   /* v32.4 · el del lado correcto celebra con los brazos arriba; el otro, «¡ay!» */ }
+    else if (f === 'res' && E.Q[E.i]) { const q = E.Q[E.i], bien = J.some(j => j.r === q.ok); PL.pon(m, bien ? 'feliz' : 'reposo'); plFam(q.ok ? b : a, 'Cheering', 4); (q.ok ? b : a).brinco = 1.3; plFam(q.ok ? a : b, 'Idle_B', 4); (q.ok ? a : b).pena = 3.6;   /* v32.6 · el del lado correcto celebra con los brazos arriba; el otro baja la cabeza y dice que no */ }
     else if (f === 'intro' || f === 'ini') { plFam(a, 'Waving', 1.4, 1.2); plFam(b, 'saluda', 1.4, 2.6); } }
   PL.tf += dt; const mv = PL.mv;
   // Mevi pasea por su recuadro cuando no presenta la pregunta; se para mirando al público
@@ -465,13 +468,51 @@ function plDirige(dt) { const [m, a, b] = PL.P, f = E.fase; if (f !== PL.fase) {
     else plFam(p, ['Waving', 'saluda', 'invita'].filter(n => n !== o.anim)[Math.random() * 2 | 0], 2.6); }); }
 /* pone una animación a un concursante durante «t» segundos (con «d», tras una espera); los gestos se hacen una vez, el reposo en bucle */
 function plFam(p, n, t, d) { if (d) { p.dif = d; p.pend = n; p.pendT = t; return; } const o = PL.P[1] === p ? PL.P[2] : PL.P[1];
-  if (o.anim === n) n = { Hit_A: 'reposo', Cheering: 'Waving', Waving: 'saluda', saluda: 'Waving', invita: 'Waving', Idle_A: 'Idle_B', Idle_B: 'Idle_A', reposo: 'Idle_A' }[n];
-  p.vel = .85 + Math.random() * .3; PL.pon(p, n, /^(invita|Hit_A)$/.test(n)); p.tg = t; p.dif = 0; }   /* saludar se repite en bucle mientras dura; invitar y llevarse las manos a la cabeza, una vez */
+  if (o.anim === n) n = { Cheering: 'Waving', Waving: 'saluda', saluda: 'Waving', invita: 'Waving', Idle_A: 'Idle_B', Idle_B: 'Idle_A', reposo: 'Idle_A' }[n];
+  p.vel = .85 + Math.random() * .3; PL.pon(p, n, n === 'invita'); p.tg = t; p.dif = 0; }   /* saludar se repite en bucle mientras dura; invitar y llevarse las manos a la cabeza, una vez */
+/* lamento: sobre el reposo, cabeza y espalda hacia abajo y un «no» lento con la cabeza */
+/* v32.6 · los focos del plató: halos que titilan, destellos en estrella, haces de las cabezas móviles que barren el estudio y luces de suelo que respiran.
+   Posiciones medidas sobre la imagen del plató (0–1). Al resolver, los haces van hacia el lado de la respuesta correcta y destellan todos */
+const FOC = [[.295,.059,'#9fd8ff'],[.445,.039,'#ffffff'],[.688,.06,'#d9c8ff'],[.812,.069,'#ffffff'],[.196,.066,'#c8e6ff'],[.087,.142,'#ffffff'],[.918,.141,'#ffffff'],[.407,.159,'#ffffff'],[.592,.161,'#ffffff'],
+  [.238,.27,'#b9a8ff'],[.341,.236,'#ffffff'],[.656,.236,'#ffffff'],[.762,.271,'#c86bff'],[.751,.234,'#ffffff'],[.838,.22,'#ff4060'],[.174,.236,'#ff4060'],[.398,.311,'#ffffff'],[.507,.307,'#ff60ff'],[.667,.313,'#ffffff'],
+  [.333,.311,'#ffffff'],[.285,.302,'#ff3050'],[.431,.298,'#ff3050'],[.574,.297,'#ff3050'],[.716,.302,'#c060ff'],[.821,.245,'#ff3050']];
+const HAZ = [[.295,.059,'#40c8ff',-1],[.445,.039,'#b070ff',-1],[.407,.159,'#40e0ff',-1],[.592,.161,'#ff50c0',1],[.688,.06,'#ff50a0',1],[.812,.069,'#ff4080',1],[.196,.066,'#60a0ff',-1]];
+const SUE = [[.113,.657,'#60b0ff'],[.156,.645,'#60b0ff'],[.847,.641,'#ff5060'],[.895,.664,'#ff5060']];
+function plFocos(t) { const C = plCub(), s = C.s, ts = t / 1000, f = E.fase, q = E.Q && E.Q[E.i], res = f === 'res' && q, cue = f === 'cuenta' || f === 'anun';
+  if (PL.fF !== f) { PL.fF = f; PL.tF = ts; } const dF = ts - PL.tF, flash = res ? Math.max(0, 1 - dF / .9) : 0;
+  x.save(); x.globalCompositeOperation = 'lighter';
+  // haces: conos de luz con niebla, que barren despacio (cada cabeza a su ritmo)
+  if (!LITE) HAZ.forEach(([u, v, col, ld], i) => { const X0 = C.X(u), Y0 = C.Y(v), largo = C.Y(.86) - Y0;
+    let ang = Math.sin(ts * (.23 + i * .041) + i * 1.7) * .32 + ld * .1;
+    if (res) ang = ang * .35 + (q.ok ? -.42 : .42) * Math.min(1, dF / .8); else if (cue) ang = Math.sin(ts * 2.4 + i) * .45;
+    const a = (.07 + .03 * Math.sin(ts * 1.3 + i * 2.1)) * (1 + flash * 2.2), ab = .075 + .015 * Math.sin(ts * .7 + i);
+    x.save(); x.translate(X0, Y0); x.rotate(ang); const g = x.createLinearGradient(0, 0, 0, largo); g.addColorStop(0, hexA(col, a * 2.2)); g.addColorStop(.35, hexA(col, a)); g.addColorStop(1, hexA(col, 0));
+    x.fillStyle = g; x.beginPath(); x.moveTo(-3 * s, 0); x.lineTo(3 * s, 0); x.lineTo(largo * ab, largo); x.lineTo(-largo * ab, largo); x.closePath(); x.fill();
+    // charco de luz donde cae el haz
+    x.restore();
+    const px = X0 - Math.sin(ang) * largo, py = Y0 + Math.cos(ang) * largo; x.save(); x.translate(px, py); x.scale(1, .22); const r = largo * ab * 1.25, gp = x.createRadialGradient(0, 0, 0, 0, 0, r); gp.addColorStop(0, hexA(col, a * 1.6)); gp.addColorStop(1, hexA(col, 0)); x.fillStyle = gp; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fill(); x.restore(); });
+  // halos de los focos: titilan suave; de vez en cuando uno lanza un destello en estrella
+  FOC.forEach(([u, v, col], i) => { const X0 = C.X(u), Y0 = C.Y(v), tw = .55 + .25 * Math.sin(ts * (1.1 + (i % 5) * .37) + i * 2.3) + .2 * Math.sin(ts * 7.3 + i),
+      big = i < 9 ? 1 : .6, r = 16 * s * big * (1 + flash * .8), al = Math.min(1, (.32 * tw + flash * .5) * big);
+    const g = x.createRadialGradient(X0, Y0, 0, X0, Y0, r); g.addColorStop(0, hexA(col, al)); g.addColorStop(.3, hexA(col, al * .45)); g.addColorStop(1, hexA(col, 0)); x.fillStyle = g; x.beginPath(); x.arc(X0, Y0, r, 0, TAU); x.fill();
+    const ciclo = (ts * .19 + i * .618) % 1, dst = ciclo < .06 ? Math.sin(ciclo / .06 * Math.PI) : 0, e = Math.max(dst, flash * (i < 9 ? 1 : .5));
+    if (e > .02) { const L = 46 * s * big * (.6 + e * .7); x.globalAlpha = e * .9; [0, Math.PI / 2].forEach(rt => { x.save(); x.translate(X0, Y0); x.rotate(rt + .2); const gl = x.createLinearGradient(-L, 0, L, 0); gl.addColorStop(0, hexA(col, 0)); gl.addColorStop(.5, hexA('#ffffff', .95)); gl.addColorStop(1, hexA(col, 0)); x.fillStyle = gl; x.fillRect(-L, -1.1 * s, L * 2, 2.2 * s); x.restore(); }); x.globalAlpha = 1; } });
+  // luces de suelo junto a los atriles: respiran
+  SUE.forEach(([u, v, col], i) => { const X0 = C.X(u), Y0 = C.Y(v), al = .22 + .14 * Math.sin(ts * 1.6 + i * 1.3) + flash * .3, r = 30 * s;
+    const g = x.createRadialGradient(X0, Y0, 0, X0, Y0, r); g.addColorStop(0, hexA(col, al)); g.addColorStop(1, hexA(col, 0)); x.fillStyle = g; x.beginPath(); x.arc(X0, Y0, r, 0, TAU); x.fill(); });
+  x.restore(); }
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; };
+function plPena(p, dt) { p.pena = Math.max(0, p.pena - dt); const T = PL.T, k = Math.min(1, (3.6 - p.pena) / .4, p.pena / .6), e = k * k * (3 - 2 * k), tt = 3.6 - p.pena;
+  if (!p.hb) { p.hb = {}; p.piv.traverse(o => { if (o.isBone) { const n = o.name.replace(/^mixamorig/, ''); if (/^(Head|Neck|Spine2|LeftArm|RightArm)$/.test(n)) p.hb[n] = o; } }); }
+  const H = p.hb, X = new T.Vector3(1, 0, 0), Y = new T.Vector3(0, 1, 0), Z = new T.Vector3(0, 0, 1);
+  if (H.Spine2) H.Spine2.rotateOnAxis(X, .16 * e); if (H.Neck) H.Neck.rotateOnAxis(X, .18 * e);
+  if (H.Head) { H.Head.rotateOnAxis(X, .38 * e); H.Head.rotateOnAxis(Y, Math.sin(tt * 6.5) * .32 * e * Math.max(0, 1 - tt / 2.4)); }
+  if (H.LeftArm) H.LeftArm.rotateOnAxis(Z, .12 * e); if (H.RightArm) H.RightArm.rotateOnAxis(Z, -.12 * e); }
 function pl3D(t) { if (!plApaisado() || LITE || E.fase === 'podio' || E.fase === 'fin') return; if (PL.st === 0) plCarga(); if (PL.st !== 2) return;
-  const now = performance.now(), dt = Math.min(.05, (now - PL.ult) / 1000); PL.ult = now; if (!E.pausa) { plDirige(dt); PL.P.forEach(p => p.mx.update(dt)); } const cara = PL.P[0].cara; if (cara) { try { cara.parpa(t); cara.habla(t, !!(VA && !VA.paused)); } catch (e) {} }
+  const now = performance.now(), dt = Math.min(.05, (now - PL.ult) / 1000); PL.ult = now; if (!E.pausa) { plDirige(dt); PL.P.forEach(p => { p.mx.update(dt); if (p.pena > 0) plPena(p, dt); if (p.brinco > 0) p.brinco = Math.max(0, p.brinco - dt); }); } const cara = PL.P[0].cara; if (cara) { try { cara.parpa(t); cara.habla(t, !!(VA && !VA.paused)); } catch (e) {} }
   if (PL.w !== W || PL.h !== H) { PL.w = W; PL.h = H; PL.r.setPixelRatio(DPR); PL.r.setSize(W, H, false); Object.assign(PL.cam, { left: 0, right: W, top: 0, bottom: -H }); PL.cam.updateProjectionMatrix(); }
-  const C = plCub(), [m, a, b] = PL.P, sitio = (p, cx, pie, alto, ry, sombra) => { const k = alto / p.alto; p.piv.scale.setScalar(k); p.piv.position.set(cx, -pie, 0); p.piv.rotation.y = ry;
-      x.save(); x.fillStyle = 'rgba(0,0,0,.38)'; x.beginPath(); x.ellipse(cx, pie, alto * .2, alto * .035, 0, 0, TAU); x.fill(); x.restore(); };
+  const C = plCub(), [m, a, b] = PL.P, sitio = (p, cx, pie, alto, ry, sombra) => { const k = alto / p.alto; p.piv.scale.setScalar(k); const br = p.brinco > 0 ? Math.abs(Math.sin((1.3 - p.brinco) / 1.3 * Math.PI * 2)) * alto * .07 : 0; p.piv.position.set(cx, -(pie - br), 0); p.piv.rotation.y = ry;   /* el que acierta da dos saltitos de alegría */
+      x.save(); x.translate(cx, pie); x.scale(1, .2); const rs = alto * .3, gs = x.createRadialGradient(0, 0, 0, 0, 0, rs); gs.addColorStop(0, 'rgba(0,0,0,.72)'); gs.addColorStop(.45, 'rgba(0,0,0,.45)'); gs.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gs; x.beginPath(); x.arc(0, 0, rs, 0, TAU); x.fill(); x.restore(); };   /* v32.6 · sombra de contacto difuminada bajo los pies */
   // Mevi: recuadro magenta, de pie un poco por encima del borde de abajo
   const ALTO = PLZ.ih * C.s, mAlto = Math.min(ALTO * .34, H * .36)   /* v32.2 · Mevi en primer plano: abajo, entre las dos respuestas y más grande (la familia sigue a escala del plató, al fondo) */, mPie = H * .975;
   sitio(m, C.X(PL.mv.x), mPie, mAlto, (m.ry || 0) * (Math.abs(PL.mv.obj - PL.mv.x) > .004 ? 1 : 0));
@@ -544,7 +585,7 @@ function pintaPodio(t) { const cred = innerWidth / innerHeight >= 1.25, aw = cre
     x.restore(); });
   if (L.length > 3) { x.font = fnt(Math.max(13, u * .025), 'B'); x.fillStyle = 'rgba(255,255,255,.8)'; x.textAlign = 'center'; x.fillText(L.slice(3).map((j, k) => (k + 4) + '. ' + j.n + ' ' + j.pts).join('   ·   '), cx, base + Math.max(16, u * .035)); }
   if (!L.length) { x.font = fnt(Math.max(16, u * .04), 'B'); x.fillStyle = '#fff'; x.fillText(T('sinJug'), cx, H * .5); } }
-function pinta(t) { pintaFondo(); x.drawImage(FONDO.c, 0, 0, W, H); if (PL.ok) { plPantalla(t); pl3D(t); } else focos(t); const u = Math.min(W, H);
+function pinta(t) { pintaFondo(); x.drawImage(FONDO.c, 0, 0, W, H); if (PL.ok) { if (plApaisado()) plFocos(t); plPantalla(t); pl3D(t); } else focos(t); const u = Math.min(W, H);
   if (E.fase === 'intro') { const k = lim(E.tIntro / .9, 0, 1), e2 = 1 - Math.pow(1 - k, 3), w = Math.min(W * .86, H * 1.9) * (0.6 + .4 * e2); x.globalAlpha = k; pintaLogo(W / 2, H * .46, w, t); x.globalAlpha = 1;
     if (E.tIntro > 1) { x.font = fnt(Math.max(16, u * .045), 'LI'); x.fillStyle = ORO; x.textAlign = 'center'; x.globalAlpha = lim(E.tIntro - 1, 0, 1); x.fillText(T('sub'), W / 2, H * .46 + w * .2); x.globalAlpha = 1; } }
   else if (E.fase === 'cuenta') { const n = Math.ceil(E.cuenta), s = Math.max(60, u * .3) * (1 + (E.cuenta % 1) * .25); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = fnt(s, 'LI'); x.fillStyle = ORO; x.shadowColor = ORO; x.shadowBlur = 30; x.fillText(n > 3 ? T('listos') : n > 0 ? String(n) : T('ya'), W / 2, H * .45); x.shadowBlur = 0;
