@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.2
+- **MEVILAND · El Riu de Xocolata:** Mevi ya no se queda metida dentro del muro de galleta de la orilla; ahora está de pie encima de la orilla, a la derecha (en el móvil de pie, más al centro). *(LA PARED, la v33.1, sigue en pruebas en beta.)*
+
 ## Cambios de la v33.0
 - **VERDAD O MENTIRA, la voz de Mevi completa en los tres idiomas:** las 240 preguntas suenan con su voz grabada en español, inglés y catalán. Ya no se usa la voz del navegador.
 
