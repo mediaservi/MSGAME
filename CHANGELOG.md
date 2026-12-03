@@ -2,6 +2,14 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v32.8
+- **VERDAD O MENTIRA con música de programa de televisión** (temas elegidos por Josep):
+  - **Menú:** una sintonía de presentación que suena en bucle. Es también la música de su cartucho.
+  - **Partida:** música propia con entrada y bucle.
+  - **Podio:** sintonía de cierre.
+  - Los tres temas están nivelados con el resto de las músicas de MSGAME.
+- **Rótulo del cartucho:** el cartucho de VERDAD O MENTIRA lleva el mismo rótulo que la carátula y el juego, con la «O» en el disco de oro (antes era texto normal).
+
 ## Cambios de la v32.7
 - **VERDAD O MENTIRA, haces de luz bien visibles:** los haces de las cabezas móviles del plató son más anchos y luminosos y barren el estudio despacio, cada uno a su ritmo, como en la primera versión del juego. Adornan el fondo sin tapar la pregunta ni las respuestas.
 

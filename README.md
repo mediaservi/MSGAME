@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v32.8**
+**Versión actual: v32.9**
 
 ## Cómo se juega
 
@@ -50,13 +50,8 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v32.8)
-- **VERDAD O MENTIRA con música de programa de televisión** (temas elegidos por Josep):
-  - **Menú:** una sintonía de presentación que suena en bucle. Es también la música de su cartucho.
-  - **Partida:** música propia con entrada y bucle.
-  - **Podio:** sintonía de cierre.
-  - Los tres temas están nivelados con el resto de las músicas de MSGAME.
-- **Rótulo del cartucho:** el cartucho de VERDAD O MENTIRA lleva el mismo rótulo que la carátula y el juego, con la «O» en el disco de oro (antes era texto normal).
+## Cambios de la versión actual (v32.9)
+- **VERDAD O MENTIRA en catalán con la voz de Mevi:** las primeras 60 frases (de 240) ya suenan con su voz grabada. El resto sigue con la voz del navegador hasta que estén los otros tres bloques.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
