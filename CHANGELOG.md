@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v33.5
+- **Mevi en catalán:** en la sala ya no cuenta cinco chistes cuyo juego de palabras no funciona en catalán (el perro con el taladro, el seis y el siete, los patos empatados, los átomos y el joystick). En español e inglés siguen igual.
+
 ## Cambios de la v33.4
 - **WONDERWALK · banquete:** los invitados que bailan o saltan ya no se trasladan de golpe a otra posición al repetir su animación; cada uno se queda en su sitio.
 

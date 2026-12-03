@@ -219,7 +219,7 @@ addEventListener('message', e => { const m = e.data; if (m && m.t === 'voces' &&
 const VOZ = { get on() { return this.on0 && vocesOk(); }, set on(v) { this.on0 = !!v; }, on0: (() => { try { return localStorage.getItem('MEVILAND_VOZ') !== '0'; } catch (e) { return true; } })(), habla: 0, cola: [], tFin: 0, man: {}, el: null, alt: null };
 function cargaVoz(l) { if (VOZ.man[l] !== undefined) return; VOZ.man[l] = null; fetch('../packs/meviland/voz/' + l + '.json?v=18.59').then(r => r.ok ? r.json() : {}).then(j => { VOZ.man[l] = j || {}; }).catch(() => { VOZ.man[l] = {}; }); }
 function vozHuella(t2) { let h = 0x811c9dc5; for (let i = 0; i < t2.length; i++) { const c = t2.charCodeAt(i); h ^= c & 255; h = Math.imul(h, 0x01000193) >>> 0; h ^= c >> 8; h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
-function callaVoz() { if (VOZ.el) { try { VOZ.el.pause(); } catch (e) {} VOZ.el = null; } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
+function callaVoz() { clearTimeout(VOZ.tc); if (VOZ.el) { try { VOZ.el.pause(); } catch (e) {} VOZ.el = null; } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
 /* dice una frase con la voz grabada; devuelve lo que dura en ms (0 si no hay grabación) */
 function vozGrabada(txt) {
   const man = VOZ.man[LG]; if (!man) return 0; txt = VOZDE.get(txt) || txt; let h = vozHuella(txt); if (!man[h] && VOZ.alt) h = vozHuella(VOZDE.get(VOZ.alt) || VOZ.alt); VOZ.alt = null; if (!man[h]) return 0;
@@ -228,7 +228,14 @@ function vozGrabada(txt) {
 }
 function vozDe(l) { const vs = speechSynthesis.getVoices(), pref = { es: 'es', en: 'en', ca: 'ca' }[l]; return vs.find(v => v.lang.toLowerCase().startsWith(pref) && /female|mujer|monica|paulina|helena|laura|lucia|elvira|samantha|google/i.test(v.name)) || vs.find(v => v.lang.toLowerCase().startsWith(pref)) || (l === 'ca' ? vs.find(v => v.lang.toLowerCase().startsWith('es')) : null); }
 let subTimer = 0;
+/* v33.6 · Mevi no se pisa: si aún está diciendo una frase grabada, la nueva espera a que acabe (solo queda en espera la última) */
+function durVoz(txt, alt) { const man = VOZ.man[LG]; if (!man || !VOZ.on) return 0; return man[vozHuella(VOZDE.get(txt) || txt)] || (alt ? man[vozHuella(VOZDE.get(alt) || alt)] || 0 : 0); }
 function di(txt, ms) {
+  const now = performance.now(), sonando = VOZ.el && !VOZ.el.paused && !VOZ.el.ended, resta = sonando ? VOZ.tFin - 450 - now : 0;
+  if (resta > 120) { clearTimeout(VOZ.tc); const alt = VOZ.alt; VOZ.alt = null; const d = Math.max(ms || 0, durVoz(txt, alt) + 450 || Math.max(2600, txt.length * 62)); VOZ.tc = setTimeout(() => { VOZ.alt = alt; diYa(txt, ms); }, resta); VOZ.tFin = now + resta + d; return resta + d; }
+  return diYa(txt, ms);
+}
+function diYa(txt, ms) {
   const el = $('sub'), sp = $('subT'); sp.textContent = txt; el.classList.add('on'); clearTimeout(subTimer); callaVoz();
   let dur = ms || Math.max(2600, txt.length * 62); const grab = vozGrabada(txt);
   if (grab) dur = Math.max(ms || 0, grab + 450);
