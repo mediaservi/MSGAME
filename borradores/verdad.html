@@ -234,9 +234,9 @@ addEventListener('resize', tam);
 const CI = '#3bf3ff', CD = '#ff4f9a', ORO = '#ffd23f', PCOL = ['#ff3b3b', '#3bf3ff', '#56f700', '#ffd23f'];
 
 /* ---------------- ajustes y plantillas (como LA FORTUNA: la lista que se juega, plantillas guardadas y las de fábrica) ---------------- */
-const DEF = { pack: 'ciencia', n: 10, seg: 14, x3: true, mez: true, eq: false, cam: false };
+const DEF = { v2: 1, pack: 'mezcla', n: 10, seg: 14, x3: true, mez: true, eq: false, cam: false };
 let CFG = Object.assign({}, DEF);
-try { const c = JSON.parse(localStorage.getItem('MSGAME_VERDAD') || 'null'); if (c && typeof c === 'object') CFG = Object.assign(CFG, c); } catch (e) {}
+try { const c = JSON.parse(localStorage.getItem('MSGAME_VERDAD') || 'null'); if (c && typeof c === 'object') { if (!c.v2 && c.pack === 'ciencia') c.pack = 'mezcla'; c.v2 = 1; CFG = Object.assign(CFG, c); } } catch (e) {}   /* v32.5 · por defecto, todo mezclado (quien tenía el antiguo valor de fábrica pasa a mezcla una sola vez) */
 const guarda = () => { try { localStorage.setItem('MSGAME_VERDAD', JSON.stringify(CFG)); } catch (e) {} };
 const PACKS = window.VM_PACKS || [];
 let LISTA = [], TPL = {};   // la lista: [[pregunta, izquierda, derecha, buena (0|1), comodín]]
@@ -574,7 +574,7 @@ function paneles() { ['intro', 'ini', 'reglas', 'fin'].forEach(k => $(k).classLi
 function boton(html, on, fn, cls) { const b = document.createElement('button'); b.type = 'button'; b.className = (cls || 'sec') + (on ? ' on' : ''); b.innerHTML = html; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.onclick = () => { fn(); guarda(); menu(); }; return b; }
 function menu() { const Jg = $('jugs'); Jg.innerHTML = '';
   J.forEach(j => { const b = boton('<i></i><span>' + esc(j.n) + '</span><em>' + esc(T(j.nv)) + (CFG.eq && J.length > 1 ? ' · ' + esc(T(j.eq ? 'der' : 'izq')) : '') + '</em>', true, () => { if (CFG.eq && J.length > 1) j.eq = 1 - j.eq; else { j.nv = NIVS[(NIVS.indexOf(j.nv) + 1) % 3]; j.nvTocado = true; } }, 'sec jg'); b.style.setProperty('--c', j.c); Jg.appendChild(b); });
-  const ops = opcionesPack(); if (!ops.includes(CFG.pack)) CFG.pack = 'ciencia'; $('pk').textContent = nomPack(CFG.pack);
+  const ops = opcionesPack(); if (!ops.includes(CFG.pack)) CFG.pack = 'mezcla'; $('pk').textContent = nomPack(CFG.pack);
   const Mo = $('modsel'); Mo.innerHTML = ''; [[false, 'individual'], [true, 'equipos']].forEach(m => Mo.appendChild(boton(esc(T(m[1])), CFG.eq === m[0], () => { CFG.eq = m[0]; })));
   const Ca = $('camsel'); Ca.innerHTML = ''; [[true, 'camSi'], [false, 'camNo']].forEach(m => Ca.appendChild(boton(esc(T(m[1])), CFG.cam === m[0], () => { CFG.cam = m[0]; if (CFG.cam) abreCam(); else { cierraCam(); estado(''); } })));
   if (!CFG.cam) estado(CFG.eq ? T('teclas') : ''); }
@@ -604,8 +604,8 @@ $('ajSel').onchange = () => { ajSel = $('ajSel').value; };
 $('ajCarga').onclick = () => { const k = $('ajSel').value; ajSel = k; LISTA = filasDe(k).map(f => f.slice(0, 5)); LTPL = nomPack(k); guardaLista(); pintaAj(); };
 $('ajGuarda').onclick = () => { const n = ($('ajNom').value || '').trim().slice(0, 30) || (LTPL && !PACKS.some(p => nomPack(p.id) === LTPL) && LTPL !== T('mezcla') ? LTPL : ''); if (!n) { $('ajImpR').textContent = T('poneNom'); $('ajNom').focus(); return; } TPL[n] = LISTA.map(f => f.slice(0, 5)); LTPL = n; ajSel = 'my:' + n; guardaTPL(); guardaLista(); $('ajNom').value = ''; pintaAj(); $('ajImpR').textContent = T('guardada', { n }); };
 function armado(b, fn) { if (b.dataset.arm) { delete b.dataset.arm; b.textContent = T(b.dataset.t); fn(); return; } b.dataset.arm = 1; b.textContent = T('seguro'); setTimeout(() => { if (b.dataset.arm) { delete b.dataset.arm; b.textContent = T(b.dataset.t); } }, 4000); }
-$('ajBorra').onclick = e => { const k = LTPL; if (!TPL[k]) { $('ajImpR').textContent = T('borrarTpl') + ': —'; return; } armado(e.currentTarget, () => { delete TPL[k]; guardaTPL(); if (CFG.pack === 'my:' + k) CFG.pack = 'ciencia'; $('ajImpR').textContent = T('borrada', { n: k }); pintaAj(); }); };
-$('ajFab').onclick = e => armado(e.currentTarget, () => { TPL = {}; guardaTPL(); LISTA = packFilas('ciencia').map(f => f.slice(0, 5)); LTPL = nomPack('ciencia'); guardaLista(); CFG = Object.assign({}, DEF); guarda(); pintaAj(); });
+$('ajBorra').onclick = e => { const k = LTPL; if (!TPL[k]) { $('ajImpR').textContent = T('borrarTpl') + ': —'; return; } armado(e.currentTarget, () => { delete TPL[k]; guardaTPL(); if (CFG.pack === 'my:' + k) CFG.pack = 'mezcla'; $('ajImpR').textContent = T('borrada', { n: k }); pintaAj(); }); };
+$('ajFab').onclick = e => armado(e.currentTarget, () => { TPL = {}; guardaTPL(); LISTA = filasDe('mezcla').map(f => f.slice(0, 5)); LTPL = nomPack('mezcla'); guardaLista(); CFG = Object.assign({}, DEF); guarda(); pintaAj(); });
 document.querySelectorAll('#aj [data-st]').forEach(b => b.onclick = () => { const k = b.dataset.st, d = +b.dataset.d; if (k === 'n') CFG.n = lim(CFG.n + d, 3, 30); else CFG.seg = lim(CFG.seg + d, 6, 40); guarda(); pintaAj(); });
 $('tX3').onclick = () => { CFG.x3 = !CFG.x3; guarda(); pintaAj(); }; $('tMez').onclick = () => { CFG.mez = !CFG.mez; guarda(); pintaAj(); };
 /* importar lo pegado desde Excel (tabuladores) o un CSV (comas o punto y coma, con comillas) */

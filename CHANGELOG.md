@@ -2,6 +2,10 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v32.4
+- **VERDAD O MENTIRA, reacciones en su sitio:** al resolver, celebra con los brazos arriba el concursante del lado de la respuesta correcta, y el del otro lado hace un «¡ay!». Antes la celebración salía en el lado contrario.
+- **Mevi sin manchas en el plató:** su textura se carga igual que en la sala, y desaparecen las rayas y manchas del cuello, la ingle y las piernas. Los concursantes de la familia también salen más limpios.
+
 ## Cambios de la v32.3
 - **VERDAD O MENTIRA, concursantes con vida:** los dos personajes de la familia ya no están quietos. Alternan tres reposos distintos y, de vez en cuando, saludan o hacen un gesto de explicar, sin girar el cuerpo ni moverse del sitio. Nunca hacen la misma animación a la vez, y cada uno va a su ritmo.
 - **Reacciones:** al empezar saludan, uno detrás del otro. Al resolver, el del lado correcto baila contento y el otro se lleva las manos a la cabeza. Mientras se piensa la pregunta, solo reposos, sin distraer.
