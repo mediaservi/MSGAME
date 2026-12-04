@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v34.7**
+**Versión actual: v34.8**
 
 ## Cómo se juega
 
@@ -51,9 +51,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v34.7)
-- **Catalán e inglés sin traductor automático:** en los tres idiomas propios de la app (español, inglés y catalán) ya no se usa nunca la traducción automática. Hasta ahora, lo que no tenía traducción propia pasaba por el traductor, que metía errores y además volvía a traducir textos que ya estaban en catalán (por eso el LED salía mal escrito). El traductor automático queda solo para el resto de idiomas.
-- **Traducciones propias que faltaban:** las descripciones de PUNTERÍA · Osaka, WONDERWALK, KRAZYGOLF, EK CHUAH y DIANA, los premios reales de feria, «Avisar de un fallo», «Instalar» y otros avisos tienen ya su texto en inglés y en catalán.
+## Cambios de la versión actual (v34.8)
+- **TV SHOW · LA CLAVE ya se juega** (THE KEY WORD · LA CLAU): la puerta del castillo de Mevi tiene un candado de letras y la palabra es la contraseña. Se sabe cuántas letras tiene y la primera; tras cada intento, llave de oro (letra en su sitio), llave de plata (está, en otro sitio) o nada. FÁCIL: 4 letras y 6 intentos; MEDIO: 5 y 5; DIFÍCIL: 6 y 5. De 500 puntos al primer intento a 100, y hasta 100 más por rapidez. A mitad de tiempo, Mevi regala una letra a quien va por detrás.
+- **Todos a la vez y en privado:** cada móvil tiene su tablero y un teclado de letras (con Ñ en español y Ç en catalán); la pantalla grande solo enseña cuántas llaves de oro lleva cada uno. Quien juega sin móvil escribe con el teclado del ordenador, tocando el teclado de la pantalla o moviéndose por él con las flechas del mando; si son varios, se turnan y cada uno tiene su propia palabra.
+- **Palabras y diccionario:** listas de fábrica en español, inglés y catalán, y diccionario por idioma para que el intento sea una palabra de verdad (`packs/clave/`).
+- Se entra desde el menú de concursos de TV SHOW; desde LA CLAVE se vuelve con el botón TV SHOW.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -173,7 +175,7 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 
 ### TV SHOW
 - **Dirección directa:** [msgame.mediaservi.com/tvshow/](https://msgame.mediaservi.com/tvshow/) (sigue valiendo /verdad/)
-- **Concursos:** VERDAD o MENTIRA (jugable; su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA). Anunciados como PRONTO: LETRA A LETRA (una definición por letra: acierta o salta, contra el reloj), LA CLAVE (deducir la palabra oculta con pistas de letras) y EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi).
+- **Concursos:** VERDAD o MENTIRA (su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA) y LA CLAVE (deducir la palabra oculta con llaves de oro y de plata; cada móvil con su tablero y su teclado de letras; palabras y diccionario en es, en y ca: los diccionarios vienen de an-array-of-spanish-words y an-array-of-english-words, MIT, y de catalan-dict-tools de Softcatalà, LGPL 2.1; detalle en `packs/clave/CREDITOS.md`). Anunciados como PRONTO: LETRA A LETRA (una definición por letra: acierta o salta, contra el reloj) y EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi).
 - **Sellos:** 👤 1–4 jugadores con móvil y la sala entera con la cámara · edad recomendada +7
 - **De qué va:** concurso de preguntas para showrooms, eventos y fiestas. Sale una frase y dos respuestas, una a cada lado de la pantalla; acertar suma 100 puntos y la rapidez hasta 50 más, y la pregunta comodín vale el triple. Podio final con los tres mejores. Modo equipos (izquierda contra derecha).
 - **Jugadores y controles:** todos a la vez; dos pulsadores grandes en el móvil, las flechas del teclado o del mando de la tele, el ratón o el dedo y, con la cámara (Intel RealSense o cualquier webcam), la sala vota con el cuerpo: cada uno al lado de su respuesta. La imagen se procesa en el equipo y no se graba ni se envía.
