@@ -2,6 +2,12 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v34.9
+- **TV SHOW · LETRA A LETRA ya se juega** (LETTER BY LETTER · LLETRA A LLETRA): un camino de estrellas, cada una con su letra, sube hasta el castillo de Mevi. Cada letra trae una definición («Empieza por…» o «Contiene la…»): si aciertas, la estrella se enciende en tu color; si fallas, se apaga; con SALTO, la letra vuelve al final de la cola. 100 puntos por estrella y 500 más por llegar al castillo sin fallos. Rondas de 8, 12 o 16 letras.
+- **Dos modos:** por turnos (cada jugador con su reloj, que solo corre mientras piensa: 150 s en FÁCIL, 120 en MEDIO y 90 en DIFÍCIL; cada uno con sus propias definiciones) o todos a la vez (la misma definición para todos, 20 segundos, y la estrella es del primero que acierta).
+- **Cómo se contesta:** en el móvil, con la definición y un teclado de letras (Ñ en español, Ç en catalán); con el teclado del ordenador o el de la pantalla. En FÁCIL se elige entre tres palabras (también con las flechas del mando o las teclas 1, 2 y 3). Comodín de Mevi, una vez por partida: enseña la segunda letra.
+- **Definiciones de fábrica** en español, inglés y catalán: tres por letra (`packs/letra/definiciones.js`).
+
 ## Cambios de la v34.8
 - **TV SHOW · LA CLAVE ya se juega** (THE KEY WORD · LA CLAU): la puerta del castillo de Mevi tiene un candado de letras y la palabra es la contraseña. Se sabe cuántas letras tiene y la primera; tras cada intento, llave de oro (letra en su sitio), llave de plata (está, en otro sitio) o nada. FÁCIL: 4 letras y 6 intentos; MEDIO: 5 y 5; DIFÍCIL: 6 y 5. De 500 puntos al primer intento a 100, y hasta 100 más por rapidez. A mitad de tiempo, Mevi regala una letra a quien va por detrás.
 - **Todos a la vez y en privado:** cada móvil tiene su tablero y un teclado de letras (con Ñ en español y Ç en catalán); la pantalla grande solo enseña cuántas llaves de oro lleva cada uno. Quien juega sin móvil escribe con el teclado del ordenador, tocando el teclado de la pantalla o moviéndose por él con las flechas del mando; si son varios, se turnan y cada uno tiene su propia palabra.
