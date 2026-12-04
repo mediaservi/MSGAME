@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v35.0**
+**Versión actual: v35.1**
 
 ## Cómo se juega
 
@@ -51,11 +51,14 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v35.0)
-- **TV SHOW · LETRA A LETRA, ronda previa de VERDAD o MENTIRA:** antes del camino de estrellas, cada concursante contesta por turnos seis frases de VERDAD o MENTIRA (5 segundos cada una) y cada acierto suma 5 segundos a su reloj. Con la ronda puesta, el reloj de partida es 30 s más corto (120 en FÁCIL, 90 en MEDIO y 60 en DIFÍCIL), así que acertarlas todas deja el tiempo de siempre. Se contesta en el móvil, tocando la pantalla, con las teclas 1 y 2 o con las flechas del mando. Viene puesta; se quita en EXTRAS.
-- **Modo presentador:** el concursante contesta de viva voz y quien presenta marca BIEN, MAL o SALTO (y el comodín de Mevi). Puede presentar la pantalla (tres botones grandes, también con las teclas 1, 2 y 3 o el mando de la tele) o el móvil de un jugador, que deja de concursar: su móvil ve la definición y la respuesta, y en la ronda previa marca lo que dice cada concursante. Los móviles de los concursantes enseñan «Contesta en voz alta». Quien presenta no sale en el podio.
-- Las dos opciones están en el apartado EXTRAS del menú de LETRA A LETRA y valen para el modo por turnos.
-- Arreglo: si la sala reenvía la lista de jugadores a mitad de partida, el turno sigue con el mismo jugador.
+## Cambios de la versión actual (v35.1)
+- **TV SHOW · EL GRAN SHOW ya se juega** (THE BIG SHOW · EL GRAN SHOW): el concurso por bloques del plató de Mevi, unos 6 minutos.
+  - **Bloque 1 · LA CADENA:** Mevi da un tema (cosas de una feria, animales de la granja, instrumentos, la playa…) y cada concursante dice cosas de ese tema contra el reloj (50 s en FÁCIL, 40 en MEDIO, 30 en DIFÍCIL). Cada respuesta válida vale 10 más que la anterior (10, 20, 30…); repetir una ya dicha devuelve la cadena a 10. Vale el singular y el plural. Se escribe en el móvil o con el teclado; en FÁCIL se elige entre tres palabras. Doce temas por idioma (`packs/gran/cadena.js`).
+  - **Bloque 2 · LA PRUEBA:** 30 segundos de otro juego de MSGAME dentro del concurso, uno detrás de otro: BURBUJAS o LA PARED, al azar en cada partida. El móvil pasa a ser el mando de ese juego mientras dura la prueba. Lo que se gana se suma (hasta 300 puntos).
+  - **Bloque 3 · LA SUBASTA DE MEVI:** quien va primero elige una de tres cajas, cada una con una pista en verso. Dentro hay un buen premio (150), el premio estrella (400) o el patito de PATOPESCA (0). Antes de abrir, Mevi ofrece puntos por plantarse o la opción de cambiar de caja. El segundo y el tercero eligen después entre las que quedan.
+  - **Modo presentador:** en LA CADENA se contesta de viva voz y quien presenta marca VALE, REPETIDA o NO VALE, desde la pantalla o desde su móvil (y no concursa).
+  - Podio con los puntos de cada bloque y créditos.
+- **La sala:** el juego que va dentro de un concurso también sale en las paredes de la sala inmersiva.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -175,7 +178,7 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 
 ### TV SHOW
 - **Dirección directa:** [msgame.mediaservi.com/tvshow/](https://msgame.mediaservi.com/tvshow/) (sigue valiendo /verdad/)
-- **Concursos:** VERDAD o MENTIRA (su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA) y LA CLAVE (deducir la palabra oculta con llaves de oro y de plata; cada móvil con su tablero y su teclado de letras; palabras y diccionario en es, en y ca: los diccionarios vienen de an-array-of-spanish-words y an-array-of-english-words, MIT, y de catalan-dict-tools de Softcatalà, LGPL 2.1; detalle en `packs/clave/CREDITOS.md`). LETRA A LETRA (un camino de estrellas con una definición por letra: acierta o salta, contra el reloj; por turnos o todos a la vez; ronda previa de VERDAD o MENTIRA para ganar segundos y modo presentador, que marca BIEN, MAL o SALTO desde la pantalla o su móvil; definiciones de fábrica en es, en y ca). Anunciado como PRONTO: EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi).
+- **Concursos:** VERDAD o MENTIRA (su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA) y LA CLAVE (deducir la palabra oculta con llaves de oro y de plata; cada móvil con su tablero y su teclado de letras; palabras y diccionario en es, en y ca: los diccionarios vienen de an-array-of-spanish-words y an-array-of-english-words, MIT, y de catalan-dict-tools de Softcatalà, LGPL 2.1; detalle en `packs/clave/CREDITOS.md`). LETRA A LETRA (un camino de estrellas con una definición por letra: acierta o salta, contra el reloj; por turnos o todos a la vez; ronda previa de VERDAD o MENTIRA para ganar segundos y modo presentador, que marca BIEN, MAL o SALTO desde la pantalla o su móvil; definiciones de fábrica en es, en y ca). EL GRAN SHOW (LA CADENA de respuestas, LA PRUEBA con 30 s de BURBUJAS o LA PARED y LA SUBASTA DE MEVI con tres cajas; temas de la cadena en es, en y ca).
 - **Sellos:** 👤 1–4 jugadores con móvil y la sala entera con la cámara · edad recomendada +7
 - **De qué va:** concurso de preguntas para showrooms, eventos y fiestas. Sale una frase y dos respuestas, una a cada lado de la pantalla; acertar suma 100 puntos y la rapidez hasta 50 más, y la pregunta comodín vale el triple. Podio final con los tres mejores. Modo equipos (izquierda contra derecha).
 - **Jugadores y controles:** todos a la vez; dos pulsadores grandes en el móvil, las flechas del teclado o del mando de la tele, el ratón o el dedo y, con la cámara (Intel RealSense o cualquier webcam), la sala vota con el cuerpo: cada uno al lado de su respuesta. La imagen se procesa en el equipo y no se graba ni se envía.
