@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v34.6**
+**Versión actual: v34.7**
 
 ## Cómo se juega
 
@@ -51,11 +51,9 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v34.6)
-- **Mevi tiene 16 gestos nuevos:** asiente, tímida, aburrida, aplaude, emoción, contenta, ríe, mira alrededor, triste, niega, duda, baila, sorpresa, habla (dos distintos) y se balancea. Son animaciones de Mixamo revisadas una a una sobre su cuerpo: solo han entrado las que no le meten las manos en la cabeza ni en el tronco (se han descartado once, entre ellas Arm Stretching, Cheering, Hip Hop Dancing y Blow A Kiss). Van dentro de `packs/comun/mevi/mevi.glb` (23 animaciones en total).
-- **TV SHOW · Mevi ya no repite siempre lo mismo:** cada fase tiene su bolsa de gestos (espera, explicar, pregunta, anuncio, acierto y fallo) y no sale dos veces el mismo hasta agotarla; entre gesto y gesto vuelve al reposo.
-- **Sala · Mevi varía mientras espera:** cada postura de la sala rota ahora entre cuatro gestos distintos.
-- **Juego nuevo · BURBUJAS** (sección «Juegos», junto a LA PARED): revienta burbujas con el cuerpo delante de la cámara, con el móvil, con el dedo en la pantalla o con el mando. Burbujas normales (10 puntos), doradas y rápidas (50), globos con confeti (20) y la gigante que regala Mevi (100, con lluvia de burbujas); lluvia al ritmo de la música y aviso de los últimos segundos. 1–4 jugadores a la vez, tres niveles, modo fácil (basta pasar por encima), modo libre para showroom y logo propio en las burbujas. Dirección directa `/burbujas/` y `?juego=burbujas`. Está en beta para revisión de Josep.
+## Cambios de la versión actual (v34.7)
+- **Catalán e inglés sin traductor automático:** en los tres idiomas propios de la app (español, inglés y catalán) ya no se usa nunca la traducción automática. Hasta ahora, lo que no tenía traducción propia pasaba por el traductor, que metía errores y además volvía a traducir textos que ya estaban en catalán (por eso el LED salía mal escrito). El traductor automático queda solo para el resto de idiomas.
+- **Traducciones propias que faltaban:** las descripciones de PUNTERÍA · Osaka, WONDERWALK, KRAZYGOLF, EK CHUAH y DIANA, los premios reales de feria, «Avisar de un fallo», «Instalar» y otros avisos tienen ya su texto en inglés y en catalán.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
