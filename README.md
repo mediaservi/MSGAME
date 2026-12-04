@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v34.1**
+**Versión actual: v34.6**
 
 ## Cómo se juega
 
@@ -38,7 +38,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 - **DIANA** *(en desarrollo)*: hachas y arco, dardos, el barreño de feria, tartazos y bomberos: cinco formas de acertar al centro.
 - **MEVILAND** *(nuevo)*: el reino de fantasía de Mevi, en 3D y en primera persona; la gran plaza de la muralla al atardecer, cuatro mundos (Fantasía, Absurdo, Golosinas y Feria) con tres salas cada uno, doce pruebas, puertas trampa y cuatro finales, uno secreto.
 - **RUNAS** *(nuevo)*: dibuja runas en el aire con la mano delante de la cámara (o con el móvil o el ratón) para deshacer las runas que caen de la aurora boreal hacia el cristal que guarda un vikingo sabio, en un claro de bosque nórdico junto a un fiordo; hasta 4 a la vez, tormenta final y supermagia con los dos brazos arriba.
-- **VERDAD O MENTIRA** *(estreno)*: concurso de preguntas para grupos; sale una frase y dos respuestas, una a cada lado de la pantalla. Se contesta con el móvil, el teclado o el mando de la tele y, con la cámara, la sala entera vota poniéndose en el lado de su respuesta. Packs de preguntas de fábrica y plantillas propias para cada evento, con importación desde Excel.
+- **TV SHOW** *(antes VERDAD O MENTIRA)*: cartucho de concursos de plató. El primero, VERDAD o MENTIRA, es un concurso de preguntas para grupos; sale una frase y dos respuestas, una a cada lado de la pantalla. Se contesta con el móvil, el teclado o el mando de la tele y, con la cámara, la sala entera vota poniéndose en el lado de su respuesta. Packs de preguntas de fábrica y plantillas propias para cada evento, con importación desde Excel.
 - **LA PARED** *(estreno)*: una pared con un hueco en forma de postura se acerca desde el fondo del plató y hay que ponerse en esa postura para pasar. Con la cámara (tu cuerpo es la silueta), el móvil, el teclado, el mando o tocando la pantalla; 1 o 2 a la vez y, con más, por turnos. Modo libre para showroom.
 - **TRACA** *(nuevo)*: fuegos artificiales al ritmo de la música, presentado por Bluffy, el gato del antifaz. Cada jugador lanza cohetes desde su mortero y los hace estallar dentro de las siluetas del cielo; al golpe de la música vale el doble y, en los últimos 15 segundos, se enciende entre todos una figura gigante. Hasta 4 a la vez.
 
@@ -51,10 +51,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v34.2)
-- **WONDERWALK · pantalla de la lista:** Mevi sale ahora en 3D de cuerpo entero (antes era el busto 2D cortado), saluda y dice la frase con su voz grabada en catalán, castellano e inglés, moviendo la boca mientras habla. Se calla al pulsar para empezar el paseo.
-- **WONDERWALK · texto del nivel Difícil en castellano:** «Apréndetela» pasa a «Toma buena nota: por el camino no la verás.».
-- **Panel LCD:** al cambiar de idioma con un mensaje a medias, el panel lo vuelve a escribir en el idioma nuevo; ya no mezcla idiomas («PRUEBA TAMBIÉ…» en catalán).
+## Cambios de la versión actual (v34.6)
+- **Mevi tiene 16 gestos nuevos:** asiente, tímida, aburrida, aplaude, emoción, contenta, ríe, mira alrededor, triste, niega, duda, baila, sorpresa, habla (dos distintos) y se balancea. Son animaciones de Mixamo revisadas una a una sobre su cuerpo: solo han entrado las que no le meten las manos en la cabeza ni en el tronco (se han descartado once, entre ellas Arm Stretching, Cheering, Hip Hop Dancing y Blow A Kiss). Van dentro de `packs/comun/mevi/mevi.glb` (23 animaciones en total).
+- **TV SHOW · Mevi ya no repite siempre lo mismo:** cada fase tiene su bolsa de gestos (espera, explicar, pregunta, anuncio, acierto y fallo) y no sale dos veces el mismo hasta agotarla; entre gesto y gesto vuelve al reposo.
+- **Sala · Mevi varía mientras espera:** cada postura de la sala rota ahora entre cuatro gestos distintos.
+- **Juego nuevo · BURBUJAS** (sección «Juegos», junto a LA PARED): revienta burbujas con el cuerpo delante de la cámara, con el móvil, con el dedo en la pantalla o con el mando. Burbujas normales (10 puntos), doradas y rápidas (50), globos con confeti (20) y la gigante que regala Mevi (100, con lluvia de burbujas); lluvia al ritmo de la música y aviso de los últimos segundos. 1–4 jugadores a la vez, tres niveles, modo fácil (basta pasar por encima), modo libre para showroom y logo propio en las burbujas. Dirección directa `/burbujas/` y `?juego=burbujas`. Está en beta para revisión de Josep.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -172,8 +173,9 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 - **Referencias e inspiración:** las runas del futhark antiguo, las auroras boreales y los fiordos del norte, y las piedras rúnicas escandinavas.
 - **Assets:** vikingo sabio, lobo, oso e ilustraciones · mediaservi. Música (Pixabay): «Epic Eagle Flight» · juliush y «The Northmen Saga» · onecinematicstudio; detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · coghezzi, universfield y dragon-studio; detalle en `packs/comun/fx/fx.json`. Fuentes: Uncial Antiqua (OFL), Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
 
-### VERDAD O MENTIRA
-- **Dirección directa:** [msgame.mediaservi.com/verdad/](https://msgame.mediaservi.com/verdad/)
+### TV SHOW
+- **Dirección directa:** [msgame.mediaservi.com/tvshow/](https://msgame.mediaservi.com/tvshow/) (sigue valiendo /verdad/)
+- **Concursos:** VERDAD o MENTIRA (jugable; su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA). Anunciados como PRONTO: LETRA A LETRA (una definición por letra: acierta o salta, contra el reloj), LA CLAVE (deducir la palabra oculta con pistas de letras) y EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi).
 - **Sellos:** 👤 1–4 jugadores con móvil y la sala entera con la cámara · edad recomendada +7
 - **De qué va:** concurso de preguntas para showrooms, eventos y fiestas. Sale una frase y dos respuestas, una a cada lado de la pantalla; acertar suma 100 puntos y la rapidez hasta 50 más, y la pregunta comodín vale el triple. Podio final con los tres mejores. Modo equipos (izquierda contra derecha).
 - **Jugadores y controles:** todos a la vez; dos pulsadores grandes en el móvil, las flechas del teclado o del mando de la tele, el ratón o el dedo y, con la cámara (Intel RealSense o cualquier webcam), la sala vota con el cuerpo: cada uno al lado de su respuesta. La imagen se procesa en el equipo y no se graba ni se envía.
@@ -192,6 +194,15 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 - **Coworker:** Claude, la IA de Anthropic.
 - **Referencias e inspiración:** los concursos de la tele en los que hay que pasar por el hueco de la pared.
 - **Assets:** plató, pared, siluetas, rótulo, carátula y ticket dibujados por código · mediaservi. Música (Pixabay): «Sport Sports Rock» · lnplusmusic (tema SPORTS de PALOTERAPIA, provisional); detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · soundreality, freesound_community, universfield, pw23check, liecio, alexis_gaming_cam y floraphonic; detalle en `packs/comun/fx/fx.json`. Fuentes: Lilita One y Barlow Semi Condensed (OFL).
+
+### BURBUJAS
+- **Dirección directa:** [msgame.mediaservi.com/burbujas/](https://msgame.mediaservi.com/burbujas/)
+- **Sellos:** 👤 1–4 jugadores a la vez · edad recomendada +3
+- **De qué va:** el plató se llena de burbujas y hay que reventar todas las que puedas antes de que se acabe el tiempo. Las normales dan 10 puntos, las doradas (rápidas) 50 y los globos, que explotan con confeti, 20. De vez en cuando Mevi regala una burbuja gigante: 100 puntos y lluvia de burbujas.
+- **Jugadores y controles:** con la cámara (cualquier webcam), tu silueta revienta las burbujas al tocarlas; la imagen se procesa en el equipo y no se graba ni se envía. Con el móvil: mueve el puntero y pulsa «Reventar». También con el dedo o el ratón en la pantalla, con el teclado o con un mando de juego. Modo FÁCIL (basta pasar por encima) y modo libre sin puntos para showroom, con tu logo dentro de las burbujas.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Claude, la IA de Anthropic.
+- **Assets:** plató, burbujas, globos, rótulo y carátula dibujados por código · mediaservi. Mevi · mediaservi.com. Música (Pixabay): «Carefree Disco Groove (Upbeat)» · 9jackjack8 (provisional); detalle en `packs/musica/CREDITOS.md`. Efectos de sonido de la biblioteca común; detalle en `packs/comun/fx/fx.json`. Fuentes: Lilita One y Barlow Semi Condensed (OFL).
 
 ### TRACA
 - **Dirección directa:** [msgame.mediaservi.com/traca/](https://msgame.mediaservi.com/traca/)

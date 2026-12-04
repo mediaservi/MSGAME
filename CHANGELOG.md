@@ -2,6 +2,22 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v34.5
+- **TV SHOW · los tres concursos que vienen:** el menú anuncia ahora LETRA A LETRA (una definición por letra: acierta o salta, contra el reloj), LA CLAVE (deducir la palabra oculta con pistas de letras) y EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi), elegidos por Josep. Sustituyen a los tres provisionales de la v34.4.
+
+## Cambios de la v34.4
+- **VERDAD O MENTIRA pasa a llamarse TV SHOW:** el cartucho, la carátula, el rótulo, los menús, los récords y el mando del móvil. Rótulo nuevo de aire de tele musical de los 80: «TV» en bloque con estampados y «show» pintado a rotulador encima (`juegos/verdad/titulo.webp`), y carátula nueva con él (`juegos/verdad.webp`).
+- **TV SHOW · menú de concursos:** dentro del juego se elige concurso. VERDAD o MENTIRA es el que se juega y su nombre sale en el idioma de la interfaz (TRUE or FALSE, VERITAT o MENTIDA); otros tres aparecen anunciados como PRONTO, con su descripción al tocarlos.
+- **Dirección directa nueva:** `/tvshow/` y `?juego=tvshow`; `/verdad/` y `?juego=verdad` siguen funcionando.
+
+## Cambios de la v34.3
+- **VERDAD O MENTIRA en catalán, sin voz:** las preguntas grabadas en catalán se pronunciaban mal, así que en catalán el concurso ya no las lee (ni con la voz grabada ni con la del navegador) hasta regrabarlas y repasarlas una a una. En español e inglés sigue igual.
+
+## Cambios de la v34.2
+- **WONDERWALK · pantalla de la lista:** Mevi sale ahora en 3D de cuerpo entero (antes era el busto 2D cortado), saluda y dice la frase con su voz grabada en catalán, castellano e inglés, moviendo la boca mientras habla. Se calla al pulsar para empezar el paseo.
+- **WONDERWALK · texto del nivel Difícil en castellano:** «Apréndetela» pasa a «Toma buena nota: por el camino no la verás.».
+- **Panel LCD:** al cambiar de idioma con un mensaje a medias, el panel lo vuelve a escribir en el idioma nuevo; ya no mezcla idiomas («PRUEBA TAMBIÉ…» en catalán).
+
 ## Cambios de la v34.1
 - **Vista previa al compartir:** msgame.mediaservi.com tiene por fin imagen al pegar el enlace en LinkedIn, WhatsApp y otras redes (`juegos/msgame_og.jpg`, 1200×630: la sala con Mevi delante de la consola). Antes apuntaba al icono con una ruta relativa, que las redes no leen.
 
