@@ -690,8 +690,16 @@ document.fonts && document.fonts.ready.then(() => { FONDO = null; });
 requestAnimationFrame(bucle);
 /* pruebas: window.VM da acceso al estado */
 window.VM = { E, get J() { return J; }, get CFG() { return CFG; }, responde, accion, arranca, siguiente, resuelve, podio, saleIntro, ponJugadores, importa, abreAj, cierraAj, LISTA: () => LISTA, TPL: () => TPL, CAM };
-/* modo DEMO de la consola: el puntero no hace falta, se contesta solo */
-window.MSBOT = () => null;
+/* v35.3 · modo DEMO de la consola: VERDAD o MENTIRA se juega solo. Sale de la portada, empieza la ronda y cada jugador contesta a su ritmo (acierta unas tres de cada cuatro);
+   la sala solo sigue el puntero, que va a la respuesta elegida. Nunca dispara: el «fuego» de la sala no toca nada aquí */
+{ let tb = 0, tq = -1, ya = {}, x = .5; window.MSBOT = () => { const n = performance.now();
+  try { if (E.pausa) return { x, y: .62, f: 0 };
+    if (E.fase === 'intro') saleIntro();
+    else if ((E.fase === 'ini' || E.fase === 'reglas') && n - tb > 2500) { tb = n; arranca(); }
+    else if ((E.fase === 'res' && E.t > 2.6) || (E.fase === 'anun' && E.t > 1.6)) accion();
+    else if (E.fase === 'preg') { const q = E.Q[E.i]; if (tq !== E.i) { tq = E.i; ya = {}; x = .5; }
+      J.forEach((j, k) => { if (j.r >= 0 || ya[j.k]) return; if (E.t < 1.3 + ((k * 7 + E.i * 3) % 5) * .5) return; ya[j.k] = 1; const lado = Math.random() < .75 ? q.ok : 1 - q.ok; responde(j.k, lado === 0 ? -1 : 1, 'demo'); if (k === 0) x = lado === 0 ? .27 : .73; }); } } catch (e) {}
+  return { x: x + Math.sin(n / 900) * .02, y: .62, f: 0 }; }; }
 </script>
 </body>
 </html>
