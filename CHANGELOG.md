@@ -2,6 +2,12 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v35.2
+- **Modo DEMO automático y con todos los juegos:** el DEMO SHOW ya no tiene una lista fija. Sale del catálogo de la estantería, con cada juego y cada escena o modalidad (PALOTERAPIA y PUNTERÍA por escenas, CITY RUNNER y DUSTY RUN, ENCESTA en BALLHOP, BASKET y CALLE, TV SHOW, TRACA, LA PARED, BURBUJAS…). Un juego nuevo con su carátula entra solo en la demo. LA FORTUNA no sale nunca, porque repartiría premios.
+- **Juegos de la demo:** en AJUSTES → Modo demo hay una casilla por juego o modalidad, todas marcadas de serie. Se puede desmarcar lo que no se quiera ver; los juegos nuevos entran marcados. MARCAR TODOS y RESTABLECER las vuelven a marcar todas.
+- **Se pone sola:** viene activada y empieza a los 6 minutos sin que nadie toque nada en la sala (se puede cambiar: de 30 segundos a 10 minutos). Cada demo baraja el orden y evita dos seguidos del mismo juego.
+- **Se corta con cualquier cosa:** una tecla (también Escape), un toque, el ratón, un móvil enlazado o un mando de juego. Si alguien sale del juego, la demo se acaba en vez de pasar al siguiente.
+
 ## Cambios de la v35.1
 - **TV SHOW · EL GRAN SHOW ya se juega** (THE BIG SHOW · EL GRAN SHOW): el concurso por bloques del plató de Mevi, unos 6 minutos.
   - **Bloque 1 · LA CADENA:** Mevi da un tema (cosas de una feria, animales de la granja, instrumentos, la playa…) y cada concursante dice cosas de ese tema contra el reloj (50 s en FÁCIL, 40 en MEDIO, 30 en DIFÍCIL). Cada respuesta válida vale 10 más que la anterior (10, 20, 30…); repetir una ya dicha devuelve la cadena a 10. Vale el singular y el plural. Se escribe en el móvil o con el teclado; en FÁCIL se elige entre tres palabras. Doce temas por idioma (`packs/gran/cadena.js`).

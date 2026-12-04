@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v35.2**
+**Versión actual: v35.3**
 
 ## Cómo se juega
 
@@ -51,11 +51,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v35.2)
-- **Modo DEMO automático y con todos los juegos:** el DEMO SHOW ya no tiene una lista fija. Sale del catálogo de la estantería, con cada juego y cada escena o modalidad (PALOTERAPIA y PUNTERÍA por escenas, CITY RUNNER y DUSTY RUN, ENCESTA en BALLHOP, BASKET y CALLE, TV SHOW, TRACA, LA PARED, BURBUJAS…). Un juego nuevo con su carátula entra solo en la demo. LA FORTUNA no sale nunca, porque repartiría premios.
-- **Juegos de la demo:** en AJUSTES → Modo demo hay una casilla por juego o modalidad, todas marcadas de serie. Se puede desmarcar lo que no se quiera ver; los juegos nuevos entran marcados. MARCAR TODOS y RESTABLECER las vuelven a marcar todas.
-- **Se pone sola:** viene activada y empieza a los 6 minutos sin que nadie toque nada en la sala (se puede cambiar: de 30 segundos a 10 minutos). Cada demo baraja el orden y evita dos seguidos del mismo juego.
-- **Se corta con cualquier cosa:** una tecla (también Escape), un toque, el ratón, un móvil enlazado o un mando de juego. Si alguien sale del juego, la demo se acaba en vez de pasar al siguiente.
+## Cambios de la versión actual (v35.3)
+- **Modo DEMO: tres juegos más se juegan solos de verdad.**
+  - **TV SHOW:** sale de la portada, empieza VERDAD o MENTIRA y cada jugador contesta a su ritmo (acierta unas tres de cada cuatro); el puntero va a la respuesta elegida y la ronda avanza sola, con su pregunta comodín.
+  - **GRAFFER:** pinta en el muro trazo a trazo una estrella, una espiral, un corazón y una ola, con el spray apretado mientras dibuja; en cada vuelta las formas se desplazan un poco.
+  - **MEVILAND:** salta el pergamino y las esperas de la presentación, y juega su piloto automático, que elige puerta en la plaza y apunta y acierta en cada sala.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).

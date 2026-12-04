@@ -164,6 +164,7 @@ Object.assign(TX.en, { seguro: 'Are you sure?', gira: 'Turn your phone sideways 
 Object.assign(TX.ca, { seguro: 'Segur?', gira: 'Gira el mòbil per jugar', tocaPerga: 'Toca el pergamí!' });
 const ORDEN_T = ['fantasia', 'absurdo', 'golosinas', 'feria'];
 const PAL = ['#ff3b4f', '#ffd23f', '#35d46a', '#3b8cff', '#a65cff', '#ff7ad1'];
+let DEMO = false;   /* v35.3 · en el modo DEMO de la sala juega su piloto automático */
 const BOT = /[?&]bot=1/.test(location.search), RAPIDO = /[?&]rapido=1/.test(location.search);
 const J = { modo: 1, llaves: [], pts: 0, combo: 0, patos: 0, salasOk: 0, salasN: 0, tierra: null, cola: [], patoEn: {}, nombres: [], t0: 0, fase: 'carga', primera: true };
 const necesarias = () => J.modo + 2;
@@ -504,7 +505,7 @@ function suma(n) { J.pts = Math.max(0, Math.round(J.pts + n)); pintaHud(); manda
 function selecciona(objs, seg, f, hover) { MU.sel = { objs, seg, f, hover, id: null, k: 0, bt: 0 }; }
 function pasaSel(dt) {
   const S = MU.sel; if (!S) return;
-  if (BOT) { S.bt += dt; if (S.bt > 1.2) { const o = S.objs.find(o => o.userData.sel !== undefined && !o.userData.no); if (o) { MU.sel = null; S.f(o.userData.sel, o); return; } } }
+  if (BOT || DEMO) { S.bt += dt; if (S.bt > 1.2) { const o = S.objs.find(o => o.userData.sel !== undefined && !o.userData.no); if (o) { MU.sel = null; S.f(o.userData.sel, o); return; } } }
   const h = apunta(S.objs), o = h && deQuien(h.object, 'sel'), id = o && !o.userData.no ? o.userData.sel : null;
   if (id !== S.id) { S.id = id; S.k = 0; if (S.hover) S.hover(id, o); if (id !== null) fx('clic', .4); }
   if (id !== null) { if (PTR.tactil) S.k = PTR.toca ? 1 : 0; else { S.k += dt / S.seg; if (PTR.toca) S.k = 1; } retiAnillo(S.k);   /* v18.59 · con el dedo solo se abre al tocar: si no, la mirilla se quedaba donde se levantó el dedo y abría sola las puertas nuevas */ if (S.k >= 1) { MU.sel = null; retiAnillo(0); if (S.hover) S.hover(null); S.f(id, o); } }
@@ -855,11 +856,11 @@ function sala(id) {
 }
 function pasoSala(dt) {
   const S = J.sala; if (!S) return; const { ctx, r } = S; S.t += dt;
-  if (S.fase === 'intro') { r.previa && r.previa(dt, S.t); if (S.t > (BOT ? .6 : Math.max(3.4, (VOZ.tFin - performance.now()) / 1000 + S.t - .4))) { S.fase = 'cuenta'; S.t = 0; S.c = -1; } return; }
+  if (S.fase === 'intro') { r.previa && r.previa(dt, S.t); if (S.t > ((BOT || DEMO) ? .6 : Math.max(3.4, (VOZ.tFin - performance.now()) / 1000 + S.t - .4))) { S.fase = 'cuenta'; S.t = 0; S.c = -1; } return; }
   if (S.fase === 'cuenta') { const c = Math.floor(S.t / .75); if (c !== S.c) { S.c = c; if (c < 3) { grito(String(3 - c), 600); sint(nota(72), .15, 'square', .08); } else { grito(t('ya'), 700); sint(nota(84), .3, 'square', .1); S.fase = 'juego'; S.t = 0; r.empieza && r.empieza(); } } r.previa && r.previa(dt, S.t); return; }
   if (S.fase === 'juego') {
     const left = S.dur - S.t; crono(left);
-    if (BOT) bot(S, dt);
+    if (BOT || DEMO) bot(S, dt);
     ctx.h = apunta(ctx.objs.concat(S.patoObj ? [S.patoObj] : [])); ctx.down = PTR.down;
     if (PTR.toca) { const po = ctx.h && deQuien(ctx.h.object, 'pato'); if (po) cogePato(S, po); else r.toca(ctx.h); }
     r.paso(dt, S.t);
@@ -869,7 +870,7 @@ function pasoSala(dt) {
     if (left <= 0) return finSala(false);
     return;
   }
-  if (S.fase === 'fin') { r.previa && r.previa(dt, S.t); if (S.t > (BOT ? .8 : 3.2)) { S.fase = 'x'; siguiente(); } }
+  if (S.fase === 'fin') { r.previa && r.previa(dt, S.t); if (S.t > ((BOT || DEMO) ? .8 : 3.2)) { S.fase = 'x'; siguiente(); } }
 }
 function finSala(ok) {
   const S = J.sala, resto = Math.max(0, S.dur - S.t); S.fase = 'fin'; S.t = 0; retiAnillo(0); J.salasN++; S.r.fin && S.r.fin(ok); if (S.patoObj) { MU.g.remove(S.patoObj); S.patoObj = null; }
@@ -1235,7 +1236,7 @@ function final() {
           let tb = 0; anim((dt, tt) => { tb += dt; if (tb > 3 && nieve.length < (LITE ? 120 : 320)) for (let i = 0; i < 4; i++) { const s = new T.Sprite(new T.SpriteMaterial({ map: TEX.chispa, color: '#ffffff', transparent: true, depthWrite: false })); const z = rnd(.06, .16); s.scale.set(z, z, 1); s.position.set(rnd(-12, 12), rnd(8, 15), rnd(-14, 10)); g.add(s); nieve.push({ s, v: rnd(.4, .9), f: rnd(0, 6) }); }
             nieve.forEach(n => { n.s.position.y -= n.v * dt; n.s.position.x += Math.sin(tt + n.f) * dt * .3; if (n.s.position.y < 0) n.s.position.y = 14; });
             esf.material.opacity = clamp((tb - 6) * .05, 0, .16); });
-          setTimeout(() => { if (J.fase === 'final') viaje(new T.Vector3(0, 14, 44), new T.Vector3(0, 2, -2), 7, () => {}); }, BOT ? 100 : 6500);
+          setTimeout(() => { if (J.fase === 'final') viaje(new T.Vector3(0, 14, 44), new T.Vector3(0, 2, -2), 7, () => {}); }, (BOT || DEMO) ? 100 : 6500);
         } }
     }
     }; if (tipo === 'bola') { plaza({ noche: true, radio: 15 }); monta(); } else patioCastillo({ f: monta, publico: tipo !== 'desfile' });
@@ -1364,5 +1365,5 @@ function portada() {
   window.__PORTADA = true;
 }
 /* v24.0 · MODO DEMO: la consola pregunta aquí adónde apuntar (0..1) y si toca pulsar. Empieza la partida sola y va barriendo la escena con el puntero */
-{ let tb = 0; window.MSBOT = () => { const n = performance.now(); try { if (J.fase === 'menu' && n - tb > 3000) { tb = n; empieza(J.modo); } } catch (e) {}
-  return { x: .5 + .34 * Math.sin(n / 1700), y: .52 + .12 * Math.sin(n / 1100), f: 1, cada: 1300 }; }; }
+{ let tb = 0; window.MSBOT = () => { const n = performance.now(); DEMO = true; try { if (J.fase === 'menu' && n - tb > 3000) { tb = n; empieza(J.modo); } } catch (e) {}
+  return { x: PTR.x, y: PTR.y, d: PTR.down, f: 0 }; }; }   /* v35.3 · el piloto apunta y dispara; la sala solo sigue su puntero */

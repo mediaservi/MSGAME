@@ -79,7 +79,7 @@ function pasaPergamino(dt) {
   const pulsa = PTR.toca; if (pulsa) PTR.toca = false;
   /* v18.59 · un toque basta para entrar (antes hacían falta dos y el primero, al abrirse, no contaba); al acabar de leer, Mevi pide que se toque y, si nadie lo hace, sigue sola */
   if (PG.fin && !PG.pide && PG.t > .6 && !(VOZ.el && !VOZ.el.paused && !VOZ.el.ended)) { PG.pide = true; PG.tp = PG.t; di(t('tocaPerga'), 2200); }
-  if ((pulsa && PG.t > -.6) || (PG.pide && PG.t - PG.tp > 4.5) || (BOT && PG.t > .1)) { PG.on = false; ST.classList.remove('enPerga'); callaVoz(); el.classList.remove('on'); setTimeout(() => { if (!PG.on) el.style.display = ''; }, 650); const f = PG.f; PG.f = null; if (f) f(); }
+  if ((pulsa && PG.t > -.6) || (PG.pide && PG.t - PG.tp > 4.5) || ((BOT || (typeof DEMO !== 'undefined' && DEMO)) && PG.t > .1)) { PG.on = false; ST.classList.remove('enPerga'); callaVoz(); el.classList.remove('on'); setTimeout(() => { if (!PG.on) el.style.display = ''; }, 650); const f = PG.f; PG.f = null; if (f) f(); }
 }
 $('perga').addEventListener('pointerdown', () => { au(); PTR.toca = true; });
 
