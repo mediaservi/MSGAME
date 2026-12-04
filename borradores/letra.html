@@ -122,6 +122,13 @@
   #ops{display:none;flex-direction:column;gap:calc(var(--u)*.8);width:min(100%,calc(var(--u)*44))}
   #ops button{font:400 max(18px,calc(var(--u)*2.6))/1 LG,sans-serif;padding:calc(var(--u)*1.1);letter-spacing:.06em}
   #st.facil #ops{display:flex} #st.facil #tecl,#st.facil #escr{display:none}
+  /* v35.0 · ronda previa de VERDAD o MENTIRA y modo presentador: botones grandes en lugar del teclado */
+  #st.pv #ops,#st.pres #ops{display:flex;flex-direction:row;width:min(100%,calc(var(--u)*56))} #st.pv #ops button,#st.pres #ops button{flex:1 1 0;min-width:0}
+  #st.pv #tecl,#st.pv #escr,#st.pv #acc,#st.pres #tecl,#st.pres #bSalto{display:none}
+  #st.pres.presM #ops{display:none}
+  #st.pv #ops button:first-child,#st.pres #ops button[data-op="0"]{color:#032a30;background:linear-gradient(#a8fbff,#22c6d6 55%,#0b6c78);border-color:#063a42;box-shadow:0 calc(var(--u)*.32) 0 #063a42}
+  #st.pv #ops button:nth-child(2),#st.pres #ops button[data-op="1"]{color:#fff;background:linear-gradient(#ff9cc8,#f0559a 55%,#9b1757);border-color:#5a0a32;box-shadow:0 calc(var(--u)*.32) 0 #5a0a32}
+  #st.pv #insig{font-size:max(18px,calc(var(--u)*2.6))}
   #acc{display:flex;gap:calc(var(--u)*.9);justify-content:center;flex-wrap:wrap}
   #otros{flex:0 1 calc(var(--u)*26);min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*.7);justify-content:center;overflow:auto}
   #st.solo #otros{display:none}
@@ -151,10 +158,11 @@
       <div class="caja"><b data-t="jugadores"></b><div class="fila" id="jugs"></div></div>
       <div class="caja"><b data-t="modo"></b><div class="fila" id="modsel"></div></div>
       <div class="caja"><b data-t="letrasT"></b><div class="fila" id="letsel"></div></div>
+      <div class="caja" id="cExtra"><b data-t="extras"></b><div class="fila" id="extsel"></div></div>
     </div>
     <div class="fila"><button id="bJugar" data-t="jugar"></button><button id="bRes" class="sec" data-t="restablecer"></button><button id="bShow" class="sec">TV SHOW</button></div>
   </div>
-  <div class="pan" id="reglas" role="dialog"><h2 data-t="reglasT"></h2><div class="tarj"><p data-t="reglas1"></p><p data-t="reglas2"></p><p data-t="reglas3"></p></div><button id="bReg" data-t="empezar"></button></div>
+  <div class="pan" id="reglas" role="dialog"><h2 data-t="reglasT"></h2><div class="tarj"><p data-t="reglas1"></p><p data-t="reglas2"></p><p data-t="reglas3"></p><p data-t="reglas4" id="rg4"></p><p data-t="reglas5" id="rg5"></p></div><button id="bReg" data-t="empezar"></button></div>
   <div class="pan" id="juego">
     <div id="cab"><canvas id="mevi" width="160" height="160"></canvas><div id="dice" aria-live="polite"></div><div id="reloj"></div></div>
     <div id="zona">
@@ -173,6 +181,7 @@
 <script src="../lib/msaudio.js?v=30.6"></script>
 <script src="../lib/mevi2d.js?v=12.22"></script>
 <script src="../packs/letra/definiciones.js?v=34.9"></script>
+<script src="../packs/verdad/preguntas.js?v=31.9"></script>
 <script>
 'use strict';
 /* ---------------- textos (es · en · ca) ---------------- */
@@ -181,17 +190,23 @@ const TX = {
     facil: 'Fácil', medio: 'Medio', dificil: 'Difícil', jug: 'Jugador {n}', nvF: 'elige entre 3', nvS: '{n} s', reglasT: 'REGLAS', reglas1: 'Cada estrella del camino tiene una letra y una definición: la respuesta empieza por esa letra o la contiene.',
     reglas2: 'Acierta y la estrella se enciende. Si fallas, se apaga. Con SALTO, la letra vuelve al final de la cola.', reglas3: 'Tu reloj solo corre mientras piensas. 100 puntos por estrella y 500 más si llegas al castillo sin fallos. El comodín de Mevi enseña la segunda letra, una vez.',
     empezar: 'Empezar', pausa: 'PAUSA', seguir: 'Seguir', salir: 'Salir', otra: 'Otra vez', fin: '¡PODIO!', pts: 'pts', empieza: 'Empieza por {l}', contiene: 'Contiene la {l}', salto: 'Salto', comodin: 'Comodín de Mevi', enviar: 'Enviar', borrar: 'Borrar',
-    turno: 'Turno de {n}', bien: '¡Correcto!', era: 'Era {w}', tiempo: '¡Tiempo!', sinTiempo: 'Sin tiempo', llego: '¡Al castillo sin fallos! +500', estrellas: '{a} de {b}', escribe: 'Escribe la respuesta y pulsa Enviar', elige: 'Elige la respuesta', ya: '¡YA!', primero: '¡{n} se lleva la estrella!', nadie: 'Nadie la acierta', fallaste: 'Has fallado: espera a la siguiente' },
+    turno: 'Turno de {n}', bien: '¡Correcto!', era: 'Era {w}', tiempo: '¡Tiempo!', sinTiempo: 'Sin tiempo', llego: '¡Al castillo sin fallos! +500', estrellas: '{a} de {b}', escribe: 'Escribe la respuesta y pulsa Enviar', elige: 'Elige la respuesta', ya: '¡YA!', primero: '¡{n} se lleva la estrella!', nadie: 'Nadie la acierta', fallaste: 'Has fallado: espera a la siguiente',
+    extras: 'Extras', previa: 'Ronda VERDAD o MENTIRA', presNo: 'Sin presentador', presPant: 'Presenta: pantalla', presJ: 'Presenta: {n}', pvCab: 'VERDAD o MENTIRA · +5 s por acierto', verdad: 'Verdad', mentira: 'Mentira', pvBien: '¡Bien! +5 s', pvMarca: '¿Qué dice {n}?', pvFin: '¡Relojes cargados!', mBien: 'Bien', mMal: 'Mal', voz: 'Contesta en voz alta', marca: 'Quien presenta marca BIEN, MAL o SALTO', presTu: 'Presentas a {n}',
+    reglas4: 'Antes, ronda de VERDAD o MENTIRA: seis frases para cada uno, y cada acierto suma 5 segundos a tu reloj.', reglas5: 'Con presentador se contesta en voz alta, y quien presenta marca BIEN, MAL o SALTO.' },
   en: { titulo: 'LETTER BY LETTER', sub: "A definition for each letter, all the way to Mevi's castle", jugadores: 'Players and level', modo: 'Mode', letrasT: 'Letters', turnos: 'Taking turns', todos: 'All at once', jugar: 'Play!', restablecer: 'Reset',
     facil: 'Easy', medio: 'Medium', dificil: 'Hard', jug: 'Player {n}', nvF: 'pick 1 of 3', nvS: '{n} s', reglasT: 'RULES', reglas1: 'Each star on the path has a letter and a definition: the answer starts with that letter or contains it.',
     reglas2: 'Get it right and the star lights up. Get it wrong and it goes out. With SKIP, the letter goes to the back of the queue.', reglas3: "Your clock only runs while you think. 100 points per star and 500 more if you reach the castle with no mistakes. Mevi's wildcard shows the second letter, once.",
     empezar: 'Start', pausa: 'PAUSE', seguir: 'Continue', salir: 'Exit', otra: 'Play again', fin: 'PODIUM!', pts: 'pts', empieza: 'Starts with {l}', contiene: 'Contains {l}', salto: 'Skip', comodin: "Mevi's wildcard", enviar: 'Send', borrar: 'Delete',
-    turno: "{n}'s turn", bien: 'Correct!', era: 'It was {w}', tiempo: "Time's up!", sinTiempo: 'Out of time', llego: 'To the castle with no mistakes! +500', estrellas: '{a} of {b}', escribe: 'Type the answer and press Send', elige: 'Pick the answer', ya: 'GO!', primero: '{n} takes the star!', nadie: 'Nobody gets it', fallaste: 'Wrong: wait for the next one' },
+    turno: "{n}'s turn", bien: 'Correct!', era: 'It was {w}', tiempo: "Time's up!", sinTiempo: 'Out of time', llego: 'To the castle with no mistakes! +500', estrellas: '{a} of {b}', escribe: 'Type the answer and press Send', elige: 'Pick the answer', ya: 'GO!', primero: '{n} takes the star!', nadie: 'Nobody gets it', fallaste: 'Wrong: wait for the next one',
+    extras: 'Extras', previa: 'TRUE or FALSE round', presNo: 'No host', presPant: 'Host: screen', presJ: 'Host: {n}', pvCab: 'TRUE or FALSE · +5 s for each right answer', verdad: 'True', mentira: 'False', pvBien: 'Right! +5 s', pvMarca: 'What does {n} say?', pvFin: 'Clocks loaded!', mBien: 'Right', mMal: 'Wrong', voz: 'Answer out loud', marca: 'The host marks RIGHT, WRONG or SKIP', presTu: 'You are hosting {n}',
+    reglas4: 'First, a TRUE or FALSE round: six statements each, and every right answer adds 5 seconds to your clock.', reglas5: 'With a host, you answer out loud and the host marks RIGHT, WRONG or SKIP.' },
   ca: { titulo: 'LLETRA A LLETRA', sub: 'Una definició per lletra, fins al castell de la Mevi', jugadores: 'Jugadors i nivell', modo: 'Mode', letrasT: 'Lletres', turnos: 'Per torns', todos: 'Tots alhora', jugar: 'A jugar!', restablecer: 'Restableix',
     facil: 'Fàcil', medio: 'Mitjà', dificil: 'Difícil', jug: 'Jugador {n}', nvF: 'tria entre 3', nvS: '{n} s', reglasT: 'REGLES', reglas1: 'Cada estel del camí té una lletra i una definició: la resposta comença per aquesta lletra o la conté.',
     reglas2: "Encerta i l'estel s'encén. Si falles, s'apaga. Amb SALT, la lletra torna al final de la cua.", reglas3: 'El teu rellotge només corre mentre penses. 100 punts per estel i 500 més si arribes al castell sense errors. El comodí de la Mevi ensenya la segona lletra, una vegada.',
     empezar: 'Comença', pausa: 'PAUSA', seguir: 'Continua', salir: 'Sortir', otra: 'Una altra', fin: 'PODI!', pts: 'pts', empieza: 'Comença per {l}', contiene: 'Conté la {l}', salto: 'Salt', comodin: 'Comodí de la Mevi', enviar: 'Envia', borrar: 'Esborra',
-    turno: 'Torn de {n}', bien: 'Correcte!', era: 'Era {w}', tiempo: 'Temps!', sinTiempo: 'Sense temps', llego: 'Al castell sense errors! +500', estrellas: '{a} de {b}', escribe: 'Escriu la resposta i prem Envia', elige: 'Tria la resposta', ya: 'JA!', primero: "{n} s'emporta l'estel!", nadie: "Ningú l'encerta", fallaste: 'Has fallat: espera la següent' } };
+    turno: 'Torn de {n}', bien: 'Correcte!', era: 'Era {w}', tiempo: 'Temps!', sinTiempo: 'Sense temps', llego: 'Al castell sense errors! +500', estrellas: '{a} de {b}', escribe: 'Escriu la resposta i prem Envia', elige: 'Tria la resposta', ya: 'JA!', primero: "{n} s'emporta l'estel!", nadie: "Ningú l'encerta", fallaste: 'Has fallat: espera la següent',
+    extras: 'Extres', previa: 'Ronda VERITAT o MENTIDA', presNo: 'Sense presentador', presPant: 'Presenta: pantalla', presJ: 'Presenta: {n}', pvCab: 'VERITAT o MENTIDA · +5 s per encert', verdad: 'Veritat', mentira: 'Mentida', pvBien: 'Molt bé! +5 s', pvMarca: 'Què diu {n}?', pvFin: 'Rellotges carregats!', mBien: 'Bé', mMal: 'Malament', voz: 'Contesta en veu alta', marca: 'Qui presenta marca BÉ, MALAMENT o SALT', presTu: 'Presentes {n}',
+    reglas4: 'Abans, ronda de VERITAT o MENTIDA: sis frases per a cadascú, i cada encert suma 5 segons al teu rellotge.', reglas5: 'Amb presentador es contesta en veu alta, i qui presenta marca BÉ, MALAMENT o SALT.' } };
 const JI = MSIDIOMA.juego({ repinta: () => repintaIdioma(), cambia: () => { LG = JI.LG; repintaIdioma(); } }); let LG = JI.LG;
 JI.pide(Object.values(TX[LG] || {}).filter(v => !/\{/.test(v)));
 const T = (k, o) => { let s = (TX[LG] && TX[LG][k]) || TX.es[k] || k; if (o) for (const p in o) s = s.replace('{' + p + '}', o[p]); return JI.U(s); }; document.documentElement.lang = JI.UL;
@@ -205,21 +220,26 @@ const limpia = s => { let o = ''; for (const ch of String(s || '').toUpperCase()
 const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------------- ajustes ---------------- */
-const DEF = { modo: 'turnos', let: 12 }, CLV = 'MSGAME_LETRA_CFG';
+const DEF = { modo: 'turnos', let: 12, prev: true, pres: 'no' }, CLV = 'MSGAME_LETRA_CFG';
 let CFG = Object.assign({}, DEF); try { Object.assign(CFG, JSON.parse(localStorage.getItem(CLV) || '{}')); } catch (e) {}
 if (!['turnos', 'todos'].includes(CFG.modo)) CFG.modo = 'turnos'; if (![8, 12, 16].includes(CFG.let)) CFG.let = 12;
+if (typeof CFG.prev !== 'boolean') CFG.prev = true; if (!(CFG.pres === 'no' || CFG.pres === 'pant' || Number.isInteger(CFG.pres))) CFG.pres = 'no';
+const PV_N = 6, PV_S = 5, PV_RESTA = 30;   /* v35.0 · ronda previa: 6 frases de VERDAD o MENTIRA por jugador, 5 s cada una (7 con presentador); cada acierto, +5 s al reloj, que empieza 30 s más corto */
 const guarda = () => { try { localStorage.setItem(CLV, JSON.stringify(CFG)); } catch (e) {} };
 
 /* ---------------- jugadores ---------------- */
 let LOCAL = 0, J = [];
-function nuevoJ(k, n, c, nv, m) { return { k, n: String(n || T('jug', { n: k + 1 })).slice(0, 14), c: c || PCOL[k % PCOL.length], nv: NIVS.includes(nv) ? nv : 'medio', m: !!m, pts: 0, cola: [], S: [], D: [], banco: 0, com: true, pista: false, fallos: 0, fin: true, txt: '', ops: null, bloq: false, fb: '', sol: '' }; }
+function nuevoJ(k, n, c, nv, m) { return { k, n: String(n || T('jug', { n: k + 1 })).slice(0, 14), c: c || PCOL[k % PCOL.length], nv: NIVS.includes(nv) ? nv : 'medio', m: !!m, pts: 0, cola: [], S: [], D: [], banco: 0, com: true, pista: false, fallos: 0, fin: true, txt: '', ops: null, bloq: false, fb: '', sol: '', pres: false, pvq: [], pvi: 0 }; }
 J = [nuevoJ(0)];
-function ponJugadores(L, a) { const prev = J; J = L.slice(0, 8).map(p => { const o = prev.find(q => q.k === p.i), j = nuevoJ(p.i, p.n, p.c, NVK[p.nv] || p.nv, p.m); if (o) { ['pts', 'cola', 'S', 'D', 'banco', 'com', 'pista', 'fallos', 'fin', 'txt', 'ops', 'bloq'].forEach(q => { j[q] = o[q]; }); if (o.nvTocado) { j.nv = o.nv; j.nvTocado = true; } } return j; });
-  if (Number.isInteger(a)) LOCAL = a; if (!J.length) J = [nuevoJ(0)]; if (E.fase === 'ini') menu(); else if (jugando()) { if (!J.includes(E.act)) pasa(); pintaTodo(); aMoviles(); } }
-const jDe = k => J.find(j => j.k === k);
+function ponJugadores(L, a) { const prev = J; J = L.slice(0, 8).map(p => { const o = prev.find(q => q.k === p.i), j = nuevoJ(p.i, p.n, p.c, NVK[p.nv] || p.nv, p.m); if (o) { ['pts', 'cola', 'S', 'D', 'banco', 'com', 'pista', 'fallos', 'fin', 'txt', 'ops', 'bloq', 'fb', 'sol', 'pres', 'pvq', 'pvi'].forEach(q => { j[q] = o[q]; }); if (o.nvTocado) { j.nv = o.nv; j.nvTocado = true; } } return j; });
+  if (Number.isInteger(a)) LOCAL = a; if (!J.length) J = [nuevoJ(0)]; if (E.act) E.act = jDe(E.act.k) || E.act;   /* v35.0 · el turno sigue con el mismo jugador aunque la sala reenvíe la lista */
+  if (typeof E.pres === 'number' && !jDe(E.pres)) E.pres = 'pant';   /* si se va quien presenta, se marca desde la pantalla */
+  if (E.fase === 'ini') menu(); else if (jugando()) { if (!J.includes(E.act)) { if (E.pv) { E.act = CJ().find(q => q.pvi < PV_N && pvQ(q)) || null; if (E.act) pvPrepara(); else { E.pv = false; pasa(); } } else pasa(); } pintaTodo(); aMoviles(); } }
+const jDe = k => J.find(j => j.k === k), CJ = () => J.filter(j => !j.pres);
+const presJ = () => typeof E.pres === 'number' ? jDe(E.pres) || null : null, presPant = () => E.pres === 'pant', conPres = () => E.pres !== 'no';
 
 /* ---------------- estado y sonido ---------------- */
-const E = { fase: 'ini', pausa: false, cuenta: 0, lg: 'es', letras: [], act: null, i: 0, def: null, S: [], resto: 0, espera: 0, tras: null, finT: 0, habla: 0, todos: false };
+const E = { fase: 'ini', pausa: false, cuenta: 0, lg: 'es', letras: [], act: null, i: 0, def: null, S: [], resto: 0, espera: 0, tras: null, finT: 0, habla: 0, todos: false, pv: false, pt: 0, pres: 'no' };
 const jugando = () => ['cuenta', 'juega'].includes(E.fase);
 let MUDO = false; const mudo = () => MUDO || (EMB && (() => { try { return !!parent.APP_MUTED; } catch (e) { return false; } })());
 let M = null, FX = null; const TEMA = ['disco-619611', '«Carefree Disco Groove (Upbeat)» · 9jackjack8 · Pixabay'];
@@ -231,43 +251,64 @@ function fx(n, o) { if (!au()) return; FX = FX || MSAudio.fx(['../packs/comun/fx
 const POOL = () => (window.LETRA_DEF || {})[E.lg] || {};
 const vale = (d, w) => { w = limpia(w); return !!w && d.slice(2).some(r => limpia(r) === w); };
 function opciones(d, L) { const P = POOL(), mias = (P[L] || []).filter(x => x !== d).map(x => x[2]), otras = baraja([].concat(...Object.values(P)).map(x => x[2]).filter(r => r !== d[2] && !mias.includes(r))); return baraja([d[2]].concat(baraja(mias).concat(otras).slice(0, 2))); }
-function empieza() { if (!EMB) { E.fase = 'reglas'; paneles(); $('bReg').focus(); return; } arranca(); }
+function empieza() { if (!EMB) { const tod = CFG.modo === 'todos' && J.length > 1; $('rg4').style.display = CFG.prev && !tod ? '' : 'none'; $('rg5').style.display = CFG.pres !== 'no' && !tod ? '' : 'none'; E.fase = 'reglas'; paneles(); $('bReg').focus(); return; } arranca(); }
 function arranca() { E.lg = lgPal(); E.todos = CFG.modo === 'todos' && J.length > 1; const P = POOL(), alf = Object.keys(P), n = Math.min(CFG.let, alf.length); E.letras = baraja(alf).slice(0, n).sort((a, b) => a.localeCompare(b, E.lg));
-  J.forEach((j, q) => { j.pts = 0; j.S = Array(n).fill(''); j.cola = E.letras.map((_, i) => i); j.D = E.letras.map(L => { const p = P[L]; return p[(q + Math.floor(Math.random() * p.length)) % p.length]; }); j.banco = BANCO[j.nv]; j.com = true; j.pista = false; j.fallos = 0; j.fin = false; j.txt = ''; j.ops = null; j.bloq = false; j.fb = ''; j.sol = ''; });
+  E.pres = E.todos ? 'no' : CFG.pres; if (typeof E.pres === 'number') { const pj = jDe(E.pres); if (!pj || !pj.m || J.length < 2) E.pres = 'pant'; }   /* v35.0 · presentador: un móvil (que no concursa) o la propia pantalla */
+  const PV = pvPool(); E.pv = !E.todos && CFG.prev && PV.length >= PV_N; let pvk = 0;
+  J.forEach((j, q) => { j.pres = typeof E.pres === 'number' && j.k === E.pres; j.pts = 0; j.S = Array(n).fill(''); j.cola = E.letras.map((_, i) => i); j.D = E.letras.map(L => { const p = P[L]; return p[(q + Math.floor(Math.random() * p.length)) % p.length]; }); j.banco = BANCO[j.nv] - (E.pv ? PV_RESTA : 0); j.com = true; j.pista = false; j.fallos = 0; j.fin = j.pres; j.txt = ''; j.ops = null; j.bloq = false; j.fb = ''; j.sol = '';
+    j.pvi = 0; j.pvq = []; if (E.pv && !j.pres) { for (let r = 0; r < PV_N; r++) j.pvq.push(PV[(pvk++) % PV.length]); } });
   if (E.todos) { const d0 = baraja(J)[0]; E.D = E.letras.map((L, i) => d0.D[i]); E.S = Array(n).fill(null); E.i = -1; }
-  E.act = J[0]; E.espera = 0; E.tras = null; E.fase = 'cuenta'; E.cuenta = 3; musica('empieza'); manda({ t: 'pts', v: 0 }); paneles(); if (E.todos) sigTodos(); else prepara(); pintaTodo(); aMoviles(); }
+  E.act = CJ()[0] || J[0]; E.espera = 0; E.tras = null; E.fase = 'cuenta'; E.cuenta = 3; musica('empieza'); manda({ t: 'pts', v: 0 }); paneles(); if (E.todos) sigTodos(); else if (E.pv) pvPrepara(); else prepara(); pintaTodo(); aMoviles(); }
 const defDe = j => E.cong ? E.cong[0] : E.todos ? E.D[E.i] : j.D[j.cola[0]], letraDe = j => E.cong ? E.cong[1] : E.letras[E.todos ? E.i : j.cola[0]];
-function prepara() { E.cong = null; const j = E.act; if (!j) return; j.txt = ''; j.pista = false; j.fb = ''; j.sol = ''; const d = defDe(j); j.ops = j.nv === 'facil' && d ? opciones(d, letraDe(j)) : null; E.habla = 2.4; }
+function prepara() { E.cong = null; const j = E.act; if (!j) return; j.txt = ''; j.pista = false; j.fb = ''; j.sol = ''; const d = defDe(j); j.ops = j.nv === 'facil' && d && !conPres() ? opciones(d, letraDe(j)) : null; E.habla = 2.4; }
+/* v35.0 · ronda previa de VERDAD o MENTIRA: cada concursante, por turnos, contesta sus seis frases; cada acierto suma 5 s a su reloj */
+const pvPool = () => { const li = { es: 1, en: 2, ca: 3 }[E.lg] || 1; return baraja([].concat(...(window.VM_PACKS || []).map(p => p.q.filter(q => typeof q[0] === 'boolean' && q[li]).map(q => [q[0], q[li]])))); };
+const pvQ = j => j && j.pvq ? j.pvq[j.pvi] : null;
+function pvPrepara() { const j = E.act; if (!j) return; E.cong = null; j.fb = ''; j.sol = ''; j.ops = null; E.pt = PV_S + (conPres() ? 2 : 0); E.habla = 2; }
+function pvResponde(j, v) { if (!E.pv || E.fase !== 'juega' || E.pausa || E.espera > 0 || !j || j !== E.act || j.fb) return; const q = pvQ(j); if (q) pvCierra(j, v === q[0], false); }
+function pvCierra(j, ok, tarde) { const q = pvQ(j); if (!q) return; j.fb = ok ? 'ok' : 'ko'; j.sol = T(q[0] ? 'verdad' : 'mentira');
+  if (ok) { j.banco += 5; fx('magia-acierto', { v: .6 }); aviso(T('pvBien'), 'ok'); } else { fx('pop-grave', { v: .5 }); aviso((tarde ? T('tiempo') + ' · ' : '') + T('era', { w: j.sol }), 'ko'); } pintaTodo(); aMoviles(); pausita(ok ? .9 : 1.6, pvSig); }
+function pvSig() { const j = E.act; if (!j) return; j.pvi++; j.fb = ''; j.sol = ''; if (j.pvi < PV_N && pvQ(j)) { pvPrepara(); pintaTodo(); aMoviles(); return; }
+  const C = CJ(), sig = C.slice(C.indexOf(j) + 1).find(q => q.pvi < PV_N && pvQ(q)); if (sig) { E.act = sig; pvPrepara(); pintaTodo(); aMoviles(); return; }
+  E.pv = false; E.act = C.find(q => !q.fin) || C[0]; prepara(); aviso(T('pvFin'), 'ok'); fx('sorpresa', { v: .6 }); E.fase = 'cuenta'; E.cuenta = 3; paneles(); pintaTodo(); aMoviles(); }
 function sigTodos() { E.i++; if (E.i >= E.letras.length) { podio(); return; } E.resto = T_TODOS; J.forEach(j => { j.txt = ''; j.bloq = false; j.pista = false; j.fb = ''; j.sol = ''; j.ops = j.nv === 'facil' ? opciones(E.D[E.i], E.letras[E.i]) : null; }); E.habla = 2.4; }
 function pausita(seg, f) { E.espera = seg; E.tras = f; }
 function responde(j, w) { if (E.fase !== 'juega' || E.pausa || E.espera > 0 || !j || j.fin) return;
   if (E.todos) { if (j.bloq || E.S[E.i] !== null) return; const d = E.D[E.i]; if (!limpia(w)) return;
     if (vale(d, w)) { E.S[E.i] = j.k; j.pts += 100; j.fb = 'ok'; fx('magia-acierto', { v: .7 }); aviso(T('primero', { n: j.n }), 'ok'); manda({ t: 'pts', v: mejor() }); J.forEach(q => { q.sol = d[2]; }); pintaTodo(); aMoviles(); pausita(1.8, () => { sigTodos(); pintaTodo(); aMoviles(); }); }
     else { j.bloq = true; j.fb = 'ko'; j.txt = ''; fx('pop-grave', { v: .5 }); if (J.every(q => q.bloq)) cierraTodos(); else { pintaTodo(); aMovil(j); } } return; }
-  if (j !== E.act) return; if (!limpia(w)) return; const i = j.cola[0], d = j.D[i]; j.sol = d[2]; E.cong = [d, E.letras[i]];
-  if (vale(d, w)) { j.S[i] = 'ok'; j.pts += 100; j.cola.shift(); j.fb = 'ok'; fx('magia-acierto', { v: .7 }); aviso(T('bien'), 'ok'); manda({ t: 'pts', v: mejor() }); pintaTodo(); aMovil(j); pausita(1.1, () => sigue(j, false)); }
+  if (j !== E.act) return; if (!limpia(w)) return; turnoRes(j, vale(j.D[j.cola[0]], w)); }
+function marca(ok) { if (E.fase !== 'juega' || E.pausa || E.espera > 0 || E.pv || E.todos || !conPres() || !E.act || E.act.fin) return; turnoRes(E.act, ok); }   /* v35.0 · quien presenta marca BIEN o MAL */
+function turnoRes(j, ok) { const i = j.cola[0], d = j.D[i]; j.sol = d[2]; E.cong = [d, E.letras[i]];
+  if (ok) { j.S[i] = 'ok'; j.pts += 100; j.cola.shift(); j.fb = 'ok'; fx('magia-acierto', { v: .7 }); aviso(T('bien'), 'ok'); manda({ t: 'pts', v: mejor() }); pintaTodo(); aMovil(j); pausita(1.1, () => sigue(j, false)); }
   else { j.S[i] = 'ko'; j.fallos++; j.cola.shift(); j.fb = 'ko'; fx('pop-grave', { v: .6 }); aviso(T('era', { w: d[2] }), 'ko'); pintaTodo(); aMovil(j); pausita(1.9, () => sigue(j, true)); } }
 function cierraTodos() { const d = E.D[E.i]; E.S[E.i] = -1; J.forEach(q => { q.sol = d[2]; }); aviso(T('nadie') + ' · ' + T('era', { w: d[2] }), 'ko'); fx('pop-grave', { v: .5 }); pintaTodo(); aMoviles(); pausita(2.2, () => { sigTodos(); pintaTodo(); aMoviles(); }); }
-function salta(j) { if (E.fase !== 'juega' || E.pausa || E.espera > 0 || E.todos || j !== E.act || j.cola.length < 1) return; j.cola.push(j.cola.shift()); fx('ruleta-clic', { v: .5 }); sigue(j, true); }
-function comodin(j) { if (E.fase !== 'juega' || E.pausa || E.espera > 0 || !j || !j.com || j.fin || j.nv === 'facil' || (!E.todos && j !== E.act) || (E.todos && j.bloq)) return; const d = defDe(j); if (!d || d[2].length < 2) return; j.com = false; j.pista = true; fx('sorpresa', { v: .6 }); E.habla = 1.6; pintaTodo(); aMovil(j); }
+function salta(j) { if (E.fase !== 'juega' || E.pausa || E.espera > 0 || E.todos || E.pv || j !== E.act || j.cola.length < 1) return; j.cola.push(j.cola.shift()); fx('ruleta-clic', { v: .5 }); sigue(j, true); }
+function comodin(j) { if (E.fase !== 'juega' || E.pausa || E.espera > 0 || E.pv || !j || !j.com || j.fin || j.nv === 'facil' || (!E.todos && j !== E.act) || (E.todos && j.bloq)) return; const d = defDe(j); if (!d || d[2].length < 2) return; j.com = false; j.pista = true; fx('sorpresa', { v: .6 }); E.habla = 1.6; pintaTodo(); aMovil(j); }
 function acaba(j) { if (j.fin) return; j.fin = true; if (!j.cola.length && !j.fallos && j.banco > 0) { j.pts += 500; aviso(T('llego'), 'ok'); fx('victoria', { v: .6 }); manda({ t: 'pts', v: mejor() }); } }
 function sigue(j, cambia) { if (!j.cola.length || j.banco <= 0) acaba(j); const vivos = J.filter(q => !q.fin); if (!vivos.length) { pausita(j.fin && !j.fallos && !j.cola.length ? 1.8 : .2, podio); pintaTodo(); return; }
   if (j.fin || (cambia && vivos.length > 1)) { const n = J.length, de = J.indexOf(j); for (let s = 1; s <= n; s++) { const q = J[(de + s) % n]; if (!q.fin) { E.act = q; break; } } } prepara(); pintaTodo(); aMoviles(); }
 function pasa() { const v = J.filter(q => !q.fin); if (!v.length) { podio(); return; } E.act = v[0]; prepara(); }
 const mejor = () => J.reduce((m, j) => Math.max(m, j.pts), 0);
-function podio() { if (E.fase === 'podio') return; E.fase = 'podio'; E.espera = 0; E.tras = null; musica('final'); fx('victoria', { v: .7 }); const R = J.slice().sort((a, b) => b.pts - a.pts); $('rank').innerHTML = R.map((j, i) => '<div style="--c:' + j.c + '"><b>' + (i + 1) + '</b><span>' + esc(j.n) + '</span><em>' + j.pts + ' ' + esc(T('pts')) + '</em></div>').join(''); paneles(); aMoviles(); try { $('bOtra').focus(); } catch (e) {}
+function podio() { if (E.fase === 'podio') return; E.fase = 'podio'; E.pv = false; E.espera = 0; E.tras = null; musica('final'); fx('victoria', { v: .7 }); const R = CJ().slice().sort((a, b) => b.pts - a.pts); $('rank').innerHTML = R.map((j, i) => '<div style="--c:' + j.c + '"><b>' + (i + 1) + '</b><span>' + esc(j.n) + '</span><em>' + j.pts + ' ' + esc(T('pts')) + '</em></div>').join(''); paneles(); aMoviles(); try { $('bOtra').focus(); } catch (e) {}
   try { MSCRED.ficha(LG, { titulo: T('titulo'), puntos: mejor(), color: '#ffd23f', color2: '#fff4d2', ancho: 20, fuente: 'LG, sans-serif', con: { es: ['Mevi y el camino de estrellas'], en: ['Mevi and the path of stars'], ca: ['La Mevi i el camí d’estels'] },
     refs: { es: ['Los concursos del abecedario con definiciones'], en: ['The alphabet game shows with definitions'], ca: ['Els concursos de l’abecedari amb definicions'] },
     ilus: ['Plató, camino, estrellas y rótulo: dibujados por código · mediaservi'], musica: [TEMA[1]], fx: ['Biblioteca común de MSGAME · Pixabay'], fuentes: ['Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
   manda({ t: 'pts', v: mejor() }); if (EMB) { clearTimeout(E.finT); E.finT = setTimeout(() => { if (E.fase === 'podio') fin2(); }, 30000); } }
-function fin2() { clearTimeout(E.finT); musica('para'); try { MSCRED.quita(); } catch (e) {} apaga(); if (EMB) manda({ t: 'fin', v: mejor(), ps: J.map(j => ({ i: j.k, s: j.pts })) }); else { E.fase = 'ini'; paneles(); } }
+function fin2() { clearTimeout(E.finT); musica('para'); try { MSCRED.quita(); } catch (e) {} apaga(); if (EMB) manda({ t: 'fin', v: mejor(), ps: CJ().map(j => ({ i: j.k, s: j.pts })) }); else { E.fase = 'ini'; paneles(); } }
 function sale() { pausa(false, true); clearTimeout(E.finT); musica('para'); try { MSCRED.quita(); } catch (e) {} apaga(); if (EMB) manda({ t: 'sal' }); else { E.fase = 'ini'; paneles(); } }
 function alShow() { musica('para'); apaga(); location.replace('verdad.html' + (Q ? Q + '&' : '?') + 'menu=1'); }
 function pausa(v, local) { if (!jugando() && v) return; if (E.pausa === v) return; E.pausa = v; try { MSAudio.pausa(v); } catch (e) {} $('pausaP').classList.toggle('on', v); if (v) try { $('bSeg').focus(); } catch (e) {} if (local) manda({ t: 'pausa', v }); }
 
 /* ---------------- móviles ---------------- */
 function aMoviles() { manda({ t: 'ltq', f: jugando() ? 'juega' : E.fase === 'podio' ? 'fin' : 'espera', lg: E.lg }); J.forEach(aMovil); }
-function aMovil(j) { if (!j.m) return; const act = E.fase === 'juega' && !j.fin && (E.todos ? !j.bloq && E.S[E.i] === null : j === E.act), d = jugando() && !j.fin ? defDe(E.todos ? j : E.act || j) : null, L = d ? letraDe(E.todos ? j : E.act) : '', mio = E.todos || j === E.act;
+function aMovil(j) { if (!j.m) return; const P = presJ(), a = E.act, b = { t: 'ltyo', i: j.k, act: false, quien: '', L: '', tp: '', def: '', cab: '', resp: '', pista: '', com: false, salto: false, ops: null, fb: '', sol: '', banco: Math.ceil(j.banco), pts: j.pts, fin: j.fin };
+  /* v35.0 · ronda previa: contesta el concursante en su móvil, o quien presenta marca lo que dice */
+  if (E.pv && jugando() && a) { const q = pvQ(a), yo = P ? j === P : j === a && !conPres(), ve = yo || j === a; manda(Object.assign(b, { act: yo && E.fase === 'juega' && !a.fb, quien: j === a ? '' : a.n, banco: Math.ceil((j.pres ? a : j).banco), pts: (j.pres ? a : j).pts, fin: false, def: yo && q ? q[1] : '', cab: yo ? (P ? T('pvMarca', { n: a.n }) : T('pvCab')) : '', ops: yo ? [T('verdad'), T('mentira')] : null, fb: ve ? a.fb : '', sol: ve ? a.sol : '' })); return; }
+  /* v35.0 · modo presentador: su móvil ve la definición y la respuesta y marca BIEN, MAL, SALTO o el comodín; los concursantes contestan de viva voz */
+  if (j.pres) { const d = a && jugando() && !a.fin ? defDe(a) : null, L = d ? letraDe(a) : ''; manda(Object.assign(b, { act: E.fase === 'juega' && !!d && !a.fb, quien: a && jugando() ? a.n : '', banco: a ? Math.ceil(a.banco) : 0, pts: a && jugando() ? a.pts : 0, fin: E.fase === 'podio', def: d ? d[1] : '', cab: d ? T(d[0] === 'e' ? 'empieza' : 'contiene', { l: L }) + ' · ' + T('presTu', { n: a.n }) : '', resp: d ? d[2] : '', ops: d ? [T('mBien'), T('mMal')] : null, salto: !!d, com: !!d && a.com && a.nv !== 'facil', fb: a && d ? a.fb : '', sol: a && d ? a.sol : '' })); return; }
+  if (conPres() && jugando()) { const yo = a === j && E.fase === 'juega' && !j.fin; manda(Object.assign(b, { quien: a && a !== j ? a.n : '', def: yo ? T('voz') : '', cab: yo ? T('marca') : '', ops: yo ? [] : null, fb: j.fb, sol: j.fb ? j.sol : '' })); return; }
+  const act = E.fase === 'juega' && !j.fin && (E.todos ? !j.bloq && E.S[E.i] === null : j === E.act), d = jugando() && !j.fin ? defDe(E.todos ? j : E.act || j) : null, L = d ? letraDe(E.todos ? j : E.act) : '', mio = E.todos || j === E.act;
   manda({ t: 'ltyo', i: j.k, act, quien: !E.todos && E.act && E.act !== j ? E.act.n : '', L, tp: d ? d[0] : '', def: d && mio ? d[1] : '', pista: mio && j.pista && d ? d[2].slice(0, 2) : '', com: mio && j.com && j.nv !== 'facil', salto: !E.todos, ops: mio && j.ops ? j.ops : null, fb: j.fb, sol: j.fb || (E.todos && E.S[E.i] !== null) ? j.sol : '', banco: E.todos ? Math.ceil(E.resto) : Math.ceil(j.banco), pts: j.pts, fin: j.fin }); }
 function apaga() { manda({ t: 'ltq', f: 'off' }); }
 
@@ -275,9 +316,13 @@ function apaga() { manda({ t: 'ltq', f: 'off' }); }
 function aviso(t, cl) { const a = $('aviso'); a.textContent = t; a.style.color = cl === 'ok' ? '#7dff3b' : cl === 'ko' ? '#ff9c9c' : ''; E.avisoT = 2.4; }
 function paneles() { ['ini', 'reglas', 'podio'].forEach(k => $(k).classList.toggle('on', E.fase === k)); $('juego').classList.toggle('on', jugando()); $('cuenta').classList.toggle('on', E.fase === 'cuenta'); $('pausaP').classList.toggle('on', E.pausa && jugando()); $('ctl').classList.toggle('on', jugando()); st.classList.toggle('jugando', E.fase !== 'ini'); if (E.fase === 'ini') menu(); }
 function boton(h, on, f, cl) { const b = document.createElement('button'); b.type = 'button'; b.className = cl || ('sec' + (on ? ' on' : '')); b.innerHTML = h; if (!cl) b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.onclick = () => { f(); menu(); }; return b; }
-function menu() { const Jg = $('jugs'); Jg.innerHTML = ''; J.forEach(j => { const b = boton('<i></i><span>' + esc(j.n) + '</span><em>' + esc(T(j.nv)) + ' · ' + esc(j.nv === 'facil' ? T('nvF') : T('nvS', { n: BANCO[j.nv] })) + '</em>', true, () => { j.nv = NIVS[(NIVS.indexOf(j.nv) + 1) % 3]; j.nvTocado = true; }, 'sec jg'); b.style.setProperty('--c', j.c); Jg.appendChild(b); });
+function menu() { const Jg = $('jugs'); Jg.innerHTML = ''; J.forEach(j => { const b = boton('<i></i><span>' + esc(j.n) + '</span><em>' + esc(T(j.nv)) + ' · ' + esc(j.nv === 'facil' && CFG.pres === 'no' ? T('nvF') : T('nvS', { n: BANCO[j.nv] - (CFG.prev && !(CFG.modo === 'todos' && J.length > 1) ? PV_RESTA : 0) + (CFG.prev && !(CFG.modo === 'todos' && J.length > 1) ? '+' : '') })) + '</em>', true, () => { j.nv = NIVS[(NIVS.indexOf(j.nv) + 1) % 3]; j.nvTocado = true; }, 'sec jg'); b.style.setProperty('--c', j.c); Jg.appendChild(b); });
   const Mo = $('modsel'); Mo.innerHTML = ''; ['turnos', 'todos'].forEach(k => Mo.appendChild(boton(esc(T(k)), CFG.modo === k, () => { CFG.modo = k; guarda(); })));
   const S = $('letsel'); S.innerHTML = ''; [8, 12, 16].forEach(n => S.appendChild(boton(String(n), CFG.let === n, () => { CFG.let = n; guarda(); })));
+  /* v35.0 · extras de la ficha (solo por turnos): ronda previa de VERDAD o MENTIRA y presentador (nadie, la pantalla o el móvil de un jugador, que no concursa) */
+  const X = $('extsel'), tod = CFG.modo === 'todos' && J.length > 1; X.innerHTML = ''; $('cExtra').style.display = tod ? 'none' : ''; X.appendChild(boton(esc(T('previa')), CFG.prev, () => { CFG.prev = !CFG.prev; guarda(); }));
+  const OP = ['no', 'pant'].concat(J.length > 1 ? J.filter(j => j.m).map(j => j.k) : []), cur = OP.includes(CFG.pres) ? CFG.pres : typeof CFG.pres === 'number' ? 'pant' : 'no';
+  X.appendChild(boton(esc(cur === 'no' ? T('presNo') : cur === 'pant' ? T('presPant') : T('presJ', { n: jDe(cur).n })), cur !== 'no', () => { CFG.pres = OP[(OP.indexOf(cur) + 1) % OP.length]; guarda(); }));
   $('bShow').style.display = EMB || /[?&]show=1/.test(Q) ? '' : 'none'; }
 function repintaIdioma() { document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); }); $('logoIni').innerHTML = logoSVG(); $('logoIni').setAttribute('aria-label', T('titulo')); if (E.fase === 'ini') menu(); else pintaTodo(); }
 const ESTRELLA = (cx, cy, r) => { let p = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .5 : r; p += (i ? 'L' : 'M') + (cx + Math.cos(a) * q).toFixed(1) + ' ' + (cy + Math.sin(a) * q).toFixed(1); } return p + 'Z'; };
@@ -290,41 +335,52 @@ function caminoSVG() { const n = E.letras.length, j = E.act, W = 300, H = 600, P
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M' + P.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'L' + W / 2 + ' 62" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>';
   s += '<g transform="translate(' + (W / 2 - 46) + ' 4)"><path d="M0 70V22h14V8h14v14h36V8h14v14h14v48z" fill="#ffd23f" stroke="#5a3a00" stroke-width="4" stroke-linejoin="round"/><path d="M34 70V50a12 12 0 0 1 24 0v20z" fill="#5a3a00"/></g>';
   for (let i = 0; i < n; i++) { let est, col = '#2d2160', tx = '#fff', op = 1, act = false; if (E.todos) { const g = E.S[i]; if (g === -1) { col = '#221a45'; tx = '#8279ad'; op = .8; } else if (g !== null && g !== undefined) { const q = jDe(g); col = q ? q.c : '#ffd23f'; tx = '#1a1033'; } act = i === E.i && E.fase === 'juega'; }
-    else if (j) { est = j.S[i]; if (est === 'ok') { col = j.c; tx = '#1a1033'; } else if (est === 'ko') { col = '#221a45'; tx = '#8279ad'; op = .8; } act = !j.fin && j.cola[0] === i && E.fase === 'juega'; }
+    else if (j) { est = j.S[i]; if (est === 'ok') { col = j.c; tx = '#1a1033'; } else if (est === 'ko') { col = '#221a45'; tx = '#8279ad'; op = .8; } act = !j.fin && j.cola[0] === i && E.fase === 'juega' && !E.pv; }
     s += '<g' + (act ? ' class="act"' : '') + ' opacity="' + op + '"><path d="' + ESTRELLA(P[i][0], P[i][1], r) + '" fill="' + col + '" stroke="' + (act ? '#3bf3ff' : '#12092e') + '" stroke-width="' + (act ? 4 : 3) + '" stroke-linejoin="round"/><text x="' + P[i][0].toFixed(1) + '" y="' + (P[i][1] + r * .06).toFixed(1) + '" font-size="' + (r * .78).toFixed(1) + '" fill="' + tx + '">' + E.letras[i] + '</text></g>'; }
   return s + '</svg>'; }
 function tecladoHTML() { return FILAS().map((f, y) => '<div>' + f.map((c, xk) => { const esp = c === '<' || c === '>'; return '<button type="button" class="tk' + (esp ? ' an' : '') + '" data-k="' + c + '" data-y="' + y + '" data-x="' + xk + '"' + (esp ? ' aria-label="' + esc(T(c === '<' ? 'borrar' : 'enviar')) + '"' : '') + '>' + (c === '<' ? '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-7-7zm2.3 3.3-1.4 1.4L12.2 12l-2.3 2.3 1.4 1.4 2.3-2.3 2.3 2.3 1.4-1.4L15 12l2.3-2.3-1.4-1.4-2.3 2.3z"/></svg>' : c === '>' ? esc(T('enviar')) : c) + '</button>'; }).join('') + '</div>').join(''); }
-const locJ = () => E.todos ? (jDe(LOCAL) && !jDe(LOCAL).m ? jDe(LOCAL) : J.find(j => !j.m) || null) : (E.act && !E.act.m ? E.act : null);
+const locJ = () => E.todos ? (jDe(LOCAL) && !jDe(LOCAL).m ? jDe(LOCAL) : J.find(j => !j.m) || null) : (E.act && !E.act.m && !E.pv && !conPres() ? E.act : null);
 let teclSig = '';
-function pintaMio() { const a = E.todos ? null : E.act, j = locJ(), ver = E.todos ? J[0] : a, d = ver ? defDe(ver) : null, L = ver ? letraDe(ver) : ''; st.classList.toggle('solo', J.length === 1); st.classList.toggle('facil', !!(j && j.ops));
-  $('dice').innerHTML = d ? '<small>' + esc(T(d[0] === 'e' ? 'empieza' : 'contiene', { l: L })) + '</small>' + esc(d[1]) : ''; $('insig').textContent = L || '';
-  $('quien').innerHTML = !E.todos && a && J.length > 1 ? '<i style="--c:' + a.c + '"></i>' + esc(T('turno', { n: a.n })) : '';
-  const es = $('escr'), src = j || a; es.className = src && src.fb ? src.fb : ''; if (src && src.fb && src.sol) es.textContent = src.sol; else if (j) { const pi = j.pista && d ? d[2].slice(0, 2) : (d && d[0] === 'e' ? L : ''); es.innerHTML = j.txt ? esc(j.txt) : (pi ? '<i>' + esc(pi) + '…</i>' : '<i>…</i>'); } else es.innerHTML = '<i>…</i>';
+function pintaMio() { const a = E.todos ? null : E.act, j = locJ(), ver = E.todos ? J[0] : a, pv = !!(E.pv && a), pr = conPres() && !E.pv && !E.todos, bot = pv || (pr && presPant()), d = ver && !pv ? defDe(ver) : null, L = ver && !pv ? letraDe(ver) : '';
+  st.classList.toggle('solo', CJ().length === 1); st.classList.toggle('pv', pv); st.classList.toggle('pres', pr); st.classList.toggle('presM', pr && !presPant()); st.classList.toggle('facil', !pv && !pr && !!(j && j.ops));
+  if (pv) { const q = pvQ(a); $('dice').innerHTML = '<small>' + esc(T('pvCab')) + '</small>' + esc(q ? q[1] : ''); $('insig').textContent = '+5'; }
+  else { $('dice').innerHTML = d ? '<small>' + esc(T(d[0] === 'e' ? 'empieza' : 'contiene', { l: L })) + '</small>' + esc(d[1]) : ''; $('insig').textContent = L || ''; }
+  $('quien').innerHTML = !E.todos && a && CJ().length > 1 ? '<i style="--c:' + a.c + '"></i>' + esc(T('turno', { n: a.n })) : '';
+  const es = $('escr'), src = j || a, tj = j || (pr ? a : null); es.className = src && src.fb ? src.fb : ''; if (src && src.fb && src.sol) es.textContent = src.sol; else if (tj) { const pi = tj.pista && d ? d[2].slice(0, 2) : (d && d[0] === 'e' ? L : ''); es.innerHTML = tj.txt ? esc(tj.txt) : (pi ? '<i>' + esc(pi) + '…</i>' : '<i>…</i>'); } else es.innerHTML = '<i>…</i>';
   const sig = E.lg + '|' + !!j; if (sig !== teclSig) { teclSig = sig; $('tecl').innerHTML = tecladoHTML(); } $('tecl').style.visibility = j && !j.ops ? '' : 'hidden';
-  const O = $('ops'); O.innerHTML = ''; if (j && j.ops) j.ops.forEach((w, n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = w; b.dataset.op = n; b.onclick = () => responde(j, w); O.appendChild(b); });
-  $('bSalto').style.display = !E.todos && j ? '' : 'none'; $('bCom').style.display = j && j.com && j.nv !== 'facil' ? '' : 'none';
-  if (!(E.avisoT > 0)) { const av = $('aviso'); av.style.color = ''; av.textContent = j ? (j.bloq ? T('fallaste') : T(j.ops ? 'elige' : 'escribe')) : ''; } }
-function pintaOtros() { $('otros').innerHTML = J.map(j => { const ok = E.todos ? E.S.filter(g => g === j.k).length : j.S.filter(s => s === 'ok').length; return '<div class="tj' + (!E.todos && j === E.act ? ' turno' : '') + (j.fin ? ' fin' : '') + '" style="--c:' + j.c + '"><b>' + esc(j.n) + '</b><small>★ ' + esc(T('estrellas', { a: ok, b: E.letras.length })) + (E.todos ? '' : ' · ' + (j.banco > 0 ? Math.ceil(j.banco) + ' s' : esc(T('sinTiempo')))) + ' · ' + j.pts + ' ' + esc(T('pts')) + '</small></div>'; }).join(''); }
+  const O = $('ops'), fi = [...O.children].indexOf(document.activeElement); O.innerHTML = '';
+  const ob = (w, n, f, off) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = w; b.dataset.op = n; b.disabled = !!off; b.onclick = f; O.appendChild(b); };
+  if (pv) { const off = !!a.fb || E.fase !== 'juega'; ob(T('verdad'), 0, () => pvResponde(a, true), off); ob(T('mentira'), 1, () => pvResponde(a, false), off); }
+  else if (pr && presPant()) { const off = !a || a.fin || !!a.fb || E.fase !== 'juega'; ob(T('mBien'), 0, () => marca(true), off); ob(T('mMal'), 1, () => marca(false), off); ob(T('salto'), 2, () => salta(a), off); }
+  else if (j && j.ops) j.ops.forEach((w, n) => ob(w, n, () => responde(j, w)));
+  if (fi >= 0 && O.children[fi] && !O.children[fi].disabled) O.children[fi].focus();   /* v35.0 · el foco del mando de la tele no se pierde al repintar */
+  const cj = pr && presPant() ? a : !pv && !pr ? j : null; $('bSalto').style.display = !E.todos && j && !pv && !pr ? '' : 'none'; $('bCom').style.display = cj && cj.com && cj.nv !== 'facil' ? '' : 'none';
+  if (!(E.avisoT > 0)) { const av = $('aviso'); av.style.color = ''; av.textContent = pv ? (presJ() ? T('pvMarca', { n: a.n }) : '') : pr ? T('voz') + (presPant() ? ' · ' + T('marca') : '') : j ? (j.bloq ? T('fallaste') : T(j.ops ? 'elige' : 'escribe')) : ''; } }
+function pintaOtros() { $('otros').innerHTML = CJ().map(j => { const ok = E.todos ? E.S.filter(g => g === j.k).length : j.S.filter(s => s === 'ok').length; return '<div class="tj' + (!E.todos && j === E.act ? ' turno' : '') + (j.fin ? ' fin' : '') + '" style="--c:' + j.c + '"><b>' + esc(j.n) + '</b><small>★ ' + esc(T('estrellas', { a: ok, b: E.letras.length })) + (E.todos ? '' : ' · ' + (j.banco > 0 ? Math.ceil(j.banco) + ' s' : esc(T('sinTiempo')))) + ' · ' + j.pts + ' ' + esc(T('pts')) + '</small></div>'; }).join(''); }
 function pintaTodo() { if (!jugando()) return; $('camino').innerHTML = caminoSVG(); pintaMio(); pintaOtros(); reloj(); }
-function reloj() { const s = Math.max(0, Math.ceil(E.todos ? E.resto : E.act ? E.act.banco : 0)); $('reloj').textContent = s; $('reloj').classList.toggle('poco', s <= 10 && E.fase === 'juega'); }
+function reloj() { const s = Math.max(0, Math.ceil(E.pv ? E.pt : E.todos ? E.resto : E.act ? E.act.banco : 0)); $('reloj').textContent = s; $('reloj').classList.toggle('poco', s <= (E.pv ? 2 : 10) && E.fase === 'juega'); }
 
 /* ---------------- entrada ---------------- */
 function tecla(c) { const j = locJ(); if (!j || E.fase !== 'juega' || E.pausa || E.espera > 0 || j.ops || j.bloq) return;
   if (c === '<') { if (j.txt.length) { j.txt = j.txt.slice(0, -1); fx('ruleta-clic', { v: .25 }); } } else if (c === '>') { if (j.txt) responde(j, j.txt); return; } else if (j.txt.length < MAXW) { j.txt += c; fx('ruleta-clic', { v: .3 }); } pintaMio(); }
 $('tecl').addEventListener('click', e => { const b = e.target.closest('.tk'); if (b) tecla(b.dataset.k); });
-$('bSalto').onclick = () => { const j = locJ(); if (j) salta(j); }; $('bCom').onclick = () => { const j = locJ(); if (j) comodin(j); };
-function mueveFoco(dx, dy) { const j = locJ(); if (j && j.ops) { const B = [...$('ops').children], k = B.indexOf(document.activeElement); (B[Math.max(0, Math.min(B.length - 1, (k < 0 ? 0 : k + (dy || dx))))] || B[0]).focus(); return; }
+$('bSalto').onclick = () => { const j = locJ(); if (j) salta(j); }; $('bCom').onclick = () => { const j = conPres() && presPant() ? E.act : locJ(); if (j) comodin(j); };
+function mueveFoco(dx, dy) { const j = locJ(); if ((j && j.ops) || E.pv || (conPres() && presPant())) { const B = [...$('ops').children], k = B.indexOf(document.activeElement); (B[Math.max(0, Math.min(B.length - 1, (k < 0 ? 0 : k + (dy || dx))))] || B[0]).focus(); return; }
   const cur = document.activeElement && document.activeElement.classList.contains('tk') ? document.activeElement : null; let y = cur ? +cur.dataset.y : 1, xk = cur ? +cur.dataset.x : 4; if (cur) { const F = FILAS(); y = Math.max(0, Math.min(F.length - 1, y + dy)); xk = Math.max(0, Math.min(F[y].length - 1, xk + dx)); } const b = $('tecl').querySelector('[data-y="' + y + '"][data-x="' + xk + '"]'); if (b) b.focus(); }
 addEventListener('keydown', e => { const k = e.key; if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (k === 'Escape' && jugando()) { e.preventDefault(); pausa(!E.pausa, true); return; } if (E.pausa) return;
   if (E.fase === 'juega') { const j = locJ(); if (/^Arrow/.test(k)) { e.preventDefault(); mueveFoco(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0); return; }
     const ae = document.activeElement, enBot = ae && ae.tagName === 'BUTTON' && ae.offsetParent; if ((k === 'Enter' || k === ' ') && enBot) return;
+    if (E.pv || (conPres() && presPant())) { if (/^[123]$/.test(k)) { const b = $('ops').children[+k - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); } } else if (k === 'Tab' && !E.pv) { e.preventDefault(); salta(E.act); } return; }   /* v35.0 · 1 y 2 = VERDAD y MENTIRA (o BIEN y MAL), 3 o Tab = SALTO */
     if (j && j.ops) { if (/^[123]$/.test(k) && j.ops[+k - 1]) { e.preventDefault(); responde(j, j.ops[+k - 1]); } return; }
     if (k === 'Enter') { e.preventDefault(); tecla('>'); return; } if (k === 'Backspace') { e.preventDefault(); tecla('<'); return; } if (k === 'Tab') { e.preventDefault(); if (j) salta(j); return; }
     const c = limpia(k); if (k.length === 1 && c.length === 1) { e.preventDefault(); if (enBot) ae.blur(); tecla(c); } return; }
   if ((k === 'Enter' || k === ' ') && E.fase === 'reglas') { e.preventDefault(); arranca(); } }, true);
 addEventListener('message', e => { const m = e.data; if (!m || typeof m !== 'object' || e.source !== parent) return;
-  if (m.t === 'pal') { const j = jDe(m.i | 0); if (!j) return; if (m.w === '#S') salta(j); else if (m.w === '#C') comodin(j); else responde(j, m.w); }
+  if (m.t === 'pal') { const j = jDe(m.i | 0); if (!j) return; const vm = [T('verdad'), T('mentira')].indexOf(m.w);
+    if (j.pres) { if (E.pv) { if (vm >= 0) pvResponde(E.act, vm === 0); } else if (m.w === '#S') salta(E.act); else if (m.w === '#C') comodin(E.act); else if (m.w === T('mBien')) marca(true); else if (m.w === T('mMal')) marca(false); return; }   /* v35.0 · el móvil de quien presenta */
+    if (conPres()) return; if (E.pv) { if (vm >= 0) pvResponde(j, vm === 0); return; }
+    if (m.w === '#S') salta(j); else if (m.w === '#C') comodin(j); else responde(j, m.w); }
   else if (m.t === 'pos') { if (E.fase === 'juega') mueveFoco(m.v < 0 ? -1 : 1, 0); }
   else if (m.t === 'fire') { if (E.fase === 'juega') { const b = document.activeElement; if (b && b.tagName === 'BUTTON' && $('mio').contains(b)) b.click(); } else if (E.fase === 'ini') empieza(); else if (E.fase === 'reglas') arranca(); }
   else if (m.t === 'pausa') pausa(!!m.v, false);
@@ -342,15 +398,16 @@ function bucle(n) { const dt = Math.min(.1, (n - ult) / 1000); ult = n; tm += dt
     if (E.fase === 'cuenta') { const a = Math.ceil(E.cuenta); E.cuenta -= dt; const b = Math.ceil(E.cuenta); $('cuenta').textContent = b > 0 ? b : T('ya'); if (b !== a && b > 0) fx('ruleta-clic', { v: .5 }); if (E.cuenta <= -.5) { E.fase = 'juega'; paneles(); pintaTodo(); aMoviles(); } }
     else if (E.fase === 'juega') {
       if (E.espera > 0) { E.espera -= dt; if (E.espera <= 0 && E.tras) { const f = E.tras; E.tras = null; f(); } }
+      else if (E.pv) { if (E.act && !E.act.fb) { const s0 = Math.ceil(E.pt); E.pt -= dt; if (Math.ceil(E.pt) !== s0) { reloj(); if (E.pt <= 3 && E.pt > 0) fx('ruleta-clic', { v: .3 }); } if (E.pt <= 0) pvCierra(E.act, false, true); } }
       else if (E.todos) { const s0 = Math.ceil(E.resto); E.resto -= dt; if (Math.ceil(E.resto) !== s0) { reloj(); if (E.resto <= 5 && E.resto > 0) fx('ruleta-clic', { v: .35 }); } if (E.resto <= 0 && E.S[E.i] === null) cierraTodos(); }
       else if (E.act && !E.act.fin) { const j = E.act, s0 = Math.ceil(j.banco); j.banco -= dt; if (Math.ceil(j.banco) !== s0) { reloj(); pintaOtros(); if (j.banco <= 10 && j.banco > 0) fx('ruleta-clic', { v: .35 }); } if (j.banco <= 0) { j.banco = 0; E.cong = [defDe(j), letraDe(j)]; aviso(T('tiempo'), 'ko'); fx('pop-grave', { v: .6 }); j.fb = 'ko'; j.sol = ''; pintaTodo(); pausita(1.4, () => sigue(j, true)); } }
-      envT += dt; if (envT > 1) { envT = 0; J.forEach(j => { if (j.m && (E.todos || j === E.act)) aMovil(j); }); } }
+      envT += dt; if (envT > 1) { envT = 0; J.forEach(j => { if (j.m && (E.todos || j === E.act || j.pres)) aMovil(j); }); } }
     if (E.habla > 0) E.habla -= dt; if (E.avisoT > 0) { E.avisoT -= dt; if (E.avisoT <= 0 && jugando()) pintaMio(); } }
   if (jugando()) { mx.clearRect(0, 0, 160, 160); try { MEVI2D.cabeza(mx, 80, 84, 62, tm, E.habla > 0, null); } catch (e) {} }
   requestAnimationFrame(bucle); }
 $('puerta').innerHTML = puertaSVG(); repintaIdioma(); paneles(); manda({ t: 'jugpide' });
 if (/[?&]ya=1/.test(Q)) arranca();
-window.LT = { E, J: () => J, responde, salta, comodin, tecla, CFG, arranca, defDe, ponJugadores };
+window.LT = { E, J: () => J, responde, salta, comodin, tecla, CFG, arranca, defDe, ponJugadores, pvResponde, marca, pvQ };
 requestAnimationFrame(bucle);
 </script>
 </body>
