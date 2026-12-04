@@ -2,6 +2,12 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v34.6
+- **Mevi tiene 16 gestos nuevos:** asiente, tímida, aburrida, aplaude, emoción, contenta, ríe, mira alrededor, triste, niega, duda, baila, sorpresa, habla (dos distintos) y se balancea. Son animaciones de Mixamo revisadas una a una sobre su cuerpo: solo han entrado las que no le meten las manos en la cabeza ni en el tronco (se han descartado once, entre ellas Arm Stretching, Cheering, Hip Hop Dancing y Blow A Kiss). Van dentro de `packs/comun/mevi/mevi.glb` (23 animaciones en total).
+- **TV SHOW · Mevi ya no repite siempre lo mismo:** cada fase tiene su bolsa de gestos (espera, explicar, pregunta, anuncio, acierto y fallo) y no sale dos veces el mismo hasta agotarla; entre gesto y gesto vuelve al reposo.
+- **Sala · Mevi varía mientras espera:** cada postura de la sala rota ahora entre cuatro gestos distintos.
+- **Juego nuevo · BURBUJAS** (sección «Juegos», junto a LA PARED): revienta burbujas con el cuerpo delante de la cámara, con el móvil, con el dedo en la pantalla o con el mando. Burbujas normales (10 puntos), doradas y rápidas (50), globos con confeti (20) y la gigante que regala Mevi (100, con lluvia de burbujas); lluvia al ritmo de la música y aviso de los últimos segundos. 1–4 jugadores a la vez, tres niveles, modo fácil (basta pasar por encima), modo libre para showroom y logo propio en las burbujas. Dirección directa `/burbujas/` y `?juego=burbujas`. Está en beta para revisión de Josep.
+
 ## Cambios de la v34.5
 - **TV SHOW · los tres concursos que vienen:** el menú anuncia ahora LETRA A LETRA (una definición por letra: acierta o salta, contra el reloj), LA CLAVE (deducir la palabra oculta con pistas de letras) y EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi), elegidos por Josep. Sustituyen a los tres provisionales de la v34.4.
 
