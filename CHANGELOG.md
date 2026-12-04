@@ -2,6 +2,15 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v35.1
+- **TV SHOW · EL GRAN SHOW ya se juega** (THE BIG SHOW · EL GRAN SHOW): el concurso por bloques del plató de Mevi, unos 6 minutos.
+  - **Bloque 1 · LA CADENA:** Mevi da un tema (cosas de una feria, animales de la granja, instrumentos, la playa…) y cada concursante dice cosas de ese tema contra el reloj (50 s en FÁCIL, 40 en MEDIO, 30 en DIFÍCIL). Cada respuesta válida vale 10 más que la anterior (10, 20, 30…); repetir una ya dicha devuelve la cadena a 10. Vale el singular y el plural. Se escribe en el móvil o con el teclado; en FÁCIL se elige entre tres palabras. Doce temas por idioma (`packs/gran/cadena.js`).
+  - **Bloque 2 · LA PRUEBA:** 30 segundos de otro juego de MSGAME dentro del concurso, uno detrás de otro: BURBUJAS o LA PARED, al azar en cada partida. El móvil pasa a ser el mando de ese juego mientras dura la prueba. Lo que se gana se suma (hasta 300 puntos).
+  - **Bloque 3 · LA SUBASTA DE MEVI:** quien va primero elige una de tres cajas, cada una con una pista en verso. Dentro hay un buen premio (150), el premio estrella (400) o el patito de PATOPESCA (0). Antes de abrir, Mevi ofrece puntos por plantarse o la opción de cambiar de caja. El segundo y el tercero eligen después entre las que quedan.
+  - **Modo presentador:** en LA CADENA se contesta de viva voz y quien presenta marca VALE, REPETIDA o NO VALE, desde la pantalla o desde su móvil (y no concursa).
+  - Podio con los puntos de cada bloque y créditos.
+- **La sala:** el juego que va dentro de un concurso también sale en las paredes de la sala inmersiva.
+
 ## Cambios de la v35.0
 - **TV SHOW · LETRA A LETRA, ronda previa de VERDAD o MENTIRA:** antes del camino de estrellas, cada concursante contesta por turnos seis frases de VERDAD o MENTIRA (5 segundos cada una) y cada acierto suma 5 segundos a su reloj. Con la ronda puesta, el reloj de partida es 30 s más corto (120 en FÁCIL, 90 en MEDIO y 60 en DIFÍCIL), así que acertarlas todas deja el tiempo de siempre. Se contesta en el móvil, tocando la pantalla, con las teclas 1 y 2 o con las flechas del mando. Viene puesta; se quita en EXTRAS.
 - **Modo presentador:** el concursante contesta de viva voz y quien presenta marca BIEN, MAL o SALTO (y el comodín de Mevi). Puede presentar la pantalla (tres botones grandes, también con las teclas 1, 2 y 3 o el mando de la tele) o el móvil de un jugador, que deja de concursar: su móvil ve la definición y la respuesta, y en la ronda previa marca lo que dice cada concursante. Los móviles de los concursantes enseñan «Contesta en voz alta». Quien presenta no sale en el podio.
