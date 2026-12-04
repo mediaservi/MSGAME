@@ -633,9 +633,9 @@ function bucle(n) { const dt = Math.min(.05, (n - ult) / 1000); ult = n; camara(
 function paneles() { ['intro', 'ini', 'reglas', 'fin'].forEach(k => $(k).classList.toggle('on', E.fase === k || (k === 'fin' && E.fase === 'podio'))); if (E.fase === 'ini') { menu(); if (CFG.cam) abreCam(); } }
 function boton(html, on, fn, cls) { const b = document.createElement('button'); b.type = 'button'; b.className = (cls || 'sec') + (on ? ' on' : ''); b.innerHTML = html; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.onclick = () => { fn(); guarda(); menu(); }; return b; }
 /* v34.4 · TV SHOW: los concursos del cartucho. De momento se juega VERDAD o MENTIRA; los otros tres salen anunciados (PRONTO) con su descripción */
-const CONCS = [['vom', 'sub', true], ['letra', 'dLetra', false], ['clave', 'dClave', false], ['gran', 'dGran', false]]; let concT = 0;
-function concursos() { const C = $('concs'); C.innerHTML = ''; CONCS.forEach(([k, d, ok]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sec conc' + (ok ? ' on' : ''); b.innerHTML = '<span>' + esc(T(k)) + '</span>' + (ok ? '' : '<small>' + esc(T('pronto')) + '</small>'); b.setAttribute('aria-pressed', ok ? 'true' : 'false'); if (!ok) b.setAttribute('aria-disabled', 'true');
-    b.onclick = () => { clearTimeout(concT); $('concD').textContent = ok ? T(d) : T(k) + ' · ' + T(d) + ' · ' + T('pronto'); if (!ok) concT = setTimeout(() => { $('concD').textContent = T('sub'); }, 3200); }; C.appendChild(b); }); $('concD').textContent = T('sub'); }
+const CONCS = [['vom', 'sub', true], ['letra', 'dLetra', false], ['clave', 'dClave', 'clave.html'], ['gran', 'dGran', false]]; let concT = 0;   /* v34.8 · LA CLAVE ya se juega: abre su propia página dentro del mismo marco */
+function concursos() { const C = $('concs'); C.innerHTML = ''; CONCS.forEach(([k, d, ok]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sec conc' + (ok === true ? ' on' : ''); b.innerHTML = '<span>' + esc(T(k)) + '</span>' + (ok ? '' : '<small>' + esc(T('pronto')) + '</small>'); b.setAttribute('aria-pressed', ok === true ? 'true' : 'false'); if (!ok) b.setAttribute('aria-disabled', 'true');
+    b.onclick = () => { if (typeof ok === 'string') { musica('para'); calla(); location.replace(ok + (location.search ? location.search.replace(/[?&]menu=1/, '') : '')); return; } clearTimeout(concT); $('concD').textContent = ok ? T(d) : T(k) + ' · ' + T(d) + ' · ' + T('pronto'); if (!ok) concT = setTimeout(() => { $('concD').textContent = T('sub'); }, 3200); }; C.appendChild(b); }); $('concD').textContent = T('sub'); }
 function menu() { concursos(); const Jg = $('jugs'); Jg.innerHTML = '';
   J.forEach(j => { const b = boton('<i></i><span>' + esc(j.n) + '</span><em>' + esc(T(j.nv)) + (CFG.eq && J.length > 1 ? ' · ' + esc(T(j.eq ? 'der' : 'izq')) : '') + '</em>', true, () => { if (CFG.eq && J.length > 1) j.eq = 1 - j.eq; else { j.nv = NIVS[(NIVS.indexOf(j.nv) + 1) % 3]; j.nvTocado = true; } }, 'sec jg'); b.style.setProperty('--c', j.c); Jg.appendChild(b); });
   const ops = opcionesPack(); if (!ops.includes(CFG.pack)) CFG.pack = 'mezcla'; $('pk').textContent = nomPack(CFG.pack);
@@ -685,7 +685,7 @@ $('ajCsv').onclick = () => { const q = s => '"' + String(s).replace(/"/g, '""') 
 
 /* ---------------- arranque ---------------- */
 document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); }); $('logoIni').innerHTML = logoSVG();
-tam(); paneles(); if (/[?&]ya=1/.test(location.search)) { saleIntro(); empieza(); }
+tam(); paneles(); if (/[?&]menu=1/.test(location.search)) saleIntro(); if (/[?&]ya=1/.test(location.search)) { saleIntro(); empieza(); }
 document.fonts && document.fonts.ready.then(() => { FONDO = null; });
 requestAnimationFrame(bucle);
 /* pruebas: window.VM da acceso al estado */

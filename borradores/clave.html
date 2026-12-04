@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script>/* MSGAME · silencio (v18.90; v18.93: sin promesas falsas; en línea desde la v18.92: ningún archivo bloquea el primer pintado) · GPL-3.0 · mediaservi.com
+   Cuando la página deja de verse (pestaña en segundo plano, pantalla o proyector en reposo, app de la tele cerrada),
+   se calla TODO al momento: se suspenden los contextos de audio y se pausan los <audio>/<video>, también los creados con new Audio().
+   Mientras sigue sin verse, nada puede volver a sonar (un temporizador que cambie de pista queda en espera).
+   Al volver a verse, suena otra vez solo lo que estaba sonando. Escrito en ES5 para cualquier navegador. */
+(function () {
+  if (window.__msSilencio) return; window.__msSilencio = true;
+  var ctxs = [], medios = [], parados = [], ctxParados = [], espera = [];
+  var oculto = function () { return document.visibilityState === 'hidden' || document.hidden === true; };
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (AC) {
+    var W = function (a) { var c = arguments.length ? new AC(a) : new AC(); ctxs.push(c); return c; };
+    W.prototype = AC.prototype; try { Object.setPrototypeOf(W, AC); } catch (e) {}
+    window.AudioContext = W; if (window.webkitAudioContext) window.webkitAudioContext = W;
+    var res = AC.prototype.resume;
+    if (res) AC.prototype.resume = function () { var c = this; if (oculto()) { if (ctxParados.indexOf(c) < 0) ctxParados.push(c); return new Promise(function (ok, ko) { espera.push(function () { res.call(c).then(ok, ko); }); }); } return res.apply(c, arguments); };   /* v18.93 · oculta, la promesa espera a que la página se vea (nunca se resuelve en falso: un «reanuda hasta que suene» se quedaba dando vueltas sin fin) */
+  }
+  var HM = window.HTMLMediaElement && HTMLMediaElement.prototype, play = HM && HM.play;
+  if (play) HM.play = function () {
+    if (medios.indexOf(this) < 0) medios.push(this);
+    if (oculto()) { var el = this; return new Promise(function (ok, ko) { espera.push(function () { try { var p = play.call(el); if (p && p.then) p.then(ok, ko); else ok(); } catch (e) { ko(e); } }); }); }
+    return play.apply(this, arguments);
+  };
+  function calla() {
+    for (var i = 0; i < ctxs.length; i++) { var c = ctxs[i]; try { if (c.state === 'running') { if (ctxParados.indexOf(c) < 0) ctxParados.push(c); c.suspend(); } } catch (e) {} }
+    var todos = medios.slice(), dom = document.querySelectorAll ? document.querySelectorAll('audio,video') : [];
+    for (var j = 0; j < dom.length; j++) if (todos.indexOf(dom[j]) < 0) todos.push(dom[j]);
+    for (var k = 0; k < todos.length; k++) { var m = todos[k]; try { if (!m.paused) { if (parados.indexOf(m) < 0) parados.push(m); m.pause(); } } catch (e) {} }
+  }
+  function vuelve() {
+    if (oculto()) return;
+    var c = ctxParados; ctxParados = [];
+    for (var i = 0; i < c.length; i++) { try { if (c[i].state === 'suspended' && res) res.call(c[i]).catch(function () {}); } catch (e) {} }
+    var w = espera; espera = []; for (var j = 0; j < w.length; j++) { try { w[j](); } catch (e) {} }
+    var p = parados; parados = [];
+    for (var k = 0; k < p.length; k++) { try { var r = play.call(p[k]); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  }
+  document.addEventListener('visibilitychange', function () { if (oculto()) calla(); else vuelve(); }, true);
+  window.addEventListener('pagehide', calla, true);
+  document.addEventListener('freeze', calla, true);
+  window.addEventListener('pageshow', vuelve, true);
+  window.MSSILENCIO = { calla: calla, vuelve: vuelve };
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>LA CLAVE · TV SHOW · MSGAME</title>
+<!-- TV SHOW · LA CLAVE: la puerta del castillo de Mevi tiene un candado de letras y la palabra es la contraseña.
+     Se sabe cuántas letras tiene y la primera. Tras cada intento, llave de oro (letra en su sitio), llave de plata (está, en otro sitio) o nada.
+     Todos a la vez: cada móvil con su tablero en privado; la pantalla grande solo enseña cuántas llaves de oro lleva cada uno.
+     Plató, puerta, candado, llaves y rótulo dibujados por código en el propio juego · MSGAME · mediaservi.com · GPL-3.0 -->
+<style>
+  @font-face{font-family:LG;src:url(../fuentes/luckiest-guy.woff2) format("woff2")}
+  @font-face{font-family:BSC;src:url(../fuentes/barlow-semi-condensed-700.woff2) format("woff2")}
+  @font-face{font-family:BS6;src:url(../fuentes/barlow-semi-condensed-600.woff2) format("woff2")}
+  html,body{margin:0;height:100%;background:#120a2e;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;font-family:BSC,"Segoe UI",Arial,sans-serif;color:#fff}
+  #st{position:absolute;inset:0;overflow:hidden;--u:max(5.2px,calc(min(100vw,177.78vh)/100));background:radial-gradient(ellipse at 50% 108%,#ff7a3c 0%,#b3306f 26%,#4a1d7a 55%,#160b3a 100%)}
+  #st::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 72% 12%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 44% 30%,rgba(255,255,255,.6) 0 1px,transparent 2px),radial-gradient(circle at 88% 34%,rgba(255,255,255,.7) 0 1px,transparent 2px),radial-gradient(circle at 8% 44%,rgba(255,255,255,.6) 0 1px,transparent 2px);pointer-events:none}
+  #puerta{position:absolute;left:50%;bottom:0;height:86%;aspect-ratio:1000/900;transform:translateX(-50%);opacity:.5;pointer-events:none;transition:opacity .5s}
+  #st.jugando #puerta{opacity:.2}
+  .pan{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.1);padding:max(52px,calc(var(--u)*1.6)) calc(var(--u)*1.6) calc(var(--u)*1.6);box-sizing:border-box;text-align:center}
+  .pan.on{display:flex}
+  .logo{width:min(56vw,96vh,720px);height:auto;filter:drop-shadow(0 0 1.4vh rgba(255,210,63,.45))}
+  .sub{font:400 max(15px,calc(var(--u)*1.9))/1.15 LG,sans-serif;letter-spacing:.03em;color:#ffe9a8;text-shadow:0 0 calc(var(--u)*.8) rgba(255,180,60,.5)}
+  .fila{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.9);align-items:center;justify-content:center}
+  .caja{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.5);padding:calc(var(--u)*.6) calc(var(--u)*1);border-radius:calc(var(--u)*1);background:rgba(10,6,40,.55);border:calc(var(--u)*.14) solid rgba(255,255,255,.2);min-width:0}
+  .caja>b{font:700 max(11px,calc(var(--u)*1.1))/1 BSC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e2d5ff}
+  button{font:700 max(13px,calc(var(--u)*1.45))/1 BSC,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3a2300;background:linear-gradient(#fff6c9,#ffd23f 55%,#e09a12);border:calc(var(--u)*.2) solid #5a3a00;border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.4);box-shadow:0 calc(var(--u)*.32) 0 #5a3a00;cursor:pointer;min-height:40px;min-width:44px}
+  button:hover,button:focus-visible{outline:calc(var(--u)*.28) solid #3bf3ff;outline-offset:calc(var(--u)*.18)}
+  button.sec{color:#ece4ff;background:linear-gradient(#4a2f8f,#27165c);border-color:#120a30;box-shadow:0 calc(var(--u)*.32) 0 #120a30}
+  button.sec.on{color:#3a2300;background:linear-gradient(#fff6c9,#ffd23f 55%,#e09a12);border-color:#5a3a00;box-shadow:0 calc(var(--u)*.32) 0 #5a3a00}
+  button.jg{display:flex;flex-direction:column;gap:calc(var(--u)*.3);align-items:center;padding:calc(var(--u)*.5) calc(var(--u)*.8);min-width:calc(var(--u)*8);max-width:max(132px,calc(var(--u)*14))}
+  button.jg i{display:block;width:calc(var(--u)*2.2);height:calc(var(--u)*.5);border-radius:99px;background:var(--c)}
+  button.jg span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  button.jg em{font-style:normal;font-size:max(11px,calc(var(--u)*1.15));opacity:.85}
+  #jugs{max-height:calc(var(--u)*13);overflow:auto}
+  #reglas p{margin:0;max-width:min(92vw,calc(var(--u)*64));font:700 max(16px,calc(var(--u)*1.75))/1.35 BSC,sans-serif;color:#fff}
+  #reglas .tarj{display:flex;flex-direction:column;gap:calc(var(--u)*.8);background:rgba(10,6,40,.7);border:calc(var(--u)*.2) solid #ffd23f;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.3) calc(var(--u)*2)}
+  .sub,.tj b,#rank div,#quien,#ronda,h2,#cuenta{text-transform:uppercase}
+  h2{margin:0;font:400 max(26px,calc(var(--u)*3.4))/1 LG,sans-serif;color:#ffd23f}
+  .ley{display:flex;gap:calc(var(--u)*1.6);justify-content:center;flex-wrap:wrap;font:700 max(13px,calc(var(--u)*1.3))/1 BSC,sans-serif}
+  .ley span{display:flex;align-items:center;gap:calc(var(--u)*.5)}
+  .ley i{display:inline-flex;align-items:center;justify-content:center;width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);min-width:26px;min-height:26px;border-radius:18%;font:400 max(15px,calc(var(--u)*1.7))/1 LG,sans-serif;font-style:normal}
+  #pausaP{background:rgba(8,4,30,.8);z-index:15}
+  #ctl{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));display:none;gap:8px;z-index:20}
+  #ctl.on{display:flex}
+  #ctl button{width:48px;height:48px;min-width:48px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(10,6,40,.72);border:2px solid rgba(255,255,255,.7);box-shadow:none}
+  #ctl svg{width:24px;height:24px}
+  #ctl .mud{display:none} #ctl.mudo .son{display:none} #ctl.mudo .mud{display:block}
+  /* ---- partida ---- */
+  #juego{justify-content:flex-start;gap:calc(var(--u)*.8);padding-top:max(8px,calc(var(--u)*.8))}
+  #cab{display:flex;align-items:center;gap:calc(var(--u)*1.2);width:100%;max-width:calc(var(--u)*96);padding-right:116px;box-sizing:border-box}
+  #mevi{flex:none;width:calc(var(--u)*7);height:calc(var(--u)*7);min-width:54px;min-height:54px}
+  #dice{flex:1 1 0;min-width:0;text-align:left;background:#fff;color:#27165c;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.7) calc(var(--u)*1.2);font:700 max(14px,calc(var(--u)*1.7))/1.2 BSC,sans-serif;position:relative}
+  #dice::before{content:"";position:absolute;left:calc(var(--u)*-.9);top:50%;margin-top:calc(var(--u)*-.7);border:calc(var(--u)*.7) solid transparent;border-right-color:#fff;border-left:0}
+  #ronda{flex:none;font:400 max(15px,calc(var(--u)*1.9))/1 LG,sans-serif;color:#ffd23f;white-space:nowrap}
+  #reloj{flex:none;font:400 max(22px,calc(var(--u)*3.2))/1 LG,sans-serif;color:#fff;min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
+  #reloj.poco{color:#ff6b6b}
+  #barra{width:100%;max-width:calc(var(--u)*96);height:max(6px,calc(var(--u)*.6));border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;flex:none}
+  #barra i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd23f,#ff7a3c);border-radius:99px;transform-origin:left}
+  #zona{flex:1 1 0;min-height:0;width:100%;max-width:calc(var(--u)*96);display:flex;gap:calc(var(--u)*1.6);align-items:stretch;justify-content:center}
+  #mio{flex:1 1 0;min-width:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.8)}
+  #st.local #mio{display:flex}
+  #quien{font:700 max(15px,calc(var(--u)*1.8))/1 BSC,sans-serif;letter-spacing:.04em;display:flex;align-items:center;gap:.5em}
+  #quien i{width:1.6em;height:.4em;border-radius:99px;background:var(--c)}
+  #tab{display:grid;gap:calc(var(--k)*.12);--k:calc(var(--u)*5)}
+  .cel{width:var(--k);height:var(--k);border-radius:14%;display:flex;align-items:center;justify-content:center;font:400 calc(var(--k)*.62)/1 LG,sans-serif;background:rgba(10,6,40,.6);border:calc(var(--k)*.045) solid rgba(255,255,255,.28);box-sizing:border-box;color:#fff}
+  .cel.o,.ley i.o,.tk.o{background:linear-gradient(#fff3b0,#ffd23f 50%,#d99a10);border-color:#7a5200;color:#3a2300}
+  .cel.p,.ley i.p,.tk.p{background:linear-gradient(#ffffff,#cfd8e6 50%,#8c9ab0);border-color:#4a5568;color:#1c2433}
+  .cel.n,.ley i.n,.tk.n{background:#241a4d;border-color:#3b2d70;color:#9d93c7}
+  .cel.pista{color:rgba(255,210,63,.55)}
+  .cel.act{border-color:#3bf3ff;box-shadow:0 0 calc(var(--k)*.2) rgba(59,243,255,.5)}
+  #tab.mal{animation:mal .35s}
+  @keyframes mal{20%{transform:translateX(-1.2%)}40%{transform:translateX(1.2%)}60%{transform:translateX(-.8%)}80%{transform:translateX(.8%)}}
+  .cel.gira{animation:gira .45s both}
+  @keyframes gira{0%{transform:scaleY(1)}45%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+  #aviso{min-height:1.3em;font:700 max(13px,calc(var(--u)*1.4))/1.2 BSC,sans-serif;color:#ffb3b3}
+  #tecl{display:flex;flex-direction:column;gap:calc(var(--u)*.45);align-items:center;width:100%}
+  #tecl div{display:flex;gap:calc(var(--u)*.4);justify-content:center;width:100%}
+  .tk{flex:0 1 calc(var(--u)*4.4);min-width:0;min-height:max(38px,calc(var(--u)*4.4));padding:0;font:400 max(15px,calc(var(--u)*2))/1 LG,sans-serif;letter-spacing:0;color:#fff;background:linear-gradient(#5a3fa3,#33206f);border:calc(var(--u)*.16) solid #120a30;border-radius:calc(var(--u)*.7);box-shadow:0 calc(var(--u)*.26) 0 #120a30}
+  .tk.an{flex-basis:calc(var(--u)*8.4);font:700 max(12px,calc(var(--u)*1.3))/1 BSC,sans-serif;color:#3a2300;background:linear-gradient(#fff6c9,#ffd23f 55%,#e09a12);border-color:#5a3a00;box-shadow:0 calc(var(--u)*.26) 0 #5a3a00}
+  .tk svg{width:55%;height:55%;display:block;margin:auto}
+  #otros{flex:1 1 0;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--u)*22)),1fr));gap:calc(var(--u)*.9);align-content:center;overflow:auto}
+  #st.local #otros{flex:0 1 calc(var(--u)*30)}
+  #st.local.solo #otros{display:none}
+  .tj{background:rgba(10,6,40,.66);border:calc(var(--u)*.16) solid var(--c);border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*.8) calc(var(--u)*1);display:flex;flex-direction:column;gap:calc(var(--u)*.5);align-items:center;min-width:0}
+  .tj b{font:700 max(15px,calc(var(--u)*1.9))/1.05 BSC,sans-serif;letter-spacing:.04em;color:var(--c);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tj .ll{display:flex;gap:calc(var(--u)*.35)}
+  .tj .ll i{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);min-width:20px;min-height:20px;border-radius:16%;background:rgba(255,255,255,.1);border:calc(var(--u)*.12) solid rgba(255,255,255,.25);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:400 max(13px,calc(var(--u)*1.6))/1 LG,sans-serif;font-style:normal;color:#3a2300}
+  .tj .ll i.o{background:linear-gradient(#fff3b0,#ffd23f 50%,#d99a10);border-color:#7a5200}
+  .tj .in{display:flex;gap:calc(var(--u)*.3)}
+  .tj .in i{width:calc(var(--u)*.9);height:calc(var(--u)*.9);min-width:8px;min-height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+  .tj .in i.u{background:#fff}
+  .tj small{font:700 max(12px,calc(var(--u)*1.25))/1.1 BSC,sans-serif;color:#e2d5ff;min-height:1.1em}
+  .tj.ok{box-shadow:0 0 calc(var(--u)*1.6) rgba(255,210,63,.6)} .tj.ok small{color:#ffd23f}
+  .tj.ko{opacity:.72}
+  .tj.turno{outline:calc(var(--u)*.3) solid #3bf3ff}
+  #cuenta{background:rgba(8,4,30,.55);font:400 max(60px,calc(var(--u)*16))/1 LG,sans-serif;color:#ffd23f;text-shadow:0 .06em 0 #5a3a00;z-index:12}
+  #podio{background:rgba(8,4,30,.6)}
+  #rank{display:flex;flex-direction:column;gap:calc(var(--u)*.6);width:min(92vw,calc(var(--u)*50));max-height:52vh;overflow:auto}
+  #rank div{display:flex;align-items:center;gap:calc(var(--u)*1);background:rgba(10,6,40,.75);border-left:calc(var(--u)*.7) solid var(--c);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.7) calc(var(--u)*1.2);font:400 max(17px,calc(var(--u)*2.2))/1 LG,sans-serif}
+  #rank div span{font:700 1em/1.05 BSC,sans-serif;letter-spacing:.04em;flex:1 1 0;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #rank div:first-child{background:linear-gradient(90deg,rgba(255,210,63,.35),rgba(10,6,40,.75))}
+  #rank em{font-style:normal;color:#ffd23f}
+  @media (max-aspect-ratio:1/1){.logo{width:min(90vw,48vh)}.caja{width:100%;box-sizing:border-box}.pan{gap:8px}#zona{flex-direction:column;align-items:center}#st.local #otros{flex:0 0 auto;width:100%;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));max-height:22vh}#tab{--k:min(calc(var(--u)*13),calc((100vw - 40px)/6.8),6.2vh)}.tk{flex-basis:9.2vw;min-height:44px;font-size:18px}.tk.an{flex-basis:15vw;font-size:12px}#tecl div{gap:1vw}#cab{padding-right:0;flex-wrap:wrap;padding-top:52px}#mevi{width:48px;height:48px;min-width:48px;min-height:48px}.tj{padding:6px 8px;gap:4px}}
+  @media (max-height:560px) and (min-aspect-ratio:1/1){.logo{width:min(38vw,44vh)}.pan{gap:6px;padding-top:44px}.sub{display:none}#tab{--k:min(calc(var(--u)*4),8.4vh)}.tk{min-height:0;height:9.4vh}#mevi{width:44px;height:44px;min-width:44px;min-height:44px}#juego{gap:4px}#quien{display:none}#dice{font-size:13px;padding:4px 10px}#aviso{min-height:0;font-size:12px}}
+</style>
+</head>
+<body>
+<div id="st">
+  <svg id="puerta" viewBox="0 0 1000 900" aria-hidden="true"></svg>
+  <div class="pan on" id="ini">
+    <svg class="logo" id="logoIni" viewBox="0 0 1000 330" role="img" aria-label="LA CLAVE"></svg>
+    <div class="sub" data-t="sub"></div>
+    <div class="ley"><span><i class="o">A</i><b data-t="leyO"></b></span><span><i class="p">A</i><b data-t="leyP"></b></span><span><i class="n">A</i><b data-t="leyN"></b></span></div>
+    <div class="fila">
+      <div class="caja"><b data-t="jugadores"></b><div class="fila" id="jugs"></div></div>
+      <div class="caja"><b data-t="rondas"></b><div class="fila" id="ronsel"></div></div>
+      <div class="caja"><b data-t="tiempoT"></b><div class="fila" id="tiesel"></div></div>
+    </div>
+    <div class="fila"><button id="bJugar" data-t="jugar"></button><button id="bRes" class="sec" data-t="restablecer"></button><button id="bShow" class="sec">TV SHOW</button></div>
+  </div>
+  <div class="pan" id="reglas" role="dialog"><h2 data-t="reglasT"></h2><div class="tarj"><p data-t="reglas1"></p><p data-t="reglas2"></p><p data-t="reglas3"></p></div><button id="bReg" data-t="empezar"></button></div>
+  <div class="pan" id="juego">
+    <div id="cab"><canvas id="mevi" width="160" height="160"></canvas><div id="dice" aria-live="polite"></div><div id="ronda"></div><div id="reloj"></div></div>
+    <div id="barra"><i></i></div>
+    <div id="zona">
+      <div id="mio"><div id="quien"></div><div id="tab"></div><div id="aviso" aria-live="assertive"></div><div id="tecl"></div></div>
+      <div id="otros"></div>
+    </div>
+  </div>
+  <div class="pan" id="cuenta"></div>
+  <div class="pan" id="podio"><h2 data-t="fin"></h2><div id="rank"></div><div class="fila"><button id="bOtra" data-t="otra"></button><button id="bSal" class="sec" data-t="salir"></button></div></div>
+  <div class="pan" id="pausaP" role="dialog"><h2 data-t="pausa"></h2><div class="fila"><button id="bSeg" data-t="seguir"></button><button id="bMenu" class="sec" data-t="salir"></button></div></div>
+  <div id="ctl"><button type="button" id="bPau" aria-label="Pausa"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button type="button" id="bMud" aria-label="Sonido"><svg class="son" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8M18 6a8.2 8.2 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="mud" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+</div>
+<script src="../lib/idioma.js?v=18.60"></script>
+<script src="../lib/creditos.js?v=23.6"></script>
+<script src="../lib/msaudio.js?v=30.6"></script>
+<script src="../lib/mevi2d.js?v=12.22"></script>
+<script src="../packs/clave/palabras.js?v=34.8"></script>
+<script>
+'use strict';
+/* ---------------- textos (es · en · ca) ---------------- */
+const TX = {
+  es: { titulo: 'LA CLAVE', sub: 'La palabra es la contraseña del castillo de Mevi', leyO: 'En su sitio', leyP: 'Está, en otro sitio', leyN: 'No está', jugadores: 'Jugadores y nivel', rondas: 'Palabras', tiempoT: 'Tiempo por palabra', jugar: '¡A jugar!', restablecer: 'Restablecer',
+    facil: 'Fácil', medio: 'Medio', dificil: 'Difícil', jug: 'Jugador {n}', letras: '{n} letras', reglasT: 'REGLAS', reglas1: 'La puerta tiene un candado de letras. Sabes cuántas letras tiene la palabra y cuál es la primera.', reglas2: 'Tras cada intento: llave de oro si la letra está en su sitio, de plata si está en otro sitio.',
+    reglas3: 'Menos intentos y más rapidez, más puntos. A mitad de tiempo, Mevi regala una letra a quien va por detrás.', empezar: 'Empezar', ronda: 'PALABRA {n} DE {t}', pausa: 'PAUSA', seguir: 'Seguir', salir: 'Salir', otra: 'Otra vez', fin: '¡PODIO!', pts: 'pts',
+    dEmpieza: 'Empieza por {l} y tiene {n} letras. ¡A por ella!', dVarias: '¡Cada uno con su palabra! Mirad vuestro móvil.', dRegalo: '¡Regalo! Una letra para quien va por detrás.', dAbre: '¡{n} abre la puerta!', dTiempo: '¡Tiempo!', dEra: 'La clave era {w}', dEran: 'Las claves eran {w}', dQueda: '¡Quedan 20 segundos!',
+    noDic: 'Esa palabra no está en el diccionario', faltan: 'Faltan letras', enviar: 'Enviar', borrar: 'Borrar', turno: 'Turno de {n}', abierta: '¡Abierta! +{p}', cerrada: 'Sin abrir', intento: 'Intento {a} de {b}', pensando: 'Pensando…', listos: '¿Listos?', ya: '¡YA!', oro: 'llaves de oro' },
+  en: { titulo: 'THE KEY WORD', sub: "The word is the password to Mevi's castle", leyO: 'Right place', leyP: 'In the word, wrong place', leyN: 'Not in the word', jugadores: 'Players and level', rondas: 'Words', tiempoT: 'Time per word', jugar: 'Play!', restablecer: 'Reset',
+    facil: 'Easy', medio: 'Medium', dificil: 'Hard', jug: 'Player {n}', letras: '{n} letters', reglasT: 'RULES', reglas1: 'The door has a letter lock. You know how many letters the word has and which one comes first.', reglas2: 'After each try: a gold key if the letter is in its place, a silver key if it is somewhere else.',
+    reglas3: 'Fewer tries and more speed, more points. At half time, Mevi gives a letter to whoever is behind.', empezar: 'Start', ronda: 'WORD {n} OF {t}', pausa: 'PAUSE', seguir: 'Continue', salir: 'Exit', otra: 'Play again', fin: 'PODIUM!', pts: 'pts',
+    dEmpieza: 'It starts with {l} and has {n} letters. Go for it!', dVarias: 'Each of you has a word! Look at your phone.', dRegalo: 'A gift! One letter for whoever is behind.', dAbre: '{n} opens the door!', dTiempo: "Time's up!", dEra: 'The key word was {w}', dEran: 'The key words were {w}', dQueda: '20 seconds left!',
+    noDic: 'That word is not in the dictionary', faltan: 'Letters missing', enviar: 'Send', borrar: 'Delete', turno: "{n}'s turn", abierta: 'Open! +{p}', cerrada: 'Not opened', intento: 'Try {a} of {b}', pensando: 'Thinking…', listos: 'Ready?', ya: 'GO!', oro: 'gold keys' },
+  ca: { titulo: 'LA CLAU', sub: 'La paraula és la contrasenya del castell de la Mevi', leyO: 'Al seu lloc', leyP: 'Hi és, en un altre lloc', leyN: 'No hi és', jugadores: 'Jugadors i nivell', rondas: 'Paraules', tiempoT: 'Temps per paraula', jugar: 'A jugar!', restablecer: 'Restableix',
+    facil: 'Fàcil', medio: 'Mitjà', dificil: 'Difícil', jug: 'Jugador {n}', letras: '{n} lletres', reglasT: 'REGLES', reglas1: 'La porta té un cadenat de lletres. Saps quantes lletres té la paraula i quina és la primera.', reglas2: "Després de cada intent: clau d'or si la lletra és al seu lloc, de plata si és en un altre lloc.",
+    reglas3: 'Menys intents i més rapidesa, més punts. A mig temps, la Mevi regala una lletra a qui va per darrere.', empezar: 'Comença', ronda: 'PARAULA {n} DE {t}', pausa: 'PAUSA', seguir: 'Continua', salir: 'Sortir', otra: 'Una altra', fin: 'PODI!', pts: 'pts',
+    dEmpieza: 'Comença per {l} i té {n} lletres. Som-hi!', dVarias: 'Cadascú amb la seva paraula! Mireu el mòbil.', dRegalo: 'Regal! Una lletra per a qui va per darrere.', dAbre: '{n} obre la porta!', dTiempo: 'Temps!', dEra: 'La clau era {w}', dEran: 'Les claus eren {w}', dQueda: 'Queden 20 segons!',
+    noDic: 'Aquesta paraula no és al diccionari', faltan: 'Falten lletres', enviar: 'Envia', borrar: 'Esborra', turno: 'Torn de {n}', abierta: 'Oberta! +{p}', cerrada: 'Sense obrir', intento: 'Intent {a} de {b}', pensando: 'Pensant…', listos: 'A punt?', ya: 'JA!', oro: "claus d'or" } };
+const JI = MSIDIOMA.juego({ repinta: () => repintaIdioma(), cambia: () => { LG = JI.LG; repintaIdioma(); } }); let LG = JI.LG;
+JI.pide(Object.values(TX[LG] || {}).filter(v => !/\{/.test(v)));
+const T = (k, o) => { let s = (TX[LG] && TX[LG][k]) || TX.es[k] || k; if (o) for (const p in o) s = s.replace('{' + p + '}', o[p]); return JI.U(s); }; document.documentElement.lang = JI.UL;
+const Q = location.search, EMB = /[?&]emb=1/.test(Q), manda = m => { if (EMB) try { parent.postMessage(m, location.origin); } catch (e) {} };
+const $ = id => document.getElementById(id), st = $('st'), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PCOL = ['#ff5a5a', '#3bf3ff', '#7dff3b', '#ffd23f', '#ff8ad8', '#b79bff', '#ffa24a', '#9be8c4'], NIVS = ['facil', 'medio', 'dificil'], NVK = { easy: 'facil', normal: 'medio', hard: 'dificil' };
+const NV = { facil: { L: 4, N: 6 }, medio: { L: 5, N: 5 }, dificil: { L: 6, N: 5 } };
+const lgPal = () => (['es', 'en', 'ca'].includes(LG) ? LG : 'es');
+const FILAS = () => [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'], ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'].concat(lgPal() === 'es' ? ['Ñ'] : lgPal() === 'ca' ? ['Ç'] : []), ['<', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '>']];
+const limpia = s => { let o = ''; for (const ch of String(s || '').toUpperCase()) { if (ch === 'Ñ' || ch === 'Ç') { o += ch; continue; } const d = ch.normalize('NFD').replace(/[̀-ͯ]/g, ''); if (/^[A-Z]$/.test(d)) o += d; } return o; };
+
+/* ---------------- ajustes ---------------- */
+const DEF = { ron: 3, seg: 120 }, CLV = 'MSGAME_CLAVE_CFG';
+let CFG = Object.assign({}, DEF); try { Object.assign(CFG, JSON.parse(localStorage.getItem(CLV) || '{}')); } catch (e) {}
+if (![3, 5, 8].includes(CFG.ron)) CFG.ron = 3; if (![90, 120, 180].includes(CFG.seg)) CFG.seg = 120;
+const guarda = () => { try { localStorage.setItem(CLV, JSON.stringify(CFG)); } catch (e) {} };
+
+/* ---------------- jugadores ---------------- */
+let LOCAL = 0, J = [];
+function nuevoJ(k, n, c, nv, m) { return { k, n: String(n || T('jug', { n: k + 1 })).slice(0, 14), c: c || PCOL[k % PCOL.length], nv: NIVS.includes(nv) ? nv : 'medio', m: !!m, pts: 0, w: '', filas: [], fijo: [], est: 'espera', txt: '', dr: 0, let: {} }; }
+J = [nuevoJ(0)];
+function ponJugadores(L, a) { const prev = J; J = L.slice(0, 8).map(p => { const o = prev.find(q => q.k === p.i), j = nuevoJ(p.i, p.n, p.c, NVK[p.nv] || p.nv, p.m); if (o) { ['pts', 'w', 'filas', 'fijo', 'est', 'txt', 'dr', 'let'].forEach(q => { j[q] = o[q]; }); if (o.nvTocado) { j.nv = o.nv; j.nvTocado = true; } } return j; });
+  if (Number.isInteger(a)) LOCAL = a; if (!J.length) J = [nuevoJ(0)]; if (E.fase === 'ini') menu(); else if (jugando()) { J.forEach(j => { if (j.est === 'espera') j.est = 'fuera'; }); pintaTodo(); aMoviles(); } }
+const jDe = k => J.find(j => j.k === k), locales = () => J.filter(j => !j.m), enJuego = j => j.est === 'juega';
+
+/* ---------------- estado y sonido ---------------- */
+const E = { fase: 'ini', pausa: false, r: 0, resto: 0, total: 0, cuenta: 0, regalo: false, aviso20: false, tRes: 0, turno: 0, usadas: [], finT: 0, dice: '', cur: [0, 0], foco: false };
+const jugando = () => ['cuenta', 'juega', 'res'].includes(E.fase);
+let MUDO = false; const mudo = () => MUDO || (EMB && (() => { try { return !!parent.APP_MUTED; } catch (e) { return false; } })());
+let M = null, FX = null; const TEMA = ['disco-619611', '«Carefree Disco Groove (Upbeat)» · 9jackjack8 · Pixabay'];
+function au() { if (!window.MSAudio) return false; MSAudio.mudo = mudo; MSAudio.despierta(); return true; }
+function musica(q) { if (!au()) return; if (q === 'empieza') { if (M) M.para(.3); M = MSAudio.musica('../packs/musica/' + TEMA[0] + '/'); M.empieza(); } else if (q === 'final') { if (M) M.final(); } else if (q === 'para') { if (M) M.para(.8); } }
+function fx(n, o) { if (!au()) return; FX = FX || MSAudio.fx(['../packs/comun/fx/']); try { FX.suena(n, o || {}); } catch (e) {} }
+
+/* ---------------- diccionario ---------------- */
+const DIC = {}; let dicPide = {};
+function cargaDic(lg) { if (dicPide[lg]) return; dicPide[lg] = true; const s = document.createElement('script'); s.src = '../packs/clave/dic-' + lg + '.js?v=34.8'; s.onload = () => { try { const d = window.CLAVE_DIC[lg]; DIC[lg] = {}; [4, 5, 6].forEach(n => { const S = new Set(), t = d[n] || ''; for (let i = 0; i + n <= t.length; i += n) S.add(t.substr(i, n)); DIC[lg][n] = S; }); } catch (e) {} }; s.onerror = () => { dicPide[lg] = false; }; document.head.appendChild(s); }
+const valida = (w, lg) => !DIC[lg] || !DIC[lg][w.length] || DIC[lg][w.length].has(w);
+function marcas(w, sol) { const n = sol.length, r = Array(n).fill('n'), q = {}; for (let i = 0; i < n; i++) { if (w[i] === sol[i]) r[i] = 'o'; else q[sol[i]] = (q[sol[i]] || 0) + 1; } for (let i = 0; i < n; i++) if (r[i] !== 'o' && q[w[i]] > 0) { r[i] = 'p'; q[w[i]]--; } return r.join(''); }
+function saca(lg, L) { const P = ((window.CLAVE_PAL || {})[lg] || {})[L] || [], libres = P.filter(w => !E.usadas.includes(w)); const de = libres.length ? libres : P; const w = de[Math.floor(Math.random() * de.length)] || 'CLAVE'.slice(0, L).padEnd(L, 'A'); E.usadas.push(w); return w; }
+
+/* ---------------- la partida ---------------- */
+function empieza() { if (!EMB) { E.fase = 'reglas'; paneles(); $('bReg').focus(); return; } arranca(); }
+function arranca() { cargaDic(lgPal()); J.forEach(j => { j.pts = 0; }); E.r = 0; E.usadas = []; musica('empieza'); manda({ t: 'pts', v: 0 }); ronda(); }
+function ronda() { E.r++; const lg = lgPal(), porNivel = {}; E.lg = lg;
+  J.forEach(j => { const d = NV[j.nv]; j.w = j.m ? (porNivel[j.nv] || (porNivel[j.nv] = saca(lg, d.L))) : saca(lg, d.L); j.filas = []; j.fijo = Array(d.L).fill(''); j.fijo[0] = j.w[0]; j.est = 'juega'; j.txt = ''; j.dr = 0; j.let = {}; j.msg = ''; });
+  E.total = E.resto = CFG.seg; E.regalo = false; E.aviso20 = false; E.turno = 0; E.fase = 'cuenta'; E.cuenta = 3; E.cur = [1, 4];
+  const L = locales(); dice(L.length === 1 && J.length === 1 ? T('dEmpieza', { l: J[0].w[0], n: J[0].w.length }) : T('dVarias')); paneles(); pintaTodo(); aMoviles(); fx('nivel', { v: .5 }); }
+const oroDe = j => j.fijo.filter(Boolean).length;
+function intenta(j, w) { if (E.fase !== 'juega' || E.pausa || !j || !enJuego(j)) return; const L = j.w.length; w = limpia(w); j.msg = '';
+  if (w.length !== L) { j.msg = 'faltan'; mal(j); return; } if (w[0] !== j.w[0]) w = j.w[0] + w.slice(1);
+  if (w !== j.w && !valida(w, E.lg)) { j.msg = 'noDic'; mal(j); return; }
+  const r = marcas(w, j.w); j.filas.push({ w, r }); j.txt = ''; const RK = { n: 1, p: 2, o: 3 }; for (let i = 0; i < L; i++) { if (r[i] === 'o') j.fijo[i] = w[i]; const a = j.let[w[i]]; if (!a || RK[r[i]] > RK[a]) j.let[w[i]] = r[i]; }
+  if (w === j.w) { j.dr = Math.max(100, 500 - 100 * (j.filas.length - 1)) + Math.round(100 * Math.max(0, E.resto) / E.total / 10) * 10; j.pts += j.dr; j.est = 'ok'; fx('magia-acierto', { v: .7 }); dice(T('dAbre', { n: j.n })); manda({ t: 'pts', v: mejor() }); }
+  else if (j.filas.length >= NV[j.nv].N) { j.est = 'ko'; fx('pop-grave', { v: .6 }); } else fx(r.includes('o') ? 'moneda' : 'pop', { v: .5 });
+  if (!j.m) { E.gira = j.filas.length - 1; E.giraJ = j.k; const n = J.length, de = J.indexOf(j); for (let s = 1; s <= n; s++) { const q = J[(de + s) % n]; if (!q.m && enJuego(q)) { E.turno = (de + s) % n; break; } } }
+  pintaTodo(); aMovil(j); if (!J.some(enJuego)) setTimeout(() => { if (E.fase === 'juega' && !J.some(enJuego)) resuelve(false); }, 900); }
+function mal(j) { fx('pop-grave', { v: .4 }); if (j.m) aMovil(j); else { $('aviso').textContent = T(j.msg); const t = $('tab'); t.classList.remove('mal'); void t.offsetWidth; t.classList.add('mal'); } }
+function locAct() { const L = locales().filter(enJuego); if (!L.length) return null; const j = J[E.turno]; return j && !j.m && enJuego(j) ? j : L[0]; }
+function regala() { E.regalo = true; const vivos = J.filter(enJuego); if (!vivos.length) return; const mx = Math.max.apply(null, J.map(oroDe)); let n = 0;
+  vivos.forEach(j => { if (J.length > 1 && oroDe(j) >= mx && !J.some(q => q.est === 'ok')) return; const hue = []; for (let i = 1; i < j.w.length; i++) if (!j.fijo[i]) hue.push(i); if (hue.length < 2) return; const i = hue[Math.floor(Math.random() * hue.length)]; j.fijo[i] = j.w[i]; j.let[j.w[i]] = 'o'; n++; aMovil(j); });
+  if (n) { dice(T('dRegalo')); fx('sorpresa', { v: .6 }); pintaTodo(); } }
+function resuelve(tiempo) { E.fase = 'res'; E.tRes = 7; J.forEach(j => { if (j.est === 'juega') j.est = 'ko'; }); const ws = [...new Set(J.filter(j => j.w).map(j => j.w))]; dice((tiempo ? T('dTiempo') + ' ' : '') + T(ws.length > 1 ? 'dEran' : 'dEra', { w: ws.join(' · ') })); fx(J.some(j => j.dr > 0) ? 'victoria' : 'pop-grave', { v: .5 }); pintaTodo(); aMoviles(); }
+function sigue() { if (E.r >= CFG.ron) podio(); else ronda(); }
+const mejor = () => J.reduce((m, j) => Math.max(m, j.pts), 0);
+function podio() { E.fase = 'podio'; musica('final'); fx('victoria', { v: .7 }); const R = J.slice().sort((a, b) => b.pts - a.pts); $('rank').innerHTML = R.map((j, i) => '<div style="--c:' + j.c + '"><b>' + (i + 1) + '</b><span>' + esc(j.n) + '</span><em>' + j.pts + ' ' + esc(T('pts')) + '</em></div>').join(''); paneles(); aMoviles(); try { $('bOtra').focus(); } catch (e) {}
+  try { MSCRED.ficha(LG, { titulo: T('titulo'), puntos: mejor(), color: '#ffd23f', color2: '#fff4d2', ancho: 20, fuente: 'LG, sans-serif', con: { es: ['Mevi y la puerta de su castillo'], en: ['Mevi and her castle door'], ca: ['La Mevi i la porta del seu castell'] },
+    refs: { es: ['Los concursos de adivinar la palabra oculta con pistas de letras'], en: ['The game shows where you guess the hidden word from letter clues'], ca: ['Els concursos d’endevinar la paraula oculta amb pistes de lletres'] },
+    ilus: ['Plató, puerta, candado, llaves y rótulo: dibujados por código · mediaservi'], musica: [TEMA[1]], fx: ['Biblioteca común de MSGAME · Pixabay'], fuentes: ['Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'], otros: ['Diccionarios: an-array-of-spanish-words y an-array-of-english-words (MIT) · catalan-dict-tools · Softcatalà (LGPL 2.1)'] }); } catch (e) {}
+  manda({ t: 'pts', v: mejor() }); if (EMB) { clearTimeout(E.finT); E.finT = setTimeout(() => { if (E.fase === 'podio') fin2(); }, 30000); } }
+function fin2() { clearTimeout(E.finT); musica('para'); try { MSCRED.quita(); } catch (e) {} apaga(); if (EMB) manda({ t: 'fin', v: mejor(), ps: J.map(j => ({ i: j.k, s: j.pts })) }); else { E.fase = 'ini'; paneles(); } }
+function sale() { pausa(false, true); clearTimeout(E.finT); musica('para'); try { MSCRED.quita(); } catch (e) {} apaga(); if (EMB) manda({ t: 'sal' }); else { E.fase = 'ini'; paneles(); } }
+function alShow() { musica('para'); apaga(); location.replace('verdad.html' + (Q ? Q + '&' : '?') + 'menu=1'); }
+function pausa(v, local) { if (!jugando() && v) return; if (E.pausa === v) return; E.pausa = v; try { MSAudio.pausa(v); } catch (e) {} $('pausaP').classList.toggle('on', v); if (v) try { $('bSeg').focus(); } catch (e) {} if (local) manda({ t: 'pausa', v }); }
+function accion() { if (E.fase === 'reglas') arranca(); else if (E.fase === 'res') { E.tRes = 0; } }
+
+/* ---------------- móviles ---------------- */
+function aMoviles() { manda({ t: 'clq', f: E.fase === 'juega' || E.fase === 'cuenta' ? 'juega' : E.fase === 'res' ? 'res' : E.fase === 'podio' ? 'fin' : 'espera', r: E.r, R: CFG.ron, lg: E.lg || lgPal() }); J.forEach(aMovil); }
+function aMovil(j) { if (!j.m) return; const res = E.fase === 'res' || E.fase === 'podio'; manda({ t: 'clyo', i: j.k, L: j.w.length, N: NV[j.nv].N, fijo: j.fijo.map(c => c || '_').join(''), filas: j.filas.map(f => f.w + f.r), est: j.est, msg: j.msg || '', dr: j.dr, pts: j.pts, sol: res ? j.w : '', let: j.let }); j.msg = ''; }
+function apaga() { manda({ t: 'clq', f: 'off' }); }
+
+/* ---------------- pintado ---------------- */
+function dice(t) { E.dice = t; $('dice').textContent = t; E.habla = 2.2; }
+function paneles() { ['ini', 'reglas', 'podio'].forEach(k => $(k).classList.toggle('on', E.fase === k)); $('juego').classList.toggle('on', jugando()); $('cuenta').classList.toggle('on', E.fase === 'cuenta'); $('pausaP').classList.toggle('on', E.pausa && jugando()); $('ctl').classList.toggle('on', jugando()); st.classList.toggle('jugando', E.fase !== 'ini'); if (E.fase === 'ini') menu(); }
+function boton(h, on, f, cl) { const b = document.createElement('button'); b.type = 'button'; b.className = cl || ('sec' + (on ? ' on' : '')); b.innerHTML = h; if (!cl) b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.onclick = () => { f(); menu(); }; return b; }
+function menu() { const Jg = $('jugs'); Jg.innerHTML = ''; J.forEach(j => { const b = boton('<i></i><span>' + esc(j.n) + '</span><em>' + esc(T(j.nv)) + ' · ' + esc(T('letras', { n: NV[j.nv].L })) + '</em>', true, () => { j.nv = NIVS[(NIVS.indexOf(j.nv) + 1) % 3]; j.nvTocado = true; }, 'sec jg'); b.style.setProperty('--c', j.c); Jg.appendChild(b); });
+  const R = $('ronsel'); R.innerHTML = ''; [3, 5, 8].forEach(n => R.appendChild(boton(String(n), CFG.ron === n, () => { CFG.ron = n; guarda(); })));
+  const S = $('tiesel'); S.innerHTML = ''; [90, 120, 180].forEach(n => S.appendChild(boton(n + ' s', CFG.seg === n, () => { CFG.seg = n; guarda(); })));
+  $('bShow').style.display = EMB || /[?&]show=1/.test(Q) ? '' : 'none'; }
+function repintaIdioma() { document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); }); $('logoIni').innerHTML = logoSVG(); $('logoIni').setAttribute('aria-label', T('titulo')); if (E.fase === 'ini') menu(); else pintaTodo(); }
+const LLAVE = '<path d="M0-34a34 34 0 1 1 0 68 34 34 0 0 1 0-68zm0 20a14 14 0 1 0 0 28 14 14 0 0 0 0-28z" fill-rule="evenodd"/><path d="M26-9h150v18h-18v30h-20V9h-16v22h-20V9H26z"/>';
+function logoSVG() { const t = T('titulo'), n = t.length, fs = Math.min(190, 1500 / n);
+  return '<defs><linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c9"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#d98a10"/></linearGradient></defs>' +
+    '<g transform="translate(500 62) scale(1.15) translate(-88 0)" fill="url(#go)" stroke="#3a2300" stroke-width="7" stroke-linejoin="round" paint-order="stroke">' + LLAVE + '</g>' +
+    '<text x="500" y="262" text-anchor="middle" font-family="LG, sans-serif" font-size="' + fs + '" fill="url(#go)" stroke="#3a2300" stroke-width="16" stroke-linejoin="round" paint-order="stroke" letter-spacing="4">' + esc(t) + '</text>'; }
+function puertaSVG() { let s = '<defs><linearGradient id="pm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b3416"/><stop offset=".5" stop-color="#8a5526"/><stop offset="1" stop-color="#5b3416"/></linearGradient></defs>';
+  s += '<path d="M40 900V330h60v-70h70v70h60v-70h70v70h400v-70h70v70h60v-70h70v70h60v570z" fill="#2a1a52" stroke="#12092e" stroke-width="10"/>';
+  s += '<path d="M290 900V520a210 210 0 0 1 420 0v380z" fill="#12092e"/><path d="M312 900V524a188 188 0 0 1 376 0v376z" fill="url(#pm)"/>';
+  for (let i = 1; i < 6; i++) s += '<path d="M' + (312 + i * 62.6) + ' 380v520" stroke="#3d220d" stroke-width="5"/>';
+  s += '<path d="M312 620h376M312 800h376" stroke="#c9a23a" stroke-width="22"/><circle cx="500" cy="700" r="46" fill="#ffd23f" stroke="#7a5200" stroke-width="8"/><path d="M500 684a12 12 0 0 1 8 21v22h-16v-22a12 12 0 0 1 8-21z" fill="#3a2300"/>';
+  return s; }
+function tecladoHTML(j) { return FILAS().map((f, y) => '<div>' + f.map((c, xk) => { const esp = c === '<' || c === '>'; return '<button type="button" class="tk' + (esp ? ' an' : '') + (!esp && j && j.let[c] ? ' ' + j.let[c] : '') + '" data-k="' + c + '" data-y="' + y + '" data-x="' + xk + '"' + (esp ? ' aria-label="' + esc(T(c === '<' ? 'borrar' : 'enviar')) + '"' : '') + '>' + (c === '<' ? '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-7-7zm2.3 3.3-1.4 1.4L12.2 12l-2.3 2.3 1.4 1.4 2.3-2.3 2.3 2.3 1.4-1.4L15 12l2.3-2.3-1.4-1.4-2.3 2.3z"/></svg>' : c === '>' ? esc(T('enviar')) : c) + '</button>'; }).join('') + '</div>').join(''); }
+function pintaMio() { const j = locAct() || locales().slice().reverse().find(q => q.w) || null; st.classList.toggle('local', !!locales().length && jugando()); st.classList.toggle('solo', J.length === 1); if (!j) return; const d = NV[j.nv], L = j.w.length, res = E.fase === 'res';
+  $('quien').innerHTML = locales().length > 1 ? '<i style="--c:' + j.c + '"></i>' + esc(T('turno', { n: j.n })) : ''; const tb = $('tab'); tb.style.gridTemplateColumns = 'repeat(' + L + ',var(--k))'; let h = '';
+  for (let y = 0; y < d.N; y++) { const f = j.filas[y], act = !f && y === j.filas.length && enJuego(j); for (let i = 0; i < L; i++) { let c = '', cl = '';
+      if (f) { c = f.w[i]; cl = f.r[i] + (E.giraJ === j.k && E.gira === y ? ' gira" style="animation-delay:' + (i * .09) + 's' : ''); }
+      else if (act) { if (i === 0) { c = j.w[0]; cl = 'o'; } else if (j.txt[i - 1]) c = j.txt[i - 1]; else if (j.fijo[i]) { c = j.fijo[i]; cl = 'pista'; } if (i === j.txt.length + 1) cl += ' act'; }
+      else if (res && y === j.filas.length && j.est === 'ko') { c = j.w[i]; cl = 'pista'; }
+      h += '<div class="cel ' + cl + '">' + c + '</div>'; } }
+  tb.innerHTML = h; E.gira = -1; const foco = document.activeElement && document.activeElement.classList.contains('tk') ? [document.activeElement.dataset.y, document.activeElement.dataset.x] : null; $('tecl').innerHTML = tecladoHTML(j); if (foco) { const b = $('tecl').querySelector('[data-y="' + foco[0] + '"][data-x="' + foco[1] + '"]'); if (b) b.focus(); }
+  if (!j.msg) $('aviso').textContent = enJuego(j) ? T('intento', { a: Math.min(d.N, j.filas.length + 1), b: d.N }) : j.est === 'ok' ? T('abierta', { p: j.dr }) : ''; j.msg = ''; $('aviso').style.color = j.est === 'ok' ? '#ffd23f' : ''; }
+function pintaOtros() { const act = locAct(), res = E.fase === 'res'; $('otros').innerHTML = J.map(j => { if (!j.w) return ''; const d = NV[j.nv], L = j.w.length, o = oroDe(j); let ll = ''; for (let i = 0; i < L; i++) ll += '<i class="' + (res || j.est === 'ok' ? 'o' : i < o ? 'o' : '') + '">' + (res ? j.w[i] : '') + '</i>'; let it = ''; for (let i = 0; i < d.N; i++) it += '<i class="' + (i < j.filas.length ? 'u' : '') + '"></i>';
+    return '<div class="tj ' + (j.est === 'ok' ? 'ok' : j.est === 'ko' ? 'ko' : '') + (act === j && locales().length > 1 ? ' turno' : '') + '" style="--c:' + j.c + '"><b>' + esc(j.n) + '</b><div class="ll" aria-label="' + o + ' ' + esc(T('oro')) + '">' + ll + '</div><div class="in">' + it + '</div><small>' + esc(j.est === 'ok' ? T('abierta', { p: j.dr }) : j.est === 'ko' ? T('cerrada') : j.est === 'juega' ? T('pensando') : '') + ' · ' + j.pts + ' ' + esc(T('pts')) + '</small></div>'; }).join(''); }
+function pintaTodo() { if (!jugando()) return; $('ronda').textContent = T('ronda', { n: E.r, t: CFG.ron }); pintaMio(); pintaOtros(); reloj(); }
+function reloj() { const s = Math.max(0, Math.ceil(E.resto)); $('reloj').textContent = s; $('reloj').classList.toggle('poco', s <= 20 && E.fase === 'juega'); $('barra').firstElementChild.style.transform = 'scaleX(' + Math.max(0, E.resto / (E.total || 1)) + ')'; }
+
+/* ---------------- entrada ---------------- */
+function tecla(c) { const j = locAct(); if (!j || E.fase !== 'juega' || E.pausa) return; const L = j.w.length;
+  if (c === '<') { if (j.txt.length) { j.txt = j.txt.slice(0, -1); fx('ruleta-clic', { v: .25 }); } } else if (c === '>') { intenta(j, j.w[0] + j.txt); return; }
+  else if (j.txt.length < L - 1) { j.txt += c; fx('ruleta-clic', { v: .3 }); } pintaMio(); }
+$('tecl').addEventListener('click', e => { const b = e.target.closest('.tk'); if (b) tecla(b.dataset.k); });
+function mueveFoco(dx, dy) { const cur = document.activeElement && document.activeElement.classList.contains('tk') ? document.activeElement : null; let y = cur ? +cur.dataset.y : 1, xk = cur ? +cur.dataset.x : 4; if (cur) { const F = FILAS(); y = Math.max(0, Math.min(F.length - 1, y + dy)); xk = Math.max(0, Math.min(F[y].length - 1, xk + dx)); } const b = $('tecl').querySelector('[data-y="' + y + '"][data-x="' + xk + '"]'); if (b) b.focus(); }
+addEventListener('keydown', e => { const k = e.key; if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if ((k === 'p' || k === 'P') && E.fase !== 'juega') { if (jugando()) pausa(!E.pausa, true); return; } if (k === 'Escape' && jugando()) { e.preventDefault(); pausa(!E.pausa, true); return; }
+  if (E.pausa) return;
+  if (E.fase === 'juega') { if (/^Arrow/.test(k)) { e.preventDefault(); mueveFoco(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0); return; }
+    const enTk = document.activeElement && document.activeElement.classList.contains('tk'); if ((k === 'Enter' || k === ' ') && enTk) return;
+    if (k === 'Enter') { e.preventDefault(); tecla('>'); return; } if (k === 'Backspace') { e.preventDefault(); tecla('<'); return; }
+    const c = limpia(k); if (k.length === 1 && c.length === 1) { e.preventDefault(); if (enTk) document.activeElement.blur(); tecla(c); } return; }
+  if (k === 'Enter' || k === ' ') { if (E.fase === 'reglas' || E.fase === 'res') { e.preventDefault(); accion(); } } }, true);
+addEventListener('message', e => { const m = e.data; if (!m || typeof m !== 'object' || e.source !== parent) return;
+  if (m.t === 'pal') { let j = jDe(m.i | 0); if (j) intenta(j, m.w); }
+  else if (m.t === 'pos') { if (E.fase === 'juega') mueveFoco(m.v < 0 ? -1 : 1, 0); }
+  else if (m.t === 'fire') { if (E.fase === 'juega') { const b = document.activeElement; if (b && b.classList.contains('tk')) tecla(b.dataset.k); } else if (E.fase === 'ini') empieza(); else accion(); }
+  else if (m.t === 'pausa') pausa(!!m.v, false);
+  else if (m.t === 'calla') { musica('para'); }
+  else if (m.t === 'jug') { if (Array.isArray(m.p) && m.p.length) ponJugadores(m.p, m.a); else if (m.n) { J[0].n = String(m.n).slice(0, 14); if (m.c) J[0].c = m.c; if (E.fase === 'ini') menu(); } } });
+$('bJugar').onclick = empieza; $('bReg').onclick = arranca; $('bShow').onclick = alShow;
+$('bRes').onclick = () => { CFG = Object.assign({}, DEF); guarda(); J.forEach(j => { j.nv = 'medio'; j.nvTocado = false; }); menu(); };
+$('bOtra').onclick = () => { clearTimeout(E.finT); try { MSCRED.quita(); } catch (e) {} arranca(); }; $('bSal').onclick = fin2; $('bSeg').onclick = () => pausa(false, true); $('bMenu').onclick = sale; $('bPau').onclick = () => pausa(!E.pausa, true);
+$('bMud').onclick = () => { MUDO = !MUDO; $('ctl').classList.toggle('mudo', MUDO); try { MSAudio.despierta(); } catch (e) {} };
+
+/* ---------------- bucle ---------------- */
+let ult = performance.now(), tm = 0; const mc = $('mevi'), mx = mc.getContext('2d');
+function bucle(n) { const dt = Math.min(.1, (n - ult) / 1000); ult = n; tm += dt;
+  if (!E.pausa) {
+    if (E.fase === 'cuenta') { const a = Math.ceil(E.cuenta); E.cuenta -= dt; const b = Math.ceil(E.cuenta); $('cuenta').textContent = b > 0 ? b : T('ya'); if (b !== a && b > 0) fx('ruleta-clic', { v: .5 }); if (E.cuenta <= -.5) { E.fase = 'juega'; paneles(); pintaTodo(); aMoviles(); } }
+    else if (E.fase === 'juega') { const s0 = Math.ceil(E.resto); E.resto -= dt; if (!E.regalo && E.resto <= E.total / 2) regala(); if (!E.aviso20 && E.resto <= 20) { E.aviso20 = true; dice(T('dQueda')); } if (Math.ceil(E.resto) !== s0) { reloj(); if (E.resto <= 10 && E.resto > 0) fx('ruleta-clic', { v: .35 }); } if (E.resto <= 0) resuelve(true); }
+    else if (E.fase === 'res') { E.tRes -= dt; if (E.tRes <= 0) sigue(); }
+    if (E.habla > 0) E.habla -= dt; }
+  if (jugando()) { mx.clearRect(0, 0, 160, 160); try { MEVI2D.cabeza(mx, 80, 84, 62, tm, E.habla > 0, null); } catch (e) {} }
+  requestAnimationFrame(bucle); }
+$('puerta').innerHTML = puertaSVG(); repintaIdioma(); paneles(); manda({ t: 'jugpide' }); cargaDic(lgPal());
+if (/[?&]ya=1/.test(Q)) arranca();
+window.CL = { E, J: () => J, intenta, tecla, CFG, DIC, arranca };
+requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
