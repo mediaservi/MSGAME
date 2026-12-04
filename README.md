@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v35.0**
+**Versión actual: v35.2**
 
 ## Cómo se juega
 
@@ -51,11 +51,11 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v35.0)
-- **TV SHOW · LETRA A LETRA, ronda previa de VERDAD o MENTIRA:** antes del camino de estrellas, cada concursante contesta por turnos seis frases de VERDAD o MENTIRA (5 segundos cada una) y cada acierto suma 5 segundos a su reloj. Con la ronda puesta, el reloj de partida es 30 s más corto (120 en FÁCIL, 90 en MEDIO y 60 en DIFÍCIL), así que acertarlas todas deja el tiempo de siempre. Se contesta en el móvil, tocando la pantalla, con las teclas 1 y 2 o con las flechas del mando. Viene puesta; se quita en EXTRAS.
-- **Modo presentador:** el concursante contesta de viva voz y quien presenta marca BIEN, MAL o SALTO (y el comodín de Mevi). Puede presentar la pantalla (tres botones grandes, también con las teclas 1, 2 y 3 o el mando de la tele) o el móvil de un jugador, que deja de concursar: su móvil ve la definición y la respuesta, y en la ronda previa marca lo que dice cada concursante. Los móviles de los concursantes enseñan «Contesta en voz alta». Quien presenta no sale en el podio.
-- Las dos opciones están en el apartado EXTRAS del menú de LETRA A LETRA y valen para el modo por turnos.
-- Arreglo: si la sala reenvía la lista de jugadores a mitad de partida, el turno sigue con el mismo jugador.
+## Cambios de la versión actual (v35.2)
+- **Modo DEMO automático y con todos los juegos:** el DEMO SHOW ya no tiene una lista fija. Sale del catálogo de la estantería, con cada juego y cada escena o modalidad (PALOTERAPIA y PUNTERÍA por escenas, CITY RUNNER y DUSTY RUN, ENCESTA en BALLHOP, BASKET y CALLE, TV SHOW, TRACA, LA PARED, BURBUJAS…). Un juego nuevo con su carátula entra solo en la demo. LA FORTUNA no sale nunca, porque repartiría premios.
+- **Juegos de la demo:** en AJUSTES → Modo demo hay una casilla por juego o modalidad, todas marcadas de serie. Se puede desmarcar lo que no se quiera ver; los juegos nuevos entran marcados. MARCAR TODOS y RESTABLECER las vuelven a marcar todas.
+- **Se pone sola:** viene activada y empieza a los 6 minutos sin que nadie toque nada en la sala (se puede cambiar: de 30 segundos a 10 minutos). Cada demo baraja el orden y evita dos seguidos del mismo juego.
+- **Se corta con cualquier cosa:** una tecla (también Escape), un toque, el ratón, un móvil enlazado o un mando de juego. Si alguien sale del juego, la demo se acaba en vez de pasar al siguiente.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -175,7 +175,7 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 
 ### TV SHOW
 - **Dirección directa:** [msgame.mediaservi.com/tvshow/](https://msgame.mediaservi.com/tvshow/) (sigue valiendo /verdad/)
-- **Concursos:** VERDAD o MENTIRA (su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA) y LA CLAVE (deducir la palabra oculta con llaves de oro y de plata; cada móvil con su tablero y su teclado de letras; palabras y diccionario en es, en y ca: los diccionarios vienen de an-array-of-spanish-words y an-array-of-english-words, MIT, y de catalan-dict-tools de Softcatalà, LGPL 2.1; detalle en `packs/clave/CREDITOS.md`). LETRA A LETRA (un camino de estrellas con una definición por letra: acierta o salta, contra el reloj; por turnos o todos a la vez; ronda previa de VERDAD o MENTIRA para ganar segundos y modo presentador, que marca BIEN, MAL o SALTO desde la pantalla o su móvil; definiciones de fábrica en es, en y ca). Anunciado como PRONTO: EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi).
+- **Concursos:** VERDAD o MENTIRA (su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA) y LA CLAVE (deducir la palabra oculta con llaves de oro y de plata; cada móvil con su tablero y su teclado de letras; palabras y diccionario en es, en y ca: los diccionarios vienen de an-array-of-spanish-words y an-array-of-english-words, MIT, y de catalan-dict-tools de Softcatalà, LGPL 2.1; detalle en `packs/clave/CREDITOS.md`). LETRA A LETRA (un camino de estrellas con una definición por letra: acierta o salta, contra el reloj; por turnos o todos a la vez; ronda previa de VERDAD o MENTIRA para ganar segundos y modo presentador, que marca BIEN, MAL o SALTO desde la pantalla o su móvil; definiciones de fábrica en es, en y ca). EL GRAN SHOW (LA CADENA de respuestas, LA PRUEBA con 30 s de BURBUJAS o LA PARED y LA SUBASTA DE MEVI con tres cajas; temas de la cadena en es, en y ca).
 - **Sellos:** 👤 1–4 jugadores con móvil y la sala entera con la cámara · edad recomendada +7
 - **De qué va:** concurso de preguntas para showrooms, eventos y fiestas. Sale una frase y dos respuestas, una a cada lado de la pantalla; acertar suma 100 puntos y la rapidez hasta 50 más, y la pregunta comodín vale el triple. Podio final con los tres mejores. Modo equipos (izquierda contra derecha).
 - **Jugadores y controles:** todos a la vez; dos pulsadores grandes en el móvil, las flechas del teclado o del mando de la tele, el ratón o el dedo y, con la cámara (Intel RealSense o cualquier webcam), la sala vota con el cuerpo: cada uno al lado de su respuesta. La imagen se procesa en el equipo y no se graba ni se envía.
