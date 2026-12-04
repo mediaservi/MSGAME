@@ -2,6 +2,12 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v34.8
+- **TV SHOW · LA CLAVE ya se juega** (THE KEY WORD · LA CLAU): la puerta del castillo de Mevi tiene un candado de letras y la palabra es la contraseña. Se sabe cuántas letras tiene y la primera; tras cada intento, llave de oro (letra en su sitio), llave de plata (está, en otro sitio) o nada. FÁCIL: 4 letras y 6 intentos; MEDIO: 5 y 5; DIFÍCIL: 6 y 5. De 500 puntos al primer intento a 100, y hasta 100 más por rapidez. A mitad de tiempo, Mevi regala una letra a quien va por detrás.
+- **Todos a la vez y en privado:** cada móvil tiene su tablero y un teclado de letras (con Ñ en español y Ç en catalán); la pantalla grande solo enseña cuántas llaves de oro lleva cada uno. Quien juega sin móvil escribe con el teclado del ordenador, tocando el teclado de la pantalla o moviéndose por él con las flechas del mando; si son varios, se turnan y cada uno tiene su propia palabra.
+- **Palabras y diccionario:** listas de fábrica en español, inglés y catalán, y diccionario por idioma para que el intento sea una palabra de verdad (`packs/clave/`).
+- Se entra desde el menú de concursos de TV SHOW; desde LA CLAVE se vuelve con el botón TV SHOW.
+
 ## Cambios de la v34.7
 - **Catalán e inglés sin traductor automático:** en los tres idiomas propios de la app (español, inglés y catalán) ya no se usa nunca la traducción automática. Hasta ahora, lo que no tenía traducción propia pasaba por el traductor, que metía errores y además volvía a traducir textos que ya estaban en catalán (por eso el LED salía mal escrito). El traductor automático queda solo para el resto de idiomas.
 - **Traducciones propias que faltaban:** las descripciones de PUNTERÍA · Osaka, WONDERWALK, KRAZYGOLF, EK CHUAH y DIANA, los premios reales de feria, «Avisar de un fallo», «Instalar» y otros avisos tienen ya su texto en inglés y en catalán.

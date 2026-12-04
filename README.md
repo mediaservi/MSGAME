@@ -5,7 +5,7 @@ Sistema de juegos sencillos y clásicos jugables en una pantalla o en salas inme
 
 🔗 **Juega ahora:** [msgame.mediaservi.com](https://msgame.mediaservi.com)
 
-**Versión actual: v34.8**
+**Versión actual: v34.9**
 
 ## Cómo se juega
 
@@ -51,11 +51,12 @@ MSGAME es una sala de juegos en 3D que corre en el navegador. Para la pantalla g
 - **Como mando:** cualquier móvil con un navegador actual (Android 9 o iOS 15 en adelante).
 - **En una tele o un proyector:** conecta el ordenador por HDMI y usa la tele solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para MSGAME; si se abre ahí, la app lo avisa con estos requisitos.
 
-## Cambios de la versión actual (v34.8)
-- **TV SHOW · LA CLAVE ya se juega** (THE KEY WORD · LA CLAU): la puerta del castillo de Mevi tiene un candado de letras y la palabra es la contraseña. Se sabe cuántas letras tiene y la primera; tras cada intento, llave de oro (letra en su sitio), llave de plata (está, en otro sitio) o nada. FÁCIL: 4 letras y 6 intentos; MEDIO: 5 y 5; DIFÍCIL: 6 y 5. De 500 puntos al primer intento a 100, y hasta 100 más por rapidez. A mitad de tiempo, Mevi regala una letra a quien va por detrás.
-- **Todos a la vez y en privado:** cada móvil tiene su tablero y un teclado de letras (con Ñ en español y Ç en catalán); la pantalla grande solo enseña cuántas llaves de oro lleva cada uno. Quien juega sin móvil escribe con el teclado del ordenador, tocando el teclado de la pantalla o moviéndose por él con las flechas del mando; si son varios, se turnan y cada uno tiene su propia palabra.
-- **Palabras y diccionario:** listas de fábrica en español, inglés y catalán, y diccionario por idioma para que el intento sea una palabra de verdad (`packs/clave/`).
-- Se entra desde el menú de concursos de TV SHOW; desde LA CLAVE se vuelve con el botón TV SHOW.
+## Cambios de la versión actual (v34.9)
+- **TV SHOW · LETRA A LETRA ya se juega** (LETTER BY LETTER · LLETRA A LLETRA): un camino de estrellas, cada una con su letra, sube hasta el castillo de Mevi. Cada letra trae una definición («Empieza por…» o «Contiene la…»): si aciertas, la estrella se enciende en tu color; si fallas, se apaga; con SALTO, la letra vuelve al final de la cola. 100 puntos por estrella y 500 más por llegar al castillo sin fallos. Rondas de 8, 12 o 16 letras.
+- **Dos modos:** por turnos (cada jugador con su reloj, que solo corre mientras piensa: 150 s en FÁCIL, 120 en MEDIO y 90 en DIFÍCIL; cada uno con sus propias definiciones) o todos a la vez (la misma definición para todos, 20 segundos, y la estrella es del primero que acierta).
+- **Cómo se contesta:** en el móvil, con la definición y un teclado de letras (Ñ en español, Ç en catalán); con el teclado del ordenador o el de la pantalla. En FÁCIL se elige entre tres palabras (también con las flechas del mando o las teclas 1, 2 y 3). Comodín de Mevi, una vez por partida: enseña la segunda letra.
+- **Definiciones de fábrica** en español, inglés y catalán: tres por letra (`packs/letra/definiciones.js`).
+- Pendiente de la ficha: la ronda previa de VERDAD o MENTIRA para ganar segundos y el modo presentador (contestar de viva voz y marcar desde el móvil).
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -175,7 +176,7 @@ Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHAN
 
 ### TV SHOW
 - **Dirección directa:** [msgame.mediaservi.com/tvshow/](https://msgame.mediaservi.com/tvshow/) (sigue valiendo /verdad/)
-- **Concursos:** VERDAD o MENTIRA (su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA) y LA CLAVE (deducir la palabra oculta con llaves de oro y de plata; cada móvil con su tablero y su teclado de letras; palabras y diccionario en es, en y ca: los diccionarios vienen de an-array-of-spanish-words y an-array-of-english-words, MIT, y de catalan-dict-tools de Softcatalà, LGPL 2.1; detalle en `packs/clave/CREDITOS.md`). Anunciados como PRONTO: LETRA A LETRA (una definición por letra: acierta o salta, contra el reloj) y EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi).
+- **Concursos:** VERDAD o MENTIRA (su nombre sale en el idioma de la interfaz: TRUE or FALSE, VERITAT o MENTIDA) y LA CLAVE (deducir la palabra oculta con llaves de oro y de plata; cada móvil con su tablero y su teclado de letras; palabras y diccionario en es, en y ca: los diccionarios vienen de an-array-of-spanish-words y an-array-of-english-words, MIT, y de catalan-dict-tools de Softcatalà, LGPL 2.1; detalle en `packs/clave/CREDITOS.md`). LETRA A LETRA (un camino de estrellas con una definición por letra: acierta o salta, contra el reloj; por turnos o todos a la vez; definiciones de fábrica en es, en y ca). Anunciado como PRONTO: EL GRAN SHOW (respuestas en cadena, una prueba de habilidad y la subasta de Mevi).
 - **Sellos:** 👤 1–4 jugadores con móvil y la sala entera con la cámara · edad recomendada +7
 - **De qué va:** concurso de preguntas para showrooms, eventos y fiestas. Sale una frase y dos respuestas, una a cada lado de la pantalla; acertar suma 100 puntos y la rapidez hasta 50 más, y la pregunta comodín vale el triple. Podio final con los tres mejores. Modo equipos (izquierda contra derecha).
 - **Jugadores y controles:** todos a la vez; dos pulsadores grandes en el móvil, las flechas del teclado o del mando de la tele, el ratón o el dedo y, con la cámara (Intel RealSense o cualquier webcam), la sala vota con el cuerpo: cada uno al lado de su respuesta. La imagen se procesa en el equipo y no se graba ni se envía.
