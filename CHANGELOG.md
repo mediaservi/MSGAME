@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v39.6
+- OnRide · fondo del menú de las gafas: el del menú de MSGAME en 3D y alrededor (cielo morado con estrellas, sol a rayas que late con los graves, rejilla magenta que avanza hacia quien mira) y dos cordilleras de montañas de alambre, magenta y cian, que crecen al ritmo de la música.
+- OnRide · la música del menú va por un reproductor propio con analizador (16 bandas); la radio del viaje sigue aparte, así las emisoras de fuera no se quedan mudas.
+- OnRide · Mevi limpia: su textura se limpia al cargar (cada color plano a su tono, la piel con su rubor) y se usa con mipmaps y filtro anisótropo, sin vetas ni puntitos que parpadean en las gafas.
+- OnRide · el rótulo «♪ TRONIK FM» pasa al centro, bajo los botones: antes se metía en la cabeza de Mevi.
+
 ## v39.5
 - OnRide · calidad de los 360° de archivo (Wikimedia Commons): se pedía la copia de 1080p, que repartida en toda la esfera se veía muy borrosa en las Quest 3. Ahora se prueba la de 2160p (4K), luego la de 1440p y, si Commons no tiene esas copias, la de 1080p de siempre.
 

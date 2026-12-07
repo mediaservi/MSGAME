@@ -287,7 +287,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
   </div>
 </div>
 <audio id="radio" preload="none"></audio>
-<script src="onride-xr.js?v=39.5"></script>
+<script src="onride-xr.js?v=39.6"></script>
 
 <script>
 'use strict';
@@ -432,10 +432,10 @@ ponEdicion(edicion);
 const radio=$('#radio');
 function radioUrl(){return LS.g('radio','tronik');}
 /* TRONIK FM: la emisora propia de MSGAME (packs/radio/tronik.json), temas al azar sin repetir y seguidos */
-let TRK=null, trkCola=[], trkAct=null;
+let TRK=null, trkCola=[];
 async function tronikTemas(){if(TRK)return TRK;try{const j=await(await fetch('../packs/radio/tronik.json')).json();TRK=(j.temas||[]).map(x=>({...x,src:'../'+x.f}));}catch(e){TRK=[];}return TRK;}
 async function tronikSig(){const T=await tronikTemas();if(!T.length)return;if(!trkCola.length){trkCola=[...T];for(let i=trkCola.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[trkCola[i],trkCola[j]]=[trkCola[j],trkCola[i]];}}
-  const x=trkCola.shift();radio.dataset.est='tronik';radio.src=x.src;radio.play().catch(()=>{});trkAct=x;const H=window.ORXR&&ORXR.activo;if(H&&H.musica)H.musica(menuMus?x.t+' · '+x.a:'');}
+  const x=trkCola.shift();radio.dataset.est='tronik';radio.src=x.src;radio.play().catch(()=>{});}
 radio.addEventListener('ended',()=>{if(radio.dataset.est==='tronik')tronikSig();});
 function radioSuena(){const u=radioUrl();if(u==='tronik'){if(radio.dataset.est!=='tronik'||radio.paused)tronikSig();return;}if(radio.src!==u){radio.dataset.est='';radio.src=u;}radio.play().catch(()=>{});}
 function radioPara(){try{radio.pause();radio.dataset.est='';radio.removeAttribute('src');radio.load();}catch(e){}}
@@ -525,17 +525,25 @@ function entraGafas(){const items=itemsVR(),u=LS.g('vrUlt',null),f=Math.max(0,it
   try{pr=ORXR.menu({items,foco:f,   /* la sesión se pide aquí mismo, dentro del toque */
     tx:{titulo:t('vrTitulo'),ayuda:t('codEsp')+' '+espejoCodigo()+'  ·  '+t('vrAyuda'),yt:t('vrYT'),ytNo1:t('vrYtNo1'),ytNo2:t('vrYtNo2'),volver:t('vrVolver'),menu:t('vrMenu'),pausa:t('vrPausa'),seguir:t('vrSeguir'),salir:t('vrSalir'),cargando:t('vrCargando'),pagina:t('vrPagina'),error:t('vrError'),vr:t('vr')},
     alElegir:it=>{LS.s('vrUlt',it.v.id);return montaVR(it.a,it.v);},
-    alVolver:vrMenu, alSalir:vrFuera,   /* v39.4 · los de YouTube ya no abren nada desde las gafas (dejaba una ventana plana atrapada): se explica dentro */ alEstado:espejoEnvia,
+    alVolver:vrMenu, alSalir:vrFuera, nivel,   /* v39.4 · los de YouTube ya no abren nada desde las gafas (dejaba una ventana plana atrapada): se explica dentro */ alEstado:espejoEnvia,
     alMirada:(y,p)=>{mirada=[y,p];if(vista&&vista.girar)vista.girar(y,p);}});}catch(e){msgVer(t('gafasNo'));return;}
   musicaMenu(true);   /* v39.4 · TRONIK FM suena en el menú de las gafas hasta elegir; se arranca aquí, dentro del toque */
   espejoServidor(); infinito=false;$('#bInf').setAttribute('aria-pressed','false');
-  pr.then(h=>{VR=h;if(menuMus&&trkAct&&h.musica)h.musica(trkAct.t+' · '+trkAct.a);dispo='gafas';LS.s('dispo','gafas');cierra();pintaVer();document.body.classList.add('en-gafas');espejoMuestra(true);lcd();}).catch(()=>{musicaMenu(false);menuMus=false;msgVer(t('gafasNo'));});}
+  pr.then(h=>{VR=h;if(menuMus&&mmAct&&h.musica)h.musica(mmAct.t+' · '+mmAct.a);dispo='gafas';LS.s('dispo','gafas');cierra();pintaVer();document.body.classList.add('en-gafas');espejoMuestra(true);lcd();}).catch(()=>{musicaMenu(false);menuMus=false;msgVer(t('gafasNo'));});}
 function montaVR(a,v){musicaMenu(false);cierra();actual=a;video=v;corte={ok:false,fin:false};$('#sala').classList.add('ver');$('#fin').classList.remove('ver');$('#calma').classList.remove('ver');$('#bPanico').classList.remove('hundido');lcd();pintaPlay(true);montaArchivo(v);return VID;}
 function vrMenu(){archivoFuera();radioPara();$('#sala').classList.remove('ver');actual=null;video=null;musicaMenu(true);}
 /* v39.4 · música del menú de las gafas: siempre TRONIK FM (aunque en el viaje se haya elegido otra emisora o ninguna), algo más baja; calla al elegir */
-let menuMus=false;
-function musicaMenu(on){menuMus=on;if(ESPEJO)return;if(on){radio.volume=.6;if(radio.dataset.est!=='tronik'||radio.paused)tronikSig();}else{radioPara();if(VR&&VR.musica)VR.musica('');}}
-function vrFuera(){menuMus=false;VR=null;document.body.classList.remove('en-gafas');espejoMuestra(false);salir();pulso();}
+/* v39.6 · la música del menú va por su propio reproductor (no el de la radio del viaje, que puede ser una emisora de fuera) y pasa por un analizador:
+   el fondo del menú de las gafas (montañas, sol y suelo) se mueve con ella. ORXR la lee con op.nivel() → 16 bandas de 0 a 1. */
+let menuMus=false, mmAct=null, mmCola=[], AC=null, AN=null, ANd=null; const menuAud=new Audio(); menuAud.preload='auto';
+function mmSig(){tronikTemas().then(T=>{if(!T.length||!menuMus)return;if(!mmCola.length){mmCola=[...T];for(let i=mmCola.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[mmCola[i],mmCola[j]]=[mmCola[j],mmCola[i]];}}
+  const x=mmCola.shift();mmAct=x;menuAud.src=x.src;menuAud.play().catch(()=>{});const H=window.ORXR&&ORXR.activo;if(H&&H.musica)H.musica(x.t+' · '+x.a);});}
+menuAud.addEventListener('ended',()=>{if(menuMus)mmSig();});
+function mmAnaliza(){if(AN)return;try{const C=window.AudioContext||window.webkitAudioContext;AC=new C();const src=AC.createMediaElementSource(menuAud);AN=AC.createAnalyser();AN.fftSize=256;AN.smoothingTimeConstant=.72;src.connect(AN);AN.connect(AC.destination);ANd=new Uint8Array(AN.frequencyBinCount);}catch(e){AN=null;}}
+const NIV=new Float32Array(16);
+function nivel(){if(!AN||!menuMus||menuAud.paused){NIV.fill(0);return NIV;}AN.getByteFrequencyData(ANd);const n=48;for(let b=0;b<16;b++){const i0=Math.floor(Math.pow(n,b/16))-1,i1=Math.max(i0+1,Math.floor(Math.pow(n,(b+1)/16))-1);let m=0;for(let i=i0;i<i1&&i<n;i++)m=Math.max(m,ANd[i]);NIV[b]=Math.min(1,m/255*(1+b*.06));}return NIV;}
+function musicaMenu(on){menuMus=on;if(ESPEJO)return;if(on){mmAnaliza();try{AC&&AC.state==='suspended'&&AC.resume();}catch(e){}menuAud.volume=.6;if(!menuAud.getAttribute('src')||menuAud.ended)mmSig();else{menuAud.play().catch(()=>{});const H=window.ORXR&&ORXR.activo;if(H&&H.musica&&mmAct)H.musica(mmAct.t+' · '+mmAct.a);}}else{menuAud.pause();if(VR&&VR.musica)VR.musica('');}}
+function vrFuera(){musicaMenu(false);VR=null;document.body.classList.remove('en-gafas');espejoMuestra(false);salir();pulso();}
 function abreYT(v){const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.yt);let w=null;try{w=window.open(u,'_blank');if(w)w.opener=null;}catch(e){}   /* fuera de las gafas, para la app YouTube VR */
   if(VR)VR.fin(); if(!w){try{(EMB?top:window).location.href=u;}catch(e){location.href=u;}}}
 function espejoMuestra(on){$('#espejo').hidden=!on;$('#bSalGafas').hidden=ESPEJO;$('#bEspCambia').hidden=!ESPEJO;$('#espCodIn').hidden=!ESPEJO||!!espCli&&espCli.ok;$('#espCodTx').hidden=ESPEJO||!espCod;if(espCod)$('#espCod').textContent=espCod;}

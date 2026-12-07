@@ -67,8 +67,22 @@
     meviP = sc(raiz + 'lib/meshopt.js', () => window.MeshoptDecoder).then(() => sc(raiz + 'lib/gltf.js', () => T.GLTFLoader && T.SkeletonUtils)).then(() => sc(raiz + 'lib/mevicara.js', () => window.MEVICARA).catch(() => {}))
       .then(() => new Promise((ok, ko) => { const L = new T.GLTFLoader(); L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + 'packs/comun/mevi/mevi.glb', ok, undefined, ko); }));
     meviP.catch(() => { meviP = null; }); return meviP; }
+  /* v39.6 · la textura de Mevi (Meshy) trae vetas y bordes sucios entre sus colores, y sin mipmaps «brilla» y se mancha en las gafas.
+     Se limpia una vez al cargar: cada píxel va al color plano más cercano de Mevi (pelo, lila, lima, plata, blanco), salvo la piel, que guarda su rubor;
+     y se usa con mipmaps y filtro anisótropo, que en las gafas evita el parpadeo de puntitos. */
+  let texL = null;
+  function texLimpia(mp) { if (texL) return texL; const T = THREE, im = mp.image; if (!im || !im.width) return mp;
+    try { const W = Math.min(2048, im.width), H = Math.min(2048, im.height), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H);
+      const D = x.getImageData(0, 0, W, H), d = D.data, P = [[191, 244, 64], [17, 20, 44], [131, 9, 136], [205, 206, 214], [246, 246, 248]];
+      for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b = d[i + 2];
+        if (r > 190 && g > 120 && b > 110 && r >= g && r >= b + 8) continue;   /* piel: se queda como está */
+        let k = 0, best = 1e9; for (let j = 0; j < P.length; j++) { const p = P[j], dr = r - p[0], dg = g - p[1], db = b - p[2], e = dr * dr * 2 + dg * dg * 4 + db * db * 3; if (e < best) { best = e; k = j; } }
+        d[i] = P[k][0]; d[i + 1] = P[k][1]; d[i + 2] = P[k][2]; }
+      x.putImageData(D, 0, 0); const t = new T.CanvasTexture(cv); t.flipY = mp.flipY; t.wrapS = mp.wrapS; t.wrapT = mp.wrapT; if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; if (mp.colorSpace) t.colorSpace = mp.colorSpace;
+      t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.anisotropy = 8; t.needsUpdate = true; return texL = t; }
+    catch (e) { mp.generateMipmaps = true; mp.minFilter = T.LinearMipmapLinearFilter; mp.anisotropy = 8; mp.needsUpdate = true; return mp; } }
   async function mevi(S, op) { op = op || {}; const raiz = op.raiz || '../'; await three(); const g = await meviGlb(raiz); const T = THREE;
-    const m = T.SkeletonUtils.clone(g.scene); m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const mp = o.material.map; if (mp) { mp.generateMipmaps = false; mp.minFilter = T.LinearFilter; mp.needsUpdate = true; } } });
+    const m = T.SkeletonUtils.clone(g.scene); m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const mp = o.material.map; if (mp) { o.material = o.material.clone(); o.material.map = texLimpia(mp); o.material.roughness = .85; } } });
     const piv = new T.Group(), alto = op.alto || 1.15, pos = op.pos || [-1.75, -1.5]; piv.add(m); piv.scale.set(-alto, alto, alto); piv.position.set(pos[0], op.suelo === undefined ? -1.5 : op.suelo, pos[1]);   /* en espejo: señala con la mano izquierda, hacia los paneles, sin dar la espalda */
     piv.rotation.y = Math.atan2(-pos[0], -pos[1]) + (op.giro === undefined ? .35 : op.giro);   /* mira a quien lleva las gafas, un poco vuelta hacia el menú */
     /* su propia luz: el menú es de paneles sin sombrear y la escena no tenía ninguna */
@@ -90,7 +104,45 @@
       gira(a) { yawObj = a; }, gesto(n) { pon(n, n !== 'senala'); },
       quita() { fin = true; mx.stopAllAction(); S.remove(piv, luz, halo); halo.geometry.dispose(); halo.material.dispose(); } };
     return M; }
-  ORXR.mevi = mevi;
+  ORXR.mevi = mevi; ORXR.fondo = (S, y) => fondo(S, y);
+  /* v39.6 · FONDO del menú de las gafas, el del menú de MSGAME (sol a rayas, cielo morado y rejilla magenta) en 3D y alrededor:
+     dos cordilleras de montañas de alambre en el horizonte que crecen con la música (nivel() → 16 bandas de 0 a 1), el sol late con los graves
+     y la rejilla del suelo avanza hacia quien mira. fondo(escena, suelo) → { avanza(dt, bandas), quita() } */
+  function fondo(S, y0) { const T = THREE, G = new T.Group(), tira = [], K = h => { const c = new T.Color(h); return T.sRGBEncoding ? c.convertSRGBToLinear() : c; };   /* colores tal cual se ven (la salida es sRGB) */
+    const tex = (w, h, f) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; f(cv.getContext('2d'), w, h); const t = new T.CanvasTexture(cv); if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; tira.push(t); return t; };
+    /* cielo: degradado de negro azulado arriba a morado y rosa en el horizonte */
+    const cielo = new T.Mesh(new T.SphereGeometry(95, 48, 24), new T.MeshBasicMaterial({ side: T.BackSide, depthWrite: false, fog: false, map: tex(8, 512, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#02000a'); g.addColorStop(.3, '#05001a'); g.addColorStop(.47, '#2a0a5e'); g.addColorStop(.5, '#ff2d95'); g.addColorStop(.53, '#1a0433'); g.addColorStop(1, '#05000f'); x.fillStyle = g; x.fillRect(0, 0, w, h); }) }));
+    cielo.position.y = y0; cielo.renderOrder = -2; G.add(cielo);
+    /* estrellas */
+    { const n = 700, P = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, e = .08 + Math.random() * 1.3, r = 90; P[i * 3] = Math.cos(a) * Math.cos(e) * r; P[i * 3 + 1] = y0 + Math.sin(e) * r; P[i * 3 + 2] = Math.sin(a) * Math.cos(e) * r; }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); G.add(new T.Points(g, new T.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: .8, depthWrite: false }))); }
+    /* sol a rayas detrás del menú */
+    const sol = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, fog: false, map: tex(512, 512, (x, w, h) => { x.save(); x.beginPath(); x.arc(w / 2, h / 2, w * .48, 0, 7); x.clip(); const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#fff176'); g.addColorStop(.5, '#ff9a3c'); g.addColorStop(1, '#ff2d95'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+      x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 8; i++) { const yy = h * (.52 + i * .062), hh = 3 + i * 3.2; x.fillRect(0, yy, w, hh); } x.restore(); }) }));
+    sol.scale.setScalar(26); sol.position.set(0, y0 + 27, -80);   /* por encima de los paneles, que si no lo tapan */ G.add(sol);
+    const brillo = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, map: tex(256, 256, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(255,90,170,.55)'); g.addColorStop(1, 'rgba(255,45,149,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }) }));
+    brillo.scale.setScalar(70); brillo.position.set(0, y0 + 26, -81); G.add(brillo);
+    /* rejilla del suelo magenta, que avanza */
+    /* suelo: rejilla magenta en una textura que se repite (líneas gruesas y suaves, sin parpadeo en las gafas) y que avanza hacia quien mira */
+    const tRej = tex(128, 128, (x, w, h) => { x.fillStyle = '#07000f'; x.fillRect(0, 0, w, h); x.shadowColor = '#ff2d95'; x.shadowBlur = 10; x.fillStyle = '#ff3fa4'; x.fillRect(0, 0, w, 5); x.fillRect(0, 0, 5, h); x.shadowBlur = 0; x.fillStyle = '#ffd0ea'; x.fillRect(0, 1, w, 2); x.fillRect(1, 0, 2, h); });
+    tRej.wrapS = tRej.wrapT = T.RepeatWrapping; tRej.repeat.set(120, 120); tRej.anisotropy = 8; tRej.generateMipmaps = true; tRej.minFilter = T.LinearMipmapLinearFilter;
+    const suelo = new T.Mesh(new T.PlaneGeometry(120, 120), new T.MeshBasicMaterial({ map: tRej })); suelo.rotation.x = -Math.PI / 2; suelo.position.y = y0 - .005; G.add(suelo);
+    /* niebla de horizonte para que la rejilla se funda con las montañas */
+    const nieb = new T.Mesh(new T.CylinderGeometry(58, 58, 6, 64, 1, true), new T.MeshBasicMaterial({ side: T.BackSide, transparent: true, depthWrite: false, map: tex(4, 128, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,45,149,0)'); g.addColorStop(.75, 'rgba(120,20,140,.35)'); g.addColorStop(1, 'rgba(7,0,15,.9)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }) })); nieb.position.y = y0 + 3; G.add(nieb);
+    /* cordilleras: un anillo de picos por cordillera; cada pico, con su banda de la música */
+    function cordillera(r, alto, nPicos, col, lin, fase) { const N = nPicos * 2, pos = new Float32Array((N + 1) * 2 * 3), base = [];
+      for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, c = Math.cos(a), s2 = Math.sin(a), pico = i % 2 === 0, h = pico ? alto * (.45 + .55 * Math.abs(Math.sin(i * 1.7 + fase) * Math.cos(i * .61 + fase * 2))) : alto * (.12 + .18 * Math.abs(Math.sin(i * 2.3 + fase)));
+        base.push(h); pos.set([c * r, y0, s2 * r, c * r * .985, y0 + h, s2 * r * .985], i * 6); }
+      const idx = []; for (let i = 0; i < N; i++) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, c, b, b, c, d); }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx);
+      const relleno = new T.Mesh(g, new T.MeshBasicMaterial({ color: K(col), side: T.DoubleSide })), alambre = new T.Mesh(g, new T.MeshBasicMaterial({ color: K(lin), wireframe: true, transparent: true, opacity: .9 }));
+      G.add(relleno, alambre); return { g, pos, base, N }; }
+    const C1 = cordillera(70, 16, 40, 0x12002a, 0xff2d95, 0), C2 = cordillera(48, 7, 56, 0x1a0538, 0x38e6ff, 1.3);
+    S.add(G); let t = 0, graves = 0;
+    return { avanza(dt, B) { t += dt; tRej.offset.y = (t * 1.2) % 1;
+        const bajo = B ? (B[0] + B[1] + B[2]) / 3 : 0; graves += (bajo - graves) * Math.min(1, dt * 10); sol.scale.setScalar(26 * (1 + graves * .12)); brillo.material.opacity = .55 + graves * .45;
+        [[C1, 1.1], [C2, 1.6]].forEach(([C, k]) => { for (let i = 0; i <= C.N; i++) { if (i % 2) continue; const bi = Math.min(15, Math.round(Math.abs(((i / C.N) * 2 - 1)) * 15)), v = B ? B[15 - bi] : 0, h = C.base[i] * (1 + v * k) + Math.sin(t * .8 + i) * .15; C.pos[i * 6 + 4] = y0 + h; } C.g.attributes.position.needsUpdate = true; }); },
+      quita() { S.remove(G); G.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); tira.forEach(x => x.dispose()); } }; }
   async function menuVR(ses, op) {
     try { await three(); } catch (e) { ses.end().catch(() => {}); throw e; }
     try { await Promise.all([document.fonts.load('400 40px Russo'), document.fonts.load('600 30px Barlow'), document.fonts.load('400 40px Audiowide')]); } catch (e) {}
@@ -111,8 +163,8 @@
       rr(x, 4, 4, W - 8, H - 8, H * .28); x.fillStyle = g; x.fill(); x.lineWidth = hv ? 8 : 4; x.strokeStyle = hv ? '#c9fbff' : on ? '#ffc27a' : rojo ? '#ffb3aa' : C.borde; x.stroke();
       x.fillStyle = on || hv ? '#04141a' : '#fff'; x.font = '400 ' + Math.round(H * .42) + 'px Russo, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(corta(x, typeof txt === 'function' ? txt() : txt, W - 30), W / 2, H / 2 + 2); }); }
     /* --- MENÚ --- */
-    const SM = new T.Scene(); SM.background = new T.Color(0x05080d);
-    const rej = new T.GridHelper(40, 40, 0x1b4f63, 0x0d2532); rej.position.y = -1.5; SM.add(rej); quitar.push(rej.geometry, rej.material);
+    const SM = new T.Scene(); SM.background = new T.Color(0x000000);
+    const FON = fondo(SM, -1.5);   /* v39.6 · el fondo del menú de MSGAME, que se mueve con la música */
     const cab = panel(1.9, .27, 1520, 216, (x, W, H) => { x.textBaseline = 'middle'; x.font = '400 104px Audiowide, sans-serif'; const g = x.createLinearGradient(0, 30, 0, 170); g.addColorStop(0, '#ffe08a'); g.addColorStop(1, '#ff8a1e'); x.fillStyle = g; x.fillText('OnRide', 20, 92);
       const w1 = x.measureText('OnRide').width; x.font = '400 62px Russo, sans-serif'; x.fillStyle = C.cian; x.fillText('LAB', 40 + w1, 98);
       x.font = '600 50px Barlow, sans-serif'; x.fillStyle = C.texto; x.textAlign = 'right'; x.fillText(corta(x, tx.titulo, W - w1 - 260), W - 20, 80); x.fillStyle = C.tenue; x.font = '600 36px Barlow, sans-serif'; x.fillText(corta(x, tx.ayuda, W - w1 - 260), W - 20, 150); });
@@ -123,7 +175,7 @@
     const mus = panel(.95, .13, 760, 104, (x, W, H) => { if (!musTxt) return; rr(x, 3, 3, W - 6, H - 6, H * .3); x.fillStyle = 'rgba(16,24,36,.88)'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#7a3cff'; x.stroke();
       x.textBaseline = 'middle'; x.font = '400 40px Audiowide, sans-serif'; x.fillStyle = '#c9a8ff'; x.fillText('♪ TRONIK FM', 22, H / 2 + 2); const w = x.measureText('♪ TRONIK FM').width;
       x.font = '600 34px Barlow, sans-serif'; x.fillStyle = C.texto; x.fillText(corta(x, musTxt, W - w - 64), w + 42, H / 2 + 2); });
-    { const a = -.62; mus.position.set(Math.sin(a) * 2.1, -.62, -Math.cos(a) * 2.1); mus.lookAt(0, mus.position.y, 0); mus.visible = false; SM.add(mus); }
+    mus.position.set(0, -.66, -2.2); mus.visible = false; SM.add(mus);   /* v39.6 · centrado bajo los botones, lejos de Mevi (antes se le metía en la cabeza) */
     function musica(t) { musTxt = t || ''; mus.userData.pinta(false); mus.visible = !!musTxt; }
     const items = op.items || [], N = 8, pags = Math.max(1, Math.ceil(items.length / N)); let pag = Math.floor(Math.max(0, op.foco | 0) / N), foco = op.foco | 0;
     const imgs = {}; function imagen(src) { if (!src) return null; if (imgs[src]) return imgs[src]; const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.ok = false;
@@ -204,11 +256,11 @@
         if (!p) { L.l.visible = L.pto.visible = false; return; } const a = apunta(p); L.l.matrix.copy(mt); L.l.visible = src.targetRayMode === 'tracked-pointer'; const dist = a.h ? a.h.distance : 3; L.l.matrix.scale(new T.Vector3(1, 1, dist));
         L.pto.visible = true; L.pto.position.copy(a.o).addScaledVector(a.d, dist - .01); L.pto.lookAt(a.o); if (a.h && !caz) caz = a.h.object; });
       ponHover(caz);
-      const dt = tAnt ? Math.min(.1, (t - tAnt) / 1000) : 0; tAnt = t; if (MV && !VS) MV.avanza(dt);
+      const dt = tAnt ? Math.min(.1, (t - tAnt) / 1000) : 0; tAnt = t; if (!VS) { if (MV) MV.avanza(dt); let B = null; try { B = op.nivel ? op.nivel() : null; } catch (e) {} FON.avanza(dt, B); }
       if (VS && barra.visible && !VS.video.paused && !hover && performance.now() - barraT > 6000) barra.visible = false;
       if (op.alMirada && t - mira > 100) { mira = t; try { const c = R.xr.getCamera(); eu.setFromQuaternion(c.quaternion); op.alMirada(eu.y, eu.x); } catch (x) {} }
       R.render(VS ? VS.S : SM, cam0); });
-    ses.addEventListener('end', () => { fin = true; if (MV) { MV.quita(); MV = null; } R.setAnimationLoop(null); sueltaVideo(); quitar.forEach(o => { try { o.dispose(); } catch (e) {} }); R.dispose(); R.domElement.remove(); ORXR.activo = null; fase = 'fuera'; estado(); try { op.alSalir && op.alSalir(); } catch (e) {} });
+    ses.addEventListener('end', () => { fin = true; if (MV) { MV.quita(); MV = null; } FON.quita(); R.setAnimationLoop(null); sueltaVideo(); quitar.forEach(o => { try { o.dispose(); } catch (e) {} }); R.dispose(); R.domElement.remove(); ORXR.activo = null; fase = 'fuera'; estado(); try { op.alSalir && op.alSalir(); } catch (e) {} });
     repinta(); estado();
     const H = { ses, fin: () => ses.end().catch(() => {}), get fase() { return fase; }, get item() { return actual; }, get pagina() { return pag; }, get apuntado() { return hover ? objetivos().indexOf(hover) : -1; }, elige, menu: alMenu, objetivos, musica, get mevi() { return MV; }, get yt() { return ytIt; }, avisa: t => { avisa(t); setTimeout(() => avisa(''), 3200); } };
     ORXR.activo = H; return H;
