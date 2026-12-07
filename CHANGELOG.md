@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v40.2
+- Sala inmersiva · fase 4 (piloto en BASKET): **vista continua del decorado** en las laterales. Cada pared se pinta en 3D desde el mismo ojo que la frontal, con su encuadre fuera de eje, para que las esquinas casen con la imagen del juego. La cámara de las paredes es la de reposo del juego (nunca se mueve, para no marear) y no lleva blancos ni marcador: se sigue jugando mirando al frente.
+- Con la vista continua, la lateral derecha (o la única, con 2 paredes) lleva abajo una franja con el QR y quién va después; la trasera sigue para el público.
+- Solo en ordenador y solo con las ventanas de salida abiertas: una pared por fotograma, sin recalcular sombras. En tele, versión ligera o equipos flojos sale el apoyo de siempre. Va APAGADA por defecto: se enciende con «Vista continua del decorado (prueba, solo BASKET)» en «Forma de la sala». En BASKET los lados de la máquina quedan casi a oscuras (la escena no tiene decorado a los lados), así que de momento el apoyo con Mevi luce más.
+
 ## v40.1
 - OnRide · VIAJES 3D PROPIOS en las gafas (`borradores/onride-mundos.js`): NEÓN (montaña rusa de noche, estilo del menú de MSGAME, columnas de neón y raíles que laten con la música), CAÑÓN (montaña rusa de madera roja en el desierto, de día) y BAHÍA (vuelo en ala delta sobre un mar con islas y palmeras). Recorrido con curvas suaves, subida con cadena, velocidad por la altura (con rozamiento), peralte en las curvas y frenos al llegar; el suelo se aparta de la vía. Vas en el vagón con Mevi sentada delante mirándote y animando; TRONIK FM sigue sonando. Salen los primeros en el menú de las gafas, con su póster.
 - OnRide · centrar la vista: botón A o X, o pulsar el joystick. En los 360° gira la esfera para que su «delante» quede donde miras (y se centra solo al empezar); en los viajes 3D gira el vagón.

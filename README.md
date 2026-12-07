@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v40.1 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v40.2 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -11,10 +11,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v40.1)
-- OnRide en gafas VR: tres VIAJES 3D PROPIOS, hechos en tiempo real y siempre disponibles: NEÓN (montaña rusa de noche synthwave), CAÑÓN (montaña rusa en el desierto) y BAHÍA (vuelo en ala delta sobre islas). Vas sentado con Mevi delante animándote y con TRONIK FM; el decorado late con la música.
-- OnRide en gafas VR: botón A o X (o pulsar el joystick) para centrar la vista, en los viajes 3D y en los 360°.
-- (v40.0) Sala inmersiva fase 2: forma de la sala, paredes de apoyo con Mevi, público, carátula y suelo fijo.
+## Cambios de la versión actual (v40.2)
+- Sala inmersiva: vista continua del decorado en las paredes laterales, piloto en BASKET, apagada por defecto (cámara quieta, esquinas que casan con la frontal, QR y turnos en una franja).
+- (v40.1) OnRide en gafas VR: tres viajes 3D propios (NEÓN, CAÑÓN y BAHÍA) y centrar la vista con A o X.
+- (v40.0) «Forma de la sala» (1 a 4 paredes y suelo), paredes de apoyo con Mevi, trasera para el público y suelo fijo con la marca de cada jugador.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
