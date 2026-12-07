@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v42.0
+- OnRide · el vuelo **BAHÍA** sale del menú de viajes de momento.
+
 ## v41.9
 - OnRide · el subtítulo de **VULKAN** en el menú de viajes pasa a ser «ATRAVIESA LA ISLA VOLCÁN».
 

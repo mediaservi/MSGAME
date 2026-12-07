@@ -5,7 +5,8 @@
    ORMUNDOS.monta(id, escena, op)      → { ctrl, avanza(dt, bandas), recentra(yaw), quita() }
      op: { mevi: (escena) => Promise<Mevi> }   ctrl: como un <video>: paused, play(), pause(), duration, currentTime y evento 'ended'
    Cómo se mueve: el mundo entero va dentro de un grupo que se coloca con la inversa del asiento, así la cabeza de quien mira (espacio 'local' de WebXR)
-   queda siempre en el asiento; el vagón y Mevi van fuera del mundo, pegados a la cabeza. */
+   queda siempre en el asiento; el vagón y Mevi van fuera del mundo, pegados a la cabeza.
+   v42.0 · BAHÍA sale del menú de momento (oculto: 1); su definición se conserva. */
 (function () {
   'use strict';
   const TAU = Math.PI * 2, G = 9.81;
@@ -18,7 +19,7 @@
       pts: [[0, 1, 0], [0, 1, -18], [0, 3, -32], [0, 16, -52], [0, 30, -72], [0, 33, -82], [2, 30, -92], [8, 6, -118], [18, 2, -134], [36, 14, -146], [58, 5, -146], [76, 2, -128], [84, 12, -104], [80, 4, -78], [64, 2, -62], [52, 9, -44], [62, 16, -22], [80, 10, -10], [86, 4, 12], [72, 2, 32], [48, 8, 40], [26, 3, 34], [10, 1, 18]] },
     canon: { titulo: 'CAÑÓN', sub: 'Montaña rusa · desierto al sol', tipo: 'rusa', cielo: ['#3d8bd9', '#9fd0f0', '#ffe2b0'], niebla: 0xf0c89a, nd: [80, 520], suelo: 0xc98a4b, monte: [0xb5562e, 0xe08a4a], rail: 0xd02018, raile: 0x000000, soporte: 0x6b4a2e, vagon: 0x1f6fd0, sol: { c: ['#ffffff', '#fff4c0', '#ffe08a'], y: 70 }, deco: 'cactus',
       pts: [[0, 1, 0], [0, 1, -20], [0, 4, -36], [0, 20, -58], [0, 36, -80], [0, 38, -90], [-4, 34, -100], [-14, 4, -126], [-30, 2, -146], [-56, 20, -150], [-82, 6, -136], [-96, 3, -108], [-90, 18, -80], [-110, 8, -56], [-120, 3, -30], [-104, 12, -8], [-84, 4, 8], [-70, 14, 26], [-46, 3, 38], [-26, 6, 30], [-12, 1, 16]] },
-    bahia: { titulo: 'BAHÍA', sub: 'Vuelo en ala delta sobre las islas', tipo: 'vuelo', cielo: ['#1c4f9c', '#7fb8ef', '#ffd2a0'], niebla: 0xbcd8f0, nd: [120, 900], suelo: 0x1d6fa5, mar: 1, monte: [0x3f7a3a, 0x8fbf5a], vagon: 0xffa63a, sol: { c: ['#ffffff', '#fff0c8', '#ffcf80'], y: 50 }, deco: 'islas',
+    bahia: { oculto: 1, titulo: 'BAHÍA', sub: 'Vuelo en ala delta sobre las islas', tipo: 'vuelo', cielo: ['#1c4f9c', '#7fb8ef', '#ffd2a0'], niebla: 0xbcd8f0, nd: [120, 900], suelo: 0x1d6fa5, mar: 1, monte: [0x3f7a3a, 0x8fbf5a], vagon: 0xffa63a, sol: { c: ['#ffffff', '#fff0c8', '#ffcf80'], y: 50 }, deco: 'islas',
       pts: [[0, 60, 0], [0, 58, -80], [30, 50, -170], [100, 44, -230], [190, 36, -240], [260, 30, -190], [280, 40, -100], [240, 56, -20], [170, 48, 40], [100, 30, 60], [30, 26, 90], [-50, 34, 80], [-110, 46, 20], [-120, 60, -60], [-80, 64, -120], [-30, 62, -80], [-10, 60, 40]] }
   };
 
@@ -145,5 +146,5 @@
       quita() { fin = true; if (MV) MV.quita(); S.remove(W, C); S.fog = null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); })); tira.forEach(x => x.dispose()); } };
     M.avanza(0, null); return M; }
 
-  window.ORMUNDOS = { lista: Object.keys(DEF).map(id => ({ id, titulo: DEF[id].titulo, sub: DEF[id].sub, poster: poster(id) })), monta, DEF, recorrido };
+  window.ORMUNDOS = { lista: Object.keys(DEF).filter(id => !DEF[id].oculto).map(id => ({ id, titulo: DEF[id].titulo, sub: DEF[id].sub, poster: poster(id) })), monta, DEF, recorrido };
 })();

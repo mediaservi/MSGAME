@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v41.9 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v42.0 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v41.9)
-- OnRide: el subtítulo de **VULKAN** en el menú pasa a ser «ATRAVIESA LA ISLA VOLCÁN».
+## Cambios de la versión actual (v42.0)
+- OnRide: el vuelo **BAHÍA** sale del menú de viajes de momento.
+- (v41.9) OnRide: el subtítulo de **VULKAN** en el menú pasa a ser «ATRAVIESA LA ISLA VOLCÁN».
 - (v41.8) OnRide: **música propia en cada viaje**. VULKAN, MADMINE y MEVI SKY suenan con su tema: entrada al arrancar, bucle sin cortes mientras dura y final que acaba justo al llegar, con ambientes (selva, lava, mina) y efectos (lobo, rocas) en su momento. Nueva emisora **ONRIDE FM**, con los temas de los viajes, que sustituye a TRONIK FM en el menú y en los viajes; en pantalla, un rótulo dice qué suena.
 - (v41.7) OnRide: **VULKAN** ya no acaba en vía muerta: falso final en el andén, explosión, lanzamiento por un tubo de lava con el fuego detrás, salida a la ladera y llegada a un mirador tiki con el volcán en erupción. Géiseres de lava en el lago y reventones en las paredes. Dura 2 min 49 s.
 - (v41.6) TV SHOW: **voz nueva de Mevi** en VERDAD o MENTIRA, la misma en español, inglés y catalán. Lee la pregunta y sus dos respuestas en el orden en que salen en pantalla; el inglés ya suena nativo y el catalán vuelve a tener voz. Son 1.185 grabaciones guardadas en el juego, así que todos los equipos oyen exactamente la misma voz.
@@ -23,7 +24,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - (v41.2) OnRide: nuevo viaje 3D **MADMINE**, un tren minero de aventura: sube por un cañón de roca roja, entra en una mina de gemas que se derrumba a tu paso, salta un hueco, baja en espiral por un pozo y acaba en un mundo subterráneo con mar, cristales gigantes y setas que brillan.
 - (v41.1) OnRide: el viaje del volcán se llama **VULKAN** y estrena versión de calidad alta: caverna nueva con luz horneada, texturas y modelos reales (CC0), gruta de cristales, lago y cascada de lava, salto con la vía rota, derrumbe con descarrile, niebla, rayos de luz y sonido en 3D.
 - (v41.0) Sala: pasos nuevos de Mevi al pasear por el menú, pisadas reales de zapatilla sobre baldosa, una por pie y al ritmo de la animación.
-- (v40.9) OnRide: los viajes 3D propios (VOLCÁN, NEÓN, CAÑÓN y BAHÍA) también se ven en el ordenador, la tele o el móvil, sin gafas: a pantalla completa, arrastrando para mirar alrededor.
+- (v40.9) OnRide: los viajes 3D propios (VOLCÁN, NEÓN y CAÑÓN) también se ven en el ordenador, la tele o el móvil, sin gafas: a pantalla completa, arrastrando para mirar alrededor.
 - (v40.8) OnRide VR: dos vídeos 360° nuevos de archivo libre, esquí (10 min) y vuelo en avioneta por la costa de Newport.
 - (v40.7) OnRide VR: nuevo viaje 3D **VOLCÁN** (base): vagoneta de mina por dentro de un volcán, con salto sobre el lago de lava, botes, descarrile, frenada con chispas y sonido propio. Nuevo vídeo 360° largo de parapente en Tolmin.
 - (v40.6) Sala inmersiva: Mevi con dos o tres pistas propias de cada juego en la pared de apoyo (es, en y ca).
