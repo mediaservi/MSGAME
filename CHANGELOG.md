@@ -1,5 +1,15 @@
 # MSGAME · historial de cambios
 
+
+
+## v42.4
+- OnRide · **VULKAN** es ahora un **circuito cerrado** de 1943 m y 3 min 25 s: se sale de la estación y se vuelve a ella. Al escapar del tubo de lava la vía baja por la costa oeste entre la selva, sale al mar por un **pantalán de madera**, gira de cara al volcán en erupción y entra en la estación por detrás.
+- **La estación es una casa tiki**: tarimas a los dos lados, postes y vigas de madera, gran tejado de paja a dos aguas con las vigas cruzadas en los hastiales, paredes de bambú, farolillos encendidos, guirnaldas de flores, el rótulo tallado y cuatro tallas de guardia con sus antorchas.
+- **Más vida y cosas que saltan**: peces que saltan por encima de la vía en el puente de la laguna y en el pantalán (con su chapuzón y su salpicadura, y dos peces grandes en mitad del mar), guacamayos que cruzan en diagonal por delante, gaviotas sobre la playa y el mar, mariposas en la selva, cangrejos que se apartan en la arena y una desbandada de murciélagos al entrar en la galería.
+- **Efectos nuevos**: las tallas de la explanada escupen fuego al pasar y las bombas de lava de la erupción caen al mar junto al pantalán, con su columna de agua y vapor.
+- **Fuego rehecho**: las explosiones son nubes con volumen que nacen blancas y amarillas, se enrojecen al enfriarse y acaban en humo oscuro, con pavesas que salen despedidas. Las antorchas, los farolillos y los ojos de la gran cara tienen llama de verdad (núcleo claro, lenguas que se deshacen, base azulada), resplandor que parpadea y chispas que suben. La luz del fuego sobre la roca tiembla.
+- Más palmeras, plantas y rocas en la parte nueva del recorrido. La carátula del viaje dice «ATRAVIESA LA ISLA VOLCÁN».
+
 ## v42.3
 - OnRide · la música de **MADMINE** se ajusta al circuito nuevo de 2 min 25 s: entrada épica en la subida, persecución por la mina, coro oscuro en el mundo subterráneo, ambiente de mina otra vez en el túnel y el ascensor, **la persecución vuelve al salir a la luz** y el final es ahora el cierre enérgico de ese tema, colocado para acabar justo al llegar a la estación (antes acababa con el coro oscuro).
 

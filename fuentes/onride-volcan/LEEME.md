@@ -14,18 +14,18 @@ Hace falta Python 3 con numpy, scipy, scikit-image, fast-simplification y pillow
 
 El interior conserva sus coordenadas: la vía de fuera termina en el origen del interior y entra por la boca (z = 23). Con Python hace falta además `opencv-python-headless`.
 
-7. `python3 isla.py ISLA ISLA/mapa.png 90000 SALIDA/ruta_base.json` → `isla.glb` (relieve en 24 trozos, con la sombra del sol y el cielo visible horneados por vértice, y la mezcla arena / roca / roca volcánica), `isla.json` (dónde va cada palmera, árbol, planta, roca, talla, antorcha y cabaña) `ruta_ext.json` (439 m, 70 s) y, si se le pasa el `ruta_base.json` del interior, `ruta_fin.json`: el tramo final, de la salida del tubo de lava al andén-mirador (201 m, 21 s). `mapa.png` es una vista de pájaro para comprobar.
+7. `python3 isla.py ISLA ISLA/mapa.png 90000 SALIDA/ruta_base.json` → `isla.glb` (relieve en 24 trozos, con la sombra del sol y el cielo visible horneados por vértice, y la mezcla arena / roca / roca volcánica), `isla.json` (dónde va cada palmera, árbol, planta, roca, talla, antorcha y cabaña) `ruta_ext.json` (439 m, 70 s) y, si se le pasa el `ruta_base.json` del interior, `ruta_fin.json`: el tramo final (`FIN`), de la salida del tubo de lava a la estación por la costa oeste y el pantalán del mar (700 m, 57 s); acaba en la primera muestra del recorrido, así que el circuito se cierra. Donde la vuelta va sobre el mar (`PANTALAN_Z`) no se rellena el relieve y `fin.postes` da los pilotes. `mapa.png` es una vista de pájaro para comprobar.
 8. `python3 tikis.py ISLA` → `tikis.glb`: tres tallas y la gran cara de roca, esculpidas con un campo de distancias.
 9. `python3 -I texturas_isla.py CC0-TIKI ISLA/tex_png ISLA/cielo.jpg` → texturas de la isla y el cielo (la franja de arriba del HDRI, con curva de tonos).
 10. `node ktx2.mjs ISLA/tex_png ISLA/tex` (la carpeta de salida tiene que existir).
 11. `node isla-atrezo.mjs CC0-TIKI/modelos isla-atrezo.glb` → plantas, árbol (cada hoja pasa a ser un rectángulo con su recorte) y rocas, simplificados.
-12. `python3 une.py SALIDA ISLA packs/onride/volcan/ruta.json` → une la isla, el interior y el tramo final (1445 m, 2 min 49 s) y desplaza los eventos del interior. `R.ext` guarda dónde se entra (`s0`) y dónde se sale (`s1`).
+12. `python3 une.py SALIDA ISLA packs/onride/volcan/ruta.json` → une la isla, el interior y el tramo final (1943 m, 3 min 25 s; `R.ext.cierra` avisa de que el circuito es cerrado) y desplaza los eventos del interior. `R.ext` guarda dónde se entra (`s0`) y dónde se sale (`s1`).
 13. Copiar a `packs/onride/volcan/`: `isla.glb`, `tikis.glb`, `isla-atrezo.glb`, `cielo.jpg` y los KTX2 nuevos.
 
-El exterior se dibuja con `borradores/onride-vulkan-isla.js`, que `onride-volcan.js` carga solo cuando `ruta.json` trae `isla`.
+El exterior se dibuja con `borradores/onride-vulkan-isla.js`, que `onride-volcan.js` carga solo cuando `ruta.json` trae `isla`. Ahí están también la estación (casa tiki, en la muestra 12), la vida (peces, aves, mariposas, cangrejos y murciélagos: geometría propia, colocados por tramo de vía) y las llamas; las bolas de fuego (`FGO`) y la textura de ruido (`tRuido`) están en `onride-volcan.js`.
 
 `lib/ktx2.js` es el KTX2Loader de three.js r149 empaquetado como script clásico (esbuild, formato IIFE, con `three` apuntando a `window.THREE`); `lib/basis/` es el transcodificador que acompaña a three.js.
 
-Para ver un instante del viaje sin gafas: copia `_pv.html` a `borradores/`, sirve el repositorio desde la raíz y llama en la consola a `ir(t, giro, inclinacion)` con los segundos del viaje (la isla va de 0 a 70, el interior de 70 a 147 y el final de 147 a 169; `ir2` avanza segundo y medio antes de la foto, para ver las explosiones), o a `corre(t0, t1, n)`.
+Para ver un instante del viaje sin gafas: copia `_pv.html` a `borradores/`, sirve el repositorio desde la raíz y llama en la consola a `ir(t, giro, inclinacion)` con los segundos del viaje (la isla va de 0 a 70, el interior de 70 a 147 y la vuelta de 147 a 205; `ir2` avanza segundo y medio antes de la foto, para ver las explosiones), o a `corre(t0, t1, n)`.
 
 Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y ambientCG con los enlaces de los créditos.

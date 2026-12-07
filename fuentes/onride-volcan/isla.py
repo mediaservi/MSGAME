@@ -17,6 +17,7 @@ CTRL = [(118, -11.2, 316), (95, -11.2, 318), (70, -11.2, 322), (40, -11.1, 318),
 LAGUNA = dict(c=(-34.0, 214.0), r=(26.0, 20.0), y=-10.6)       # la laguna de la cascada, al oeste del puente
 CASCADA = dict(x=-58.0, z=222.0, y0=-10.6, y1=6.0)             # la cascada cae a la laguna desde un escalón de roca
 POBLADO = (-30.0, 276.0)                                       # el poblado tiki, entre las palmeras
+PANTALAN_Z = 352.0                                             # la vuelta: al sur de esta z la vía va sobre el mar, en un pantalán (no se rellena)
 PUENTE = (196.0, 232.0)                                        # tramo de z en el que la vía cruza el desagüe de la laguna sobre un puente
 
 def ruta_ext():
@@ -44,18 +45,21 @@ def ruta_ext():
         U.append(u*math.cos(a)+np.cross(f, u)*math.sin(a)+f*np.dot(f, u)*(1-math.cos(a)))
     return S, P, F, np.array(U), V
 
-# el final: la vía sale del tubo de lava por la ladera oeste, corona una cresta, baja girando a la izquierda y vuelve de cara al volcán
-# hasta un mirador con andén: se llega mirando la erupción
-FIN = [(-103, 6.6, 20), (-106, 8.2, 40), (-116, 5, 62), (-134, 0, 78), (-154, -4.5, 84), (-170, -7, 72), (-176, -7.5, 54), (-171, -6.5, 36), (-158, -5, 24), (-142, -4, 18), (-128, -3.6, 14)]
+# el final (v42): la vía sale del tubo de lava por la ladera oeste, corona una cresta, baja por la costa oeste entre la selva, sale al mar
+# por un pantalán de madera (peces que saltan por encima), gira hacia el volcán en erupción y entra en la estación por detrás: el circuito se cierra
+FIN = [(-103, 6.6, 20), (-106, 8.2, 40), (-114, 6.4, 64), (-128, 3.5, 92), (-140, 1.5, 125), (-147, -2.5, 160), (-143, -6.5, 200), (-130, -9.2, 240), (-110, -10.6, 278),
+       (-82, -11.2, 312), (-48, -11.3, 344), (-10, -11.4, 365), (30, -11.4, 374), (75, -11.4, 375), (115, -11.4, 371), (148, -11.4, 360), (166, -11.3, 343), (163, -11.2, 326), (146, -11.2, 317),
+       CTRL[0], CTRL[1], CTRL[2]]
 def ruta_fin(Pi):
-    """Pi = muestras del interior (acaban en la salida del tubo). Devuelve las muestras que siguen, hasta el andén de la playa del oeste."""
+    """Pi = muestras del interior (acaban en la salida del tubo). Devuelve las muestras que siguen, hasta la estación (la primera muestra del recorrido)."""
     D = catmull([tuple(Pi[-25]), tuple(Pi[-13]), tuple(Pi[-1])]+FIN); seg = np.linalg.norm(np.diff(D, axis=0), axis=1); s = np.concatenate([[0], np.cumsum(seg)])
     i0 = int(np.argmin(np.linalg.norm(D-Pi[-1], axis=1))); i1 = int(np.argmin(np.linalg.norm(D-np.array(FIN[-2], float), axis=1)))
     S = np.arange(s[i0]+.5, s[i1], .5); P = np.stack([np.interp(S, s, D[:, k]) for k in range(3)], 1); S = S-S[0]+.5; L = S[-1]
     F = np.gradient(np.vstack([Pi[-1:], P]), axis=0)[1:]; F /= np.linalg.norm(F, axis=1)[:, None]
     up0 = np.array([0, 1., 0]); side = np.cross(F, up0); side /= np.linalg.norm(side, axis=1)[:, None]; dF = np.gradient(F, axis=0)/.5; k = np.einsum('ij,ij->i', dF, side)
-    V = 15.0+3.5*np.clip(1-S/24, 0, 1); V = np.minimum(V, 1.0+(np.clip(L-S, 0, 75)/75)**.9*14)
-    V = np.convolve(np.pad(V, (16, 16), mode='edge'), np.ones(33)/33, mode='valid'); V = np.maximum(V, 1.0)
+    V = 14.5+4.0*np.clip(1-S/24, 0, 1); kk = np.convolve(np.pad(np.abs(k), (12, 12), mode='edge'), np.ones(25)/25, mode='valid')
+    V = np.minimum(V, np.sqrt(6.5/np.maximum(kk, 1e-4))); V = np.minimum(V, 1.0+(np.clip(L-S, 0, 70)/70)**.85*13)       # curvas cerradas más despacio; frena al llegar a la estación
+    V = np.convolve(np.pad(V, (24, 24), mode='edge'), np.ones(49)/49, mode='valid'); V = np.maximum(V, 1.0)
     ban = np.clip(np.arctan(V**2*k/9.81)*.5, -.42, .42); ban = np.convolve(np.pad(ban, (20, 20), mode='edge'), np.ones(41)/41, mode='valid'); U = []
     for i in range(len(S)):
         f = F[i]; u = up0-f*np.dot(up0, f); u /= np.linalg.norm(u); a = -ban[i]
@@ -93,10 +97,13 @@ def relieve(P, PB=None):
     Pe = P[P[:, 2] >= BOCA[2]+1]; nA = len(Pe)
     if PB is not None: Pe = np.vstack([Pe, PB])
     arb = cKDTree(Pe[:, [0, 2]]); dd, ii = arb.query(np.stack([X.ravel(), Z.ravel()], 1)); dd = dd.reshape(X.shape); ii = ii.reshape(X.shape)
-    yv = Pe[ii, 1]-.45; enp = (Pe[ii, 2] > PUENTE[0]) & (Pe[ii, 2] < PUENTE[1]); lado = np.clip(dd-2.8, 0, 999)
+    yv = Pe[ii, 1]-.45; enp = ((Pe[ii, 2] > PUENTE[0]) & (Pe[ii, 2] < PUENTE[1]) & (ii < nA)) | ((ii >= nA) & (Pe[ii, 2] > PANTALAN_Z)); lado = np.clip(dd-2.8, 0, 999)
     delante = (Z >= BOCA[2]+1) | (ii >= nA)
+    est = (ii < 70) | (ii >= len(Pe)-40); lado = np.where(est, np.clip(dd-10.5, 0, 999), lado); yv = np.where(est, yv-.35, yv)      # la explanada de la estación, llana y por debajo de las tarimas
     techo = yv+lado*.62+lado**1.5*.05
     h = np.where(delante, np.where(enp, np.minimum(h, techo), np.clip(h, yv-lado*.55, techo)), h)   # en el puente solo se desmonta: nunca se rellena la laguna
+    if PB is not None:                                    # bajo el pantalán, fondo de arena sumergido (que el mar llegue hasta la vía)
+        w = ((ii >= nA) & (Pe[ii, 2] > PANTALAN_Z+4))*sm((30-dd)/16); h = h*(1-w)+np.minimum(h, MAR-1.8)*w
     return xs, zs, h, dd, ii
 
 SOL = np.array([-.45, .74, .50]); SOL /= np.linalg.norm(SOL)             # hacia el sol: alto, desde el suroeste (ilumina de frente la boca)
@@ -158,11 +165,11 @@ if __name__ == '__main__':
             if any((x-o[0])**2+(z-o[2])**2 < sep*sep for o in out) or any((x-o[0])**2+(z-o[2])**2 < (sep*.7)**2 for g_ in otros for o in g_): continue
             out.append([round(float(x), 2), round(y, 2), round(float(z), 2), round(float(rr.uniform(0, 6.283)), 2), round(float(rr.uniform(0, 1)), 3)])
         return out
-    palmeras = siembra(70, ('via',), 4.6, 34, 5.5, 1.2, 9.5, .5, 1)+siembra(90, ('rect', -200, 300, 230, 360), 4.6, 999, 7.5, 1.3, 7, .4, 2)+siembra(70, ('rect', -200, 300, 60, 330), 6, 999, 9, 3, 40, .6, 12)
+    palmeras = siembra(120, ('via',), 4.6, 34, 5.5, 1.2, 9.5, .5, 1)+siembra(90, ('rect', -200, 300, 230, 360), 4.6, 999, 7.5, 1.3, 7, .4, 2)+siembra(70, ('rect', -200, 300, 60, 330), 6, 999, 9, 3, 40, .6, 12)
     palmeras = [p for i, p in enumerate(palmeras) if not any((p[0]-o[0])**2+(p[2]-o[2])**2 < 20 for o in palmeras[:i])]
-    arboles = siembra(84, ('rect', -200, 280, 30, 330), 8.5, 999, 11.5, 7.5, 70, .85, 3, (palmeras,))
-    plantas = siembra(520, ('via',), 3.3, 17, 1.5, 2.6, 60, .9, 4)
-    rocas = siembra(70, ('via',), 3.6, 22, 4.0, .2, 60, 1.6, 5)
+    arboles = siembra(110, ('rect', -230, 280, 30, 330), 8.5, 999, 11.5, 7.5, 70, .85, 3, (palmeras,))
+    plantas = siembra(820, ('via',), 3.3, 17, 1.5, 2.6, 60, .9, 4)
+    rocas = siembra(110, ('via',), 3.6, 22, 4.0, .2, 60, 1.6, 5)
     # ───────── sombra del sol sobre el relieve (marcha por el campo de alturas) y cielo visible
     sombra = np.ones_like(h)
     for k in range(1, 70):
@@ -221,19 +228,17 @@ if __name__ == '__main__':
     antorchas = [al_lado(s_, sd*2.9)+[2.3] for s_ in (6, 18, 60, 84, 108, 132, 156, 180, 232, 262, 290) for sd in (-1, 1)]+[al_lado(sB-d_, sd*3.1)+[2.5] for d_ in (4, 15, 27, 39) for sd in (-1, 1)]
     fin = None
     if PB is not None:
-        LB = float(SB[-1]); b_ = lambda s_, lat: al_lado(s_, lat, 0, PB, FB)
-        tikis += [b_(46, -5.0)+[4.6, 1], b_(78, 5.2)+[5.2, 0], b_(LB-58, -4.8)+[4.2, 2], b_(LB-36, 4.6)+[4.0, 1], b_(LB-36, -4.6)+[4.0, 0], ]
-        fe = FB[-1]*np.array([1, 0, 1]); fe /= np.linalg.norm(fe); le = np.cross(fe, [0, 1, 0])
-        for d_, lat, tam, v_ in ((13, 6.5, 6.2, 2), (13, -6.5, 6.2, 1), (24, 12, 5.0, 0), (24, -12, 5.0, 2)):                   # al fondo del mirador, enmarcando el volcán
-            q_ = PB[-1]+fe*d_+le*lat; tikis.append([round(float(q_[0]), 2), round(float(alt(q_[0], q_[2])), 2), round(float(q_[2]), 2), round(float(math.atan2(-fe[0], -fe[2])), 3), tam, v_])
-            q_ = PB[-1]+fe*(d_-4)+le*lat*.62; antorchas.append([round(float(q_[0]), 2), round(float(alt(q_[0], q_[2])), 2), round(float(q_[2]), 2), 0, 2.6])
-        antorchas += [b_(s_, sd*2.9)+[2.3] for s_ in (LB-70, LB-52, LB-34, LB-16, LB+2) for sd in (-1, 1)]
-        fin = dict(anden=b_(LB-9, 0)[:3], ry=round(float(math.atan2(-FB[-18][0], -FB[-18][2])), 3), sale=np.round(Pi[-1], 2).tolist(), dir=np.round(FB[0], 4).tolist())
+        LB = float(SB[-1]); b_ = lambda s_, lat: al_lado(s_, lat, 0, PB, FB); sP = [float(SB[i]) for i in range(len(PB)) if PB[i, 2] > PANTALAN_Z+6]; sP0, sP1 = sP[0], sP[-1]
+        tikis += [b_(46, -5.0)+[4.6, 1], b_(78, 5.2)+[5.2, 0], b_(150, -5.0)+[4.4, 2], b_(215, 5.0)+[4.8, 1], b_(280, -4.8)+[4.2, 0], b_(sP0-22, 4.6)+[4.6, 2], b_(sP0-22, -4.6)+[4.6, 1], b_(sP1+16, 4.6)+[4.2, 0], b_(sP1+16, -4.6)+[4.2, 2]]
+        antorchas += [b_(s_, sd*2.9)+[2.3] for s_ in list(np.arange(40, sP0-10, 34))+[sP1+8, sP1+24] for sd in (-1, 1)]
+        fin = dict(sale=np.round(Pi[-1], 2).tolist(), dir=np.round(FB[0], 4).tolist(), pantalan=[round(sP0, 1), round(sP1, 1)])
     cab = [[POBLADO[0]+dx, float(alt(POBLADO[0]+dx, POBLADO[1]+dz)), POBLADO[1]+dz, ry, t] for dx, dz, ry, t in ((0, 0, .4, 1.25), (-13, 9, 1.3, 1.0), (-9, -12, -.5, 1.05), (9, 13, 2.2, .9), (-24, -3, .9, 1.1))]
     enp = np.flatnonzero((P[:, 2] > PUENTE[0]-2) & (P[:, 2] < PUENTE[1]+2)); cabs = []
     for i in enp[::8]:
         y = float(alt(P[i, 0], P[i, 2]))
         if P[i, 1]-.5-y > .6: cabs.append(dict(i=int(i), y=round(y-.3, 2)))
+    if PB is not None:                                    # caballetes del pantalán (índices del tramo final)
+        fin['postes'] = [dict(i=int(i), y=round(float(alt(PB[i, 0], PB[i, 2]))-.3, 2)) for i in range(0, len(PB), 8) if PB[i, 2] > PANTALAN_Z and PB[i, 1]-.5-float(alt(PB[i, 0], PB[i, 2])) > .6]
     J = dict(mar=MAR, sol=SOL.round(4).tolist(), boca=BOCA.tolist(), laguna=LAGUNA, cascada=CASCADA, palmeras=palmeras, arboles=arboles, plantas=plantas, rocas=rocas, tikis=tikis, antorchas=antorchas, cabanas=np.round(cab, 2).tolist(),
              anden=al_lado(10, 0)[:3], puente=cabs, sBoca=sB, volcan=[VOLC[0], round(float(alt(VOLC[0]+13, VOLC[1])), 1), VOLC[1]], fin=fin)
     json.dump(J, open(SAL+'/isla.json', 'w'), separators=(',', ':'))
@@ -249,6 +254,7 @@ if __name__ == '__main__':
         im = Image.fromarray((np.clip(col, 0, 1)*255).astype(np.uint8)).resize((nx*2, nz*2)); dr = ImageDraw.Draw(im)
         px = lambda p: ((p[0]-X0)/RES*2, (Z1-p[2])/RES*2)
         dr.line([px(p) for p in P], fill=(255, 40, 40), width=2)
+        if PB is not None: dr.line([px(p) for p in PB], fill=(255, 140, 255), width=2)
         for nombre, lst, c in (('p', palmeras, (0, 255, 120)), ('a', arboles, (0, 120, 0)), ('t', tikis, (255, 160, 0)), ('n', antorchas, (255, 255, 0)), ('c', cab, (255, 0, 255))):
             for o in lst: x_, y_ = px(o); dr.ellipse([x_-2, y_-2, x_+2, y_+2], fill=c)
-        im.crop((300, 100, 620, 480)).resize((960, 1140)).save(sys.argv[2])
+        im.crop((170, 60, 650, 480)).resize((1440, 1260)).save(sys.argv[2])

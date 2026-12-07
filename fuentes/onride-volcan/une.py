@@ -18,13 +18,18 @@ if pu:
     R['caballetes'] = [[c['i'], round(E['P'][c['i']][1]-c['y'], 2), round(E['P'][c['i']][1]-c['y'], 2)] for c in pu]+R['caballetes']
 R['amb'] = [3.0, 3.0, 3.0]*n0+R['amb']
 R['atras'] = []; R['L'] = R['L']+s0; R['ext'] = dict(n=n0, s0=s0)
-# el tramo final (ruta_fin.json): otra vez por la isla, de la salida del tubo de lava al andén de la playa del oeste
+# el tramo final (ruta_fin.json): otra vez por la isla, de la salida del tubo de lava a la estación de la playa por la costa oeste y el pantalán
 import os
 if os.path.exists(ISL+'/ruta_fin.json') and I.get('fin'):
     B = json.load(open(ISL+'/ruta_fin.json')); n1 = len(R['P']); nb = len(B['P']); s1 = n1*R['paso']
     for k in ('P', 'F', 'U', 'V'): R[k] = R[k]+B[k]
     R['zona'] += [5]*nb; R['sala'] += [0]*nb; R['amb'] += [3.0, 3.0, 3.0]*nb; R['L'] = (n1+nb-1)*R['paso']; R['ext'].update(n1=n1, s1=s1)
     R['ev'].append(dict(t='freno', a=R['L']-50, b=R['L']))
+    po = I['fin'].get('postes') or []                       # el pantalán sobre el mar: zona 6 (sin balasto) y postes hasta el fondo
+    if po:
+        for i in range(po[0]['i']-4, po[-1]['i']+5): R['zona'][n1+i] = 6
+        R['caballetes'] += [[n1+c['i'], round(B['P'][c['i']][1]-c['y'], 2), round(B['P'][c['i']][1]-c['y'], 2)] for c in po]
+    R['ext']['cierra'] = 1                                  # circuito cerrado: la última muestra es la primera
 
 I['ojos'] = K['ojos']; R['isla'] = I
 json.dump(R, open(OUT, 'w'), separators=(',', ':'))

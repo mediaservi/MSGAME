@@ -1,4 +1,4 @@
-/* OnRide · VULKAN (id «volcan») — viaje en vagoneta de mina por dentro de un volcán (v41.1 · pase de calidad)
+/* OnRide · VULKAN (id «volcan») — atraviesa la isla volcán: circuito cerrado con estación tiki, selva, volcán por dentro y vuelta por el mar (v42.4)
    Se cuelga de ORMUNDOS (onride-mundos.js): ORMUNDOS.monta('volcan', escena, { raiz, R, cam, mevi }) → { ctrl, avanza(dt, bandas), recentra(yaw), quita() }
    Recursos en packs/onride/volcan/ (los generan los scripts de fuentes/onride-volcan/):
      cueva.glb   caverna troceada; cada vértice lleva la LUZ HORNEADA (lava, faroles, cristales, luna del cráter y un rebote), la oclusión,
@@ -11,11 +11,11 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '41.9';
+  const VER = '42.4';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
-    const rot = () => { x.fillStyle = '#fff'; x.textAlign = 'center'; x.shadowColor = '#ff5a1a'; x.shadowBlur = 18; x.font = '900 54px Russo, sans-serif'; x.fillText('VULKAN', 240, 236); x.shadowBlur = 8; x.shadowColor = '#000'; x.font = '400 20px "Share Tech Mono", monospace'; x.fillStyle = '#ffd2a0'; x.fillText('VAGONETA DE MINA · 3D', 240, 262); x.shadowBlur = 0; };
+    const rot = () => { x.fillStyle = '#fff'; x.textAlign = 'center'; x.shadowColor = '#ff5a1a'; x.shadowBlur = 18; x.font = '900 54px Russo, sans-serif'; x.fillText('VULKAN', 240, 236); x.shadowBlur = 8; x.shadowColor = '#000'; x.font = '400 20px "Share Tech Mono", monospace'; x.fillStyle = '#ffd2a0'; x.fillText('ATRAVIESA LA ISLA VOLCÁN', 240, 262); x.shadowBlur = 0; };
     const g = x.createLinearGradient(0, 0, 0, 280); g.addColorStop(0, '#1a0604'); g.addColorStop(.55, '#3a0d06'); g.addColorStop(1, '#ff6a1a'); x.fillStyle = g; x.fillRect(0, 0, 480, 280); rot();
     const im = new Image(); im.onload = () => { x.drawImage(im, 0, 0, 480, 280); const s = x.createLinearGradient(0, 150, 0, 280); s.addColorStop(0, 'rgba(0,0,0,0)'); s.addColorStop(1, 'rgba(0,0,0,.72)'); x.fillStyle = s; x.fillRect(0, 150, 480, 130); rot(); cv.dispatchEvent(new Event('cambio')); };
     im.src = (raiz || '../') + 'packs/onride/volcan/poster.jpg?v=' + VER; return cv; }
@@ -209,7 +209,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
     const K = h => { const c = new T.Color(h); return T.sRGBEncoding ? c.convertSRGBToLinear() : c; };
     const W = new T.Group(); W.matrixAutoUpdate = false; W.visible = false; S.add(W); const C = new T.Group(); S.add(C);
     S.background = new T.Color(0x000000); S.fog = null;
-    let R = null, listo = false, fin = false, t = 0, pausa = true, yaw = 0, cuenta = 0, MV = null, SN = null, volMus = null, expo = 1.6, rProp = null, S0E = 0, S1E = 1e9, ISLA = null, enIsla = false, FGO = null, fgK = 0, tFg = 0, tErup = 0; const fgP = new T.Vector3(), EXPL = [], enLaIsla = s => S0E ? Math.max(cl((S0E - 6 - s) / 16, 0, 1), cl((s - S1E - 2) / 14, 0, 1)) : 0; const soloDentro = [];
+    let R = null, listo = false, fin = false, t = 0, pausa = true, yaw = 0, cuenta = 0, MV = null, SN = null, volMus = null, expo = 1.6, rProp = null, S0E = 0, S1E = 1e9, ISLA = null, enIsla = false, FGO = null, fgK = 0, tFg = 0, tErup = 0; const UHUMO = { value: .05 }; const fgP = new T.Vector3(), EXPL = [], enLaIsla = s => S0E ? Math.max(cl((S0E - 6 - s) / 16, 0, 1), cl((s - S1E - 2) / 14, 0, 1)) : 0; const soloDentro = [];
     const texs = [], mats = [], geos = [];
     /* uniformes compartidos por todos los materiales */
     const UG = { uCueva: { value: new T.Matrix4() }, tLuz: { value: null }, uVLo: { value: new T.Vector3() }, uVInv: { value: new T.Vector3(1, 1, 1) }, uNiebla: { value: .011 }, uSol: { value: new T.Vector3(-.45, .74, .5).normalize() }, uLuzK: { value: 1.0 }, uLado: { value: 0 }, uSal: { value: new T.Vector3(0, 0, 1e6) }, uSalN: { value: new T.Vector3(0, 0, 1) }, uFg: { value: new T.Vector4(0, 0, 0, 0) }, tLuz2: { value: null },
@@ -397,15 +397,30 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       { const G = hazVagoneta(T, Acum, piezas, { mad: mMad, hie: mHie, lla: mLla, far: mFar }); C.add(G); G.userData.ruedas.forEach(r => ruedas.push(r)); mats.push(G.userData.cristal); foco.copy(G.userData.foco); }
 
       /* ---------- sonido: fuentes fijas en la cueva ---------- */
-      /* ---------- explosiones: bolas de fuego (carteles aditivos) con su resplandor sobre la roca ---------- */
-      { const NF = 64, g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+      /* ruido que se repite (cuatro canales, cuatro octavas): da cuerpo a las llamas, al humo y a las salpicaduras */
+      const tRuido = (() => { const n = 128, d = new Uint8Array(n * n * 4), rs = semilla(99);
+        for (let ch = 0; ch < 4; ch++) { const oct = [4, 8, 16, 32].map(m => { const g = new Float32Array(m * m); for (let i = 0; i < g.length; i++) g[i] = rs(); return { m, g }; });
+          for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let v = 0, a = .5, tot = 0; for (let o = 0; o < 4; o++) { const m = oct[o].m, g = oct[o].g, fx = x / n * m, fy = y / n * m, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty), x1 = (x0 + 1) % m, y1 = (y0 + 1) % m;
+              v += a * ((g[y0 * m + x0] * (1 - sx) + g[y0 * m + x1] * sx) * (1 - sy) + (g[y1 * m + x0] * (1 - sx) + g[y1 * m + x1] * sx) * sy); tot += a; a *= .5; } d[(y * n + x) * 4 + ch] = Math.round(cl((v / tot - .5) * 1.7 + .5, 0, 1) * 255); } }
+        const tx = new T.DataTexture(d, n, n, T.RGBAFormat); tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.generateMipmaps = true; tx.needsUpdate = true; texs.push(tx); return tx; })();
+      /* ---------- explosiones (v42.4): bolas de fuego con volumen. Cada una es una nube de ruido que nace blanca y amarilla, se enrojece al enfriarse
+         y acaba en humo oscuro que tapa lo de detrás (mezcla premultiplicada), con pavesas que salen despedidas; su resplandor alumbra la roca (uFg) ---------- */
+      { const NF = 72, g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
         const aC = new Float32Array(NF * 4), aK = new Float32Array(NF * 4).fill(-99); g.setAttribute('aC', new T.InstancedBufferAttribute(aC, 4)); g.setAttribute('aK', new T.InstancedBufferAttribute(aK, 4)); g.instanceCount = NF; geos.push(g);
-        const m = new T.ShaderMaterial({ uniforms: { uT2: UG.uT, uExp: UG.uExp }, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
-          vertexShader: `attribute vec4 aC;attribute vec4 aK;uniform float uT2;varying vec2 vQ;varying float vL;varying float vS;void main(){float l=(uT2-aK.x)/aK.y;vL=l;vS=aK.z;vec4 mv=modelViewMatrix*vec4(aC.xyz+vec3(0.,l*aC.w*aK.w,0.),1.);float sz=aC.w*(.3+.7*sqrt(clamp(l,0.,1.)));if(l<0.||l>1.)sz=0.;mv.xy+=position.xy*sz;vQ=position.xy;gl_Position=projectionMatrix*mv;}`,
-          fragmentShader: `uniform float uT2;uniform float uExp;varying vec2 vQ;varying float vL;varying float vS;void main(){float d=length(vQ);vec2 w=vQ*(2.2+vS)+vec2(vS*17.,vS*31.);float n=sin(w.x*1.9+uT2*2.1+sin(w.y*2.3-uT2*1.7)*1.4)*.5+sin(w.y*2.7-uT2*2.9+sin(w.x*3.1+uT2)*1.2)*.35+sin((w.x+w.y)*5.3+uT2*4.)*.15;
-float r=1.-d*(1.10+.26*n+vL*.2);float h=clamp(r,0.,1.);h=h*h*(3.-2.*h);float k=(1.-vL)*(1.-vL);vec3 c=mix(vec3(1.,.16,.01),vec3(1.,.86,.42),h*k+.1*k)*h*(.35+3.2*k);gl_FragColor=vec4(c*min(uExp,1.3)*1.1,1.);}` }); mats.push(m);
+        const m = new T.ShaderMaterial({ uniforms: { uT2: UG.uT, uExp: UG.uExp, tN: { value: tRuido }, uHumo: UHUMO }, transparent: true, depthWrite: false, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
+          vertexShader: `attribute vec4 aC;attribute vec4 aK;uniform float uT2;varying vec2 vQ;varying float vL;varying float vS;void main(){float l=(uT2-aK.x)/aK.y;vL=l;vS=aK.z;vec4 mv=modelViewMatrix*vec4(aC.xyz+vec3(0.,l*aC.w*aK.w,0.),1.);float sz=aC.w*(.34+.76*sqrt(clamp(l,0.,1.)));if(l<0.||l>1.)sz=0.;mv.xy+=position.xy*sz;vQ=position.xy;gl_Position=projectionMatrix*mv;}`,
+          fragmentShader: `uniform sampler2D tN;uniform float uT2;uniform float uExp;uniform float uHumo;varying vec2 vQ;varying float vL;varying float vS;
+void main(){float l=clamp(vL,0.,1.),d=length(vQ);float an=vS*6.283+l*.9;float ca=cos(an),sa=sin(an);vec2 q=vec2(ca*vQ.x-sa*vQ.y,sa*vQ.x+ca*vQ.y);vec2 u=q*(.30+.12*vS)+vec2(vS*3.7,vS*9.1);
+float n1=texture2D(tN,u+vec2(0.,-uT2*.06)).r,n2=texture2D(tN,u*2.6+vec2(uT2*.05,-uT2*.15)).g,n3=texture2D(tN,u*6.3-vec2(0.,uT2*.28)).b;float n=n1*.52+n2*.32+n3*.16;
+float cuerpo=(1.-d)*1.4+(n-.5)*1.5;float dens=smoothstep(.14,.52,cuerpo)*smoothstep(1.,.5,d);
+float frio=smoothstep(0.,.62,l);float calor=clamp(cuerpo*1.3-.12,0.,1.5)*(1.-frio)*(1.25-.25*l);
+vec3 f=mix(vec3(.70,.04,.0),vec3(1.,.36,.03),smoothstep(.08,.42,calor));f=mix(f,vec3(1.,.78,.30),smoothstep(.42,.82,calor));f=mix(f,vec3(1.,.96,.84),smoothstep(.9,1.35,calor));
+vec3 emi=f*calor*calor*3.6;
+float pv=texture2D(tN,q*.9/(.28+l*1.1)+vec2(vS*5.3,vS*2.9)).a;emi+=vec3(1.,.58,.16)*smoothstep(.83,.93,pv)*(1.-l)*(1.-l)*smoothstep(1.,.5,d)*4.;
+float humo=dens*smoothstep(.16,.55,l)*(1.-smoothstep(.72,1.,l))*.82*clamp(1.-calor*1.6,0.,1.);float ap=1.-smoothstep(.85,1.,l);
+gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+.8*n2),humo);}` }); mats.push(m);
         const o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 6; W.add(o); let nf = 0;
-        FGO = (p, tam, dur, sube, luz) => { const k = nf = (nf + 1) % NF; aC.set([p.x, p.y, p.z, tam], k * 4); aK.set([UG.uT.value, dur, Math.random(), sube === undefined ? .35 : sube], k * 4); g.attributes.aC.needsUpdate = true; g.attributes.aK.needsUpdate = true;
+        FGO = (p, tam, dur, sube, luz) => { const k = nf = (nf + 1) % NF; aC.set([p.x, p.y, p.z, tam], k * 4); aK.set([UG.uT.value, dur * 1.7, Math.random(), sube === undefined ? .35 : sube], k * 4); g.attributes.aC.needsUpdate = true; g.attributes.aK.needsUpdate = true;
           if (luz !== 0) { const kk = (luz || 1) * tam * 2.2; if (kk > fgK) { fgK = kk; fgP.copy(p); } } }; }
       /* géiseres de lava que revientan en el lago al pasar por la gran sala, y reventones en las paredes del tubo del final */
       { const rg = semilla(77), lan = R.de('lanza')[0]; let i0 = -1; for (let i = 0; i < N; i++) if (R.zona[i] === 1) { i0 = i; break; }
@@ -417,7 +432,7 @@ float r=1.-d*(1.10+.26*n+vL*.2);float h=clamp(r,0.,1.);h=h*h*(3.-2.*h);float k=(
           else if (o.isMesh || o.isPoints) { if (o.position.lengthSq() < 1e-6 && o.geometry && o.geometry.attributes.position) { o.geometry.computeBoundingBox(); zmax = o.geometry.boundingBox.max.z; } else zmax = o.position.z; }
           else if (o.isGroup && o.children.length) zmax = o.position.z; else return;
           if (zmax < 30) soloDentro.push(o); }); }
-      if (R.isla) { await cargaLib('borradores/onride-vulkan-isla.js?v=' + VER); if (fin) return; ISLA = await window.ORVULKAN_ISLA.monta({ T, W, R, UG, B, q, G_V, G_F, ATR_V, ATR_F, mat, glb, par, ktx, atrezo, Acum, texs, geos, mats, tRA, tMad, piezas, cam: op.cam, rend: op.R }); if (fin) return; }
+      if (R.isla) { await cargaLib('borradores/onride-vulkan-isla.js?v=' + VER); if (fin) return; ISLA = await window.ORVULKAN_ISLA.monta({ T, W, R, UG, B, q, G_V, G_F, ATR_V, ATR_F, mat, glb, par, ktx, atrezo, Acum, texs, geos, mats, tRA, tMad, piezas, cam: op.cam, rend: op.R , tRuido, fx: { FGO, sn: () => SN, mevi: () => MV, tiembla: k => { tiembla = Math.min(1.2, tiembla + k); } } }); if (fin) return; }
       if (SN) montaSonido();
       W.visible = true; W.userData.listo = 1; listo = true; ctrl.dispatchEvent(new Event('canplay'));
     })().catch(e => { console.warn('volcán', e); ctrl.dispatchEvent(new Event('error')); });
@@ -440,7 +455,7 @@ float r=1.-d*(1.10+.26*n+vL*.2);float h=clamp(r,0.,1.);h=h*h*(3.-2.*h);float k=(
     ctrl.play = () => { pausa = false; arranca(); return carga; };
     ctrl.pause = () => { pausa = true; try { SN && SN.A.suspend(); } catch (e) {} };
     pausa = false; arranca();   /* se monta dentro del gesto de elegir: el audio puede arrancar ya */
-    function reinicia() { rocasCae.forEach(r => { r.t = -1; r.sono = 0; r.m.visible = false; }); tablas.forEach(b => { b.m.position.copy(b.p0); b.m.quaternion.copy(b.q0); b.t = undefined; }); EVS.crujido = EVS.polvo = EVS.expl = EVS.fin = 0; EXPL.forEach(e => { e.hecho = 0; }); fgK = 0; hAnt = 0; vAnt = 0; }
+    function reinicia() { rocasCae.forEach(r => { r.t = -1; r.sono = 0; r.m.visible = false; }); tablas.forEach(b => { b.m.position.copy(b.p0); b.m.quaternion.copy(b.q0); b.t = undefined; }); EVS.crujido = EVS.polvo = EVS.expl = EVS.fin = 0; EXPL.forEach(e => { e.hecho = 0; }); fgK = 0; if (ISLA && ISLA.reinicia) ISLA.reinicia(); hAnt = 0; vAnt = 0; }
 
     /* coreografía: dónde está el viajero en el instante tt (marco del raíl + desvíos del salto, botes y salida de la vía) */
     const mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), pos = new T.Vector3(), fw = new T.Vector3(), up = new T.Vector3(), sd = new T.Vector3(), qx = new T.Quaternion(), qz = new T.Quaternion(), v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3(), m3 = new T.Matrix4();
@@ -487,9 +502,9 @@ float r=1.-d*(1.10+.26*n+vL*.2);float h=clamp(r,0.,1.);h=h*h*(3.-2.*h);float k=(
             if (!afuera) { if (Math.random() < dt * 30) chispa(2, rnd(-.7, .7), .9, 1.3); tiembla = Math.max(tiembla, .5); } }
           if (S1E < 1e8 && st.s > R.largo - 7 && !EVS.fin) { EVS.fin = 1; tiembla = 1.2; if (MV) MV.gesto('aplaude'); if (SN) { const vc = R.isla.volcan; [0, .25, .6, 1.1].forEach((en, j) => setTimeout(() => { if (SN && !fin) SN.bum(2 - j * .3, [vc[0], vc[1], vc[2]], 50 + j * 20); }, en * 1000)); } }   /* el remate: la gran explosión al llegar */
           /* fuera, el volcán entra en erupción: truenos graves desde el cráter */
-          if (st.s > S1E && SN && (tErup -= dt) <= 0) { tErup = 1.6 + Math.random() * 2.4; const vc = R.isla.volcan; SN.bum(1.6, [vc[0], vc[1], vc[2]], 55); SN.golpe({ p: [vc[0], vc[1], vc[2]], vol: 1.4, f: 300, dur: 2.4, grave: 1, tipo: 'lowpass', ref: 60, rev: 0 }); tiembla = Math.min(1.2, tiembla + .12); } }
-        fgK = Math.max(0, fgK - dt * fgK * 3.2 - dt * .4); UG.uFg.value.set(fgP.x, fgP.y, fgP.z, fgK * (.8 + .2 * Math.sin(T0 * 31)));
-        if (ISLA) ISLA.avanza(st, dt, T0, zona, expo, fgK);
+          if (st.s > S1E && SN && (tErup -= dt) <= 0) { tErup = (st.s > S1E + 230 ? 4.5 : 1.6) + Math.random() * (st.s > S1E + 230 ? 5 : 2.4); const vc = R.isla.volcan; SN.bum(1.6, [vc[0], vc[1], vc[2]], 55); SN.golpe({ p: [vc[0], vc[1], vc[2]], vol: 1.4, f: 300, dur: 2.4, grave: 1, tipo: 'lowpass', ref: 60, rev: 0 }); tiembla = Math.min(1.2, tiembla + .12); } }
+        fgK = Math.max(0, fgK - dt * fgK * 3.2 - dt * .4); UG.uFg.value.set(fgP.x, fgP.y, fgP.z, fgK * (.72 + .16 * Math.sin(T0 * 31) + .12 * Math.sin(T0 * 12.7 + 1.3) * Math.sin(T0 * 5.1)));
+        UHUMO.value += ((zona >= 5 ? .30 : .014) - UHUMO.value) * Math.min(1, dt * 2); if (ISLA) ISLA.avanza(st, dt, T0, zona, expo, fgK, pausa);
         /* luz ambiente del tramo: exposición (como el ojo, se adapta), niebla y luces de Mevi */
         const am = R.amb, ar = am[i * 3], ag = am[i * 3 + 1], ab = am[i * 3 + 2], lum = ar * .3 + ag * .5 + ab * .2, obj = cl(.27 / Math.pow(lum + .012, .55), .42, 2.3); expo += (obj - expo) * Math.min(1, dt * .9); UG.uExp.value = expo;
         UG.uNiebla.value = (zona >= 5 ? .0011 : zona === 1 ? .0048 : zona === 3 ? .007 : .010) * (1 + (B ? (B[0] + B[1]) * .08 : 0));
