@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v38.7
+- OnRide: MODO GAFAS (piloto). Al entrar, «¿Con qué lo vas a ver?» (PANTALLA, MÓVIL o GAFAS VR, preseleccionada si hay realidad virtual); menú VR dentro de las gafas con rayo y gatillo o mano; cinco viajes 360° de archivo con licencia libre (Wikimedia Commons); los 360° de YouTube, a YouTube VR; la pantalla hace de espejo de las gafas.
+
 ## v38.6
 - KRAZYGOLF · SIMULADOR: la rueda del ratón apunta (Mayús + rueda cambia de palo) y tira de controles según el mando, que se puede ocultar.
 

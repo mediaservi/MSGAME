@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "generado": "2026-12-06",
  "comprobacion": "ytInitialPlayerResponse (adaptiveFormats y playabilityStatus) leído el 2026-12-06 desde YouTube en el navegador; todos OK y playableInEmbed=true. alto = altura máxima real en px del mejor formato de vídeo; fps del mismo formato.",
  "atracciones": [
@@ -722,6 +722,162 @@
      "fps": 30
     }
    ]
+  },
+  {
+   "id": "motocross-bellpuig",
+   "nombre": "Motocross Bellpuig",
+   "parque": "Circuit de Bellpuig",
+   "ciudad": "Bellpuig",
+   "pais": "ES",
+   "libre": true,
+   "videos": [
+    {
+     "id": "motocross-bellpuig-1",
+     "asiento": "cam",
+     "formato": "360",
+     "fmtFuente": "commons",
+     "res": "1080p",
+     "alto": 1024,
+     "dur": 282,
+     "fuente": "archivo",
+     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/48/Video_360_VR_on_board_de_Raul_Sanchez_en_Bellpuig.webm/Video_360_VR_on_board_de_Raul_Sanchez_en_Bellpuig.webm.1080p.vp9.webm",
+     "poster": "../packs/onride/motocross-bellpuig.webp",
+     "canal": "Fotos, Joel Molina · CC BY 3.0 · Wikimedia Commons",
+     "canalUrl": "https://commons.wikimedia.org/wiki/File:Video_360_VR_on_board_de_Raul_Sanchez_en_Bellpuig.webm",
+     "autor": "Fotos, Joel Molina",
+     "licencia": "CC BY 3.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/",
+     "oficialParque": false,
+     "titulo": "Video 360 VR on board de Raul Sanchez en Bellpuig",
+     "url": "https://commons.wikimedia.org/wiki/File:Video_360_VR_on_board_de_Raul_Sanchez_en_Bellpuig.webm",
+     "pista": null
+    }
+   ]
+  },
+  {
+   "id": "parapente-tolmin",
+   "nombre": "Parapente Tolmin",
+   "parque": "Alpes Julianos",
+   "ciudad": "Tolmin",
+   "pais": "SI",
+   "libre": true,
+   "videos": [
+    {
+     "id": "parapente-tolmin-1",
+     "asiento": "cam",
+     "formato": "360",
+     "fmtFuente": "commons",
+     "res": "1080p",
+     "alto": 960,
+     "dur": 51,
+     "fuente": "archivo",
+     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/2021_06_12_PARA_360_Tolmin_SokoleONE_2_-_UP_Kangri.webm/2021_06_12_PARA_360_Tolmin_SokoleONE_2_-_UP_Kangri.webm.1080p.vp9.webm",
+     "poster": "../packs/onride/parapente-tolmin.webp",
+     "canal": "Sokole ONE · CC BY 3.0 · Wikimedia Commons",
+     "canalUrl": "https://commons.wikimedia.org/wiki/File:2021_06_12_PARA_360_Tolmin_SokoleONE_2_-_UP_Kangri.webm",
+     "autor": "Sokole ONE",
+     "licencia": "CC BY 3.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/",
+     "oficialParque": false,
+     "titulo": "2021 06 12 PARA 360 Tolmin SokoleONE 2 - UP Kangri",
+     "url": "https://commons.wikimedia.org/wiki/File:2021_06_12_PARA_360_Tolmin_SokoleONE_2_-_UP_Kangri.webm",
+     "pista": null
+    }
+   ]
+  },
+  {
+   "id": "avioneta-alaska",
+   "nombre": "Avioneta sobre glaciares",
+   "parque": "Icy Bay",
+   "ciudad": "Alaska",
+   "pais": "US",
+   "libre": true,
+   "videos": [
+    {
+     "id": "avioneta-alaska-1",
+     "asiento": "cam",
+     "formato": "360",
+     "fmtFuente": "commons",
+     "res": "1080p",
+     "alto": 1024,
+     "dur": 260,
+     "fuente": "archivo",
+     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/95/Fly_Above_Alaskan_Glaciers_in_360_Y2eysSmn9VU.webm/Fly_Above_Alaskan_Glaciers_in_360_Y2eysSmn9VU.webm.1080p.vp9.webm",
+     "poster": "../packs/onride/avioneta-alaska.webp",
+     "canal": "NASA Goddard · Dominio público · Wikimedia Commons",
+     "canalUrl": "https://commons.wikimedia.org/wiki/File:Fly_Above_Alaskan_Glaciers_in_360_Y2eysSmn9VU.webm",
+     "autor": "NASA Goddard",
+     "licencia": "Dominio público",
+     "licenciaUrl": "https://commons.wikimedia.org/wiki/File:Fly_Above_Alaskan_Glaciers_in_360_Y2eysSmn9VU.webm",
+     "oficialParque": false,
+     "titulo": "Fly Above Alaskan Glaciers in 360",
+     "url": "https://commons.wikimedia.org/wiki/File:Fly_Above_Alaskan_Glaciers_in_360_Y2eysSmn9VU.webm",
+     "pista": null
+    }
+   ]
+  },
+  {
+   "id": "mtb-old-ghost-road",
+   "nombre": "Bici de montaña",
+   "parque": "The Old Ghost Road",
+   "ciudad": "West Coast",
+   "pais": "NZ",
+   "libre": true,
+   "videos": [
+    {
+     "id": "mtb-old-ghost-road-1",
+     "asiento": "cam",
+     "formato": "360",
+     "fmtFuente": "commons",
+     "res": "1080p",
+     "alto": 960,
+     "dur": 225,
+     "fuente": "archivo",
+     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a4/3-mins-in-360_on_The_Old_Ghost_Road.webm/3-mins-in-360_on_The_Old_Ghost_Road.webm.1080p.vp9.webm",
+     "poster": "../packs/onride/mtb-old-ghost-road.webp",
+     "canal": "360 New Zealand Ltd · CC BY-SA 3.0 · Wikimedia Commons",
+     "canalUrl": "https://commons.wikimedia.org/wiki/File:3-mins-in-360_on_The_Old_Ghost_Road.webm",
+     "autor": "360 New Zealand Ltd",
+     "licencia": "CC BY-SA 3.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "oficialParque": false,
+     "titulo": "3-mins-in-360 on The Old Ghost Road",
+     "url": "https://commons.wikimedia.org/wiki/File:3-mins-in-360_on_The_Old_Ghost_Road.webm",
+     "pista": null
+    }
+   ]
+  },
+  {
+   "id": "cabo-girao",
+   "nombre": "Vértigo en Cabo Girão",
+   "parque": "Cabo Girão",
+   "ciudad": "Madeira",
+   "pais": "PT",
+   "libre": true,
+   "videos": [
+    {
+     "id": "cabo-girao-1",
+     "asiento": "cam",
+     "formato": "360",
+     "fmtFuente": "commons",
+     "res": "1080p",
+     "alto": 960,
+     "dur": 33,
+     "fuente": "archivo",
+     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a6/N%C3%A3o_veja_este_video_360_se_tiver_vertigens%21_Madeira_-_Cabo_Gir%C3%A3o.webm/N%C3%A3o_veja_este_video_360_se_tiver_vertigens%21_Madeira_-_Cabo_Gir%C3%A3o.webm.1080p.vp9.webm",
+     "poster": "../packs/onride/cabo-girao.webp",
+     "canal": "Vasco Marques · CC BY 3.0 · Wikimedia Commons",
+     "canalUrl": "https://commons.wikimedia.org/wiki/File:N%C3%A3o_veja_este_video_360_se_tiver_vertigens!_Madeira_-_Cabo_Gir%C3%A3o.webm",
+     "autor": "Vasco Marques",
+     "licencia": "CC BY 3.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/",
+     "oficialParque": false,
+     "titulo": "Não veja este video 360 se tiver vertigens! Madeira - Cabo Girão",
+     "url": "https://commons.wikimedia.org/wiki/File:N%C3%A3o_veja_este_video_360_se_tiver_vertigens!_Madeira_-_Cabo_Gir%C3%A3o.webm",
+     "pista": null
+    }
+   ]
   }
- ]
+ ],
+ "libres": "2026-12-07: atracciones 360° de ARCHIVO con licencia libre (Wikimedia Commons, servidor con CORS), para verlas dentro de las gafas. Se usa la versión transcodificada 1080p VP9/WebM. Autor y licencia en cada vídeo (campos autor, licencia, licenciaUrl y url de la ficha). Miniaturas propias en packs/onride/ sacadas de un fotograma del vídeo."
 }

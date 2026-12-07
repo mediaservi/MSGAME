@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v38.6 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v38.7 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -11,9 +11,11 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v38.6)
-- KRAZYGOLF · SIMULADOR: con el ratón, la rueda apunta y Mayús + rueda cambia de palo.
-- Tira de controles transparente con lo que hay que pulsar según el mando (ratón, dedo, teclado o móvil); se oculta y se vuelve a abrir con su botón.
+## Cambios de la versión actual (v38.7)
+- ONRIDE LAB · MODO GAFAS (piloto): al entrar pregunta «¿Con qué lo vas a ver?» (PANTALLA, MÓVIL o GAFAS VR; si el navegador tiene realidad virtual, GAFAS VR sale preseleccionada).
+- Con GAFAS VR todo pasa dentro de las gafas: menú de paneles flotantes, se apunta con el rayo del mando o con la mano y se elige con el gatillo o pellizcando; desde el vídeo, MENÚ, PAUSA y SALIR (el botón lateral vuelve al menú).
+- Cinco atracciones 360° nuevas de archivo con licencia libre (Wikimedia Commons), que se ven dentro de las gafas: motocross en Bellpuig, parapente en Tolmin, avioneta sobre los glaciares de Alaska, bici de montaña en The Old Ghost Road y el mirador de Cabo Girão. Los 360° de YouTube salen marcados «Abrir en YouTube VR».
+- ESPEJO: la pantalla enseña lo mismo que las gafas (atracción y segundo, y en 360° hacia dónde se mira); otra ventana del mismo navegador con ?espejo=1 lo repite sincronizado.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -174,11 +176,11 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 ### ONRIDE LAB
 - **Dirección directa:** [msgame.mediaservi.com/onride/](https://msgame.mediaservi.com/onride/)
 - **Sellos:** 👤 1 jugador · edad recomendada +10
-- **De qué va:** montañas rusas de verdad en primera persona. Eliges una de las 12 atracciones del catálogo (34 vídeos, todos en 4K u 8K salvo uno en 1440p) y tu asiento (primera fila, última fila, cámara VR o vídeo oficial), en plano, en 180° o en 360°. ¡SORPRÉNDEME! elige por ti, el modo infinito encadena viajes y con «Pon tu vídeo» montas cualquier vídeo de YouTube.
-- **Jugadores y controles:** una persona, con el ratón, el dedo, el teclado o el mando de la tele. La radio se mezcla con el sonido del vídeo. En la franja de abajo, ⏮ y ⏭ saltan de un vídeo a otro, y la seta STOP para la imagen si alguien se marea. En unas gafas Quest, VER EN GAFAS lo abre en YouTube en modo inmersivo.
+- **De qué va:** montañas rusas de verdad en primera persona. Eliges una de las 17 atracciones del catálogo (34 vídeos de YouTube, todos en 4K u 8K salvo uno en 1440p, y 5 viajes 360° de archivo con licencia libre) y tu asiento (primera fila, última fila, cámara VR o vídeo oficial), en plano, en 180° o en 360°. ¡SORPRÉNDEME! elige por ti, el modo infinito encadena viajes y con «Pon tu vídeo» montas cualquier vídeo de YouTube.
+- **Jugadores y controles:** una persona, con el ratón, el dedo, el teclado o el mando de la tele. La radio se mezcla con el sonido del vídeo. En la franja de abajo, ⏮ y ⏭ saltan de un vídeo a otro, y la seta STOP para la imagen si alguien se marea. Con gafas de realidad virtual (Meta Quest y otras), GAFAS VR abre un menú dentro de las gafas con los viajes 360° de archivo; los de YouTube se abren en YouTube VR. La pantalla de la sala enseña lo mismo que las gafas.
 - **Una idea de:** Josep · mediaservi.com
 - **Coworker:** Claude, la IA de Anthropic.
-- **Assets:** carátula · mediaservi. Vídeos: los de sus canales de YouTube (cada uno con su autor). Radio: radio-browser.info.
+- **Assets:** carátula · mediaservi. Vídeos: los de sus canales de YouTube (cada uno con su autor). Viajes 360° de archivo, de Wikimedia Commons: «Video 360 VR on board de Raul Sanchez en Bellpuig» · Fotos, Joel Molina · CC BY 3.0; «2021 06 12 PARA 360 Tolmin SokoleONE 2» · Sokole ONE · CC BY 3.0; «Fly Above Alaskan Glaciers in 360» · NASA Goddard · dominio público; «3-mins-in-360 on The Old Ghost Road» · 360 New Zealand Ltd · CC BY-SA 3.0; «Não veja este video 360 se tiver vertigens! Madeira - Cabo Girão» · Vasco Marques · CC BY 3.0. Radio: radio-browser.info.
 
 ### TRACA
 - **Dirección directa:** [msgame.mediaservi.com/traca/](https://msgame.mediaservi.com/traca/)

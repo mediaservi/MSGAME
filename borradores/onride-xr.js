@@ -7,7 +7,9 @@
    · plano    → cine virtual: una pantalla grande en una sala oscura.
    ORXR.soporta()                → Promise<bool> (immersive-vr disponible)
    ORXR.ventana(caja, video, f)  → vista en la pantalla (arrastrar para mirar alrededor) para 360/180; devuelve {quita()}
-   ORXR.gafas(video, f, alSalir) → entra en las gafas; el gatillo pausa y sigue; al salir llama alSalir() */
+   ORXR.gafas(video, f, alSalir) → entra en las gafas; el gatillo pausa y sigue; al salir llama alSalir()
+   ORXR.menu(op)                 → v38.7 · MODO GAFAS: abre las gafas con un menú propio (paneles flotantes) para elegir atracción, verla dentro
+                                   y volver al menú sin salir de la sesión; devuelve Promise<{fin()}> (ver más abajo) */
 (function () {
   'use strict';
   if (window.ORXR) return;
@@ -48,7 +50,114 @@
       await R.xr.setSession(ses); ses.addEventListener('select', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });   /* el gatillo: pausa y sigue */
       R.setAnimationLoop(() => R.render(S, cam)); video.play().catch(() => {});
       ses.addEventListener('end', () => { R.setAnimationLoop(null); tx.dispose(); R.dispose(); R.domElement.remove(); try { alSalir && alSalir(); } catch (e) {} });
-      return ses; }
+      return ses; },
+    /* v38.7 · MODO GAFAS. op = { items:[{titulo, sub, poster, formato, tipo:'vr'|'yt'}], foco: índice preseleccionado, tx:{textos},
+         alElegir(item) → <video> (o Promise) que hay que pintar, alVolver(), alYT(item), alSalir(), alEstado({fase, item}), alMirada(yaw, pitch) }.
+       Se apunta con el rayo del mando o de la mano y se elige con el gatillo o pellizcando (el «select» de WebXR, que también da la mirada si no hay mando).
+       En el vídeo: el gatillo saca la barra (MENÚ · PAUSA · SALIR); el botón lateral (agarre) vuelve al menú directamente. */
+    menu(op) { const pide = navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'hand-tracking'] });   /* en el mismo toque, antes de cualquier espera */
+      return pide.then(ses => menuVR(ses, op)); }
   };
+  async function menuVR(ses, op) {
+    try { await three(); } catch (e) { ses.end().catch(() => {}); throw e; }
+    try { await Promise.all([document.fonts.load('400 40px Russo'), document.fonts.load('600 30px Barlow'), document.fonts.load('400 40px Audiowide')]); } catch (e) {}
+    const T = THREE, tx = Object.assign({ titulo: 'Elige atracción', vr: 'VR', yt: 'Abrir en YouTube VR', menu: 'MENÚ', pausa: 'PAUSA', seguir: 'SEGUIR', salir: 'SALIR', cargando: 'Cargando…', pagina: 'Página', ayuda: 'Apunta y pulsa el gatillo · o pellizca' }, op.tx || {});
+    const R = new T.WebGLRenderer({ antialias: true }); if (T.sRGBEncoding) R.outputEncoding = T.sRGBEncoding; R.xr.enabled = true; R.xr.setReferenceSpaceType('local');
+    R.domElement.style.display = 'none'; document.body.appendChild(R.domElement); await R.xr.setSession(ses);
+    const C = { cian: '#38e6ff', oro: '#ffa63a', texto: '#e9f3ff', tenue: '#9fb5cc', panel: '#101824', borde: '#22344a', fondo: '#070b12' };
+    /* lienzo → textura → plano; «pinta(ctx, w, h, hover)» dibuja el panel */
+    const quitar = []; let VS = null, fase = 'menu', actual = null, cargando = 0, hover = null, fin = false;
+    function panel(w, h, pw, ph, pinta) { const cv = document.createElement('canvas'); cv.width = pw; cv.height = ph; const x = cv.getContext('2d'), t = new T.CanvasTexture(cv);
+      if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; t.anisotropy = 4; const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, transparent: true }));
+      m.userData.pinta = hv => { x.clearRect(0, 0, pw, ph); pinta(x, pw, ph, hv); t.needsUpdate = true; }; m.userData.pinta(false); quitar.push(t, m.geometry, m.material); return m; }
+    const rr = (x, a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+    const corta = (x, s, w) => { s = String(s || ''); if (x.measureText(s).width <= w) return s; while (s.length > 1 && x.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; };
+    function boton(w, h, txt, tipo) { return panel(w, h, Math.round(w * 640), Math.round(h * 640), (x, W, H, hv) => {
+      const g = x.createLinearGradient(0, 0, 0, H), on = tipo === 'oro', rojo = tipo === 'rojo';
+      g.addColorStop(0, on ? '#ffb04a' : rojo ? '#ff5a4a' : hv ? '#1fd3f0' : '#1b2a3f'); g.addColorStop(1, on ? '#e8701a' : rojo ? '#c4121c' : hv ? '#0aa2c8' : '#101a28');
+      rr(x, 4, 4, W - 8, H - 8, H * .28); x.fillStyle = g; x.fill(); x.lineWidth = hv ? 8 : 4; x.strokeStyle = hv ? '#c9fbff' : on ? '#ffc27a' : rojo ? '#ffb3aa' : C.borde; x.stroke();
+      x.fillStyle = on || hv ? '#04141a' : '#fff'; x.font = '400 ' + Math.round(H * .42) + 'px Russo, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(corta(x, typeof txt === 'function' ? txt() : txt, W - 30), W / 2, H / 2 + 2); }); }
+    /* --- MENÚ --- */
+    const SM = new T.Scene(); SM.background = new T.Color(0x05080d);
+    const rej = new T.GridHelper(40, 40, 0x1b4f63, 0x0d2532); rej.position.y = -1.5; SM.add(rej); quitar.push(rej.geometry, rej.material);
+    const cab = panel(1.9, .27, 1520, 216, (x, W, H) => { x.textBaseline = 'middle'; x.font = '400 104px Audiowide, sans-serif'; const g = x.createLinearGradient(0, 30, 0, 170); g.addColorStop(0, '#ffe08a'); g.addColorStop(1, '#ff8a1e'); x.fillStyle = g; x.fillText('OnRide', 20, 92);
+      const w1 = x.measureText('OnRide').width; x.font = '400 62px Russo, sans-serif'; x.fillStyle = C.cian; x.fillText('LAB', 40 + w1, 98);
+      x.font = '600 50px Barlow, sans-serif'; x.fillStyle = C.texto; x.textAlign = 'right'; x.fillText(corta(x, tx.titulo, W - w1 - 260), W - 20, 80); x.fillStyle = C.tenue; x.font = '600 36px Barlow, sans-serif'; x.fillText(corta(x, tx.ayuda, W - w1 - 260), W - 20, 150); });
+    cab.position.set(0, .86, -2.2); SM.add(cab);
+    const items = op.items || [], N = 8, pags = Math.max(1, Math.ceil(items.length / N)); let pag = Math.floor(Math.max(0, op.foco | 0) / N), foco = op.foco | 0;
+    const imgs = {}; function imagen(src) { if (!src) return null; if (imgs[src]) return imgs[src]; const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.ok = false;
+      im.onload = () => { im.ok = true; tiles.forEach(m => m.userData.pinta(m === hover)); }; im.onerror = () => { im.ok = false; }; im.src = src; return imgs[src] = im; }
+    const tiles = [], CW = .6, CH = .43, ANG = [-.45, -.15, .15, .45], RAD = 2.25;
+    for (let k = 0; k < N; k++) { const m = panel(CW, CH, 600, 430, (x, W, H, hv) => { const it = items[pag * N + k]; if (!it) return; const yt = it.tipo === 'yt', im = imagen(it.poster), es = pag * N + k === foco;
+        rr(x, 6, 6, W - 12, H - 12, 22); x.fillStyle = C.panel; x.fill(); x.save(); rr(x, 6, 6, W - 12, H - 12, 22); x.clip();
+        if (im && im.ok) { const k2 = Math.max((W - 12) / im.width, 280 / im.height), iw = im.width * k2, ih = im.height * k2; x.drawImage(im, 6 + (W - 12 - iw) / 2, 6 + (280 - ih) / 2, iw, ih); }
+        else { const g = x.createLinearGradient(0, 0, W, 286); g.addColorStop(0, yt ? '#3a0d12' : '#0e2a3a'); g.addColorStop(1, '#070b12'); x.fillStyle = g; x.fillRect(6, 6, W - 12, 280); x.fillStyle = yt ? '#ff4d5e' : C.cian; x.font = '400 64px Russo, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(yt ? '▶' : '360°', W / 2, 146); x.textAlign = 'left'; }
+        x.fillStyle = 'rgba(7,11,18,.92)'; x.fillRect(6, 286, W - 12, H - 292); x.restore();
+        x.font = '400 36px Russo, sans-serif'; x.textBaseline = 'alphabetic'; x.fillStyle = C.texto; x.fillText(corta(x, it.titulo, W - 44), 22, 334);
+        x.font = '600 28px Barlow, sans-serif'; x.fillStyle = yt ? '#ff9aa4' : C.tenue; x.fillText(corta(x, yt ? tx.yt : it.sub, W - 44), 22, 374); if (yt && it.sub) { x.fillStyle = C.tenue; x.fillText(corta(x, it.sub, W - 44), 22, 408); }
+        const chip = yt ? 'YouTube' : (it.formato === '360' ? '360°' : it.formato === '360-TB' ? '360° 3D' : it.formato === '180-LR' ? '180° 3D' : tx.vr); x.font = '400 28px Russo, sans-serif'; const cw = x.measureText(chip).width + 28;
+        rr(x, W - cw - 20, 20, cw, 46, 10); x.fillStyle = 'rgba(0,0,0,.72)'; x.fill(); x.lineWidth = 3; x.strokeStyle = yt ? '#ff4d5e' : C.cian; x.stroke(); x.fillStyle = yt ? '#ff9aa4' : C.cian; x.fillText(chip, W - cw - 6, 54);
+        rr(x, 6, 6, W - 12, H - 12, 22); x.lineWidth = hv ? 12 : es ? 9 : 3; x.strokeStyle = hv ? C.cian : es ? C.oro : C.borde; x.stroke(); });
+      const c = k % 4, f = k / 4 | 0, a = ANG[c]; m.position.set(Math.sin(a) * RAD, .42 - f * .49, -Math.cos(a) * RAD); m.lookAt(0, m.position.y, 0);
+      m.userData.accion = () => { const i = pag * N + k; if (items[i]) elige(i); }; tiles.push(m); SM.add(m); }
+    const bAnt = boton(.36, .13, '◀'), bSig = boton(.36, .13, '▶'), bFuera = boton(.5, .13, tx.salir, 'rojo'), nPag = panel(.5, .1, 400, 80, (x, W, H) => { x.fillStyle = C.tenue; x.font = '600 40px Barlow, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(tx.pagina + ' ' + (pag + 1) + ' / ' + pags, W / 2, H / 2); });
+    [[bAnt, -.45], [nPag, -.15], [bSig, .15], [bFuera, .45]].forEach(([m, a]) => { m.position.set(Math.sin(a) * RAD, -.43, -Math.cos(a) * RAD); m.lookAt(0, m.position.y, 0); SM.add(m); });
+    bAnt.userData.accion = () => { pag = (pag - 1 + pags) % pags; repinta(); }; bSig.userData.accion = () => { pag = (pag + 1) % pags; repinta(); }; bFuera.userData.accion = () => ses.end().catch(() => {});
+    bAnt.visible = bSig.visible = nPag.visible = pags > 1;
+    let avisoTxt = '';
+    const aviso = panel(1.2, .2, 960, 160, (x, W, H) => { rr(x, 4, 4, W - 8, H - 8, 24); x.fillStyle = 'rgba(16,24,36,.96)'; x.fill(); x.lineWidth = 4; x.strokeStyle = C.cian; x.stroke(); x.fillStyle = C.texto; x.font = '400 60px Russo, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(corta(x, avisoTxt || tx.cargando, W - 40), W / 2, H / 2); });
+    aviso.position.set(0, .1, -1.6); aviso.visible = false; SM.add(aviso);
+    function avisa(t) { avisoTxt = t; aviso.userData.pinta(false); aviso.visible = !!t; }
+    function repinta() { tiles.forEach(m => { m.visible = !!items[pag * N + tiles.indexOf(m)]; m.userData.pinta(m === hover); }); nPag.userData.pinta(false); }
+    /* --- barra del vídeo: MENÚ · PAUSA · SALIR, delante de donde se mira --- */
+    const barra = new T.Group(), bMenu = boton(.42, .14, tx.menu, 'oro'), bPausa = boton(.42, .14, () => VS && VS.video.paused ? tx.seguir : tx.pausa), bSal = boton(.42, .14, tx.salir, 'rojo');
+    [[bMenu, -.47], [bPausa, 0], [bSal, .47]].forEach(([m, xx]) => { m.position.x = xx; barra.add(m); }); barra.visible = false;
+    bMenu.userData.accion = () => alMenu(); bPausa.userData.accion = () => { const v = VS && VS.video; if (!v) return; if (v.paused) v.play().catch(() => {}); else v.pause(); bPausa.userData.pinta(true); muestraBarra(); }; bSal.userData.accion = () => ses.end().catch(() => {});
+    let barraT = 0; function muestraBarra() { const cam = R.xr.getCamera(), p = new T.Vector3(), d = new T.Vector3(); cam.getWorldPosition(p); cam.getWorldDirection(d); d.y = 0; if (d.lengthSq() < 1e-4) d.set(0, 0, -1); d.normalize();
+      if (!barra.visible) { barra.position.copy(p).addScaledVector(d, 1.4); barra.position.y = p.y - .38; barra.lookAt(p.x, barra.position.y, p.z); } barra.visible = true; barraT = performance.now(); bPausa.userData.pinta(hover === bPausa); }
+    /* --- rayos (mando o mano) y punto de mira --- */
+    const rayos = new T.Group(), ray = new T.Raycaster(), mt = new T.Matrix4(), MAXR = 2;
+    const lineas = []; for (let i = 0; i < MAXR; i++) { const g = new T.BufferGeometry().setFromPoints([new T.Vector3(0, 0, 0), new T.Vector3(0, 0, -1)]), l = new T.Line(g, new T.LineBasicMaterial({ color: 0x38e6ff, transparent: true, opacity: .85 }));
+      const pto = new T.Mesh(new T.RingGeometry(.012, .02, 24), new T.MeshBasicMaterial({ color: 0xffffff, depthTest: false })); pto.renderOrder = 9; l.matrixAutoUpdate = false; l.visible = pto.visible = false; rayos.add(l, pto); lineas.push({ l, pto }); quitar.push(g, l.material, pto.geometry, pto.material); }
+    const objetivos = () => (VS ? (barra.visible ? [bMenu, bPausa, bSal] : []) : [...tiles.filter(m => m.visible), bAnt, bSig, bFuera].filter(m => m.visible));
+    function apunta(pose) { const m = mt.fromArray(pose.transform.matrix), o = new T.Vector3().setFromMatrixPosition(m), d = new T.Vector3(0, 0, -1).transformDirection(m); ray.set(o, d);
+      const h = ray.intersectObjects(objetivos(), false)[0]; return { o, d, h }; }
+    const ponHover = m => { if (m === hover) return; const a = hover; hover = m; if (a) a.userData.pinta(false); if (m) m.userData.pinta(true); };
+    /* --- vídeo --- */
+    const estado = () => { try { op.alEstado && op.alEstado({ fase, item: actual }); } catch (e) {} };
+    async function elige(i) { const it = items[i]; if (!it || cargando) return; foco = i;
+      if (it.tipo === 'yt') { try { op.alYT && op.alYT(it); } catch (e) {} return; }
+      cargando = 1; avisa(tx.cargando);
+      try { const v = await op.alElegir(it); if (!v) throw new Error('sin vídeo');
+        if (it.formato === 'plano' && !v.videoWidth) await new Promise(ok => { const t = setTimeout(ok, 8000); v.addEventListener('loadedmetadata', () => { clearTimeout(t); ok(); }, { once: true }); });
+        if (!ses || fin) return; const e = escena(v, it.formato); VS = { S: e.S, tx: e.tx, video: v }; actual = it; fase = 'video'; ponHover(null); barra.visible = false; e.S.add(rayos, barra);
+        v.addEventListener('ended', alAcabar); v.play().catch(() => {}); avisa(''); estado(); }
+      catch (e) { avisa(tx.error || '⚠'); setTimeout(() => avisa(''), 2600); }
+      finally { cargando = 0; } }
+    function alAcabar() { if (fase === 'video') alMenu(); }
+    function sueltaVideo() { if (!VS) return; VS.video.removeEventListener('ended', alAcabar); VS.S.remove(rayos, barra); VS.S.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); VS.tx.dispose(); VS = null; }
+    function alMenu() { if (fin) return; sueltaVideo(); fase = 'menu'; actual = null; barra.visible = false; ponHover(null); SM.add(rayos, barra); repinta(); try { op.alVolver && op.alVolver(); } catch (e) {} estado(); }
+    SM.add(rayos, barra);
+    /* --- entrada: gatillo / pellizco / mirada; agarre = volver --- */
+    const ref = () => R.xr.getReferenceSpace();
+    ses.addEventListener('select', e => { let p = null; try { p = e.frame.getPose(e.inputSource.targetRaySpace, ref()); } catch (x) {} const h = p ? apunta(p).h : null;
+      if (h && h.object.userData.accion) { h.object.userData.accion(); if (VS && barra.visible) barraT = performance.now(); return; }
+      if (VS) { if (barra.visible) barra.visible = false; else muestraBarra(); } });
+    ses.addEventListener('squeeze', () => { if (VS) alMenu(); });
+    const cam0 = new T.PerspectiveCamera(75, 1, .05, 200); let mira = 0; const eu = new T.Euler(0, 0, 0, 'YXZ');
+    R.setAnimationLoop((t, frame) => { if (!frame) return;   /* solo los fotogramas de las gafas (en el ordenador también llegan los de la ventana, sin «frame») */
+      let caz = null; const fuentes = [...ses.inputSources];
+      lineas.forEach((L, i) => { const src = fuentes.filter(s => s.targetRayMode !== 'screen')[i]; let p = null; if (src) try { p = frame.getPose(src.targetRaySpace, ref()); } catch (x) {}
+        if (!p) { L.l.visible = L.pto.visible = false; return; } const a = apunta(p); L.l.matrix.copy(mt); L.l.visible = src.targetRayMode === 'tracked-pointer'; const dist = a.h ? a.h.distance : 3; L.l.matrix.scale(new T.Vector3(1, 1, dist));
+        L.pto.visible = true; L.pto.position.copy(a.o).addScaledVector(a.d, dist - .01); L.pto.lookAt(a.o); if (a.h && !caz) caz = a.h.object; });
+      ponHover(caz);
+      if (VS && barra.visible && !VS.video.paused && !hover && performance.now() - barraT > 6000) barra.visible = false;
+      if (op.alMirada && t - mira > 100) { mira = t; try { const c = R.xr.getCamera(); eu.setFromQuaternion(c.quaternion); op.alMirada(eu.y, eu.x); } catch (x) {} }
+      R.render(VS ? VS.S : SM, cam0); });
+    ses.addEventListener('end', () => { fin = true; R.setAnimationLoop(null); sueltaVideo(); quitar.forEach(o => { try { o.dispose(); } catch (e) {} }); R.dispose(); R.domElement.remove(); ORXR.activo = null; fase = 'fuera'; estado(); try { op.alSalir && op.alSalir(); } catch (e) {} });
+    repinta(); estado();
+    const H = { ses, fin: () => ses.end().catch(() => {}), get fase() { return fase; }, get item() { return actual; }, get pagina() { return pag; }, get apuntado() { return hover ? objetivos().indexOf(hover) : -1; }, elige, menu: alMenu, objetivos, avisa: t => { avisa(t); setTimeout(() => avisa(''), 3200); } };
+    ORXR.activo = H; return H;
+  }
   window.ORXR = ORXR;
 })();

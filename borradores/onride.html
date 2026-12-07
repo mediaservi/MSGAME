@@ -26,6 +26,7 @@ header{display:flex;align-items:center;gap:clamp(8px,1.5vw,20px);padding:clamp(8
 .herr{margin-left:auto;display:flex;gap:clamp(6px,1vw,12px);align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .btn{display:inline-flex;align-items:center;gap:.45em;padding:.55em 1em;border-radius:10px;border:1px solid var(--borde);background:linear-gradient(#18263a,#111b29);font-size:clamp(13px,1.1vw,17px);letter-spacing:.04em;text-transform:uppercase;min-height:44px;white-space:nowrap}
 .btn:hover{border-color:var(--cian)}
+.btn[hidden]{display:none}   /* v38.7 · «hidden» manda sobre el display de .btn (VER EN GAFAS salía siempre con vídeos de archivo) */
 .btn.grande{font-family:Russo;font-size:clamp(15px,1.5vw,22px);padding:.6em 1.2em;background:linear-gradient(#ff9c2e,#e8661a);border-color:#ffb35c;color:#1a0d00;box-shadow:0 0 18px rgba(255,140,40,.4)}
 .btn.cian{background:linear-gradient(#1fd3f0,#0aa2c8);border-color:#7ff0ff;color:#00222b;font-family:Russo}
 main{overflow:auto;padding:clamp(10px,2vh,24px) clamp(10px,2vw,28px)}
@@ -71,6 +72,7 @@ label{display:block;color:var(--tenue);font-size:13px;margin:.8em 0 .3em}
 .franja{--bt:clamp(28px,1.6vw,34px);display:flex;align-items:center;justify-content:center;gap:clamp(8px,1vw,16px);padding:clamp(4px,.6vh,7px) clamp(10px,1.4vw,22px) max(clamp(4px,.6vh,7px),env(safe-area-inset-bottom));background:linear-gradient(#1a2433,#0b1119);border-top:2px solid #2c3d55;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .tira{display:contents}
 .franja .logo{font-size:clamp(14px,1.25vw,22px);order:1;flex:none}
+.franja .logo b{font-size:max(11px,.62em)}   /* v38.7 · «LAB» nunca por debajo de 11 px */
 .lcd{order:2;flex:1 1 0;position:relative;overflow:hidden;min-width:0;max-width:62ch;height:var(--bt);border-radius:6px;background:#06120a;border:2px solid #22301f;box-shadow:inset 0 0 10px rgba(0,0,0,.8);display:flex;align-items:center;padding:0 .7em;font-family:'Press',ui-monospace,monospace;color:#7dff9a;text-shadow:0 0 6px rgba(125,255,154,.7);font-size:clamp(11px,.95vw,16px);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .lcd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none}
 .lcd span{display:inline-block;padding-left:100%;animation:corre var(--dur,18s) linear infinite}
@@ -128,14 +130,44 @@ body.emb .edit{top:max(56px,env(safe-area-inset-top))}
 #vid.tex{opacity:0;pointer-events:none}
 .b-gafas{background:linear-gradient(#1fd3f0,#0aa2c8);border-color:#7ff0ff;color:#00222b}
 @media (orientation:portrait) and (max-width:699px){.b-gafas .t{display:none}}
+/* MSGAME v38.7 · ¿Con qué lo vas a ver? PANTALLA · MÓVIL · GAFAS VR, y el espejo de lo que pasa en las gafas */
+.ico{width:1.25em;height:1.25em;flex:none}
+.b-ver{font-family:Russo}
+.caja-ver{width:min(880px,100%);text-align:center}
+.caja-ver .logo{font-size:clamp(22px,2.4vw,36px);margin-bottom:.5em}
+.ver-op{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px);margin-top:.4em}
+.opc{position:relative;display:flex;flex-direction:column;align-items:center;gap:.35em;padding:clamp(14px,2.4vh,26px) clamp(8px,1.2vw,16px);border-radius:14px;border:1px solid var(--borde);background:linear-gradient(#152235,#0d1622);min-height:44px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.opc .ico{width:clamp(40px,5vw,64px);height:clamp(40px,5vw,64px);color:var(--cian)}
+.opc b{font-family:Russo;font-weight:400;font-size:clamp(16px,1.6vw,24px);letter-spacing:.04em}
+.opc span{color:var(--tenue);font-size:clamp(12px,1vw,15px);line-height:1.25}
+.opc:hover,.opc:focus-visible{border-color:var(--cian);transform:translateY(-2px)}
+.opc.pre{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro) inset,0 6px 22px rgba(255,140,40,.28)}
+.opc.pre .ico{color:var(--oro)}
+.opc .det{position:absolute;top:8px;right:8px;font-style:normal;font-family:Russo;font-size:11px;letter-spacing:.06em;padding:.2em .5em;border-radius:6px;background:var(--ok);color:#04240f}
+.opc.apagada{opacity:.62}
+.espejo{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at 50% 120%,#0e2a3a 0%,transparent 60%),var(--fondo)}
+.espejo[hidden]{display:none}
+.esp-chip{display:inline-flex;align-items:center;gap:.5em;font-family:Russo;color:#00222b;background:linear-gradient(#1fd3f0,#0aa2c8);border:1px solid #7ff0ff;border-radius:8px;padding:.3em .8em;font-size:clamp(13px,1.1vw,17px);margin-bottom:.6em}
+.espejo h2{font-size:clamp(22px,3vw,44px)}
+body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf,body.en-gafas #bGafas,body.en-gafas #edit{display:none}
+@media (max-width:560px),(max-height:520px) and (orientation:landscape){.ver-op{grid-template-columns:1fr;gap:8px}
+  .opc{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:.9em;row-gap:.1em;align-items:center;text-align:left;padding:10px 14px}
+  .opc .ico{grid-row:1/3;width:36px;height:36px}.caja-ver .logo{display:none}}
+@media (max-height:520px) and (orientation:landscape){.ver-op{grid-template-columns:repeat(3,minmax(0,1fr))}.opc{grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;text-align:center;row-gap:.2em}.opc .ico{grid-row:auto;width:32px;height:32px}.caja-ver .sub{margin:.1em 0 .5em}}
 #capaExport textarea{width:100%;min-height:180px;border-radius:10px;border:1px solid var(--borde);background:#06120a;color:#7dff9a;font:13px/1.4 ui-monospace,monospace;padding:.7em;resize:vertical}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pantalla" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20h7M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-movil" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-gafas" viewBox="0 0 24 24"><path d="M3 8.5c0-1.1.9-2 2-2h14a2 2 0 0 1 2 2v6.2a2 2 0 0 1-2 2h-3.6l-1.9-2.4a1.9 1.9 0 0 0-3 0l-1.9 2.4H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="11.4" r="1.4" fill="currentColor"/><circle cx="16" cy="11.4" r="1.4" fill="currentColor"/></symbol>
+</svg>
 <div class="app">
   <header>
     <div class="logo" aria-label="OnRide Lab">OnRide<b>LAB</b></div>
     <div class="herr">
+      <button class="btn b-ver" id="bVer" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pantalla"/></svg><span class="t" id="bVerTxt">PANTALLA</span></button>
       <button class="btn grande" id="bSorpresa" data-t="sorpresa">¡Sorpréndeme!</button>
       <button class="btn cian" id="bInfMenu">∞ <span class="t" data-t="infinitoCorto">Infinito</span></button>
       <button class="btn" id="bTuyo">＋ <span class="t" data-t="tuyo">Pon tu vídeo</span></button>
@@ -148,9 +180,27 @@ body.emb .edit{top:max(56px,env(safe-area-inset-top))}
     <div class="rejilla" id="rejilla"></div>
     <div class="mis" id="misCaja" hidden><h2 data-t="misViajes">Mis viajes</h2><div class="rejilla" id="mis"></div></div>
   </main>
-  <footer><span id="credito">OnRide Lab · MSGAME · mediaservi.com</span><span data-t="creditos">Vídeos: sus canales de YouTube · Radio: radio-browser.info</span></footer>
+  <footer><span id="credito">OnRide Lab · MSGAME · mediaservi.com</span><span data-t="creditos">Vídeos: sus canales de YouTube y Wikimedia Commons (licencias libres, autor en cada vídeo) · Radio: radio-browser.info</span></footer>
 </div>
 
+<div class="capa" id="capaVer" role="dialog" aria-modal="true" aria-labelledby="tVer">
+  <div class="caja caja-ver">
+    <div class="logo" aria-hidden="true">OnRide<b>LAB</b></div>
+    <h2 id="tVer" data-t="verT">¿Con qué lo vas a ver?</h2><p class="sub" data-t="verSub">Lo preparamos para ese aparato. Puedes cambiarlo cuando quieras con el botón de arriba.</p>
+    <div class="ver-op">
+      <button class="opc" data-dispo="pantalla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pantalla"/></svg><b data-t="dPantalla">PANTALLA</b><span data-t="dPantallaSub">Tele, proyector u ordenador</span></button>
+      <button class="opc" data-dispo="movil"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-movil"/></svg><b data-t="dMovil">MÓVIL</b><span data-t="dMovilSub">En la mano: en los 360°, arrastra para mirar</span></button>
+      <button class="opc opc-gafas" data-dispo="gafas"><i class="det" data-t="detectadas" hidden>DETECTADAS</i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gafas"/></svg><b data-t="dGafas">GAFAS VR</b><span id="gafasSub">Todo dentro de las gafas: menú y viajes 360°</span></button>
+    </div>
+    <p class="aviso" id="verMsg" role="status" hidden></p>
+  </div>
+</div>
+<div class="espejo" id="espejo" hidden><div class="caja caja-ver">
+  <div class="logo" aria-hidden="true">OnRide<b>LAB</b></div>
+  <p class="esp-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gafas"/></svg><span data-t="enLasGafas">EN LAS GAFAS</span></p>
+  <h2 id="espTit" data-t="eligiendo">Eligiendo atracción…</h2><p class="sub" data-t="espejoSub">Esta pantalla enseña lo mismo que las gafas.</p>
+  <div class="fila" style="justify-content:center"><button class="btn" id="bSalGafas" data-t="salirGafas">SALIR DE LAS GAFAS</button></div>
+</div></div>
 <div class="capa" id="capaAsientos" role="dialog" aria-modal="true" aria-labelledby="tAsientos">
   <div class="caja">
     <h2 id="tAsientos"></h2><p class="sub" id="sAsientos"></p>
@@ -223,30 +273,30 @@ body.emb .edit{top:max(56px,env(safe-area-inset-top))}
   </div>
 </div>
 <audio id="radio" preload="none"></audio>
-<script src="onride-xr.js?v=38.5"></script>
+<script src="onride-xr.js?v=38.7"></script>
 
 <script>
 'use strict';
 /* OnRide Lab · fase 1 · vídeos POV de YouTube, asientos, mezcla con radio, ES/EN/CA */
 const T={
- es:{sorpresa:'¡Sorpréndeme!',tuyo:'Pon tu vídeo',radio:'Radio',intro:'Elige atracción y asiento. Dos toques y a volar.',misViajes:'Mis viajes',creditos:'Vídeos: sus canales de YouTube · Radio: radio-browser.info',mareo:'Aviso: los vídeos en primera persona pueden marear. Si notas malestar, pulsa PARAR.',volver:'Volver',pegaEnlace:'Pega un enlace de YouTube o de un vídeo MP4',demo:'Probar demo 360°',gafasNo:'No se han podido abrir las gafas',formato:'Formato',auto:'Automático',plano:'Pantalla (plano)',montar:'¡Montar!',radioT:'Emisora',radioSub:'Se mezcla con el sonido del vídeo; eliges cómo dentro del viaje.',sinRadio:'Sin radio',probar:'Probar',listo:'Listo',soloVideo:'Solo vídeo',mezcla:'Mezcla',soloRadio:'Solo radio',parar:'■ PARAR',finT:'¿Qué tal el viaje?',otraVuelta:'Otra vuelta',otroAsiento:'Otro asiento',otraAtr:'Otra atracción',delante:'Primera fila',detras:'Última fila',cam:'Cámara VR',oficial:'Vídeo oficial',enGafas:'VER EN GAFAS',gafasInfo:'Se abre en YouTube en modo inmersivo',enlaceMal:'Ese enlace no parece de YouTube ni de un MP4',ultimo:'Tu último asiento',vr:'VR',mio:'Mi vídeo',calmaT:'Pausa. Respira hondo.',calmaSub:'Mira un punto fijo y descansa. Cuando estés bien, sigue o sal al menú.',seguir:'▶ Seguir',salir:'Salir',panicoCorto:'STOP',infinitoCorto:'Infinito',infinito:'Infinito: viajes sin parar',panico:'Pánico: parar ya',play:'Play / pausa',estasEn:'Estás en',asiento:'asiento',modoInf:'MODO INFINITO',anterior:'Anterior',siguiente:'Siguiente',camTren:'Cámara en el tren',edicion:'Ajustes: marcar inicio y fin',marcaIni:'MARCAR INICIO',marcaFin:'MARCAR FIN',ini:'Inicio',fin:'Fin',ahora:'Ahora',porDefecto:'por defecto',catalogo:'catálogo',marcado:'marcado',alFinal:'hasta el final',restablecer:'RESTABLECER',exportar:'EXPORTAR JSON',exportT:'Ajustes de inicio y fin',exportSub:'Pega este JSON en el catálogo: campos ini y fin de cada vídeo, en segundos.',sinMarcas:'Aún no has marcado ningún vídeo.',copiar:'Copiar',copiado:'¡Copiado!',descargar:'Descargar',cerrar:'Cerrar'},
- en:{sorpresa:'Surprise me!',tuyo:'Add your video',radio:'Radio',intro:'Pick a ride and a seat. Two taps and off you go.',misViajes:'My rides',creditos:'Videos: their YouTube channels · Radio: radio-browser.info',mareo:'Warning: first-person videos can cause motion sickness. If you feel unwell, press STOP.',volver:'Back',pegaEnlace:'Paste a YouTube or MP4 video link',demo:'Try the 360° demo',gafasNo:'Could not open the headset',formato:'Format',auto:'Automatic',plano:'Screen (flat)',montar:'Ride!',radioT:'Station',radioSub:'It mixes with the video sound; choose how during the ride.',sinRadio:'No radio',probar:'Test',listo:'Done',soloVideo:'Video only',mezcla:'Mix',soloRadio:'Radio only',parar:'■ STOP',finT:'How was the ride?',otraVuelta:'Ride again',otroAsiento:'Another seat',otraAtr:'Another ride',delante:'Front row',detras:'Back row',cam:'VR camera',oficial:'Official video',enGafas:'WATCH IN HEADSET',gafasInfo:'Opens in YouTube in immersive mode',enlaceMal:'That does not look like a YouTube or MP4 link',ultimo:'Your last seat',vr:'VR',mio:'My video',calmaT:'Paused. Take a deep breath.',calmaSub:'Look at a fixed point and rest. When you feel fine, carry on or go back to the menu.',seguir:'▶ Carry on',salir:'Exit',panicoCorto:'STOP',infinitoCorto:'Infinite',infinito:'Infinite: non-stop rides',panico:'Panic: stop now',play:'Play / pause',estasEn:'You are on',asiento:'seat',modoInf:'INFINITE MODE',anterior:'Previous',siguiente:'Next',camTren:'On-train camera',edicion:'Settings: mark start and end',marcaIni:'MARK START',marcaFin:'MARK END',ini:'Start',fin:'End',ahora:'Now',porDefecto:'default',catalogo:'catalogue',marcado:'marked',alFinal:'to the end',restablecer:'RESET',exportar:'EXPORT JSON',exportT:'Start and end settings',exportSub:'Paste this JSON into the catalogue: ini and fin fields of each video, in seconds.',sinMarcas:'You have not marked any video yet.',copiar:'Copy',copiado:'Copied!',descargar:'Download',cerrar:'Close'},
- ca:{sorpresa:'Sorprèn-me!',tuyo:'Posa el teu vídeo',radio:'Ràdio',intro:'Tria atracció i seient. Dos tocs i a volar.',misViajes:'Els meus viatges',creditos:'Vídeos: els seus canals de YouTube · Ràdio: radio-browser.info',mareo:'Avís: els vídeos en primera persona poden marejar. Si et trobes malament, prem ATURA.',volver:'Tornar',pegaEnlace:"Enganxa un enllaç de YouTube o d'un vídeo MP4",demo:'Provar la demo 360°',gafasNo:"No s'han pogut obrir les ulleres",formato:'Format',auto:'Automàtic',plano:'Pantalla (pla)',montar:'Puja!',radioT:'Emissora',radioSub:'Es barreja amb el so del vídeo; tries com dins del viatge.',sinRadio:'Sense ràdio',probar:'Provar',listo:'Fet',soloVideo:'Només vídeo',mezcla:'Barreja',soloRadio:'Només ràdio',parar:'■ ATURA',finT:'Què tal el viatge?',otraVuelta:'Una altra volta',otroAsiento:'Un altre seient',otraAtr:'Una altra atracció',delante:'Primera fila',detras:'Última fila',cam:'Càmera VR',oficial:'Vídeo oficial',enGafas:'VEURE A LES ULLERES',gafasInfo:"S'obre a YouTube en mode immersiu",enlaceMal:"Aquest enllaç no sembla de YouTube ni d'un MP4",ultimo:'El teu últim seient',vr:'VR',mio:'El meu vídeo',calmaT:'Pausa. Respira fondo.',calmaSub:'Mira un punt fix i descansa. Quan estiguis bé, continua o surt al menú.',seguir:'▶ Continua',salir:'Sortir',panicoCorto:'STOP',infinitoCorto:'Infinit',infinito:'Infinit: viatges sense parar',panico:'Pànic: atura ara',play:'Play / pausa',estasEn:'Ets a',asiento:'seient',modoInf:'MODE INFINIT',anterior:'Anterior',siguiente:'Següent',camTren:'Càmera al tren',edicion:'Ajustos: marcar inici i final',marcaIni:'MARCAR INICI',marcaFin:'MARCAR FINAL',ini:'Inici',fin:'Final',ahora:'Ara',porDefecto:'per defecte',catalogo:'catàleg',marcado:'marcat',alFinal:'fins al final',restablecer:'RESTABLIR',exportar:'EXPORTAR JSON',exportT:"Ajustos d'inici i final",exportSub:'Enganxa aquest JSON al catàleg: camps ini i fin de cada vídeo, en segons.',sinMarcas:'Encara no has marcat cap vídeo.',copiar:'Copiar',copiado:'Copiat!',descargar:'Descarregar',cerrar:'Tancar'}};
+ es:{sorpresa:'¡Sorpréndeme!',tuyo:'Pon tu vídeo',radio:'Radio',intro:'Elige atracción y asiento. Dos toques y a volar.',misViajes:'Mis viajes',creditos:'Vídeos: sus canales de YouTube y Wikimedia Commons (licencias libres, autor en cada vídeo) · Radio: radio-browser.info',mareo:'Aviso: los vídeos en primera persona pueden marear. Si notas malestar, pulsa PARAR.',volver:'Volver',pegaEnlace:'Pega un enlace de YouTube o de un vídeo MP4',demo:'Probar demo 360°',gafasNo:'No se han podido abrir las gafas',formato:'Formato',auto:'Automático',plano:'Pantalla (plano)',montar:'¡Montar!',radioT:'Emisora',radioSub:'Se mezcla con el sonido del vídeo; eliges cómo dentro del viaje.',sinRadio:'Sin radio',probar:'Probar',listo:'Listo',soloVideo:'Solo vídeo',mezcla:'Mezcla',soloRadio:'Solo radio',parar:'■ PARAR',finT:'¿Qué tal el viaje?',otraVuelta:'Otra vuelta',otroAsiento:'Otro asiento',otraAtr:'Otra atracción',delante:'Primera fila',detras:'Última fila',cam:'Cámara VR',oficial:'Vídeo oficial',enGafas:'VER EN GAFAS',gafasInfo:'Se abre en YouTube en modo inmersivo',enlaceMal:'Ese enlace no parece de YouTube ni de un MP4',ultimo:'Tu último asiento',vr:'VR',mio:'Mi vídeo',calmaT:'Pausa. Respira hondo.',calmaSub:'Mira un punto fijo y descansa. Cuando estés bien, sigue o sal al menú.',seguir:'▶ Seguir',salir:'Salir',panicoCorto:'STOP',infinitoCorto:'Infinito',infinito:'Infinito: viajes sin parar',panico:'Pánico: parar ya',play:'Play / pausa',estasEn:'Estás en',asiento:'asiento',modoInf:'MODO INFINITO',anterior:'Anterior',siguiente:'Siguiente',camTren:'Cámara en el tren',edicion:'Ajustes: marcar inicio y fin',marcaIni:'MARCAR INICIO',marcaFin:'MARCAR FIN',ini:'Inicio',fin:'Fin',ahora:'Ahora',porDefecto:'por defecto',catalogo:'catálogo',marcado:'marcado',alFinal:'hasta el final',restablecer:'RESTABLECER',exportar:'EXPORTAR JSON',exportT:'Ajustes de inicio y fin',exportSub:'Pega este JSON en el catálogo: campos ini y fin de cada vídeo, en segundos.',sinMarcas:'Aún no has marcado ningún vídeo.',copiar:'Copiar',copiado:'¡Copiado!',descargar:'Descargar',cerrar:'Cerrar',verT:'¿Con qué lo vas a ver?',verSub:'Lo preparamos para ese aparato. Puedes cambiarlo cuando quieras con el botón de arriba.',verEn:'Ver en',dPantalla:'PANTALLA',dPantallaSub:'Tele, proyector u ordenador',dMovil:'MÓVIL',dMovilSub:'En la mano: en los 360°, arrastra para mirar',dGafas:'GAFAS VR',dGafasSub:'Todo dentro de las gafas: menú y viajes 360°',dGafasNo:'Ábrelo en el navegador de las gafas',detectadas:'DETECTADAS',gafasSinXR:'Este navegador no tiene realidad virtual. Abre OnRide en el navegador de tus gafas.',enLasGafas:'EN LAS GAFAS',eligiendo:'Eligiendo atracción…',salirGafas:'SALIR DE LAS GAFAS',espejoSub:'Esta pantalla enseña lo mismo que las gafas.',vrTitulo:'Elige atracción',vrAyuda:'Apunta y pulsa el gatillo, o pellizca',vrYT:'Abrir en YouTube VR',vrMenu:'MENÚ',vrPausa:'PAUSA',vrSeguir:'SEGUIR',vrSalir:'SALIR',vrCargando:'Cargando…',vrPagina:'Página',vrError:'No se ha podido cargar',libre:'Licencia libre'},
+ en:{sorpresa:'Surprise me!',tuyo:'Add your video',radio:'Radio',intro:'Pick a ride and a seat. Two taps and off you go.',misViajes:'My rides',creditos:'Videos: their YouTube channels and Wikimedia Commons (free licences, author on each video) · Radio: radio-browser.info',mareo:'Warning: first-person videos can cause motion sickness. If you feel unwell, press STOP.',volver:'Back',pegaEnlace:'Paste a YouTube or MP4 video link',demo:'Try the 360° demo',gafasNo:'Could not open the headset',formato:'Format',auto:'Automatic',plano:'Screen (flat)',montar:'Ride!',radioT:'Station',radioSub:'It mixes with the video sound; choose how during the ride.',sinRadio:'No radio',probar:'Test',listo:'Done',soloVideo:'Video only',mezcla:'Mix',soloRadio:'Radio only',parar:'■ STOP',finT:'How was the ride?',otraVuelta:'Ride again',otroAsiento:'Another seat',otraAtr:'Another ride',delante:'Front row',detras:'Back row',cam:'VR camera',oficial:'Official video',enGafas:'WATCH IN HEADSET',gafasInfo:'Opens in YouTube in immersive mode',enlaceMal:'That does not look like a YouTube or MP4 link',ultimo:'Your last seat',vr:'VR',mio:'My video',calmaT:'Paused. Take a deep breath.',calmaSub:'Look at a fixed point and rest. When you feel fine, carry on or go back to the menu.',seguir:'▶ Carry on',salir:'Exit',panicoCorto:'STOP',infinitoCorto:'Infinite',infinito:'Infinite: non-stop rides',panico:'Panic: stop now',play:'Play / pause',estasEn:'You are on',asiento:'seat',modoInf:'INFINITE MODE',anterior:'Previous',siguiente:'Next',camTren:'On-train camera',edicion:'Settings: mark start and end',marcaIni:'MARK START',marcaFin:'MARK END',ini:'Start',fin:'End',ahora:'Now',porDefecto:'default',catalogo:'catalogue',marcado:'marked',alFinal:'to the end',restablecer:'RESET',exportar:'EXPORT JSON',exportT:'Start and end settings',exportSub:'Paste this JSON into the catalogue: ini and fin fields of each video, in seconds.',sinMarcas:'You have not marked any video yet.',copiar:'Copy',copiado:'Copied!',descargar:'Download',cerrar:'Close',verT:'What will you watch it on?',verSub:'We set it up for that device. Change it any time with the button at the top.',verEn:'Watch on',dPantalla:'SCREEN',dPantallaSub:'TV, projector or computer',dMovil:'PHONE',dMovilSub:'In your hand: drag to look around in 360°',dGafas:'VR HEADSET',dGafasSub:'Everything inside the headset: menu and 360° rides',dGafasNo:'Open it in the headset browser',detectadas:'DETECTED',gafasSinXR:'This browser has no virtual reality. Open OnRide in your headset browser.',enLasGafas:'IN THE HEADSET',eligiendo:'Choosing a ride…',salirGafas:'EXIT HEADSET',espejoSub:'This screen shows the same as the headset.',vrTitulo:'Pick a ride',vrAyuda:'Point and pull the trigger, or pinch',vrYT:'Open in YouTube VR',vrMenu:'MENU',vrPausa:'PAUSE',vrSeguir:'PLAY',vrSalir:'EXIT',vrCargando:'Loading…',vrPagina:'Page',vrError:'Could not load it',libre:'Free licence'},
+ ca:{sorpresa:'Sorprèn-me!',tuyo:'Posa el teu vídeo',radio:'Ràdio',intro:'Tria atracció i seient. Dos tocs i a volar.',misViajes:'Els meus viatges',creditos:'Vídeos: els seus canals de YouTube i Wikimedia Commons (llicències lliures, autor a cada vídeo) · Ràdio: radio-browser.info',mareo:'Avís: els vídeos en primera persona poden marejar. Si et trobes malament, prem ATURA.',volver:'Tornar',pegaEnlace:"Enganxa un enllaç de YouTube o d'un vídeo MP4",demo:'Provar la demo 360°',gafasNo:"No s'han pogut obrir les ulleres",formato:'Format',auto:'Automàtic',plano:'Pantalla (pla)',montar:'Puja!',radioT:'Emissora',radioSub:'Es barreja amb el so del vídeo; tries com dins del viatge.',sinRadio:'Sense ràdio',probar:'Provar',listo:'Fet',soloVideo:'Només vídeo',mezcla:'Barreja',soloRadio:'Només ràdio',parar:'■ ATURA',finT:'Què tal el viatge?',otraVuelta:'Una altra volta',otroAsiento:'Un altre seient',otraAtr:'Una altra atracció',delante:'Primera fila',detras:'Última fila',cam:'Càmera VR',oficial:'Vídeo oficial',enGafas:'VEURE A LES ULLERES',gafasInfo:"S'obre a YouTube en mode immersiu",enlaceMal:"Aquest enllaç no sembla de YouTube ni d'un MP4",ultimo:'El teu últim seient',vr:'VR',mio:'El meu vídeo',calmaT:'Pausa. Respira fondo.',calmaSub:'Mira un punt fix i descansa. Quan estiguis bé, continua o surt al menú.',seguir:'▶ Continua',salir:'Sortir',panicoCorto:'STOP',infinitoCorto:'Infinit',infinito:'Infinit: viatges sense parar',panico:'Pànic: atura ara',play:'Play / pausa',estasEn:'Ets a',asiento:'seient',modoInf:'MODE INFINIT',anterior:'Anterior',siguiente:'Següent',camTren:'Càmera al tren',edicion:'Ajustos: marcar inici i final',marcaIni:'MARCAR INICI',marcaFin:'MARCAR FINAL',ini:'Inici',fin:'Final',ahora:'Ara',porDefecto:'per defecte',catalogo:'catàleg',marcado:'marcat',alFinal:'fins al final',restablecer:'RESTABLIR',exportar:'EXPORTAR JSON',exportT:"Ajustos d'inici i final",exportSub:'Enganxa aquest JSON al catàleg: camps ini i fin de cada vídeo, en segons.',sinMarcas:'Encara no has marcat cap vídeo.',copiar:'Copiar',copiado:'Copiat!',descargar:'Descarregar',cerrar:'Tancar',verT:'Amb què ho veuràs?',verSub:'Ho preparem per a aquest aparell. Pots canviar-ho quan vulguis amb el botó de dalt.',verEn:'Veure a',dPantalla:'PANTALLA',dPantallaSub:'Tele, projector o ordinador',dMovil:'MÒBIL',dMovilSub:'A la mà: als 360°, arrossega per mirar',dGafas:'ULLERES RV',dGafasSub:'Tot dins de les ulleres: menú i viatges 360°',dGafasNo:"Obre-ho al navegador de les ulleres",detectadas:'DETECTADES',gafasSinXR:'Aquest navegador no té realitat virtual. Obre OnRide al navegador de les teves ulleres.',enLasGafas:'A LES ULLERES',eligiendo:'Triant atracció…',salirGafas:'SORTIR DE LES ULLERES',espejoSub:'Aquesta pantalla mostra el mateix que les ulleres.',vrTitulo:'Tria atracció',vrAyuda:'Apunta i prem el gallet, o pessiga',vrYT:'Obrir a YouTube VR',vrMenu:'MENÚ',vrPausa:'PAUSA',vrSeguir:'SEGUIR',vrSalir:'SORTIR',vrCargando:'Carregant…',vrPagina:'Pàgina',vrError:"No s'ha pogut carregar",libre:'Llicència lliure'}};
 const $=s=>document.querySelector(s), qs=new URLSearchParams(location.search); if(qs.get('emb'))document.body.classList.add('emb');
 const LS={g:(k,d)=>{try{const v=localStorage.getItem('onride_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem('onride_'+k,JSON.stringify(v))}catch(e){}}};
 let L=(qs.get('lang')||LS.g('lang',null)||(navigator.language||'es')).slice(0,2).toLowerCase(); if(!T[L])L='es';
 const t=k=>(T[L]&&T[L][k])||T.es[k]||k;
-const BANDERA={ES:'🇪🇸',DE:'🇩🇪',PL:'🇵🇱',SE:'🇸🇪',FR:'🇫🇷',US:'🇺🇸',JP:'🇯🇵'};
+const BANDERA={ES:'🇪🇸',DE:'🇩🇪',PL:'🇵🇱',SE:'🇸🇪',FR:'🇫🇷',US:'🇺🇸',JP:'🇯🇵',SI:'🇸🇮',NZ:'🇳🇿',PT:'🇵🇹'};
 const ES_QUEST=/OculusBrowser|Quest|Pico/i.test(navigator.userAgent);
 let ATR=[], actual=null, video=null, player=null, ytp=null, modo=LS.g('modo','mezcla');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function traduce(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});document.querySelectorAll('[data-tt]').forEach(e=>{e.title=t(e.dataset.tt);e.setAttribute('aria-label',t(e.dataset.tt));});$('#selIdioma').value=L;pinta();}
+function traduce(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});document.querySelectorAll('[data-tt]').forEach(e=>{e.title=t(e.dataset.tt);e.setAttribute('aria-label',t(e.dataset.tt));});$('#selIdioma').value=L;pinta();pintaVer();}
 function asientoTxt(v){return v.asiento==='cam'&&v.formato==='plano'?t('camTren'):(t(v.asiento)||v.asiento)}   /* v36.9 · «Cámara VR» solo en 360/180; en plano, cámara en el tren */
 function fmtTxt(f){return f==='plano'?'':f==='360'?'360°':f==='180-LR'?'180° 3D':f==='360-TB'?'360° 3D':f}
 function pinta(){
   const r=$('#rejilla'); r.innerHTML='';
   ATR.forEach(a=>{const v0=a.videos.find(v=>v.formato==='plano')||a.videos[0], hayVR=a.videos.some(v=>v.formato!=='plano');
-    const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v0.yt)}/hqdefault.jpg">${hayVR?`<span class="vr">${t('vr')}</span>`:''}<div class="info"><h3>${esc(a.nombre)}</h3><p>${BANDERA[a.pais]||''} ${esc(a.parque)}</p></div>`;
+    const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" alt="" src="${v0.poster?esc(v0.poster):'https://i.ytimg.com/vi/'+esc(v0.yt)+'/hqdefault.jpg'}">${hayVR?`<span class="vr">${t('vr')}</span>`:''}<div class="info"><h3>${esc(a.nombre)}</h3><p>${BANDERA[a.pais]||''} ${esc(a.parque)}</p></div>`;
     b.onclick=()=>abreAsientos(a);r.appendChild(b);});
   const mis=LS.g('mis',[]); $('#misCaja').hidden=!mis.length; const m=$('#mis'); m.innerHTML='';
   mis.forEach((v,i)=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" alt="" src="${v.mp4?'../juegos/caratulas/onride.webp':'https://i.ytimg.com/vi/'+esc(v.yt)+'/hqdefault.jpg'}"><div class="info"><h3>${t('mio')} ${i+1}</h3><p>${esc(fmtTxt(v.formato)||t('plano'))}</p></div>`;b.onclick=()=>monta({nombre:t('mio'),parque:'',videos:[v]},v);m.appendChild(b);});
@@ -262,15 +312,15 @@ function abreAsientos(a){
   // en gafas, primero los vídeos inmersivos; en pantalla, primero los planos
   const lista=[...a.videos].sort((x,y)=>ES_QUEST?((x.formato==='plano')-(y.formato==='plano')):((y.formato==='plano')-(x.formato==='plano')));
   lista.forEach(v=>{const b=document.createElement('button');b.className='asiento'+(v.id===ult?' ultimo':'');
-    const f=fmtTxt(v.formato); b.innerHTML=`<b>${esc(asientoTxt(v))}${f?' · '+f:''}</b><span>${esc(v.res||'')}${v.dur?' · '+Math.round(v.dur/60*10)/10+' min':''}${v.id===ult?' · '+t('ultimo'):''}</span>`;
+    const f=fmtTxt(v.formato); b.innerHTML=`<b>${esc(asientoTxt(v))}${f?' · '+f:''}</b><span>${esc(v.res||'')}${v.dur?' · '+Math.round(v.dur/60*10)/10+' min':''}${v.licencia?' · '+esc(v.licencia):''}${v.id===ult?' · '+t('ultimo'):''}</span>`;
     b.onclick=()=>monta(a,v);c.appendChild(b);});
   abre('#capaAsientos');
 }
 /* --- reproductor --- */
 let apiLista=null; function cargaAPI(){if(apiLista)return apiLista;apiLista=new Promise(res=>{window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);});return apiLista;}
-const PAIS={ES:{es:'España',en:'Spain',ca:'Espanya'},DE:{es:'Alemania',en:'Germany',ca:'Alemanya'},PL:{es:'Polonia',en:'Poland',ca:'Polònia'},SE:{es:'Suecia',en:'Sweden',ca:'Suècia'},FR:{es:'Francia',en:'France',ca:'França'},US:{es:'Estados Unidos',en:'United States',ca:'Estats Units'},JP:{es:'Japón',en:'Japan',ca:'Japó'}};
+const PAIS={ES:{es:'España',en:'Spain',ca:'Espanya'},DE:{es:'Alemania',en:'Germany',ca:'Alemanya'},PL:{es:'Polonia',en:'Poland',ca:'Polònia'},SE:{es:'Suecia',en:'Sweden',ca:'Suècia'},FR:{es:'Francia',en:'France',ca:'França'},US:{es:'Estados Unidos',en:'United States',ca:'Estats Units'},JP:{es:'Japón',en:'Japan',ca:'Japó'},SI:{es:'Eslovenia',en:'Slovenia',ca:'Eslovènia'},NZ:{es:'Nueva Zelanda',en:'New Zealand',ca:'Nova Zelanda'},PT:{es:'Portugal',en:'Portugal',ca:'Portugal'}};
 function lcd(){const a=actual||{},v=video||{};const p=a.pais&&PAIS[a.pais]?PAIS[a.pais][L]:'';
-  const partes=[infinito?'∞ '+t('modoInf'):'',`${t('estasEn')} ${a.nombre||''}`,[a.parque,a.ciudad,p].filter(Boolean).join(' · '),`${t('asiento')}: ${asientoTxt(v)}${fmtTxt(v.formato)?' '+fmtTxt(v.formato):''}${v.res?' · '+v.res:''}`,v.canal?'▶ '+v.canal:''].filter(Boolean);
+  const partes=[VR||ESPEJO?t('enLasGafas'):'',infinito?'∞ '+t('modoInf'):'',`${t('estasEn')} ${a.nombre||''}`,[a.parque,a.ciudad,p].filter(Boolean).join(' · '),`${t('asiento')}: ${asientoTxt(v)}${fmtTxt(v.formato)?' '+fmtTxt(v.formato):''}${v.res?' · '+v.res:''}`,v.canal?'▶ '+v.canal:''].filter(Boolean);
   const txt=partes.join('   ★   '),el=$('#lcdTxt'),caja=$('#lcd');el.textContent=txt;
   requestAnimationFrame(()=>{const cabe=el.scrollWidth<=caja.clientWidth-20;caja.classList.toggle('quieto',cabe);caja.style.setProperty('--dur',Math.max(10,txt.length/7)+'s');});}
 /* MSGAME v36.9 · calidad: YouTube elige la resolución por el tamaño real del reproductor × devicePixelRatio (setPlaybackQuality y suggestedQuality ya no hacen nada).
@@ -299,8 +349,8 @@ function monta(a,v,nav){
   }); }
   if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
 }
-function acaba(){if(infinito){siguiente();return;}$('#fin').classList.add('ver');$('#bOtra').focus();radioPara();pintaPlay(false);}
-function salir(){archivoFuera();infinito=false;$('#bInf').setAttribute('aria-pressed','false');try{player&&player.stopVideo()}catch(e){} radioPara(); $('#calma').classList.remove('ver'); $('#bPanico').classList.remove('hundido'); $('#sala').classList.remove('ver'); if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
+function acaba(){if(VR){VR.menu();return;}if(infinito){siguiente();return;}$('#fin').classList.add('ver');$('#bOtra').focus();radioPara();pintaPlay(false);}
+function salir(){if(VR){VR.fin();return;}archivoFuera();infinito=false;$('#bInf').setAttribute('aria-pressed','false');try{player&&player.stopVideo()}catch(e){} radioPara(); $('#calma').classList.remove('ver'); $('#bPanico').classList.remove('hundido'); $('#sala').classList.remove('ver'); if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
 const para=salir;
 function pintaPlay(sonando){const b=$('#bPlay');b.textContent=sonando?'❚❚':'▶';}
 $('#bPlay').onclick=()=>{try{const st=player&&player.getPlayerState();if($('#calma').classList.contains('ver')){seguir();return;}if($('#fin').classList.contains('ver')){monta(actual,video);return;}if(st===1){player.pauseVideo();radioPara();}else{player.playVideo();aplicaMezcla();}}catch(e){}};
@@ -342,7 +392,7 @@ function recorte(v,dur){const m=marcas()[claveV(v)]||{}, def=dur>R_INI+R_FIN+R_M
   const ini=isFinite(m.ini)?m.ini:isFinite(v.ini)?v.ini:def?R_INI:0, fin=isFinite(m.fin)?m.fin:isFinite(v.fin)?v.fin:def?dur-R_FIN:0;
   const ok=fin>ini+5;return{ini,fin:ok?fin:0,dIni:isFinite(m.ini)?'marcado':isFinite(v.ini)?'catalogo':def?'porDefecto':'',dFin:!ok?'':isFinite(m.fin)?'marcado':isFinite(v.fin)?'catalogo':def?'porDefecto':''};}
 const mmss=s=>{s=Math.max(0,+s||0);const m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1);};
-function vigila(){if(!$('#sala').classList.contains('ver')||!video||!player||!player.getCurrentTime)return;let c=0,d=0,st=-1;try{c=player.getCurrentTime()||0;d=player.getDuration()||0;st=player.getPlayerState();}catch(e){return;}
+function vigila(){if(ESPEJO)return;if(!$('#sala').classList.contains('ver')||!video||!player||!player.getCurrentTime)return;let c=0,d=0,st=-1;try{c=player.getCurrentTime()||0;d=player.getDuration()||0;st=player.getPlayerState();}catch(e){return;}
   const R=recorte(video,d||video.dur||0); if(edicion){pintaEdit(c,R);return;} if(st!==1||!d)return;
   if(!corte.ok){corte.ok=true;if(R.ini&&c<R.ini-1){try{player.seekTo(R.ini,true);}catch(e){}return;}}   /* por si YouTube no ha hecho caso del inicio */
   if(R.fin&&c>=R.fin&&!corte.fin){corte.fin=true;try{player.pauseVideo();}catch(e){}acaba();}}
@@ -373,6 +423,7 @@ radio.addEventListener('ended',()=>{if(radio.dataset.est==='tronik')tronikSig();
 function radioSuena(){const u=radioUrl();if(u==='tronik'){if(radio.dataset.est!=='tronik'||radio.paused)tronikSig();return;}if(radio.src!==u){radio.dataset.est='';radio.src=u;}radio.play().catch(()=>{});}
 function radioPara(){try{radio.pause();radio.dataset.est='';radio.removeAttribute('src');radio.load();}catch(e){}}
 function aplicaMezcla(){
+  if(ESPEJO){VID.muted=true;radioPara();return;}   /* v38.7 · la pantalla espejo va sin sonido: suena en las gafas */
   document.querySelectorAll('.mezcla button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===modo)));
   const hayRadio=!!radioUrl(), m=hayRadio?modo:'video';
   try{if(player&&player.setVolume){if(m==='radio'){player.mute();}else{player.unMute();player.setVolume(m==='mezcla'?45:100);}}}catch(e){}
@@ -407,8 +458,8 @@ function alertaSuave(m){const i=$('#inUrl');i.setCustomValidity(m);i.reportValid
 const esArchivo=u=>/^(https?:\/\/|\.\.?\/)\S+\.(mp4|webm|m4v)(\?\S*)?$/i.test(u);
 const VID=$('#vid'), VF={getCurrentTime:()=>VID.currentTime||0,getDuration:()=>VID.duration||0,getPlayerState:()=>VID.ended?0:VID.paused?2:1,playVideo:()=>{VID.play().catch(()=>{});},pauseVideo:()=>VID.pause(),stopVideo:()=>VID.pause(),seekTo:s=>{VID.currentTime=s;},mute:()=>{VID.muted=true;},unMute:()=>{VID.muted=false;},setVolume:v=>{VID.volume=Math.max(0,Math.min(1,v/100));},setSize:()=>{}};
 VID.addEventListener('play',()=>{if(player===VF)pintaPlay(true);}); VID.addEventListener('pause',()=>{if(player===VF)pintaPlay(false);});
-VID.addEventListener('ended',()=>{if(player===VF)acaba();}); VID.addEventListener('error',()=>{if(player===VF&&VID.getAttribute('src')){if(infinito)siguiente();else acaba();}});
-let xrOK=false, vista=null; if(window.ORXR)ORXR.soporta().then(ok=>{xrOK=!!ok;pintaGafas();});
+VID.addEventListener('ended',()=>{if(player===VF)acaba();}); VID.addEventListener('error',()=>{if(player===VF&&VID.getAttribute('src')){if(VR){VR.menu();VR.avisa(t('vrError'));return;}if(infinito)siguiente();else acaba();}});
+let xrOK=false, vista=null; if(window.ORXR)ORXR.soporta().then(ok=>{xrOK=!!ok;pintaGafas();pintaVer();if(xrOK&&!verTocado&&$('#capaVer').classList.contains('ver'))focoVer();});
 function pintaGafas(){$('#bGafas').hidden=!(xrOK&&player===VF&&video&&video.mp4&&$('#sala').classList.contains('ver'));}
 function montaArchivo(v){try{ytp&&ytp.stopVideo();}catch(e){} const y=$('#yt');if(y)y.style.visibility='hidden';
   player=VF; const i0=edicion?0:recorte(v,v.dur||0).ini, plano=v.formato==='plano'; VID.hidden=false; VID.classList.toggle('tex',!plano);
@@ -418,12 +469,71 @@ function montaArchivo(v){try{ytp&&ytp.stopVideo();}catch(e){} const y=$('#yt');i
 function archivoFuera(){if(vista){vista.quita();vista=null;} if(VID.getAttribute('src')){VID.pause();VID.removeAttribute('src');VID.load();} VID.hidden=true;$('#v360').hidden=true;const y=$('#yt');if(y)y.style.visibility=''; if(player===VF)player=ytp; pintaGafas();}
 $('#bGafas').onclick=()=>{if(!video||!video.mp4||!window.ORXR)return; VID.play().catch(()=>{}); ORXR.gafas(VID,video.formato,()=>pintaGafas()).catch(()=>{const el=$('#lcdTxt');el.textContent=t('gafasNo');setTimeout(lcd,4000);});};
 $('#bDemo').onclick=()=>{const v={id:'demo-360',mp4:'../packs/onride/demo-360.mp4',formato:'360',asiento:'cam',dur:12};monta({nombre:'DEMO 360°',parque:'OnRide LAB',videos:[v]},v);};
+/* MSGAME v38.7 · MODO GAFAS (piloto). Al entrar se pregunta con qué se va a ver: PANTALLA, MÓVIL o GAFAS VR (preseleccionada si el navegador tiene realidad virtual).
+   Con GAFAS todo pasa dentro de la sesión WebXR (onride-xr.js · ORXR.menu): un menú de paneles con las atracciones que se pueden ver en las gafas
+   (vídeos de ARCHIVO 360/180 primero; los de YouTube no se pueden pintar dentro y salen marcados «Abrir en YouTube VR»).
+   ESPEJO: esta misma página enseña lo que se ve en las gafas (la atracción y el vídeo, que es el mismo, en el mismo segundo; en 360° mira hacia donde mira quien lleva las gafas)
+   y lo emite por BroadcastChannel «onride-espejo»: otra ventana del mismo navegador abierta con ?espejo=1 lo repite sincronizado (y lo copian las SCREEN de la sala). */
+const EMB=!!qs.get('emb'), ESPEJO=qs.get('espejo')==='1', BC=('BroadcastChannel' in window)?new BroadcastChannel('onride-espejo'):null;
+let dispo=LS.g('dispo',null), verTocado=false, VR=null, vrFase='fuera', mirada=null;
+const DISPO={pantalla:'i-pantalla',movil:'i-movil',gafas:'i-gafas'}, DISPOT={pantalla:'dPantalla',movil:'dMovil',gafas:'dGafas'};
+const paisDe=a=>a&&a.pais&&PAIS[a.pais]?PAIS[a.pais][L]:'';
+function verPre(){return xrOK?'gafas':(dispo&&dispo!=='gafas'?dispo:(matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<600?'movil':'pantalla'));}
+function pintaVer(){const d=dispo||verPre(),b=$('#bVer');if(!b)return;b.querySelector('use').setAttribute('href','#'+DISPO[d]);$('#bVerTxt').textContent=t(DISPOT[d]);b.title=t('verEn')+': '+t(DISPOT[d]);b.setAttribute('aria-label',b.title);
+  const pre=verPre();document.querySelectorAll('.opc').forEach(o=>o.classList.toggle('pre',o.dataset.dispo===pre));
+  const g=document.querySelector('.opc-gafas'),hay=xrOK||ES_QUEST;g.querySelector('.det').hidden=!xrOK;g.classList.toggle('apagada',!hay);$('#gafasSub').textContent=t(hay?'dGafasSub':'dGafasNo');}
+function focoVer(){const b=document.querySelector('.opc.pre')||document.querySelector('.opc');b&&b.focus();}
+function abreVer(){cierra();$('#verMsg').hidden=true;pintaVer();$('#capaVer').classList.add('ver');focoVer();}
+function msgVer(m){const e=$('#verMsg');e.textContent=m;e.hidden=false;}
+$('#bVer').onclick=abreVer;
+document.querySelectorAll('.opc').forEach(b=>{b.onclick=()=>{const d=b.dataset.dispo;verTocado=true;
+  if(d==='gafas'){if(!navigator.xr||!window.ORXR||(!xrOK&&!ES_QUEST)){msgVer(t('gafasSinXR'));return;}entraGafas();return;}
+  dispo=d;LS.s('dispo',d);cierra();pintaVer();};});
+/* lo que se puede ver dentro de las gafas: archivo 360/180, luego «Mis viajes» de archivo, luego archivo plano; y al final, los 360/180 de YouTube para abrir fuera */
+function itemsVR(){const L2=[],sub=a=>[a.parque,paisDe(a)].filter(Boolean).join(' · ');
+  ATR.forEach(a=>a.videos.forEach(v=>{if(v.mp4&&v.formato!=='plano')L2.push({tipo:'vr',a,v,titulo:a.nombre,sub:sub(a),poster:v.poster,formato:v.formato});}));
+  LS.g('mis',[]).filter(v=>v.mp4).forEach((v,i)=>L2.push({tipo:'vr',a:{nombre:t('mio')+' '+(i+1),parque:'',videos:[v]},v,titulo:t('mio')+' '+(i+1),sub:fmtTxt(v.formato)||t('plano'),poster:'../juegos/caratulas/onride.webp',formato:v.formato}));
+  ATR.forEach(a=>a.videos.forEach(v=>{if(v.mp4&&v.formato==='plano')L2.push({tipo:'vr',a,v,titulo:a.nombre,sub:sub(a),poster:v.poster,formato:v.formato});}));
+  ATR.forEach(a=>a.videos.forEach(v=>{if(!v.mp4&&v.yt&&v.formato!=='plano')L2.push({tipo:'yt',a,v,titulo:a.nombre,sub:asientoTxt(v)+' · '+fmtTxt(v.formato),poster:'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg',formato:v.formato});}));
+  return L2;}
+function entraGafas(){const items=itemsVR(),u=LS.g('vrUlt',null),f=Math.max(0,items.findIndex(x=>x.v.id===u));let pr;
+  try{pr=ORXR.menu({items,foco:f,   /* la sesión se pide aquí mismo, dentro del toque */
+    tx:{titulo:t('vrTitulo'),ayuda:t('vrAyuda'),yt:t('vrYT'),menu:t('vrMenu'),pausa:t('vrPausa'),seguir:t('vrSeguir'),salir:t('vrSalir'),cargando:t('vrCargando'),pagina:t('vrPagina'),error:t('vrError'),vr:t('vr')},
+    alElegir:it=>{LS.s('vrUlt',it.v.id);return montaVR(it.a,it.v);},
+    alVolver:vrMenu, alYT:it=>abreYT(it.v), alSalir:vrFuera, alEstado:espejoEnvia,
+    alMirada:(y,p)=>{mirada=[y,p];if(vista&&vista.girar)vista.girar(y,p);}});}catch(e){msgVer(t('gafasNo'));return;}
+  infinito=false;$('#bInf').setAttribute('aria-pressed','false');
+  pr.then(h=>{VR=h;dispo='gafas';LS.s('dispo','gafas');cierra();pintaVer();document.body.classList.add('en-gafas');espejoMuestra(true);lcd();}).catch(()=>msgVer(t('gafasNo')));}
+function montaVR(a,v){cierra();actual=a;video=v;corte={ok:false,fin:false};$('#sala').classList.add('ver');$('#fin').classList.remove('ver');$('#calma').classList.remove('ver');$('#bPanico').classList.remove('hundido');lcd();pintaPlay(true);montaArchivo(v);return VID;}
+function vrMenu(){archivoFuera();radioPara();$('#sala').classList.remove('ver');actual=null;video=null;}
+function vrFuera(){VR=null;document.body.classList.remove('en-gafas');espejoMuestra(false);salir();pulso();}
+function abreYT(v){const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.yt);let w=null;try{w=window.open(u,'_blank');if(w)w.opener=null;}catch(e){}   /* fuera de las gafas, para la app YouTube VR */
+  if(VR)VR.fin(); if(!w){try{(EMB?top:window).location.href=u;}catch(e){location.href=u;}}}
+function espejoMuestra(on){$('#espejo').hidden=!on;$('#bSalGafas').hidden=ESPEJO;}
+function espejoEnvia(e){vrFase=e.fase;const it=e.item;$('#espTit').textContent=it?it.titulo:t('eligiendo');lcd();pulso();
+  if(EMB)try{parent.postMessage({t:'onride-vr',fase:e.fase,id:it?it.v.id:null,nombre:it?it.titulo:null},location.origin);}catch(x){}}
+function pulso(){if(!BC||ESPEJO)return;const o={t:'orx',fase:VR?vrFase:'fuera'};
+  if(o.fase==='video'&&video&&actual){o.a={nombre:actual.nombre,parque:actual.parque||'',ciudad:actual.ciudad||'',pais:actual.pais||''};o.v={id:video.id,mp4:video.mp4,formato:video.formato,canal:video.canal||'',asiento:video.asiento};o.tiempo=VID.currentTime||0;o.pausado=VID.paused;o.mira=mirada;}
+  try{BC.postMessage(o);}catch(x){}}
+setInterval(()=>{if(VR)pulso();},250);
+['play','pause','seeked'].forEach(k=>VID.addEventListener(k,()=>{if(VR)pulso();}));
+$('#bSalGafas').onclick=()=>{if(VR)VR.fin();};
+/* ?espejo=1 · esta ventana repite lo que se ve en las gafas (mismo navegador): la atracción, el segundo y hacia dónde se mira */
+function recibe(m){if(m.fase==='fuera'){espejoMuestra(false);if($('#sala').classList.contains('ver'))salir();return;}
+  espejoMuestra(true);document.body.classList.add('en-gafas');
+  if(m.fase!=='video'||!m.v||!m.v.mp4){if($('#sala').classList.contains('ver')){archivoFuera();$('#sala').classList.remove('ver');}$('#espTit').textContent=t('eligiendo');return;}
+  if(!video||video.id!==m.v.id){montaVR(m.a,m.v);VID.muted=true;$('#espTit').textContent=m.a.nombre;}
+  if(VID.readyState>=1&&Math.abs((VID.currentTime||0)-m.tiempo)>.6)VID.currentTime=m.tiempo;
+  if(m.pausado&&!VID.paused)VID.pause();else if(!m.pausado&&VID.paused)VID.play().catch(()=>{});
+  if(m.mira&&vista&&vista.girar)vista.girar(m.mira[0],m.mira[1]);}
+if(ESPEJO&&BC)BC.onmessage=e=>{const m=e.data;if(m&&m.t==='orx')recibe(m);};
 /* --- sorpresa --- */
 $('#bSorpresa').onclick=()=>{if(!ATR.length)return;const a=ATR[Math.floor(Math.random()*ATR.length)];const vs=a.videos.filter(v=>ES_QUEST?v.formato!=='plano':v.formato==='plano');const l=vs.length?vs:a.videos;monta(a,l[Math.floor(Math.random()*l.length)]);};
 $('#selIdioma').onchange=e=>{L=e.target.value;LS.s('lang',L);traduce();lcd();};
 $('#bInfMenu').onclick=()=>{infinito=true;$('#bInf').setAttribute('aria-pressed','true');siguiente();};
 /* --- arranque --- */
-fetch('onride-atracciones.json?v=2').then(r=>r.json()).then(d=>{ATR=d.atracciones||[];traduce();}).catch(()=>{traduce();});
+fetch('onride-atracciones.json?v=3').then(r=>r.json()).then(d=>{ATR=d.atracciones||[];traduce();}).catch(()=>{traduce();});
+if(ESPEJO){espejoMuestra(true);$('#espTit').textContent=t('eligiendo');}else abreVer();   /* v38.7 · ¿con qué lo vas a ver? */
 </script>
 </body>
 </html>
