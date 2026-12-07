@@ -1,13 +1,33 @@
 # OnRide · MADMINE: cómo se generan los recursos
 
-Hace falta Python 3.13 con numpy, scipy, scikit-image, trimesh, fast-simplification y pillow. Se apoya en `fuentes/onride-volcan/` (catmull de `ruta.py` y ruido de `texturas.py`).
+El viaje son dos archivos de código y un paquete de recursos:
 
-1. `ruta.py` genera `ruta.json`. Contiene:
-   - los puntos de control;
-   - una muestra cada 0,5 m, con su marco y su velocidad;
-   - la zona de cada muestra: 0 cañón, 1 mina, 2 pozo, 3 caverna;
-   - los eventos: cadena, portal, gemas, derrumbe, salto, botes, pozo, caverna y freno.
-2. `texturas.py` genera `tex/` con arenisca, mina y geoda (color, normal, rugosidad y emisión), que se repiten sin costuras.
-3. `cueva.py` genera `mina_raw.glb`. Es un solo campo de distancias: terreno del cañón (paredes en terrazas y agujas) + cerro + galerías + pozo + caverna. Después pasa por marching cubes, se simplifica y se hornea la oclusión. El color de vértice guarda: r = oclusión, g = cielo abierto, b = caverna. También deja `campo.npy` y `extra.json` (el suelo bajo la vía).
-4. `props.py` genera `props.json`, con el atrezo colocado sobre la roca real: gemas, faroles, marcos (los del derrumbe caen), cristales gigantes, setas y estalactitas.
-5. Copiar a `packs/onride/madmine/`: `mina.glb`, `ruta.json` (redondeado), `props.json` y `tex/` (las texturas de madera y hierro de la vía son las de `fuentes/onride-volcan/texturas.py`).
+- `borradores/onride-madmine.js`: el motor (terreno, cielo, luz, vía, vagoneta, Mevi sentada, gálibo y sonido).
+- `borradores/onride-madmine-escenas.js`: el decorado, los personajes y las historias. Se carga solo y recibe el `ctx` del motor.
+- `packs/onride/madmine/`: `ruta.json`, `mina.glb`, `props.json`, `atrezo.glb` y `tex/`.
+
+Hace falta Python 3.13 con numpy, scipy, scikit-image, trimesh, fast-simplification, pillow y bpy (Blender como módulo), y Node con `ktx2-encoder` y `pngjs`. `ruta.py` usa `catmull` de `fuentes/onride-volcan/ruta.py`.
+
+Los modelos y las texturas de origen son CC0 (Poly Haven) y no van al repositorio: se descargan en una carpeta aparte con `modelos/<nombre>/` (glTF a 1k), `texturas/<nombre>/` (2k) y `cielos/`. La lista está en `packs/onride/madmine/CREDITOS.md`.
+
+## Pasos
+
+1. `python3 ruta.py <trabajo>` escribe `ruta.json`: una muestra cada 0,5 m con posición, marco y velocidad; la zona de cada muestra (0 cañón, 1 mina, 2 pozo, 3 caverna, 4 túnel y ascensor, 5 cañón de vuelta); los tramos sin vía (salto y ascensor) y los eventos (cadena, portal, gemas, derrumbe, salto, botes, pozo, caverna, tunel, freno, ascensor, salida, vuelta, giro y llegada). Si la vía no cambia de sitio, conserva la luz del asiento que añade el paso siguiente.
+2. `python3 cueva.py <trabajo> 0.74` (unos 80 s) genera el terreno a partir de un campo de distancias: cañón, cerro, galerías, pozo, caverna, sala de máquinas y pozo del ascensor. Lo pasa por marching cubes, lo simplifica, hornea la luz en el color de vértice (r oclusión, g cielo visible, b caverna, a sol) y lo trocea (`e_*` exterior, `t_*` galerías cada 50 m, `c_*` caverna). Deja `mina_raw.glb` (el que se copia como `mina.glb`), `extra.json` y añade a `ruta.json` la luz del cielo y del sol en el asiento.
+3. `python3 props.py <trabajo> <pack>` copia a `props.json` el suelo bajo la vía, el pozo y la sala.
+4. `python3 texturas.py <cc0> <trabajo>/tex` empaqueta las texturas del terreno y de la obra: `<nombre>_1` color con la oclusión mezclada y `<nombre>_2` normal XY con la rugosidad en el azul. También prepara `cielo.jpg`.
+5. `python3 atrezo.py <cc0> <trabajo>/atrezo.glb <trabajo>/tex` simplifica en Blender los modelos CC0, les quita cristales y llamas, y modela el topo minero por piezas (cuerpo, cabeza, gafas, casco, lámpara, brazos y pañuelo, cada una con su pivote) y el pico. Las texturas de cada modelo salen como `a_<nombre>_1` y `a_<nombre>_2`.
+6. `python3 prepara_ktx.py <trabajo>/tex <trabajo>/png <pack>/tex` y después `node ktx2.mjs <trabajo>/png <pack>/tex` pasan todo a KTX2 (color en ETC1S, normales en UASTC). Tarda unos 20 minutos. Se quedan sin comprimir `cielo.jpg`, `geoda_emi.jpg` y las dos del banco de la vagoneta.
+7. Copiar al paquete `ruta.json`, `mina.glb` y `atrezo.glb`.
+
+## Gálibo
+
+Nada del decorado puede entrar en la caja que barre la vagoneta (`GALIBO` en el motor: 1,2 m a cada lado, de 0,2 m bajo el raíl a 2,9 m sobre él, 1,1 m por detrás y 1,7 m por delante del asiento; en el salto, la caja sigue el arco).
+
+- Al colocar cada pieza, las escenas llaman a `choca()` o `segLibre()` y la descartan si invade la caja. La consola dice cuántas se han descartado.
+- `galibo.js` es la comprobación final: se evalúa en la página con el viaje cargado (expuesto como `M`) y recorre todos los triángulos del decorado y del terreno, con un punto cada 35 cm. Tiene que devolver `res: {}`. Hay que pasarla cada vez que cambie la vía, el terreno o una escena.
+- Lo que se mueve (rocas del derrumbe, murciélagos, la criatura, el contrapeso) se comprueba en su propio código, a lo largo de todo su recorrido.
+
+## Música
+
+`packs/onride/madmine/musica/musica.json` va por nombres de evento de `ruta.json`. Si cambian los eventos o la duración, hay que revisarlo junto con `fuentes/onride-musica/monta.py`.

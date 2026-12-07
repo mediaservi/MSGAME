@@ -1,5 +1,18 @@
 # MSGAME · historial de cambios
 
+## v42.1
+- OnRide · **MADMINE**, rehecho de arriba abajo. Ahora es un **circuito cerrado** de 1150 m y 2 min 25 s: sales de la estación, y vuelves a ella. Ya no acaba en vía muerta.
+- **Final nuevo**: después del mundo subterráneo la vagoneta frena en la sala de máquinas, un topo maquinista baja la palanca de la máquina de vapor, suena el silbato y la jaula del **ascensor de la mina** te sube 94 m de golpe hasta el castillete. Sales a la luz en lo alto del cerro, bajas por el cañón y entras en la estación entre banderines, con los topos saltando y la campana.
+- **Mevi va sentada a tu izquierda**, de espaldas como tú, mirando al frente y agarrada con las dos manos a la barra de la vagoneta. Se inclina en los frenazos y bota en los aterrizajes. Nunca se gira hacia ti.
+- **Nada toca la vagoneta**. El decorado respeta una caja libre alrededor de la vía en todo el recorrido (también en el arco del salto y dentro del ascensor). Cada pieza se comprueba al colocarla, y una revisión final repasa todos los triángulos del decorado y del terreno: 12,8 millones de puntos, ninguno dentro.
+- **Escenas y personajes**. Los protagonistas son los **topos mineros** (modelo propio, con casco, lámpara, gafas y pañuelo): despiden en el andén, uno toca el ukelele junto a la hoguera de su campamento, cinco pican gemas en la galería (el golpe suena y la gema destella), uno baja el émbolo del detonador a tu paso, otro agita banderas rojas antes de la vía rota, viven en un poblado de casas-seta junto al mar subterráneo y pescan desde una barca.
+- **La dinamita**: la mecha corre por la pared por delante de ti, revienta el barreno y el techo se viene abajo: rocas que caen a los lados, entibado torcido, polvo y la vía cortada que obliga al salto.
+- **Interiores nuevos**: roca fotográfica en el cañón, la mina y la gruta, con la luz del sol y la sombra horneadas; cielo real; estación con andén, apeadero, depósito de agua, molino de viento y pórtico; telégrafo y buitres en el cañón; bocamina de madera; entibado y faroles en toda la mina; vetas de gemas talladas que laten; pozo en espiral con cascada y murciélagos; mundo subterráneo con mar, cristales gigantes que salen del agua, bosque de setas luminosas, estalactitas, luciérnagas y una criatura de luz que nada a tu lado.
+- La galería de las gemas se recorre más despacio para que dé tiempo a verla.
+- Treinta modelos y ocho texturas de dominio público (CC0, Poly Haven), simplificados; lista en `packs/onride/madmine/CREDITOS.md`. Texturas en KTX2, comprimidas también en la memoria de las gafas.
+- Para otros viajes: `ORMUNDOS.sientaMevi` sienta a Mevi en cualquier vehículo y le pone las manos en la barra.
+- Cómo se genera todo y cómo se pasa la revisión de gálibo: `fuentes/onride-madmine/LEEME.md`.
+
 ## v42.0
 - OnRide · el vuelo **BAHÍA** sale del menú de viajes de momento.
 
