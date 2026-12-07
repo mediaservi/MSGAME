@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v39.4
+- OnRide · menú de las gafas VR: Mevi en 3D (la misma de la sala, con su cara) de pie sobre la malla, a la izquierda de los paneles; saluda al entrar y luego los señala, se alegra al elegir y pone cara de duda en los de YouTube. Al apuntar a un panel, vuelve a señalar.
+- OnRide · menú de las gafas VR: música de TRONIK FM mientras se elige (siempre TRONIK, algo más baja), con un rótulo «♪ TRONIK FM · tema · autor»; calla al empezar el viaje y vuelve al regresar al menú.
+- OnRide · 360° de YouTube en las Quest: ya no se abre YouTube desde las gafas (salía plano, en baja calidad y en una ventana que no se podía cerrar). Ahora un panel explica qué buscar en la app YouTube VR, con VOLVER y SALIR. Fuera de las gafas, en las Quest se ven en el propio reproductor de OnRide; solo dentro de la sala de MSGAME se abren en YouTube.
+
 ## v39.3
 - Sala: ninguna carátula se ve dos veces a la vez. En los huecos que sobran van carátulas de escenarios y modos (PUNTERÍA, PALOTERAPIA, ENCESTA), que abren el juego con ese escenario elegido; las repetidas quedan solo tras la mesa o el teléfono.
 

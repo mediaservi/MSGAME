@@ -58,10 +58,43 @@
     menu(op) { const pide = navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'hand-tracking'] });   /* en el mismo toque, antes de cualquier espera */
       return pide.then(ses => menuVR(ses, op)); }
   };
+  /* v39.4 · MEVI en 3D de pie sobre la malla del menú, a la izquierda de los paneles, señalándolos.
+     Es la misma Mevi de la sala (packs/comun/mevi/mevi.glb, Mixamo, 1 de alto con los pies en y = 0) con sus ojos y boca (lib/mevicara.js).
+     ORXR.mevi(escena, { raiz, suelo, pos:[x, z], alto }) → Promise<{ avanza(dt), gira(ang), gesto(nombre), quita() }>; si el modelo no llega, la promesa falla y el menú sigue sin ella. */
+  const sc = (u, ya) => ya() ? Promise.resolve() : new Promise((ok, ko) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = () => ko(new Error(u)); document.head.appendChild(e); });
+  let meviP = null;
+  function meviGlb(raiz) { if (meviP) return meviP; const T = THREE;
+    meviP = sc(raiz + 'lib/meshopt.js', () => window.MeshoptDecoder).then(() => sc(raiz + 'lib/gltf.js', () => T.GLTFLoader && T.SkeletonUtils)).then(() => sc(raiz + 'lib/mevicara.js', () => window.MEVICARA).catch(() => {}))
+      .then(() => new Promise((ok, ko) => { const L = new T.GLTFLoader(); L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + 'packs/comun/mevi/mevi.glb', ok, undefined, ko); }));
+    meviP.catch(() => { meviP = null; }); return meviP; }
+  async function mevi(S, op) { op = op || {}; const raiz = op.raiz || '../'; await three(); const g = await meviGlb(raiz); const T = THREE;
+    const m = T.SkeletonUtils.clone(g.scene); m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const mp = o.material.map; if (mp) { mp.generateMipmaps = false; mp.minFilter = T.LinearFilter; mp.needsUpdate = true; } } });
+    const piv = new T.Group(), alto = op.alto || 1.15, pos = op.pos || [-1.75, -1.5]; piv.add(m); piv.scale.set(-alto, alto, alto); piv.position.set(pos[0], op.suelo === undefined ? -1.5 : op.suelo, pos[1]);   /* en espejo: señala con la mano izquierda, hacia los paneles, sin dar la espalda */
+    piv.rotation.y = Math.atan2(-pos[0], -pos[1]) + (op.giro === undefined ? .35 : op.giro);   /* mira a quien lleva las gafas, un poco vuelta hacia el menú */
+    /* su propia luz: el menú es de paneles sin sombrear y la escena no tenía ninguna */
+    const luz = new T.Group(), hemi = new T.HemisphereLight(0xffffff, 0x2a3550, 1.05), sol = new T.DirectionalLight(0xffffff, .95); sol.position.set(pos[0] + 1.2, 1.6, pos[1] + 2.2); sol.target = piv; luz.add(hemi, sol);
+    /* un halo cian en el suelo, a sus pies, para que no flote sobre la rejilla */
+    const halo = new T.Mesh(new T.RingGeometry(.22, .42, 48), new T.MeshBasicMaterial({ color: 0x38e6ff, transparent: true, opacity: .35, depthWrite: false })); halo.rotation.x = -Math.PI / 2; halo.position.set(pos[0], piv.position.y + .005, pos[1]);
+    S.add(piv, luz, halo);
+    const mx = new T.AnimationMixer(m), acc = {}; g.animations.forEach(c => { acc[c.name] = mx.clipAction(c); });
+    let cara = null; try { if (window.MEVICARA) cara = MEVICARA(T, m, raiz + 'packs/comun/mevi/caras.png'); } catch (e) {}
+    let act = null, tGesto = 0, sig = 0, t = 0, yaw = piv.rotation.y, yawObj = yaw;
+    const pon = (n, una) => { const a = acc[n]; if (!a) return; if (a === act) { if (una) a.reset(); return; } a.reset(); a.setLoop(una ? T.LoopOnce : T.LoopRepeat, Infinity); a.clampWhenFinished = !!una; a.setEffectiveWeight(1); a.play(); if (act) act.crossFadeTo(a, .35, false); act = a; tGesto = t; };
+    /* el ciclo: saluda al entrar, luego señala los paneles y, de vez en cuando, invita, se alegra o se balancea */
+    const CICLO = ['senala', 'invita', 'senala', 'feliz', 'senala', 'balancea', 'senala', 'asiente'];
+    pon('saluda', true); let fin = false;
+    const M = { piv,
+      avanza(dt) { if (fin) return; t += dt; mx.update(dt); yaw += (yawObj - yaw) * Math.min(1, dt * 3); piv.rotation.y = yaw;
+        const dur = act && act.getClip() ? act.getClip().duration : 3; if (t - tGesto > Math.max(3.2, dur * (act && act.loop === T.LoopOnce ? 1 : 2))) { pon(CICLO[sig++ % CICLO.length], act === acc.saluda ? false : CICLO[(sig - 1) % CICLO.length] !== 'senala'); }
+        if (cara) try { cara.parpa(t); } catch (e) {} },
+      gira(a) { yawObj = a; }, gesto(n) { pon(n, n !== 'senala'); },
+      quita() { fin = true; mx.stopAllAction(); S.remove(piv, luz, halo); halo.geometry.dispose(); halo.material.dispose(); } };
+    return M; }
+  ORXR.mevi = mevi;
   async function menuVR(ses, op) {
     try { await three(); } catch (e) { ses.end().catch(() => {}); throw e; }
     try { await Promise.all([document.fonts.load('400 40px Russo'), document.fonts.load('600 30px Barlow'), document.fonts.load('400 40px Audiowide')]); } catch (e) {}
-    const T = THREE, tx = Object.assign({ titulo: 'Elige atracción', vr: 'VR', yt: 'Abrir en YouTube VR', menu: 'MENÚ', pausa: 'PAUSA', seguir: 'SEGUIR', salir: 'SALIR', cargando: 'Cargando…', pagina: 'Página', ayuda: 'Apunta y pulsa el gatillo · o pellizca' }, op.tx || {});
+    const T = THREE, tx = Object.assign({ titulo: 'Elige atracción', vr: 'VR', yt: 'Solo en la app YouTube VR', volver: 'VOLVER', menu: 'MENÚ', pausa: 'PAUSA', seguir: 'SEGUIR', salir: 'SALIR', cargando: 'Cargando…', pagina: 'Página', ayuda: 'Apunta y pulsa el gatillo · o pellizca' }, op.tx || {});
     const R = new T.WebGLRenderer({ antialias: true }); if (T.sRGBEncoding) R.outputEncoding = T.sRGBEncoding; R.xr.enabled = true; R.xr.setReferenceSpaceType('local');
     R.domElement.style.display = 'none'; document.body.appendChild(R.domElement); await R.xr.setSession(ses);
     const C = { cian: '#38e6ff', oro: '#ffa63a', texto: '#e9f3ff', tenue: '#9fb5cc', panel: '#101824', borde: '#22344a', fondo: '#070b12' };
@@ -84,6 +117,14 @@
       const w1 = x.measureText('OnRide').width; x.font = '400 62px Russo, sans-serif'; x.fillStyle = C.cian; x.fillText('LAB', 40 + w1, 98);
       x.font = '600 50px Barlow, sans-serif'; x.fillStyle = C.texto; x.textAlign = 'right'; x.fillText(corta(x, tx.titulo, W - w1 - 260), W - 20, 80); x.fillStyle = C.tenue; x.font = '600 36px Barlow, sans-serif'; x.fillText(corta(x, tx.ayuda, W - w1 - 260), W - 20, 150); });
     cab.position.set(0, .86, -2.2); SM.add(cab);
+    /* v39.4 · Mevi en 3D sobre la malla, a la izquierda de los paneles, señalándolos; y encima, lo que suena en TRONIK FM */
+    let MV = null, musTxt = '';
+    mevi(SM, { raiz: op.raiz }).then(M => { if (fin) M.quita(); else MV = M; }).catch(e => console.warn('Mevi VR', e));
+    const mus = panel(.95, .13, 760, 104, (x, W, H) => { if (!musTxt) return; rr(x, 3, 3, W - 6, H - 6, H * .3); x.fillStyle = 'rgba(16,24,36,.88)'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#7a3cff'; x.stroke();
+      x.textBaseline = 'middle'; x.font = '400 40px Audiowide, sans-serif'; x.fillStyle = '#c9a8ff'; x.fillText('♪ TRONIK FM', 22, H / 2 + 2); const w = x.measureText('♪ TRONIK FM').width;
+      x.font = '600 34px Barlow, sans-serif'; x.fillStyle = C.texto; x.fillText(corta(x, musTxt, W - w - 64), w + 42, H / 2 + 2); });
+    { const a = -.62; mus.position.set(Math.sin(a) * 2.1, -.62, -Math.cos(a) * 2.1); mus.lookAt(0, mus.position.y, 0); mus.visible = false; SM.add(mus); }
+    function musica(t) { musTxt = t || ''; mus.userData.pinta(false); mus.visible = !!musTxt; }
     const items = op.items || [], N = 8, pags = Math.max(1, Math.ceil(items.length / N)); let pag = Math.floor(Math.max(0, op.foco | 0) / N), foco = op.foco | 0;
     const imgs = {}; function imagen(src) { if (!src) return null; if (imgs[src]) return imgs[src]; const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.ok = false;
       im.onload = () => { im.ok = true; tiles.forEach(m => m.userData.pinta(m === hover)); }; im.onerror = () => { im.ok = false; }; im.src = src; return imgs[src] = im; }
@@ -107,6 +148,18 @@
     let avisoTxt = '';
     const aviso = panel(1.2, .2, 960, 160, (x, W, H) => { rr(x, 4, 4, W - 8, H - 8, 24); x.fillStyle = 'rgba(16,24,36,.96)'; x.fill(); x.lineWidth = 4; x.strokeStyle = C.cian; x.stroke(); x.fillStyle = C.texto; x.font = '400 60px Russo, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(corta(x, avisoTxt || tx.cargando, W - 40), W / 2, H / 2); });
     aviso.position.set(0, .1, -1.6); aviso.visible = false; SM.add(aviso);
+    /* v39.4 · los 360 de YouTube no se pueden pintar dentro de las gafas y abrir YouTube desde aquí dejaba una ventana plana atrapada en las Quest:
+       ahora se explica aquí mismo cómo verlo en la app YouTube VR, sin abrir nada */
+    let ytIt = null;
+    const ytPan = panel(1.5, .78, 1200, 624, (x, W, H) => { const it = ytIt; if (!it) return; rr(x, 6, 6, W - 12, H - 12, 34); x.fillStyle = 'rgba(12,18,28,.97)'; x.fill(); x.lineWidth = 6; x.strokeStyle = '#ff4d5e'; x.stroke();
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '400 58px Russo, sans-serif'; x.fillStyle = C.texto; x.fillText(corta(x, it.titulo, W - 80), W / 2, 80);
+      x.font = '600 38px Barlow, sans-serif'; x.fillStyle = C.tenue; x.fillText(corta(x, tx.ytNo1 || 'YouTube no deja ver este viaje dentro de OnRide.', W - 80), W / 2, 160);
+      x.fillStyle = C.texto; x.fillText(corta(x, tx.ytNo2 || 'Para verlo en 360°: SALIR · abre la app YouTube VR · busca:', W - 80), W / 2, 230);
+      rr(x, 70, 280, W - 140, 104, 22); x.fillStyle = '#1b2a3f'; x.fill(); x.lineWidth = 4; x.strokeStyle = C.oro; x.stroke(); x.font = '400 50px Russo, sans-serif'; x.fillStyle = C.oro; x.fillText(corta(x, it.busca || it.titulo, W - 190), W / 2, 334); x.textAlign = 'left'; });
+    ytPan.position.set(0, .2, -1.75); ytPan.visible = false; SM.add(ytPan);
+    const bYtOk = boton(.5, .14, tx.volver || 'VOLVER', 'oro'), bYtSal = boton(.5, .14, tx.salir, 'rojo'); bYtOk.position.set(-.3, -.28, -1.74); bYtSal.position.set(.3, -.28, -1.74); bYtOk.visible = bYtSal.visible = false; SM.add(bYtOk, bYtSal);
+    function ytVer(it) { ytIt = it; const on = !!it; ytPan.visible = bYtOk.visible = bYtSal.visible = on; if (on) ytPan.userData.pinta(false); ponHover(null); if (MV) MV.gesto(on ? 'duda' : 'senala'); }
+    bYtOk.userData.accion = () => ytVer(null); bYtSal.userData.accion = () => ses.end().catch(() => {});
     function avisa(t) { avisoTxt = t; aviso.userData.pinta(false); aviso.visible = !!t; }
     function repinta() { tiles.forEach(m => { m.visible = !!items[pag * N + tiles.indexOf(m)]; m.userData.pinta(m === hover); }); nPag.userData.pinta(false); }
     /* --- barra del vídeo: MENÚ · PAUSA · SALIR, delante de donde se mira --- */
@@ -119,15 +172,15 @@
     const rayos = new T.Group(), ray = new T.Raycaster(), mt = new T.Matrix4(), MAXR = 2;
     const lineas = []; for (let i = 0; i < MAXR; i++) { const g = new T.BufferGeometry().setFromPoints([new T.Vector3(0, 0, 0), new T.Vector3(0, 0, -1)]), l = new T.Line(g, new T.LineBasicMaterial({ color: 0x38e6ff, transparent: true, opacity: .85 }));
       const pto = new T.Mesh(new T.RingGeometry(.012, .02, 24), new T.MeshBasicMaterial({ color: 0xffffff, depthTest: false })); pto.renderOrder = 9; l.matrixAutoUpdate = false; l.visible = pto.visible = false; rayos.add(l, pto); lineas.push({ l, pto }); quitar.push(g, l.material, pto.geometry, pto.material); }
-    const objetivos = () => (VS ? (barra.visible ? [bMenu, bPausa, bSal] : []) : [...tiles.filter(m => m.visible), bAnt, bSig, bFuera].filter(m => m.visible));
+    const objetivos = () => (VS ? (barra.visible ? [bMenu, bPausa, bSal] : []) : ytIt ? [bYtOk, bYtSal] : [...tiles.filter(m => m.visible), bAnt, bSig, bFuera].filter(m => m.visible));
     function apunta(pose) { const m = mt.fromArray(pose.transform.matrix), o = new T.Vector3().setFromMatrixPosition(m), d = new T.Vector3(0, 0, -1).transformDirection(m); ray.set(o, d);
       const h = ray.intersectObjects(objetivos(), false)[0]; return { o, d, h }; }
-    const ponHover = m => { if (m === hover) return; const a = hover; hover = m; if (a) a.userData.pinta(false); if (m) m.userData.pinta(true); };
+    const ponHover = m => { if (m === hover) return; const a = hover; hover = m; if (a) a.userData.pinta(false); if (m) m.userData.pinta(true); if (m && MV && tiles.includes(m)) MV.gesto('senala'); };   /* v39.4 · al apuntar a un panel, Mevi lo señala */
     /* --- vídeo --- */
     const estado = () => { try { op.alEstado && op.alEstado({ fase, item: actual }); } catch (e) {} };
     async function elige(i) { const it = items[i]; if (!it || cargando) return; foco = i;
-      if (it.tipo === 'yt') { try { op.alYT && op.alYT(it); } catch (e) {} return; }
-      cargando = 1; avisa(tx.cargando);
+      if (it.tipo === 'yt') { ytVer(it); try { op.alYT && op.alYT(it); } catch (e) {} return; }
+      cargando = 1; avisa(tx.cargando); if (MV) MV.gesto('feliz');
       try { const v = await op.alElegir(it); if (!v) throw new Error('sin vídeo');
         if (it.formato === 'plano' && !v.videoWidth) await new Promise(ok => { const t = setTimeout(ok, 8000); v.addEventListener('loadedmetadata', () => { clearTimeout(t); ok(); }, { once: true }); });
         if (!ses || fin) return; const e = escena(v, it.formato); VS = { S: e.S, tx: e.tx, video: v }; actual = it; fase = 'video'; ponHover(null); barra.visible = false; e.S.add(rayos, barra);
@@ -136,7 +189,7 @@
       finally { cargando = 0; } }
     function alAcabar() { if (fase === 'video') alMenu(); }
     function sueltaVideo() { if (!VS) return; VS.video.removeEventListener('ended', alAcabar); VS.S.remove(rayos, barra); VS.S.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); VS.tx.dispose(); VS = null; }
-    function alMenu() { if (fin) return; sueltaVideo(); fase = 'menu'; actual = null; barra.visible = false; ponHover(null); SM.add(rayos, barra); repinta(); try { op.alVolver && op.alVolver(); } catch (e) {} estado(); }
+    function alMenu() { if (fin) return; sueltaVideo(); ytVer(null); fase = 'menu'; actual = null; barra.visible = false; ponHover(null); SM.add(rayos, barra); repinta(); try { op.alVolver && op.alVolver(); } catch (e) {} estado(); }
     SM.add(rayos, barra);
     /* --- entrada: gatillo / pellizco / mirada; agarre = volver --- */
     const ref = () => R.xr.getReferenceSpace();
@@ -144,19 +197,20 @@
       if (h && h.object.userData.accion) { h.object.userData.accion(); if (VS && barra.visible) barraT = performance.now(); return; }
       if (VS) { if (barra.visible) barra.visible = false; else muestraBarra(); } });
     ses.addEventListener('squeeze', () => { if (VS) alMenu(); });
-    const cam0 = new T.PerspectiveCamera(75, 1, .05, 200); let mira = 0; const eu = new T.Euler(0, 0, 0, 'YXZ');
+    const cam0 = new T.PerspectiveCamera(75, 1, .05, 200); let mira = 0, tAnt = 0; const eu = new T.Euler(0, 0, 0, 'YXZ');
     R.setAnimationLoop((t, frame) => { if (!frame) return;   /* solo los fotogramas de las gafas (en el ordenador también llegan los de la ventana, sin «frame») */
       let caz = null; const fuentes = [...ses.inputSources];
       lineas.forEach((L, i) => { const src = fuentes.filter(s => s.targetRayMode !== 'screen')[i]; let p = null; if (src) try { p = frame.getPose(src.targetRaySpace, ref()); } catch (x) {}
         if (!p) { L.l.visible = L.pto.visible = false; return; } const a = apunta(p); L.l.matrix.copy(mt); L.l.visible = src.targetRayMode === 'tracked-pointer'; const dist = a.h ? a.h.distance : 3; L.l.matrix.scale(new T.Vector3(1, 1, dist));
         L.pto.visible = true; L.pto.position.copy(a.o).addScaledVector(a.d, dist - .01); L.pto.lookAt(a.o); if (a.h && !caz) caz = a.h.object; });
       ponHover(caz);
+      const dt = tAnt ? Math.min(.1, (t - tAnt) / 1000) : 0; tAnt = t; if (MV && !VS) MV.avanza(dt);
       if (VS && barra.visible && !VS.video.paused && !hover && performance.now() - barraT > 6000) barra.visible = false;
       if (op.alMirada && t - mira > 100) { mira = t; try { const c = R.xr.getCamera(); eu.setFromQuaternion(c.quaternion); op.alMirada(eu.y, eu.x); } catch (x) {} }
       R.render(VS ? VS.S : SM, cam0); });
-    ses.addEventListener('end', () => { fin = true; R.setAnimationLoop(null); sueltaVideo(); quitar.forEach(o => { try { o.dispose(); } catch (e) {} }); R.dispose(); R.domElement.remove(); ORXR.activo = null; fase = 'fuera'; estado(); try { op.alSalir && op.alSalir(); } catch (e) {} });
+    ses.addEventListener('end', () => { fin = true; if (MV) { MV.quita(); MV = null; } R.setAnimationLoop(null); sueltaVideo(); quitar.forEach(o => { try { o.dispose(); } catch (e) {} }); R.dispose(); R.domElement.remove(); ORXR.activo = null; fase = 'fuera'; estado(); try { op.alSalir && op.alSalir(); } catch (e) {} });
     repinta(); estado();
-    const H = { ses, fin: () => ses.end().catch(() => {}), get fase() { return fase; }, get item() { return actual; }, get pagina() { return pag; }, get apuntado() { return hover ? objetivos().indexOf(hover) : -1; }, elige, menu: alMenu, objetivos, avisa: t => { avisa(t); setTimeout(() => avisa(''), 3200); } };
+    const H = { ses, fin: () => ses.end().catch(() => {}), get fase() { return fase; }, get item() { return actual; }, get pagina() { return pag; }, get apuntado() { return hover ? objetivos().indexOf(hover) : -1; }, elige, menu: alMenu, objetivos, musica, get mevi() { return MV; }, get yt() { return ytIt; }, avisa: t => { avisa(t); setTimeout(() => avisa(''), 3200); } };
     ORXR.activo = H; return H;
   }
   window.ORXR = ORXR;
