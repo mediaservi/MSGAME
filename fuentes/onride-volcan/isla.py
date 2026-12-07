@@ -44,6 +44,24 @@ def ruta_ext():
         U.append(u*math.cos(a)+np.cross(f, u)*math.sin(a)+f*np.dot(f, u)*(1-math.cos(a)))
     return S, P, F, np.array(U), V
 
+# el final: la vía sale del tubo de lava por la ladera oeste, corona una cresta, baja girando a la izquierda y vuelve de cara al volcán
+# hasta un mirador con andén: se llega mirando la erupción
+FIN = [(-103, 6.6, 20), (-106, 8.2, 40), (-116, 5, 62), (-134, 0, 78), (-154, -4.5, 84), (-170, -7, 72), (-176, -7.5, 54), (-171, -6.5, 36), (-158, -5, 24), (-142, -4, 18), (-128, -3.6, 14)]
+def ruta_fin(Pi):
+    """Pi = muestras del interior (acaban en la salida del tubo). Devuelve las muestras que siguen, hasta el andén de la playa del oeste."""
+    D = catmull([tuple(Pi[-25]), tuple(Pi[-13]), tuple(Pi[-1])]+FIN); seg = np.linalg.norm(np.diff(D, axis=0), axis=1); s = np.concatenate([[0], np.cumsum(seg)])
+    i0 = int(np.argmin(np.linalg.norm(D-Pi[-1], axis=1))); i1 = int(np.argmin(np.linalg.norm(D-np.array(FIN[-2], float), axis=1)))
+    S = np.arange(s[i0]+.5, s[i1], .5); P = np.stack([np.interp(S, s, D[:, k]) for k in range(3)], 1); S = S-S[0]+.5; L = S[-1]
+    F = np.gradient(np.vstack([Pi[-1:], P]), axis=0)[1:]; F /= np.linalg.norm(F, axis=1)[:, None]
+    up0 = np.array([0, 1., 0]); side = np.cross(F, up0); side /= np.linalg.norm(side, axis=1)[:, None]; dF = np.gradient(F, axis=0)/.5; k = np.einsum('ij,ij->i', dF, side)
+    V = 15.0+3.5*np.clip(1-S/24, 0, 1); V = np.minimum(V, 1.0+(np.clip(L-S, 0, 75)/75)**.9*14)
+    V = np.convolve(np.pad(V, (16, 16), mode='edge'), np.ones(33)/33, mode='valid'); V = np.maximum(V, 1.0)
+    ban = np.clip(np.arctan(V**2*k/9.81)*.5, -.42, .42); ban = np.convolve(np.pad(ban, (20, 20), mode='edge'), np.ones(41)/41, mode='valid'); U = []
+    for i in range(len(S)):
+        f = F[i]; u = up0-f*np.dot(up0, f); u /= np.linalg.norm(u); a = -ban[i]
+        U.append(u*math.cos(a)+np.cross(f, u)*math.sin(a)+f*np.dot(f, u)*(1-math.cos(a)))
+    return S, P, F, np.array(U), V
+
 rng = np.random.default_rng(7)
 def ruido2(n, escala, amp, sem):
     r = np.random.default_rng(sem); m = np.maximum(2, (np.array(n)*1.0/escala).astype(int)+3); g = r.standard_normal(m).astype(np.float32)
@@ -51,7 +69,7 @@ def ruido2(n, escala, amp, sem):
 
 # ───────── relieve: rejilla de 2 m. y(x,z) = cono del volcán + isla + ruido, ajustado a la vía y con laguna, playa y escalón de la cascada
 RES = 2.0; X0, X1, Z0, Z1 = -340.0, 410.0, -214.0, 440.0
-def relieve(P):
+def relieve(P, PB=None):
     nx = int((X1-X0)/RES)+1; nz = int((Z1-Z0)/RES)+1; xs = X0+np.arange(nx)*RES; zs = Z0+np.arange(nz)*RES; X, Z = np.meshgrid(xs, zs, indexing='ij')
     sm = lambda t: (lambda u: u*u*(3-2*u))(np.clip(t, 0, 1))
     d = np.hypot(X-VOLC[0], Z-VOLC[1])
@@ -72,9 +90,11 @@ def relieve(P):
     h = h*(1-des)+np.minimum(h, LAGUNA['y']-.9-np.clip(X-40, 0, 400)*.012)*des
     # ajuste a la vía (solo la parte de fuera): desmonte y terraplén con talud; en el puente no se toca
     from scipy.spatial import cKDTree
-    Pe = P[P[:, 2] >= BOCA[2]+1]; arb = cKDTree(Pe[:, [0, 2]]); dd, ii = arb.query(np.stack([X.ravel(), Z.ravel()], 1)); dd = dd.reshape(X.shape); ii = ii.reshape(X.shape)
+    Pe = P[P[:, 2] >= BOCA[2]+1]; nA = len(Pe)
+    if PB is not None: Pe = np.vstack([Pe, PB])
+    arb = cKDTree(Pe[:, [0, 2]]); dd, ii = arb.query(np.stack([X.ravel(), Z.ravel()], 1)); dd = dd.reshape(X.shape); ii = ii.reshape(X.shape)
     yv = Pe[ii, 1]-.45; enp = (Pe[ii, 2] > PUENTE[0]) & (Pe[ii, 2] < PUENTE[1]); lado = np.clip(dd-2.8, 0, 999)
-    delante = Z >= BOCA[2]+1
+    delante = (Z >= BOCA[2]+1) | (ii >= nA)
     techo = yv+lado*.62+lado**1.5*.05
     h = np.where(delante, np.where(enp, np.minimum(h, techo), np.clip(h, yv-lado*.55, techo)), h)   # en el puente solo se desmonta: nunca se rellena la laguna
     return xs, zs, h, dd, ii
@@ -110,13 +130,18 @@ if __name__ == '__main__':
     from scipy.spatial import cKDTree
     sm = lambda t: (lambda u: u*u*(3-2*u))(np.clip(t, 0, 1))
     S, P, F, U, V = ruta_ext(); T = np.sum(.5/V)
+    Pi = np.array(json.load(open(sys.argv[4]))['P']) if len(sys.argv) > 4 else None          # ruta_base.json del interior: de ahí sale el tramo final
+    SB, PB, FB, UB, VB = ruta_fin(Pi) if Pi is not None else (None,)*5
+    if PB is not None: print('final L', round(SB[-1], 1), 'm · duración', round(np.sum(.5/VB), 1), 's · y', PB[:, 1].min().round(1), PB[:, 1].max().round(1), '· último', PB[-1].round(1))
     print('exterior L', round(S[-1], 1), 'm · duración', round(T, 1), 's · vmax', V.max().round(1), '· último', P[-1].round(2), '· y', P[:, 1].min().round(1), P[:, 1].max().round(1))
-    xs, zs, h, dd, ii = relieve(P); nx, nz = h.shape
+    xs, zs, h, dd, ii = relieve(P, PB); nx, nz = h.shape
     print('relieve', h.shape, 'y', h.min().round(1), h.max().round(1))
     alt = lambda x, z: ndi.map_coordinates(h, [(np.atleast_1d(x)-X0)/RES, (np.atleast_1d(z)-Z0)/RES], order=1, mode='nearest')[0]
     Xg, Zg = np.meshgrid(xs, zs, indexing='ij')
     # ───────── colocación
-    r = np.random.default_rng(31); Pe = P[P[:, 2] >= BOCA[2]+1]; arb = cKDTree(Pe[:, [0, 2]])
+    r = np.random.default_rng(31); Pe = P[P[:, 2] >= BOCA[2]+1]
+    if PB is not None: Pe = np.vstack([Pe, PB])
+    arb = cKDTree(Pe[:, [0, 2]])
     gx, gz = np.gradient(h, RES); pend = np.hypot(gx, gz); pen = lambda x, z: ndi.map_coordinates(pend, [(np.atleast_1d(x)-X0)/RES, (np.atleast_1d(z)-Z0)/RES], order=1, mode='nearest')[0]
     def siembra(n, zona, dmin, dmax, sep, ymin, ymax, pmax=.7, sem=0, otros=()):
         rr = np.random.default_rng(sem); out = []
@@ -179,28 +204,41 @@ if __name__ == '__main__':
     COL = np.stack([mu(sombra), mu(cielo), mu(tierra), np.ones(len(v2))], 1); MIX = np.stack([mu(arena), mu(roca), mu(volc), np.clip((mu(h)-MAR)/160, 0, 1)], 1)
     # tras la gran cara de roca el relieve haría de tapia delante del túnel: se quita (la cara y la caverna cubren el hueco)
     cen = v2[f2].mean(1); f2 = f2[~((np.abs(cen[:, 0]) < 8.5) & (cen[:, 2] < 26.2) & (cen[:, 2] > 6) & (v2[f2][:, :, 1].max(1) > 1.0))]
+    if PB is not None:                                    # la salida del tubo de lava: se quita el relieve que taparía el hueco (por detrás de la primera muestra)
+        cen = v2[f2].mean(1); e0 = Pi[-1]+np.array([0, 1.9, 0]); fx = FB[0]; w = cen-e0; t_ = w@fx; rad = np.linalg.norm(w-np.outer(t_, fx), axis=1); f2 = f2[~((t_ > -16) & (t_ < 1.5) & (rad < 4.5))]
     cen = v2[f2].mean(1); cel = (np.clip(((cen[:, 0]-X0)/(X1-X0)*5).astype(int), 0, 4))*5+np.clip(((cen[:, 2]-Z0)/(Z1-Z0)*5).astype(int), 0, 4); trozos = []
     for c in np.unique(cel):
         fi = f2[cel == c]; u = np.unique(fi); rm = np.full(len(v2), -1); rm[u] = np.arange(len(u)); trozos.append(('i%d' % c, v2[u], NN[u], COL[u], MIX[u], rm[fi]))
     nb = glb(trozos, SAL+'/isla.glb'); print('isla.glb', len(trozos), 'trozos', round(nb/1e6, 2), 'MB')
     # ───────── tallas, antorchas, cabañas, puente
-    def al_lado(s_, lat, extra=0):
+    def al_lado(s_, lat, extra=0, P=P, F=F):
         i = int(np.clip(s_/.5, 0, len(P)-1)); L_ = np.cross(F[i], [0, 1, 0]); L_ /= np.linalg.norm(L_); p = P[i]+L_*lat; y = float(alt(p[0], p[2]))
-        m_ = -L_*np.sign(lat)*.55-F[i]*.85                             # mira hacia quien llega, algo vuelta hacia la vía
+        m_ = -L_*(np.sign(lat) if lat else 0)*.55-F[i]*.85                             # mira hacia quien llega, algo vuelta hacia la vía
         return [round(float(p[0]), 2), round(y+extra, 2), round(float(p[2]), 2), round(float(math.atan2(m_[0], m_[2])), 3)]
     sB = float(S[np.argmin(np.abs(P[:, 2]-BOCA[2]))])
     tikis = [al_lado(26, -4.2)+[4.2, 0], al_lado(26, 4.2)+[4.2, 1], al_lado(96, 5.0)+[5.0, 2], al_lado(118, -4.6)+[3.6, 1], al_lado(150, 4.4)+[3.4, 0], al_lado(186, -4.4)+[4.4, 2], al_lado(186, 4.4)+[4.4, 0],
              al_lado(286, -4.8)+[5.4, 1], al_lado(318, 5.0)+[4.6, 2]]+[al_lado(sB-d_, sd*4.6)+[3.8+.5*(k % 2), k % 3] for k, d_ in enumerate((9, 21, 33)) for sd in (-1, 1)]
     antorchas = [al_lado(s_, sd*2.9)+[2.3] for s_ in (6, 18, 60, 84, 108, 132, 156, 180, 232, 262, 290) for sd in (-1, 1)]+[al_lado(sB-d_, sd*3.1)+[2.5] for d_ in (4, 15, 27, 39) for sd in (-1, 1)]
+    fin = None
+    if PB is not None:
+        LB = float(SB[-1]); b_ = lambda s_, lat: al_lado(s_, lat, 0, PB, FB)
+        tikis += [b_(46, -5.0)+[4.6, 1], b_(78, 5.2)+[5.2, 0], b_(LB-58, -4.8)+[4.2, 2], b_(LB-36, 4.6)+[4.0, 1], b_(LB-36, -4.6)+[4.0, 0], ]
+        fe = FB[-1]*np.array([1, 0, 1]); fe /= np.linalg.norm(fe); le = np.cross(fe, [0, 1, 0])
+        for d_, lat, tam, v_ in ((13, 6.5, 6.2, 2), (13, -6.5, 6.2, 1), (24, 12, 5.0, 0), (24, -12, 5.0, 2)):                   # al fondo del mirador, enmarcando el volcán
+            q_ = PB[-1]+fe*d_+le*lat; tikis.append([round(float(q_[0]), 2), round(float(alt(q_[0], q_[2])), 2), round(float(q_[2]), 2), round(float(math.atan2(-fe[0], -fe[2])), 3), tam, v_])
+            q_ = PB[-1]+fe*(d_-4)+le*lat*.62; antorchas.append([round(float(q_[0]), 2), round(float(alt(q_[0], q_[2])), 2), round(float(q_[2]), 2), 0, 2.6])
+        antorchas += [b_(s_, sd*2.9)+[2.3] for s_ in (LB-70, LB-52, LB-34, LB-16, LB+2) for sd in (-1, 1)]
+        fin = dict(anden=b_(LB-9, 0)[:3], ry=round(float(math.atan2(-FB[-18][0], -FB[-18][2])), 3), sale=np.round(Pi[-1], 2).tolist(), dir=np.round(FB[0], 4).tolist())
     cab = [[POBLADO[0]+dx, float(alt(POBLADO[0]+dx, POBLADO[1]+dz)), POBLADO[1]+dz, ry, t] for dx, dz, ry, t in ((0, 0, .4, 1.25), (-13, 9, 1.3, 1.0), (-9, -12, -.5, 1.05), (9, 13, 2.2, .9), (-24, -3, .9, 1.1))]
     enp = np.flatnonzero((P[:, 2] > PUENTE[0]-2) & (P[:, 2] < PUENTE[1]+2)); cabs = []
     for i in enp[::8]:
         y = float(alt(P[i, 0], P[i, 2]))
         if P[i, 1]-.5-y > .6: cabs.append(dict(i=int(i), y=round(y-.3, 2)))
     J = dict(mar=MAR, sol=SOL.round(4).tolist(), boca=BOCA.tolist(), laguna=LAGUNA, cascada=CASCADA, palmeras=palmeras, arboles=arboles, plantas=plantas, rocas=rocas, tikis=tikis, antorchas=antorchas, cabanas=np.round(cab, 2).tolist(),
-             anden=al_lado(10, 0)[:3], puente=cabs, sBoca=sB)
+             anden=al_lado(10, 0)[:3], puente=cabs, sBoca=sB, volcan=[VOLC[0], round(float(alt(VOLC[0]+13, VOLC[1])), 1), VOLC[1]], fin=fin)
     json.dump(J, open(SAL+'/isla.json', 'w'), separators=(',', ':'))
     json.dump(dict(paso=.5, L=float(S[-1]), P=np.round(P, 3).tolist(), F=np.round(F, 4).tolist(), U=np.round(U, 4).tolist(), V=np.round(V, 3).tolist()), open(SAL+'/ruta_ext.json', 'w'), separators=(',', ':'))
+    if PB is not None: json.dump(dict(paso=.5, L=float(SB[-1]), P=np.round(PB, 3).tolist(), F=np.round(FB, 4).tolist(), U=np.round(UB, 4).tolist(), V=np.round(VB, 3).tolist()), open(SAL+'/ruta_fin.json', 'w'), separators=(',', ':'))
     np.savez_compressed(SAL+'/isla_relieve.npz', xs=xs, zs=zs, h=h)
     print('palmeras', len(palmeras), 'árboles', len(arboles), 'plantas', len(plantas), 'rocas', len(rocas), 'tikis', len(tikis), 'antorchas', len(antorchas), 'puente', len(cabs), 'sBoca', sB)
     if len(sys.argv) > 2 and sys.argv[2] != '-':

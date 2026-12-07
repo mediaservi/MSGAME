@@ -17,6 +17,15 @@ if pu:
     for i in range(pu[0]['i']-6, pu[-1]['i']+7): R['zona'][i] = 6
     R['caballetes'] = [[c['i'], round(E['P'][c['i']][1]-c['y'], 2), round(E['P'][c['i']][1]-c['y'], 2)] for c in pu]+R['caballetes']
 R['amb'] = [3.0, 3.0, 3.0]*n0+R['amb']
-R['atras'] = []; R['L'] = R['L']+s0; R['ext'] = dict(n=n0, s0=s0); I['ojos'] = K['ojos']; R['isla'] = I
+R['atras'] = []; R['L'] = R['L']+s0; R['ext'] = dict(n=n0, s0=s0)
+# el tramo final (ruta_fin.json): otra vez por la isla, de la salida del tubo de lava al andén de la playa del oeste
+import os
+if os.path.exists(ISL+'/ruta_fin.json') and I.get('fin'):
+    B = json.load(open(ISL+'/ruta_fin.json')); n1 = len(R['P']); nb = len(B['P']); s1 = n1*R['paso']
+    for k in ('P', 'F', 'U', 'V'): R[k] = R[k]+B[k]
+    R['zona'] += [5]*nb; R['sala'] += [0]*nb; R['amb'] += [3.0, 3.0, 3.0]*nb; R['L'] = (n1+nb-1)*R['paso']; R['ext'].update(n1=n1, s1=s1)
+    R['ev'].append(dict(t='freno', a=R['L']-50, b=R['L']))
+
+I['ojos'] = K['ojos']; R['isla'] = I
 json.dump(R, open(OUT, 'w'), separators=(',', ':'))
 t = sum(R['paso']/v for v in R['V']); print('unido:', len(R['P']), 'muestras ·', round(R['L'], 1), 'm ·', round(t, 1), 's · exterior', n0, 'muestras', s0, 'm')

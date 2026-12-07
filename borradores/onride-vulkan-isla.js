@@ -1,4 +1,4 @@
-/* OnRide · VULKAN — el exterior: la isla tiki (v41.5)
+/* OnRide · VULKAN — el exterior: la isla tiki (v41.7)
    Lo carga onride-volcan.js cuando ruta.json trae «isla». Todo cuelga del mismo grupo W (coordenadas de la caverna) y usa su sombreado común
    (sol, cielo, niebla y curva de cine). Recursos en packs/onride/volcan/: isla.glb (relieve con sombra del sol, cielo visible y mezcla de
    materiales por vértice), tikis.glb (tres tallas y la gran cara de la boca), isla-atrezo.glb (plantas, árbol y rocas CC0 aligerados),
@@ -15,12 +15,12 @@ void main(){vec3 c=cieloDe(normalize(vD))*(uExp/.42);gl_FragColor=vec4(pow(clamp
   const SOLC = 'vec3(3.4,3.05,2.5)', AMB = 'mix(vec3(.34,.30,.22),vec3(.60,.78,1.02),';
 
   function monta(c) {
-    const T = c.T, W = c.W, R = c.R, I = R.isla, UG = c.UG, B = c.B, q = c.q, G_V = c.G_V, G_F = c.G_F, MAR = I.mar, N0 = R.ext.n, paso = R.paso;
+    const T = c.T, W = c.W, R = c.R, I = R.isla, UG = c.UG, B = c.B, q = c.q, G_V = c.G_V, G_F = c.G_F, MAR = I.mar, N0 = R.ext.n, N1 = R.ext.n1 || 1e9, S1 = R.ext.s1 || 1e9, paso = R.paso;
     const cl = (v, a, b) => Math.max(a, Math.min(b, v)), propios = [], sectores = [];
     let s = 20260712; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * rnd();
     const add = (o, sec, lejos) => { W.add(o); o.frustumCulled = false; if (sec !== undefined) sectores.push({ o, a: sec[0], b: sec[1], lejos: !!lejos }); propios.push(o); return o; };
     /* el tramo de vía más cercano a un punto (en metros de recorrido), para ocultar lo que queda lejos */
-    const sDe = (x, z) => { let m = 1e9, k = 0; for (let i = 0; i < N0; i += 6) { const p = R.P[i], d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z); if (d < m) { m = d; k = i; } } return k * paso; };
+    const sDe = (x, z) => { let m = 1e9, k = 0; for (let i = 0; i < R.N; i += 6) { if (i >= N0 && i < N1) { i = N1 - 6; continue; } const p = R.P[i], d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z); if (d < m) { m = d; k = i; } } return k * paso; };
     const SEC = 60, secDe = (x, z) => Math.floor(sDe(x, z) / SEC);
 
     return (async () => {
@@ -141,13 +141,13 @@ vec3 col=alb*vE+alb*vec3(1.5,1.9,.5)*vTr*.7;col=mix(col,vF.rgb,vF.a);gl_FragColo
             const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new T.Float32BufferAttribute(colr, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); g.setIndex(idx); g.name = 'palma_hojas'; c.geos.push(g); return g; };
         const mTro = c.atrezo(tPal, { tinte: [1.25, 1.15, 1.0], rep: 1 }), mPen = hoja(null, { decolor: 1, tinte: [.62, .62, .62], viento: .16, alto: 11 });
         const VAR = [[9.5, .16, 15, 8, 3], [11.5, -.10, 16, 8, 3], [8, .24, 14, 8, 3]].map(([alto, curva, nh, seg, ps]) => ({ alto, t: tronco(alto, curva, 10, 8), tl: tronco(alto, curva, 4, 6), p: penacho(alto, curva, nh, seg, ps), pl: penacho(alto, curva, 9, 4, 2) }));
-        const cerca = [[], [], []], lejos = [[], [], []]; I.palmeras.forEach((o, i) => { const p = R.P[cl(Math.round(sDe(o[0], o[2]) / paso), 0, N0 - 1)], d = Math.hypot(p.x - o[0], p.z - o[2]); (d < 34 ? cerca : lejos)[i % 3].push(o); });
+        const cerca = [[], [], []], lejos = [[], [], []]; I.palmeras.forEach((o, i) => { const p = R.P[cl(Math.round(sDe(o[0], o[2]) / paso), 0, R.N - 1)], d = Math.hypot(p.x - o[0], p.z - o[2]); (d < 34 ? cerca : lejos)[i % 3].push(o); });
         const fn = o => ({ e: .82 + o[4] * .38, rx: (o[4] - .5) * .14, rz: (((o[4] * 7) % 1) - .5) * .14, dy: -.25 });
         VAR.forEach((v, k) => { siembra(cerca[k], v.t, mTro, fn, true); siembra(cerca[k], v.p, mPen, fn, true); siembra(lejos[k], v.tl, mTro, fn, true); siembra(lejos[k], v.pl, mPen, fn, true); }); }
 
       /* ---------- árboles de la selva, plantas y rocas (modelos CC0) ---------- */
       { const mTr = c.atrezo(tAtr, { tinte: [1.3, 1.25, 1.15] }), mRa = c.atrezo([tAra, tAtr[1]], { tinte: [1.2, 1.15, 1.05] }), mHo = hoja(tArH, { recorte: 1, tinte: [1.25, 1.9, .85], viento: .05, alto: 3.4 });
-        const fa = o => ({ e: 3.0 + o[4] * 2.4, dy: -.4 }), aC = [], aL = []; I.arboles.forEach(o => { const p = R.P[cl(Math.round(sDe(o[0], o[2]) / paso), 0, N0 - 1)]; (Math.hypot(p.x - o[0], p.z - o[2]) < 42 ? aC : aL).push(o); });
+        const fa = o => ({ e: 3.0 + o[4] * 2.4, dy: -.4 }), aC = [], aL = []; I.arboles.forEach(o => { const p = R.P[cl(Math.round(sDe(o[0], o[2]) / paso), 0, R.N - 1)]; (Math.hypot(p.x - o[0], p.z - o[2]) < 42 ? aC : aL).push(o); });
         siembra(aC, piezas.arbol_tronco, mTr, fa, true); siembra(aC, piezas.arbol_ramas, mRa, fa, true); siembra(aC, piezas.arbol_hojas, mHo, fa, true); siembra(aL, piezas.arbol_tronco_l, mTr, fa, true); siembra(aL, piezas.arbol_ramas_l, mRa, fa, true); siembra(aL, piezas.arbol_hojas_l, mHo, fa, true);
         const tipos = [['helecho1', tHel, 2.3, .4], ['helecho2', tHel, 2.0, .4], ['calatea1', tCal, 2.4, .42], ['calatea2', tCal, 2.2, .3], ['anturio1', tAnt, 2.2, .49], ['anturio2', tAnt, 2.0, .46], ['pachira_hojas', tPaH, 1.9, 1.9]];
         const mats = tipos.map(tp => hoja(tp[1], { tinte: [1.9, 2.0, 1.6], viento: .035, alto: tp[3] })), listas = tipos.map(() => []), pt = [];
@@ -183,10 +183,13 @@ vec3 col=alb*vE+alb*vec3(1.5,1.9,.5)*vTr*.7;col=mix(col,vF.rgb,vF.a);gl_FragColo
         const gPared = new T.CylinderGeometry(2.3, 2.3, 2.5, 14, 1, true); gPared.translate(0, 1.25, 0); { const u = gPared.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 6, u.getY(i) * 1.1); } const gTecho = new T.ConeGeometry(3.5, 2.9, 14, 3, true); gTecho.translate(0, 3.8, 0); { const u = gTecho.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 7, u.getY(i) * 1.6); } c.geos.push(gPared, gTecho);
         const imW = new T.InstancedMesh(gPared, mBam, I.cabanas.length), imT = new T.InstancedMesh(gTecho, mPaj, I.cabanas.length); I.cabanas.forEach((o, i) => { eu.set(0, o[3], 0); qq.setFromEuler(eu); m4.compose(v1.set(o[0], o[1] - .2, o[2]), qq, v2.setScalar(o[4])); imW.setMatrixAt(i, m4); imT.setMatrixAt(i, m4); }); add(imW, [0, 230]); add(imT, [0, 230]);
         /* el andén de la playa: tarima, cuatro postes de bambú y techo de paja a dos aguas sobre la vía */
-        const i0 = 20, p0 = R.P[i0], f0 = R.F[i0], ry = Math.atan2(-f0.x, -f0.z), G = new T.Group(); G.position.copy(p0); G.rotation.y = ry; add(G, [0, 160]);
+        const anden = (i0, sec) => { const p0 = R.P[i0], f0 = R.F[i0], ry = Math.atan2(-f0.x, -f0.z), G = new T.Group(); G.position.copy(p0); G.rotation.y = ry; add(G, sec); const A = c.Acum();
         A.caja(2.4, .12, 9, -2.6, -.42, 0, 0, 0, 0, 1.2); A.caja(2.4, .12, 9, 2.6, -.42, 0, 0, 0, 0, 1.2); const tar = A.malla(mMadO); G.add(tar);
         const B2 = c.Acum(); [[-3.6, -4], [3.6, -4], [-3.6, 4], [3.6, 4]].forEach(([x, z]) => B2.caja(.2, 3.6, .2, x, 1.3, z, 0, 0, 0, 1)); B2.caja(.16, .16, 9.6, 0, 4.55, 0, 0, 0, 0, 1); G.add(B2.malla(mBam));
-        const C3 = c.Acum(); [-1, 1].forEach(sd => C3.caja(4.7, .16, 10.4, sd * 2.1, 3.75, 0, 0, 0, -sd * .42, .35)); G.add(C3.malla(mPaj)); }
+        const C3 = c.Acum(); [-1, 1].forEach(sd => C3.caja(4.7, .16, 10.4, sd * 2.1, 3.75, 0, 0, 0, -sd * .42, .35)); G.add(C3.malla(mPaj)); };
+        anden(20, [0, 160]); if (I.fin) { anden(R.N - 16, [S1, 1e9]);
+          /* rocas alrededor de la salida del tubo de lava */
+          const mCo2 = c.atrezo(tCos, { tinte: [1.1, 1.0, .9] }), e = I.fin.sale; [[-6.2, -1.5, -1, .4, .22, 1.5], [6.2, -1.2, -1, 2.6, .22, 1.5], [0, 6.6, -3.5, 1.3, .30, .8]].forEach(([dx, dy, dz, ry2, es, ey]) => { const m = add(new T.Mesh(piezas.costa, mCo2), [S1 - 40, 1e9]); m.position.set(e[0] + dx, e[1] + dy, e[2] + dz); m.rotation.y = ry2; m.scale.set(es, es * ey, es); m.frustumCulled = true; }); } }
 
       /* ---------- llamas: antorchas y los ojos de la cara ---------- */
       let mLl = null;
@@ -197,20 +200,29 @@ vec3 col=alb*vE+alb*vec3(1.5,1.9,.5)*vTr*.7;col=mix(col,vF.rgb,vF.a);gl_FragColo
 float f=smoothstep(w,w*.25,abs(x))*smoothstep(0.,.1,y)*smoothstep(1.,.45,y);vec3 c=mix(vec3(1.,.22,.02),vec3(1.,.82,.36),f*f)*f*1.5*min(1.4,uExp/.42);gl_FragColor=vec4(c*.5,1.);}`, {}, { transparent: true, blending: T.AdditiveBlending, depthWrite: false });
         const m = add(new T.Mesh(g, mLl)); m.renderOrder = 4; }
 
+      /* ---------- la erupción: bombas de lava que salen del cráter en parábola ---------- */
+      const UE = { value: 0 }, VC = new T.Vector3(I.volcan ? I.volcan[0] : 34, I.volcan ? I.volcan[1] : 118, I.volcan ? I.volcan[2] : -122);
+      { const NB = 90, g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); const a = new Float32Array(NB * 4); for (let i = 0; i < NB; i++) a.set([rnd() * 6.283, .35 + rnd() * .65, rnd(), 2.2 + rnd() * 3.6], i * 4);
+        g.setAttribute('aB', new T.InstancedBufferAttribute(a, 4)); g.instanceCount = NB; c.geos.push(g);
+        const m = c.mat(`attribute vec4 aB;uniform float uT;uniform float uErup;uniform vec3 uBase;uniform mat4 uCueva;varying vec2 vQ;varying float vK;
+void main(){float dur=7.+aB.z*5.;float t=fract(uT/dur+aB.z*7.31);float tt=t*dur;float v=(34.+aB.y*30.);vec3 d=vec3(cos(aB.x)*(.25+.5*aB.z),1.,sin(aB.x)*(.25+.5*aB.z));vec3 p=uBase+d*v*tt+vec3(0.,-4.9*tt*tt,0.);
+vK=uErup*smoothstep(0.,.03,t)*(1.-smoothstep(.75,1.,t))*step(uBase.y-95.,p.y);vec4 mv=modelViewMatrix*vec4(p,1.);mv.xy+=position.xy*aB.w*(1.2-.5*t)*step(.001,vK);vQ=position.xy;gl_Position=projectionMatrix*mv;}`,
+          `varying vec2 vQ;varying float vK;uniform float uExp;void main(){float d=length(vQ);float a=pow(max(0.,1.-d),2.2);gl_FragColor=vec4(vec3(1.,.42,.08)*a*3.*vK*min(1.,uExp/.42)+vec3(1.,.9,.6)*pow(a,5.)*2.*vK,1.);}`, { uErup: UE, uBase: { value: VC } }, { transparent: true, blending: T.AdditiveBlending, depthWrite: false });
+        const o = add(new T.Mesh(g, m)); o.renderOrder = 5; }
       /* ---------- el volcán humea: un penacho que mira siempre al viajero ---------- */
       { const g = new T.PlaneGeometry(1, 1, 1, 12); c.geos.push(g);
-        const m = c.mat(G_V + `varying vec2 vUv;varying vec4 vF;uniform vec3 uBase;void main(){vUv=uv;vec3 cl=(uCueva*vec4(cameraPosition,1.)).xyz;vec3 a=normalize(vec3(cl.x-uBase.x,0.,cl.z-uBase.z));vec3 r=vec3(a.z,0.,-a.x);float y=uv.y;
-vec3 p=uBase+r*(uv.x-.5)*150.*(.3+y*1.1)+vec3(0.,y*250.,0.)+vec3(.9,0.,.35)*y*y*130.;vF=niebla(p,cl);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(p,1.);}`,
-          `uniform sampler2D tN;varying vec2 vUv;varying vec4 vF;` + G_F + `
-void main(){float y=vUv.y,x=vUv.x-.5;float n1=texture2D(tN,vec2(vUv.x*.9+y*.3,y*1.3-uT*.016)).a,n2=texture2D(tN,vec2(vUv.x*2.3-y*.2,y*3.1-uT*.03)+.37).a;float d=n1*.62+n2*.38;
-float forma=smoothstep(.5,.05,abs(x)*(1.+.5*sin(y*9.+uT*.1)));float a=smoothstep(.30,.62,d*forma*1.75)*smoothstep(0.,.05,y)*smoothstep(1.,.5,y);
-vec3 col=mix(vec3(.30,.27,.26),vec3(1.9,1.8,1.72),smoothstep(.3,.8,n2+x*.9+.25))+vec3(3.2,.9,.16)*smoothstep(.16,0.,y)*(.6+.4*n1);col=mix(col,vF.rgb,.42);gl_FragColor=vec4(cine(col),a*.9);}`,
-          { tN: { value: tMu[1] }, uBase: { value: new T.Vector3(I.volcan ? I.volcan[0] : 34, I.volcan ? I.volcan[1] : 118, I.volcan ? I.volcan[2] : -122) } }, { transparent: true, depthWrite: false, side: T.DoubleSide });
+        const m = c.mat(G_V + `varying vec2 vUv;varying vec4 vF;uniform vec3 uBase;uniform float uErup;void main(){vUv=uv;vec3 cl=(uCueva*vec4(cameraPosition,1.)).xyz;vec3 a=normalize(vec3(cl.x-uBase.x,0.,cl.z-uBase.z));vec3 r=vec3(a.z,0.,-a.x);float y=uv.y;
+vec3 p=uBase+r*(uv.x-.5)*150.*(.3+y*1.1)*(1.+uErup*.7)+vec3(0.,y*250.*(1.+uErup*.35),0.)+vec3(.9,0.,.35)*y*y*130.;vF=niebla(p,cl);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(p,1.);}`,
+          `uniform sampler2D tN;uniform float uErup;varying vec2 vUv;varying vec4 vF;` + G_F + `
+void main(){float y=vUv.y,x=vUv.x-.5;float vt=uT*(1.+uErup*5.);float n1=texture2D(tN,vec2(vUv.x*.9+y*.3,y*1.3-vt*.016)).a,n2=texture2D(tN,vec2(vUv.x*2.3-y*.2,y*3.1-vt*.03)+.37).a;float d=n1*.62+n2*.38;
+float forma=smoothstep(.5,.05,abs(x)*(1.+.5*sin(y*9.+uT*.1)));float a=smoothstep(.30-uErup*.12,.62-uErup*.1,d*forma*1.75)*smoothstep(0.,.05,y)*smoothstep(1.,.5,y);
+vec3 col=mix(vec3(.30,.27,.26),vec3(1.9,1.8,1.72),smoothstep(.3,.8,n2+x*.9+.25))+vec3(3.2,.9,.16)*smoothstep(.16,0.,y)*(.6+.4*n1);col=mix(col,col*vec3(.30,.26,.25)+vec3(4.,1.1,.15)*smoothstep(.55,0.,y)*n1*n2*2.6,uErup*.9);col=mix(col,vF.rgb,.42-uErup*.3);gl_FragColor=vec4(cine(col),a*.9);}`,
+          { tN: { value: tMu[1] }, uErup: UE, uBase: { value: new T.Vector3(I.volcan ? I.volcan[0] : 34, I.volcan ? I.volcan[1] : 118, I.volcan ? I.volcan[2] : -122) } }, { transparent: true, depthWrite: false, side: T.DoubleSide });
         const o = add(new T.Mesh(g, m)); o.renderOrder = -3; }
 
       const SF = R.ext.s0, camP = new T.Vector3(), camF = new T.Vector3();
       return {
-        avanza(st, dt, t, zona, expo) { const fueraV = st.s < SF + 30; const xr = c.rend && c.rend.xr && c.rend.xr.isPresenting, cm = xr ? c.rend.xr.getCamera() : c.cam; let conC = false; if (cm && fueraV) { cm.updateMatrixWorld(); camP.setFromMatrixPosition(cm.matrixWorld).applyMatrix4(UG.uCueva.value); camF.set(0, 0, -1).transformDirection(cm.matrixWorld).transformDirection(UG.uCueva.value); conC = true; }
+        avanza(st, dt, t, zona, expo) { const fueraV = st.s < SF + 30 || st.s > S1 - 45; UE.value += ((st.s > S1 - 190 ? 1 : 0) - UE.value) * Math.min(1, dt * .8); const xr = c.rend && c.rend.xr && c.rend.xr.isPresenting, cm = xr ? c.rend.xr.getCamera() : c.cam; let conC = false; if (cm && fueraV) { cm.updateMatrixWorld(); camP.setFromMatrixPosition(cm.matrixWorld).applyMatrix4(UG.uCueva.value); camF.set(0, 0, -1).transformDirection(cm.matrixWorld).transformDirection(UG.uCueva.value); conC = true; }
           const CONO = xr ? 1.08 : 1.22; sky.visible = fueraV; if (fueraV) { v1.set(0, 0, 0).applyMatrix4(UG.uCueva.value); sky.position.copy(v1); }
           for (let k = 0; k < sectores.length; k++) { const z = sectores[k]; let v = fueraV && (z.lejos ? (z.b > st.s - 70 && z.a < st.s + 290) : (z.b > st.s - 30 && z.a < st.s + 125)); if (v && conC && z.c) { v1.copy(z.c).sub(camP); const d = v1.length(); if (d > z.r) v = Math.acos(cl(v1.dot(camF) / d, -1, 1)) < CONO + Math.asin(z.r / d); } z.o.visible = v; }
           for (let k = 0; k < propios.length; k++) if (!fueraV) propios[k].visible = false; else if (!sectores.some(z => z.o === propios[k])) propios[k].visible = true; },

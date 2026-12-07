@@ -89,7 +89,7 @@ g = CAV['gruta']; fg = elip(g['c'], g['r']); fg = np.minimum(fg, (Y-(g['c'][1]-4
 f = smax(f, f_sala, 5.0); f = smax(f, fg, 2.0); del fg
 g = CAV['cascada']; f = smax(f, elip(g['c'], g['r']), 4.0)
 for k in ('salida', 'llegada'):
-    g = CAV[k]; fa = elip(g['c'], g['r']); y0 = P[2 if k == 'salida' else -20][1]-.34; fa = np.minimum(fa, (Y-y0)); f = smax(f, fa, 1.5); del fa
+    g = CAV[k]; fa = elip(g['c'], g['r']); y0 = P[2 if k == 'salida' else int(np.argmin(np.linalg.norm(P-np.array(g['c']), axis=1)))][1]-.34; fa = np.minimum(fa, (Y-y0)); f = smax(f, fa, 1.5); del fa
 # la entrada: un túnel recto desde el andén de salida hasta la boca del volcán (la malla se corta en BOCA_Z y queda abierta al exterior)
 BOCA_Z = 23.0
 fa = np.minimum(4.3-np.sqrt(X**2+((Y-1.9)*1.05)**2), Z-4.0).astype(np.float32); f = smax(f, fa, 1.5); del fa
@@ -210,7 +210,8 @@ import scipy.sparse as sp, scipy.sparse.csgraph as csg
 e = np.vstack([faces[:, [0, 1]], faces[:, [1, 2]]]); G = sp.coo_matrix((np.ones(len(e), np.int8), (e[:, 0], e[:, 1])), shape=(len(verts),)*2)
 nco, lab = csg.connected_components(G, directed=False); cnt = np.bincount(lab); keep = lab[faces[:, 0]] == np.argmax(cnt); faces = faces[keep]
 used = np.unique(faces); rem = np.full(len(verts), -1); rem[used] = np.arange(len(used)); verts = verts[used]; faces = rem[faces]
-faces = faces[(verts[faces][:, :, 2] < BOCA_Z).any(1)]                # la boca: se quita el tapón del fondo del túnel de entrada
+faces = faces[(verts[faces][:, :, 2] < BOCA_Z).any(1)]
+SALE_Z = R['sale']['z']; vf = verts[faces]; faces = faces[~((vf[:, :, 0] < -90) & (vf[:, :, 2] >= SALE_Z)).all(1)]; del vf   # la salida del tubo de lava, abierta a la ladera                # la boca: se quita el tapón del fondo del túnel de entrada
 used = np.unique(faces); rem = np.full(len(verts), -1); rem[used] = np.arange(len(used)); verts = verts[used]; faces = rem[faces]
 log('componentes', nco, '→', len(verts), len(faces))
 OBJ = int(sys.argv[3]) if len(sys.argv) > 3 else 300000
@@ -277,6 +278,8 @@ for fa in FAROLES: LUZ.append((np.array(fa['p']), np.array([1.0, .60, .27])*13, 
 for c in CRIS: LUZ.append((np.array(c['p'])+np.array(c['n'])*.45*c['t'], CCOL[c['c']]*(2.2*c['t']**1.7), 9+9*c['t'], 0))
 for bx in (-1.6, 0, 1.6):                                             # la luz del día que entra por la boca
     for by in (.8, 3.0): LUZ.append((np.array([bx, by, BOCA_Z-.6]), np.array([1.0, .93, .80])*30, 46, 0))
+for bx in (-1.6, 0, 1.6):                                             # y la que entra por la salida del tubo del final
+    for by in (.6, 2.8): LUZ.append((P[-1]+L[-1]*bx+U[-1]*by-F[-1]*1.2, np.array([1.0, .93, .80])*30, 46, 0))
 LP = np.array([l[0] for l in LUZ], np.float32); LI = np.array([l[1] for l in LUZ], np.float32); LR = np.array([l[2] for l in LUZ], np.float32); LUPO = np.array([l[3] for l in LUZ], bool)
 # visibilidad: campo a media resolución (el hueco gana), marcha con paso fijo y penumbra suave
 fc = ndi.maximum_filter(f, 2)[::2, ::2, ::2].copy(); RC = RES*2
@@ -414,7 +417,7 @@ with open(DIR+'/cueva.glb', 'wb') as fo:
 log('glb', len(trozos), 'trozos ·', round(len(buf)/1e6, 1), 'MB · máx', max(t[2] for t in trozos), 'triángulos en un trozo')
 
 # ───────── ruta.json completa
-R2 = {k: R[k] for k in ('L', 'paso', 'P', 'F', 'U', 'V', 'sala', 'zona', 'ev', 'hall', 'cavs', 'chimenea', 'lava', 'atras')}
+R2 = {k: R[k] for k in ('L', 'paso', 'P', 'F', 'U', 'V', 'sala', 'zona', 'ev', 'hall', 'cavs', 'chimenea', 'lava', 'sale', 'atras')}
 R2['faroles'] = [dict(s=round(a['s'], 1), lado=a['lado'], p=np.round(a['p'], 2).tolist()) for a in FAROLES]
 R2['cristales'] = [dict(p=np.round(c['p'], 2).tolist(), n=np.round(c['n'], 3).tolist(), t=round(c['t'], 2), c=c['c']) for c in CRIS]
 R2['boca'] = dict(z=BOCA_Z, y=1.9, r=4.3)

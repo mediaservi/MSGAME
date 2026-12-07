@@ -1,5 +1,12 @@
 # MSGAME · historial de cambios
 
+## v41.7
+- OnRide · **VULKAN** estrena final y explosiones. El viaje dura ahora 2 min 49 s y recorre 1445 m.
+- **Falso final**: la vagoneta frena en el andén del fondo, la galería retumba… y una **explosión** por detrás la lanza cuesta arriba por un **tubo de lava**, con la lengua de fuego persiguiéndola, chispas que la adelantan y reventones en las paredes.
+- **Salida a la luz** por la ladera oeste del volcán: cresta, bajada en curva entre palmeras y tallas tiki y llegada a un **andén-mirador** de cara al volcán, que ha entrado en **erupción**: columna de ceniza, resplandor y bombas de lava en parábola. Al parar, la gran explosión de remate.
+- En la gran sala, **géiseres de lava** revientan en el lago al pasar, con su resplandor sobre la roca y el temblor en la vagoneta.
+- La luz del fuego ilumina de verdad la roca, la vía y la vagoneta. Sonido propio de explosiones, retumbos y truenos del cráter, a la espera de los efectos reales.
+
 ## v41.6
 - TV SHOW · **voz nueva de Mevi** en VERDAD o MENTIRA, elegida por Josep en el probador: la misma voz juvenil en español, inglés y catalán (Kokoro-82M en es y en, Piper «ca_ES-upc_ona» en ca, todas pasadas al timbre de Mevi con OpenVoice V2). Sustituye a las grabaciones anteriores, que en inglés sonaban con acento español.
 - TV SHOW · Mevi lee ahora la pregunta **y sus dos respuestas**, en el orden en que salen en pantalla (hay un audio por cada orden, porque las respuestas cambian de lado); en las de VERDAD o MENTIRA, solo la frase.

@@ -7,7 +7,10 @@ SAL = sys.argv[1] if len(sys.argv) > 1 else '.'
 
 CTRL = [(0,0,6),(0,0,-8),(0,0,-26),(1,-2,-42),(5,-5,-56),(12,-7,-70),(24,-7.5,-84),(40,-7,-96),(57,-8,-110),(65,-11,-134),(53,-13.5,-159),
         (28,-13.5,-170),(4,-18.5,-157),(-8,-21,-132),(-11,-24.5,-106),(-24,-30,-85),(-50,-34,-80),(-74,-38,-96),(-84,-42,-124),(-74,-47,-148),
-        (-50,-51,-158),(-30,-55,-174),(-26,-59,-194),(-38,-62.5,-212),(-58,-64.5,-216),(-74,-66,-204),(-80,-66.5,-184),(-80,-66.5,-166),(-80,-66.5,-150)]
+        (-50,-51,-158),(-30,-55,-174),(-26,-59,-194),(-38,-62.5,-212),(-58,-64.5,-216),(-74,-66,-204),(-80,-66.5,-184),(-80,-66.5,-166),(-80,-66.5,-150),
+        # el final: la erupción lanza la vagoneta por un tubo de lava que sube hasta la ladera oeste (la malla se corta en SALE_Z y sigue la isla)
+        (-84,-63.5,-128),(-92,-52,-104),(-98,-39,-78),(-101,-25,-50),(-102,-11,-22),(-102,1.5,3),(-102.6,7.2,16)]
+SALE_Z = 4.0
 # cavernas: elipsoides (centro, radios). La primera es la gran sala del lago de lava.
 HALL = dict(c=(26,-24,-128), r=(58,30,52))
 CAVS = [dict(id='sala',    c=(26,-24,-128),  r=(58,30,52),  lava=-41.0),
@@ -37,7 +40,8 @@ def build():
     D=catmull(CTRL); seg=np.linalg.norm(np.diff(D,axis=0),axis=1); s=np.concatenate([[0],np.cumsum(seg)]); L0=s[-1]
     S=np.arange(0,L0,0.5); P=np.stack([np.interp(S,s,D[:,k]) for k in range(3)],1)
     # el viaje empieza en el andén (el primer punto de control queda detrás, para que la vía llegue desde el fondo)
-    i0=int(np.argmin(np.linalg.norm(P-np.array([0,0,0.]),axis=1))); atras=P[max(0,i0-24):i0].copy(); P=P[i0:]; S=np.arange(len(P))*0.5; L=float(S[-1])
+    i0=int(np.argmin(np.linalg.norm(P-np.array([0,0,0.]),axis=1))); atras=P[max(0,i0-24):i0].copy(); P=P[i0:]
+    i1=int(np.flatnonzero((P[:,0]<-90)&(P[:,2]>=SALE_Z))[0]); P=P[:i1+1]; S=np.arange(len(P))*0.5; L=float(S[-1])
     # el salto: buscar el tramo de la sala que mira hacia el oeste tras la curva sur
     iS=int(np.argmin(np.linalg.norm(P-np.array([30,-13.5,-170.]),axis=1))); sS=S[iS]-4
     ev=[dict(t='salto',a=float(sS),b=float(sS+25),h=3.3),
@@ -47,7 +51,10 @@ def build():
     ev+=[dict(t='derrumbe',a=float(sD-34),b=float(sD+2),c=float(sD+24)),               # caen las rocas delante (c = centro del montón sobre la vía)
          dict(t='descarrila',a=float(sD),b=float(sD+50),x=-2.55),
          dict(t='botes',a=float(sD+50),b=float(sD+59),h=.3),
-         dict(t='freno',a=float(L-34),b=float(L))]
+         ]
+    # el falso final: la vagoneta frena en el andén de llegada… y una explosión la lanza tubo arriba
+    iE=int(np.argmin(np.linalg.norm(P-np.array([-80,-66.5,-158.]),axis=1))); sE=float(S[iE])
+    ev+=[dict(t='explosion',a=sE,b=sE+2), dict(t='lanza',a=sE,b=float(L))]
     F=np.gradient(P,axis=0); F/=np.linalg.norm(F,axis=1)[:,None]
     up0=np.array([0,1.,0]); side=np.cross(F,up0); side/=np.linalg.norm(side,axis=1)[:,None]
     dF=np.gradient(F,axis=0)/0.5; k=np.einsum('ij,ij->i',dF,side)
@@ -65,8 +72,9 @@ def build():
         elif en(cav('gruta'),p)<1: zona[i]=2
         elif en(cav('cascada'),p)<1: zona[i]=3
         elif en(cav('salida'),p)<1 or en(cav('llegada'),p)<1: zona[i]=4
+    zona[S>=sE+26]=7                                   # 7 = el tubo de lava del final
     return dict(L=L,paso=0.5,P=np.round(P,3).tolist(),F=np.round(F,4).tolist(),U=np.round(U,4).tolist(),V=np.round(V,3).tolist(),
-                sala=(zona==1).astype(int).tolist(),zona=zona.tolist(),ev=ev,hall=HALL,cavs=CAVS,chimenea=CHIMENEA,lava=LAVA_Y,atras=np.round(atras,3).tolist())
+                sala=(zona==1).astype(int).tolist(),zona=zona.tolist(),ev=ev,hall=HALL,cavs=CAVS,chimenea=CHIMENEA,lava=LAVA_Y,sale=dict(z=SALE_Z),atras=np.round(atras,3).tolist())
 
 def velocidad(S,P,ev):
     y=P[:,1]; V=np.zeros_like(S); y0=y[0]
@@ -78,14 +86,15 @@ def velocidad(S,P,ev):
         if en(cav('cascada'),P[i],1.05)<1: v=min(v,8.0)
         V[i]=v
     for e in ev:
-        if e['t']=='freno':
-            m=(S>=e['a']); V[m]=np.minimum(V[m], 1.2+((e['b']-S[m])/(e['b']-e['a']))**.8*12)
+        if e['t']=='explosion':
+            m=(S>=e['a']-36)&(S<e['a']); V[m]=np.minimum(V[m], 2.2+((e['a']-S[m])/36)**.8*11)
+            m=(S>=e['a']); V[m]=np.minimum(18.5, 2.2+(S[m]-e['a'])*1.05)
         if e['t']=='salto':
             m=(S>=e['a']-34)&(S<=e['b']+4); V[m]=np.maximum(V[m],15.5)
         if e['t']=='descarrila':
             m=(S>=e['a']-8)&(S<=e['b']); V[m]=np.minimum(V[m],11.5)
     V=np.convolve(np.pad(V,(30,30),mode='edge'),np.ones(61)/61,mode='valid')
-    V[-1]=max(V[-1],1.0); return V
+    return np.maximum(V,1.6)
 
 if __name__=='__main__':
     R=build(); json.dump(R,open(SAL+'/ruta_base.json','w'),separators=(',',':'))
