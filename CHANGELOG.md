@@ -1,5 +1,19 @@
 # MSGAME · historial de cambios
 
+## v41.1
+- OnRide · el viaje del volcán se llama ahora **VULKAN** y estrena su versión de calidad alta, rehecha de arriba abajo.
+- Recorrido nuevo de 632 m y 69 s: andén de mina, galerías con entibado, una gruta de cristales, la gran sala del lago de lava bajo el cráter (se ve el cielo y entra la luz de la luna), el **salto** con la vía rota y las tablas cayendo, botes al aterrizar, un **derrumbe** que tapa la vía y obliga a la vagoneta a salirse y rodar por la cornisa junto a un río de lava, la sala de la cascada de lava y la frenada con chispas.
+- Caverna nueva: paredes con estratos y grietas, columnas, islas, estalactitas y estalagmitas en racimos, y suelo de galería de verdad. La luz va horneada (lava, faroles, cristales, luna, rebote y sombras de contacto) y hay un volumen de luz que alumbra la vagoneta, el atrezo y la niebla.
+- Texturas y modelos reales de dominio público (CC0), en KTX2 de 2K: dos rocas volcánicas, lava, tablones, hierro oxidado y grava; faroles de mina, barriles, cajas, picos y llantas.
+- Luz de cine: exposición que se adapta al pasar de la galería oscura a la sala de lava, niebla con color, rayos de luz desde el cráter, brillos en los faroles y los cristales, roca mojada y brasas.
+- La vagoneta es más baja por delante para ver bien la vía, con tablones, flejes y remaches, llantas que giran y un farol; Mevi va más pequeña, a la izquierda.
+- Sonido en 3D (HRTF) con reverberación de galería y de caverna: lava, cascada, río, goteos, faroles, el crujido de la vía rota, las rocas del derrumbe y los golpes de la vagoneta.
+- Rendimiento para gafas: 300 000 triángulos repartidos en trozos que se ocultan según por dónde vas, texturas comprimidas, sin luces dinámicas y con menos resolución en los bordes de la vista (foveación).
+- Para otros viajes: `ORMUNDOS.vagoneta(T, { raiz, R, lampara })` devuelve la misma vagoneta con materiales normales.
+
+## v41.0
+- Sala · **pasos nuevos de Mevi** cuando pasea por el menú principal: en lugar del «squeak» de zapato de dibujos, dos pisadas reales de zapatilla sobre baldosa (una por pie), recortadas y limpiadas del sonido que eligió Josep (Pixabay, freesound_community, 33003). Suenan en cada paso de la animación, con el volumen igualado al resto de efectos; respetan el silencio y el volumen de efectos.
+
 ## v40.9
 - OnRide · los **viajes 3D propios** (VOLCÁN, NEÓN, CAÑÓN y BAHÍA) salen ahora los primeros de la lista también en el ordenador, la tele o el móvil, sin gafas. Se abren a pantalla completa: se mira alrededor arrastrando (o con las flechas), con pausa, centrar la vista, «otra vez» al acabar y salir (también con Escape). Suena TRONIK FM, como en las gafas.
 - OnRide VR · arreglo: Mevi no se veía en el segundo viaje (ni en el viaje después del menú en algunos casos) porque sus ojos y su boca se cargaban dos veces sobre el mismo material; ahora cada Mevi lleva su propio material.

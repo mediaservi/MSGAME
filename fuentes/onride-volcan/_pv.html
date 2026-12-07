@@ -1,10 +1,11 @@
 <!doctype html><html><body style="margin:0;background:#000"><script src="../lib/three.min.js"></script><script src="../lib/gltf.js"></script>
 <script src="onride-mundos.js"></script><script src="onride-volcan.js"></script>
 <script>
-const T=THREE,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.outputEncoding=T.sRGBEncoding;R.setSize(960,540);document.body.appendChild(R.domElement);
-const cam=new T.PerspectiveCamera(80,960/540,.05,2000);const S=new T.Scene();
-const M=ORMUNDOS.monta('volcan',S,{raiz:'../'});window.M=M;window.errs=[];
+const q=new URLSearchParams(location.search),AN=+q.get('w')||960,AL=+q.get('h')||540;
+const T=THREE,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.outputEncoding=T.sRGBEncoding;R.setSize(AN,AL);document.body.appendChild(R.domElement);
+const cam=new T.PerspectiveCamera(+q.get('fov')||80,AN/AL,.05,2000);const S=new T.Scene();
+const M=ORMUNDOS.monta('volcan',S,{raiz:'../',R,cam});window.M=M;
 M.ctrl.addEventListener('canplay',()=>{window.listo=1});M.ctrl.addEventListener('error',()=>{window.fallo=1});
-window.ir=(t,yaw,pitch)=>{M.ctrl.currentTime=t;M.ctrl.pause();cam.rotation.set(pitch||0,yaw||0,0,'YXZ');M.avanza(1/60,null);R.render(S,cam);};
-window.ver=(t)=>{M.ctrl.currentTime=t-.2;M.ctrl.play();for(let i=0;i<12;i++)M.avanza(1/60,null);M.ctrl.pause();R.render(S,cam);};
+window.ir=(t,yaw,pitch)=>{M.ctrl.currentTime=t;M.ctrl.pause();cam.rotation.set(pitch||0,yaw||0,0,'YXZ');cam.updateMatrixWorld();M.avanza(1/60,null);R.render(S,cam);return R.info.render;};
+window.corre=(t0,t1,n)=>{M.ctrl.currentTime=t0;M.ctrl.play();const dt=(t1-t0)/n;for(let i=0;i<n;i++)M.avanza(dt,null);M.ctrl.pause();R.render(S,cam);return R.info.render;};
 </script></body></html>
