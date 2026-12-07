@@ -20,7 +20,7 @@
   function esfera(media, u0, du, v0, dv) { const T = THREE, g = media ? new T.SphereGeometry(50, 64, 32, Math.PI, Math.PI) : new T.SphereGeometry(50, 96, 48); g.scale(-1, 1, 1);
     const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, u0 + uv.getX(i) * du, v0 + uv.getY(i) * dv); uv.needsUpdate = true; return g; }
   function escena(video, f) {
-    const T = THREE, S = new T.Scene(), tx = textura(video), mat = new T.MeshBasicMaterial({ map: tx }), add = (g, capa) => { const m = new T.Mesh(g, mat); if (!/^180/.test(f)) m.rotation.y = -Math.PI / 2; if (capa) m.layers.set(capa); S.add(m); return m; };
+    const T = THREE, S = new T.Scene(), tx = textura(video), mat = new T.MeshBasicMaterial({ map: tx }), add = (g, capa) => { const m = new T.Mesh(g, mat); if (!/^180/.test(f)) m.rotation.y = -Math.PI / 2 - (+(video.dataset && video.dataset.giro) || 0) * Math.PI / 180; if (capa) m.layers.set(capa); S.add(m); return m; };
     if (f === '360') add(esfera(false, 0, 1, 0, 1));
     else if (f === '360-TB') { add(esfera(false, 0, 1, .5, .5), 1); add(esfera(false, 0, 1, 0, .5), 2); }
     else if (f === '180-LR') { add(esfera(true, 0, .5, 0, 1), 1); add(esfera(true, .5, .5, 0, 1), 2); }

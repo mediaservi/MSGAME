@@ -807,6 +807,69 @@
    ]
   },
   {
+   "id": "esqui-360",
+   "nombre": "Esquí 360°",
+   "parque": "Pista de esquí",
+   "ciudad": "",
+   "pais": "",
+   "libre": true,
+   "videos": [
+    {
+     "id": "esqui-360-1",
+     "asiento": "cam",
+     "formato": "360",
+     "fmtFuente": "commons",
+     "res": "1080p",
+     "alto": 1080,
+     "dur": 616,
+     "fuente": "archivo",
+     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/360_SKIING_MAY_2019.webm/360_SKIING_MAY_2019.webm.1080p.vp9.webm",
+     "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/360_SKIING_MAY_2019.webm/500px-seek%3D185-360_SKIING_MAY_2019.webm.jpg",
+     "canal": "Medical News Minute · CC BY 3.0 · Wikimedia Commons",
+     "canalUrl": "https://commons.wikimedia.org/wiki/File:360_SKIING_MAY_2019.webm",
+     "autor": "Medical News Minute",
+     "licencia": "CC BY 3.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/",
+     "oficialParque": false,
+     "titulo": "360 SKIING MAY 2019",
+     "url": "https://commons.wikimedia.org/wiki/File:360_SKIING_MAY_2019.webm",
+     "pista": null
+    }
+   ]
+  },
+  {
+   "id": "cessna-newport",
+   "nombre": "Avioneta Newport",
+   "parque": "Costa de California",
+   "ciudad": "Newport Beach",
+   "pais": "US",
+   "libre": true,
+   "videos": [
+    {
+     "id": "cessna-newport-1",
+     "asiento": "cam",
+     "formato": "360",
+     "fmtFuente": "commons",
+     "res": "1080p",
+     "alto": 1080,
+     "dur": 143,
+     "fuente": "archivo",
+     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/360_Video_of_a_short_flight_in_Newport_and_Laguna_by_Don_Ramey_Logan.webm/360_Video_of_a_short_flight_in_Newport_and_Laguna_by_Don_Ramey_Logan.webm.1080p.vp9.webm",
+     "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/360_Video_of_a_short_flight_in_Newport_and_Laguna_by_Don_Ramey_Logan.webm/500px-seek%3D43-360_Video_of_a_short_flight_in_Newport_and_Laguna_by_Don_Ramey_Logan.webm.jpg",
+     "canal": "Don Ramey Logan · CC BY 4.0 · Wikimedia Commons",
+     "canalUrl": "https://commons.wikimedia.org/wiki/File:360_Video_of_a_short_flight_in_Newport_and_Laguna_by_Don_Ramey_Logan.webm",
+     "autor": "Don Ramey Logan",
+     "licencia": "CC BY 4.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "oficialParque": false,
+     "titulo": "360 Video of a short flight in Newport and Laguna by Don Ramey Logan",
+     "url": "https://commons.wikimedia.org/wiki/File:360_Video_of_a_short_flight_in_Newport_and_Laguna_by_Don_Ramey_Logan.webm",
+     "pista": null,
+     "giro": -90
+    }
+   ]
+  },
+  {
    "id": "avioneta-alaska",
    "nombre": "Avioneta sobre glaciares",
    "parque": "Icy Bay",

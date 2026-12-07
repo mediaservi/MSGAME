@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v40.8
+- OnRide VR · dos vídeos 360° nuevos de archivo libre (Wikimedia Commons, comprobados con CORS para verse dentro de las gafas): **Esquí 360°** (10 min 16 s, Medical News Minute, CC BY 3.0) y **Avioneta Newport**, un vuelo en Cessna por la costa de Newport y Laguna (2 min 23 s, Don Ramey Logan, CC BY 4.0).
+- OnRide VR · los vídeos 360° admiten un giro inicial (`giro`, en grados) para que «delante» quede delante al entrar; la avioneta lo usa porque su cámara mira de lado.
+
 ## v40.7
 - OnRide VR · nuevo viaje 3D **VOLCÁN** (primera versión, base del piloto de calidad alta), el primero de la lista de viajes propios: una vagoneta de mina de madera y hierro, con Mevi delante, cruza túneles de roca basáltica y una gran caverna con un lago de lava.
 - Coreografía hecha a mano: la vía se corta sobre la lava y la vagoneta salta el hueco, cae con botes, más adelante se sale de la vía, rueda por la roca, vuelve a la vía y frena con chispas al llegar.

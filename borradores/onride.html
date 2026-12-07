@@ -288,7 +288,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
   </div>
 </div>
 <audio id="radio" preload="none"></audio>
-<script src="onride-xr.js?v=40.7"></script><script src="onride-mundos.js?v=40.7"></script><script src="onride-volcan.js?v=40.7"></script>
+<script src="onride-xr.js?v=40.8"></script><script src="onride-mundos.js?v=40.8"></script><script src="onride-volcan.js?v=40.8"></script>
 
 <script>
 'use strict';
@@ -490,7 +490,8 @@ function montaArchivo(v){try{ytp&&ytp.stopVideo();}catch(e){} const y=$('#yt');i
 function fuentesHQ(v){const u=v.mp4,m=/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/transcoded\/.+\.webm)\.\d+p\.vp9\.webm$/.exec(u||'');
   if(!m||v.formato==='plano')return[u];return[m[1]+'.1440p.vp9.webm',u];}
 let fuenteN=0;
-function ponFuente(v){const L=fuentesHQ(v),n=++fuenteN;let i=0,ok=false,tOk=0,tAt=0,tUlt=0,ult=-1;
+function ponFuente(v){VID.dataset.giro=v.giro||0;   /* v40.8 · grados que hay que girar la esfera para que «delante» quede delante */
+  const L=fuentesHQ(v),n=++fuenteN;let i=0,ok=false,tOk=0,tAt=0,tUlt=0,ult=-1;
   const vivo=()=>n===fuenteN&&video===v;
   const baja=()=>{if(!vivo()||i>=L.length-1)return;const t=VID.currentTime||0;i++;ok=false;VID.src=L[i];VID.addEventListener('loadedmetadata',()=>{if(t>1)try{VID.currentTime=t;}catch(e){}},{once:true});VID.play().catch(()=>{});arma();};
   const arma=()=>{clearTimeout(tOk);tOk=setTimeout(()=>{if(vivo()&&!ok)baja();},9000);};
