@@ -137,8 +137,8 @@ fx_lava = corte(d, 'amb-lava-cascada.m4a', fuente('VULKAN', 'lava-loop'), AMB + 
 amb_selva = corte(d, 'amb-selva.m4a', fuente('VULKAN', 'jungle-nature'), AMB, lazo=((2, 12), (40, 56)))
 escribe(d, {'titulo': 'VULKAN', 'vol': .8,
   'durante': dict(dur, t='Happy Hawaii Hip Hop', a='VJGalaxy'), 'outro': dict(out, t='Happy Hawaii Hip Hop', a='VJGalaxy'),
-  'amb': [dict(amb_selva, desde=0, hasta=68, vol=.6), dict(amb_lava, desde=66, hasta=147.5, vol=.55), dict(fx_lava, desde=133, hasta=147.5, vol=.85),
-          dict(amb_selva, desde=147, hasta=None, vol=.45), dict(fx_lava, desde=150, hasta=None, vol=.5)],
+  'amb': [dict(amb_selva, desde=0, hasta=72, vol=.6), dict(amb_lava, desde=68, hasta=147.5, vol=.55), dict(fx_lava, desde=133, hasta=147.5, vol=.85),
+          dict(amb_selva, desde=147, hasta=None, vol=.45), dict(fx_lava, desde=150, hasta=178, vol=.5)],
   'creditos': CR})
 
 # ---------------- MADMINE (145 s desde v42.1: cañón, mina, caverna, túnel y ascensor, salida al sol y llegada) ----------------

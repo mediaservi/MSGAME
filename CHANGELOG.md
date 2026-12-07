@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v42.5
+- OnRide · **VULKAN**: los ambientes siguen al circuito cerrado de 3 min 25 s. Selva en la isla hasta entrar en el volcán (70 s), lava dentro, lava fuerte en la explosión y el tubo, y en la vuelta, selva por la costa con el rugido del volcán apagándose al alejarte (hasta el pantalán). La música sigue acabando justo al llegar a la estación.
+
 
 
 ## v42.4

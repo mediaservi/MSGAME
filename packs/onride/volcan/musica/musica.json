@@ -26,7 +26,7 @@
    "f": "amb-selva.m4a",
    "dur": 47.5246,
    "desde": 0,
-   "hasta": 68,
+   "hasta": 72,
    "vol": 0.6
   },
   {
@@ -36,7 +36,7 @@
    ],
    "f": "amb-lava.m4a",
    "dur": 26.2227,
-   "desde": 66,
+   "desde": 68,
    "hasta": 147.5,
    "vol": 0.55
   },
@@ -70,7 +70,7 @@
    "f": "amb-lava-cascada.m4a",
    "dur": 31.5783,
    "desde": 150,
-   "hasta": null,
+   "hasta": 178,
    "vol": 0.5
   }
  ],
