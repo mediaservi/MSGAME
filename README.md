@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v42.3 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v42.6 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v42.5)
-- OnRide: el sonido de **VULKAN** se ajusta al circuito cerrado: la selva acompaña la vuelta por la costa hasta la estación y el rugido del volcán se apaga al alejarte.
+## Cambios de la versión actual (v42.6)
+- OnRide: **efectos de sonido reales** en VULKAN (tambores tiki, olas, pájaros, vapor de los géiseres, madera, rocas, explosión y erupción, frenada) y MADMINE (silbato y máquina de vapor, ruedas, goteo, gemas, picos, dinamita, derrumbe, cascada subterránea), cada uno en su momento del viaje.
+- (v42.5) OnRide: el sonido de **VULKAN** se ajusta al circuito cerrado: la selva acompaña la vuelta por la costa hasta la estación y el rugido del volcán se apaga al alejarte.
 - (v42.4) OnRide: **VULKAN** es un circuito cerrado (3 min 25 s): estación en una casa tiki, vuelta por la costa y por un pantalán sobre el mar, peces que saltan por encima de la vía, guacamayos, gaviotas, mariposas, cangrejos y murciélagos, tallas que escupen fuego, bombas de lava que caen al mar y fuego nuevo con volumen, humo y chispas.
 - (v42.3) OnRide: la música de **MADMINE** sigue al recorrido nuevo: coro oscuro en el mundo subterráneo, ambiente de mina en el túnel y el ascensor, la persecución vuelve al salir al sol y un final enérgico al llegar a la estación.
 - (v42.2) OnRide: **MEVI SKY**, rehecho: ya no es un vídeo real, sino un **mundo 3D propio** en circuito cerrado. Despegas de la estación de la isla flotante de Mevi en un ultraligero de ala delta, con Mevi de copiloto mirando adelante, y sobrevuelas un mar de nubes: globos, una isla-granja con molino y ovejas, jirafas gigantes que asoman entre las nubes, un arcoíris que cruzas por debajo, ballenas voladoras y ballenatos que saltan por delante, un castillo de cuento con cometas y vuelta a casa. Dura 3 min 18 s.

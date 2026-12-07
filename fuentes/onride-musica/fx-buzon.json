@@ -1,0 +1,182 @@
+[
+{
+"src": "vulkan.fx-explosion.webm",
+"out": "packs/onride/volcan/musica/fx-explosion.m4a",
+"ch": 1,
+"rms": -13,
+"br": "96k",
+"pico": -0.5,
+"fo": 0.4
+},
+{
+"src": "vulkan.fx-erupcion.webm",
+"out": "packs/onride/volcan/musica/fx-erupcion.m4a",
+"ch": 2,
+"rms": -16,
+"br": "96k",
+"pico": -1,
+"fo": 1.0
+},
+{
+"src": "vulkan.fx-derrumbe.webm",
+"out": "packs/onride/volcan/musica/fx-derrumbe.m4a",
+"ch": 1,
+"rms": -16,
+"br": "96k",
+"fin": 4.26
+},
+{
+"src": "vulkan.fx-madera-rota.webm",
+"out": "packs/onride/volcan/musica/fx-madera-rota.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"ini": 0.5,
+"fin": 7.5,
+"fo": 0.6
+},
+{
+"src": "vulkan.fx-rail-enganche.webm",
+"out": "packs/onride/volcan/musica/fx-rail-enganche.m4a",
+"ch": 1,
+"rms": -16,
+"br": "96k",
+"fin": 2.6,
+"fo": 0.3
+},
+{
+"src": "vulkan.fx-chirrido.webm",
+"out": "packs/onride/volcan/musica/fx-chirrido.m4a",
+"ch": 1,
+"rms": -18,
+"br": "96k",
+"ini": 0.5,
+"fin": 4.6,
+"fo": 0.5
+},
+{
+"src": "vulkan.fx-vapor.webm",
+"out": "packs/onride/volcan/musica/fx-vapor.m4a",
+"ch": 1,
+"rms": -18,
+"br": "96k",
+"fin": 4.5,
+"fo": 0.8
+},
+{
+"src": "vulkan.fx-erupcion.webm",
+"out": "packs/onride/volcan/musica/amb-erupcion.m4a",
+"ch": 2,
+"rms": -20,
+"br": "80k",
+"fin": 9.5,
+"lazo": 2.0
+},
+{
+"src": "vulkan.fx-olas.webm",
+"out": "packs/onride/volcan/musica/amb-olas.m4a",
+"ch": 2,
+"rms": -22,
+"br": "80k",
+"ini": 1.5,
+"lazo": 3.0
+},
+{
+"src": "vulkan.fx-selva.webm",
+"out": "packs/onride/volcan/musica/amb-pajaros.m4a",
+"ch": 2,
+"rms": -27,
+"br": "80k",
+"lazo": 3.0
+},
+{
+"src": "vulkan.fx-tambores-tiki.webm",
+"out": "packs/onride/volcan/musica/amb-tambores.m4a",
+"ch": 2,
+"rms": -20,
+"br": "96k",
+"lazo": 1.5
+},
+{
+"src": "vulkan.fx-ukelele-pajaros.webm",
+"out": "packs/onride/volcan/musica/amb-ukelele.m4a",
+"ch": 2,
+"rms": -20,
+"br": "96k",
+"ini": 1.4,
+"fo": 2.5
+},
+{
+"src": "madmine.fx-explosion-mina.webm",
+"out": "packs/onride/madmine/musica/fx-dinamita.m4a",
+"ch": 1,
+"rms": -14,
+"br": "96k",
+"pico": -0.5,
+"fo": 1.0
+},
+{
+"src": "madmine.fx-derrumbe.webm",
+"out": "packs/onride/madmine/musica/fx-derrumbe.m4a",
+"ch": 1,
+"rms": -16,
+"br": "96k"
+},
+{
+"src": "madmine.fx-gema-tintineo.webm",
+"out": "packs/onride/madmine/musica/fx-gema.m4a",
+"ch": 1,
+"rms": -18,
+"br": "96k"
+},
+{
+"src": "madmine.fx-pico.webm",
+"out": "packs/onride/madmine/musica/fx-pico.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"fin": 6.0,
+"fo": 0.6
+},
+{
+"src": "madmine.fx-silbato-vapor.webm",
+"out": "packs/onride/madmine/musica/fx-silbato.m4a",
+"ch": 1,
+"rms": -17,
+"br": "96k",
+"fin": 3.4,
+"fo": 0.3
+},
+{
+"src": "madmine.fx-vagoneta-rodar.webm",
+"out": "packs/onride/madmine/musica/amb-ruedas.m4a",
+"ch": 1,
+"rms": -22,
+"br": "64k",
+"lazo": 0.8
+},
+{
+"src": "madmine.fx-gotas-cueva.webm",
+"out": "packs/onride/madmine/musica/amb-gotas.m4a",
+"ch": 2,
+"rms": -26,
+"br": "80k",
+"lazo": 1.0
+},
+{
+"src": "madmine.fx-cascada-cueva.webm",
+"out": "packs/onride/madmine/musica/amb-cascada.m4a",
+"ch": 2,
+"rms": -22,
+"br": "80k",
+"lazo": 3.0
+},
+{
+"src": "madmine.fx-maquina-vapor.webm",
+"out": "packs/onride/madmine/musica/amb-vapor.m4a",
+"ch": 2,
+"rms": -20,
+"br": "80k",
+"lazo": 2.0
+}
+]

@@ -27,3 +27,30 @@ Todo de Pixabay (licencia de contenido de Pixabay: uso comercial permitido, sin 
 | WILD WATERS | Jungle | freesound_community | 6432 | `wildwaters/musica/amb-jungla.m4a` |
 | WILD WATERS | Waterfall in Jungle | Mindmist | 305000 | `wildwaters/musica/amb-cascada.m4a` |
 | WILD WATERS | The Desert Jungle | Gsmsea | 431811 | `wildwaters/musica/fx-animales.m4a` |
+
+## Efectos del buzón FX (v42.6)
+
+Entregados por Josep el 07-12-2026 en el «Buzón FX OnRide». Recortados y nivelados con `fuentes/onride-musica/fx-buzon.py`.
+
+| Viaje | Sonido | Autor | Id Pixabay | Archivos (en packs/onride/) |
+|---|---|---|---|---|
+| VULKAN | Loud Explosion | dragon-studio | 425457 | `volcan/musica/fx-explosion.m4a` |
+| VULKAN | Explosion 2 | kalsstockmedia | 274683 | `volcan/musica/fx-erupcion.m4a, amb-erupcion.m4a` |
+| VULKAN | Stones Falling | freesound_community | 6375 | `volcan/musica/fx-derrumbe.m4a` |
+| VULKAN | Breaking Wood | dragon-studio | 356120 | `volcan/musica/fx-madera-rota.m4a` |
+| VULKAN | A Massive Axe Impact Hitting Metal | yodguard | 450251 | `volcan/musica/fx-rail-enganche.m4a` |
+| VULKAN | Heavy Chains Dragging | dragon-studio | 515264 | `volcan/musica/fx-chirrido.m4a` |
+| VULKAN | Air or Steam Pressure Release | freesound_community | 29600 | `volcan/musica/fx-vapor.m4a` |
+| VULKAN | Sea Waves | kokoreli777 | 169411 | `volcan/musica/amb-olas.m4a` |
+| VULKAN | Bird Song (realistic active bird landscape) | capaholiczsfx | 403199 | `volcan/musica/amb-pajaros.m4a` |
+| VULKAN | Danza Concheros | freesound_community | 69276 | `volcan/musica/amb-tambores.m4a` |
+| VULKAN | Ukulele and Love Bird | freesound_community | 60448 | `volcan/musica/amb-ukelele.m4a` |
+| MADMINE | Explosion 3 | kalsstockmedia | 274684 | `madmine/musica/fx-dinamita.m4a` |
+| MADMINE | Rocks and Gravel Slide 4 | floraphonic | 204995 | `madmine/musica/fx-derrumbe.m4a` |
+| MADMINE | Cartoon Wink Ting | chisper | 645323 | `madmine/musica/fx-gema.m4a` |
+| MADMINE | Digging in Rocky Soil | nematoki | 401248 | `madmine/musica/fx-pico.m4a` |
+| MADMINE | Old Train Steam Whistle | amber2023 | 256872 | `madmine/musica/fx-silbato.m4a` |
+| MADMINE | Orecart Move 1 | freesound_community | 100470 | `madmine/musica/amb-ruedas.m4a` |
+| MADMINE | Droplets in a Cave | dragon-studio | 482871 | `madmine/musica/amb-gotas.m4a` |
+| MADMINE | Waterfall in the Mountains | nickype | 161925 | `madmine/musica/amb-cascada.m4a` |
+| MADMINE | Burning Fire Steam | freesound_community | 87118 | `madmine/musica/amb-vapor.m4a` |

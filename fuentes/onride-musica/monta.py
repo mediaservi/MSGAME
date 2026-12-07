@@ -124,6 +124,15 @@ def corte(dest, rel, src, objetivo, desde=0.0, hasta=None, ent=0.0, sal=0.0, kb=
     return pista(dest, rel, fundido(x[a:b], ent, sal), kb)
 
 def escribe(dest, j):
+    # v42.6 · los efectos del buzón FX (marcados «o»: «buzón FX») no salen de aquí: se conservan del musica.json que ya hay
+    try:
+        with open(os.path.join(dest, 'musica.json')) as f: ant = json.load(f)
+        for k in ('amb', 'fx'):
+            extra = [e for e in ant.get(k, []) if e.get('o') == 'buzón FX']
+            if extra: j[k] = [e for e in j.get(k, []) if e.get('o') != 'buzón FX'] + extra
+        if any(e.get('o') == 'buzón FX' for e in ant.get('fx', [])) and isinstance(j.get('fx'), list):
+            j['fx'] = [e for e in j['fx'] if not (e.get('f') == 'fx-rocas.m4a' and e.get('en') == 'derrumbe+0.1')]   # el primer golpe de rocas lo da ahora fx-derrumbe
+    except (OSError, ValueError): pass
     with open(os.path.join(dest, 'musica.json'), 'w') as f: json.dump(j, f, ensure_ascii=False, indent=1)
 
 P = os.path.join(REPO, 'packs/onride')

@@ -72,7 +72,182 @@
    "desde": 150,
    "hasta": 178,
    "vol": 0.5
+  },
+  {
+   "lazo": [
+    0,
+    27.313
+   ],
+   "f": "amb-tambores.m4a",
+   "dur": 27.313,
+   "desde": 0,
+   "hasta": 22,
+   "vol": 0.32,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    67.173
+   ],
+   "f": "amb-pajaros.m4a",
+   "dur": 67.173,
+   "desde": 2,
+   "hasta": 70,
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    7.5
+   ],
+   "f": "amb-erupcion.m4a",
+   "dur": 7.5,
+   "desde": 58,
+   "hasta": 71,
+   "vol": 0.45,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    67.173
+   ],
+   "f": "amb-pajaros.m4a",
+   "dur": 67.173,
+   "desde": 150,
+   "hasta": 176,
+   "vol": 0.4,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    74.993
+   ],
+   "f": "amb-olas.m4a",
+   "dur": 74.993,
+   "desde": 148,
+   "hasta": 194,
+   "vol": 0.35,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    74.993
+   ],
+   "f": "amb-olas.m4a",
+   "dur": 74.993,
+   "desde": 173,
+   "hasta": 192,
+   "vol": 0.35,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    22.713
+   ],
+   "f": "amb-ukelele.m4a",
+   "dur": 22.713,
+   "desde": 186,
+   "hasta": null,
+   "vol": 0.3,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    27.313
+   ],
+   "f": "amb-tambores.m4a",
+   "dur": 27.313,
+   "desde": 192,
+   "hasta": null,
+   "vol": 0.3,
+   "o": "buzón FX"
   }
  ],
- "creditos": "Pixabay (licencia de contenido de Pixabay)"
+ "creditos": "Pixabay (licencia de contenido de Pixabay)",
+ "fx": [
+  {
+   "f": "fx-vapor.m4a",
+   "dur": 4.5,
+   "en": 89.4,
+   "vol": 0.75,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-vapor.m4a",
+   "dur": 4.5,
+   "en": 96.2,
+   "vol": 0.75,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-vapor.m4a",
+   "dur": 4.5,
+   "en": 101.0,
+   "vol": 0.75,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-madera-rota.m4a",
+   "dur": 7.0,
+   "en": "salto-2",
+   "vol": 1.0,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-derrumbe.m4a",
+   "dur": 4.26,
+   "en": "derrumbe",
+   "vol": 0.9,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-rail-enganche.m4a",
+   "dur": 2.6,
+   "en": "descarrila.b",
+   "vol": 0.9,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-explosion.m4a",
+   "dur": 2.913,
+   "en": "explosion",
+   "vol": 1.0,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-erupcion.m4a",
+   "dur": 15.073,
+   "en": "lanza+0.4",
+   "vol": 0.85,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-chirrido.m4a",
+   "dur": 4.1,
+   "en": "freno",
+   "vol": 0.6,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-explosion.m4a",
+   "dur": 2.913,
+   "en": -7,
+   "vol": 0.9,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-erupcion.m4a",
+   "dur": 15.073,
+   "en": -6.8,
+   "vol": 0.8,
+   "o": "buzón FX"
+  }
+ ]
 }

@@ -71,6 +71,78 @@
    "desde": "tunel",
    "hasta": "salida+1",
    "vol": 0.6
+  },
+  {
+   "lazo": [
+    0,
+    4.033
+   ],
+   "f": "amb-ruedas.m4a",
+   "dur": 4.033,
+   "desde": 0,
+   "hasta": "ascensor-1",
+   "vol": 0.28,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    4.033
+   ],
+   "f": "amb-ruedas.m4a",
+   "dur": 4.033,
+   "desde": "salida",
+   "hasta": null,
+   "vol": 0.28,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    6.093
+   ],
+   "f": "amb-gotas.m4a",
+   "dur": 6.093,
+   "desde": "portal",
+   "hasta": "caverna",
+   "vol": 0.6,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    22.593
+   ],
+   "f": "amb-cascada.m4a",
+   "dur": 22.593,
+   "desde": "caverna",
+   "hasta": "caverna.b",
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    6.093
+   ],
+   "f": "amb-gotas.m4a",
+   "dur": 6.093,
+   "desde": "tunel",
+   "hasta": "ascensor",
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    10.553
+   ],
+   "f": "amb-vapor.m4a",
+   "dur": 10.553,
+   "desde": "ascensor-6",
+   "hasta": "salida+1",
+   "vol": 0.4,
+   "o": "buzón FX"
   }
  ],
  "fx": [
@@ -83,14 +155,64 @@
   {
    "f": "fx-rocas.m4a",
    "dur": 6.36,
-   "en": "derrumbe+0.1",
-   "vol": 0.9
-  },
-  {
-   "f": "fx-rocas.m4a",
-   "dur": 6.36,
    "en": "derrumbe+2.7",
    "vol": 0.6
+  },
+  {
+   "f": "fx-silbato.m4a",
+   "dur": 3.4,
+   "en": 1.5,
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-gema.m4a",
+   "dur": 1.593,
+   "en": "gemas",
+   "vol": 0.6,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-pico.m4a",
+   "dur": 6.0,
+   "en": "gemas+1",
+   "vol": 0.9,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-gema.m4a",
+   "dur": 1.593,
+   "en": "gemas+3.2",
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-gema.m4a",
+   "dur": 1.593,
+   "en": "gemas+6.5",
+   "vol": 0.55,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-dinamita.m4a",
+   "dur": 15.073,
+   "en": "derrumbe+0.55",
+   "vol": 1.0,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-derrumbe.m4a",
+   "dur": 5.273,
+   "en": "derrumbe+1.2",
+   "vol": 0.85,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-silbato.m4a",
+   "dur": 3.4,
+   "en": "ascensor-0.3",
+   "vol": 0.7,
+   "o": "buzón FX"
   }
  ],
  "creditos": "Pixabay (licencia de contenido de Pixabay)"

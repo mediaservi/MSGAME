@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v42.6
+- OnRide · **efectos de sonido reales** (los del buzón FX) en **VULKAN** y **MADMINE**, cada uno en su momento del recorrido y sin quitar los que ya había.
+- **VULKAN**: tambores tiki en la estación al salir y al volver, pájaros de selva en la isla, retumbo del volcán al acercarte a la gran cara, chorros de vapor en los géiseres del lago de lava, madera que cruje antes del salto, rocas en el derrumbe, golpe metálico al volver a los raíles, explosión y erupción en el lanzamiento, olas en la costa y más fuertes en el pantalán, frenada de hierro, ukelele con pájaros en la llegada y gran explosión final.
+- **MADMINE**: silbato de vapor al salir, ruedas de la vagoneta sobre el raíl, goteo en la mina y en el túnel, tintineo de gemas y picos de los topos, dinamita con eco y derrumbe de rocas, cascada subterránea en el mundo de abajo, máquina de vapor y silbato en el ascensor.
+
 ## v42.5
 - OnRide · **VULKAN**: los ambientes siguen al circuito cerrado de 3 min 25 s. Selva en la isla hasta entrar en el volcán (70 s), lava dentro, lava fuerte en la explosión y el tubo, y en la vuelta, selva por la costa con el rugido del volcán apagándose al alejarte (hasta el pantalán). La música sigue acabando justo al llegar a la estación.
 
