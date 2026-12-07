@@ -1,0 +1,20 @@
+{
+ "bpm": 107.7,
+ "tiempo": 0.55711,
+ "fase": 0.216,
+ "entrada": [
+  30.8575,
+  39.7713
+ ],
+ "juego": [
+  39.7713,
+  164.5646
+ ],
+ "final": [
+  173.4785,
+  186.068
+ ],
+ "fundido": 0.25,
+ "nota": "PLOP! (v38.2, palabra clave MÚSICA): entrada = 16 tiempos; juego = bucle de 56 compases; final = el cierre del tema.",
+ "fuente": "«Bubbles in the Air» de elephantgreen (Pixabay, 215964)"
+}

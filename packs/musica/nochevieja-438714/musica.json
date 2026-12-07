@@ -1,0 +1,20 @@
+{
+ "bpm": 129.2,
+ "tiempo": 0.464399,
+ "fase": 0.139,
+ "entrada": [
+  0,
+  8.034
+ ],
+ "juego": [
+  8.034,
+  126.409
+ ],
+ "final": [
+  187.78,
+  208.32
+ ],
+ "fundido": 0.25,
+ "nota": "TRACA · modo Nochevieja: entrada = 4 compases; juego = bucle de 64 compases; final = el cierre del tema.",
+ "fuente": "«A New Year» de starlight_music (Pixabay, 438714)"
+}

@@ -1,0 +1,20 @@
+{
+ "bpm": 112.11,
+ "tiempo": 0.53521,
+ "fase": 0.528,
+ "entrada": [
+  0.0,
+  9.0916
+ ],
+ "juego": [
+  9.0916,
+  111.8516
+ ],
+ "final": [
+  111.8516,
+  124.507
+ ],
+ "fundido": 0.25,
+ "nota": "PLOP! (v38.2, palabra clave MÚSICA): entrada = el arranque del tema; juego = bucle de 48 compases; final = el cierre del tema.",
+ "fuente": "«Bubbles in the Sky» de dupilupiworld (Pixabay, 295562)"
+}

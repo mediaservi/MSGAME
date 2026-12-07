@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OnRide Lab · MSGAME</title>
+<meta name="description" content="OnRide Lab: móntate en las mejores montañas rusas del mundo en primera persona. Pantalla, sala inmersiva o gafas de realidad virtual.">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<style>
+@font-face{font-family:Audiowide;src:url(../fuentes/audiowide.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Russo;src:url(../fuentes/russo-one.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Barlow;src:url(../fuentes/barlow-semi-condensed-600.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--fondo:#070b12;--panel:#101824;--borde:#22344a;--cian:#38e6ff;--oro:#ffa63a;--texto:#e9f3ff;--tenue:#8aa2bb;--rojo:#ff4d5e;--ok:#5df08a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--fondo);color:var(--texto);font-family:Barlow,system-ui,sans-serif;font-weight:600;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 50% 120%,#0e2a3a 0%,transparent 60%),repeating-linear-gradient(90deg,rgba(56,230,255,.05) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgba(56,230,255,.05) 0 1px,transparent 1px 48px),var(--fondo)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cian);outline-offset:2px}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+header{display:flex;align-items:center;gap:clamp(8px,1.5vw,20px);padding:clamp(8px,1.4vh,16px) clamp(10px,2vw,28px);border-bottom:1px solid var(--borde);background:linear-gradient(#0c131d,#09101a)}
+  /* MSGAME v36.7 · dentro de la consola (?emb=1) el botón ✕ de salir va arriba a la izquierda: la cabecera le deja sitio */
+  body.emb header{padding-left:calc(max(8px,env(safe-area-inset-left)) + 52px)}
+.logo{font-family:Audiowide;font-size:clamp(22px,2.6vw,40px);line-height:1;background:linear-gradient(#ffe08a,#ff8a1e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,140,40,.45));white-space:nowrap}
+.logo b{font-family:Russo;font-weight:400;color:var(--cian);-webkit-text-fill-color:var(--cian);font-size:.62em;margin-left:.35em;filter:drop-shadow(0 0 8px rgba(56,230,255,.7))}
+.herr{margin-left:auto;display:flex;gap:clamp(6px,1vw,12px);align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:.45em;padding:.55em 1em;border-radius:10px;border:1px solid var(--borde);background:linear-gradient(#18263a,#111b29);font-size:clamp(13px,1.1vw,17px);letter-spacing:.04em;text-transform:uppercase;min-height:44px;white-space:nowrap}
+.btn:hover{border-color:var(--cian)}
+.btn.grande{font-family:Russo;font-size:clamp(15px,1.5vw,22px);padding:.6em 1.2em;background:linear-gradient(#ff9c2e,#e8661a);border-color:#ffb35c;color:#1a0d00;box-shadow:0 0 18px rgba(255,140,40,.4)}
+.btn.cian{background:linear-gradient(#1fd3f0,#0aa2c8);border-color:#7ff0ff;color:#00222b;font-family:Russo}
+main{overflow:auto;padding:clamp(10px,2vh,24px) clamp(10px,2vw,28px)}
+.intro{color:var(--tenue);font-size:clamp(13px,1.1vw,17px);margin-bottom:clamp(8px,1.4vh,16px)}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,17vw,250px),1fr));gap:clamp(8px,1.2vw,16px)}
+.card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--borde);background:var(--panel);text-align:left;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--oro)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.card .info{padding:.55em .7em .7em}
+.card h3{font-family:Russo;font-weight:400;font-size:clamp(15px,1.25vw,19px);line-height:1.15}
+.card p{color:var(--tenue);font-size:clamp(12px,.95vw,14px);margin-top:.2em}
+.card .vr{position:absolute;top:8px;right:8px;font-family:Russo;font-size:12px;padding:.25em .55em;border-radius:6px;background:rgba(0,0,0,.65);color:var(--cian);border:1px solid var(--cian)}
+.mis{margin-top:clamp(12px,2vh,22px)}
+.mis h2{font-family:Russo;font-weight:400;font-size:clamp(15px,1.3vw,20px);color:var(--cian);margin-bottom:.5em}
+footer{padding:6px clamp(10px,2vw,28px);font-size:12px;color:var(--tenue);border-top:1px solid var(--borde);display:flex;gap:1em;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--tenue)}
+/* capas */
+.capa{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,6,10,.82);backdrop-filter:blur(6px);z-index:20;padding:16px}
+.capa.ver{display:flex}
+.caja{width:min(760px,100%);max-height:100%;overflow:auto;background:linear-gradient(#111b29,#0b121c);border:1px solid var(--borde);border-radius:16px;padding:clamp(14px,2.4vw,26px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.caja h2{font-family:Russo;font-weight:400;font-size:clamp(20px,2vw,30px)}
+.caja .sub{color:var(--tenue);margin:.2em 0 1em}
+.asientos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.asiento{padding:.8em;border-radius:12px;border:1px solid var(--borde);background:#0f1826;text-align:left;min-height:64px}
+.asiento:hover,.asiento:focus-visible{border-color:var(--oro)}
+.asiento b{display:block;font-family:Russo;font-weight:400;font-size:17px}
+.asiento span{color:var(--tenue);font-size:13px}
+.asiento.ultimo{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro) inset}
+.fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:flex-end}
+.aviso{border-left:4px solid var(--oro);padding:.6em .9em;background:#1a1408;border-radius:8px;margin:.8em 0;color:#ffd9a8;font-size:15px}
+input[type=url],select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--borde);background:#0a121d;color:var(--texto);font:inherit;padding:.5em .8em}
+label{display:block;color:var(--tenue);font-size:13px;margin:.8em 0 .3em}
+/* reproductor */
+#sala{position:fixed;inset:0;background:#000;z-index:10;display:none;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr)}
+#sala.ver{display:grid}
+.pantalla{position:relative;min-height:0;background:#000}
+#yt{position:absolute;inset:0;width:100%;height:100%}
+/* MSGAME v36.9 · modo TV (pantalla de 1920 px o más y sin táctil): el reproductor se crea a 3840 px de ancho y se reduce con scale, para que YouTube sirva 4K */
+.pantalla.tv4k{overflow:hidden}
+.pantalla.tv4k #yt{right:auto;bottom:auto;transform-origin:0 0}
+/* franja inferior: logo · LCD · mezcla · mandos (∞ · ⏮ · PLAY · ⏭ · STOP · salir) · mediaservi
+   MSGAME v36.9 · la mitad de alta que antes, nada por debajo de 11 px; en horizontal, una tira centrada; en vertical, dos tiras (logos y LCD arriba, botones abajo) */
+.franja{--bt:clamp(28px,1.6vw,34px);display:flex;align-items:center;justify-content:center;gap:clamp(8px,1vw,16px);padding:clamp(4px,.6vh,7px) clamp(10px,1.4vw,22px) max(clamp(4px,.6vh,7px),env(safe-area-inset-bottom));background:linear-gradient(#1a2433,#0b1119);border-top:2px solid #2c3d55;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.tira{display:contents}
+.franja .logo{font-size:clamp(14px,1.25vw,22px);order:1;flex:none}
+.lcd{order:2;flex:1 1 0;position:relative;overflow:hidden;min-width:0;max-width:62ch;height:var(--bt);border-radius:6px;background:#06120a;border:2px solid #22301f;box-shadow:inset 0 0 10px rgba(0,0,0,.8);display:flex;align-items:center;padding:0 .7em;font-family:'Press',ui-monospace,monospace;color:#7dff9a;text-shadow:0 0 6px rgba(125,255,154,.7);font-size:clamp(11px,.95vw,16px);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.lcd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none}
+.lcd span{display:inline-block;padding-left:100%;animation:corre var(--dur,18s) linear infinite}
+.lcd.quieto span{padding-left:0;animation:none}
+@keyframes corre{to{transform:translateX(-100%)}}
+.mezcla{order:3;flex:none}
+.mandos{order:4;flex:none;display:flex;gap:clamp(5px,.6vw,10px);align-items:center}
+.ms-enl{order:5;flex:none;display:flex;align-items:center}
+.redondo{width:var(--bt);height:var(--bt);border-radius:50%;display:grid;place-items:center;font-size:clamp(13px,1vw,17px);line-height:1;font-family:Russo;border:1px solid rgba(255,255,255,.18);background:linear-gradient(#26364b,#162231);color:#cfe3f7;box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .08s,box-shadow .12s,background .12s}
+.redondo:hover{border-color:var(--cian)}
+.redondo:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,.5)}
+/* MSGAME v36.9 · interruptores inequívocos: apagado, mate y sin brillo; encendido, LED de color vivo con halo y el icono oscuro en contraste */
+.b-inf{background:#1a2431;color:#6f8399;border-color:#2b3a4c;box-shadow:inset 0 1px 3px rgba(0,0,0,.6);font-size:clamp(16px,1.25vw,21px)}
+.b-inf[aria-pressed=true]{background:radial-gradient(circle at 40% 32%,#e9fdff 0,#6ff0ff 30%,#12c6ee 70%,#0a9cc2 100%);color:#00222b;border-color:#c9fbff;box-shadow:0 0 0 2px rgba(56,230,255,.55),0 0 14px 3px rgba(56,230,255,.85),0 0 28px 6px rgba(56,230,255,.35),inset 0 -2px 4px rgba(0,60,80,.35)}
+.b-play{background:radial-gradient(circle at 35% 30%,#9dffb4,#18a84a);color:#04240f;border-color:rgba(255,255,255,.3)}
+.b-salto{font-size:clamp(11px,.85vw,14px)}
+/* MSGAME v36.9 · STOP: seta de emergencia, como la del botón de fallos de MSGAME pero más roja; se hunde al pulsarla */
+.b-panico{position:relative;width:calc(var(--bt) + 8px);height:calc(var(--bt) + 8px);border-radius:7px;padding:0;display:grid;place-items:center;background:repeating-linear-gradient(-45deg,#ffc400 0 5px,#16130a 5px 10px);border:1px solid #ffe27a;box-shadow:0 3px 0 #7a5a00,0 4px 6px rgba(0,0,0,.5)}
+.b-panico .domo{width:90%;height:90%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 30%,#ff9a8a 0,#ff2a1f 32%,#e00010 62%,#8f0008 100%);color:#fff;font-family:Russo;font-size:clamp(11px,.6vw,12px);letter-spacing:0;text-shadow:0 1px 1px rgba(80,0,0,.8);box-shadow:0 4px 0 #5e0006,0 5px 6px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.45),0 0 10px rgba(255,30,20,.55);transform:translateY(-3px);transition:transform .07s,box-shadow .07s}
+.b-panico:hover .domo{box-shadow:0 4px 0 #5e0006,0 5px 6px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.45),0 0 16px rgba(255,40,30,.85)}
+.b-panico:active .domo,.b-panico.hundido .domo{transform:translateY(1px);box-shadow:0 0 0 #5e0006,0 1px 2px rgba(0,0,0,.6),inset 0 3px 6px rgba(80,0,0,.55),0 0 8px rgba(255,30,20,.5)}
+.b-salir{min-height:var(--bt);padding:0 .9em;font-family:Russo;font-size:clamp(11px,.9vw,15px)}
+.mezcla{display:inline-flex;border:1px solid var(--borde);border-radius:8px;overflow:hidden;height:var(--bt)}
+.mezcla button{padding:0 .7em;font-size:clamp(11px,.8vw,13px);text-transform:uppercase;background:#111a26;color:#7f93a8;border-right:1px solid #1d2a3a;transition:background .12s,box-shadow .12s}
+.mezcla button:last-child{border-right:0}
+.mezcla button[aria-pressed=true]{background:radial-gradient(ellipse at 50% 35%,#c9fbff 0,#38e6ff 45%,#0fb4dc 100%);color:#00222b;box-shadow:0 0 12px 2px rgba(56,230,255,.7),inset 0 -2px 3px rgba(0,60,80,.3);position:relative;z-index:1}
+.ms-logo{height:clamp(12px,1.15vw,20px);width:auto;opacity:.9;filter:brightness(1.6);display:block}
+.fin,.calma{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.7)}
+.calma{background:radial-gradient(#0c2a3a,#03080d)}
+.fin.ver,.calma.ver{display:flex}
+@media (max-width:900px) and (orientation:landscape){.franja .mezcla{display:none}}
+@media (max-width:620px){.herr .btn span.t{display:none}}
+/* MSGAME v36.9 · en vertical, dos tiras centradas y simétricas: arriba los dos logos con el LCD en medio; abajo, los botones */
+@media (orientation:portrait){.franja{flex-direction:column;align-items:stretch;gap:4px;--bt:clamp(30px,4vw,38px)}
+  .tira{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,16px);min-width:0}
+  .tira-info .lcd{max-width:none}
+  .franja .logo{font-size:clamp(13px,2.6vw,20px)}.ms-logo{height:clamp(12px,2.4vw,18px)}}
+@media (orientation:portrait) and (max-width:699px){.franja .mezcla{display:none}.mandos{gap:clamp(5px,1.6vw,10px)}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+/* MSGAME v37.8 · AJUSTES (edición): barra para marcar el inicio y el fin de cada vídeo, en el estilo del rack (LCD verde, botones grabados) */
+.b-edit{font-size:clamp(13px,1vw,16px)}
+.edit{position:absolute;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);z-index:3;display:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;width:max-content;max-width:calc(100% - 16px);padding:6px 8px;border-radius:10px;background:linear-gradient(#1a2433,#0b1119);border:2px solid #2c3d55;box-shadow:0 8px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.edit.ver{display:flex}
+.edit .par{display:flex;align-items:center;gap:6px;min-width:0}
+body.emb .edit{top:max(56px,env(safe-area-inset-top))}
+.edit .lcd{order:0;flex:0 1 auto;max-width:none;height:30px;font-size:clamp(11px,.85vw,14px);min-width:0}
+.edit .lcd b{font-weight:400;color:#d7ffe0}
+.edit .lcd i{font-style:normal;color:#55b86c;margin-left:.35em}
+.edit .lcd i.on{color:#ffcf5a;text-shadow:0 0 6px rgba(255,190,60,.7)}
+.edit .btn{min-height:30px;padding:.2em .7em;font-size:clamp(11px,.85vw,14px);font-family:Russo;letter-spacing:.03em}
+.edit .btn.marca{background:linear-gradient(#ffb04a,#e8701a);border-color:#ffc27a;color:#1a0d00}
+/* MSGAME v37.9 · vídeos de archivo (MP4): en la pantalla, el vídeo tal cual (plano) o la vista 360/180 para mirar arrastrando; en gafas, WebXR */
+#vid,#v360{position:absolute;inset:0;width:100%;height:100%;background:#000}
+#vid{object-fit:contain}
+#vid.tex{opacity:0;pointer-events:none}
+.b-gafas{background:linear-gradient(#1fd3f0,#0aa2c8);border-color:#7ff0ff;color:#00222b}
+@media (orientation:portrait) and (max-width:699px){.b-gafas .t{display:none}}
+#capaExport textarea{width:100%;min-height:180px;border-radius:10px;border:1px solid var(--borde);background:#06120a;color:#7dff9a;font:13px/1.4 ui-monospace,monospace;padding:.7em;resize:vertical}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" aria-label="OnRide Lab">OnRide<b>LAB</b></div>
+    <div class="herr">
+      <button class="btn grande" id="bSorpresa" data-t="sorpresa">¡Sorpréndeme!</button>
+      <button class="btn cian" id="bInfMenu">∞ <span class="t" data-t="infinitoCorto">Infinito</span></button>
+      <button class="btn" id="bTuyo">＋ <span class="t" data-t="tuyo">Pon tu vídeo</span></button>
+      <button class="btn" id="bRadio">📻 <span class="t" data-t="radio">Radio</span></button>
+      <select id="selIdioma" aria-label="Idioma" class="btn" style="width:auto"><option value="es">Español</option><option value="en">English</option><option value="ca">Català</option></select>
+    </div>
+  </header>
+  <main>
+    <p class="intro" data-t="intro">Elige atracción y asiento. Dos toques y a volar.</p>
+    <div class="rejilla" id="rejilla"></div>
+    <div class="mis" id="misCaja" hidden><h2 data-t="misViajes">Mis viajes</h2><div class="rejilla" id="mis"></div></div>
+  </main>
+  <footer><span id="credito">OnRide Lab · MSGAME · mediaservi.com</span><span data-t="creditos">Vídeos: sus canales de YouTube · Radio: radio-browser.info</span></footer>
+</div>
+
+<div class="capa" id="capaAsientos" role="dialog" aria-modal="true" aria-labelledby="tAsientos">
+  <div class="caja">
+    <h2 id="tAsientos"></h2><p class="sub" id="sAsientos"></p>
+    <div class="asientos" id="asientos"></div>
+    <div class="aviso" data-t="mareo">Aviso: los vídeos en primera persona pueden marear. Si notas malestar, pulsa PARAR.</div>
+    <div class="fila"><button class="btn" data-cerrar data-t="volver">Volver</button></div>
+  </div>
+</div>
+
+<div class="capa" id="capaTuyo" role="dialog" aria-modal="true">
+  <div class="caja">
+    <h2 data-t="tuyo">Pon tu vídeo</h2>
+    <label for="inUrl" data-t="pegaEnlace">Pega un enlace de YouTube</label>
+    <input type="url" id="inUrl" placeholder="https://www.youtube.com/watch?v=… · https://…/video.mp4">
+    <label for="selFmt" data-t="formato">Formato</label>
+    <select id="selFmt"><option value="auto" data-t="auto">Automático</option><option value="plano" data-t="plano">Pantalla (plano)</option><option value="360">360°</option><option value="180-LR">180° 3D (lado a lado)</option><option value="360-TB">360° 3D (arriba/abajo)</option></select>
+    <div class="fila"><button class="btn cian" id="bDemo" data-t="demo">Probar demo 360°</button><button class="btn" data-cerrar data-t="volver">Volver</button><button class="btn grande" id="bGuardaTuyo" data-t="montar">¡Montar!</button></div>
+  </div>
+</div>
+
+<div class="capa" id="capaRadio" role="dialog" aria-modal="true">
+  <div class="caja">
+    <h2 data-t="radioT">Emisora</h2><p class="sub" data-t="radioSub">Se mezcla con el sonido del vídeo; eliges cómo dentro del viaje.</p>
+    <select id="selRadio"><option value="tronik">TRONIK FM</option><option value="" data-t="sinRadio">Sin radio</option></select>
+    <div class="fila"><button class="btn" id="bProbar" data-t="probar">Probar</button><button class="btn grande" data-cerrar data-t="listo">Listo</button></div>
+  </div>
+</div>
+
+<div id="sala">
+  <div class="pantalla">
+    <div id="yt"></div><video id="vid" playsinline crossorigin="anonymous" preload="auto" hidden></video><div id="v360" hidden></div>
+    <div class="fin" id="fin"><div class="caja" style="text-align:center"><h2 data-t="finT">¿Qué tal el viaje?</h2>
+      <div class="fila" style="justify-content:center"><button class="btn grande" id="bOtra" data-t="otraVuelta">Otra vuelta</button><button class="btn" id="bOtroAsiento" data-t="otroAsiento">Otro asiento</button><button class="btn" id="bOtraAtr" data-t="otraAtr">Otra atracción</button></div></div></div>
+    <div class="edit" id="edit" role="group" aria-labelledby="edTit"><span id="edTit" hidden data-t="edicion">Ajustes: marcar inicio y fin</span>
+      <div class="lcd quieto" aria-live="off"><span id="edNow"></span></div>
+      <div class="par"><div class="lcd quieto"><span id="edIni"></span></div><button class="btn marca" id="bMarcaIni" data-t="marcaIni">MARCAR INICIO</button></div>
+      <div class="par"><div class="lcd quieto"><span id="edFin"></span></div><button class="btn marca" id="bMarcaFin" data-t="marcaFin">MARCAR FIN</button></div>
+      <div class="par"><button class="btn" id="bEdRes" data-t="restablecer">RESTABLECER</button><button class="btn" id="bEdExp" data-t="exportar">EXPORTAR JSON</button></div></div>
+    <div class="calma" id="calma" role="alertdialog" aria-labelledby="tCalma"><div class="caja" style="text-align:center"><h2 id="tCalma" data-t="calmaT">Pausa. Respira hondo.</h2><p class="sub" data-t="calmaSub">Mira un punto fijo y descansa. Cuando estés bien, sigue o sal al menú.</p>
+      <div class="fila" style="justify-content:center"><button class="btn cian" id="bSeguir" data-t="seguir">▶ Seguir</button><button class="btn" id="bSalirCalma" data-t="salir">Salir</button></div></div></div>
+  </div>
+  <div class="franja" id="franja">
+    <div class="tira tira-info">
+      <div class="logo" aria-label="OnRide Lab">OnRide<b>LAB</b></div>
+      <div class="lcd" id="lcd" aria-live="polite"><span id="lcdTxt"></span></div>
+      <a class="ms-enl" href="https://mediaservi.com/" target="_blank" rel="noopener"><img class="ms-logo" src="https://mediaservi.com/assets/logos/mediaservi-logo.svg" alt="mediaservi.com"></a>
+    </div>
+    <div class="tira tira-mandos">
+      <div class="mezcla" role="group" aria-label="Mezcla">
+        <button data-m="video" data-t="soloVideo">Solo vídeo</button><button data-m="mezcla" data-t="mezcla">Mezcla</button><button data-m="radio" data-t="soloRadio">Solo radio</button>
+      </div>
+      <div class="mandos">
+        <button class="redondo b-inf b-edit" id="bEdit" aria-pressed="false" data-tt="edicion" title="Ajustes: marcar inicio y fin">✂&#xFE0E;</button>
+        <button class="redondo b-inf" id="bInf" aria-pressed="false" data-tt="infinito" title="Infinito">∞</button>
+        <button class="redondo b-salto" id="bAnt" data-tt="anterior" title="Anterior">⏮&#xFE0E;</button>
+        <button class="redondo b-play" id="bPlay" data-tt="play" title="Play">▶</button>
+        <button class="redondo b-salto" id="bSig" data-tt="siguiente" title="Siguiente">⏭&#xFE0E;</button>
+        <button class="b-panico" id="bPanico" data-tt="panico" title="Pánico"><span class="domo" data-t="panicoCorto">STOP</span></button>
+        <button class="btn b-salir b-gafas" id="bGafas" hidden><span aria-hidden="true">👓</span> <span class="t" data-t="enGafas">VER EN GAFAS</span></button>
+        <button class="btn b-salir" id="bSalir" data-t="salir">Salir</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="capa" id="capaExport" role="dialog" aria-modal="true" aria-labelledby="tExport">
+  <div class="caja">
+    <h2 id="tExport" data-t="exportT">Ajustes de inicio y fin</h2><p class="sub" data-t="exportSub">Pega este JSON en el catálogo.</p>
+    <textarea id="txExport" readonly spellcheck="false" aria-labelledby="tExport"></textarea>
+    <div class="fila"><button class="btn" data-cerrar data-t="cerrar">Cerrar</button><button class="btn" id="bDescarga" data-t="descargar">Descargar</button><button class="btn grande" id="bCopia" data-t="copiar">Copiar</button></div>
+  </div>
+</div>
+<audio id="radio" preload="none"></audio>
+<script src="onride-xr.js?v=37.9"></script>
+
+<script>
+'use strict';
+/* OnRide Lab · fase 1 · vídeos POV de YouTube, asientos, mezcla con radio, ES/EN/CA */
+const T={
+ es:{sorpresa:'¡Sorpréndeme!',tuyo:'Pon tu vídeo',radio:'Radio',intro:'Elige atracción y asiento. Dos toques y a volar.',misViajes:'Mis viajes',creditos:'Vídeos: sus canales de YouTube · Radio: radio-browser.info',mareo:'Aviso: los vídeos en primera persona pueden marear. Si notas malestar, pulsa PARAR.',volver:'Volver',pegaEnlace:'Pega un enlace de YouTube o de un vídeo MP4',demo:'Probar demo 360°',gafasNo:'No se han podido abrir las gafas',formato:'Formato',auto:'Automático',plano:'Pantalla (plano)',montar:'¡Montar!',radioT:'Emisora',radioSub:'Se mezcla con el sonido del vídeo; eliges cómo dentro del viaje.',sinRadio:'Sin radio',probar:'Probar',listo:'Listo',soloVideo:'Solo vídeo',mezcla:'Mezcla',soloRadio:'Solo radio',parar:'■ PARAR',finT:'¿Qué tal el viaje?',otraVuelta:'Otra vuelta',otroAsiento:'Otro asiento',otraAtr:'Otra atracción',delante:'Primera fila',detras:'Última fila',cam:'Cámara VR',oficial:'Vídeo oficial',enGafas:'VER EN GAFAS',gafasInfo:'Se abre en YouTube en modo inmersivo',enlaceMal:'Ese enlace no parece de YouTube ni de un MP4',ultimo:'Tu último asiento',vr:'VR',mio:'Mi vídeo',calmaT:'Pausa. Respira hondo.',calmaSub:'Mira un punto fijo y descansa. Cuando estés bien, sigue o sal al menú.',seguir:'▶ Seguir',salir:'Salir',panicoCorto:'STOP',infinitoCorto:'Infinito',infinito:'Infinito: viajes sin parar',panico:'Pánico: parar ya',play:'Play / pausa',estasEn:'Estás en',asiento:'asiento',modoInf:'MODO INFINITO',anterior:'Anterior',siguiente:'Siguiente',camTren:'Cámara en el tren',edicion:'Ajustes: marcar inicio y fin',marcaIni:'MARCAR INICIO',marcaFin:'MARCAR FIN',ini:'Inicio',fin:'Fin',ahora:'Ahora',porDefecto:'por defecto',catalogo:'catálogo',marcado:'marcado',alFinal:'hasta el final',restablecer:'RESTABLECER',exportar:'EXPORTAR JSON',exportT:'Ajustes de inicio y fin',exportSub:'Pega este JSON en el catálogo: campos ini y fin de cada vídeo, en segundos.',sinMarcas:'Aún no has marcado ningún vídeo.',copiar:'Copiar',copiado:'¡Copiado!',descargar:'Descargar',cerrar:'Cerrar'},
+ en:{sorpresa:'Surprise me!',tuyo:'Add your video',radio:'Radio',intro:'Pick a ride and a seat. Two taps and off you go.',misViajes:'My rides',creditos:'Videos: their YouTube channels · Radio: radio-browser.info',mareo:'Warning: first-person videos can cause motion sickness. If you feel unwell, press STOP.',volver:'Back',pegaEnlace:'Paste a YouTube or MP4 video link',demo:'Try the 360° demo',gafasNo:'Could not open the headset',formato:'Format',auto:'Automatic',plano:'Screen (flat)',montar:'Ride!',radioT:'Station',radioSub:'It mixes with the video sound; choose how during the ride.',sinRadio:'No radio',probar:'Test',listo:'Done',soloVideo:'Video only',mezcla:'Mix',soloRadio:'Radio only',parar:'■ STOP',finT:'How was the ride?',otraVuelta:'Ride again',otroAsiento:'Another seat',otraAtr:'Another ride',delante:'Front row',detras:'Back row',cam:'VR camera',oficial:'Official video',enGafas:'WATCH IN HEADSET',gafasInfo:'Opens in YouTube in immersive mode',enlaceMal:'That does not look like a YouTube or MP4 link',ultimo:'Your last seat',vr:'VR',mio:'My video',calmaT:'Paused. Take a deep breath.',calmaSub:'Look at a fixed point and rest. When you feel fine, carry on or go back to the menu.',seguir:'▶ Carry on',salir:'Exit',panicoCorto:'STOP',infinitoCorto:'Infinite',infinito:'Infinite: non-stop rides',panico:'Panic: stop now',play:'Play / pause',estasEn:'You are on',asiento:'seat',modoInf:'INFINITE MODE',anterior:'Previous',siguiente:'Next',camTren:'On-train camera',edicion:'Settings: mark start and end',marcaIni:'MARK START',marcaFin:'MARK END',ini:'Start',fin:'End',ahora:'Now',porDefecto:'default',catalogo:'catalogue',marcado:'marked',alFinal:'to the end',restablecer:'RESET',exportar:'EXPORT JSON',exportT:'Start and end settings',exportSub:'Paste this JSON into the catalogue: ini and fin fields of each video, in seconds.',sinMarcas:'You have not marked any video yet.',copiar:'Copy',copiado:'Copied!',descargar:'Download',cerrar:'Close'},
+ ca:{sorpresa:'Sorprèn-me!',tuyo:'Posa el teu vídeo',radio:'Ràdio',intro:'Tria atracció i seient. Dos tocs i a volar.',misViajes:'Els meus viatges',creditos:'Vídeos: els seus canals de YouTube · Ràdio: radio-browser.info',mareo:'Avís: els vídeos en primera persona poden marejar. Si et trobes malament, prem ATURA.',volver:'Tornar',pegaEnlace:"Enganxa un enllaç de YouTube o d'un vídeo MP4",demo:'Provar la demo 360°',gafasNo:"No s'han pogut obrir les ulleres",formato:'Format',auto:'Automàtic',plano:'Pantalla (pla)',montar:'Puja!',radioT:'Emissora',radioSub:'Es barreja amb el so del vídeo; tries com dins del viatge.',sinRadio:'Sense ràdio',probar:'Provar',listo:'Fet',soloVideo:'Només vídeo',mezcla:'Barreja',soloRadio:'Només ràdio',parar:'■ ATURA',finT:'Què tal el viatge?',otraVuelta:'Una altra volta',otroAsiento:'Un altre seient',otraAtr:'Una altra atracció',delante:'Primera fila',detras:'Última fila',cam:'Càmera VR',oficial:'Vídeo oficial',enGafas:'VEURE A LES ULLERES',gafasInfo:"S'obre a YouTube en mode immersiu",enlaceMal:"Aquest enllaç no sembla de YouTube ni d'un MP4",ultimo:'El teu últim seient',vr:'VR',mio:'El meu vídeo',calmaT:'Pausa. Respira fondo.',calmaSub:'Mira un punt fix i descansa. Quan estiguis bé, continua o surt al menú.',seguir:'▶ Continua',salir:'Sortir',panicoCorto:'STOP',infinitoCorto:'Infinit',infinito:'Infinit: viatges sense parar',panico:'Pànic: atura ara',play:'Play / pausa',estasEn:'Ets a',asiento:'seient',modoInf:'MODE INFINIT',anterior:'Anterior',siguiente:'Següent',camTren:'Càmera al tren',edicion:'Ajustos: marcar inici i final',marcaIni:'MARCAR INICI',marcaFin:'MARCAR FINAL',ini:'Inici',fin:'Final',ahora:'Ara',porDefecto:'per defecte',catalogo:'catàleg',marcado:'marcat',alFinal:'fins al final',restablecer:'RESTABLIR',exportar:'EXPORTAR JSON',exportT:"Ajustos d'inici i final",exportSub:'Enganxa aquest JSON al catàleg: camps ini i fin de cada vídeo, en segons.',sinMarcas:'Encara no has marcat cap vídeo.',copiar:'Copiar',copiado:'Copiat!',descargar:'Descarregar',cerrar:'Tancar'}};
+const $=s=>document.querySelector(s), qs=new URLSearchParams(location.search); if(qs.get('emb'))document.body.classList.add('emb');
+const LS={g:(k,d)=>{try{const v=localStorage.getItem('onride_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem('onride_'+k,JSON.stringify(v))}catch(e){}}};
+let L=(qs.get('lang')||LS.g('lang',null)||(navigator.language||'es')).slice(0,2).toLowerCase(); if(!T[L])L='es';
+const t=k=>(T[L]&&T[L][k])||T.es[k]||k;
+const BANDERA={ES:'🇪🇸',DE:'🇩🇪',PL:'🇵🇱',SE:'🇸🇪',FR:'🇫🇷',US:'🇺🇸',JP:'🇯🇵'};
+const ES_QUEST=/OculusBrowser|Quest|Pico/i.test(navigator.userAgent);
+let ATR=[], actual=null, video=null, player=null, ytp=null, modo=LS.g('modo','mezcla');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function traduce(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});document.querySelectorAll('[data-tt]').forEach(e=>{e.title=t(e.dataset.tt);e.setAttribute('aria-label',t(e.dataset.tt));});$('#selIdioma').value=L;pinta();}
+function asientoTxt(v){return v.asiento==='cam'&&v.formato==='plano'?t('camTren'):(t(v.asiento)||v.asiento)}   /* v36.9 · «Cámara VR» solo en 360/180; en plano, cámara en el tren */
+function fmtTxt(f){return f==='plano'?'':f==='360'?'360°':f==='180-LR'?'180° 3D':f==='360-TB'?'360° 3D':f}
+function pinta(){
+  const r=$('#rejilla'); r.innerHTML='';
+  ATR.forEach(a=>{const v0=a.videos.find(v=>v.formato==='plano')||a.videos[0], hayVR=a.videos.some(v=>v.formato!=='plano');
+    const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v0.yt)}/hqdefault.jpg">${hayVR?`<span class="vr">${t('vr')}</span>`:''}<div class="info"><h3>${esc(a.nombre)}</h3><p>${BANDERA[a.pais]||''} ${esc(a.parque)}</p></div>`;
+    b.onclick=()=>abreAsientos(a);r.appendChild(b);});
+  const mis=LS.g('mis',[]); $('#misCaja').hidden=!mis.length; const m=$('#mis'); m.innerHTML='';
+  mis.forEach((v,i)=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" alt="" src="${v.mp4?'../juegos/caratulas/onride.webp':'https://i.ytimg.com/vi/'+esc(v.yt)+'/hqdefault.jpg'}"><div class="info"><h3>${t('mio')} ${i+1}</h3><p>${esc(fmtTxt(v.formato)||t('plano'))}</p></div>`;b.onclick=()=>monta({nombre:t('mio'),parque:'',videos:[v]},v);m.appendChild(b);});
+}
+function abre(id){$(id).classList.add('ver');const f=$(id).querySelector('button,select,input');f&&f.focus();}
+function cierra(){document.querySelectorAll('.capa.ver').forEach(c=>c.classList.remove('ver'));}
+document.addEventListener('click',e=>{if(e.target.closest('[data-cerrar]'))cierra();if(e.target.classList.contains('capa'))cierra();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sala').classList.contains('ver'))para();else cierra();}});
+function abreAsientos(a){
+  actual=a; const ult=LS.g('ultimo',{})[a.id];
+  $('#tAsientos').textContent=a.nombre; $('#sAsientos').textContent=`${BANDERA[a.pais]||''} ${a.parque}${a.ciudad?' · '+a.ciudad:''}`;
+  const c=$('#asientos'); c.innerHTML='';
+  // en gafas, primero los vídeos inmersivos; en pantalla, primero los planos
+  const lista=[...a.videos].sort((x,y)=>ES_QUEST?((x.formato==='plano')-(y.formato==='plano')):((y.formato==='plano')-(x.formato==='plano')));
+  lista.forEach(v=>{const b=document.createElement('button');b.className='asiento'+(v.id===ult?' ultimo':'');
+    const f=fmtTxt(v.formato); b.innerHTML=`<b>${esc(asientoTxt(v))}${f?' · '+f:''}</b><span>${esc(v.res||'')}${v.dur?' · '+Math.round(v.dur/60*10)/10+' min':''}${v.id===ult?' · '+t('ultimo'):''}</span>`;
+    b.onclick=()=>monta(a,v);c.appendChild(b);});
+  abre('#capaAsientos');
+}
+/* --- reproductor --- */
+let apiLista=null; function cargaAPI(){if(apiLista)return apiLista;apiLista=new Promise(res=>{window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);});return apiLista;}
+const PAIS={ES:{es:'España',en:'Spain',ca:'Espanya'},DE:{es:'Alemania',en:'Germany',ca:'Alemanya'},PL:{es:'Polonia',en:'Poland',ca:'Polònia'},SE:{es:'Suecia',en:'Sweden',ca:'Suècia'},FR:{es:'Francia',en:'France',ca:'França'},US:{es:'Estados Unidos',en:'United States',ca:'Estats Units'},JP:{es:'Japón',en:'Japan',ca:'Japó'}};
+function lcd(){const a=actual||{},v=video||{};const p=a.pais&&PAIS[a.pais]?PAIS[a.pais][L]:'';
+  const partes=[infinito?'∞ '+t('modoInf'):'',`${t('estasEn')} ${a.nombre||''}`,[a.parque,a.ciudad,p].filter(Boolean).join(' · '),`${t('asiento')}: ${asientoTxt(v)}${fmtTxt(v.formato)?' '+fmtTxt(v.formato):''}${v.res?' · '+v.res:''}`,v.canal?'▶ '+v.canal:''].filter(Boolean);
+  const txt=partes.join('   ★   '),el=$('#lcdTxt'),caja=$('#lcd');el.textContent=txt;
+  requestAnimationFrame(()=>{const cabe=el.scrollWidth<=caja.clientWidth-20;caja.classList.toggle('quieto',cabe);caja.style.setProperty('--dur',Math.max(10,txt.length/7)+'s');});}
+/* MSGAME v36.9 · calidad: YouTube elige la resolución por el tamaño real del reproductor × devicePixelRatio (setPlaybackQuality y suggestedQuality ya no hacen nada).
+   Se le pasa el tamaño de verdad al crearlo y con setSize al redimensionar o entrar en pantalla completa. En modo TV, a 3840 px de ancho y reducido con scale.
+   ?tv=1 lo fuerza y ?tv=0 lo quita */
+const TV4K=(()=>{const q=new URLSearchParams(location.search).get('tv');if(q==='1')return true;if(q==='0')return false;return Math.max(innerWidth,screen.width||0)>=1920&&!(navigator.maxTouchPoints>0)&&!matchMedia('(pointer:coarse)').matches;})();
+function medida(){const p=document.querySelector('.pantalla'),w=Math.max(1,p.clientWidth),h=Math.max(1,p.clientHeight);if(!TV4K||w>=3840)return{w,h,k:1};const k=3840/w;return{w:3840,h:Math.round(h*k),k};}
+function ajusta(){const p=document.querySelector('.pantalla');if(!p||!$('#sala').classList.contains('ver'))return;const m=medida(),el=$('#yt');p.classList.toggle('tv4k',m.k>1);
+  if(el){el.style.width=m.k>1?m.w+'px':'';el.style.height=m.k>1?m.h+'px':'';el.style.transform=m.k>1?'scale('+(1/m.k)+')':'';}
+  try{player&&player.setSize&&player.setSize(m.w,m.h);}catch(e){}}
+addEventListener('resize',ajusta);document.addEventListener('fullscreenchange',()=>setTimeout(ajusta,60));
+/* MSGAME v36.9 · historial de lo que se ha visto, para ⏮ y ⏭ */
+let hist=[], hpos=-1;
+function monta(a,v,nav){
+  cierra(); actual=a; video=v; if(!nav){hist=hist.slice(0,hpos+1);hist.push({a,v});if(hist.length>50)hist.shift();hpos=hist.length-1;} if(a.id){const u=LS.g('ultimo',{});u[a.id]=v.id;LS.s('ultimo',u);}
+  // en gafas, los vídeos inmersivos se abren en YouTube, que los reproduce en 360/180 con el formato correcto
+  if(ES_QUEST && v.formato!=='plano' && !infinito && !v.mp4){location.href='https://www.youtube.com/watch?v='+encodeURIComponent(v.yt);return;}
+  corte={ok:false,fin:false}; $('#sala').classList.add('ver'); $('#fin').classList.remove('ver'); $('#calma').classList.remove('ver'); $('#bPanico').classList.remove('hundido'); lcd(); pintaPlay(true);
+  if(v.mp4)montaArchivo(v); else{ archivoFuera();
+  cargaAPI().then(()=>{
+    ajusta(); const i0=edicion?0:recorte(v,v.dur||0).ini; if(ytp&&ytp.loadVideoById){player=ytp;ytp.loadVideoById({videoId:v.yt,startSeconds:i0});aplicaMezcla();return;}   /* v37.8 · empieza ya en su inicio (sin la intro) */
+    const m=medida(); player=ytp=new YT.Player('yt',{width:m.w,height:m.h,videoId:v.yt,playerVars:Object.assign({autoplay:1,controls:0,rel:0,playsinline:1,iv_load_policy:3,fs:0,disablekb:1,start:Math.floor(i0)},/^https?:/.test(location.protocol)?{origin:location.origin}:{}),events:{
+      onReady:e=>{ajusta();e.target.playVideo();aplicaMezcla();},
+      onStateChange:e=>{if(player!==ytp)return;if(e.data===YT.PlayerState.PLAYING){pintaPlay(true);}if(e.data===YT.PlayerState.PAUSED)pintaPlay(false);if(e.data===YT.PlayerState.ENDED)acaba();},
+      onError:()=>{if(player!==ytp)return;if(infinito)siguiente();else acaba();}}});
+  }); }
+  if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+}
+function acaba(){if(infinito){siguiente();return;}$('#fin').classList.add('ver');$('#bOtra').focus();radioPara();pintaPlay(false);}
+function salir(){archivoFuera();infinito=false;$('#bInf').setAttribute('aria-pressed','false');try{player&&player.stopVideo()}catch(e){} radioPara(); $('#calma').classList.remove('ver'); $('#bPanico').classList.remove('hundido'); $('#sala').classList.remove('ver'); if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
+const para=salir;
+function pintaPlay(sonando){const b=$('#bPlay');b.textContent=sonando?'❚❚':'▶';}
+$('#bPlay').onclick=()=>{try{const st=player&&player.getPlayerState();if($('#calma').classList.contains('ver')){seguir();return;}if($('#fin').classList.contains('ver')){monta(actual,video);return;}if(st===1){player.pauseVideo();radioPara();}else{player.playVideo();aplicaMezcla();}}catch(e){}};
+/* pánico: para en seco, sin sonido, pantalla en calma */
+$('#bPanico').onclick=()=>{try{player&&player.pauseVideo()}catch(e){} radioPara(); pintaPlay(false); $('#calma').classList.add('ver'); $('#bPanico').classList.add('hundido'); $('#bSeguir').focus();};   /* v36.9 · la seta se queda hundida mientras dura la pausa */
+function seguir(){$('#calma').classList.remove('ver');$('#bPanico').classList.remove('hundido');try{player.playVideo()}catch(e){} aplicaMezcla();}
+$('#bSeguir').onclick=seguir; $('#bSalirCalma').onclick=salir; $('#bSalir').onclick=salir;
+$('#bOtra').onclick=()=>monta(actual,video);
+$('#bOtroAsiento').onclick=()=>{salir();if(actual.id)abreAsientos(actual);};
+$('#bOtraAtr').onclick=salir;
+/* infinito: todos los POV del catálogo mezclados, sin repetir atracción hasta pasadas 6 */
+let infinito=false, cola=[], hechos=[];
+function nuevaCola(){const todos=ATR.flatMap(a=>a.videos.filter(v=>ES_QUEST||v.formato==='plano').map(v=>({a,v})));
+  for(let i=todos.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[todos[i],todos[j]]=[todos[j],todos[i]];}return todos;}
+function siguiente(){
+  if(!cola.length)cola=nuevaCola();
+  const recientes=hechos.slice(-6);
+  let i=cola.findIndex(x=>!recientes.includes(x.a.id)); if(i<0){cola=cola.concat(nuevaCola());i=cola.findIndex(x=>!recientes.includes(x.a.id));if(i<0)i=0;}
+  const [x]=cola.splice(i,1); hechos.push(x.a.id); if(hechos.length>20)hechos.shift(); monta(x.a,x.v);}
+/* MSGAME v36.9 · transporte: ⏮ ANTERIOR · PLAY/PAUSA · SIGUIENTE ⏭.
+   En infinito, SIGUIENTE sigue la regla de no repetir atracción en 6; ANTERIOR vuelve por el historial.
+   Fuera de él, primero el historial (atrás o adelante) y, si se acaba, la atracción anterior o siguiente de la lista visible (catálogo y «Mis viajes») */
+function videoDe(a){const u=LS.g('ultimo',{})[a.id];const vs=a.videos.filter(v=>ES_QUEST?v.formato!=='plano':v.formato==='plano');return a.videos.find(v=>v.id===u)||(vs.length?vs:a.videos)[0];}
+function listaVisible(){return ATR.map(a=>({a,v:videoDe(a)})).concat(LS.g('mis',[]).map(v=>({a:{nombre:t('mio'),parque:'',videos:[v]},v})));}
+function salta(d){const L=listaVisible();if(!L.length)return;const i=L.findIndex(x=>actual&&(actual.id?x.a.id===actual.id:!x.a.id&&video&&x.v.yt===video.yt));const j=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;monta(L[j].a,L[j].v);}
+function anterior(){if(hpos>0){hpos--;const h=hist[hpos];monta(h.a,h.v,true);return;}if(!infinito)salta(-1);}
+function proximo(){if(infinito){siguiente();return;}if(hpos<hist.length-1){hpos++;const h=hist[hpos];monta(h.a,h.v,true);return;}salta(1);}
+$('#bAnt').onclick=anterior; $('#bSig').onclick=proximo;
+$('#bInf').onclick=()=>{infinito=!infinito;$('#bInf').setAttribute('aria-pressed',String(infinito));lcd();if(infinito&&($('#fin').classList.contains('ver')||!$('#sala').classList.contains('ver')))siguiente();};
+/* MSGAME v37.8 · saltar intros y finales: cada vídeo empieza en «ini» y acaba en «fin» (segundos).
+   Manda lo marcado en este equipo (AJUSTES · MARCAR INICIO / MARCAR FIN, en localStorage); si no, lo que diga el catálogo (campos opcionales ini y fin);
+   si no, el recorte fijo: se saltan los primeros 8 s y se acaba 15 s antes del final (solo si al vídeo le quedan al menos 30 s).
+   Con AJUSTES encendido el vídeo va entero, sin recortes, para poder marcar; EXPORTAR JSON da lo marcado para pasarlo al catálogo. */
+const R_INI=8, R_FIN=15, R_MIN=30;
+let edicion=LS.g('edicion',false), corte={ok:false,fin:false};
+const claveV=v=>v.id||('yt-'+v.yt);
+function marcas(){return LS.g('recortes',{});}
+function recorte(v,dur){const m=marcas()[claveV(v)]||{}, def=dur>R_INI+R_FIN+R_MIN;
+  const ini=isFinite(m.ini)?m.ini:isFinite(v.ini)?v.ini:def?R_INI:0, fin=isFinite(m.fin)?m.fin:isFinite(v.fin)?v.fin:def?dur-R_FIN:0;
+  const ok=fin>ini+5;return{ini,fin:ok?fin:0,dIni:isFinite(m.ini)?'marcado':isFinite(v.ini)?'catalogo':def?'porDefecto':'',dFin:!ok?'':isFinite(m.fin)?'marcado':isFinite(v.fin)?'catalogo':def?'porDefecto':''};}
+const mmss=s=>{s=Math.max(0,+s||0);const m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1);};
+function vigila(){if(!$('#sala').classList.contains('ver')||!video||!player||!player.getCurrentTime)return;let c=0,d=0,st=-1;try{c=player.getCurrentTime()||0;d=player.getDuration()||0;st=player.getPlayerState();}catch(e){return;}
+  const R=recorte(video,d||video.dur||0); if(edicion){pintaEdit(c,R);return;} if(st!==1||!d)return;
+  if(!corte.ok){corte.ok=true;if(R.ini&&c<R.ini-1){try{player.seekTo(R.ini,true);}catch(e){}return;}}   /* por si YouTube no ha hecho caso del inicio */
+  if(R.fin&&c>=R.fin&&!corte.fin){corte.fin=true;try{player.pauseVideo();}catch(e){}acaba();}}
+setInterval(vigila,250);
+function pintaEdit(c,R){const et=k=>k?'<i'+(k==='marcado'?' class="on"':'')+'>('+t(k)+')</i>':'';
+  $('#edNow').innerHTML=t('ahora')+' <b>'+mmss(c)+'</b>';
+  $('#edIni').innerHTML=t('ini')+' <b>'+mmss(R.ini)+'</b>'+et(R.dIni);
+  $('#edFin').innerHTML=t('fin')+' <b>'+(R.fin?mmss(R.fin):t('alFinal'))+'</b>'+et(R.dFin);}
+function ponEdicion(on){edicion=!!on;LS.s('edicion',edicion);$('#bEdit').setAttribute('aria-pressed',String(edicion));$('#edit').classList.toggle('ver',edicion);if(edicion)vigila();}
+function marca(k){if(!video||!player||!player.getCurrentTime)return;const c=Math.round((player.getCurrentTime()||0)*10)/10,M=marcas(),e=M[claveV(video)]||{yt:video.yt};e[k]=c;e.yt=video.yt;M[claveV(video)]=e;LS.s('recortes',M);vigila();}
+$('#bEdit').onclick=()=>ponEdicion(!edicion);
+$('#bMarcaIni').onclick=()=>marca('ini'); $('#bMarcaFin').onclick=()=>marca('fin');
+$('#bEdRes').onclick=()=>{if(!video)return;const M=marcas();delete M[claveV(video)];LS.s('recortes',M);vigila();};
+function jsonMarcas(){const M=marcas(),o={};Object.keys(M).sort().forEach(k=>{const e=M[k],r={};if(e.yt)r.yt=e.yt;if(isFinite(e.ini))r.ini=e.ini;if(isFinite(e.fin))r.fin=e.fin;o[k]=r;});return Object.keys(o).length?JSON.stringify(o,null,1):'';}
+$('#bEdExp').onclick=()=>{try{player&&player.pauseVideo();}catch(e){} const j=jsonMarcas();$('#txExport').value=j||t('sinMarcas');abre('#capaExport');};
+$('#bCopia').onclick=async()=>{const tx=$('#txExport'),b=$('#bCopia');let ok=false;try{await navigator.clipboard.writeText(tx.value);ok=true;}catch(e){try{tx.select();ok=document.execCommand('copy');}catch(x){}}if(ok){b.textContent=t('copiado');setTimeout(()=>{b.textContent=t('copiar');},1600);}};
+$('#bDescarga').onclick=()=>{const j=jsonMarcas();if(!j)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j+'\n'],{type:'application/json'}));a.download='onride-recortes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};
+ponEdicion(edicion);
+/* --- radio y mezcla --- */
+const radio=$('#radio');
+function radioUrl(){return LS.g('radio','tronik');}
+/* TRONIK FM: la emisora propia de MSGAME (packs/radio/tronik.json), temas al azar sin repetir y seguidos */
+let TRK=null, trkCola=[];
+async function tronikTemas(){if(TRK)return TRK;try{const j=await(await fetch('../packs/radio/tronik.json')).json();TRK=(j.temas||[]).map(x=>({...x,src:'../'+x.f}));}catch(e){TRK=[];}return TRK;}
+async function tronikSig(){const T=await tronikTemas();if(!T.length)return;if(!trkCola.length){trkCola=[...T];for(let i=trkCola.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[trkCola[i],trkCola[j]]=[trkCola[j],trkCola[i]];}}
+  const x=trkCola.shift();radio.dataset.est='tronik';radio.src=x.src;radio.play().catch(()=>{});}
+radio.addEventListener('ended',()=>{if(radio.dataset.est==='tronik')tronikSig();});
+function radioSuena(){const u=radioUrl();if(u==='tronik'){if(radio.dataset.est!=='tronik'||radio.paused)tronikSig();return;}if(radio.src!==u){radio.dataset.est='';radio.src=u;}radio.play().catch(()=>{});}
+function radioPara(){try{radio.pause();radio.dataset.est='';radio.removeAttribute('src');radio.load();}catch(e){}}
+function aplicaMezcla(){
+  document.querySelectorAll('.mezcla button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===modo)));
+  const hayRadio=!!radioUrl(), m=hayRadio?modo:'video';
+  try{if(player&&player.setVolume){if(m==='radio'){player.mute();}else{player.unMute();player.setVolume(m==='mezcla'?45:100);}}}catch(e){}
+  if(hayRadio&&m!=='video'){radio.volume=m==='radio'?1:.7;radioSuena();}else radioPara();
+}
+document.querySelectorAll('.mezcla button').forEach(b=>b.onclick=()=>{modo=b.dataset.m;LS.s('modo',modo);aplicaMezcla();});
+async function cargaRadios(){
+  const sel=$('#selRadio'); if(sel.options.length>2)return;
+  const pide=async q=>{for(const h of['de1','nl1','at1']){try{const r=await fetch(`https://${h}.api.radio-browser.info/json/stations/search?${q}&order=votes&reverse=true&hidebroken=true&is_https=true&limit=12`);if(r.ok)return await r.json();}catch(e){}}return[];};
+  const [es,mundo]=await Promise.all([pide('countrycode=ES&tag=pop'),pide('tag=dance')]);
+  const vistos=new Set();[...es,...mundo].forEach(s=>{const u=s.url_resolved||s.url;if(!u||!u.startsWith('https:')||vistos.has(u))return;vistos.add(u);const o=document.createElement('option');o.value=u;o.textContent=`${s.name.trim().slice(0,40)}${s.countrycode?' · '+s.countrycode:''}`;sel.appendChild(o);});
+  sel.value=radioUrl();
+}
+$('#bRadio').onclick=()=>{cargaRadios();abre('#capaRadio');};
+$('#selRadio').onchange=e=>{LS.s('radio',e.target.value);radioPara();};
+$('#bProbar').onclick=()=>{const u=$('#selRadio').value;if(!u)return;if(!radio.paused){radioPara();return;}LS.s('radio',u);radio.volume=.8;radioSuena();};
+document.addEventListener('click',e=>{if(e.target.closest('#capaRadio [data-cerrar]'))radioPara();});
+/* --- tu vídeo --- */
+$('#bTuyo').onclick=()=>abre('#capaTuyo');
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:null;}
+$('#bGuardaTuyo').onclick=()=>{const u=$('#inUrl').value.trim();
+  if(esArchivo(u)){let f=$('#selFmt').value;if(f==='auto')f=/180/.test(u)?'180-LR':/360.*(tb|3d)|(tb|3d).*360/i.test(u)?'360-TB':/360/.test(u)?'360':'plano';   /* v37.9 · vídeos de archivo (MP4/WebM) */
+    const v={id:'mio-'+u.replace(/[^\w]+/g,'').slice(-40),mp4:u,formato:f,asiento:'mio'};const mis=LS.g('mis',[]).filter(x=>x.mp4!==u);mis.unshift(v);LS.s('mis',mis.slice(0,12));pinta();monta({nombre:t('mio'),parque:'',videos:[v]},v);return;}
+  const id=ytId(u);if(!id){alertaSuave(t('enlaceMal'));return;}
+  let f=$('#selFmt').value; if(f==='auto'){const cat=ATR.flatMap(a=>a.videos).find(v=>v.yt===id);f=cat?cat.formato:'plano';}
+  const v={id:'mio-'+id,yt:id,formato:f,asiento:'mio'}; const mis=LS.g('mis',[]).filter(x=>x.mp4||x.yt!==id); mis.unshift(v); LS.s('mis',mis.slice(0,12)); pinta(); monta({nombre:t('mio'),parque:'',videos:[v]},v);};
+function alertaSuave(m){const i=$('#inUrl');i.setCustomValidity(m);i.reportValidity();setTimeout(()=>i.setCustomValidity(''),2500);}
+/* MSGAME v37.9 · OnRide fase 2 (1.ª parte): vídeos de ARCHIVO y gafas WebXR (onride-xr.js).
+   YouTube no se puede proyectar en WebXR (su iframe es de otro dominio y no deja leer los fotogramas): en las Quest, los vídeos de YouTube 360/180
+   se siguen abriendo en la app de YouTube. Los de archivo (campo «mp4» en el catálogo, o «Pon tu vídeo» con un enlace .mp4/.webm del propio sitio
+   o de un servidor con CORS) se ven aquí y, si el navegador tiene realidad virtual, con VER EN GAFAS en las gafas. Demo: packs/onride/demo-360.mp4 */
+const esArchivo=u=>/^(https?:\/\/|\.\.?\/)\S+\.(mp4|webm|m4v)(\?\S*)?$/i.test(u);
+const VID=$('#vid'), VF={getCurrentTime:()=>VID.currentTime||0,getDuration:()=>VID.duration||0,getPlayerState:()=>VID.ended?0:VID.paused?2:1,playVideo:()=>{VID.play().catch(()=>{});},pauseVideo:()=>VID.pause(),stopVideo:()=>VID.pause(),seekTo:s=>{VID.currentTime=s;},mute:()=>{VID.muted=true;},unMute:()=>{VID.muted=false;},setVolume:v=>{VID.volume=Math.max(0,Math.min(1,v/100));},setSize:()=>{}};
+VID.addEventListener('play',()=>{if(player===VF)pintaPlay(true);}); VID.addEventListener('pause',()=>{if(player===VF)pintaPlay(false);});
+VID.addEventListener('ended',()=>{if(player===VF)acaba();}); VID.addEventListener('error',()=>{if(player===VF&&VID.getAttribute('src')){if(infinito)siguiente();else acaba();}});
+let xrOK=false, vista=null; if(window.ORXR)ORXR.soporta().then(ok=>{xrOK=!!ok;pintaGafas();});
+function pintaGafas(){$('#bGafas').hidden=!(xrOK&&player===VF&&video&&video.mp4&&$('#sala').classList.contains('ver'));}
+function montaArchivo(v){try{ytp&&ytp.stopVideo();}catch(e){} const y=$('#yt');if(y)y.style.visibility='hidden';
+  player=VF; const i0=edicion?0:recorte(v,v.dur||0).ini, plano=v.formato==='plano'; VID.hidden=false; VID.classList.toggle('tex',!plano);
+  if(vista){vista.quita();vista=null;} $('#v360').hidden=plano;
+  VID.src=v.mp4; VID.addEventListener('loadedmetadata',()=>{if(i0&&VID.duration>i0)VID.currentTime=i0;if(!plano&&window.ORXR)ORXR.ventana($('#v360'),VID,v.formato).then(w=>{if(video===v&&player===VF)vista=w;else w.quita();}).catch(()=>{});},{once:true});
+  VID.play().catch(()=>{}); aplicaMezcla(); pintaGafas();}
+function archivoFuera(){if(vista){vista.quita();vista=null;} if(VID.getAttribute('src')){VID.pause();VID.removeAttribute('src');VID.load();} VID.hidden=true;$('#v360').hidden=true;const y=$('#yt');if(y)y.style.visibility=''; if(player===VF)player=ytp; pintaGafas();}
+$('#bGafas').onclick=()=>{if(!video||!video.mp4||!window.ORXR)return; VID.play().catch(()=>{}); ORXR.gafas(VID,video.formato,()=>pintaGafas()).catch(()=>{const el=$('#lcdTxt');el.textContent=t('gafasNo');setTimeout(lcd,4000);});};
+$('#bDemo').onclick=()=>{const v={id:'demo-360',mp4:'../packs/onride/demo-360.mp4',formato:'360',asiento:'cam',dur:12};monta({nombre:'DEMO 360°',parque:'OnRide LAB',videos:[v]},v);};
+/* --- sorpresa --- */
+$('#bSorpresa').onclick=()=>{if(!ATR.length)return;const a=ATR[Math.floor(Math.random()*ATR.length)];const vs=a.videos.filter(v=>ES_QUEST?v.formato!=='plano':v.formato==='plano');const l=vs.length?vs:a.videos;monta(a,l[Math.floor(Math.random()*l.length)]);};
+$('#selIdioma').onchange=e=>{L=e.target.value;LS.s('lang',L);traduce();lcd();};
+$('#bInfMenu').onclick=()=>{infinito=true;$('#bInf').setAttribute('aria-pressed','true');siguiente();};
+/* --- arranque --- */
+fetch('onride-atracciones.json?v=2').then(r=>r.json()).then(d=>{ATR=d.atracciones||[];traduce();}).catch(()=>{traduce();});
+</script>
+</body>
+</html>

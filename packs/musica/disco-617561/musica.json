@@ -1,0 +1,20 @@
+{
+ "bpm": 109.99,
+ "tiempo": 0.5455,
+ "fase": 0.523,
+ "entrada": [
+  0,
+  9.251
+ ],
+ "juego": [
+  9.251,
+  96.532
+ ],
+ "final": [
+  96.532,
+  106.895
+ ],
+ "fundido": 0.25,
+ "nota": "Música de PALOTERAPIA · DISCO. Corte automático (v23.0): entrada = 16 tiempos; juego = bucle de 40 compases; final = el cierre del tema.",
+ "fuente": "«atlasaudio-disco-party-617561» (Pixabay)"
+}

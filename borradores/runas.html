@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script>/* MSGAME · silencio (v18.90; v18.93: sin promesas falsas; en línea desde la v18.92: ningún archivo bloquea el primer pintado) · GPL-3.0 · mediaservi.com
+   Cuando la página deja de verse (pestaña en segundo plano, pantalla o proyector en reposo, app de la tele cerrada),
+   se calla TODO al momento: se suspenden los contextos de audio y se pausan los <audio>/<video>, también los creados con new Audio().
+   Mientras sigue sin verse, nada puede volver a sonar (un temporizador que cambie de pista queda en espera).
+   Al volver a verse, suena otra vez solo lo que estaba sonando. Escrito en ES5 para cualquier navegador. */
+(function () {
+  if (window.__msSilencio) return; window.__msSilencio = true;
+  var ctxs = [], medios = [], parados = [], ctxParados = [], espera = [];
+  var oculto = function () { return document.visibilityState === 'hidden' || document.hidden === true; };
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (AC) {
+    var W = function (a) { var c = arguments.length ? new AC(a) : new AC(); ctxs.push(c); return c; };
+    W.prototype = AC.prototype; try { Object.setPrototypeOf(W, AC); } catch (e) {}
+    window.AudioContext = W; if (window.webkitAudioContext) window.webkitAudioContext = W;
+    var res = AC.prototype.resume;
+    if (res) AC.prototype.resume = function () { var c = this; if (oculto()) { if (ctxParados.indexOf(c) < 0) ctxParados.push(c); return new Promise(function (ok, ko) { espera.push(function () { res.call(c).then(ok, ko); }); }); } return res.apply(c, arguments); };   /* v18.93 · oculta, la promesa espera a que la página se vea (nunca se resuelve en falso: un «reanuda hasta que suene» se quedaba dando vueltas sin fin) */
+  }
+  var HM = window.HTMLMediaElement && HTMLMediaElement.prototype, play = HM && HM.play;
+  if (play) HM.play = function () {
+    if (medios.indexOf(this) < 0) medios.push(this);
+    if (oculto()) { var el = this; return new Promise(function (ok, ko) { espera.push(function () { try { var p = play.call(el); if (p && p.then) p.then(ok, ko); else ok(); } catch (e) { ko(e); } }); }); }
+    return play.apply(this, arguments);
+  };
+  function calla() {
+    for (var i = 0; i < ctxs.length; i++) { var c = ctxs[i]; try { if (c.state === 'running') { if (ctxParados.indexOf(c) < 0) ctxParados.push(c); c.suspend(); } } catch (e) {} }
+    var todos = medios.slice(), dom = document.querySelectorAll ? document.querySelectorAll('audio,video') : [];
+    for (var j = 0; j < dom.length; j++) if (todos.indexOf(dom[j]) < 0) todos.push(dom[j]);
+    for (var k = 0; k < todos.length; k++) { var m = todos[k]; try { if (!m.paused) { if (parados.indexOf(m) < 0) parados.push(m); m.pause(); } } catch (e) {} }
+  }
+  function vuelve() {
+    if (oculto()) return;
+    var c = ctxParados; ctxParados = [];
+    for (var i = 0; i < c.length; i++) { try { if (c[i].state === 'suspended' && res) res.call(c[i]).catch(function () {}); } catch (e) {} }
+    var w = espera; espera = []; for (var j = 0; j < w.length; j++) { try { w[j](); } catch (e) {} }
+    var p = parados; parados = [];
+    for (var k = 0; k < p.length; k++) { try { var r = play.call(p[k]); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  }
+  document.addEventListener('visibilitychange', function () { if (oculto()) calla(); else vuelve(); }, true);
+  window.addEventListener('pagehide', calla, true);
+  document.addEventListener('freeze', calla, true);
+  window.addEventListener('pageshow', vuelve, true);
+  window.MSSILENCIO = { calla: calla, vuelve: vuelve };
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>RUNAS · MSGAME</title>
+<!-- RUNAS · la magia de Mevi: se dibujan runas en el aire con la mano (pellizco), el ratón o el móvil para deshacer las runas que caen de la aurora · MSGAME · mediaservi.com · GPL-3.0
+     La cámara se procesa en este equipo con MediaPipe (lib/manos.js): no se graba ni se envía ninguna imagen. En pantalla solo salen las siluetas de neón. -->
+<style>
+  @font-face{font-family:LG;src:url(../fuentes/luckiest-guy.woff2) format("woff2")}
+@font-face{font-family:UA;src:url(../fuentes/uncial-antiqua-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:UA;src:url(../fuentes/uncial-antiqua.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:AW;src:url(../fuentes/audiowide.woff2) format("woff2")}
+  @font-face{font-family:BSC;src:url(../fuentes/barlow-semi-condensed-700.woff2) format("woff2")}
+  html,body{margin:0;height:100%;background:#05030c;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:BSC,"Segoe UI",Arial,sans-serif;color:#fff}
+  #st{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:16/9;width:min(100vw,177.78vh);overflow:hidden;--u:calc(min(100vw,177.78vh)/100);background:#05030c;cursor:crosshair}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  .pan{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.1);background:radial-gradient(ellipse at center,rgba(8,4,24,.55),rgba(3,1,10,.92));cursor:default}
+  .pan.on{display:flex}
+  h1{margin:0;font:400 calc(var(--u)*9)/1 AW,sans-serif;letter-spacing:.08em;background:linear-gradient(180deg,#fff 10%,#b9f6ff 40%,#b46bff 75%,#ff3bd4);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 calc(var(--u)*1.2) rgba(150,90,255,.8))}
+  .sub{font:400 calc(var(--u)*2.1)/1 LG,sans-serif;letter-spacing:.04em;color:#ffd23f;text-shadow:0 0 calc(var(--u)*.8) rgba(255,180,0,.6)}
+  .runas{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*1);width:74%;margin-top:calc(var(--u)*.6)}
+  .runa{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.3);padding:calc(var(--u)*.6) 0;border-radius:calc(var(--u)*1);background:rgba(255,255,255,.06);border:calc(var(--u)*.15) solid rgba(255,255,255,.14)}
+  .runa canvas{position:static;width:calc(var(--u)*6);height:calc(var(--u)*6)}
+  .runa b{font:700 calc(var(--u)*1.25)/1 BSC,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e8e4ff}
+  .modos{display:flex;gap:calc(var(--u)*2.2);font:700 calc(var(--u)*1.35)/1.35 BSC,sans-serif;color:#d8d4ef;text-align:center;max-width:82%}
+  .modos div{flex:1}.modos i{display:block;font-style:normal;font-size:calc(var(--u)*2.3);margin-bottom:calc(var(--u)*.2);color:#e8d8ff}.modos i svg{width:1em;height:1em;filter:drop-shadow(0 0 calc(var(--u)*.3) #b46bff)}
+  .fila{display:flex;gap:calc(var(--u)*1.2);align-items:center;margin-top:calc(var(--u)*.6)}
+  button{font:700 calc(var(--u)*1.7)/1 BSC,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#14062a;background:linear-gradient(#fff6b0,#ffd23f 55%,#e09a00);border:calc(var(--u)*.22) solid #5a2a00;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.9) calc(var(--u)*2.4);cursor:pointer;box-shadow:0 calc(var(--u)*.4) 0 #5a2a00}
+  button:hover,button:focus-visible{outline:calc(var(--u)*.3) solid #3bf3ff;outline-offset:calc(var(--u)*.2)}
+  button.sec{color:#fff;background:linear-gradient(#5b3fa8,#2c1666);border-color:#12052e;box-shadow:0 calc(var(--u)*.4) 0 #12052e}
+  button.sec.on{background:linear-gradient(#22d3ee,#0e7490);color:#021014}
+  .cam{position:relative;width:calc(var(--u)*24);aspect-ratio:16/9;border-radius:calc(var(--u)*.8);overflow:hidden;border:calc(var(--u)*.2) solid rgba(255,255,255,.2);background:#000}
+  .cam canvas{position:absolute;inset:0}
+  .est{font:600 calc(var(--u)*1.15)/1.3 BSC,sans-serif;color:#aab;max-width:60%;text-align:center;min-height:calc(var(--u)*1.5)}
+  .grande{font:400 calc(var(--u)*7)/1 LG,sans-serif;color:#ffd23f;text-shadow:0 0 calc(var(--u)*1.5) rgba(255,160,0,.7)}
+</style>
+</head>
+<body>
+<div id="st">
+  <canvas id="cv"></canvas>
+  <div class="pan" id="ini">
+    <h1>RUNAS</h1>
+    <div class="sub" data-t="sub"></div>
+    <div class="runas" id="leyenda"></div>
+    <div class="modos">
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 11.5V7a1.5 1.5 0 0 1 3 0v7.5c0 3.6-2.6 6.5-6 6.5-2.2 0-3.6-.9-4.8-2.6L4.4 15.6a1.6 1.6 0 0 1 2.6-1.8L8 15"/></svg></i><span data-t="mMano"></span></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg></i><span data-t="mMovil"></span></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 3v6"/></svg></i><span data-t="mRaton"></span></div>
+    </div>
+    <div class="fila">
+      <div class="cam"><canvas id="cvCam" width="384" height="216"></canvas></div>
+      <div style="display:flex;flex-direction:column;gap:calc(var(--u)*1)">
+        <button id="bJugar" data-t="jugar"></button>
+        <button id="bCam" class="sec" data-t="camara"></button>
+        <div class="fila" style="margin:0;gap:calc(var(--u)*.6)" id="niveles"></div>
+      </div>
+    </div>
+    <div class="est" id="est"></div>
+  </div>
+  <div class="pan" id="fin">
+    <div class="grande" data-t="fin"></div>
+    <div class="sub" id="finPts"></div>
+    <div class="fila"><button id="bOtra" data-t="otra"></button><button id="bSal" class="sec" data-t="salir"></button></div>
+  </div>
+</div>
+<script src="../lib/idioma.js?v=35.4"></script>
+<script src="../lib/creditos.js?v=23.6"></script>
+<script src="../lib/podio.js?v=36.0"></script>
+<script src="../lib/msaudio.js?v=30.6"></script>
+<script src="../lib/vikingo3d.js?v=18.89b"></script>
+<script>
+'use strict';
+/* ---------------- textos (es · en · ca) ---------------- */
+const TX = {
+  es: { sub: 'El círculo de las runas', jugar: '¡A jugar!', camara: 'Cámara', camSi: 'Cámara: sí', camNo: 'Cámara: no', facil: 'Fácil', normal: 'Normal', dificil: 'Difícil',
+    mMano: 'Junta pulgar e índice y dibuja en el aire', mMovil: 'Mantén el botón del móvil y muévelo', mRaton: 'Arrastra con el ratón o el dedo',
+    fin: '¡FIN DEL HECHIZO!', otra: 'Otra vez', salir: 'Salir', puntos: 'puntos', tiempo: 'Tiempo', combo: 'COMBO',
+    abriendo: 'Abriendo la cámara…', cargando: 'Cargando el detector de manos…', teVeo: 'Te veo: {n} mano(s). Pellizca para dibujar.', ponte: 'Ponte delante de la cámara, a 1,5–3 m, con luz de frente.',
+    sinCam: 'Sin cámara: juega con el ratón o el móvil.', sinPermiso: 'Sin permiso para la cámara: juega con el ratón o el móvil.', errDet: 'No se pudo cargar el detector de manos.',
+    m_ini: '¡Las runas caen de la aurora hacia el cristal! Dibuja cada una para deshacerla.', m_jefe: '¡La tormenta de runas! Dibújalas en orden.', m_super: '¡Supermagia lista! Levanta los dos brazos.', m_superM: '¡Supermagia lista! Pulsa el botón o la barra.',
+    m_nuevas: '¡Runas nuevas! El círculo y el rayo.', m_ultima: '¡Último ataque!', m_bien: '¡Así se hace!', m_ay: '¡Cuidado con el cristal!',
+    r_h: 'Raya', r_v: 'Palo', r_V: 'Uve', r_A: 'Tejado', r_O: 'Círculo', r_Z: 'Rayo', superMagia: '¡SUPERMAGIA!', ya: '¡YA!', jefe: 'TORMENTA DE RUNAS', nada: '¿Qué runa es?', casi: '¡Casi! ¿{r}?', mvp: 'MVP de la tormenta: {n}', manoN: 'Mano {n}', raton: 'Ratón', movilN: 'Móvil', cada: 'Cada varita', cristal: 'Cristal' },
+  en: { sub: 'The circle of runes', jugar: 'Play!', camara: 'Camera', camSi: 'Camera: on', camNo: 'Camera: off', facil: 'Easy', normal: 'Normal', dificil: 'Hard',
+    mMano: 'Pinch thumb and index and draw in the air', mMovil: 'Hold the phone button and move it', mRaton: 'Drag with the mouse or your finger',
+    fin: 'SPELL OVER!', otra: 'Play again', salir: 'Exit', puntos: 'points', tiempo: 'Time', combo: 'COMBO',
+    abriendo: 'Opening the camera…', cargando: 'Loading the hand detector…', teVeo: 'I can see {n} hand(s). Pinch to draw.', ponte: 'Stand in front of the camera, 1.5–3 m away, with light on your face.',
+    sinCam: 'No camera: play with the mouse or the phone.', sinPermiso: 'No camera permission: play with the mouse or the phone.', errDet: 'The hand detector could not be loaded.',
+    m_ini: 'Runes are falling from the aurora onto the crystal! Draw each one to undo it.', m_jefe: 'The rune storm! Draw them in order.', m_super: 'Super magic ready! Raise both arms.', m_superM: 'Super magic ready! Press the button or the space bar.',
+    m_nuevas: 'New runes! The circle and the lightning.', m_ultima: 'Final attack!', m_bien: 'Well done!', m_ay: 'Watch the crystal!',
+    r_h: 'Line', r_v: 'Stick', r_V: 'Vee', r_A: 'Roof', r_O: 'Circle', r_Z: 'Lightning', superMagia: 'SUPER MAGIC!', ya: 'GO!', jefe: 'RUNE STORM', nada: 'Which rune?', casi: 'Almost! {r}?', mvp: 'Storm MVP: {n}', manoN: 'Hand {n}', raton: 'Mouse', movilN: 'Phone', cada: 'Each wand', cristal: 'Crystal' },
+  ca: { sub: 'El cercle de les runes', jugar: 'A jugar!', camara: 'Càmera', camSi: 'Càmera: sí', camNo: 'Càmera: no', facil: 'Fàcil', normal: 'Normal', dificil: 'Difícil',
+    mMano: 'Ajunta polze i índex i dibuixa a l\'aire', mMovil: 'Mantén el botó del mòbil i mou-lo', mRaton: 'Arrossega amb el ratolí o el dit',
+    fin: 'FI DE L\'ENCANTERI!', otra: 'Una altra', salir: 'Sortir', puntos: 'punts', tiempo: 'Temps', combo: 'COMBO',
+    abriendo: 'Obrint la càmera…', cargando: 'Carregant el detector de mans…', teVeo: 'Et veig: {n} mà(ns). Pessiga per dibuixar.', ponte: 'Posa\'t davant de la càmera, a 1,5–3 m, amb llum de cara.',
+    sinCam: 'Sense càmera: juga amb el ratolí o el mòbil.', sinPermiso: 'Sense permís per a la càmera: juga amb el ratolí o el mòbil.', errDet: 'No s\'ha pogut carregar el detector de mans.',
+    m_ini: 'Les runes cauen de l\'aurora cap al cristall! Dibuixa cadascuna per desfer-la.', m_jefe: 'La tempesta de runes! Dibuixa-les en ordre.', m_super: 'Supermàgia a punt! Aixeca els dos braços.', m_superM: 'Supermàgia a punt! Prem el botó o la barra.',
+    m_nuevas: 'Runes noves! El cercle i el llamp.', m_ultima: 'Últim atac!', m_bien: 'Així es fa!', m_ay: 'Compte amb el cristall!',
+    r_h: 'Ratlla', r_v: 'Pal', r_V: 'Ve', r_A: 'Teulada', r_O: 'Cercle', r_Z: 'Llamp', superMagia: 'SUPERMÀGIA!', ya: 'JA!', jefe: 'TEMPESTA DE RUNES', nada: 'Quina runa és?', casi: 'Gairebé! {r}?', mvp: 'MVP de la tempesta: {n}', manoN: 'Mà {n}', raton: 'Ratolí', movilN: 'Mòbil', cada: 'Cada vareta', cristal: 'Cristall' } };
+/* v18.60 · NORMA de idiomas: textos en el idioma de la consola (cualquiera); los de origen, en español, inglés o catalán (MSIDIOMA) */
+const JI = MSIDIOMA.juego({ repinta: () => repintaIdioma(), cambia: () => { LG = JI.LG; repintaIdioma(); } }); let LG = JI.LG; JI.pide(Object.values(TX[LG] || {}).filter(v => !/\{/.test(v)));
+const T = (k, o) => { let s = TX[LG][k] || TX.es[k] || k; if (o) for (const p in o) s = s.replace('{' + p + '}', o[p]); return JI.U(s); }; document.documentElement.lang = JI.UL;
+function repintaIdioma() { document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); }); try { niveles(); botonCam(); leyenda(); } catch (e) {} }
+document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); });
+const EMB = /[?&]emb=1/.test(location.search), manda = m => { if (EMB) try { parent.postMessage(m, location.origin); } catch (e) {} };
+const $ = id => document.getElementById(id), st = $('st'), cv = $('cv'), x = cv.getContext('2d');
+const R = (a, b) => a + Math.random() * (b - a), lim = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
+let W = 0, H = 0, DPR = 1;
+function tam() { const r = st.getBoundingClientRect(); DPR = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); x.setTransform(DPR, 0, 0, DPR, 0, 0); FONDO = null; }
+addEventListener('resize', tam);
+
+/* ---------------- las runas ---------------- */
+const RUNAS = {
+  h: { col: '#3bf3ff', p: [[0, .5], [1, .5]] }, v: { col: '#ffd23f', p: [[.5, 0], [.5, 1]] },
+  V: { col: '#7dff3a', p: [[0, 0], [.5, 1], [1, 0]] }, A: { col: '#ff3bd4', p: [[0, 1], [.5, 0], [1, 1]] },
+  O: { col: '#b98bff', p: null }, Z: { col: '#ff8a1a', p: [[0, 0], [1, 0], [0, 1], [1, 1]] } };
+const BASICAS = ['h', 'v', 'V', 'A'], TODAS = ['h', 'v', 'V', 'A', 'O', 'Z'];
+function glifo(c, k, cx, cy, s, col, lw, a) {
+  const g = RUNAS[k]; c.save(); c.globalAlpha = a === undefined ? 1 : a; c.strokeStyle = col || g.col; c.lineWidth = lw || s * .14; c.lineCap = c.lineJoin = 'round'; c.shadowColor = col || g.col; c.shadowBlur = s * .35; c.beginPath();
+  if (!g.p) c.arc(cx, cy, s * .42, 0, TAU); else g.p.forEach(([u, v], i) => { const X = cx + (u - .5) * s * .84, Y = cy + (v - .5) * s * .84; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); });
+  c.stroke(); c.restore(); }
+
+/* ---------------- reconocimiento ($1 de Wobbrock, Wilson y Li, 2007, sin girar: la orientación cuenta) ---------------- */
+const N = 48;
+function largo(P) { let d = 0; for (let i = 1; i < P.length; i++) d += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return d; }
+function remuestrea(P0) { const I = largo(P0) / (N - 1), P = P0.map(p => p.slice()), o = [P[0].slice()]; let D = 0;
+  for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+    if (D + d >= I && d > 0) { const t = (I - D) / d, q = [P[i - 1][0] + t * (P[i][0] - P[i - 1][0]), P[i - 1][1] + t * (P[i][1] - P[i - 1][1])]; o.push(q); P.splice(i, 0, q); D = 0; } else D += d; }
+  while (o.length < N) o.push(P[P.length - 1].slice()); return o.slice(0, N); }
+function normaliza(P) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; P.forEach(([a, b]) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, a); y1 = Math.max(y1, b); });
+  const w = Math.max(1e-6, x1 - x0), h = Math.max(1e-6, y1 - y0); const Q = P.map(([a, b]) => [(a - x0) / w, (b - y0) / h]); const cx = Q.reduce((s, p) => s + p[0], 0) / N, cy = Q.reduce((s, p) => s + p[1], 0) / N; return Q.map(([a, b]) => [a - cx, b - cy]); }
+const gira = (P, t) => { const c = Math.cos(t), s = Math.sin(t); return P.map(([a, b]) => [a * c - b * s, a * s + b * c]); };
+const dist = (A, B) => { let d = 0; for (let i = 0; i < N; i++) d += Math.hypot(A[i][0] - B[i][0], A[i][1] - B[i][1]); return d / N; };
+function plantillas() { const L = [];
+  const add = (k, P) => { L.push({ k, P: normaliza(remuestrea(P)) }); L.push({ k, P: normaliza(remuestrea(P.slice().reverse())) }); };
+  ['V', 'A', 'Z'].forEach(k => add(k, RUNAS[k].p));
+  for (let s = 0; s < 4; s++) { const C = []; for (let i = 0; i <= 40; i++) { const a = -Math.PI / 2 + s * Math.PI / 2 + i / 40 * TAU; C.push([.5 + Math.cos(a) * .5, .5 + Math.sin(a) * .5]); } add('O', C); }
+  return L; }
+const PLANT = plantillas();
+/* devuelve { k, s } (runa y parecido 0–1) o null */
+function reconoce(P) {
+  if (!P || P.length < 5) return null;
+  P = P.map((p, i) => { const a = P[Math.max(0, i - 1)], c = P[Math.min(P.length - 1, i + 1)]; return [(a[0] + p[0] * 2 + c[0]) / 4, (a[1] + p[1] * 2 + c[1]) / 4]; });   // se suaviza el temblor de la mano
+  const L = largo(P); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; P.forEach(([a, b]) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, a); y1 = Math.max(y1, b); });
+  const w = x1 - x0, h = y1 - y0, M = Math.max(w, h); if (M < .05 || L < .07) return null;
+  const cuerda = Math.hypot(P[P.length - 1][0] - P[0][0], P[P.length - 1][1] - P[0][1]);
+  /* una raya: alargada y casi recta (lo que mide el trazo apenas pasa de la distancia entre los extremos) */
+  const a0 = P[0], a1 = P[P.length - 1], dv = Math.max(...P.map(p => Math.abs((a1[0] - a0[0]) * (a0[1] - p[1]) - (a0[0] - p[0]) * (a1[1] - a0[1])) / Math.max(cuerda, 1e-6)));   // lo que se aparta de la recta entre los extremos
+  const FAC = (() => { try { return E.niv === 'facil'; } catch (e) { return false; } })(), RY = FAC ? [.38, 1.9, .2] : [.32, 1.45, .13];   /* v18.64 · en FÁCIL las rayas se aceptan con más holgura y el parecido que basta es menor: eran lo que peor reconocía a un niño */
+  reconoce.casi = null; if (Math.min(w, h) / M < RY[0] && L / Math.max(cuerda, 1e-6) < RY[1] && dv / Math.max(cuerda, 1e-6) < RY[2]) return { k: w > h ? 'h' : 'v', s: 1 - Math.min(w, h) / M };
+  const Q = normaliza(remuestrea(P)); let mejor = null;
+  PLANT.forEach(t => { let a = -.3, b = .3; const f = th => dist(gira(Q, th), t.P); const g = .618; let x1g = g * a + (1 - g) * b, x2g = (1 - g) * a + g * b, f1 = f(x1g), f2 = f(x2g);
+    for (let i = 0; i < 8; i++) { if (f1 < f2) { b = x2g; x2g = x1g; f2 = f1; x1g = g * a + (1 - g) * b; f1 = f(x1g); } else { a = x1g; x1g = x2g; f1 = f2; x2g = (1 - g) * a + g * b; f2 = f(x2g); } }
+    const d = Math.min(f1, f2, f(0)); if (!mejor || d < mejor.d) mejor = { k: t.k, d }; });
+  const s = 1 - mejor.d / .5, um = FAC ? .5 : .58; reconoce.casi = s >= um - .15 ? mejor.k : null; return s >= um ? { k: mejor.k, s } : null; }   /* v36.0 · reconoce.casi: la runa que más se parecía, para el eco del trazo fallido */
+
+/* ---------------- sonido (sintetizado: funciona sin archivos) y música ---------------- */
+let AC = null, MUDO = false; const ac = () => { if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} if (AC && AC.state === 'suspended') AC.resume().catch(() => {}); return AC; };
+function tono(f, d, tipo, v, f2, ret) { const a = ac(); if (!a || MUDO) return; const t = a.currentTime + (ret || 0), o = a.createOscillator(), g = a.createGain(); o.type = tipo || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .2, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .05); }
+function ruido(d, v, f) { const a = ac(); if (!a || MUDO) return; const n = a.sampleRate * d | 0, b = a.createBuffer(1, n, a.sampleRate), q = b.getChannelData(0); for (let i = 0; i < n; i++) q[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(); fl.type = 'lowpass'; fl.frequency.value = f || 1200; g.gain.value = v || .3; s.buffer = b; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(); }
+const SMP = {}, smp = (n, v) => { if (MUDO) return false; try { const a = (SMP[n] = SMP[n] || new Audio('../packs/comun/fx/' + n + '.mp3')).cloneNode(); a.volume = v || .7; a.play().catch(() => {}); return true; } catch (e) { return false; } }; let zapT = 0;   /* v23.0 · sonidos grabados: la runa que se enciende, el acierto y el fallo */
+const SFX = { zap: k => { if (performance.now() - zapT > 900) { zapT = performance.now(); smp('runa-enciende', .45); } const b = { h: 660, v: 740, V: 880, A: 990, O: 523, Z: 1175 }[k] || 700; tono(b, .25, 'triangle', .18, b * 2); tono(b * 1.5, .3, 'sine', .1, b * 3, .05); },
+  boom: () => { ruido(.45, .35, 900); tono(110, .4, 'sawtooth', .12, 40); }, fallo: () => { if (!smp('magia-fallo', .6)) tono(220, .25, 'square', .07, 140); }, ay: () => { ruido(.5, .4, 500); tono(90, .6, 'sawtooth', .2, 45); },
+  super: () => { smp('magia-acierto', .8); [523, 659, 784, 1047, 1319].forEach((f, i) => tono(f, .6, 'triangle', .14, f * 1.5, i * .07)); ruido(1.2, .35, 3000); }, traza: () => tono(1400 + Math.random() * 300, .05, 'sine', .025) };
+/* v18.85 · música dinámica (lib/msaudio.js): el tema celta lleva la partida (entrada, bucle y un tramo más intenso para la primera tormenta) y el tema nórdico entra con la última tormenta y cierra con su final */
+let M1 = null, M2 = null, M0 = null, MACT = null, pausaM = false;
+/* v18.89 · en la pantalla de inicio ya suena, bajito, el arranque tranquilo del tema; empieza con el primer gesto si el navegador no deja antes */
+function musicaMenu() { if (!window.MSAudio || E.fase !== 'ini') return; MSAudio.mudo = () => MUDO; MSAudio.despierta(); M0 = M0 || MSAudio.musica('../packs/musica/runas-menu/'); if (!M0.suena()) M0.empieza('juego', { ya: true }); }
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { if (E.fase === 'ini' && !(M0 && M0.suena())) musicaMenu(); }, true));
+function musica() { if (!window.MSAudio) return; MSAudio.mudo = () => MUDO; MSAudio.despierta(); paraMusica(.3); if (M0) M0.para(.8);
+  M1 = M1 || MSAudio.musica('../packs/musica/runas-440117/'); M2 = M2 || MSAudio.musica('../packs/musica/runas-529048/'); M1.empieza(); MACT = M1; }
+function paraMusica(s) { [M1, M2].forEach(m => { if (m) m.para(s || 1); }); MACT = null; }
+function musicaTormenta(ultima) { if (!MACT) return; if (ultima) { M1.para(1.4); M2.empieza('juego', { ya: true }); MACT = M2; } else M1.cambia('tension', { ya: true }); }
+function musicaSigue() { if (window.MSAudio && E.pausa !== pausaM) { pausaM = E.pausa; MSAudio.pausa(pausaM); } if (MACT === M1 && M1 && E.fase === 'juego' && !E.enem.some(o => o.jefe)) M1.cambia('juego'); }
+
+/* ---------------- estado ---------------- */
+const NIV = { facil: { vel: .62, vidas: 5, ritmo: .7, tope: 1.1 }, normal: { vel: 1, vidas: 5, ritmo: .9, tope: 1.3 }, dificil: { vel: 1.3, vidas: 3, ritmo: 1.2, tope: 1.9 } };
+const DUR = 150, JEFES = [70, 128];
+const E = { fase: 'ini', niv: 'normal', t: 0, pts: 0, ind: {}, vidas: 4, combo: 0, comboT: 0, superE: 0, enem: [], part: [], trazos: [], rayos: [], textos: [], pausa: false, sacude: 0, jefes: 0, sigue: 2, mevi: null, nuevas: false, ultima: false, jug: '' };
+const COLV = ['#3bf3ff', '#ff3bd4', '#ffd23f', '#7dff3a'];
+/* varitas: el ratón o el dedo, el móvil y cada mano de la cámara (h0–h3) */
+const VAR = {}; const varita = (id, col) => VAR[id] || (VAR[id] = { id, col, pts: [], down: false, x: .5, y: .5, visto: 0 });
+function empiezaTrazo(v) { v.down = true; v.pts = [[v.x, v.y]]; }
+function sigueTrazo(v) { if (!v.down) return; const p = v.pts[v.pts.length - 1]; if (Math.hypot(v.x - p[0], (v.y - p[1]) * H / W) > .004) { v.pts.push([v.x, v.y]); if (v.pts.length % 4 === 0) SFX.traza(); chispa(v.x * W, v.y * H, v.col, 1); } }
+function acabaTrazo(v) { if (!v.down) return; v.down = false; const P = v.pts; v.pts = []; if (P.length < 2) return;
+  E.trazos.push({ P: P.map(p => p.slice()), col: v.col, t: 0 }); if (E.fase !== 'juego' || E.pausa) return;
+  /* el trazo se mide en proporción a la pantalla (16:9): x en anchos y en altos para que un círculo sea redondo */
+  const r = reconoce(P.map(([a, b]) => [a * 16 / 9, b])); const c = P.reduce((s, p) => [s[0] + p[0] / P.length, s[1] + p[1] / P.length], [0, 0]);
+  if (!r) { SFX.fallo(); const ck = reconoce.casi; if (ck && RUNAS[ck]) { E.textos.push({ g: ck, x: c[0] * W, y: c[1] * H, t: 0, k: 1, gris: true }); texto(T('casi', { r: T('r_' + ck) }), c[0] * W, c[1] * H - H * .09, '#c8cede', .9); } else texto(T('nada'), c[0] * W, c[1] * H, '#aab', .9); return; }   /* v36.0 · trazo fallido con eco: la runa que se ha entendido, en gris, y «¡Casi!» */
+  hechizo(r.k, c[0] * W, c[1] * H, v.col, v.id); }
+
+/* ---------------- las sombras ---------------- */
+function nuevaSombra() { const disp = E.niv !== 'facil' && (E.t > 45 || E.niv === 'dificil') ? TODAS : BASICAS,   /* v18.64 · en FÁCIL, solo las runas básicas */ n = E.t < 25 ? 1 : E.t < 60 ? (Math.random() < .55 ? 1 : 2) : (Math.random() < .35 ? 1 : Math.random() < .7 ? 2 : 3);
+  const r = H * R(.045, .06), runas = []; for (let i = 0; i < n; i++) runas.push(disp[Math.random() * disp.length | 0]);
+  E.enem.push({ x: R(.1, .9) * W, y: -r * 2, r, runas, vy: H * R(.035, .055) * NIV[E.niv].vel * (1 + E.t / 260), ph: R(0, TAU), hue: [150, 165, 185, 285, 300][Math.random() * 5 | 0], t: 0, golpe: 0 }); }
+function nuevoJefe() { const disp = TODAS, n = E.niv === 'facil' ? 5 : E.niv === 'dificil' ? 9 : 7, runas = []; for (let i = 0; i < n; i++) runas.push(disp[Math.random() * disp.length | 0]);
+  E.enem.push({ x: W / 2, y: -H * .2, r: H * .13, runas, vy: H * .018 * NIV[E.niv].vel, ph: 0, hue: 160, t: 0, golpe: 0, jefe: true }); di('m_jefe', 4); }
+/* v36.0 · puntos de cada varita (E.ind): el marcador común sigue siendo de todos y al final sale el MVP */
+const suma = (de, v) => { E.pts += v; if (de) E.ind[de] = (E.ind[de] || 0) + v; };
+function hechizo(k, X, Y, col, de) {
+  E.combo = E.comboT > 0 ? E.combo + 1 : 1; E.comboT = 2.6; SFX.zap(k); glifoGrande(k, X, Y); VK.h = 1;
+  let dio = 0, mata = 0;
+  E.enem.forEach(o => { if (o.runas[0] !== k || o.y < -o.r) return; o.runas.shift(); o.golpe = .35; dio++; E.rayos.push({ x0: X, y0: Y, x1: o.x, y1: o.y, col: RUNAS[k].col, t: 0 });
+    if (!o.runas.length) { mata++; muere(o, de); } else { const v = (o.jefe ? 150 : 50) * Math.min(5, E.combo); suma(de, v); texto('+' + v, o.x, o.y - o.r * 1.4, RUNAS[k].col, .8); } });
+  if (!dio) { E.combo = 0; E.comboT = 0; SFX.fallo(); return; }
+  if (mata > 1) texto(T('combo') + ' ×' + mata, W / 2, H * .3, '#ffd23f', 1.6);
+  manda({ t: 'pts', v: E.pts }); }
+function muere(o, de) { const v = (o.jefe ? 2500 : 120) * Math.min(5, Math.max(1, E.combo)); suma(de, v); texto('+' + v, o.x, o.y - o.r, '#fff', o.jefe ? 2.2 : 1.1);
+  for (let i = 0; i < (o.jefe ? 160 : 40); i++) chispa(o.x, o.y, `hsl(${o.hue + R(-30, 30)},100%,70%)`, o.jefe ? 3 : 1.6);
+  SFX.boom(); o.muerta = true; E.superE = Math.min(1, E.superE + (o.jefe ? .4 : .075)); if (E.superE >= 1 && !E.superAv) { E.superAv = true; di(CAM.on ? 'm_super' : 'm_superM', 4); }
+  if (o.jefe) { E.sacude = .6; di('m_bien', 2.5); } }
+function supermagia(de) { if (E.superE < 1 || E.fase !== 'juego') return; E.superE = 0; E.superAv = false; SFX.super(); E.flash = 1; E.sacude = .8; texto(T('superMagia'), W / 2, H * .42, '#fff', 2.4);
+  E.enem.forEach(o => { if (o.jefe) { o.runas.splice(0, Math.min(3, o.runas.length - 1)); o.golpe = .5; } else muere(o, de); }); for (let i = 0; i < 220; i++) chispa(W / 2, H * .55, `hsl(${R(180, 320)},100%,70%)`, 4); }
+
+/* ---------------- efectos ---------------- */
+function chispa(X, Y, col, f) { E.part.push({ x: X, y: Y, vx: R(-1, 1) * H * .25 * f, vy: R(-1, 1) * H * .25 * f - H * .05, t: 0, d: R(.4, .9), col, r: R(1.5, 3.5) * (W / 1000) * Math.max(1, f * .7) }); if (E.part.length > 1400) E.part.splice(0, E.part.length - 1400); }
+function texto(s, X, Y, col, k) { E.textos.push({ s, x: X, y: Y, col, k: k || 1, t: 0 }); }
+function glifoGrande(k, X, Y) { E.textos.push({ g: k, x: X, y: Y, t: 0, k: 1 }); }
+function di(k, d) { E.mevi = { s: T(k), t: 0, d: d || 3 }; }
+/* v18.86 · los avisos ya no los da nadie en un bocadillo: salen escritos abajo, como un subtítulo, con letra de aire antiguo pero que se lee de un vistazo */
+try { document.fonts.load('20px UA'); } catch (e) {}
+function subtitulo(s, a) { x.save(); x.globalAlpha = a; let fs = H * .04; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `${fs}px UA, BSC, sans-serif`; let w = x.measureText(s).width; if (w > W * .8) { fs *= W * .8 / w; x.font = `${fs}px UA, BSC, sans-serif`; w = W * .8; }
+  const Y = H * .928, an = w + H * .3, alto = H * .068, g = x.createLinearGradient(W / 2 - an / 2, 0, W / 2 + an / 2, 0); g.addColorStop(0, 'rgba(3,10,24,0)'); g.addColorStop(.14, 'rgba(3,10,24,.8)'); g.addColorStop(.86, 'rgba(3,10,24,.8)'); g.addColorStop(1, 'rgba(3,10,24,0)'); x.fillStyle = g; x.fillRect(W / 2 - an / 2, Y - alto / 2, an, alto);
+  const l = x.createLinearGradient(W / 2 - an / 2, 0, W / 2 + an / 2, 0); l.addColorStop(0, 'rgba(126,249,255,0)'); l.addColorStop(.5, 'rgba(126,249,255,.8)'); l.addColorStop(1, 'rgba(126,249,255,0)'); x.fillStyle = l; x.fillRect(W / 2 - an / 2, Y - alto / 2, an, Math.max(1, H * .002)); x.fillRect(W / 2 - an / 2, Y + alto / 2, an, Math.max(1, H * .002));
+  x.shadowColor = '#2bffb0'; x.shadowBlur = H * .012; x.fillStyle = '#eafff6'; x.fillText(s, W / 2, Y + fs * .04); x.shadowBlur = 0;
+  glifo(x, 'V', W / 2 - w / 2 - H * .05, Y, H * .03, 'rgba(126,249,255,.9)', H * .004, a); glifo(x, 'A', W / 2 + w / 2 + H * .05, Y, H * .03, 'rgba(126,249,255,.9)', H * .004, a); x.restore(); }
+
+/* ---------------- entradas: ratón / dedo, teclado y móvil ---------------- */
+const enSt = (cx, cy) => { const r = st.getBoundingClientRect(); return [(cx - r.left) / r.width, (cy - r.top) / r.height]; };
+st.addEventListener('pointerdown', e => { if (e.target.closest('button,.pan.on')) return; ac(); const v = varita('raton', '#ffffff'); [v.x, v.y] = enSt(e.clientX, e.clientY); v.visto = performance.now(); empiezaTrazo(v); });
+st.addEventListener('pointermove', e => { const v = varita('raton', '#ffffff'); [v.x, v.y] = enSt(e.clientX, e.clientY); v.visto = performance.now(); sigueTrazo(v); });
+addEventListener('pointerup', () => acabaTrazo(varita('raton', '#ffffff'))); addEventListener('pointercancel', () => acabaTrazo(varita('raton', '#ffffff')));
+addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { if (E.fase === 'juego') { supermagia(); e.preventDefault(); } else if (E.fase === 'ini') { empieza(); e.preventDefault(); } }
+  else if (e.key === 'm' || e.key === 'M') { MUDO = !MUDO; if (window.MSAudio) MSAudio.aplica(); } else if (e.key === 'p' || e.key === 'P') E.pausa = !E.pausa; });
+/* v36.0 · protocolo común de la consola: «pad» y «pads» con { i, x, y, d } y «fire» con i. Cada móvil tiene su varita, su color y sus puntos */
+let IDS = null, NOMS = [], ACT = null; const PADD = {};
+const idMovil = i => (i === undefined || i === null) ? 'movil' : 'm' + (i | 0);
+const colMovil = i => { if (i === undefined || i === null) return '#ffd23f'; const k = IDS ? IDS.indexOf(i | 0) : -1; return COLV[(k < 0 ? (i | 0) : k) % 4]; };
+function padMovil(m) { const id = idMovil(m.i), v = varita(id, colMovil(m.i)); v.x = lim(+m.x || 0, 0, 1); v.y = lim(+m.y || 0, 0, 1); v.visto = performance.now(); const d0 = !!PADD[id]; if (m.d && !d0) empiezaTrazo(v); else if (!m.d && d0) acabaTrazo(v); else sigueTrazo(v); PADD[id] = !!m.d; }
+function nomVarita(id) { if (id === 'raton') return E.jug || T('raton'); if (id === 'movil') return E.jug || T('movilN'); if (/^h\d$/.test(id)) return T('manoN', { n: +id[1] + 1 }); if (/^m\d+$/.test(id)) { const i = +id.slice(1), k = IDS ? IDS.indexOf(i) : -1; return (k >= 0 && NOMS[k]) || (IDS ? T('movilN') + ' ' + (i + 1) : E.jug || T('movilN')); } return id; }
+/* el MVP: la varita con más puntos (solo si han puntuado dos o más) */
+function mvp() { const L = Object.keys(E.ind || {}).filter(k => E.ind[k] > 0).map(k => ({ k, n: nomVarita(k), pts: E.ind[k] })); if (L.length < 2) return null; const RS = window.MSPODIO ? MSPODIO.resumen(L, 'pts') : { L: L.sort((a, b) => b.pts - a.pts) }; RS.L = RS.L || L; return RS; }
+/* con varios jugadores de la consola, cada uno se lleva lo de su móvil; lo del ratón, la cámara y el móvil sin índice va a quien tiene el turno */
+function psFin() { if (!IDS || IDS.length < 2) return undefined; const I = E.ind || {}, lib = Object.keys(I).filter(k => !/^m\d+$/.test(k)).reduce((a, k) => a + I[k], 0); return IDS.map(i => ({ i, s: (I['m' + i] || 0) + (i === ACT ? lib : 0) })); }
+addEventListener('message', e => { const m = e.data; if (!m || typeof m !== 'object' || e.source !== parent || e.origin !== location.origin) return;
+  if (m.t === 'pad') padMovil(m);
+  else if (m.t === 'pads') { if (Array.isArray(m.L)) m.L.slice(0, 8).forEach(q => { if (q && typeof q === 'object') padMovil(q); }); }
+  else if (m.t === 'fire') { if (E.fase === 'ini') empieza(); else supermagia(m.i === undefined ? null : idMovil(m.i)); }
+  else if (m.t === 'pausa') E.pausa = !!m.v;
+  else if (m.t === 'jug') { E.jug = String(m.n || '').slice(0, 14); if (m.a !== undefined) ACT = m.a | 0; if (Array.isArray(m.ids) && m.ids.length > 1) { IDS = m.ids.slice(0, 4).map(v => v | 0); NOMS = (Array.isArray(m.v) ? m.v : []).slice(0, 4).map(v => String(v || '').slice(0, 14)); } } });
+
+/* ---------------- la cámara (lib/manos.js · MediaPipe en este equipo) ---------------- */
+const CAM = { msMax: 60, tP: 0, on: false, quiere: true, v: null, s: null, M: null, manos: null, cuerpo: null, res: null, pose: null, tV: -1, tH: 0, ms: 0, n: 0, est: '', J: [null, null, null, null], fil: {} };
+try { const c = JSON.parse(localStorage.getItem('MSGAME_RUNAS') || '{}'); if (c.cam === false) CAM.quiere = false; if (c.niv && NIV[c.niv]) E.niv = c.niv; } catch (e) {}
+const guarda = () => { try { localStorage.setItem('MSGAME_RUNAS', JSON.stringify({ cam: CAM.quiere, niv: E.niv })); } catch (e) {} };
+function estado(s) { CAM.est = s; $('est').textContent = s; }
+async function abreCam() {
+  if (CAM.s || !CAM.quiere) return; if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { estado(T('sinCam')); return; }
+  estado(T('abriendo')); let dev = ''; try { dev = (JSON.parse(localStorage.getItem('MSGAME_GESTOS') || '{}').col) || ''; } catch (e) {}
+  try { const q = { width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 60 } }; if (dev) q.deviceId = { ideal: dev };
+    CAM.s = await navigator.mediaDevices.getUserMedia({ video: q, audio: false }); }
+  catch (e) { CAM.s = null; estado(e && e.name === 'NotAllowedError' ? T('sinPermiso') : T('sinCam')); return; }
+  if (!CAM.quiere) { cierraCam(); return; }
+  const v = CAM.v = document.createElement('video'); v.muted = v.playsInline = true; v.srcObject = CAM.s; v.play().catch(() => {});
+  estado(T('cargando'));
+  try { CAM.M = CAM.M || await import('../lib/manos.js'); CAM.manos = CAM.manos || await CAM.M.manos(4); CAM.on = true; estado(T('ponte')); }
+  catch (e) { estado(T('errDet')); return; }
+  try { CAM.cuerpo = CAM.cuerpo || await CAM.M.cuerpo({ n: 4 }); } catch (e) { CAM.cuerpo = null; } }
+function cierraCam() { CAM.on = false; if (CAM.s) CAM.s.getTracks().forEach(t => t.stop()); CAM.s = null; CAM.v = null; CAM.res = null; CAM.pose = null; ['h0', 'h1', 'h2', 'h3'].forEach(k => { if (VAR[k]) { acabaTrazo(VAR[k]); delete VAR[k]; } }); CAM.J = [null, null, null, null]; }
+addEventListener('pagehide', cierraCam);
+const ZONA = (u, v) => [lim((u - .12) / .76, 0, 1), lim((v - .08) / .74, 0, 1)];
+function camara(now) {
+  const v = CAM.v; if (!CAM.on || !v || v.readyState < 2 || v.currentTime === CAM.tV) return; const paso = Math.max(28, Math.min(120, CAM.ms * 1.6)); if (now - CAM.tH < paso) return;
+  CAM.tV = v.currentTime; CAM.tH = now; const a = performance.now();
+  try { CAM.res = CAM.manos.detecta(v, now); } catch (e) { return; }
+  CAM.n++; if (CAM.cuerpo && CAM.n % 3 === 0 && CAM.ms < CAM.msMax) { try { CAM.pose = CAM.cuerpo.detecta(v, now); CAM.tP = now; } catch (e) { CAM.pose = null; } }
+  CAM.ms = CAM.ms ? CAM.ms * .9 + (performance.now() - a) * .1 : performance.now() - a;
+  const asp = v.videoWidth / (v.videoHeight || 1), L = CAM.res.multiHandLandmarks || [];
+  /* cada mano: la punta del dibujo es el punto medio entre pulgar e índice (no salta al juntar los dedos) */
+  const det = L.slice(0, 4).map(M => { const u = 1 - (M[4].x + M[8].x) / 2, w = (M[4].y + M[8].y) / 2; return { M, u, v: w }; });
+  const vivos = [0, 1, 2, 3].filter(q => CAM.J[q] && now - CAM.J[q].t < 500), par = [], libH = det.map((h, i) => i), libJ = vivos.slice(), cand = [];
+  det.forEach((h, i) => vivos.forEach(q => cand.push([Math.hypot(h.u - CAM.J[q].u, h.v - CAM.J[q].v), i, q]))); cand.sort((p, q) => p[0] - q[0]);
+  cand.forEach(([d, i, q]) => { if (d < .35 && libH.includes(i) && libJ.includes(q)) { par.push([det[i], q]); libH.splice(libH.indexOf(i), 1); libJ.splice(libJ.indexOf(q), 1); } });
+  libH.forEach(i => { const q = [0, 1, 2, 3].find(k => !vivos.includes(k) && !par.some(p => p[1] === k)); if (q !== undefined) par.push([det[i], q]); });
+  par.forEach(([h, q]) => { const j = CAM.J[q] || (CAM.J[q] = {}); j.u = h.u; j.v = h.v; j.t = now; j.M = h.M;
+    const id = 'h' + q, wv = varita(id, COLV[q]), F = CAM.fil[id] || (CAM.fil[id] = [new CAM.M.UnEuro(1.4, .03), new CAM.M.UnEuro(1.4, .03)]), [zx, zy] = ZONA(h.u, h.v);
+    wv.x = F[0].f(zx, now); wv.y = F[1].f(zy, now); wv.visto = now; wv.mano = true;
+    const pin = CAM.M.pellizco(h.M, asp, wv.down); if (pin && !wv.down) empiezaTrazo(wv); else if (!pin && wv.down) acabaTrazo(wv); else sigueTrazo(wv); });
+  [0, 1, 2, 3].forEach(q => { const id = 'h' + q, wv = VAR[id]; if (wv && now - wv.visto > 350) { acabaTrazo(wv); if (now - wv.visto > 1500) { delete VAR[id]; CAM.J[q] = null; if (CAM.fil[id]) CAM.fil[id].forEach(f => f.reset()); } } });
+  /* los dos brazos arriba (muñecas por encima de la nariz): supermagia */
+  if (CAM.pose && E.superE >= 1) CAM.pose.poses.forEach(P => { const ok = i => P[i] && (P[i].visibility === undefined || P[i].visibility > .5); if (ok(0) && ok(15) && ok(16) && P[15].y < P[0].y - .04 && P[16].y < P[0].y - .04) supermagia(); });
+  if (E.fase === 'ini') estado(L.length ? T('teVeo', { n: L.length }) : T('ponte')); }
+
+/* ---------------- el fondo (se pinta una vez por tamaño) ---------------- */
+/* v18.86 · escenario por capas, como un decorado de dibujos animados: cielo, montañas con el fiordo, y el claro del bosque en primer plano.
+   Entre capa y capa van los efectos vivos: la aurora y las nubes detrás de las montañas, el reflejo en el agua, el fuego de los braseros,
+   los glifos de los menhires que laten, la nieve y algún animal que cruza al fondo. */
+const CAPA = {}; ['cielo.webp', 'montes.webp', 'frente.webp', 'glifos.webp', 'agua.png'].forEach(f => { const im = new Image(); im.onload = () => { CAPA[f.split('.')[0]] = im; FONDO = null; }; im.src = '../juegos/runas/' + f + '?v=18.86'; });
+const FAUNA = {}; [['lobo', 'm-lobo-anim'], ['oso', 'oso-anim']].forEach(([k, u]) => { const im = new Image(); im.onload = () => { FAUNA[k] = im; }; im.src = '../juegos/hit3d/' + u + '.webp?v=18.86'; });
+let FONDO = null; const EST = Array.from({ length: 60 }, () => [Math.random(), Math.random() * .42, Math.random() * 1.6 + .6, Math.random() * TAU]);
+/* las capas, ya a la medida del lienzo (se rehacen al cambiar de tamaño) */
+function fondo() { const mk = (im, k) => { if (!im) return null; const c = document.createElement('canvas'); c.width = Math.max(2, W * DPR * k | 0); c.height = Math.max(2, H * DPR * k | 0); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c; };
+  FONDO = { cielo: mk(CAPA.cielo, 1.03), montes: mk(CAPA.montes, 1.07), frente: mk(CAPA.frente, 1), ag: document.createElement('canvas') }; FONDO.ag.width = 480; FONDO.ag.height = 270; }
+/* un rayo de cortina de aurora, de cada color */
+const RAYO_A = (() => { const mk = (f, h, l) => { const g = f.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, `hsla(${h + 110},100%,${l}%,0)`); g.addColorStop(.3, `hsla(${h + 60},100%,${l}%,.5)`); g.addColorStop(.78, `hsla(${h},100%,${l}%,1)`); g.addColorStop(1, `hsla(${h},100%,${l}%,0)`); return g; };
+  return [140, 165, 280].map(h => { const k = document.createElement('canvas'); k.width = 32; k.height = 128; const q = k.getContext('2d'); q.fillStyle = mk(q, h, 60); q.fillRect(0, 0, 32, 128); q.globalCompositeOperation = 'destination-in'; const m = q.createLinearGradient(0, 0, 32, 0); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(.5, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = m; q.fillRect(0, 0, 32, 128); return k; }); })();
+const AUR = [{ y: .36, a: .07, f: .9, v: .11, h: .3, c: 0, al: .36 }, { y: .27, a: .06, f: 1.4, v: -.08, h: .23, c: 1, al: .28 }, { y: .43, a: .05, f: 1.9, v: .15, h: .22, c: 2, al: .24 }];
+const auroraY = (b, u, t) => b.y + Math.sin(u * TAU * b.f + t * b.v * TAU) * b.a + Math.sin(u * TAU * b.f * 2.3 - t * b.v * 9 + b.c) * b.a * .35;
+/* la aurora se pinta en cualquier lienzo: en el cielo, del derecho; en el agua, del revés y aplastada */
+function aurora(c, t, w, h, y0, ky, al) { const N = 110, an = w / N * 5; AUR.forEach(b => { for (let i = 0; i <= N; i += (ky < 0 ? 2 : 1)) { const u = i / N, yb = auroraY(b, u, t), k = .55 + .45 * Math.sin(u * 37 + t * 1.7 + b.c * 2) * Math.sin(u * 11 - t * .9), hh = b.h * (.7 + .3 * Math.sin(u * 23 + t * .6 + b.c));
+    c.globalAlpha = b.al * lim(k, .12, 1) * al; const Y = y0 + (yb - hh) * h * ky, HH = hh * 1.12 * h * ky; c.drawImage(RAYO_A[b.c], u * w - an / 2, Math.min(Y, Y + HH), an * (ky < 0 ? 2 : 1), Math.abs(HH)); } }); c.globalAlpha = 1; }
+/* nubes: unas pocas, blandas, que cruzan despacio por detrás de las montañas */
+const NUBE = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const f = c.getContext('2d'); [[70, 56, 46], [120, 44, 52], [170, 54, 44], [210, 62, 30], [40, 64, 28], [140, 66, 40]].forEach(([X, Y, R0]) => { const g = f.createRadialGradient(X, Y, 0, X, Y, R0); g.addColorStop(0, 'rgba(120,150,190,.55)'); g.addColorStop(1, 'rgba(120,150,190,0)'); f.fillStyle = g; f.fillRect(0, 0, 256, 96); }); return c; })();
+const NUBES = [[.1, .2, .5, .011], [.55, .3, .38, .016], [.85, .14, .44, .008], [.33, .4, .3, .02]];
+/* el fuego de los braseros */
+const BRAS = [[.0605, .648], [.9365, .642]];
+const LLAMA = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const f = c.getContext('2d'), g = f.createRadialGradient(32, 38, 0, 32, 32, 30); g.addColorStop(0, 'rgba(255,250,200,1)'); g.addColorStop(.25, 'rgba(255,190,60,.9)'); g.addColorStop(.6, 'rgba(255,90,20,.45)'); g.addColorStop(1, 'rgba(255,60,0,0)'); f.fillStyle = g; f.fillRect(0, 0, 64, 64); return c; })();
+function fuego(t) { x.save(); x.globalCompositeOperation = 'lighter'; BRAS.forEach(([u, v], n) => { const X = u * W, Y = v * H, s = H * .05, pul = .75 + .25 * Math.sin(t * 9 + n * 2) * Math.sin(t * 5.3 + n);
+    const g = x.createRadialGradient(X, Y, 0, X, Y, H * .3); g.addColorStop(0, `rgba(255,150,50,${.2 * pul})`); g.addColorStop(.4, `rgba(255,110,30,${.07 * pul})`); g.addColorStop(1, 'rgba(255,90,20,0)'); x.fillStyle = g; x.fillRect(X - H * .3, Y - H * .3, H * .6, H * .6);
+    for (let i = 0; i < 9; i++) { const ph = (t * (1.1 + i * .13) + i * .37 + n * .5) % 1, sx = Math.sin(t * 7 + i * 2.1 + n) * s * .22 * (1 - ph) + Math.sin(i * 1.7) * s * .3 * (1 - ph), k = (1 - ph) * (.55 + .45 * Math.sin(i * 3.3)); x.globalAlpha = (1 - ph) * .7; x.drawImage(LLAMA, X + sx - s * k * .5, Y - ph * s * 1.9 - s * k * .9, s * k, s * k * 1.5); }
+    x.globalAlpha = 1; for (let i = 0; i < 6; i++) { const ph = (t * (.35 + i * .06) + i * .21 + n * .3) % 1; x.fillStyle = `rgba(255,${190 - ph * 90 | 0},70,${(1 - ph) * .9})`; const r0 = W / 900 * (1.4 - ph * .6); x.fillRect(X + Math.sin(ph * 9 + i * 2 + n) * s * .7, Y - s - ph * H * .16, r0, r0); } }); x.restore(); }
+/* la nieve que cae y los animales que cruzan por el fondo del claro */
+const COPOS = Array.from({ length: 46 }, () => [Math.random(), Math.random(), .4 + Math.random() * .9, Math.random() * TAU]);
+const BICHO = { t: 9, k: null, x: 0, d: 1, n: 0 };
+function fauna(t, dt) { if (E.pausa) dt = 0; if (!BICHO.k) { BICHO.t -= dt; if (BICHO.t <= 0 && (FAUNA.lobo || FAUNA.oso)) { BICHO.k = BICHO.n++ % 3 === 2 && FAUNA.oso ? 'oso' : (FAUNA.lobo ? 'lobo' : 'oso'); BICHO.d = Math.random() < .5 ? 1 : -1; BICHO.x = BICHO.d > 0 ? .19 : .81; } return; }
+  const im = FAUNA[BICHO.k], oso = BICHO.k === 'oso', hh = H * (oso ? .1 : .062), ww = hh * 1.5, v = oso ? .016 : .03; BICHO.x += BICHO.d * v * dt; if (BICHO.x < .18 || BICHO.x > .82) { BICHO.k = null; BICHO.t = R(14, 30); return; }
+  const fi = Math.floor(t * (oso ? 7 : 10)) % 12, X = BICHO.x * W, Y = H * (oso ? .715 : .705),   /* por las losas del fondo del claro, no por la orilla */ a = lim(Math.min(BICHO.x - .18, .82 - BICHO.x) * 30, 0, 1);
+  x.save(); x.globalAlpha = a; x.filter = 'brightness(.5) saturate(.6)'; x.translate(X, Y); x.scale(-BICHO.d, 1); x.drawImage(im, fi * 300, 0, 300, 200, -ww / 2, -hh * .93, ww, hh); x.restore(); }
+/* falso 3D: el claro y el juego no se mueven; lo de detrás se desliza según por dónde anda la varita (y un vaivén lento), más cuanto más cerca está */
+let PAN = 0; const LINEA = () => H * .84;
+function pintaFondo(t, dt) { if (!FONDO) fondo(); const F = FONDO; let px = 0, pn = 0; const ah = performance.now(); Object.values(VAR).forEach(v => { if (ah - v.visto < 2500) { px += v.x - .5; pn++; } });
+  PAN += ((pn ? lim(px / pn * 2, -1, 1) : 0) * .8 + Math.sin(t * .13) * .2 - PAN) * Math.min(1, (dt || .016) * 2.2); const mx = -W * .035 - PAN * W * .026, my = -H * .028, cx = -W * .015 - PAN * W * .007;
+  if (F.cielo) x.drawImage(F.cielo, cx, -H * .01, W * 1.03, H * 1.03); else { x.fillStyle = '#06122a'; x.fillRect(0, 0, W, H); }
+  x.save(); x.globalCompositeOperation = 'lighter'; EST.forEach(([a, b, s, p]) => { x.fillStyle = `rgba(255,255,255,${.25 + .45 * Math.sin(t * s + p)})`; x.fillRect(a * W, b * H, s * W / 900, s * W / 900); });
+  x.translate(-PAN * W * .011, 0); aurora(x, t, W * 1.03, H, 0, 1, E.flash > 0 ? 1.4 : 1); x.restore();
+  NUBES.forEach(([u, v, s, vel], i) => { const X = ((u + t * vel) % 1.4 - .2) * W - PAN * W * .016; x.globalAlpha = .5; x.drawImage(NUBE, X - s * W / 2, v * H, s * W, s * W * .3); }); x.globalAlpha = 1;
+  if (F.montes) x.drawImage(F.montes, mx, my, W * 1.07, H * 1.07);
+  /* el agua, viva: el reflejo de la aurora del revés y unas ondas de luz, solo donde hay agua */
+  if (CAPA.agua) { const c = F.ag, q = c.getContext('2d'), w = c.width, h = c.height; q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, w, h); q.globalCompositeOperation = 'lighter'; aurora(q, t, w, h, h * .56 + h * .5 * .42, -.42, 1.5);
+    for (let i = 0; i < 26; i++) { const yy = h * (.56 + .013 * i + .004 * Math.sin(t * 1.3 + i)), ph = (t * (.05 + (i % 5) * .012) + i * .137) % 1; q.fillStyle = `rgba(190,255,240,${.1 + .12 * Math.sin(t * 2 + i * 1.7)})`; q.fillRect(w * (.3 + .4 * ph) + Math.sin(i * 7) * w * .1, yy, w * (.02 + .03 * Math.abs(Math.sin(i * 3.1 + t * .7))), 1); }
+    q.globalCompositeOperation = 'destination-in'; q.drawImage(CAPA.agua, 0, 0, w, h); x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .8; x.drawImage(c, mx, my, W * 1.07, H * 1.07); x.restore(); }
+  if (F.frente) x.drawImage(F.frente, 0, 0, W, H);
+  fauna(t, dt || 0); fuego(t);
+  if (CAPA.glifos) { x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = lim(.3 + .22 * Math.sin(t * 1.3) + VK.h * .7 + (E.flash > 0 ? .5 : 0), 0, 1); x.drawImage(CAPA.glifos, 0, 0, W, H); x.restore(); }
+  x.save(); x.fillStyle = 'rgba(235,245,255,.75)'; COPOS.forEach(([a, b, s, p]) => { const yy = (b + t * .03 * s) % 1, xx = (a + Math.sin(t * .4 + p) * .012 + t * .004) % 1; x.fillRect(xx * W, yy * H, s * W / 700, s * W / 700); }); x.restore();
+  /* el círculo mágico del suelo, con el cristal en el centro */
+  const cy = LINEA() + H * .07; x.save(); x.translate(W / 2, cy); x.scale(1, .22); x.rotate(t * .15); x.globalCompositeOperation = 'lighter'; x.strokeStyle = 'rgba(126,249,255,.85)'; x.lineWidth = W * .0028; x.shadowColor = '#3bf3ff'; x.shadowBlur = 18;
+  [.36, .3].forEach(k => { x.beginPath(); x.arc(0, 0, W * k, 0, TAU); x.stroke(); }); for (let i = 0; i < 12; i++) { x.save(); x.rotate(i * TAU / 12); x.translate(W * .33, 0); x.rotate(Math.PI / 2); glifo(x, TODAS[i % 6], 0, 0, W * .03, 'rgba(190,250,255,.7)', W * .002); x.restore(); } x.restore();
+  x.save(); x.setLineDash([W * .01, W * .008]); x.strokeStyle = `rgba(255,80,140,${.25 + .15 * Math.sin(t * 3)})`; x.lineWidth = 2; x.beginPath(); x.moveTo(0, LINEA()); x.lineTo(W, LINEA()); x.stroke(); x.restore(); }
+/* v18.82 · el vikingo sabio, vivo: modelo con esqueleto que respira, camina hasta ponerse bajo la runa que más aprieta, habla con las manos cuando Mevi avisa y alza el báculo con cada hechizo.
+   Mientras carga (o si el equipo no puede con el 3D) sale su estampa de siempre. */
+const VIK = new Image(); VIK.src = '../juegos/hit3d/vikingo-habla.webp?v=18.66'; let vikT = 0;
+const V3 = window.VIKINGO3D ? VIKINGO3D.crea({ px: 460, contra: 0x5dffc0, contraI: 1.5, cielo: 0xbfd8ff, suelo: 0x243650 }) : { listo: false };
+const VK = { x: 0, vx: 0, h: 0, lado: 1 };
+function vikingo(t, dt) { if (E.fase === 'ini') return; const Yp = LINEA() + H * .045;
+  if (V3.listo) { const c = W / 2, m0 = H * .17, m1 = H * .62; if (!VK.x) VK.x = c + H * .24;
+    /* va hacia la runa más baja, sin pisar el cristal */
+    let ob = null; E.enem.forEach(o => { if (!o.jefe && o.y > H * .04 && (!ob || o.y > ob.y)) ob = o; });
+    let obj = VK.x; if (ob && E.fase === 'juego' && !E.pausa) { const d = ob.x - c; VK.lado = Math.abs(d) > H * .05 ? Math.sign(d) : VK.lado; obj = c + VK.lado * lim(Math.abs(d), m0, m1); } else obj = c + VK.lado * lim(Math.abs(VK.x - c), m0, m1);
+    const dx = obj - VK.x, vmax = H * .26, paso = lim(dx, -vmax * dt, vmax * dt); VK.vx = Math.abs(dx) > H * .012 ? paso / (vmax * dt || 1) : 0; if (VK.vx) VK.x += paso;
+    VK.h = Math.max(0, VK.h - dt * 1.8); const hh = H * .215;
+    x.save(); x.fillStyle = 'rgba(0,10,25,.4)'; x.beginPath(); x.ellipse(VK.x, Yp, hh * .3, hh * .06, 0, 0, TAU); x.fill(); x.restore();
+    V3.pinta(x, VK.x, Yp, hh, { dt, vx: VK.vx, habla: !!E.mevi, hechizo: VK.h, mira: -VK.lado * .4 });   /* de pie, de tres cuartos hacia el claro: ya no va girándose detrás de cada runa */ return; }
+  if (!VIK.complete || !VIK.naturalWidth) return; vikT = E.mevi ? vikT + dt : 0; const hh = H * .24, ww = hh * 240 / 300, X = W / 2 + H * .24, fi = E.mevi ? Math.floor(vikT / 3.97 * 12) % 12 : 0;
+  x.save(); x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(X, Yp, hh * .26, hh * .05, 0, 0, 6.283); x.fill(); x.translate(X, Yp); x.scale(1, 1 + Math.sin(t * 1.6) * .006); x.drawImage(VIK, fi * 240, 0, 240, 300, -ww * .5, -hh * .91, ww, hh); x.restore(); }
+function cristal(t) { const X = W / 2, Y = LINEA() + H * .02, s = H * .07, k = E.vidas / NIV[E.niv].vidas;
+  x.save(); x.translate(X, Y + Math.sin(t * 2) * s * .06); x.shadowColor = '#7ef9ff'; x.shadowBlur = s * (.6 + .4 * Math.sin(t * 3)); const g = x.createLinearGradient(0, -s, 0, s); g.addColorStop(0, '#e9feff'); g.addColorStop(.5, `hsl(${190 + (1 - k) * 160},90%,60%)`); g.addColorStop(1, '#3a1a8a');
+  x.fillStyle = g; x.beginPath(); x.moveTo(0, -s); x.lineTo(s * .45, -s * .2); x.lineTo(s * .3, s * .7); x.lineTo(0, s); x.lineTo(-s * .3, s * .7); x.lineTo(-s * .45, -s * .2); x.closePath(); x.fill();
+  x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.moveTo(0, -s); x.lineTo(s * .12, -s * .2); x.lineTo(0, s * .8); x.lineTo(-s * .2, -s * .2); x.fill(); x.restore();
+  for (let i = 0; i < NIV[E.niv].vidas; i++) { const vx = X + (i - (NIV[E.niv].vidas - 1) / 2) * s * .5, vy = Y + s * 1.25; x.fillStyle = i < E.vidas ? '#7ef9ff' : 'rgba(255,255,255,.15)'; x.beginPath(); x.moveTo(vx, vy - s * .14); x.lineTo(vx + s * .1, vy); x.lineTo(vx, vy + s * .14); x.lineTo(vx - s * .1, vy); x.fill(); } }
+
+/* ---------------- cuerpos de neón: cada jugador se ve dentro de la pantalla como un espíritu de luz (sus 33 puntos, nunca la imagen) ---------------- */
+const HUESOS = [[11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 25], [25, 27], [24, 26], [26, 28], [15, 19], [16, 20]];
+function siluetas(now) { const P = CAM.pose; if (!P || !P.poses || !P.poses.length || now - CAM.tP > 900) return; const ve = (L, i) => L[i] && (L[i].visibility === undefined || L[i].visibility > .45);
+  const pt = (L, i) => [((1 - L[i].x) - .12) / .76 * W, (L[i].y - .08) / .74 * H];
+  x.save(); x.globalCompositeOperation = 'lighter'; x.lineCap = x.lineJoin = 'round';
+  P.poses.forEach((L, k) => { if (!ve(L, 11) || !ve(L, 12)) return; const col = COLV[k % 4], [a, b] = [pt(L, 11), pt(L, 12)], hw = Math.hypot(a[0] - b[0], a[1] - b[1]), lw = lim(hw * .06, H * .005, H * .016);
+    /* el tronco, relleno muy suave */
+    if (ve(L, 23) && ve(L, 24)) { const c = pt(L, 24), d = pt(L, 23); x.fillStyle = col; x.globalAlpha = .05; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineTo(c[0], c[1]); x.lineTo(d[0], d[1]); x.closePath(); x.fill(); }
+    [[lw * 3, .08], [lw, .3], [lw * .3, .6]].forEach(([w, al], i) => { x.globalAlpha = al; x.strokeStyle = i === 2 ? '#fff' : col; x.lineWidth = w; x.shadowColor = col; x.shadowBlur = i === 0 ? lw * 2 : 0;
+      x.beginPath(); HUESOS.concat([[11, 12], [23, 24]]).forEach(([p, q]) => { if (!ve(L, p) || !ve(L, q)) return; const u = pt(L, p), v = pt(L, q); x.moveTo(u[0], u[1]); x.lineTo(v[0], v[1]); }); x.stroke(); });
+    if (ve(L, 0)) { const n = pt(L, 0); x.globalAlpha = .35; x.strokeStyle = col; x.lineWidth = lw * .5; x.shadowColor = col; x.shadowBlur = lw * 2; x.beginPath(); x.arc(n[0], n[1], hw * .38, 0, TAU); x.stroke(); x.globalAlpha = .05; x.fillStyle = col; x.fill(); } });
+  x.restore(); }
+/* ---------------- dibujo ---------------- */
+/* v18.82 · las runas ya no las trae nadie: caen de la aurora envueltas en su luz, con un reguero de polvo mágico que baja del cielo */
+function sombra(o, t) { const b = Math.sin(t * 2 + o.ph) * o.r * .08, X = o.x + Math.sin(t * 1.3 + o.ph) * o.r * .25, Y = o.y + b, r = o.r * (1 + o.golpe * .4), k0 = o.runas[0], col = k0 ? RUNAS[k0].col : '#fff';
+  x.save(); x.globalCompositeOperation = 'lighter';
+  /* el haz y el polvo que bajan de la aurora */
+  const yA = H * .16, hz = x.createLinearGradient(0, yA, 0, Y); hz.addColorStop(0, `hsla(${o.hue},100%,65%,0)`); hz.addColorStop(1, `hsla(${o.hue},100%,65%,${o.jefe ? .16 : .22})`); x.fillStyle = hz; x.beginPath(); x.moveTo(X - r * .25, yA); x.lineTo(X + r * .25, yA); x.lineTo(X + r * .95, Y); x.lineTo(X - r * .95, Y); x.fill();
+  const NP = o.jefe ? 90 : 46; for (let i = 0; i < NP; i++) { const u = (i / NP + t * (.16 + (i % 5) * .035) + o.ph) % 1, py = yA + (Y - yA) * u, an = r * (.3 + .75 * u), px = X + Math.sin(u * 11 + i * 2.4 + o.ph) * an, s = (W / 760) * (1 + (i % 3)) * (.55 + u), al = Math.min(1, u * 5) * (.35 + .65 * Math.abs(Math.sin(t * 5 + i)));
+    x.globalAlpha = al; x.fillStyle = i % 4 === 0 ? '#fff' : `hsl(${o.hue + (i % 7) * 12 - 30},100%,72%)`; x.fillRect(px, py, s, s); }
+  x.globalAlpha = 1; const g = x.createRadialGradient(X, Y, 0, X, Y, r * 1.9); g.addColorStop(0, `hsla(${o.hue},100%,70%,.7)`); g.addColorStop(.45, `hsla(${o.hue + 40},100%,55%,.25)`); g.addColorStop(1, `hsla(${o.hue},100%,50%,0)`); x.fillStyle = g; x.beginPath(); x.arc(X, Y, r * 1.9, 0, TAU); x.fill();
+  /* cintas de luz que la envuelven */
+  x.lineCap = 'round'; for (let i = 0; i < (o.jefe ? 5 : 3); i++) { const a0 = t * (1.3 + i * .4) * (i % 2 ? -1 : 1) + o.ph + i * 2.1, rr = r * (1.12 + i * (o.jefe ? .16 : .13)); x.strokeStyle = `hsla(${o.hue + i * 35},100%,70%,.6)`; x.lineWidth = r * .09; x.beginPath(); x.ellipse(X, Y, rr, rr * (.45 + .2 * Math.sin(t + i)), a0 * .35, a0, a0 + 2.1); x.stroke(); }
+  x.restore();
+  /* la runa: la primera, grande, dentro de la luz */
+  x.save(); x.translate(X, Y); x.fillStyle = o.golpe > 0 ? 'rgba(255,255,255,.9)' : 'rgba(6,14,34,.82)'; x.strokeStyle = col; x.lineWidth = Math.max(2, r * .07); x.shadowColor = col; x.shadowBlur = r * .5; x.beginPath(); x.arc(0, 0, r * .92, 0, TAU); x.fill(); x.stroke(); x.restore();
+  if (o.jefe) { x.save(); x.translate(X, Y); x.rotate(-t * .4); for (let i = 0; i < 10; i++) { x.save(); x.rotate(i * TAU / 10); x.translate(r * 1.32, 0); x.rotate(Math.PI / 2); glifo(x, TODAS[i % 6], 0, 0, r * .2, 'rgba(210,255,240,.7)', r * .022); x.restore(); } x.restore(); }
+  if (k0) glifo(x, k0, X, Y, r * (o.jefe ? .95 : 1.25), null, r * (o.jefe ? .1 : .14), 1);
+  /* las que vienen detrás, en burbujas encima (en la tormenta, la fila entera arriba) */
+  const cola = o.jefe ? o.runas : o.runas.slice(1), n = cola.length, s = o.jefe ? H * .075 : H * .04, y0 = o.jefe ? H * .2 : Y - r * 1.55, xc = o.jefe ? W / 2 : X;
+  cola.forEach((k, i) => { const cx = xc + (i - (n - 1) / 2) * s * 1.15, pri = o.jefe && i === 0; x.save(); x.fillStyle = pri ? 'rgba(6,14,34,.9)' : 'rgba(6,14,34,.6)'; x.strokeStyle = pri ? RUNAS[k].col : 'rgba(255,255,255,.25)'; x.lineWidth = 2; x.beginPath(); x.arc(cx, y0, s * .56, 0, TAU); x.fill(); x.stroke(); x.restore();
+    glifo(x, k, cx, y0, s * .8, null, s * .1, pri ? 1 : .5); });
+  if (o.jefe) { x.save(); x.font = `${H * .034}px LG`; x.textAlign = 'center'; x.fillStyle = '#b6ffe6'; x.shadowColor = '#2bffb0'; x.shadowBlur = 16; x.fillText(T('jefe'), W / 2, H * .125); x.restore(); } }
+function trazo(P, col, a, w) { if (P.length < 2) return; x.save(); x.globalCompositeOperation = 'lighter'; x.lineCap = x.lineJoin = 'round'; x.globalAlpha = a;
+  [[w * 3.2, .25], [w * 1.6, .6], [w * .55, 1]].forEach(([lw, al], i) => { x.strokeStyle = i === 2 ? '#fff' : col; x.globalAlpha = a * al; x.shadowColor = col; x.shadowBlur = i === 0 ? w * 3 : 0; x.lineWidth = lw; x.beginPath(); P.forEach(([u, v], j) => { if (j) x.lineTo(u * W, v * H); else x.moveTo(u * W, v * H); }); x.stroke(); }); x.restore(); }
+function rayo(r) { const a = 1 - r.t / .35; if (a <= 0) return; x.save(); x.globalCompositeOperation = 'lighter'; x.strokeStyle = r.col; x.shadowColor = r.col; x.shadowBlur = 20; x.lineWidth = H * .006 * a + 1; x.beginPath(); x.moveTo(r.x0, r.y0);
+  for (let i = 1; i < 10; i++) { const k = i / 10; x.lineTo(r.x0 + (r.x1 - r.x0) * k + R(-1, 1) * H * .025, r.y0 + (r.y1 - r.y0) * k + R(-1, 1) * H * .025); } x.lineTo(r.x1, r.y1); x.stroke(); x.restore(); }
+function hud() { const s = H * .045; x.save(); x.font = `${s}px LG`; x.textAlign = 'left'; x.fillStyle = '#fff'; x.shadowColor = '#b46bff'; x.shadowBlur = 12; x.fillText(String(E.pts).padStart(6, '0'), W * .02, H * .07);
+  x.textAlign = 'right'; const q = Math.max(0, Math.ceil(DUR - E.t)); x.fillStyle = q <= 10 ? '#ff5a7a' : '#fff'; x.fillText(Math.floor(q / 60) + ':' + String(q % 60).padStart(2, '0'), W * .98, H * .07);
+  if (E.combo > 1 && E.comboT > 0) { x.textAlign = 'left'; x.fillStyle = '#ffd23f'; x.font = `${s * .7}px LG`; x.fillText(T('combo') + ' ×' + Math.min(5, E.combo), W * .02, H * .125); }
+  /* barra de supermagia */
+  const bw = W * .22, bx = W - bw - W * .02, by = H * .1; x.shadowBlur = 0; x.fillStyle = 'rgba(255,255,255,.1)'; x.fillRect(bx, by, bw, H * .014); const g = x.createLinearGradient(bx, 0, bx + bw, 0); g.addColorStop(0, '#3bf3ff'); g.addColorStop(1, '#ff3bd4'); x.fillStyle = g; x.fillRect(bx, by, bw * E.superE, H * .014);
+  if (E.superE >= 1) { x.textAlign = 'right'; x.font = `${s * .5}px LG`; x.fillStyle = `rgba(255,255,255,${.6 + .4 * Math.sin(E.t * 8)})`; x.fillText(T('superMagia'), bx + bw, by + H * .05); } x.restore(); }
+function cursores(now) { Object.values(VAR).forEach(v => { if (v.id === 'raton' && !v.down && now - v.visto > 2500) return; if (now - v.visto > 1500) return; const X = v.x * W, Y = v.y * H, r = H * (v.down ? .016 : .011);
+  x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = v.col; x.shadowColor = v.col; x.shadowBlur = v.down ? 26 : 10; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill(); x.strokeStyle = v.col; x.lineWidth = 2; x.beginPath(); x.arc(X, Y, r * 1.9 + Math.sin(now / 150) * r * .3, 0, TAU); x.stroke(); x.restore(); }); }
+
+/* ---------------- el bucle ---------------- */
+let ult = performance.now();
+function tick(now) { requestAnimationFrame(tick); musicaSigue(); const dt = Math.min(.05, (now - ult) / 1000); ult = now; camara(now); if (!W) tam();
+  if (E.fase === 'juego' && !E.pausa) paso(dt);
+  const t = now / 1000; x.save(); if (E.sacude > 0) { E.sacude -= dt; x.translate(R(-1, 1) * H * .012 * E.sacude, R(-1, 1) * H * .012 * E.sacude); }
+  pintaFondo(t, dt); if (E.fase !== 'ini') siluetas(now);
+  vikingo(t, dt); E.enem.forEach(o => sombra(o, t)); cristal(t);
+  E.trazos = E.trazos.filter(r => (r.t += dt) < .7); E.trazos.forEach(r => trazo(r.P, r.col, 1 - r.t / .7, H * .008));
+  Object.values(VAR).forEach(v => { if (v.down) trazo(v.pts, v.col, 1, H * .008); });
+  E.rayos = E.rayos.filter(r => (r.t += dt) < .35); E.rayos.forEach(rayo);
+  E.part = E.part.filter(p => (p.t += dt) < p.d); x.save(); x.globalCompositeOperation = 'lighter'; E.part.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += H * .3 * dt; x.globalAlpha = 1 - p.t / p.d; x.fillStyle = p.col; x.fillRect(p.x, p.y, p.r, p.r); }); x.restore();
+  E.textos = E.textos.filter(o => (o.t += dt) < (o.g ? .8 : 1.3)); E.textos.forEach(o => { const a = 1 - o.t / (o.g ? .8 : 1.3); if (o.g) { glifo(x, o.g, o.x, o.y - o.t * H * .05, H * (.12 + o.t * .1), o.gris ? '#9aa1b4' : null, H * .012, o.gris ? a * .7 : a); return; }
+    x.save(); x.globalAlpha = a; x.font = `${H * .045 * o.k}px LG`; x.textAlign = 'center'; x.fillStyle = o.col; x.shadowColor = o.col; x.shadowBlur = 14; x.fillText(o.s, o.x, o.y - o.t * H * .06); x.restore(); });
+  if (E.fase === 'fin' && EMB && (E.tFin += dt) > 1.1) { const a = Math.min(1, (E.tFin - 1.1) / .6); x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = 'rgba(0,10,20,.9)'; x.shadowBlur = H * .02; x.fillStyle = '#ffd23f'; x.font = `${H * .1}px UA, LG, sans-serif`; x.fillText(T('fin'), W / 2, H * .36); x.fillStyle = '#eafcff'; x.font = `${H * .06}px UA, LG, sans-serif`; x.fillText(E.pts + ' ' + T('puntos'), W / 2, H * .48); if (E.mvp && E.mvp.L[0]) { const cabe = (t2, px, fam, y) => { x.font = px + 'px ' + fam; const tw = x.measureText(t2).width; if (tw > W * .92) x.font = (px * W * .92 / tw) + 'px ' + fam; x.fillText(t2, W / 2, y); }; x.fillStyle = '#ffd23f'; cabe('👑 ' + T('mvp', { n: E.mvp.L.filter(q => q.puesto === 1 || q === E.mvp.L[0]).map(q => q.n).join(' · ') }), H * .045, 'UA, LG, sans-serif', H * .57); x.fillStyle = '#eafcff'; cabe(E.mvp.L.slice(0, 4).map(q => q.n + ' ' + q.pts).join('   ·   '), H * .032, 'LG, sans-serif', H * .64); } x.restore(); }   /* v36.0 · MVP y puntos de cada varita */
+  if (E.fase === 'juego' || E.fase === 'fin') hud(); cursores(now);
+  if (E.flash > 0) { E.flash -= dt * 1.5; x.fillStyle = `rgba(255,255,255,${Math.max(0, E.flash) * .7})`; x.fillRect(0, 0, W, H); }
+  if (E.mevi) { E.mevi.t += dt; const a = Math.min(1, E.mevi.t * 4, (E.mevi.d - E.mevi.t) * 2); if (a <= 0) E.mevi = null; else subtitulo(E.mevi.s, a); }
+  if (E.fase === 'cuenta') { const k = 3 - Math.floor(E.cuenta); x.save(); x.font = `${H * .3}px LG`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ffd23f'; x.shadowColor = '#ff9d00'; x.shadowBlur = 30; x.globalAlpha = 1 - (E.cuenta % 1); x.fillText(k > 0 ? String(k) : T('ya'), W / 2, H * .45); x.restore();
+    E.cuenta += dt; if (E.cuenta >= 3.6) { E.fase = 'juego'; di('m_ini', 4); } }
+  if (E.pausa) { x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(0, 0, W, H); x.font = `${H * .1}px LG`; x.textAlign = 'center'; x.fillStyle = '#fff'; x.fillText('II', W / 2, H / 2); }
+  x.restore(); if (E.fase === 'ini') previa(); }
+function paso(dt) { E.t += dt; if (E.comboT > 0) { E.comboT -= dt; if (E.comboT <= 0) E.combo = 0; }
+  const ritmo = NIV[E.niv].ritmo * Math.min(NIV[E.niv].tope, 0.55 + E.t / 70),   /* v18.64 · el ritmo ya no crece sin tope */ hayJefe = E.enem.some(o => o.jefe);
+  E.sigue -= dt * (hayJefe ? .45 : 1); if (E.sigue <= 0 && E.t < DUR - 4) { nuevaSombra(); E.sigue = R(1.6, 2.8) / ritmo; }
+  if (E.jefes < JEFES.length && E.t >= JEFES[E.jefes]) { E.jefes++; nuevoJefe(); if (E.jefes === JEFES.length) E.ultima = true; musicaTormenta(E.jefes === JEFES.length); }
+  if (!E.nuevas && (E.t > 45 || E.niv === 'dificil') && E.t > 3) { E.nuevas = true; if (!E.mevi) di('m_nuevas', 3.5); }
+  E.enem.forEach(o => { o.t += dt; o.golpe = Math.max(0, o.golpe - dt); o.y += (o.jefe && o.y < H * .36 ? H * .25 : o.vy) * dt; if (o.y + o.r * .7 >= LINEA() && !o.muerta) { o.muerta = true; E.vidas -= o.jefe ? 2 : 1; E.sacude = .6; SFX.ay(); di('m_ay', 2); for (let i = 0; i < 50; i++) chispa(o.x, LINEA(), '#ff5a7a', 2); } });
+  E.enem = E.enem.filter(o => !o.muerta);
+  if (E.vidas <= 0 || E.t >= DUR) acaba(); }
+
+/* ---------------- fases ---------------- */
+function previa() { const c = $('cvCam'), q = c.getContext('2d'), w = c.width, h = c.height; q.fillStyle = '#05030c'; q.fillRect(0, 0, w, h);
+  const v = CAM.v; if (v && v.readyState >= 2) { q.save(); q.translate(w, 0); q.scale(-1, 1); q.globalAlpha = .55; q.drawImage(v, 0, 0, w, h); q.restore(); }
+  else { q.fillStyle = 'rgba(255,255,255,.45)'; q.font = '600 18px BSC,sans-serif'; q.textAlign = 'center'; q.fillText(CAM.quiere ? '…' : T('camNo'), w / 2, h / 2); }
+  const L = (CAM.res && CAM.res.multiHandLandmarks) || []; q.lineWidth = 2; L.forEach((M, k) => { q.strokeStyle = COLV[k % 4]; CAM.M.CONEX_MANO.forEach(([a, b]) => { q.beginPath(); q.moveTo((1 - M[a].x) * w, M[a].y * h); q.lineTo((1 - M[b].x) * w, M[b].y * h); q.stroke(); }); }); }
+function niveles() { $('niveles').innerHTML = ['facil', 'normal', 'dificil'].map(k => `<button class="sec${E.niv === k ? ' on' : ''}" data-n="${k}" style="font-size:calc(var(--u)*1.2);padding:calc(var(--u)*.6) calc(var(--u)*1)">${T(k)}</button>`).join('');
+  $('niveles').querySelectorAll('button').forEach(b => b.onclick = () => { E.niv = b.dataset.n; guarda(); niveles(); }); }
+function botonCam() { const b = $('bCam'); b.textContent = T(CAM.quiere ? 'camSi' : 'camNo'); b.classList.toggle('on', CAM.quiere); }
+function leyenda() { $('leyenda').innerHTML = TODAS.map(k => `<div class="runa"><canvas width="120" height="120" data-r="${k}"></canvas><b>${T('r_' + k)}</b></div>`).join('');
+  $('leyenda').querySelectorAll('canvas').forEach(c => glifo(c.getContext('2d'), c.dataset.r, 60, 60, 96, null, 9)); }
+function inicio() { E.fase = 'ini'; musicaMenu(); $('ini').classList.add('on'); $('fin').classList.remove('on'); leyenda(); niveles(); botonCam(); if (CAM.quiere) abreCam(); else estado(T('sinCam')); setTimeout(() => $('bJugar').focus(), 50); }
+function empieza() { try { MSCRED.quita(); } catch (e) {} ac(); musica(); Object.assign(E, { fase: 'cuenta', cuenta: 0, t: 0, pts: 0, ind: {}, vidas: NIV[E.niv].vidas, combo: 0, comboT: 0, superE: 0, superAv: false, enem: [], part: [], trazos: [], rayos: [], textos: [], jefes: 0, sigue: 1.5, nuevas: false, ultima: false, mevi: null, pausa: false });
+  $('ini').classList.remove('on'); $('fin').classList.remove('on'); manda({ t: 'pts', v: 0 }); }
+function acaba() { if (E.fase !== 'juego') return; E.fase = 'fin'; try { MSCRED.ficha(LG, { titulo: 'RUNAS', puntos: E.pts, fuente: 'UA,serif', color: '#8fe9ff', color2: '#eaf6ff', con: { es: ['El vikingo sabio'], en: ['The wise Viking'], ca: ['El víking savi'] }, refs: { es: ['Las runas del futhark antiguo', 'Las auroras boreales y los fiordos del norte', 'Las piedras rúnicas escandinavas'], en: ['The runes of the Elder Futhark', 'The northern lights and the fjords of the north', 'The Scandinavian runestones'], ca: ['Les runes del futhark antic', 'Les aurores boreals i els fiords del nord', 'Les pedres rúniques escandinaves'] }, modelos: ['Vikingo sabio, lobo y oso · mediaservi'], ilus: ['mediaservi'], musica: ['«Epic Eagle Flight» · juliush · Pixabay', '«The Northmen Saga» · onecinematicstudio · Pixabay'], fx: ['coghezzi · universfield · dragon-studio · Pixabay'], fuentes: ['Uncial Antiqua · Astigmatic (OFL)', 'Luckiest Guy · Astigmatic (Apache 2.0)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}   /* v23.6 · títulos de crédito finales */
+  /* v18.89 · la música de cierre se oye entera: dentro de la consola el juego espera a que acabe (o la funde a los diez segundos) antes de dar paso a la clasificación */
+  const mf = MACT; if (mf) { mf.final(); MACT = null; } else paraMusica();
+  Object.values(VAR).forEach(acabaTrazo); texto(T('fin'), W / 2, H * .45, '#ffd23f', 2.4); E.tFin = 0;
+  E.mvp = mvp(); const sale = () => { if (EMB) manda({ t: 'fin', v: E.pts, ps: psFin() }); else { $('finPts').textContent = E.pts + ' ' + T('puntos') + (E.mvp && E.mvp.L[0] ? ' · ' + T('mvp', { n: E.mvp.L.filter(q => q.puesto === 1 || q === E.mvp.L[0]).map(q => q.n).join(' · ') }) + ' 👑' : ''); $('fin').classList.add('on'); $('bOtra').focus(); } };
+  if (!EMB || !mf) return setTimeout(sale, 2600);
+  const t0 = performance.now(); (function mira() { const s = (performance.now() - t0) / 1000; if (s > 2.6 && !mf.suena()) return setTimeout(sale, 500); if (s > 10.5) { mf.para(1.3); return setTimeout(sale, 1400); } setTimeout(mira, 150); })(); }
+$('bJugar').onclick = empieza; $('bOtra').onclick = () => inicio(); $('bSal').onclick = () => { if (EMB) manda({ t: 'sal' }); else inicio(); };
+$('bCam').onclick = () => { CAM.quiere = !CAM.quiere; guarda(); botonCam(); if (CAM.quiere) abreCam(); else { cierraCam(); estado(T('sinCam')); } };
+{ const md = (location.search.match(/[?&]modo=(\w+)/) || [])[1]; if (md && NIV[md]) E.niv = md; }
+tam(); inicio(); requestAnimationFrame(tick);
+/* v24.0 · MODO DEMO: la consola pregunta aquí adónde apuntaría un buen jugador (0..1) y si lleva el trazo pulsado. Traza la primera runa del espectro que va más abajo */
+{ let B = null; window.MSBOT = () => { const n = performance.now(), en = (p, d) => ({ x: .39 + p[0] * .22, y: .34 + p[1] * .36, d: d ? 1 : 0, f: 0 });
+  if (E.fase === 'ini') { B = null; return { x: .5, y: .5, f: 1, cada: 2500 }; }
+  if (E.fase !== 'juego') { B = null; return { x: .5, y: .55, f: 0 }; }
+  if (!B) { let o = null; E.enem.forEach(q => { if (q.runas && q.runas.length && q.y > 0 && (!o || q.y > o.y)) o = q; }); if (!o) return { x: .5, y: .55, f: 0 };
+    const k = o.runas[0], P = k === 'O' || !RUNAS[k] || !RUNAS[k].p ? Array.from({ length: 29 }, (_, i) => [.5 + Math.cos(-Math.PI / 2 + i / 28 * TAU) * .5, .5 + Math.sin(-Math.PI / 2 + i / 28 * TAU) * .5]) : RUNAS[k].p; B = { P, t0: n + 260 }; }
+  const P = B.P, u = (n - B.t0) / 720; if (u < 0) return en(P[0], 0); if (u >= 1) { if (u > 1.35) B = null; return en(P[P.length - 1], 0); }
+  const f = u * (P.length - 1), i = Math.min(P.length - 2, Math.floor(f)), t = f - i; return en([P[i][0] + (P[i + 1][0] - P[i][0]) * t, P[i][1] + (P[i + 1][1] - P[i][1]) * t], 1); }; }
+/* para las pruebas: dibujar un trazo con puntos (0–1) como si fuera una varita */
+window.RUNAS = { E, CAM, reconoce, prueba(P, id) { const v = varita(id || 'prueba', '#fff'); [v.x, v.y] = P[0]; empiezaTrazo(v); P.slice(1).forEach(p => { [v.x, v.y] = p; sigueTrazo(v); }); acabaTrazo(v); }, empieza, supermagia };
+</script>
+<!-- v24.3 · de pie, el juego quedaba en una franja pequeña: aviso de girar el móvil -->
+<style>#msGira{display:none;position:fixed;inset:0;z-index:2147483600;background:rgba(8,6,14,.94);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;font:700 22px/1.25 system-ui,Segoe UI,Arial,sans-serif}#msGira svg{width:120px;height:120px;animation:msGiraA 2.4s ease-in-out infinite}#msGira small{font:400 15px/1.3 system-ui,Segoe UI,Arial,sans-serif;opacity:.8;max-width:22em}@keyframes msGiraA{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}@media (max-aspect-ratio:4/5){#msGira{display:flex}}@media (prefers-reduced-motion:reduce){#msGira svg{animation:none;transform:rotate(-90deg)}}</style>
+<div id="msGira" role="alert" data-noi18n><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linejoin="round"><rect x="30" y="10" width="40" height="80" rx="8"/><path d="M45 80h10" stroke-linecap="round"/></svg><b></b><small></small></div>
+<script>(() => { const TX = { es: ['Gira el móvil', 'Este juego se juega con la pantalla en horizontal.'], en: ['Turn your phone', 'This game is played with the screen sideways.'], ca: ['Gira el mòbil', 'Aquest joc es juga amb la pantalla en horitzontal.'] }; let l = 'es'; try { l = window.MSIDIOMA ? MSIDIOMA.base(MSIDIOMA.elegido()) : ((location.search.match(/[?&]lang=([a-z]{2})/) || [])[1] || document.documentElement.lang || navigator.language || 'es').slice(0, 2); } catch (e) {} const t = TX[l] || TX.es, g = document.getElementById('msGira'); g.querySelector('b').textContent = t[0]; g.querySelector('small').textContent = t[1]; })();</script>
+</body>
+</html>

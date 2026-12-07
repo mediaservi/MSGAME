@@ -1,0 +1,20 @@
+{
+ "bpm": 180.02,
+ "tiempo": 0.3333,
+ "fase": 0.042,
+ "entrada": [
+  0,
+  5.374
+ ],
+ "juego": [
+  5.374,
+  186.688
+ ],
+ "final": [
+  186.688,
+  199.942
+ ],
+ "fundido": 0.25,
+ "nota": "Música de ENCESTA · BASKET. Corte automático (v23.0): entrada = 16 tiempos; juego = bucle de 136 compases; final = el cierre del tema.",
+ "fuente": "«tuck9-the-horn-of-war-298839» (Pixabay)"
+}

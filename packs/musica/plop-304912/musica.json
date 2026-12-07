@@ -1,0 +1,20 @@
+{
+ "bpm": 89.07,
+ "tiempo": 0.67363,
+ "fase": 0.501,
+ "entrada": [
+  10.605,
+  21.3832
+ ],
+ "juego": [
+  21.3832,
+  107.6082
+ ],
+ "final": [
+  139.9426,
+  149.879
+ ],
+ "fundido": 0.25,
+ "nota": "PLOP! (v38.2, palabra clave MÚSICA): entrada = 16 tiempos; juego = bucle de 32 compases; final = el cierre del tema.",
+ "fuente": "«Bubbles» de alanajordan (Pixabay, 304912)"
+}

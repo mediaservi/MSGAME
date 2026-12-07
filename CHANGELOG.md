@@ -1,0 +1,24 @@
+# MSGAME · historial de cambios
+
+## v38.3
+- Textos del repositorio y comentarios más breves; modelos 3D con nombres neutros.
+
+## v38.2
+- KRAZYGOLF con 12 hoyos en cada modalidad y SIMULADOR pulido.
+- CITY RUNNER y DUSTY RUN sin selector; efectos nuevos para DUSTY RUN y música propia para PLOP!.
+
+## v38.1
+- El envío de la cámara desde el móvil se verifica con un código.
+
+## v38.0
+- KRAZYGOLF: SIMULADOR de golf de sala con datos de cada golpe y campo de prácticas.
+
+## v37.0 – v37.9
+- ONRIDE LAB en gafas de realidad virtual, focos del plató en TV SHOW y botón de arranque de la consola.
+- ENCESTA STREET, LA PARED con personaje a elegir y KRAZYGOLF sin conexión.
+
+## v30.0 – v36.9
+- Concursos de TV SHOW (VERDAD o MENTIRA, LA CLAVE, LETRA A LETRA y EL GRAN SHOW), LA PARED, PLOP!, ONRIDE LAB, TRACA y MEVILAND.
+
+## v1.0 – v29.9
+- Primeras versiones: el videoclub 3D, el móvil como mando, salas inmersivas y los primeros juegos.

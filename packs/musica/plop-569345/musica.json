@@ -1,0 +1,20 @@
+{
+ "bpm": 117.67,
+ "tiempo": 0.50988,
+ "fase": 0.031,
+ "entrada": [
+  0.0,
+  9.2085
+ ],
+ "juego": [
+  9.2085,
+  107.1064
+ ],
+ "final": [
+  107.1064,
+  121.645
+ ],
+ "fundido": 0.25,
+ "nota": "PLOP! (v38.2, palabra clave MÚSICA): entrada = el arranque del tema; juego = bucle de 48 compases; final = el cierre del tema.",
+ "fuente": "«Happy Happy Music» de gr0za (Pixabay, 569345)"
+}

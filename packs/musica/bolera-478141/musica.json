@@ -1,0 +1,20 @@
+{
+ "bpm": 120.36,
+ "tiempo": 0.4985,
+ "fase": 0.208,
+ "entrada": [
+  0,
+  4.196
+ ],
+ "juego": [
+  4.196,
+  68.004
+ ],
+ "final": [
+  69.998,
+  77.272
+ ],
+ "fundido": 0.25,
+ "nota": "Música de la BOLERA. Corte automático (v23.0): entrada = 8 tiempos; juego = bucle de 32 compases; final = el cierre del tema.",
+ "fuente": "«top_sue-rock-and-roll-478141» (Pixabay)"
+}

@@ -1,0 +1,20 @@
+{
+ "bpm": 115.99,
+ "tiempo": 0.51729,
+ "fase": 0.496,
+ "entrada": [
+  0,
+  8.772
+ ],
+ "juego": [
+  8.772,
+  124.644
+ ],
+ "final": [
+  128.783,
+  140.998
+ ],
+ "fundido": 0.25,
+ "nota": "Música de PALOTERAPIA · DISCO. Corte automático (v23.0): entrada = 16 tiempos; juego = bucle de 56 compases; final = el cierre del tema.",
+ "fuente": "«sub_clair-disco-626295» (Pixabay)"
+}
