@@ -65,7 +65,7 @@
   let meviP = null;
   function meviGlb(raiz) { if (meviP) return meviP; const T = THREE;
     meviP = sc(raiz + 'lib/meshopt.js', () => window.MeshoptDecoder).then(() => sc(raiz + 'lib/gltf.js', () => T.GLTFLoader && T.SkeletonUtils)).then(() => sc(raiz + 'lib/mevicara.js', () => window.MEVICARA).catch(() => {}))
-      .then(() => new Promise((ok, ko) => { const L = new T.GLTFLoader(); L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + 'packs/comun/mevi/mevi.glb?v=39.7', ok, undefined, ko); }));
+      .then(() => new Promise((ok, ko) => { const L = new T.GLTFLoader(); L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + 'packs/comun/mevi/mevi.glb?v=39.8', ok, undefined, ko); }));
     meviP.catch(() => { meviP = null; }); return meviP; }
   /* v39.7 · la textura de Mevi ya viene limpia en packs/comun/mevi/mevi.glb (colores planos, sin vetas). Aquí solo se elige el filtro:
      con mipmaps se mezclan los bordes de las piezas del atlas y salen manchas oscuras; sin ellos, «brilla». Se usa el filtro sin mezcla entre mipmaps. */
@@ -78,7 +78,7 @@
     const luz = new T.Group(), hemi = new T.HemisphereLight(0xffffff, 0x2a3550, 1.05), sol = new T.DirectionalLight(0xffffff, .95); sol.position.set(pos[0] + 1.2, 1.6, pos[1] + 2.2); sol.target = piv; luz.add(hemi, sol);
     /* un halo cian en el suelo, a sus pies, para que no flote sobre la rejilla */
     const halo = new T.Mesh(new T.RingGeometry(.22, .42, 48), new T.MeshBasicMaterial({ color: 0x38e6ff, transparent: true, opacity: .35, depthWrite: false })); halo.rotation.x = -Math.PI / 2; halo.position.set(pos[0], piv.position.y + .005, pos[1]);
-    S.add(piv, luz, halo);
+    if (op.halo === false) S.add(piv); else S.add(piv, luz, halo);
     const mx = new T.AnimationMixer(m), acc = {}; g.animations.forEach(c => { acc[c.name] = mx.clipAction(c); });
     let cara = null; try { if (window.MEVICARA) cara = MEVICARA(T, m, raiz + 'packs/comun/mevi/caras.png'); } catch (e) {}
     let act = null, tGesto = 0, sig = 0, t = 0, yaw = piv.rotation.y, yawObj = yaw;
@@ -177,7 +177,7 @@
         x.fillStyle = 'rgba(7,11,18,.92)'; x.fillRect(6, 286, W - 12, H - 292); x.restore();
         x.font = '400 36px Russo, sans-serif'; x.textBaseline = 'alphabetic'; x.fillStyle = C.texto; x.fillText(corta(x, it.titulo, W - 44), 22, 334);
         x.font = '600 28px Barlow, sans-serif'; x.fillStyle = yt ? '#ff9aa4' : C.tenue; x.fillText(corta(x, yt ? tx.yt : it.sub, W - 44), 22, 374); if (yt && it.sub) { x.fillStyle = C.tenue; x.fillText(corta(x, it.sub, W - 44), 22, 408); }
-        const chip = yt ? 'YouTube' : (it.formato === '360' ? '360°' : it.formato === '360-TB' ? '360° 3D' : it.formato === '180-LR' ? '180° 3D' : tx.vr); x.font = '400 28px Russo, sans-serif'; const cw = x.measureText(chip).width + 28;
+        const chip = yt ? 'YouTube' : it.tipo === 'mundo' ? '3D · VR' : (it.formato === '360' ? '360°' : it.formato === '360-TB' ? '360° 3D' : it.formato === '180-LR' ? '180° 3D' : tx.vr); x.font = '400 28px Russo, sans-serif'; const cw = x.measureText(chip).width + 28;
         rr(x, W - cw - 20, 20, cw, 46, 10); x.fillStyle = 'rgba(0,0,0,.72)'; x.fill(); x.lineWidth = 3; x.strokeStyle = yt ? '#ff4d5e' : C.cian; x.stroke(); x.fillStyle = yt ? '#ff9aa4' : C.cian; x.fillText(chip, W - cw - 6, 54);
         rr(x, 6, 6, W - 12, H - 12, 22); x.lineWidth = hv ? 12 : es ? 9 : 3; x.strokeStyle = hv ? C.cian : es ? C.oro : C.borde; x.stroke(); });
       const c = k % 4, f = k / 4 | 0, a = ANG[c]; m.position.set(Math.sin(a) * RAD, .42 - f * .49, -Math.cos(a) * RAD); m.lookAt(0, m.position.y, 0);
@@ -221,11 +221,18 @@
     const estado = () => { try { op.alEstado && op.alEstado({ fase, item: actual }); } catch (e) {} };
     async function elige(i) { const it = items[i]; if (!it || cargando) return; foco = i;
       if (it.tipo === 'yt') { ytVer(it); try { op.alYT && op.alYT(it); } catch (e) {} return; }
+      /* v39.8 · VIAJE 3D PROPIO (onride-mundos.js): se monta aquí mismo; la música del menú (TRONIK FM) sigue sonando */
+      if (it.tipo === 'mundo') { if (!window.ORMUNDOS) return; cargando = 1; avisa(tx.cargando); if (MV) MV.gesto('feliz');
+        try { await new Promise(r => setTimeout(r, 30)); const S = new T.Scene(), M = ORMUNDOS.monta(it.id, S, { mevi: C => mevi(C, { raiz: op.raiz, halo: false }) });
+          if (!ses || fin) { M.quita(); return; } VS = { S, tx: { dispose() {} }, video: M.ctrl, mundo: M }; actual = it; fase = 'video'; ponHover(null); barra.visible = false; S.add(rayos, barra);
+          M.ctrl.addEventListener('ended', alAcabar); recentra(); avisa(''); try { op.alMundo && op.alMundo(it); } catch (e) {} estado(); }
+        catch (e) { console.warn('mundo', e); avisa(tx.error || '⚠'); setTimeout(() => avisa(''), 2600); }
+        finally { cargando = 0; } return; }
       cargando = 1; avisa(tx.cargando); if (MV) MV.gesto('feliz');
       try { const v = await op.alElegir(it); if (!v) throw new Error('sin vídeo');
         if (it.formato === 'plano' && !v.videoWidth) await new Promise(ok => { const t = setTimeout(ok, 8000); v.addEventListener('loadedmetadata', () => { clearTimeout(t); ok(); }, { once: true }); });
         if (!ses || fin) return; const e = escena(v, it.formato); VS = { S: e.S, tx: e.tx, video: v }; actual = it; fase = 'video'; ponHover(null); barra.visible = false; e.S.add(rayos, barra);
-        v.addEventListener('ended', alAcabar); v.play().catch(() => {}); estado();
+        v.addEventListener('ended', alAcabar); v.play().catch(() => {}); recentra(); estado();
         /* v39.7 · «Cargando…» hasta que el vídeo se mueve de verdad; si a los 30 s no ha arrancado, aviso y de vuelta al menú */
         const yaVa = () => !v.paused && v.readyState >= 3 && v.currentTime > 0;
         if (yaVa()) avisa(''); else { const vs = VS; e.S.add(aviso); aviso.position.set(0, 0, -1.6);
@@ -235,7 +242,7 @@
       catch (e) { avisa(tx.error || '⚠'); setTimeout(() => avisa(''), 2600); }
       finally { cargando = 0; } }
     function alAcabar() { if (fase === 'video') alMenu(); }
-    function sueltaVideo() { if (!VS) return; VS.video.removeEventListener('ended', alAcabar); VS.S.remove(rayos, barra, aviso); SM.add(aviso); VS.S.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); VS.tx.dispose(); VS = null; }
+    function sueltaVideo() { if (!VS) return; if (VS.mundo) { VS.video.removeEventListener('ended', alAcabar); VS.S.remove(rayos, barra, aviso); SM.add(aviso); VS.mundo.quita(); VS = null; return; } VS.video.removeEventListener('ended', alAcabar); VS.S.remove(rayos, barra, aviso); SM.add(aviso); VS.S.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); VS.tx.dispose(); VS = null; }
     function alMenu() { if (fin) return; sueltaVideo(); ytVer(null); fase = 'menu'; actual = null; barra.visible = false; ponHover(null); SM.add(rayos, barra); repinta(); try { op.alVolver && op.alVolver(); } catch (e) {} estado(); }
     SM.add(rayos, barra);
     /* --- entrada: gatillo / pellizco / mirada; agarre = volver --- */
@@ -244,20 +251,29 @@
       if (h && h.object.userData.accion) { h.object.userData.accion(); if (VS && barra.visible) barraT = performance.now(); return; }
       if (VS) { if (barra.visible) barra.visible = false; else muestraBarra(); } });
     ses.addEventListener('squeeze', () => { if (VS) alMenu(); });
-    const cam0 = new T.PerspectiveCamera(75, 1, .05, 200); let mira = 0, tAnt = 0; const eu = new T.Euler(0, 0, 0, 'YXZ');
+    /* v39.8 · CENTRAR LA VISTA: botón A o X, o pulsar el joystick. En un 360 gira la esfera para que su «delante» quede donde miras; en un viaje 3D, el vagón */
+    const pulsado = new Set();
+    function yawCab() { const c = R.xr.getCamera(), d = new T.Vector3(); c.getWorldDirection(d); return Math.atan2(-d.x, -d.z); }
+    function recentra() { if (!VS) return; const a = yawCab(); if (VS.mundo) { VS.mundo.recentra(a); return; }
+      VS.S.children.forEach(o => { if (o.isMesh && o.material && o.material.map === VS.tx) { if (o.userData.ry0 === undefined) o.userData.ry0 = o.rotation.y; o.rotation.y = o.userData.ry0 + a; } }); }
+    function mandos() { for (const src of ses.inputSources) { const gp = src.gamepad; if (!gp) continue; const b = gp.buttons, on = !!((b[3] && b[3].pressed) || (b[4] && b[4].pressed)), k = src.handedness || 'x';
+        if (on && !pulsado.has(k)) { pulsado.add(k); recentra(); } else if (!on) pulsado.delete(k); } }
+    const cam0 = new T.PerspectiveCamera(75, 1, .05, 2000); let mira = 0, tAnt = 0; const eu = new T.Euler(0, 0, 0, 'YXZ');
     R.setAnimationLoop((t, frame) => { if (!frame) return;   /* solo los fotogramas de las gafas (en el ordenador también llegan los de la ventana, sin «frame») */
       let caz = null; const fuentes = [...ses.inputSources];
       lineas.forEach((L, i) => { const src = fuentes.filter(s => s.targetRayMode !== 'screen')[i]; let p = null; if (src) try { p = frame.getPose(src.targetRaySpace, ref()); } catch (x) {}
         if (!p) { L.l.visible = L.pto.visible = false; return; } const a = apunta(p); L.l.matrix.copy(mt); L.l.visible = src.targetRayMode === 'tracked-pointer'; const dist = a.h ? a.h.distance : 3; L.l.matrix.scale(new T.Vector3(1, 1, dist));
         L.pto.visible = true; L.pto.position.copy(a.o).addScaledVector(a.d, dist - .01); L.pto.lookAt(a.o); if (a.h && !caz) caz = a.h.object; });
       ponHover(caz);
-      const dt = tAnt ? Math.min(.1, (t - tAnt) / 1000) : 0; tAnt = t; if (!VS) { if (MV) MV.avanza(dt); let B = null; try { B = op.nivel ? op.nivel() : null; } catch (e) {} FON.avanza(dt, B); }
+      mandos(frame);
+      const dt = tAnt ? Math.min(.1, (t - tAnt) / 1000) : 0; tAnt = t; if (VS && VS.mundo) { let B = null; try { B = op.nivel ? op.nivel() : null; } catch (e) {} VS.mundo.avanza(dt, B); }
+      if (!VS) { if (MV) MV.avanza(dt); let B = null; try { B = op.nivel ? op.nivel() : null; } catch (e) {} FON.avanza(dt, B); }
       if (VS && barra.visible && !VS.video.paused && !hover && performance.now() - barraT > 6000) barra.visible = false;
       if (op.alMirada && t - mira > 100) { mira = t; try { const c = R.xr.getCamera(); eu.setFromQuaternion(c.quaternion); op.alMirada(eu.y, eu.x); } catch (x) {} }
       R.render(VS ? VS.S : SM, cam0); });
     ses.addEventListener('end', () => { fin = true; if (MV) { MV.quita(); MV = null; } FON.quita(); R.setAnimationLoop(null); sueltaVideo(); quitar.forEach(o => { try { o.dispose(); } catch (e) {} }); R.dispose(); R.domElement.remove(); ORXR.activo = null; fase = 'fuera'; estado(); try { op.alSalir && op.alSalir(); } catch (e) {} });
     repinta(); estado();
-    const H = { ses, fin: () => ses.end().catch(() => {}), get fase() { return fase; }, get item() { return actual; }, get pagina() { return pag; }, get apuntado() { return hover ? objetivos().indexOf(hover) : -1; }, elige, menu: alMenu, objetivos, musica, get mevi() { return MV; }, get yt() { return ytIt; }, avisa: t => { avisa(t); setTimeout(() => avisa(''), 3200); } };
+    const H = { ses, fin: () => ses.end().catch(() => {}), get fase() { return fase; }, get item() { return actual; }, get pagina() { return pag; }, get apuntado() { return hover ? objetivos().indexOf(hover) : -1; }, elige, menu: alMenu, objetivos, recentra, musica, get mevi() { return MV; }, get yt() { return ytIt; }, avisa: t => { avisa(t); setTimeout(() => avisa(''), 3200); } };
     ORXR.activo = H; return H;
   }
   window.ORXR = ORXR;

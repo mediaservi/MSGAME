@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v39.8
+- OnRide · VIAJES 3D PROPIOS en las gafas (`borradores/onride-mundos.js`): NEÓN (montaña rusa de noche, estilo del menú de MSGAME, columnas de neón y raíles que laten con la música), CAÑÓN (montaña rusa de madera roja en el desierto, de día) y BAHÍA (vuelo en ala delta sobre un mar con islas y palmeras). Recorrido con curvas suaves, subida con cadena, velocidad por la altura (con rozamiento), peralte en las curvas y frenos al llegar; el suelo se aparta de la vía. Vas en el vagón con Mevi sentada delante mirándote y animando; TRONIK FM sigue sonando. Salen los primeros en el menú de las gafas, con su póster.
+- OnRide · centrar la vista: botón A o X, o pulsar el joystick. En los 360° gira la esfera para que su «delante» quede donde miras (y se centra solo al empezar); en los viajes 3D gira el vagón.
+
 ## v39.7
 - OnRide · ARREGLO: los 360° de archivo no se reproducían en las gafas desde la v39.5. Se pedía antes la copia 4K de Wikimedia Commons; las Quest leen sus datos pero no la descodifican y, como el aviso de error ya se había quitado, el vídeo se quedaba en negro. Ahora se pide la de 1440p y, si no empieza en 9 s, da error o se atasca 6 s, pasa sola a la de 1080p en el mismo segundo. En las gafas, «Cargando…» sigue visible hasta que el vídeo se mueve; a los 30 s sin arrancar, aviso y vuelta al menú.
 - OnRide · el menú de las gafas ya no ofrece los 360° de YouTube (no se pueden reproducir dentro de una sesión de realidad virtual).

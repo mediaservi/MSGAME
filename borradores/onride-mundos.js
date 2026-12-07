@@ -1,0 +1,149 @@
+/* MSGAME · OnRide · VIAJES 3D PROPIOS para las gafas (v39.8) · mediaservi.com · GPL-3.0
+   Atracciones originales hechas en tiempo real con three.js: dos montañas rusas (NEÓN y CAÑÓN) y un vuelo (BAHÍA).
+   Vas sentado en el vagón (o en el ala delta) con Mevi delante; la música es la de TRONIK FM, que sigue sonando, y el decorado se mueve con ella.
+   ORMUNDOS.lista                      → [{ id, titulo, sub, poster }] para el menú de las gafas
+   ORMUNDOS.monta(id, escena, op)      → { ctrl, avanza(dt, bandas), recentra(yaw), quita() }
+     op: { mevi: (escena) => Promise<Mevi> }   ctrl: como un <video>: paused, play(), pause(), duration, currentTime y evento 'ended'
+   Cómo se mueve: el mundo entero va dentro de un grupo que se coloca con la inversa del asiento, así la cabeza de quien mira (espacio 'local' de WebXR)
+   queda siempre en el asiento; el vagón y Mevi van fuera del mundo, pegados a la cabeza. */
+(function () {
+  'use strict';
+  const TAU = Math.PI * 2, G = 9.81;
+  const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const ruido = (x, z) => Math.sin(x * .021) * Math.cos(z * .017) + .5 * Math.sin(x * .053 + 1.3) * Math.sin(z * .047 + .7) + .25 * Math.sin(x * .11 + z * .09);
+
+  /* ---------- los tres viajes ---------- */
+  const DEF = {
+    neon: { titulo: 'NEÓN', sub: 'Montaña rusa · noche synthwave', tipo: 'rusa', cielo: ['#05001a', '#2a0a5e', '#ff2d95'], niebla: 0x2a0a5e, nd: [60, 420], suelo: 0x0a0018, rejilla: '#ff3fa4', monte: [0x1a0538, 0xff2d95], rail: 0x38e6ff, raile: 0x38e6ff, soporte: 0x9a1fd0, vagon: 0xff2d95, sol: { c: ['#fff176', '#ff9a3c', '#ff2d95'], y: 40, rayas: 1 }, deco: 'neon',
+      pts: [[0, 1, 0], [0, 1, -18], [0, 3, -32], [0, 16, -52], [0, 30, -72], [0, 33, -82], [2, 30, -92], [8, 6, -118], [18, 2, -134], [36, 14, -146], [58, 5, -146], [76, 2, -128], [84, 12, -104], [80, 4, -78], [64, 2, -62], [52, 9, -44], [62, 16, -22], [80, 10, -10], [86, 4, 12], [72, 2, 32], [48, 8, 40], [26, 3, 34], [10, 1, 18]] },
+    canon: { titulo: 'CAÑÓN', sub: 'Montaña rusa · desierto al sol', tipo: 'rusa', cielo: ['#3d8bd9', '#9fd0f0', '#ffe2b0'], niebla: 0xf0c89a, nd: [80, 520], suelo: 0xc98a4b, monte: [0xb5562e, 0xe08a4a], rail: 0xd02018, raile: 0x000000, soporte: 0x6b4a2e, vagon: 0x1f6fd0, sol: { c: ['#ffffff', '#fff4c0', '#ffe08a'], y: 70 }, deco: 'cactus',
+      pts: [[0, 1, 0], [0, 1, -20], [0, 4, -36], [0, 20, -58], [0, 36, -80], [0, 38, -90], [-4, 34, -100], [-14, 4, -126], [-30, 2, -146], [-56, 20, -150], [-82, 6, -136], [-96, 3, -108], [-90, 18, -80], [-110, 8, -56], [-120, 3, -30], [-104, 12, -8], [-84, 4, 8], [-70, 14, 26], [-46, 3, 38], [-26, 6, 30], [-12, 1, 16]] },
+    bahia: { titulo: 'BAHÍA', sub: 'Vuelo en ala delta sobre las islas', tipo: 'vuelo', cielo: ['#1c4f9c', '#7fb8ef', '#ffd2a0'], niebla: 0xbcd8f0, nd: [120, 900], suelo: 0x1d6fa5, mar: 1, monte: [0x3f7a3a, 0x8fbf5a], vagon: 0xffa63a, sol: { c: ['#ffffff', '#fff0c8', '#ffcf80'], y: 50 }, deco: 'islas',
+      pts: [[0, 60, 0], [0, 58, -80], [30, 50, -170], [100, 44, -230], [190, 36, -240], [260, 30, -190], [280, 40, -100], [240, 56, -20], [170, 48, 40], [100, 30, 60], [30, 26, 90], [-50, 34, 80], [-110, 46, 20], [-120, 60, -60], [-80, 64, -120], [-30, 62, -80], [-10, 60, 40]] }
+  };
+
+  /* póster de cada viaje para el menú: un lienzo con su cielo, su sol y su nombre */
+  function poster(id) { const d = DEF[id], cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 200); g.addColorStop(0, d.cielo[0]); g.addColorStop(.7, d.cielo[1]); g.addColorStop(1, d.cielo[2]); x.fillStyle = g; x.fillRect(0, 0, 480, 280);
+    const sg = x.createLinearGradient(0, 70, 0, 190); sg.addColorStop(0, d.sol.c[0]); sg.addColorStop(1, d.sol.c[2]); x.fillStyle = sg; x.beginPath(); x.arc(240, 170, 70, Math.PI, 0); x.fill();
+    x.fillStyle = '#' + d.monte[0].toString(16).padStart(6, '0'); x.beginPath(); x.moveTo(0, 200); for (let i = 0; i <= 12; i++) x.lineTo(i * 40, 200 - (i % 2 ? 50 : 15) - (i * 37 % 23)); x.lineTo(480, 280); x.lineTo(0, 280); x.fill();
+    x.fillStyle = '#' + (d.mar ? 0x1d6fa5 : d.suelo).toString(16).padStart(6, '0'); x.fillRect(0, 210, 480, 70);
+    if (d.tipo === 'rusa') { x.strokeStyle = '#' + d.rail.toString(16).padStart(6, '0'); x.lineWidth = 6; x.beginPath(); x.moveTo(-10, 250); x.bezierCurveTo(120, 40, 200, 40, 260, 200); x.bezierCurveTo(300, 260, 380, 120, 490, 160); x.stroke(); }
+    else { x.fillStyle = '#ffa63a'; x.beginPath(); x.moveTo(170, 110); x.lineTo(310, 110); x.lineTo(240, 80); x.fill(); }
+    return cv.toDataURL('image/jpeg', .85); }
+
+  /* ---------- recorrido: curva, marcos (adelante, arriba con peralte) y velocidad ---------- */
+  function recorrido(T, d) {
+    const cur = new T.CatmullRomCurve3(d.pts.map(p => new T.Vector3(p[0], p[1], p[2])), true, 'centripetal'), L = cur.getLength(), N = Math.max(800, Math.round(L * 2));
+    const P = [], F = [], U = [], V = [], up0 = new T.Vector3(0, 1, 0);
+    for (let i = 0; i < N; i++) { const u = i / N; P.push(cur.getPointAt(u)); F.push(cur.getTangentAt(u).normalize()); }
+    /* velocidad: subida con cadena hasta la cima; luego energía (con rozamiento) y un mínimo; frenos al llegar a la estación. El vuelo, suave. */
+    let iTop = 0; for (let i = 0; i < N * .4; i++) if (P[i].y > P[iTop].y) iTop = i;
+    const hTop = P[iTop].y;
+    for (let i = 0; i < N; i++) { const s = i / N * L; let v;
+      if (d.tipo === 'vuelo') v = 11 + (60 - P[i].y) * .12;
+      else if (i <= iTop) v = i < N * .03 ? 3 + i / (N * .03) * 2 : 4.2;
+      else { const roz = (s - iTop / N * L) * .018; v = Math.sqrt(Math.max(9, 2 * G * (hTop - P[i].y) + 16 - 2 * G * roz)); v = Math.max(5, v); }
+      const fin = i / N; if (d.tipo === 'rusa' && fin > .93) v = Math.min(v, 4 + (1 - fin) / .07 * 10);
+      V.push(v); }
+    /* peralte: la aceleración lateral se compensa inclinando el vagón (como en las de verdad), suavizado */
+    const ban = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const a = F[(i - 3 + N) % N], b = F[(i + 3) % N], ds = 6 / N * L; const k = b.clone().sub(a).divideScalar(ds); const side = new T.Vector3().crossVectors(F[i], up0).normalize();
+      ban[i] = Math.max(-.9, Math.min(.9, Math.atan(V[i] * V[i] * k.dot(side) / G))) * (d.tipo === 'vuelo' ? .9 : .6); }
+    const ban2 = new Float32Array(N); for (let i = 0; i < N; i++) { let s = 0; for (let j = -12; j <= 12; j++) s += ban[(i + j + N) % N]; ban2[i] = s / 25; }
+    for (let i = 0; i < N; i++) { const f = F[i], u = up0.clone().addScaledVector(f, -up0.dot(f)).normalize(); u.applyAxisAngle(f, -ban2[i]); U.push(u); }
+    /* tiempo de cada tramo para saber dónde estamos en cada instante */
+    const tAc = new Float32Array(N + 1); for (let i = 0; i < N; i++) tAc[i + 1] = tAc[i] + (L / N) / V[i];
+    return { cur, L, N, P, F, U, V, tAc, dur: tAc[N] }; }
+
+  /* ---------- decorado ---------- */
+  function cieloTex(T, d) { const cv = document.createElement('canvas'); cv.width = 8; cv.height = 512; const x = cv.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0, d.cielo[0]); g.addColorStop(.38, d.cielo[1]); g.addColorStop(.5, d.cielo[2]); g.addColorStop(.52, d.cielo[2]); g.addColorStop(1, d.cielo[1]); x.fillStyle = g; x.fillRect(0, 0, 8, 512);
+    const t = new T.CanvasTexture(cv); if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; return t; }
+  function solTex(T, d) { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const x = cv.getContext('2d'); x.beginPath(); x.arc(128, 128, 120, 0, TAU); x.clip();
+    const g = x.createLinearGradient(0, 8, 0, 248); g.addColorStop(0, d.sol.c[0]); g.addColorStop(.5, d.sol.c[1]); g.addColorStop(1, d.sol.c[2]); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+    if (d.sol.rayas) { x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 8; i++) x.fillRect(0, 134 + i * 15, 256, 2 + i * 1.6); }
+    const t = new T.CanvasTexture(cv); if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; return t; }
+
+  function monta(id, S, op) { op = op || {}; const T = THREE, d = DEF[id]; if (!d) throw new Error('mundo ' + id);
+    const K = h => { const c = new T.Color(h); return T.sRGBEncoding ? c.convertSRGBToLinear() : c; };
+    const W = new T.Group(); W.matrixAutoUpdate = false; S.add(W); const tira = [];
+    const R = recorrido(T, d);
+    S.background = K(d.niebla); S.fog = new T.Fog(K(d.niebla), d.nd[0], d.nd[1]);
+    const cielo = new T.Mesh(new T.SphereGeometry(900, 32, 16), new T.MeshBasicMaterial({ map: cieloTex(T, d), side: T.BackSide, fog: false, depthWrite: false })); cielo.renderOrder = -2; W.add(cielo);
+    const sol = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: solTex(T, d), transparent: true, fog: false, depthWrite: false })); sol.scale.setScalar(160); sol.position.set(0, d.sol.y + 40, -820); W.add(sol);
+    W.add(new T.HemisphereLight(0xffffff, K(d.suelo), d.tipo === 'vuelo' ? 1.1 : .9)); const dl = new T.DirectionalLight(0xffffff, .9); dl.position.set(-.3, 1, -.6); W.add(dl);
+    /* suelo con colinas lejos del recorrido (cerca es llano para no chocar con la vía); en la bahía, mar con islas */
+    /* distancia (en planta) al recorrido, en una rejilla de 8 m: cerca de la vía o del vuelo el suelo baja, para no chocar nunca */
+    const CEL = 8, X0 = -900, NC = 225, DIS = new Float32Array(NC * NC).fill(999);
+    for (let i = 0; i < R.N; i += 3) { const p = R.P[i], cx = Math.floor((p.x - X0) / CEL), cz = Math.floor((p.z - X0) / CEL);
+      for (let a = -10; a <= 10; a++) for (let b = -10; b <= 10; b++) { const gx = cx + a, gz = cz + b; if (gx < 0 || gz < 0 || gx >= NC || gz >= NC) continue; const dd = Math.hypot(X0 + (gx + .5) * CEL - p.x, X0 + (gz + .5) * CEL - p.z); const k = gz * NC + gx; if (dd < DIS[k]) DIS[k] = dd; } }
+    const distV = (x, z) => { const gx = Math.floor((x - X0) / CEL), gz = Math.floor((z - X0) / CEL); return gx < 0 || gz < 0 || gx >= NC || gz >= NC ? 999 : DIS[gz * NC + gx]; };
+    const altoSuelo = (x, z) => { const lejos = sstep(18, 70, distV(x, z));
+      if (d.mar) { const n = ruido(x * 1.3, z * 1.3); return n > .55 ? Math.min(22, (n - .55) * 45) * (.25 + .75 * lejos) : -2; }
+      return (ruido(x, z) * 8 + 2) * lejos + sstep(80, 500, distV(x, z)) * 70 * (.6 + .4 * ruido(z * .5, x * .5)); };
+    { const g = new T.PlaneGeometry(1800, 1800, 140, 140); g.rotateX(-Math.PI / 2); const p = g.attributes.position, col = new Float32Array(p.count * 3), c0 = K(d.suelo), c1 = K(d.monte[0]), c2 = K(d.monte[1]), cc = new T.Color();
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), h = altoSuelo(x, z); p.setY(i, Math.max(h, d.mar ? -2 : h));
+        if (d.mar && h <= -1.9) cc.copy(c0); else cc.copy(c1).lerp(c2, Math.min(1, Math.max(0, h / (d.mar ? 25 : 60)))); col.set([cc.r, cc.g, cc.b], i * 3); }
+      g.setAttribute('color', new T.BufferAttribute(col, 3)); g.computeVertexNormals();
+      const m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true })); W.add(m); }
+    if (d.rejilla) { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d'); x.fillStyle = d.rejilla; x.fillRect(0, 0, 64, 3); x.fillRect(0, 0, 3, 64); const t = new T.CanvasTexture(cv); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(300, 300); t.anisotropy = 8;
+      const m = new T.Mesh(new T.PlaneGeometry(1800, 1800), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, opacity: .55 })); m.rotation.x = -Math.PI / 2; m.position.y = .05; W.add(m); tira.push(t); }
+    /* adornos: columnas de neón que laten con la música, cactus o palmeras */
+    const deco = []; const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(id.length * 7919);
+    const lejos = (x, z) => { for (let i = 0; i < R.N; i += 8) { const p = R.P[i]; if ((p.x - x) ** 2 + (p.z - z) ** 2 < 144) return false; } return true; };
+    if (d.deco === 'neon' || d.deco === 'cactus') { const n = d.deco === 'neon' ? 70 : 160, g = d.deco === 'neon' ? new T.BoxGeometry(1.2, 1, 1.2) : new T.CylinderGeometry(.5, .6, 1, 8);
+      const mat = d.deco === 'neon' ? new T.MeshBasicMaterial({ color: K(0x38e6ff) }) : new T.MeshLambertMaterial({ color: K(0x3f7a3a) }); const I = new T.InstancedMesh(g, mat, n), o = new T.Object3D(); let k = 0;
+      for (let t = 0; t < 4000 && k < n; t++) { const a = rnd() * TAU, r = 20 + rnd() * 160, x = 40 + Math.cos(a) * r, z = -60 + Math.sin(a) * r; if (!lejos(x, z)) continue; const h = d.deco === 'neon' ? 4 + rnd() * 18 : 2 + rnd() * 4;
+        o.position.set(x, altoSuelo(x, z) + h / 2, z); o.scale.set(1, h, 1); o.updateMatrix(); I.setMatrixAt(k, o.matrix); if (d.deco === 'neon') I.setColorAt(k, K([0x38e6ff, 0xff2d95, 0xb02ae0, 0xffa63a][k % 4])); deco.push(h); k++; }
+      I.count = k; W.add(I); deco.I = I; }
+    if (d.deco === 'islas') { const n = 220, tronco = new T.InstancedMesh(new T.CylinderGeometry(.25, .35, 1, 6), new T.MeshLambertMaterial({ color: K(0x7a5230) }), n), copa = new T.InstancedMesh(new T.ConeGeometry(2.4, 2, 7), new T.MeshLambertMaterial({ color: K(0x2f8a3a) }), n), o = new T.Object3D(); let k = 0;
+      for (let t = 0; t < 30000 && k < n; t++) { const x = (rnd() - .5) * 900, z = (rnd() - .5) * 900, h = altoSuelo(x, z); if (h < 2) continue; o.position.set(x, h + 3, z); o.scale.set(1, 6, 1); o.updateMatrix(); tronco.setMatrixAt(k, o.matrix); o.position.y = h + 6.5; o.scale.set(1, 1, 1); o.updateMatrix(); copa.setMatrixAt(k, o.matrix); k++; }
+      tronco.count = copa.count = k; W.add(tronco, copa); }
+    /* vía: dos raíles, traviesas y soportes hasta el suelo */
+    let railMat = null;
+    if (d.tipo === 'rusa') { const off = (sgn) => { const pts = []; for (let i = 0; i < R.N; i += 2) { const s = new T.Vector3().crossVectors(R.F[i], R.U[i]).normalize(); pts.push(R.P[i].clone().addScaledVector(s, sgn * .55)); } return new T.CatmullRomCurve3(pts, true); };
+      railMat = new T.MeshStandardMaterial({ color: K(d.rail), emissive: K(d.raile), emissiveIntensity: d.raile ? .6 : 0, roughness: .35, metalness: .4 });
+      [-1, 1].forEach(sg => { const m = new T.Mesh(new T.TubeGeometry(off(sg), Math.round(R.L * 1.5), .09, 6, true), railMat); W.add(m); });
+      const ntr = Math.round(R.L / 1.1), trav = new T.InstancedMesh(new T.BoxGeometry(1.4, .1, .18), new T.MeshLambertMaterial({ color: K(d.soporte) }), ntr), o = new T.Object3D(), mt = new T.Matrix4();
+      for (let k = 0; k < ntr; k++) { const i = Math.floor(k / ntr * R.N), s = new T.Vector3().crossVectors(R.F[i], R.U[i]).normalize(); mt.makeBasis(s, R.U[i], R.F[i].clone().negate()); o.quaternion.setFromRotationMatrix(mt); o.position.copy(R.P[i]).addScaledVector(R.U[i], -.12); o.scale.set(1, 1, 1); o.updateMatrix(); trav.setMatrixAt(k, o.matrix); }
+      W.add(trav);
+      const nso = Math.round(R.L / 6), sop = new T.InstancedMesh(new T.CylinderGeometry(.22, .3, 1, 8), new T.MeshLambertMaterial({ color: K(d.soporte) }), nso); let ks = 0;
+      for (let k = 0; k < nso; k++) { const i = Math.floor(k / nso * R.N), p = R.P[i], h = p.y - .4 - altoSuelo(p.x, p.z); if (h < 1.2) continue; o.quaternion.identity(); o.position.set(p.x, p.y - .4 - h / 2, p.z); o.scale.set(1, h, 1); o.updateMatrix(); sop.setMatrixAt(ks++, o.matrix); }
+      sop.count = ks; W.add(sop);
+      /* la estación: un anden con tejado, al principio */
+      const est = new T.Group(), p0 = R.P[0], a0 = Math.atan2(-R.F[0].x, -R.F[0].z); est.position.set(p0.x, 0, p0.z); est.rotation.y = a0;
+      const anden = new T.Mesh(new T.BoxGeometry(4, .6, 22), new T.MeshLambertMaterial({ color: K(0x3a3f4a) })); anden.position.set(3, .3, -6); est.add(anden);
+      W.add(est); }
+
+    /* ---------- el vagón (o el ala delta) y Mevi, pegados a la cabeza ---------- */
+    const C = new T.Group(); S.add(C); const cMat = new T.MeshStandardMaterial({ color: K(d.vagon), roughness: .4, metalness: .2 });
+    if (d.tipo === 'rusa') { const caja = new T.Mesh(new T.BoxGeometry(1.3, .42, 2.6), cMat); caja.position.set(0, -.95, -.9); C.add(caja);
+      const morro = new T.Mesh(new T.CylinderGeometry(.21, .21, 1.3, 16, 1, false, 0, Math.PI), cMat); morro.rotation.z = Math.PI / 2; morro.position.set(0, -.74, -2.2); C.add(morro);
+      const barra = new T.Mesh(new T.TorusGeometry(.32, .035, 8, 24, Math.PI), new T.MeshStandardMaterial({ color: K(0xdddddd), metalness: .8, roughness: .3 })); barra.position.set(0, -.62, -.42); barra.rotation.x = -.4; C.add(barra); }
+    else { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-3.6, .7, .6, 3.6, .7, .6, 0, 1.05, -2.4], 3)); g.computeVertexNormals();
+      const ala = new T.Mesh(g, new T.MeshStandardMaterial({ color: K(d.vagon), side: T.DoubleSide, roughness: .6 })); C.add(ala);
+      const quilla = new T.Mesh(new T.CylinderGeometry(.03, .03, 3.2, 6), new T.MeshStandardMaterial({ color: K(0xdddddd), metalness: .8 })); quilla.rotation.x = Math.PI / 2 + .12; quilla.position.set(0, .86, -.9); C.add(quilla);
+      const tubo = new T.Mesh(new T.CylinderGeometry(.03, .03, 1.4, 6), new T.MeshStandardMaterial({ color: K(0xdddddd), metalness: .8 })); tubo.rotation.z = Math.PI / 2; tubo.position.set(0, -.35, -.55); C.add(tubo); }
+    C.add(new T.HemisphereLight(0xffffff, 0x404050, .9));
+    let MV = null; if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) m.quita(); else { m.piv.position.set(d.tipo === 'rusa' ? 0 : .9, d.tipo === 'rusa' ? -1.08 : -1.4, d.tipo === 'rusa' ? -1.7 : -1.2); m.piv.scale.set(-.75, .75, .75); m.gira(d.tipo === 'rusa' ? 0 : Math.PI); m.gesto('emocion');   /* en el vagón va sentada al revés, mirándote y animando */ } }).catch(() => {});
+
+    /* ---------- reloj del viaje (se maneja como un vídeo) ---------- */
+    let t = 0, pausa = false, fin = false, yaw = 0, cuenta = 0;
+    const ctrl = new EventTarget(); Object.defineProperties(ctrl, { paused: { get: () => pausa }, ended: { get: () => t >= R.dur }, duration: { get: () => R.dur }, currentTime: { get: () => t, set: v => { t = Math.max(0, Math.min(R.dur, v)); } }, readyState: { get: () => 4 } });
+    ctrl.play = () => { pausa = false; return Promise.resolve(); }; ctrl.pause = () => { pausa = true; };
+    const mt = new T.Matrix4(), mr = new T.Matrix4(), q = new T.Quaternion(), pos = new T.Vector3(), sd = new T.Vector3(), ry = new T.Matrix4();
+    function donde(tt) { let lo = 0, hi = R.N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R.tAc[m] <= tt) lo = m; else hi = m; } const f = (tt - R.tAc[lo]) / Math.max(1e-6, R.tAc[lo + 1] - R.tAc[lo]), j = (lo + 1) % R.N;
+      pos.copy(R.P[lo]).lerp(R.P[j], f); const fw = R.F[lo].clone().lerp(R.F[j], f).normalize(), up = R.U[lo].clone().lerp(R.U[j], f).normalize(); sd.crossVectors(fw, up).normalize(); up.crossVectors(sd, fw).normalize();
+      mt.makeBasis(sd, up, fw.clone().negate()); mt.setPosition(pos.addScaledVector(up, d.tipo === 'rusa' ? 1.25 : -.2)); return lo; }
+    const M = { ctrl, dur: R.dur,
+      avanza(dt, B) { if (fin) return; if (!pausa) { t += dt; if (t >= R.dur) { t = R.dur; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
+        donde(t); ry.makeRotationY(-yaw); mr.copy(mt).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
+        if (MV) { MV.avanza(dt); if ((cuenta += dt) > 7) { cuenta = 0; MV.gesto(['emocion', 'feliz', 'rie', 'aplaude', 'emocion'][Math.floor(Math.random() * 5)]); } }
+        if (B) { const g = (B[0] + B[1] + B[2]) / 3; if (railMat && d.raile) railMat.emissiveIntensity = .4 + g * 1.4; if (deco.I && d.deco === 'neon') { deco.I.material.color.setScalar(.5 + g * .8); } sol.scale.setScalar(160 * (1 + g * .08)); } },
+      recentra(a) { yaw = a; },
+      quita() { fin = true; if (MV) MV.quita(); S.remove(W, C); S.fog = null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); })); tira.forEach(x => x.dispose()); } };
+    M.avanza(0, null); return M; }
+
+  window.ORMUNDOS = { lista: Object.keys(DEF).map(id => ({ id, titulo: DEF[id].titulo, sub: DEF[id].sub, poster: poster(id) })), monta, DEF, recorrido };
+})();
