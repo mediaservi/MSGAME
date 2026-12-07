@@ -317,7 +317,7 @@ const vozOk = () => { if (mudo() || LG === 'ca') return false; try { if (EMB && 
 function voz(t) { try { if (!t || !vozOk() || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/[«»¡!¿·]/g, ' ')), l = LG === 'en' ? 'en' : 'es', v = speechSynthesis.getVoices().find(q => q.lang.toLowerCase().startsWith(l)); if (v) u.voice = v; u.lang = l === 'en' ? 'en-GB' : 'es-ES'; u.rate = 1.03; speechSynthesis.speak(u); } catch (e) {} }
 const vozCalla = () => { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
 try { Object.defineProperty(window, 'APP_MUTED', { get: () => mudo(), configurable: true }); } catch (e) {}   /* el juego de LA PRUEBA pregunta aquí si la sala está en silencio */
-let M = null, FX = null; const TEMA = ['disco-619611', '«Carefree Disco Groove (Upbeat)» · 9jackjack8 · Pixabay'];
+let M = null, FX = null; const TEMA = ['gran-146321', '«Big Band Show» · music_for_videos · Pixabay'];   /* v38.4 · música propia del concurso */
 function au() { if (!window.MSAudio) return false; MSAudio.mudo = mudo; MSAudio.despierta(); return true; }
 function musica(q) { if (!au()) return; if (q === 'empieza') { if (M) M.para(.3); M = MSAudio.musica('../packs/musica/' + TEMA[0] + '/'); M.empieza(); } else if (q === 'final') { if (M) M.final(); } else if (q === 'para') { if (M) { M.para(.8); M = null; } } }
 /* v37.7 · dónde está quien acierta, para que los focos le apunten: su ficha en el marcador, el rótulo del turno o su zona de juego */

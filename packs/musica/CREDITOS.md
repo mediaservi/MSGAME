@@ -64,3 +64,6 @@ Temas elegidos por mediaservi, nivelados y cortados: entrada, bucle del juego y 
 | `plop-215964/` | PLOP! (v38.2, en rotación) | `elephantgreen-bubbles-in-the-air-215964.mp3` |
 | `plop-569345/` | PLOP! (v38.2, en rotación) | `gr0za-happy-happy-music-569345.mp3` |
 | `plop-menu/` | PLOP! (v38.2, menú: ocho compases de «Bubbles», en bucle y más bajos) | `alanajordan-bubbles-304912.mp3` |
+| `clave-148496/` | TV SHOW · LA CLAVE | `music_for_videos-thinking-time-148496.mp3` |
+| `letra-358426/` | TV SHOW · LETRA A LETRA | `maksymmalko-roblox-minecraft-fortnite-video-game-music-358426.mp3` |
+| `gran-146321/` | TV SHOW · EL GRAN SHOW | `music_for_videos-big-band-show-146321.mp3` |

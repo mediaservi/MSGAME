@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v38.4
+- TV SHOW: música propia para LA CLAVE, LETRA A LETRA y EL GRAN SHOW.
+
 ## v38.3
 - Textos del repositorio y comentarios más breves; modelos 3D con nombres neutros.
 

@@ -1,0 +1,20 @@
+{
+ "bpm": 143.55,
+ "tiempo": 0.41796,
+ "fase": 0.07,
+ "entrada": [
+  0,
+  6.8963
+ ],
+ "juego": [
+  6.8963,
+  61.7651
+ ],
+ "final": [
+  61.7651,
+  73.744
+ ],
+ "fundido": 0.25,
+ "nota": "EL GRAN SHOW (v38.4, palabra clave MÚSICA): entrada = 4 compases; juego = bucle de 32 compases; final = el cierre del tema.",
+ "fuente": "«Big Band Show» de music_for_videos (Pixabay, 146321)"
+}

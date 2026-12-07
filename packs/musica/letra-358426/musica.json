@@ -1,0 +1,20 @@
+{
+ "bpm": 143.55,
+ "tiempo": 0.41796,
+ "fase": 0.511,
+ "entrada": [
+  0,
+  7.1285
+ ],
+ "juego": [
+  7.1285,
+  219.1964
+ ],
+ "final": [
+  219.1964,
+  242.155
+ ],
+ "fundido": 0.25,
+ "nota": "LETRA A LETRA (v38.4, palabra clave MÚSICA): entrada = 4 compases; juego = bucle de 128 compases; final = el cierre del tema.",
+ "fuente": "«Video Game Music» de maksymmalko (Pixabay, 358426)"
+}
