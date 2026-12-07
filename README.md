@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v39.4 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v39.5 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -11,8 +11,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v39.4)
-- OnRide en gafas VR: Mevi en 3D, de pie sobre la malla del menú, saluda y señala los paneles (y el que apuntas).
+## Cambios de la versión actual (v39.5)
+- OnRide: los viajes 360° de archivo se piden en 4K (o 1440p) en lugar de 1080p, para que se vean nítidos en las gafas; si no hay copia 4K, vuelve sola a la de siempre.
+- (v39.4) OnRide en gafas VR: Mevi en 3D, de pie sobre la malla del menú, saluda y señala los paneles (y el que apuntas).
 - OnRide en gafas VR: el menú suena con TRONIK FM (se ve el tema que suena) hasta que eliges un viaje.
 - OnRide en gafas VR: los 360° de YouTube ya no abren una ventana plana que se quedaba atrapada; las gafas explican cómo verlos en la app YouTube VR.
 - (v39.3) Sala: ninguna carátula se ve dos veces a la vez en las estanterías.

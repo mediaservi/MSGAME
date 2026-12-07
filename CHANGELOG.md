@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v39.5
+- OnRide · calidad de los 360° de archivo (Wikimedia Commons): se pedía la copia de 1080p, que repartida en toda la esfera se veía muy borrosa en las Quest 3. Ahora se prueba la de 2160p (4K), luego la de 1440p y, si Commons no tiene esas copias, la de 1080p de siempre.
+
 ## v39.4
 - OnRide · menú de las gafas VR: Mevi en 3D (la misma de la sala, con su cara) de pie sobre la malla, a la izquierda de los paneles; saluda al entrar y luego los señala, se alegra al elegir y pone cara de duda en los de YouTube. Al apuntar a un panel, vuelve a señalar.
 - OnRide · menú de las gafas VR: música de TRONIK FM mientras se elige (siempre TRONIK, algo más baja), con un rótulo «♪ TRONIK FM · tema · autor»; calla al empezar el viaje y vuelve al regresar al menú.

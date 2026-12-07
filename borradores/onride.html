@@ -287,7 +287,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
   </div>
 </div>
 <audio id="radio" preload="none"></audio>
-<script src="onride-xr.js?v=39.4"></script>
+<script src="onride-xr.js?v=39.5"></script>
 
 <script>
 'use strict';
@@ -481,8 +481,16 @@ function pintaGafas(){$('#bGafas').hidden=!(xrOK&&player===VF&&video&&video.mp4&
 function montaArchivo(v){try{ytp&&ytp.stopVideo();}catch(e){} const y=$('#yt');if(y)y.style.visibility='hidden';
   player=VF; const i0=edicion?0:recorte(v,v.dur||0).ini, plano=v.formato==='plano'; VID.hidden=false; VID.classList.toggle('tex',!plano);
   if(vista){vista.quita();vista=null;} $('#v360').hidden=plano;
-  VID.src=v.mp4; VID.addEventListener('loadedmetadata',()=>{if(i0&&VID.duration>i0)VID.currentTime=i0;if(!plano&&window.ORXR)ORXR.ventana($('#v360'),VID,v.formato).then(w=>{if(video===v&&player===VF)vista=w;else w.quita();}).catch(()=>{});},{once:true});
+  ponFuente(v); VID.addEventListener('loadedmetadata',()=>{if(i0&&VID.duration>i0)VID.currentTime=i0;if(!plano&&window.ORXR)ORXR.ventana($('#v360'),VID,v.formato).then(w=>{if(video===v&&player===VF)vista=w;else w.quita();}).catch(()=>{});},{once:true});
   VID.play().catch(()=>{}); aplicaMezcla(); pintaGafas();}
+/* v39.5 · calidad de los 360: de Wikimedia Commons se pedía la copia de 1080p, que repartida en 360° se ve muy borrosa en las gafas.
+   Ahora se prueba primero la de 2160p (4K), luego 1440p y, si Commons no tiene esas copias de ese vídeo, la de 1080p de siempre (salta sola al fallar). */
+function fuentesHQ(v){const u=v.mp4,m=/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/transcoded\/.+\.webm)\.\d+p\.vp9\.webm$/.exec(u||'');
+  if(!m||v.formato==='plano')return[u];return[m[1]+'.2160p.vp9.webm',m[1]+'.1440p.vp9.webm',u];}
+let fuenteN=0;
+function ponFuente(v){const L=fuentesHQ(v),n=++fuenteN;let i=0;const prueba=()=>{VID.src=L[i];VID.play().catch(()=>{});};
+  const err=()=>{if(n!==fuenteN||video!==v)return;if(++i<L.length)prueba();else VID.removeEventListener('error',err);};
+  VID.addEventListener('error',err);VID.addEventListener('loadedmetadata',()=>VID.removeEventListener('error',err),{once:true});prueba();}
 function archivoFuera(){if(vista){vista.quita();vista=null;} if(VID.getAttribute('src')){VID.pause();VID.removeAttribute('src');VID.load();} VID.hidden=true;$('#v360').hidden=true;const y=$('#yt');if(y)y.style.visibility=''; if(player===VF)player=ytp; pintaGafas();}
 $('#bGafas').onclick=()=>{if(!video||!video.mp4||!window.ORXR)return; VID.play().catch(()=>{}); ORXR.gafas(VID,video.formato,()=>pintaGafas()).catch(()=>{const el=$('#lcdTxt');el.textContent=t('gafasNo');setTimeout(lcd,4000);});};
 $('#bDemo').onclick=()=>{const v={id:'demo-360',mp4:'../packs/onride/demo-360.mp4',formato:'360',asiento:'cam',dur:12};monta({nombre:'DEMO 360°',parque:'OnRide LAB',videos:[v]},v);};
