@@ -1,5 +1,13 @@
 # MSGAME · historial de cambios
 
+## v41.2
+- OnRide · nuevo viaje 3D **MADMINE** (en gafas y en pantalla), el segundo de la lista después de VULKAN: 816 m y 1 min 38 s en la misma vagoneta de mina, con Mevi delante.
+- Recorrido: estación de madera en un cañón de roca roja con agujas y paredes en terrazas, subida con cadena por un caballete, bajada por el cañón y entrada en el cerro por una boca de mina con vigas.
+- Dentro: galerías entibadas con faroles y vetas de gemas de colores que brillan; **derrumbe** a tu paso (caen rocas detrás y alguna justo delante, los marcos se vienen abajo, polvo y retumbo) y **salto** sobre un hueco de la vía.
+- Bajada en espiral por un pozo sobre andamios de madera hasta un **mundo subterráneo**: un mar con olas y reflejos de colores, cristales gigantes que salen de la roca y del agua, setas enormes con puntos que brillan, estalactitas y esporas flotando. Frena en una gruta de cristales.
+- Todo es original: terreno y mina modelados con un campo de distancias, sombras horneadas, texturas propias (arenisca con estratos, roca de mina, roca de caverna con vetas minerales) y atrezo colocado sobre la roca de verdad.
+- Sonido propio: cadena de la subida, juntas del raíl, viento del cañón, eco de la mina, gotas, retumbo del derrumbe, campanillas de cristal y agua. TRONIK FM baja durante el viaje.
+
 ## v41.1
 - OnRide · el viaje del volcán se llama ahora **VULKAN** y estrena su versión de calidad alta, rehecha de arriba abajo.
 - Recorrido nuevo de 632 m y 69 s: andén de mina, galerías con entibado, una gruta de cristales, la gran sala del lago de lava bajo el cráter (se ve el cielo y entra la luz de la luna), el **salto** con la vía rota y las tablas cayendo, botes al aterrizar, un **derrumbe** que tapa la vía y obliga a la vagoneta a salirse y rodar por la cornisa junto a un río de lava, la sala de la cascada de lava y la frenada con chispas.
