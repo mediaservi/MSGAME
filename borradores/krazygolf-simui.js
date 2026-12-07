@@ -58,6 +58,16 @@
   #kgs .reto h2{margin:0 0 8px;font:400 clamp(24px,calc(var(--u)*2.2),56px)/1 "Lilita One",system-ui;color:var(--am);text-align:center}
   #kgs .reto ol{margin:0;padding:0;list-style:none}#kgs .reto li{display:flex;justify-content:space-between;gap:10px;padding:6px 4px;border-bottom:1px solid var(--bor);font-weight:900;font-size:max(14px,calc(var(--u)*1.1))}#kgs .reto li b{color:var(--am)}
   #kgs .reto p{text-align:center;margin:10px 0 0;font-weight:700;font-size:max(12px,calc(var(--u)*.8));color:#cfd6e6}
+  /* v38.6 · tira de controles: transparente, encima de los botones de apuntar; se oculta y se muestra con su propia pestaña */
+  #kgs .guia{position:absolute;left:10px;bottom:calc(max(44px,calc(var(--u)*2.8)) + 40px);max-width:min(330px,44vw);padding:calc(var(--u)*.45) calc(var(--u)*.6);background:rgba(9,11,17,.42);border:1px solid rgba(255,255,255,.12);border-radius:calc(var(--u)*.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  #kgs .guia .gh{display:flex;align-items:center;gap:8px;white-space:nowrap}#kgs .guia .gh .lb{font-size:11px;color:#cfd6e6}
+  #kgs .guia .gx{margin-left:auto;width:auto;height:auto;min-width:28px;min-height:28px;padding:0 8px;font-size:12px;border-radius:8px}
+  #kgs .guia ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+  #kgs .guia li{display:contents}#kgs .guia kbd{font:800 12px/1.2 system-ui,sans-serif;color:#0d0a1a;background:rgba(255,255,255,.88);border-radius:6px;padding:3px 7px;white-space:nowrap;justify-self:start}
+  #kgs .guia span.tx{font-size:12px;font-weight:700;color:#eef2fa;line-height:1.25}
+  #kgs .guia.min{padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}#kgs .guia.min ul,#kgs .guia.min .gh .lb{display:none}#kgs .guia.min .gx{min-width:44px;min-height:44px;font-size:15px}
+  #kgs.port .guia{bottom:calc(max(44px,calc(var(--u)*2.8)) + 96px);max-width:calc(100vw - 20px)}
+  #kgs.baj .guia ul{gap:2px 8px;margin-top:3px}#kgs.baj .guia{bottom:calc(max(44px,calc(var(--u)*2.8)) + 64px);padding:4px 8px}#kgs.baj .guia kbd{font-size:11px;padding:2px 6px}#kgs.baj .guia span.tx{font-size:11px}
   #kgs .oc{display:none!important}
   /* vertical */
   #kgs.port .hoyo{width:calc(100vw - 20px - 38vw - 8px)}#kgs.port .plano{max-width:38vw}
@@ -93,11 +103,12 @@
       <div class="bolsa oc"><div class="bt" data-id="p-">−</div><div class="palo p"><span class="cod"></span><div><div class="nm"></div><div class="al"></div></div></div><div class="bt" data-id="p+">+</div></div>
       <div class="datos p oc"></div>
       <div class="reto p oc"><h2></h2><ol></ol><p></p></div>
+      <div class="guia oc"><div class="gh"><span class="lb gt"></span><div class="bt gx" data-id="guia"></div></div><ul></ul></div>
       <div class="bt salir" data-id="salir">MENÚ</div>`;
     document.body.appendChild(d); K.raiz = d; K.plano = $('.plano canvas', d); KGUI.plano = K.plano;
     const tiles = []; for (let i = 0; i < 12; i++) tiles.push('<div class="tile"><div class="lb"></div><div class="v"></div></div>'); $('.datos', d).innerHTML = tiles.join(''); K.tiles = [...d.querySelectorAll('.datos .tile')];
     ['hl', 'num', 'par', 'lon', 'nom', 'l1', 'l2', 'l3', 'v1', 'v2', 'v3', 'vv', 'fv', 'sen', 'pl', 'res', 'sb', 'sp', 'su', 's1', 's2', 's3', 'x1', 'x2', 'x3', 'w1', 'w2', 'w3', 'm1', 'm2', 'ay', 'ap', 'cod', 'nm', 'al', 'll', 'ne', 'zv', 'h0', 'h1', 'h2', 'h3', 'h4', 'vil'].forEach(k => K[k] = $('.' + k, d));
-    ['hoyo', 'plano', 'ses', 'marc', 'vivo', 'msg', 'sobre', 'med', 'apunta', 'bolsa', 'datos', 'reto', 'salir'].forEach(k => K['_' + k] = $('.' + k, d)); K.tbody = $('.ses tbody', d); };
+    ['hoyo', 'plano', 'ses', 'marc', 'vivo', 'msg', 'sobre', 'med', 'apunta', 'bolsa', 'datos', 'reto', 'salir', 'guia'].forEach(k => K['_' + k] = $('.' + k, d)); K.tbody = $('.ses tbody', d); };
   KGUI.ve = on => { if (!K.raiz) { if (!on) return; KGUI.monta(); } if (KGUI.on !== on) { KGUI.on = on; K.raiz.classList.toggle('on', on); } };
   /* botones: su rectángulo va a BOT para que la pulsación del lienzo (o del cursor del móvil) los encuentre */
   KGUI.botones = BOT => { if (!KGUI.on) return; K.raiz.querySelectorAll('[data-id]').forEach(b => { if (b.closest('.oc')) return; const r = b.getBoundingClientRect(); if (r.width > 0) BOT.push([r.left, r.top, r.width, r.height, b.dataset.id]); }); };
@@ -140,6 +151,9 @@
     ve(K._marc, !!(o.marc && o.marc.length)); if (o.marc) ponH(K._marc, o.marc.map(m => '<span style="--c:' + m.c + '" class="' + (m.on ? 'on' : '') + '">' + m.t + '</span>').join(''));
     /* resultados de un reto */
     ve(K._reto, !!o.reto); if (o.reto) { pon($('h2', K._reto), o.reto.tit); ponH($('ol', K._reto), o.reto.filas.map((f, i) => '<li><span>' + (i + 1) + '. ' + f[0] + '</span><b>' + f[1] + '</b></li>').join('')); pon($('p', K._reto), T_(o.reto.pie)); }
+    /* v38.6 · tira de controles según el mando con el que se juega */
+    ve(K._guia, !!o.guia); if (o.guia) { const G = o.guia, m = !G.on; K._guia.classList.toggle('min', m); pon($('.gt', K._guia), T_('CONTROLES') + ' · ' + T_(G.ent)); pon($('.gx', K._guia), m ? '?' : '✕');
+      ponH($('ul', K._guia), G.filas.map(f => '<li><kbd>' + T_(f[0]) + '</kbd><span class="tx">' + T_(f[1]) + '</span></li>').join('')); }
     ve(K._salir, !!o.salir); if (o.salir) { pon(K._salir, T_('MENÚ')); if (o.port) { const r = K._plano.getBoundingClientRect(); K._salir.style.top = (r.bottom + 8) + 'px'; K._salir.style.bottom = 'auto'; } else { K._salir.style.top = ''; K._salir.style.bottom = ''; } }
   };
   KGUI.medidas = () => K.raiz ? { hoyo: K._hoyo.getBoundingClientRect(), plano: K._plano.getBoundingClientRect() } : null;

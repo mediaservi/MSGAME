@@ -25,7 +25,7 @@ const PALOS = KGF.PALOS.map(c => Object.assign({}, c, { m: c.putt ? 26 : Math.ro
 const RANGO = { n: 'Campo de prácticas', par: 0, tipo: 'park', w: 46, range: 1, pts: [[0, 0], [0, -200], [0, -400]], bunk: [[-31, -128, 6], [33, -176, 6.5], [-30, -226, 6], [30, -282, 7]], agua: [], viento: [1.4, -.8],
   dianas: [[50, -4, 7], [100, 3, 8.5], [150, -2.5, 10], [200, 2, 11.5], [250, -1.5, 13]].map(d => [Math.sin(d[1] * Math.PI / 180) * d[0], -Math.cos(d[1] * Math.PI / 180) * d[0], d[2], d[0]]) };
 const WL = -.9, GR = 9.81, RG = 12, FRENO = { green: .62, ante: .95, calle: 1.15, tee: 1.15, rough: 3.2, alto: 6.5, arena: 22, agua: 60 }, LIEN = { green: 'green', ante: 'antegreen', calle: 'calle', tee: 'tee', rough: 'rough', alto: 'rough alto', arena: 'arena', agua: 'agua' };
-const SM = { ruta: [0], aim: 0, aim0: 0, palo: 0, hold: null, B: null, prev: null, traza: 0, datos: null, datosT: 0, msg: '', msgT: 0, medidor: 0, ultimo: -1, espera: 0, mapa: null };
+const SM = { guia: (() => { try { return localStorage.getItem('kg_guia') !== '0'; } catch (e) { return true; } })(), ruta: [0], aim: 0, aim0: 0, palo: 0, hold: null, B: null, prev: null, traza: 0, datos: null, datosT: 0, msg: '', msgT: 0, medidor: 0, ultimo: -1, espera: 0, mapa: null };
 const suav = t => { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }, mezs = (a, b, k) => a + (b - a) * k;
 let HS = null;   /* hoyo en juego, con su eje ya preparado */
 function simPrepara(h, i) { const P = h.pts, seg = []; let L = 0; for (let k = 0; k < P.length - 1; k++) { const dx = P[k + 1][0] - P[k][0], dz = P[k + 1][1] - P[k][1], l = Math.hypot(dx, dz); seg.push({ x: P[k][0], z: P[k][1], dx: dx / l, dz: dz / l, l, s0: L }); L += l; }
@@ -282,6 +282,12 @@ function simGolfista(dt) { const GF = window.GOLFISTA; if (!GF || !GF.ok || !G3.
   else if (f === 'agotado') { if (GF.modo() !== 'lamenta') GF.lamenta(); }
   if (SM.gpos) GF.coloca(SM.gpos[0], SM.gpos[1], SM.gpos[2], SM.gpos[3], SM.gpos[4]); GF.tick(dt, E.t); }
 /* ---------- interfaz (capa HTML, krazygolf-simui.js) y plano del hoyo ---------- */
+/* v38.6 · la tira de controles: lo que hay que pulsar según el mando que se esté usando */
+const GUIAS = { raton: ['RATÓN', [['Rueda', 'Apunta a izquierda o derecha'], ['◀ ▶', 'También apuntan'], ['Mayús + rueda', 'Cambia de palo: altura y distancia'], ['Arrastra ↓ y ↑', 'Carga la fuerza y golpea']]],
+  dedo: ['DEDO', [['◀ ▶', 'Apunta a izquierda o derecha'], ['− +', 'Cambia de palo: altura y distancia'], ['Desliza ↓ y ↑', 'Carga la fuerza y golpea']]],
+  teclado: ['TECLADO', [['← →', 'Apunta a izquierda o derecha'], ['↑ ↓', 'Cambia de palo: altura y distancia'], ['Espacio ×3', 'Empieza, fija la fuerza y golpea en la zona verde']]],
+  movil: ['MÓVIL', [['Gira el móvil', 'Apunta a izquierda o derecha'], ['− +', 'Cambia de palo: altura y distancia'], ['Mantén GOLPEAR', 'Y haz el swing con el móvil']]] };
+function simGuia() { const g = GUIAS[PH.on ? 'movil' : (window.KG_ENT || 'raton')] || GUIAS.raton; return { on: SM.guia, ent: g[0], filas: g[1] }; }
 function simHud() { const b = SM.B, h = HS, port = W < H, c = PALOS[SM.palo], ap = E.fase === 'apunta' || E.fase === 'swing' || E.fase === 'swing3', rng = !!h.range, dp = Math.hypot(h.pin[0] - b.x, h.pin[1] - b.z), lon = Math.round(h.L);
   const wv = Math.hypot(h.viento[0], h.viento[1]) * (SM.fiesta ? .5 : 1), fw = [Math.sin(SM.aim), -Math.cos(SM.aim)], rt = [Math.cos(SM.aim), Math.sin(SM.aim)], wa = Math.atan2(h.viento[0] * rt[0] + h.viento[1] * rt[1], h.viento[0] * fw[0] + h.viento[1] * fw[1]) * 180 / Math.PI;
   const fm = n => n < 30 ? (Math.round(n * 10) / 10).toString().replace('.', ',') + ' m' : Math.round(n) + ' m', golpe = E.golpes + (ap ? 1 : 0);
@@ -289,6 +295,7 @@ function simHud() { const b = SM.B, h = HS, port = W < H, c = PALOS[SM.palo], ap
   else hoyo = { num: String(h.i + 1), par: 'PAR ' + h.par, lon: lon + ' m', nom: TL(h.n) + (J.length > 1 ? ' · ' + nomJ(JA(), E.tj) : ''), c1: ['GOLPE', String(golpe)], c2: ['AL HOYO', fm(dp)], c3: ['LIE', TL(LIEN[SM.lie] || SM.lie)] };
   const o = { port, hoyo, viento: { txt: Math.round(wv * 3.6) + ' km/h', ang: wa }, plano: !!SM.mapa && !SM.sobre, apunta: ap && !SM.sobre && E.fase !== 'swing3', swing: E.fase === 'swing' || E.fase === 'swing3', salir: ap && !SM.sobre, sensor: window.KGSENSOR ? KGSENSOR.chip() : null };
   if (o.apunta || o.swing) { const nec = simNec(), v = E.fase === 'swing' || E.fase === 'swing3' ? Math.max(0, SM.medidor) : 0, s3 = E.fase === 'swing3' && SM.s3 && SM.s3.k === 2; o.palo = { c: c.c, n: c.n, al: c.putt ? fm(dp) : '≈ ' + Math.round(c.m * SM.kl) + ' m' }; o.med = { v, nec: s3 ? 0 : nec, txt: Math.round((s3 ? SM.s3.p : v) * 100) + ' %', zona: s3 ? [.0, .07] : null, ayuda: PH.on ? 'Mantén GOLPEAR en el móvil, colócate quieto y haz el swing' : E.fase === 'swing3' ? (SM.s3 && SM.s3.k === 2 ? 'Pulsa en la zona verde' : 'Pulsa para fijar la fuerza') : 'Tira hacia abajo para cargar y empuja hacia arriba para golpear' }; if (o.swing && !o.apunta) { o.apunta = false; } }
+  if (ap && !SM.sobre && E.fase !== 'retofin') o.guia = simGuia();
   if (SM.datos && (E.fase === 'vuela' || E.fase === 'para' || E.fase === 'dentro' || E.fase === 'agotado')) o.datos = SM.datos;
   if (SM.vivo && E.fase === 'vuela') o.vivo = SM.vivo;
   if (SM.msgT > 0 && SM.msg && !SM.sobre) o.msg = { t: TL(SM.msg), a: SM.msgT };
@@ -312,6 +319,7 @@ function simPalo(d) { if (E.fase !== 'apunta' || SM.sobre) return; SM.palo = lim
 function simGira(d) { if (E.fase !== 'apunta' || SM.sobre) return; SM.aim += d * (PALOS[SM.palo].putt ? .008 : .02); }
 function simBaja(px, py, tel) { const q = BOT.find(b => px >= b[0] && px <= b[0] + b[2] && py >= b[1] && py <= b[1] + b[3]); if (!G3.on) { if (q) E.fase = 'titulo'; return; }
   if (E.fase === 'retofin') { if (E.t - E.finT > 1) simRetoCierra(); return; } if (SM.sobre) { SM.sobre = null; SM.snap = true; return; }
+  if (q && q[4] === 'guia') { SM.guia = !SM.guia; try { localStorage.setItem('kg_guia', SM.guia ? '1' : '0'); } catch (e) {} return; }
   if (q && !tel) { if (q[4] === 'izq') simGira(-1); else if (q[4] === 'der') simGira(1); else if (q[4] === 'p-') simPalo(-1); else if (q[4] === 'p+') simPalo(1); else if (q[4] === 'salir') { simSalirMenu(); return; } SM.rep = { id: q[4], t: E.t + .35 }; return; }
   if (E.fase !== 'apunta') return; SM.hold = { t0: E.t, s: [{ t: E.t, x: px / W, y: py / H }], tel, y0: py / H }; SM.medidor = 0; E.fase = 'swing'; }
 function simMueve(px, py, tel) { if (SM.hold) { const hd = SM.hold, s = hd.s; s.push({ t: E.t, x: px / W, y: py / H }); while (s.length > 2 && E.t - s[0].t > .25) s.shift();

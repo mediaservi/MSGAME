@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v38.6
+- KRAZYGOLF · SIMULADOR: la rueda del ratón apunta (Mayús + rueda cambia de palo) y tira de controles según el mando, que se puede ocultar.
+
 ## v38.5
 - OnRide: «Ver en gafas» entra en VR al primer toque (Meta Quest y otras gafas), también dentro de la sala.
 
