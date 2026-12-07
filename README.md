@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v41.0 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v41.1 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v41.0)
-- Sala: pasos nuevos de Mevi al pasear por el menú, pisadas reales de zapatilla sobre baldosa, una por pie y al ritmo de la animación.
+## Cambios de la versión actual (v41.1)
+- OnRide: el viaje del volcán se llama **VULKAN** y estrena versión de calidad alta: caverna nueva con luz horneada, texturas y modelos reales (CC0), gruta de cristales, lago y cascada de lava, salto con la vía rota, derrumbe con descarrile, niebla, rayos de luz y sonido en 3D.
+- (v41.0) Sala: pasos nuevos de Mevi al pasear por el menú, pisadas reales de zapatilla sobre baldosa, una por pie y al ritmo de la animación.
 - (v40.9) OnRide: los viajes 3D propios (VOLCÁN, NEÓN, CAÑÓN y BAHÍA) también se ven en el ordenador, la tele o el móvil, sin gafas: a pantalla completa, arrastrando para mirar alrededor.
 - (v40.8) OnRide VR: dos vídeos 360° nuevos de archivo libre, esquí (10 min) y vuelo en avioneta por la costa de Newport.
 - (v40.7) OnRide VR: nuevo viaje 3D **VOLCÁN** (base): vagoneta de mina por dentro de un volcán, con salto sobre el lago de lava, botes, descarrile, frenada con chispas y sonido propio. Nuevo vídeo 360° largo de parapente en Tolmin.
@@ -185,7 +186,7 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 - **Jugadores y controles:** una persona, con el ratón, el dedo, el teclado o el mando de la tele. La radio se mezcla con el sonido del vídeo. En la franja de abajo, ⏮ y ⏭ saltan de un vídeo a otro, y la seta STOP para la imagen si alguien se marea. Con gafas de realidad virtual (Meta Quest y otras), GAFAS VR abre un menú dentro de las gafas con los viajes 360° de archivo; los de YouTube se abren en YouTube VR. La pantalla de la sala enseña lo mismo que las gafas.
 - **Una idea de:** Josep · mediaservi.com
 - **Coworker:** Claude, la IA de Anthropic.
-- **Assets:** carátula · mediaservi. Vídeos: los de sus canales de YouTube (cada uno con su autor). Viajes 360° de archivo, de Wikimedia Commons: «Video 360 VR on board de Raul Sanchez en Bellpuig» · Fotos, Joel Molina · CC BY 3.0; «2021 06 12 PARA 360 Tolmin SokoleONE 2» · Sokole ONE · CC BY 3.0; «Fly Above Alaskan Glaciers in 360» · NASA Goddard · dominio público; «3-mins-in-360 on The Old Ghost Road» · 360 New Zealand Ltd · CC BY-SA 3.0; «Não veja este video 360 se tiver vertigens! Madeira - Cabo Girão» · Vasco Marques · CC BY 3.0. Radio: radio-browser.info.
+- **Assets:** carátula · mediaservi. Vídeos: los de sus canales de YouTube (cada uno con su autor). Viajes 360° de archivo, de Wikimedia Commons: «Video 360 VR on board de Raul Sanchez en Bellpuig» · Fotos, Joel Molina · CC BY 3.0; «2021 06 12 PARA 360 Tolmin SokoleONE 2» · Sokole ONE · CC BY 3.0; «Fly Above Alaskan Glaciers in 360» · NASA Goddard · dominio público; «3-mins-in-360 on The Old Ghost Road» · 360 New Zealand Ltd · CC BY-SA 3.0; «Não veja este video 360 se tiver vertigens! Madeira - Cabo Girão» · Vasco Marques · CC BY 3.0. Radio: radio-browser.info. Viaje 3D VULKAN, con recursos CC0: rocas «Dark Rock» y «Dark Rock 02» · Amal Kumar (Poly Haven); «Lava001», «Planks037A», «Metal064» y «Gravel022» · ambientCG; farol «Lantern 01» · Rajil Jose Macatangay, barriles «Wooden Barrels 01» y caja «Wooden Crate 01» · James Ray Cock, llanta «Rusted Wheel Rim 01» · John Hutcheson y pico «Picke Dirty 01» · Dennis Halbeck (Poly Haven); detalle en `packs/onride/volcan/CREDITOS.md`.
 
 ### TRACA
 - **Dirección directa:** [msgame.mediaservi.com/traca/](https://msgame.mediaservi.com/traca/)
