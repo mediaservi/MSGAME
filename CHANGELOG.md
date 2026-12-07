@@ -1,5 +1,16 @@
 # MSGAME · historial de cambios
 
+## v42.7
+- OnRide · **cada viaje estrena vehículo propio**, modelado con formas suaves y materiales reales (madera, hierro, cuero, bambú, lona, pintura metalizada), con dos plazas lado a lado y barra de seguridad. **Mevi va a tu lado, mirando adelante, sentada en su alza y agarrada a su propio asidero**:
+  - **MADMINE**: vagoneta de mina de tablones con flejes y remaches de hierro, banco de cuero, barra de seguridad, faros, arcón con cuerda y un farol que se mece con los frenazos.
+  - **VULKAN**: ya no va en vagoneta de mina. Lleva un **buggy tiki** de bambú y estera, con máscara tallada en el morro, ruedas todoterreno, techo de paja con tablas de surf y cuatro antorchas encendidas.
+  - **CYBERTRIP** (el viaje que antes se llamaba NEÓN): **moto a reacción con sidecar**, carenado negro con líneas de neón que laten con la música, turbina que gira, tobera y pantalla en el manillar. Tú vas en la moto y Mevi en el sidecar.
+  - **MEVI SKY**: el ultraligero pasa a su versión detallada: cabina blanca de morro rojo, parabrisas de burbuja, ala delta que se inclina en los virajes, motor con hélice y tres ruedas con carenado. Mevi va de pie en su peana, asomada al parabrisas.
+  - **WILD WATERS**: la barca de exploración (casco de madera pintada con cenefa, toldo de lona, timón y foco de proa) queda preparada para cuando llegue su viaje.
+- Las ruedas giran con la velocidad real, las llamas de las antorchas tiemblan y se tumban con el viento, y la carrocería refleja la luz de cada mundo.
+- Ligeros para las gafas: entre 24 000 y 66 000 triángulos y un solo juego de texturas comprimidas por vehículo. Si un vehículo no llegara a cargar, el viaje sale con el de antes.
+- Interno: `borradores/onride-vehiculos.js` (`ORMUNDOS.vehiculo`), recursos en `packs/onride/vehiculos/` y guiones de modelado en `fuentes/onride-vehiculos/` (ver su LEEME).
+
 ## v42.6
 - OnRide · **efectos de sonido reales** (los del buzón FX) en **VULKAN** y **MADMINE**, cada uno en su momento del recorrido y sin quitar los que ya había.
 - **VULKAN**: tambores tiki en la estación al salir y al volver, pájaros de selva en la isla, retumbo del volcán al acercarte a la gran cara, chorros de vapor en los géiseres del lago de lava, madera que cruje antes del salto, rocas en el derrumbe, golpe metálico al volver a los raíles, explosión y erupción en el lanzamiento, olas en la costa y más fuertes en el pantalán, frenada de hierro, ukelele con pájaros en la llegada y gran explosión final.

@@ -1,0 +1,81 @@
+/* MSGAME · OnRide · VEHÍCULOS de los viajes 3D (v42.7) · mediaservi.com · GPL-3.0
+   Un vehículo propio para cada viaje, modelado en Blender con formas suaves y un solo atlas de texturas (color, normal, ORM y emisivo en KTX2):
+     madmine     vagoneta de mina: tablones con flejes de hierro, banco de cuero, faros, arcón, cuerda y faroles
+     volcan      buggy tiki (VULKAN): estera y cañas de bambú, máscara tallada, ruedas todoterreno, techo de paja y antorchas
+     wildwaters  barca de exploración: casco de madera pintada, toldo de lona, timón y foco de proa, sobre bogies
+     cybertrip   moto a reacción con sidecar: carenado metálico con neones, turbina, tobera y cúpula
+     mevisky     ultraligero pendular: cabina blanca y roja, ala delta, motor con hélice y tres ruedas
+   Recursos en packs/onride/vehiculos/<id>/ (vehiculo.glb + color/normal/orm/emis.ktx2); cómo se generan: fuentes/onride-vehiculos/LEEME.md.
+
+   ORMUNDOS.vehiculo(T, id, { raiz, R, env, envInt }) → Promise<Group>
+     Ejes: origen = OJOS de quien viaja, −z hacia delante, +y arriba. Quien viaja va en x = +0,27 y Mevi a su izquierda (x = −0,27; en CYBERTRIP, en el sidecar).
+     La vía va en y = −1,25 con los raíles en x = ±0,55 respecto al eje del vehículo (x = 0).
+     userData:
+       ojo, mevi, agarre   Vector3: ojos del viajero, asiento de Mevi (suela) y punto donde se agarra (barra, manillar o trapecio)
+       piezas              { nombre: Object3D } de lo que se mueve: rueda0…3, barra, farol, llama0…3, timon, turbina, helice, ala
+       ruedas              [Object3D] (giran en x)      focos: [Vector3] de los faros
+       helice, ala         (MEVI SKY) atajos a esas dos piezas; el ala tiene el pivote en el punto de cuelgue      escMevi: escala recomendada de Mevi
+       mat                 el material (para cambiarle emissiveIntensity o envMapIntensity según la luz del viaje)
+       avanza(dt, v)       gira ruedas, turbina y hélice según la velocidad v (m/s), hace temblar las llamas y mece el farol
+       quita()             lo saca de la escena y libera geometrías, texturas y materiales
+     env: textura de entorno ya preparada (PMREM) o false para no usar; si no se da y hay R, se genera una pequeña con los colores del viaje. */
+(function () {
+  'use strict';
+  if (!window.ORMUNDOS) return;
+  const VER = '42.7';
+  /* radio de las ruedas (m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
+  const INFO = {
+    madmine: { r: .19, env: [0x7a6a58, 0xc9a37a, 0x2a1d14, 0xffd9a0] },
+    volcan: { r: .33, env: [0x6aa6d8, 0xf2d6a8, 0x3a2a1a, 0xfff0d0] },
+    wildwaters: { r: .09, env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
+    cybertrip: { r: .31, env: [0x08021c, 0x5a1a8a, 0x05000f, 0x38e6ff], env2: 0xff2d95 },
+    mevisky: { r: .15, env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] }
+  };
+  const lib = (raiz, src, ya) => ya() ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
+
+  /* entorno de reflejos: una esfera con degradado y dos «ventanas» de luz, pasada por PMREM (fuera de la sesión XR mientras se genera) */
+  function entorno(T, R, inf) { const S = new T.Scene(), g = new T.SphereGeometry(20, 24, 12), c = [], p = g.attributes.position;
+    const K = h => new T.Color(h).convertSRGBToLinear(), a = K(inf.env[0]), b = K(inf.env[1]), s = K(inf.env[2]), tmp = new T.Color();
+    for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 20; if (y > 0) tmp.copy(b).lerp(a, Math.min(1, y * 1.6)); else tmp.copy(b).lerp(s, Math.min(1, -y * 3)); c.push(tmp.r, tmp.g, tmp.b); }
+    g.setAttribute('color', new T.Float32BufferAttribute(c, 3));
+    const mS = new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }); S.add(new T.Mesh(g, mS));
+    const luz = (col, x, y, z, w, h, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: K(col).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); S.add(m); return m; };
+    const l1 = luz(inf.env[3], 6, 9, -5, 9, 6, 6), l2 = luz(inf.env2 || inf.env[3], -8, 4, 6, 7, 5, inf.env2 ? 5 : 2.5);
+    const xr = R.xr.enabled, rt = R.getRenderTarget(); R.xr.enabled = false; const pm = new T.PMREMGenerator(R), tex = pm.fromScene(S, .04).texture; pm.dispose(); R.setRenderTarget(rt); R.xr.enabled = xr;
+    g.dispose(); mS.dispose(); [l1, l2].forEach(m => { m.geometry.dispose(); m.material.dispose(); });
+    return tex; }
+
+  function vehiculo(T, id, op) { op = op || {}; const inf = INFO[id]; if (!inf) return Promise.reject(new Error('vehículo ' + id));
+    const raiz = op.raiz || '../', B = raiz + 'packs/onride/vehiculos/' + id + '/', q = '?v=' + VER, geos = [], texs = [], mts = [];
+    return (async () => {
+      await lib(raiz, 'lib/gltf.js', () => T.GLTFLoader); await lib(raiz, 'lib/ktx2.js?v=' + VER, () => T.KTX2Loader);
+      const rP = op.R ? null : new T.WebGLRenderer(), KL = new T.KTX2Loader().setTranscoderPath(raiz + 'lib/basis/').detectSupport(op.R || rP);
+      const ktx = (n, srgb, opc) => new Promise((ok, ko) => KL.load(B + n + '.ktx2' + q, tx => { tx.encoding = srgb ? T.sRGBEncoding : T.LinearEncoding; tx.anisotropy = 8; tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.needsUpdate = true; texs.push(tx); ok(tx); }, undefined, e => opc ? ok(null) : ko(e)));
+      let gl, tC, tN, tO, tE;
+      try { [gl, tC, tN, tO, tE] = await Promise.all([new Promise((ok, ko) => new T.GLTFLoader().load(B + 'vehiculo.glb' + q, ok, undefined, ko)), ktx('color', true), ktx('normal', false), ktx('orm', false), ktx('emis', true, true)]); }
+      finally { KL.dispose(); if (rP) { rP.dispose(); if (rP.forceContextLoss) rP.forceContextLoss(); } }
+      const mat = new T.MeshStandardMaterial({ map: tC, normalMap: tN, roughnessMap: tO, metalnessMap: tO, aoMap: tO, aoMapIntensity: .6, roughness: 1, metalness: 1 }); mts.push(mat);
+      if (tE) { mat.emissiveMap = tE; mat.emissive = new T.Color(0xffffff); mat.emissiveIntensity = op.emis === undefined ? 1 : op.emis; }
+      const cri = new T.MeshStandardMaterial({ color: id === 'cybertrip' ? 0x58d8f0 : 0xd8eeff, transparent: true, opacity: id === 'cybertrip' ? .28 : .2, roughness: .06, metalness: 0, side: T.DoubleSide, depthWrite: false }); mts.push(cri);
+      let env = op.env; if (env === undefined && op.R) { try { env = entorno(T, op.R, inf); texs.push(env); } catch (e) { env = null; } }
+      if (env) { mat.envMap = cri.envMap = env; mat.envMapIntensity = op.envInt === undefined ? .7 : op.envInt; cri.envMapIntensity = 1; }
+      const G = new T.Group(), U = G.userData, pz = {}, pts = {}; G.name = 'vehiculo-' + id;
+      gl.scene.updateMatrixWorld(true);
+      gl.scene.children.slice().forEach(o => { if (o.isMesh) { geos.push(o.geometry); if (o.geometry.attributes.uv) o.geometry.setAttribute('uv2', o.geometry.attributes.uv); const esC = /^cristal/.test(o.name); o.material = esC ? cri : mat; o.frustumCulled = false; if (esC) o.renderOrder = 2; G.add(o); if (!esC) pz[o.name] = o; } else pts[o.name] = o.position.clone(); });
+      delete pz[id];
+      U.id = id; U.mat = mat; U.cristal = cri; U.piezas = pz; U.ojo = pts.ojo || new T.Vector3(.27, 0, 0); U.mevi = pts.mevi || new T.Vector3(-.27, -.69, .165); U.agarre = pts.agarre || new T.Vector3(0, -.43, -.36); U.agarreMevi = pts.agarre_mevi || U.agarre;
+      U.focos = ['foco_i', 'foco_d'].map(n => pts[n]).filter(Boolean); U.ruedas = Object.keys(pz).filter(n => /^rueda\d/.test(n)).sort().map(n => pz[n]);
+      U.helice = pz.helice || null; U.ala = pz.ala || null; U.escMevi = .62;
+      const llamas = Object.keys(pz).filter(n => /^llama\d/.test(n)).map(n => pz[n]); let t = 0, fa = 0, fv = 0;
+      U.avanza = (dt, v) => { t += dt; v = v || 0; const w = v * dt / inf.r;
+        U.ruedas.forEach(r => { r.rotation.x -= w; });
+        if (pz.turbina) pz.turbina.rotation.z -= dt * (9 + Math.abs(v) * 1.4);
+        if (pz.helice) pz.helice.rotation.z -= dt * (14 + Math.abs(v) * .9);
+        llamas.forEach((l, i) => { const k = 1 + .16 * Math.sin(t * 13.1 + i * 2.3) + .1 * Math.sin(t * 29.7 + i * 5.1); l.scale.set(1 + .1 * Math.sin(t * 17.3 + i), k, 1 + .1 * Math.cos(t * 15.1 + i * 3)); l.rotation.x = Math.min(.5, v * .03) + .06 * Math.sin(t * 9 + i); });
+        if (pz.farol) { fv += (-fa * 30 - fv * 1.6 + (U.acel || 0) * 2.2) * dt; fa += fv * dt; fa = Math.max(-.6, Math.min(.6, fa)); pz.farol.rotation.x = fa; pz.farol.rotation.z = .5 * fa * Math.sin(t * 1.3); } };
+      let va = 0; U.acelera = v => { U.acel = v - va; va = v; };
+      U.quita = () => { if (G.parent) G.parent.remove(G); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); mts.forEach(m => m.dispose()); };
+      return G; })(); }
+
+  ORMUNDOS.vehiculo = vehiculo; ORMUNDOS.vehiculos = Object.keys(INFO);
+})();

@@ -6,7 +6,8 @@
      op: { mevi: (escena) => Promise<Mevi> }   ctrl: como un <video>: paused, play(), pause(), duration, currentTime y evento 'ended'
    Cómo se mueve: el mundo entero va dentro de un grupo que se coloca con la inversa del asiento, así la cabeza de quien mira (espacio 'local' de WebXR)
    queda siempre en el asiento; el vagón y Mevi van fuera del mundo, pegados a la cabeza.
-   v42.0 · BAHÍA sale del menú de momento (oculto: 1); su definición se conserva. */
+   v42.0 · BAHÍA sale del menú de momento (oculto: 1); su definición se conserva.
+   v42.7 · NEÓN pasa a llamarse CYBERTRIP (id «cybertrip») y lleva su vehículo propio: moto a reacción con sidecar (d.veh → ORMUNDOS.vehiculo). */
 (function () {
   'use strict';
   const TAU = Math.PI * 2, G = 9.81;
@@ -15,7 +16,7 @@
 
   /* ---------- los tres viajes ---------- */
   const DEF = {
-    neon: { titulo: 'NEÓN', sub: 'Montaña rusa · noche synthwave', tipo: 'rusa', cielo: ['#05001a', '#2a0a5e', '#ff2d95'], niebla: 0x2a0a5e, nd: [60, 420], suelo: 0x0a0018, rejilla: '#ff3fa4', monte: [0x1a0538, 0xff2d95], rail: 0x38e6ff, raile: 0x38e6ff, soporte: 0x9a1fd0, vagon: 0xff2d95, sol: { c: ['#fff176', '#ff9a3c', '#ff2d95'], y: 40, rayas: 1 }, deco: 'neon',
+    cybertrip: { titulo: 'CYBERTRIP', sub: 'Moto a reacción por la ciudad de neón', veh: 'cybertrip', tipo: 'rusa', cielo: ['#05001a', '#2a0a5e', '#ff2d95'], niebla: 0x2a0a5e, nd: [60, 420], suelo: 0x0a0018, rejilla: '#ff3fa4', monte: [0x1a0538, 0xff2d95], rail: 0x38e6ff, raile: 0x38e6ff, soporte: 0x9a1fd0, vagon: 0xff2d95, sol: { c: ['#fff176', '#ff9a3c', '#ff2d95'], y: 40, rayas: 1 }, deco: 'neon',
       pts: [[0, 1, 0], [0, 1, -18], [0, 3, -32], [0, 16, -52], [0, 30, -72], [0, 33, -82], [2, 30, -92], [8, 6, -118], [18, 2, -134], [36, 14, -146], [58, 5, -146], [76, 2, -128], [84, 12, -104], [80, 4, -78], [64, 2, -62], [52, 9, -44], [62, 16, -22], [80, 10, -10], [86, 4, 12], [72, 2, 32], [48, 8, 40], [26, 3, 34], [10, 1, 18]] },
     canon: { titulo: 'CAÑÓN', sub: 'Montaña rusa · desierto al sol', tipo: 'rusa', cielo: ['#3d8bd9', '#9fd0f0', '#ffe2b0'], niebla: 0xf0c89a, nd: [80, 520], suelo: 0xc98a4b, monte: [0xb5562e, 0xe08a4a], rail: 0xd02018, raile: 0x000000, soporte: 0x6b4a2e, vagon: 0x1f6fd0, sol: { c: ['#ffffff', '#fff4c0', '#ffe08a'], y: 70 }, deco: 'cactus',
       pts: [[0, 1, 0], [0, 1, -20], [0, 4, -36], [0, 20, -58], [0, 36, -80], [0, 38, -90], [-4, 34, -100], [-14, 4, -126], [-30, 2, -146], [-56, 20, -150], [-82, 6, -136], [-96, 3, -108], [-90, 18, -80], [-110, 8, -56], [-120, 3, -30], [-104, 12, -8], [-84, 4, 8], [-70, 14, 26], [-46, 3, 38], [-26, 6, 30], [-12, 1, 16]] },
@@ -127,7 +128,12 @@
       const quilla = new T.Mesh(new T.CylinderGeometry(.03, .03, 3.2, 6), new T.MeshStandardMaterial({ color: K(0xdddddd), metalness: .8 })); quilla.rotation.x = Math.PI / 2 + .12; quilla.position.set(0, .86, -.9); C.add(quilla);
       const tubo = new T.Mesh(new T.CylinderGeometry(.03, .03, 1.4, 6), new T.MeshStandardMaterial({ color: K(0xdddddd), metalness: .8 })); tubo.rotation.z = Math.PI / 2; tubo.position.set(0, -.35, -.55); C.add(tubo); }
     C.add(new T.HemisphereLight(0xffffff, 0x404050, .9));
-    let MV = null; if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) m.quita(); else { m.piv.position.set(d.tipo === 'rusa' ? 0 : .9, d.tipo === 'rusa' ? -1.08 : -1.4, d.tipo === 'rusa' ? -1.7 : -1.2); m.piv.scale.set(-.75, .75, .75); m.gira(d.tipo === 'rusa' ? 0 : Math.PI); m.gesto('emocion');   /* en el vagón va sentada al revés, mirándote y animando */ } }).catch(() => {});
+    /* v42.7 · vehículo propio del viaje (onride-vehiculos.js): sustituye a la caja de reserva en cuanto carga. Tú vas a la derecha del eje (OX) y Mevi a tu izquierda, sentada y agarrada */
+    let VEH = null, MS = null, OX = 0;
+    const sienta = () => { if (!MV || !VEH || MS || fin) return; const u = VEH.userData; try { if (ORMUNDOS.sientaMevi) MS = ORMUNDOS.sientaMevi(T, C, MV, { x: u.mevi.x - OX, esc: .7, asiento: u.mevi.y, z: u.mevi.z, barra: { y: u.agarreMevi.y, z: u.agarreMevi.z } }); } catch (e) { MS = null; }
+      if (!MS || !MS.ok) { MS = null; MV.piv.position.set(u.mevi.x - OX, u.mevi.y - .1, u.mevi.z); MV.piv.scale.set(.7, .7, .7); MV.piv.rotation.y = Math.PI; MV.gira(Math.PI); } };
+    if (d.veh && ORMUNDOS.vehiculo) ORMUNDOS.vehiculo(T, d.veh, { raiz: op.raiz, R: op.R }).then(G => { if (fin) { G.userData.quita(); return; } C.children.filter(o => o.isMesh).forEach(o => { C.remove(o); o.geometry.dispose(); }); VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); sienta(); }).catch(e => console.warn('OnRide · vehículo', e));
+    let MV = null; if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) m.quita(); else if (VEH) sienta(); else { m.piv.position.set(d.tipo === 'rusa' ? 0 : .9, d.tipo === 'rusa' ? -1.08 : -1.4, d.tipo === 'rusa' ? -1.7 : -1.2); m.piv.scale.set(-.75, .75, .75); m.gira(d.tipo === 'rusa' ? 0 : Math.PI); m.gesto('emocion');   /* en el vagón va sentada al revés, mirándote y animando */ sienta(); } }).catch(() => {});
 
     /* ---------- reloj del viaje (se maneja como un vídeo) ---------- */
     let t = 0, pausa = false, fin = false, yaw = 0, cuenta = 0;
@@ -136,14 +142,15 @@
     const mt = new T.Matrix4(), mr = new T.Matrix4(), q = new T.Quaternion(), pos = new T.Vector3(), sd = new T.Vector3(), ry = new T.Matrix4();
     function donde(tt) { let lo = 0, hi = R.N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R.tAc[m] <= tt) lo = m; else hi = m; } const f = (tt - R.tAc[lo]) / Math.max(1e-6, R.tAc[lo + 1] - R.tAc[lo]), j = (lo + 1) % R.N;
       pos.copy(R.P[lo]).lerp(R.P[j], f); const fw = R.F[lo].clone().lerp(R.F[j], f).normalize(), up = R.U[lo].clone().lerp(R.U[j], f).normalize(); sd.crossVectors(fw, up).normalize(); up.crossVectors(sd, fw).normalize();
-      mt.makeBasis(sd, up, fw.clone().negate()); mt.setPosition(pos.addScaledVector(up, d.tipo === 'rusa' ? 1.25 : -.2)); return lo; }
+      mt.makeBasis(sd, up, fw.clone().negate()); mt.setPosition(pos.addScaledVector(up, d.tipo === 'rusa' ? 1.25 : -.2).addScaledVector(sd, OX)); return lo; }
     const M = { ctrl, dur: R.dur,
       avanza(dt, B) { if (fin) return; if (!pausa) { t += dt; if (t >= R.dur) { t = R.dur; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
-        donde(t); ry.makeRotationY(-yaw); mr.copy(mt).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
-        if (MV) { MV.avanza(dt); if ((cuenta += dt) > 7) { cuenta = 0; MV.gesto(['emocion', 'feliz', 'rie', 'aplaude', 'emocion'][Math.floor(Math.random() * 5)]); } }
+        const iR = donde(t); ry.makeRotationY(-yaw); mr.copy(mt).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
+        if (VEH) { const u = VEH.userData; u.avanza(pausa ? 0 : dt, R.V ? R.V[iR] : 9); if (B) u.mat.emissiveIntensity = .85 + (B[0] + B[1] + B[2]) / 3 * 1.1; }
+        if (MV) { MV.avanza(dt); if (MS) MS.posa(dt); else if ((cuenta += dt) > 7) { cuenta = 0; MV.gesto(['emocion', 'feliz', 'rie', 'aplaude', 'emocion'][Math.floor(Math.random() * 5)]); } }
         if (B) { const g = (B[0] + B[1] + B[2]) / 3; if (railMat && d.raile) railMat.emissiveIntensity = .4 + g * 1.4; if (deco.I && d.deco === 'neon') { deco.I.material.color.setScalar(.5 + g * .8); } sol.scale.setScalar(160 * (1 + g * .08)); } },
       recentra(a) { yaw = a; },
-      quita() { fin = true; if (MV) MV.quita(); S.remove(W, C); S.fog = null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); })); tira.forEach(x => x.dispose()); } };
+      quita() { fin = true; if (MV) MV.quita(); if (VEH) VEH.userData.quita(); S.remove(W, C); S.fog = null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); })); tira.forEach(x => x.dispose()); } };
     M.avanza(0, null); return M; }
 
   window.ORMUNDOS = { lista: Object.keys(DEF).filter(id => !DEF[id].oculto).map(id => ({ id, titulo: DEF[id].titulo, sub: DEF[id].sub, poster: poster(id) })), monta, DEF, recorrido };

@@ -185,7 +185,7 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
     { const a = hazAcum(T), h = hazAcum(T);
       a.caja(.94, .05, BANCO.z1 - BANCO.z0, 0, BANCO.y, (BANCO.z0 + BANCO.z1) / 2, 0, 0, 0, 1.4); [-.3, .3].forEach(x => a.caja(.06, BANCO.y - Y0, .28, x, (BANCO.y + Y0) / 2, .25, 0, 0, 0, 1.4));     /* banco bajo */
       h.tubo(new T.Vector3(-.575, BAR.y, BAR.z), new T.Vector3(.575, BAR.y, BAR.z), .017, 10); [-1, 1].forEach(s => h.caja(.02, .09, .09, s * .567, BAR.y, BAR.z, 0, 0, -s * .23));                    /* barra para agarrarse, de costado a costado */
-      const b1 = a.malla(mViga), b2 = h.malla(mHierro); b1.frustumCulled = b2.frustumCulled = false; carro.add(b1, b2); geos.push(b1.geometry, b2.geometry); }
+      const b1 = a.malla(mViga), b2 = h.malla(mHierro); b1.frustumCulled = b2.frustumCulled = false; carro.add(b1, b2); geos.push(b1.geometry, b2.geometry); carro.userData.propios = [b1, b2]; }
     /* el cajón donde va sentada Mevi (se coloca cuando se sabe hasta dónde le llegan los brazos) */
     const cajon = new T.Mesh(new T.BoxGeometry(.34, 1, .3), mViga); cajon.visible = false; cajon.frustumCulled = false; C.add(cajon); geos.push(cajon.geometry);
     const vagonPropio = () => { const a = hazAcum(T), h = hazAcum(T), H = .46, Z0 = -1.06, Z1 = .52, LZ = Z1 - Z0, ZC = (Z0 + Z1) / 2;
@@ -193,15 +193,20 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
       const g = new T.Group(), m1 = a.malla(mViga), m2 = h.malla(mHierro); g.add(m1, m2); geos.push(m1.geometry, m2.geometry);
       const rg = new T.CylinderGeometry(.2, .2, .08, 20); rg.rotateZ(Math.PI / 2); geos.push(rg); [[-1, Z0 + .3], [1, Z0 + .3], [-1, Z1 - .32], [1, Z1 - .32]].forEach(([s, z]) => { const r = new T.Mesh(rg, mHierro); r.position.set(s * .55, -.905, z); g.add(r); ruedas.push(r); });
       carro.add(g); vagon = g; };
-    if (ORMUNDOS.vagoneta) ORMUNDOS.vagoneta(T, { raiz, R: op.R, lampara: true }).then(G => { if (fin) { G.userData.quita && G.userData.quita(); return; } carro.add(G); vagon = G; ruedas = G.userData.ruedas || [];
-      G.traverse(o => { if (o.isMesh && o.material.isMeshStandardMaterial) ilum(o.material, { cart: 1 }); }); if (G.userData.luz) { G.userData.luz.intensity = 0; } }).catch(e => { console.warn('vagoneta común', e); if (!fin) vagonPropio(); });
+    /* v42.7 · la vagoneta nueva (ORMUNDOS.vehiculo, onride-vehiculos.js); si no carga, la común de antes */
+    const pideVagon = () => ORMUNDOS.vehiculo ? ORMUNDOS.vehiculo(T, 'madmine', { raiz, R: op.R, envInt: .45 }).catch(e => { console.warn('MADMINE · vagoneta nueva', e); if (!ORMUNDOS.vagoneta) throw e; return ORMUNDOS.vagoneta(T, { raiz, R: op.R, lampara: true }); }) : ORMUNDOS.vagoneta(T, { raiz, R: op.R, lampara: true });
+    if (ORMUNDOS.vehiculo || ORMUNDOS.vagoneta) pideVagon().then(G => { if (fin) { G.userData.quita && G.userData.quita(); return; } carro.add(G); vagon = G; ruedas = G.userData.avanza ? [] : G.userData.ruedas || []; reSienta();
+      { const ya = new Set(); G.traverse(o => { if (o.isMesh && o.material.isMeshStandardMaterial && !ya.has(o.material)) { ya.add(o.material); ilum(o.material, { cart: 1 }); } }); } if (G.userData.luz) { G.userData.luz.intensity = 0; } }).catch(e => { console.warn('vagoneta común', e); if (!fin) vagonPropio(); });
     else vagonPropio();
 
     /* ---------- Mevi: sentada a tu izquierda, mirando al frente y agarrada a la barra (ORMUNDOS.sientaMevi). Nunca se vuelve hacia quien viaja ---------- */
     let MS = null; const MP = { bote: 0, inclina: 0 };
+    /* v42.7 · con la vagoneta nueva, Mevi va en el alza del propio modelo y se agarra a su asidero: sobran el banco bajo, la barra y el cajón de antes */
+    let asAct = BANCO.y + .025 + ALZA; const reSienta = () => { const u = vagon && vagon.userData; if (!u || !u.avanza) return; (carro.userData.propios || []).forEach(o => { o.visible = false; }); cajon.visible = false;
+      if (MS && MS.ok) { MS.y0 += u.mevi.y - asAct; asAct = u.mevi.y; MS.x = u.mevi.x - OX; MS.z = u.mevi.z; BAR.y = u.agarreMevi.y; BAR.z = u.agarreMevi.z; } };
     if (op.mevi) op.mevi(C).then(m => { if (fin) { m.quita(); return; } MV = m; m.piv.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) ilum(o.material, { cart: 1 }); });
       const asiento = BANCO.y + .025 + ALZA; MS = sientaMevi(T, C, m, { x: -OX - .25, esc: .7, asiento, barra: BAR });
-      if (MS.ok) { const alto = asiento - Y0 - .025; cajon.scale.y = alto; cajon.position.set(MS.x, Y0 + .025 + alto / 2, MS.z + .03); cajon.rotation.y = .05; cajon.visible = true; } else { m.piv.position.set(-OX - .25, Y0, .1); m.piv.scale.setScalar(.7); m.piv.rotation.y = Math.PI; }
+      if (MS.ok) { const alto = asiento - Y0 - .025; cajon.scale.y = alto; cajon.position.set(MS.x, Y0 + .025 + alto / 2, MS.z + .03); cajon.rotation.y = .05; cajon.visible = true; reSienta(); } else { m.piv.position.set(-OX - .25, Y0, .1); m.piv.scale.setScalar(.7); m.piv.rotation.y = Math.PI; }
     }).catch(e => console.warn('Mevi', e));
 
     /* ---------- partículas en el espacio de la vagoneta: chispas y polvo ---------- */
@@ -392,7 +397,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         for (let i = 0; i < cerca.length && n < 12; i++) { const l = cerca[i], fl = l.fijo ? .9 + .1 * Math.sin(UL.uT.value * 2.1 + l.f) : .8 + .2 * Math.sin(UL.uT.value * 13 + l.f) * Math.sin(UL.uT.value * 7.3 + l.f * 2); L[n].set(l.p.x, l.p.y, l.p.z, l.k * fl); LC[n].copy(l.c); n++; } for (; n < 12; n++) L[n].set(0, -999, 0, 0);
         for (let i = 0; i < NCH; i++) { if (chVi[i] <= 0) continue; chVi[i] -= dt * (chT[i] ? .8 : 1.6); if (!chT[i]) chV[i * 3 + 1] -= 9.8 * dt; chP[i * 3] += chV[i * 3] * dt; chP[i * 3 + 1] += chV[i * 3 + 1] * dt; chP[i * 3 + 2] += chV[i * 3 + 2] * dt; }
         chG.attributes.position.needsUpdate = true; chG.attributes.vida.needsUpdate = true; chG.attributes.tipo.needsUpdate = true;
-        if (!st.enAsc) ruedas.forEach(o => { o.rotation.x -= st.v * dt / .2; }); M.st = st; },
+        if (!st.enAsc) ruedas.forEach(o => { o.rotation.x -= st.v * dt / .2; }); if (vagon && vagon.userData.avanza) { vagon.userData.acelera(st.v); vagon.userData.avanza(dt, st.enAsc ? 0 : st.v); } M.st = st; },
       recentra(a) { yaw = a; },
       quita() { fin = true; if (MV) MV.quita(); if (SN) SN.para(); SN = null; try { if (volMus !== null && typeof menuAud !== 'undefined') menuAud.volume = volMus; } catch (e) {} if (ESC && ESC.quita) try { ESC.quita(); } catch (e) {}
         if (vagon && vagon.userData.quita) vagon.userData.quita(); S.remove(W, C); S.fog = null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => m.dispose()); })); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); tira.forEach(x => x.dispose()); try { if (KL) KL.dispose(); if (rProp) rProp.dispose(); } catch (e) {} } };
