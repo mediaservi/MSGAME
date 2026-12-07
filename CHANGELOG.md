@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v42.3
+- OnRide · la música de **MADMINE** se ajusta al circuito nuevo de 2 min 25 s: entrada épica en la subida, persecución por la mina, coro oscuro en el mundo subterráneo, ambiente de mina otra vez en el túnel y el ascensor, **la persecución vuelve al salir a la luz** y el final es ahora el cierre enérgico de ese tema, colocado para acabar justo al llegar a la estación (antes acababa con el coro oscuro).
+
 ## v42.2
 - OnRide · **MEVI SKY**, rehecho de arriba abajo: fuera el vídeo real; ahora es un **mundo 3D propio**, todo original. Dura lo mismo (3 min 18 s) y es un **circuito cerrado**: sales de la estación y vuelves a ella.
 - **Vehículo nuevo**: un ultraligero de ala delta de dos plazas lado a lado (cabina blanca de morro rojo, parabrisas de burbuja, trapecio de mando, ala roja y gris, hélice detrás y tres ruedas con carenado). Tú vas a la derecha y **Mevi a tu izquierda, mirando adelante**; en los momentos señalados se gira a mirarte, señala o aplaude. En los virajes se inclina el ala, no el horizonte.

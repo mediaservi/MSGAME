@@ -141,21 +141,21 @@ escribe(d, {'titulo': 'VULKAN', 'vol': .8,
           dict(amb_selva, desde=147, hasta=None, vol=.45), dict(fx_lava, desde=150, hasta=None, vol=.5)],
   'creditos': CR})
 
-# ---------------- MADMINE (98 s) ----------------
+# ---------------- MADMINE (145 s desde v42.1: cañón, mina, caverna, túnel y ascensor, salida al sol y llegada) ----------------
 d = os.path.join(P, 'madmine/musica')
 x, g = carga(fuente('MADMINE', 'trailer-cinematic'), MUS); a = recorta_silencio(x)
 intro = pista(d, 'intro.m4a', fundido(x[int(a * SR):int(38.6 * SR)], sal=2.0), 128, t='Trailer Cinematic Energetic', a='Echoes of Lumen')
 INFO.append(f'intro MADMINE: trailer · ganancia {g:+.1f} dB · {a:.2f}→38.6 s')
-dur, _ = musica_tema(d, 'durante', fuente('MADMINE', 'pursuit-and-escape'), 51.6, (52, 58), (30, 40), None, fin_max=95.5)
-cav, out = musica_tema(d, 'caverna', fuente('MADMINE', 'temple-of-the-dark'), 0.0, (22, 30), (60, 72), 97.4, fin_max=97.0)
+dur, dout = musica_tema(d, 'durante', fuente('MADMINE', 'pursuit-and-escape'), 51.6, (52, 58), (30, 40), 94.6, fin_max=95.5)
+cav, _ = musica_tema(d, 'caverna', fuente('MADMINE', 'temple-of-the-dark'), 0.0, (22, 30), (60, 72), None, fin_max=97.0)
 amb_mina = corte(d, 'amb-mina.m4a', fuente('MADMINE', 'mining-ambience'), AMB, mono=True, kb=64, lazo=((1.5, 6), (18, 24)))
 fx_lobo = corte(d, 'fx-lobo.m4a', fuente('MADMINE', 'wolf-howl'), FXL, sal=1.0)
 fx_rocas = corte(d, 'fx-rocas.m4a', fuente('MADMINE', 'rocks'), FXL + 2, sal=.6)
 escribe(d, {'titulo': 'MADMINE', 'vol': .8,
   'intro': intro, 'durante': dict(dur, t='Pursuit and Escape', a='Luis Humanoide', pegado=False),
-  'tramos': [dict(cav, en='caverna', inicio=19.5, t='Temple of the Dark Side', a='Luis Humanoide')],
-  'outro': dict(out, t='Temple of the Dark Side', a='Luis Humanoide'),
-  'amb': [dict(amb_mina, desde='portal', hasta='caverna+0.6', vol=.7)],
+  'tramos': [dict(cav, en='caverna', inicio=19.5, t='Temple of the Dark Side', a='Luis Humanoide'), dict(dur, en='salida', t='Pursuit and Escape', a='Luis Humanoide')],
+  'outro': dict(dout, t='Pursuit and Escape', a='Luis Humanoide'),
+  'amb': [dict(amb_mina, desde='portal', hasta='caverna+0.6', vol=.7), dict(amb_mina, desde='tunel', hasta='salida+1', vol=.6)],
   'fx': [dict(fx_lobo, en=2.5, vol=.55), dict(fx_rocas, en='derrumbe+0.1', vol=.9), dict(fx_rocas, en='derrumbe+2.7', vol=.6)],
   'creditos': CR})
 
@@ -168,7 +168,7 @@ dur, _ = musica_tema(d, 'durante', fuente('MEVI SKY', 'playground-adventure'), N
 caf, out = musica_tema(d, 'cafe', fuente('MEVI SKY', 'morning-coffee'), None, (8, 16), (36, 46), 118.0, sal_outro=0.0, fin_max=60)
 escribe(d, {'titulo': 'MEVI SKY', 'vol': .75,
   'intro': intro, 'durante': dict(dur, t='Playground Adventure', a='ParadiseKing'),
-  'tramos': [dict(caf, en=112, t='Morning Coffee', a='Mickeyscat')],
+  'tramos': [dict(caf, en=106, t='Morning Coffee', a='Mickeyscat')],
   'outro': dict(out, t='Morning Coffee', a='Mickeyscat'), 'creditos': CR})
 
 # ---------------- CYBERTRIP (sin viaje todavía) ----------------

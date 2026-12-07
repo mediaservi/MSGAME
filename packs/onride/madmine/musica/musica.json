@@ -30,12 +30,23 @@
    "inicio": 19.5,
    "t": "Temple of the Dark Side",
    "a": "Luis Humanoide"
+  },
+  {
+   "lazo": [
+    4.64,
+    41.143
+   ],
+   "f": "durante.m4a",
+   "dur": 41.143,
+   "en": "salida",
+   "t": "Pursuit and Escape",
+   "a": "Luis Humanoide"
   }
  ],
  "outro": {
-  "f": "caverna-outro.m4a",
-  "dur": 9.049,
-  "t": "Temple of the Dark Side",
+  "f": "durante-outro.m4a",
+  "dur": 7.736,
+  "t": "Pursuit and Escape",
   "a": "Luis Humanoide"
  },
  "amb": [
@@ -49,6 +60,17 @@
    "desde": "portal",
    "hasta": "caverna+0.6",
    "vol": 0.7
+  },
+  {
+   "lazo": [
+    0,
+    18.0419
+   ],
+   "f": "amb-mina.m4a",
+   "dur": 18.0419,
+   "desde": "tunel",
+   "hasta": "salida+1",
+   "vol": 0.6
   }
  ],
  "fx": [

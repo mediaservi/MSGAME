@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v42.2 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v42.3 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v42.2)
-- OnRide: **MEVI SKY**, rehecho: ya no es un vídeo real, sino un **mundo 3D propio** en circuito cerrado. Despegas de la estación de la isla flotante de Mevi en un ultraligero de ala delta, con Mevi de copiloto mirando adelante, y sobrevuelas un mar de nubes: globos, una isla-granja con molino y ovejas, jirafas gigantes que asoman entre las nubes, un arcoíris que cruzas por debajo, ballenas voladoras y ballenatos que saltan por delante, un castillo de cuento con cometas y vuelta a casa. Dura 3 min 18 s.
+## Cambios de la versión actual (v42.3)
+- OnRide: la música de **MADMINE** sigue al recorrido nuevo: coro oscuro en el mundo subterráneo, ambiente de mina en el túnel y el ascensor, la persecución vuelve al salir al sol y un final enérgico al llegar a la estación.
+- (v42.2) OnRide: **MEVI SKY**, rehecho: ya no es un vídeo real, sino un **mundo 3D propio** en circuito cerrado. Despegas de la estación de la isla flotante de Mevi en un ultraligero de ala delta, con Mevi de copiloto mirando adelante, y sobrevuelas un mar de nubes: globos, una isla-granja con molino y ovejas, jirafas gigantes que asoman entre las nubes, un arcoíris que cruzas por debajo, ballenas voladoras y ballenatos que saltan por delante, un castillo de cuento con cometas y vuelta a casa. Dura 3 min 18 s.
 - (v42.1) OnRide: **MADMINE**, rehecho. Circuito cerrado de 2 min 25 s que ya no acaba en vía muerta: tras el mundo subterráneo, una máquina de vapor te sube en el ascensor de la mina y vuelves a la estación por el cañón. Mevi va sentada a tu lado, mirando al frente y agarrada a la barra. Nada del decorado toca la vagoneta. Escenas con topos mineros (campamento, galería de gemas, dinamita y derrumbe, poblado de casas-seta), roca fotográfica, cielo real, cascada, murciélagos, cristales gigantes, setas luminosas y una criatura de luz en el mar subterráneo.
 - (v42.0) OnRide: el vuelo **BAHÍA** sale del menú de viajes de momento.
 - (v41.9) OnRide: el subtítulo de **VULKAN** en el menú pasa a ser «ATRAVIESA LA ISLA VOLCÁN».
