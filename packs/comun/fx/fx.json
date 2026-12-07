@@ -1541,16 +1541,17 @@
  },
  "mevi-paso-1": {
   "archivo": "mevi-paso-1.mp3",
-  "dur": 0.16,
-  "autor": "mediaservi",
-  "titulo": "Mevi · paso (squeak de zapato de goma)",
-  "id": "",
-  "origen": "mediaservi",
+  "dur": 0.17,
+  "autor": "freesound_community",
+  "titulo": "Footsteps sneakers on tile running (una pisada, pie izquierdo, 5,5 s)",
+  "id": "33003",
+  "origen": "Pixabay",
   "etiquetas": [
    "pasos",
    "mevi",
    "sala",
-   "dibujos"
+   "zapatilla",
+   "baldosa"
   ],
   "juegos": [
    "Sala MSGAME (Mevi andando)"
@@ -1558,16 +1559,17 @@
  },
  "mevi-paso-2": {
   "archivo": "mevi-paso-2.mp3",
-  "dur": 0.16,
-  "autor": "mediaservi",
-  "titulo": "Mevi · paso (squeak de zapato de goma)",
-  "id": "",
-  "origen": "mediaservi",
+  "dur": 0.17,
+  "autor": "freesound_community",
+  "titulo": "Footsteps sneakers on tile running (una pisada, pie derecho, 6,0 s)",
+  "id": "33003",
+  "origen": "Pixabay",
   "etiquetas": [
    "pasos",
    "mevi",
    "sala",
-   "dibujos"
+   "zapatilla",
+   "baldosa"
   ],
   "juegos": [
    "Sala MSGAME (Mevi andando)"

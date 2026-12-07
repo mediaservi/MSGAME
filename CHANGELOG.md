@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v41.0
+- Sala · **pasos nuevos de Mevi** cuando pasea por el menú principal: en lugar del «squeak» de zapato de dibujos, dos pisadas reales de zapatilla sobre baldosa (una por pie), recortadas y limpiadas del sonido que eligió Josep (Pixabay, freesound_community, 33003). Suenan en cada paso de la animación, con el volumen igualado al resto de efectos; respetan el silencio y el volumen de efectos.
+
 ## v40.9
 - OnRide · los **viajes 3D propios** (VOLCÁN, NEÓN, CAÑÓN y BAHÍA) salen ahora los primeros de la lista también en el ordenador, la tele o el móvil, sin gafas. Se abren a pantalla completa: se mira alrededor arrastrando (o con las flechas), con pausa, centrar la vista, «otra vez» al acabar y salir (también con Escape). Suena TRONIK FM, como en las gafas.
 - OnRide VR · arreglo: Mevi no se veía en el segundo viaje (ni en el viaje después del menú en algunos casos) porque sus ojos y su boca se cargaban dos veces sobre el mismo material; ahora cada Mevi lleva su propio material.

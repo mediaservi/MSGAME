@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v40.9 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v41.0 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v40.9)
-- OnRide: los viajes 3D propios (VOLCÁN, NEÓN, CAÑÓN y BAHÍA) también se ven en el ordenador, la tele o el móvil, sin gafas: a pantalla completa, arrastrando para mirar alrededor.
+## Cambios de la versión actual (v41.0)
+- Sala: pasos nuevos de Mevi al pasear por el menú, pisadas reales de zapatilla sobre baldosa, una por pie y al ritmo de la animación.
+- (v40.9) OnRide: los viajes 3D propios (VOLCÁN, NEÓN, CAÑÓN y BAHÍA) también se ven en el ordenador, la tele o el móvil, sin gafas: a pantalla completa, arrastrando para mirar alrededor.
 - (v40.8) OnRide VR: dos vídeos 360° nuevos de archivo libre, esquí (10 min) y vuelo en avioneta por la costa de Newport.
 - (v40.7) OnRide VR: nuevo viaje 3D **VOLCÁN** (base): vagoneta de mina por dentro de un volcán, con salto sobre el lago de lava, botes, descarrile, frenada con chispas y sonido propio. Nuevo vídeo 360° largo de parapente en Tolmin.
 - (v40.6) Sala inmersiva: Mevi con dos o tres pistas propias de cada juego en la pared de apoyo (es, en y ca).
