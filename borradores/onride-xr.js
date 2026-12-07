@@ -170,11 +170,11 @@
       const w1 = x.measureText('OnRide').width; x.font = '400 62px Russo, sans-serif'; x.fillStyle = C.cian; x.fillText('LAB', 40 + w1, 98);
       x.font = '600 50px Barlow, sans-serif'; x.fillStyle = C.texto; x.textAlign = 'right'; x.fillText(corta(x, tx.titulo, W - w1 - 260), W - 20, 80); x.fillStyle = C.tenue; x.font = '600 36px Barlow, sans-serif'; x.fillText(corta(x, tx.ayuda, W - w1 - 260), W - 20, 150); });
     cab.position.set(0, .86, -2.2); SM.add(cab);
-    /* v39.4 · Mevi en 3D sobre la malla, a la izquierda de los paneles, señalándolos; y encima, lo que suena en TRONIK FM */
+    /* v39.4 · Mevi en 3D sobre la malla, a la izquierda de los paneles, señalándolos; y encima, lo que suena en ONRIDE FM */
     let MV = null, musTxt = '';
     mevi(SM, { raiz: op.raiz }).then(M => { if (fin) M.quita(); else MV = M; }).catch(e => console.warn('Mevi VR', e));
     const mus = panel(.95, .13, 760, 104, (x, W, H) => { if (!musTxt) return; rr(x, 3, 3, W - 6, H - 6, H * .3); x.fillStyle = 'rgba(16,24,36,.88)'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#7a3cff'; x.stroke();
-      x.textBaseline = 'middle'; x.font = '400 40px Audiowide, sans-serif'; x.fillStyle = '#c9a8ff'; x.fillText('♪ TRONIK FM', 22, H / 2 + 2); const w = x.measureText('♪ TRONIK FM').width;
+      x.textBaseline = 'middle'; x.font = '400 40px Audiowide, sans-serif'; x.fillStyle = '#c9a8ff'; x.fillText('♪ ONRIDE FM', 22, H / 2 + 2); const w = x.measureText('♪ ONRIDE FM').width;
       x.font = '600 34px Barlow, sans-serif'; x.fillStyle = C.texto; x.fillText(corta(x, musTxt, W - w - 64), w + 42, H / 2 + 2); });
     mus.position.set(0, -.66, -2.2); mus.visible = false; SM.add(mus);   /* v39.6 · centrado bajo los botones, lejos de Mevi (antes se le metía en la cabeza) */
     function musica(t) { musTxt = t || ''; mus.userData.pinta(false); mus.visible = !!musTxt; }
@@ -233,7 +233,7 @@
     const estado = () => { try { op.alEstado && op.alEstado({ fase, item: actual }); } catch (e) {} };
     async function elige(i) { const it = items[i]; if (!it || cargando) return; foco = i;
       if (it.tipo === 'yt') { ytVer(it); try { op.alYT && op.alYT(it); } catch (e) {} return; }
-      /* v39.8 · VIAJE 3D PROPIO (onride-mundos.js): se monta aquí mismo; la música del menú (TRONIK FM) sigue sonando */
+      /* v39.8 · VIAJE 3D PROPIO (onride-mundos.js): se monta aquí mismo; la música del menú (ONRIDE FM) sigue sonando, salvo que el viaje traiga la suya (onride-musica.js) */
       if (it.tipo === 'mundo') { if (!window.ORMUNDOS) return; cargando = 1; avisa(tx.cargando); if (MV) MV.gesto('feliz');
         try { await new Promise(r => setTimeout(r, 30)); const S = new T.Scene(), M = ORMUNDOS.monta(it.id, S, { raiz: op.raiz, R, cam: R.xr.getCamera(), mevi: C => mevi(C, { raiz: op.raiz, halo: false }) });
           if (!ses || fin) { M.quita(); return; } VS = { S, tx: { dispose() {} }, video: M.ctrl, mundo: M }; actual = it; fase = 'video'; ponHover(null); barra.visible = false; S.add(rayos, barra);

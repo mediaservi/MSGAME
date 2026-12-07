@@ -1,0 +1,77 @@
+{
+  "nombre": "ONRIDE FM",
+  "temas": [
+    {
+      "id": "px-588132",
+      "f": "packs/radio/onridefm/happy-hawaii-hip-hop-588132.m4a",
+      "t": "Happy Hawaii Hip Hop",
+      "a": "VJGalaxy",
+      "u": "https://pixabay.com/music/search/happy%20hawaii%20hip%20hop/",
+      "dur": 131
+    },
+    {
+      "id": "px-412188",
+      "f": "packs/radio/onridefm/playground-adventure-412188.m4a",
+      "t": "Playground Adventure",
+      "a": "ParadiseKing",
+      "u": "https://pixabay.com/music/search/playground%20adventure/",
+      "dur": 138
+    },
+    {
+      "id": "px-363896",
+      "f": "packs/radio/onridefm/synth-runner-363896.m4a",
+      "t": "Synth Runner",
+      "a": "Dimmysad",
+      "u": "https://pixabay.com/music/search/synth%20runner%20cyber%20electronic/",
+      "dur": 111
+    },
+    {
+      "id": "px-629430",
+      "f": "packs/radio/onridefm/wild-amazons-629430.m4a",
+      "t": "Wild Amazons",
+      "a": "Luminewave",
+      "u": "https://pixabay.com/music/search/wild%20amazons/",
+      "dur": 151
+    },
+    {
+      "id": "px-623763",
+      "f": "packs/radio/onridefm/pursuit-and-escape-623763.m4a",
+      "t": "Pursuit and Escape",
+      "a": "Luis Humanoide",
+      "u": "https://pixabay.com/music/search/pursuit%20and%20escape%20cinematic/",
+      "dur": 99
+    },
+    {
+      "id": "px-589838",
+      "f": "packs/radio/onridefm/morning-coffee-589838.m4a",
+      "t": "Morning Coffee",
+      "a": "Mickeyscat",
+      "u": "https://pixabay.com/music/search/morning%20coffee%20background%20music/",
+      "dur": 130
+    },
+    {
+      "id": "px-634462",
+      "f": "packs/radio/onridefm/african-adventure-634462.m4a",
+      "t": "African Adventure",
+      "a": "Mickeyscat",
+      "u": "https://pixabay.com/music/search/african%20adventure%20background%20music/",
+      "dur": 106
+    },
+    {
+      "id": "px-583436",
+      "f": "packs/radio/onridefm/trailer-cinematic-energetic-583436.m4a",
+      "t": "Trailer Cinematic Energetic",
+      "a": "Echoes of Lumen",
+      "u": "https://pixabay.com/music/search/trailer%20cinematic%20energetic/",
+      "dur": 168
+    },
+    {
+      "id": "px-219925",
+      "f": "packs/radio/onridefm/temple-of-the-dark-side-219925.m4a",
+      "t": "Temple of the Dark Side",
+      "a": "Luis Humanoide",
+      "u": "https://pixabay.com/music/search/temple%20of%20the%20dark%20side/",
+      "dur": 105
+    }
+  ]
+}

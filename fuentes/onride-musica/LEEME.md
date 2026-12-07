@@ -1,0 +1,8 @@
+# OnRide · montaje de la música de los viajes y de ONRIDE FM
+
+- **Fuentes**: lo que Josep deja en `Descargas/ONRIDE/<VIAJE>/` (mp3 de Pixabay). No van al repo; solo lo montado.
+- **monta.py** (`python3 -I monta.py <carpeta ONRIDE> <repo msgame>`, unos 4 min): nivela cada tema una sola vez (ganancia fija + limitador: música −16 LUFS, ambientes −27, efectos −19; radio −15), corta entrada / bucle / final, busca el punto de bucle por parecido de ritmo y timbre (±3 s alrededor del corte), lo afina a la muestra y funde la costura con lo que suena justo antes del inicio del bucle. Escribe `packs/onride/<id>/musica/*.m4a` + `musica.json`, y `packs/radio/onridefm/*.m4a` + `onridefm.json`.
+- **costura.py**: comprueba el ritmo en la costura de cada bucle (correlación y desfase).
+- **Motor**: `borradores/onride-musica.js` envuelve `ORMUNDOS.monta` sin tocar los viajes. Campos de `musica.json`: `intro`, `durante` (`lazo` = [inicio, fin] del bucle en el archivo; `pegado:false` = fundido en vez de empalme exacto), `tramos[]` (`en`, `inicio` = segundo del archivo por el que entra), `outro` (acaba justo al llegar), `amb[]` (`desde`, `hasta`, `vol`), `fx[]` (`en`, `vol`), `vol` general, `pendiente` (viaje aún sin hacer: no suena).
+- **Tiempos**: segundos del viaje, negativos = desde el final, o nombre de evento de `ruta.json` (`derrumbe`, `caverna+0.6`, `freno.b`). Si cambia el recorrido, retocar solo `musica.json` (o la llamada `escribe(...)` de monta.py para que no se pierda al regenerar).
+- **Viaje nuevo** (WILD WATERS, CYBERTRIP): ya tienen su carpeta `musica/` con `pendiente`; al crear el viaje, quitar `pendiente`, poner tiempos y añadir el id a `CON` en onride-musica.js si cambia.

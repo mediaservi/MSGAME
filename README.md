@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v41.7 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v41.8 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v41.7)
-- OnRide: **VULKAN** ya no acaba en vía muerta: falso final en el andén, explosión, lanzamiento por un tubo de lava con el fuego detrás, salida a la ladera y llegada a un mirador tiki con el volcán en erupción. Géiseres de lava en el lago y reventones en las paredes. Dura 2 min 49 s.
+## Cambios de la versión actual (v41.8)
+- OnRide: **música propia en cada viaje**. VULKAN, MADMINE y MEVI SKY suenan con su tema: entrada al arrancar, bucle sin cortes mientras dura y final que acaba justo al llegar, con ambientes (selva, lava, mina) y efectos (lobo, rocas) en su momento. Nueva emisora **ONRIDE FM**, con los temas de los viajes, que sustituye a TRONIK FM en el menú y en los viajes; en pantalla, un rótulo dice qué suena.
+- (v41.7) OnRide: **VULKAN** ya no acaba en vía muerta: falso final en el andén, explosión, lanzamiento por un tubo de lava con el fuego detrás, salida a la ladera y llegada a un mirador tiki con el volcán en erupción. Géiseres de lava en el lago y reventones en las paredes. Dura 2 min 49 s.
 - (v41.6) TV SHOW: **voz nueva de Mevi** en VERDAD o MENTIRA, la misma en español, inglés y catalán. Lee la pregunta y sus dos respuestas en el orden en que salen en pantalla; el inglés ya suena nativo y el catalán vuelve a tener voz. Son 1.185 grabaciones guardadas en el juego, así que todos los equipos oyen exactamente la misma voz.
 - (v41.5) OnRide: **VULKAN** empieza ahora en una isla tropical con ambiente tiki (playa, palmeral, laguna con cascada, selva y volcán humeante) y entra en el volcán por las fauces de una gran cara de roca. Dura 2 min 18 s.
 - (v41.4) OnRide: nuevo viaje **MEVI SKY**, un vuelo tranquilo para los más pequeños: un vídeo 360 real sobre glaciares (NASA, dominio público) visto desde una cabina de dos plazas colgada del ala de una avioneta roja, con Mevi de copiloto, globos aerostáticos, racimos de globos, pájaros de colores, un arcoíris y pompas de jabón. En gafas y en pantalla.
@@ -102,7 +103,7 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 - **Una idea de:** Josep · mediaservi.com
 - **Coworker:** Claude, la IA de Anthropic.
 - **Referencias e inspiración:** las boleras de barrio de toda la vida.
-- **Assets:** pista y bolos dibujados por código. Música · TRONIK FM, la radio de la sala (temas de Pixabay, cada uno con su autor; detalle en `packs/radio/CREDITOS.md`).
+- **Assets:** pista y bolos dibujados por código. Música · TRONIK FM, la radio de la sala (temas de Pixabay, cada uno con su autor; detalle en `packs/radio/CREDITOS.md`). OnRide · ONRIDE FM y la música de los viajes (Pixabay; detalle en `packs/onride/CREDITOS-MUSICA.md`).
 
 ### GRAFFER
 - **Dirección directa:** [msgame.mediaservi.com/graffer/](https://msgame.mediaservi.com/graffer/)

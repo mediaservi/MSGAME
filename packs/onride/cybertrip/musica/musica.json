@@ -1,0 +1,38 @@
+{
+ "titulo": "CYBERTRIP",
+ "vol": 0.8,
+ "pendiente": "el viaje aún no existe",
+ "intro": {
+  "t": "Abstract Powerful Intro",
+  "a": "SoulProdMusic",
+  "f": "intro.m4a",
+  "dur": 21.1376
+ },
+ "durante": {
+  "lazo": [
+   15.1319,
+   66.5571
+  ],
+  "f": "durante.m4a",
+  "dur": 66.5571,
+  "t": "Synth Runner",
+  "a": "Dimmysad",
+  "pegado": false
+ },
+ "outro": {
+  "f": "durante-outro.m4a",
+  "dur": 9.9645,
+  "t": "Synth Runner",
+  "a": "Dimmysad"
+ },
+ "fx": [
+  {
+   "f": "fx-noticia.m4a",
+   "dur": 10.392,
+   "en": null,
+   "vol": 0.8,
+   "nota": "aviso o cambio de escena"
+  }
+ ],
+ "creditos": "Pixabay (licencia de contenido de Pixabay)"
+}

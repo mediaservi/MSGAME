@@ -1,5 +1,14 @@
 # MSGAME · historial de cambios
 
+## v41.8
+- OnRide · **música propia en cada viaje 3D**, que sigue el reloj del viaje: entrada al arrancar, tema en **bucle sin cortes** (punto de bucle buscado a ritmo y costura fundida) y **final colocado para acabar justo al llegar**. Pausa, «Otra vez» y saltos recolocan la música al instante.
+- **VULKAN**: Happy Hawaii Hip Hop todo el viaje; selva en la isla, lava en el interior, lava fuerte en la explosión y el tubo, y selva con el volcán rugiendo en el mirador.
+- **MADMINE**: entrada épica en la subida con cadena, persecución orquestal por la mina, coro oscuro al llegar al mundo subterráneo y su final; ambiente de mina, aullido de lobo en el cañón y rocas en el derrumbe. Los momentos se leen por nombre de los eventos de la ruta, así que siguen al recorrido aunque cambie.
+- **MEVI SKY**: sintonía de estudio al despegar, Playground Adventure durante el vuelo y Morning Coffee para la segunda mitad y el aterrizaje.
+- Nueva emisora **ONRIDE FM** con nueve temas de los viajes: sustituye a TRONIK FM en el menú de OnRide, en el selector de emisora y en las gafas. En el viaje 3D en pantalla, un rótulo dice qué suena (tema y autor).
+- Guardada la música de **WILD WATERS** y **CYBERTRIP** (entrada, bucle, final, ambientes de selva, bosque y cascada, y efectos) para cuando existan esos viajes.
+- Todo nivelado por sonoridad (música, ambientes y efectos a niveles fijos) y en AAC (.m4a), que leen Chrome, Safari, Edge, Firefox y las gafas. Montaje reproducible en `fuentes/onride-musica/`.
+
 ## v41.7
 - OnRide · **VULKAN** estrena final y explosiones. El viaje dura ahora 2 min 49 s y recorre 1445 m.
 - **Falso final**: la vagoneta frena en el andén del fondo, la galería retumba… y una **explosión** por detrás la lanza cuesta arriba por un **tubo de lava**, con la lengua de fuego persiguiéndola, chispas que la adelantan y reventones en las paredes.

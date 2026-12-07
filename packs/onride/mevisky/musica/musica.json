@@ -1,0 +1,40 @@
+{
+ "titulo": "MEVI SKY",
+ "vol": 0.75,
+ "intro": {
+  "t": "Movie Studio Intro",
+  "a": "Luis Humanoide",
+  "f": "intro.m4a",
+  "dur": 25.0194
+ },
+ "durante": {
+  "lazo": [
+   14.5662,
+   62.5662
+  ],
+  "f": "durante.m4a",
+  "dur": 62.5662,
+  "t": "Playground Adventure",
+  "a": "ParadiseKing"
+ },
+ "tramos": [
+  {
+   "lazo": [
+    13.8126,
+    56.4793
+   ],
+   "f": "cafe.m4a",
+   "dur": 56.4793,
+   "en": 112,
+   "t": "Morning Coffee",
+   "a": "Mickeyscat"
+  }
+ ],
+ "outro": {
+  "f": "cafe-outro.m4a",
+  "dur": 14.702,
+  "t": "Morning Coffee",
+  "a": "Mickeyscat"
+ },
+ "creditos": "Pixabay (licencia de contenido de Pixabay)"
+}

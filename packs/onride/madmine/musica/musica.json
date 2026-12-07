@@ -1,0 +1,75 @@
+{
+ "titulo": "MADMINE",
+ "vol": 0.8,
+ "intro": {
+  "t": "Trailer Cinematic Energetic",
+  "a": "Echoes of Lumen",
+  "f": "intro.m4a",
+  "dur": 38.5798
+ },
+ "durante": {
+  "lazo": [
+   4.64,
+   41.143
+  ],
+  "f": "durante.m4a",
+  "dur": 41.143,
+  "t": "Pursuit and Escape",
+  "a": "Luis Humanoide",
+  "pegado": false
+ },
+ "tramos": [
+  {
+   "lazo": [
+    28.0,
+    91.535
+   ],
+   "f": "caverna.m4a",
+   "dur": 91.535,
+   "en": "caverna",
+   "inicio": 19.5,
+   "t": "Temple of the Dark Side",
+   "a": "Luis Humanoide"
+  }
+ ],
+ "outro": {
+  "f": "caverna-outro.m4a",
+  "dur": 9.049,
+  "t": "Temple of the Dark Side",
+  "a": "Luis Humanoide"
+ },
+ "amb": [
+  {
+   "lazo": [
+    0,
+    18.0419
+   ],
+   "f": "amb-mina.m4a",
+   "dur": 18.0419,
+   "desde": "portal",
+   "hasta": "caverna+0.6",
+   "vol": 0.7
+  }
+ ],
+ "fx": [
+  {
+   "f": "fx-lobo.m4a",
+   "dur": 8.098,
+   "en": 2.5,
+   "vol": 0.55
+  },
+  {
+   "f": "fx-rocas.m4a",
+   "dur": 6.36,
+   "en": "derrumbe+0.1",
+   "vol": 0.9
+  },
+  {
+   "f": "fx-rocas.m4a",
+   "dur": 6.36,
+   "en": "derrumbe+2.7",
+   "vol": 0.6
+  }
+ ],
+ "creditos": "Pixabay (licencia de contenido de Pixabay)"
+}

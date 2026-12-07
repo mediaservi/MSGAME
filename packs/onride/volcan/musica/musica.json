@@ -1,0 +1,78 @@
+{
+ "titulo": "VULKAN",
+ "vol": 0.8,
+ "durante": {
+  "lazo": [
+   13.78,
+   62.0409
+  ],
+  "f": "durante.m4a",
+  "dur": 62.0409,
+  "t": "Happy Hawaii Hip Hop",
+  "a": "VJGalaxy"
+ },
+ "outro": {
+  "f": "durante-outro.m4a",
+  "dur": 9.66,
+  "t": "Happy Hawaii Hip Hop",
+  "a": "VJGalaxy"
+ },
+ "amb": [
+  {
+   "lazo": [
+    0,
+    47.5246
+   ],
+   "f": "amb-selva.m4a",
+   "dur": 47.5246,
+   "desde": 0,
+   "hasta": 68,
+   "vol": 0.6
+  },
+  {
+   "lazo": [
+    0,
+    26.2227
+   ],
+   "f": "amb-lava.m4a",
+   "dur": 26.2227,
+   "desde": 66,
+   "hasta": 147.5,
+   "vol": 0.55
+  },
+  {
+   "lazo": [
+    0,
+    31.5783
+   ],
+   "f": "amb-lava-cascada.m4a",
+   "dur": 31.5783,
+   "desde": 133,
+   "hasta": 147.5,
+   "vol": 0.85
+  },
+  {
+   "lazo": [
+    0,
+    47.5246
+   ],
+   "f": "amb-selva.m4a",
+   "dur": 47.5246,
+   "desde": 147,
+   "hasta": null,
+   "vol": 0.45
+  },
+  {
+   "lazo": [
+    0,
+    31.5783
+   ],
+   "f": "amb-lava-cascada.m4a",
+   "dur": 31.5783,
+   "desde": 150,
+   "hasta": null,
+   "vol": 0.5
+  }
+ ],
+ "creditos": "Pixabay (licencia de contenido de Pixabay)"
+}

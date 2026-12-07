@@ -1,0 +1,86 @@
+{
+ "titulo": "WILD WATERS",
+ "vol": 0.8,
+ "pendiente": "el viaje aún no existe",
+ "durante": {
+  "lazo": [
+   55.5795,
+   105.581
+  ],
+  "f": "durante.m4a",
+  "dur": 105.581,
+  "t": "Wild Amazons",
+  "a": "Luminewave"
+ },
+ "tramos": [
+  {
+   "lazo": [
+    19.669,
+    73.7932
+   ],
+   "f": "aventura.m4a",
+   "dur": 73.7932,
+   "en": null,
+   "t": "African Adventure",
+   "a": "Mickeyscat"
+  }
+ ],
+ "outro": {
+  "f": "durante-outro.m4a",
+  "dur": 21.7939,
+  "t": "Wild Amazons",
+  "a": "Luminewave"
+ },
+ "amb": [
+  {
+   "lazo": [
+    0,
+    55.1534
+   ],
+   "f": "amb-selva.m4a",
+   "dur": 55.1534,
+   "desde": null,
+   "vol": 0.6
+  },
+  {
+   "lazo": [
+    0,
+    55.5058
+   ],
+   "f": "amb-bosque.m4a",
+   "dur": 55.5058,
+   "desde": null,
+   "vol": 0.6
+  },
+  {
+   "lazo": [
+    0,
+    29.5384
+   ],
+   "f": "amb-jungla.m4a",
+   "dur": 29.5384,
+   "desde": null,
+   "vol": 0.6
+  },
+  {
+   "lazo": [
+    0,
+    38.1205
+   ],
+   "f": "amb-cascada.m4a",
+   "dur": 38.1205,
+   "desde": null,
+   "vol": 0.8,
+   "nota": "bajada por la cascada"
+  }
+ ],
+ "fx": [
+  {
+   "f": "fx-animales.m4a",
+   "dur": 42.7102,
+   "en": null,
+   "vol": 0.7
+  }
+ ],
+ "creditos": "Pixabay (licencia de contenido de Pixabay)"
+}
