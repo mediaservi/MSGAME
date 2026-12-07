@@ -90,6 +90,9 @@ f = smax(f, f_sala, 5.0); f = smax(f, fg, 2.0); del fg
 g = CAV['cascada']; f = smax(f, elip(g['c'], g['r']), 4.0)
 for k in ('salida', 'llegada'):
     g = CAV[k]; fa = elip(g['c'], g['r']); y0 = P[2 if k == 'salida' else -20][1]-.34; fa = np.minimum(fa, (Y-y0)); f = smax(f, fa, 1.5); del fa
+# la entrada: un túnel recto desde el andén de salida hasta la boca del volcán (la malla se corta en BOCA_Z y queda abierta al exterior)
+BOCA_Z = 23.0
+fa = np.minimum(4.3-np.sqrt(X**2+((Y-1.9)*1.05)**2), Z-4.0).astype(np.float32); f = smax(f, fa, 1.5); del fa
 # el cráter: un pozo que sube desde la bóveda de la gran sala hasta el cielo
 dch = np.sqrt((X-CH['c'][0])**2+(Z-CH['c'][2])**2)
 f_ch = (CH['r']+(Y-0)*.10+ruido(9, 1.2)-dch)*sstep(-6, 2, Y)
@@ -108,7 +111,7 @@ f += ruido(2.8, .15)
 f += 0.11*np.sin(Y*1.7+ruido(12, 3.0, 3))                             # estratos, apenas marcados
 # el suelo de las galerías se rellena después del ruido (si no, el ruido grande abría fosos bajo la vía) y el río se excava al final
 suelo = hrel+0.34+ruido(3.0, .10, sem=71)+ruido(8.0, .22, sem=72)
-f = np.where((zon == 0) & (dT < 7.5) & ~en_cav, np.minimum(f, suelo), f); del suelo, en_cav
+f = np.where(((zon == 0) & (dT < 7.5) & ~en_cav) | ((Z > 3.0) & (np.abs(X) < 9) & (Y < 1.2)), np.minimum(f, suelo), f); del suelo, en_cav
 f[sl] = smax(f[sl], 1.75-dRio+ruido(4.0, .35, sem=73)[sl], .8)
 log('ruido')
 # ───────── añadidos sólidos: terraplén de la vía, columnas, islas, derrumbe
@@ -187,10 +190,12 @@ del nzs
 del hueco
 log('conos', nc)
 # ───────── paso libre para el viajero (por encima del suelo) y caverna cerrada
+zt = np.arange(0, 27.5, .5); viaj = np.vstack([viaj, np.stack([zt*0, zt*0+1.3, zt], 1), np.stack([zt*0, zt*0+2.2, zt], 1)])     # el túnel de entrada
 iv = vox(viaj); M = np.ones(N, bool); M[iv[:, 0], iv[:, 1], iv[:, 2]] = False
 dR = (ndi.distance_transform_edt(M)*RES).astype(np.float32); del M
 f = np.where(hrel > -.2, np.maximum(f, 2.05-dR), f)
 f = np.where((hrel > -.3) & (hrel < 0.12) & (np.abs(lat) < 1.15) & en_gal & (dT < 4) & (np.abs(s_near-DER['c']) > 11), np.maximum(f, .25), f)    # la caja de la vía, libre de piedras
+f = np.where((Y > -.3) & (Y < .12) & (np.abs(X) < 1.15) & (Z > 0) & (Z < 27.5), np.maximum(f, .25), f)
 del dR, en_gal
 f[:2] = -9; f[-2:] = -9; f[:, :2] = -9; f[:, -2:] = -9; f[:, :, :2] = -9; f[:, :, -2:] = -9
 f = f.astype(np.float32)
@@ -204,6 +209,8 @@ log('mc', len(verts), len(faces))
 import scipy.sparse as sp, scipy.sparse.csgraph as csg
 e = np.vstack([faces[:, [0, 1]], faces[:, [1, 2]]]); G = sp.coo_matrix((np.ones(len(e), np.int8), (e[:, 0], e[:, 1])), shape=(len(verts),)*2)
 nco, lab = csg.connected_components(G, directed=False); cnt = np.bincount(lab); keep = lab[faces[:, 0]] == np.argmax(cnt); faces = faces[keep]
+used = np.unique(faces); rem = np.full(len(verts), -1); rem[used] = np.arange(len(used)); verts = verts[used]; faces = rem[faces]
+faces = faces[(verts[faces][:, :, 2] < BOCA_Z).any(1)]                # la boca: se quita el tapón del fondo del túnel de entrada
 used = np.unique(faces); rem = np.full(len(verts), -1); rem[used] = np.arange(len(used)); verts = verts[used]; faces = rem[faces]
 log('componentes', nco, '→', len(verts), len(faces))
 OBJ = int(sys.argv[3]) if len(sys.argv) > 3 else 300000
@@ -268,6 +275,8 @@ for p in em_casc: LUZ.append((p, LE*22, 60, 0))
 for p in em_rio: LUZ.append((p, LE*5.5, 20, 0))
 for fa in FAROLES: LUZ.append((np.array(fa['p']), np.array([1.0, .60, .27])*13, 24, 0))
 for c in CRIS: LUZ.append((np.array(c['p'])+np.array(c['n'])*.45*c['t'], CCOL[c['c']]*(2.2*c['t']**1.7), 9+9*c['t'], 0))
+for bx in (-1.6, 0, 1.6):                                             # la luz del día que entra por la boca
+    for by in (.8, 3.0): LUZ.append((np.array([bx, by, BOCA_Z-.6]), np.array([1.0, .93, .80])*30, 46, 0))
 LP = np.array([l[0] for l in LUZ], np.float32); LI = np.array([l[1] for l in LUZ], np.float32); LR = np.array([l[2] for l in LUZ], np.float32); LUPO = np.array([l[3] for l in LUZ], bool)
 # visibilidad: campo a media resolución (el hueco gana), marcha con paso fijo y penumbra suave
 fc = ndi.maximum_filter(f, 2)[::2, ::2, ::2].copy(); RC = RES*2
@@ -408,6 +417,7 @@ log('glb', len(trozos), 'trozos ·', round(len(buf)/1e6, 1), 'MB · máx', max(t
 R2 = {k: R[k] for k in ('L', 'paso', 'P', 'F', 'U', 'V', 'sala', 'zona', 'ev', 'hall', 'cavs', 'chimenea', 'lava', 'atras')}
 R2['faroles'] = [dict(s=round(a['s'], 1), lado=a['lado'], p=np.round(a['p'], 2).tolist()) for a in FAROLES]
 R2['cristales'] = [dict(p=np.round(c['p'], 2).tolist(), n=np.round(c['n'], 3).tolist(), t=round(c['t'], 2), c=c['c']) for c in CRIS]
+R2['boca'] = dict(z=BOCA_Z, y=1.9, r=4.3)
 R2['columnas'] = np.round(COLS, 1).tolist(); R2['rocas'] = np.round(ROCAS, 2).tolist(); R2['cascada'] = CASC
 R2['rio'] = np.round(RIO[::4], 2).tolist()
 # caballetes: cuánto baja cada pata hasta la roca o la lava, cada 4 m, donde la vía va en el aire

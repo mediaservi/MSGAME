@@ -1,5 +1,14 @@
 # MSGAME · historial de cambios
 
+## v41.5
+- OnRide · **VULKAN** estrena su primera mitad: una **isla tropical con ambiente tiki**. El viaje dura ahora 2 min 18 s y recorre 1070 m: sales de un andén de bambú y paja en la playa, cruzas el palmeral y el poblado, pasas la **laguna turquesa** por un puente de caballetes con la cascada al fondo, subes por la selva y bajas hacia el volcán, que humea sobre la isla.
+- El momento estrella: la vía entra en el volcán por las **fauces de una gran cara de roca** con colmillos, cubierta de musgo y con fuego en los ojos, entre tallas tiki y antorchas. Dentro sigue el recorrido de siempre: galerías, gruta de cristales, lago de lava, salto, derrumbe y cascada de lava.
+- Isla modelada entera: relieve con playa, lomas, laguna, desagüe al mar y cono del volcán, con la sombra del sol horneada; mar con reflejo del cielo y espuma en la orilla; cielo real de nubes; humo sobre el cráter.
+- Vegetación: más de 200 palmeras (propias, con las hojas al viento), árboles de selva, helechos y plantas tropicales, y rocas con musgo, a partir de modelos y texturas de dominio público (CC0). Quince tallas tiki de tres modelos y la gran cara, esculpidas para este viaje.
+- La luz se adapta sola al pasar del sol de la isla a la oscuridad de la galería. Sonido de fuera: rompiente, brisa, pájaros, la cascada y el fuego de los ojos; sin eco hasta que entras en la roca.
+- Mientras carga ya no se ve la caverna vacía. Lo que solo está dentro del volcán no se dibuja mientras viajas por la isla, y al revés.
+- Pendiente de la música propia del viaje (entrada, bucle y final).
+
 ## v41.4
 - OnRide · nuevo viaje **MEVI SKY** (en gafas y en pantalla), pensado para los más pequeños: lento, tranquilo y alegre. Dura 3 min 18 s.
 - La base es un vídeo 360 real, «Fly Above Alaskan Glaciers in 360» (NASA Goddard, dominio público): despegas de una playa junto a un glaciar y vuelas sobre un fiordo con hielo, bosque, lagos y cascadas, colgado bajo el ala de una avioneta roja.
