@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v40.5
+- Gafas VR · el botón **🥽 GAFAS VR** se ve mucho más: al empezar cada juego sale grande arriba, en el centro, unos 9 segundos con «Pulsa aquí para jugar dentro de las gafas», y luego se queda abajo a la izquierda más grande que antes y con un brillo que late.
+- Gafas VR · en el navegador de unas gafas (Meta Quest, Pico, Wolvic…) el botón sale siempre, aunque la comprobación de WebXR tarde o falle; si no se pueden abrir, avisa.
+- Gafas VR · arreglo: el botón no se escondía bien en OnRide ni en el modo mando del móvil (el estilo en línea ganaba al atributo «hidden»).
+
 ## v40.4
 - Sala inmersiva · **5.ª salida**: con 4 paredes y suelo, el suelo va en su propia ventana («⬛ Abrir la 5.ª salida (suelo)», también con «▶ Simular sala»). Se lleva al proyector del suelo y se pone a pantalla completa con un clic; las teclas de esa ventana llegan al juego. El esquema la marca como SCREEN 5.
 - Sala inmersiva · vista continua de BASKET: los lados ya no salen negros. La escena 3D se pinta con fondo transparente sobre un decorado quieto (cielo morado y rejilla neón que fuga hacia la frontal, sin movimiento para no marear). Sigue siendo de prueba y se enciende a mano.
