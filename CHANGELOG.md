@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v40.9
+- OnRide · los **viajes 3D propios** (VOLCÁN, NEÓN, CAÑÓN y BAHÍA) salen ahora los primeros de la lista también en el ordenador, la tele o el móvil, sin gafas. Se abren a pantalla completa: se mira alrededor arrastrando (o con las flechas), con pausa, centrar la vista, «otra vez» al acabar y salir (también con Escape). Suena TRONIK FM, como en las gafas.
+- OnRide VR · arreglo: Mevi no se veía en el segundo viaje (ni en el viaje después del menú en algunos casos) porque sus ojos y su boca se cargaban dos veces sobre el mismo material; ahora cada Mevi lleva su propio material.
+- OnRide VR · la miniatura de VOLCÁN se ve bien en el menú de las gafas.
+
 ## v40.8
 - OnRide VR · dos vídeos 360° nuevos de archivo libre (Wikimedia Commons, comprobados con CORS para verse dentro de las gafas): **Esquí 360°** (10 min 16 s, Medical News Minute, CC BY 3.0) y **Avioneta Newport**, un vuelo en Cessna por la costa de Newport y Laguna (2 min 23 s, Don Ramey Logan, CC BY 4.0).
 - OnRide VR · los vídeos 360° admiten un giro inicial (`giro`, en grados) para que «delante» quede delante al entrar; la avioneta lo usa porque su cámara mira de lado.

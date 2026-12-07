@@ -42,6 +42,17 @@
       el.addEventListener('pointerup', () => { arr = null; el.style.cursor = 'grab'; }); addEventListener('resize', mide); mide();
       const lim = /^180/.test(f) ? 1.4 : 99; R.setAnimationLoop(() => { if (!vivo) return; yaw = Math.max(-lim, Math.min(lim, yaw)); cam.rotation.set(pit, yaw, 0, 'YXZ'); R.render(S, cam); });
       return { quita() { vivo = false; R.setAnimationLoop(null); removeEventListener('resize', mide); tx.dispose(); R.dispose(); caja.innerHTML = ''; }, girar(y, p) { yaw = y; pit = p || 0; } }; },
+    /* v40.9 · VIAJE 3D PROPIO en la pantalla (sin gafas): la misma escena de ORMUNDOS, arrastrando para mirar alrededor */
+    async mundo(caja, id, op) { op = op || {}; await three(); const T = THREE, S = new T.Scene(), cam = new T.PerspectiveCamera(75, 1, .05, 2000), R = new T.WebGLRenderer({ antialias: true });
+      R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); if (T.sRGBEncoding) R.outputEncoding = T.sRGBEncoding; caja.innerHTML = ''; caja.appendChild(R.domElement); R.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none;cursor:grab';
+      const M = ORMUNDOS.monta(id, S, { raiz: op.raiz, R, cam, mevi: C => mevi(C, { raiz: op.raiz, halo: false }) });
+      let yaw = 0, pit = -.12, arr = null, vivo = true, tA = 0; const mide = () => { const w = Math.max(1, caja.clientWidth), h = Math.max(1, caja.clientHeight); R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 90 : 75; cam.updateProjectionMatrix(); };
+      const el = R.domElement; el.addEventListener('pointerdown', e => { arr = [e.clientX, e.clientY, yaw, pit]; el.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing'; });
+      el.addEventListener('pointermove', e => { if (!arr) return; const k = cam.fov / Math.max(1, caja.clientHeight) * Math.PI / 180; yaw = arr[2] + (e.clientX - arr[0]) * k; pit = Math.max(-1.4, Math.min(1.4, arr[3] + (e.clientY - arr[1]) * k)); });
+      el.addEventListener('pointerup', () => { arr = null; el.style.cursor = 'grab'; }); addEventListener('resize', mide); mide();
+      const tecla = e => { const d = .08; if (e.key === 'ArrowLeft') yaw += d; else if (e.key === 'ArrowRight') yaw -= d; else if (e.key === 'ArrowUp') pit = Math.min(1.4, pit + d); else if (e.key === 'ArrowDown') pit = Math.max(-1.4, pit - d); }; addEventListener('keydown', tecla);
+      R.setAnimationLoop(tt => { if (!vivo) return; const dt = tA ? Math.min(.1, (tt - tA) / 1000) : 0; tA = tt; let B = null; try { B = op.nivel ? op.nivel() : null; } catch (e) {} M.avanza(dt, B); cam.rotation.set(pit, yaw, 0, 'YXZ'); R.render(S, cam); });
+      return { ctrl: M.ctrl, centra() { yaw = 0; pit = -.12; }, quita() { vivo = false; R.setAnimationLoop(null); removeEventListener('resize', mide); removeEventListener('keydown', tecla); try { M.quita(); } catch (e) {} R.dispose(); caja.innerHTML = ''; } }; },
     /* en las gafas */
     async gafas(video, f, alSalir) { const pide = navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });   /* v38.5 · la sesión se pide en el mismo toque, antes de cargar nada: si se espera a three.js, el navegador de las gafas ya no lo cuenta como pulsación y no abre */
       const ses = await pide; try { await three(); } catch (e) { ses.end().catch(() => {}); throw e; } const T = THREE;
@@ -71,7 +82,8 @@
      con mipmaps se mezclan los bordes de las piezas del atlas y salen manchas oscuras; sin ellos, «brilla». Se usa el filtro sin mezcla entre mipmaps. */
   function texLimpia(mp) { const T = THREE; if (window.__meviMip === 0) { mp.generateMipmaps = false; mp.minFilter = T.LinearFilter; } else { mp.generateMipmaps = true; mp.minFilter = T.LinearMipmapLinearFilter; mp.anisotropy = 8; } mp.needsUpdate = true; return mp; }
   async function mevi(S, op) { op = op || {}; const raiz = op.raiz || '../'; await three(); const g = await meviGlb(raiz); const T = THREE;
-    const m = T.SkeletonUtils.clone(g.scene); m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const mp = o.material.map; if (mp) { o.material.map = texLimpia(mp); o.material.roughness = .85; } } });
+    const m = T.SkeletonUtils.clone(g.scene); m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.material = o.material.clone();   /* v40.9 · material propio: si no, los ojos y la boca (mevicara) se inyectaban dos veces al montar la segunda Mevi y no se veía */
+        const mp = o.material.map; if (mp) { o.material.map = texLimpia(mp); o.material.roughness = .85; } } });
     const piv = new T.Group(), alto = op.alto || 1.15, pos = op.pos || [-1.75, -1.5]; piv.add(m); piv.scale.set(-alto, alto, alto); piv.position.set(pos[0], op.suelo === undefined ? -1.5 : op.suelo, pos[1]);   /* en espejo: señala con la mano izquierda, hacia los paneles, sin dar la espalda */
     piv.rotation.y = Math.atan2(-pos[0], -pos[1]) + (op.giro === undefined ? .35 : op.giro);   /* mira a quien lleva las gafas, un poco vuelta hacia el menú */
     /* su propia luz: el menú es de paneles sin sombrear y la escena no tenía ninguna */
@@ -223,7 +235,7 @@
       if (it.tipo === 'yt') { ytVer(it); try { op.alYT && op.alYT(it); } catch (e) {} return; }
       /* v39.8 · VIAJE 3D PROPIO (onride-mundos.js): se monta aquí mismo; la música del menú (TRONIK FM) sigue sonando */
       if (it.tipo === 'mundo') { if (!window.ORMUNDOS) return; cargando = 1; avisa(tx.cargando); if (MV) MV.gesto('feliz');
-        try { await new Promise(r => setTimeout(r, 30)); const S = new T.Scene(), M = ORMUNDOS.monta(it.id, S, { raiz: op.raiz, mevi: C => mevi(C, { raiz: op.raiz, halo: false }) });
+        try { await new Promise(r => setTimeout(r, 30)); const S = new T.Scene(), M = ORMUNDOS.monta(it.id, S, { raiz: op.raiz, R, cam: R.xr.getCamera(), mevi: C => mevi(C, { raiz: op.raiz, halo: false }) });
           if (!ses || fin) { M.quita(); return; } VS = { S, tx: { dispose() {} }, video: M.ctrl, mundo: M }; actual = it; fase = 'video'; ponHover(null); barra.visible = false; S.add(rayos, barra);
           M.ctrl.addEventListener('ended', alAcabar); recentra(); avisa(''); try { op.alMundo && op.alMundo(it); } catch (e) {} estado(); }
         catch (e) { console.warn('mundo', e); avisa(tx.error || '⚠'); setTimeout(() => avisa(''), 2600); }
