@@ -179,7 +179,7 @@
   </div>
 </div>
 <script src="../lib/idioma.js?v=35.4"></script>
-<script src="../lib/creditos.js?v=23.6"></script>
+<script src="../lib/creditos.js?v=41.6"></script>
 <script src="../lib/podio.js?v=36.0"></script>
 <script src="../lib/msaudio.js?v=30.6"></script>
 <script src="../lib/focos-plato.js?v=37.7"></script>
@@ -304,12 +304,17 @@ function musica(q) { if (!au()) return; if (q === 'empieza') { if (M0) M0.para(.
 function fx(n, o) { try { if (window.FOCOS) { if (n === 'magia-acierto' || n === 'puntos') FOCOS.acierto(o && o.js); else if (n === 'pop-grave' || n === 'error') FOCOS.fallo(); else if (n === 'victoria') FOCOS.fiesta(); } } catch (e) {}   /* v36.1 · los focos del plató celebran el acierto (dorados) y se apagan en rojo al fallar · v37.7 · al acertar apuntan a los que aciertan (su fila del marcador o su ficha) */ if (!au()) return; FX = FX || MSAudio.fx(['../packs/comun/fx/']); try { FX.suena(n, o || {}); } catch (e) {} }
 function vozDe(l) { try { const vs = speechSynthesis.getVoices(), pre = l === 'ca' ? 'ca' : l === 'en' ? 'en' : 'es'; return vs.find(v => v.lang.toLowerCase().startsWith(pre)) || null; } catch (e) { return null; } }
 /* v31.9 · las preguntas de fábrica suenan con la voz de Mevi (packs/verdad/voz/<idioma>/<huella>.mp3); las propias, con la voz del navegador */
-const VZV = '33.0', VZ = {}; let VA = null;
+const VZV = '41.6', VZ = {}; let VA = null;   /* v41.6 · voz nueva de Mevi para TV SHOW (la misma en es, en y ca), con la pregunta y sus dos respuestas */
 function vzHuella(t2) { let h = 0x811c9dc5; for (let i = 0; i < t2.length; i++) { const c = t2.charCodeAt(i); h ^= c & 255; h = Math.imul(h, 0x01000193) >>> 0; h ^= c >> 8; h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
 function vzCarga(l) { if (VZ[l] !== undefined) return; VZ[l] = null; fetch('../packs/verdad/voz/' + l + '.json?v=' + VZV).then(r => r.ok ? r.json() : {}).then(j => { VZ[l] = j || {}; }).catch(() => { VZ[l] = {}; }); }
-const VOZ_NO = { ca: true };   /* v34.3 · las voces en catalán de las preguntas, retiradas hasta regrabarlas y repasarlas una a una: en catalán el concurso va sin voz, ni grabada ni del navegador */
-['es', 'en'].forEach(vzCarga);
-function habla(t) { try { if (!vocesOk() || VOZ_NO[LG]) return; calla(); const h = vzHuella(String(t).trim()), m = VZ[LG]; if (m && m[h]) { VA = new Audio('../packs/verdad/voz/' + LG + '/' + h + '.mp3?v=' + VZV); VA.volume = .95; VA.play().catch(() => {}); return; } if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(String(t).replace(/[«»¡!¿]/g, '')), v = vozDe(LG); if (v) u.voice = v; u.lang = LG === 'ca' ? 'ca-ES' : LG === 'en' ? 'en-GB' : 'es-ES'; u.rate = 1.05; speechSynthesis.speak(u); } catch (e) {} }
+const VOZ_NO = {};   /* v41.6 · catalán con voz otra vez (voz nueva de Mevi, revisada con Whisper); antes, v34.3, sin voz en catalán */
+['es', 'en', 'ca'].forEach(vzCarga);
+function habla(t, k) { try { if (!vocesOk() || VOZ_NO[LG]) return; calla(); const h = vzHuella(String(k || t).trim()), m = VZ[LG]; if (m && m[h]) { VA = new Audio('../packs/verdad/voz/' + LG + '/' + h + '.mp3?v=' + VZV); VA.volume = .95; VA.play().catch(() => {}); return; } if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(String(t).replace(/[«»¡!¿]/g, '')), v = vozDe(LG); if (v) u.voice = v; u.lang = LG === 'ca' ? 'ca-ES' : LG === 'en' ? 'en-GB' : 'es-ES'; u.rate = 1.05; speechSynthesis.speak(u); } catch (e) {} }
+/* v41.6 · Mevi lee la pregunta y, si es de dos respuestas, las dos en el orden en que salen en pantalla (las de VERDAD o MENTIRA, solo la frase) */
+/* v41.6 · créditos de la voz (ver packs/verdad/voz/CREDITOS.md) */
+const VZ_CRED = { es: ['Mevi: Kokoro-82M · hexgrad (Apache 2.0)', 'Timbre: OpenVoice V2 · MyShell (MIT)'], en: ['Mevi: Kokoro-82M · hexgrad (Apache 2.0)', 'Voice tone: OpenVoice V2 · MyShell (MIT)'], ca: ['Mevi: Piper «ca_ES-upc_ona» · Rhasspy · dades UPC (CC BY-SA)', 'Timbre: OpenVoice V2 · MyShell (MIT)'] };
+const VZ_O = { es: ' o ', en: ' or ', ca: ' o ' };
+function hablaQ(q) { if (q.st) return habla(q.q); const ab = q.a + (VZ_O[LG] || ' o ') + q.b; habla(q.q + ' ' + (LG === 'es' ? '¿' + ab + '?' : ab + '?'), q.q + '\n' + q.a + '\n' + q.b); }
 function calla() { try { if (VA) { VA.pause(); VA = null; } } catch (e) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
 
 /* ---------------- la ronda ---------------- */
@@ -321,14 +326,14 @@ function montaRonda() { let F = filasDe(CFG.pack); if (!F.length) F = packFilas(
   /* v36.4 · TODO MEZCLADO con OpenTDB: como mucho la mitad de la partida, alternando con las hechas a mano (empieza una hecha a mano) para no taparlas */
   if (CFG.pack === 'mezcla' && OTDB) { const A = elige(F, n - Math.floor(n / 2)), usa = new Set(A.map(cl)), B = elige(otFilas().filter(f => !usa.has(cl(f))), Math.min(Math.floor(n / 2), A.length)); F = []; for (let i = 0; i < A.length; i++) { F.push(A[i]); if (B[i]) F.push(B[i]); } }
   else F = elige(F, n); try { localStorage.setItem(KV, JSON.stringify(vis.filter(k => !F.some(f => cl(f) === k)).concat(F.map(cl)).slice(-60))); } catch (e) {}
-  E.Q = F.map(f => { let a = String(f[1] || ''), b = String(f[2] || ''), ok = f[3] ? 1 : 0; const fija = f[5] || (/^(verdad|true|veritat)$/i.test(a.trim()) && /^(mentira|false|mentida)$/i.test(b.trim())); if (CFG.mez && !fija && Math.random() < .5) { [a, b] = [b, a]; ok = 1 - ok; } return { q: String(f[0] || ''), a, b, ok, x3: !!f[4], ot: !!f[6] }; });
+  E.Q = F.map(f => { let a = String(f[1] || ''), b = String(f[2] || ''), ok = f[3] ? 1 : 0; const fija = f[5] || (/^(verdad|true|veritat)$/i.test(a.trim()) && /^(mentira|false|mentida)$/i.test(b.trim())); if (CFG.mez && !fija && Math.random() < .5) { [a, b] = [b, a]; ok = 1 - ok; } return { q: String(f[0] || ''), a, b, ok, x3: !!f[4], ot: !!f[6], st: !!fija }; });
   if (CFG.x3) { if (!E.Q.some(q => q.x3) && E.Q.length >= 3) E.Q[2 + (Math.random() * (E.Q.length - 2) | 0)].x3 = true; } else E.Q.forEach(q => { q.x3 = false; }); }
 const limJ = j => CFG.seg * (NIVF[j.nv] || 1);
 const limGlobal = () => Math.max(CFG.seg * (CFG.cam ? 1 : 0), ...J.map(limJ));
 function empieza() { calla(); if (!EMB) { E.fase = 'reglas'; credPinta(); paneles(); $('bReg').focus(); return; } arranca(); }
 function arranca() { montaRonda(); J.forEach(j => { j.pts = 0; j.ok = 0; j.resp = 0; j.r = -1; j.d = 0; j.rc = 0; }); E.sala.hist = []; E.i = -1; E.desemp = false; E.conf = []; E.fase = 'cuenta'; E.cuenta = 3.2; E.t = 0; paneles(); musica('empieza'); manda({ t: 'pts', v: 0 }); try { MSCRED.quita(); } catch (e) {} aMoviles(); }
 /* v36.0 · desempate: si dos o más acaban en cabeza con puntos (sin equipos), una pregunta más a muerte súbita */
-function desempate() { if (E.desemp || CFG.eq || J.length < 2) return false; const L = J.filter(j => j.resp > 0), RS = podioRS(L); if (!RS.empate) return false; const usadas = new Set(E.Q.map(q => q.q)); let F = baraja(filasDe(CFG.pack).concat(packFilas('ciencia'))).filter(f => !usadas.has(String(f[0] || ''))); if (!F.length) return false; const f = F[0]; let a = String(f[1] || ''), b = String(f[2] || ''), ok = f[3] ? 1 : 0; E.Q.push({ q: String(f[0] || ''), a, b, ok, x3: false, des: true }); E.desemp = true; return true; }
+function desempate() { if (E.desemp || CFG.eq || J.length < 2) return false; const L = J.filter(j => j.resp > 0), RS = podioRS(L); if (!RS.empate) return false; const usadas = new Set(E.Q.map(q => q.q)); let F = baraja(filasDe(CFG.pack).concat(packFilas('ciencia'))).filter(f => !usadas.has(String(f[0] || ''))); if (!F.length) return false; const f = F[0]; let a = String(f[1] || ''), b = String(f[2] || ''), ok = f[3] ? 1 : 0; E.Q.push({ q: String(f[0] || ''), a, b, ok, x3: false, des: true, st: !!f[5] }); E.desemp = true; return true; }
 function siguiente() { E.i++; if (E.i >= E.Q.length && !desempate()) return podio(); J.forEach(j => { j.r = -1; j.rt = 0; j.d = 0; }); E.sala.L = E.sala.R = 0; E.t = 0; E.lim = limGlobal(); E.leido = false;
   const q = E.Q[E.i]; if (q.x3) { E.fase = 'anun'; fx('sorpresa', { v: .7 }); } else entraPreg(); aMoviles(); }
 function entraPreg() { E.fase = 'preg'; E.t = 0; fx('pop', { v: .6 }); aMoviles(); }
@@ -345,7 +350,7 @@ function credPinta() { const c = credOT(), usa = E.Q.some(q => q.ot), reg = $('c
 function podio() { E.fase = 'podio'; E.t = 0; calla(); credPinta(); musica('final'); fx('victoria', { v: .7 }); setTimeout(() => fx('gentio', { v: .45, dur: 5 }), 600); paneles(); $('bOtra').focus(); aMoviles();
   try { MSCRED.ficha(LG, { titulo: 'TV SHOW · ' + T('vom'), puntos: mejor(), color: ORO, color2: '#fff4d2', ancho: 20, fuente: 'LI, sans-serif', con: { es: ['El público de la sala'], en: ['The audience in the room'], ca: ['El públic de la sala'] },
     refs: { es: ['Los concursos de preguntas de la tele', 'Los juegos de preguntas de las fiestas y los cumpleaños'], en: ['TV quiz shows', 'Party and birthday quiz games'], ca: ['Els concursos de preguntes de la tele', 'Els jocs de preguntes de les festes i els aniversaris'] },
-    ilus: ['Escenario, rótulo, carátula e iconos: dibujados por código · mediaservi', 'Preguntas de fábrica: mediaservi'].concat(E.Q.some(q => q.ot) ? [credOT()] : []), musica: [TEMA[1], '«TV Show Introduction» · apalonbeats · Pixabay', '«TV Show Intro» · lnplusmusic · Pixabay'], fx: ['liecio · pw23check · universfield · soundreality · creatorshome · freesound_community · Pixabay'], fuentes: ['Lilita One · Juan Montoreano (OFL)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
+    ilus: ['Escenario, rótulo, carátula e iconos: dibujados por código · mediaservi', 'Preguntas de fábrica: mediaservi'].concat(E.Q.some(q => q.ot) ? [credOT()] : []), musica: [TEMA[1], '«TV Show Introduction» · apalonbeats · Pixabay', '«TV Show Intro» · lnplusmusic · Pixabay'], fx: ['liecio · pw23check · universfield · soundreality · creatorshome · freesound_community · Pixabay'], voz: VZ_CRED, fuentes: ['Lilita One · Juan Montoreano (OFL)', 'Barlow Semi Condensed · Jeremy Tribby (OFL)'] }); } catch (e) {}
   if (EMB) { clearTimeout(E.finT); E.finT = setTimeout(() => { if (E.fase === 'podio') fin2(); }, 30000); } }
 function fin2() { clearTimeout(E.finT); musica('para'); try { MSCRED.quita(); } catch (e) {} if (EMB) manda({ t: 'fin', v: mejor(), ps: J.filter(j => j.resp > 0 || J.length === 1).map(j => ({ i: j.k, s: j.pts })) }); else { E.fase = 'ini'; paneles(); } }
 /* el móvil de cada jugador: la pregunta y sus dos respuestas en los dos pulsadores */
@@ -654,7 +659,7 @@ function paso(dt) { mandos();
   if (E.pausa) return; E.t += dt;
   if (E.fase === 'cuenta') { E.cuenta -= dt; if (E.cuenta <= 0) siguiente(); }
   else if (E.fase === 'anun') { if (E.t > 2.4) entraPreg(); }
-  else if (E.fase === 'preg') { if (!E.leido && E.t > .25) { E.leido = true; const q = E.Q[E.i]; habla(q.q); } const rest = Math.ceil(E.lim - E.t); if (rest <= 5 && rest > 0 && rest !== ultTic) { ultTic = rest; fx('ruleta-clic', { v: .9 }); } if (E.t >= E.lim) { ultTic = -1; resuelve(); } }
+  else if (E.fase === 'preg') { if (!E.leido && E.t > .25) { E.leido = true; const q = E.Q[E.i]; hablaQ(q); } const rest = Math.ceil(E.lim - E.t); if (rest <= 5 && rest > 0 && rest !== ultTic) { ultTic = rest; fx('ruleta-clic', { v: .9 }); } if (E.t >= E.lim) { ultTic = -1; resuelve(); } }
   else if (E.fase === 'res') { if (E.t > 4.2) siguiente(); }
   else if (E.fase === 'podio') { /* el podio se queda hasta Otra vez o Salir */ } }
 function bucle(n) { const dt = Math.min(.05, (n - ult) / 1000); ult = n; camara(n); paso(dt); pinta((n - T0) / 1000); $('ctl').classList.toggle('on', ['cuenta', 'anun', 'preg', 'res'].includes(E.fase)); requestAnimationFrame(bucle); }

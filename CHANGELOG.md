@@ -1,5 +1,12 @@
 # MSGAME · historial de cambios
 
+## v41.6
+- TV SHOW · **voz nueva de Mevi** en VERDAD o MENTIRA, elegida por Josep en el probador: la misma voz juvenil en español, inglés y catalán (Kokoro-82M en es y en, Piper «ca_ES-upc_ona» en ca, todas pasadas al timbre de Mevi con OpenVoice V2). Sustituye a las grabaciones anteriores, que en inglés sonaban con acento español.
+- TV SHOW · Mevi lee ahora la pregunta **y sus dos respuestas**, en el orden en que salen en pantalla (hay un audio por cada orden, porque las respuestas cambian de lado); en las de VERDAD o MENTIRA, solo la frase.
+- TV SHOW · el catalán vuelve a tener voz (estaba apagado desde la v34.3).
+- 1.185 audios (395 por idioma) en `packs/verdad/voz/`, MP3 mono 24 kHz a −16 LUFS, revisados con Whisper (es 95 %, en 98 %, ca 89 % de palabras reconocidas). Las preguntas propias y las de OpenTDB siguen con la voz del navegador, que ahora también dice las dos respuestas.
+- Créditos · bloque **VOZ** (VOICE, VEU) en los títulos finales (`lib/creditos.js`, opcional en cada juego) y `packs/verdad/voz/CREDITOS.md` con las licencias (Apache 2.0, MIT y CC BY-SA 3.0 ES).
+
 ## v41.5
 - OnRide · **VULKAN** estrena su primera mitad: una **isla tropical con ambiente tiki**. El viaje dura ahora 2 min 18 s y recorre 1070 m: sales de un andén de bambú y paja en la playa, cruzas el palmeral y el poblado, pasas la **laguna turquesa** por un puente de caballetes con la cascada al fondo, subes por la selva y bajas hacia el volcán, que humea sobre la isla.
 - El momento estrella: la vía entra en el volcán por las **fauces de una gran cara de roca** con colmillos, cubierta de musgo y con fuego en los ojos, entre tallas tiki y antorchas. Dentro sigue el recorrido de siempre: galerías, gruta de cristales, lago de lava, salto, derrumbe y cascada de lava.
