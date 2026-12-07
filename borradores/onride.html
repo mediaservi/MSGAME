@@ -287,7 +287,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
   </div>
 </div>
 <audio id="radio" preload="none"></audio>
-<script src="onride-xr.js?v=39.6"></script>
+<script src="onride-xr.js?v=39.7"></script>
 
 <script>
 'use strict';
@@ -483,14 +483,20 @@ function montaArchivo(v){try{ytp&&ytp.stopVideo();}catch(e){} const y=$('#yt');i
   if(vista){vista.quita();vista=null;} $('#v360').hidden=plano;
   ponFuente(v); VID.addEventListener('loadedmetadata',()=>{if(i0&&VID.duration>i0)VID.currentTime=i0;if(!plano&&window.ORXR)ORXR.ventana($('#v360'),VID,v.formato).then(w=>{if(video===v&&player===VF)vista=w;else w.quita();}).catch(()=>{});},{once:true});
   VID.play().catch(()=>{}); aplicaMezcla(); pintaGafas();}
-/* v39.5 · calidad de los 360: de Wikimedia Commons se pedía la copia de 1080p, que repartida en 360° se ve muy borrosa en las gafas.
-   Ahora se prueba primero la de 2160p (4K), luego 1440p y, si Commons no tiene esas copias de ese vídeo, la de 1080p de siempre (salta sola al fallar). */
+/* v39.7 · calidad de los 360 de Wikimedia Commons, a prueba de fallos. En la v39.5 se pedía primero la copia 4K: en las Quest carga sus datos pero no la
+   puede descodificar, y como el aviso de error ya se había quitado, el vídeo se quedaba en negro. Ahora: 1440p primero y, si no empieza a moverse en 9 s,
+   da error o se atasca más de 6 s, se pasa sola a la de 1080p (la de siempre) en el mismo segundo. */
 function fuentesHQ(v){const u=v.mp4,m=/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/transcoded\/.+\.webm)\.\d+p\.vp9\.webm$/.exec(u||'');
-  if(!m||v.formato==='plano')return[u];return[m[1]+'.2160p.vp9.webm',m[1]+'.1440p.vp9.webm',u];}
+  if(!m||v.formato==='plano')return[u];return[m[1]+'.1440p.vp9.webm',u];}
 let fuenteN=0;
-function ponFuente(v){const L=fuentesHQ(v),n=++fuenteN;let i=0;const prueba=()=>{VID.src=L[i];VID.play().catch(()=>{});};
-  const err=()=>{if(n!==fuenteN||video!==v)return;if(++i<L.length)prueba();else VID.removeEventListener('error',err);};
-  VID.addEventListener('error',err);VID.addEventListener('loadedmetadata',()=>VID.removeEventListener('error',err),{once:true});prueba();}
+function ponFuente(v){const L=fuentesHQ(v),n=++fuenteN;let i=0,ok=false,tOk=0,tAt=0,tUlt=0,ult=-1;
+  const vivo=()=>n===fuenteN&&video===v;
+  const baja=()=>{if(!vivo()||i>=L.length-1)return;const t=VID.currentTime||0;i++;ok=false;VID.src=L[i];VID.addEventListener('loadedmetadata',()=>{if(t>1)try{VID.currentTime=t;}catch(e){}},{once:true});VID.play().catch(()=>{});arma();};
+  const arma=()=>{clearTimeout(tOk);tOk=setTimeout(()=>{if(vivo()&&!ok)baja();},9000);};
+  VID.addEventListener('error',()=>{if(vivo())baja();});
+  VID.addEventListener('playing',()=>{if(vivo())ok=true;});
+  clearInterval(tAt);tAt=setInterval(()=>{if(!vivo()){clearInterval(tAt);return;}if(VID.paused||VID.ended)return;const c=VID.currentTime;if(c!==ult){ult=c;tUlt=performance.now();return;}if(ok&&performance.now()-tUlt>6000)baja();},1000);
+  VID.src=L[0];VID.play().catch(()=>{});arma();}
 function archivoFuera(){if(vista){vista.quita();vista=null;} if(VID.getAttribute('src')){VID.pause();VID.removeAttribute('src');VID.load();} VID.hidden=true;$('#v360').hidden=true;const y=$('#yt');if(y)y.style.visibility=''; if(player===VF)player=ytp; pintaGafas();}
 $('#bGafas').onclick=()=>{if(!video||!video.mp4||!window.ORXR)return; VID.play().catch(()=>{}); ORXR.gafas(VID,video.formato,()=>pintaGafas()).catch(()=>{const el=$('#lcdTxt');el.textContent=t('gafasNo');setTimeout(lcd,4000);});};
 $('#bDemo').onclick=()=>{const v={id:'demo-360',mp4:'../packs/onride/demo-360.mp4',formato:'360',asiento:'cam',dur:12};monta({nombre:'DEMO 360°',parque:'OnRide LAB',videos:[v]},v);};
@@ -519,7 +525,8 @@ function itemsVR(){const L2=[],sub=a=>[a.parque,paisDe(a)].filter(Boolean).join(
   ATR.forEach(a=>a.videos.forEach(v=>{if(v.mp4&&v.formato!=='plano')L2.push({tipo:'vr',a,v,titulo:a.nombre,sub:sub(a),poster:v.poster,formato:v.formato});}));
   LS.g('mis',[]).filter(v=>v.mp4).forEach((v,i)=>L2.push({tipo:'vr',a:{nombre:t('mio')+' '+(i+1),parque:'',videos:[v]},v,titulo:t('mio')+' '+(i+1),sub:fmtTxt(v.formato)||t('plano'),poster:'../juegos/caratulas/onride.webp',formato:v.formato}));
   ATR.forEach(a=>a.videos.forEach(v=>{if(v.mp4&&v.formato==='plano')L2.push({tipo:'vr',a,v,titulo:a.nombre,sub:sub(a),poster:v.poster,formato:v.formato});}));
-  ATR.forEach(a=>a.videos.forEach(v=>{if(!v.mp4&&v.yt&&v.formato!=='plano')L2.push({tipo:'yt',a,v,busca:[a.nombre,a.parque,'360'].filter(Boolean).join(' '),titulo:a.nombre,sub:asientoTxt(v)+' · '+fmtTxt(v.formato),poster:'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg',formato:v.formato});}));
+  /* v39.7 · los 360 de YouTube ya no salen en el menú de las gafas: YouTube no deja reproducirlos dentro y solo daban un aviso */
+  if(false)ATR.forEach(a=>a.videos.forEach(v=>{if(!v.mp4&&v.yt&&v.formato!=='plano')L2.push({tipo:'yt',a,v,busca:[a.nombre,a.parque,'360'].filter(Boolean).join(' '),titulo:a.nombre,sub:asientoTxt(v)+' · '+fmtTxt(v.formato),poster:'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg',formato:v.formato});}));
   return L2;}
 function entraGafas(){const items=itemsVR(),u=LS.g('vrUlt',null),f=Math.max(0,items.findIndex(x=>x.v.id===u));let pr;
   try{pr=ORXR.menu({items,foco:f,   /* la sesión se pide aquí mismo, dentro del toque */

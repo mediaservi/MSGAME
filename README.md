@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v39.6 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v39.7 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -11,10 +11,11 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v39.6)
-- OnRide en gafas VR: el menú tiene el fondo de MSGAME en 3D (sol a rayas, cielo morado, rejilla magenta que avanza) y dos cordilleras de montañas que se mueven al ritmo de TRONIK FM.
-- OnRide en gafas VR: Mevi se ve limpia (sin vetas ni manchas en el pelo, la cara y el traje) y el rótulo de la música ya no se le mete en la cabeza.
-- (v39.5) Los 360° de archivo se piden en 4K o 1440p. (v39.4) Mevi en 3D señalando el menú, música de TRONIK FM y los 360° de YouTube sin ventana atrapada.
+## Cambios de la versión actual (v39.7)
+- OnRide en gafas VR: los viajes 360° vuelven a reproducirse (la v39.5 pedía una copia 4K que las Quest no pueden descodificar y se quedaban en negro). Ahora 1440p y, si no arranca o se atasca, la de 1080p sola; y «Cargando…» hasta que el vídeo se mueve.
+- OnRide en gafas VR: los 360° de YouTube ya no salen en el menú de las gafas (YouTube no deja reproducirlos dentro).
+- Mevi: textura limpia en el propio modelo (`packs/comun/mevi/mevi.glb`), sin vetas, motas ni manchas en el pelo, la cara y el traje; también en la sala.
+- (v39.6) Fondo de MSGAME en el menú de las gafas, con montañas al ritmo de TRONIK FM.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

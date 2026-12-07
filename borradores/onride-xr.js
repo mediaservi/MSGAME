@@ -67,22 +67,11 @@
     meviP = sc(raiz + 'lib/meshopt.js', () => window.MeshoptDecoder).then(() => sc(raiz + 'lib/gltf.js', () => T.GLTFLoader && T.SkeletonUtils)).then(() => sc(raiz + 'lib/mevicara.js', () => window.MEVICARA).catch(() => {}))
       .then(() => new Promise((ok, ko) => { const L = new T.GLTFLoader(); L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + 'packs/comun/mevi/mevi.glb', ok, undefined, ko); }));
     meviP.catch(() => { meviP = null; }); return meviP; }
-  /* v39.6 · la textura de Mevi (Meshy) trae vetas y bordes sucios entre sus colores, y sin mipmaps «brilla» y se mancha en las gafas.
-     Se limpia una vez al cargar: cada píxel va al color plano más cercano de Mevi (pelo, lila, lima, plata, blanco), salvo la piel, que guarda su rubor;
-     y se usa con mipmaps y filtro anisótropo, que en las gafas evita el parpadeo de puntitos. */
-  let texL = null;
-  function texLimpia(mp) { if (texL) return texL; const T = THREE, im = mp.image; if (!im || !im.width) return mp;
-    try { const W = Math.min(2048, im.width), H = Math.min(2048, im.height), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H);
-      const D = x.getImageData(0, 0, W, H), d = D.data, P = [[191, 244, 64], [17, 20, 44], [131, 9, 136], [205, 206, 214], [246, 246, 248]];
-      for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b = d[i + 2];
-        if (r > 190 && g > 120 && b > 110 && r >= g && r >= b + 8) continue;   /* piel: se queda como está */
-        let k = 0, best = 1e9; for (let j = 0; j < P.length; j++) { const p = P[j], dr = r - p[0], dg = g - p[1], db = b - p[2], e = dr * dr * 2 + dg * dg * 4 + db * db * 3; if (e < best) { best = e; k = j; } }
-        d[i] = P[k][0]; d[i + 1] = P[k][1]; d[i + 2] = P[k][2]; }
-      x.putImageData(D, 0, 0); const t = new T.CanvasTexture(cv); t.flipY = mp.flipY; t.wrapS = mp.wrapS; t.wrapT = mp.wrapT; if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; if (mp.colorSpace) t.colorSpace = mp.colorSpace;
-      t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.anisotropy = 8; t.needsUpdate = true; return texL = t; }
-    catch (e) { mp.generateMipmaps = true; mp.minFilter = T.LinearMipmapLinearFilter; mp.anisotropy = 8; mp.needsUpdate = true; return mp; } }
+  /* v39.7 · la textura de Mevi ya viene limpia en packs/comun/mevi/mevi.glb (colores planos, sin vetas). Aquí solo se elige el filtro:
+     con mipmaps se mezclan los bordes de las piezas del atlas y salen manchas oscuras; sin ellos, «brilla». Se usa el filtro sin mezcla entre mipmaps. */
+  function texLimpia(mp) { const T = THREE; if (window.__meviMip === 0) { mp.generateMipmaps = false; mp.minFilter = T.LinearFilter; } else { mp.generateMipmaps = true; mp.minFilter = T.LinearMipmapLinearFilter; mp.anisotropy = 8; } mp.needsUpdate = true; return mp; }
   async function mevi(S, op) { op = op || {}; const raiz = op.raiz || '../'; await three(); const g = await meviGlb(raiz); const T = THREE;
-    const m = T.SkeletonUtils.clone(g.scene); m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const mp = o.material.map; if (mp) { o.material = o.material.clone(); o.material.map = texLimpia(mp); o.material.roughness = .85; } } });
+    const m = T.SkeletonUtils.clone(g.scene); m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const mp = o.material.map; if (mp) { o.material.map = texLimpia(mp); o.material.roughness = .85; } } });
     const piv = new T.Group(), alto = op.alto || 1.15, pos = op.pos || [-1.75, -1.5]; piv.add(m); piv.scale.set(-alto, alto, alto); piv.position.set(pos[0], op.suelo === undefined ? -1.5 : op.suelo, pos[1]);   /* en espejo: señala con la mano izquierda, hacia los paneles, sin dar la espalda */
     piv.rotation.y = Math.atan2(-pos[0], -pos[1]) + (op.giro === undefined ? .35 : op.giro);   /* mira a quien lleva las gafas, un poco vuelta hacia el menú */
     /* su propia luz: el menú es de paneles sin sombrear y la escena no tenía ninguna */
@@ -236,11 +225,17 @@
       try { const v = await op.alElegir(it); if (!v) throw new Error('sin vídeo');
         if (it.formato === 'plano' && !v.videoWidth) await new Promise(ok => { const t = setTimeout(ok, 8000); v.addEventListener('loadedmetadata', () => { clearTimeout(t); ok(); }, { once: true }); });
         if (!ses || fin) return; const e = escena(v, it.formato); VS = { S: e.S, tx: e.tx, video: v }; actual = it; fase = 'video'; ponHover(null); barra.visible = false; e.S.add(rayos, barra);
-        v.addEventListener('ended', alAcabar); v.play().catch(() => {}); avisa(''); estado(); }
+        v.addEventListener('ended', alAcabar); v.play().catch(() => {}); estado();
+        /* v39.7 · «Cargando…» hasta que el vídeo se mueve de verdad; si a los 30 s no ha arrancado, aviso y de vuelta al menú */
+        const yaVa = () => !v.paused && v.readyState >= 3 && v.currentTime > 0;
+        if (yaVa()) avisa(''); else { const vs = VS; e.S.add(aviso); aviso.position.set(0, 0, -1.6);
+          const listo = () => { clearTimeout(tm); if (VS === vs) { avisa(''); VS.S.remove(aviso); SM.add(aviso); } };
+          const tm = setTimeout(() => { v.removeEventListener('playing', listo); if (VS === vs) { alMenu(); avisa(tx.error || '⚠'); setTimeout(() => avisa(''), 3500); } }, 30000);
+          v.addEventListener('playing', listo, { once: true }); } }
       catch (e) { avisa(tx.error || '⚠'); setTimeout(() => avisa(''), 2600); }
       finally { cargando = 0; } }
     function alAcabar() { if (fase === 'video') alMenu(); }
-    function sueltaVideo() { if (!VS) return; VS.video.removeEventListener('ended', alAcabar); VS.S.remove(rayos, barra); VS.S.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); VS.tx.dispose(); VS = null; }
+    function sueltaVideo() { if (!VS) return; VS.video.removeEventListener('ended', alAcabar); VS.S.remove(rayos, barra, aviso); SM.add(aviso); VS.S.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); VS.tx.dispose(); VS = null; }
     function alMenu() { if (fin) return; sueltaVideo(); ytVer(null); fase = 'menu'; actual = null; barra.visible = false; ponHover(null); SM.add(rayos, barra); repinta(); try { op.alVolver && op.alVolver(); } catch (e) {} estado(); }
     SM.add(rayos, barra);
     /* --- entrada: gatillo / pellizco / mirada; agarre = volver --- */

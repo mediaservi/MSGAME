@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v39.7
+- OnRide · ARREGLO: los 360° de archivo no se reproducían en las gafas desde la v39.5. Se pedía antes la copia 4K de Wikimedia Commons; las Quest leen sus datos pero no la descodifican y, como el aviso de error ya se había quitado, el vídeo se quedaba en negro. Ahora se pide la de 1440p y, si no empieza en 9 s, da error o se atasca 6 s, pasa sola a la de 1080p en el mismo segundo. En las gafas, «Cargando…» sigue visible hasta que el vídeo se mueve; a los 30 s sin arrancar, aviso y vuelta al menú.
+- OnRide · el menú de las gafas ya no ofrece los 360° de YouTube (no se pueden reproducir dentro de una sesión de realidad virtual).
+- Mevi · la textura se limpia en el propio modelo (`packs/comun/mevi/mevi.glb`): colores planos, vetas quitadas, piel suavizada con su rubor y los bordes de cada pieza del atlas pintados con su propio color y rellenados 8 px por fuera, para que no se cuelen motas de la pieza de al lado. Se nota también en la sala.
+
 ## v39.6
 - OnRide · fondo del menú de las gafas: el del menú de MSGAME en 3D y alrededor (cielo morado con estrellas, sol a rayas que late con los graves, rejilla magenta que avanza hacia quien mira) y dos cordilleras de montañas de alambre, magenta y cian, que crecen al ritmo de la música.
 - OnRide · la música del menú va por un reproductor propio con analizador (16 bandas); la radio del viaje sigue aparte, así las emisoras de fuera no se quedan mudas.
