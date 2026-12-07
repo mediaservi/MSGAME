@@ -1,5 +1,14 @@
 # MSGAME · historial de cambios
 
+## v40.3
+- **Todos los juegos en gafas de realidad virtual** (WebXR: Meta Quest, Pico, Vision Pro, Android XR y PC VR, sin instalar nada). Si el aparato tiene gafas, sale el botón flotante **🥽 GAFAS VR** (abajo a la izquierda); al pulsarlo, el juego pasa a una pantalla gigante dentro de las gafas, en el escenario de MSGAME (cielo morado, sol, rejilla y montañas) con Mevi al lado.
+- Gafas · dos pantallas: **CINE** (curva, de frente) y **180°** (envolvente). Se cambia con el botón de la consola y se recuerda.
+- Gafas · se juega apuntando con el mando o con la mano: el rayo es el ratón (gatillo o pellizco = clic; mantener = arrastrar), el joystick son las flechas, A/X es OK (Enter) y B/Y la pausa (Escape). Bajo la pantalla, una consola con PAUSA, PANTALLA y SALIR.
+- Gafas · también se ven los menús, reglas y botones hechos en HTML («¿Cómo juegas?», «Jugar», las fichas de la tele del videoclub): se pintan en la pantalla de las gafas unas 5 veces por segundo (sin sombras ni pseudo-elementos).
+- Gafas · los juegos no se congelan dentro de las gafas: cada página carga `lib/msxr.js` lo primero y su `requestAnimationFrame` también lo mueve el bucle de las gafas. En unas gafas, los lienzos WebGL guardan su último fotograma (si no, los menús 3D que no se repintan saldrían en negro). Fuera de las gafas todo funciona igual que antes.
+- OnRide sigue con sus propias gafas (menú de atracciones y viajes 3D); el botón común no sale ahí.
+- Pendiente (fase 2, juego a juego): vista 3D de verdad dentro del juego en ENCESTA, BOLERA y KRAZYGOLF, manos en los de puntería y espejo de lo que ve quien lleva las gafas en otra pantalla.
+
 ## v40.2
 - Sala inmersiva · fase 4 (piloto en BASKET): **vista continua del decorado** en las laterales. Cada pared se pinta en 3D desde el mismo ojo que la frontal, con su encuadre fuera de eje, para que las esquinas casen con la imagen del juego. La cámara de las paredes es la de reposo del juego (nunca se mueve, para no marear) y no lleva blancos ni marcador: se sigue jugando mirando al frente.
 - Con la vista continua, la lateral derecha (o la única, con 2 paredes) lleva abajo una franja con el QR y quién va después; la trasera sigue para el público.

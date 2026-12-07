@@ -15,6 +15,7 @@
     if (r.ok && suya && mia && suya - mia > 5000 && sessionStorage.getItem(k) !== String(suya)) { sessionStorage.setItem(k, String(suya)); var q = L.search.replace(/([?&])_v=\d+&?/, '$1').replace(/[?&]$/, ''); L.replace(L.pathname + q + (q ? '&' : '?') + '_v=' + suya + L.hash); } }).catch(function () {});
 } catch (e) {} })();
 </script>
+<script src="lib/msxr.js?v=40.3"></script>   <!-- v40.3 · todos los juegos en gafas VR (WebXR): va lo primero para que los juegos sigan moviéndose dentro de las gafas -->
   <meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* MSGAME · silencio (v18.90; v18.93: sin promesas falsas; en línea desde la v18.92: ningún archivo bloquea el primer pintado) · GPL-3.0 · mediaservi.com
    Cuando la página deja de verse (pestaña en segundo plano, pantalla o proyector en reposo, app de la tele cerrada),
@@ -4044,7 +4045,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '40.2';
+    const APP_VERSION = '40.3';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;

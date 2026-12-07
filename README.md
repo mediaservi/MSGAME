@@ -2,19 +2,20 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v40.2 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v40.3 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
 - Hasta 4 jugadores con el móvil como mando (sin instalar nada), o con ratón, teclado, pantalla táctil, mando de la tele, la mano o el cuerpo ante la cámara.
+- Gafas de realidad virtual (WebXR): cualquier juego en una pantalla gigante dentro de las gafas, jugando con el mando o las manos.
 - Salas inmersivas: cada pantalla en su monitor, mezcla de bordes, corrección y mapeo.
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v40.2)
-- Sala inmersiva: vista continua del decorado en las paredes laterales, piloto en BASKET, apagada por defecto (cámara quieta, esquinas que casan con la frontal, QR y turnos en una franja).
-- (v40.1) OnRide en gafas VR: tres viajes 3D propios (NEÓN, CAÑÓN y BAHÍA) y centrar la vista con A o X.
-- (v40.0) «Forma de la sala» (1 a 4 paredes y suelo), paredes de apoyo con Mevi, trasera para el público y suelo fijo con la marca de cada jugador.
+## Cambios de la versión actual (v40.3)
+- Todos los juegos en gafas de realidad virtual (Meta Quest, Pico, Vision Pro, Android XR, PC VR): botón 🥽 GAFAS VR y el juego en una pantalla gigante (CINE o 180°) con Mevi al lado.
+- En las gafas se apunta con el mando o la mano (el rayo es el ratón), el joystick son las flechas, A es OK y B la pausa; también se ven los menús y las reglas.
+- (v40.2) Sala inmersiva: vista continua del decorado en las paredes laterales, piloto en BASKET, apagada por defecto (cámara quieta, esquinas que casan con la frontal, QR y turnos en una franja).
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
