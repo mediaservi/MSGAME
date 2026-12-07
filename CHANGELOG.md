@@ -1,5 +1,13 @@
 # MSGAME · historial de cambios
 
+## v39.2
+- LUCKY DUCK: el aro de los patitos asoma solo por arriba, clavado en la cabeza como en la carátula (en la partida y en las reglas, también el dorado y el pirata).
+
+## v39.1
+- Monitor y menú con el título real de cada carátula nueva (BOLERA, SHATEKI, LUCKY DUCK, LA FORTUNA, ONRIDE LAB, KRAZYGOLF, MEVILAND, TRACA, CITY RUNNER, DUSTY RUN).
+- PUNTERÍA, PALOTERAPIA y ENCESTA con carátula y título en inglés y catalán.
+- Versión ligera: foto nueva del equipo y cartucho a juego.
+
 ## v39.0
 - Cartuchos con el título de su carátula, sin repetirlo, y con los sellos de la caja (jugadores, edad, CLAUDE + MEDIASERVI); ENCESTA con su carátula y rótulo en todos los modos.
 - Pegatina de jugadores en la cabecera de las carátulas y lemas traducidos.

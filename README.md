@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v39.0 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v39.2 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -11,13 +11,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v39.0)
-- Cartuchos: la etiqueta lleva el título de su carátula (sin títulos repetidos ni cortados) y los mismos sellos que la caja: jugadores, edad y CLAUDE + MEDIASERVI. ENCESTA enseña su carátula y su rótulo en todos los modos.
-- Carátulas: los jugadores, en una pegatina en la cabecera; los lemas, en el idioma de la sala.
-- Versión ligera: cada juego tiene su cartucho en la consola y la balda enseña un cartucho por juego.
-- KRAZYGOLF · SIMULADOR: en el móvil en vertical, el plano ya no tapa la tarjeta del hoyo.
-- El archivo de show ya no lleva la llave del mando de la pantalla.
-- Edades: PUNTERÍA WESTERN y ALPINE, +7; LEGAL.md con todos los juegos.
+## Cambios de la versión actual (v39.2)
+- LUCKY DUCK: el aro de los patitos asoma solo por arriba, clavado en la cabeza como en la carátula.
+- (v39.1) Monitor y menú con el título real de cada carátula; PUNTERÍA, PALOTERAPIA y ENCESTA en inglés y catalán; foto nueva de la versión ligera.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

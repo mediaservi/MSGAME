@@ -4043,7 +4043,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '39.1';
+    const APP_VERSION = '39.2';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -6454,7 +6454,12 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
         x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = D * .025; x.beginPath(); x.arc(-D * .1, -D * .08, D * .2, -2.6, -.6); x.stroke();   // ala
         x.restore(); }
         // aro metálico en la cabeza (donde engancha el anzuelo)
-        const rx = X + dir * D * .24, ry = Y - D * .76; x.save(); x.strokeStyle = '#d9dde2'; x.lineWidth = Math.max(1.5, D * .04); x.beginPath(); x.ellipse(rx, ry, D * .085, D * .1, 0, 0, 6.283); x.stroke(); x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = Math.max(1, D * .015); x.beginPath(); x.ellipse(rx, ry, D * .085, D * .1, 0, .3, 2.6); x.stroke(); x.restore();
+        /* v39.2 · como en la carátula: solo asoma la mitad de arriba del aro, que sale de un casquillo clavado en la cabeza (antes se veía el aro entero encima) */
+        const rx = X + dir * D * .24, ry = Y - D * .76, cy = ry + (kind === 'pirate' ? D * .02 : D * .05), rw = D * .08, rh = D * .12, lw = Math.max(1.5, D * .034); x.save(); x.lineCap = 'butt';
+        x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = lw * 1.4; x.beginPath(); x.ellipse(rx, cy, rw, rh, 0, Math.PI, 6.283); x.stroke();
+        const mg = x.createLinearGradient(rx - rw, cy - rh, rx + rw, cy); mg.addColorStop(0, '#8d949d'); mg.addColorStop(.4, '#f4f6f8'); mg.addColorStop(1, '#727982'); x.strokeStyle = mg; x.lineWidth = lw; x.beginPath(); x.ellipse(rx, cy, rw, rh, 0, Math.PI, 6.283); x.stroke();
+        x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = Math.max(.8, lw * .3); x.beginPath(); x.ellipse(rx, cy, rw, rh, 0, Math.PI * 1.18, Math.PI * 1.45); x.stroke();
+        const bgr = x.createLinearGradient(rx - rw * 1.12, 0, rx + rw * 1.12, 0); bgr.addColorStop(0, '#5f656d'); bgr.addColorStop(.45, '#e9edf1'); bgr.addColorStop(1, '#50555c'); x.fillStyle = bgr; x.beginPath(); x.ellipse(rx, cy + D * .004, rw * 1.12, D * .019, 0, 0, 6.283); x.fill(); x.strokeStyle = 'rgba(0,0,0,.3)'; x.lineWidth = Math.max(.6, D * .008); x.stroke(); x.restore();
         if (kind === 'gold') sparkle(rx + D * .2, Y - D * .45 + Math.sin(t * 5) * D * .1, D * .12, t, '#fff6c2');
         return [rx, ry]; }
       function DuckFish(opt) {
