@@ -1,5 +1,16 @@
 # MSGAME · historial de cambios
 
+## v42.2
+- OnRide · **MEVI SKY**, rehecho de arriba abajo: fuera el vídeo real; ahora es un **mundo 3D propio**, todo original. Dura lo mismo (3 min 18 s) y es un **circuito cerrado**: sales de la estación y vuelves a ella.
+- **Vehículo nuevo**: un ultraligero de ala delta de dos plazas lado a lado (cabina blanca de morro rojo, parabrisas de burbuja, trapecio de mando, ala roja y gris, hélice detrás y tres ruedas con carenado). Tú vas a la derecha y **Mevi a tu izquierda, mirando adelante**; en los momentos señalados se gira a mirarte, señala o aplaude. En los virajes se inclina el ala, no el horizonte.
+- **La estación**: un hangar de rayas con tarima, guirnalda de bombillas y cartel, torre de control con manga de viento, pista de hierba con banderines y un globo amarrado, en la isla flotante de Mevi.
+- **El recorrido**, sobre un mar de nubes: globos aerostáticos; una isla-granja con molino, casitas, ovejas y cascada; **jirafas gigantes** que asoman el cuello entre las nubes y te siguen con la mirada; una nube que atraviesas y, al salir, un **arcoíris** enorme con destellos por el que pasas por debajo; **ballenas voladoras** que nadan a tu lado; un **castillo de cuento** con cometas y banderas; y el aterrizaje en casa.
+- **Vida que salta**: ballenatos que brincan de las nubes por delante del morro, una ballena grande que salta a lo lejos, ovejas que dan brincos cuando pasas o llegas, una bandada de pájaros de colores que vuela contigo, pompas de jabón y racimos de globos que suben al cruzar el arcoíris y al aterrizar.
+- Nada facetado: nubes, copas, animales y torres son de formas lisas; hierba y roca con textura y relieve pintados por código; sombras de contacto; cielo propio con sol y cirros.
+- Música: la misma (entrada, Playground Adventure, Morning Coffee y final); el cambio de tema cae ahora al atravesar la nube, justo antes del arcoíris.
+- Queda preparado para cambiar el vehículo por el modelo del taller de vehículos en cuanto exista (`CFG.vehiculo`).
+- NEÓN y CAÑÓN ya eran circuito cerrado con estación (salen y vuelven al mismo andén).
+
 ## v42.1
 - OnRide · **MADMINE**, rehecho de arriba abajo. Ahora es un **circuito cerrado** de 1150 m y 2 min 25 s: sales de la estación, y vuelves a ella. Ya no acaba en vía muerta.
 - **Final nuevo**: después del mundo subterráneo la vagoneta frena en la sala de máquinas, un topo maquinista baja la palanca de la máquina de vapor, suena el silbato y la jaula del **ascensor de la mina** te sube 94 m de golpe hasta el castillete. Sales a la luz en lo alto del cerro, bajas por el cañón y entras en la estación entre banderines, con los topos saltando y la campana.
