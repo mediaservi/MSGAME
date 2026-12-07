@@ -763,6 +763,27 @@
    "libre": true,
    "videos": [
     {
+     "id": "parapente-tolmin-2",
+     "asiento": "cam",
+     "formato": "360",
+     "fmtFuente": "commons",
+     "res": "1080p",
+     "alto": 1080,
+     "dur": 275,
+     "fuente": "archivo",
+     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/33/2021_06_12_PARA_360_Tolmin_SokoleONE_-_UP_Kangri.webm/2021_06_12_PARA_360_Tolmin_SokoleONE_-_UP_Kangri.webm.1080p.vp9.webm",
+     "poster": "../packs/onride/parapente-tolmin.webp",
+     "canal": "Sokole ONE · CC BY 3.0 · Wikimedia Commons",
+     "canalUrl": "https://commons.wikimedia.org/wiki/File:2021_06_12_PARA_360_Tolmin_SokoleONE_-_UP_Kangri.webm",
+     "autor": "Sokole ONE",
+     "licencia": "CC BY 3.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/",
+     "oficialParque": false,
+     "titulo": "2021 06 12 PARA 360 Tolmin SokoleONE - UP Kangri",
+     "url": "https://commons.wikimedia.org/wiki/File:2021_06_12_PARA_360_Tolmin_SokoleONE_-_UP_Kangri.webm",
+     "pista": null
+    },
+    {
      "id": "parapente-tolmin-1",
      "asiento": "cam",
      "formato": "360",

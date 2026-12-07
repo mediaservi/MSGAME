@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v40.6 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v40.7 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v40.6)
-- Sala inmersiva: Mevi con dos o tres pistas propias de cada juego en la pared de apoyo (es, en y ca).
+## Cambios de la versión actual (v40.7)
+- OnRide VR: nuevo viaje 3D **VOLCÁN** (base): vagoneta de mina por dentro de un volcán, con salto sobre el lago de lava, botes, descarrile, frenada con chispas y sonido propio. Nuevo vídeo 360° largo de parapente en Tolmin.
+- (v40.6) Sala inmersiva: Mevi con dos o tres pistas propias de cada juego en la pared de apoyo (es, en y ca).
 - (v40.5) Gafas VR: el botón 🥽 GAFAS VR sale grande arriba al empezar cada juego («Pulsa aquí para jugar dentro de las gafas») y luego queda abajo a la izquierda con un brillo que late; en el navegador de unas gafas sale siempre.
 - (v40.4) Sala inmersiva: 5.ª salida para el suelo con 4 paredes, y decorado quieto a los lados en la vista continua de BASKET.
 - (v40.3) Todos los juegos en gafas VR: pantalla gigante CINE o 180°, el rayo del mando o la mano como ratón.

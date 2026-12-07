@@ -1,5 +1,12 @@
 # MSGAME · historial de cambios
 
+## v40.7
+- OnRide VR · nuevo viaje 3D **VOLCÁN** (primera versión, base del piloto de calidad alta), el primero de la lista de viajes propios: una vagoneta de mina de madera y hierro, con Mevi delante, cruza túneles de roca basáltica y una gran caverna con un lago de lava.
+- Coreografía hecha a mano: la vía se corta sobre la lava y la vagoneta salta el hueco, cae con botes, más adelante se sale de la vía, rueda por la roca, vuelve a la vía y frena con chispas al llegar.
+- Caverna modelada por campo de distancias, con sombras de contacto horneadas y el calor de la lava en la roca; texturas propias 2K (roca con vetas incandescentes, lava, madera, hierro oxidado) puestas sin estirar; lava que fluye, brasas que suben, faroles de mina con llama y un foco en la vagoneta.
+- Sonido propio generado en el momento: retumbo, golpes de las juntas del raíl, chirrido en las curvas, viento, burbujeo de la lava, roca al ir fuera de la vía e impactos. TRONIK FM baja de volumen durante el viaje y vuelve al salir.
+- OnRide VR · nuevo vídeo 360° de archivo: el vuelo largo en parapente de Tolmin (4 min 35 s, Sokole ONE, CC BY 3.0, Wikimedia Commons).
+
 ## v40.6
 - Sala inmersiva · ajuste juego a juego: Mevi tiene ahora dos o tres pistas propias en cada juego (GRAFFER, LA FORTUNA, LUCKY DUCK, BALLHOP, SHATEKI, KRAZYGOLF, EK CHUAH, DIANA, RUNAS, MEVILAND, TRACA, TV SHOW, VERDAD O MENTIRA, LA PARED, PLOP!, BURBUJAS, PALOTERAPIA, CITY RUNNER y WONDERWALK) y una para ONRIDE, en español, inglés y catalán. Van rotando cada 9 s en la pared de apoyo, mezcladas con las de ánimo.
 

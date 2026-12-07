@@ -223,7 +223,7 @@
       if (it.tipo === 'yt') { ytVer(it); try { op.alYT && op.alYT(it); } catch (e) {} return; }
       /* v39.8 · VIAJE 3D PROPIO (onride-mundos.js): se monta aquí mismo; la música del menú (TRONIK FM) sigue sonando */
       if (it.tipo === 'mundo') { if (!window.ORMUNDOS) return; cargando = 1; avisa(tx.cargando); if (MV) MV.gesto('feliz');
-        try { await new Promise(r => setTimeout(r, 30)); const S = new T.Scene(), M = ORMUNDOS.monta(it.id, S, { mevi: C => mevi(C, { raiz: op.raiz, halo: false }) });
+        try { await new Promise(r => setTimeout(r, 30)); const S = new T.Scene(), M = ORMUNDOS.monta(it.id, S, { raiz: op.raiz, mevi: C => mevi(C, { raiz: op.raiz, halo: false }) });
           if (!ses || fin) { M.quita(); return; } VS = { S, tx: { dispose() {} }, video: M.ctrl, mundo: M }; actual = it; fase = 'video'; ponHover(null); barra.visible = false; S.add(rayos, barra);
           M.ctrl.addEventListener('ended', alAcabar); recentra(); avisa(''); try { op.alMundo && op.alMundo(it); } catch (e) {} estado(); }
         catch (e) { console.warn('mundo', e); avisa(tx.error || '⚠'); setTimeout(() => avisa(''), 2600); }
