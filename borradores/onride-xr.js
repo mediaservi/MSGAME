@@ -30,7 +30,7 @@
     return { S, tx };
   }
   const ORXR = {
-    soporta() { try { return navigator.xr && navigator.xr.isSessionSupported ? navigator.xr.isSessionSupported('immersive-vr').catch(() => false) : Promise.resolve(false); } catch (e) { return Promise.resolve(false); } },
+    soporta() { try { return navigator.xr && navigator.xr.isSessionSupported ? navigator.xr.isSessionSupported('immersive-vr').then(ok => { if (ok) three().catch(() => {}); return ok; }).catch(() => false) : Promise.resolve(false); } catch (e) { return Promise.resolve(false); } },   /* v38.5 · si hay gafas, three.js se carga ya, para que entrar sea inmediato */
     /* en la pantalla: la vista desde dentro, arrastrando para mirar (para el ojo izquierdo en los formatos 3D) */
     async ventana(caja, video, f) { await three(); const T = THREE, { S, tx } = escena(video, f), cam = new T.PerspectiveCamera(75, 1, .1, 200), R = new T.WebGLRenderer({ antialias: true });
       cam.layers.enable(1); R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); if (T.sRGBEncoding) R.outputEncoding = T.sRGBEncoding; caja.innerHTML = ''; caja.appendChild(R.domElement); R.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none;cursor:grab';
@@ -41,7 +41,8 @@
       const lim = /^180/.test(f) ? 1.4 : 99; R.setAnimationLoop(() => { if (!vivo) return; yaw = Math.max(-lim, Math.min(lim, yaw)); cam.rotation.set(pit, yaw, 0, 'YXZ'); R.render(S, cam); });
       return { quita() { vivo = false; R.setAnimationLoop(null); removeEventListener('resize', mide); tx.dispose(); R.dispose(); caja.innerHTML = ''; }, girar(y, p) { yaw = y; pit = p || 0; } }; },
     /* en las gafas */
-    async gafas(video, f, alSalir) { await three(); const T = THREE, ses = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
+    async gafas(video, f, alSalir) { const pide = navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });   /* v38.5 · la sesión se pide en el mismo toque, antes de cargar nada: si se espera a three.js, el navegador de las gafas ya no lo cuenta como pulsación y no abre */
+      const ses = await pide; try { await three(); } catch (e) { ses.end().catch(() => {}); throw e; } const T = THREE;
       const { S, tx } = escena(video, f), cam = new T.PerspectiveCamera(75, 1, .1, 200), R = new T.WebGLRenderer({ antialias: true }); cam.layers.enable(1);
       if (T.sRGBEncoding) R.outputEncoding = T.sRGBEncoding; R.xr.enabled = true; R.xr.setReferenceSpaceType('local'); R.domElement.style.display = 'none'; document.body.appendChild(R.domElement);
       await R.xr.setSession(ses); ses.addEventListener('select', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });   /* el gatillo: pausa y sigue */

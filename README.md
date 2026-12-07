@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v38.4 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v38.5 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -11,8 +11,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v38.4)
-- TV SHOW: música propia para LA CLAVE, LETRA A LETRA y EL GRAN SHOW, con entrada, bucle y final.
+## Cambios de la versión actual (v38.5)
+- OnRide: «Ver en gafas» entra en VR al primer toque en Meta Quest y otras gafas, también dentro de la sala.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

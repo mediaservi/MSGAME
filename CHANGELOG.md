@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v38.5
+- OnRide: «Ver en gafas» entra en VR al primer toque (Meta Quest y otras gafas), también dentro de la sala.
+
 ## v38.4
 - TV SHOW: música propia para LA CLAVE, LETRA A LETRA y EL GRAN SHOW.
 
