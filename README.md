@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v40.3 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v40.4 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v40.3)
-- Todos los juegos en gafas de realidad virtual (Meta Quest, Pico, Vision Pro, Android XR, PC VR): botón 🥽 GAFAS VR y el juego en una pantalla gigante (CINE o 180°) con Mevi al lado.
+## Cambios de la versión actual (v40.4)
+- Sala inmersiva: 5.ª salida para el suelo con 4 paredes, y decorado quieto a los lados en la vista continua de BASKET.
+- (v40.3) Todos los juegos en gafas de realidad virtual (Meta Quest, Pico, Vision Pro, Android XR, PC VR): botón 🥽 GAFAS VR y el juego en una pantalla gigante (CINE o 180°) con Mevi al lado.
 - En las gafas se apunta con el mando o la mano (el rayo es el ratón), el joystick son las flechas, A es OK y B la pausa; también se ven los menús y las reglas.
 - (v40.2) Sala inmersiva: vista continua del decorado en las paredes laterales, piloto en BASKET, apagada por defecto (cámara quieta, esquinas que casan con la frontal, QR y turnos en una franja).
 

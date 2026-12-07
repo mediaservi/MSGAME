@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v40.4
+- Sala inmersiva · **5.ª salida**: con 4 paredes y suelo, el suelo va en su propia ventana («⬛ Abrir la 5.ª salida (suelo)», también con «▶ Simular sala»). Se lleva al proyector del suelo y se pone a pantalla completa con un clic; las teclas de esa ventana llegan al juego. El esquema la marca como SCREEN 5.
+- Sala inmersiva · vista continua de BASKET: los lados ya no salen negros. La escena 3D se pinta con fondo transparente sobre un decorado quieto (cielo morado y rejilla neón que fuga hacia la frontal, sin movimiento para no marear). Sigue siendo de prueba y se enciende a mano.
+- «Forma de la sala»: los botones de 1 pantalla y 2, 3 o 4 paredes, traducidos al inglés y al catalán.
+
 ## v40.3
 - **Todos los juegos en gafas de realidad virtual** (WebXR: Meta Quest, Pico, Vision Pro, Android XR y PC VR, sin instalar nada). Si el aparato tiene gafas, sale el botón flotante **🥽 GAFAS VR** (abajo a la izquierda); al pulsarlo, el juego pasa a una pantalla gigante dentro de las gafas, en el escenario de MSGAME (cielo morado, sol, rejilla y montañas) con Mevi al lado.
 - Gafas · dos pantallas: **CINE** (curva, de frente) y **180°** (envolvente). Se cambia con el botón de la consola y se recuerda.
