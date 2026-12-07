@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v41.3 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v41.4 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v41.3)
-- Sala: Mevi, asomada detrás de la mesa, se ve de pie sobre un taburete; por el hueco de debajo del tablero se le ven las piernas.
+## Cambios de la versión actual (v41.4)
+- OnRide: nuevo viaje **MEVI SKY**, un vuelo tranquilo para los más pequeños: un vídeo 360 real sobre glaciares (NASA, dominio público) visto desde una cabina de dos plazas colgada del ala de una avioneta roja, con Mevi de copiloto, globos aerostáticos, racimos de globos, pájaros de colores, un arcoíris y pompas de jabón. En gafas y en pantalla.
+- (v41.3) Sala: Mevi, asomada detrás de la mesa, se ve de pie sobre un taburete; por el hueco de debajo del tablero se le ven las piernas.
 - (v41.2) OnRide: nuevo viaje 3D **MADMINE**, un tren minero de aventura: sube por un cañón de roca roja, entra en una mina de gemas que se derrumba a tu paso, salta un hueco, baja en espiral por un pozo y acaba en un mundo subterráneo con mar, cristales gigantes y setas que brillan.
 - (v41.1) OnRide: el viaje del volcán se llama **VULKAN** y estrena versión de calidad alta: caverna nueva con luz horneada, texturas y modelos reales (CC0), gruta de cristales, lago y cascada de lava, salto con la vía rota, derrumbe con descarrile, niebla, rayos de luz y sonido en 3D.
 - (v41.0) Sala: pasos nuevos de Mevi al pasear por el menú, pisadas reales de zapatilla sobre baldosa, una por pie y al ritmo de la animación.
@@ -188,7 +189,7 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 - **Jugadores y controles:** una persona, con el ratón, el dedo, el teclado o el mando de la tele. La radio se mezcla con el sonido del vídeo. En la franja de abajo, ⏮ y ⏭ saltan de un vídeo a otro, y la seta STOP para la imagen si alguien se marea. Con gafas de realidad virtual (Meta Quest y otras), GAFAS VR abre un menú dentro de las gafas con los viajes 360° de archivo; los de YouTube se abren en YouTube VR. La pantalla de la sala enseña lo mismo que las gafas.
 - **Una idea de:** Josep · mediaservi.com
 - **Coworker:** Claude, la IA de Anthropic.
-- **Assets:** carátula · mediaservi. Vídeos: los de sus canales de YouTube (cada uno con su autor). Viajes 360° de archivo, de Wikimedia Commons: «Video 360 VR on board de Raul Sanchez en Bellpuig» · Fotos, Joel Molina · CC BY 3.0; «2021 06 12 PARA 360 Tolmin SokoleONE 2» · Sokole ONE · CC BY 3.0; «Fly Above Alaskan Glaciers in 360» · NASA Goddard · dominio público; «3-mins-in-360 on The Old Ghost Road» · 360 New Zealand Ltd · CC BY-SA 3.0; «Não veja este video 360 se tiver vertigens! Madeira - Cabo Girão» · Vasco Marques · CC BY 3.0. Radio: radio-browser.info. Viaje 3D VULKAN, con recursos CC0: rocas «Dark Rock» y «Dark Rock 02» · Amal Kumar (Poly Haven); «Lava001», «Planks037A», «Metal064» y «Gravel022» · ambientCG; farol «Lantern 01» · Rajil Jose Macatangay, barriles «Wooden Barrels 01» y caja «Wooden Crate 01» · James Ray Cock, llanta «Rusted Wheel Rim 01» · John Hutcheson y pico «Picke Dirty 01» · Dennis Halbeck (Poly Haven); detalle en `packs/onride/volcan/CREDITOS.md`.
+- **Assets:** carátula · mediaservi. Vídeos: los de sus canales de YouTube (cada uno con su autor). Viajes 360° de archivo, de Wikimedia Commons: «Video 360 VR on board de Raul Sanchez en Bellpuig» · Fotos, Joel Molina · CC BY 3.0; «2021 06 12 PARA 360 Tolmin SokoleONE 2» · Sokole ONE · CC BY 3.0; «Fly Above Alaskan Glaciers in 360» · NASA Goddard · dominio público; «3-mins-in-360 on The Old Ghost Road» · 360 New Zealand Ltd · CC BY-SA 3.0; «Não veja este video 360 se tiver vertigens! Madeira - Cabo Girão» · Vasco Marques · CC BY 3.0. Radio: radio-browser.info. Viaje 3D VULKAN, con recursos CC0: rocas «Dark Rock» y «Dark Rock 02» · Amal Kumar (Poly Haven); «Lava001», «Planks037A», «Metal064» y «Gravel022» · ambientCG; farol «Lantern 01» · Rajil Jose Macatangay, barriles «Wooden Barrels 01» y caja «Wooden Crate 01» · James Ray Cock, llanta «Rusted Wheel Rim 01» · John Hutcheson y pico «Picke Dirty 01» · Dennis Halbeck (Poly Haven); detalle en `packs/onride/volcan/CREDITOS.md`. Viaje MEVI SKY: vídeo «Fly Above Alaskan Glaciers in 360» · NASA Goddard · dominio público (Wikimedia Commons); cabina, globos, pájaros y demás modelos, hechos para MSGAME; detalle en `packs/onride/mevisky/CREDITOS.md`.
 
 ### TRACA
 - **Dirección directa:** [msgame.mediaservi.com/traca/](https://msgame.mediaservi.com/traca/)

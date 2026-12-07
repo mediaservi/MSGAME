@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0;background:#000;overflow:hidden"><script src="../lib/three.min.js"></script>
+<script src="onride-xr.js"></script><script src="onride-mundos.js"></script><script src="onride-mevisky.js"></script>
+<script>
+/* Vista de pruebas de MEVI SKY sin gafas: copia este archivo a borradores/ y ábrelo con ?v=<vídeo local> (opcional), ?t=<segundo del viaje>, ?yaw=, ?pit=, ?fov= */
+const q=new URLSearchParams(location.search),T=THREE,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.outputEncoding=T.sRGBEncoding;R.setPixelRatio(1);document.body.appendChild(R.domElement);
+const cam=new T.PerspectiveCamera(+q.get('fov')||80,1,.05,2000),S=new T.Scene();function mide(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}mide();addEventListener('resize',mide);
+if(q.get('v'))ORMUNDOS.mevisky.CFG.fuentes=q.get('v')==='no'?[]:[q.get('v')];
+ORXR.soporta();
+const M=ORMUNDOS.monta('mevisky',S,{raiz:'../',R,cam,mevi:C=>ORXR.mevi(C,{raiz:'../',halo:false})});window.M=M;
+window.yaw=+q.get('yaw')||0;window.pit=+q.get('pit')||0;if(q.get('t'))M.ctrl.currentTime=+q.get('t');
+let tA=0;R.setAnimationLoop(tt=>{const dt=tA?Math.min(.1,(tt-tA)/1000):0;tA=tt;M.avanza(dt,null);cam.rotation.set(pit*Math.PI/180,yaw*Math.PI/180,0,'YXZ');R.render(S,cam);window.cuadros=(window.cuadros||0)+1;});
+</script></body></html>

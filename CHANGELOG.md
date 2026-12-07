@@ -1,5 +1,15 @@
 # MSGAME · historial de cambios
 
+## v41.4
+- OnRide · nuevo viaje **MEVI SKY** (en gafas y en pantalla), pensado para los más pequeños: lento, tranquilo y alegre. Dura 3 min 18 s.
+- La base es un vídeo 360 real, «Fly Above Alaskan Glaciers in 360» (NASA Goddard, dominio público): despegas de una playa junto a un glaciar y vuelas sobre un fiordo con hielo, bosque, lagos y cascadas, colgado bajo el ala de una avioneta roja.
+- Encima, en 3D: una **cabina de dos plazas** con pintura brillante en los colores de la avioneta, parabrisas, barra de seguridad, asientos acolchados, hélice de molinillo y pompera cromada; y **Mevi a tu lado**, de copiloto, que saluda, señala los globos y se ríe.
+- Por el camino: **globos aerostáticos** de cinco diseños que se quedan en su sitio mientras pasas (algunos, muy cerca), racimos de globos de fiesta que suben, una **bandada de pájaros** de colores que vuela contigo, un **arcoíris** sobre el horizonte y **pompas de jabón**.
+- Para que no maree: se ha seguido el movimiento de la avioneta fotograma a fotograma, así que el ala y la cabina se quedan quietas sobre tu cabeza y el paisaje se mueve como en un vuelo de verdad; los globos, los pájaros y el arcoíris van clavados al horizonte aunque la avioneta se incline o gire, y pasan por detrás del ala y del fuselaje.
+- Sonido propio y suave: viento, motor, trinos y campanillas. La radio del menú sigue sonando; queda preparado el hueco para la música propia del viaje (entrada, bucle y final).
+- Si el vídeo no llega (sin conexión), el viaje sigue con un cielo de nubes propio. Vídeo a 1440p con paso automático a 1080p.
+- Centrar la vista con A, X o el joystick, pausa y salida, como en los demás viajes.
+
 ## v41.3
 - Sala · cuando Mevi se asoma detrás de la mesa ya no flota: está subida a un **taburete de madera** y, por el hueco de debajo del tablero, se le ven las zapatillas y las piernas. En pantallas 4:3 (tableta) se la ve de pie en el suelo, con las piernas enteras. Al agacharse para esconderse se recorta como antes.
 
