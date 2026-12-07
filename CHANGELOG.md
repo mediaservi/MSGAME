@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v40.6
+- Sala inmersiva · ajuste juego a juego: Mevi tiene ahora dos o tres pistas propias en cada juego (GRAFFER, LA FORTUNA, LUCKY DUCK, BALLHOP, SHATEKI, KRAZYGOLF, EK CHUAH, DIANA, RUNAS, MEVILAND, TRACA, TV SHOW, VERDAD O MENTIRA, LA PARED, PLOP!, BURBUJAS, PALOTERAPIA, CITY RUNNER y WONDERWALK) y una para ONRIDE, en español, inglés y catalán. Van rotando cada 9 s en la pared de apoyo, mezcladas con las de ánimo.
+
 ## v40.5
 - Gafas VR · el botón **🥽 GAFAS VR** se ve mucho más: al empezar cada juego sale grande arriba, en el centro, unos 9 segundos con «Pulsa aquí para jugar dentro de las gafas», y luego se queda abajo a la izquierda más grande que antes y con un brillo que late.
 - Gafas VR · en el navegador de unas gafas (Meta Quest, Pico, Wolvic…) el botón sale siempre, aunque la comprobación de WebXR tarde o falle; si no se pueden abrir, avisa.
