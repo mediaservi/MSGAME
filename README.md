@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v39.2 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v39.3 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -11,7 +11,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v39.2)
+## Cambios de la versión actual (v39.3)
+- Sala: ninguna carátula se ve dos veces a la vez en las estanterías.
 - LUCKY DUCK: el aro de los patitos asoma solo por arriba, clavado en la cabeza como en la carátula.
 - (v39.1) Monitor y menú con el título real de cada carátula; PUNTERÍA, PALOTERAPIA y ENCESTA en inglés y catalán; foto nueva de la versión ligera.
 

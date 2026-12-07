@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v39.3
+- Sala: ninguna carátula se ve dos veces a la vez. En los huecos que sobran van carátulas de escenarios y modos (PUNTERÍA, PALOTERAPIA, ENCESTA), que abren el juego con ese escenario elegido; las repetidas quedan solo tras la mesa o el teléfono.
+
 ## v39.2
 - LUCKY DUCK: el aro de los patitos asoma solo por arriba, clavado en la cabeza como en la carátula (en la partida y en las reglas, también el dorado y el pirata).
 
