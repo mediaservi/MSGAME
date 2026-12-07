@@ -1,8 +1,17 @@
 # MSGAME · historial de cambios
 
-## v39.8
+## v40.1
 - OnRide · VIAJES 3D PROPIOS en las gafas (`borradores/onride-mundos.js`): NEÓN (montaña rusa de noche, estilo del menú de MSGAME, columnas de neón y raíles que laten con la música), CAÑÓN (montaña rusa de madera roja en el desierto, de día) y BAHÍA (vuelo en ala delta sobre un mar con islas y palmeras). Recorrido con curvas suaves, subida con cadena, velocidad por la altura (con rozamiento), peralte en las curvas y frenos al llegar; el suelo se aparta de la vía. Vas en el vagón con Mevi sentada delante mirándote y animando; TRONIK FM sigue sonando. Salen los primeros en el menú de las gafas, con su póster.
 - OnRide · centrar la vista: botón A o X, o pulsar el joystick. En los 360° gira la esfera para que su «delante» quede donde miras (y se centra solo al empezar); en los viajes 3D gira el vagón.
+
+## v40.0
+- Sala inmersiva · fase 2 (sala común): nueva «Forma de la sala» en Salida → Pantallas (1 pantalla, 2, 3 o 4 paredes, suelo, lado de la lateral con 2 paredes, vista continua y RESTABLECER), con el esquema de la sala desplegada en cruz y lo que pinta cada pared. Al elegir la forma se ajusta el número de salidas y el reparto solo. «▶ Simular sala» abre una ventana por pared para probarlo en un portátil.
+- Sala inmersiva · modos nuevos de cada pantalla: **Apoyo** (fondo del juego, Mevi con pistas y ánimo propios de cada juego, marcador en vivo; con 2 paredes también el QR y los turnos), **Público** (récords, tele retro y Mevi en el videoclub, cada 20 s), **Carátula**, **Mevi en el videoclub** y **Suelo**.
+- Sala inmersiva · suelo fijo y tenue (como mucho un 55 % de brillo), orientado hacia la frontal y fundido a negro en la costura: línea de tiro o de lanzamiento, carriles en CITY RUNNER y DUSTY RUN, corro en los concursos y la marca de cada jugador con su color. Nada se desplaza.
+- Sala inmersiva · al acertar (el marcador sube), las paredes de apoyo y el suelo dan un destello suave (como mucho 3 por segundo y ninguno con «reducir movimiento») y Mevi lo celebra.
+- Reparto por defecto (plantilla B): frontal = juego; izquierda = apoyo; derecha = turnos y QR; trasera = público; suelo = suelo. Los juegos con la cámara en movimiento siguen solo en la frontal.
+- Los juegos en su propia página (WONDERWALK, KRAZYGOLF, MEVILAND, DIANA…) reciben cómo es la sala (`{t:'sala'}`).
+- Nuevo `lib/sala.js` (modelo de la sala, papeles, pistas de Mevi en es/en/ca y pintores de cada pared). Pendiente: 5.ª salida para 4 paredes + suelo y vista continua 3D (fase 4, piloto en BASKET).
 
 ## v39.7
 - OnRide · ARREGLO: los 360° de archivo no se reproducían en las gafas desde la v39.5. Se pedía antes la copia 4K de Wikimedia Commons; las Quest leen sus datos pero no la descodifican y, como el aviso de error ya se había quitado, el vídeo se quedaba en negro. Ahora se pide la de 1440p y, si no empieza en 9 s, da error o se atasca 6 s, pasa sola a la de 1080p en el mismo segundo. En las gafas, «Cargando…» sigue visible hasta que el vídeo se mueve; a los 30 s sin arrancar, aviso y vuelta al menú.
