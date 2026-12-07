@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '41.7';
+  const VER = '41.9';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -542,7 +542,7 @@ float r=1.-d*(1.10+.26*n+vL*.2);float h=clamp(r,0.,1.);h=h*h*(3.-2.*h);float k=(
   const montaAntes = ORMUNDOS.monta;
   ORMUNDOS.monta = (id, S, op) => id === 'volcan' ? monta(S, op) : montaAntes(id, S, op);
   const ya = ORMUNDOS.lista.findIndex(m => m.id === 'volcan'); if (ya >= 0) ORMUNDOS.lista.splice(ya, 1);
-  ORMUNDOS.lista.unshift({ id: 'volcan', titulo: 'VULKAN', sub: 'Isla tiki, vagoneta por dentro del volcán y erupción final', poster: poster() });
+  ORMUNDOS.lista.unshift({ id: 'volcan', titulo: 'VULKAN', sub: 'ATRAVIESA LA ISLA VOLCÁN', poster: poster() });
   ORMUNDOS.volcan = { monta, prepara };
   ORMUNDOS.vagoneta = vagoneta;
 })();

@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v41.9
+- OnRide · el subtítulo de **VULKAN** en el menú de viajes pasa a ser «ATRAVIESA LA ISLA VOLCÁN».
+
 ## v41.8
 - OnRide · **música propia en cada viaje 3D**, que sigue el reloj del viaje: entrada al arrancar, tema en **bucle sin cortes** (punto de bucle buscado a ritmo y costura fundida) y **final colocado para acabar justo al llegar**. Pausa, «Otra vez» y saltos recolocan la música al instante.
 - **VULKAN**: Happy Hawaii Hip Hop todo el viaje; selva en la isla, lava en el interior, lava fuerte en la explosión y el tubo, y selva con el volcán rugiendo en el mirador.
