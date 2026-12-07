@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v41.3
+- Sala · cuando Mevi se asoma detrás de la mesa ya no flota: está subida a un **taburete de madera** y, por el hueco de debajo del tablero, se le ven las zapatillas y las piernas. En pantallas 4:3 (tableta) se la ve de pie en el suelo, con las piernas enteras. Al agacharse para esconderse se recorta como antes.
+
 ## v41.2
 - OnRide · nuevo viaje 3D **MADMINE** (en gafas y en pantalla), el segundo de la lista después de VULKAN: 816 m y 1 min 38 s en la misma vagoneta de mina, con Mevi delante.
 - Recorrido: estación de madera en un cañón de roca roja con agujas y paredes en terrazas, subida con cadena por un caballete, bajada por el cañón y entrada en el cerro por una boca de mina con vigas.
