@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v38.8 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v38.9 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -11,9 +11,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v38.8)
-- ONRIDE LAB · ESPEJO EN OTRA PANTALLA: la tele, el proyector o el ordenador de la sala enseñan lo que ve quien lleva las gafas (atracción, segundo y hacia dónde mira), aunque las gafas sean independientes como las Meta Quest.
-- Las gafas muestran un código de 4 cifras en su menú. En la otra pantalla se abre OnRide, se pulsa «Esta pantalla es el ESPEJO de unas gafas» y se escribe el código. El espejo va sin sonido: suena en las gafas.
+## Cambios de la versión actual (v38.9)
+- ONRIDE LAB: en las gafas, los vídeos 360° de YouTube vuelven a abrirse. Se abren en su propia pestaña de YouTube, que los muestra en VR, en lugar de dentro de la sala de MSGAME, donde YouTube rechazaba la conexión.
+- Si YouTube no deja ver un vídeo dentro de OnRide, al acabar sale el botón «Abrir en YouTube».
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

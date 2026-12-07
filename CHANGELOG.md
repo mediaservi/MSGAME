@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v38.9
+- OnRide: los 360° de YouTube se abren en YouTube VR en su propia pestaña (dentro de la sala de MSGAME YouTube rechazaba la conexión) y botón «Abrir en YouTube» si un vídeo no se deja insertar.
+
 ## v38.8
 - OnRide: ESPEJO en otra pantalla con el código de 4 cifras que sale en las gafas (antes solo en otra ventana del mismo navegador).
 
