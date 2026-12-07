@@ -65,7 +65,7 @@
   let meviP = null;
   function meviGlb(raiz) { if (meviP) return meviP; const T = THREE;
     meviP = sc(raiz + 'lib/meshopt.js', () => window.MeshoptDecoder).then(() => sc(raiz + 'lib/gltf.js', () => T.GLTFLoader && T.SkeletonUtils)).then(() => sc(raiz + 'lib/mevicara.js', () => window.MEVICARA).catch(() => {}))
-      .then(() => new Promise((ok, ko) => { const L = new T.GLTFLoader(); L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + 'packs/comun/mevi/mevi.glb', ok, undefined, ko); }));
+      .then(() => new Promise((ok, ko) => { const L = new T.GLTFLoader(); L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + 'packs/comun/mevi/mevi.glb?v=39.7', ok, undefined, ko); }));
     meviP.catch(() => { meviP = null; }); return meviP; }
   /* v39.7 · la textura de Mevi ya viene limpia en packs/comun/mevi/mevi.glb (colores planos, sin vetas). Aquí solo se elige el filtro:
      con mipmaps se mezclan los bordes de las piezas del atlas y salen manchas oscuras; sin ellos, «brilla». Se usa el filtro sin mezcla entre mipmaps. */
