@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v38.9 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v39.0 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -11,9 +11,13 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v38.9)
-- ONRIDE LAB: en las gafas, los vídeos 360° de YouTube vuelven a abrirse. Se abren en su propia pestaña de YouTube, que los muestra en VR, en lugar de dentro de la sala de MSGAME, donde YouTube rechazaba la conexión.
-- Si YouTube no deja ver un vídeo dentro de OnRide, al acabar sale el botón «Abrir en YouTube».
+## Cambios de la versión actual (v39.0)
+- Cartuchos: la etiqueta lleva el título de su carátula (sin títulos repetidos ni cortados) y los mismos sellos que la caja: jugadores, edad y CLAUDE + MEDIASERVI. ENCESTA enseña su carátula y su rótulo en todos los modos.
+- Carátulas: los jugadores, en una pegatina en la cabecera; los lemas, en el idioma de la sala.
+- Versión ligera: cada juego tiene su cartucho en la consola y la balda enseña un cartucho por juego.
+- KRAZYGOLF · SIMULADOR: en el móvil en vertical, el plano ya no tapa la tarjeta del hoyo.
+- El archivo de show ya no lleva la llave del mando de la pantalla.
+- Edades: PUNTERÍA WESTERN y ALPINE, +7; LEGAL.md con todos los juegos.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -32,7 +36,7 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
 ### DIANA
 - **Dirección directa:** [msgame.mediaservi.com/diana/](https://msgame.mediaservi.com/diana/)
-- **Sellos:** 👤 1–4 jugadores · edad recomendada +6
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +7
 - **De qué va:** cinco formas de acertar al centro en un cartucho. HACHAS Y ARCO en un campamento vikingo, con viento; DARDOS de taberna a 301; AL BARREÑO, la caseta de feria que tira a Bonifacio al agua; TARTAZOS a los personajes que asoman; y BOMBEROS, con la manguera contra los fuegos.
 - **Jugadores y controles:** por turnos; en TARTAZOS y BOMBEROS, todos a la vez con su móvil (cada uno con su punto de mira y sus puntos). Ratón, dedo, teclado, mando de la tele o el móvil como mando. Apuntar y lanzar; en BOMBEROS se mantiene pulsado.
 - **Una idea de:** Josep · mediaservi.com
@@ -52,7 +56,7 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
 ### PUNTERÍA
 - **Dirección directa:** [msgame.mediaservi.com/punteria/](https://msgame.mediaservi.com/punteria/)
-- **Sellos:** 👤 1–4 jugadores · edad recomendada +7 (HAUNTED y GALAXY) y +12 (WESTERN, ALPINE, ZOMBIELAND y WARFRONT)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +7 (HAUNTED, WESTERN, GALAXY y ALPINE) y +12 (ZOMBIELAND y WARFRONT; el cartucho único, +12)
 - **De qué va:** galería de tiro con seis escenas; antes de empezar, la tarjeta de reglas enseña a qué se dispara y a qué no.
 - **Jugadores y controles:** por turnos o a la vez; ratón, dedo o el móvil como mando (apuntar, disparar y recargar).
 - **Una idea de:** Josep · mediaservi.com
@@ -72,7 +76,7 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
 ### LA FORTUNA
 - **Dirección directa:** [msgame.mediaservi.com/fortuna/](https://msgame.mediaservi.com/fortuna/)
-- **Sellos:** 👤 para eventos · todas las edades
+- **Sellos:** 👤 para eventos · edad recomendada +18
 - **De qué va:** una plaza de feria con tres puestos que reparten la misma lista de premios, con existencias reales: LA ADIVINA (tres cartas y la bola de cristal), LA RULETA y LA TRAGAPERRAS (tres rodillos y palanca).
 - **Jugadores y controles:** uno tras otro; ratón, dedo, teclado, mando de la tele o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com
@@ -132,7 +136,7 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
 ### RUNAS
 - **Dirección directa:** [msgame.mediaservi.com/runas/](https://msgame.mediaservi.com/runas/)
-- **Sellos:** 👤 1–4 jugadores · edad recomendada +6
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +3
 - **De qué va:** dibuja runas en el aire para deshacer las que caen de la aurora boreal hacia el cristal que guarda un vikingo sabio, en un claro de bosque nórdico junto a un fiordo. Tormenta final y supermagia.
 - **Jugadores y controles:** hasta 4 a la vez; la mano delante de la cámara, el móvil como mando (cada móvil con su varita y sus puntos), el ratón o el dedo. Al final, MVP de la tormenta.
 - **Una idea de:** Josep · mediaservi.com
@@ -194,7 +198,7 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
 ### EL MISTERIO DE EK CHUAH
 - **Dirección directa:** [msgame.mediaservi.com/ekchuah/](https://msgame.mediaservi.com/ekchuah/)
-- **Sellos:** 👤 1–4 jugadores · edad recomendada +6
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +7
 - **De qué va:** aventura de vídeo interactivo en un templo maya: se elige guía, se entra al templo y se superan las pruebas del cetro solar antes de que se apaguen las tres antorchas. Dos rutas, la del cacao y la del jade.
 - **Jugadores y controles:** ratón, dedo o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com (guion y material)
@@ -204,7 +208,7 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
 ### MEVILAND
 - **Dirección directa:** [msgame.mediaservi.com/meviland/](https://msgame.mediaservi.com/meviland/)
-- **Sellos:** 👤 1–4 jugadores · edad recomendada +6
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +3
 - **De qué va:** el reino de fantasía de Mevi, en 3D y en primera persona: la gran plaza de la muralla al atardecer y cuatro mundos (Fantasía, Absurdo, Golosinas y Feria) con doce pruebas, puertas trampa y cuatro finales, uno secreto.
 - **Jugadores y controles:** ratón, dedo, teclado o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com
@@ -214,7 +218,7 @@ Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
 ### KRAZYGOLF
 - **Dirección directa:** [msgame.mediaservi.com/krazygolf/](https://msgame.mediaservi.com/krazygolf/)
-- **Sellos:** 👤 1–4 jugadores · edad recomendada +6
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +3
 - **De qué va:** tres formas de jugar al golf en un cartucho: KRAZY (doce hoyos en la «Casa de fiesta», del dormitorio y la cocina a la piscina, el cine, la bodega y la pista de baile, con una pelota absurda que sale en la ruleta), MINIGOLF (doce hoyos de minigolf de jardín) y SIMULADOR (simulador de sala: campo de 3 o 12 hoyos con viento, arena y agua, campo de prácticas con dianas, MÁS CERCA y DRIVE MÁS LARGO, con los datos de cada golpe como en un monitor de lanzamiento). El golfista de la carátula juega cada golpe con su palo.
 - **Jugadores y controles:** por turnos en cada hoyo, con el marcador de todos; ratón, dedo, teclado o mando de la tele (tres pulsaciones), el móvil como palo y, en el SIMULADOR, monitores de lanzamiento reales por el puente local (`tools/puente-golf.mjs`, con token y solo en este equipo por defecto).
 - **Una idea de:** Josep · mediaservi.com

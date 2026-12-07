@@ -128,6 +128,8 @@
     pon(K.vil, T_('VIENTO')); pon(K.vv, o.viento.txt); K.fv.setAttribute('transform', 'rotate(' + o.viento.ang.toFixed(1) + ')');
     ve(K.sen, !!o.sensor); if (o.sensor) { pon(K.sen, T_(o.sensor.t)); K.sen.style.color = o.sensor.c; }
     pon(K.pl, T_('PLANO')); ve(K._plano, !!o.plano);
+    /* v39.0 · en vertical, la tarjeta del hoyo se estrecha hasta el plano (antes, en móviles de 360-390 px, el plano tapaba los metros); sigue a 58 px de la ✕ de MSGAME */
+    { const hy = K._hoyo; let mw = ''; if (o.port && o.plano) { const rp = K._plano.getBoundingClientRect(); if (rp.width) mw = Math.max(150, Math.floor(rp.left - 8 - 58)) + 'px'; } if (hy.style.maxWidth !== mw) hy.style.maxWidth = mw; }
     /* palo y medidor */
     ve(K._bolsa, o.apunta); ve(K._apunta, o.apunta && !o.bloqueo); ve(K._med, o.apunta || o.swing);
     if (o.apunta || o.swing) { pon(K.cod, o.palo.c); pon(K.nm, T_(o.palo.n)); pon(K.al, o.palo.al); pon(K.ap, T_('APUNTAR')); pon(K.m1, T_('FUERZA')); pon(K.m2, o.med.txt || '');

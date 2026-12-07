@@ -24,10 +24,10 @@ Por ese motivo, y salvo mejor criterio jurídico, el proyecto no constituye una 
 
 Las edades son orientativas y propias de MSGAME; no son una clasificación PEGI. Cada cartucho lleva su sello.
 
-- **+3:** BOLERA, LUCKY DUCK, KRAZYGOLF, WONDERWALK, GRAFFER, ENCESTA, CITY RUNNER, DUSTY RUN y PLOP!.
-- **+7:** PALOTERAPIA, DIANA, SHATEKI, EL MISTERIO DE EK CHUAH y PUNTERÍA (HAUNTED, WESTERN, GALAXY y ALPINE).
+- **+3:** BOLERA, LUCKY DUCK, KRAZYGOLF, WONDERWALK, GRAFFER, ENCESTA, CITY RUNNER, DUSTY RUN, PLOP!, RUNAS, MEVILAND y LA PARED.
+- **+7:** PALOTERAPIA, DIANA, SHATEKI, EL MISTERIO DE EK CHUAH, TRACA, TV SHOW y PUNTERÍA (HAUNTED, WESTERN, GALAXY y ALPINE).
 - **+10:** ONRIDE LAB (los vídeos en primera persona pueden marear).
-- **+12:** PUNTERÍA WARFRONT y ZOMBIELAND.
+- **+12:** PUNTERÍA WARFRONT y ZOMBIELAND. El cartucho único de PUNTERÍA, que reúne los seis escenarios, lleva +12, la edad del más alto.
 - **+18:** LA FORTUNA, una ruleta de premios para eventos. Los premios, las existencias y las condiciones son responsabilidad del organizador del evento.
 
 Los contenidos están pensados para jugar en familia y en eventos, pero los menores deben jugar con la supervisión de un adulto, que decide qué juegos son adecuados. Los juegos no tienen pagos, compras dentro de la aplicación ni cajas de recompensa. Los nombres de los jugadores, los récords y la imagen de la cámara se quedan en el dispositivo y no se envían a ningún sitio; la cámara nunca se enciende sola.

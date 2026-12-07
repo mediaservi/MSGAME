@@ -1,5 +1,13 @@
 # MSGAME · historial de cambios
 
+## v39.0
+- Cartuchos con el título de su carátula, sin repetirlo, y con los sellos de la caja (jugadores, edad, CLAUDE + MEDIASERVI); ENCESTA con su carátula y rótulo en todos los modos.
+- Pegatina de jugadores en la cabecera de las carátulas y lemas traducidos.
+- Versión ligera: cartucho en la consola para todos los juegos y balda con un cartucho por juego.
+- KRAZYGOLF · SIMULADOR: tarjeta del hoyo ajustada al plano en el móvil en vertical.
+- Archivo de show sin la llave del mando; al importar tampoco se acepta.
+- PUNTERÍA WESTERN y ALPINE, +7; edades completas en LEGAL.md.
+
 ## v38.9
 - OnRide: los 360° de YouTube se abren en YouTube VR en su propia pestaña (dentro de la sala de MSGAME YouTube rechazaba la conexión) y botón «Abrir en YouTube» si un vídeo no se deja insertar.
 
