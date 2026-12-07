@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v38.7 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v38.8 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -11,11 +11,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v38.7)
-- ONRIDE LAB · MODO GAFAS (piloto): al entrar pregunta «¿Con qué lo vas a ver?» (PANTALLA, MÓVIL o GAFAS VR; si el navegador tiene realidad virtual, GAFAS VR sale preseleccionada).
-- Con GAFAS VR todo pasa dentro de las gafas: menú de paneles flotantes, se apunta con el rayo del mando o con la mano y se elige con el gatillo o pellizcando; desde el vídeo, MENÚ, PAUSA y SALIR (el botón lateral vuelve al menú).
-- Cinco atracciones 360° nuevas de archivo con licencia libre (Wikimedia Commons), que se ven dentro de las gafas: motocross en Bellpuig, parapente en Tolmin, avioneta sobre los glaciares de Alaska, bici de montaña en The Old Ghost Road y el mirador de Cabo Girão. Los 360° de YouTube salen marcados «Abrir en YouTube VR».
-- ESPEJO: la pantalla enseña lo mismo que las gafas (atracción y segundo, y en 360° hacia dónde se mira); otra ventana del mismo navegador con ?espejo=1 lo repite sincronizado.
+## Cambios de la versión actual (v38.8)
+- ONRIDE LAB · ESPEJO EN OTRA PANTALLA: la tele, el proyector o el ordenador de la sala enseñan lo que ve quien lleva las gafas (atracción, segundo y hacia dónde mira), aunque las gafas sean independientes como las Meta Quest.
+- Las gafas muestran un código de 4 cifras en su menú. En la otra pantalla se abre OnRide, se pulsa «Esta pantalla es el ESPEJO de unas gafas» y se escribe el código. El espejo va sin sonido: suena en las gafas.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v38.8
+- OnRide: ESPEJO en otra pantalla con el código de 4 cifras que sale en las gafas (antes solo en otra ventana del mismo navegador).
+
 ## v38.7
 - OnRide: MODO GAFAS (piloto). Al entrar, «¿Con qué lo vas a ver?» (PANTALLA, MÓVIL o GAFAS VR, preseleccionada si hay realidad virtual); menú VR dentro de las gafas con rayo y gatillo o mano; cinco viajes 360° de archivo con licencia libre (Wikimedia Commons); los 360° de YouTube, a YouTube VR; la pantalla hace de espejo de las gafas.
 
