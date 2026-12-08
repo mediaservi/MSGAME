@@ -16,8 +16,8 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '43.3';
-  const GEMA = [0x34e8ff, 0xff4fd8, 0xffb42a, 0x5dff8a];
+  const VER = '44.0';
+  const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.1, delante: 1.7 };
   const OJO = 1.25, OX = .27;        /* el asiento: altura de los ojos sobre el raíl y desplazamiento a la derecha (Mevi va a la izquierda) */
@@ -133,7 +133,7 @@
   function monta(S, op) { op = op || {}; const T = THREE, raiz = op.raiz || '../', B = raiz + 'packs/onride/madmine/', q = '?v=' + VER;
     const K = h => { const c = new T.Color(h); return T.sRGBEncoding ? c.convertSRGBToLinear() : c; };
     const W = new T.Group(); W.matrixAutoUpdate = false; W.visible = false; S.add(W); const C = new T.Group(); C.visible = false; S.add(C);   /* ocultos mientras carga */
-    const NIEB = { ext: K(0xc9d3dc), mina: K(0x120c08), cav: K(0x0a1630) }, colF = new T.Color();
+    const NIEB = { ext: K(0xc9d3dc), mina: K(0x160d15), cav: K(0x0a1630) }, colF = new T.Color();
     S.background = NIEB.ext.clone(); S.fog = new T.FogExp2(NIEB.ext.clone(), .0035);
     const TL = new T.TextureLoader(), texs = [], tira = [], mats = [], geos = [];
     let R = null, PR = null, listo = false, fin = false, t = 0, pausa = true, yaw = 0, MV = null, SN = null, volMus = null, ESC = null;
@@ -274,19 +274,19 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
 
       /* ---------- vía: raíles con perfil, traviesas, balasto, caballetes y la cadena de la subida ---------- */
       const s_ = i => i * R.paso, sinVia = i => R.sinVia(s_(i));
-      const mRail = ilum(new T.MeshStandardMaterial({ color: K(0x77706a), roughness: .42, metalness: .9 })), mTrav = std('viga'), mGrava = std('grava', { color: K(0xb8a898) });
+      const mRail = ilum(new T.MeshStandardMaterial({ vertexColors: true, roughness: .58, metalness: .55 }))   /* hierro oxidado con el canto de rodadura pulido */, mTrav = std('viga'), mGrava = std('grava', { color: K(0xb8a898) });
       const lzDe = i => [R.cielo[i] === undefined ? 1 : R.cielo[i], R.sombra[i] === undefined ? 1 : R.sombra[i], R.zona[i] === 3 ? 1 : 0];
-      const railGeo = lado => { const pos = [], uv = [], idx = [], lz = [], prof = [[-.035, 0], [.035, 0], [.035, .1], [.06, .1], [.06, .14], [-.06, .14], [-.06, .1], [-.035, .1]]; let tramo = 0;
+      const railGeo = lado => { const pos = [], uv = [], idx = [], lz = [], col = [], prof = [[-.04, 0], [.04, 0], [.022, .095], [.042, .1], [.036, .14], [-.036, .14], [-.042, .1], [-.022, .095]], OX1 = K(0x6e3a24), OX2 = K(0x4a2a1e), PUL = K(0x86705c); let tramo = 0;
         for (let i = 0; i < N; i++) { if (sinVia(i)) { tramo = 0; continue; } const c = P[i].clone().addScaledVector(R.L[i], lado * .55), base = pos.length / 3, l = lzDe(i);
-          prof.forEach(([x, y], k) => { const p = c.clone().addScaledVector(R.L[i], x).addScaledVector(R.U[i], y); pos.push(p.x, p.y, p.z); uv.push(k / 8, s_(i) * .5); lz.push(l[0], l[1], l[2]); });
+          prof.forEach(([x, y], k) => { const p = c.clone().addScaledVector(R.L[i], x).addScaledVector(R.U[i], y); pos.push(p.x, p.y, p.z); uv.push(k / 8, s_(i) * .5); lz.push(l[0], l[1], l[2]); const ox = .5 + .5 * Math.sin(i * 1.7 + k * 2.1) * Math.sin(i * .23), c3 = k === 4 || k === 5 ? PUL : OX1; col.push(c3.r + (OX2.r - OX1.r) * (c3 === PUL ? 0 : ox), c3.g + (OX2.g - OX1.g) * (c3 === PUL ? 0 : ox), c3.b + (OX2.b - OX1.b) * (c3 === PUL ? 0 : ox)); });
           if (tramo) for (let k = 0; k < 8; k++) { const a = base - 8 + k, b2 = base - 8 + (k + 1) % 8, c2 = base + k, d2 = base + (k + 1) % 8; idx.push(a, c2, b2, b2, c2, d2); } tramo = 1; }
-        const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aLuz', new T.Float32BufferAttribute(lz, 3)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g); return g; };
+        const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aLuz', new T.Float32BufferAttribute(lz, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g); return g; };
       [-1, 1].forEach(l => { const r = new T.Mesh(railGeo(l), mRail); r.frustumCulled = false; r.userData.via = 1; W.add(r); });
       const o = new T.Object3D(), mb = new T.Matrix4(), up = new T.Vector3(0, 1, 0);
       { const ntr = Math.floor(N * R.paso / .8), g = new T.BoxGeometry(1.62, .13, .22), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 1.6, u.getY(i) * .22); const lz = new Float32Array(ntr * 3);
-        const trav = new T.InstancedMesh(g, mTrav, ntr); let k = 0; geos.push(g);
-        for (let j = 0; j < ntr; j++) { const i = Math.min(N - 1, Math.round(j * .8 / R.paso)); if (sinVia(i)) continue; mb.makeBasis(R.L[i], R.U[i], R.F[i].clone().negate()); o.quaternion.setFromRotationMatrix(mb); o.rotateY(Math.sin(j * 12.9898) * .035);
-          o.position.copy(P[i]).addScaledVector(R.U[i], -.07).addScaledVector(R.L[i], Math.sin(j * 78.233) * .04); o.scale.set(1 + Math.sin(j * 3.7) * .04, 1, 1); o.updateMatrix(); lz.set(lzDe(i), k * 3); trav.setMatrixAt(k++, o.matrix); }
+        const trav = new T.InstancedMesh(g, mTrav, ntr), cTr = new T.Color(); let k = 0; geos.push(g);   /* traviesas viejas: torcidas, desiguales y de tonos distintos */
+        for (let j = 0; j < ntr; j++) { const i = Math.min(N - 1, Math.round(j * .8 / R.paso)); if (sinVia(i)) continue; mb.makeBasis(R.L[i], R.U[i], R.F[i].clone().negate()); o.quaternion.setFromRotationMatrix(mb); o.rotateY(Math.sin(j * 12.9898) * .1); o.rotateZ(Math.sin(j * 5.31) * .03);
+          o.position.copy(P[i]).addScaledVector(R.U[i], -.07).addScaledVector(R.L[i], Math.sin(j * 78.233) * .09); o.scale.set(1 + Math.sin(j * 3.7) * .1, 1, 1 + Math.sin(j * 9.1) * .22); o.updateMatrix(); lz.set(lzDe(i), k * 3); const tv = .62 + .38 * (.5 + .5 * Math.sin(j * 4.7 + Math.sin(j * 1.3) * 3)); trav.setColorAt(k, cTr.setRGB(tv, tv * .93, tv * .86)); trav.setMatrixAt(k++, o.matrix); }
         trav.count = k; g.setAttribute('aLuz', new T.InstancedBufferAttribute(lz, 3)); trav.frustumCulled = false; trav.userData.via = 1; W.add(trav); }
       /* cadena de la subida */
       { const cv = document.createElement('canvas'); cv.width = 32; cv.height = 128; const x = cv.getContext('2d'); x.fillStyle = '#222'; x.fillRect(0, 0, 32, 128); x.strokeStyle = '#9a9aa0'; x.lineWidth = 5; for (let y = 0; y < 128; y += 32) x.strokeRect(9, y + 3, 14, 26);
@@ -389,6 +389,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
           if (wExt < .5 && Math.random() < dt * 1.5) SN.gota(.08, Math.random() * 2 - 1); }
         /* frenos: chispas en las ruedas antes del ascensor y al llegar */
         const fr = (st.s > E.freno.a && st.s < E.freno.b - 3) || (st.s > E.llegada.a && st.s < E.llegada.b - 4);
+        if (!pausa && !aire && !st.enAsc && st.v > 8.5 && Math.random() < dt * (st.v - 7.5) * 1.5) chispa(2, -OX + (Math.random() < .5 ? -1 : 1) * .55, (Math.random() < .5 ? -.75 : .2), .55);   /* chispas en las ruedas cuando corre */
         if (fr && !pausa && st.v > 1.2 && Math.random() < dt * 30) { chispa(4, -OX + (Math.random() < .5 ? -1 : 1) * .55, (Math.random() < .5 ? -.75 : .2), .9); if (SN && Math.random() < dt * 12) SN.golpe(.12, 3500, .25, 0); }
         sAnt = st.s;
         /* los 12 faroles más cercanos (los de las escenas incluidos) */
