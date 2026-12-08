@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '43.7';
+  const VER = '44.7';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -36,15 +36,17 @@
 uniform mat4 uCueva;uniform highp sampler3D tLuz;uniform highp sampler3D tLuz2;uniform vec3 uVLo;uniform vec3 uVInv;uniform float uNiebla;uniform float uLuzK;
 uniform vec3 uSol;uniform float uLado;uniform vec3 uSal;uniform vec3 uSalN;
 float fuera(vec3 p){return mix(smoothstep(23.,27.,p.z),smoothstep(-1.5,3.,dot(p-uSal,uSalN)),uLado);}
-vec3 luzVol(vec3 p,float arriba){vec3 q=(p-uVLo)*uVInv;vec3 c=mix(texture(tLuz2,q).rgb,texture(tLuz,q).rgb,arriba);c=c*c*6.;return mix(c,mix(vec3(.52,.46,.32),vec3(.62,.80,1.04),arriba)*1.65,fuera(p));}
-vec3 solDe(vec3 p,vec3 n){return fuera(p)*vec3(3.4,3.05,2.5)*max(dot(n,uSol),0.);}
+vec3 luzVol(vec3 p,float arriba){vec3 q=(p-uVLo)*uVInv;vec3 c=mix(texture(tLuz2,q).rgb,texture(tLuz,q).rgb,arriba);c=c*c*6.;return mix(c,mix(vec3(.50,.30,.26),vec3(.50,.36,.80),arriba)*1.05,fuera(p));}
+vec3 solDe(vec3 p,vec3 n){return fuera(p)*vec3(2.7,1.15,.40)*max(dot(n,uSol),0.);}
 vec4 niebla(vec3 p,vec3 cam){vec3 d=p-cam;float l=length(d);float a=1.-exp(-l*uNiebla*(1.+.35*smoothstep(8.,-10.,d.y)));
-vec3 c=(luzVol(cam+d*.3,.5)+luzVol(cam+d*.75,.5))*.5;float f=fuera(cam+d*.6);return vec4(mix(c*.42+vec3(.002,.0018,.002),vec3(.66,.80,.98)*1.45,f),a);}`;
+vec3 c=(luzVol(cam+d*.3,.5)+luzVol(cam+d*.75,.5))*.5;float f=fuera(cam+d*.6);float hs=max(dot(normalize(d.xz+vec2(1e-4)),normalize(uSol.xz)),0.);return vec4(mix(c*.42+vec3(.002,.0018,.002),mix(vec3(.27,.15,.31),vec3(1.05,.40,.13),hs*hs*(.35+.65*hs)),f),a);}`;
   const G_F = `uniform vec3 uFaro;uniform vec3 uFaroD;uniform float uFaroK;uniform float uExp;uniform float uT;uniform vec4 uFg;
 vec3 faro(vec3 p,vec3 n,vec3 v,vec3 alb,float rug,float metal){vec3 L=uFaro-p;float d2=dot(L,L);vec3 l=L*inversesqrt(d2);float cono=smoothstep(.70,.94,dot(-l,uFaroD));
 float at=uFaroK*(cono+.06)/(1.+d2*.045);float nl=max(dot(n,l),0.);vec3 h=normalize(l+v);float sp=pow(max(dot(n,h),0.),mix(70.,5.,rug))*(1.-rug)*(1.-rug)*3.;
 vec3 Lf=uFg.xyz-p;float df=dot(Lf,Lf);vec3 fg=vec3(1.,.42,.10)*uFg.w*(max(dot(n,Lf*inversesqrt(df)),0.)*.85+.15)*alb/(1.+df*.012);
 return vec3(1.,.80,.55)*at*nl*(alb+sp*mix(vec3(.22),alb*3.,metal))+fg;}
+/* v44.7 · grietas de lava: una red de líneas curvas en el espacio (vale 0 en la grieta) */
+float grieta(vec3 p){float a=sin(p.x*1.7+sin(p.z*2.3+p.y*1.1)*1.6)+sin(p.y*2.1+sin(p.x*1.3)*1.4+p.z*1.9);float b=sin(p.z*.9+sin(p.x*.8)*2.)+sin(p.x*.7-p.y*1.3);return min(abs(a),abs(b)+.25)*.5;}
 vec3 cine(vec3 c){c*=uExp;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(.4545));}`;
   const ROCA_V = G_V + `
 attribute vec4 aLuz;attribute vec4 aDir;attribute vec4 aMix;
@@ -101,7 +103,7 @@ vE=luzVol(vP+vN*.7,vN.y*.5+.5)*uLuzK*(.3+.7*color.r)+solDe(vP,vN)*smoothstep(.3,
 {float dn=length(vec2(vP.x,vP.y-1.9));float som=max(smoothstep(4.4,6.6,dn),smoothstep(25.3,26.8,vP.z));vE*=.16+.84*som;}
 #endif
 vCam=(uCueva*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,vCam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
-  const ATR_F = `uniform sampler2D t1;uniform sampler2D t2;uniform vec3 uTinte;uniform float uMetal;uniform float uRug;uniform vec3 uEmi;
+  const ATR_F = `uniform sampler2D t1;uniform sampler2D t2;uniform vec3 uTinte;uniform float uMetal;uniform float uRug;uniform vec3 uEmi;uniform vec2 uGr;
 varying vec3 vP;varying vec3 vN;varying vec3 vE;varying vec2 vUv;varying vec4 vF;varying vec3 vCam;
 ` + G_F + `
 void main(){vec4 a=texture2D(t1,vUv),b=texture2D(t2,vUv);vec3 alb=pow(a.rgb,vec3(2.2))*uTinte;float rug=clamp(a.a*uRug,.1,1.),metal=uMetal<0.?b.a:uMetal;
@@ -111,17 +113,24 @@ vec2 g=b.xy*2.-1.;g.y=-g.y;n=normalize(tg*il*g.x+bt*il*g.y+n*sqrt(max(0.,1.-dot(
 vec3 v=normalize(vCam-vP);vec3 col=alb*vE*mix(1.,b.b,.8)*(1.-metal*.45);
 col+=vE*mix(.04,.9,metal)*mix(vec3(1.),alb*2.,metal)*pow(1.-max(dot(n,v),0.),3.)*(1.-rug*.7);
 col+=faro(vP,n,v,alb,rug,metal)+uEmi;
+#ifdef GRIETAS
+{float gr=grieta(vP*uGr.x);col=col*(.3+.7*smoothstep(0.,.22,gr))+vec3(1.,.26,.035)*smoothstep(.075,0.,gr)*(1.+1.7*smoothstep(.028,0.,gr))*uGr.y*(.8+.3*sin(uT*.9+vP.x+vP.z));}
+#endif
+#ifdef ASCUAS
+{vec2 q=vP.xz*8.;vec2 ce=floor(q);float h=fract(sin(dot(ce,vec2(12.9898,78.233)))*43758.5453);float on=step(.955,h)*(.45+.55*sin(uT*(1.2+h*3.)+h*90.))*smoothstep(.5,.12,length(fract(q)-.5));col+=vec3(1.,.34,.05)*max(on,0.)*uGr.y;}
+#endif
 col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
   const LAVA_V = G_V + `
 varying vec3 vP;varying vec2 vUv;varying vec4 vF;varying vec3 vE;
 void main(){vec4 wp=modelMatrix*vec4(position,1.);vP=(uCueva*wp).xyz;vUv=uv;vE=luzVol(vP+vec3(0.,1.5,0.),1.);vec3 cam=(uCueva*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,cam);vF.a*=.55;gl_Position=projectionMatrix*viewMatrix*wp;}`;
-  const LAVA_F = `uniform sampler2D tC;uniform sampler2D tE;uniform vec2 uFlujo;uniform float uK;varying vec3 vP;varying vec2 vUv;varying vec4 vF;varying vec3 vE;
+  const LAVA_F = `uniform sampler2D tC;uniform sampler2D tE;uniform vec2 uFlujo;uniform float uK;uniform float uViva;varying vec3 vP;varying vec2 vUv;varying vec4 vF;varying vec3 vE;
 ` + G_F + `
 void main(){vec2 u=vUv;float t=uT;vec2 w=.035*vec2(sin(u.y*5.+t*.23),cos(u.x*5.-t*.19));
 vec2 f1=u+uFlujo*t+w,f2=u*.57-uFlujo*t*.6-w*1.7+.37;
 vec3 e1=pow(texture2D(tE,f1).rgb,vec3(2.2)),e2=pow(texture2D(tE,f2).rgb,vec3(2.2)),cr=pow(texture2D(tC,f1).rgb,vec3(2.2));
 float pul=.8+.2*sin(t*.9+u.x*2.+u.y*1.7);vec3 em=e1*6.5+e2*2.4;float cal=max(em.r,max(em.g,em.b));
 vec3 col=cr*vE*.6+(em*vec3(1.,.72,.5)+vec3(1.,.75,.35)*cal*cal*.22)*uK*pul;
+col+=vec3(1.,.30,.035)*uViva*(.35+.65*smoothstep(.02,.5,cal))*pul;   /* v44.7 · lava viva (la de fuera): un fondo naranja bajo la costra */
 col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
   /* v43.7 · flora luminiscente (en lugar de los cristales, que quedan para MADMINE): setas de sombrero moteado y laminillas encendidas, zarcillos que cuelgan del techo
      con pulsos de luz que bajan, hongos de repisa y manchas de liquen. Todo late despacio y se aviva cuando pasas cerca. TIPO: 0 sombrero, 1 tallo, 2 zarcillo, 3 liquen. */
@@ -250,7 +259,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
     const cargaLib = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
     const ktx = (n, rep) => new Promise((ok, ko) => KL.load(B + 'tex/' + n + '.ktx2' + q, tx => { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.anisotropy = rep === 0 ? 2 : 4; tx.encoding = T.LinearEncoding; tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.needsUpdate = true; texs.push(tx); ok(tx); }, undefined, ko));
     const par = n => Promise.all([ktx(n + '_1'), ktx(n + '_2')]);
-    const atrezo = (tp, o) => { o = o || {}; return mat(ATR_V, ATR_F, { t1: { value: tp[0] }, t2: { value: tp[1] }, uTinte: { value: new T.Vector3().fromArray(o.tinte || [1.5, 1.5, 1.5]) }, uMetal: { value: o.metal === undefined ? 0 : o.metal }, uRug: { value: o.rug || 1 }, uRep: { value: new T.Vector2(o.rep || 1, o.rep || 1) }, uEmi: { value: new T.Vector3() } }, Object.assign({}, o.ex || {}, o.largo ? { defines: { LARGO: 1 } } : {})); };
+    const atrezo = (tp, o) => { o = o || {}; return mat(ATR_V, ATR_F, { t1: { value: tp[0] }, t2: { value: tp[1] }, uTinte: { value: new T.Vector3().fromArray(o.tinte || [1.5, 1.5, 1.5]) }, uMetal: { value: o.metal === undefined ? 0 : o.metal }, uRug: { value: o.rug || 1 }, uRep: { value: new T.Vector2(o.rep || 1, o.rep || 1) }, uEmi: { value: new T.Vector3() }, uGr: { value: new T.Vector2(o.gr ? o.gr[0] : 1, o.gr ? o.gr[1] : 2) } }, Object.assign({}, o.ex || {}, o.largo ? { defines: { LARGO: 1 } } : {})); };
 
     /* acumulador de cajas: muchas piezas en una sola malla (una llamada de dibujo) */
     const Acum = hazAcum(T, geos);
@@ -297,8 +306,8 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       const piezas = {}; at.scene.traverse(o => { if (o.isMesh) { piezas[o.name] = o.geometry; geos.push(o.geometry); } });
 
       /* ---------- materiales del atrezo ---------- */
-      const mMad = atrezo(tMad, { tinte: [.62, .52, .44], rep: 1 }), mMadL = atrezo(tMad, { tinte: [.6, .5, .42], largo: 1 }), mMadV = atrezo(tMad, { tinte: [.30, .25, .21], rep: 1 }), mHie = atrezo(tHie, { tinte: [.44, .40, .38], metal: -1, rep: 1 }), mRail = atrezo(tHie, { tinte: [.5, .46, .44], metal: .85, rug: .5, rep: 1 }),
-        mGra = atrezo(tGra, { tinte: [.36, .32, .29], rep: 1 }), mFar = atrezo(tFar, { metal: -1, tinte: [1.2, 1.2, 1.2] }), mBa1 = atrezo(tBa1, { metal: -1, tinte: [1, 1, 1] }), mBa2 = atrezo(tBa2, { metal: -1, tinte: [1, 1, 1] }), mCaj = atrezo(tCaj, { metal: -1, tinte: [.9, .9, .9] }), mPic = atrezo(tPic, { metal: -1, tinte: [1, 1, 1] }), mLla = atrezo(tLla, { metal: -1, tinte: [1.1, 1.05, 1] }),
+      const mMad = atrezo(tMad, { tinte: [.62, .52, .44], rep: 1 }), mMadL = atrezo(tMad, { tinte: [.6, .5, .42], largo: 1 }), mMadV = atrezo(tMad, { tinte: [.235, .16, .115], rep: 1 }), mHie = atrezo(tHie, { tinte: [.44, .40, .38], metal: -1, rep: 1 }), mRail = atrezo(tHie, { tinte: [.27, .255, .25], metal: .9, rug: .42, rep: 1 }),
+        mGra = atrezo(tGra, { tinte: [.135, .12, .115], rep: 1, gr: [1, 2.4], ex: { defines: { ASCUAS: 1 } } })   /* v44.7 · balasto de grava volcánica negra con ascuas */, mFar = atrezo(tFar, { metal: -1, tinte: [1.2, 1.2, 1.2] }), mBa1 = atrezo(tBa1, { metal: -1, tinte: [1, 1, 1] }), mBa2 = atrezo(tBa2, { metal: -1, tinte: [1, 1, 1] }), mCaj = atrezo(tCaj, { metal: -1, tinte: [.9, .9, .9] }), mPic = atrezo(tPic, { metal: -1, tinte: [1, 1, 1] }), mLla = atrezo(tLla, { metal: -1, tinte: [1.1, 1.05, 1] }),
         mPied = atrezo(tRA, { tinte: [1.5, 1.45, 1.4], rep: 1.4 });
       const o3 = new T.Object3D(), mb = new T.Matrix4(), up0 = new T.Vector3(0, 1, 0), vA = new T.Vector3(), vB = new T.Vector3(), vC = new T.Vector3();
       const marco = (i, M) => (M || mb).makeBasis(R.L[i], R.U[i], vA.copy(R.F[i]).negate());
@@ -326,9 +335,11 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g); return g; };
       [-1, 1].forEach(l => { const m = new T.Mesh(railGeo(l), mRail); m.frustumCulled = false; W.add(m); });
       /* traviesas */
-      const ntr = Math.floor(R.largo / .8), trav = inst(cajaUV(new T.BoxGeometry(1.62, .13, .23), 1.3), mMadV, ntr); geos.push(trav.geometry); const rs = semilla(7);
+      /* v44.7 · como en el cartel: tablones gruesos y anchos, de madera oscura y basta, con los cantos comidos y cada uno a su aire */
+      const gTrav = new T.BoxGeometry(2.04, .2, .36, 3, 1, 1); { const gp = gTrav.attributes.position, rt = semilla(31); const des = new Map(); for (let i = 0; i < gp.count; i++) { const x = gp.getX(i), y = gp.getY(i), z = gp.getZ(i), k = Math.round(x * 50) + ',' + Math.round(y * 50) + ',' + Math.round(z * 50); let d = des.get(k); if (!d) { d = [Math.abs(x) > 1 ? (rt() - .35) * .16 * Math.sign(x) : (rt() - .5) * .03, y > 0 ? (rt() - .5) * .035 : 0, (rt() - .5) * .07]; des.set(k, d); } gp.setXYZ(i, x + d[0], y + d[1], z + d[2]); } }
+      const ntr = Math.floor(R.largo / .8), trav = inst(cajaUV(gTrav, 1.1), mMadV, ntr); geos.push(trav.geometry); const rs = semilla(7), qT = new T.Quaternion(), eT = new T.Euler();
       for (let j = 0; j < ntr; j++) { const i = ix(j * .8), c0 = caida(s_(i)); if (!c0) continue; marco(i); qM.setFromRotationMatrix(mb); if (c0.u > 0) qM.multiply(new T.Quaternion().setFromEuler(new T.Euler(c0.u * .5 * (rs() - .3), (rs() - .5) * c0.u, c0.tw * 2 + (rs() - .5) * c0.u)));
-        pone(trav, P[i].x + (rs() - .5) * .04, P[i].y - .07 + c0.dy * 1.1, P[i].z, qM, 1 + (rs() - .5) * .08, 1, 1); }
+        qM.multiply(qT.setFromEuler(eT.set(0, (rs() - .5) * .09 + (rs() < .5 ? Math.PI : 0), 0))); pone(trav, P[i].x + (rs() - .5) * .04, P[i].y - .105 + c0.dy * 1.1, P[i].z, qM, 1 + (rs() - .5) * .1, 1, .9 + rs() * .2); }
       /* balasto: una cinta de grava bajo la vía en las galerías y los andenes */
       { const pos = [], uv = [], idx = [], nor = [], pf = [[-1.55, -.36], [-1.05, -.13], [1.05, -.13], [1.55, -.36]]; let tramo = 0;
         for (let i = 0; i < N; i += 2) { if (R.zona[i] === 1 || R.zona[i] === 3 || R.zona[i] === 6) { tramo = 0; continue; } const b0 = pos.length / 3; pf.forEach(([x, y], k) => { const p = vA.copy(P[i]).addScaledVector(R.L[i], x).addScaledVector(R.U[i], y); pos.push(p.x, p.y, p.z); nor.push(0, 1, 0); uv.push(x * .45, s_(i) * .45); });
@@ -381,7 +392,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
         [fa, fc, ba1, ba2, caj, pic, lla].forEach(o => { o.instanceMatrix.needsUpdate = true; }); }
 
       /* ---------- lava: lago, charca de la cascada, río de la cornisa y la cascada ---------- */
-      const lavaM = (flujo, k) => { const m = mat(LAVA_V, LAVA_F, { tC: { value: tLav[0] }, tE: { value: tLav[1] }, uFlujo: { value: new T.Vector2(flujo[0], flujo[1]) }, uK: { value: k || 1 } }); lavaMats.push(m); return m; };
+      const lavaM = (flujo, k, viva) => { const m = mat(LAVA_V, LAVA_F, { tC: { value: tLav[0] }, tE: { value: tLav[1] }, uFlujo: { value: new T.Vector2(flujo[0], flujo[1]) }, uK: { value: k || 1 }, uViva: { value: viva || 0 } }); lavaMats.push(m); return m; };
       const disco = (c, rx, rz, y, m) => { const g = new T.CircleGeometry(1, 48); g.rotateX(-Math.PI / 2); g.scale(rx, 1, rz); const u = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, p.getX(i) * .06, p.getZ(i) * .06); geos.push(g); const o = new T.Mesh(g, m); o.position.set(c[0], y, c[2]); o.frustumCulled = false; W.add(o); return o; };
       disco(HC, R.hall.r[0] * 1.08, R.hall.r[2] * 1.08, Lv, lavaM([.004, .0025], 1));
       const CS = R.cascada, cav = id => R.cavs.filter(c => c.id === id)[0], cc = cav('cascada'); disco(cc.c, cc.r[0] * 1.05, cc.r[2] * 1.05, cc.lava, lavaM([.006, -.004], 1.1));
@@ -462,20 +473,12 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       /* ---------- la vagoneta: baja por delante para ver la vía, tablones con flejes de hierro, llantas de verdad, farol y Mevi a la izquierda ---------- */
       /* v42.7 · VULKAN ya no va en vagoneta de mina: lleva el BUGGY TIKI (ORMUNDOS.vehiculo, onride-vehiculos.js). Tú vas en la butaca derecha y Mevi en la izquierda,
          así que el asiento queda 27 cm a la derecha del eje de la vía (OX). Si el buggy no carga, sigue la vagoneta de antes. */
-      /* v43.1 · el frontal del buggy: fuera las dos antorchas de delante (sus piezas se quitan de la malla y se apagan sus llamas) y, en su lugar,
-         dos máscaras tiki talladas y pintadas clavadas en el capó, una a cada lado, de cara a quien viaja (mascara.glb, fuentes/onride-volcan/mascara.py) */
-      const tunea = G => { const u = G.userData;   /* v44.1 · el buggy nuevo (a juego con el cartel) lleva las antorchas delanteras arriba, en los postes: ya no se apagan */
-        let m = null; G.traverse(o => { if (o.isMesh && o.name === 'volcan') m = o; });
-        if (m && m.geometry.index) { const P = m.geometry.attributes.position, I = m.geometry.index, n = P.count, par = new Int32Array(n), mp = new Map(); for (let i = 0; i < n; i++) par[i] = i;
-          const f = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; }, un = (a, b) => { a = f(a); b = f(b); if (a !== b) par[a] = b; };
-          for (let i = 0; i < n; i++) { const k = Math.round(P.getX(i) * 2e3) + ',' + Math.round(P.getY(i) * 2e3) + ',' + Math.round(P.getZ(i) * 2e3), j = mp.get(k); if (j === undefined) mp.set(k, i); else un(i, j); }
-          for (let t = 0; t < I.count; t += 3) { un(I.getX(t), I.getX(t + 1)); un(I.getX(t), I.getX(t + 2)); }
-          const no = new Map(); for (let i = 0; i < n; i++) { const r = f(i), x = Math.abs(P.getX(i)), y = P.getY(i), z = P.getZ(i); if (!(x > .555 && x < .75 && y > -.64 && y < .06 && z > -.70 && z < -.55)) no.set(r, 1); }     /* pieza suelta que cabe entera en la caja de la antorcha */
-          const q = []; for (let t = 0; t < I.count; t += 3) { if (no.has(f(I.getX(t)))) q.push(I.getX(t), I.getX(t + 1), I.getX(t + 2)); } if (q.length < I.count && q.length > I.count * .9) m.geometry.setIndex(q); }
-        glb('mascara.glb').then(gm => { if (fin) return; const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0, envMap: u.mat.envMap || null, envMapIntensity: .25 }); u.mascaras = [];
+      /* v43.1 · dos máscaras tiki talladas y pintadas clavadas en el capó, una a cada lado, de cara a quien viaja (mascara.glb, fuentes/onride-volcan/mascara.py).
+         v44.7 · el buggy nuevo ya viene sin antorchas delanteras: aquí solo se montan las máscaras, no se le quita nada a su malla */
+      const tunea = G => { const u = G.userData; glb('mascara.glb').then(gm => { if (fin) return; const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0, envMap: u.mat.envMap || null, envMapIntensity: .25 }); u.mascaras = [];
           [[-1, 'mascara1'], [1, 'mascara0']].forEach(([sd, nom]) => { const o = gm.scene.getObjectByName(nom); if (!o) return; const x = new T.Mesh(o.geometry, mat); x.position.set(sd * .36, -.47, -.92); x.rotation.set(-.26, -sd * .14, 0, 'YXZ'); x.scale.setScalar(.36); x.frustumCulled = false; G.add(x); u.mascaras.push(x); }); }).catch(e => console.warn('VULKAN · máscaras', e)); };
       { let G = null; if (ORMUNDOS.vehiculo) { try { G = await ORMUNDOS.vehiculo(T, 'volcan', { raiz, R: op.R }); } catch (e) { console.warn('VULKAN · buggy', e); G = null; } if (fin) { if (G) G.userData.quita(); return; } }
-        if (G) { VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); chPts.position.x = -OX; const f = G.userData.focos; foco.set(0, -.72, -1.6); if (f.length) foco.copy(f[0]).add(f[f.length - 1]).multiplyScalar(.5); foco.x -= OX; luzM.position.set(-OX, -.2, -1.3); sienta();  try { tunea(G); } catch (e) { console.warn('VULKAN · capó', e); } }
+        if (G) { VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); chPts.position.x = -OX; const f = G.userData.focos; foco.set(0, -.72, -1.6); if (f.length) foco.copy(f[0]).add(f[f.length - 1]).multiplyScalar(.5); foco.x -= OX; luzM.position.set(-OX, -.2, -1.3); sienta(); try { tunea(G); } catch (e) { console.warn('VULKAN · capó', e); } }
         else { G = hazVagoneta(T, Acum, piezas, { mad: mMad, hie: mHie, lla: mLla, far: mFar }); C.add(G); G.userData.ruedas.forEach(r => ruedas.push(r)); mats.push(G.userData.cristal); foco.copy(G.userData.foco); } }
 
       /* ---------- sonido: fuentes fijas en la cueva ---------- */
@@ -514,7 +517,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
           else if (o.isMesh || o.isPoints) { if (o.position.lengthSq() < 1e-6 && o.geometry && o.geometry.attributes.position) { o.geometry.computeBoundingBox(); zmax = o.geometry.boundingBox.max.z; } else zmax = o.position.z; }
           else if (o.isGroup && o.children.length) zmax = o.position.z; else return;
           if (zmax < 30) soloDentro.push(o); }); }
-      if (R.isla) { await cargaLib('borradores/onride-vulkan-isla.js?v=' + VER); if (fin) return; ISLA = await window.ORVULKAN_ISLA.monta({ T, W, R, UG, B, q, G_V, G_F, ATR_V, ATR_F, mat, glb, par, ktx, atrezo, Acum, texs, geos, mats, tRA, tMad, piezas, cam: op.cam, rend: op.R , tRuido, fx: { FGO, sn: () => SN, mevi: () => MV, tiembla: k => { tiembla = Math.min(1.2, tiembla + k); } } }); if (fin) return; }
+      if (R.isla) { await cargaLib('borradores/onride-vulkan-isla.js?v=' + VER); if (fin) return; ISLA = await window.ORVULKAN_ISLA.monta({ T, W, R, UG, B, q, G_V, G_F, ATR_V, ATR_F, mat, glb, par, ktx, atrezo, lavaM, Acum, texs, geos, mats, tRA, tMad, piezas, cam: op.cam, rend: op.R , tRuido, fx: { FGO, sn: () => SN, mevi: () => MV, tiembla: k => { tiembla = Math.min(1.2, tiembla + k); } } }); if (fin) return; }
       if (SN) montaSonido();
       W.visible = true; W.userData.listo = 1; listo = true; ctrl.dispatchEvent(new Event('canplay'));
     })().catch(e => { console.warn('volcán', e); ctrl.dispatchEvent(new Event('error')); });
@@ -590,8 +593,8 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         UHUMO.value += ((zona >= 5 ? .30 : .014) - UHUMO.value) * Math.min(1, dt * 2); if (ISLA) ISLA.avanza(st, dt, T0, zona, expo, fgK, pausa);
         /* luz ambiente del tramo: exposición (como el ojo, se adapta), niebla y luces de Mevi */
         const am = R.amb, ar = am[i * 3], ag = am[i * 3 + 1], ab = am[i * 3 + 2], lum = ar * .3 + ag * .5 + ab * .2, obj = cl(.27 / Math.pow(lum + .012, .55), .42, 2.3); expo += (obj - expo) * Math.min(1, dt * .9); UG.uExp.value = expo;
-        UG.uNiebla.value = (zona >= 5 ? .0011 : zona === 1 ? .0048 : zona === 3 ? .007 : .010) * (1 + (B ? (B[0] + B[1]) * .08 : 0));
-        const km = 2.4 * expo; colA.setRGB(Math.min(2, ar * km + .03), Math.min(2, ag * km + .03), Math.min(2, ab * km + .03)); hemi.color.copy(colA); hemi.groundColor.setRGB(colA.r * .8, colA.g * .5, colA.b * .4); hemi.intensity = 1; luzM.intensity = .5 * Math.min(1.6, expo);
+        UG.uNiebla.value = (zona >= 5 ? .0026 : zona === 1 ? .0048 : zona === 3 ? .007 : .010) * (1 + (B ? (B[0] + B[1]) * .08 : 0));
+        const km = 2.4 * expo; colA.setRGB(Math.min(2, ar * km + .03), Math.min(2, ag * km + .03), Math.min(2, ab * km + .03)); hemi.color.copy(colA); hemi.groundColor.setRGB(colA.r * .8, colA.g * .5, colA.b * .4); if (ar > 2.5) { hemi.color.setRGB(colA.r * .92, colA.g * .62, colA.b * .7); hemi.groundColor.setRGB(colA.r * .7, colA.g * .33, colA.b * .26); }   /* fuera: la luz del atardecer */ hemi.intensity = 1; luzM.intensity = .5 * Math.min(1.6, expo);
         
         /* el puente se rompe al acercarnos; las tablas caen a la lava */
         const sal = R.de('salto')[0]; if (sal) { const cerca = st.s > sal.a - 26; if (cerca && !EVS.crujido) { EVS.crujido = 1; if (SN) { const p = R.P[cl(Math.round((sal.a + 6) / R.paso), 0, R.N - 1)]; for (let k = 0; k < 7; k++) SN.golpe({ p: [p.x, p.y, p.z], vol: .9, f: 500 + Math.random() * 900, f2: 180, dur: .16 + Math.random() * .2, en: k * .13 + Math.random() * .1, ref: 7, q: 2.5 }); SN.golpe({ p: [p.x, p.y - 3, p.z], vol: 1, f: 160, dur: 1.4, grave: 1, tipo: 'lowpass', ref: 9 }); } if (MV) MV.gesto('sorpresa'); }
@@ -628,6 +631,9 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
               if (AUD.gruta && (zona === 2 || R.zona[cl(i + 40, 0, R.N - 1)] === 2) && Math.random() < dt * 5) { const g = AUD.gruta, n = [0, 3, 7, 10, 12, 15, 19][Math.floor(Math.random() * 7)]; SN.tono({ p: [g[0] + rnd(-9, 9), g[1] + rnd(-2, 4), g[2] + rnd(-9, 9)], f: 880 * Math.pow(2, n / 12), dur: rnd(1.2, 2.6), vol: .16, at: .03, rev: 2.5, ref: 5 }); } } } }
         if (!pausa && fuera > .3 && Math.random() < dt * 10) chispa(3, (Math.random() < .5 ? -1 : 1) * .55, -.4, .7);
         if (!pausa && R.de('freno').some(e => st.s > e.a && st.s < e.b - 3) && Math.random() < dt * 34) { chispa(4, (Math.random() < .5 ? -1 : 1) * .55, (Math.random() < .5 ? -.75 : .2), .9); if (SN && Math.random() < .35) { v3.set(0, -1.2, -.4).applyMatrix4(mt); SN.golpe({ p: [v3.x, v3.y, v3.z], vol: .5, f: 3400 + Math.random() * 800, dur: .3, q: 7, ref: 1.5 }); } }
+        /* v44.7 · en las curvas cerradas la rueda de fuera rasca el raíl y suelta chispas */
+        if (!pausa && fuera < .3) { const ia = cl(i - 5, 0, R.N - 1), ib = cl(i + 5, 0, R.N - 1), gx = R.F[ib].x - R.F[ia].x, gz = R.F[ib].z - R.F[ia].z, giro = (gx * R.L[i].x + gz * R.L[i].z) / (10 * R.paso), ag = Math.abs(giro) * st.v * st.v;   /* aceleración lateral, m/s² */
+          if (ag > 3 && Math.random() < dt * Math.min(38, ag * 5)) chispa(2, (giro > 0 ? -1 : 1) * .55, Math.random() < .5 ? -.75 : .2, .55 + Math.min(.5, ag * .05)); }
         sAnt = st.s;
         /* chispas y ruedas */
         for (let k = 0; k < NCH; k++) { if (chV2[k] <= 0) continue; chV2[k] -= dt * 1.6; chV[k * 3 + 1] -= 9.8 * dt; chP[k * 3] += chV[k * 3] * dt; chP[k * 3 + 1] += chV[k * 3 + 1] * dt; chP[k * 3 + 2] += chV[k * 3 + 2] * dt; }
