@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v49.0
+- OnRide · **MADMINE**, vagoneta como la del cartel:
+  - **El candil cuelga por fuera** del costado, en su brazo: ya no se cruza con la barra desde ningún ángulo. Sigue balanceándose y con su llama de gas.
+  - **Mevi va bien sentada** en su asiento, con las manos en su asidero, y se quita la barra añadida que se metía en la vista.
+
 ## v48.9
 - OnRide · **operador de las estaciones**, uniforme revisado:
   - **Polo de verdad**: cuello de polo con sus puntas que rodea el cuello y tapeta negra con dos botones en lugar del pico con camiseta blanca; sin las motas claras del tejido.

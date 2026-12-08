@@ -188,11 +188,11 @@ def build():
         box(.06, AY1 - AY0 + .1, .012, (x, (AY0 + AY1) / 2 + .01, AZ1 + .024), mat=iron, bev=.003, name='fleje_tapa')
         rivets([(x, AY0 + .02 + (AY1 - AY0) * j / 3, AZ1 + .031) for j in range(4)], (0, 0, 1), .009, iron)
         box(.06, .012, .12, (x, AY1 + .022, AZ1 - .06), mat=iron, bev=.003)
-    # candil colgado delante a la izquierda (pieza móvil «farol»; la llama de gas la pone el cargador)
+    # candil colgado delante a la izquierda, POR FUERA del costado como en el cartel (pieza móvil «farol»; la llama de gas la pone el cargador)
     px = -(xs(ZT) + .02); py = Y1 - .06
-    pipe([(px, py, ZT), (px, py, .0), (px + .13, py, .08), (px + .2, py, .01)], .014, .06, iron, n=8, name='poste_farol', w=1.2)
+    pipe([(px, py, ZT), (px, py, .0), (px - .1105, py, .08), (px - .17, py, .01)], .014, .06, iron, n=8, name='poste_farol', w=1.2)
     for zz in (ZT - .1, ZT - .3): box(.03, .07, .03, (px + .012, py, zz), mat=iron, bev=.004)
-    hook = (px + .2, py, .0); piv['farol'] = hook; HOOK.append(hook)
+    hook = (px - .17, py, .0); piv['farol'] = hook; HOOK.append(hook)
     torus(.018, .004, (hook[0], hook[1], hook[2] - .02), (PI / 2, 0, 0), iron, n=12, m=6, part='farol')
     lantern((hook[0], hook[1], hook[2]), iron, None, part='farol', hang=True)   # sin globo: la llama de gas (cargador) se ve entre las guardas
     cyl(.012, .03, (hook[0], hook[1], hook[2] - .305 + .095), mat=brass, n=10, bev=.002, name='mechero', part='farol', w=1.3)
