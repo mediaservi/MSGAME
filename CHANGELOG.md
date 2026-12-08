@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v45.6
+- OnRide · **VULKAN**: el buggy sale limpio, tal como es en su cartel: sin ninguna antorcha en el vehículo y sin máscaras sobre el capó de cara al pasajero; queda la máscara tallada del morro.
+
 ## v45.5
 - OnRide · **logo de cada viaje en sus rótulos 3D**: el pórtico de la estación y los carteles colgados de MADMINE, el rótulo tallado de los hastiales de VULKAN, el de WILD WATERS, la puerta de neón de CYBERTRIP y el cartel sobre el hangar de MEVI SKY pintan el logo de la atracción en vez del nombre escrito. Si el logo no carga se queda el nombre. Nuevo `ORMUNDOS.rotuloLogo` para que cualquier viaje (también HOLIDAY WORLD) lo use en sus rótulos.
 
