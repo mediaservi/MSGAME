@@ -186,11 +186,11 @@
     const FON = fondo(SM, -1.5);   /* v39.6 · el fondo del menú de MSGAME, que se mueve con la música */
     /* v44.2 · el cartel ONRIDE es el logo: se dibuja la imagen (si aún no ha llegado, el texto de antes) */
     const LOGO = new Image(); LOGO.src = (op.raiz || '../') + 'packs/onride/logo-onride.webp?v=44.3';
-    const cab = panel(1.9, .27, 1520, 216, (x, W, H) => { x.textBaseline = 'middle'; let w1;
+    const cab = panel(1.9, .27, 1520, 216, (x, W, H) => { x.textBaseline = 'middle'; x.textAlign = 'left'; let w1;   /* el lienzo guarda la alineación de la pintura anterior: sin esto «LAB» caía encima del logo */
       if (LOGO.complete && LOGO.naturalWidth) { const lh = 176, lw = Math.round(lh * LOGO.naturalWidth / LOGO.naturalHeight); x.drawImage(LOGO, 10, 8, lw, lh); w1 = lw - 10; }
       else { x.font = '400 104px Audiowide, sans-serif'; const g = x.createLinearGradient(0, 30, 0, 170); g.addColorStop(0, '#ffe08a'); g.addColorStop(1, '#ff8a1e'); x.fillStyle = g; x.fillText('OnRide', 20, 92); w1 = x.measureText('OnRide').width; }
       x.font = '400 62px Russo, sans-serif'; x.fillStyle = C.cian; x.fillText('LAB', 40 + w1, 98);
-      x.font = '600 50px Barlow, sans-serif'; x.fillStyle = C.texto; x.textAlign = 'right'; x.fillText(corta(x, tx.titulo, W - w1 - 260), W - 20, 80); x.fillStyle = C.tenue; x.font = '600 36px Barlow, sans-serif'; x.fillText(corta(x, tx.ayuda, W - w1 - 260), W - 20, 150); });
+      x.font = '600 50px Barlow, sans-serif'; x.fillStyle = C.texto; x.textAlign = 'right'; x.fillText(corta(x, tx.titulo, W - w1 - 260), W - 20, 58); x.fillStyle = C.tenue; x.font = '600 32px Barlow, sans-serif'; const ay = String(tx.ayuda || '').split(' · '), l1 = ay.shift(), l2 = ay.join(' · '); x.fillText(corta(x, l1, W - w1 - 260), W - 20, l2 ? 118 : 140); if (l2) x.fillText(corta(x, l2, W - w1 - 260), W - 20, 164); x.textAlign = 'left'; });   /* la ayuda, en dos líneas: ya no se corta */
     cab.position.set(0, .86, -2.2); SM.add(cab); LOGO.onload = () => { if (!fin) cab.userData.pinta(false); };
     /* v39.4 · Mevi en 3D sobre la malla, a la izquierda de los paneles, señalándolos; y encima, lo que suena en ONRIDE FM */
     let MV = null, musTxt = '';
