@@ -210,7 +210,11 @@
         rr(x, 6, 6, W - 12, H - 12, 22); x.fillStyle = C.panel; x.fill(); x.save(); rr(x, 6, 6, W - 12, H - 12, 22); x.clip();
         if (im && im.ok) { const k2 = Math.max((W - 12) / im.width, hi / im.height), iw = im.width * k2, ih = im.height * k2; x.drawImage(im, 6 + (W - 12 - iw) / 2, 6 + (hi - ih) / 2, iw, ih); }
         else { const g = x.createLinearGradient(0, 0, W, 286); g.addColorStop(0, yt ? '#3a0d12' : '#0e2a3a'); g.addColorStop(1, '#070b12'); x.fillStyle = g; x.fillRect(6, 6, W - 12, 280); x.fillStyle = yt ? '#ff4d5e' : C.cian; x.font = '400 64px Russo, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(yt ? '▶' : '360°', W / 2, 146); x.textAlign = 'left'; }
-        x.fillStyle = 'rgba(7,11,18,.92)'; x.fillRect(6, hi + 6, W - 12, H - hi - 12); x.restore();
+        x.fillStyle = 'rgba(7,11,18,.92)'; x.fillRect(6, hi + 6, W - 12, H - hi - 12);
+        /* v48.4 · pegatina BETA (cinta diagonal arriba a la izquierda) en los viajes sin aprobar: lejos del chip y del título */
+        if (it.beta) { x.save(); x.translate(56, 56); x.rotate(-Math.PI / 4); const g2 = x.createLinearGradient(0, -22, 0, 22); g2.addColorStop(0, '#ffc35a'); g2.addColorStop(1, '#ffa020'); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 10; x.shadowOffsetY = 3;
+          x.fillStyle = g2; x.fillRect(-120, -22, 240, 44); x.shadowColor = 'transparent'; x.fillStyle = 'rgba(0,0,0,.3)'; x.fillRect(-120, 20, 240, 2); x.fillStyle = '#120a00'; x.font = '400 28px Russo, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('B E T A', 0, 2); x.restore(); }
+        x.restore();
         const chip = yt ? 'YouTube' : it.tipo === 'mundo' ? '3D · VR' : (it.formato === '360' ? '360°' : it.formato === '360-TB' ? '360° 3D' : it.formato === '180-LR' ? '180° 3D' : tx.vr); x.font = '400 28px Russo, sans-serif'; const cw = x.measureText(chip).width + 28;
         const cy = alto ? hi + 21 : 20; rr(x, W - cw - 20, cy, cw, 46, 10); x.fillStyle = 'rgba(0,0,0,.72)'; x.fill(); x.lineWidth = 3; x.strokeStyle = yt ? '#ff4d5e' : C.cian; x.stroke(); x.fillStyle = yt ? '#ff9aa4' : C.cian; x.textBaseline = 'alphabetic'; x.fillText(chip, W - cw - 6, cy + 34);
         const aw = alto ? W - cw - 60 : W - 44; x.fillStyle = C.texto; x.font = '400 ' + (alto ? 32 : 36) + 'px Russo, sans-serif'; x.textBaseline = 'alphabetic'; x.fillStyle = C.texto; x.fillText(corta(x, it.titulo, aw), 22, alto ? hi + 39 : 334);
