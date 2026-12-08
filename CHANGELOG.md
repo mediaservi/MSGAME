@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v45.5
+- OnRide · **logo de cada viaje en sus rótulos 3D**: el pórtico de la estación y los carteles colgados de MADMINE, el rótulo tallado de los hastiales de VULKAN, el de WILD WATERS, la puerta de neón de CYBERTRIP y el cartel sobre el hangar de MEVI SKY pintan el logo de la atracción en vez del nombre escrito. Si el logo no carga se queda el nombre. Nuevo `ORMUNDOS.rotuloLogo` para que cualquier viaje (también HOLIDAY WORLD) lo use en sus rótulos.
+
 ## v45.4
 - OnRide · **MEVI SKY**:
   - **Mevi va en el asiento amarillo de tu izquierda**, a la medida del asiento y con su arnés de cinco puntos; desaparecen la sillita roja y el cojín elevado de delante, y ya nada le atraviesa la cabeza ni queda su pelo pegado a tus ojos.

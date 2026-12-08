@@ -153,5 +153,13 @@
       quita() { fin = true; if (MV) MV.quita(); if (VEH) VEH.userData.quita(); S.remove(W, C); S.fog = null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); })); tira.forEach(x => x.dispose()); } };
     M.avanza(0, null); return M; }
 
-  window.ORMUNDOS = { lista: Object.keys(DEF).filter(id => !DEF[id].oculto).map(id => ({ id, titulo: DEF[id].titulo, sub: DEF[id].sub, poster: poster(id) })), monta, DEF, recorrido };
+  /* v45.5 · el LOGO de cada atracción en sus rótulos 3D (Josep 08-12): rotuloLogo(textura, nombre, fondo, caja) vuelve a pintar el lienzo de la textura
+     con su fondo (sin letras) y el logo encajado en la caja [x0, y0, x1, y1] (fracciones del lienzo). Mientras no llega el logo, o si falla, se queda el texto de siempre. */
+  const LOGOS = {}, BASE_LOGO = (() => { try { return new URL('../packs/onride/logos/', (document.currentScript && document.currentScript.src) || location.href).href; } catch (e) { return '../packs/onride/logos/'; } })();
+  function logo(n) { if (!LOGOS[n]) LOGOS[n] = new Promise((ok, mal) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = mal; i.src = BASE_LOGO + n + '.webp?v=45.1'; }); return LOGOS[n]; }
+  function rotuloLogo(tex, n, fondo, caja) { return logo(n).then(im => { const cv = tex && tex.image; if (!cv || !cv.getContext) return; const x = cv.getContext('2d'), w = cv.width, h = cv.height, b = caja || [.06, .1, .94, .9];
+      x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.shadowBlur = 0; x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; if (fondo) fondo(x, w, h); else x.clearRect(0, 0, w, h);
+      const bw = (b[2] - b[0]) * w, bh = (b[3] - b[1]) * h, e = Math.min(bw / im.width, bh / im.height), iw = im.width * e, ih = im.height * e; x.drawImage(im, b[0] * w + (bw - iw) / 2, b[1] * h + (bh - ih) / 2, iw, ih); x.restore(); tex.needsUpdate = true; }).catch(() => {}); }
+
+  window.ORMUNDOS = { lista: Object.keys(DEF).filter(id => !DEF[id].oculto).map(id => ({ id, titulo: DEF[id].titulo, sub: DEF[id].sub, poster: poster(id) })), monta, DEF, recorrido, logo, rotuloLogo };
 })();
