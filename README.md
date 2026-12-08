@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v49.2 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v49.3 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v49.2)
+## Cambios de la versión actual (v49.3)
 
-- OnRide · **carteles de los 6 viajes** con la placa ONRIDE nueva (el resto del cartel, igual).
+OnRide VULKAN: buggy fiel al cartel e interior rehecho (butacas de mimbre y cuero, volante con columna, salpicadero con relojes).
+- (v49.2) OnRide · **carteles de los 6 viajes** con la placa ONRIDE nueva (el resto del cartel, igual).
 - (v49.1) OnRide · **logo ONRIDE nuevo** (placa de acero) en todas partes: cabecera, menú de las gafas, carátula, rótulo del juego y estaciones (arco, pantalla de la consola y polo del operador).
 - (v49.0) OnRide · **MADMINE**: el candil cuelga por fuera de la vagoneta, como en el cartel, y Mevi va bien sentada con las manos en su asidero, sin la barra que tapaba la vista.
 - (v48.9) OnRide · **operador de las estaciones** con cuello de polo y tapeta, gorra de seis gajos con visera, y semáforo con los cuatro pitidos de salida de siempre.
