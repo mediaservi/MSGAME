@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '45.2';
+  const VER = '45.5';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.1, delante: 1.7 };

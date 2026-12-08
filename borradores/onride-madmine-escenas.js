@@ -77,8 +77,11 @@
     const gemaIco = (x, cx, cy, r, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(cx, cy - r); x.lineTo(cx + r * .7, cy - r * .2); x.lineTo(cx, cy + r); x.lineTo(cx - r * .7, cy - r * .2); x.closePath(); x.fill(); x.fillStyle = 'rgba(255,255,255,.45)'; x.beginPath(); x.moveTo(cx, cy - r); x.lineTo(cx + r * .7, cy - r * .2); x.lineTo(cx, cy - r * .2); x.closePath(); x.fill(); };
     const picoIco = (x, cx, cy, r) => { x.save(); x.translate(cx, cy); x.strokeStyle = '#2a1a0c'; x.lineCap = 'round'; [-1, 1].forEach(s => { x.save(); x.rotate(s * .7); x.lineWidth = r * .16; x.beginPath(); x.moveTo(0, r); x.lineTo(0, -r * .8); x.stroke(); x.lineWidth = r * .2; x.beginPath(); x.moveTo(-r * .6, -r * .55); x.quadraticCurveTo(0, -r * 1.1, r * .6, -r * .55); x.stroke(); x.restore(); }); x.restore(); };
     const hex = c => '#' + c.toString(16).padStart(6, '0');
-    const cartelMina = (w, h, lz) => rotulo(w, h, (x, cw, ch) => { madera(x, cw, ch, '#7a5430'); x.fillStyle = '#f4e3c0'; x.strokeStyle = '#2a1608'; x.lineWidth = ch * .05; x.font = `900 ${Math.round(ch * .56)}px Russo, "Arial Black", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeText('MADMINE', cw / 2, ch * .52); x.fillText('MADMINE', cw / 2, ch * .52);
+    const fondoMina = (x, cw, ch) => { madera(x, cw, ch, '#7a5430'); GEMA.forEach((c, i) => gemaIco(x, cw * (.06 + (i > 1 ? .82 : 0) + (i % 2) * .06), ch * (.34 + (i % 2) * .3), ch * .14, hex(c))); };
+    const cartelMina = (w, h, lz) => { const o = rotulo(w, h, (x, cw, ch) => { madera(x, cw, ch, '#7a5430'); x.fillStyle = '#f4e3c0'; x.strokeStyle = '#2a1608'; x.lineWidth = ch * .05; x.font = `900 ${Math.round(ch * .56)}px Russo, "Arial Black", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeText('MADMINE', cw / 2, ch * .52); x.fillText('MADMINE', cw / 2, ch * .52);
       GEMA.forEach((c, i) => gemaIco(x, cw * (.06 + (i > 1 ? .82 : 0) + (i % 2) * .06), ch * (.34 + (i % 2) * .3), ch * .14, hex(c))); }, lz);
+      if (window.ORMUNDOS && ORMUNDOS.rotuloLogo) ORMUNDOS.rotuloLogo(o.material.map, 'madmine', fondoMina, [.16, .05, .84, .95]);   /* v45.5 · el logo de MADMINE en los rótulos */
+      return o; };
 
     /* ---------- gemas y cristales: racimos de prismas que brillan con su propio color ---------- */
     const geoGema = (() => { const a = ctx.hazAcum(), m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler();
