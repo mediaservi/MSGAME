@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v43.1 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v43.2 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,11 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v43.1)
-- OnRide · **VULKAN** retocado tras la prueba en gafas: Mevi sin manchas ni tirones, **dos máscaras tiki en el capó** del buggy (sin las antorchas de delante), barriles, postes, tallas y rocas apoyados en el suelo, guacamayos más escasos y variados, y sonido nivelado con rodar sobre el raíl, chapuzones, guacamayos y murciélagos grabados.
-- (v43.0) OnRide: nuevo viaje **CYBERTRIP** («A TODA LUZ POR LA CIUDAD DE NEÓN», 3 min 21 s), en moto a reacción con sidecar y Mevi a tu lado, en circuito cerrado: terminal con cuenta atrás y lanzamiento por un tubo de anillos, picado a la avenida de rótulos, plaza con el globo holográfico y un dragón de neón que te sobrevuela, mercado de farolillos con robots que saludan y bailan, taller con un robot gigante que te sigue con la cabeza, portal al ciberespacio, bahía con medusas luminosas, peces que saltan por encima y fuegos artificiales, y subida en hélice a la megatorre. Con música propia y efectos de la biblioteca.
+## Cambios de la versión actual (v43.2)
+- OnRide: en el **menú de las gafas** el cartel de cada viaje 3D se ve entero (antes se recortaba por abajo) y la etiqueta «3D · VR» ya no tapa su rótulo; las descripciones de los viajes son cortas y en mayúsculas.
+- OnRide: **la música y los efectos callan** al ocultar la pestaña, al cerrar la página y al quitarse las gafas (el viaje se pausa y sigue donde estaba al volver), y al salir de un viaje o de las gafas no queda nada sonando.
+- (v43.1) OnRide · **VULKAN** retocado tras la prueba en gafas: Mevi sin manchas ni tirones, **dos máscaras tiki en el capó** del buggy (sin las antorchas de delante), barriles, postes, tallas y rocas apoyados en el suelo, guacamayos más escasos y variados, y sonido nivelado con rodar sobre el raíl, chapuzones, guacamayos y murciélagos grabados.
+- (v43.0) OnRide: nuevo viaje **CYBERTRIP** («LA CIUDAD DE NEÓN», 3 min 21 s), en moto a reacción con sidecar y Mevi a tu lado, en circuito cerrado: terminal con cuenta atrás y lanzamiento por un tubo de anillos, picado a la avenida de rótulos, plaza con el globo holográfico y un dragón de neón que te sobrevuela, mercado de farolillos con robots que saludan y bailan, taller con un robot gigante que te sigue con la cabeza, portal al ciberespacio, bahía con medusas luminosas, peces que saltan por encima y fuegos artificiales, y subida en hélice a la megatorre. Con música propia y efectos de la biblioteca.
 - (v42.9) OnRide: nuevo viaje **WILD WATERS** (3 min 50 s), una barca que alterna raíl y agua en circuito cerrado: embarcadero de paja en la selva, río con peces que saltan por encima de la proa, monos en un puente de cuerda (uno te tira un coco), un ídolo de piedra que escupe agua por encima de la barca y cocodrilos; subida con cadena entre ruinas y antorchas, rápidos y **la gran cascada** con su arcoíris; laguna con delfines, bahía con un **galeón de monos piratas que dispara cañonazos** y levanta columnas de agua a tu lado; la roca del kraken, la gruta de cristales con el pecio y la cámara del tesoro, y **el kraken**, que saca la cabeza y azota el agua con un tentáculo. Mevi va a tu lado. Música y sonidos propios.
 - (v42.9) El contador de visitas anónimo y el botón de avisar de un fallo añaden un número al azar de un solo uso (no se guarda ni te identifica) para frenar abusos; detallado en PRIVACY.md.
 - (v42.8) OnRide: **todos los efectos del buzón FX suenan ya**: MADMINE (viento, cadena, buitres, hoguera, murciélagos, mecha, rocas, aterrizaje, gruta, criatura del mar, ascensor y topos que celebran), MEVI SKY (motor, cuenta atrás y «¡yupi!»), frenada y aplausos al llegar en los tres viajes, y ONRIDE FM con sintonía y cortinilla entre temas.

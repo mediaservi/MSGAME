@@ -1,0 +1,13 @@
+import { createRequire } from 'module'; const require = createRequire('/opt/node-tools/node_modules/'); const { chromium } = require('playwright');
+import fs from 'fs'; import path from 'path';
+const raiz=process.cwd(), out=process.argv[2];
+const mime={'.html':'text/html','.js':'application/javascript','.json':'application/json','.glb':'model/gltf-binary','.wasm':'application/wasm','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.ktx2':'image/ktx2','.m4a':'audio/mp4','.mp3':'audio/mpeg'};
+const b = await chromium.launch({ args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'] });
+const p = await b.newPage({ viewport:{width:1600,height:900} });
+await p.addInitScript({path:''+(process.env.IWER||'/tmp/iw/node_modules')+'/iwer/build/iwer.min.js'});
+await p.addInitScript(()=>{ const d=new IWER.XRDevice(IWER.metaQuest3,{stereoEnabled:false}); d.installRuntime(); d.fovy=1.15; window.DEV=d; });
+await p.route('**/*', r => { const u=new URL(r.request().url()); if(u.host!=='x') return r.fulfill({status:204,body:''}); const f=path.join(raiz, decodeURIComponent(u.pathname)); if(fs.existsSync(f)&&fs.statSync(f).isFile()) r.fulfill({body:fs.readFileSync(f),contentType:mime[path.extname(f)]||'application/octet-stream'}); else r.fulfill({status:404,body:''}); });
+const logs=[]; p.on('console', m => { if(m.type()==='error') logs.push(m.text().slice(0,300)); }); p.on('pageerror', e => logs.push('PAGEERROR '+e.message));
+await p.goto('http://x/borradores/onride.html?lang='+(process.argv[3]||'es')); await p.waitForTimeout(2500);
+await p.evaluate(()=>{ document.querySelectorAll('.capa.ver').forEach(c=>c.classList.remove('ver')); entraGafas(); });
+await p.waitForTimeout(+process.env.ESP||9000); await p.evaluate(()=>{document.querySelectorAll("canvas").forEach(c=>{if(c.width>600){c.style.cssText="display:block;position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:99999";}});}); await p.waitForTimeout(1500); console.log(await p.evaluate(()=>[...document.querySelectorAll("canvas")].map(c=>c.width+"x"+c.height+" "+getComputedStyle(c).display).join(" | "))); await p.screenshot({path:out}); console.log(logs.slice(0,6).join('\n')); await b.close();

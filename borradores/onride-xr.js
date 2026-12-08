@@ -59,6 +59,7 @@
       const { S, tx } = escena(video, f), cam = new T.PerspectiveCamera(75, 1, .1, 200), R = new T.WebGLRenderer({ antialias: true }); cam.layers.enable(1);
       if (T.sRGBEncoding) R.outputEncoding = T.sRGBEncoding; R.xr.enabled = true; R.xr.setReferenceSpaceType('local'); R.domElement.style.display = 'none'; document.body.appendChild(R.domElement);
       await R.xr.setSession(ses); ses.addEventListener('select', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });   /* el gatillo: pausa y sigue */
+      let seg = false; ses.addEventListener('visibilitychange', () => { if (ses.visibilityState !== 'visible') { seg = !video.paused; if (seg) video.pause(); } else if (seg) { seg = false; video.play().catch(() => {}); } });   /* v43.2 · al quitarse las gafas, pausa */
       R.setAnimationLoop(() => R.render(S, cam)); video.play().catch(() => {});
       ses.addEventListener('end', () => { R.setAnimationLoop(null); tx.dispose(); R.dispose(); R.domElement.remove(); try { alSalir && alSalir(); } catch (e) {} });
       return ses; },
@@ -200,14 +201,16 @@
       im.onload = () => { im.ok = true; tiles.forEach(m => m.userData.pinta(m === hover)); }; im.onerror = () => { im.ok = false; }; im.src = src; return imgs[src] = im; }
     const tiles = [], CW = .6, CH = .43, ANG = [-.45, -.15, .15, .45], RAD = 2.25;
     for (let k = 0; k < N; k++) { const m = panel(CW, CH, 600, 430, (x, W, H, hv) => { const it = items[pag * N + k]; if (!it) return; const yt = it.tipo === 'yt', im = imagen(it.poster), es = pag * N + k === foco;
+        /* v43.2 · el cartel de un viaje 3D lleva su propio rótulo: se enseña entero (antes se recortaba por abajo) y el texto de la tarjeta baja con él */
+        const hi = it.tipo === 'mundo' && im && im.ok ? Math.max(280, Math.min(344, Math.round((W - 12) * im.height / im.width))) : 280, alto = hi > 300;
         rr(x, 6, 6, W - 12, H - 12, 22); x.fillStyle = C.panel; x.fill(); x.save(); rr(x, 6, 6, W - 12, H - 12, 22); x.clip();
-        if (im && im.ok) { const k2 = Math.max((W - 12) / im.width, 280 / im.height), iw = im.width * k2, ih = im.height * k2; x.drawImage(im, 6 + (W - 12 - iw) / 2, 6 + (280 - ih) / 2, iw, ih); }
+        if (im && im.ok) { const k2 = Math.max((W - 12) / im.width, hi / im.height), iw = im.width * k2, ih = im.height * k2; x.drawImage(im, 6 + (W - 12 - iw) / 2, 6 + (hi - ih) / 2, iw, ih); }
         else { const g = x.createLinearGradient(0, 0, W, 286); g.addColorStop(0, yt ? '#3a0d12' : '#0e2a3a'); g.addColorStop(1, '#070b12'); x.fillStyle = g; x.fillRect(6, 6, W - 12, 280); x.fillStyle = yt ? '#ff4d5e' : C.cian; x.font = '400 64px Russo, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(yt ? '▶' : '360°', W / 2, 146); x.textAlign = 'left'; }
-        x.fillStyle = 'rgba(7,11,18,.92)'; x.fillRect(6, 286, W - 12, H - 292); x.restore();
-        x.font = '400 36px Russo, sans-serif'; x.textBaseline = 'alphabetic'; x.fillStyle = C.texto; x.fillText(corta(x, it.titulo, W - 44), 22, 334);
-        x.font = '600 28px Barlow, sans-serif'; x.fillStyle = yt ? '#ff9aa4' : C.tenue; x.fillText(corta(x, yt ? tx.yt : it.sub, W - 44), 22, 374); if (yt && it.sub) { x.fillStyle = C.tenue; x.fillText(corta(x, it.sub, W - 44), 22, 408); }
+        x.fillStyle = 'rgba(7,11,18,.92)'; x.fillRect(6, hi + 6, W - 12, H - hi - 12); x.restore();
         const chip = yt ? 'YouTube' : it.tipo === 'mundo' ? '3D · VR' : (it.formato === '360' ? '360°' : it.formato === '360-TB' ? '360° 3D' : it.formato === '180-LR' ? '180° 3D' : tx.vr); x.font = '400 28px Russo, sans-serif'; const cw = x.measureText(chip).width + 28;
-        rr(x, W - cw - 20, 20, cw, 46, 10); x.fillStyle = 'rgba(0,0,0,.72)'; x.fill(); x.lineWidth = 3; x.strokeStyle = yt ? '#ff4d5e' : C.cian; x.stroke(); x.fillStyle = yt ? '#ff9aa4' : C.cian; x.fillText(chip, W - cw - 6, 54);
+        const cy = alto ? hi + 21 : 20; rr(x, W - cw - 20, cy, cw, 46, 10); x.fillStyle = 'rgba(0,0,0,.72)'; x.fill(); x.lineWidth = 3; x.strokeStyle = yt ? '#ff4d5e' : C.cian; x.stroke(); x.fillStyle = yt ? '#ff9aa4' : C.cian; x.textBaseline = 'alphabetic'; x.fillText(chip, W - cw - 6, cy + 34);
+        const aw = alto ? W - cw - 60 : W - 44; x.fillStyle = C.texto; x.font = '400 ' + (alto ? 32 : 36) + 'px Russo, sans-serif'; x.textBaseline = 'alphabetic'; x.fillStyle = C.texto; x.fillText(corta(x, it.titulo, aw), 22, alto ? hi + 39 : 334);
+        x.font = '600 ' + (alto ? 25 : 28) + 'px Barlow, sans-serif'; x.fillStyle = yt ? '#ff9aa4' : C.tenue; x.fillText(corta(x, yt ? tx.yt : it.sub, aw), 22, alto ? hi + 67 : 374); if (yt && it.sub) { x.fillStyle = C.tenue; x.fillText(corta(x, it.sub, W - 44), 22, 408); }
         rr(x, 6, 6, W - 12, H - 12, 22); x.lineWidth = hv ? 12 : es ? 9 : 3; x.strokeStyle = hv ? C.cian : es ? C.oro : C.borde; x.stroke(); });
       const c = k % 4, f = k / 4 | 0, a = ANG[c]; m.position.set(Math.sin(a) * RAD, .42 - f * .49, -Math.cos(a) * RAD); m.lookAt(0, m.position.y, 0);
       m.userData.accion = () => { const i = pag * N + k; if (items[i]) elige(i); }; tiles.push(m); SM.add(m); }
@@ -300,9 +303,14 @@
       if (VS && barra.visible && !VS.video.paused && !hover && performance.now() - barraT > 6000) barra.visible = false;
       if (op.alMirada && t - mira > 100) { mira = t; try { const c = R.xr.getCamera(); eu.setFromQuaternion(c.quaternion); op.alMirada(eu.y, eu.x); } catch (x) {} }
       R.render(VS ? VS.S : SM, cam0); });
+    /* v43.2 · al quitarse las gafas (o abrir el menú del sistema) el viaje se pausa y todo calla; al volver, sigue donde estaba */
+    let ocu = false, seguia = false;
+    function oculta(o) { o = !!o; if (o === ocu) return; ocu = o; const v = VS && VS.video;
+      if (o) { seguia = !!(v && !v.paused && !v.ended); if (seguia) v.pause(); } else if (seguia && v) { seguia = false; try { const r = v.play(); if (r && r.catch) r.catch(() => {}); } catch (e) {} } }
+    ses.addEventListener('visibilitychange', () => { const o = ses.visibilityState !== 'visible'; oculta(o); try { op.alOcultar && op.alOcultar(o); } catch (e) {} });
     ses.addEventListener('end', () => { fin = true; if (MV) { MV.quita(); MV = null; } FON.quita(); R.setAnimationLoop(null); sueltaVideo(); quitar.forEach(o => { try { o.dispose(); } catch (e) {} }); R.dispose(); R.domElement.remove(); ORXR.activo = null; fase = 'fuera'; estado(); try { op.alSalir && op.alSalir(); } catch (e) {} });
     repinta(); estado();
-    const H = { ses, fin: () => ses.end().catch(() => {}), get fase() { return fase; }, get item() { return actual; }, get pagina() { return pag; }, get apuntado() { return hover ? objetivos().indexOf(hover) : -1; }, elige, menu: alMenu, objetivos, recentra, musica, get mevi() { return MV; }, get yt() { return ytIt; }, avisa: t => { avisa(t); setTimeout(() => avisa(''), 3200); } };
+    const H = { ses, fin: () => ses.end().catch(() => {}), get fase() { return fase; }, get item() { return actual; }, get pagina() { return pag; }, get apuntado() { return hover ? objetivos().indexOf(hover) : -1; }, elige, menu: alMenu, objetivos, recentra, musica, oculta, get mevi() { return MV; }, get yt() { return ytIt; }, avisa: t => { avisa(t); setTimeout(() => avisa(''), 3200); } };
     ORXR.activo = H; return H;
   }
   window.ORXR = ORXR;

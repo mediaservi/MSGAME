@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v43.2
+- OnRide · **tarjetas del menú de las gafas**: el cartel de cada viaje 3D se enseña entero (antes se recortaba por abajo y se comía su rótulo), el texto de la tarjeta baja con él y la etiqueta «3D · VR» pasa a la franja de texto para no tapar el cartel.
+- OnRide · **descripciones cortas y en mayúsculas** en todos los viajes: VULKAN «ATRAVIESA LA ISLA VOLCÁN», MADMINE «LA MINA ABANDONADA», CYBERTRIP «LA CIUDAD DE NEÓN», WILD WATERS «LA GRUTA DEL KRAKEN», MEVI SKY «VUELA SOBRE LAS NUBES» y CAÑÓN «EL DESIERTO AL SOL».
+- OnRide · **silencio al salir**: al ocultar la pestaña, cerrar la página o quitarse las gafas (o abrir el menú del sistema) el viaje se pausa y calla todo: música del viaje, ONRIDE FM, radio y efectos. Al volver sigue donde estaba. Y al salir de un viaje o de las gafas ya no queda ningún sonido en marcha.
+
 ## v43.1
 - OnRide · **VULKAN**, retoques tras la prueba en gafas:
   - **Mevi sin manchas**: su piel y su ropa se pintan con colores limpios (antes, las piezas de su textura se manchaban unas a otras y «chispeaban» al moverse); al sol ya no se quema a blanco. Vale para todos los viajes.

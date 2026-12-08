@@ -602,6 +602,6 @@
 
   const montaAntes = ORMUNDOS.monta;
   ORMUNDOS.monta = (id, S, op) => id === 'mevisky' ? monta(S, op) : montaAntes(id, S, op);
-  ORMUNDOS.lista.push({ id: 'mevisky', titulo: 'MEVI SKY', sub: 'VUELA CON MEVI SOBRE EL MAR DE NUBES', poster: poster() });
+  ORMUNDOS.lista.push({ id: 'mevisky', titulo: 'MEVI SKY', sub: 'VUELA SOBRE LAS NUBES', poster: poster() });
   ORMUNDOS.mevisky = { monta, CFG, RUTA };
 })();

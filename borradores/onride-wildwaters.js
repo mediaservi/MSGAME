@@ -661,6 +661,6 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
 
   const montaAntes = ORMUNDOS.monta;
   ORMUNDOS.monta = (id, S, op) => id === ID ? monta(S, op) : montaAntes(id, S, op);
-  ORMUNDOS.lista.push({ id: ID, titulo: 'WILD WATERS', sub: 'LA GRAN CASCADA Y LA GRUTA DEL KRAKEN', poster: poster() });
+  ORMUNDOS.lista.push({ id: ID, titulo: 'WILD WATERS', sub: 'LA GRUTA DEL KRAKEN', poster: poster() });
   ORMUNDOS.wildwaters = { monta, CFG, RUTA, recorrido };
 })();

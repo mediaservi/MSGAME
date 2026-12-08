@@ -34,3 +34,10 @@ node fuentes/onride-cybertrip/galibo.mjs          # recorre el viaje lanzando ra
 node fuentes/onride-cybertrip/flujo.mjs /tmp/flujo  # el viaje dentro de onride.html en TV, ordenador, tablet y móvil
 ```
 `?sinmevi=1&sinveh=1` quitan a Mevi y la moto.
+
+## Menú de las gafas y silencio (v43.2)
+Con el simulador de gafas IWER (`npm i iwer` en una carpeta aparte; su ruta en la variable `IWER`, por defecto `/tmp/iw/node_modules`):
+```
+node fuentes/onride-cybertrip/gafas.mjs /tmp/menu.png es     # captura del menú de las gafas (tarjetas)
+node fuentes/onride-cybertrip/silencio.mjs                   # oculta la pestaña, quita las gafas y sale: no debe quedar nada sonando
+```
