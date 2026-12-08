@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v48.8
+- OnRide · **el operador de todas las estaciones**, nuevo uniforme:
+  - **Polo negro liso**: fuera el punto de lana (la malla se alisa y el color queda uniforme).
+  - **Logo ONRIDE LAB bordado** en el pecho, a su izquierda, con puntada, canto marcado y algo de relieve, sin brillo; ONRIDE LAB · STAFF también bordado en la espalda.
+  - **Gorra negra** con el isotipo de AVHUB bordado en sus colores, ceñida a la cabeza (tapa todo el pelo) y con visera; va pegada a la cabeza y sigue todos sus gestos.
+
 ## v48.7
 - OnRide · **VULKAN**: último retoque de los tikis grandes: las antorchas llevan cesto trenzado (aros de caña y costillas) y la barba es más grande y redonda bajo el labio.
 
