@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v48.1
+- OnRide · **MEVI SKY**: el ultraligero afina su silueta: morro redondeado y parabrisas de burbuja más grande, como en su cartel.
+
 ## v48.0
 OnRide MEVI SKY por debajo del tope de triángulos de las gafas sin cambiar lo que se ve: ovejas y conejos con versión sencilla de lejos, nubes lejanas y mar de nubes más ligeros
 
