@@ -22,6 +22,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 header{display:flex;align-items:center;gap:clamp(8px,1.5vw,20px);padding:clamp(8px,1.4vh,16px) clamp(10px,2vw,28px);border-bottom:1px solid var(--borde);background:linear-gradient(#0c131d,#09101a)}
   /* MSGAME v36.7 · dentro de la consola (?emb=1) el botón ✕ de salir va arriba a la izquierda: la cabecera le deja sitio */
   body.emb header{padding-left:calc(max(8px,env(safe-area-inset-left)) + 52px)}
+  /* v44.9 · barra del viaje 3D: logo de la atracción (o su nombre si no carga); dentro de la consola deja sitio al ✕ de salir de arriba a la izquierda */
+  .m-logo{display:block;height:clamp(46px,min(9vh,7vw),88px);width:auto;max-width:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 3px 10px rgba(0,0,0,.75))}
+  .m-tit{font-family:Russo;font-weight:400;font-size:clamp(16px,2vw,24px);color:#fff;text-shadow:0 2px 8px #000;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .m-mus{top:calc(max(10px,env(safe-area-inset-top)) + clamp(46px,min(9vh,7vw),88px) + 20px)}
+  body.emb .m-barra{padding-left:calc(max(8px,env(safe-area-inset-left)) + 52px)!important}
 .logo{font-family:Audiowide;font-size:clamp(22px,2.6vw,40px);line-height:1;background:linear-gradient(#ffe08a,#ff8a1e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,140,40,.45));white-space:nowrap}
 .logo{display:inline-flex;align-items:center}.logo-img{height:1.4em;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(255,190,60,.35))}
 .logo b{font-family:Russo;font-weight:400;color:var(--cian);-webkit-text-fill-color:var(--cian);font-size:.62em;margin-left:.35em;filter:drop-shadow(0 0 8px rgba(56,230,255,.7))}
@@ -329,19 +334,21 @@ function pinta(){
 /* la miniatura de un viaje 3D puede llegar como texto (data:) o como lienzo */
 /* v43.6 · carteles oficiales de los viajes propios (pantalla y menú de gafas) */
 const CARTEL={volcan:'vulkan',madmine:'madmine',wildwaters:'wildwaters',cybertrip:'cybertrip',mevisky:'mevisky'};
-function posterURL(m){if(m.png!==undefined)return m.png;if(CARTEL[m.id])return m.png='../packs/onride/carteles/'+CARTEL[m.id]+'-h.webp?v=44.3';try{m.png=typeof m.poster==='string'?m.poster:m.poster.toDataURL('image/jpeg',.85);}catch(e){m.png='';}return m.png;}
+/* v44.9 · dentro del viaje sale el logo de cada atracción en vez del texto (Josep 08-12) */
+const LOGO={...CARTEL,holidayworld:'holidayworld'};
+function posterURL(m){if(m.png!==undefined)return m.png;if(CARTEL[m.id])return m.png='../packs/onride/carteles/'+CARTEL[m.id]+'-h.webp?v=44.9';try{m.png=typeof m.poster==='string'?m.poster:m.poster.toDataURL('image/jpeg',.85);}catch(e){m.png='';}return m.png;}
 /* v40.9 · viaje 3D en pantalla completa: arrastrar para mirar, música ONRIDE FM, pausa, centrar, otra vez y salir */
 let MUNDO=null;
 function abreMundo(m){if(!window.ORXR||!ORXR.mundo)return;cierraMundo();
   const c=document.createElement('div');c.id='capaMundo';c.style.cssText='position:fixed;inset:0;z-index:40;background:#000';
   c.innerHTML=`<div id="mundoVista" style="position:absolute;inset:0"></div>
-  <div style="position:absolute;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:max(10px,env(safe-area-inset-top)) 14px 10px;background:linear-gradient(#000a,#0000);pointer-events:none">
-   <b style="font-family:Russo;font-weight:400;font-size:clamp(16px,2vw,24px);color:#fff;text-shadow:0 2px 8px #000;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.titulo)}</b>
+  <div class="m-barra" style="position:absolute;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:max(10px,env(safe-area-inset-top)) 14px 10px;background:linear-gradient(#000a,#0000);pointer-events:none">
+   <div style="flex:1;min-width:0;display:flex;align-items:center">${LOGO[m.id]?`<img id="mLogo" class="m-logo" src="../packs/onride/logos/${LOGO[m.id]}.webp?v=44.9" alt="${esc(m.titulo)}" draggable="false" onerror="this.remove();document.getElementById('mTit').hidden=false">`:''}<b id="mTit" class="m-tit"${LOGO[m.id]?' hidden':''}>${esc(m.titulo)}</b></div>
    <button class="redondo" id="mPausa" style="pointer-events:auto;--bt:46px;font-size:20px" title="${t('mPausa')}">⏸&#xFE0E;</button>
    <button class="redondo" id="mCentra" style="pointer-events:auto;--bt:46px;font-size:22px" title="${t('mCentra')}">⌖</button>
    <button class="redondo" id="mSalir" style="pointer-events:auto;--bt:46px;font-size:20px" title="${t('mSalir')}">✕</button></div>
   <p id="mAyuda" style="position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;padding:.5em 1em;border-radius:10px;background:#000a;color:#fff;font:400 clamp(12px,1.4vw,15px) 'Share Tech Mono',monospace;text-align:center;max-width:92vw;transition:opacity .8s">${t('mArrastra')}</p>
-  <p id="mMus" hidden style="position:absolute;left:14px;top:calc(max(10px,env(safe-area-inset-top)) + 58px);margin:0;padding:.35em .8em;border-radius:10px;background:#000a;color:#ffe08a;font:400 clamp(11px,1.2vw,14px) 'Share Tech Mono',monospace;max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none"></p>
+  <p id="mMus" class="m-mus" hidden style="position:absolute;left:14px;margin:0;padding:.35em .8em;border-radius:10px;background:#000a;color:#ffe08a;font:400 clamp(11px,1.2vw,14px) 'Share Tech Mono',monospace;max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none"></p>
   <button id="mOtra" hidden style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(18px,2.4vw,28px) Russo;padding:.6em 1.4em;border-radius:14px;border:2px solid var(--oro);background:#000c;color:#fff">↻ ${t('mOtra')}</button>`;
   document.body.appendChild(c);setTimeout(()=>{const a=$('#mAyuda');if(a)a.style.opacity=0;},6000);
   if(!(window.ORMUSICA&&ORMUSICA.CON.includes(m.id)))musicaMenu(true);   /* v41.8 · los viajes con música propia no arrancan la radio */
