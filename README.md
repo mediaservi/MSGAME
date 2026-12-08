@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v48.0 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v48.1 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v48.0)
+## Cambios de la versión actual (v48.1)
 
-- OnRide MEVI SKY: un 15 % menos de triángulos (versiones sencillas de lejos)
+- OnRide: el ultraligero de **MEVI SKY** con morro redondeado y parabrisas de burbuja, como en su cartel.
+- (v48.0) OnRide MEVI SKY: un 15 % menos de triángulos (versiones sencillas de lejos)
 - (v47.9) OnRide · **estaciones más ligeras** en los seis viajes: las piezas fijas del andén se dibujan juntas (de unas 118 a unas 53), con el mismo aspecto y las puertas y el torniquete moviéndose igual.
 - (v47.8) OnRide: la vagoneta de **MADMINE**, más alta, con marco de acero gris y cojines gordos de capitoné, como en su cartel.
 - (v47.7) OnRide · **VULKAN**, más ligero para las gafas: raíles y traviesas solo del tramo cercano, vegetación en versión ligera a distancia y fondos graves del sonido una octava más arriba.

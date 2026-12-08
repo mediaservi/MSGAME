@@ -7,9 +7,10 @@ TAG = 'mevisky'
 random.seed(3)
 sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(max(0, min(1, (x - a) / (b - a))))
 Y0 = -1.05; Y1 = 1.4
-def Bf(y): return .66 * (.3 + .7 * sm(Y0, Y0 + .55, y)) * (1 - .93 * sm(.35, Y1, y) ** 1.7)
-def Zg(y): return -.53 - .17 * sm(.45, Y1, y) ** 1.6 + .2 * (1 - sm(Y0, Y0 + .5, y))
-def Zk(y): return -1.06 + .2 * sm(.5, Y1, y) ** 2 + .42 * (1 - sm(Y0, Y0 + .6, y)) ** 1.5
+def un(y): return max(0, min(1, (y - .3) / (Y1 - .3)))
+def Bf(y): return .66 * (.3 + .7 * sm(Y0, Y0 + .55, y)) * max(.02, 1 - un(y) ** 2.2) ** .62      # morro redondeado (cartel)
+def Zg(y): return (-.53 - .17 * sm(.45, Y1, y) ** 1.6 + .2 * (1 - sm(Y0, Y0 + .5, y))) * (1 - un(y) ** 4) + -.80 * un(y) ** 4
+def Zk(y): return (-1.06 + .2 * sm(.5, Y1, y) ** 2 + .42 * (1 - sm(Y0, Y0 + .6, y)) ** 1.5) * (1 - un(y) ** 4) + -.80 * un(y) ** 4
 def pod(y, t, off=0.0):
     c = math.cos(t); s = math.sin(t); B = Bf(y); zg = Zg(y); zk = Zk(y)
     return Vector(((B + off) * math.copysign(abs(c) ** .62, c), y, zg - (zg - zk + off) * abs(s) ** .8))
@@ -72,7 +73,7 @@ def build():
     slab([(x, y, -.86) for x, y in out] + [(-x, y, -.86) for x, y in reversed(out)], .02, gris, bev=.004, name='suelo')
     ws = []
     for i in range(6):
-        u = i / 5; y = .52 + .34 * u; B = Bf(y) * (1 - .12 * u); h = .34 * (1 - u) ** .7
+        u = i / 5; y = .52 + .62 * u; B = Bf(y) * (1 - .1 * u); h = .44 * (1 - u) ** .6
         ws.append([(B * math.cos(a), y - .2 * math.sin(a) * (1 - u) * .0 - .16 * (math.sin(a)) * (1 - u), Zg(y) + .1 * (Bf(y) / .66) ** .7 * math.sin(a) + h * math.sin(a) ** 1.5) for a in [PI * k / 12 for k in range(13)]])
     loft(ws, vidrio, closed=False, name='parabrisas', sharp=0, sub=1)
     tube(catmull(ws[0], 5), .011, alu, n=8, name='marco_parabrisas', w=1.3)
