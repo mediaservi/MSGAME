@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v45.8
+- OnRide · **WILD WATERS**, la cámara del tesoro:
+  - **Oro de metal**: los montones, el ídolo, los cofres y los monos dorados de las ruinas reflejan las antorchas, el farol de la barca y el sol, con el brillo blanco en el canto y destellos que se encienden y se apagan.
+  - **Más tesoro**: monedas sueltas apoyadas en los montones y desparramadas hasta el agua, pilas de monedas, copas, bandejas y lingotes medio hundidos, y más joyas.
+  - **Cáusticas**: los reflejos del agua bailan sobre el oro y sobre la roca de toda la gruta.
+
 ## v45.7
 - OnRide · **HOLIDAY WORLD** (BETA), viaje nuevo que ocupa el sitio de CAÑÓN, que desaparece:
   - **Sin vía (trackless)**: vas con Mevi en un caldero encantado que se desliza libre sobre un resplandor morado, gira solo para encararse a cada escena, sube como un ascensor y cae.

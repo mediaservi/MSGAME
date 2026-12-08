@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v45.7 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v45.8 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v45.7)
+## Cambios de la versión actual (v45.8)
 
-- OnRide · **HOLIDAY WORLD** (BETA): viaje nuevo sin vía, en un caldero encantado que gira solo hacia cada escena, sube y cae; mansión encantada, cementerio, sala de las puertas y seis mundos de fiesta (Navidad, Pascua, San Valentín, San Patricio, la Cosecha y la Noche de Fuegos). Sustituye a CAÑÓN, que desaparece.
+- OnRide · **WILD WATERS**, la cámara del tesoro: el oro es metal de verdad (refleja las antorchas y el farol de la barca y centellea), con monedas sueltas por los montones y hasta el agua, pilas de monedas, copas, bandejas y lingotes; y los reflejos del agua bailan sobre el oro y la roca de toda la gruta.
+- (v45.7) OnRide · **HOLIDAY WORLD** (BETA): viaje nuevo sin vía, en un caldero encantado que gira solo hacia cada escena, sube y cae; mansión encantada, cementerio, sala de las puertas y seis mundos de fiesta (Navidad, Pascua, San Valentín, San Patricio, la Cosecha y la Noche de Fuegos). Sustituye a CAÑÓN, que desaparece.
 - (v45.6) OnRide: el buggy de **VULKAN** sale limpio, sin antorchas ni máscaras sobre el capó de cara al pasajero.
 - (v45.5) OnRide · **los rótulos de las estaciones llevan el logo de cada viaje** en lugar de letras escritas: el pórtico y los carteles de MADMINE, el rótulo tallado de VULKAN, el de WILD WATERS, la puerta de neón de CYBERTRIP y el cartel del hangar de MEVI SKY.
 - (v45.4) OnRide · **MEVI SKY**: Mevi va sentada en el asiento amarillo de al lado con su arnés (sin la sillita roja), con sus colores bien, y las pompas de jabón ya suenan.

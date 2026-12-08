@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '45.5', ID = 'wildwaters', TAU = Math.PI * 2;
+  const VER = '45.8', ID = 'wildwaters', TAU = Math.PI * 2;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const AG = .92;      /* altura de los ojos sobre el agua cuando la barca flota */
   const VIA = 1.25;    /* altura de los ojos sobre el raíl (convenio de los vehículos) */
@@ -221,7 +221,7 @@ vDia=uDia;
 vDia=aDia;
 #endif
 vec4 wp=modelMatrix*lp;vP=(uInv*wp).xyz;vN=normalize(mat3(uInv)*mat3(modelMatrix)*ln);vUv=uv;vCam=(uInv*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,vCam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
-  const OBJ_F = `uniform sampler2D t1;uniform sampler2D t2;uniform vec3 uTinte;uniform vec2 uRep;uniform vec3 uEmi;uniform float uBrillo;uniform vec3 uSol;uniform float uMoj;
+  const OBJ_F = `uniform sampler2D t1;uniform sampler2D t2;uniform float uT;uniform vec2 uFac;uniform vec3 uTinte;uniform vec2 uRep;uniform vec3 uEmi;uniform float uBrillo;uniform vec3 uSol;uniform float uMoj;
 varying vec3 vP;varying vec3 vN;varying vec2 vUv;varying vec4 vF;varying vec3 vCam;varying vec3 vCol;varying float vDia;varying vec3 vL;varying vec3 vNl;
 ` + G_F + `
 void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;float ao=1.;
@@ -260,6 +260,22 @@ vec3 h=normalize(uSol+v);float sp=pow(max(dot(n,h),0.),mix(90.,8.,rug))*(1.-rug)
 vec3 col=alb*E+${SOLC}*sp*vDia+uEmi*vCol;
 #ifdef CUEVA
 vec3 hf=normalize(v-uFocoD);col+=vec3(1.,.86,.62)*uFocoI*pow(max(dot(n,hf),0.),40.)*(1.-rug)*uBrillo*smoothstep(.8,.95,dot(normalize(vP-uFocoP),uFocoD))*.5;
+#endif
+#ifdef ORO
+{vec3 f0=uTinte*vCol;vec3 cq=floor(vP*uFac.y);vec3 hh=fract(sin(vec3(dot(cq,vec3(127.1,311.7,74.7)),dot(cq,vec3(269.5,183.3,246.1)),dot(cq,vec3(113.5,271.9,124.6))))*43758.5453)-.5;
+vec3 n2=normalize(n+hh*uFac.x);vec3 r=reflect(-v,n2);
+vec3 env=mix(vec3(.03,.1,.11),vec3(.22,.14,.06),r.y*.5+.5)*(1.-vDia)+mix(vec3(.25,.3,.2),vec3(.7,.9,1.2),smoothstep(-.2,.6,r.y))*vDia;vec3 lz=vec3(0.);
+#ifdef CUEVA
+for(int i=0;i<6;i++){vec3 d=uLz[i].xyz-vP;float l=length(d);float at=max(0.,1.-l/uLz[i].w);d/=max(l,.01);float rl=max(dot(r,d),0.);lz+=uLc[i]*at*at*(pow(rl,28.)*5.+pow(rl,5.)*.9+max(dot(n2,d),0.)*.25);}
+{vec3 d=normalize(uFocoP-vP);float rl=max(dot(r,d),0.);lz+=vec3(1.,.86,.62)*uFocoI*(pow(rl,30.)*3.+pow(rl,5.)*.5)*smoothstep(.7,.95,dot(-d,uFocoD));}
+#endif
+lz+=${SOLC}*(pow(max(dot(r,uSol),0.),40.)*4.+max(dot(n2,uSol),0.)*.4)*vDia;
+float fr=pow(1.-max(dot(n2,v),0.),4.);float ch=step(.992,fract(sin(dot(floor(vP*uFac.y*1.7)+floor(uT*2.5+hh.x*3.),vec3(12.9898,78.233,37.719)))*43758.5453))*uFac.x;
+col=mix(f0,vec3(1.),fr*.6)*(env+lz)*uBrillo+vec3(3.,2.5,1.4)*ch*(.3+length(lz));alb=f0;}
+#endif
+#ifdef CUEVA
+{float kc=smoothstep(7.5,.3,vP.y)*smoothstep(-1.3,.1,vP.y)*(1.-vDia);if(kc>.01){vec2 pc=vP.xz*.5+vP.y*.22-250.;float tc=uT*.8;vec2 ic=pc;float cc=1.;for(int k=0;k<3;k++){float tt=tc*(1.-.28*float(k));ic=pc+vec2(cos(tt-ic.x)+sin(tt+ic.y),sin(tt-ic.y)+cos(tt+ic.x));cc+=1./length(vec2(pc.x/(sin(ic.x+tt)/.005),pc.y/(cos(ic.y+tt)/.005)));}
+cc=1.17-pow(cc/3.,1.4);cc=pow(abs(cc),8.);col+=(alb+.04)*vec3(.3,1.,.9)*cc*kc*.9;}}
 #endif
 col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
   /* hojas: dos caras, recorte, viento y luz que las atraviesa */
@@ -396,10 +412,10 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
       tCielo: { value: null }, uOff: { value: .595 - Math.atan2(solV.x, solV.z) / TAU }, tOla: { value: null } };
     const mat = (vs, fs, un, ex) => { const m = new T.ShaderMaterial(Object.assign({ vertexShader: vs, fragmentShader: fs, uniforms: Object.assign({}, UG, un || {}) }, ex || {})); mats.push(m); return m; };
     /* material de objeto. o: { tex: [t1, t2] | t1, tinte, rep, tri, local, vcol, cueva, adia, dia, emi, brillo, recorte, lados, onda, moj } */
-    const objeto = (o) => { o = o || {}; const d = {}, tx = o.tex ? (Array.isArray(o.tex) ? o.tex : [o.tex]) : null; if (!tx) d.SINTEX = 1; if (tx && tx[1]) d.T2 = 1; if (o.tri) d.TRI = 1; if (o.local) d.LOCAL = 1; if (o.vcol) d.VCOL = 1; if (o.cueva) d.CUEVA = 1; if (o.adia) d.ADIA = 1; if (o.recorte) d.RECORTE = 1; if (o.onda) d.ONDA = 1;
+    const objeto = (o) => { o = o || {}; const d = {}, tx = o.tex ? (Array.isArray(o.tex) ? o.tex : [o.tex]) : null; if (!tx) d.SINTEX = 1; if (tx && tx[1]) d.T2 = 1; if (o.tri) d.TRI = 1; if (o.local) d.LOCAL = 1; if (o.vcol) d.VCOL = 1; if (o.cueva) d.CUEVA = 1; if (o.adia) d.ADIA = 1; if (o.recorte) d.RECORTE = 1; if (o.onda) d.ONDA = 1; if (o.oro) d.ORO = 1;
       const rep = o.rep === undefined ? 1 : o.rep;
       return mat(OBJ_V, OBJ_F, { t1: { value: tx ? tx[0] : null }, t2: { value: tx && tx[1] ? tx[1] : null }, uTinte: { value: V3().fromArray(o.tinte || (tx ? [1.5, 1.5, 1.5] : [1, 1, 1])) }, uRep: { value: new T.Vector2(rep, rep) }, uEmi: { value: V3().fromArray(o.emi || [0, 0, 0]) }, uBrillo: { value: o.brillo === undefined ? .6 : o.brillo },
-        uDia: { value: o.dia === undefined ? (o.cueva ? 0 : 1) : o.dia }, uMoj: { value: o.moj || 0 }, uOnda: { value: new T.Vector4().fromArray(o.onda || [0, 0, 0, 0]) } }, Object.assign({ defines: d, side: o.lados ? T.DoubleSide : T.FrontSide }, o.ex || {})); };
+        uDia: { value: o.dia === undefined ? (o.cueva ? 0 : 1) : o.dia }, uMoj: { value: o.moj || 0 }, uFac: { value: new T.Vector2().fromArray(o.fac || [0, 30]) }, uOnda: { value: new T.Vector4().fromArray(o.onda || [0, 0, 0, 0]) } }, Object.assign({ defines: d, side: o.lados ? T.DoubleSide : T.FrontSide }, o.ex || {})); };
     const hoja = (tx, o) => { o = o || {}; const d = {}; if (!tx) d.SINTEX = 1; if (o.recorte) d.RECORTE = 1; if (o.decolor) d.DECOLOR = 1;
       return mat(FOL_V, FOL_F, { t1: { value: tx || null }, uTinte: { value: V3().fromArray(o.tinte || [1.5, 1.5, 1.5]) }, uViento: { value: o.viento === undefined ? .05 : o.viento }, uAlto: { value: o.alto || 1 } }, { side: T.DoubleSide, defines: d }); };
 
