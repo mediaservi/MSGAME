@@ -1,5 +1,15 @@
 # MSGAME · historial de cambios
 
+## v46.6
+- OnRide · **MADMINE**, más vida y mejor acabado:
+  - **Bandadas que se te cruzan**: murciélagos que salen espantados por la galería tras el barreno y otros que vienen de frente, más en el túnel de frenado, y cuervos que pasan rasantes en la vuelta por el cañón. Siempre por fuera del hueco de la vagoneta.
+  - **Buitres y murciélagos con cuerpo**: cabeza, orejas o pico, y alas de dos tramos que baten desde el hombro y la muñeca.
+  - **La criatura del mar subterráneo** es ahora una serpiente de una pieza, con lomo, aleta que ondea, vientre claro y manchas que brillan.
+  - **Mevi lleva su barra de seguridad** acolchada sobre el regazo.
+  - La galería de la mina tira a **roca cálida**, sin el tono verdoso.
+  - Topos más ligeros de dibujar: la cara va con la piel y la lámpara con el casco (de 4 o 5 piezas a 2 o 3 por topo), y comparten material.
+  - Menos trabajo por fotograma (sin objetos nuevos en cada paso) y aviso en la consola si falta el modelo de los topos o el del atrezo.
+
 ## v46.5
 - OnRide · **VULKAN**, repaso tras la revisión:
   - **Mariposas** a la altura de la vista y a los lados y más grandes (antes casi no se veían), siempre fuera del paso del vehículo.

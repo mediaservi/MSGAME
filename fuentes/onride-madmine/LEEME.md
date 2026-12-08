@@ -18,7 +18,7 @@ Los modelos y las texturas de origen son CC0 (Poly Haven) y no van al repositori
 4. `python3 texturas.py <cc0> <trabajo>/tex` empaqueta las texturas del terreno y de la obra: `<nombre>_1` color con la oclusión mezclada y `<nombre>_2` normal XY con la rugosidad en el azul. También prepara `cielo.jpg`.
 5. `python3 atrezo.py <cc0> <trabajo>/atrezo.glb <trabajo>/tex` simplifica en Blender los modelos CC0, les quita cristales y llamas, y modela el topo minero por piezas (cuerpo, cabeza, gafas, casco, lámpara, brazos y pañuelo, cada una con su pivote) y el pico. Las texturas de cada modelo salen como `a_<nombre>_1` y `a_<nombre>_2`.
 6. `python3 prepara_ktx.py <trabajo>/tex <trabajo>/png <pack>/tex` y después `node ktx2.mjs <trabajo>/png <pack>/tex` pasan todo a KTX2 (color en ETC1S, normales en UASTC). Tarda unos 20 minutos. Se quedan sin comprimir `cielo.jpg`, `geoda_emi.jpg` y las dos del banco de la vagoneta.
-7. `python3 topo.py <trabajo>/topo.glb` modela el topo minero: piel de una pieza (elipsoides fundidos por vóxeles, alisados y reducidos a 4200 triángulos), color y pesos por vértice, esqueleto de 7 huesos y accesorios rígidos (cara, gafas, casco, lámpara, pañuelo, pico). Los topos de `atrezo.glb` ya no se usan.
+7. `python3 topo.py <trabajo>/topo.glb` modela el topo minero: piel de una pieza (elipsoides fundidos por vóxeles, alisados y reducidos a 7000 triángulos), color y pesos por vértice, esqueleto de 7 huesos y accesorios rígidos (cara, gafas, casco, lámpara, pañuelo, pico). Los topos de `atrezo.glb` ya no se usan.
 8. Copiar al paquete `ruta.json`, `mina.glb`, `atrezo.glb` y `topo.glb`. `ruta.py` empalma el final con el principio (`cierra`).
 
 ## Gálibo
