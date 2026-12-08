@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v44.4
+- OnRide · **VULKAN**, el buggy tiki se rehace para ser el de su cartel: carrocería de estera dorada con cañas de bambú, **una gran máscara tallada en el morro** entre dos faros con corona de hojas, parachoques de bambú grueso, capó con rejilla de cañas, volante, puerta pintada con el **01** en turquesa, naranja y rojo, cenefa de triángulos en la caja trasera, llantas de bronce, asientos oscuros, **techo de paja a dos aguas** con escudo tallado y flecos, cuatro antorchas encendidas (las delanteras en los postes del parabrisas), tabla de surf en la aleta y plantas en la caja.
+
 ## v44.3
 - OnRide · **el cartel ONRIDE pasa a ser el logo**: sustituye al rótulo escrito en la cabecera de OnRide (pantalla, móvil y tableta), en la ventana de «¿Con qué lo vas a ver?», en la barra del viaje, en el menú de las gafas, en la carátula del juego y en su rótulo de las tarjetas para compartir.
 - OnRide · **títulos de los carteles con filo dorado** para que se lean mejor en las tarjetas: VULKAN, MADMINE y WILD WATERS (horizontal y vertical) y CYBERTRIP (vertical). Los demás llegarán en la próxima versión.
