@@ -23,7 +23,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '46.2';
+  const VER = '46.8';
   /* radio de las ruedas (m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
   const INFO = {
     madmine: { r: .19, env: [0x7a6a58, 0xc9a37a, 0x2a1d14, 0xffd9a0] },
@@ -74,7 +74,32 @@
         if (pz.turbina) pz.turbina.rotation.z -= dt * (9 + Math.abs(v) * 1.4);
         if (pz.helice) pz.helice.rotation.z -= dt * (14 + Math.abs(v) * .9);
         llamas.forEach((l, i) => { const k = 1 + .16 * Math.sin(t * 13.1 + i * 2.3) + .1 * Math.sin(t * 29.7 + i * 5.1); l.scale.set(1 + .1 * Math.sin(t * 17.3 + i), k, 1 + .1 * Math.cos(t * 15.1 + i * 3)); l.rotation.x = Math.min(.5, v * .03) + .06 * Math.sin(t * 9 + i); });
-        if (pz.farol) { fv += (-fa * 30 - fv * 1.6 + (U.acel || 0) * 2.2) * dt; fa += fv * dt; fa = Math.max(-.6, Math.min(.6, fa)); pz.farol.rotation.x = fa; pz.farol.rotation.z = .5 * fa * Math.sin(t * 1.3); } };
+        if (pz.farol) candil(dt); };
+      /* v46.3 · candil: péndulo de dos ejes que cuelga según la gravedad aparente (curvas, frenadas, aceleraciones y pendientes; la aceleración sale del propio movimiento del vehículo en el mundo)
+         y llama de gas (dardo azul en la base y penacho cálido que parpadea y se tumba con el vaivén) con halo. U.candil = { pos (Vector3 en el mundo), brillo (0…1) } para que el viaje cuelgue ahí su luz. */
+      let candil = () => {};
+      if (pz.farol) { const F = pz.farol, pA = new T.Vector3(), pB = new T.Vector3(), vA = new T.Vector3(), vB = new T.Vector3(), ac = new T.Vector3(), aS = new T.Vector3(), qi = new T.Quaternion(), e = new T.Vector3(); let ini = 0, ax = 0, az = 0, wx = 0, wz = 0;
+        const lp = pts.llama_farol ? pts.llama_farol.clone().sub(F.position) : new T.Vector3(0, -.165, 0), LL = new T.Group(); LL.position.copy(lp); F.add(LL);
+        const gota = (r, h) => { const p = []; for (let i = 0; i <= 10; i++) { const u = i / 10; p.push(new T.Vector2(r * Math.sin(Math.PI * Math.pow(u, .62)) * (1 - .25 * u), h * u)); } const g = new T.LatheGeometry(p, 10); geos.push(g); return g; };
+        const mk = (g, col, op) => { const m = new T.MeshBasicMaterial({ color: col, transparent: true, opacity: op, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }); mts.push(m); const x = new T.Mesh(g, m); x.frustumCulled = false; x.renderOrder = 3; LL.add(x); return x; };
+        const azul = mk(gota(.011, .022), 0x3a78ff, .85), fuera = mk(gota(.017, .06), 0xff8a1e, .55), dentro = mk(gota(.0095, .042), 0xfff0b0, .95); azul.position.y = -.03; fuera.position.y = dentro.position.y = -.022;
+        const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,200,120,1)'); gr.addColorStop(.25, 'rgba(255,150,60,.45)'); gr.addColorStop(1, 'rgba(255,120,30,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
+        const th = new T.CanvasTexture(cv); texs.push(th); const mh = new T.SpriteMaterial({ map: th, blending: T.AdditiveBlending, depthWrite: false, transparent: true, fog: false, toneMapped: false }); mts.push(mh); const halo = new T.Sprite(mh); halo.scale.setScalar(.42); halo.renderOrder = 3; LL.add(halo);
+        U.candil = { pos: new T.Vector3(), brillo: 1 };
+        const mI = new T.Matrix4(), sc = new T.Vector3();
+        candil = dt => { if (!(dt > 0)) return; G.updateWorldMatrix(true, false); const mu = U.mundo;      /* U.mundo = grupo del mundo cuando el viaje mueve el mundo y no el vehículo */
+          if (mu) { if (mu.matrixAutoUpdate) mu.updateWorldMatrix(true, false); mI.copy(mu.matrixAutoUpdate ? mu.matrixWorld : mu.matrix).invert().multiply(G.matrixWorld); } else mI.copy(G.matrixWorld); mI.decompose(pB, qi, sc); qi.invert();
+          if (ini < 2) { if (ini) vA.copy(pB).sub(pA).divideScalar(dt); pA.copy(pB); ini++; ac.set(0, 0, 0); }
+          else { vB.copy(pB).sub(pA).divideScalar(dt); pA.copy(pB); ac.copy(vB).sub(vA).divideScalar(dt); vA.copy(vB); if (ac.lengthSq() > 900) ac.set(0, 0, 0); }      /* un salto de tiempo no es un tirón */
+          aS.lerp(ac, Math.min(1, dt * 6));
+          e.set(0, -9.8, 0).sub(aS).applyQuaternion(qi);      /* gravedad aparente en los ejes del vehículo */
+          const tx = Math.max(-.7, Math.min(.7, -Math.atan2(e.z, -e.y))), tz = Math.max(-.7, Math.min(.7, Math.atan2(e.x, -e.y))), n = Math.max(1, Math.ceil(dt / .012)), h = dt / n;
+          for (let i = 0; i < n; i++) { wx += (34 * (tx - ax) - 1.1 * wx) * h; ax += wx * h; wz += (34 * (tz - az) - 1.1 * wz) * h; az += wz * h; }
+          ax = Math.max(-.8, Math.min(.8, ax)); az = Math.max(-.8, Math.min(.8, az)); F.rotation.x = ax; F.rotation.z = az;
+          const fl = .82 + .1 * Math.sin(t * 23.1) + .07 * Math.sin(t * 37.7 + 1.3) + .05 * Math.sin(t * 61.3 + .4) + (Math.random() < .03 ? -.18 : 0), k = Math.max(.5, fl);
+          LL.rotation.x = -ax + wx * .05; LL.rotation.z = -az + wz * .05;      /* la llama sube recta aunque el candil se incline, y se tumba con el vaivén */
+          fuera.scale.set(1 + .12 * Math.sin(t * 31), k * 1.05, 1 + .12 * Math.cos(t * 27)); dentro.scale.set(1, .85 + .25 * k, 1); azul.scale.setScalar(.9 + .15 * Math.sin(t * 41));
+          fuera.material.opacity = .4 + .25 * k; halo.scale.setScalar(.34 + .12 * k); mh.opacity = .55 + .35 * k; U.candil.brillo = k; LL.getWorldPosition(U.candil.pos); }; }
       let va = 0; U.acelera = v => { U.acel = v - va; va = v; };
       U.quita = () => { if (G.parent) G.parent.remove(G); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); mts.forEach(m => m.dispose()); };
       return G; })(); }

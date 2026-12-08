@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v46.8
+- OnRide · **MADMINE**: la vagoneta se acerca a la de su cartel (hierro rojizo de óxido, madera más oscura, cuero marrón con capitoné, tubo que enmarca la puerta, ruedas de disco con agujeros, faros pequeños abajo, sin rótulos ni arcón) y el **candil** pasa a ser de **llama de gas**: dardo azul y penacho cálido que parpadea, con su resplandor, y se **balancea como un péndulo** con las curvas, las frenadas, las aceleraciones y las pendientes.
+
 ## v46.7
 OnRide MEVI SKY más pulido: las ovejas ya andan (patas articuladas, dan unos pasos a otro pasto y vuelven a pacer), los conejos del prado son peluches articulados como los de las nubes (cabeza que te mira, orejas que se echan atrás al saltar) y los árboles son frondosos de copa redonda y hay más
 

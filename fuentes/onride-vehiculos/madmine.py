@@ -11,16 +11,21 @@ INC = math.radians(5)          # los costados se abren hacia arriba
 AX = [.80, -.52]               # ejes
 
 
+HOOK = []
+
+
 def build():
-    wood = M('tablon', 'rough_wood', size=.8, tint=(.95, .68, .46), sat=1.15, val=1.0, bump=.9, wear=.55, wearcol=(.62, .5, .38), dirt=.75)
+    wood = M('tablon', 'rough_wood', size=.8, tint=(.8, .52, .33), sat=1.15, val=1.0, bump=.9, wear=.55, wearcol=(.62, .5, .38), dirt=.75)
     wood2 = M('tablon2', 'weathered_brown_planks', size=1.1, tint=(.9, .75, .6), bump=.8, wear=.3, dirt=.8, rot=PI / 2)
-    iron = M('hierro', 'rusty_metal_02', size=.55, tint=(.27, .22, .2), sat=.9, metal=.85, rmul=1.05, bump=.5, wear=.9, wearcol=(.5, .48, .46), wearrough=.38, dirt=.6, noise=.5, noisescale=5, noisecol=(.2, .09, .04))
+    iron = M('hierro', 'rusty_metal_02', size=.55, tint=(.36, .22, .17), sat=1.0, metal=.8, rmul=1.05, bump=.5, wear=.9, wearcol=(.5, .48, .46), wearrough=.38, dirt=.6, noise=.5, noisescale=5, noisecol=(.3, .11, .05))
     steel = M('acero', 'rusty_metal_02', size=.5, tint=(.5, .47, .45), sat=.35, metal=.95, rmul=.75, bump=.25, wear=.8, wearcol=(.75, .74, .72), wearrough=.25, dirt=.5)
-    leather = M('cuero', color=(.2, .068, .03), rough=.42, bumpnoise=.3, bnscale=160, vor=.16, vscale=240, wear=.8, wearcol=(.5, .25, .13), wearrough=.6, dirt=.7, noise=.45, noisescale=6, noisecol=(.2, .06, .025))
+    leather = M('cuero', color=(.13, .048, .024), rough=.42, bumpnoise=.3, bnscale=160, vor=.16, vscale=240, wear=.8, wearcol=(.34, .16, .085), wearrough=.6, dirt=.7, noise=.45, noisescale=6, noisecol=(.2, .06, .025))
     rope = M('cuerda', color=(.42, .29, .15), rough=.9, bumpnoise=.9, bnscale=90, dirt=.6, noise=.4)
     paint = M('pintura', color=(.8, .66, .4), rough=.75, dirt=.3, noise=.5, noisescale=30, noisecol=(.5, .42, .3))
     lens = M('lente', color=(.4, .36, .25), rough=.2, emit=(1, .78, .42), estr=1.0, dirt=.25)
     brass = M('laton', color=(.72, .5, .2), rough=.35, metal=1, wear=.4, wearcol=(.9, .75, .4), dirt=.7, noise=.4, noisescale=14, noisecol=(.25, .2, .1))
+    globo = M('globo', color=(.45, .3, .12), rough=.12, emit=(1, .6, .2), estr=.22, dirt=.2)
+    negro = M('negro', color=(.015, .012, .01), rough=.9, dirt=0)
     flame = M('llama', color=(.35, .16, .04), rough=.4, emit=(1, .55, .16), estr=1.0, dirt=0)
 
     # ---------------- bastidor
@@ -47,7 +52,9 @@ def build():
             nm = 'rueda%d' % (i * 2 + (0 if sx < 0 else 1)); piv[nm] = (sx * .55, y, AZ)
             # perfil de la rueda (radio, x hacia fuera); la pestaña queda por dentro
             pr = [(0, -.075), (.07, -.075), (.075, -.06), (.085, -.058), (.165, -.052), (.215, -.05), (.225, -.044), (.222, -.03), (RW + .004, -.024), (RW, .0), (RW - .004, .05), (RW - .012, .056), (.16, .05), (.15, .03), (.075, .042), (.07, .07), (.045, .078), (0, .078)]
-            lathe([(r, z) for r, z in pr], (sx * .55, y, AZ), (0, sx * PI / 2, 0), steel, n=28, name=nm, part=nm, w=.7)
+            lathe([(r, z) for r, z in pr], (sx * .55, y, AZ), (0, sx * PI / 2, 0), iron, n=28, name=nm, part=nm, w=.7)
+            for k6 in range(6):
+                a6 = k6 * PI / 3 + PI / 6; cyl(.027, .006, (sx * (.55 + .052), y + .185 * math.cos(a6), AZ + .185 * math.sin(a6)), (0, PI / 2, 0), negro, n=12, bev=0, name='agujero', part=nm, w=.5)
             rv = rivets([(sx * (.55 + .046), y + .115 * math.cos(a), AZ + .115 * math.sin(a)) for a in [k * PI / 3 for k in range(6)]], (sx, 0, 0), .011, steel, part=nm)
             # caja de grasa y guardas
             box(.07, .13, .12, (sx * .665, y, AZ + .01), mat=iron, bev=.012, name='caja_grasa', w=.6)
@@ -81,7 +88,7 @@ def build():
 
     # ---------------- costados: tres tramos (delantero, puerta baja, trasero) con tablones horizontales abiertos hacia fuera
     def xs(z): return HW + (z - FL) * math.tan(INC)     # media anchura a la altura z
-    ZT = -.40; ZD = -.64
+    ZT = -.36; ZD = -.64
     tramos = [(.50, Y1, ZT), (-.02, .50, ZD), (Y0, -.02, ZT)]
     for sx in (-1, 1):
         for (ya, yb, zt) in tramos:
@@ -102,6 +109,7 @@ def build():
         o = mk('marco', vs, fs, iron, sharp=35)
         bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bmesh.ops.bevel(bm, geom=[e_ for e_ in bm.edges if e_.calc_length() > .0], offset=.004, segments=1, affect='EDGES'); bm.to_mesh(o.data); bm.free()
         rivets([P[i] + Vector((0, 0, .016)) for i in range(2, len(P) - 2, 3)], (0, 0, 1), .009, iron)
+        pipe([cap(-.26, ZT + .0, .05), cap(-.26, ZT + .075, .05), cap(-.035, ZT + .075, .05), cap(-.035, ZD + .03, .05), cap(.515, ZD + .03, .05), cap(.515, ZT + .075, .05), cap(.74, ZT + .075, .05), cap(.74, ZT + .0, .05)], .02, .06, iron, n=10, fn=6, name='tubo_puerta', w=1.2)
         # flejes verticales por fuera y por dentro, con remaches
         for (y, zt) in [(Y0 + .09, ZT), (-.11, ZT), (.07, ZD), (.41, ZD), (.59, ZT), (Y1 - .09, ZT)][:4] + [(.58, ZT), (Y1 - .07, ZT)]:
             h = zt - FL + .07; zc = FL - .05 + h / 2
@@ -137,15 +145,9 @@ def build():
             rivets([(0, y + sg * .033, z) for z in [FL + h * (j + .5) / 4 for j in range(4)]], (0, sg, 0), .011, iron)
     # faros delanteros
     for sx in (-1, 1):
-        c = (sx * .36, Y1 + .02, -.74)
-        lathe([(.03, 0), (.045, .01), (.075, .05), (.085, .1), (.09, .105), (.09, .125), (.08, .128)], c, (-PI / 2, 0, 0), brass, n=24, name='faro')
-        lathe([(.08, .118), (.06, .132), (0, .14)], c, (-PI / 2, 0, 0), lens, n=24, name='lente_faro', sharp=0)
-    # rótulos pintados
-    text('MADMINE', 'rye', .135, (0, Y1 + .0215, -.545), (PI / 2, 0, PI), paint, ext=.0015, name='rotulo1', w=.8)
-    text('MINING Co.', 'rye', .062, (0, Y1 + .0215, -.66), (PI / 2, 0, PI), paint, ext=.0015, name='rotulo2', w=.8)
-    for sx in (-1, 1):
-        zc = -.55; t = text('No. 7', 'rye', .125, (sx * (xs(zc) + .0425), .86, zc), (0, 0, 0), paint, ext=.0015, name='rotulo_lado', w=.8)
-        t.rotation_euler = (Matrix.Rotation(-sx * INC, 4, 'Y') @ Euler((PI / 2, 0, sx * PI / 2)).to_matrix().to_4x4()).to_euler()
+        c = (sx * .43, Y1 + .02, -.80)
+        lathe([(.02, 0), (.03, .007), (.05, .033), (.057, .066), (.06, .07), (.06, .083), (.053, .085)], c, (-PI / 2, 0, 0), brass, n=24, name='faro')
+        lathe([(.053, .078), (.04, .088), (0, .093)], c, (-PI / 2, 0, 0), lens, n=24, name='lente_faro', sharp=0)
     # asidero delantero (por dentro del frente, a la vista)
     pipe([(-.50, Y1 - .03, ZT - .03), (-.50, Y1 - .10, ZT + .03), (.50, Y1 - .10, ZT + .03), (.50, Y1 - .03, ZT - .03)], .0135, .04, steel, n=10, name='asa_frente', w=1.2)
     for sx in (-1, 1): cyl(.026, .01, (sx * .50, Y1 - .028, ZT - .03), (PI / 2, 0, 0), iron, n=12, bev=.002)
@@ -161,7 +163,8 @@ def build():
         cushion(.535, .50, .085, (sx * .275, -.165, SB + .045), mat=leather, r=.035, puff=.02, name='asiento', w=1.2)
         cushion(.535, .09, .50, (sx * .275, -.47 - .0, -.47), (RB, 0, 0), leather, r=.035, puff=.022, name='respaldo', w=1.2)
         # botones de capitoné
-        rivets([(sx * .275 + dx, -.165 + dy, SB + .1) for dx in (-.12, .12) for dy in (-.11, .11)], (0, 0, 1), .012, brass)
+        rivets([(sx * .275 + dx, -.165 + dy, SB + .1) for dx in (-.15, 0, .15) for dy in (-.14, 0, .14)], (0, 0, 1), .012, leather)
+        rivets([(sx * .275 + dx, -.408 - dz * math.tan(RB), -.47 + dz) for dx in (-.15, 0, .15) for dz in (-.14, 0, .14)], (0, 1, 0), .012, leather)
     box(2 * HW + .02, .035, .60, (0, -.535, -.48), (RB, 0, 0), wood, bev=.006, name='tabla_respaldo')
     tube([(-.60, -.565, -.205), (.60, -.565, -.205)], .022, iron, n=10, name='remate_respaldo')
 
@@ -176,7 +179,7 @@ def build():
         tube([(sx * .09, BY, BZ), (sx * .46, BY, BZ)], .027, leather, n=12, name='funda', part='barra', w=1.6)
 
     # ---------------- arcón trasero con cuerda y farol
-    AY0 = Y0 + .03; AY1 = -.60; AZ1 = -.36
+    AY0 = Y0 + .03; AY1 = -.60; AZ1 = ZT - .03
     for k in range(3):
         zc = FL + (AZ1 - FL) * (k + .5) / 3; box(2 * HW - .03, .035, (AZ1 - FL) / 3 - .005, (0, AY1, zc), mat=wood2, bev=.005, name='arcon_frente')
     for k in range(3):
@@ -185,19 +188,14 @@ def build():
         box(.06, AY1 - AY0 + .1, .012, (x, (AY0 + AY1) / 2 + .01, AZ1 + .024), mat=iron, bev=.003, name='fleje_tapa')
         rivets([(x, AY0 + .02 + (AY1 - AY0) * j / 3, AZ1 + .031) for j in range(4)], (0, 0, 1), .009, iron)
         box(.06, .012, .12, (x, AY1 + .022, AZ1 - .06), mat=iron, bev=.003)
-    box(.09, .016, .08, (0, AY1 + .024, AZ1 - .07), mat=brass, bev=.006, name='cerradura')
-    # rollo de cuerda sobre el arcón (a la derecha)
-    for k in range(4):
-        torus(.105 - k * .004, .017, (.30, (AY0 + AY1) / 2 + .0, AZ1 + .04 + k * .031), (0, 0, k * .7), rope, n=22, m=7, name='cuerda', w=.9)
-    tube(catmull([(.40, -.72, AZ1 + .13), (.47, -.66, AZ1 + .08), (.5, -.62, AZ1 + .03), (.52, -.60, AZ1 - .08)], 5), .016, rope, n=7, name='cabo', w=.9)
-    # farol de queroseno sobre el arcón, a la izquierda, y otro colgado delante a la izquierda (pieza móvil «farol»)
-    lantern((-.36, (AY0 + AY1) / 2, AZ1 + .02), iron, flame)
+    # candil colgado delante a la izquierda (pieza móvil «farol»; la llama de gas la pone el cargador)
     px = -(xs(ZT) + .02); py = Y1 - .06
     pipe([(px, py, ZT), (px, py, .0), (px + .13, py, .08), (px + .2, py, .01)], .014, .06, iron, n=8, name='poste_farol', w=1.2)
     for zz in (ZT - .1, ZT - .3): box(.03, .07, .03, (px + .012, py, zz), mat=iron, bev=.004)
-    hook = (px + .2, py, .0); piv['farol'] = hook
+    hook = (px + .2, py, .0); piv['farol'] = hook; HOOK.append(hook)
     torus(.018, .004, (hook[0], hook[1], hook[2] - .02), (PI / 2, 0, 0), iron, n=12, m=6, part='farol')
-    lantern((hook[0], hook[1], hook[2]), iron, flame, part='farol', hang=True)
+    lantern((hook[0], hook[1], hook[2]), iron, None, part='farol', hang=True)   # sin globo: la llama de gas (cargador) se ve entre las guardas
+    cyl(.012, .03, (hook[0], hook[1], hook[2] - .305 + .095), mat=brass, n=10, bev=.002, name='mechero', part='farol', w=1.3)
     piv['barra'] = hinge
     return piv
 
@@ -209,6 +207,7 @@ if __name__ == '__main__':
     if mode == 'prev':
         previews(TAG, samples=24)
     else:
+        hook_ = HOOK[0]
         objs, glass = finalize(TAG, res=int(mode) if mode.isdigit() else 2048, pivots=piv, emis=True)
-        export(TAG, objs + glass, {'ojo': (.27, 0, 0), 'mevi': ANC[0], 'agarre_mevi': ANC[1], 'agarre': (0, .36, -.43), 'foco_i': (-.36, 1.36, -.74), 'foco_d': (.36, 1.36, -.74)})
+        export(TAG, objs + glass, {'ojo': (.27, 0, 0), 'mevi': ANC[0], 'agarre_mevi': ANC[1], 'agarre': (0, .36, -.43), 'foco_i': (-.43, 1.36, -.80), 'foco_d': (.43, 1.36, -.80), 'llama_farol': (hook_[0], hook_[1], hook_[2] - .305 + .14)})
         bpy.ops.wm.save_as_mainfile(filepath=OUT + TAG + '.blend')
