@@ -199,8 +199,9 @@ def build():
     for sx in (-1, 1): box(.03, .012, .15, (sx * .032, .755, ZE + .06), mat=talla2, bev=.006, name='escudo_ranura', w=.9)
 
     # ---------------- antorchas tiki (llamas = piezas móviles)
-    tor = [(-(HW + .15), .6, .22), ((HW + .15), .6, .22), (-(HW + .12), -1.0, .40), ((HW + .12), -1.0, .40)]
-    for i, (x, y, z) in enumerate(tor):
+    # Josep 08-12: sin antorchas delante (solo las dos de atrás; conservan los nombres llama2 y llama3)
+    tor = [(-(HW + .12), -1.0, .40), ((HW + .12), -1.0, .40)]
+    for i, (x, y, z) in enumerate(tor, 2):
         base = -.40
         bamboo([(x - math.copysign(.06, x), y, base), (x, y, z - .1)], .017, cana, n=8, node=.2, name='antorcha_palo', w=1.2)
         lathe([(.018, -.1), (.03, -.085), (.042, -.02), (.045, 0), (.03, .004), (.02, -.01)], (x, y, z), mat=estera, n=12, name='antorcha_cesta', w=1.2)
