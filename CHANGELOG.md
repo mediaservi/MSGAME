@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v43.3
+- OnRide · **MADMINE**, retoques tras la revisión:
+  - **Vía empalmada en la estación**: el recorrido acababa 2,7 m antes del punto de salida y quedaba un corte de vía. Ahora el final llega exactamente al principio: es un circuito cerrado de verdad y el raíl es continuo por delante y por detrás del andén.
+  - **Topos nuevos**: el topo minero es ahora un personaje de una sola pieza, con piel continua y esqueleto (cuerpo, cabeza, brazos y manos). Los brazos se doblan desde el hombro sin juntas a la vista, mueve las muñecas al saludar y la cabeza sigue a la vagoneta. Ojos más grandes tras las gafas.
+  - **Cascos de colores**: ocho colores vivos (amarillo, rojo, blanco, azul, verde, naranja, morado y turquesa) y pañuelos a juego.
+
 ## v43.2
 - OnRide · **tarjetas del menú de las gafas**: el cartel de cada viaje 3D se enseña entero (antes se recortaba por abajo y se comía su rótulo), el texto de la tarjeta baja con él y la etiqueta «3D · VR» pasa a la franja de texto para no tapar el cartel.
 - OnRide · **descripciones cortas y en mayúsculas** en todos los viajes: VULKAN «ATRAVIESA LA ISLA VOLCÁN», MADMINE «LA MINA ABANDONADA», CYBERTRIP «LA CIUDAD DE NEÓN», WILD WATERS «LA GRUTA DEL KRAKEN», MEVI SKY «VUELA SOBRE LAS NUBES» y CAÑÓN «EL DESIERTO AL SOL».

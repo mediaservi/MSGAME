@@ -97,16 +97,26 @@
     const LUZG = [[.2, .9, 1], [1, .3, .85], [1, .7, .16], [.36, 1, .54]];
 
     /* ---------- los topos mineros ---------- */
-    const CASCOS = [0xf2c230, 0xd8452e, 0xe8e4da, 0x3a78c9, 0x4caf50, 0xff8a1e], PANU = [0xd8452e, 0x3a78c9, 0xf2c230, 0x4caf50, 0xe8e4da];
+    const CASCOS = [0xf7c21a, 0xe23b22, 0xf2efe6, 0x2f7fe0, 0x3fb950, 0xff8a1e, 0x9b4fd6, 0x19b7b0], PANU = [0xd8452e, 0x3a78c9, 0xf2c230, 0x4caf50, 0x9b4fd6];
     const mTopo = (lz, col, emi) => ctx.ilum(new T.MeshStandardMaterial({ vertexColors: true, roughness: .82, color: col === undefined ? 0xffffff : K(col) }), { luz: lz, emi });
     const TOPOS = [];
     /* topo({ lz, esc, casco, panuelo, pico, sinCasco }) → grupo mirando a +z; modo: 'quieto' | 'saluda' | 'salta' | 'pica' | 'toca' | 'palanca' | 'bandera' | 'bombea' */
-    function topo(o) { o = o || {}; const g = new T.Group(); if (!AT.topo_cuerpo) return g; const lz = o.lz || [0, 0, 0], mb = mTopo(lz), mk = (n, m) => { const s = AT['topo_' + n], x = new T.Mesh(s.geometry, m); x.position.copy(s.position); x.quaternion.copy(s.quaternion); return x; };
-      const cu = mk('cuerpo', mb), ca = mk('cabeza', mb), bi = mk('brazoI', mb), bd = mk('brazoD', mb); ca.add(mk('gafas', mb));
-      if (!o.sinCasco) { ca.add(mk('casco', mTopo(lz, o.casco === undefined ? elige(CASCOS) : o.casco)), mk('lampara', mTopo(lz, 0xffffff, 'diffuseColor.rgb*1.6'))); }
-      cu.add(ca, bi, bd, mk('panuelo', mTopo(lz, o.panuelo === undefined ? elige(PANU) : o.panuelo))); g.add(cu); g.scale.setScalar(o.esc || 1.5);
-      const d = g.userData; d.cu = cu; d.ca = ca; d.bi = bi; d.bd = bd; d.f = rnd() * 10; d.modo = o.modo || 'quieto'; d.mira = o.mira !== false; d.y0 = null; d.u = 0;
-      if (o.pico && AT.pico) { const pk = new T.Mesh(AT.pico.geometry, mb); pk.position.set(-.05, -.17, .05); pk.rotation.set(1.25, 0, 0); pk.scale.setScalar(1.15); bd.add(pk); d.pico = pk; }
+    /* el modelo: piel de una pieza con esqueleto (topo.glb) + accesorios rígidos que cuelgan de sus huesos */
+    const TP = {}; if (ctx.topo) ctx.topo.scene.traverse(o => { if (o.isSkinnedMesh) TP.piel = o; else if (o.isMesh) TP[o.name] = o; }); const ABRE = 62 * Math.PI / 180;
+    function topo(o) { o = o || {}; const g = new T.Group(); if (!TP.piel) return g; const lz = o.lz || [0, 0, 0], mb = mTopo(lz), sk = TP.piel.skeleton, H = {}, hs = [];
+      /* copia del esqueleto: cada topo mueve sus propios huesos */
+      sk.bones.forEach(b => { const c = new T.Bone(); c.name = b.name; c.position.copy(b.position); c.quaternion.copy(b.quaternion); c.scale.copy(b.scale); H[b.name] = c; hs.push(c); });
+      sk.bones.forEach(b => { if (b.parent && b.parent.isBone) H[b.parent.name].add(H[b.name]); else g.add(H[b.name]); });
+      /* hombros: un pivote con los ejes del modelo (brazo colgando) y, dentro, el hueso girado desde la pose de brazos abiertos */
+      const hombro = (n, sg) => { const b = H[n], pv = new T.Object3D(); pv.position.copy(b.position); b.parent.add(pv); pv.add(b); b.position.set(0, 0, 0); b.rotation.set(0, 0, -sg * ABRE); return pv; };
+      const cu = H.cuerpo, ca = H.cabeza, bd = hombro('brazoD', -1), bi = hombro('brazoI', 1);
+      const piel = new T.SkinnedMesh(TP.piel.geometry, mb); piel.bind(new T.Skeleton(hs, sk.boneInverses), TP.piel.bindMatrix); g.add(piel);
+      const mk = (n, m, en) => { const x = new T.Mesh(TP['topo_' + n].geometry, m); en.add(x); return x; };
+      mk('cara', mb, ca); mk('gafas', mb, ca);
+      if (!o.sinCasco) { mk('casco', mTopo(lz, o.casco === undefined ? elige(CASCOS) : o.casco), ca); mk('lampara', mTopo(lz, 0xffffff, 'diffuseColor.rgb*1.6'), ca); }
+      mk('panuelo', mTopo(lz, o.panuelo === undefined ? elige(PANU) : o.panuelo), cu); g.scale.setScalar(o.esc || 1.5);
+      const d = g.userData; d.cu = cu; d.ca = ca; d.bi = bi; d.bd = bd; d.md = H.manoD; d.mi = H.manoI; d.piel = piel; d.f = rnd() * 10; d.modo = o.modo || 'quieto'; d.mira = o.mira !== false; d.y0 = null; d.u = 0;
+      if (o.pico && TP.pico) { const pk = new T.Mesh(TP.pico.geometry, mb); pk.position.set(-.05, -.17, .05); pk.rotation.set(1.25, 0, 0); pk.scale.setScalar(1.15); bd.add(pk); d.pico = pk; }
       TOPOS.push(g); return g; }
     const qh = new T.Quaternion();
     function mueveTopo(g, dt, t) { const d = g.userData, f = d.f, cu = d.cu, bi = d.bi, bd = d.bd; if (!cu) return; if (d.y0 === null) d.y0 = g.position.y; let salto = 0, bx = 0, bz = 0;
@@ -120,6 +130,7 @@
         case 'bandera': bd.rotation.set(-2.6, 0, .7 * Math.sin(t * 13 + f)); bi.rotation.set(-2.6, 0, -.7 * Math.sin(t * 13 + f + 1)); salto = .06 * Math.abs(Math.sin(t * 9 + f)); break;
         case 'bombea': { const k = Math.sin(t * 6 + (d.fb || 0)); bd.rotation.set(-1.5 - k * .55, 0, -.2); bi.rotation.set(-1.5 - k * .55, 0, .2); bx = .12 - k * .16; break; }
         default: bd.rotation.set(.12 * Math.sin(t * 1.7 + f), 0, 0); bi.rotation.set(-.12 * Math.sin(t * 1.7 + f), 0, 0); }
+      if (d.md) { const w = d.modo === 'saluda' ? .45 * Math.sin(t * 9 + f + .8) : d.modo === 'salta' || d.modo === 'bandera' ? .3 * Math.sin(t * 10.4 + f) : .08 * Math.sin(t * 2.1 + f); d.md.rotation.set(0, 0, w); d.mi.rotation.set(0, 0, d.modo === 'saluda' ? .05 : -w); }
       cu.rotation.set(bx, 0, bz); cu.scale.y = 1 + .02 * Math.sin(t * 2.6 + f); g.position.y = d.y0 + salto * g.scale.y;
       /* la cabeza sigue a la vagoneta (quien viaja está en el origen de la escena) */
       if (d.mira) { g.worldToLocal(v1.copy(CERO)); const dist = v1.length(), yaw = cl(Math.atan2(v1.x, v1.z), -1.35, 1.35), cab = cl(Math.atan2(v1.y - .5, Math.hypot(v1.x, v1.z)), -.5, .6), k = dist < 40 / g.scale.y ? 1 : 0;
@@ -223,7 +234,7 @@
       { const a = base(-1.2, 3.6), b = base(1.6, 4.6), d = v3.subVectors(b, a).setY(0).normalize().clone(), n = new T.Vector3(-d.z, 0, d.x), top0 = a.clone().setY(a.y + 2.0), top1 = b.clone().setY(b.y + 2.0); A.v(top0.clone().addScaledVector(d, -.2), top1.clone().addScaledVector(d, .2), .08); [a, b].forEach(q => A.v(q, q.clone().setY(q.y + 2.05), .09));
         const po = []; [-1, 1].forEach(sg => { const p0 = a.clone().addScaledVector(n, sg * 1.5), p1 = b.clone().addScaledVector(n, sg * 1.5); po.push(...top0.toArray(), ...p0.toArray(), ...p1.toArray(), ...top0.toArray(), ...p1.toArray(), ...top1.toArray()); });
         const ge = new T.BufferGeometry(); ge.setAttribute('position', new T.Float32BufferAttribute(po, 3)); ge.setAttribute('uv', new T.Float32BufferAttribute([0, 1, 0, 0, 1.5, 0, 0, 1, 1.5, 0, 1.5, 1, 0, 1, 0, 0, 1.5, 0, 0, 1, 1.5, 0, 1.5, 1], 2)); ge.computeVertexNormals(); g.add(new T.Mesh(ge, mat('tierra', lz, { color: K(0xe6d6ae), doble: 1 }))); const fo = [...top1.toArray(), ...b.clone().addScaledVector(n, 1.5).toArray(), ...b.clone().addScaledVector(n, -1.5).toArray()], g3 = new T.BufferGeometry(); g3.setAttribute('position', new T.Float32BufferAttribute(fo, 3)); g3.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(6), 2)); g3.computeVertexNormals(); g.add(new T.Mesh(g3, mat(null, lz, { color: K(0x6f6046), rug: 1, doble: 1 }))); }
-      const tp = topo({ lz, casco: 0xe8e4da, panuelo: 0x3a78c9, esc: 1.5, modo: 'toca' }); { const p = base(-1.9, .6); tp.position.copy(p).setY(p.y + .62); tp.rotation.y = giroY(k, 1.9); g.add(tp); const u = suelto('ukelele', lz); u.scale.setScalar(1.1); u.position.set(.02, .22, .2); u.rotation.set(.2, 0, -1.15); tp.userData.cu.add(u); }
+      const tp = topo({ lz, casco: 0xe8e4da, panuelo: 0x3a78c9, esc: 1.5, modo: 'toca' }); { const p = base(-1.9, .6); tp.position.copy(p).setY(p.y + .62); tp.rotation.y = giroY(k, 1.9); g.add(tp); const u = suelto('ukelele', lz); u.scale.setScalar(1.1); u.position.set(.02, .13, .2); u.rotation.set(.2, 0, -1.15); tp.userData.cu.add(u); }
       { const p = base(-.6, 2.6); const gm = Gemas(g); gm.pon(p.clone().setY(p.y + .7), UP, .7); gm.pon(base(.9, 2.4), UP, .9, 2); gm.cierra(); }
       L.cierra(); A.cierra(); pu.cierra(); ph.cierra();
       let tn = 0, nn = 0; const ESCALA = [392, 440, 523, 587, 659, 784, 659, 587, 523, 440];
