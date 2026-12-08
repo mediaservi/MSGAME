@@ -364,6 +364,8 @@ function abre(id){$(id).classList.add('ver');const f=$(id).querySelector('button
 function cierra(){document.querySelectorAll('.capa.ver').forEach(c=>c.classList.remove('ver'));}
 document.addEventListener('click',e=>{if(e.target.closest('[data-cerrar]'))cierra();if(e.target.classList.contains('capa'))cierra();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('capaMundo')){cierraMundo();return;}if(e.key==='Escape'){if($('#sala').classList.contains('ver'))para();else cierra();}});
+/* dentro de MSGAME, Escape y la ✕ del marco preguntan aquí: de un viaje (o de un vídeo o una ventana) se vuelve al menú de OnRide (en las gafas, a su menú; desde él, fuera de las gafas) y se contesta true; desde el menú, false y el marco sale al videoclub */
+window.ORATRAS=()=>{try{if(VR){const H=(window.ORXR&&ORXR.activo)||VR;if(H.fase&&H.fase!=='menu'&&H.menu)H.menu();else VR.fin();return true;}if(document.getElementById('capaMundo')){cierraMundo();return true;}if($('#sala').classList.contains('ver')){para();return true;}if(document.querySelector('.capa.ver')){cierra();return true;}}catch(e){console.warn('atrás',e);}return false;};
 function abreAsientos(a){
   actual=a; const ult=LS.g('ultimo',{})[a.id];
   $('#tAsientos').textContent=a.nombre; $('#sAsientos').textContent=`${BANDERA[a.pais]||''} ${a.parque}${a.ciudad?' · '+a.ciudad:''}`;

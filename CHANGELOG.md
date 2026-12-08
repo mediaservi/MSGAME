@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v45.9
+- OnRide · **salir de un viaje vuelve al menú de OnRide**: Escape, la ✕ (cualquiera de las dos) y el botón «atrás» del mando de la tele ya no sacan al videoclub desde dentro de un viaje, de un vídeo o de una ventana; solo desde el menú de OnRide se sale al cartucho. En las gafas, de un viaje se vuelve a su menú.
+
 ## v45.8
 - OnRide · **WILD WATERS**, la cámara del tesoro:
   - **Oro de metal**: los montones, el ídolo, los cofres y los monos dorados de las ruinas reflejan las antorchas, el farol de la barca y el sol, con el brillo blanco en el canto y destellos que se encienden y se apagan.
