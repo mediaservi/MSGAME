@@ -1,5 +1,15 @@
 # MSGAME · historial de cambios
 
+## v43.0
+- OnRide · nuevo viaje **CYBERTRIP** («A TODA LUZ POR LA CIUDAD DE NEÓN»), 3 min 21 s en moto a reacción con sidecar por una ciudad futurista de noche, en circuito cerrado (se sale y se vuelve a la misma terminal) y con Mevi sentada a tu lado:
+  - **Terminal y lanzamiento**: andenes con robots que te despiden, marcador con cuenta atrás 3, 2, 1 y disparo por un tubo de anillos de luz.
+  - **Avenida y plaza**: picado entre rascacielos con ventanas encendidas, rótulos de neón a los dos lados, tráfico de coches voladores en sus carriles, calles mojadas que reflejan la ciudad, el globo holográfico de la plaza y un dragón de neón que te sobrevuela.
+  - **Mercado y taller**: puestos con farolillos, chorros de vapor, robots que saludan y bailan, brazos soldadores que sueltan chispas y un robot gigante que te sigue con la cabeza y alarga la mano.
+  - **Portal y ciberespacio**: túnel de datos con cubos de luz que giran alrededor y destello al entrar y al salir.
+  - **Bahía y megatorre**: medusas luminosas sobre el agua, peces que saltan por encima de la moto con su salpicadura, fuegos artificiales reflejados, enjambres de drones que te escoltan y subida en hélice a la torre de anillos, que late con la música.
+  - Nada cruza ni toca la vía (comprobado en 3015 posiciones del recorrido). Todo se genera por código al abrir, sin descargas grandes.
+- **Música y sonido de CYBERTRIP**: entrada, tema y final propios, megafonía en la terminal, carga y lanzamiento, portal, gentío en la plaza y el mercado, frenada y aplausos al llegar (créditos en `packs/onride/CREDITOS-MUSICA.md`).
+
 ## v42.9
 - OnRide · nuevo viaje **WILD WATERS** («LA GRAN CASCADA Y LA GRUTA DEL KRAKEN»), 3 min 50 s en una barca de dos plazas que alterna raíl y agua, en circuito cerrado (se sale y se vuelve al mismo embarcadero) y con Mevi sentada a tu lado:
   - **Embarcadero y río de la selva**: estación de madera y paja con su rótulo, mapa del tesoro y loros; rampa y primer chapuzón; nenúfares, mariposas, guacamayos, capibaras, monos que se columpian en lianas, bancos de peces que saltan por encima de la proa, un puente de cuerda con monos (uno deja caer un coco al agua), un ídolo de piedra que escupe un chorro por encima de la barca y cocodrilos (uno se lanza desde la orilla).

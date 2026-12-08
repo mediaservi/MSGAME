@@ -1,7 +1,6 @@
 {
  "titulo": "CYBERTRIP",
  "vol": 0.8,
- "pendiente": "el viaje aún no existe",
  "intro": {
   "t": "Abstract Powerful Intro",
   "a": "SoulProdMusic",
@@ -29,10 +28,69 @@
   {
    "f": "fx-noticia.m4a",
    "dur": 10.392,
-   "en": null,
-   "vol": 0.8,
-   "nota": "aviso o cambio de escena"
+   "en": 0.3,
+   "vol": 0.45,
+   "nota": "megafonía de la terminal"
+  },
+  {
+   "f": "fx-carga.m4a",
+   "dur": 4.388,
+   "en": 11.4,
+   "vol": 0.6,
+   "o": "buzón FX",
+   "nota": "carga del tubo de lanzamiento (sale en 15,7)"
+  },
+  {
+   "f": "fx-whoosh.m4a",
+   "dur": 1.757,
+   "en": 15.6,
+   "vol": 0.7,
+   "o": "buzón FX",
+   "nota": "lanzamiento"
+  },
+  {
+   "f": "fx-portal.m4a",
+   "dur": 1.97,
+   "en": 112.0,
+   "vol": 0.6,
+   "nota": "entra en el portal"
+  },
+  {
+   "f": "fx-whoosh.m4a",
+   "dur": 1.757,
+   "en": 124.9,
+   "vol": 0.7,
+   "o": "buzón FX",
+   "nota": "sale del ciberespacio"
+  },
+  {
+   "f": "../../fx/fx-frenos.m4a",
+   "dur": 4.5,
+   "en": 189.6,
+   "vol": 0.4,
+   "o": "buzón FX"
+  },
+  {
+   "f": "../../fx/fx-llegada.m4a",
+   "dur": 6.873,
+   "en": -4,
+   "vol": 0.5,
+   "o": "buzón FX"
   }
  ],
- "creditos": "Pixabay (licencia de contenido de Pixabay)"
+ "creditos": "Pixabay (licencia de contenido de Pixabay)",
+ "amb": [
+  {
+   "lazo": [
+    0,
+    10.5
+   ],
+   "f": "amb-gentio.m4a",
+   "dur": 10.5,
+   "desde": 52,
+   "hasta": 92,
+   "vol": 0.3,
+   "nota": "plaza y mercado"
+  }
+ ]
 }

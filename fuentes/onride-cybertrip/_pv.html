@@ -1,0 +1,13 @@
+<!doctype html><html><head><style>@font-face{font-family:Russo;src:url(../fuentes/russo-one.woff2) format('woff2')}@font-face{font-family:Audiowide;src:url(../fuentes/audiowide.woff2) format('woff2')}</style></head><body style="margin:0;background:#000;overflow:hidden"><span style="font-family:Russo;position:absolute;opacity:0">.</span><script src="../lib/three.min.js"></script>
+<script src="onride-xr.js"></script><script src="onride-mundos.js"></script><script src="onride-vehiculos.js"></script><script src="onride-madmine.js"></script><script src="onride-cybertrip.js"></script>
+<script>
+/* banco de pruebas de CYBERTRIP: copiar a borradores/, servir el repositorio desde la raíz y, en la consola, foto(segundo, giro, cabeceo, campo, dt). ?sinmevi=1 y ?sinveh=1 quitan a Mevi y la moto */
+const q=new URLSearchParams(location.search),T=THREE,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.outputEncoding=T.sRGBEncoding;R.setPixelRatio(1);document.body.appendChild(R.domElement);
+const cam=new T.PerspectiveCamera(+q.get('fov')||80,1,.05,2000),S=new T.Scene();function mide(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}mide();
+window.errores=[];addEventListener('error',e=>errores.push(e.message));const ce=console.error;console.error=function(){errores.push([].join.call(arguments,' ').slice(0,600));ce.apply(console,arguments);};
+if(q.get('sinveh'))ORMUNDOS.cybertrip.CFG.vehiculo=null;
+document.fonts.load('900 40px Russo').then(()=>{const t0=performance.now();const M=ORMUNDOS.monta('cybertrip',S,{raiz:'../',R,cam,mevi:q.get('sinmevi')?null:(C=>ORXR.mevi(C,{raiz:'../',halo:false}))});window.M=M;window.tMonta=performance.now()-t0;M.ctrl.pause();
+window.foto=(t,yaw,pit,fov,dt)=>{M.ctrl.currentTime=t;cam.fov=fov||80;cam.updateProjectionMatrix();if(dt){M.ctrl.currentTime=Math.max(0,t-dt);M.ctrl.play();for(let i=0;i<Math.round(dt*30);i++)M.avanza(1/30,null);M.ctrl.pause();}M.avanza(0,null);cam.rotation.set((pit||0)*Math.PI/180,(yaw||0)*Math.PI/180,0,'YXZ');R.render(S,cam);return R.info.render;};
+window.listo=1;});
+window.R=R;window.S=S;window.cam=cam;
+</script></body></html>

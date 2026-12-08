@@ -187,9 +187,12 @@ x, g = carga(fuente('CYBERTRIP', 'abstract-powerful-intro'), MUS); a = recorta_s
 intro = pista(d, 'intro.m4a', fundido(x[int(a * SR):int(21.5 * SR)], sal=1.2), 128, t='Abstract Powerful Intro', a='SoulProdMusic')
 dur, out = musica_tema(d, 'durante', fuente('CYBERTRIP', 'synth-runner'), None, (10, 20), (40, 56), 101.5, sal_outro=2.5, fin_max=95)
 fx_not = corte(d, 'fx-noticia.m4a', fuente('CYBERTRIP', 'cyber-news'), FXL + 3, sal=.4, kb=128)
-escribe(d, {'titulo': 'CYBERTRIP', 'vol': .8, 'pendiente': 'el viaje aún no existe',
+# v43.0 · el viaje ya existe (borradores/onride-cybertrip.js, 201 s): megafonía en la terminal, portal en el segundo 112 y gentío en la plaza y el mercado.
+# fx-portal.m4a y amb-gentio.m4a salen de la biblioteca común (packs/comun/fx: portal.mp3 y gentio.mp3; ver fuentes/onride-cybertrip/LEEME.md); los demás efectos llevan la marca del buzón FX y escribe() los conserva
+escribe(d, {'titulo': 'CYBERTRIP', 'vol': .8,
   'intro': intro, 'durante': dict(dur, t='Synth Runner', a='Dimmysad', pegado=False), 'outro': dict(out, t='Synth Runner', a='Dimmysad'),
-  'fx': [dict(fx_not, en=None, vol=.8, nota='aviso o cambio de escena')], 'creditos': CR})
+  'fx': [dict(fx_not, en=.3, vol=.45, nota='megafonía de la terminal'), dict(f='fx-portal.m4a', dur=1.97, en=112.0, vol=.6, nota='entra en el portal')],
+  'amb': [dict(lazo=[0, 10.5], f='amb-gentio.m4a', dur=10.5, desde=52, hasta=92, vol=.3, nota='plaza y mercado')], 'creditos': CR})
 
 # ---------------- WILD WATERS (sin viaje todavía) ----------------
 d = os.path.join(P, 'wildwaters/musica')

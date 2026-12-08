@@ -1,0 +1,20 @@
+import { createRequire } from 'module'; const require = createRequire('/opt/node-tools/node_modules/'); const { chromium } = require('playwright');
+import fs from 'fs'; import path from 'path';
+const raiz=process.cwd();
+const mime={'.html':'text/html','.js':'application/javascript','.json':'application/json','.glb':'model/gltf-binary','.wasm':'application/wasm','.woff2':'font/woff2','.png':'image/png','.ktx2':'image/ktx2'};
+const b = await chromium.launch({ args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport:{width:320,height:200} });
+await p.route('http://x/**', r => { const u=new URL(r.request().url()); const f=path.join(raiz, decodeURIComponent(u.pathname)); if(fs.existsSync(f)&&fs.statSync(f).isFile()) r.fulfill({body:fs.readFileSync(f),contentType:mime[path.extname(f)]||'application/octet-stream'}); else r.fulfill({status:404,body:''}); });
+p.on('pageerror', e => console.log('PAGEERROR '+e.message));
+await p.goto('http://x/borradores/_pv_ct.html?sinmevi=1&sinveh=1'); await p.waitForFunction('window.listo===1', null, {timeout:45000});
+const [t0,t1]=(process.argv[2]||'0,999').split(',').map(Number);
+const res = await p.evaluate(([t0,t1])=>{ const T=THREE, OX=.27, dt=1/15, rc=new T.Raycaster(), o=new T.Vector3(), d=new T.Vector3(0,0,-1), hits={}, inv=new T.Matrix4();
+  const W=S.children.find(c=>c.type==='Group'&&c.matrixAutoUpdate===false); const lista=[]; W.traverse(m=>{ if(m.isMesh&&!(m.geometry.type==='SphereGeometry'&&m.geometry.parameters.radius>500)) lista.push(m); });
+  S.traverse(m=>{ if(m.material) m.material.side=T.DoubleSide; });
+  M.ctrl.currentTime=t0; M.ctrl.play(); let n=0; const dur=Math.min(M.dur,t1);
+  for(let t=t0;t<dur;t+=dt){ M.avanza(dt,null); S.updateMatrixWorld(true); const far=1.0+2.3+M.est.v*dt; n++;
+    const vis=lista.filter(m=>{ let a=m; while(a){ if(!a.visible) return false; a=a.parent; } return true; });
+    for(let ix=0;ix<7;ix++) for(let iy=0;iy<6;iy++){ o.set(-OX-1.2+ix*.4, -1.0+iy*.4, 1.0); rc.set(o,d); rc.far=far; const h=rc.intersectObjects(vis,false);
+      for(const k of h){ const m=k.object, id=m.uuid; if(!hits[id]) hits[id]={n:0,tipo:m.geometry.type,nom:m.name,inst:m.isInstancedMesh?m.count:0,t:+t.toFixed(2),s:+M.est.s.toFixed(1),p:[+k.point.x.toFixed(2),+k.point.y.toFixed(2),+k.point.z.toFixed(2)],ii:k.instanceId,par:m.geometry.parameters?JSON.stringify(m.geometry.parameters).slice(0,120):'',tris:(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3,ts:[]}; const H=hits[id]; H.n++; const tr=Math.round(t); if(H.ts[H.ts.length-1]!==tr&&H.ts.length<40) H.ts.push(tr); } } }
+  return {n,mallas:lista.length,hits:Object.values(hits)}; },[t0,t1]);
+console.log(JSON.stringify(res,null,1)); await b.close();
