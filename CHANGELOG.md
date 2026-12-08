@@ -1,5 +1,12 @@
 # MSGAME · historial de cambios
 
+## v43.8
+- OnRide · **MEVI SKY** con el ambiente de su cartel:
+  - **Amanecer pastel**: cielo de lavanda arriba a melocotón y rosa en el horizonte, sol bajo y cálido, y mar de nubes doradas y rosadas.
+  - **Islas sobre nube**: las islas flotantes ya no tienen base de roca; se apoyan en nubes algodonosas.
+  - **Casitas de tejado naranja** de teja y **molino de aspas rojas** con caperuza roja.
+  - **Globos de rayas pastel**, **ballenas azul lavanda** de vientre claro y **gaviotas blancas**.
+
 ## v43.7
 - OnRide · **VULKAN**: la gruta y las galerías cambian los cristales de colores por **flora luminiscente** propia (las gemas quedan para MADMINE): corros de setas de sombrero moteado con las laminillas encendidas, cortinas de zarcillos que cuelgan del techo con pulsos de luz que bajan, hongos de repisa en las paredes, manchas de liquen y esporas flotando. Todo late despacio y se aviva cuando pasas cerca; nada invade el paso del buggy.
 
