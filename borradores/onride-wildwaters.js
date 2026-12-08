@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '45.8', ID = 'wildwaters', TAU = Math.PI * 2;
+  const VER = '46.4', ID = 'wildwaters', TAU = Math.PI * 2;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const AG = .92;      /* altura de los ojos sobre el agua cuando la barca flota */
   const VIA = 1.25;    /* altura de los ojos sobre el raíl (convenio de los vehículos) */
@@ -338,12 +338,12 @@ for(int i=0;i<6;i++){vec3 l=normalize(uLz[i].xyz-vP);float at=max(0.,1.-length(u
 col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),.93);
 #else
 vec3 refl=mix(cieloDe(r),vec3(.045,.15,.05)*1.3,(1.-vA.y)*.6);
-vec3 somero=mix(vec3(.13,.30,.10),vec3(.07,.58,.50),vA.y),hondo=mix(vec3(.012,.075,.035),vec3(.006,.07,.16),vA.y);
+vec3 somero=mix(vec3(.13,.30,.10),vec3(.07,.58,.50),vA.y),hondo=mix(vec3(.012,.075,.035),vec3(.008,.17,.24),vA.y);
 vec3 col=mix(mix(somero,hondo,h)*1.9,refl,fr)+${SOLC}*pow(max(dot(r,uSol),0.),420.)*14.*mix(.25,1.,vA.y);
 float ru=texture2D(tOla,p*.21+c1*1.6).z;float ori=smoothstep(.5,0.,vA.x)*smoothstep(.3,.7,ru+sin(vA.x*14.-uT*1.5)*.25);
 #ifdef RIO
 float ray=texture2D(tOla,vec2(p.x*.19,p.y*.03)+c1*.4).z*texture2D(tOla,vec2(p.x*.07+.3,p.y*.012)+c2*.25).w;
-float esp=clamp(smoothstep(.56,.8,o1.z*.5+o2.z*.5+vA.z*.3)*(.35+vA.z)+smoothstep(.2,.42,ray)*(.3+vA.z*.5)+ori*.6,0.,1.);
+float esp=clamp(smoothstep(.56,.8,o1.z*.5+o2.z*.5+vA.z*.3)*(.35+vA.z)+smoothstep(.2,.42,ray)*(.3+vA.z*.5)+ori*.6,0.,1.);esp=min(esp,.22+.78*smoothstep(.16,.46,ray+o1.z*.22));
 #else
 float esp=clamp(ori*.75+vA.z*smoothstep(.42,.95,ru*.75+o2.z*.45+vA.z*.28),0.,1.);
 #endif
@@ -424,14 +424,14 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     farolC.position.set(.2, .55, -1.3); grutaC.position.set(0, -.2, -3); C.add(hemiC, solC, solC.target, farolC, grutaC);
 
     /* --- registro de lo que se oculta cuando queda lejos (por celdas de terreno) --- */
-    const VIS = [];   /* { o, x, z, r, cueva } */
+    const VIS = [], HONDO = 46, porCerca = (a, b) => a.dq / (a.r * a.r) - b.dq / (b.r * b.r); let GRU = null;   /* { o, x, z, r, cueva } */
     const pon = (o, x, z, r, cueva) => { W.add(o); if (x !== undefined) VIS.push({ o, x, z, r: r || 30, cueva: cueva ? 1 : 0 }); return o; };
     const CELDA = 56; const v1 = V3(0, 0, 0), v2 = V3(0, 0, 0), qq = new T.Quaternion(), eu = new T.Euler(), m4 = new T.Matrix4(), colT = new T.Color();
     /* reparte una lista de [x, y, z, giro, azar] en mallas instanciadas por celda. fn(o) → { e, ey, rx, rz, dy }; color(o) → [r, g, b] */
-    function siembra(lista, geo, mate, fn, color, cueva, alcance, celda) { const por = new Map(), CE = celda || CELDA; lista.forEach(o => { const k = Math.floor(o[0] / CE) + ',' + Math.floor(o[2] / CE); if (!por.has(k)) por.set(k, []); por.get(k).push(o); });
+    function siembra(lista, geo, mate, fn, color, cueva, alcance, celda, desde) { const por = new Map(), CE = celda || CELDA; lista.forEach(o => { const k = Math.floor(o[0] / CE) + ',' + Math.floor(o[2] / CE); if (!por.has(k)) por.set(k, []); por.get(k).push(o); });
       por.forEach(ls => { const im = new T.InstancedMesh(geo, mate, ls.length); im.frustumCulled = false; let cx = 0, cz = 0;
         ls.forEach((o, i) => { const r = fn ? fn(o) : { e: 1 }; eu.set(r.rx || 0, o[3], r.rz || 0); qq.setFromEuler(eu); m4.compose(v1.set(o[0], o[1] + (r.dy || 0), o[2]), qq, v2.set(r.e, r.ey || r.e, r.ez || r.e)); im.setMatrixAt(i, m4); if (color) { const cc = color(o); im.setColorAt(i, colT.setRGB(cc[0], cc[1], cc[2])); } cx += o[0]; cz += o[2]; });
-        cx /= ls.length; cz /= ls.length; let rad = 0; ls.forEach(o => { rad = Math.max(rad, Math.hypot(o[0] - cx, o[2] - cz)); }); im.instanceMatrix.needsUpdate = true; pon(im, cx, cz, rad + 14, cueva); if (alcance) VIS[VIS.length - 1].alc = alcance; }); }
+        cx /= ls.length; cz /= ls.length; let rad = 0; ls.forEach(o => { rad = Math.max(rad, Math.hypot(o[0] - cx, o[2] - cz)); }); im.instanceMatrix.needsUpdate = true; pon(im, cx, cz, rad + 14, cueva); if (alcance) VIS[VIS.length - 1].alc = alcance; if (desde) VIS[VIS.length - 1].min = desde; }); }
 
     /* --- luces de la gruta: se pasan al sombreado las seis más cercanas --- */
     const LUCES = [];   /* { p: Vector3, c: [r, g, b], r, pulso, f, k } */
@@ -494,12 +494,18 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       const par = n => Promise.all([ktx(n + '_1'), ktx(n + '_2')]);
       const glb = u => new Promise((ok, ko) => new T.GLTFLoader().load(BV + u + q, ok, undefined, ko));
       const NOM = ['hojas', 'arena', 'musgo', 'rocaA'], UNO = ['costa_1', 'palma_1', 'bambu_1', 'paja_1', 'madera_1', 'hierro_1', 'roca_1', 'arbol_tronco_1', 'arbol_ramas_1', 'arbol_hojas_1', 'helecho_1', 'calatea_1', 'anturio_1', 'pachira_hojas_1', 'pachira_tronco_1', 'barril1_1', 'caja_1', 'farol_1'];
-      let res; try { res = await Promise.all([glb('isla-atrezo.glb'), glb('atrezo.glb'), new Promise((ok, ko) => new T.TextureLoader().load(BV + 'cielo.jpg' + q, ok, undefined, ko))].concat(NOM.map(par), UNO.map(ktx))); }
+      let res; try { res = await Promise.all([glb('isla-atrezo.glb'), glb('atrezo.glb'), null].concat(NOM.map(par), UNO.map(ktx))); }
       finally { KL.dispose(); if (rP) { rP.dispose(); if (rP.forceContextLoss) rP.forceContextLoss(); } }
-      if (fin) return;
+      /* si se salió mientras cargaba, lo que ha llegado después se suelta aquí */
+      if (fin) { tira.forEach(t => t.dispose()); tira.length = 0; if (res) { [res[0], res[1]].forEach(gl => gl && gl.scene.traverse(o => { if (o.isMesh) o.geometry.dispose(); })); } return; }
       const TX = {}; NOM.forEach((n, i) => { TX[n] = res[3 + i]; }); UNO.forEach((n, i) => { TX[n.replace(/_1$/, '')] = res[3 + NOM.length + i]; });
       const piezas = {}; [res[0], res[1]].forEach(gl => gl.scene.traverse(o => { if (o.isMesh) { piezas[o.name] = o.geometry; geos.push(o.geometry); } }));
-      const cielo = res[2]; cielo.wrapS = T.RepeatWrapping; cielo.wrapT = T.ClampToEdgeWrapping; cielo.minFilter = cielo.magFilter = T.LinearFilter; cielo.generateMipmaps = false; cielo.encoding = T.LinearEncoding; tira.push(cielo); UG.tCielo.value = cielo;
+      /* el cielo del viaje: mediodía tropical pintado aquí mismo (azul hondo arriba, calima clara en el horizonte, cúmulos y el resplandor del sol) */
+      const cielo = lienzo(T, 1024, 384, (x, w, h) => { const im = x.createImageData(w, h), d = im.data, uS = .595, eS = Math.asin(cl(solV.y, -1, 1)) / 1.5708;
+        for (let j = 0; j < h; j++) { const el = cl(1 - (j / h) / .909, 0, 1), k1 = ss(0, .22, el), k2 = ss(.15, 1, el), b0 = [mz(206, 120, k1), mz(234, 184, k1), mz(240, 236, k1)], bs = [mz(b0[0], 34, k2), mz(b0[1], 104, k2), mz(b0[2], 204, k2)], yy = 2.6 / (el + .22), hz = ss(.015, .12, el) * (1 - ss(.42, .8, el));
+          for (let i = 0; i < w; i++) { const u = i / w, n = fbm(u * 8, yy, 811, 5, 8), n2 = fbm(u * 8 + .11, yy - .16, 811, 4, 8), den = ss(.5, .68, n) * hz, luzN = cl(.72 + (n - n2) * 3.2 + (n - .5) * .5, .55, 1);
+            let du = Math.abs(u - uS); du = Math.min(du, 1 - du); const sol = Math.exp(-((du * 7) ** 2 + ((el - eS) * 3.2) ** 2)), o = (j * w + i) * 4;
+            d[o] = cl(mz(bs[0], 252 * luzN, den) + sol * 70, 0, 255); d[o + 1] = cl(mz(bs[1], 252 * luzN, den) + sol * 58, 0, 255); d[o + 2] = cl(mz(bs[2], 254 * mz(luzN, 1, .15), den) + sol * 34, 0, 255); d[o + 3] = 255; } } x.putImageData(im, 0, 0); }); cielo.anisotropy = 1; cielo.wrapS = T.RepeatWrapping; cielo.wrapT = T.ClampToEdgeWrapping; cielo.minFilter = cielo.magFilter = T.LinearFilter; cielo.generateMipmaps = false; cielo.encoding = T.LinearEncoding; tira.push(cielo); UG.tCielo.value = cielo;
 
       /* --- textura de olas: relieve (xy), y dos ruidos (z, w), sin costura --- */
       { const N = 256, Hh = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) Hh[j * N + i] = fbm(i / N * 6, j / N * 6, 91, 5, 6);
@@ -553,7 +559,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
               pos.push(x, y, z); dia.push(Math.exp(-Math.max(0, R.dentro[ii]) / 11) * (i < R.g0 || i > R.g1 ? 1 : 1)); }
           if (nr) { const a0 = (nr - 1) * (NA + 1), b0 = nr * (NA + 1); for (let a = 0; a < NA; a++) idx.push(a0 + a, a0 + a + 1, b0 + a, a0 + a + 1, b0 + a + 1, b0 + a); } nr++; }
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('aDia', new T.Float32BufferAttribute(dia, 1)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
-        /* las normales miran hacia dentro */ const nn = g.attributes.normal; for (let i = 0; i < nn.count; i++) nn.setXYZ(i, -nn.getX(i), -nn.getY(i), -nn.getZ(i)); geos.push(g); const m = new T.Mesh(g, mGruta); m.frustumCulled = false; W.add(m); }
+        /* las normales miran hacia dentro */ const nn = g.attributes.normal; for (let i = 0; i < nn.count; i++) nn.setXYZ(i, -nn.getX(i), -nn.getY(i), -nn.getZ(i)); geos.push(g); const m = new T.Mesh(g, mGruta); m.frustumCulled = false; W.add(m); GRU = m; }
 
       /* --- agua --- */
       const mAgua = mat(AGUA_V, AGUA_F, {}, { transparent: true }), mRio = mat(AGUA_V, AGUA_F, {}, { transparent: true, defines: { RIO: 1 } }), mAguaG = mat(AGUA_V, AGUA_F, {}, { transparent: true, defines: { CUEVA: 1 } });
@@ -563,7 +569,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
           if (nr) { const a0 = (nr - 1) * (NL + 1), b0 = nr * (NL + 1); for (let a = 0; a < NL; a++) idx.push(a0 + a, a0 + a + 1, b0 + a, a0 + a + 1, b0 + a + 1, b0 + a); } nr++; }
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aAgua', new T.Float32BufferAttribute(ag, 3)); g.setIndex(idx); geos.push(g); const m = new T.Mesh(g, mate); m.frustumCulled = false; m.renderOrder = orden || 2; W.add(m); return m; };
       let r0 = -1, r1 = -1, c0 = -1, c1 = -1; for (let i = 0; i < R.N; i++) { if (R.zona[i] === 2) { if (r0 < 0) r0 = i; r1 = i; } if (R.zona[i] === 3) { if (c0 < 0) c0 = i; c1 = i; } }
-      const AGUAS = { rio: cinta(r0 - 10, c0 + 4, 8, i => ({ w: (R.ancho[cl(i, r0, r1)] || 7) * 1.35 + (i > r1 - 14 ? (i - r1 + 14) * .9 : 0), y: i > r0 + 4 && i < R.N ? Math.min(ALTO, R.P[i].y - AG / Math.max(.5, Math.hypot(R.F[i].x, R.F[i].z))) : ALTO, tinte: .72, esp: .2 + .4 * ss(r1 - 26, r1, i) }), mRio),
+      const AGUAS = { rio: cinta(r0 - 10, c0 + 4, 8, i => ({ w: (R.ancho[cl(i, r0, r1)] || 7) * 1.35 + (i > r1 - 14 ? (i - r1 + 14) * .9 : 0), y: i > r0 + 4 && i < R.N ? Math.min(ALTO, R.P[i].y - AG / Math.max(.5, Math.hypot(R.F[i].x, R.F[i].z))) : ALTO, tinte: .72, esp: .18 + .3 * ss(r1 - 26, r1, i) }), mRio),
         gruta: cinta(R.g0 - 6, R.g1 - 2, 6, i => { const ii = cl(i, R.g0, R.g1); return { w: R.RW[ii] * 1.25, y: i < R.g0 ? -.012 : 0, prof: 4 }; }, mAguaG) };
       /* la cascada: una lámina ancha sobre la roca por la que baja la barca */
       const mCas = mat(CAS_V, CAS_F, { uVel: { value: 1 }, uDia: { value: 1 }, uTono: { value: V3(.10, .50, .52) } }, { transparent: true, side: T.DoubleSide, depthWrite: false });
@@ -602,7 +608,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
 
       /* --- ahora sí, el relieve y el agua de abajo, por trozos (solo se dibujan los que se ven) --- */
       const mTer = mat(TER_V, TER_F, { tAr1: { value: TX.arena[0] }, tAr2: { value: TX.arena[1] }, tHo1: { value: TX.hojas[0] }, tHo2: { value: TX.hojas[1] }, tMu1: { value: TX.musgo[0] }, tMu2: { value: TX.musgo[1] } });
-      { const CH = 26, nrm = (i, j) => { const a = H[j * (NX + 1) + Math.max(0, i - 1)], b = H[j * (NX + 1) + Math.min(NX, i + 1)], c = H[Math.max(0, j - 1) * (NX + 1) + i], d = H[Math.min(NZ, j + 1) * (NX + 1) + i]; const nx = a - b, nz = c - d, ny = 2 * PASO, l = Math.hypot(nx, ny, nz); return [nx / l, ny / l, nz / l]; };
+      { const CH = 52, nrm = (i, j) => { const a = H[j * (NX + 1) + Math.max(0, i - 1)], b = H[j * (NX + 1) + Math.min(NX, i + 1)], c = H[Math.max(0, j - 1) * (NX + 1) + i], d = H[Math.min(NZ, j + 1) * (NX + 1) + i]; const nx = a - b, nz = c - d, ny = 2 * PASO, l = Math.hypot(nx, ny, nz); return [nx / l, ny / l, nz / l]; };
         /* ¿este triángulo queda dentro del hueco de la gruta? */
         const hueco = (x, z, h) => { const f = CAMPO.de(x, z), i = f.i; const boca = R.zona[i] === 5 || R.dentro[i] < 16, rr = R.RW[i] * (boca ? 1.3 : .93) + (boca ? 1.4 : 0); if (R.zona[i] < 4 || f.d > rr) return false; const techo = (R.zona[i] === 4 ? 1.3 : R.P[i].y + .4) + R.RH[i] * (boca ? 1.3 : 1) * Math.sqrt(Math.max(0, 1 - (f.d / rr) ** 2)); return h < techo + .6; };
         
@@ -667,15 +673,16 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         /* foco de proa: ilumina la roca por delante en la gruta */
         UG.uFocoI.value = noche * 3.4; UG.uFocoP.value.copy(pos).addScaledVector(fw, 1.6).setY(pos.y - .25); UG.uFocoD.value.copy(fw).addScaledVector(UP, -.06).normalize();
         /* luces de gruta: las seis más cercanas */
-        if (noche > .01 || cuadro < 3) { cerca.length = 0; for (let i = 0; i < LUCES.length; i++) { const l = LUCES[i]; l.dq = l.p.distanceToSquared(pos); if (l.dq < 80 * 80) cerca.push(l); } cerca.sort((a, b) => a.dq / (a.r * a.r) - b.dq / (b.r * b.r));
+        if (noche > .01 || cuadro < 3) { cerca.length = 0; for (let i = 0; i < LUCES.length; i++) { const l = LUCES[i]; l.dq = l.p.distanceToSquared(pos); if (l.dq < 80 * 80) cerca.push(l); } cerca.sort(porCerca);
           for (let i = 0; i < 6; i++) { const l = cerca[i]; if (l) { UG.uLz.value[i].set(l.p.x, l.p.y, l.p.z, l.r); const k = l.k * (1 + (l.pulso ? Math.sin(tReloj * l.pulso + l.f) * .25 : 0)); UG.uLc.value[i].set(l.c[0] * k, l.c[1] * k, l.c[2] * k); } else { UG.uLz.value[i].set(0, -999, 0, 1); UG.uLc.value[i].set(0, 0, 0); } }
           const l0 = cerca[0]; if (l0) grutaC.color.setRGB(cl(l0.c[0], 0, 1), cl(l0.c[1], 0, 1), cl(l0.c[2], 0, 1)); }
         /* lo que queda lejos no se dibuja; dentro de la gruta, casi nada de fuera */
-        { const alc = mz(40, 330, dia), dentro = R.dentro[est.i] > 30; let cono = 0, fx = 0, fz = 0; const cm = op.cam;
+        { const alc = mz(40, 330, dia), dn = R.dentro[est.i], dentro = dn > 30, hondo = dn > HONDO; let cono = 0, fx = 0, fz = 0; const cm = op.cam;
           /* tampoco lo que queda a la espalda de quien mira (con margen de sobra) */
           if (cm && cm.matrixWorld && cuadro > 3) { v3.set(0, 0, -1).transformDirection(cm.matrixWorld).transformDirection(mr); const h = Math.hypot(v3.x, v3.z); if (h > .8) { cono = 1; fx = v3.x / h; fz = v3.z / h; } }
-          for (let i = 0; i < VIS.length; i++) { const o = VIS[i], dx = o.x - pos.x, dz = o.z - pos.z, dc = Math.hypot(dx, dz), d = dc - o.r; let v = o.cueva ? (dia < .995 || d < 120) && d < 150 : d < (o.lejos ? alc * 2.6 : o.alc ? o.alc * alc / 330 : alc) && !(dentro && d > 20);
-            if (v && cono && d > 6 && dx * fx + dz * fz + o.r * 1.15 < dc * .38) v = false; o.o.visible = v; } }
+          for (let i = 0; i < VIS.length; i++) { const o = VIS[i], dx = o.x - pos.x, dz = o.z - pos.z, dc = Math.hypot(dx, dz), d = dc - o.r; let v = o.cueva ? (dia < .995 || d < 120) && d < 150 : !hondo && d < (o.lejos ? alc * 2.6 : o.alc ? o.alc * alc / 330 : alc) && !(dentro && d > 20) && !(o.min && d < o.min);
+            if (v && cono && d > 6 && dx * fx + dz * fz + o.r * 1.15 < dc * .38) v = false; o.o.visible = v; }
+          if (GRU) GRU.visible = dn >= 0 || Math.min(pos.distanceTo(R.P[R.g0]), pos.distanceTo(R.P[R.g1])) < 170; }
         if (MS) { if (dt > 0) BOTE.t += dt; MS.bote = BOTE.t < 3 ? BOTE.a * Math.abs(Math.sin(BOTE.t * 8)) * Math.exp(-BOTE.t * 3.2) : 0; }
         if (GOT.m) { if (GOT.a > 0 && dt > 0) { GOT.t += dt; GOT.a = Math.max(0, GOT.a - dt * (GOT.t < .8 ? 0 : .22)); } GOT.m.visible = GOT.a > .01; GOT.m.material.uniforms.uA.value = Math.min(1, GOT.a * 1.3) * Math.min(1, GOT.t * 5); GOT.m.material.uniforms.uG.value = GOT.t; }
         /* chapuzones y rocío de la propia barca */
