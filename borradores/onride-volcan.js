@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '42.4';
+  const VER = '43.1';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -142,7 +142,14 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
   /* ---------- sonido 3D ---------- */
   function sonido() { let A; try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } try { A.resume(); } catch (e) {}
     const sr = A.sampleRate, M = A.createGain(); M.gain.value = 0; M.gain.setTargetAtTime(.95, A.currentTime, .4);
-    const comp = A.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .22; M.connect(comp); comp.connect(A.destination);
+    const comp = A.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .22; M.connect(comp);
+    /* v43.1 · detrás, un limitador: los golpes fuertes (juntas del raíl, explosiones) ya no saturan al sumarse con la música */
+    const lim = A.createDynamicsCompressor(); lim.threshold.value = -7; lim.knee.value = 4; lim.ratio.value = 18; lim.attack.value = .002; lim.release.value = .18; comp.connect(lim); lim.connect(A.destination);
+    /* v43.1 · sonidos grabados (rodar sobre el raíl, chapuzón, guacamayos, murciélagos): `carga` los baja, `toca` los suelta en un punto y `capaM` es un lazo pegado a la cabeza cuyo volumen se lleva con `vol` */
+    const MU = {}, carga = (n, url) => fetch(url).then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { MU[n] = b; return b; }).catch(() => null);
+    const toca = (n, o) => { const b = MU[n]; if (!b) return false; const t = A.currentTime + (o.en || 0), sc = A.createBufferSource(), g = A.createGain(); sc.buffer = b; sc.playbackRate.value = o.rate || 1; g.gain.value = o.vol === undefined ? 1 : o.vol; sc.connect(g);
+      const pp = pan(o.ref || 4); pon(pp, o.p[0], o.p[1], o.p[2]); sal(g, pp, o.rev === undefined ? .3 : o.rev); sc.start(t); return true; };
+    const capaM = (n, url) => { const g = A.createGain(); g.gain.value = 0; g.connect(M); const c = { g, s: null }; carga(n, url).then(b => { if (!b || A.state === 'closed') return; const sc = A.createBufferSource(); sc.buffer = b; sc.loop = true; sc.connect(g); sc.start(); c.s = sc; }); return c; };
     /* reverberación de cueva: dos respuestas (galería corta, caverna larga) hechas con ruido que se apaga */
     const ir = (dur, osc) => { const b = A.createBuffer(2, sr * dur | 0, sr); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let lp = 0; for (let i = 0; i < d.length; i++) { const t = i / d.length, k = 1 - Math.exp(-t * osc - .02); lp += ((Math.random() * 2 - 1) - lp) * (1 - k * .93); d[i] = lp * Math.pow(1 - t, 2.6) * (i < sr * .012 ? i / (sr * .012) : 1); } } return b; };
     const rvC = A.createConvolver(), rvL = A.createConvolver(), gC = A.createGain(), gL = A.createGain(), envio = A.createGain(); rvC.buffer = ir(1.1, 5); rvL.buffer = ir(4.6, 3); gC.gain.value = .5; gL.gain.value = 0; envio.connect(rvC); envio.connect(rvL); rvC.connect(gC); rvL.connect(gL); gC.connect(M); gL.connect(M);
@@ -164,7 +171,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
     /* gota de agua con eco y campanilla de cristal */
     const tono = (o) => { const t = A.currentTime, os = A.createOscillator(), g = A.createGain(), pp = pan(o.ref || 3); pon(pp, o.p[0], o.p[1], o.p[2]); os.type = 'sine'; os.frequency.setValueAtTime(o.f, t); if (o.f2) os.frequency.exponentialRampToValueAtTime(o.f2, t + o.dur * .3); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.vol, t + (o.at || .005)); g.gain.exponentialRampToValueAtTime(.0006, t + o.dur); os.connect(g); sal(g, pp, o.rev === undefined ? 1.2 : o.rev); os.start(t); os.stop(t + o.dur + .05); };
     const oye = (px, py, pz, fx, fy, fz, ux, uy, uz) => { const l = A.listener; if (l.positionX) { const t = A.currentTime; l.positionX.setValueAtTime(px, t); l.positionY.setValueAtTime(py, t); l.positionZ.setValueAtTime(pz, t); l.forwardX.setValueAtTime(fx, t); l.forwardY.setValueAtTime(fy, t); l.forwardZ.setValueAtTime(fz, t); l.upX.setValueAtTime(ux, t); l.upY.setValueAtTime(uy, t); l.upZ.setValueAtTime(uz, t); } else { l.setPosition(px, py, pz); l.setOrientation(fx, fy, fz, ux, uy, uz); } };
-    return { A, nb, br, pan, pon, capa, vol, golpe, bum, blup, tono, oye, libre(k) { envio.gain.setTargetAtTime(1 - k * .93, A.currentTime, .35); }, sala(k) { gL.gain.setTargetAtTime(.75 * k, A.currentTime, .5); gC.gain.setTargetAtTime(.55 * (1 - k * .6), A.currentTime, .5); },
+    return { A, nb, br, pan, pon, capa, vol, golpe, bum, blup, tono, oye, carga, toca, capaM, libre(k) { envio.gain.setTargetAtTime(1 - k * .93, A.currentTime, .35); }, sala(k) { gL.gain.setTargetAtTime(.75 * k, A.currentTime, .5); gC.gain.setTargetAtTime(.55 * (1 - k * .6), A.currentTime, .5); },
       para() { try { M.gain.setTargetAtTime(0, A.currentTime, .12); setTimeout(() => { try { A.close(); } catch (e) {} }, 500); } catch (e) {} } }; }
 
   const hazAcum = (T, geos) => () => { const P = [], Nn = [], Uv = [], I = [], m4 = new T.Matrix4(), e = new T.Euler(), qq = new T.Quaternion(), v1 = new T.Vector3(), v2 = new T.Vector3(1, 1, 1);
@@ -236,9 +243,10 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
 
     /* luces solo para Mevi (su material es el estándar de three.js); siguen el color del volumen de luz */
     const hemi = new T.HemisphereLight(K(0xffd9b8), K(0x6a4a3a), .7), luzM = new T.PointLight(K(0xffd2a0), .9, 5, 1.2); luzM.position.set(.5, -.3, -1.1); C.add(hemi, luzM);
+    const MVm = [];   /* v43.1 · materiales de Mevi: al sol se atenúan para que la piel y la ropa no se quemen a blanco */
     const sienta = () => { if (!MV || !VEH || MS || fin || !ORMUNDOS.sientaMevi) return; const u = VEH.userData;      /* v42.7 · en el buggy, Mevi va sentada a tu izquierda, mirando al frente, sobre su alza y agarrada a su asidero */
       try { MS = ORMUNDOS.sientaMevi(T, C, MV, { x: u.mevi.x - OX, esc: .7, asiento: u.mevi.y, z: u.mevi.z, barra: { y: u.agarreMevi.y, z: u.agarreMevi.z } }); if (!MS.ok) { MS = null; MV.piv.position.set(u.mevi.x - OX, u.mevi.y - .12, u.mevi.z); MV.piv.scale.setScalar(.7); MV.piv.rotation.y = Math.PI; } } catch (e) { MS = null; } };
-    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) m.quita(); else { m.piv.position.set(-.33, -.80, -.80); m.piv.scale.set(-.40, .40, .40); m.gira(.25); m.gesto('emocion'); sienta(); } }).catch(() => {});
+    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) m.quita(); else { m.piv.traverse(o => { if (o.isMesh && o.material && o.material.color) MVm.push(o.material); }); m.piv.position.set(-.33, -.80, -.80); m.piv.scale.set(-.40, .40, .40); m.gira(.25); m.gesto('emocion'); sienta(); } }).catch(() => {});
 
     const lamparas = [], halos = [], rocasCae = [], tablas = [], ruedas = []; let haloG = null, haloMat = null, criMat = null, lavaMats = [], trozos = [], polvo = null, rayos = null, foco = new T.Vector3(.5, -.58, -1.02);
     const AUD = { capas: {}, pts: [] };
@@ -272,6 +280,12 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
         mPied = atrezo(tRA, { tinte: [1.5, 1.45, 1.4], rep: 1.4 });
       const o3 = new T.Object3D(), mb = new T.Matrix4(), up0 = new T.Vector3(0, 1, 0), vA = new T.Vector3(), vB = new T.Vector3(), vC = new T.Vector3();
       const marco = (i, M) => (M || mb).makeBasis(R.L[i], R.U[i], vA.copy(R.F[i]).negate());
+      /* v43.1 · `pisa(x, y, z)` da la altura real del suelo de la cueva bajo un punto (rayo contra la malla; null si no hay suelo cerca): barriles, cajas, llantas, picos y postes se apoyan ahí y no en la altura de la vía */
+      const RCp = new T.Raycaster(), mRC = new T.MeshBasicMaterial({ side: T.DoubleSide }), vRC = new T.Vector3(), aba = new T.Vector3(0, -1, 0), hRC = [];
+      const pisa = (x, y, z, sube, baja) => { sube = sube === undefined ? .9 : sube; baja = baja === undefined ? 2.2 : baja; RCp.set(vRC.set(x, y + sube, z), aba); RCp.far = sube + baja; let m = null;
+        for (let k = 0; k < trozos.length; k++) { const o = trozos[k].o, mw = o.matrixWorld, mt = o.material; o.updateMatrix(); o.matrixWorld = o.matrix; o.material = mRC; hRC.length = 0; try { o.raycast(RCp, hRC); } catch (e) {} o.matrixWorld = mw; o.material = mt;
+          for (let j = 0; j < hRC.length; j++) if (m === null || hRC[j].point.y > m) m = hRC[j].point.y; }
+        return m; };
       const inst = (geo, m, n) => { const im = new T.InstancedMesh(geo, m, n); im.count = 0; im.frustumCulled = false; W.add(im); return im; };
       const pone = (im, x, y, z, qt, sx, sy, sz) => { if (im.count >= im.instanceMatrix.count) return; o3.position.set(x, y, z); if (qt) o3.quaternion.copy(qt); else o3.quaternion.identity(); o3.scale.set(sx === undefined ? 1 : sx, sy === undefined ? (sx === undefined ? 1 : sx) : sy, sz === undefined ? (sx === undefined ? 1 : sx) : sz); o3.updateMatrix(); im.setMatrixAt(im.count++, o3.matrix); };
       const qY = a => new T.Quaternion().setFromAxisAngle(up0, a), qM = new T.Quaternion();
@@ -328,7 +342,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
         const fa = inst(piezas.farol, mFar, R.faroles.length), mCri = new T.MeshBasicMaterial({ color: new T.Color(4.2, 2.5, 1.0) }), fc = inst(piezas.farol_cristal, mCri, R.faroles.length), pst = Acum(); mats.push(mCri); mCri.toneMapped = false;
         R.faroles.forEach((f, k) => { const i = ix(f.s), z = R.zona[i], p = f.p, sc = 1.55; pone(fa, p[0], p[1] - .2, p[2], qY(k * 1.3), sc); pone(fc, p[0], p[1] - .2, p[2], qY(k * 1.3), sc);
           lamparas.push({ s: f.s, p: new T.Vector3(p[0], p[1], p[2]), f: k * .37 + .1 }); halos.push([p[0], p[1] - .03, p[2], 1.25, 1.0, .52, .2, k * .37 + .1]); halos.push([p[0], p[1] - .03, p[2], .32, 2.2, 1.5, .8, k * .37 + .1]);
-          marco(i); const M = new T.Matrix4(); if (z === 2) { const b0 = P[i].clone().addScaledVector(R.L[i], f.lado * 1.55); M.makeTranslation(b0.x, b0.y + 1.2, b0.z); pst.cajaM(.16, 3.2, .16, M, 1); M.copy(mb).setPosition(b0.x, b0.y + 2.7, b0.z).multiply(new T.Matrix4().makeTranslation(-f.lado * .22, 0, 0)); pst.cajaM(.6, .09, .09, M, 1); }
+          marco(i); const M = new T.Matrix4(); if (z === 2) { const b0 = P[i].clone().addScaledVector(R.L[i], f.lado * 1.55), yp = pisa(b0.x, b0.y - .4, b0.z, 1.6, 9), y0 = yp === null ? b0.y - 12 : yp - .25, hp = b0.y + 2.8 - y0; M.makeTranslation(b0.x, y0 + hp / 2, b0.z); pst.cajaM(.16, hp, .16, M, 1);   /* el poste baja hasta el suelo de verdad (o se pierde en el fondo) */ M.copy(mb).setPosition(b0.x, b0.y + 2.7, b0.z).multiply(new T.Matrix4().makeTranslation(-f.lado * .22, 0, 0)); pst.cajaM(.6, .09, .09, M, 1); }
           M.makeTranslation(p[0], p[1] + .33, p[2]); pst.cajaM(.025, .5, .025, M, 1); });
         W.add(pst.malla(mMad));
         /* atrezo junto a la vía: sobre todo en los andenes */
@@ -336,7 +350,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
         const suelo = -.36, pon2 = (i, lat, f) => { const p = P[i].clone().addScaledVector(R.L[i], lat); f(p, Math.atan2(R.F[i].x, R.F[i].z)); };
         for (let i = 2; i < N - 2; i += 3) { const z = R.zona[i]; if (z !== 4 && !(z === 0 && rc() < .09)) { rc(); continue; } const s = s_(i), des = R.de('descarrila')[0]; if (des && s > des.a - 12 && s < des.b + 10) continue; if (z === 4 && rc() < .35) continue;
           const sd = rc() < .5 ? -1 : 1, lat = sd * (z === 4 ? 2.5 + rc() * 2.6 : 2.25 + rc() * .25), tp = rc();
-          pon2(i, lat, (p, a) => { const y = p.y + suelo;
+          pon2(i, lat, (p, a) => { const y = pisa(p.x, p.y + suelo, p.z); if (y === null) return;
             if (tp < .34) { const b = rc() < .5 ? ba1 : ba2; pone(b, p.x, y, p.z, qY(rc() * 6), 1.05 + rc() * .12); if (rc() < .5 && z === 4) pone(rc() < .5 ? ba1 : ba2, p.x + R.F[i].x * .85, y, p.z + R.F[i].z * .85, qY(rc() * 6), 1.0); }
             else if (tp < .7) { const sc = 1.35 + rc() * .3; pone(caj, p.x, y, p.z, qY(a + (rc() - .5) * .8), sc); if (rc() < .55) pone(caj, p.x + (rc() - .5) * .15, y + .34 * sc, p.z + (rc() - .5) * .15, qY(a + (rc() - .5) * 1.4), sc * .92);
               if (rc() < .6) { qM.setFromEuler(new T.Euler(.0, a + Math.PI / 2 * sd, sd * -.32)); pone(pic, p.x - R.L[i].x * sd * .52, y + .42, p.z - R.L[i].z * sd * .52, qM, 1.15); } }
@@ -398,8 +412,20 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       /* ---------- la vagoneta: baja por delante para ver la vía, tablones con flejes de hierro, llantas de verdad, farol y Mevi a la izquierda ---------- */
       /* v42.7 · VULKAN ya no va en vagoneta de mina: lleva el BUGGY TIKI (ORMUNDOS.vehiculo, onride-vehiculos.js). Tú vas en la butaca derecha y Mevi en la izquierda,
          así que el asiento queda 27 cm a la derecha del eje de la vía (OX). Si el buggy no carga, sigue la vagoneta de antes. */
+      /* v43.1 · el frontal del buggy: fuera las dos antorchas de delante (sus piezas se quitan de la malla y se apagan sus llamas) y, en su lugar,
+         dos máscaras tiki talladas y pintadas clavadas en el capó, una a cada lado, de cara a quien viaja (mascara.glb, fuentes/onride-volcan/mascara.py) */
+      const tunea = G => { const u = G.userData; ['llama0', 'llama1'].forEach(n => { if (u.piezas[n]) u.piezas[n].visible = false; });
+        let m = null; G.traverse(o => { if (o.isMesh && o.name === 'volcan') m = o; });
+        if (m && m.geometry.index) { const P = m.geometry.attributes.position, I = m.geometry.index, n = P.count, par = new Int32Array(n), mp = new Map(); for (let i = 0; i < n; i++) par[i] = i;
+          const f = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; }, un = (a, b) => { a = f(a); b = f(b); if (a !== b) par[a] = b; };
+          for (let i = 0; i < n; i++) { const k = Math.round(P.getX(i) * 2e3) + ',' + Math.round(P.getY(i) * 2e3) + ',' + Math.round(P.getZ(i) * 2e3), j = mp.get(k); if (j === undefined) mp.set(k, i); else un(i, j); }
+          for (let t = 0; t < I.count; t += 3) { un(I.getX(t), I.getX(t + 1)); un(I.getX(t), I.getX(t + 2)); }
+          const no = new Map(); for (let i = 0; i < n; i++) { const r = f(i), x = Math.abs(P.getX(i)), y = P.getY(i), z = P.getZ(i); if (!(x > .555 && x < .75 && y > -.64 && y < .06 && z > -.70 && z < -.55)) no.set(r, 1); }     /* pieza suelta que cabe entera en la caja de la antorcha */
+          const q = []; for (let t = 0; t < I.count; t += 3) { if (no.has(f(I.getX(t)))) q.push(I.getX(t), I.getX(t + 1), I.getX(t + 2)); } if (q.length < I.count && q.length > I.count * .9) m.geometry.setIndex(q); }
+        glb('mascara.glb').then(gm => { if (fin) return; const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0, envMap: u.mat.envMap || null, envMapIntensity: .25 }); u.mascaras = [];
+          [[-1, 'mascara1'], [1, 'mascara0']].forEach(([sd, nom]) => { const o = gm.scene.getObjectByName(nom); if (!o) return; const x = new T.Mesh(o.geometry, mat); x.position.set(sd * .36, -.47, -.92); x.rotation.set(-.26, -sd * .14, 0, 'YXZ'); x.scale.setScalar(.36); x.frustumCulled = false; G.add(x); u.mascaras.push(x); }); }).catch(e => console.warn('VULKAN · máscaras', e)); };
       { let G = null; if (ORMUNDOS.vehiculo) { try { G = await ORMUNDOS.vehiculo(T, 'volcan', { raiz, R: op.R }); } catch (e) { console.warn('VULKAN · buggy', e); G = null; } if (fin) { if (G) G.userData.quita(); return; } }
-        if (G) { VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); chPts.position.x = -OX; const f = G.userData.focos; foco.set(0, -.72, -1.6); if (f.length) foco.copy(f[0]).add(f[f.length - 1]).multiplyScalar(.5); foco.x -= OX; luzM.position.set(-OX, -.2, -1.3); sienta(); }
+        if (G) { VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); chPts.position.x = -OX; const f = G.userData.focos; foco.set(0, -.72, -1.6); if (f.length) foco.copy(f[0]).add(f[f.length - 1]).multiplyScalar(.5); foco.x -= OX; luzM.position.set(-OX, -.2, -1.3); sienta();  try { tunea(G); } catch (e) { console.warn('VULKAN · capó', e); } }
         else { G = hazVagoneta(T, Acum, piezas, { mad: mMad, hie: mHie, lla: mLla, far: mFar }); C.add(G); G.userData.ruedas.forEach(r => ruedas.push(r)); mats.push(G.userData.cristal); foco.copy(G.userData.foco); } }
 
       /* ---------- sonido: fuentes fijas en la cueva ---------- */
@@ -445,6 +471,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
 
     function montaSonido() { if (!SN || !R || AUD.hecho) return; AUD.hecho = 1; const c = AUD.capas, HC = R.hall.c, Lv = R.lava, cs = R.cascada, P = SN.pan, at = (p, x, y, z) => { SN.pon(p, x, y, z); return p; };
       c.retumbo = SN.capa(SN.br, 'lowpass', 95, .7, null, .15); c.viento = SN.capa(SN.nb, 'bandpass', 650, .45, null, .1); c.volcan = SN.capa(SN.br, 'lowpass', 55, .9, null, .3);
+      c.rod = SN.capaM('rod', B + 'musica/amb-ruedas.m4a' + q); SN.carga('chof', B + 'musica/fx-chapuzon.m4a' + q); SN.carga('loros', B + 'musica/fx-loros.m4a' + q); SN.carga('murc', B + 'musica/fx-murcielagos.m4a' + q);
       c.rI = SN.capa(SN.br, 'lowpass', 240, .8, P(1.2, .6), .25); c.rD = SN.capa(SN.br, 'lowpass', 240, .8, P(1.2, .6), .25); c.chir = SN.capa(SN.nb, 'bandpass', 3200, 11, P(1.2, .6), .5); c.roca = SN.capa(SN.br, 'lowpass', 800, .7, P(1.2, .6), .4);
       c.lago = [[-22, -8], [24, 18], [2, -30], [30, -18]].map(([x, z]) => SN.capa(SN.br, 'lowpass', 170, .8, at(P(16, 1), HC[0] + x, Lv + 1, HC[2] + z), .6));
       c.casc = SN.capa(SN.nb, 'lowpass', 520, .5, at(P(9, 1.1), cs.x, cs.y0 + 6, cs.z), .7); c.casc2 = SN.capa(SN.br, 'lowpass', 120, .8, at(P(9, 1.1), cs.x, cs.y0 + 1, cs.z), .7);
@@ -476,12 +503,12 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         else if (e.t === 'descarrila') { const a = ss(0, .14, u) * (1 - ss(.86, 1, u)); fuera = a; x += e.x * a; const sr = s * 1.9, sg = e.x < 0 ? -1 : 1; h += a * (-.2 + .10 * Math.abs(Math.sin(sr)) + .06 * Math.abs(Math.sin(sr * 2.7 + 1))) + .5 * ss(.86, .93, u) * (1 - ss(.93, 1, u)); bal += sg * a * (.13 + .07 * Math.sin(sr * 1.3)); cab += a * .045 * Math.sin(sr * 3.1); gui += sg * (ss(0, .1, u) * (1 - ss(.1, .3, u)) - ss(.78, .9, u) * (1 - ss(.9, 1, u))) * .22; }
         else if (e.t === 'freno') { sacude = Math.max(sacude, .5 * (1 - u)); }
         else if (e.t === 'lanza') { sacude = Math.max(sacude, 1.5 * ss(0, .02, u) * (1 - ss(.8, 1, u))); cab += .09 * ss(0, .015, u) * (1 - ss(.02, .1, u)); } }
-      const v = R.V[lo]; h += .007 * Math.sin(s * 11) * v / 12 + (sacude * .012 + tiembla * .02) * Math.sin(tt * 61); x += tiembla * .012 * Math.sin(tt * 47);
+      const v = R.V[lo] + (R.V[j] - R.V[lo]) * f; h += .007 * Math.sin(s * 11) * v / 12 + (sacude * .012 + tiembla * .02) * Math.sin(tt * 61); x += tiembla * .012 * Math.sin(tt * 47);
       pos.addScaledVector(up, 1.25 + h).addScaledVector(sd, x + OX);
       qx.setFromAxisAngle(sd, cab); qz.setFromAxisAngle(fw, -bal); fw.applyQuaternion(qx).applyQuaternion(qz); up.applyQuaternion(qx).applyQuaternion(qz); if (gui) { qx.setFromAxisAngle(up, -gui); fw.applyQuaternion(qx); } sd.crossVectors(fw, up).normalize();
       mt.makeBasis(sd, up, v1.copy(fw).negate()); mt.setPosition(pos); return { lo, s, h, v }; }
 
-    const colA = new T.Color(), colB = new T.Color(); let vVeh = 0;
+    const colA = new T.Color(), colB = new T.Color(); let vVeh = 0, aVeh = 0;
     const M = { ctrl, get dur() { return R ? R.dur : 69; },
       avanza(dt, B) { if (fin) return; UG.uT.value += dt; C.rotation.y = yaw; const T0 = UG.uT.value;
         if (MV) { MV.avanza(dt); if (MS) MS.posa(dt); else if ((cuenta += dt) > 6) { cuenta = 0; MV.gesto(['emocion', 'feliz', 'rie', 'aplaude', 'senala', 'mira'][Math.floor(Math.random() * 6)]); } }
@@ -538,11 +565,11 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
               for (let k = 0; k < nn; k++) setTimeout(() => { if (SN && !fin) SN.tono({ p: [px, py, pz], f: f0 * (1 + k * .04), f2: f0 * sube, dur: rnd(.07, .13), vol: .22, at: .012, rev: .15, ref: 6 }); }, k * pasoT * 1000); } }
           if (c.retumbo) { const rod = aire ? 0 : 1; SN.vol(c.retumbo, rod * (.12 + sp * .3) + fuera * .25); SN.vol(c.viento, .03 + sp * sp * .3 + (aire ? .25 : 0)); SN.vol(c.volcan, (.22 + tiembla * .5) * (1 - .7 * enLaIsla(st.s) * (st.s > S1E ? 0 : 1)));
             m3.copy(mt); v1.set(-.55, -1.15, -.3).applyMatrix4(m3); SN.pon(c.rI.p, v1.x, v1.y, v1.z); SN.pon(c.roca.p, v1.x, v1.y, v1.z); v2.set(.55, -1.15, -.3).applyMatrix4(m3); SN.pon(c.rD.p, v2.x, v2.y, v2.z);
-            SN.vol(c.rI, rod * (.25 + sp * .55)); SN.vol(c.rD, rod * (.25 + sp * .55)); SN.vol(c.roca, fuera * 1.3);
+            SN.vol(c.rI, rod * (.14 + sp * .26)); SN.vol(c.rD, rod * (.14 + sp * .26)); if (c.rod) { SN.vol(c.rod, pausa ? 0 : rod * (1 - fuera) * (.38 + sp * .62), .12); if (c.rod.s) c.rod.s.playbackRate.setTargetAtTime(.82 + sp * .5, SN.A.currentTime, .2); }   /* v43.1 · el rodar es una grabación de ruedas sobre raíl que sube y se acelera con la velocidad; el ruido sintético queda de fondo */ SN.vol(c.roca, fuera * 1.3);
             const curva = cl((1 - Math.abs(R.U[i].y)) * 2.4, 0, 1), lado = R.U[i].dot(v3.crossVectors(R.F[i], new T.Vector3(0, 1, 0))) > 0 ? v1 : v2; SN.pon(c.chir.p, lado.x, lado.y, lado.z); SN.vol(c.chir, aire || fuera > .2 ? 0 : curva * .35 * sp);
             const lg = zona === 1 ? 1 : R.zona[cl(i + 60, 0, R.N - 1)] === 1 || R.zona[cl(i - 40, 0, R.N - 1)] === 1 ? .5 : 0; c.lago.forEach(l => SN.vol(l, lg * 1.0, .4)); const kc = zona === 3 ? 1 : cercaCasc ? .45 : 0; SN.vol(c.casc, kc * 1.2, .4); SN.vol(c.casc2, kc * 1.4, .4); SN.vol(c.rio, fuera > .05 || (R.de('descarrila')[0] && Math.abs(st.s - (R.de('descarrila')[0].a + 25)) < 45) ? .8 : 0, .4);
             /* juntas del raíl: dos ejes, izquierda y derecha, debajo y por delante o por detrás */
-            if (!pausa && !aire && fuera < .2 && Math.floor(st.s / 1.8) !== Math.floor(sAnt / 1.8)) { const g = .5 + sp * .5, ret = 1.4 / Math.max(st.v, 1); [[-.55, -.75, 0], [.55, -.75, .012], [-.55, .25, ret], [.55, .25, ret + .012]].forEach(([x, z, en]) => { v3.set(x, -1.2, z).applyMatrix4(m3); SN.golpe({ p: [v3.x, v3.y, v3.z], vol: g, f: 1500 + Math.random() * 500, dur: .05, en, ref: 1.2, rev: .35 }); SN.golpe({ p: [v3.x, v3.y, v3.z], vol: g * .8, f: 190, dur: .09, en, ref: 1.2, rev: .3, grave: 1, tipo: 'lowpass' }); }); }
+            if (!pausa && !aire && fuera < .2 && Math.floor(st.s / 1.8) !== Math.floor(sAnt / 1.8)) { const g = .2 + sp * .22, ret = 1.4 / Math.max(st.v, 1);   /* v43.1 · las juntas, a menos de la mitad: ocho golpes por junta saturaban a toda velocidad */ [[-.55, -.75, 0], [.55, -.75, .012], [-.55, .25, ret], [.55, .25, ret + .012]].forEach(([x, z, en]) => { v3.set(x, -1.2, z).applyMatrix4(m3); SN.golpe({ p: [v3.x, v3.y, v3.z], vol: g, f: 1500 + Math.random() * 500, dur: .05, en, ref: 1.2, rev: .35 }); SN.golpe({ p: [v3.x, v3.y, v3.z], vol: g * .8, f: 190, dur: .09, en, ref: 1.2, rev: .3, grave: 1, tipo: 'lowpass' }); }); }
             if (!pausa) { if (lg && Math.random() < dt * 5) { const a = Math.random() * TAU, rr = Math.random(); SN.blup(.5 + Math.random() * .5, [R.hall.c[0] + Math.cos(a) * R.hall.r[0] * rr * .8, R.lava, R.hall.c[2] + Math.sin(a) * R.hall.r[2] * rr * .8]); }
               if (fuera > .3 && Math.random() < dt * 7) SN.golpe({ p: [v1.x, v1.y, v1.z], vol: .7, f: 300 + Math.random() * 400, dur: .12, ref: 1.5 });
               if ((zona === 0 || zona === 4) && st.s > S0E && st.s < S1E && Math.random() < dt * .9) { const a = Math.random() * TAU; SN.tono({ p: [pos.x + Math.cos(a) * rnd(3, 9), pos.y - 1, pos.z + Math.sin(a) * rnd(3, 9)], f: rnd(1500, 2600), f2: rnd(700, 1100), dur: .09, vol: .35, rev: 2 }); }                      /* gotas */
@@ -554,7 +581,9 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         for (let k = 0; k < NCH; k++) { if (chV2[k] <= 0) continue; chV2[k] -= dt * 1.6; chV[k * 3 + 1] -= 9.8 * dt; chP[k * 3] += chV[k * 3] * dt; chP[k * 3 + 1] += chV[k * 3 + 1] * dt; chP[k * 3 + 2] += chV[k * 3 + 2] * dt; }
         chG.attributes.position.needsUpdate = true; chG.attributes.vida.needsUpdate = true;
         if (!pausa && !aire) for (let k = 0; k < ruedas.length; k++) ruedas[k].rotation.x -= st.v * dt / .2;
-        if (VEH) { const u = VEH.userData; u.avanza(pausa ? 0 : dt, aire ? 0 : st.v); u.mat.envMapIntensity = Math.min(.8, .08 + (colA.r + colA.g + colA.b) * .22); if (MS) { MS.bote = Math.max(0, st.h) * .12; MS.inclina = cl(-(st.v - vVeh) / Math.max(dt, 1e-3) * .03, -.5, .7); } vVeh = st.v; } },
+        if (MVm.length) { const k = Math.min(1, 1.0 / Math.max(.2, colA.r, colA.g, colA.b)); for (let i = 0; i < MVm.length; i++) MVm[i].color.setScalar(k); }
+        if (VEH) { const u = VEH.userData; u.avanza(pausa ? 0 : dt, aire ? 0 : st.v); u.mat.envMapIntensity = Math.min(.8, .08 + (colA.r + colA.g + colA.b) * .22); if (MS) { MS.bote = Math.max(0, st.h) * .12; aVeh += (cl(-(st.v - vVeh) / Math.max(dt, 1e-3) * .03, -.5, .7) - aVeh) * Math.min(1, dt * 1.6); MS.inclina = aVeh; }   /* v43.1 · suavizada: la velocidad de la ruta va a escalones y Mevi daba tirones */
+          vVeh = st.v; } },
       recentra(a) { yaw = a; },
       quita() { fin = true; if (MV) MV.quita(); if (VEH) VEH.userData.quita(); if (SN) SN.para(); SN = null; try { if (volMus !== null && typeof menuAud !== 'undefined') menuAud.volume = volMus; } catch (e) {}
         S.remove(W, C); S.fog = null; geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(x => { try { x.dispose(); } catch (e) {} });

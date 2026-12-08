@@ -1,5 +1,13 @@
 # MSGAME · historial de cambios
 
+## v43.1
+- OnRide · **VULKAN**, retoques tras la prueba en gafas:
+  - **Mevi sin manchas**: su piel y su ropa se pintan con colores limpios (antes, las piezas de su textura se manchaban unas a otras y «chispeaban» al moverse); al sol ya no se quema a blanco. Vale para todos los viajes.
+  - **Mevi sin tirones** al ir sentada: su balanceo sigue la aceleración suavizada del buggy.
+  - **Buggy**: fuera las dos antorchas de delante; en el capó, **dos máscaras tiki** talladas y pintadas, una a cada lado, de cara a quien viaja.
+  - **Nada en el aire**: barriles, cajas, llantas, picos y postes del interior se apoyan en el suelo real de la cueva; tallas, antorchas, rocas, palmeras y cabañas de la isla, en el terreno que se ve.
+  - **Guacamayos**: de quince cruces iguales a cuatro apariciones distintas (una pareja cruza, otra te acompaña volando al lado, una bandada lejana).
+  - **Sonido**: niveles igualados (la selva, la lava, los pájaros y las olas ya se oyen bajo la música), limitador para que los golpes fuertes no saturen, **rodar sobre el raíl grabado** que sube con la velocidad, y efectos nuevos: chapuzón de los peces, guacamayos, murciélagos y crepitar de antorchas en la estación.
 ## v43.0
 - OnRide · nuevo viaje **CYBERTRIP** («A TODA LUZ POR LA CIUDAD DE NEÓN»), 3 min 21 s en moto a reacción con sidecar por una ciudad futurista de noche, en circuito cerrado (se sale y se vuelve a la misma terminal) y con Mevi sentada a tu lado:
   - **Terminal y lanzamiento**: andenes con robots que te despiden, marcador con cuenta atrás 3, 2, 1 y disparo por un tubo de anillos de luz.
@@ -19,7 +27,6 @@
   - **La gruta del kraken**: la roca con ojos y tentáculos de piedra, estalactitas, cristales de colores que alumbran, un pecio, la cámara del tesoro (montones de oro, cofres, joyas y un ídolo dorado) y el kraken, que saca la cabeza, alza ocho tentáculos y azota el agua. Salida por detrás de un velo de agua y vuelta entre antorchas.
   - Música propia (tema de selva, tema de aventura desde la laguna y final al llegar) con ambientes de selva, barca, cadena, cascada y loros, y cañonazos a su hora. Nada del decorado entra en el gálibo de la barca (comprobado por trazado de rayos en todo el recorrido).
 - El contador de visitas anónimo y el botón de avisar de un fallo envían además un número al azar de un solo uso (se crea al abrir la página, cambia en cada visita y no se guarda) para frenar abusos. PRIVACY.md lo detalla.
-
 ## v42.8
 - OnRide · **todos los efectos del buzón FX ya suenan**, cada uno en su momento del viaje:
   - **MADMINE**: viento del desierto en el cañón, subida con cadena, buitres, la hoguera del campamento, chapa del raíl al entrar en la mina, murciélagos, la mecha antes de la dinamita, rocas que caen tras el derrumbe, golpe al aterrizar del salto, gruta misteriosa y criatura del mar subterráneo, chirrido de frenos, jaula del ascensor, ukelele al llegar y los topos celebrando (gemas, salto, ascensor, vuelta y llegada).

@@ -81,9 +81,26 @@
   /* v39.7 · la textura de Mevi ya viene limpia en packs/comun/mevi/mevi.glb (colores planos, sin vetas). Aquí solo se elige el filtro:
      con mipmaps se mezclan los bordes de las piezas del atlas y salen manchas oscuras; sin ellos, «brilla». Se usa el filtro sin mezcla entre mipmaps. */
   function texLimpia(mp) { const T = THREE; if (window.__meviMip === 0) { mp.generateMipmaps = false; mp.minFilter = T.LinearFilter; } else { mp.generateMipmaps = true; mp.minFilter = T.LinearMipmapLinearFilter; mp.anisotropy = 8; } mp.needsUpdate = true; return mp; }
-  async function mevi(S, op) { op = op || {}; const raiz = op.raiz || '../'; await three(); const g = await meviGlb(raiz); const T = THREE;
+  /* v43.1 · la piel de Mevi sin manchas: su textura es un mosaico de piezas pegadas unas a otras, y al filtrarla (de lejos, de lado o en movimiento) cada pieza se manchaba
+     con el color de la vecina y «chispeaba». Sus colores son planos, así que se pasan una sola vez a los vértices (color leído hacia el centro de cada triángulo) y el
+     modelo deja de usar la textura. `window.__meviTex = 1` vuelve a la textura. */
+  function meviPinta(g) { const T = THREE; if (window.__meviTex) return;
+    g.scene.traverse(o => { if (!o.isMesh || o.geometry.attributes.aMC) return; const mp = o.material.map; if (!mp || !mp.image || !o.geometry.attributes.uv) return;
+      let px, W, H; try { const im = mp.image; W = im.width; H = im.height; const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); px = x.getImageData(0, 0, W, H).data; } catch (e) { return; }
+      /* cada triángulo con sus tres vértices propios: así el borde entre dos colores (pelo y piel) queda dentro de un triángulo y no se corre a los vecinos */
+      const G = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, uv = G.attributes.uv, n = uv.count, ac = new Float32Array(n * 3), U = [0, 0, 0, 0, 0, 0]; mp.updateMatrix(); const e = mp.matrix.elements, fy = mp.flipY;
+      const lin = c => { c /= 255; return c < .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); };
+      for (let t = 0; t < n; t += 3) { for (let k = 0; k < 3; k++) { const u = uv.getX(t + k), v = uv.getY(t + k); U[k * 2] = e[0] * u + e[3] * v + e[6]; U[k * 2 + 1] = e[1] * u + e[4] * v + e[7]; }
+        const cu = (U[0] + U[2] + U[4]) / 3, cv = (U[1] + U[3] + U[5]) / 3;
+        for (let k = 0; k < 3; k++) { let u = U[k * 2] + (cu - U[k * 2]) * .3, v = U[k * 2 + 1] + (cv - U[k * 2 + 1]) * .3; u -= Math.floor(u); v -= Math.floor(v); if (fy) v = 1 - v;
+          const p = (Math.min(H - 1, v * H | 0) * W + Math.min(W - 1, u * W | 0)) * 4, j = (t + k) * 3; ac[j] = lin(px[p]); ac[j + 1] = lin(px[p + 1]); ac[j + 2] = lin(px[p + 2]); } }
+      G.setAttribute('aMC', new T.BufferAttribute(ac, 3)); o.geometry = G; }); }
+  async function mevi(S, op) { op = op || {}; const raiz = op.raiz || '../'; await three(); const g = await meviGlb(raiz); const T = THREE; try { meviPinta(g); } catch (e) { console.warn('Mevi color', e); }
     const m = T.SkeletonUtils.clone(g.scene); m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.material = o.material.clone();   /* v40.9 · material propio: si no, los ojos y la boca (mevicara) se inyectaban dos veces al montar la segunda Mevi y no se veía */
-        const mp = o.material.map; if (mp) { o.material.map = texLimpia(mp); o.material.roughness = .85; } } });
+        const mp = o.material.map; if (mp && o.geometry.attributes.aMC) { o.material.map = null; o.material.roughness = .85;   /* el color va antes que los ojos y la boca (que se pintan en <map_fragment>) */
+          o.material.onBeforeCompile = sh => { sh.vertexShader = 'attribute vec3 aMC;\nvarying vec3 vMC;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vMC = aMC;');
+            sh.fragmentShader = 'varying vec3 vMC;\n' + sh.fragmentShader.replace('#include <map_fragment>', 'diffuseColor.rgb *= vMC;\n#include <map_fragment>'); }; o.material.customProgramCacheKey = () => 'mevicol'; }
+        else if (mp) { o.material.map = texLimpia(mp); o.material.roughness = .85; } } });
     const piv = new T.Group(), alto = op.alto || 1.15, pos = op.pos || [-1.75, -1.5]; piv.add(m); piv.scale.set(-alto, alto, alto); piv.position.set(pos[0], op.suelo === undefined ? -1.5 : op.suelo, pos[1]);   /* en espejo: señala con la mano izquierda, hacia los paneles, sin dar la espalda */
     piv.rotation.y = Math.atan2(-pos[0], -pos[1]) + (op.giro === undefined ? .35 : op.giro);   /* mira a quien lleva las gafas, un poco vuelta hacia el menú */
     /* su propia luz: el menú es de paneles sin sombrear y la escena no tenía ninguna */

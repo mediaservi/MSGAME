@@ -16,6 +16,7 @@ El interior conserva sus coordenadas: la vía de fuera termina en el origen del 
 
 7. `python3 isla.py ISLA ISLA/mapa.png 90000 SALIDA/ruta_base.json` → `isla.glb` (relieve en 24 trozos, con la sombra del sol y el cielo visible horneados por vértice, y la mezcla arena / roca / roca volcánica), `isla.json` (dónde va cada palmera, árbol, planta, roca, talla, antorcha y cabaña) `ruta_ext.json` (439 m, 70 s) y, si se le pasa el `ruta_base.json` del interior, `ruta_fin.json`: el tramo final (`FIN`), de la salida del tubo de lava a la estación por la costa oeste y el pantalán del mar (700 m, 57 s); acaba en la primera muestra del recorrido, así que el circuito se cierra. Donde la vuelta va sobre el mar (`PANTALAN_Z`) no se rellena el relieve y `fin.postes` da los pilotes. `mapa.png` es una vista de pájaro para comprobar.
 8. `python3 tikis.py ISLA` → `tikis.glb`: tres tallas y la gran cara de roca, esculpidas con un campo de distancias.
+   `python3 mascara.py ISLA` → `mascara.glb` (v43.1): las dos máscaras pintadas del capó del buggy (color por vértice, sin texturas); se copia a `packs/onride/volcan/`.
 9. `python3 -I texturas_isla.py CC0-TIKI ISLA/tex_png ISLA/cielo.jpg` → texturas de la isla y el cielo (la franja de arriba del HDRI, con curva de tonos).
 10. `node ktx2.mjs ISLA/tex_png ISLA/tex` (la carpeta de salida tiene que existir).
 11. `node isla-atrezo.mjs CC0-TIKI/modelos isla-atrezo.glb` → plantas, árbol (cada hoja pasa a ser un rectángulo con su recorte) y rocas, simplificados.

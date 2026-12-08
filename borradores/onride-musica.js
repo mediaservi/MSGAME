@@ -38,7 +38,9 @@
 
   function motor(id, cfg, ruta, base, ctrl) {
     const A = ctx(); if (!A) return null;
-    const sal = A.createGain(); sal.gain.value = cfg.vol != null ? cfg.vol : .8; sal.connect(A.destination);
+    const sal = A.createGain(); sal.gain.value = cfg.vol != null ? cfg.vol : .8;
+    /* v43.1 · limitador a la salida: música + ambientes + un efecto fuerte a la vez ya no saturan (y deja sitio a los sonidos propios de cada viaje, que suenan por otro lado) */
+    try { const lim = A.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = .003; lim.release.value = .25; sal.connect(lim); lim.connect(A.destination); } catch (e) { sal.connect(A.destination); }
     const dur = () => { const d = +ctrl.duration; return isFinite(d) && d > 0 ? d : 60; };
     /* «12», «-5», «derrumbe+2.5», «freno.b» → segundos del viaje (null si no se puede) */
     const T = v => { if (v == null) return null; if (typeof v === 'number') return v < 0 ? dur() + v : v;
