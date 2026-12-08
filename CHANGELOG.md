@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v44.3
+- OnRide · **el cartel ONRIDE pasa a ser el logo**: sustituye al rótulo escrito en la cabecera de OnRide (pantalla, móvil y tableta), en la ventana de «¿Con qué lo vas a ver?», en la barra del viaje, en el menú de las gafas, en la carátula del juego y en su rótulo de las tarjetas para compartir.
+- OnRide · **títulos de los carteles con filo dorado** para que se lean mejor en las tarjetas: VULKAN, MADMINE y WILD WATERS (horizontal y vertical) y CYBERTRIP (vertical). Los demás llegarán en la próxima versión.
+
 ## v44.2
 - OnRide · **MADMINE**, los detalles que faltaban de su cartel:
   - **Repisas de roca**: los topos mineros ya no están en tarimas de madera, sino en repisas de roca que salen de la pared.
