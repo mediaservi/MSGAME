@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '42.9', ID = 'wildwaters', TAU = Math.PI * 2;
+  const VER = '43.9', ID = 'wildwaters', TAU = Math.PI * 2;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const AG = .92;      /* altura de los ojos sobre el agua cuando la barca flota */
   const VIA = 1.25;    /* altura de los ojos sobre el raíl (convenio de los vehículos) */
@@ -533,7 +533,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
       const pCae = R.P[c1 + 2];   /* donde rompe la cascada */
 
       /* --- raíles: en los tramos de vía, y unos metros hundiéndose en el agua en cada cambio --- */
-      const mMadera = objeto({ tex: TX.madera, tri: 1, rep: .5, tinte: [1.25, 1.1, .95] }), mHierro = objeto({ tex: TX.hierro, tri: 1, rep: .7, tinte: [1.0, .95, .9], brillo: 1.2 });
+      const mMadera = objeto({ tex: TX.madera, tri: 1, rep: .5, tinte: [.8, .64, .5], brillo: 1.3 }), mHierro = objeto({ tex: TX.hierro, tri: 1, rep: .7, tinte: [.4, .41, .46], brillo: 2.2 });
       { const esVia = i => { const z = R.zona[((i % R.N) + R.N) % R.N]; return z === 0 || z === 5; }, tramos = []; let a = null; const EXT = 9;
         for (let i = 0; i <= R.N; i++) { if (esVia(i) && a === null) a = i; if ((!esVia(i) || i === R.N) && a !== null) { tramos.push([a, i - 1]); a = null; } }
         const pos = [], idx = [], sdv = V3(0, 0, 0), upv = V3(0, 0, 0), trav = [], postes = [];
@@ -566,7 +566,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
         
         for (let cj = 0; cj < NZ; cj += CH) for (let ci = 0; ci < NX; ci += CH) { const i1 = Math.min(NX, ci + CH), j1 = Math.min(NZ, cj + CH), w = i1 - ci + 1, pos = [], nor = [], mx = [], idx = [], apos = [], aag = [], aidx = []; let ymin = 1e9, ymax = -1e9, hayAgua = false; const amap = new Map();
             for (let j = cj; j <= j1; j++) for (let i = ci; i <= i1; i++) { const k = j * (NX + 1) + i, h = H[k], n = nrm(i, j); pos.push(X0 + i * PASO, h, Z0 + j * PASO); nor.push(n[0], n[1], n[2]); mx.push(MX[k * 4] / 255, MX[k * 4 + 1] / 255, MX[k * 4 + 2] / 255, MX[k * 4 + 3] / 255); ymin = Math.min(ymin, h); ymax = Math.max(ymax, h); }
-            const av = (i, j) => { const k = j * (NX + 1) + i; let a = amap.get(k); if (a === undefined) { a = apos.length / 3; amap.set(k, a); const x = X0 + i * PASO, z = Z0 + j * PASO, f = CAMPO.de(x, z), Wd = R.zona[f.i] === 1 ? R.ancho[f.i] : 0, m = marDe(x, z); apos.push(x, 0, z); aag.push(cl(-H[k], 0, 8), Math.max(m, ss(14, 30, Wd) * .85), ss(26, 4, Math.hypot(x - pCae.x, z - pCae.z))); } return a; };
+            const av = (i, j) => { const k = j * (NX + 1) + i; let a = amap.get(k); if (a === undefined) { a = apos.length / 3; amap.set(k, a); const x = X0 + i * PASO, z = Z0 + j * PASO, f = CAMPO.de(x, z), Wd = R.zona[f.i] === 1 ? R.ancho[f.i] : 0, m = marDe(x, z); apos.push(x, 0, z); aag.push(cl(-H[k], 0, 8), Math.max(m, .6 + ss(14, 30, Wd) * .3), ss(26, 4, Math.hypot(x - pCae.x, z - pCae.z))); } return a; };
             for (let j = cj; j < j1; j++) for (let i = ci; i < i1; i++) { const a = (j - cj) * w + (i - ci), b = a + 1, c = a + w, d = c + 1, k = j * (NX + 1) + i, x = X0 + (i + .5) * PASO, z = Z0 + (j + .5) * PASO, hm = (H[k] + H[k + 1] + H[k + NX + 1] + H[k + NX + 2]) / 4;
               if (!(hueco(x, z, hm) || hueco(x - PASO / 2, z - PASO / 2, H[k]) || hueco(x + PASO / 2, z - PASO / 2, H[k + 1]) || hueco(x - PASO / 2, z + PASO / 2, H[k + NX + 1]) || hueco(x + PASO / 2, z + PASO / 2, H[k + NX + 2]))) idx.push(a, c, b, b, c, d);
               if (Math.min(H[k], H[k + 1], H[k + NX + 1], H[k + NX + 2]) < .3 && !(R.zona[CAMPO.de(x, z).i] >= 4 && CAMPO.de(x, z).d < 30 && hm > -1)) { const A = av(i, j), B = av(i + 1, j), Cc = av(i, j + 1), D = av(i + 1, j + 1); aidx.push(A, Cc, B, B, Cc, D); hayAgua = true; } }
@@ -638,7 +638,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
         if (corre) { const z = est.zona, za = est.zAnt; if (za >= 0 && z !== za) { if ((z === 1 || z === 2) && (za === 0 || za === 5)) { v3.copy(pos).addScaledVector(fw, 2.6).setY((z === 2 ? ALTO : 0) + .05); salpica(v3, 2.2, 34); v3.addScaledVector(sd, 1.2); salpica(v3, 1.6, 16); v3.addScaledVector(sd, -2.4); salpica(v3, 1.6, 16); if (SN) SN.chof(1.5, 0); if (MS) MS.bote = 1; }
               if (z === 1 && za === 3) { for (let k = 0; k < 5; k++) { v3.copy(pos).addScaledVector(fw, 2 + k * 1.5).addScaledVector(sd, (k % 2 ? 1 : -1) * (1 + k * .5)).setY(.05); salpica(v3, 3.4, 26); } if (SN) SN.chof(2.2, 0); if (MS) MS.bote = 1; }
               if ((z === 0 || z === 5) && za !== 0 && za !== 5 && SN) SN.clac(); } est.zAnt = z;
-          if (est.agua > .5 && est.v > 3 && Math.random() < dt * est.v * (z === 2 ? 5 : 1.4)) { const lado = Math.random() < .5 ? -1 : 1; v3.copy(pos).addScaledVector(fw, 2.4 + Math.random()).addScaledVector(sd, lado * (.5 + Math.random() * .5)).setY(pos.y - AG + .05); v4.copy(fw).multiplyScalar(est.v * .5).addScaledVector(sd, lado * (1 + Math.random() * 2)).setY(1.2 + Math.random() * (z === 2 ? 3.2 : 1.6)); PAR.emite({ p: v3, w: v4, d: .5 + Math.random() * .4, g: 9.8, r0: .1, r1: .32, c: BLANCO, a: .8 }); }
+          if (est.agua > .5 && est.v > 3 && Math.random() < dt * est.v * (z === 2 ? 6 : 3.2)) { const lado = Math.random() < .5 ? -1 : 1; v3.copy(pos).addScaledVector(fw, 2.4 + Math.random()).addScaledVector(sd, lado * (.5 + Math.random() * .5)).setY(pos.y - AG + .05); v4.copy(fw).multiplyScalar(est.v * .5).addScaledVector(sd, lado * (1 + Math.random() * 2)).setY(1.2 + Math.random() * (z === 2 ? 3.2 : 1.6)); PAR.emite({ p: v3, w: v4, d: .5 + Math.random() * .4, g: 9.8, r0: .16, r1: .5, c: BLANCO, a: .85 }); }
           if (z === 3) { for (let k = 0; k < 3; k++) { v3.copy(pos).addScaledVector(fw, 2 + Math.random() * 3).addScaledVector(sd, (Math.random() - .5) * 5).setY(pos.y - AG + .2); v4.copy(fw).multiplyScalar(est.v * .7).setY(fw.y * est.v * .7 + 1 + Math.random() * 2).addScaledVector(sd, (Math.random() - .5) * 3); PAR.emite({ p: v3, w: v4, d: .6, g: 6, r0: .3, r1: 1.2, c: BLANCO, a: .5 }); } }
           while (iEv < EV.length && EV[iEv].t <= tt) { try { EV[iEv].fn(); } catch (e) { console.warn(e); } iEv++; } }
         if (ESC) ESC.avanza(est, corre ? dt : 0, tt, tReloj, B);

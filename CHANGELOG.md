@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v43.9
+- OnRide · **WILD WATERS** con el ambiente de su cartel:
+  - **Agua y luz**: río turquesa-esmeralda, más espuma al paso de la barca, rayos de sol dorados entre los árboles y más cascadas (con su bruma) a los lados de la grande.
+  - **Decorado**: seis templos escalonados de piedra con escalinata, santuario y glifos asoman entre la selva; lianas que cuelgan sobre las orillas; raíles de acero oscuro sobre traviesas de madera mojada.
+  - **Vida**: el kraken de la gruta ahora es morado y simpático (ojos grandes, sonrisa y mofletes) y su cría saluda en la bahía, entre la barca y el galeón.
+
 ## v43.8
 - OnRide · **MEVI SKY** con el ambiente de su cartel:
   - **Amanecer pastel**: cielo de lavanda arriba a melocotón y rosa en el horizonte, sol bajo y cálido, y mar de nubes doradas y rosadas.
