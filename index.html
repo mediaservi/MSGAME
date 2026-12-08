@@ -1711,11 +1711,12 @@ body.gm-modos #gmUI{display:none!important}
   /* 02-12-2026 · contador de visitas anónimo y sin cookies, el mismo de la portada AVHUB (ver PRIVACY.md): manda al panel solo el sitio y la página,
      las etiquetas utm del enlace y el dominio de procedencia. Sin cookies, sin identificadores y sin guardar nada en el navegador; respeta «Do Not Track» y
      «Global Privacy Control». Solo cuenta en las direcciones publicadas de las apps (no en beta ni en local), nunca dentro de un marco y no en las pantallas de cartelería de ADPOSTER */
+  function msV() { /* v · número al azar de un solo uso para los topes del panel: se crea al abrir la página, se comparte entre el contador y el botón de fallos, cambia en cada visita y no se guarda */ if (!window.MS_V) { try { var a = new Uint8Array(12); crypto.getRandomValues(a); window.MS_V = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); } catch (e) { window.MS_V = (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).replace(/[^\w]/g, ''); } } return window.MS_V; }
   try { (function () { var h = location.hostname, m = /^(screens|systems|adposter|vjshow|msgame)\.mediaservi\.com$/.exec(h);
     if (!m || window.MS_STATS_HECHO || window.top !== window || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || /[?&]vigia=1/.test(location.search)) return;
     if (m[1] === 'adposter' && /^\/(p|cine|klub|foto)\//.test(location.pathname)) return; window.MS_STATS_HECHO = 1;
     var q = new URLSearchParams(location.search), g = function (k) { return (q.get(k) || '').slice(0, 80); }, r = ''; try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {} if (r === h) r = '';
-    var d = JSON.stringify({ t: 'stats', s: h, p: location.pathname, us: g('utm_source'), uc: g('utm_campaign'), ut: g('utm_content'), r: r }), u = 'https://script.google.com/macros/s/AKfycbwkc12y4LODbFe-kQidnR2MbbA6cbW1WbhU3UiqmDmshx-ncAdGYrFRy8PNjm9Wg6Mx3w/exec';
+    var d = JSON.stringify({ t: 'stats', s: h, p: location.pathname, us: g('utm_source'), uc: g('utm_campaign'), ut: g('utm_content'), r: r, v: msV() }), u = 'https://script.google.com/macros/s/AKfycbwkc12y4LODbFe-kQidnR2MbbA6cbW1WbhU3UiqmDmshx-ncAdGYrFRy8PNjm9Wg6Mx3w/exec';
     if (window.fetch) fetch(u, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: d }).catch(function () {});
     else if (navigator.sendBeacon) navigator.sendBeacon(u, new Blob([d], { type: 'text/plain;charset=utf-8' })); })(); } catch (e) {}
   window.AVCREDITO = { html: html, plano: plano, icono: ICONO, alCambiar: function (f) { oyentes.push(f); }, texto: function (l) { return l ? (TXS[String(l).slice(0, 2).toLowerCase()] || TXS.es) : texto; }, avisoHTML: avisoHTML, avisoCorto: function (l) { return av(l)[6]; }, abrirAviso: abrirAviso };
@@ -1820,13 +1821,14 @@ body.gm-modos #gmUI{display:none!important}
     q('.avf-add').onclick = function () { fi.click(); };
     fi.onchange = function () { var fs = [].slice.call(fi.files || [], 0, 3 - imgs.length); fi.value = ''; Promise.all(fs.map(reducir)).then(function (ds) { ds.forEach(function (d) { if (d && imgs.length < 3) imgs.push(d); }); pinta(); }); };
     ov.addEventListener('mousedown', function (e) { if (e.target === ov) cerrar(); }); no.onclick = cerrar;
+    function msV() { /* v · número al azar de un solo uso para los topes del panel: se crea al abrir la página, se comparte entre el contador y el botón de fallos, cambia en cada visita y no se guarda */ if (!window.MS_V) { try { var a = new Uint8Array(12); crypto.getRandomValues(a); window.MS_V = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); } catch (e) { window.MS_V = (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).replace(/[^\w]/g, ''); } } return window.MS_V; }
     go.onclick = function () {
       var texto = txa.value.trim(), correo = em.value.trim();
       if (texto.length < 5) { decir(L.f, 'ko'); txa.focus(); return; }
       if (correo && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { decir(L.cm, 'ko'); em.focus(); return; }
       try { if (correo) localStorage.setItem('avhub:fallo:correo', correo); } catch (e) {}
       go.disabled = true; decir(L.s);
-      var datos = { accion: 'fallo', app: o.app || document.title || 'AVHUB', version: (typeof o.version === 'function' ? o.version() : o.version) || '', idioma: idioma(o), correo: correo, texto: texto, web: q('.avf-web').value, url: location.href.split('#')[0].slice(0, 300), pantalla: innerWidth + '×' + innerHeight + ' @' + (window.devicePixelRatio || 1), equipo: navigator.userAgent, imagenes: imgs };
+      var datos = { accion: 'fallo', app: o.app || document.title || 'AVHUB', version: (typeof o.version === 'function' ? o.version() : o.version) || '', idioma: idioma(o), correo: correo, texto: texto, web: q('.avf-web').value, url: location.href.split('#')[0].slice(0, 300), pantalla: innerWidth + '×' + innerHeight + ' @' + (window.devicePixelRatio || 1), equipo: navigator.userAgent, imagenes: imgs, v: msV() };
       fetch(URL_ADMIN, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) }).then(function (r) { return r.json(); }).then(function (j) {
         if (!j || !j.ok) throw new Error((j && j.error) || 'respuesta');
         decir(L.ok, 'ok'); go.remove(); no.textContent = L.cl; txa.disabled = em.disabled = true; q('.avf-add').disabled = true; no.focus();
@@ -4045,7 +4047,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '42.8';
+    const APP_VERSION = '42.9';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;

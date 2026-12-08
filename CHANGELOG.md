@@ -1,5 +1,15 @@
 # MSGAME · historial de cambios
 
+## v42.9
+- OnRide · nuevo viaje **WILD WATERS** («LA GRAN CASCADA Y LA GRUTA DEL KRAKEN»), 3 min 50 s en una barca de dos plazas que alterna raíl y agua, en circuito cerrado (se sale y se vuelve al mismo embarcadero) y con Mevi sentada a tu lado:
+  - **Embarcadero y río de la selva**: estación de madera y paja con su rótulo, mapa del tesoro y loros; rampa y primer chapuzón; nenúfares, mariposas, guacamayos, capibaras, monos que se columpian en lianas, bancos de peces que saltan por encima de la proa, un puente de cuerda con monos (uno deja caer un coco al agua), un ídolo de piedra que escupe un chorro por encima de la barca y cocodrilos (uno se lanza desde la orilla).
+  - **Ruinas y subida**: la cadena engancha la barca y la sube entre columnas rotas y antorchas hasta la puerta de la cima, con sus monos de oro.
+  - **Rápidos y la gran cascada**: carrera por la meseta, río bravo con rocas y espuma, el borde, la caída de 30 m entre bruma y un arcoíris, y el gran chapuzón.
+  - **Laguna y bahía**: delfines que saltan a tu lado, tiburones que rondan, barriles a la deriva, un campamento en la playa y un galeón de monos piratas que dispara seis cañonazos: fogonazo, humo, bala en arco y columna de agua junto a la barca.
+  - **La gruta del kraken**: la roca con ojos y tentáculos de piedra, estalactitas, cristales de colores que alumbran, un pecio, la cámara del tesoro (montones de oro, cofres, joyas y un ídolo dorado) y el kraken, que saca la cabeza, alza ocho tentáculos y azota el agua. Salida por detrás de un velo de agua y vuelta entre antorchas.
+  - Música propia (tema de selva, tema de aventura desde la laguna y final al llegar) con ambientes de selva, barca, cadena, cascada y loros, y cañonazos a su hora. Nada del decorado entra en el gálibo de la barca (comprobado por trazado de rayos en todo el recorrido).
+- El contador de visitas anónimo y el botón de avisar de un fallo envían además un número al azar de un solo uso (se crea al abrir la página, cambia en cada visita y no se guarda) para frenar abusos. PRIVACY.md lo detalla.
+
 ## v42.8
 - OnRide · **todos los efectos del buzón FX ya suenan**, cada uno en su momento del viaje:
   - **MADMINE**: viento del desierto en el cañón, subida con cadena, buitres, la hoguera del campamento, chapa del raíl al entrar en la mina, murciélagos, la mecha antes de la dinamita, rocas que caen tras el derrumbe, golpe al aterrizar del salto, gruta misteriosa y criatura del mar subterráneo, chirrido de frenos, jaula del ascensor, ukelele al llegar y los topos celebrando (gemas, salto, ascensor, vuelta y llegada).

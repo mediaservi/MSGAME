@@ -1,6 +1,6 @@
 # MSGAME · Política de privacidad
 
-*Última revisión: 14 de noviembre de 2026. Redactada a partir de una revisión del código y de los servicios que usa realmente la aplicación.*
+*Última revisión: 8 de diciembre de 2026. Redactada a partir de una revisión del código y de los servicios que usa realmente la aplicación.*
 
 ## Responsable
 
@@ -30,6 +30,7 @@ Desde el 2 de diciembre de 2026, MSGAME lleva el mismo **contador de visitas mí
 - el sitio y la página (por ejemplo, `msgame.mediaservi.com` y `/`);
 - las etiquetas de campaña que lleve el enlace, si las lleva: `utm_source`, `utm_campaign` y `utm_content`;
 - el **dominio** de la web de procedencia (por ejemplo, `linkedin.com`), nunca la dirección completa.
+- un número al azar de un solo uso, que se crea al abrir la página, cambia en cada visita y no se guarda: solo sirve para frenar abusos del contador (el botón de avisar de un fallo envía ese mismo número, contra abusos del botón).
 
 Y **no** envía ni guarda: cookies, identificadores, huellas del navegador, direcciones IP, idioma, pantalla, lo que haces en la app ni ningún dato tuyo. No escribe nada en tu navegador y no permite reconocerte entre una visita y otra. La petición sale sin credenciales (`credentials: 'omit'`), así que tampoco viajan cookies de otros servicios. El autor recibe la fecha y los datos de arriba en una hoja de cálculo privada (Google, como proveedor); Google, como cualquier servidor, ve la dirección IP de la conexión, pero el contador no tiene acceso a ella y no la guarda.
 

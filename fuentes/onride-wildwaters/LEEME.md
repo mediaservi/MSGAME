@@ -1,0 +1,33 @@
+# OnRide · WILD WATERS — cómo está hecho
+
+Todo el viaje se genera por código al abrirlo (≈ 2–5 s); no hay paso de «horneado».
+
+| Archivo | Qué es |
+|---|---|
+| `borradores/onride-wildwaters.js` | El motor: tabla `RUTA` (39 puntos: x, altura de los ojos, z, zona, anchura del agua, velocidad), relieve, agua, gruta, raíles, barca, luces, partículas, sonido y reloj. |
+| `borradores/onride-wildwaters-escenas.js` | El decorado y la vida, por orden de viaje. Lo carga el motor y recibe su contexto (`ctx`). |
+| `packs/onride/wildwaters/musica/` | Temas, ambientes, efectos y `musica.json` (lo escribe `musica.py`). |
+| `musica.py` | Tiempos de la música. Si cambia `RUTA`, copiar los de `M.tiempos()` y ejecutarlo. |
+| `_pv.html`, `foto.js`, `galibo.js` | Banco de pruebas (ver abajo). |
+
+Texturas, plantas, rocas y cielo son los CC0 de VULKAN (`packs/onride/volcan/`): no se duplican.
+
+## Zonas de la ruta
+`v` vía sobre el terreno o caballetes · `a` agua baja (nivel 0) · `r` río de arriba (nivel `ALTO` = 32 m) · `c` la cascada · `g` gruta · `t` túnel de salida, ya sobre raíl.
+Todo se coloca «en el punto k» de `RUTA` con `en(k, lateral, altura)` (lateral + = derecha) y a su hora con `tK(k)`.
+
+## Reglas
+- Circuito cerrado: el último punto enlaza con el primero (el embarcadero).
+- Nada entra en el gálibo de la barca (±1,25 m, de −0,75 a +1,5 m desde los ojos). Lo que salta, pasa por encima o cae a los lados.
+- Lo que alumbra dentro de la gruta usa materiales con `cueva: 1` y luces `c.luz(...)` (se usan las seis más cercanas).
+- Rendimiento: lo sembrado lleva alcance propio (`siembra(..., alcance, celda)`) y no se dibuja lo que queda a la espalda de quien mira. Medido: 0,65–1,0 M de triángulos y 220–340 llamadas por fotograma.
+
+## Pruebas
+```
+cp fuentes/onride-wildwaters/_pv.html borradores/        # no se publica: borrarlo al acabar
+cd fuentes/onride-wildwaters
+node foto.js "40,0,-5,80,2" "198,30,10,80,5"             # t, giro, cabeceo, campo, segundos en marcha antes de la foto
+node foto.js --ak="7,13.5,22,5,5,44"                     # vista de cerca del punto k: k, lateral, distancia, altura, alto del blanco, t
+node foto.js --jsf=galibo.js                             # rayos a lo ancho del gálibo cada 2,5 m: debe dar hits=0
+```
+Playwright con Chromium (swiftshader). Las capturas salen en `/tmp/wildwaters` (o `SALIDA=...`).

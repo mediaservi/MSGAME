@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0;background:#000;overflow:hidden"><script src="../lib/three.min.js"></script>
+<script src="onride-xr.js"></script><script src="onride-mundos.js"></script><script src="onride-vehiculos.js"></script><script src="onride-madmine.js"></script><script src="onride-wildwaters.js"></script>
+<script>
+const q=new URLSearchParams(location.search),T=THREE,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.outputEncoding=T.sRGBEncoding;R.setPixelRatio(1);document.body.appendChild(R.domElement);
+const cam=new T.PerspectiveCamera(+q.get('fov')||80,1,.05,2000),S=new T.Scene();function mide(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}mide();
+window.errores=[];addEventListener('error',e=>errores.push(e.message));addEventListener('unhandledrejection',e=>errores.push('rej '+(e.reason&&e.reason.message||e.reason)));
+const t0=performance.now();const M=ORMUNDOS.monta('wildwaters',S,{raiz:'../',R,cam,mevi:q.get('sinmevi')?null:(C=>ORXR.mevi(C,{raiz:'../',halo:false}))});window.M=M;M.ctrl.pause();
+M.ctrl.addEventListener('canplay',()=>{window.listo=1;window.tMonta=performance.now()-t0;M.ctrl.pause();});M.ctrl.addEventListener('error',()=>{window.listo=-1;});
+window.foto=(t,yaw,pit,fov,dt)=>{M.ctrl.currentTime=t;cam.fov=fov||80;cam.updateProjectionMatrix();if(dt){M.ctrl.currentTime=Math.max(0,t-dt);M.ctrl.play();for(let i=0;i<24;i++)M.avanza(dt/24,null);M.ctrl.pause();}cam.rotation.set((pit||0)*Math.PI/180,(yaw||0)*Math.PI/180,0,'YXZ');cam.updateMatrixWorld(true);for(let i=0;i<5;i++)M.avanza(0,null);R.render(S,cam);return JSON.stringify(R.info.render);};
+window.aerea=(x,y,z,tx,ty,tz)=>{for(let i=0;i<3;i++)M.avanza(0,null);M.UG.uNb.value=.0004;M.UG.uInv.value.identity();S.children[0].matrix.identity();S.children[0].matrixWorldNeedsUpdate=true;S.children[1].visible=false;cam.position.set(x,y,z);cam.lookAt(tx,ty,tz);S.children[0].traverse(o=>{o.visible=true});R.render(S,cam);return 1;};
+window.aereaK=(k,lat,dist,alt,ty,t)=>{if(t!==undefined){M.ctrl.currentTime=Math.max(0,t-1.5);M.ctrl.play();for(let i=0;i<30;i++)M.avanza(.05,null);M.ctrl.pause();}const RR=M.R,a=RR.en(RR.sK(k),lat,0),b=RR.en(RR.sK(k),lat-Math.sign(lat||1)*dist,0);const y0=a.y-.92;return aerea(b.x,y0+alt,b.z,a.x,y0+(ty||0),a.z);};window.R=R;window.S=S;window.cam=cam;
+</script></body></html>
