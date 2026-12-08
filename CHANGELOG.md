@@ -1,5 +1,14 @@
 # MSGAME · historial de cambios
 
+## v46.9
+- OnRide · **HOLIDAY WORLD**, repaso completo:
+  - **Caldero definitivo**: flota sin chasis ni ruedas sobre un aro de runas moradas, con una sola calabaza delante, un bastón de caramelo a un lado y un regalo al otro.
+  - **Menos repetición**: una calabaza gigante con su corro en el huerto y pocas más (21 en todo el viaje en vez de 122), ocho bastones de caramelo alternos y el carrusel de la sala de las puertas sin calabaza repetida.
+  - **Mariposas nuevas**: ala pintada, bisagra en el cuerpo y de cara a donde vuelan, apartadas del paso del caldero.
+  - **Más ligero**: las calabazas se dibujan por grupos, las parejas del vals solo cuando entras en el salón y una sola luz móvil a la vez.
+  - **Sonido más limpio** en altavoces pequeños y gafas: trueno, latido y petardos sin graves que retumban, y limitador solo de seguridad.
+  - El subtítulo sale también en inglés y catalán.
+
 ## v46.8
 - OnRide · **MADMINE**: la vagoneta se acerca a la de su cartel (hierro rojizo de óxido, madera más oscura, cuero marrón con capitoné, tubo que enmarca la puerta, ruedas de disco con agujeros, faros pequeños abajo, sin rótulos ni arcón) y el **candil** pasa a ser de **llama de gas**: dardo azul y penacho cálido que parpadea, con su resplandor, y se **balancea como un péndulo** con las curvas, las frenadas, las aceleraciones y las pendientes.
 

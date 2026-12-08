@@ -1,13 +1,13 @@
-# HOLIDAY WORLD · caldero de bruja sobre raíles: hierro colado negro con borde enrollado y remaches, poción verde que rebosa y brilla,
-# calabazas talladas encendidas (delante y a los lados), alitas de murciélago, dos butacas de cuero, barra delantera, farol y un chasis corto con cuatro ruedas de radios.
+# HOLIDAY WORLD · caldero de bruja sin raíles (flota por arte de magia): hierro colado negro con borde enrollado y remaches, poción verde que rebosa y brilla,
+# una calabaza tallada encendida delante, un bastón de caramelo a un lado y un regalo con lazo al otro, alitas de murciélago, dos butacas de cuero, barra delantera,
+# farol y tres patas rechonchas sobre un aro de hierro con un cerco de runas moradas que brillan.
 import sys, math
 sys.path.insert(0, '/home/user/veh/src')
 from lib import *
 
 TAG = 'holidayworld'
-RZ = -1.25; RW = .11; AZ = RZ + RW; FL = -.84
+FL = -.84; SUELO = -1.45; BZ0 = -1.38; BZ1 = -1.30      # suelo de la tarima, suelo de la sala, base y cara de arriba del aro
 CY = -.04                      # centro del caldero (y)
-AX = [CY + .52, CY - .52]      # ejes
 RIM_R = .835; RIM_r = .047; RIM_Z = -.57
 # perfil exterior e interior del caldero (radio, z), de abajo arriba
 EXT = [(0, -1.165), (.14, -1.16), (.28, -1.14), (.40, -1.105), (.50, -1.07), (.60, -1.03), (.69, -.99), (.77, -.945), (.84, -.895), (.895, -.84), (.925, -.785), (.932, -.74), (.92, -.695), (.89, -.655), (.855, -.62), (.828, -.598), (.816, -.58), (.815, -.565)]
@@ -76,11 +76,6 @@ def esp(pol): return [(-x, y) for x, y in reversed(pol)]
 CARA1 = [OJO_T, esp(OJO_T), [(-.09, -.12), (.09, -.12), (0, .07)],
          [(-.66, -.2), (-.47, -.3), (-.36, -.2), (-.2, -.36), (-.07, -.25), (.07, -.25), (.2, -.36), (.36, -.2), (.47, -.3), (.66, -.2),
           (.52, -.46), (.38, -.6), (.27, -.5), (.12, -.68), (0, -.56), (-.12, -.68), (-.27, -.5), (-.38, -.6), (-.52, -.46)]]
-OJO_S = [(-.55, .3), (-.2, .1), (-.24, .36)]          # ojos rasgados y sonrisa torcida para las de los lados
-CARA2 = [OJO_S, esp(OJO_S), [(-.07, -.1), (.07, -.1), (0, .04)],
-         [(-.6, -.18), (-.42, -.3), (-.28, -.22), (-.14, -.38), (0, -.28), (.14, -.38), (.28, -.22), (.42, -.3), (.6, -.18),
-          (.44, -.5), (.3, -.42), (.16, -.62), (0, -.5), (-.16, -.62), (-.3, -.42), (-.44, -.5)]]
-
 
 def pocion(a0, mat, anchos, largos, dentro=(), w=1.0, seed=0):
     """Poción que rebosa: un pegote a caballo del borde y chorretones que bajan por fuera (y alguno corto por dentro). a0 = ángulo del centro."""
@@ -143,17 +138,110 @@ def ala(sx, mem, hueso):
     c = P3((-.02, -.045)); o = box(.035, .09, .19, c, (0, 0, -sx * sw), hueso, bev=.008, name='ala_herraje', w=.8)
 
 
-def rueda(nm, sx, y, steel, iron):
-    """Rueda de raíl con pestaña y cinco radios. Eje en x."""
-    c = (sx * .55, y, AZ); k = dict(part=nm, w=.7)
-    pr = [(RW - .034, -.036), (RW + .022, -.036), (RW + .026, -.031), (RW + .024, -.022), (RW + .003, -.016), (RW, 0), (RW - .003, .034), (RW - .009, .04), (RW - .034, .04), (RW - .037, .02), (RW - .037, -.02)]
-    lathe(pr + [pr[0]], c, (0, sx * PI / 2, 0), steel, n=28, name=nm, **k)
-    lathe([(0, -.03), (.032, -.03), (.036, -.026), (.036, .04), (.027, .052), (.016, .056), (0, .056)], c, (0, sx * PI / 2, 0), steel, n=16, name='buje', **k)
-    rm = (RW - .036 + .034) / 2
-    for i in range(5):
-        a = 2 * PI * i / 5 + (.3 if sx > 0 else 0)
-        box(.024, .02, RW - .036 - .026, (c[0] + sx * .004, y - rm * math.sin(a), AZ + rm * math.cos(a)), (a, 0, 0), steel, bev=.006, name='radio', **k)
-    rivets([(c[0] + sx * .041, y + (RW - .018) * math.cos(a), AZ + (RW - .018) * math.sin(a)) for a in [2 * PI * (i + .5) / 5 for i in range(5)]], (sx, 0, 0), .007, steel, **k)
+def baston(a, rojo_blanco, hierro, laton):
+    """Bastón de caramelo a rayas apoyado en la pared y sujeto con una abrazadera. a = ángulo del lado."""
+    blanco, rojo = rojo_blanco
+    er = Vector((math.cos(a), math.sin(a), 0)); et = Vector((-math.sin(a), math.cos(a), 0)); ez = Vector((0, 0, 1)); C0 = Vector((0, CY, 0))
+    B = C0 + er * .882 + ez * -.955 + et * .075; T = C0 + er * 1.04 + ez * -.597 - et * .075      # la cabeza se inclina hacia delante: quien viaja la ve asomar entre Mevi y el farol
+    d = (T - B).normalized(); h = -(et - d * et.dot(d)).normalized(); R = .024; rh = .056; paso = .078; n = 12; ds = paso / n
+    P = []; L_ = (T - B).length; k = int(L_ / ds)
+    for i in range(k + 1): P.append(B + d * (L_ * i / k))
+    cen = T + h * rh; m = int(rh * math.radians(205) / ds)
+    for i in range(1, m + 1):
+        f = math.radians(205) * i / m; P.append(cen + (-h * math.cos(f) + d * math.sin(f)) * rh)
+    N = len(P); vs = []; fs = []; mi = []
+    nr = (er - d * er.dot(d)).normalized(); tg0 = d
+    for i in range(N):
+        tg = (P[min(i + 1, N - 1)] - P[max(i - 1, 0)]).normalized()
+        ax = tg0.cross(tg)
+        if ax.length > 1e-8: nr = Quaternion(ax.normalized(), tg0.angle(tg)) @ nr
+        nr = (nr - tg * nr.dot(tg)).normalized(); bn = tg.cross(nr); tg0 = tg
+        for j in range(n): b = 2 * PI * j / n; vs.append(P[i] + (nr * math.cos(b) + bn * math.sin(b)) * R)
+    for i in range(N - 1):
+        for j in range(n):
+            j2 = (j + 1) % n; fs.append((i * n + j, i * n + j2, (i + 1) * n + j2, (i + 1) * n + j)); mi.append(1 if ((i + j) % n) < n * .42 else 0)
+    # puntas redondeadas
+    for (i0, sg) in ((0, -1), (N - 1, 1)):
+        tg = (P[1] - P[0]).normalized() if i0 == 0 else (P[-1] - P[-2]).normalized()
+        c1 = len(vs)
+        for j in range(n): vs.append(P[i0] + (vs[i0 * n + j] - P[i0]) * .68 + tg * sg * R * .62)
+        c2 = len(vs); vs.append(P[i0] + tg * sg * R * .9)
+        for j in range(n):
+            j2 = (j + 1) % n
+            q = (i0 * n + j, i0 * n + j2, c1 + j2, c1 + j); t3 = (c1 + j, c1 + j2, c2)
+            fs.append(q if sg > 0 else q[::-1]); fs.append(t3 if sg > 0 else t3[::-1]); mi += [0, 0]
+    o = mk('baston', vs, fs, blanco, sharp=0, wn=False, w=1.5); o.data.materials.append(rojo)
+    for p, m_ in zip(o.data.polygons, mi): p.material_index = m_
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free()
+    # abrazadera de hierro con su pletina en la pared, y un lacito de latón
+    for t in (.43, .8):
+        c = B + d * (L_ * t); rw = rext(c.z); rc = (c - C0).dot(er); q = d.to_track_quat('Z', 'Y').to_euler()
+        torus(R + .004, .0075, c, q, hierro, n=16, m=8, name='abrazadera', w=.9)
+        p0 = C0 + er * (rw - .01) + et * (c - C0).dot(et) + ez * c.z
+        tube([p0, c - er * (R * .6)], .011, hierro, n=8, name='abrazadera_pie', w=.7)
+        lathe([(0, 0), (.028, 0), (.028, .008), (.016, .02), (0, .022)], C0 + er * (rw - .004) + et * (c - C0).dot(et) + ez * c.z, (0, PI / 2, a), hierro, n=12, name='abrazadera_base', w=.7)
+
+
+def regalo(a, caja, cinta, hierro):
+    """Regalo envuelto con cinta y lazo, sobre una repisa de hierro atornillada a la pared. a = ángulo del lado."""
+    er = Vector((math.cos(a), math.sin(a), 0)); et = Vector((-math.sin(a), math.cos(a), 0)); ez = Vector((0, 0, 1)); C0 = Vector((0, CY, 0))
+    S = .17; H = .15; rc = 1.0; z0 = -.748; c = C0 + er * rc; rot = (0, 0, a); k = dict(w=1.5)
+    box(S, S, H, c + ez * (z0 + H / 2), rot, caja, bev=.007, name='regalo', **k)
+    box(S + .016, S + .016, .042, c + ez * (z0 + H + .004), rot, caja, bev=.006, name='regalo_tapa', **k)
+    zt = z0 + H + .025
+    box(S + .005, .032, H - .02, c + ez * (z0 + H / 2 - .012), rot, cinta, bev=.002, name='cinta', **k)
+    box(.032, S + .005, H - .02, c + ez * (z0 + H / 2 - .012), rot, cinta, bev=.002, name='cinta', **k)
+    box(S + .022, .032, .047, c + ez * (z0 + H + .004), rot, cinta, bev=.002, name='cinta', **k)
+    box(.032, S + .022, .047, c + ez * (z0 + H + .004), rot, cinta, bev=.002, name='cinta', **k)
+    K = c + ez * (zt + .016)
+    sphere(.017, K, cinta, u=10, v=8, sca=(1, 1, .85), name='lazo_nudo', **k)
+    for sg in (-1, 1):   # las dos lazadas y las dos puntas
+        o = torus(.03, .0105, K + et * sg * .04 + ez * .012, Euler((PI / 2, 0, a + PI / 2)).to_matrix().to_4x4().to_euler(), cinta, n=16, m=8, name='lazada', **k)
+        o.rotation_euler = (Matrix.Rotation(a + PI / 2, 3, 'Z') @ Matrix.Rotation(-sg * .5, 3, 'Y') @ Matrix.Rotation(PI / 2 - .35, 3, 'X')).to_euler(); o.scale = (1.15, .8, 1.5)
+        e2 = (er * .75 + et * sg * .65).normalized()
+        tube(catmull([K, K + e2 * .04 + ez * -.004, K + e2 * .085 + ez * -.016, K + e2 * .108 + ez * -.04, K + e2 * .112 + ez * -.07], 4), .009, cinta, n=8, rfun=lambda t: .8 + .5 * t, name='lazo_punta', **k)
+    # repisa
+    box(.21, .15, .012, C0 + er * (rc - .03) + ez * (z0 - .007), rot, hierro, bev=.004, name='repisa', w=.7)
+    for sg in (-1, 1):
+        p = C0 + er * (rext(z0 - .1) - .01) + et * sg * .05 + ez * (z0 - .1)
+        tube([p, C0 + er * (rc + .04) + et * sg * .05 + ez * (z0 - .012)], .009, hierro, n=6, name='repisa_tirante', w=.5)
+    rivets([tuple(C0 + er * (rc + dx) + et * dy + ez * (z0 - .001)) for dx in (.085,) for dy in (-.06, .06)], (0, 0, -1), .007, hierro, w=.5)
+
+
+def aro_base(hierro, runa, seed=7):
+    """Aro de hierro sobre el que apoyan las patas (el caldero flota: no hay ruedas) con un cerco de runas moradas que brillan."""
+    rnd = random.Random(seed); C0 = Vector((0, CY, 0))
+    ra, za = .748, BZ0 + .014; rb, zb = .694, BZ1 - .002          # cara inclinada de fuera
+    lathe([(.39, BZ0), (ra - .004, BZ0), (ra + .004, BZ0 + .006), (ra, za), (rb, zb), (rb - .008, BZ1), (.40, BZ1), (.39, BZ1 - .01), (.39, BZ0)], (0, CY, 0), mat=hierro, n=72, name='aro_base', sharp=35, w=.8)
+    Ls = math.hypot(rb - ra, zb - za); sr = (rb - ra) / Ls; sz = (zb - za) / Ls; nr_, nz_ = sz, -sr
+    def pt(ang, u, v, d=.0028):
+        """u = metros a lo largo del aro, v = metros a lo largo de la cara (0 = centro)."""
+        t = .5 + v / Ls; r = ra + (rb - ra) * t; z = za + (zb - za) * t; aa = ang + u / r
+        return Vector(((r + nr_ * d) * math.cos(aa), CY + (r + nr_ * d) * math.sin(aa), z + nz_ * d))
+    vs = []; fs = []
+    def trazo(ang, p, q, wd=.0085):
+        dx = q[0] - p[0]; dy = q[1] - p[1]; L_ = math.hypot(dx, dy) or 1; px = -dy / L_ * wd / 2; py = dx / L_ * wd / 2; ex = dx / L_ * wd * .3; ey = dy / L_ * wd * .3
+        i = len(vs); vs.extend([pt(ang, p[0] - ex + px, p[1] - ey + py), pt(ang, p[0] - ex - px, p[1] - ey - py), pt(ang, q[0] + ex - px, q[1] + ey - py), pt(ang, q[0] + ex + px, q[1] + ey + py)]); fs.append((i, i + 1, i + 2, i + 3))
+    hh = .027; ww = .016
+    RUNAS = [[((0, -1), (0, 1)), ((0, 1), (1, .3)), ((1, .3), (0, -.2))], [((-1, -1), (-1, 1)), ((-1, 1), (1, -1)), ((1, -1), (1, 1))], [((0, -1), (0, 1)), ((-1, .2), (0, 1)), ((1, .2), (0, 1))],
+             [((-1, -1), (1, 1)), ((1, -1), (-1, 1))], [((0, -1), (0, 1)), ((0, .5), (1, 1)), ((0, -.1), (1, .4))], [((-1, 1), (0, 0)), ((1, 1), (0, 0)), ((0, 0), (0, -1))],
+             [((-1, -1), (0, 1)), ((0, 1), (1, -1)), ((-.5, 0), (.5, 0))], [((0, 1), (1, 0)), ((1, 0), (0, -1)), ((0, -1), (-1, 0)), ((-1, 0), (0, 1))], [((-1, 1), (-1, -1)), ((-1, 0), (1, 1)), ((-1, 0), (1, -1))],
+             [((0, -1), (0, 1)), ((-1, -.3), (1, .5))], [((-1, -1), (-1, 1)), ((1, -1), (1, 1)), ((-1, .6), (1, -.6))], [((-1, 1), (1, 1)), ((0, 1), (0, -1)), ((-1, -1), (1, -1))]]
+    NG = 34
+    for i in range(NG):
+        ang = 2 * PI * i / NG; g = RUNAS[(i * 5 + rnd.randrange(3)) % len(RUNAS)]; fl = rnd.choice((-1, 1))
+        for (p, q) in g: trazo(ang, (p[0] * ww * fl, p[1] * hh), (q[0] * ww * fl, q[1] * hh))
+        am = ang + PI / NG; dd = .0075
+        i0 = len(vs); vs.extend([pt(am, 0, dd), pt(am, -dd, 0), pt(am, 0, -dd), pt(am, dd, 0)]); fs.append((i0, i0 + 1, i0 + 2, i0 + 3))
+    o = mk('runas', vs, fs, runa, sharp=0, wn=False, w=2.2)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    for f_ in bm.faces:
+        c_ = f_.calc_center_median()
+        if f_.normal.dot(Vector((c_.x, c_.y - CY, .3))) < 0: f_.normal_flip()
+    bm.to_mesh(o.data); bm.free()
+    for (t, rr) in ((.035, .0048), (.965, .0048)):   # dos filetes de luz que enmarcan las runas
+        r = ra + (rb - ra) * t; z = za + (zb - za) * t
+        torus(r + nr_ * .0015, rr, (0, CY, z + nz_ * .0015), mat=runa, n=96, m=6, name='filete_runas', w=1.6)
 
 
 def build():
@@ -161,7 +249,7 @@ def build():
     iron2 = M('hierro_chasis', color=(.035, .033, .035), rough=.6, metal=.75, bumpnoise=.3, bnscale=70, wear=.8, wearcol=(.22, .21, .2), wearrough=.38, dirt=.6, noise=.5, noisescale=9, noisecol=(.09, .048, .028))
     steel = M('acero', color=(.2, .2, .215), rough=.42, metal=.95, bumpnoise=.15, bnscale=90, wear=.7, wearcol=(.6, .6, .62), wearrough=.25, dirt=.6, noise=.4, noisescale=12, noisecol=(.1, .08, .07))
     leather = M('cuero', 'brown_leather', size=.55, tint=(1.0, .72, .5), sat=1.15, val=1.0, rmul=.95, bump=.7, wear=.5, wearcol=(.5, .27, .14), wearrough=.62, dirt=.75, dirtcol=(.04, .02, .012))
-    wood = M('tarima', 'weathered_planks', size=.9, tint=(.3, .235, .215), sat=.9, bump=.9, dirt=.8)
+    wood = M('tarima', 'weathered_planks', size=.9, tint=(.06, .045, .04), sat=.8, rough=.88, bump=.9, dirt=.9, dirtcol=(.012, .009, .008))
     goo = M('pocion', color=(.16, .72, .06), rough=.22, emit=(.16, .78, .07), estr=1.0, dirt=.35, dirtcol=(.02, .22, .01), noise=.35, noisescale=30, noisecol=(.5, .95, .12))
     skin = M('calabaza', color=(.86, .3, .035), rough=.5, bumpnoise=.25, bnscale=55, dirt=.85, dirtcol=(.3, .07, .01), noise=.5, noisescale=11, noisecol=(.95, .45, .06))
     glow = M('cara', color=(1, .62, .1), rough=.5, emit=(1, .6, .12), estr=1.0, dirt=0)
@@ -170,6 +258,11 @@ def build():
     bone = M('ala_hueso', color=(.045, .025, .07), rough=.45, metal=.2, bumpnoise=.3, bnscale=90, wear=.7, wearcol=(.3, .2, .4), dirt=.4)
     brass = M('laton', color=(.72, .5, .2), rough=.35, metal=1, wear=.4, wearcol=(.9, .75, .4), dirt=.7, noise=.4, noisescale=14, noisecol=(.25, .2, .1))
     flame = M('llama', color=(.35, .2, .04), rough=.4, emit=(1, .62, .2), estr=1.0, dirt=0)
+    runa = M('runa', color=(.3, .12, .7), rough=.4, emit=(.352, .117, 1.0), estr=1.0, dirt=0)
+    caram_b = M('caramelo_blanco', color=(.9, .88, .84), rough=.22, dirt=.3, dirtcol=(.5, .4, .36))
+    caram_r = M('caramelo_rojo', color=(.75, .02, .03), rough=.2, dirt=.3, dirtcol=(.25, .0, .01))
+    papel = M('papel_regalo', color=(.62, .03, .04), rough=.42, bumpnoise=.12, bnscale=140, dirt=.5, dirtcol=(.16, .0, .01), noise=.3, noisescale=16, noisecol=(.8, .07, .06))
+    cinta = M('cinta_oro', color=(.95, .66, .16), rough=.3, metal=.85, dirt=.5, dirtcol=(.3, .16, .02), noise=.3, noisescale=20, noisecol=(1, .8, .35))
     piv = {}
 
     # ---------------- caldero: pared torneada (fuera + dentro + suelo), borde enrollado, cordones y remaches
@@ -195,10 +288,10 @@ def build():
         hl = math.sqrt((rint(FL) - .03) ** 2 - x * x); box(.035, 2 * hl - .04, .008, (x, CY, FL + .011), mat=iron2, bev=.003, name='fleje_suelo')
         rivets([(x, CY + hl * f, FL + .016) for f in (-.85, -.4, .1, .5, .86)], (0, 0, 1), .008, iron2)
 
-    # ---------------- calabazas talladas (delante y a los dos lados) y poción que rebosa
+    # ---------------- una sola calabaza tallada (delante), bastón de caramelo a la izquierda, regalo a la derecha y poción que rebosa
     calabaza(PI / 2, -.795, .205, .165, .075, CARA1, (skin, glow, stem), w=.9)
-    calabaza(math.radians(14), -.79, .16, .135, .06, CARA2, (skin, glow, stem), w=.9)
-    calabaza(math.radians(166), -.79, .16, .135, .06, CARA2, (skin, glow, stem), w=.9)
+    baston(math.radians(150), (caram_b, caram_r), iron, brass)
+    regalo(math.radians(14), papel, cinta, iron)
     pocion(math.radians(63), goo, .34, [.2, .31, .13], dentro=[(-.06, .11), (.07, .07)], seed=1, w=1.3)
     pocion(math.radians(118), goo, .30, [.15, .27, .19], dentro=[(.02, .13)], seed=2, w=1.3)
     pocion(math.radians(-8), goo, .24, [.17, .25], dentro=[(.03, .08)], seed=3, w=1.2)
@@ -208,27 +301,13 @@ def build():
     # ---------------- alas de murciélago
     for sx in (-1, 1): ala(sx, wing, bone)
 
-    # ---------------- chasis: largueros, traviesas, tres patas, ejes y ruedas de radios
-    LZ = -1.125
-    for sx in (-1, 1):
-        box(.055, 1.36, .06, (sx * .47, CY, LZ), mat=iron2, bev=.01, name='larguero', w=.5)
-        for y in AX:
-            box(.075, .13, .10, (sx * .465, y, AZ + .012), mat=iron2, bev=.014, name='caja_eje', w=.5)
-            rivets([(sx * .425, y + dy, AZ + .012 + dz) for dy in (-.04, .04) for dz in (-.028, .028)], (-sx, 0, 0), .008, iron2, w=.5)
-    for y in (CY + .65, CY - .65):
-        box(.99, .07, .06, (0, y, LZ), mat=iron2, bev=.01, name='traviesa', w=.4)
-    for y in (CY + .65, CY - .65):   # topes
-        sg = 1 if y > CY else -1
-        for sx in (-1, 1): lathe([(.022, 0), (.022, .05), (.045, .056), (.05, .07), (.04, .084), (0, .088)], (sx * .30, y + sg * .03, LZ), (-sg * PI / 2, 0, 0), iron2, n=16, name='tope', w=.5)
-    for (x, y) in ((0, CY + .63), (-.45, CY - .27), (.45, CY - .27)):   # patas rechonchas
-        lathe([(0, LZ + .03), (.062, LZ + .03), (.07, LZ + .04), (.066, LZ + .055), (.05, LZ + .072), (.05, LZ + .09), (.068, LZ + .115), (.095, LZ + .16), (0, LZ + .19)], (x, y, 0), mat=iron, n=18, name='pata', w=.6)
-        box(.17, .17, .014, (x, y, LZ + .036), mat=iron2, bev=.004, name='asiento_pata', w=.4)
-        rivets([(x + dx, y + dy, LZ + .043) for dx in (-.066, .066) for dy in (-.066, .066)], (0, 0, 1), .009, iron2, w=.4)
-    for i, y in enumerate(AX):
-        cyl(.02, 1.14, (0, y, AZ), (0, PI / 2, 0), steel, n=12, name='eje', w=.4)
-        for sx in (-1, 1):
-            nm = 'rueda%d' % (i * 2 + (0 if sx < 0 else 1)); piv[nm] = (sx * .55, y, AZ)
-            rueda(nm, sx, y, steel, iron2)
+    # ---------------- sin raíles: tres patas rechonchas sobre un aro de hierro con runas moradas (el juego pinta debajo el resplandor)
+    aro_base(iron2, runa)
+    for af_ in (90, 210, 330):
+        x = .53 * math.cos(math.radians(af_)); y = CY + .53 * math.sin(math.radians(af_))
+        lathe([(0, BZ1 - .006), (.088, BZ1 - .006), (.099, BZ1 + .01), (.095, BZ1 + .03), (.068, BZ1 + .055), (.06, BZ1 + .1), (.072, BZ1 + .15), (.1, BZ1 + .22), (.112, BZ1 + .29), (0, BZ1 + .33)], (x, y, 0), mat=iron, n=20, name='pata', w=.7)
+        torus(.064, .011, (x, y, BZ1 + .075), mat=iron, n=20, m=8, name='pata_anillo', w=.5)
+        rivets([(x + .125 * math.cos(b), y + .125 * math.sin(b), BZ1 + .001) for b in [2 * PI * (i + .5) / 6 for i in range(6)]], (0, 0, 1), .009, iron2, w=.5)
 
     # ---------------- butacas de cuero, banco de hierro y alza de Mevi
     SB = -.775; RB = math.radians(11)
@@ -254,7 +333,7 @@ def build():
     pipe([(-.5, .56, FL), (-.5, .52, FL + .07), (.5, .52, FL + .07), (.5, .56, FL)], .014, .03, steel, n=8, name='reposapies', w=1.1)
 
     # ---------------- farol colgado de un gancho rizado, delante a la izquierda (pieza móvil «farol»)
-    af = math.radians(138); er = Vector((math.cos(af), math.sin(af), 0)); C0 = Vector((0, CY, 0))
+    af = math.radians(130); er = Vector((math.cos(af), math.sin(af), 0)); C0 = Vector((0, CY, 0))
     hk = C0 + er * 1.055 + Vector((0, 0, -.535)); piv['farol'] = tuple(hk)
     g = [C0 + er * (RIM_R + .03) + Vector((0, 0, -.648)), C0 + er * (RIM_R + .085) + Vector((0, 0, -.59)), C0 + er * (RIM_R + .13) + Vector((0, 0, -.535)), C0 + er * (RIM_R + .19) + Vector((0, 0, -.517)),
          C0 + er * (RIM_R + .245) + Vector((0, 0, -.54)), C0 + er * (RIM_R + .235) + Vector((0, 0, -.575)), C0 + er * (RIM_R + .205) + Vector((0, 0, -.565))]
@@ -269,7 +348,7 @@ def vistas(tag, samples=28, solo=None):
     """Vistas previas con un cielo liso (sin HDRI)."""
     w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.62, .64, .7, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .9
     sd = bpy.data.lights.new('sol', 'SUN'); sd.energy = 3.2; sd.angle = .25; so = bpy.data.objects.new('sol', sd); bpy.context.scene.collection.objects.link(so); so.rotation_euler = (math.radians(52), 0, math.radians(215))
-    g = suelo(RZ - .02)
+    g = suelo(SUELO)
     c = (0, .0, -.78); d = 3.6
     if solo == 'bella': render(OUT + tag + '_bella.jpg', (-d * .66, d * .82, -.78 + d * .3), (0, 0, -.82), 44, res=(1800, 1200), samples=96)
     if solo == 'ojo': render(OUT + tag + '_ojo.jpg', (.27, -.02, 0), (.27, 1.5, -.9), 13, samples=samples)

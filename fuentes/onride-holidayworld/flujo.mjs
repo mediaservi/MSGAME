@@ -16,8 +16,8 @@ for (const k of cuales) { const [w,h,d]=F[k]; const cx=await b.newContext({viewp
   const info={k,cort,dur:await p.evaluate('MUNDO.ctrl.duration')};
   for (const t of [3,60,140,250]) { await p.evaluate(t=>{MUNDO.ctrl.currentTime=t;},t); await p.waitForTimeout(3500); await p.screenshot({path:`${out}/${k}-t${t}.png`}); }
   await p.click('#mPausa'); const t1=await p.evaluate('MUNDO.ctrl.currentTime'); await p.waitForTimeout(1200); info.pausa=(await p.evaluate('MUNDO.ctrl.paused'))&&Math.abs(await p.evaluate('MUNDO.ctrl.currentTime')-t1)<.01; await p.click('#mPausa');
-  await p.evaluate(()=>{MUNDO.ctrl.currentTime=MUNDO.ctrl.duration-1.5;}); await p.waitForFunction('!document.querySelector("#mOtra").hidden',null,{timeout:60000}); await p.waitForTimeout(500); await p.screenshot({path:`${out}/${k}-fin.png`});
-  await p.click('#mOtra'); await p.waitForTimeout(2500); info.otra=await p.evaluate('MUNDO.ctrl.currentTime<30&&!MUNDO.ctrl.paused');
+  await p.evaluate(()=>{MUNDO.ctrl.currentTime=MUNDO.ctrl.duration-1.5;}); /* sin tarjeta gráfica el final puede no llegar a tiempo: se anota y se sigue */ info.fin=await p.waitForFunction('!document.querySelector("#mOtra").hidden',null,{timeout:+(process.env.FIN||60000)}).then(()=>true,()=>false);
+  if(info.fin){ await p.waitForTimeout(500); await p.screenshot({path:`${out}/${k}-fin.png`}); await p.click('#mOtra'); await p.waitForTimeout(2500); info.otra=await p.evaluate('MUNDO.ctrl.currentTime<30&&!MUNDO.ctrl.paused'); }
   await p.click('#mSalir'); await p.waitForTimeout(800); info.sale=await p.evaluate('!document.getElementById("capaMundo")');
   info.audio=[...new Set(aud)].join(' '); info.m404=[...new Set(m404)]; info.logs=logs.slice(0,8); console.log(JSON.stringify(info)); await cx.close(); }
 await b.close();

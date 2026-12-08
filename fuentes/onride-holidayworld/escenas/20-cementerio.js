@@ -38,8 +38,9 @@
     /* fuegos fatuos */
     const FAT = []; for (let k = 0; k < 9; k++) { const s = mz(sA + 10, sB, rnd()), p = R.en(s, (rnd() < .5 ? -1 : 1) * (5 + rnd() * 9), 0); FAT.push([p.x, z.alto(p.x, p.z) + 1, p.z, rnd() * 9]); }
     /* ---------- el huerto de calabazas y el espantapájaros ---------- */
-    H.reparte(z, 54, sC - 26, sC + 16, 2.5, 15, (x, y, zz, d, s, lado) => { const r = d < 4 ? .2 + rnd() * .2 : .25 + rnd() * .5; H.calabaza(z, x, y - .06, zz, R.rumbo(s) + (lado > 0 ? Math.PI : 0) + (rnd() - .5) * .9 + Math.PI / 2 * 0, r, rnd() < .25 ? -1 : Math.floor(rnd() * 3)); }, { pot: 1.6, llano: 2 });
-    { const p = R.en(sC - 2, 6.5, 0).clone(), y = z.alto(p.x, p.z); H.calabaza(z, p.x, y - .3, p.z, R.rumbo(sC - 2) + Math.PI, 1.9, 0); luz(z, p.x - 1, y + 1.6, p.z, 0xff8a1c, 1.6, 17, true); halo(z, p.x, y + 1.4, p.z, 9, [.5, .25, .05], .4); }
+    /* una calabaza gigante y ocho pequeñas en dos corros a su alrededor: pocas y con intención */
+    { const p = R.en(sC - 2, 6.5, 0).clone(), y = z.alto(p.x, p.z), ry = R.rumbo(sC - 2) + Math.PI; H.calabaza(z, p.x, y - .3, p.z, ry, 1.9, 0);
+      for (let k = 0; k < 8; k++) { const a = k < 5 ? k / 5 * TAU + .3 : (k - 5) / 3 * TAU + 1.2, rad = k < 5 ? 2.8 : 4.1, qx = p.x + Math.cos(a) * rad, qz = p.z + Math.sin(a) * rad; if (R.cerca(qx, qz, sC - 30, sC + 30)[0] < 2.3) continue; H.calabaza(z, qx, z.alto(qx, qz) - .05, qz, ry + (rnd() - .5) * .8, .28 + (k % 3) * .1, k % 4 === 3 ? -1 : k % 3); } luz(z, p.x - 1, y + 1.6, p.z, 0xff8a1c, 1.6, 17, true); halo(z, p.x, y + 1.4, p.z, 9, [.5, .25, .05], .4); }
     [[sC - 16, -5], [sC + 6, -6], [sC - 9, 9]].forEach(q => { const p = R.en(q[0], q[1], 0); luz(z, p.x, z.alto(p.x, p.z) + 1, p.z, 0xff8a1c, 1.1, 13, true); });
     { const hb = []; H.reparte(z, 9, sC - 24, sC + 12, 4, 12, (x, y, zz) => hb.push([x, y + .45, zz, rnd() * TAU, 1, Math.PI / 2])); inst(z, CI(.5, .5, 1.1, 18), mat({ tex: 'paja', vcol: false }), hb); }
     const esp = new T.Group(); { const p = R.en(sC - 8, -3.3, 0); esp.position.set(p.x, z.alto(p.x, p.z), p.z); esp.rotation.y = R.rumbo(sC - 8) - Math.PI / 2 + .5; z.g.add(esp); const cu = new T.Group(); cu.position.y = .1; esp.add(cu); esp.cu = cu;
