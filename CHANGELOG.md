@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v48.5
+- OnRide · **VULKAN**: los dos tikis grandes, retallados para que sean los de su cartel: nariz ancha y redonda con sus aletas, boca abierta de labios gruesos con dos filas de dientes bien separadas y el fondo oscuro, barba redonda con vetas, ojos almendrados más grandes de brasa naranja, madera con veta fina y nítida. Ahora se les ven los pies sobre una losa de basalto, y llevan una antorcha a cada lado con la llama a la altura de la cara.
+
 ## v48.4
 - OnRide · pegatina **BETA** en todo viaje que aún está en pruebas: cinta diagonal en su tarjeta del menú, en el cartel de carga, junto al logo durante el viaje y en su tarjeta del menú de las gafas. Una sola lista de viajes aprobados en onride.html (`APROBADO`): al aprobar uno, se añade allí y la pegatina desaparece en todas partes. De momento ninguno está aprobado.
 
