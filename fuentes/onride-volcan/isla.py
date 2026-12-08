@@ -229,7 +229,7 @@ if __name__ == '__main__':
     volc = np.maximum(volc, sm((5.5-dR)/3.0))                              # roca negra a los lados de la lava
     roca = np.maximum(sm((pend-.62+n1*.08)/.3), volc*.0)*(1-arena*.8)
     dv = dd                                                                # el balasto y la tierra pisada junto a la vía
-    tierra = sm((5.2-dv)/2.2)*(1-arena)
+    tierra = sm((3.3-dv)/1.1)*(1-arena)                                    # v45.3 · solo un arcén estrecho de tierra al pie del terraplén (antes, una franja de 5 m que parecía un camino pegado)
     # ───────── malla
     idx = np.arange(nx*nz).reshape(nx, nz); a_ = idx[:-1, :-1].ravel(); b_ = idx[1:, :-1].ravel(); c_ = idx[1:, 1:].ravel(); d_ = idx[:-1, 1:].ravel()
     FA = np.concatenate([np.stack([a_, c_, b_], 1), np.stack([a_, d_, c_], 1)]); VV = np.stack([Xg.ravel(), h.ravel(), Zg.ravel()], 1).astype(np.float32)
