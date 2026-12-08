@@ -461,6 +461,7 @@ float a=smoothstep(.22,.6,b)*(1.-vL)*(1.-vL)*.9*smoothstep(0.,.05,vL);vec3 col=v
       const camP = new T.Vector3(), camF = new T.Vector3(), tamB = new T.Vector2();
       const LT = R.largo, CIE = !!R.ext.cierra, visS = (z, sv) => z.lejos ? (z.b > sv - 70 && z.a < sv + 290) : (z.b > sv - 30 && z.a < sv + 125);
       return {
+        altT: (x, z) => altT(x, z),
         reinicia,
         avanza(st, dt, t, zona, expo, fgK, quieto) { vida(st, dt, t, quieto);  const fueraV = st.s < SF + 30 || st.s > S1 - 45; UE.value += ((st.s > S1 - 190 ? 1 : .5) - UE.value) * Math.min(1, dt * .8);   /* v44.7 · el volcán está en erupción todo el viaje; al final, a lo grande */ const xr = c.rend && c.rend.xr && c.rend.xr.isPresenting, cm = xr ? c.rend.xr.getCamera() : c.cam; let conC = false; if (cm && fueraV) { cm.updateMatrixWorld(); camP.setFromMatrixPosition(cm.matrixWorld).applyMatrix4(UG.uCueva.value); camF.set(0, 0, -1).transformDirection(cm.matrixWorld).transformDirection(UG.uCueva.value); conC = true; UCAM.value.copy(camP); if (c.rend) { c.rend.getDrawingBufferSize(tamB); UALTO.value = tamB.y; } }
           const CONO = xr ? 1.08 : 1.22; sky.visible = fueraV; if (fueraV) { v1.set(0, 0, 0).applyMatrix4(UG.uCueva.value); sky.position.copy(v1); }

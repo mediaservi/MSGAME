@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v45.3
+- OnRide · **VULKAN**, todo apoyado en el suelo:
+  - **La vía**: la grava ya no es una franja de ancho fijo pegada encima del terreno. Se mide el suelo a cada metro: es un terraplén cuyo talud baja hasta tocar tierra; donde el suelo se va, la vía pasa sobre caballetes de madera con los postes hasta el fondo, y si solo falta por un lado, ese borde lo sujeta un muro de troncos.
+  - **En la isla** desaparece la franja ancha de tierra que parecía un camino pegado bajo la vía: queda un arcén estrecho al pie del terraplén.
+  - **En las galerías**: los pies de los cuadros de madera bajan hasta el suelo de verdad (donde no hay suelo, no hay cuadro); barriles, cajas y llantas solo se ponen donde toda su base toca suelo, y el pico ya no se queda de pie solo.
+
 ## v45.2
 - OnRide · **MADMINE**, topos como los del cartel:
   - **Topo nuevo**: pelaje gris pardo con mechones y pelusa al contraluz, panza y morro claros, mofletes, ojos risueños, boca abierta con su paleta, bigotes, orejas, manos rosas con cuatro dedos y pulgar, y pies con dedos. Casco con banda y una lámpara grande y redonda. Ya no llevan gafas ni pañuelo.

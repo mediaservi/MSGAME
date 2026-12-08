@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '45.0';
+  const VER = '45.3';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -312,11 +312,19 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       const o3 = new T.Object3D(), mb = new T.Matrix4(), up0 = new T.Vector3(0, 1, 0), vA = new T.Vector3(), vB = new T.Vector3(), vC = new T.Vector3();
       const marco = (i, M) => (M || mb).makeBasis(R.L[i], R.U[i], vA.copy(R.F[i]).negate());
       /* v43.1 · `pisa(x, y, z)` da la altura real del suelo de la cueva bajo un punto (rayo contra la malla; null si no hay suelo cerca): barriles, cajas, llantas, picos y postes se apoyan ahí y no en la altura de la vía */
-      const RCp = new T.Raycaster(), mRC = new T.MeshBasicMaterial({ side: T.DoubleSide }), vRC = new T.Vector3(), aba = new T.Vector3(0, -1, 0), hRC = [];
-      const pisa = (x, y, z, sube, baja) => { sube = sube === undefined ? .9 : sube; baja = baja === undefined ? 2.2 : baja; RCp.set(vRC.set(x, y + sube, z), aba); RCp.far = sube + baja; let m = null;
-        for (let k = 0; k < trozos.length; k++) { const o = trozos[k].o, mw = o.matrixWorld, mt = o.material; o.updateMatrix(); o.matrixWorld = o.matrix; o.material = mRC; hRC.length = 0; try { o.raycast(RCp, hRC); } catch (e) {} o.matrixWorld = mw; o.material = mt;
-          for (let j = 0; j < hRC.length; j++) if (m === null || hRC[j].point.y > m) m = hRC[j].point.y; }
-        return m; };
+      /* v45.3 · en vez de un rayo contra toda la malla, una rejilla de triángulos (2 m de celda): miles de consultas al montar sin que se note. Se suelta al acabar (`SUE.fin`) */
+      const SUE = (() => { const CE = 2, cel = new Map(); let nt = 0; trozos.forEach(z => { const g = z.o.geometry; nt += (g.index ? g.index.count : g.attributes.position.count) / 3; }); let tri = new Float32Array(nt * 9), k = 0; const v = new T.Vector3();
+        trozos.forEach(z => { const o = z.o, g = o.geometry, A = g.attributes.position, X = g.index, n = X ? X.count : A.count; o.updateMatrix();
+          for (let t = 0; t < n; t += 3) { for (let e = 0; e < 3; e++) { v.fromBufferAttribute(A, X ? X.getX(t + e) : t + e).applyMatrix4(o.matrix); tri[k + e * 3] = v.x; tri[k + e * 3 + 1] = v.y; tri[k + e * 3 + 2] = v.z; }
+            const x0 = Math.floor(Math.min(tri[k], tri[k + 3], tri[k + 6]) / CE), x1 = Math.floor(Math.max(tri[k], tri[k + 3], tri[k + 6]) / CE), z0 = Math.floor(Math.min(tri[k + 2], tri[k + 5], tri[k + 8]) / CE), z1 = Math.floor(Math.max(tri[k + 2], tri[k + 5], tri[k + 8]) / CE);
+            if ((x1 - x0 + 1) * (z1 - z0 + 1) < 200) for (let a = x0; a <= x1; a++) for (let b = z0; b <= z1; b++) { const key = a * 8192 + b; let L = cel.get(key); if (!L) cel.set(key, L = []); L.push(k); } k += 9; } });
+        return { fin() { tri = null; cel.clear(); }, alt(x, z, yA, yB) { if (!tri) return null; const L = cel.get(Math.floor(x / CE) * 8192 + Math.floor(z / CE)); if (!L) return null; let m = null;
+          for (let n = 0; n < L.length; n++) { const k = L[n], ax = tri[k], az = tri[k + 2], bx = tri[k + 3], bz = tri[k + 5], cx = tri[k + 6], cz = tri[k + 8], d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(d) < 1e-7) continue;
+            const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d, w = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d, t = 1 - u - w; if (u < -1e-4 || w < -1e-4 || t < -1e-4) continue; const y = u * tri[k + 1] + w * tri[k + 4] + t * tri[k + 7]; if (y < yA || y > yB) continue; if (m === null || y > m) m = y; }
+          return m; } }; })();
+      const pisa = (x, y, z, sube, baja) => SUE.alt(x, z, y - (baja === undefined ? 2.2 : baja), y + (sube === undefined ? .9 : sube));
+      /* un objeto de radio r solo se posa donde TODA su base toca suelo: se apoya en el punto más bajo de su huella y, si el suelo está muy inclinado, no se pone */
+      const asienta = (x, y, z, r, tol) => { let a = pisa(x, y, z), b = a; if (a === null) return null; for (let k = 0; k < 6; k++) { const h = pisa(x + Math.cos(k * 1.047) * r, y, z + Math.sin(k * 1.047) * r); if (h === null) return null; if (h < a) a = h; if (h > b) b = h; } return b - a > (tol || .2) ? null : a; };
       const inst = (geo, m, n) => { const im = new T.InstancedMesh(geo, m, n); im.count = 0; im.frustumCulled = false; W.add(im); return im; };
       const pone = (im, x, y, z, qt, sx, sy, sz) => { if (im.count >= im.instanceMatrix.count) return; o3.position.set(x, y, z); if (qt) o3.quaternion.copy(qt); else o3.quaternion.identity(); o3.scale.set(sx === undefined ? 1 : sx, sy === undefined ? (sx === undefined ? 1 : sx) : sy, sz === undefined ? (sx === undefined ? 1 : sx) : sz); o3.updateMatrix(); im.setMatrixAt(im.count++, o3.matrix); };
       const qY = a => new T.Quaternion().setFromAxisAngle(up0, a), qM = new T.Quaternion();
@@ -340,11 +348,47 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       const ntr = Math.floor(R.largo / .8), trav = inst(cajaUV(gTrav, 1.1), mMadV, ntr); geos.push(trav.geometry); const rs = semilla(7), qT = new T.Quaternion(), eT = new T.Euler();
       for (let j = 0; j < ntr; j++) { const i = ix(j * .8), c0 = caida(s_(i)); if (!c0) continue; marco(i); qM.setFromRotationMatrix(mb); if (c0.u > 0) qM.multiply(new T.Quaternion().setFromEuler(new T.Euler(c0.u * .5 * (rs() - .3), (rs() - .5) * c0.u, c0.tw * 2 + (rs() - .5) * c0.u)));
         qM.multiply(qT.setFromEuler(eT.set(0, (rs() - .5) * .09 + (rs() < .5 ? Math.PI : 0), 0))); pone(trav, P[i].x + (rs() - .5) * .04, P[i].y - .105 + c0.dy * 1.1, P[i].z, qM, 1 + (rs() - .5) * .1, 1, .9 + rs() * .2); }
-      /* balasto: una cinta de grava bajo la vía en las galerías y los andenes */
-      { const pos = [], uv = [], idx = [], nor = [], pf = [[-1.55, -.36], [-1.05, -.13], [1.05, -.13], [1.55, -.36]]; let tramo = 0;
-        for (let i = 0; i < N; i += 2) { if (R.zona[i] === 1 || R.zona[i] === 3 || R.zona[i] === 6) { tramo = 0; continue; } const b0 = pos.length / 3; pf.forEach(([x, y], k) => { const p = vA.copy(P[i]).addScaledVector(R.L[i], x).addScaledVector(R.U[i], y); pos.push(p.x, p.y, p.z); nor.push(0, 1, 0); uv.push(x * .45, s_(i) * .45); });
-          if (tramo) for (let k = 0; k < 3; k++) { const a = b0 - 4 + k, b2 = a + 1, c2 = b0 + k, d2 = c2 + 1; idx.push(a, b2, c2, b2, d2, c2); } tramo = 1; }
-        const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g); const m = new T.Mesh(g, mGra); m.frustumCulled = false; W.add(m); }
+      /* v45.3 · EL APOYO DE LA VÍA. Antes era una cinta de grava de ancho fijo a la altura de la vía: donde el suelo quedaba más bajo se veía flotar, como pegada encima.
+         Ahora se mide el suelo de verdad a cada metro y a cada lado: la grava es un terraplén cuyo talud baja hasta tocar tierra; donde el suelo se va (más de 1,3 m),
+         no hay grava: la vía va sobre largueros y caballetes de madera con los postes hasta el fondo; y si solo se va por un lado, ese borde lo sujeta un muro de troncos.
+         Se monta al final (`apoya`), cuando ya está el relieve de la isla (`altI`). */
+      const mBal = new T.Mesh(new T.BufferGeometry(), mGra); mBal.frustumCulled = false; W.add(mBal);
+      const apoya = altI => { const TAL = .8, XC = 1.05, YC = -.13, XM = 2.7, NS = Math.ceil(N / 2), tx = [new Float32Array(NS), new Float32Array(NS)], zonaSin = z => z === 1 || z === 3 || z === 6, q = new T.Vector3();
+        const suelo = (x, y, z, sube, baja, zn) => { let a = pisa(x, y, z, sube, baja); if (altI && (zn === 5 || zn === 6 || zn === 4 || zn === 7)) { const b = altI(x, z); if (b !== null && b <= y + sube && b >= y - baja && (a === null || b > a)) a = b; } return a; };
+        /* 1 · dónde toca tierra el talud de cada lado (0 = no toca: al aire) */
+        for (let j = 0; j < NS; j++) { const i = Math.min(N - 1, j * 2), zn = R.zona[i]; for (let l = 0; l < 2; l++) { const sd = l ? 1 : -1; let x = 0; if (!zonaSin(zn)) for (let xx = XC + .15; xx <= XM + 1e-3; xx += .15) { q.copy(P[i]).addScaledVector(R.L[i], sd * xx).addScaledVector(R.U[i], YC - (xx - XC) * TAL); const g = suelo(q.x, q.y, q.z, 4, .06, zn); if (g !== null) { x = xx; break; } } tx[l][j] = x; } }
+        /* un hueco suelto de menos de 2 m entre tramos apoyados se salva con el talud de los vecinos; y el pie del talud no baila: se ensancha al mayor de los vecinos */
+        for (let l = 0; l < 2; l++) { const a = tx[l], b = a.slice(); for (let j = 1; j < NS - 1; j++) if (!a[j] && a[j - 1] && a[j + 1]) b[j] = Math.max(a[j - 1], a[j + 1]); for (let j = 0; j < NS; j++) { if (!b[j]) { a[j] = 0; continue; } let m = b[j]; for (let d = -2; d <= 2; d++) { const v = b[Math.max(0, Math.min(NS - 1, j + d))]; if (v > m) m = v; } a[j] = Math.min(XM, m + .12); } }
+        const aire = j => zonaSin(R.zona[Math.min(N - 1, j * 2)]) ? 0 : (tx[0][j] ? 0 : 1) + (tx[1][j] ? 0 : 2);
+        /* 2 · el terraplén */
+        { const pos = [], uv = [], idx = [], nor = []; let tramo = 0; const gpV = cajaUV(new T.BoxGeometry(.2, 1, .26), 1); geos.push(gpV); const tope = inst(gpV, mMadL, 80);
+          const cabo = i => { const a = P[i].clone().addScaledVector(R.L[i], -1.25).addScaledVector(R.U[i], -.27), b = P[i].clone().addScaledVector(R.L[i], 1.25).addScaledVector(R.U[i], -.27); viga(tope, a, b, 1.15); };
+          for (let j = 0; j < NS; j++) { const i = Math.min(N - 1, j * 2), zn = R.zona[i], ar = aire(j); if (zonaSin(zn) || ar === 3) { if (tramo) cabo(Math.max(0, i - 2)); tramo = 0; continue; } if (!tramo && j > 0) cabo(i);
+            const xl = tx[0][j] || 1.3, xr = tx[1][j] || 1.3, pf = [[-xl, YC - (xl - XC) * TAL - .1], [-XC, YC], [XC, YC], [xr, YC - (xr - XC) * TAL - .1]], b0 = pos.length / 3;
+            pf.forEach(([x, y]) => { const p = vA.copy(P[i]).addScaledVector(R.L[i], x).addScaledVector(R.U[i], y); pos.push(p.x, p.y, p.z); nor.push(0, 1, 0); uv.push(x * .45, s_(i) * .45); });
+            if (tramo) for (let k = 0; k < 3; k++) { const a = b0 - 4 + k, b2 = a + 1, c2 = b0 + k, d2 = c2 + 1; idx.push(a, b2, c2, b2, d2, c2); } tramo = 1; }
+          const g = mBal.geometry; g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g); tope.instanceMatrix.needsUpdate = true; }
+        { const k = soloDentro.indexOf(mBal); if (k >= 0) soloDentro.splice(k, 1); }
+        /* 3 · madera donde no hay tierra: caballetes cada 3 m (los dos lados al aire) o muro de troncos (un lado) */
+        { const gp = cajaUV(new T.BoxGeometry(.24, 1, .24, 1, 4, 1), 1), gpU = gp.attributes.uv; for (let k = 0; k < gpU.count; k++) gpU.setY(k, gpU.getY(k) * 4); geos.push(gp);
+          const postes = inst(gp, mMadL, 500), riost = inst(cajaUV(new T.BoxGeometry(.12, 1, .2), 1), mMadL, 700), larg = inst(cajaUV(new T.BoxGeometry(.2, 1, .26), 1), mMadL, 900); geos.push(riost.geometry, larg.geometry);
+          const hay = new Set(); R.caballetes.forEach(c => { for (let d = -5; d <= 5; d++) hay.add(c[0] + d); });
+          const fondo = (a, zn) => { const g = suelo(a.x, a.y, a.z, .3, 40, zn); return g === null ? 14 : Math.max(.25, a.y - g + .25); };
+          let ant = null, antM = [null, null];
+          for (let j = 0; j < NS; j++) { const i = Math.min(N - 1, j * 2), zn = R.zona[i], ar = aire(j); if (!ar) { ant = null; antM[0] = antM[1] = null; continue; }
+            const lat = vA.copy(R.L[i]).setY(0).normalize().clone(), top = P[i].clone().addScaledVector(up0, -.2);
+            if (ar === 3) { antM[0] = antM[1] = null; const borde = !ant || aire(Math.min(NS - 1, j + 1)) !== 3; if (!borde && (j % 3)) continue; if (hay.has(i)) { ant = null; continue; }
+              const pies = [-1, 1].map(sd => { const a = top.clone().addScaledVector(lat, sd * .95), d = fondo(a, zn), b = a.clone().addScaledVector(up0, -d).addScaledVector(lat, sd * Math.min(2.2, d * .07)); viga(postes, a, b, 1); return [a, b, d]; });
+              viga(riost, pies[0][0].clone().addScaledVector(lat, -.3), pies[1][0].clone().addScaledVector(lat, .3), 1.6);
+              const dm = Math.min(pies[0][2], pies[1][2]); for (let y = .5, k = 0; y < dm - 1.2 && k < 5; y += 4.6, k++) { const f = y / pies[0][2], f2 = Math.min(1, (y + 4.2) / pies[1][2]); viga(riost, pies[0][0].clone().lerp(pies[0][1], f), pies[1][0].clone().lerp(pies[1][1], f2)); viga(riost, pies[1][0].clone().lerp(pies[1][1], y / pies[1][2]), pies[0][0].clone().lerp(pies[0][1], Math.min(1, (y + 4.2) / pies[0][2]))); }
+              if (ant) [-1, 1].forEach(sd => viga(larg, ant.t.clone().addScaledVector(ant.l, sd * .55), top.clone().addScaledVector(lat, sd * .55)));
+              ant = { t: top, l: lat }; }
+            else { ant = null; for (let l = 0; l < 2; l++) { if (!(ar & (l + 1))) { antM[l] = null; continue; } const sd = l ? 1 : -1, c = P[i].clone().addScaledVector(R.L[i], sd * 1.36).addScaledVector(R.U[i], -.34);
+                if (antM[l]) { viga(larg, antM[l], c, 1); viga(larg, antM[l].clone().addScaledVector(up0, -.3), c.clone().addScaledVector(up0, -.3), 1); }
+                if (!antM[l] || !(j % 2)) { const a = c.clone().addScaledVector(R.L[i], sd * .2).addScaledVector(up0, .2), d = fondo(a, zn); viga(postes, a, a.clone().addScaledVector(up0, -d - .2).addScaledVector(lat, sd * Math.min(1.2, d * .05)), .8); }
+                antM[l] = c; } } }
+          [postes, riost, larg].forEach(o => { o.instanceMatrix.needsUpdate = true; }); }
+        SUE.fin(); };
 
       /* ---------- caballetes de madera donde la vía va en el aire (gran sala y cascada) ---------- */
       { const gp = cajaUV(new T.BoxGeometry(.24, 1, .24, 1, 6, 1), 1); const gpU = gp.attributes.uv; for (let i = 0; i < gpU.count; i++) gpU.setY(i, gpU.getY(i) * 6); geos.push(gp);
@@ -367,7 +411,9 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       { const cuad = Acum(), rc = semilla(23);
         for (let s = 5; s < R.largo - 2; s += 7.75) { const i = ix(s), z = R.zona[i]; if (z !== 0 && z !== 4) continue; const des = R.de('descarrila')[0]; if (des && s > des.a - 8 && s < des.b + 8) continue;
           marco(i); const M = new T.Matrix4(), an = 1.95 + rc() * .12, al = 3.05 + rc() * .15, inc = .05;
-          [-1, 1].forEach(sd => { M.copy(mb).setPosition(P[i]).multiply(new T.Matrix4().makeTranslation(sd * an, al / 2 - .36, 0)).multiply(new T.Matrix4().makeRotationZ(sd * inc)).multiply(new T.Matrix4().makeRotationY(rc() * .3)); cuad.cajaM(.24, al + .1, .24, M, 1); });
+          /* v45.3 · cada pie derecho baja hasta el suelo de verdad; si a un lado no hay suelo a menos de 2,6 m, ahí no se pone cuadro */
+          const baja = [-1, 1].map(sd => { const b0 = vA.copy(P[i]).addScaledVector(R.L[i], sd * (an + .1)), g = pisa(b0.x, b0.y, b0.z, 1.4, 3.2); return g === null ? null : Math.max(0, b0.y - .36 - g + .12); }); if (baja[0] === null || baja[1] === null) { rc(); rc(); rc(); continue; }
+          [-1, 1].forEach((sd, k) => { M.copy(mb).setPosition(P[i]).multiply(new T.Matrix4().makeTranslation(sd * an, al / 2 - .36 - baja[k] / 2, 0)).multiply(new T.Matrix4().makeRotationZ(sd * inc)).multiply(new T.Matrix4().makeRotationY(rc() * .3)); cuad.cajaM(.24, al + .1 + baja[k], .24, M, 1); });
           M.copy(mb).setPosition(P[i]).multiply(new T.Matrix4().makeTranslation(0, al - .25, 0)).multiply(new T.Matrix4().makeRotationZ((rc() - .5) * .04)); cuad.cajaM(an * 2 + .7, .26, .26, M, 1);
           [-1, 1].forEach(sd => { M.copy(mb).setPosition(P[i]).multiply(new T.Matrix4().makeTranslation(sd * (an - .42), al - .72, 0)).multiply(new T.Matrix4().makeRotationZ(sd * .78)); cuad.cajaM(.12, 1.15, .16, M, 1); }); }
         W.add(cuad.malla(mMad));
@@ -383,12 +429,12 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
         const suelo = -.36, pon2 = (i, lat, f) => { const p = P[i].clone().addScaledVector(R.L[i], lat); f(p, Math.atan2(R.F[i].x, R.F[i].z)); };
         for (let i = 2; i < N - 2; i += 3) { const z = R.zona[i]; if (z !== 4 && !(z === 0 && rc() < .09)) { rc(); continue; } const s = s_(i), des = R.de('descarrila')[0]; if (des && s > des.a - 12 && s < des.b + 10) continue; if (z === 4 && rc() < .35) continue;
           const sd = rc() < .5 ? -1 : 1, lat = sd * (z === 4 ? 2.5 + rc() * 2.6 : 2.25 + rc() * .25), tp = rc();
-          pon2(i, lat, (p, a) => { const y = pisa(p.x, p.y + suelo, p.z); if (y === null) return;
-            if (tp < .34) { const b = rc() < .5 ? ba1 : ba2; pone(b, p.x, y, p.z, qY(rc() * 6), 1.05 + rc() * .12); if (rc() < .5 && z === 4) pone(rc() < .5 ? ba1 : ba2, p.x + R.F[i].x * .85, y, p.z + R.F[i].z * .85, qY(rc() * 6), 1.0); }
-            else if (tp < .7) { const sc = 1.35 + rc() * .3; pone(caj, p.x, y, p.z, qY(a + (rc() - .5) * .8), sc); if (rc() < .55) pone(caj, p.x + (rc() - .5) * .15, y + .34 * sc, p.z + (rc() - .5) * .15, qY(a + (rc() - .5) * 1.4), sc * .92);
-              if (rc() < .6) { qM.setFromEuler(new T.Euler(.0, a + Math.PI / 2 * sd, sd * -.32)); pone(pic, p.x - R.L[i].x * sd * .52, y + .42, p.z - R.L[i].z * sd * .52, qM, 1.15); } }
-            else if (tp < .85) { qM.setFromEuler(new T.Euler(Math.PI / 2 - .12, 0, rc() * 6)); pone(lla, p.x, y + .1, p.z, qM, 1.7); if (rc() < .5) { qM.setFromEuler(new T.Euler(.2, a, .1)); pone(lla, p.x + R.F[i].x * .6, y + .33, p.z + R.F[i].z * .6, qM, 1.7); } }
-            else { qM.setFromEuler(new T.Euler(0, a + Math.PI / 2 * sd, sd * -.5)); pone(pic, p.x, y + .4, p.z, qM, 1.2); } }); }
+          /* v45.3 · cada pieza se posa con toda su base en el suelo (`asienta`); la segunda de cada pareja mide su propio sitio; el pico ya no se queda de pie solo: va apoyado en una caja */
+          pon2(i, lat, (p, a) => { const y0 = p.y + suelo;
+            if (tp < .34) { const y = asienta(p.x, y0, p.z, .36); if (y === null) return; const b = rc() < .5 ? ba1 : ba2; pone(b, p.x, y, p.z, qY(rc() * 6), 1.05 + rc() * .12); if (rc() < .5 && z === 4) { const x2 = p.x + R.F[i].x * .85, z2 = p.z + R.F[i].z * .85, y2 = asienta(x2, y0, z2, .36); if (y2 !== null) pone(rc() < .5 ? ba1 : ba2, x2, y2, z2, qY(rc() * 6), 1.0); } }
+            else if (tp < .7 || tp >= .85) { const sc = 1.35 + rc() * .3, y = asienta(p.x, y0, p.z, .34 * sc, .16); if (y === null) return; pone(caj, p.x, y, p.z, qY(a + (rc() - .5) * .8), sc); if (rc() < .55) pone(caj, p.x + (rc() - .5) * .15, y + .34 * sc, p.z + (rc() - .5) * .15, qY(a + (rc() - .5) * 1.4), sc * .92);
+              if (rc() < .6 || tp >= .85) { const px = p.x - R.L[i].x * sd * .52, pz = p.z - R.L[i].z * sd * .52, yp = pisa(px, y0, pz); if (yp !== null && Math.abs(yp - y) < .25) { qM.setFromEuler(new T.Euler(.0, a + Math.PI / 2 * sd, sd * -.32)); pone(pic, px, yp + .42, pz, qM, 1.15); } } }
+            else { const y = asienta(p.x, y0, p.z, .45, .14); if (y === null) return; qM.setFromEuler(new T.Euler(Math.PI / 2 - .12, 0, rc() * 6)); pone(lla, p.x, y + .1, p.z, qM, 1.7); if (rc() < .5) { qM.setFromEuler(new T.Euler(.2, a, .1)); pone(lla, p.x + R.F[i].x * .6, y + .33, p.z + R.F[i].z * .6, qM, 1.7); } } }); }
         [fa, fc, ba1, ba2, caj, pic, lla].forEach(o => { o.instanceMatrix.needsUpdate = true; }); }
 
       /* ---------- lava: lago, charca de la cascada, río de la cornisa y la cascada ---------- */
@@ -515,6 +561,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
           else if (o.isGroup && o.children.length) zmax = o.position.z; else return;
           if (zmax < 30) soloDentro.push(o); }); }
       if (R.isla) { await cargaLib('borradores/onride-vulkan-isla.js?v=' + VER); if (fin) return; ISLA = await window.ORVULKAN_ISLA.monta({ T, W, R, UG, B, q, G_V, G_F, ATR_V, ATR_F, mat, glb, par, ktx, atrezo, lavaM, Acum, texs, geos, mats, tRA, tMad, piezas, cam: op.cam, rend: op.R , tRuido, fx: { FGO, sn: () => SN, mevi: () => MV, tiembla: k => { tiembla = Math.min(1.2, tiembla + k); } } }); if (fin) return; }
+      apoya(ISLA && ISLA.altT ? ISLA.altT : null);
       if (SN) montaSonido();
       W.visible = true; W.userData.listo = 1; listo = true; ctrl.dispatchEvent(new Event('canplay'));
     })().catch(e => { console.warn('volcán', e); ctrl.dispatchEvent(new Event('error')); });

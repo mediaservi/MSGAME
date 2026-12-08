@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v45.2 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v45.3 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v45.2)
+## Cambios de la versión actual (v45.3)
 
-- OnRide · **MADMINE**: topos como los del cartel (pelaje, mofletes, ojos risueños, bigotes y manos con dedos), el topo del andén ya no queda pegado a la vagoneta, Mevi se ve sentada a tu lado y en la llegada ya no suena el ukelele.
+- OnRide · **VULKAN**, todo apoyado en el suelo: la grava de la vía es un terraplén que baja hasta tocar tierra, con caballetes de madera donde hay vacío; sin la franja de camino bajo la vía en la isla; cuadros de madera, barriles y cajas asentados en el suelo real.
+- (v45.2) OnRide · **MADMINE**: topos como los del cartel (pelaje, mofletes, ojos risueños, bigotes y manos con dedos), el topo del andén ya no queda pegado a la vagoneta, Mevi se ve sentada a tu lado y en la llegada ya no suena el ukelele.
 - (v45.1) OnRide · **WILD WATERS**, retoques tras la prueba: las lianas cuelgan de árboles frondosos de la orilla (nunca del aire); guacamayos y monos nuevos, de formas suaves y articulados; peces y delfines que saltan de cabeza, en momentos contados y nunca más de dos a la vez; en la cascada el agua ya no entra en la barca y al caer hay un salpicón enorme con gotas en el visor; y la entrada de la gruta es un peñón con un kraken tallado en la roca, braseros y niebla.
 - (v45.0) OnRide · **VULKAN**: el buggy sale tal cual es su modelo, sin las dos máscaras añadidas en el capó de cara al pasajero.
 - (v44.9) OnRide · **cada viaje enseña su logo** arriba a la izquierda en vez del nombre escrito (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY y HOLIDAY WORLD), sin tapar el botón ✕ de salir; y los carteles de MEVI SKY y el horizontal de CYBERTRIP llevan ya el filo dorado.
