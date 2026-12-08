@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v47.5
+- OnRide · **WILD WATERS**, segunda ronda de aligerado:
+  - De media se dibujan 213 mallas (eran 240 y, al empezar, 318) y 533 k triángulos (eran 565 k y 776 k).
+  - El árbol ligero lleva tronco y ramas en una pieza, y las palmeras lejanas tronco y penacho; cinco plantas de sotobosque en vez de siete; las aves posadas y los monos solo se dibujan cuando están cerca.
+  - Las bandadas de guacamayos llegan desde un lado y acompañan a la barca, sin pasar por encima del recorrido.
+
 ## v47.4
 - OnRide · **arreglos comunes a todos los viajes**:
   - **Sonido sin distorsión**: todo lo que suena en OnRide (la música de cada viaje, sus efectos, la estación y la radio del menú) pasa por la misma cadena antes de los altavoces: filtro que quita el subgrave por debajo de 100 Hz (en las gafas y en altavoces pequeños solo distorsionaba), limitador de seguridad también para la música, y los compresores de cada viaje ya no suben el volumen solos. Los efectos quedan por debajo de la música (de 7 a 17 dB, medido en cinco tramos de cada viaje).
