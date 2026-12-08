@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v48.9 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v49.0 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v48.9)
+## Cambios de la versión actual (v49.0)
 
-- OnRide · **operador de las estaciones** con cuello de polo y tapeta, gorra de seis gajos con visera, y semáforo con los cuatro pitidos de salida de siempre.
+- OnRide · **MADMINE**: el candil cuelga por fuera de la vagoneta, como en el cartel, y Mevi va bien sentada con las manos en su asidero, sin la barra que tapaba la vista.
+- (v48.9) OnRide · **operador de las estaciones** con cuello de polo y tapeta, gorra de seis gajos con visera, y semáforo con los cuatro pitidos de salida de siempre.
 - (v48.8) OnRide · **operador de las estaciones** con polo negro liso, logo ONRIDE LAB bordado en el pecho y gorra negra con el isotipo de AVHUB.
 - (v48.7) OnRide · **VULKAN**: antorchas de cesto trenzado junto a los tikis grandes y barba más redonda.
 - (v48.6) OnRide · **VULKAN**: tikis grandes con la nariz y la boca abierta del cartel, de frente al pasajero, y antorchas gruesas de llama grande.

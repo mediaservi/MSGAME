@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '46.6';
+  const VER = '49.0';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.1, delante: 1.7 };
@@ -204,17 +204,11 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
     /* ---------- Mevi: sentada a tu izquierda, mirando al frente y agarrada a la barra (ORMUNDOS.sientaMevi). Nunca se vuelve hacia quien viaja ---------- */
     let MS = null; const MP = { bote: 0, inclina: 0 };
     /* v42.7 · con la vagoneta nueva, Mevi va en el alza del propio modelo y se agarra a su asidero: sobran el banco bajo, la barra y el cajón de antes */
-    /* arnés de Mevi: barra de regazo acolchada que baja por delante de ella, con dos brazos de hierro hasta el suelo de la vagoneta */
-    let arnes = null; const ponArnes = () => { if (!MS || !MS.ok) return; if (!arnes) { arnes = new T.Group(); const mH = ilum(new T.MeshStandardMaterial({ color: K(0x4a4640), roughness: .5, metalness: .8 }), { cart: 1 }), mA = ilum(new T.MeshStandardMaterial({ color: K(0x5a2a1c), roughness: .85 }), { cart: 1 });
-        const tubo = (a, b, r, m) => { const d = new T.Vector3().subVectors(b, a), g = new T.CylinderGeometry(r, r, d.length(), 10), x = new T.Mesh(g, m); x.position.copy(a).addScaledVector(d, .5); x.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); geos.push(g); arnes.add(x); };
-        const V = (x, y, z) => new T.Vector3(x, y, z); tubo(V(-.2, 0, 0), V(.2, 0, 0), .042, mA); tubo(V(-.235, 0, 0), V(.235, 0, 0), .018, mH);
-        [-1, 1].forEach(l => { tubo(V(l * .235, 0, 0), V(l * .235, -.03, .2), .018, mH); tubo(V(l * .235, -.03, .2), V(l * .235, -.2, .44), .018, mH); }); C.add(arnes); }
-      arnes.position.set(MS.x, asAct + .2, MS.z - .15); };
     let asAct = BANCO.y + .025 + ALZA; const reSienta = () => { const u = vagon && vagon.userData; if (!u || !u.avanza) return; (carro.userData.propios || []).forEach(o => { o.visible = false; }); cajon.visible = false;
-      if (MS && MS.ok) { MS.y0 += u.mevi.y - asAct; asAct = u.mevi.y; MS.x = u.mevi.x - OX; MS.z = u.mevi.z - .34;   /* un palmo por delante de quien viaja: así se la ve sentada al lado sin girar la cabeza */ BAR.y = u.agarreMevi.y; BAR.z = u.agarreMevi.z; ponArnes(); } };
+      if (MS && MS.ok) { MS.y0 += u.mevi.y - asAct; asAct = u.mevi.y; MS.x = u.mevi.x - OX; MS.z = u.mevi.z;   /* en su alza del banco, con las manos en su asidero, como en el cartel */ BAR.y = u.agarreMevi.y; BAR.z = u.agarreMevi.z; } };
     if (op.mevi) op.mevi(C).then(m => { if (fin) { m.quita(); return; } MV = m; m.piv.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) ilum(o.material, { cart: 1 }); });
       const asiento = BANCO.y + .025 + ALZA; MS = sientaMevi(T, C, m, { x: -OX - .25, esc: .7, asiento, barra: BAR });
-      if (MS.ok) { const alto = asiento - Y0 - .025; cajon.scale.y = alto; cajon.position.set(MS.x, Y0 + .025 + alto / 2, MS.z + .03); cajon.rotation.y = .05; cajon.visible = true; ponArnes(); reSienta(); } else { m.piv.position.set(-OX - .25, Y0, .1); m.piv.scale.setScalar(.7); m.piv.rotation.y = Math.PI; }
+      if (MS.ok) { const alto = asiento - Y0 - .025; cajon.scale.y = alto; cajon.position.set(MS.x, Y0 + .025 + alto / 2, MS.z + .03); cajon.rotation.y = .05; cajon.visible = true; reSienta(); } else { m.piv.position.set(-OX - .25, Y0, .1); m.piv.scale.setScalar(.7); m.piv.rotation.y = Math.PI; }
     }).catch(e => console.warn('Mevi', e));
 
     /* ---------- partículas en el espacio de la vagoneta: chispas y polvo ---------- */
