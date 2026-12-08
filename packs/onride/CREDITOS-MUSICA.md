@@ -80,7 +80,7 @@ Entregados por Josep el 07-12-2026 en el «Buzón FX OnRide». Recortados y nive
 | MADMINE | Cute Character Wee 1, 2 y 3 | floraphonic | 188162 · 188161 · 188163 | `madmine/musica/fx-topos-1.m4a, fx-topos-2.m4a, fx-topos-3.m4a` |
 | MADMINE | Woo Reaction | universfield | 140506 | `madmine/musica/fx-topos-4.m4a` |
 | MADMINE | Cartoon Woo | universfield | 243761 | `madmine/musica/fx-topos-5.m4a` |
-| MADMINE | Metal Sheet Moving | freesound_community | 81835 | `madmine/musica/fx-traqueteo.m4a` |
+| MADMINE | Metal Sheet Moving | freesound_community | 81835 | `madmine/musica/fx-traqueteo.m4a` (y `volcan/musica/fx-clac.m4a`, un golpe recortado) |
 | MADMINE | Ukulele | geriart | 8488 | `madmine/musica/amb-ukelele.m4a` |
 | MADMINE | Desert Wind 2 | tanweraman | 350417 | `madmine/musica/amb-viento.m4a` |
 | MEVI SKY | A Small Propeller Plane | freesound_community | 14819 | `mevisky/musica/amb-motor.m4a` |

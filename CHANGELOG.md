@@ -1,5 +1,13 @@
 # MSGAME · historial de cambios
 
+## v43.5
+- OnRide · **VULKAN**, sonido rehecho tras escucharlo en las gafas (medido segundo a segundo en el viaje real):
+  - **La música ya no desaparece**: los ruidos graves del propio viaje (retumbo, volcán, mar) sonaban más fuerte que ella y la tapaban; ahora van unos 6 dB por debajo y sin subgrave, y la música sale por su propio camino, sin que ningún efecto la agache.
+  - **Explosiones limpias**: el efecto era casi todo subgrave (en unas gafas solo distorsiona); se ha rehecho con cuerpo en medios, estallido y cola, y pico controlado. La erupción, igual.
+  - **Traqueteo que se oye**: rodar con los medios delante, que sube y se acelera con la velocidad, y un «clac-clac» de chapa en cada junta del raíl.
+  - Ambientes de la vuelta por la costa (olas, pájaros, selva) algo más bajos para no pisar la música.
+- En todos los viajes, ambientes y efectos pasan por un filtro de subgrave y un limitador que ya no toca la música.
+
 ## v43.4
 - OnRide · **MEVI SKY**, pase de calidad tras la revisión:
   - **Decorado de verdad**: árboles con tronco, ramas y hojas que se mecen, helechos y rocas; casas de entramado de madera con zócalo de piedra, tejado grueso de paja, chimenea que humea, puerta de arco, contraventanas y jardineras; molino de sillares con galería de madera y aspas de celosía con lona; balas de paja, almiar, valla, barriles y cajas; castillo y torres con sus hiladas de piedra y tejas; tarima de tablones en el hangar; matas de hierba y flores por las islas.
