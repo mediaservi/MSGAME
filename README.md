@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v44.3 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v44.4 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v44.3)
+## Cambios de la versión actual (v44.4)
 
-- OnRide · **el cartel ONRIDE es ya el logo**: en la cabecera, la barra del viaje, el menú de las gafas y la carátula del juego; y los títulos de los carteles llevan un filo dorado para leerse mejor.
+- OnRide: el buggy de **VULKAN** se rehace para ser el de su cartel: estera dorada y bambú, gran máscara tallada en el morro, puerta con el 01, llantas de bronce, techo de paja a dos aguas y cuatro antorchas.
+- (v44.3) OnRide · **el cartel ONRIDE es ya el logo**: en la cabecera, la barra del viaje, el menú de las gafas y la carátula del juego; y los títulos de los carteles llevan un filo dorado para leerse mejor.
 - (v44.2) OnRide · **MADMINE**, los detalles que faltaban de su cartel: repisas de roca para los topos, cuerdas en los entibados y mazos de dinamita con la mecha chispeando.
 - (v44.1) OnRide · **CYBERTRIP**, segunda versión: recorrido de 3 km con cima, caídas, dos lanzamientos y espirales; se atraviesan por dentro un club de fiesta (pista de luz, DJ, barra, láseres) y un megabloque de viviendas; androides articulados, aerocoches, tiburones que saltan, peces y gaviotas; nada sobre el agua; y muchos más efectos de luz y sonido.
 - (v44.0) OnRide · **MADMINE** se acerca a su cartel: vía de hierro oxidado con traviesas viejas y chispas en las ruedas, grandes cristales de amatista, esmeralda y rubí que iluminan la roca, y topos que vitorean con el pico en alto al pasar.

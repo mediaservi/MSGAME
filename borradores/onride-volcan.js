@@ -464,7 +464,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
          así que el asiento queda 27 cm a la derecha del eje de la vía (OX). Si el buggy no carga, sigue la vagoneta de antes. */
       /* v43.1 · el frontal del buggy: fuera las dos antorchas de delante (sus piezas se quitan de la malla y se apagan sus llamas) y, en su lugar,
          dos máscaras tiki talladas y pintadas clavadas en el capó, una a cada lado, de cara a quien viaja (mascara.glb, fuentes/onride-volcan/mascara.py) */
-      const tunea = G => { const u = G.userData; ['llama0', 'llama1'].forEach(n => { if (u.piezas[n]) u.piezas[n].visible = false; });
+      const tunea = G => { const u = G.userData;   /* v44.1 · el buggy nuevo (a juego con el cartel) lleva las antorchas delanteras arriba, en los postes: ya no se apagan */
         let m = null; G.traverse(o => { if (o.isMesh && o.name === 'volcan') m = o; });
         if (m && m.geometry.index) { const P = m.geometry.attributes.position, I = m.geometry.index, n = P.count, par = new Int32Array(n), mp = new Map(); for (let i = 0; i < n; i++) par[i] = i;
           const f = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; }, un = (a, b) => { a = f(a); b = f(b); if (a !== b) par[a] = b; };
