@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v47.9
+- OnRide · **estaciones más ligeras** en los seis viajes: las piezas fijas del andén (barandillas, postes, consola, semáforo, arco y puertas) se dibujan juntas por color, de unas 118 piezas a unas 53, con el mismo aspecto. Las puertas, el torniquete y la campana se siguen moviendo igual. Menos tirones al salir y al llegar, sobre todo en las gafas.
+
 ## v47.8
 - OnRide · **MADMINE**: segunda pasada a la vagoneta para parecerse más a la de su cartel: caja más alta, marco y tubos de acero gris con óxido, y cojines gordos de cuero con capitoné y botones de latón, con el respaldo asomando por encima de la caja.
 
