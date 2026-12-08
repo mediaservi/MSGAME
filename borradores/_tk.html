@@ -1,0 +1,7 @@
+<!doctype html><html><body style="margin:0;background:#3a2a40"><script src="../lib/three.min.js"></script><script src="../lib/gltf.js"></script><script>
+const T=THREE,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.outputEncoding=T.sRGBEncoding;R.setSize(1040,1040);document.body.appendChild(R.domElement);
+const cam=new T.PerspectiveCamera(22,1,.05,50),S=new T.Scene();S.add(new T.HemisphereLight(0xffe0c0,0x503020,.9));const d=new T.DirectionalLight(0xffd0a0,1.1);d.position.set(-1.5,2.5,3);S.add(d);
+new T.GLTFLoader().load('../packs/onride/volcan/tiki-cartel.glb?'+Date.now(),g=>{const mat=new T.MeshStandardMaterial({vertexColors:true,color:0xb0703c,roughness:.8,side:T.DoubleSide});
+ [['tikiA',-.3,.12],['tikiB',.3,-.12]].forEach(([n,x,r])=>{const o=g.scene.getObjectByName(n);const m=new T.Mesh(o.geometry,mat);m.position.set(x,-.5,0);m.rotation.y=r;S.add(m);});
+ cam.position.set(0,.05,3.1);cam.lookAt(0,.0,0);R.render(S,cam);window.listo=1;});
+</script></body></html>

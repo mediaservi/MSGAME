@@ -9,7 +9,7 @@ from isla import glb
 SAL = sys.argv[1] if len(sys.argv) > 1 else '.'
 
 def cartel(var):
-    res = .0075; lo = np.array([-.30, -.02, -.26], np.float32); n = (np.array([.60, 1.06, .52])/res).astype(int)
+    res = .006; lo = np.array([-.30, -.02, -.26], np.float32); n = (np.array([.60, 1.06, .60])/res).astype(int)
     X = (lo[0]+np.arange(n[0], dtype=np.float32)*res)[:, None, None]+np.zeros(n, np.float32); Y = (lo[1]+np.arange(n[1], dtype=np.float32)*res)[None, :, None]+np.zeros(n, np.float32)
     Z = (lo[2]+np.arange(n[2], dtype=np.float32)*res)[None, None, :]+np.zeros(n, np.float32)
     AX = np.abs(X)
@@ -45,31 +45,38 @@ def cartel(var):
     # ── ojos rasgados: párpado en relieve y cuenca honda (dentro va la brasa, la pone el visor)
     for sd in (-1, 1):
         ang = .30*sd; ex, ey = sd*.086, .665; xr = (X-ex)*math.cos(ang)+(Y-ey)*math.sin(ang); yr = -(X-ex)*math.sin(ang)+(Y-ey)*math.cos(ang)
-        q = np.sqrt((xr/.068)**2+(yr/.038)**2)
-        d = smin(d, np.maximum(np.abs(q-1)*.036-.010, np.abs(Z-(zf+.004))-.030), .008)
-        d = smax(d, -np.maximum((q-.80)*.036, -(Z-(zf-.030))), .005)
+        yq = yr/(.044*(1-.38*np.clip(np.abs(xr)/.078, 0, 1)**2)); q = np.sqrt((xr/.078)**2+yq**2)                   # almendra: se afila hacia las puntas
+        d = smin(d, np.maximum(np.sqrt(np.maximum(np.abs(q-1)*.040, 0)**2+np.maximum(np.abs(Z-(zf+.006))-.018, 0)**2)-.011, np.abs(xr)-.090), .012)   # párpado redondo
+        d = smax(d, -np.maximum((q-.84)*.040, -(Z-(zf-.030))), .006)
     # ── nariz: caballete desde el entrecejo y aletas anchas
-    t = np.clip((.735-Y)/.175, 0, 1); nar = np.maximum(np.maximum(AX-(.022+t*.030), np.abs(Y-.648)-.090), Z-(zf+.030+t*.058)); nar = np.maximum(nar, -(Z-.08)); d = smin(d, nar-.006, .012)
-    for sd in (-1, 1): d = smin(d, elip(X, Y, Z, (sd*.046, .575, zf+.040), (.036, .029, .044)), .012)
+    t = np.clip((.745-Y)/.19, 0, 1); cab = np.sqrt((X/(.024+t*.026))**2+((Z-(zf-.01))/(.05+t*.075))**2)-1; cab = np.maximum(cab*.03, np.maximum(Y-.745, .555-Y)); d = smin(d, cab, .022)   # caballete que crece hacia abajo
+    d = smin(d, elip(X, Y, Z, (0, .592, zf+.048), (.046, .040, .050)), .022)                                  # punta: una bola grande
+    for sd in (-1, 1):
+        d = smin(d, elip(X, Y, Z, (sd*.052, .578, zf+.032), (.034, .030, .040)), .016)                        # aletas anchas
+        d = smax(d, -elip(X, Y, Z, (sd*.030, .554, zf+.062), (.011, .008, .016)), .005)                       # orificios
     # ── boca: abierta de lado a lado, comisuras caídas, labio grueso y dos filas de dientes cuadrados
-    by = .462-AX*AX*1.6; bw, bh = .128, .066
-    qb = ((AX/bw)**3.2+(np.abs(Y-by)/bh)**3.2)**(1/3.2)
-    d = smin(d, np.maximum(np.abs(qb-1.07)*bh-.020, np.abs(Z-(zf+.006))-.040), .012)                          # labio
-    d = smax(d, -np.maximum((qb-.93)*bh, -(Z-.060)), .006)                                                    # hueco
-    die = np.maximum(np.abs(((X+.5+.0215) % .043)-.0215)-.0145, np.abs(np.abs(Y-by)-bh*.60)-bh*.36)
-    die = np.maximum(np.maximum(die, np.abs(Z-(zf-.016))-.026), (qb-1.0)*bh); d = smin(d, die-.002, .002)
+    by = .450-AX*AX*2.2; bw, bh = .138, .088
+    qb = ((AX/bw)**2.6+(np.abs(Y-by)/bh)**2.6)**(1/2.6)
+    lab = np.sqrt(np.maximum(np.abs(qb-1.10)*bh, 0)**2+np.maximum(np.abs(Z-(zf+.012))-.020, 0)**2)-.022; d = smin(d, np.maximum(lab, AX-.192), .016)   # labio: un rollo grueso y redondo
+    d = smax(d, -np.maximum((qb-.92)*bh, -(Z-.050)), .008)                                                    # hueco
+    for fy, hh in ((1, .27), (-1, .25)):                                                                      # fila de arriba y fila de abajo, separadas
+        die = np.maximum(np.abs(((X+.5+.02) % .040)-.02)-.0142, np.abs((Y-by)-fy*bh*.70)-bh*hh)
+        die = np.maximum(np.maximum(die, np.abs(Z-(zf+.006))-.026), (qb-1.02)*bh); d = smin(d, die-.003, .003)
     # ── barba: mentón redondo con vetas en abanico
-    men = elip(X, Y, Z, (0, .350, zf-.035), (.118, .060, .062)); d = smin(d, men, .014)
-    abn = np.abs(((np.arctan2(X, .47-Y)*5.5+.5) % 1)-.5)/5.5*np.hypot(X, .47-Y)
-    d = smax(d, -np.maximum(np.maximum(abn-.0045, np.abs(Y-.335)-.045), -(Z-(zf-.012))), .003)
+    men = elip(X, Y, Z, (0, .290, zf+.004), (.100, .056, .070)); d = smin(d, men, .012)
+    abn = np.abs(((np.arctan2(X, .50-Y)*6+.5) % 1)-.5)/6*np.hypot(X, .50-Y)
+    d = smax(d, -np.maximum(np.maximum(abn-.004, np.abs(Y-.280)-.040), -(Z-(zf+.02))), .004)
     # ── grietas y golpes de azuela
     d = smax(d, -np.maximum(np.abs(X-.118-.01*np.sin(Y*23+var))-.0022, np.abs(Y-.55)-.16), .003) if var else smax(d, -np.maximum(np.abs(X+.125+.012*np.sin(Y*19))-.0022, np.abs(Y-.5)-.14), .003)
-    d += ruido(d.shape, 11, .0016, 70+var)
-    return malla(d, lo, res, 20000)
+    d += ruido(d.shape, 11, .0009, 70+var)
+    return malla(d, lo, res, 40000)
 
 if __name__ == '__main__':
     tro = []
     for k in range(2):
-        v, nn, ao, f = cartel(k); print('tiki cartel', k, len(v), len(f), v.min(0).round(3), v.max(0).round(3))
+        v, nn, ao, f = cartel(k)
+        die = (np.abs(v[:, 0]) < .125) & (np.abs(np.abs(v[:, 1]-(.450-v[:, 0]**2*2.2))-.0616) < .025) & (v[:, 2] > .135); hue = np.abs(((v[:, 0]+.5+.02) % .040)-.02) > .0150; ao = np.where(die & ~hue, np.maximum(ao, .95), np.where(die & hue, np.minimum(ao, .15), ao))   # los dientes, claros: se tienen que leer de lejos
+        qv = ((np.abs(v[:, 0])/.138)**2.6+(np.abs(v[:, 1]-(.450-v[:, 0]**2*2.2))/.088)**2.6)**(1/2.6); ao = np.where((qv < .99) & (v[:, 2] < .128), np.minimum(ao, .12), ao)   # el fondo de la boca, negro (la oclusión de corto alcance no llega)
+        print('tiki cartel', k, len(v), len(f), v.min(0).round(3), v.max(0).round(3))
         tro.append(('tiki' + 'AB'[k], v, nn, np.stack([ao, ao, ao, ao], 1), np.zeros((len(v), 4)), f))
     nb = glb(tro, SAL+'/tiki-cartel.glb'); print('tiki-cartel.glb', round(nb/1e6, 2), 'MB')

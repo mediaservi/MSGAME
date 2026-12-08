@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v48.4 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v48.5 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v48.4)
+## Cambios de la versión actual (v48.5)
 
-- OnRide · pegatina **BETA** en los viajes que aún están en pruebas (tarjeta, cartel de carga, barra del viaje y gafas); se quita al aprobarlos.
+- OnRide · **VULKAN**: los tikis grandes, retallados como los de su cartel (nariz, boca con dos filas de dientes, barba, ojos de brasa), con los pies a la vista y antorchas a la altura de la cara.
+- (v48.4) OnRide · pegatina **BETA** en los viajes que aún están en pruebas (tarjeta, cartel de carga, barra del viaje y gafas); se quita al aprobarlos.
 - (v48.3) OnRide · **VULKAN**: los dos grandes tikis de su cartel, a los lados de la vía de cara al volcán, con lava a sus pies y antorchas.
 - (v48.2) OnRide: sonido real del Buzón FX en MEVI SKY, CYBERTRIP, HOLIDAY WORLD (con música propia por fiesta), WILD WATERS (música pirata en la gruta) y MADMINE (banjo al llegar).
 - (v48.1) OnRide: el ultraligero de **MEVI SKY** con morro redondeado y parabrisas de burbuja, como en su cartel.
