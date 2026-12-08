@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const CON = ['volcan', 'madmine', 'mevisky', 'wildwaters', 'cybertrip'];
+  const CON = ['volcan', 'madmine', 'mevisky', 'wildwaters', 'cybertrip', 'holidayworld'];
   const XF = 2.2, XA = 2.0;   /* fundidos: cambio de tema y capas de ambiente (s) */
   let AC = null;
   const ctx = () => { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { AC = new C({ latencyHint: 'playback' }); } catch (e) { try { AC = new C(); } catch (e2) { return null; } } } return AC; };

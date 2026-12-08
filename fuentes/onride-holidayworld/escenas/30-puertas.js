@@ -34,7 +34,7 @@
     pone(z, 'Chandelier_03', CX, ALT + 2.4, CZ, 0, 5); for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; halo(z, CX + Math.cos(a) * 1.5, ALT - .3, CZ + Math.sin(a) * 1.5, 2.6, [1, .72, .35], true); } luz(z, CX, 8, CZ, 0xffc070, 1.3, 24, true);
     const anf = actor(z, 'Mage', CX + 2.1, .68, CZ - 2.2, 0, 1, 'Spellcast_Raise'); H.gorro(anf, 'bruja', 0x2a1640, 0xff8a1c);
     const gato = pone(z, 'concrete_cat_statue', CX - 1.9, .68, CZ - 2.5, 0, 3.4);
-    [210, 246, 282, 318, 354, 30, 138, 108].forEach(a => { const p = pol(a - 12, RW - .9); pone(z, 'brass_candleholders', p.x, 0, p.z, cara(a - 12), 2.2); halo(z, p.x, 1.95, p.z, 1.4, [1, .75, .35], true); });
+    /* los dos de la entrada, a cada lado del paso del caldero (a 2,3 m y 3,1 m del eje) */ [218, 190, 246, 282, 318, 354, 30, 138, 108].forEach(a => { const p = pol(a - 12, RW - .9); pone(z, 'brass_candleholders', p.x, 0, p.z, cara(a - 12), 2.2); halo(z, p.x, 1.95, p.z, 1.4, [1, .75, .35], true); });
     z.ani.push((t, dv, s, corre) => { const Pv = X.posV; car.rotation.y = -t * .22; for (let k = 0; k < 6; k++) { const a = k / 6 * TAU + t * .22, c = COL[k]; luzViva(CX + Math.cos(a) * 4.3, 3.45, CZ + Math.sin(a) * 4.3, 2.4, c[0] * .7, c[1] * .7, c[2] * .7); }
       anf.mira(Pv.x, Pv.z, dv, 1.6); gato.rotation.y = Math.atan2(Pv.x - gato.position.x, Pv.z - gato.position.z);
       PU.forEach((p, k) => { p.ab += cl(p.ob - p.ab, -dv * .9, dv * 1.6); const e = ss(0, 1, p.ab); p.piv.rotation.y = -e * .95; const pul = .14 + .08 * Math.sin(t * 2 + k * 1.7); p.lz.material.opacity = pul + e * .55; p.l.f = .55 + e * 1.4 + pul;

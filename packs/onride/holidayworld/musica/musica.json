@@ -1,0 +1,59 @@
+{
+ "titulo": "HOLIDAY WORLD",
+ "vol": 0.6,
+ "provisional": "temas de la biblioteca de MSGAME mientras llegan los definitivos del Buzón FX",
+ "durante": {
+  "lazo": [
+   5.223,
+   57.587
+  ],
+  "f": "durante.m4a",
+  "dur": 57.587,
+  "t": "Halloween Waltz",
+  "a": "BombinSound"
+ },
+ "tramos": [
+  {
+   "lazo": [
+    4.072,
+    76.072
+   ],
+   "f": "fiestas.m4a",
+   "dur": 76.072,
+   "en": 97.5,
+   "t": "Halloween Spooky Music",
+   "a": "Sound4Stock"
+  },
+  {
+   "lazo": [
+    8.034,
+    61.904
+   ],
+   "f": "fuegos.m4a",
+   "dur": 61.904,
+   "en": 247.5,
+   "t": "A New Year",
+   "a": "starlight_music"
+  },
+  {
+   "lazo": [
+    5.223,
+    57.587
+   ],
+   "f": "durante.m4a",
+   "dur": 57.587,
+   "en": 284,
+   "t": "Halloween Waltz",
+   "a": "BombinSound"
+  }
+ ],
+ "outro": {
+  "f": "outro.m4a",
+  "dur": 8.173,
+  "t": "Halloween Waltz",
+  "a": "BombinSound"
+ },
+ "creditos": "Pixabay (licencia de contenido de Pixabay)",
+ "amb": [],
+ "fx": []
+}
