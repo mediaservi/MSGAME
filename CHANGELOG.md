@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v48.7
+- OnRide · **VULKAN**: último retoque de los tikis grandes: las antorchas llevan cesto trenzado (aros de caña y costillas) y la barba es más grande y redonda bajo el labio.
+
 ## v48.6
 - OnRide · **VULKAN**: los tikis grandes, aún más cerca de su cartel: la nariz manda en la cara (bola ancha con orificios hondos), la boca va abierta de par en par con el fondo negro entre las dos filas de dientes, la corona tiene el borde liso, y bajan a 4,5 m algo vencidos hacia la vía para que la cara se lea de frente desde el asiento. Sus antorchas pasan a ser de estaca gruesa con cesto grande y llama grande.
 

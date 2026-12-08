@@ -64,9 +64,9 @@ def cartel(var):
         die = np.maximum(np.abs(((X+.5+.02) % .040)-.02)-.0142, np.abs((Y-by)-fy*bh*TC)-bh*hh)
         die = np.maximum(np.maximum(die, np.abs(Z-(zf+.006))-.026), (qb-1.02)*bh); d = smin(d, die-.003, .003)
     # ── barba: mentón redondo con vetas en abanico
-    men = elip(X, Y, Z, (0, .272, zf+.004), (.096, .050, .068)); d = smin(d, men, .012)
+    men = elip(X, Y, Z, (0, .284, zf+.014), (.110, .060, .078)); d = smin(d, men, .012)
     abn = np.abs(((np.arctan2(X, .50-Y)*6+.5) % 1)-.5)/6*np.hypot(X, .50-Y)
-    d = smax(d, -np.maximum(np.maximum(abn-.004, np.abs(Y-.262)-.036), -(Z-(zf+.02))), .004)
+    d = smax(d, -np.maximum(np.maximum(abn-.004, np.abs(Y-.268)-.046), -(Z-(zf+.02))), .004)
     # ── grietas y golpes de azuela
     d = smax(d, -np.maximum(np.abs(X-.118-.01*np.sin(Y*23+var))-.0022, np.abs(Y-.55)-.16), .003) if var else smax(d, -np.maximum(np.abs(X+.125+.012*np.sin(Y*19))-.0022, np.abs(Y-.5)-.14), .003)
     d += ruido(d.shape, 11, .0009, 70+var)
