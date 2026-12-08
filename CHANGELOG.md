@@ -1,5 +1,12 @@
 # MSGAME · historial de cambios
 
+## v48.9
+- OnRide · **operador de las estaciones**, uniforme revisado:
+  - **Polo de verdad**: cuello de polo con sus puntas que rodea el cuello y tapeta negra con dos botones en lugar del pico con camiseta blanca; sin las motas claras del tejido.
+  - **Gorra**: copa de seis gajos con costuras y botón, más ceñida, visera más larga unida a la copa (sin hueco por el que se viera la frente) y negro de verdad; el isotipo de AVHUB, plano, centrado en el panel delantero y bien orientado.
+  - **Logo del pecho**: algo más a su izquierda y más arriba, con LAB más pegado.
+- OnRide · el **semáforo de las estaciones** usa los cuatro pitidos de salida de siempre (rojo, rojo, ámbar y verde en el ¡YA!) en lugar de pitidos sintéticos.
+
 ## v48.8
 - OnRide · **el operador de todas las estaciones**, nuevo uniforme:
   - **Polo negro liso**: fuera el punto de lana (la malla se alisa y el color queda uniforme).
