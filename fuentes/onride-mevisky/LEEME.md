@@ -19,3 +19,9 @@ Desde la v42.2 el viaje no usa vídeo: es un mundo 3D generado por código al ab
 - Sonido: `sonido(raiz)` baja las grabaciones de `packs/comun/fx/` (`toca(nombre, volumen, lado, velocidad)`) y hace con ruido el quemador, el soplo, la rodadura, el molino y la cascada. Para cambiar un efecto hecho con ruido por una grabación: `carga('nombre', 'archivo')` y `toca` en su sitio.
 - `_pv.html` necesita también `onride-vehiculos.js` y `onride-madmine.js` (ya van en la copia). `vista(t, x,y,z, hacia x,y,z, campo, dt)` mira desde fuera y `cab(...)` desde dentro de la cabina.
 - Triángulos (sin recorte por cámara): media ≈ 0,54 M mirando al frente, máximo ≈ 0,66 M en la pista. Si va justo: `planta(CASA, 28…)`, `siembra(…)`, ovejas (`pone`) y `a.d < 42` (árboles de detalle).
+
+## v46 · avioneta y conejitos de nube (`borradores/onride-mevisky-cielo.js`)
+- Tercer archivo del viaje; lo carga `onride-mevisky.js` después del decorado (`ORMEVISKY_CIELO(ctx)` → `{ AV, CONEJOS, PILOTO, avanza, quita }`; `M.cielo()` lo devuelve en las pruebas).
+- **Avioneta**: biplano hecho por código (una malla con color por vértice). Viene por la ruta en sentido contrario desde `sK(9.9)` (`sAvion`), a 7,6 m a la derecha y algo por debajo; lejos corre y cerca va despacio para que dé tiempo a ver el saludo. La piloto es `packs/racer/corredora.glb`: se le recogen las piernas, se le posan los brazos hueso a hueso (`apunta`), gira la cabeza hacia quien pasa y lleva gafas (medidas sobre la malla de los ojos), bufanda y cazadora pintada en el sombreado (`traje`).
+- **Conejitos**: seis nubes de algodón (`NUBCON` en el archivo principal, donde antes estaban las jirafas) con 3 o 4 conejos de peluche: unos roen una zanahoria de gominola que se acorta y otros brincan en corro. Solo se dibujan a menos de 105 m.
+- Pruebas: `cielo.mjs` + lista de tomas (misma página `_pv.html`).

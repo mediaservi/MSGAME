@@ -1,6 +1,6 @@
 /* OnRide · MEVI SKY — vuelo tranquilo para los más pequeños, con Mevi de copiloto (v42.2)
    Un mundo propio, hecho entero por código: despegas en un ultraligero de ala delta desde la isla flotante de Mevi y das una vuelta
-   por encima de un mar de nubes: globos aerostáticos, una isla-granja con su molino, jirafas gigantes que asoman el cuello entre las nubes,
+   por encima de un mar de nubes: globos aerostáticos, una isla-granja con su molino, conejitos que brincan por nubes de algodón, una avioneta que te saluda,
    un arcoíris que se cruza por debajo, ballenas voladoras, un castillo de cuento con cometas y vuelta a casa, donde te esperan las ovejas.
    Se cuelga de ORMUNDOS (onride-mundos.js): ORMUNDOS.monta('mevisky', escena, { raiz, R, cam, mevi }) → { ctrl, avanza(dt, bandas), recentra(yaw), quita() }
    Cómo se mueve: el mundo entero (W) se coloca con la inversa del asiento; el ultraligero y Mevi (C) van pegados a la cabeza. Para que no maree,
@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '45.4', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '46.0', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -205,7 +205,7 @@
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * (sube || .2)); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f); f.connect(g); conPan(g, pan).connect(sal); s.start(t, Math.random()); s.stop(t + dur + .05); };
     const capa = (f0, Q, tipo) => { const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); s.buffer = buf; s.loop = true; f.type = tipo || 'lowpass'; f.frequency.value = f0; f.Q.value = Q || .5; g.gain.value = 0; s.connect(f); f.connect(g); const p = conPan(g, 0); p.connect(sal); s.start(0, Math.random()); return { g, p, f }; };
     const cRod = capa(110, .7), cCas = capa(1500, .35, 'bandpass'); const gPaj = A.createGain(); gPaj.gain.value = 0; gPaj.connect(sal); carga('paj', 'ambiente-pajaros.mp3').then(b => { if (!b || A.state === 'closed') return; const s = A.createBufferSource(); s.buffer = b; s.loop = true; s.connect(gPaj); s.start(); });
-    return { A, toca, soplo,
+    return { A, sal, toca, soplo,
       pajaros(v) { gPaj.gain.setTargetAtTime(v * .55, A.currentTime, .8); }, rodar(v) { cRod.g.gain.setTargetAtTime(v * .5, A.currentTime, .12); cRod.f.frequency.setTargetAtTime(80 + v * 90, A.currentTime, .2); },
       cascada(v, pan) { cCas.g.gain.setTargetAtTime(v * .16, A.currentTime, .4); if (cCas.p.pan) cCas.p.pan.setTargetAtTime(cl(pan, -1, 1), A.currentTime, .3); },
       nube(k) { lp.frequency.setTargetAtTime(18000 * Math.pow(.045, k), A.currentTime, .25); },
@@ -323,27 +323,13 @@
     const sh = new T.Shape(); sh.moveTo(0, 0); sh.bezierCurveTo(.05, .02, .16, .0, .24, .10); sh.bezierCurveTo(.16, .09, .08, .1, 0, .06); sh.bezierCurveTo(-.08, .1, -.16, .09, -.24, .10); sh.bezierCurveTo(-.16, 0, -.05, .02, 0, 0);
     const gc = new T.ExtrudeGeometry(sh, { depth: .012, bevelEnabled: true, bevelThickness: .008, bevelSize: .008, bevelSegments: 4, curveSegments: 20 }); gc.rotateX(Math.PI / 2); gc.translate(0, .006, -.01);
     return { cuerpo: fusion(T, K, pz), cola: fusion(T, K, [[gc, 0x3585da, null]]) }; }
-  /* jirafa gigante: cuello largo que sale de las nubes y cabeza que te sigue con la mirada */
-  function jirafa(T, K, tira, env, tex) { const G = new T.Group(), piel = new T.MeshStandardMaterial({ map: tex, roughness: .7, envMap: env, envMapIntensity: .35 }), vc = new T.MeshStandardMaterial({ vertexColors: true, roughness: .6, envMap: env, envMapIntensity: .4 });
-    const cur = new T.CatmullRomCurve3([[0, -16, 2.5], [0, -6, .8], [0, 4, 0], [0, 12, -.9], [0, 17.2, -3]].map(p => new T.Vector3(p[0], p[1], p[2]))), NS = 40, cuello = rejilla(T, 24, NS, (a, t) => { const p = cur.getPointAt(t), tg = cur.getTangentAt(t), sx = new T.Vector3(1, 0, 0), sz = new T.Vector3().crossVectors(sx, tg).normalize(), r = mz(3.3, 1.5, Math.pow(t, .8)), an = a * TAU; return [p.x + Math.cos(an) * r, p.y + sz.y * Math.sin(an) * r, p.z + sz.z * Math.sin(an) * r]; }, true, true);
-    { const uv = cuello.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 3, uv.getY(i) * 7); } G.add(new T.Mesh(cuello, piel));
-    /* crin */ { const pz = []; for (let i = 0; i < 26; i++) { const t = .2 + i / 26 * .78, p = cur.getPointAt(t), r = mz(3.3, 1.5, Math.pow(t, .8)); pz.push([new T.SphereGeometry(1, 10, 8), 0xa8642a, o => { o.position.set(0, p.y, p.z + r + .05); o.scale.set(.3, .6, .5); }]); } G.add(new T.Mesh(fusion(T, K, pz), vc)); }
-    const cab = new T.Group(); cab.position.set(0, 17.6, -3.2); cab.scale.setScalar(1.45); G.add(cab);
-    const craneo = new T.Mesh(new T.SphereGeometry(1, 28, 20), piel); craneo.scale.set(1.25, 1.2, 1.7); craneo.position.set(0, .2, -.4); cab.add(craneo);
-    const S = (r, a, b) => new T.SphereGeometry(r, a || 18, b || 14), pz = [[S(1, 24, 18), 0xfff0d2, o => { o.position.set(0, -.28, -2.0); o.scale.set(.92, .78, 1.15); }]];
-    [-1, 1].forEach(s => { pz.push([S(.1, 10, 8), 0x7a4a26, o => o.position.set(s * .3, -.12, -3.05)], [S(.3), 0x14161c, o => o.position.set(s * 1.02, .52, -.95)], [S(.34), 0xffffff, o => { o.position.set(s * .93, .52, -.93); }], [S(.09, 10, 8), 0xffffff, o => o.position.set(s * 1.2, .66, -1.12)],
-      [S(1), 0xf2c14e, o => { o.position.set(s * 1.55, .95, .35); o.scale.set(.62, .16, .34); o.rotation.z = s * .35; }], [S(1), 0xff9ec0, o => { o.position.set(s * 1.55, .93, .26); o.scale.set(.42, .1, .22); o.rotation.z = s * .35; }],
-      [new T.CylinderGeometry(.13, .16, .95, 12), 0xf2c14e, o => { o.position.set(s * .5, 1.65, .15); o.rotation.z = s * -.12; }], [S(.24), 0x7a4a26, o => o.position.set(s * .56, 2.15, .15)]); });
-    pz.push([new T.TorusGeometry(.5, .05, 8, 24, Math.PI * .7), 0x7a4a26, o => { o.position.set(0, -.5, -2.75); o.rotation.set(Math.PI / 2 - .25, 0, Math.PI + Math.PI * .15); }]);
-    cab.add(new T.Mesh(fusion(T, K, pz), vc)); G.userData = { cab }; return G; }
-
   /* ================= el viaje ================= */
   function monta(S, op) { op = op || {}; const T = THREE, raiz = op.raiz || '../', tira = [], DUR = CFG.dur;
     const K = h => { const c = new T.Color(h); return T.sRGBEncoding ? c.convertSRGBToLinear() : c; };
     const V3 = (x, y, z) => new T.Vector3(x, y, z), rnd = semilla(20261207), o3 = new T.Object3D(), solV = V3(SOL[0], SOL[1], SOL[2]).normalize();
     const W = new T.Group(); W.matrixAutoUpdate = false; S.add(W);   /* el mundo */
     const C = new T.Group(); S.add(C);                                /* el ultraligero, Mevi y lo que vuela contigo */
-    const REF = {}, CASC = []; let VIDA = null, listo = false, enNube = 0, enSuelo = 1; let fin = false, pausa = false, tt = 0, acabado = false, yaw = 0, MV = null, SN = null, tReloj = 0, cuenta = 3;
+    const REF = {}, CASC = []; let VIDA = null, CIELO = null, listo = false, enNube = 0, enSuelo = 1; let fin = false, pausa = false, tt = 0, acabado = false, yaw = 0, MV = null, SN = null, tReloj = 0, cuenta = 3;
     const fondoAntes = S.background, envAntes = S.environment, nieblaAntes = S.fog; const cN = K(NIEBLA); S.background = cN.clone(); S.fog = new T.Fog(cN.clone(), 380, 1500);
     const env = reflejos(T, op.R, tira); if (env) S.environment = env;
     const R = recorrido(T), TX = texturas(T, tira), sK = R.sK, tK = R.tK;
@@ -438,9 +424,8 @@
     const BAND = []; { const gf = rejilla(T, 8, 2, (u, v) => [u * 3.2, (v - .5) * 1.7 * (1 - u * .55), 0]); [[0, 77.5, 0, 0], [-8.5, 49.5, 3, 5], [8, 43.5, 4.5, 2], [3.5, 56.5, -8.5, 7], [-5, 38.5, -7.5, 1]].forEach(q => { const m = new T.Mesh(gf, new T.MeshBasicMaterial({ color: K(PALETA[q[3]]), side: T.DoubleSide })); const d = V3(q[0], q[1], q[2]).applyAxisAngle(V3(0, 1, 0), cas.rotation.y); m.position.set(cas.position.x + d.x, cas.position.y + d.y, cas.position.z + d.z); W.add(m); BAND.push(m);
         const mastil = new T.Mesh(new T.CylinderGeometry(.07, .07, 3, 6), std({ color: K(0xffd23f), metalness: .6, roughness: .4 })); mastil.position.copy(m.position); mastil.position.y -= .7; W.add(mastil); }); }
 
-    /* --- jirafas gigantes: asoman el cuello entre las nubes y te siguen con la mirada --- */
-    const texJ = lienzo(T, 256, 256, (x, w, h) => { x.fillStyle = '#f6cf63'; x.fillRect(0, 0, w, h); const r = semilla(99); x.fillStyle = '#a8642a'; for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) { const cx = (i + .5 + (j % 2) * .5) * w / 5, cy = (j + .5) * h / 5; [-w, 0, w].forEach(dx => { x.beginPath(); for (let k = 0; k < 7; k++) { const a = k * TAU / 7, rr = 15 + r() * 7; x.lineTo(cx + dx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); x.fill(); }); } }, tira); texJ.wrapS = texJ.wrapT = T.RepeatWrapping;
-    const JIR = []; [[11.25, -17, 1], [11.65, 16, .86], [12.05, -14, 1.1], [12.35, 20, .6], [12.6, -19, .92], [12.85, 15, 1]].forEach((q, i) => { const g = jirafa(T, K, tira, env, texJ), s = sK(q[0]), p = R.en(s, q[1], 0), yo = R.en(s, 0, 0); g.scale.setScalar(q[2]); const ycab = yo.y + 1.5 + (i % 2) * 1.5; g.position.set(p.x, ycab - 17.6 * q[2], p.z); g.rotation.y = Math.atan2(-(yo.x - p.x), -(yo.z - p.z)) + (i % 2 ? .5 : -.5); W.add(g); JIR.push({ g, cab: g.userData.cab, f: i * 1.3, ry: 0 }); nube(p.x, altoMar(p.x, p.z)[0] + 2, p.z, 13 * q[2] + 4, 8); });
+    /* --- v46.0 · nubes de algodón de los conejitos (los pone onride-mevisky-cielo.js): a los lados, por debajo de quien pasa --- */
+    const NUBCON = []; [[11.25, -8.2, 1], [11.65, 8.2, .95], [12.05, -8, 1.05], [12.35, 8.4, .9], [12.6, -8.2, 1], [12.85, 8, 1.05]].forEach((q, i) => { const s = sK(q[0]), p = R.en(s, q[1], 0), yo = R.en(s, 0, 0), rr = 3.5 * q[2], y = yo.y - 3.9 - (i % 2) * .4, n0 = NUBES.length; nube(p.x, y, p.z, rr, 9); nube(p.x, y - 3.5, p.z, rr * 1.5, 6); NUBCON.push({ x: p.x, y, z: p.z, r: rr, esf: NUBES.slice(n0, n0 + 9), yo: [yo.x, yo.y, yo.z] }); });
 
     /* --- las nubes, ya con todas apuntadas --- */
     { const CUB = new Map(); NUBES.forEach(n => { const k = Math.floor((n[0] + 2000) / 420) + ',' + Math.floor((n[2] + 2000) / 420); if (!CUB.has(k)) CUB.set(k, []); CUB.get(k).push(n); }); const g2 = bola(T, 2), g3 = bola(T, 2), mN = nubeMat(0);
@@ -491,7 +476,11 @@
     W.visible = C.visible = false;
     { const ctxV = { T, K, W, C, R, op, raiz, tira, bola, fbm, semilla, cl, ss, mz, TAU, solV, env, CASA, GRANJA, REINO, ISLOTES, REF, VER, son: () => SN };
       (window.ORMEVISKY_VIDA ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-vida.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-vida.js')); document.head.appendChild(s); }))
-        .then(() => window.ORMEVISKY_VIDA(ctxV)).then(v => { if (fin) { if (v) v.quita(); return; } VIDA = v; }).catch(e => { try { console.warn('MEVI SKY · decorado', e); } catch (x) {} }).then(() => { listo = true; if (!fin) W.visible = C.visible = true; }); }
+        .then(() => window.ORMEVISKY_VIDA(ctxV)).then(v => { if (fin) { if (v) v.quita(); return; } VIDA = v; }).catch(e => { try { console.warn('MEVI SKY · decorado', e); } catch (x) {} })
+        /* v46.0 · la avioneta de la aviadora y los conejitos de nube: onride-mevisky-cielo.js */
+        .then(() => fin ? null : (window.ORMEVISKY_CIELO ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-cielo.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-cielo.js')); document.head.appendChild(s); }))
+          .then(() => window.ORMEVISKY_CIELO(Object.assign({}, ctxV, { nubesConejo: NUBCON, sAvion: sK(9.9), fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } CIELO = v; })).catch(e => { try { console.warn('MEVI SKY · cielo', e); } catch (x) {} })
+        .then(() => { listo = true; if (!fin) W.visible = C.visible = true; }); }
 
     /* --- el ultraligero y Mevi --- */
     let POD = trike(T, K, tira, env); C.add(POD);
@@ -549,7 +538,7 @@
     const est = { s: 0, v: 0, ban: 0, y: 0 };
     function donde(t) { const s = R.sDe(t), f = cl(s / R.ds, 0, R.N - .001), i = Math.floor(f), j = (i + 1) % R.N, k = f - i; est.s = s; est.v = t <= CFG.espera || t >= DUR ? 0 : mz(R.V[i], R.V[j], k); est.ban = mz(R.ban[i], R.ban[j], k);
       pos.copy(R.P[i]).lerp(R.P[j], k); fw.copy(R.F[i]).lerp(R.F[j], k); fw.y *= .55; fw.normalize(); sd.crossVectors(fw, UP).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); mt.setPosition(pos); est.y = pos.y; }
-    const M = { ctrl, dur: DUR, cfg: CFG, est, R, vida: () => VIDA,
+    const M = { ctrl, dur: DUR, cfg: CFG, est, R, vida: () => VIDA, cielo: () => CIELO,
       avanza(dt, B) { if (fin) return; tReloj += dt; const corre = !pausa && !acabado && listo; if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         donde(tt); const enAire = ss(1.3, 4, est.y), rueda = (1 - enAire) * cl(est.v / 8, 0, 1), vivo = corre ? 1 : 0;
         /* el mundo se coloca al revés que el asiento; el horizonte solo se inclina una pizca y el ala hace el resto */
@@ -566,10 +555,7 @@
         manga.rotation.y = .5 + Math.sin(tReloj * .6) * .25; manga.rotation.z = -.12 + Math.sin(tReloj * 2.1) * .06;
         BAND.forEach((b, i) => { b.rotation.y = .6 + Math.sin(tReloj * 1.7 + i) * .35; b.scale.y = 1 + Math.sin(tReloj * 5 + i) * .08; });
         COM.forEach(c => { c.g.position.set(c.p0.x + Math.sin(tReloj * .5 + c.f) * 4, c.p0.y + Math.sin(tReloj * .8 + c.f * 2) * 2.5, c.p0.z + Math.cos(tReloj * .4 + c.f) * 3); c.g.rotation.set(-.5 + Math.sin(tReloj * .9 + c.f) * .1, c.f + Math.sin(tReloj * .3 + c.f) * .5, Math.sin(tReloj * 1.1 + c.f) * .2); c.cola.forEach((l, k) => { l.position.set(Math.sin(tReloj * 2.2 + c.f + k * .7) * (.4 + k * .22), -5.6 - k * 1.5, .3 + k * .25); l.rotation.z = Math.sin(tReloj * 3 + k) * .5; }); });
-        if (VIDA) VIDA.avanza(dt, tReloj, pos, vivo, tt, est, fw);
-        /* jirafas */
-        JIR.forEach(j => { const g = j.g; g.rotation.z = Math.sin(tReloj * .5 + j.f) * .025; g.rotation.x = Math.sin(tReloj * .4 + j.f * 2) * .02; g.worldToLocal(v3.copy(pos).applyMatrix4(W.matrix)); v3.sub(j.cab.position); const obj = cl(Math.atan2(-v3.x, -v3.z), -1.5, 1.5), cerca = v3.length() * g.scale.x < 260;
-          j.ry += ((cerca ? obj : 0) - j.ry) * Math.min(1, dt * 2.2); j.cab.rotation.set(Math.sin(tReloj * .7 + j.f) * .06 + (cerca ? cl(Math.atan2(v3.y, Math.hypot(v3.x, v3.z)), -.4, .4) * .6 : 0), j.ry, Math.sin(tReloj * 1.3 + j.f) * .05); });
+        if (VIDA) VIDA.avanza(dt, tReloj, pos, vivo, tt, est, fw); if (CIELO) CIELO.avanza(dt, tReloj, pos, vivo, est, fw);
         /* globos */
         GLOBOS.forEach(o => { const g = o.g; g.position.y = o.y0 + Math.sin(tReloj * .5 + o.f) * (o.amarrado ? .4 : 1.6); g.rotation.y += dt * .05; g.userData.llama.scale.set(1, .6 + .5 * Math.abs(Math.sin(tReloj * 9 + o.f)) * (Math.sin(tReloj * .7 + o.f) > .2 ? 1 : .15), 1); });
         RACIMOS.forEach((o, k) => { const e = tt - o.t0; o.g.visible = e > 0 && e < 40; if (o.g.visible) { o.g.position.set(o.p0.x + Math.sin(e * .5 + k) * 1.5, o.p0.y + e * o.v, o.p0.z); o.g.rotation.y = e * .25 + k; o.g.rotation.z = Math.sin(tReloj * .9 + k) * .06; } });
@@ -609,7 +595,7 @@
         /* viento y motor */
         if (SN) { SN.viento(enAire * .05 * vivo * cl(est.v / 14, 0, 1) + .004); SN.motor((.012 + .012 * (1 - enAire)) * (vivo ? 1 : .35), .75 + .3 * cl(est.v / 14, 0, 1)); } },
       recentra(a) { yaw = a; },
-      quita() { fin = true; if (VIDA) VIDA.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
+      quita() { fin = true; if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
         S.remove(W, C); S.background = fondoAntes || null; S.environment = envAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     reinicia(); M.avanza(0, null); return M; }
 
