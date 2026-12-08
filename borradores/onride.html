@@ -28,7 +28,7 @@ header{display:flex;align-items:center;gap:clamp(8px,1.5vw,20px);padding:clamp(8
   .m-mus{top:calc(max(10px,env(safe-area-inset-top)) + clamp(46px,min(9vh,7vw),88px) + 20px)}
   body.emb .m-barra{padding-left:calc(max(8px,env(safe-area-inset-left)) + 52px)!important}
 .logo{font-family:Audiowide;font-size:clamp(22px,2.6vw,40px);line-height:1;background:linear-gradient(#ffe08a,#ff8a1e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,140,40,.45));white-space:nowrap}
-.logo{display:inline-flex;align-items:center}.logo-img{height:1.4em;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(255,190,60,.35))}
+.logo{display:inline-flex;align-items:center}.logo-img{width:4.6em;height:auto;display:block;filter:drop-shadow(0 0 6px rgba(120,190,255,.3))}   /* v49.1 · logo ONRIDE apaisado: mismo ancho que el anterior, no empuja la cabecera */
 .logo b{font-family:Russo;font-weight:400;color:var(--cian);-webkit-text-fill-color:var(--cian);font-size:.62em;margin-left:.35em;filter:drop-shadow(0 0 8px rgba(56,230,255,.7))}
 .herr{margin-left:auto;display:flex;gap:clamp(6px,1vw,12px);align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .btn{display:inline-flex;align-items:center;gap:.45em;padding:.55em 1em;border-radius:10px;border:1px solid var(--borde);background:linear-gradient(#18263a,#111b29);font-size:clamp(13px,1.1vw,17px);letter-spacing:.04em;text-transform:uppercase;min-height:44px;white-space:nowrap}
@@ -199,7 +199,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 </svg>
 <div class="app">
   <header>
-    <div class="logo" aria-label="OnRide Lab"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=44.3" alt="OnRide" draggable="false"><b>LAB</b></div>
+    <div class="logo" aria-label="OnRide Lab"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=49.1" alt="OnRide" draggable="false"><b>LAB</b></div>
     <div class="herr">
       <button class="btn b-ver" id="bVer" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pantalla"/></svg><span class="t" id="bVerTxt">PANTALLA</span></button>
       <button class="btn grande" id="bSorpresa" data-t="sorpresa">¡Sorpréndeme!</button>
@@ -219,7 +219,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 
 <div class="capa" id="capaVer" role="dialog" aria-modal="true" aria-labelledby="tVer">
   <div class="caja caja-ver">
-    <div class="logo" aria-hidden="true"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=44.3" alt="OnRide" draggable="false"><b>LAB</b></div>
+    <div class="logo" aria-hidden="true"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=49.1" alt="OnRide" draggable="false"><b>LAB</b></div>
     <h2 id="tVer" data-t="verT">¿Con qué lo vas a ver?</h2><p class="sub" data-t="verSub">Lo preparamos para ese aparato. Puedes cambiarlo cuando quieras con el botón de arriba.</p>
     <div class="ver-op">
       <button class="opc" data-dispo="pantalla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pantalla"/></svg><b data-t="dPantalla">PANTALLA</b><span data-t="dPantallaSub">Tele, proyector u ordenador</span></button>
@@ -231,7 +231,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
   </div>
 </div>
 <div class="espejo" id="espejo" hidden><div class="caja caja-ver">
-  <div class="logo" aria-hidden="true"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=44.3" alt="OnRide" draggable="false"><b>LAB</b></div>
+  <div class="logo" aria-hidden="true"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=49.1" alt="OnRide" draggable="false"><b>LAB</b></div>
   <p class="esp-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gafas"/></svg><span data-t="enLasGafas">EN LAS GAFAS</span></p>
   <h2 id="espTit" data-t="eligiendo">Eligiendo atracción…</h2><p class="sub" data-t="espejoSub">Esta pantalla enseña lo mismo que las gafas.</p>
   <p class="esp-codigo" id="espCodTx" hidden><span data-t="espCodigo">Para verlo en otra pantalla, abre OnRide allí, elige ESPEJO y escribe</span> <b id="espCod"></b></p>
@@ -283,7 +283,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
   </div>
   <div class="franja" id="franja">
     <div class="tira tira-info">
-      <div class="logo" aria-label="OnRide Lab"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=44.3" alt="OnRide" draggable="false"><b>LAB</b></div>
+      <div class="logo" aria-label="OnRide Lab"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=49.1" alt="OnRide" draggable="false"><b>LAB</b></div>
       <div class="lcd" id="lcd" aria-live="polite"><span id="lcdTxt"></span></div>
       <a class="ms-enl" href="https://mediaservi.com/" target="_blank" rel="noopener"><img class="ms-logo" src="https://mediaservi.com/assets/logos/mediaservi-logo.svg" alt="mediaservi.com"></a>
     </div>
@@ -317,7 +317,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 if(N){var P=function(o){var c=o===undefined?new N():new N(o);CT.push(c);return c;};P.prototype=N.prototype;window.AudioContext=P;if(window.webkitAudioContext)window.webkitAudioContext=P;}
 if(A0){var Q=function(u){var a=u===undefined?new A0():new A0(u);AU.push(a);return a;};Q.prototype=A0.prototype;window.Audio=Q;}
 window.ORSON={ctx:CT,aud:AU};})();</script>
-<script src="onride-xr.js?v=48.4"></script><script src="onride-mundos.js?v=47.4"></script><script src="onride-vehiculos.js?v=48.1"></script><script src="onride-volcan.js?v=48.7"></script><script src="onride-madmine.js?v=49.0"></script><script src="onride-mevisky.js?v=48.2"></script><script src="onride-wildwaters.js?v=47.5"></script><script src="onride-cybertrip.js?v=48.2"></script><script src="onride-holidayworld.js?v=48.2"></script><script src="onride-musica.js?v=47.4"></script><script src="onride-estacion.js?v=48.9"></script><script src="onride-rendimiento.js?v=47.4"></script>
+<script src="onride-xr.js?v=49.1"></script><script src="onride-mundos.js?v=47.4"></script><script src="onride-vehiculos.js?v=48.1"></script><script src="onride-volcan.js?v=48.7"></script><script src="onride-madmine.js?v=49.0"></script><script src="onride-mevisky.js?v=48.2"></script><script src="onride-wildwaters.js?v=47.5"></script><script src="onride-cybertrip.js?v=48.2"></script><script src="onride-holidayworld.js?v=48.2"></script><script src="onride-musica.js?v=47.4"></script><script src="onride-estacion.js?v=49.1"></script><script src="onride-rendimiento.js?v=47.4"></script>
 
 <script>
 'use strict';
@@ -347,7 +347,7 @@ function pinta(){
     const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" alt="" src="${v0.poster?esc(v0.poster):'https://i.ytimg.com/vi/'+esc(v0.yt)+'/hqdefault.jpg'}">${hayVR?`<span class="vr">${t('vr')}</span>`:''}<div class="info"><h3>${esc(a.nombre)}</h3><p>${BANDERA[a.pais]||''} ${esc(a.parque)}</p></div>`;
     b.onclick=()=>abreAsientos(a);r.appendChild(b);});
   const mis=LS.g('mis',[]); $('#misCaja').hidden=!mis.length; const m=$('#mis'); m.innerHTML='';
-  mis.forEach((v,i)=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" alt="" src="${v.mp4?'../juegos/caratulas/onride.webp':'https://i.ytimg.com/vi/'+esc(v.yt)+'/hqdefault.jpg'}"><div class="info"><h3>${t('mio')} ${i+1}</h3><p>${esc(fmtTxt(v.formato)||t('plano'))}</p></div>`;b.onclick=()=>monta({nombre:t('mio'),parque:'',videos:[v]},v);m.appendChild(b);});
+  mis.forEach((v,i)=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" alt="" src="${v.mp4?'../juegos/caratulas/onride.webp?v=49.1':'https://i.ytimg.com/vi/'+esc(v.yt)+'/hqdefault.jpg'}"><div class="info"><h3>${t('mio')} ${i+1}</h3><p>${esc(fmtTxt(v.formato)||t('plano'))}</p></div>`;b.onclick=()=>monta({nombre:t('mio'),parque:'',videos:[v]},v);m.appendChild(b);});
 }
 /* la miniatura de un viaje 3D puede llegar como texto (data:) o como lienzo */
 /* v43.6 · carteles oficiales de los viajes propios (pantalla y menú de gafas) */
@@ -610,7 +610,7 @@ function itemsVR(){const L2=[],sub=a=>[a.parque,paisDe(a)].filter(Boolean).join(
   /* v39.8 · primero, los VIAJES 3D PROPIOS (onride-mundos.js): siempre funcionan, con Mevi y ONRIDE FM */
   if(window.ORMUNDOS)ORMUNDOS.lista.forEach(m=>L2.push({tipo:'mundo',id:m.id,a:{nombre:m.titulo,parque:'OnRide LAB'},v:{id:'mundo-'+m.id},titulo:m.titulo,sub:subM(m),poster:posterURL(m),formato:'3d',beta:esBeta(m.id)}));
   ATR.forEach(a=>a.videos.forEach(v=>{if(v.mp4&&v.formato!=='plano')L2.push({tipo:'vr',a,v,titulo:a.nombre,sub:sub(a),poster:v.poster,formato:v.formato});}));
-  LS.g('mis',[]).filter(v=>v.mp4).forEach((v,i)=>L2.push({tipo:'vr',a:{nombre:t('mio')+' '+(i+1),parque:'',videos:[v]},v,titulo:t('mio')+' '+(i+1),sub:fmtTxt(v.formato)||t('plano'),poster:'../juegos/caratulas/onride.webp',formato:v.formato}));
+  LS.g('mis',[]).filter(v=>v.mp4).forEach((v,i)=>L2.push({tipo:'vr',a:{nombre:t('mio')+' '+(i+1),parque:'',videos:[v]},v,titulo:t('mio')+' '+(i+1),sub:fmtTxt(v.formato)||t('plano'),poster:'../juegos/caratulas/onride.webp?v=49.1',formato:v.formato}));
   ATR.forEach(a=>a.videos.forEach(v=>{if(v.mp4&&v.formato==='plano')L2.push({tipo:'vr',a,v,titulo:a.nombre,sub:sub(a),poster:v.poster,formato:v.formato});}));
   /* v39.7 · los 360 de YouTube ya no salen en el menú de las gafas: YouTube no deja reproducirlos dentro y solo daban un aviso */
   if(false)ATR.forEach(a=>a.videos.forEach(v=>{if(!v.mp4&&v.yt&&v.formato!=='plano')L2.push({tipo:'yt',a,v,busca:[a.nombre,a.parque,'360'].filter(Boolean).join(' '),titulo:a.nombre,sub:asientoTxt(v)+' · '+fmtTxt(v.formato),poster:'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg',formato:v.formato});}));
