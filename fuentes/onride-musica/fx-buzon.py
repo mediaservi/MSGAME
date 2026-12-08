@@ -1,11 +1,12 @@
 # OnRide · FX del buzón (v42.6): recorta, funde la costura de los bucles y nivela los audios que Josep suelta en el «Buzón FX OnRide».
 # Uso: bajar cada FX del buzón como <casilla>.webm (p. ej. vulkan.fx-olas.webm) a una carpeta, entrar en ella y
 #   python3 -I <repo>/fuentes/onride-musica/fx-buzon.py <repo>/fuentes/onride-musica/fx-buzon.json durs.json   (rutas «out» relativas al repo: ejecutar con cwd = carpeta de los webm y ajustar)
-# Campos: ini/fin (s) recorte · lazo (s) fundido de costura para bucle · rms (dBFS) nivel · pico (dBFS) tope · ch canales · br calidad AAC.
+# Campos: hp (Hz) paso alto de 4.º orden · ini/fin (s) recorte · lazo (s) fundido de costura para bucle · rms (dBFS) nivel · pico (dBFS) tope · ch canales · br calidad AAC.
 import sys, subprocess, numpy as np, json
 SR=48000
-def load(f, ch):
-    raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
+def load(f, ch, hp=0):
+    af=['-af','highpass=f=%d:poles=2,highpass=f=%d:poles=2'%(hp,hp)] if hp else []   # v48 · paso alto (norma 08-12: nada por debajo de 100 Hz)
+    raw=subprocess.run(['ffmpeg','-v','error','-i',f]+af+['-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(raw,np.float32).reshape(-1,ch).copy()
 def save(a,out,ch,br):
     p=subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac',str(ch),'-i','-','-c:a','aac','-b:a',br,'-movflags','+faststart',out],input=a.astype(np.float32).tobytes(),check=True)
@@ -14,7 +15,7 @@ def rms_db(a):
 # job: src out ch mode(start,end,loopX,target_rms_db,peak_db, fadein, fadeout)
 jobs=json.load(open(sys.argv[1])); res={}
 for j in jobs:
-    a=load(j['src'],j['ch'])
+    a=load(j['src'],j['ch'],j.get('hp',0))
     s=int(j.get('ini',0)*SR); e=int(j['fin']*SR) if j.get('fin') else len(a); a=a[s:e]
     X=j.get('lazo',0)
     if X:

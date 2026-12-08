@@ -1,16 +1,16 @@
 {
  "titulo": "HOLIDAY WORLD",
  "vol": 0.6,
- "provisional": "temas de la biblioteca de MSGAME mientras llegan los definitivos del Buzón FX",
  "durante": {
   "lazo": [
-   5.223,
-   57.587
+   0,
+   63.5
   ],
-  "f": "durante.m4a",
-  "dur": 57.587,
-  "t": "Halloween Waltz",
-  "a": "BombinSound"
+  "f": "mansion.m4a",
+  "dur": 63.5,
+  "t": "Spooky Season",
+  "a": "The_Mountain",
+  "o": "buzón FX"
  },
  "tramos": [
   {
@@ -26,6 +26,42 @@
   },
   {
    "lazo": [
+    0,
+    40.19
+   ],
+   "f": "valentin.m4a",
+   "dur": 40.19,
+   "en": 156.6,
+   "t": "Harp Arpeggio",
+   "a": "freesound_community",
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    84.85
+   ],
+   "f": "patricio.m4a",
+   "dur": 84.85,
+   "en": 187.8,
+   "t": "Drowsey",
+   "a": "GrumpyNora",
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    78.87
+   ],
+   "f": "cosecha.m4a",
+   "dur": 78.87,
+   "en": 219.7,
+   "t": "Riverside Rambler",
+   "a": "LP-Studio-Music",
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
     8.034,
     61.904
    ],
@@ -37,23 +73,66 @@
   },
   {
    "lazo": [
-    5.223,
-    57.587
+    0,
+    63.5
    ],
-   "f": "durante.m4a",
-   "dur": 57.587,
-   "en": 284,
-   "t": "Halloween Waltz",
-   "a": "BombinSound"
+   "f": "mansion.m4a",
+   "dur": 63.5,
+   "t": "Spooky Season",
+   "a": "The_Mountain",
+   "o": "buzón FX",
+   "en": 284
   }
  ],
  "outro": {
-  "f": "outro.m4a",
-  "dur": 8.173,
-  "t": "Halloween Waltz",
-  "a": "BombinSound"
+  "f": "mansion-outro.m4a",
+  "dur": 10.43,
+  "t": "Spooky Season",
+  "a": "The_Mountain",
+  "o": "buzón FX"
  },
  "creditos": "Pixabay (licencia de contenido de Pixabay)",
- "amb": [],
- "fx": []
+ "amb": [
+  {
+   "lazo": [
+    0,
+    2.49
+   ],
+   "f": "amb-navidad.m4a",
+   "dur": 2.49,
+   "desde": 97.5,
+   "hasta": 137.4,
+   "vol": 0.45,
+   "o": "buzón FX",
+   "nota": "cascabeles de trineo"
+  },
+  {
+   "lazo": [
+    0,
+    17.15
+   ],
+   "f": "amb-pascua.m4a",
+   "dur": 17.15,
+   "desde": 137.4,
+   "hasta": 156.6,
+   "vol": 0.6,
+   "o": "buzón FX",
+   "nota": "pradera con pajaritos"
+  },
+  {
+   "lazo": [
+    0,
+    37.0
+   ],
+   "f": "amb-banquete.m4a",
+   "dur": 37.0,
+   "desde": 219.7,
+   "hasta": 247.5,
+   "vol": 0.55,
+   "o": "buzón FX",
+   "nota": "banquete de la cosecha"
+  }
+ ],
+ "fx": [],
+ "nota": "v48 · música y ambientes del Buzón FX por fiesta; «fiestas» y «fuegos» siguen siendo de la biblioteca (navidad, pascua y nochevieja). Segundos = M.R.tK de cada etiqueta"
 }

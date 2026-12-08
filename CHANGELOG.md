@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v48.2
+- OnRide · **sonido real** del Buzón FX en cinco viajes (43 grabaciones, sin graves bajo 100 Hz y al menos 6 dB por debajo de la música): **MEVI SKY** (ballena, quemador, viento, campanas, arcoíris, nube, cascada, molino, granja, conejos, ruedas, niños y pompas), **CYBERTRIP** (club, vítores, coches voladores, láser, humo, androides, recreativos, comidas, gaviotas, surtidores, neón y ciudad), **HOLIDAY WORLD** (música propia de la mansión, San Valentín, San Patricio y la cosecha; órgano, bruja, caldero, puerta mágica, cascabeles, pájaros, banquete y fuegos), **WILD WATERS** (música pirata en la gruta del tesoro y el kraken, goteo y carcajada) y **MADMINE** (banjo al llegar a la estación).
+
 ## v48.1
 - OnRide · **MEVI SKY**: el ultraligero afina su silueta: morro redondeado y parabrisas de burbuja más grande, como en su cartel.
 

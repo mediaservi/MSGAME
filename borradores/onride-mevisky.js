@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '48.0', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '48.2', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -220,23 +220,34 @@
     const soplo = (pan, vol, dur, f0, f1, Q, sube) => { if (!(vol > .003)) return; const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime; s.buffer = buf; s.loop = true; f.type = 'bandpass'; f.Q.value = Q || .7; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur * (sube || .5)); if (sube) f.frequency.exponentialRampToValueAtTime(f0, t + dur);
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * (sube || .2)); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f); f.connect(g); conPan(g, pan).connect(sal); s.start(t, Math.random()); s.stop(t + dur + .05); };
     const capa = (f0, Q, tipo) => { const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); s.buffer = buf; s.loop = true; f.type = tipo || 'lowpass'; f.frequency.value = f0; f.Q.value = Q || .5; g.gain.value = 0; s.connect(f); f.connect(g); const p = conPan(g, 0); p.connect(sal); s.start(0, Math.random()); return { g, p, f }; };
+    /* v48 · grabaciones del Buzón FX (packs/onride/mevisky/musica/): sustituyen al ruido y a la síntesis en cuanto llegan; mientras, suena lo de antes */
+    const GR = (raiz || '../') + 'packs/onride/mevisky/musica/', cargaG = (n, a) => fetch(GR + a).then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { MU[n] = b; return b; }).catch(() => null);
+    [['ballena', 'fx-ballena.m4a'], ['quemador', 'fx-quemador.m4a'], ['campanas', 'fx-campanas.m4a'], ['arcoiris', 'fx-arcoiris.m4a'], ['nube', 'fx-nube.m4a'], ['molino', 'fx-molino.m4a'], ['conejo', 'fx-conejo.m4a'], ['ninos', 'fx-ninos.m4a'], ['pompaG', 'fx-pompa.m4a'], ['popG', 'fx-pop.m4a']].forEach(q => cargaG(q[0], q[1]));
+    /* trozo de una grabación (el molino cruje cada vez en un sitio distinto) */
+    const trozo = (n, vol, pan, dur) => { const b = MU[n]; if (!b || !(vol > .004) || A.state !== 'running') return false; const s = A.createBufferSource(), g = A.createGain(), t = A.currentTime, o = Math.random() * Math.max(0, b.duration - dur); s.buffer = b; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .05); g.gain.setValueAtTime(vol, t + dur - .3); g.gain.linearRampToValueAtTime(0, t + dur); s.connect(g); conPan(g, pan).connect(sal); s.start(t, o, dur); return true; };
+    /* ambientes en bucle de grabación: el nivel lo lleva el viaje igual que con el ruido */
+    const lazoG = (a, k) => { const g = A.createGain(); g.gain.value = 0; const p = conPan(g, 0); p.connect(sal); const L = { g, p, ok: false }; cargaG('_' + a, a).then(b => { if (!b || A.state === 'closed') return; const s = A.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g); s.start(0, Math.random() * b.duration); L.ok = true; }); return L; };
+    let tBal = -99;   /* el canto de la ballena dura 20 s: no se pisa */
+    const gViG = lazoG('amb-viento.m4a'), gCaG = lazoG('amb-cascada.m4a'), gRoG = lazoG('amb-rodadura.m4a'), gGrG = lazoG('amb-granja.m4a');
     const cRod = capa(110, .7), cCas = capa(1500, .35, 'bandpass'); const gPaj = A.createGain(); gPaj.gain.value = 0; gPaj.connect(sal); carga('paj', 'ambiente-pajaros.mp3').then(b => { if (!b || A.state === 'closed') return; const s = A.createBufferSource(); s.buffer = b; s.loop = true; s.connect(gPaj); s.start(); });
     return { A, sal, toca, soplo,
-      pajaros(v) { gPaj.gain.setTargetAtTime(v * .55, A.currentTime, .8); }, rodar(v) { cRod.g.gain.setTargetAtTime(v * .5, A.currentTime, .12); cRod.f.frequency.setTargetAtTime(80 + v * 90, A.currentTime, .2); },
-      cascada(v, pan) { cCas.g.gain.setTargetAtTime(v * .16, A.currentTime, .4); if (cCas.p.pan) cCas.p.pan.setTargetAtTime(cl(pan, -1, 1), A.currentTime, .3); },
+      pajaros(v) { gPaj.gain.setTargetAtTime(v * .55, A.currentTime, .8); }, granja(v) { if (gGrG.ok) gGrG.g.gain.setTargetAtTime(v * .55, A.currentTime, .8); },
+      rodar(v) { const g = gRoG.ok; cRod.g.gain.setTargetAtTime(g ? 0 : v * .5, A.currentTime, .12); cRod.f.frequency.setTargetAtTime(80 + v * 90, A.currentTime, .2); if (g) gRoG.g.gain.setTargetAtTime(v * .5, A.currentTime, .12); },
+      cascada(v, pan) { const g = gCaG.ok; cCas.g.gain.setTargetAtTime(g ? 0 : v * .16, A.currentTime, .4); if (cCas.p.pan) cCas.p.pan.setTargetAtTime(cl(pan, -1, 1), A.currentTime, .3); if (g) { gCaG.g.gain.setTargetAtTime(v * .7, A.currentTime, .4); if (gCaG.p.pan) gCaG.p.pan.setTargetAtTime(cl(pan, -1, 1), A.currentTime, .3); } },
       nube(k) { lp.frequency.setTargetAtTime(18000 * Math.pow(.045, k), A.currentTime, .25); },
-      boing(pan, vol) { nota(300 + Math.random() * 60, .028 * vol, .13, 'sine', 640, pan); },
-      cruje(pan, vol) { nota(74 + Math.random() * 14, .035 * vol, .55, 'sawtooth', 58, pan); soplo(pan, .07 * vol, 1.5, 180, 420, .8, .5); },
-      quemador(pan, vol) { soplo(pan, .3 * vol, 1.7, 1100, 520, .35); soplo(pan, .16 * vol, 1.7, 160, 110, .6); },
-      paso(pan, vol) { soplo(pan, .26 * vol, 1.1, 260, 1500, .9, .45); },
-      golpe(vol) { nota(95, .3 * vol, .28, 'sine', 42, 0); soplo(0, .25 * vol, .35, 500, 160, .6); },
-      campanas(pan) { [523.3, 659.3, 784, 1046.5, 784, 1046.5].forEach((f, i) => setTimeout(() => { if (A.state !== 'running') return; nota(f, .05, 2.2, 'sine', 0, pan); nota(f * 2.76, .014, 1.2, 'sine', 0, pan); nota(f * 5.4, .006, .6, 'sine', 0, pan); }, i * 330)); },
-      viento(v) { gv.gain.setTargetAtTime(v, A.currentTime, .4); }, motor(v, rpm) { gm.gain.setTargetAtTime(v, A.currentTime, .5); os.forEach((o, i) => o.frequency.setTargetAtTime([55, 82.6, 110.4][i] * rpm, A.currentTime, .6)); },
+      boing(pan, vol) { if (toca('conejo', .3 * vol, pan, .95 + Math.random() * .2)) return; nota(300 + Math.random() * 60, .028 * vol, .13, 'sine', 640, pan); },
+      cruje(pan, vol) { if (trozo('molino', .6 * vol, pan, 2.2)) return; nota(74 + Math.random() * 14, .035 * vol, .55, 'sawtooth', 58, pan); soplo(pan, .07 * vol, 1.5, 180, 420, .8, .5); },
+      quemador(pan, vol) { if (toca('quemador', .55 * vol, pan, .9 + Math.random() * .2)) return; soplo(pan, .3 * vol, 1.7, 1100, 520, .35); soplo(pan, .16 * vol, 1.7, 160, 110, .6); },
+      paso(pan, vol) { if (toca('nube', .4 * vol, pan, .9 + Math.random() * .2)) return; soplo(pan, .26 * vol, 1.1, 260, 1500, .9, .45); },
+      golpe(vol) { nota(95, .3 * vol, .28, 'sine', 42, 0); soplo(0, .25 * vol, .35, 500, 160, .6); setTimeout(() => toca('ninos', .4, 0), 700); },
+      arcoiris(pan) { if (!toca('arcoiris', .5, pan)) toca('magia', .2, pan, 1.2); },
+      campanas(pan) { if (toca('campanas', .6, pan)) return; [523.3, 659.3, 784, 1046.5, 784, 1046.5].forEach((f, i) => setTimeout(() => { if (A.state !== 'running') return; nota(f, .05, 2.2, 'sine', 0, pan); nota(f * 2.76, .014, 1.2, 'sine', 0, pan); nota(f * 5.4, .006, .6, 'sine', 0, pan); }, i * 330)); },
+      viento(v) { const g = gViG.ok; gv.gain.setTargetAtTime(g ? 0 : v, A.currentTime, .4); if (g) gViG.g.gain.setTargetAtTime(v * 9, A.currentTime, .4); }, motor(v, rpm) { gm.gain.setTargetAtTime(v, A.currentTime, .5); os.forEach((o, i) => o.frequency.setTargetAtTime([55, 82.6, 110.4][i] * rpm, A.currentTime, .6)); },
       trino(pan) { const f = 2300 + Math.random() * 1400; nota(f, .035, .09, 'sine', f * 1.35, pan); setTimeout(() => nota(f * 1.2, .03, .08, 'sine', f * .9, pan), 110); },
       /* v45.4 · pompas: burbujeo al salir (más agudo cuanto más pequeña) y «pop» al estallar, con su lado y su distancia */
-      pompa(pan, k) { if (!toca('burbuja', .2, pan, 1.05 + (k || 0) * .7 + Math.random() * .25)) nota(700 + Math.random() * 700, .05, .09, 'sine', 2200, pan); },
-      estalla(pan, vol) { const f = 1300 + Math.random() * 1500; toca('pop', .34 * vol, pan, 1.15 + Math.random() * .9); nota(f, .03 * vol, .05, 'sine', f * 1.9, pan); }, campana(f, pan) { nota(f, .05, 1.6, 'sine', 0, pan); nota(f * 2.01, .018, 1.1, 'sine', 0, pan); },
-      ballena(pan) { const o = A.createOscillator(), g = A.createGain(), t = A.currentTime, f0 = 150 + Math.random() * 60; o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 2.1, t + .9); o.frequency.exponentialRampToValueAtTime(f0 * .8, t + 2.4); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .3); g.gain.linearRampToValueAtTime(.05, t + 1.6); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6);
+      pompa(pan, k) { if (toca('pompaG', .3, pan, .95 + (k || 0) * .5 + Math.random() * .2)) return; if (!toca('burbuja', .2, pan, 1.05 + (k || 0) * .7 + Math.random() * .25)) nota(700 + Math.random() * 700, .05, .09, 'sine', 2200, pan); },
+      estalla(pan, vol) { const f = 1300 + Math.random() * 1500; if (!toca('popG', .4 * vol, pan, .95 + Math.random() * .4)) toca('pop', .34 * vol, pan, 1.15 + Math.random() * .9); nota(f, .03 * vol, .05, 'sine', f * 1.9, pan); }, campana(f, pan) { nota(f, .05, 1.6, 'sine', 0, pan); nota(f * 2.01, .018, 1.1, 'sine', 0, pan); },
+      ballena(pan) { if (MU.ballena) { if (A.currentTime - tBal > 12 && toca('ballena', .6, pan)) tBal = A.currentTime; return; } const o = A.createOscillator(), g = A.createGain(), t = A.currentTime, f0 = 150 + Math.random() * 60; o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 2.1, t + .9); o.frequency.exponentialRampToValueAtTime(f0 * .8, t + 2.4); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .3); g.gain.linearRampToValueAtTime(.05, t + 1.6); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6);
         let fin = g; if (A.createStereoPanner) { const p = A.createStereoPanner(); p.pan.value = pan || 0; g.connect(p); fin = p; } o.connect(g); fin.connect(sal); o.start(t); o.stop(t + 2.7); },
       chof(pan) { toca('chof', .45, pan, .7 + Math.random() * .2); const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime; s.buffer = buf; f.type = 'lowpass'; f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(300, t + 1.2); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + .06); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4); let fin = g; if (A.createStereoPanner) { const p = A.createStereoPanner(); p.pan.value = pan || 0; g.connect(p); fin = p; } s.connect(f); f.connect(g); fin.connect(sal); s.start(t); s.stop(t + 1.5); },
       bee(pan) { const f = 420 + Math.random() * 90; [0, .09, .18, .27].forEach((d, i) => setTimeout(() => nota(f * (1 + (i % 2) * .06), .03, .12, 'sawtooth', f * .92, pan), d * 1000)); },

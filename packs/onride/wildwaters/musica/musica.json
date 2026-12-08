@@ -23,6 +23,18 @@
    "en": 130.7,
    "t": "African Adventure",
    "a": "Mickeyscat"
+  },
+  {
+   "lazo": [
+    0,
+    92.63
+   ],
+   "f": "pirata.m4a",
+   "dur": 92.63,
+   "en": 172.9,
+   "t": "Pirate",
+   "a": "Alex_Besss",
+   "o": "buzón FX"
   }
  ],
  "outro": {
@@ -119,6 +131,18 @@
    "desde": 214.0,
    "hasta": null,
    "vol": 0.55
+  },
+  {
+   "lazo": [
+    0,
+    18.23
+   ],
+   "f": "amb-gotas.m4a",
+   "dur": 18.23,
+   "desde": 173.9,
+   "hasta": 212.0,
+   "vol": 0.7,
+   "o": "buzón FX"
   }
  ],
  "fx": [
@@ -133,6 +157,20 @@
    "dur": 42.7102,
    "en": 23.4,
    "vol": 0.45
+  },
+  {
+   "f": "fx-risa-pirata.m4a",
+   "dur": 2.83,
+   "en": 183.8,
+   "vol": 0.55,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-risa-pirata.m4a",
+   "dur": 2.83,
+   "en": 197.3,
+   "vol": 0.55,
+   "o": "buzón FX"
   },
   {
    "f": "fx-canonazo.m4a",

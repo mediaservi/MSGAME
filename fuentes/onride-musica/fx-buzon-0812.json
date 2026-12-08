@@ -1,0 +1,488 @@
+[
+{
+"src": "mevisky.ballena.webm",
+"out": "packs/onride/mevisky/musica/fx-ballena.m4a",
+"ch": 2,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"fo": 2.0
+},
+{
+"src": "mevisky.quemador.webm",
+"out": "packs/onride/mevisky/musica/fx-quemador.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"fo": 0.2
+},
+{
+"src": "mevisky.viento.webm",
+"out": "packs/onride/mevisky/musica/amb-viento.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 120,
+"lazo": 1.5
+},
+{
+"src": "mevisky.campanas.webm",
+"out": "packs/onride/mevisky/musica/fx-campanas.m4a",
+"ch": 2,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"fo": 0.6
+},
+{
+"src": "mevisky.arcoiris.webm",
+"out": "packs/onride/mevisky/musica/fx-arcoiris.m4a",
+"ch": 2,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"fin": 5.0,
+"fo": 1.5
+},
+{
+"src": "mevisky.nube.webm",
+"out": "packs/onride/mevisky/musica/fx-nube.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"fo": 0.2
+},
+{
+"src": "mevisky.cascada.webm",
+"out": "packs/onride/mevisky/musica/amb-cascada.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 100,
+"lazo": 2.0
+},
+{
+"src": "mevisky.molino.webm",
+"out": "packs/onride/mevisky/musica/fx-molino.m4a",
+"ch": 1,
+"rms": -22,
+"br": "64k",
+"hp": 100,
+"lazo": 1.0
+},
+{
+"src": "mevisky.granja.webm",
+"out": "packs/onride/mevisky/musica/amb-granja.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 100,
+"fin": 40,
+"lazo": 3.0
+},
+{
+"src": "mevisky.conejo.webm",
+"out": "packs/onride/mevisky/musica/fx-conejo.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"ini": 0.15,
+"fin": 1.1,
+"fo": 0.15
+},
+{
+"src": "mevisky.rodadura.webm",
+"out": "packs/onride/mevisky/musica/amb-rodadura.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 100,
+"ini": 44,
+"fin": 56,
+"lazo": 2.0
+},
+{
+"src": "mevisky.ninos.webm",
+"out": "packs/onride/mevisky/musica/fx-ninos.m4a",
+"ch": 2,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"ini": 1.05,
+"fin": 7.2,
+"fo": 0.6
+},
+{
+"src": "mevisky.burbujas.webm",
+"out": "packs/onride/mevisky/musica/fx-pompa.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"ini": 5.25,
+"fin": 5.9,
+"fo": 0.1
+},
+{
+"src": "mevisky.burbujas.webm",
+"out": "packs/onride/mevisky/musica/fx-pop.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"ini": 0.45,
+"fin": 0.8,
+"fo": 0.08
+},
+{
+"src": "cyber.club-ambiente.webm",
+"out": "packs/onride/cybertrip/musica/amb-club.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 100,
+"lazo": 1.0
+},
+{
+"src": "cyber.vitores.webm",
+"out": "packs/onride/cybertrip/musica/fx-vitores.m4a",
+"ch": 2,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"fo": 0.6
+},
+{
+"src": "cyber.aerocoche.webm",
+"out": "packs/onride/cybertrip/musica/fx-aerocoche.m4a",
+"ch": 2,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"fo": 0.3
+},
+{
+"src": "cyber.laser.webm",
+"out": "packs/onride/cybertrip/musica/fx-laserzap.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"fo": 0.2
+},
+{
+"src": "cyber.humo.webm",
+"out": "packs/onride/cybertrip/musica/fx-humo.m4a",
+"ch": 1,
+"rms": -18,
+"br": "96k",
+"hp": 100,
+"fo": 0.15
+},
+{
+"src": "cyber.robot-voz.webm",
+"out": "packs/onride/cybertrip/musica/fx-robot-1.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"ini": 0.75,
+"fin": 1.9,
+"fo": 0.08
+},
+{
+"src": "cyber.robot-voz.webm",
+"out": "packs/onride/cybertrip/musica/fx-robot-2.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"ini": 3.25,
+"fin": 4.5,
+"fo": 0.08
+},
+{
+"src": "cyber.robot-voz.webm",
+"out": "packs/onride/cybertrip/musica/fx-robot-3.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"ini": 6.95,
+"fin": 8.15,
+"fo": 0.08
+},
+{
+"src": "cyber.salon-recreativo.webm",
+"out": "packs/onride/cybertrip/musica/amb-recreativo.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 100,
+"ini": 60,
+"fin": 90,
+"lazo": 2.0
+},
+{
+"src": "cyber.cocina.webm",
+"out": "packs/onride/cybertrip/musica/amb-cocina.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 100,
+"lazo": 2.0
+},
+{
+"src": "cyber.gaviotas.webm",
+"out": "packs/onride/cybertrip/musica/fx-gaviotas.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"ini": 0.05,
+"fin": 3.9,
+"fo": 0.3
+},
+{
+"src": "cyber.surtidor.webm",
+"out": "packs/onride/cybertrip/musica/fx-surtidor.m4a",
+"ch": 2,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"ini": 10,
+"fin": 12.6,
+"fi": 0.35,
+"fo": 0.9
+},
+{
+"src": "cyber.neon.webm",
+"out": "packs/onride/cybertrip/musica/amb-neon.m4a",
+"ch": 2,
+"rms": -26,
+"br": "64k",
+"hp": 100,
+"lazo": 1.0
+},
+{
+"src": "cyber.neon2.webm",
+"out": "packs/onride/cybertrip/musica/fx-zumbido.m4a",
+"ch": 1,
+"rms": -22,
+"br": "96k",
+"hp": 100,
+"fin": 1.2,
+"fo": 0.3
+},
+{
+"src": "cyber.lluvia-ciudad.webm",
+"out": "packs/onride/cybertrip/musica/amb-ciudad.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 100,
+"ini": 20,
+"fin": 80,
+"lazo": 3.0
+},
+{
+"src": "holiday.musica-mansion.webm",
+"out": "packs/onride/holidayworld/musica/mansion.m4a",
+"ch": 2,
+"rms": -16,
+"br": "128k",
+"hp": 100,
+"fin": 66.5,
+"lazo": 3.0
+},
+{
+"src": "holiday.organo.webm",
+"out": "packs/onride/holidayworld/musica/fx-organo.m4a",
+"ch": 2,
+"rms": -18,
+"br": "112k",
+"hp": 100,
+"fin": 18,
+"fo": 3.0
+},
+{
+"src": "holiday.risa-bruja.webm",
+"out": "packs/onride/holidayworld/musica/fx-risa.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"ini": 0.2,
+"fin": 3.1,
+"fo": 0.3
+},
+{
+"src": "holiday.caldero.webm",
+"out": "packs/onride/holidayworld/musica/amb-caldero.m4a",
+"ch": 2,
+"rms": -24,
+"br": "64k",
+"hp": 100,
+"lazo": 0.4
+},
+{
+"src": "holiday.portal.webm",
+"out": "packs/onride/holidayworld/musica/fx-portal.m4a",
+"ch": 2,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"fin": 3.8,
+"fo": 0.8
+},
+{
+"src": "holiday.navidad.webm",
+"out": "packs/onride/holidayworld/musica/amb-navidad.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 100,
+"lazo": 0.3
+},
+{
+"src": "holiday.pascua.webm",
+"out": "packs/onride/holidayworld/musica/amb-pascua.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 100,
+"lazo": 2.0
+},
+{
+"src": "holiday.valentin.webm",
+"out": "packs/onride/holidayworld/musica/valentin.m4a",
+"ch": 2,
+"rms": -17,
+"br": "128k",
+"hp": 100,
+"fo": 2.0
+},
+{
+"src": "holiday.patricio.webm",
+"out": "packs/onride/holidayworld/musica/patricio.m4a",
+"ch": 2,
+"rms": -16,
+"br": "128k",
+"hp": 100,
+"fo": 2.0
+},
+{
+"src": "holiday.extra-riverside.webm",
+"out": "packs/onride/holidayworld/musica/cosecha.m4a",
+"ch": 2,
+"rms": -16,
+"br": "128k",
+"hp": 100,
+"fo": 2.0
+},
+{
+"src": "holiday.cosecha.webm",
+"out": "packs/onride/holidayworld/musica/amb-banquete.m4a",
+"ch": 2,
+"rms": -24,
+"br": "80k",
+"hp": 100,
+"fin": 40,
+"lazo": 3.0
+},
+{
+"src": "holiday.cohete.webm",
+"out": "packs/onride/holidayworld/musica/fx-cohete-1.m4a",
+"ch": 1,
+"rms": -18,
+"br": "96k",
+"hp": 100,
+"ini": 12.2,
+"fin": 14.2,
+"fo": 0.35
+},
+{
+"src": "holiday.cohete.webm",
+"out": "packs/onride/holidayworld/musica/fx-cohete-2.m4a",
+"ch": 1,
+"rms": -18,
+"br": "96k",
+"hp": 100,
+"ini": 19.2,
+"fin": 21.0,
+"fo": 0.35
+},
+{
+"src": "holiday.cohete.webm",
+"out": "packs/onride/holidayworld/musica/fx-cohete-3.m4a",
+"ch": 1,
+"rms": -18,
+"br": "96k",
+"hp": 100,
+"ini": 21.0,
+"fin": 22.7,
+"fo": 0.35
+},
+{
+"src": "holiday.cohete.webm",
+"out": "packs/onride/holidayworld/musica/fx-cohete-4.m4a",
+"ch": 1,
+"rms": -18,
+"br": "96k",
+"hp": 100,
+"ini": 24.0,
+"fin": 25.2,
+"fo": 0.35
+},
+{
+"src": "wild.musica-cueva.webm",
+"out": "packs/onride/wildwaters/musica/pirata.m4a",
+"ch": 2,
+"rms": -16,
+"br": "128k",
+"hp": 100,
+"fo": 2.0
+},
+{
+"src": "wild.gotas-cueva.webm",
+"out": "packs/onride/wildwaters/musica/amb-gotas.m4a",
+"ch": 2,
+"rms": -26,
+"br": "80k",
+"hp": 100,
+"lazo": 2.0
+},
+{
+"src": "wild.risa-pirata.webm",
+"out": "packs/onride/wildwaters/musica/fx-risa-pirata.m4a",
+"ch": 1,
+"rms": -20,
+"br": "96k",
+"hp": 100,
+"fo": 0.2
+},
+{
+"src": "madmine.banjo-estacion.webm",
+"out": "packs/onride/madmine/musica/amb-banjo.m4a",
+"ch": 2,
+"rms": -20,
+"br": "112k",
+"hp": 100,
+"fin": 29.4,
+"lazo": 1.5
+},
+{
+"src": "holiday.musica-mansion.webm",
+"out": "packs/onride/holidayworld/musica/mansion-outro.m4a",
+"ch": 2,
+"rms": -16,
+"br": "128k",
+"hp": 100,
+"ini": 58.0,
+"fi": 0.4,
+"fo": 0.05
+}
+]

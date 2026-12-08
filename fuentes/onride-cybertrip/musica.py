@@ -11,16 +11,18 @@ def pasa(src, dst, filtro='loudnorm=I=-18:TP=-2'):
     o = os.path.join(D, dst)
     subprocess.check_call(['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(FX, src), '-af', filtro, '-ac', '2', '-ar', '48000', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', o])
     return dict(f=dst, dur=dur(o))
-chap = pasa('chapuzon.mp3', 'fx-chapuzon.m4a'); las = pasa('laser.mp3', 'fx-laser.m4a'); ooh = pasa('ooh.mp3', 'fx-ooh.m4a'); pop = pasa('pop.mp3', 'fx-pop.m4a')
+chap = pasa('chapuzon.mp3', 'fx-chapuzon.m4a'); ooh = pasa('ooh.mp3', 'fx-ooh.m4a'); pop = pasa('pop.mp3', 'fx-pop.m4a')
 with open(os.path.join(D, 'musica.json')) as f: j = json.load(f)
 B = 'buzón FX'
+LZ = dict(f='fx-laserzap.m4a', dur=1.51, o=B)   # v48 · láser del Buzón FX (el de la biblioteca común queda de respaldo)
+lazo = lambda f, d, a, h, v, nota=None: dict(lazo=[0, d], f=f, dur=d, desde=a, hasta=h, vol=v, o=B, **({'nota': nota} if nota else {}))
 j['manual'] = True
 j['fx'] = [
  dict(f='fx-noticia.m4a', dur=10.392, en=.3, vol=.45, nota='megafonía de la terminal'),
  dict(f='fx-carga.m4a', dur=4.388, en=11.4, vol=.6, o=B, nota='carga del tubo de lanzamiento (sale en 15,6)'),
  dict(f='fx-whoosh.m4a', dur=1.757, en=15.6, vol=.7, o=B, nota='lanzamiento'),
  dict(ooh, en=43.4, vol=.5, nota='entras en el club'),
- dict(las, en=45.2, vol=.3, nota='láseres del club'), dict(pop, en=46.6, vol=.4, nota='confeti'), dict(las, en=48.4, vol=.3), dict(pop, en=49.6, vol=.4),
+ dict(LZ, en=45.2, vol=.3, nota='láseres del club'), dict(pop, en=46.6, vol=.4, nota='confeti'), dict(LZ, en=48.4, vol=.3), dict(pop, en=49.6, vol=.4),
  dict(f='fx-carga.m4a', dur=4.388, en=49.2, vol=.45, o=B, nota='carga del segundo lanzamiento (sale del club en 53,5)'),
  dict(f='fx-whoosh.m4a', dur=1.757, en=53.4, vol=.7, o=B, nota='segundo lanzamiento'),
  dict(f='fx-whoosh.m4a', dur=1.757, en=82.3, vol=.45, o=B, nota='entra en el megabloque'),
@@ -29,7 +31,10 @@ j['fx'] = [
 ] + [dict(chap, en=t, vol=.5, nota='salta un tiburón') for t in (131.8, 134.4, 137.4, 140.0)] + [
  dict(f='../../fx/fx-frenos.m4a', dur=4.5, en=185.5, vol=.4, o=B),
  dict(f='../../fx/fx-llegada.m4a', dur=6.873, en=-4, vol=.5, o=B)]
-j['amb'] = [dict(lazo=[0, 10.5], f='amb-gentio.m4a', dur=10.5, desde=42.6, hasta=54, vol=.42, nota='el club'),
-            dict(lazo=[0, 10.5], f='amb-gentio.m4a', dur=10.5, desde=58, hasta=98, vol=.26, nota='plaza, megabloque y mercado')]
+j['amb'] = [lazo('amb-club.m4a', 28.57, 42.6, 54, .75, 'el club (Buzón FX)'),
+            dict(lazo=[0, 10.5], f='amb-gentio.m4a', dur=10.5, desde=58, hasta=82.7, vol=.26, nota='plaza'),
+            lazo('amb-recreativo.m4a', 28.0, 83.5, 92, .7, 'recreativos del megabloque'), lazo('amb-cocina.m4a', 39.15, 88, 99, .65, 'casa de comidas del mercado'),
+            lazo('amb-ciudad.m4a', 57.0, 15.6, 43, .5, 'ciudad de noche'), lazo('amb-ciudad.m4a', 57.0, 54, 119.5, .45), lazo('amb-ciudad.m4a', 57.0, 127, 186, .5),
+            lazo('amb-neon.m4a', 7.05, 22, 42.6, .4, 'zumbido de neón en la avenida'), lazo('amb-neon.m4a', 7.05, 55, 82.7, .35)]
 with open(os.path.join(D, 'musica.json'), 'w') as f: json.dump(j, f, ensure_ascii=False, indent=1)
 print('ok', len(j['fx']), 'fx')
