@@ -34,18 +34,21 @@ def build():
     luzv = M('luzv', color=(0, .3, .05), rough=.3, emit=(.05, 1, .2), estr=1, dirt=0)
     pant = M('pant', color=(.02, .06, .1), rough=.2, emit=(.05, .5, .7), estr=1, dirt=0)
     vidrio = M('vidrio', color=(.7, .9, 1), rough=.05, alpha=.25, dirt=0)
+    azulp = M('azulp', color=(.2, .42, .62), rough=.3, metal=.55, dirt=.4, dirtcol=(.05, .08, .12), wear=.15, wearcol=(.6, .7, .8), noise=.15, noisescale=5, noisecol=(.14, .32, .5))
+    cuero = M('cuero', color=(.3, .12, .05), rough=.45, bumpnoise=.3, bnscale=170, vor=.12, vscale=220, wear=.6, wearcol=(.5, .26, .13), wearrough=.6, dirt=.6, noise=.35, noisescale=6, noisecol=(.2, .07, .03))
+    cuero2 = M('cuero2', color=(.12, .05, .025), rough=.5, bumpnoise=.3, bnscale=170, dirt=.6)
     piv = {}
 
     # ---------------- cabina: bañera blanca con morro rojo y franja
     NS = 34; NT = 17; ys = [Y0 + (Y1 - Y0) * i / (NS - 1) for i in range(NS)]
     iy = next(i for i, y in enumerate(ys) if y > .78)
-    o = loft([[pod(y, PI * j / (NT - 1)) for j in range(NT)] for y in ys[:iy + 1]], blanco, closed=False, name='cabina', sharp=0, thick=.03, w=1.1); o.modifiers['sol'].offset = 0
-    o = loft([[pod(y, PI * j / (NT - 1)) for j in range(NT)] for y in ys[iy:]], rojo, closed=False, name='morro', sharp=0, thick=.03, w=1.0); o.modifiers['sol'].offset = 0
+    o = loft([[pod(y, PI * j / (NT - 1)) for j in range(NT)] for y in ys[:iy + 1]], azulp, closed=False, name='cabina', sharp=0, thick=.03, w=1.1); o.modifiers['sol'].offset = 0
+    o = loft([[pod(y, PI * j / (NT - 1)) for j in range(NT)] for y in ys[iy:]], azulp, closed=False, name='morro', sharp=0, thick=.03, w=1.0); o.modifiers['sol'].offset = 0
     # capó delantero (tapa) rojo y salpicadero
     lid = []
     for y in [.5 + (Y1 - .5) * i / 12 for i in range(13)]:
         B = Bf(y); lid.append([(B * math.cos(a), y, Zg(y) + .1 * (B / .66) ** .7 * math.sin(a)) for a in [PI * k / 10 for k in range(11)]])
-    o = loft(lid, rojo, closed=False, name='capo', sharp=0, thick=.016, w=1.3); o.modifiers['sol'].offset = 0
+    o = loft(lid, azulp, closed=False, name='capo', sharp=0, thick=.016, w=1.3); o.modifiers['sol'].offset = 0
     B5 = Bf(.5)
     slab([(B5 * math.cos(a), .5, Zg(.5) + .1 * (B5 / .66) ** .7 * math.sin(a)) for a in [PI * k / 10 for k in range(11)]] + [(-B5 + .04, .5, -.8), (B5 - .04, .5, -.8)], .02, gris, bev=.004, name='salpicadero', w=1.5)
     for (x, r, mt) in ((-.3, .05, pant), (-.16, .04, lente), (0, .055, pant), (.16, .04, lente), (.3, .05, pant)):
@@ -57,9 +60,8 @@ def build():
         yy = ys[2:iy + 1]; vs = []; fs = []
         for y in yy: vs += [pod(y, t0, .005), pod(y, t1, .005)]
         for i in range(len(yy) - 1): fs.append((i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2) if sx > 0 else (i * 2, i * 2 + 2, i * 2 + 3, i * 2 + 1))
-        mk('franja', vs, fs, rojo, sharp=0, wn=False, w=.9)
+        mk('franja', vs, fs, gris, sharp=0, wn=False, w=.9)
         tube([Vector((sx * (Bf(y) + .0), y, Zg(y) + .008)) for y in ys[1:iy - 2]], .026, gris, n=8, name='borda', w=1.4)
-        tx = text('MEVI SKY', 'lilita-one', .11, (sx * (Bf(-.1) + .0065), -.12, -.69), (PI / 2, 0, sx * PI / 2), azul, ext=.002, name='nombre', w=.9)
         # asidero lateral
         xg = Bf(.1) - .05
         pipe([(sx * xg, -.1, Zg(0) + .0), (sx * xg, -.1, Zg(0) + .09), (sx * xg, .3, Zg(0) + .09), (sx * xg, .3, Zg(0))], .013, .035, alu, n=10, name='asa', w=1.4)
@@ -72,18 +74,20 @@ def build():
     for i in range(6):
         u = i / 5; y = .52 + .34 * u; B = Bf(y) * (1 - .12 * u); h = .34 * (1 - u) ** .7
         ws.append([(B * math.cos(a), y - .2 * math.sin(a) * (1 - u) * .0 - .16 * (math.sin(a)) * (1 - u), Zg(y) + .1 * (Bf(y) / .66) ** .7 * math.sin(a) + h * math.sin(a) ** 1.5) for a in [PI * k / 12 for k in range(13)]])
-    cushion(.32, .26, .09, (-.27, .27, -.795), mat=azul, r=.035, puff=.008, name='peana_mevi', w=1.2)   # peana donde va de pie Mevi
     loft(ws, vidrio, closed=False, name='parabrisas', sharp=0, sub=1)
     tube(catmull(ws[0], 5), .011, alu, n=8, name='marco_parabrisas', w=1.3)
 
     # ---------------- asientos
-    for sx, cm in ((-1, cojin), (1, cojin)):
+    for sx, cm in ((-1, cuero), (1, cuero)):
         x = sx * .27
-        cushion(.5, .5, .07, (x, -.17, -.775), mat=rojo, r=.035, puff=.008, name='carcasa')
-        cushion(.5, .08, .7, (x, -.48, -.45), (.2, 0, 0), rojo, r=.04, puff=.01, name='carcasa_resp')
+        cushion(.5, .5, .07, (x, -.17, -.775), mat=cuero2, r=.035, puff=.008, name='carcasa')
+        cushion(.5, .08, .7, (x, -.48, -.45), (.2, 0, 0), cuero2, r=.04, puff=.01, name='carcasa_resp')
         cushion(.42, .44, .07, (x, -.16, -.725), mat=cm, r=.03, puff=.018, name='cojin', w=1.2)
         cushion(.4, .06, .42, (x, -.43, -.5), (.2, 0, 0), cm, r=.03, puff=.016, name='cojin_resp', w=1.2)
-        cushion(.26, .06, .13, (x, -.5, -.17), (.2, 0, 0), azul, r=.03, puff=.012, name='reposacabezas', w=1.1)
+        cushion(.26, .06, .13, (x, -.5, -.17), (.2, 0, 0), cuero, r=.03, puff=.012, name='reposacabezas', w=1.1)
+        for k in range(4):   # costuras horizontales del cuero
+            tube([(x - .19, -.365 - k * .1 * math.sin(.2) - .012, -.64 + k * .1), (x + .19, -.365 - k * .1 * math.sin(.2) - .012, -.64 + k * .1)], .006, cuero2, n=5, name='costura', w=1.0)
+        for k in range(3): tube([(x - .2, -.3 + k * .12, -.672), (x + .2, -.3 + k * .12, -.672)], .006, cuero2, n=5, name='costura', w=1.0)
     box(1.1, .5, .08, (0, -.17, -.82), mat=gris, bev=.01, name='base_asientos')
 
     # ---------------- estructura: mástil, tirante delantero y trapecio de mando (asidero)
@@ -108,13 +112,15 @@ def build():
         return out
     us = [0, .1, .22, .34, .46, .58, .7, .8, .9, .97, 1.0]
     for sx in (-1, 1):
-        for (ua, ub, mt) in ((0, 6, tela), (6, 10, telar)):
-            o = loft([sec(u, sx) for u in us[ua:ub + 1]], mt, closed=True, cap0=False, cap1=(ub == 10), name='vela', sharp=0, part='ala', w=.5)
-            if sx < 0:
-                bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free()
+        for (i0, i1, mt, nm) in ((0, 10, telar, 'vela_sup'), (10, 20, tela, 'vela_inf')):
+            o = loft([sec(u, sx)[i0:i1] for u in us], mt, closed=False, name=nm, sharp=0, part='ala', w=.5)
+            bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+            zs = sum(f.normal.z for f in bm.faces)
+            if (zs < 0) == (i0 == 0): bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+            bm.to_mesh(o.data); bm.free()
         tube([Vector((sx * le(u).x, le(u).y + .02, le(u).z + .01)) for u in us], .05, telar, n=8, name='borde_ataque', part='ala', w=.5)
         for u in us[1:9]:   # sables
-            a = le(u); b = te(u); tube([Vector((sx * a.x, a.y, a.z + .05 * (1 - .6 * u))), Vector((sx * a.lerp(b, .5).x, a.lerp(b, .5).y, a.lerp(b, .5).z + .062 * (1 - .6 * u))), Vector((sx * b.x, b.y, b.z + .012))], .008, azul, n=4, name='sable', part='ala', w=.3)
+            a = le(u); b = te(u); tube([Vector((sx * a.x, a.y, a.z + .05 * (1 - .6 * u))), Vector((sx * a.lerp(b, .5).x, a.lerp(b, .5).y, a.lerp(b, .5).z + .062 * (1 - .6 * u))), Vector((sx * b.x, b.y, b.z + .012))], .008, alu, n=4, name='sable', part='ala', w=.3)
         tp = le(1.0); sphere(.05, (sx * tp.x, tp.y - .1, tp.z), luzr if sx < 0 else luzv, u=10, v=6, name='luz_punta', part='ala', w=.5)
         # cables del ala al trapecio
         tube([(sx * .74, BY, BZ), tuple(Vector((sx * le(.55).x, le(.55).y - .5, le(.55).z)))], .004, motor, n=4, name='cable', w=.3)
@@ -130,9 +136,9 @@ def build():
         pipe([(sx * .26, ey, ez + .04), (sx * .32, ey - .1, ez - .1), (sx * .2, ey - .2, ez - .22), (sx * .1, ey + .2, ez - .25)], .022, .06, alu, n=8, name='escape', w=.6)
     tube([(0, -.62, -.6), (0, ey + .15, ez - .12)], .03, alu, n=8, name='bancada', w=.6)
     hc = (0, ey - .26, ez); piv['helice'] = hc
-    lathe([(0, .09), (.03, .07), (.055, .02), (.06, -.03), (0, -.03)], hc, (PI / 2, 0, 0), rojo, n=16, name='cono_helice', part='helice', w=.8)
-    for k in range(3):
-        an = 2 * PI * k / 3; secs = []
+    lathe([(0, .09), (.03, .07), (.055, .02), (.06, -.03), (0, -.03)], hc, (PI / 2, 0, 0), alu, n=16, name='cono_helice', part='helice', w=.8)
+    for k in range(2):
+        an = PI * k; secs = []
         for i in range(9):
             r = .06 + .72 * i / 8; ch = .075 * math.sin(PI * (.18 + .8 * i / 8)) ** .7 + .012; tw = .9 - .65 * i / 8; th = .012 * (1 - .7 * i / 8) + .003
             ring = []
@@ -140,12 +146,9 @@ def build():
                 a = 2 * PI * j / 8; px = ch * math.cos(a); py = th * math.sin(a)
                 ring.append(Vector((px * math.cos(tw) - py * math.sin(tw), px * math.sin(tw) + py * math.cos(tw), r)))
             secs.append(ring)
-        o = loft(secs, madera, closed=True, name='pala', sharp=0, part='helice', w=.8)
+        o = loft(secs, motor, closed=True, name='pala', sharp=0, part='helice', w=.8)
         o.matrix_world = Matrix.Translation(hc) @ Matrix.Rotation(an, 4, 'Y')
-        o2 = loft([secs[7], secs[8]], amarillo, closed=True, name='pala_punta', sharp=0, part='helice', w=.8); o2.matrix_world = Matrix.Translation(hc) @ Matrix.Rotation(an, 4, 'Y') @ Matrix.Scale(1.03, 4)
-    torus(.8, .012, hc, (PI / 2, 0, 0), alu, n=40, m=6, name='aro_proteccion', w=.6)
-    for k in range(4):
-        a = PI / 4 + k * PI / 2; tube([(0.0, ey - .12, ez), (.8 * math.cos(a), hc[1], ez + .8 * math.sin(a))], .01, alu, n=5, name='radio_proteccion', w=.5)
+        o2 = loft([secs[7], secs[8]], motor, closed=True, name='pala_punta', sharp=0, part='helice', w=.8); o2.matrix_world = Matrix.Translation(hc) @ Matrix.Rotation(an, 4, 'Y') @ Matrix.Scale(1.03, 4)
 
     # ---------------- tren: rueda de morro y dos traseras carenadas
     def rueda(c, r=.15, wd=.1):

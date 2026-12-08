@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v47.1
+- OnRide · **MEVI SKY**: el ultraligero se pinta como el de su cartel: cabina azul metalizada, asientos de cuero marrón con costuras, ala roja por arriba y blanca por debajo con el borde rojo, carenados de rueda rojos y hélice negra de dos palas con cono plateado (sin aro ni rótulo).
+
 ## v47.0
 - OnRide · **HOLIDAY WORLD**:
   - **Música propia (provisional)**: vals de la mansión, tema de las fiestas y fin de año en los fuegos, con cierre al llegar. Son temas libres que ya estaban en la biblioteca; se cambiarán por los definitivos cuando lleguen.
