@@ -610,7 +610,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
   /* se cuelga de ORMUNDOS en el sitio que ya tenía CYBERTRIP en el menú */
   const montaAntes = ORMUNDOS.monta, dur0 = (() => { try { return recorrido(THREE).dur; } catch (e) { return 0; } });
   ORMUNDOS.monta = (id, S, op) => id === 'cybertrip' ? monta(S, op) : montaAntes(id, S, op);
-  const ficha = { id: 'cybertrip', titulo: 'CYBERTRIP', sub: 'A TODA LUZ POR LA CIUDAD DE NEÓN', poster: poster() }, k0 = ORMUNDOS.lista.findIndex(m => m.id === 'cybertrip');
+  const ficha = { id: 'cybertrip', titulo: 'CYBERTRIP', sub: 'LA CIUDAD DE NEÓN', poster: poster() }, k0 = ORMUNDOS.lista.findIndex(m => m.id === 'cybertrip');
   if (k0 >= 0) ORMUNDOS.lista[k0] = ficha; else ORMUNDOS.lista.push(ficha);
   ORMUNDOS.cybertrip = { monta, CFG, RUTA, KP, VEL, recorrido, get dur() { return dur0(); } };
 })();
