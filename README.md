@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v46.5 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v46.6 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v46.5)
+## Cambios de la versión actual (v46.6)
 
-- OnRide · **VULKAN**: mariposas a la altura de la vista, tiburón articulado que salta por delante en el pantalán y paso del vehículo comprobado en todo el recorrido.
+- OnRide · **MADMINE**: bandadas de murciélagos y cuervos que se te cruzan por fuera de la vagoneta, buitres y murciélagos con cuerpo y alas que baten de verdad, la criatura del mar subterráneo como serpiente de luz de una pieza, barra de seguridad para Mevi, galería sin tono verdoso y topos más ligeros de dibujar.
+- (v46.5) OnRide · **VULKAN**: mariposas a la altura de la vista, tiburón articulado que salta por delante en el pantalán y paso del vehículo comprobado en todo el recorrido.
 - (v46.4) OnRide · **WILD WATERS** más ligero y más vivo: se dibuja mucho menos a la vez (dentro de la gruta ya no se pinta la selva; árboles y rocas pasan a su versión ligera con la distancia), cielo propio de mediodía tropical, laguna turquesa, espuma a vetas en el borde de la cascada, mariposas con alas dibujadas que acompañan a la barca, nenúfares con flor de pétalos y aletas de tiburón modeladas.
 - (v46.3) OnRide · **MEVI SKY**: mariposas en la pista, el búho, el brócoli y el maestro de MEVILAND saludando desde nubes, castillo sin costuras con tejas, lana suave y confeti al cruzar el arcoíris.
 - (v46.2) OnRide: la moto de **CYBERTRIP** se rehace para ser la de su cartel (carenado plateado, turbina cromada, bronce, escapes de cobre y sidecar de cápsula), sobre los dos raíles de neón.

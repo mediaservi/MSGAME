@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '45.5';
+  const VER = '46.6';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.1, delante: 1.7 };
@@ -203,11 +203,17 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
     /* ---------- Mevi: sentada a tu izquierda, mirando al frente y agarrada a la barra (ORMUNDOS.sientaMevi). Nunca se vuelve hacia quien viaja ---------- */
     let MS = null; const MP = { bote: 0, inclina: 0 };
     /* v42.7 · con la vagoneta nueva, Mevi va en el alza del propio modelo y se agarra a su asidero: sobran el banco bajo, la barra y el cajón de antes */
+    /* arnés de Mevi: barra de regazo acolchada que baja por delante de ella, con dos brazos de hierro hasta el suelo de la vagoneta */
+    let arnes = null; const ponArnes = () => { if (!MS || !MS.ok) return; if (!arnes) { arnes = new T.Group(); const mH = ilum(new T.MeshStandardMaterial({ color: K(0x4a4640), roughness: .5, metalness: .8 }), { cart: 1 }), mA = ilum(new T.MeshStandardMaterial({ color: K(0x5a2a1c), roughness: .85 }), { cart: 1 });
+        const tubo = (a, b, r, m) => { const d = new T.Vector3().subVectors(b, a), g = new T.CylinderGeometry(r, r, d.length(), 10), x = new T.Mesh(g, m); x.position.copy(a).addScaledVector(d, .5); x.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); geos.push(g); arnes.add(x); };
+        const V = (x, y, z) => new T.Vector3(x, y, z); tubo(V(-.2, 0, 0), V(.2, 0, 0), .042, mA); tubo(V(-.235, 0, 0), V(.235, 0, 0), .018, mH);
+        [-1, 1].forEach(l => { tubo(V(l * .235, 0, 0), V(l * .235, -.03, .2), .018, mH); tubo(V(l * .235, -.03, .2), V(l * .235, -.2, .44), .018, mH); }); C.add(arnes); }
+      arnes.position.set(MS.x, asAct + .2, MS.z - .15); };
     let asAct = BANCO.y + .025 + ALZA; const reSienta = () => { const u = vagon && vagon.userData; if (!u || !u.avanza) return; (carro.userData.propios || []).forEach(o => { o.visible = false; }); cajon.visible = false;
-      if (MS && MS.ok) { MS.y0 += u.mevi.y - asAct; asAct = u.mevi.y; MS.x = u.mevi.x - OX; MS.z = u.mevi.z - .34;   /* un palmo por delante de quien viaja: así se la ve sentada al lado sin girar la cabeza */ BAR.y = u.agarreMevi.y; BAR.z = u.agarreMevi.z; } };
+      if (MS && MS.ok) { MS.y0 += u.mevi.y - asAct; asAct = u.mevi.y; MS.x = u.mevi.x - OX; MS.z = u.mevi.z - .34;   /* un palmo por delante de quien viaja: así se la ve sentada al lado sin girar la cabeza */ BAR.y = u.agarreMevi.y; BAR.z = u.agarreMevi.z; ponArnes(); } };
     if (op.mevi) op.mevi(C).then(m => { if (fin) { m.quita(); return; } MV = m; m.piv.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) ilum(o.material, { cart: 1 }); });
       const asiento = BANCO.y + .025 + ALZA; MS = sientaMevi(T, C, m, { x: -OX - .25, esc: .7, asiento, barra: BAR });
-      if (MS.ok) { const alto = asiento - Y0 - .025; cajon.scale.y = alto; cajon.position.set(MS.x, Y0 + .025 + alto / 2, MS.z + .03); cajon.rotation.y = .05; cajon.visible = true; reSienta(); } else { m.piv.position.set(-OX - .25, Y0, .1); m.piv.scale.setScalar(.7); m.piv.rotation.y = Math.PI; }
+      if (MS.ok) { const alto = asiento - Y0 - .025; cajon.scale.y = alto; cajon.position.set(MS.x, Y0 + .025 + alto / 2, MS.z + .03); cajon.rotation.y = .05; cajon.visible = true; ponArnes(); reSienta(); } else { m.piv.position.set(-OX - .25, Y0, .1); m.piv.scale.setScalar(.7); m.piv.rotation.y = Math.PI; }
     }).catch(e => console.warn('Mevi', e));
 
     /* ---------- partículas en el espacio de la vagoneta: chispas y polvo ---------- */
@@ -228,6 +234,7 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
       rProp = op.R ? null : new T.WebGLRenderer(); KL = new T.KTX2Loader().setTranscoderPath(raiz + 'lib/basis/').detectSupport(op.R || rProp); cuandoKL.splice(0).forEach(f => f());
       const [ruta, props, gl, atr, tpo] = await Promise.all([fetch(B + 'ruta.json' + q).then(r => r.json()), fetch(B + 'props.json' + q).then(r => r.json()), glb('mina.glb'), glb('atrezo.glb', true), glb('topo.glb', true),
         window.MADMINE_ESCENAS ? 0 : guion('borradores/onride-madmine-escenas.js' + q).catch(e => console.warn('escenas', e))]);
+      if (!atr) console.warn('MADMINE · no ha cargado atrezo.glb: el viaje sale sin atrezo'); if (!tpo) console.warn('MADMINE · no ha cargado topo.glb: el viaje sale sin topos');
       if (fin) return; R = prepara(T, ruta); PR = props; const P = R.P, N = R.N, E = R.E;
       UL.uSol.value.fromArray(R.sol || [-.3, .74, .6]).normalize();
 
@@ -259,7 +266,7 @@ P3=vec3(vOP.x,vOP.y*1.25,vOP.z)*.085;vec3 a=tri(tR1).rgb;float st=fract(vOP.y*.1
 vec3 band=mix(vec3(1.12,.86,.7),vec3(.95,.62,.46),smoothstep(.15,.45,st));band=mix(band,vec3(1.2,1.02,.84),smoothstep(.72,.92,st));band=mix(band,vec3(.8,.5,.4),smoothstep(.95,1.,st));
 vec3 nr=triN(tR2,n0,r_);float rr=r_;P3=vOP*.22;vec3 as=tri(tS1).rgb*vec3(1.15,.95,.8);vec3 ns=triN(tS2,n0,r_);
 alb+=mix(a*band*1.25,as,llano)*wE;RG+=mix(rr,r_,llano)*wE;NN+=mix(nr,ns,llano)*wE;}
-if(wM>.01){P3=vOP*.13;alb+=tri(tM1).rgb*wM;NN+=triN(tM2,n0,r_)*wM;RG+=r_*wM;}
+if(wM>.01){P3=vOP*.13;alb+=tri(tM1).rgb*vec3(1.1,.88,.84)*wM;NN+=triN(tM2,n0,r_)*wM;RG+=r_*wM;}
 if(wC>.01){P3=vOP*.1;alb+=tri(tG1).rgb*wC;NN+=triN(tG2,n0,r_)*wC;RG+=r_*.7*wC;P3=vOP*.15;float e=tri(tGe).r;vec3 hue=.5+.5*cos(6.2831*(vec3(0.,.33,.67)+vOP.x*.013+vOP.z*.011));EMI=e*hue*wC*(1.5+.7*sin(uT*1.3+vOP.y*.4));}
 RG*=mix(1.,.45,smoothstep(uMar+7.,uMar,vOP.y)*wC);
 diffuseColor.rgb*=alb*mix(.2,1.,vAO.r);`)
@@ -340,10 +347,11 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
 
     const mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), pos = new T.Vector3(), fw = new T.Vector3(), up = new T.Vector3(), sd = new T.Vector3(), qx = new T.Quaternion(), qz = new T.Quaternion();
     let hAnt = 0, vAnt = 0, sAnt = 0, aire = false, sacude = 0, tCad = 0, tCamp = 0, velAnt = 0, acel = 0;
+    const railV = new T.Vector3(), fwN = new T.Vector3(), ST = {}, cerca = [], porD = (a, b) => a.d - b.d;   /* se reutilizan: nada de basura por fotograma */
     function donde(tt) { let lo = 0, hi = R.N - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R.tAc[m] <= tt) lo = m; else hi = m; }
       const f = cl((tt - R.tAc[lo]) / Math.max(1e-6, R.tAc[lo + 1] - R.tAc[lo]), 0, 1), j = lo + 1, s = (lo + f) * R.paso;
       pos.copy(R.P[lo]).lerp(R.P[j], f); fw.copy(R.F[lo]).lerp(R.F[j], f).normalize(); up.copy(R.U[lo]).lerp(R.U[j], f).normalize(); sd.crossVectors(fw, up).normalize(); up.crossVectors(sd, fw).normalize();
-      const rail = pos.clone(); let h = 0, cab = 0, bal = 0; aire = false; const E = R.E;
+      const rail = railV.copy(pos); let h = 0, cab = 0, bal = 0; aire = false; const E = R.E;
       if (s > E.salto.a && s < E.salto.b) { const u = (s - E.salto.a) / (E.salto.b - E.salto.a); h += E.salto.h * 4 * u * (1 - u); cab += .2 * (1 - 2 * u); bal += .05 * Math.sin(u * TAU); aire = u > .08 && u < .97; }
       if (s > E.botes.a && s < E.botes.b) { const u = (s - E.botes.a) / (E.botes.b - E.botes.a); h += E.botes.h * Math.abs(Math.sin(u * Math.PI * 3)) * Math.pow(1 - u, 1.6); }
       if (s > E.derrumbe.a && s < E.derrumbe.b) sacude = Math.max(sacude, .45);
@@ -351,7 +359,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
       const v = lerp(R.V[lo], R.V[j], f); h += (enAsc ? 0 : .008 * Math.sin(s * 11) * v / 12) + sacude * .012 * Math.sin(tt * 61); bal += sacude * .012 * Math.sin(tt * 47);
       pos.addScaledVector(up, OJO + h).addScaledVector(sd, OX);
       qx.setFromAxisAngle(sd, cab); qz.setFromAxisAngle(fw, -bal); fw.applyQuaternion(qx).applyQuaternion(qz); up.applyQuaternion(qx).applyQuaternion(qz); sd.crossVectors(fw, up).normalize();
-      mt.makeBasis(sd, up, fw.clone().negate()); mt.setPosition(pos); return { lo, f, s, h, v, z: R.zona[lo], t: tt, rail, enAsc, aire, pos }; }
+      mt.makeBasis(sd, up, fwN.copy(fw).negate()); mt.setPosition(pos); ST.lo = lo; ST.f = f; ST.s = s; ST.h = h; ST.v = v; ST.z = R.zona[lo]; ST.t = tt; ST.rail = rail; ST.enAsc = enAsc; ST.aire = aire; ST.pos = pos; return ST; }
 
     const cabeza = new T.Vector3();
     const M = { ctrl, get dur() { return R ? R.dur : 142; }, get R() { return R; }, W, C, GALIBO,
@@ -395,7 +403,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         /* los 12 faroles más cercanos (los de las escenas incluidos) */
         const L = UL.uLamp.value, LC = UL.uLampC.value; let n = 0; cabeza.copy(st.pos);
         for (let i = 0; i < lamparas.length; i++) { const l = lamparas[i]; l.d = Math.abs(l.s - st.s) < 70 && l.k > 0 ? l.p.distanceToSquared(cabeza) : 1e9; }
-        const cerca = lamparas.filter(l => l.d < 1e8).sort((a, b) => a.d - b.d);
+        cerca.length = 0; for (let i = 0; i < lamparas.length; i++) if (lamparas[i].d < 1e8) cerca.push(lamparas[i]); cerca.sort(porD);
         for (let i = 0; i < cerca.length && n < 12; i++) { const l = cerca[i], fl = l.fijo ? .9 + .1 * Math.sin(UL.uT.value * 2.1 + l.f) : .8 + .2 * Math.sin(UL.uT.value * 13 + l.f) * Math.sin(UL.uT.value * 7.3 + l.f * 2); L[n].set(l.p.x, l.p.y, l.p.z, l.k * fl); LC[n].copy(l.c); n++; } for (; n < 12; n++) L[n].set(0, -999, 0, 0);
         for (let i = 0; i < NCH; i++) { if (chVi[i] <= 0) continue; chVi[i] -= dt * (chT[i] ? .8 : 1.6); if (!chT[i]) chV[i * 3 + 1] -= 9.8 * dt; chP[i * 3] += chV[i * 3] * dt; chP[i * 3 + 1] += chV[i * 3 + 1] * dt; chP[i * 3 + 2] += chV[i * 3 + 2] * dt; }
         chG.attributes.position.needsUpdate = true; chG.attributes.vida.needsUpdate = true; chG.attributes.tipo.needsUpdate = true;

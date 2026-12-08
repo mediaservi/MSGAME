@@ -101,11 +101,17 @@
 
     /* ---------- los topos mineros ---------- */
     const CASCOS = [0xf7c21a, 0xe23b22, 0xf2efe6, 0x2f7fe0, 0x3fb950, 0xff8a1e, 0x9b4fd6, 0x19b7b0], PANU = [0xd8452e, 0x3a78c9, 0xf2c230, 0x4caf50, 0x9b4fd6];
-    const mTopo = (lz, col, emi) => ctx.ilum(new T.MeshStandardMaterial({ vertexColors: true, roughness: .82, color: col === undefined ? 0xffffff : K(col) }), { luz: lz, emi });
+    const MT = {}, mTopo = (lz, col, emi) => { const k = lz.join() + '|' + col + '|' + (emi || ''); return MT[k] || (MT[k] = ctx.ilum(new T.MeshStandardMaterial({ vertexColors: true, roughness: .82, color: col === undefined ? 0xffffff : K(col) }), { luz: lz, emi })); };   /* un material por luz y color: los topos iguales lo comparten */
     const TOPOS = [];
     /* topo({ lz, esc, casco, panuelo, pico, sinCasco }) → grupo mirando a +z; modo: 'quieto' | 'saluda' | 'salta' | 'pica' | 'toca' | 'palanca' | 'bandera' | 'bombea' */
     /* el modelo: piel de una pieza con esqueleto (topo.glb) + accesorios rígidos que cuelgan de sus huesos */
     const TP = {}; if (ctx.topo) ctx.topo.scene.traverse(o => { if (o.isSkinnedMesh) TP.piel = o; else if (o.isMesh) TP[o.name] = o; }); const ABRE = 62 * Math.PI / 180;
+    /* menos piezas por topo: la cara va dentro de la piel (pegada al hueso de la cabeza) y la lámpara dentro del casco (alfa 0 = cristal que da luz) */
+    const junta = (ga, gb, m4, fijo) => { const na = ga.attributes.position.count, gt = gb.clone(), nb = gt.attributes.position.count, g2 = new T.BufferGeometry(); if (m4) gt.applyMatrix4(m4);
+      for (const k in ga.attributes) { const A = ga.attributes[k], B = gt.attributes[k], it = A.itemSize, arr = new A.array.constructor((na + nb) * it); arr.set(A.array.subarray(0, na * it)); if (B && B.itemSize === it && B.array.constructor === A.array.constructor) arr.set(B.array.subarray(0, nb * it), na * it); else if (B) for (let i = 0; i < nb; i++) for (let j = 0; j < it; j++) arr[(na + i) * it + j] = j < B.itemSize ? B.array[i * B.itemSize + j] * (A.normalized && !B.normalized ? 65535 : 1) : (A.normalized ? 65535 : 1); else if (fijo && fijo[k]) for (let i = 0; i < nb; i++) arr.set(fijo[k], (na + i) * it); g2.setAttribute(k, new T.BufferAttribute(arr, it, A.normalized)); }
+      const ia = ga.index.array, ib = gt.index.array, idx = new (na + nb > 65535 ? Uint32Array : Uint16Array)(ia.length + ib.length); idx.set(ia); for (let i = 0; i < ib.length; i++) idx[ia.length + i] = ib[i] + na; g2.setIndex(new T.BufferAttribute(idx, 1)); g2.userData.na = na; return g2; };
+    if (TP.piel && TP.topo_cara) { const sk = TP.piel.skeleton, ih = sk.bones.findIndex(b => b.name === 'cabeza'); TP.pielG = junta(TP.piel.geometry, TP.topo_cara.geometry, sk.boneInverses[ih].clone().invert().premultiply(TP.piel.bindMatrixInverse), { skinIndex: [ih, 0, 0, 0], skinWeight: [1, 0, 0, 0] }); TP.pielG.boundingSphere = new T.Sphere(new T.Vector3(0, .3, 0), .8); }
+    if (TP.topo_casco && TP.topo_lampara) { const g2 = TP.cascoG = junta(TP.topo_casco.geometry, TP.topo_lampara.geometry), c = g2.attributes.color; if (c && c.itemSize === 4) for (let i = g2.userData.na; i < c.count; i++) c.setW(i, 0); }
     function topo(o) { o = o || {}; const g = new T.Group(); if (!TP.piel) return g; const lz = o.lz || [0, 0, 0], mb = mTopo(lz), sk = TP.piel.skeleton, H = {}, hs = [];
       /* copia del esqueleto: cada topo mueve sus propios huesos */
       sk.bones.forEach(b => { const c = new T.Bone(); c.name = b.name; c.position.copy(b.position); c.quaternion.copy(b.quaternion); c.scale.copy(b.scale); H[b.name] = c; hs.push(c); });
@@ -113,10 +119,10 @@
       /* hombros: un pivote con los ejes del modelo (brazo colgando) y, dentro, el hueso girado desde la pose de brazos abiertos */
       const hombro = (n, sg) => { const b = H[n], pv = new T.Object3D(); pv.position.copy(b.position); b.parent.add(pv); pv.add(b); b.position.set(0, 0, 0); b.rotation.set(0, 0, -sg * ABRE); return pv; };
       const cu = H.cuerpo, ca = H.cabeza, bd = hombro('brazoD', -1), bi = hombro('brazoI', 1);
-      const piel = new T.SkinnedMesh(TP.piel.geometry, mTopo(lz, 0xffffff, 'diffuseColor.rgb*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2)*.32'));   /* pelusa: el pelo se aclara de canto */ piel.bind(new T.Skeleton(hs, sk.boneInverses), TP.piel.bindMatrix); g.add(piel);
+      const piel = new T.SkinnedMesh(TP.pielG || TP.piel.geometry, mTopo(lz, 0xffffff, 'diffuseColor.rgb*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2)*.32'));   /* pelusa: el pelo se aclara de canto */ piel.bind(new T.Skeleton(hs, sk.boneInverses), TP.piel.bindMatrix); g.add(piel);
       const mk = (n, m, en) => { const x = new T.Mesh(TP['topo_' + n].geometry, m); en.add(x); return x; };
-      mk('cara', mb, ca);
-      if (!o.sinCasco) { mk('casco', mTopo(lz, o.casco === undefined ? elige(CASCOS) : o.casco), ca); mk('lampara', mTopo(lz, 0xffffff, 'diffuseColor.rgb*1.6'), ca); }
+      if (!TP.pielG) mk('cara', mb, ca);
+      if (!o.sinCasco) { const col = o.casco === undefined ? elige(CASCOS) : o.casco; if (TP.cascoG) ca.add(new T.Mesh(TP.cascoG, mTopo(lz, col, 'vColor.rgb*1.7*(1.-vColor.a)'))); else { mk('casco', mTopo(lz, col), ca); mk('lampara', mTopo(lz, 0xffffff, 'diffuseColor.rgb*1.6'), ca); } }
       g.scale.setScalar(o.esc || 1.5);
       const d = g.userData; d.cu = cu; d.ca = ca; d.bi = bi; d.bd = bd; d.md = H.manoD; d.mi = H.manoI; d.piel = piel; d.f = rnd() * 10; d.modo = o.modo || 'quieto'; d.mira = o.mira !== false; d.y0 = null; d.u = 0;
       if (o.pico && TP.pico) { const pk = new T.Mesh(TP.pico.geometry, mb); pk.position.set(-.05, -.17, .05); pk.rotation.set(1.25, 0, 0); pk.scale.setScalar(1.15); bd.add(pk); d.pico = pk; }
@@ -169,6 +175,48 @@
       if (pu) { pu.pon(pts[3], .42, [1, .78, .3], null, 0, 1); pu.pon(pts[3], .16, [1, 1, .85], null, 0, .6); } return pts[3]; };
     const giroY = (k, extra) => Math.atan2(-k.f.x, -k.f.z) + (extra || 0);      /* giro Y que deja el +z local mirando hacia atrás por la vía (de cara a quien llega) */
     const cuelga = (g, o, k, x, y, z, ry) => { o.position.copy(pt(k, x, y, z)); o.rotation.y = giroY(k, ry || 0); if (o.isMesh && o.geometry) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); o.updateMatrix(); if (choca(o.geometry.boundingBox, o.matrix, .08)) { malos++; return o; } } g.add(o); return o; };
+
+    /* ---------- fauna con alas: cuerpo con volumen y ala de dos tramos (el hombro y la muñeca baten desfasados) ---------- */
+    /* volador(g, 'murcielago' | 'buitre' | 'cuervo', n, lz) → InstancedMesh mirando a -z; envergadura 2 con escala 1 */
+    const VOL = { murcielago: { x1: .42, bate: 'float f_=uT*15.+aF*6.283,s1_=sin(f_),s2_=sin(f_-1.2);transformed.y+=.62*s1_*min(ax_,X1)+(.62*s1_+1.25*s2_)*max(ax_-X1,0.);transformed.x*=1.-.16*s1_*s1_*step(.001,ax_);' },
+      buitre: { x1: .5, bate: 'float f_=uT*1.5+aF*6.283,s1_=.5+.5*sin(f_),s2_=sin(f_-.9);transformed.y+=(.1+.13*s1_)*min(ax_,X1)+(.34+.2*s2_)*max(ax_-X1,0.);' },
+      cuervo: { x1: .45, bate: 'float f_=uT*8.5+aF*6.283,s1_=sin(f_),s2_=sin(f_-1.1);transformed.y+=.5*s1_*min(ax_,X1)+(.5*s1_+.9*s2_)*max(ax_-X1,0.);transformed.x*=1.-.12*s1_*s1_*step(.001,ax_);' } };
+    const geoVol = {}; function geoVolador(tipo) { if (geoVol[tipo]) return geoVol[tipo]; const P_ = [], C_ = [];
+      const tri = (a, b, c) => { [a, b, c].forEach(p => { P_.push(p[0], p[1], p[2]); const k = K(p[3]); C_.push(k.r, k.g, k.b); }); };
+      const elip = (rx, ry, rz, x, y, z, col, col2) => { const s = new T.SphereGeometry(1, 8, 6).toNonIndexed(), a = s.attributes.position.array, k = K(col), k2 = K(col2 === undefined ? col : col2); for (let i = 0; i < a.length; i += 3) { P_.push(a[i] * rx + x, a[i + 1] * ry + y, a[i + 2] * rz + z); const q = a[i + 1] < -.3 ? k2 : k; C_.push(q.r, q.g, q.b); } s.dispose(); };
+      const cono = (r, h, x, y, z, rx, col) => { const s = new T.ConeGeometry(r, h, 5).toNonIndexed(); s.rotateX(rx); const a = s.attributes.position.array, k = K(col); for (let i = 0; i < a.length; i += 3) { P_.push(a[i] + x, a[i + 1] + y, a[i + 2] + z); C_.push(k.r, k.g, k.b); } s.dispose(); };
+      /* ala: abanico desde un centro por el contorno [x, z, color]; las dos, en espejo */
+      const ala = (cen, pts) => { for (const sg of [1, -1]) for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], A_ = [cen[0] * sg, 0, cen[1], cen[2]], B_ = [a[0] * sg, 0, a[1], a[2]], D_ = [b[0] * sg, 0, b[1], b[2]]; if (sg > 0) tri(A_, B_, D_); else tri(A_, D_, B_); } };
+      if (tipo === 'murcielago') { const H = 0x1c1512, M = 0x4a3328, M2 = 0x38261e;      /* hueso oscuro, membrana algo más clara: los dedos se leen */
+        elip(.11, .1, .27, 0, 0, 0, 0x2a1f1a, 0x3a2b24); elip(.085, .08, .09, 0, .03, -.3, 0x2a1f1a); cono(.035, .12, -.05, .13, -.3, -.15, 0x33251f); cono(.035, .12, .05, .13, -.3, -.15, 0x33251f); cono(.03, .06, 0, .01, -.4, -Math.PI / 2, 0x4a362c);
+        ala([.42, -.3, H], [[.09, -.16, H], [.42, -.36, H], [1, -.06, H], [.9, .1, M], [.84, .3, H], [.7, .22, M], [.56, .4, H], [.42, .25, M2], [.28, .34, H], [.16, .2, M2], [.09, .2, H], [.09, -.16, H]]); }
+      else if (tipo === 'buitre') { const O = 0x1d1713, P1 = 0x2c231c, P2 = 0x5a4a3c;      /* plumas de vuelo más claras por debajo y dedos en la punta */
+        elip(.15, .13, .4, 0, 0, 0, O, 0x2a211b); elip(.075, .07, .1, 0, -.03, -.47, 0xa8584a); cono(.035, .12, 0, -.06, -.58, -Math.PI / 2 - .4, 0xd8c8a0); elip(.13, .09, .1, 0, 0, -.33, 0xd9d2c4);
+        ala([.5, 0, P1], [[.13, -.24, O], [.55, -.33, O], [.96, -.26, O], [1.05, -.2, P1], [.95, -.1, P1], [1.07, -.04, P2], [.94, .03, P1], [1.04, .12, P2], [.9, .15, P1], [.96, .27, P2], [.8, .25, P1], [.78, .38, P2], [.5, .4, P2], [.13, .34, P2], [.13, -.24, O]]);
+        tri([-.1, 0, .32, O], [.1, 0, .32, O], [.24, 0, .8, P1]); tri([-.1, 0, .32, O], [.24, 0, .8, P1], [-.24, 0, .8, P1]); }
+      else { const O = 0x0e0d10, P1 = 0x1b1a22;
+        elip(.11, .1, .3, 0, 0, 0, O, 0x15141a); elip(.075, .075, .09, 0, .03, -.33, O); cono(.03, .16, 0, .02, -.46, -Math.PI / 2, 0x2a2a2e);
+        ala([.45, 0, O], [[.1, -.2, O], [.5, -.3, O], [.92, -.2, O], [1.02, -.08, P1], [.9, 0, O], [.98, .1, P1], [.84, .14, O], [.86, .28, P1], [.5, .3, P1], [.1, .26, P1], [.1, -.2, O]]);
+        tri([-.07, 0, .26, O], [.07, 0, .26, O], [.15, 0, .62, P1]); tri([-.07, 0, .26, O], [.15, 0, .62, P1], [-.15, 0, .62, P1]); }
+      const ge = new T.BufferGeometry(); ge.setAttribute('position', new T.Float32BufferAttribute(P_, 3)); ge.setAttribute('color', new T.Float32BufferAttribute(C_, 3)); ge.computeVertexNormals(); return geoVol[tipo] = ge; }
+    const matVol = {}; function volador(g, tipo, n, lz) { const V = VOL[tipo], base = geoVolador(tipo), ge = new T.BufferGeometry(); for (const k in base.attributes) ge.setAttribute(k, base.attributes[k]);
+      const fa = new Float32Array(n); for (let i = 0; i < n; i++) fa[i] = rnd(); ge.setAttribute('aF', new T.InstancedBufferAttribute(fa, 1));
+      const km = tipo + lz.join(); let m = matVol[km]; if (!m) { m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .85, side: T.DoubleSide });
+        m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;attribute float aF;\n#define X1 ' + V.x1.toFixed(2)).replace('#include <begin_vertex>', 'vec3 transformed=position;{float ax_=max(abs(position.x)-.1,0.);' + V.bate + '}'); };
+        ctx.ilum(m, { luz: lz, emi: 'diffuseColor.rgb*.5*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.)' }); const k0 = m.customProgramCacheKey; m.customProgramCacheKey = () => k0() + 'vol' + tipo; matVol[km] = m; }
+      const im = new T.InstancedMesh(ge, m, n); im.frustumCulled = false; const z0 = new T.Matrix4().makeScale(0, 0, 0); for (let i = 0; i < n; i++) im.setMatrixAt(i, z0); g.add(im); return im; }
+    /* bandada(tipo, n, s0, s1, lz, o): una bandada que viene de frente por la vía y pasa rozando la vagoneta por fuera del gálibo (por los lados y por encima).
+       Su sitio depende de por dónde vas tú, así que el cruce ocurre siempre, una vez. Con k negativo salen espantados por delante y los adelantas. */
+    const oV = new T.Object3D();
+    function bandada(tipo, n, s0, s1, lz, o) { o = o || {}; const g = tramo(s0 - 12, s1 + 6), im = volador(g, tipo, n, lz), B = [], esc = o.esc || .36, largo = o.largo || 16, k = o.k || 2.4;
+      for (let i = 0; i < n; i++) { const arriba = rnd() < (o.arriba === undefined ? .35 : o.arriba), x = arriba ? ra(-1.3, 1.3) : (rnd() < .5 ? -1 : 1) * ra(o.x0 || 1.9, o.x1 || 2.5), y = arriba ? ra(o.y2 || 3.6, o.y3 || 4.1) : ra(o.y0 || 1.3, o.y1 || 2.8); B.push({ x, y, d: rnd() * largo, f: rnd() * 9, e: esc * ra(.8, 1.25), ok: null }); }
+      /* dentro de la mina: el carril de cada uno no puede meterse en la roca */
+      if (o.roca) { const N = Math.ceil((s1 - s0) / 3) + 1; for (const b of B) { b.ok = new Uint8Array(N); for (let j = 0; j < N; j++) { const km = marco(s0 + j * 3), c = pt(km, 0, 1.7, 0), q = pt(km, b.x, b.y, 0), d = q.clone().sub(c), L_ = d.length(); b.ok[j] = rayo(c, d.normalize(), L_ + .55) ? 0 : 1; } } }
+      vive(g, (dt, st, t) => { const sc = k < 0 ? s0 + 4 - (st.s - (s0 - 12)) * k : s1 + largo * .5 - (st.s - (s0 - 12)) * k;   /* k < 0: huyen por delante y los adelantas */
+        for (let i = 0; i < n; i++) { const b = B[i], s = sc + b.d; let e = b.e; if (s < s0 || s > s1 || (b.ok && !b.ok[Math.round((s - s0) / 3)])) e = 0;
+          if (e) { const j = ctx.idx(s), p = P[j], f = R.F[j], fl = Math.hypot(f.x, f.z) || 1, fx = f.x / fl, fz = f.z / fl, x = b.x + .13 * Math.sin(t * 3.1 + b.f), y = b.y + .14 * Math.sin(t * 4.3 + b.f * 2);
+            oV.position.set(p.x - fz * x, p.y + y, p.z + fx * x); if (R.galibo(oV.position, e + .12)) e = 0; oV.rotation.set(.1 * Math.sin(t * 5 + b.f), Math.atan2(fx, fz) + (k < 0 ? Math.PI : 0), .35 * Math.sin(t * 2.3 + b.f)); }
+          oV.scale.setScalar(e); oV.updateMatrix(); im.setMatrixAt(i, oV.matrix); } im.instanceMatrix.needsUpdate = true; }); return im; }
 
     const ESC = { malos: () => malos, topos: TOPOS }; ctx.esc = ESC;
     /* ══════════ 1 · LA ESTACIÓN (salida y llegada: el circuito se cierra aquí) ══════════ */
@@ -241,10 +289,8 @@
           if (ant) [0, 1].forEach(j => { const p0 = ant[j], p1 = [a, b][j], n = 4; for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n, q0 = p0.clone().lerp(p1, u0), q1 = p0.clone().lerp(p1, u1); q0.y += .2 - 2.2 * u0 * (1 - u0); q1.y += .2 - 2.2 * u1 * (1 - u1); A.hierro.tubo(q0, q1, .012, 4); } }); ant = [a, b]; };
         for (let s = 936; s < 1126; s += 27) poste(s); ant = null; for (let s = 96; s < 228; s += 27) poste(s); A.cierra(); }
       /* buitres dando vueltas sobre el cañón */
-      { const g = grupo(st => st.wExt > .02), N = 9, geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 0, 0, -.28, 0, 0, .3, 1, 0, 0, 0, 0, .3, 0, 0, -.28, 0, 0, .3, 0, 0, -.28, 0, -.05, .75], 3)); geo.computeVertexNormals();
-        const m = new T.MeshBasicMaterial({ color: 0x1a1512, side: T.DoubleSide }); m.onBeforeCompile = sh => { sh.uniforms.uT = ctx.UL.uT; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', 'vec3 transformed=position;transformed.y+=abs(position.x)*(.25+.45*sin(uT*2.2+instanceMatrix[3].x*.3));'); };
-        const im = new T.InstancedMesh(geo, m, N); im.frustumCulled = false; g.add(im); const cs = [[20, 46, -90], [10, 52, -60], [-40, 60, -20], [-30, 44, 20]], o = new T.Object3D();
-        vive(g, (dt, st, t) => { for (let i = 0; i < N; i++) { const c = cs[i % 4], r = 14 + (i * 7) % 16, a = t * (.22 + (i % 3) * .05) * (i % 2 ? 1 : -1) + i * 1.9; o.position.set(c[0] + Math.cos(a) * r, c[1] + (i % 5) * 3 + Math.sin(t * .3 + i) * 2, c[2] + Math.sin(a) * r); o.rotation.set(0, -a + (i % 2 ? Math.PI : 0), (i % 2 ? -.3 : .3)); o.scale.setScalar(1.6 + (i % 3) * .4); o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.instanceMatrix.needsUpdate = true; }); }
+      { const g = grupo(st => st.wExt > .02), N = 9, im = volador(g, 'buitre', N, [1, 1, 0]); const cs = [[20, 46, -90], [10, 52, -60], [-40, 60, -20], [-30, 44, 20]], o = new T.Object3D();
+        vive(g, (dt, st, t) => { for (let i = 0; i < N; i++) { const c = cs[i % 4], r = 14 + (i * 7) % 16, a = t * (.22 + (i % 3) * .05) * (i % 2 ? 1 : -1) + i * 1.9; o.position.set(c[0] + Math.cos(a) * r, c[1] + (i % 5) * 3 + Math.sin(t * .3 + i) * 2, c[2] + Math.sin(a) * r); o.rotation.set(0, -a + (i % 2 ? Math.PI : 0), (i % 2 ? -.3 : .3) + .06 * Math.sin(t * .7 + i)); o.scale.setScalar(1.9 + (i % 3) * .45); o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.instanceMatrix.needsUpdate = true; }); }
     }
     /* ══════════ 3 · EL CAMPAMENTO DEL BUSCADOR DE GEMAS (un topo toca el ukelele junto al fuego) ══════════ */
     {
@@ -376,11 +422,9 @@
         if (gm.pon(h.p.clone().addScaledVector(h.n, -.08), h.n, e, c) && e > 1.7) { ctx.farol(h.p.clone().addScaledVector(h.n, 1), 4, LUZG[c], s); pu.pon(h.p.clone().addScaledVector(h.n, 1), 3.5, LUZG[c].map(v => v * .45), null, 0, .2); } }
       L.cierra(); A.cierra(); pu.cierra(); ph.cierra(); gm.cierra();
       /* murciélagos: dan vueltas a la cascada a tu altura; el que fuera a rozar la vía, se esconde */
-      const NB = 34, gb = new T.BufferGeometry(); gb.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, -.45, 0, -.3, -.5, 0, .32, -.45, 0, -.3, 0, 0, -.12, 0, 0, .3, -.45, 0, -.3, 0, 0, .3, -.5, 0, .32, 1, 0, 0, .5, 0, .32, .45, 0, -.3, .45, 0, -.3, 0, 0, .3, 0, 0, -.12, .45, 0, -.3, .5, 0, .32, 0, 0, .3], 3)); gb.computeVertexNormals();
-      const mb = new T.MeshBasicMaterial({ color: 0x0c0908, side: T.DoubleSide }); mb.onBeforeCompile = sh => { sh.uniforms.uT = ctx.UL.uT; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', 'vec3 transformed=position;transformed.y+=abs(position.x)*sin(uT*17.+instanceMatrix[3].y*3.)*.7;'); };
-      const bats = new T.InstancedMesh(gb, mb, NB); bats.frustumCulled = false; g.add(bats); const o = new T.Object3D(); { const z0 = new T.Matrix4().makeScale(0, 0, 0); for (let i = 0; i < NB; i++) bats.setMatrixAt(i, z0); }
+      const NB = 34, bats = volador(g, 'murcielago', NB, [0, 0, 0]), o = new T.Object3D();
       vive(g, (dt, st, t) => { if (texA) texA.offset.y += dt * 1.6; const S = SN(), d = Math.hypot(st.pos.x - cx, st.pos.z - cz); if (S) S.pon(S.cascada, rc && st.s > E.salto.a && st.s < E.caverna.a + 40 ? cl(1.2 - d / 30, .08, .6) : 0);
-        for (let i = 0; i < NB; i++) { const r = 3.6 + (i * 37 % 10) * .62, w = (.9 + (i % 5) * .22) * (i % 2 ? 1 : -1), a = t * w + i * 2.4, y = cl(st.pos.y + ((i * 53) % 17) - 8 + Math.sin(t * 1.3 + i) * 1.2, yb + 2, yt + 4); o.position.set(cx + Math.cos(a) * r, y, cz + Math.sin(a) * r); o.rotation.set(0, -a + (w > 0 ? Math.PI : 0), 0); o.scale.setScalar(R.galibo(o.position, .9) ? 0 : .42 + (i % 3) * .1); o.updateMatrix(); bats.setMatrixAt(i, o.matrix); } bats.instanceMatrix.needsUpdate = true; });
+        for (let i = 0; i < NB; i++) { const r = 3.6 + (i * 37 % 10) * .62, w = (.9 + (i % 5) * .22) * (i % 2 ? 1 : -1), a = t * w + i * 2.4, y = cl(st.pos.y + ((i * 53) % 17) - 8 + Math.sin(t * 1.3 + i) * 1.2, yb + 2, yt + 4); o.position.set(cx + Math.cos(a) * r, y, cz + Math.sin(a) * r); o.rotation.set(.12 * Math.sin(t * 6 + i), -a + (w > 0 ? Math.PI : 0), (w > 0 ? -.45 : .45)); o.scale.setScalar(R.galibo(o.position, .9) ? 0 : .42 + (i % 3) * .1); o.updateMatrix(); bats.setMatrixAt(i, o.matrix); } bats.instanceMatrix.needsUpdate = true; });
     }
 
     /* ══════════ 8 · EL MUNDO SUBTERRÁNEO: mar, cristales gigantes, bosque de setas, luciérnagas, el poblado de los topos y la criatura ══════════ */
@@ -426,12 +470,28 @@
           const tp = topo({ lz: CAV, esc: 1.2, modo: 'saluda', casco: 0xf2c230 }); tp.position.set(0, .3, .3); barca.add(tp); const f = suelto('farol', CAV); f.position.set(0, .1, -1.0); barca.add(f); const ca = new T.Mesh(new T.CylinderGeometry(.012, .012, 2.6, 5), mat('viga', CAV)); ca.position.set(.35, .9, 1.2); ca.rotation.x = .9; barca.add(ca);
           barca.position.copy(bp); barca.rotation.y = giroY(ks, 1.2); g.add(barca); pu.pon(bp.clone().setY(bp.y + .5).addScaledVector(v2.set(Math.sin(barca.rotation.y), 0, Math.cos(barca.rotation.y)), -1.0), .7, AMBAR, null, 0, .3); ctx.farol(bp.clone().setY(bp.y + 1), 6, null, E.caverna.a + 105); } }
       /* la criatura: una serpiente de luz que nada bajo el agua y asoma el lomo */
-      const NS = 22, geoS = new T.SphereGeometry(1, 10, 8), mS = new T.MeshBasicMaterial({ color: 0x66fff0, fog: true }), cri = new T.InstancedMesh(geoS, mS, NS); cri.frustumCulled = false; cri.renderOrder = 1; g.add(cri); const o = new T.Object3D(); { const z0 = new T.Matrix4().makeScale(0, 0, 0); for (let i = 0; i < NS; i++) cri.setMatrixAt(i, z0); } ctx.mats.push(mS);
+      const NS = 40, NR = 8, RC = 1.25, nv = NS * NR + NS * 2 + 2, pC = new Float32Array(nv * 3), nC = new Float32Array(nv * 3), cC = new Float32Array(nv * 3), iC = [], perf = u => u < .1 ? lerp(.5, 1.12, ss(0, .1, u)) : lerp(1.12, .1, Math.pow((u - .1) / .9, 1.25));
+      { const osc = K(0x0a5f5c), med = K(0x1fb5a6), cla = K(0x8dfff2), pan = K(0x3fe0cf), put = (i, c) => { cC[i * 3] = c.r; cC[i * 3 + 1] = c.g; cC[i * 3 + 2] = c.b; };
+        for (let j = 0; j < NS; j++) { for (let q = 0; q < NR; q++) { const lado = q === 0 || q === NR / 2, bajo = q > NR / 2; put(j * NR + q, lado && j % 3 === 1 && j > 2 ? cla : bajo ? pan : j < 4 ? med : (j + q) % 2 ? osc : med); } put(NS * NR + j * 2, med); put(NS * NR + j * 2 + 1, cla); }
+        put(2 * NR + 1, cla); put(2 * NR + 3, cla); put(nv - 2, med); put(nv - 1, med);      /* dos ojos claros y las tapas */
+        for (let j = 0; j < NS - 1; j++) { for (let q = 0; q < NR; q++) { const a = j * NR + q, b = j * NR + (q + 1) % NR, c = a + NR, d = b + NR; iC.push(a, c, b, b, c, d); } const a = NS * NR + j * 2; iC.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+        for (let q = 0; q < NR; q++) { iC.push(nv - 2, q, (q + 1) % NR); iC.push(nv - 1, (NS - 1) * NR + (q + 1) % NR, (NS - 1) * NR + q); } }
+      const geoS = new T.BufferGeometry(); geoS.setAttribute('position', new T.BufferAttribute(pC, 3)); geoS.setAttribute('normal', new T.BufferAttribute(nC, 3)); geoS.setAttribute('color', new T.BufferAttribute(cC, 3)); geoS.setIndex(iC);
+      const mS = ctx.ilum(new T.MeshStandardMaterial({ vertexColors: true, roughness: .35, side: T.DoubleSide }), { luz: CAV, emi: 'diffuseColor.rgb*(1.7+.6*sin(uT*2.6+vWPm.x*.9+vWPm.z*.7))+vec3(.3,1.,.9)*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2)*.9' });
+      const cri = new T.Mesh(geoS, mS); cri.frustumCulled = false; cri.renderOrder = 1; g.add(cri); const cP = []; for (let j = 0; j < NS; j++) cP.push(new T.Vector3()); const cT = new T.Vector3(), cS = new T.Vector3(), cU = new T.Vector3();
       const luzC = ctx.farol(C0.clone().setY(MAR + 1), 10, [.3, 1, .9], (E.caverna.a + E.caverna.b) / 2); luzC.fijo = true;
       setas.cierra(); est.cierra(); gm.cierra(); pu.cierra();
       vive(g, (dt, st, t) => { if (mAgua.normalMap) mAgua.normalMap.offset.x = t * .01; const sm = cl(st.s + 26, E.caverna.a + 20, E.caverna.b - 30), km = ctx.idx(sm), bx = R.P[km].x + R.L[km].x * 12, bz = R.P[km].z + R.L[km].z * 12;       /* nada por delante y a la derecha de la vagoneta */
-        for (let i = 0; i < NS; i++) { const a = t * .6 - i * .2, r = 9 + 2 * Math.sin(t * .23), y = MAR - 1.6 + 2.6 * Math.sin(a * 2.3 + .5), e = (i === 0 ? 1.2 : 1 - i / NS * .8) * 1.5; o.position.set(bx + Math.cos(a) * r, y, bz + Math.sin(a) * r * .8); o.scale.set(e, e * .8, e); if (R.galibo(o.position, 1.4)) o.scale.setScalar(0); o.updateMatrix(); cri.setMatrixAt(i, o.matrix); if (i === 3) luzC.p.set(o.position.x, MAR + .8, o.position.z); }
-        cri.instanceMatrix.needsUpdate = true; luzC.s = st.s; barca.position.y = MAR + .12 + .05 * Math.sin(t * 1.3); barca.rotation.z = .04 * Math.sin(t * 1.1); });
+        const rr = 9 + 2 * Math.sin(t * .23); for (let j = 0; j < NS; j++) { const a = t * .6 - j * .105; cP[j].set(bx + Math.cos(a) * rr, MAR - 1.6 + 2.6 * Math.sin(a * 2.3 + .5), bz + Math.sin(a) * rr * .8); }
+        for (let j = 0; j < NS; j++) { const p = cP[j], u = j / (NS - 1); cT.subVectors(cP[Math.max(0, j - 1)], cP[Math.min(NS - 1, j + 1)]).normalize(); cS.set(cT.z, 0, -cT.x).normalize(); cU.crossVectors(cS, cT).normalize(); if (cU.y < 0) { cU.negate(); cS.negate(); }
+          const r = R.galibo(p, 1.4) ? 0 : RC * perf(u) * (1 + .06 * Math.sin(t * 3 - j * .7));
+          for (let q = 0; q < NR; q++) { const f = q / NR * TAU, c = Math.cos(f), sn = Math.sin(f), k = (j * NR + q) * 3, nx = cS.x * c + cU.x * sn, ny = cS.y * c + cU.y * sn, nz = cS.z * c + cU.z * sn; pC[k] = p.x + nx * r; pC[k + 1] = p.y + ny * r * .82; pC[k + 2] = p.z + nz * r; nC[k] = nx; nC[k + 1] = ny; nC[k + 2] = nz; }
+          /* aleta del lomo: una cinta que sube y ondea */
+          const k = (NS * NR + j * 2) * 3, h = r * (u < .08 ? 0 : 1.15 * Math.sin(Math.PI * Math.min(1, (u - .08) / .8)) * (.8 + .2 * Math.sin(j * 1.9))), w = .12 * Math.sin(t * 4 - j * .9) * h; pC[k] = p.x + cU.x * r * .78; pC[k + 1] = p.y + cU.y * r * .64; pC[k + 2] = p.z + cU.z * r * .78; pC[k + 3] = p.x + cU.x * (r * .8 + h) + cS.x * w; pC[k + 4] = p.y + cU.y * (r * .66 + h); pC[k + 5] = p.z + cU.z * (r * .8 + h) + cS.z * w; nC[k] = nC[k + 3] = cS.x; nC[k + 1] = nC[k + 4] = .3; nC[k + 2] = nC[k + 5] = cS.z;
+          if (j === 5) luzC.p.set(p.x, MAR + .8, p.z); }
+        { const a = (nv - 2) * 3, h = cP[0], q = cP[NS - 1]; cT.subVectors(cP[0], cP[1]).normalize(); pC[a] = h.x + cT.x * .55; pC[a + 1] = h.y + cT.y * .55; pC[a + 2] = h.z + cT.z * .55; nC[a] = cT.x; nC[a + 1] = cT.y; nC[a + 2] = cT.z; pC[a + 3] = q.x; pC[a + 4] = q.y; pC[a + 5] = q.z; nC[a + 3] = -cT.x; nC[a + 4] = 0; nC[a + 5] = -cT.z; }
+        geoS.attributes.position.needsUpdate = true; geoS.attributes.normal.needsUpdate = true;
+        luzC.s = st.s; barca.position.y = MAR + .12 + .05 * Math.sin(t * 1.3); barca.rotation.z = .04 * Math.sin(t * 1.1); });
     }
     /* ══════════ 9 · LA SALA DE MÁQUINAS Y EL ASCENSOR DE LA MINA ══════════ */
     {
@@ -500,6 +560,13 @@
       const g = tramo(900, 1160), A = obra(g, [1, 1, 0]);
       [[972, 1, 0xf2c230, 'saluda'], [1022, 1, 0xd8452e, 'salta'], [1066, 1, 0x3a78c9, 'saluda'], [1104, -1, 0xe8e4da, 'bandera']].forEach(([s, sg, col, modo]) => { const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), lz = [lz0[0], lz0[1], 0], tp = topo({ lz, casco: col, esc: 1.5, modo }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
       A.cierra();
+    }
+    /* ══════════ 11 · LO QUE SE TE CRUZA: bandadas que vienen de frente y pasan rozando la vagoneta, siempre por fuera del gálibo ══════════ */
+    {
+      const D = E.derrumbe.a, SB = E.salto.a - 3, NEG = [0, 0, 0];
+      ESC.bandadas = [bandada('murcielago', 30, D + 6, SB, NEG, { roca: 1, k: -.55, largo: 20, esc: .5 }), bandada('murcielago', 20, D + 40, SB, NEG, { roca: 1, k: .5, largo: 30, esc: .55 }),
+        bandada('murcielago', 14, E.tunel.a + 2, E.tunel.b - 3, NEG, { roca: 1, k: -.4, largo: 6, esc: .5 }),
+        bandada('cuervo', 16, E.vuelta.a + 24, E.vuelta.b - 20, [1, 1, 0], { esc: .6, k: 1.1, largo: 40, arriba: .5, x0: 2.3, x1: 4.6, y0: 1.6, y1: 3.6, y2: 3.8, y3: 5.4 })];
     }
     let reloj = 0;
     ctx.anima((dt, st) => { reloj += dt; for (let i = 0; i < vis.length; i++) vis[i][0].visible = vis[i][1](st);
