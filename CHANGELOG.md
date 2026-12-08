@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v48.0
+OnRide MEVI SKY por debajo del tope de triángulos de las gafas sin cambiar lo que se ve: ovejas y conejos con versión sencilla de lejos, nubes lejanas y mar de nubes más ligeros
+
 ## v47.9
 - OnRide · **estaciones más ligeras** en los seis viajes: las piezas fijas del andén (barandillas, postes, consola, semáforo, arco y puertas) se dibujan juntas por color, de unas 118 piezas a unas 53, con el mismo aspecto. Las puertas, el torniquete y la campana se siguen moviendo igual. Menos tirones al salir y al llegar, sobre todo en las gafas.
 

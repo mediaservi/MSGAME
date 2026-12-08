@@ -37,3 +37,8 @@ Desde la v42.2 el viaje no usa vídeo: es un mundo 3D generado por código al ab
 - `lote(T, ref)` en onride-mevisky.js: `absorbe(grupo, {max})` deja las mallas del grupo como soportes (capa 31) y las dibuja por instancias juntando las que comparten geometría y tipo de material (el color va por instancia); `monta()` crea las mallas; `tic(pos)` cada fotograma. Lo usan globos y cometas (`LT`), la bandada (`LTB`, referencia `BANDA`) y los conejitos de nube (`LTC` en cielo.js, llega por `ctx.lote`). Para que algo se junte, tiene que COMPARTIR geometría (por eso `comun.gEnv/gAro/gQuem`).
 - Nubes en celdas de 900 m (antes 420). Pompas ocultas si no hay ninguna. Patas de oveja con menos lados; conejos de peluche a < 44 m.
 - Medido (prueba sin estación común, cada 4 s): llamadas mediana 132 y pico 186 (antes 235 / 403); triángulos mediana 527 k, pico 605 k.
+
+## v48.0 · por debajo de 500 k triángulos
+- Ovejas con dos niveles: a < 56 m la articulada; más lejos `Gl` (una pieza por material). Se dibujan solo las que tocan (`OV.ISL`: huecos compactos y `count`); poner escala 0 NO ahorra triángulos.
+- Conejos de peluche a < 36 m y con menos lados; nubes de conejitos a < 82 m; nubes a > 240 m del recorrido con bola de detalle 1 y en un solo lote; mar de nubes 112×112; pájaros con menos lados; árboles de detalle cuando la isla queda a < 110 m.
+- Medido (sin estación común): triángulos media 436 k, pico 510 k (antes 516 k / 603 k); llamadas mediana 130.

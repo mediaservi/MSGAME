@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '47.6', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '48.0', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -189,8 +189,8 @@
     const alas = [-1, 1].map(s => { const h = new T.Group(); h.position.set(s * .1, .08, -.05); const a1 = new T.Mesh(comun.gAla1, m1); a1.scale.x = s; h.add(a1); const co = new T.Group(); co.position.set(s * .42, 0, 0); const a2 = new T.Mesh(comun.gAla2, m2); a2.scale.x = s; co.add(a2); h.add(co); G.add(h); return { h, co, s }; });
     G.userData = { alas, f: Math.random() * TAU, v: 7.5 + Math.random() * 1.5 }; return G; }
   function piezasPajaro(T, K, env) { const ala = (pts) => { const s = new T.Shape(); s.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i += 3) s.bezierCurveTo(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], pts[i + 2][0], pts[i + 2][1]); const g = new T.ShapeGeometry(s, 14); g.rotateX(-Math.PI / 2); return g; };
-    const gC = new T.SphereGeometry(.2, 28, 20); gC.scale(.85, .8, 2.05);
-    return { env, gCuerpo: gC, gCabeza: new T.SphereGeometry(.15, 24, 18), gPico: new T.ConeGeometry(.05, .16, 16), gOjo: new T.SphereGeometry(.04, 14, 10),
+    const gC = new T.SphereGeometry(.2, 18, 12); gC.scale(.85, .8, 2.05);
+    return { env, gCuerpo: gC, gCabeza: new T.SphereGeometry(.15, 16, 11), gPico: new T.ConeGeometry(.05, .16, 16), gOjo: new T.SphereGeometry(.04, 8, 6),
       gAla1: ala([[0, -.2], [.12, -.3], [.3, -.3], [.44, -.2], [.46, -.05], [.44, .12], [.4, .17], [.25, .22], [.1, .2], [0, .16], [0, .05], [0, -.1], [0, -.2]]),
       gAla2: ala([[-.02, -.2], [.15, -.3], [.4, -.26], [.62, -.02], [.5, .08], [.3, .16], [-.02, .17], [-.02, .05], [-.02, -.1], [-.02, -.2]]),
       gCola: ala([[-.07, 0], [-.2, .12], [-.22, .34], [-.12, .4], [-.04, .37], [.04, .37], [.12, .4], [.22, .34], [.2, .12], [.07, 0], [.03, 0], [-.03, 0], [-.07, 0]]),
@@ -365,7 +365,7 @@
     /* --- mar de nubes: un campo de borreguitos bajo el recorrido --- */
     const nubeMat = mar => new T.ShaderMaterial({ uniforms: Object.assign({ uMar: { value: mar } }, UF), vertexShader: NUBE_V, fragmentShader: NUBE_F });
     const altoMar = (x, z) => { const b1 = 1 - Math.abs(2 * vn(x / 105, z / 105, 501) - 1), b2 = 1 - Math.abs(2 * vn(x / 41, z / 41, 502) - 1), b3 = 1 - Math.abs(2 * vn(x / 19, z / 19, 503) - 1); return [MAR_Y + 17 * Math.pow(b1, 1.3) + 8 * b2 * (.4 + .6 * b1) + 3 * b3, b1 * .6 + b2 * .4]; };
-    { const NM = 160, TAM = 3000, g = new T.PlaneGeometry(TAM, TAM, NM, NM); g.rotateX(-Math.PI / 2); g.translate(-330, 0, -30); const p = g.attributes.position, alt = new Float32Array(p.count);
+    { const NM = 112, TAM = 3000, g = new T.PlaneGeometry(TAM, TAM, NM, NM); g.rotateX(-Math.PI / 2); g.translate(-330, 0, -30); const p = g.attributes.position, alt = new Float32Array(p.count);
       for (let i = 0; i < p.count; i++) { const h = altoMar(p.getX(i), p.getZ(i)); p.setY(i, h[0]); alt[i] = h[1]; } g.setAttribute('alt', new T.BufferAttribute(alt, 1)); g.computeVertexNormals(); const m = new T.Mesh(g, nubeMat(1)); m.frustumCulled = false; W.add(m);
       const lejos = new T.Mesh(new T.RingGeometry(1400, 6000, 48, 1), nubeMat(0)); lejos.geometry.rotateX(-Math.PI / 2); lejos.geometry.setAttribute('alt', new T.BufferAttribute(new Float32Array(lejos.geometry.attributes.position.count).fill(1), 1)); lejos.position.set(-330, MAR_Y + 9, -30); lejos.frustumCulled = false; W.add(lejos); }
 
@@ -447,9 +447,9 @@
     const NUBAMI = []; [[6.6, 8.5, 'buho', 'Wave_One_Hand', 2.5], [8.6, -8.5, 'brocoli', 'Joyful_Dance_with_Hand_Sway', 2.4], [20.1, 8.5, 'maestro', 'Wave_One_Hand', 2.6]].forEach(q => { const s = sK(q[0]), p = R.en(s, q[1], 0), yo = R.en(s, 0, 0), y = yo.y - 4.6, n0 = NUBES.length; nube(p.x, y, p.z, 3.2, 8); nube(p.x, y - 3, p.z, 4.6, 5); NUBAMI.push({ x: p.x, y, z: p.z, r: 3.2, esf: NUBES.slice(n0, n0 + 8), yo: [yo.x, yo.y, yo.z], quien: q[2], clip: q[3], alto: q[4] }); });
 
     /* --- las nubes, ya con todas apuntadas --- */
-    { const CUB = new Map(); NUBES.forEach(n => { const k = Math.floor((n[0] + 2000) / 900) + ',' + Math.floor((n[2] + 2000) / 900); if (!CUB.has(k)) CUB.set(k, []); CUB.get(k).push(n); }); const g2 = bola(T, 2), g3 = bola(T, 2), mN = nubeMat(0);
-      CUB.forEach(L => { [L.filter(n => R.cerca(n[0], n[2]) - n[3] >= 75), L.filter(n => R.cerca(n[0], n[2]) - n[3] < 75)].forEach((LL, cerca) => { if (!LL.length) return; const g = (cerca ? g3 : g2).clone(), I = new T.InstancedMesh(g, mN, LL.length), bb = new T.Box3(); LL.forEach((n, i) => { pon(I, i, n[0], n[1], n[2], n[3], n[3] * n[4], n[3]); bb.expandByPoint(V3(n[0] - n[3], n[1] - n[3], n[2] - n[3])); bb.expandByPoint(V3(n[0] + n[3], n[1] + n[3], n[2] + n[3])); });
-          g.boundingSphere = bb.getBoundingSphere(new T.Sphere()); g.setAttribute('alt', new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1)); W.add(I); }); }); g2.dispose(); g3.dispose(); }
+    { const CUB = new Map(); NUBES.forEach(n => { const k = R.cerca(n[0], n[2]) - n[3] >= 240 ? 'L' : Math.floor((n[0] + 2000) / 900) + ',' + Math.floor((n[2] + 2000) / 900); if (!CUB.has(k)) CUB.set(k, []); CUB.get(k).push(n); }); const g2 = bola(T, 2), g3 = bola(T, 2), g1 = bola(T, 1), mN = nubeMat(0);
+      CUB.forEach(L => { [L.filter(n => { const d = R.cerca(n[0], n[2]) - n[3]; return d >= 75 && d < 240; }), L.filter(n => R.cerca(n[0], n[2]) - n[3] < 75), L.filter(n => R.cerca(n[0], n[2]) - n[3] >= 240)].forEach((LL, cerca) => { if (!LL.length) return; const g = (cerca === 2 ? g1 : cerca ? g3 : g2).clone(), I = new T.InstancedMesh(g, mN, LL.length), bb = new T.Box3(); LL.forEach((n, i) => { pon(I, i, n[0], n[1], n[2], n[3], n[3] * n[4], n[3]); bb.expandByPoint(V3(n[0] - n[3], n[1] - n[3], n[2] - n[3])); bb.expandByPoint(V3(n[0] + n[3], n[1] + n[3], n[2] + n[3])); });
+          g.boundingSphere = bb.getBoundingSphere(new T.Sphere()); g.setAttribute('alt', new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1)); W.add(I); }); }); g2.dispose(); g3.dispose(); g1.dispose(); }
 
     /* --- globos aerostáticos: quietos en su sitio, meciéndose --- */
     const comun = { metal: std({ color: K(0xd9dde2), metalness: .9, roughness: .3 }), cuero: std({ color: K(0x6b4a2e), roughness: .8 }),
