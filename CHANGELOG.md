@@ -1,5 +1,15 @@
 # MSGAME · historial de cambios
 
+## v44.7
+- OnRide · **VULKAN** con el ambiente de su cartel:
+  - **Atardecer**: cielo morado con el horizonte en naranja, sol bajo que alarga las sombras, bruma cálida hacia poniente y su reflejo sobre el mar y la laguna. El mar ya no se ve plano: tiene oleaje, espuma y el camino de luz del sol.
+  - **Volcán en erupción todo el viaje**: columna de humo oscuro con el vientre encendido, bombas de lava con estela y coladas que bajan por el cono desde el cráter. La roca del volcán es negra, con grietas al rojo.
+  - **Ríos de lava a los lados de la vía**, en la subida al volcán y a la salida del tubo de lava: nacen bajo un montón de bloques, corren por su cauce entre caballones de roca agrietada y acaban en una poza. Resplandor naranja sobre la lava.
+  - **Vía**: tablones gruesos, anchos y bastos de madera oscura, cada uno a su aire; raíles de acero oscuro; balasto de grava volcánica negra con ascuas; **chispas en la rueda de fuera** en las curvas cerradas.
+  - **Decorado**: las tallas tiki arden por dentro (ojos y boca encendidos), antorchas a los dos lados cada pocos metros, más palmeras y matas junto a la vía, y **pavesas y jirones de humo** que cruzan por delante.
+  - **Peces**: saltan solo de vez en cuando y nunca más de dos a la vez, cada uno por su lado, con su altura, su largo de salto y su tamaño, de cabeza hacia donde van.
+  - **Mariposas nuevas**: alas de dos lóbulos con centro claro, banda de otro color y filo oscuro, en ocho colores; baten cerrándose hacia arriba y revolotean a botecitos.
+
 ## v44.6
 - OnRide · **VULKAN**: el buggy ya no lleva las dos antorchas delanteras; quedan las dos de atrás y, delante, las máscaras tiki del capó a la vista desde el asiento.
 

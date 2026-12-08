@@ -106,7 +106,7 @@ def relieve(P, PB=None):
         w = ((ii >= nA) & (Pe[ii, 2] > PANTALAN_Z+4))*sm((30-dd)/16); h = h*(1-w)+np.minimum(h, MAR-1.8)*w
     return xs, zs, h, dd, ii
 
-SOL = np.array([-.45, .74, .50]); SOL /= np.linalg.norm(SOL)             # hacia el sol: alto, desde el suroeste (ilumina de frente la boca)
+SOL = np.array([-.80, .27, -.34]); SOL /= np.linalg.norm(SOL)            # hacia el sol: bajo (unos 17°), al oeste y algo por detrás del volcán: atardecer con sombras largas
 
 def glb(trozos, ruta):
     """trozos: lista de (nombre, V, N, COL, MIX, I). Posición float32, normal int8, color y mezcla uint8."""
@@ -145,6 +145,34 @@ if __name__ == '__main__':
     print('relieve', h.shape, 'y', h.min().round(1), h.max().round(1))
     alt = lambda x, z: ndi.map_coordinates(h, [(np.atleast_1d(x)-X0)/RES, (np.atleast_1d(z)-Z0)/RES], order=1, mode='nearest')[0]
     Xg, Zg = np.meshgrid(xs, zs, indexing='ij')
+    # ───────── v44.7 · ríos de lava junto a la vía y coladas que bajan por el cono (como en el cartel)
+    # Cada río va por su propio cauce (lo pone el motor: lava, caballones de roca negra), a un lado de la vía y siempre cuesta abajo; aquí se allana
+    # el terreno a su paso, se tiñe de roca volcánica y se quita lo plantado. Nacen de dos manantiales en la cresta y acaban en una poza.
+    def lado_de(Pr, Fr, i): L_ = np.cross(Fr[i], [0, 1, 0]); return L_/np.linalg.norm(L_)
+    def cauce(Pr, Fr, s0, s1, lat, evita=()):
+        idx = np.arange(int(s0/.5), int(s1/.5), 4 if s1 > s0 else -4); ss = idx*.5; sg = np.sign(lat)
+        d_ = abs(lat)+1.0*np.sin(ss*.085+lat)+sum(3.6*np.exp(-((ss-e)/7.0)**2) for e in evita)
+        pt = np.array([Pr[i]+lado_de(Pr, Fr, i)*sg*d for i, d in zip(idx, d_)]); pt[:, 1] = np.minimum.accumulate(Pr[idx, 1]-.8)
+        return pt
+    i_c = int(np.argmax(P[:, 1])); s_c = i_c*.5                                     # nacen a los lados de la cresta, bajo un montón de roca (lo pone el motor)
+    rios = [cauce(P, F, s_c-3, 246, -7.6, (286,)), cauce(P, F, s_c-3, 262, 7.6, (318,)), cauce(P, F, s_c+3, 379, -7.6), cauce(P, F, s_c+3, 379, 7.6)]
+    if PB is not None:
+        i_b = int(np.argmax(PB[:, 1])); s_b = i_b*.5; rios += [cauce(PB, FB, s_b+4, 236, 7.6, (78, 215)), cauce(PB, FB, s_b+4, 168, -7.6, (46, 150))]
+    # coladas: desde el borde del cráter, cuesta abajo por donde más pendiente hay
+    gx0, gz0 = np.gradient(ndi.gaussian_filter(h, 2.5), RES); coladas = []; via0 = cKDTree(np.vstack([P, PB])[:, [0, 2]] if PB is not None else P[:, [0, 2]])
+    for ang in (62, 100, 128, 158, 196):
+        x = VOLC[0]+27*math.cos(math.radians(ang)); z = VOLC[1]+27*math.sin(math.radians(ang)); dx = dz = 0.; cl_ = []
+        for k in range(110):
+            g = np.array([float(ndi.map_coordinates(gx0, [[(x-X0)/RES], [(z-Z0)/RES]], order=1)[0]), float(ndi.map_coordinates(gz0, [[(x-X0)/RES], [(z-Z0)/RES]], order=1)[0])]); pen_ = float(np.hypot(*g))
+            y = float(alt(x, z)); cl_.append([x, y, z, 2.6+min(k, 40)*.09])
+            if pen_ < .07 or y < MAR+3 or via0.query([x, z])[0] < 17 or (BOCA[2]-12 < z < BOCA[2]+30 and abs(x) < 30): break
+            dx = dx*.6-g[0]/pen_*.4; dz = dz*.6-g[1]/pen_*.4; n_ = math.hypot(dx, dz); x += dx/n_*2.6; z += dz/n_*2.6
+        if len(cl_) > 12: coladas.append(np.array(cl_))
+    lav_pts = np.vstack([np.vstack([np.linspace(r_[k], r_[k+1], 5)[:4, :3] for k in range(len(r_)-1)]) for r_ in rios+coladas]); lavT = cKDTree(lav_pts[:, [0, 2]])
+    dR, iR = lavT.query(np.stack([Xg.ravel(), Zg.ravel()], 1)); dR = dR.reshape(Xg.shape); iR = iR.reshape(Xg.shape); nR = sum((len(r_)-1)*4 for r_ in rios)
+    wR = sm((3.6-dR)/1.6)*(iR < nR); h[:] = h*(1-wR)+(lav_pts[iR, 1]-.4)*wR                 # el lecho de los ríos: llano y justo por debajo de la lava
+    lejos_lava = lambda L_, r_: [o for o in L_ if lavT.query([o[0], o[2]])[0] > r_]
+    print('ríos', [len(r_) for r_ in rios], 'coladas', [len(c_) for c_ in coladas])
     # ───────── colocación
     r = np.random.default_rng(31); Pe = P[P[:, 2] >= BOCA[2]+1]
     if PB is not None: Pe = np.vstack([Pe, PB])
@@ -170,6 +198,9 @@ if __name__ == '__main__':
     arboles = siembra(110, ('rect', -230, 280, 30, 330), 8.5, 999, 11.5, 7.5, 70, .85, 3, (palmeras,))
     plantas = siembra(820, ('via',), 3.3, 17, 1.5, 2.6, 60, .9, 4)
     rocas = siembra(110, ('via',), 3.6, 22, 4.0, .2, 60, 1.6, 5)
+    # v44.7 · más selva pegada a la vía (palmeras y matas), y nada plantado en la lava
+    palmeras += siembra(26, ('via',), 4.8, 15, 5.0, 1.2, 30, .55, 21, (palmeras,)); plantas += siembra(130, ('via',), 3.3, 8.5, 1.3, 2.6, 60, .9, 22)
+    palmeras = lejos_lava(palmeras, 3.6); arboles = lejos_lava(arboles, 6.5); plantas = lejos_lava(plantas, 2.7); rocas = lejos_lava(rocas, 3.2)
     # ───────── sombra del sol sobre el relieve (marcha por el campo de alturas) y cielo visible
     sombra = np.ones_like(h)
     for k in range(1, 70):
@@ -195,6 +226,7 @@ if __name__ == '__main__':
     ysm = h-MAR; n1 = ruido2((nx, nz), 9, 1.0, 21)
     arena = sm((3.3+n1*.5-ysm)/1.3)
     volc = sm((ysm-34+n1*4)/16)
+    volc = np.maximum(volc, sm((5.5-dR)/3.0))                              # roca negra a los lados de la lava
     roca = np.maximum(sm((pend-.62+n1*.08)/.3), volc*.0)*(1-arena*.8)
     dv = dd                                                                # el balasto y la tierra pisada junto a la vía
     tierra = sm((5.2-dv)/2.2)*(1-arena)
@@ -225,12 +257,12 @@ if __name__ == '__main__':
     sB = float(S[np.argmin(np.abs(P[:, 2]-BOCA[2]))])
     tikis = [al_lado(26, -4.2)+[4.2, 0], al_lado(26, 4.2)+[4.2, 1], al_lado(96, 5.0)+[5.0, 2], al_lado(118, -4.6)+[3.6, 1], al_lado(150, 4.4)+[3.4, 0], al_lado(186, -4.4)+[4.4, 2], al_lado(186, 4.4)+[4.4, 0],
              al_lado(286, -4.8)+[5.4, 1], al_lado(318, 5.0)+[4.6, 2]]+[al_lado(sB-d_, sd*4.6)+[3.8+.5*(k % 2), k % 3] for k, d_ in enumerate((9, 21, 33)) for sd in (-1, 1)]
-    antorchas = [al_lado(s_, sd*2.9)+[2.3] for s_ in (6, 18, 60, 84, 108, 132, 156, 180, 232, 262, 290) for sd in (-1, 1)]+[al_lado(sB-d_, sd*3.1)+[2.5] for d_ in (4, 15, 27, 39) for sd in (-1, 1)]
+    antorchas = [al_lado(s_, sd*2.9)+[2.3] for s_ in [6, 18]+[x_ for x_ in range(46, 304, 13) if not 162 < x_ < 214]+[180] for sd in (-1, 1)]+[al_lado(sB-d_, sd*3.1)+[2.5] for d_ in (4, 15, 27, 39) for sd in (-1, 1)]
     fin = None
     if PB is not None:
         LB = float(SB[-1]); b_ = lambda s_, lat: al_lado(s_, lat, 0, PB, FB); sP = [float(SB[i]) for i in range(len(PB)) if PB[i, 2] > PANTALAN_Z+6]; sP0, sP1 = sP[0], sP[-1]
         tikis += [b_(46, -5.0)+[4.6, 1], b_(78, 5.2)+[5.2, 0], b_(150, -5.0)+[4.4, 2], b_(215, 5.0)+[4.8, 1], b_(280, -4.8)+[4.2, 0], b_(sP0-22, 4.6)+[4.6, 2], b_(sP0-22, -4.6)+[4.6, 1], b_(sP1+16, 4.6)+[4.2, 0], b_(sP1+16, -4.6)+[4.2, 2]]
-        antorchas += [b_(s_, sd*2.9)+[2.3] for s_ in list(np.arange(40, sP0-10, 34))+[sP1+8, sP1+24] for sd in (-1, 1)]
+        antorchas += [b_(s_, sd*2.9)+[2.3] for s_ in list(np.arange(40, sP0-10, 17))+[sP1+8, sP1+24] for sd in (-1, 1)]
         fin = dict(sale=np.round(Pi[-1], 2).tolist(), dir=np.round(FB[0], 4).tolist(), pantalan=[round(sP0, 1), round(sP1, 1)])
     cab = [[POBLADO[0]+dx, float(alt(POBLADO[0]+dx, POBLADO[1]+dz)), POBLADO[1]+dz, ry, t] for dx, dz, ry, t in ((0, 0, .4, 1.25), (-13, 9, 1.3, 1.0), (-9, -12, -.5, 1.05), (9, 13, 2.2, .9), (-24, -3, .9, 1.1))]
     enp = np.flatnonzero((P[:, 2] > PUENTE[0]-2) & (P[:, 2] < PUENTE[1]+2)); cabs = []
@@ -239,7 +271,7 @@ if __name__ == '__main__':
         if P[i, 1]-.5-y > .6: cabs.append(dict(i=int(i), y=round(y-.3, 2)))
     if PB is not None:                                    # caballetes del pantalán (índices del tramo final)
         fin['postes'] = [dict(i=int(i), y=round(float(alt(PB[i, 0], PB[i, 2]))-.3, 2)) for i in range(0, len(PB), 8) if PB[i, 2] > PANTALAN_Z and PB[i, 1]-.5-float(alt(PB[i, 0], PB[i, 2])) > .6]
-    J = dict(mar=MAR, sol=SOL.round(4).tolist(), boca=BOCA.tolist(), laguna=LAGUNA, cascada=CASCADA, palmeras=palmeras, arboles=arboles, plantas=plantas, rocas=rocas, tikis=tikis, antorchas=antorchas, cabanas=np.round(cab, 2).tolist(),
+    J = dict(mar=MAR, sol=SOL.round(4).tolist(), boca=BOCA.tolist(), laguna=LAGUNA, cascada=CASCADA, rios=[np.round(r_, 2).tolist() for r_ in rios], coladas=[np.round(c_, 2).tolist() for c_ in coladas], manantiales=[np.round((r_[0]*1.5-r_[1]*.5)+[0, .5, 0], 2).tolist() for r_ in rios], palmeras=palmeras, arboles=arboles, plantas=plantas, rocas=rocas, tikis=tikis, antorchas=antorchas, cabanas=np.round(cab, 2).tolist(),
              anden=al_lado(10, 0)[:3], puente=cabs, sBoca=sB, volcan=[VOLC[0], round(float(alt(VOLC[0]+13, VOLC[1])), 1), VOLC[1]], fin=fin)
     json.dump(J, open(SAL+'/isla.json', 'w'), separators=(',', ':'))
     json.dump(dict(paso=.5, L=float(S[-1]), P=np.round(P, 3).tolist(), F=np.round(F, 4).tolist(), U=np.round(U, 4).tolist(), V=np.round(V, 3).tolist()), open(SAL+'/ruta_ext.json', 'w'), separators=(',', ':'))
@@ -255,6 +287,7 @@ if __name__ == '__main__':
         px = lambda p: ((p[0]-X0)/RES*2, (Z1-p[2])/RES*2)
         dr.line([px(p) for p in P], fill=(255, 40, 40), width=2)
         if PB is not None: dr.line([px(p) for p in PB], fill=(255, 140, 255), width=2)
+        for r_ in rios+coladas: dr.line([px(p) for p in r_], fill=(255, 120, 0), width=3)
         for nombre, lst, c in (('p', palmeras, (0, 255, 120)), ('a', arboles, (0, 120, 0)), ('t', tikis, (255, 160, 0)), ('n', antorchas, (255, 255, 0)), ('c', cab, (255, 0, 255))):
             for o in lst: x_, y_ = px(o); dr.ellipse([x_-2, y_-2, x_+2, y_+2], fill=c)
         im.crop((170, 60, 650, 480)).resize((1440, 1260)).save(sys.argv[2])
