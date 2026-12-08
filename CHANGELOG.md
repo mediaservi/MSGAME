@@ -1,5 +1,14 @@
 # MSGAME · historial de cambios
 
+## v46.4
+- OnRide · **WILD WATERS**, más ligero y más vivo:
+  - **Rendimiento**: de media se dibuja un 27 % menos de triángulos y un 25 % menos de mallas. Dentro de la gruta ya no se pinta nada de la selva (menos de la mitad que antes); los árboles de la orilla y las rocas pasan a su versión ligera con la distancia, el relieve va en trozos más grandes y hay menos variantes de palmera lejana.
+  - **Cielo propio**: mediodía tropical azul con cúmulos y calima en el horizonte, pintado al abrir (antes compartía el cielo de otro viaje).
+  - **Agua**: la laguna y la bahía son turquesa también en lo hondo, y en el borde de la cascada la espuma va a vetas sobre el agua en vez de ser una lámina blanca.
+  - **Mariposas**: alas dibujadas con borde oscuro, color y lunares, que baten por la bisagra del cuerpo y reciben la luz del sol; unas revolotean en las orillas y otras acompañan a la barca por los lados, sin cruzar por delante.
+  - **Detalles**: nenúfares redondos con flor de dos coronas de pétalos, y aletas de tiburón con perfil curvo y grosor.
+  - Por dentro: si se sale durante la carga se libera lo que llega después, y menos memoria movida en cada fotograma.
+
 ## v46.3
 - OnRide · **MEVI SKY**, lote de la revisión:
   - **Mariposas**: revolotean junto a la pista al salir y al volver, y dos acompañan a la cabina durante el despegue. Alas de dos lóbulos con anillos de color que baten cerrándose en V.
