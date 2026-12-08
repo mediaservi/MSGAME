@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v47.2 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v47.3 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v47.2)
+## Cambios de la versión actual (v47.3)
 
-- OnRide · **CYBERTRIP**: gente animada que baila y saluda en el club y la plaza, escaparates con género y club más ligero; el menú de OnRide cabe entero sin scroll en TV y ordenador, con RESTABLECER en la emisora y en «Mis viajes»; cabecera del menú de gafas corregida.
+- OnRide: la barca de **WILD WATERS** se acerca a la de su cartel (casco turquesa, franja coral con zigzag, postes pintados y cubierta despejada).
+- (v47.2) OnRide · **CYBERTRIP**: gente animada que baila y saluda en el club y la plaza, escaparates con género y club más ligero; el menú de OnRide cabe entero sin scroll en TV y ordenador, con RESTABLECER en la emisora y en «Mis viajes»; cabecera del menú de gafas corregida.
 - (v47.1) OnRide: el ultraligero de **MEVI SKY** se pinta como el de su cartel (cabina azul metalizada, cuero marrón, ala roja y blanca, hélice negra).
 - (v47.0) OnRide · **HOLIDAY WORLD**: música propia provisional (vals, fiestas y fin de año), créditos a la vista al acabar el viaje y candelabros de la sala de las puertas apartados del paso del caldero.
 - (v46.9) OnRide · **HOLIDAY WORLD**: caldero definitivo (sin ruedas, una calabaza delante, bastón de caramelo y regalo a los lados), menos calabazas y bastones repetidos, mariposas nuevas, sonido más limpio y más ligero de dibujar.

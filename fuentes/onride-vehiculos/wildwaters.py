@@ -24,12 +24,13 @@ def xat(y, z):
 
 
 def build():
-    casco = M('casco', 'weathered_brown_planks', size=1.15, tint=(.2, .8, .74), val=1.3, sat=1.0, bump=.9, dirt=.8, noise=.55, noisescale=6, noisecol=(.4, .27, .18), wear=.5, wearcol=(.6, .48, .36))
+    casco = M('casco', 'weathered_brown_planks', size=1.15, tint=(.3, 1.0, .9), val=1.6, sat=1.1, bump=.9, dirt=.6, noise=.38, noisescale=6, noisecol=(.4, .27, .18), wear=.5, wearcol=(.6, .48, .36))
     madera = M('madera', 'weathered_brown_planks', size=1.0, tint=(.95, .78, .6), bump=.9, dirt=.85, wear=.3)
     tabla = M('tabla', 'old_planks_02', size=1.3, tint=(1.05, .85, .65), bump=.8, dirt=.8, rot=0)
     oscura = M('oscura', 'rough_wood', size=.7, tint=(.55, .36, .22), bump=1.0, wear=.5, wearcol=(.65, .5, .36), dirt=.9)
-    coral = M('coral', color=(.8, .25, .13), rough=.6, dirt=.5, noise=.6, noisescale=16, noisecol=(.5, .36, .26), wear=.7, wearcol=(.55, .42, .3))
+    coral = M('coral', color=(.78, .2, .1), rough=.6, dirt=.5, noise=.6, noisescale=16, noisecol=(.5, .36, .26), wear=.7, wearcol=(.55, .42, .3))
     crema = M('crema', color=(.82, .74, .52), rough=.65, dirt=.5, noise=.5, noisescale=18, noisecol=(.5, .4, .28), wear=.5, wearcol=(.5, .38, .26))
+    zig = M('zig', color=(.95, .5, .24), rough=.6, dirt=.4, noise=.4, noisescale=16, noisecol=(.7, .4, .25), wear=.4, wearcol=(.6, .45, .3))
     turq = M('turq', color=(.07, .42, .4), rough=.6, dirt=.5, noise=.5, noisescale=16, noisecol=(.4, .32, .22), wear=.6, wearcol=(.5, .4, .28))
     lona = M('lona', color=(.5, .4, .25), rough=.9, bumpnoise=.5, bnscale=220, dirt=.65, noise=.55, noisescale=5, noisecol=(.36, .29, .17))
     cojin1 = M('cojin1', color=(.75, .3, .2), rough=.85, bumpnoise=.5, bnscale=240, dirt=.6, noise=.5, noisescale=10, noisecol=(.5, .36, .28), wear=.5, wearcol=(.7, .55, .45))
@@ -71,7 +72,7 @@ def build():
         yy = [Y0 + .1 + (Y1 - Y0 - .75) * i / 44 for i in range(45)]; vs = []; fs = []
         for y in yy: vs += [hull(y, t0, .023), hull(y, t1, .023)]
         for i in range(44): fs.append((i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2) if sx > 0 else (i * 2, i * 2 + 2, i * 2 + 3, i * 2 + 1))
-        mk('cenefa', vs, fs, crema, sharp=0, wn=False, w=.9)
+        mk('cenefa', vs, fs, coral, sharp=0, wn=False, w=.9)
         vs = []; fs = []; vt = []; ft = []
         for i in range(44):
             ya = yy[i]; yb = yy[i + 1]; ym = (ya + yb) / 2; tm = (t0 + t1) / 2; dt = (t1 - t0)
@@ -82,19 +83,14 @@ def build():
             if i % 2 == 0:
                 k = len(vt); vt += [hull(ya + .012, t1 - dt * .52, .028), hull(yb - .012, t1 - dt * .52, .028), hull(ym, t0 + dt * .52 + dt * .28, .028)]
                 ft.append((k, k + 2, k + 1) if sx > 0 else (k, k + 1, k + 2))
-        ob = mk('zigzag', vs, fs, coral, sharp=0, wn=False, w=.9)
+        ob = mk('zigzag', vs, fs, zig, sharp=0, wn=False, w=.9)
         bm = bmesh.new(); bm.from_mesh(ob.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(ob.data); bm.free()
         mk('triang', vt, ft, turq, sharp=0, wn=False, w=.9)
         # tablilla con el nombre
         yb_ = .05; xb = Bf(yb_) + .03
-        box(.022, 1.02, .13, (sx * xb, yb_, -.76), mat=oscura, bev=.008, name='tablilla')
-        text('WILD WATERS', 'rye', .085, (sx * (xb + .0115), yb_, -.76), (PI / 2, 0, sx * PI / 2), crema, ext=.0015, name='nombre', w=.9)
-        rivets([(sx * (xb + .011), yb_ + d, -.76) for d in (-.48, .48)], (sx, 0, 0), .012, laton)
         # asidero en la borda, junto al viajero
         xg = Bf(.1) - .03
         pipe([(sx * xg, -.12, Zg(0) + .02), (sx * xg, -.12, Zg(0) + .1), (sx * xg, .34, Zg(0) + .1), (sx * xg, .34, Zg(0) + .02)], .013, .035, acero, n=10, name='asa_borda', w=1.4)
-    text('WILD WATERS', 'rye', .1, (0, Y0 - .0375, -.74), (PI / 2, 0, 0), crema, ext=.0015, name='nombre_popa', w=.8)
-    text('· Nº 3 ·', 'rye', .07, (0, Y0 - .0375, -.87), (PI / 2, 0, 0), crema, ext=.0015, name='num_popa', w=.8)
 
     # ---------------- cubierta interior (tablas) y bogies
     out = [(xat(y, FL) - .02, y) for y in [Y0 + .03 + (1.62 - Y0) * i / 20 for i in range(21)]]
@@ -146,17 +142,13 @@ def build():
     # foco en la proa
     fy = 1.62; fz = Zg(fy) + .02
     box(.3, .2, .03, (0, fy - .06, fz - .01), mat=madera, bev=.006, name='proa_tapa')
-    tube([(0, fy, fz), (0, fy, fz + .14)], .014, hierro, n=8, name='foco_pie')
-    pipe([(-.085, fy, fz + .14), (-.085, fy, fz + .2), (.085, fy, fz + .2), (.085, fy, fz + .14)][::1], .008, .01, hierro, n=6, name='foco_horquilla') if False else None
-    lathe([(.03, -.07), (.055, -.06), (.08, -.01), (.088, .05), (.092, .055), (.092, .07), (.082, .073)], (0, fy + .0, fz + .22), (-PI / 2 + .12, 0, 0), laton, n=22, name='foco')
-    lathe([(.082, .066), (.06, .078), (0, .084)], (0, fy, fz + .22), (-PI / 2 + .12, 0, 0), lente, n=22, name='foco_lente', sharp=0)
-    for k in range(3): torus(.1 - k * .004, .017, (.3, 1.25, -.45 + .02 + k * .031), (0, 0, k * .7), cuerda, n=20, m=7, name='cuerda', w=1.0)
 
     # ---------------- toldo de lona sobre cuatro postes, con arcos
     PY = [.62, -1.32]; ZT = .5; RZc = .14
     for y in PY + [(-.35)]:
         xx = Bf(y) - .0
         for sx in (-1, 1): tube([(sx * xx, y, Zg(y)), (sx * (xx + .0), y, ZT)], .02, oscura, n=8, name='poste', w=1.3)
+        for sx in (-1, 1): tube([(sx * xx, y, Zg(y) + .5), (sx * xx, y, Zg(y) + .95)], .0225, turq, n=8, name='poste_pintado', w=1.2)
         arc = [((xx + .0) * math.cos(a), y, ZT + RZc * math.sin(a)) for a in [PI * k / 12 for k in range(13)]]
         tube(arc, .016, oscura, n=6, name='arco', w=1.0)
     ysT = [.78, .62, .14, -.35, -.84, -1.32, -1.46]; secs = []
@@ -167,16 +159,7 @@ def build():
     for sx in (-1, 1):   # largueros y flecos del toldo
         tube([(sx * (Bf(.62) + .0), .62, ZT), (sx * (Bf(-.35) + .0), -.35, ZT), (sx * Bf(-1.32), -1.32, ZT)], .014, oscura, n=6, name='larguero_toldo')
     # farol colgado del arco delantero, a la izquierda (pieza móvil)
-    hk = (-.42, .62, ZT + RZc * .6 - .02); piv['farol'] = hk
-    lantern(hk, hierro, llama, part='farol', hang=True)
     # salvavidas en el espejo de popa (por dentro) y remos en el costado derecho
-    torus(.15, .042, (0, Y0 + .07, -.62), (PI / 2, 0, 0), blanco, n=24, m=10, name='salvavidas', w=.9)
-    for k in range(4):
-        a = PI / 4 + k * PI / 2; box(.1, .1, .05, (.15 * math.cos(a), Y0 + .07, -.62 + .15 * math.sin(a)), (0, -a, 0), rojo, bev=.02, seg=2, name='salvavidas_banda', w=.9)
-    for dz in (0, .05):
-        xo = lambda y: xat(y, -.72 + dz) - .06
-        tube([(xo(-1.2), -1.2, -.74 + dz), (xo(.3), .3, -.74 + dz)], .014, madera, n=6, name='remo', w=.9)
-        box(.02, .34, .1, (xo(-1.3) - .01, -1.33, -.74 + dz), (0, .3, .08), madera, bev=.008, name='pala', w=.9)
     return piv
 
 
