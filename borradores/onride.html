@@ -23,6 +23,7 @@ header{display:flex;align-items:center;gap:clamp(8px,1.5vw,20px);padding:clamp(8
   /* MSGAME v36.7 · dentro de la consola (?emb=1) el botón ✕ de salir va arriba a la izquierda: la cabecera le deja sitio */
   body.emb header{padding-left:calc(max(8px,env(safe-area-inset-left)) + 52px)}
 .logo{font-family:Audiowide;font-size:clamp(22px,2.6vw,40px);line-height:1;background:linear-gradient(#ffe08a,#ff8a1e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,140,40,.45));white-space:nowrap}
+.logo{display:inline-flex;align-items:center}.logo-img{height:1.4em;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(255,190,60,.35))}
 .logo b{font-family:Russo;font-weight:400;color:var(--cian);-webkit-text-fill-color:var(--cian);font-size:.62em;margin-left:.35em;filter:drop-shadow(0 0 8px rgba(56,230,255,.7))}
 .herr{margin-left:auto;display:flex;gap:clamp(6px,1vw,12px);align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .btn{display:inline-flex;align-items:center;gap:.45em;padding:.55em 1em;border-radius:10px;border:1px solid var(--borde);background:linear-gradient(#18263a,#111b29);font-size:clamp(13px,1.1vw,17px);letter-spacing:.04em;text-transform:uppercase;min-height:44px;white-space:nowrap}
@@ -175,7 +176,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 </svg>
 <div class="app">
   <header>
-    <div class="logo" aria-label="OnRide Lab">OnRide<b>LAB</b></div>
+    <div class="logo" aria-label="OnRide Lab"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=44.3" alt="OnRide" draggable="false"><b>LAB</b></div>
     <div class="herr">
       <button class="btn b-ver" id="bVer" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pantalla"/></svg><span class="t" id="bVerTxt">PANTALLA</span></button>
       <button class="btn grande" id="bSorpresa" data-t="sorpresa">¡Sorpréndeme!</button>
@@ -195,7 +196,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 
 <div class="capa" id="capaVer" role="dialog" aria-modal="true" aria-labelledby="tVer">
   <div class="caja caja-ver">
-    <div class="logo" aria-hidden="true">OnRide<b>LAB</b></div>
+    <div class="logo" aria-hidden="true"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=44.3" alt="OnRide" draggable="false"><b>LAB</b></div>
     <h2 id="tVer" data-t="verT">¿Con qué lo vas a ver?</h2><p class="sub" data-t="verSub">Lo preparamos para ese aparato. Puedes cambiarlo cuando quieras con el botón de arriba.</p>
     <div class="ver-op">
       <button class="opc" data-dispo="pantalla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pantalla"/></svg><b data-t="dPantalla">PANTALLA</b><span data-t="dPantallaSub">Tele, proyector u ordenador</span></button>
@@ -207,7 +208,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
   </div>
 </div>
 <div class="espejo" id="espejo" hidden><div class="caja caja-ver">
-  <div class="logo" aria-hidden="true">OnRide<b>LAB</b></div>
+  <div class="logo" aria-hidden="true"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=44.3" alt="OnRide" draggable="false"><b>LAB</b></div>
   <p class="esp-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gafas"/></svg><span data-t="enLasGafas">EN LAS GAFAS</span></p>
   <h2 id="espTit" data-t="eligiendo">Eligiendo atracción…</h2><p class="sub" data-t="espejoSub">Esta pantalla enseña lo mismo que las gafas.</p>
   <p class="esp-codigo" id="espCodTx" hidden><span data-t="espCodigo">Para verlo en otra pantalla, abre OnRide allí, elige ESPEJO y escribe</span> <b id="espCod"></b></p>
@@ -259,7 +260,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
   </div>
   <div class="franja" id="franja">
     <div class="tira tira-info">
-      <div class="logo" aria-label="OnRide Lab">OnRide<b>LAB</b></div>
+      <div class="logo" aria-label="OnRide Lab"><img class="logo-img" src="../packs/onride/logo-onride.webp?v=44.3" alt="OnRide" draggable="false"><b>LAB</b></div>
       <div class="lcd" id="lcd" aria-live="polite"><span id="lcdTxt"></span></div>
       <a class="ms-enl" href="https://mediaservi.com/" target="_blank" rel="noopener"><img class="ms-logo" src="https://mediaservi.com/assets/logos/mediaservi-logo.svg" alt="mediaservi.com"></a>
     </div>
@@ -328,7 +329,7 @@ function pinta(){
 /* la miniatura de un viaje 3D puede llegar como texto (data:) o como lienzo */
 /* v43.6 · carteles oficiales de los viajes propios (pantalla y menú de gafas) */
 const CARTEL={volcan:'vulkan',madmine:'madmine',wildwaters:'wildwaters',cybertrip:'cybertrip',mevisky:'mevisky'};
-function posterURL(m){if(m.png!==undefined)return m.png;if(CARTEL[m.id])return m.png='../packs/onride/carteles/'+CARTEL[m.id]+'-h.webp?v=43.6';try{m.png=typeof m.poster==='string'?m.poster:m.poster.toDataURL('image/jpeg',.85);}catch(e){m.png='';}return m.png;}
+function posterURL(m){if(m.png!==undefined)return m.png;if(CARTEL[m.id])return m.png='../packs/onride/carteles/'+CARTEL[m.id]+'-h.webp?v=44.3';try{m.png=typeof m.poster==='string'?m.poster:m.poster.toDataURL('image/jpeg',.85);}catch(e){m.png='';}return m.png;}
 /* v40.9 · viaje 3D en pantalla completa: arrastrar para mirar, música ONRIDE FM, pausa, centrar, otra vez y salir */
 let MUNDO=null;
 function abreMundo(m){if(!window.ORXR||!ORXR.mundo)return;cierraMundo();
