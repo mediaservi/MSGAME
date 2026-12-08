@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '46.3', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '46.7', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -482,7 +482,7 @@
         .then(() => window.ORMEVISKY_VIDA(ctxV)).then(v => { if (fin) { if (v) v.quita(); return; } VIDA = v; }).catch(e => { try { console.warn('MEVI SKY · decorado', e); } catch (x) {} })
         /* v46.0 · la avioneta de la aviadora y los conejitos de nube: onride-mevisky-cielo.js */
         .then(() => fin ? null : (window.ORMEVISKY_CIELO ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-cielo.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-cielo.js')); document.head.appendChild(s); }))
-          .then(() => window.ORMEVISKY_CIELO(Object.assign({}, ctxV, { nubesConejo: NUBCON, nubesAmigo: NUBAMI, sAvion: sK(9.9), sArco, tramosMariposa: [[sK(.25), sK(2.3), 9], [sK(22.2), sK(23.9), 8]], sMarC: [sK(.35), sK(3.3)], fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } CIELO = v; })).catch(e => { try { console.warn('MEVI SKY · cielo', e); } catch (x) {} })
+          .then(() => window.ORMEVISKY_CIELO(Object.assign({}, ctxV, { vida: () => VIDA, nubesConejo: NUBCON, nubesAmigo: NUBAMI, sAvion: sK(9.9), sArco, tramosMariposa: [[sK(.25), sK(2.3), 9], [sK(22.2), sK(23.9), 8]], sMarC: [sK(.35), sK(3.3)], fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } CIELO = v; })).catch(e => { try { console.warn('MEVI SKY · cielo', e); } catch (x) {} })
         .then(() => { listo = true; if (!fin) W.visible = C.visible = true; }); }
 
     /* --- el ultraligero y Mevi --- */

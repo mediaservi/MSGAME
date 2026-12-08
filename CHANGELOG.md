@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v46.7
+OnRide MEVI SKY más pulido: las ovejas ya andan (patas articuladas, dan unos pasos a otro pasto y vuelven a pacer), los conejos del prado son peluches articulados como los de las nubes (cabeza que te mira, orejas que se echan atrás al saltar) y los árboles son frondosos de copa redonda y hay más
+
 ## v46.6
 - OnRide · **MADMINE**, más vida y mejor acabado:
   - **Bandadas que se te cruzan**: murciélagos que salen espantados por la galería tras el barreno y otros que vienen de frente, más en el túnel de frenado, y cuervos que pasan rasantes en la vuelta por el cañón. Siempre por fuera del hueco de la vagoneta.
