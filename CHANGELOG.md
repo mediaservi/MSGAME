@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v44.8
+- OnRide · **CYBERTRIP**, peces de la bahía: saltan de cabeza en el sentido del salto, solo en momentos puntuales y como mucho dos a la vez (dos tiburones de distinto tamaño y trayectoria sobre la vía, y peces sueltos a los lados, cada uno con su arco, su distancia y su tamaño, que suben hasta tu altura).
+
 ## v44.7
 - OnRide · **VULKAN** con el ambiente de su cartel:
   - **Atardecer**: cielo morado con el horizonte en naranja, sol bajo que alarga las sombras, bruma cálida hacia poniente y su reflejo sobre el mar y la laguna. El mar ya no se ve plano: tiene oleaje, espuma y el camino de luz del sol.

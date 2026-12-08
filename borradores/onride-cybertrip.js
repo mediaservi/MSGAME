@@ -1,9 +1,9 @@
-/* OnRide · CYBERTRIP — moto a reacción con sidecar por la ciudad de neón, con Mevi a tu lado (v44.1) · mediaservi.com · GPL-3.0
+/* OnRide · CYBERTRIP — moto a reacción con sidecar por la ciudad de neón, con Mevi a tu lado (v44.8) · mediaservi.com · GPL-3.0
    Un circuito cerrado de 3 km: sale de la estación-hangar de lo alto de la terminal, se lanza por un tubo de anillos de luz, trepa a una cima
    y cae a la gran avenida entre rascacielos; atraviesa un club de fiesta por dentro (pista de luz, DJ, barra, láseres) y sale relanzado,
    rodea dos veces el globo holográfico de la plaza (con un dragón de neón por encima), cruza un megabloque de viviendas (casa de comidas,
    patio de vecinos, salón recreativo), brinca por el callejón del mercado y el taller de robots gigantes, entra en el portal de datos,
-   salta sobre la bahía entre surtidores, tiburones y gaviotas y sube en espiral a la megatorre, entre fuegos, hasta volver a la estación.
+   salta sobre la bahía entre surtidores, dos tiburones, peces sueltos y gaviotas y sube en espiral a la megatorre, entre fuegos, hasta volver a la estación.
    La ciudad se genera por código al abrirlo; los modelos (androides, aerocoche, tiburón, pez, gaviota: packs/onride/cybertrip/modelos/)
    llegan después y, si faltan, queda la versión sencilla. Cómo se hacen: fuentes/onride-cybertrip/LEEME.md.
    Se cuelga de ORMUNDOS (onride-mundos.js): ORMUNDOS.monta('cybertrip', escena, { raiz, R, cam, mevi }) → { ctrl, avanza(dt, bandas), recentra(yaw), quita() }
@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '44.1', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '44.8', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -476,9 +476,9 @@ void main(){ vL=position; vQ=aQ; float k=fract(aP.z-uT*aP.w); float an=aP.x+uT*.
     const pezG = (c1, c2) => { const tri = (pts) => { const sh = new T.Shape(); sh.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]); return new T.ExtrudeGeometry(sh, { depth: .06, bevelEnabled: false }).translate(0, 0, -.03).rotateY(-Math.PI / 2); };   /* perfiles en (z, y) → de lado */
       return fusion(T, [[ES(1, 20, 14), c1, 0, o => o.scale.set(.42, .62, 1.5)], [ES(.5, 12, 8), c2, 0, o => { o.position.set(0, .32, .45); o.scale.set(.62, .7, 1); }], [ES(.42, 12, 8), c2, 0, o => { o.position.set(.1, .05, -.55); o.scale.set(.8, .9, 1.1); }], [ES(.1, 8, 6), 0x101020, 0, o => o.position.set(.3, .16, 1.1)], [ES(.1, 8, 6), 0x101020, 0, o => o.position.set(-.3, .16, 1.1)],
         [tri([[1.2, 0], [2.5, 1], [2.15, 0], [2.5, -1]]), c2, 0, o => o.scale.z = -1], [tri([[-.5, .5], [.2, 1.25], [.9, .45]]), c2, 0, o => o.scale.z = -1], [tri([[-.2, 0], [.5, .75], [.6, 0]]), c2, 0, o => { o.scale.z = -1; o.position.set(.36, -.2, .3); o.rotation.z = -1.9; }], [tri([[-.2, 0], [.5, .75], [.6, 0]]), c2, 0, o => { o.scale.z = -1; o.position.set(-.36, -.2, .3); o.rotation.z = 1.9; }]]); };
-    const PEZ = [0, 1, 2, 3].map(k => ({ m: new T.Mesh(pezG([0xffffff, 0xffa62b, 0x22e6ff, 0xff7ab8][k], [0xff6a1c, 0xffffff, 0xff2d95, 0xfff27a][k]), mNeon), s: 0, lado: k % 2 ? 1 : -1, a: V3(0, 0, 0), b: V3(0, 0, 0), t0: 0, y: 0, sal: 0 }));
-    { const ok = [], a = V3(0, 0, 0), b = V3(0, 0, 0), agua = (x, z) => z - mz(174 - 3 * Math.sin(x * .021), 240, ss(-226, -240, x)) > 5 && Math.hypot(x - TORRE[0], z - TORRE[1]) > 124; for (let s = R.sK('bahia'); s < R.sK('helice'); s += 4) { R.en(s, -14, 0, a); R.en(s + 5, 14, 0, b); if (agua(a.x, a.z) && agua(b.x, b.z)) ok.push(s); } PEZ.forEach((p, k) => { p.s = ok.length ? ok[Math.floor((k + .5) / 4 * ok.length)] : R.sK('bahia') + 60 + k * 40; }); }
-    PEZ.forEach(p => { p.m.visible = false; p.m.scale.setScalar(1.5); CIU.add(p.m); R.en(p.s, -13 * p.lado, 0, p.a); R.en(p.s + 5, 13 * p.lado, 0, p.b); p.y = R.en(p.s, 0, 0).y + 4.6; p.a.y = p.b.y = -1; p.t0 = R.tDe(p.s) - 1.32; });
+    const PEZ = [0, 1].map(k => ({ m: new T.Mesh(pezG([0xffffff, 0xffa62b, 0x22e6ff, 0xff7ab8][k], [0xff6a1c, 0xffffff, 0xff2d95, 0xfff27a][k]), mNeon), s: 0, lado: k % 2 ? 1 : -1, a: V3(0, 0, 0), b: V3(0, 0, 0), t0: 0, y: 0, sal: 0 }));
+    { const ok = [], a = V3(0, 0, 0), b = V3(0, 0, 0), agua = (x, z) => z - mz(174 - 3 * Math.sin(x * .021), 240, ss(-226, -240, x)) > 5 && Math.hypot(x - TORRE[0], z - TORRE[1]) > 124; for (let s = R.sK('bahia'); s < R.sK('helice'); s += 4) { R.en(s, -14, 0, a); R.en(s + 5, 14, 0, b); if (agua(a.x, a.z) && agua(b.x, b.z)) ok.push(s); } PEZ.forEach((p, k) => { p.s = ok.length ? ok[Math.floor([.24, .74][k] * ok.length)] : R.sK('bahia') + 60 + k * 80; }); }
+    PEZ.forEach(p => { p.m.visible = false; p.m.scale.setScalar(1.5); CIU.add(p.m); const k = PEZ.indexOf(p); p.esc = [1, .72][k]; R.en(p.s - [0, 5][k], -13 * p.lado, 0, p.a); R.en(p.s + [5, 9][k], [13, 11][k] * p.lado, 0, p.b); p.y = R.en(p.s, 0, 0).y + [4.6, 3.7][k]; p.a.y = p.b.y = -1; p.t0 = R.tDe(p.s) - 1.32; });
 
     /* ---------- tráfico: coches voladores por carriles a varias alturas, siempre lejos de la vía ---------- */
     const COCHES = [], gCo = fusion(T, [[B(1.9, .5, 4.4), 0xd8dce8, 0], [B(1.5, .42, 2.1), 0x23253a, 0, o => o.position.set(0, .44, .2)], [B(1.7, .08, 3.6), 0xffffff, 2, o => o.position.y = -.3], [B(1.5, .16, .1), 0xfff6d8, 1, o => o.position.set(0, .02, -2.22)], [B(1.6, .14, .1), 0xff2222, 1, o => o.position.set(0, .04, 2.22)]]);
@@ -592,8 +592,8 @@ void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 luz=vec3(.2,.1
       if (L[2] && L[3]) { const m = mPBR({ map: texM('aerocoche_color.jpg'), orm: texM('aerocoche_orm.jpg'), emi: texM('aerocoche_emis.jpg'), tin: 1, gan: 2.2 }), pre = g => { const q = unaMalla(g).geometry; q.rotateY(Math.PI); q.translate(0, -.62, 0); return q; }, g0 = pre(L[2]), g1 = pre(L[3]);
         ICa.geometry = g0; ICa.material = m; const I = inst(g1, m, 40); I.setColorAt(0, cR0); I.count = 0; MOD.coches = I; }   /* el tráfico lejano sigue siendo de cajas; los 40 coches más próximos pasan a ser aerocoches */
       [L[4], L[5]].forEach((g, k) => { if (!g) return; const G = new T.Group(); g.scene.traverse(o => { if (o.isMesh) { o.material = mPBR({ map: crudo(o.material.map), rug: .32 }); o.frustumCulled = false; } }); G.add(g.scene); G.scale.setScalar(.36); G.visible = false; CIU.add(G); const mx = new T.AnimationMixer(g.scene); if (g.animations[0]) mx.clipAction(g.animations[0]).play(); (MOD.tib = MOD.tib || []).push({ G, mx }); });
-      if (MOD.tib && MOD.tib.length === 2) PEZ.forEach((p, k) => { p.m.visible = false; p.m = MOD.tib[k % 2].G; p.tib = MOD.tib[k % 2]; });
-      if (L[6]) { const m0 = unaMalla(L[6]), g = m0.geometry; g.computeBoundingBox(); const b = g.boundingBox; g.translate(0, -(b.min.y + b.max.y) / 2, 0); const I = inst(g, mPBR({ map: crudo(m0.material.map), rug: .3, onda: [.035, 9, 16, .34] }), BANCO.length); I.visible = false; MOD.banco = I; }
+      if (MOD.tib && MOD.tib.length === 2) PEZ.forEach((p, k) => { p.m.visible = false; p.m = MOD.tib[k % 2].G; p.tib = MOD.tib[k % 2]; p.m.scale.setScalar(.36 * p.esc); });
+      if (L[6]) { const m0 = unaMalla(L[6]), g = m0.geometry; g.computeBoundingBox(); const b = g.boundingBox; g.translate(0, -(b.min.y + b.max.y) / 2, 0); const I = inst(g, mPBR({ map: crudo(m0.material.map), rug: .3, gan: 3.4, onda: [.035, 9, 16, .34] }), BANCO.length); I.visible = false; MOD.banco = I; }
       if (L[7]) { const m0 = unaMalla(L[7]), g = m0.geometry; g.computeBoundingBox(); const b = g.boundingBox, e = .8 / (b.max.y - b.min.y); g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); g.scale(e, e, e); const I = inst(g, mPBR({ map: crudo(m0.material.map), rug: .6 }), POSTE.length); MOD.gav = I; POSTE.forEach((p, k) => pone(I, k, p[0], p[1], p[2], p[3])); zona(I, sBah - 260, sHel + 260); }
     }).catch(e => console.warn('CYBERTRIP · modelos', e));
 
@@ -603,11 +603,16 @@ void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 luz=vec3(.2,.1
       for (let s = sBah + 12, k = 0; s < sHel - 6; s += 19, k++) { const sg = k % 2 ? 1 : -1; R.en(s, sg * 3.6, 0, v); const top = v.y - 2.1; if (top < .8) continue; PZ.push([v.x, top, v.z]); POSTE.push([v.x, top + .04, v.z, R.rumbo(s) - sg * 1.05]); halo(v.x, top - .3, v.z, 1.5, NV[k % 3], 0); }
       const Ip = inst(fusion(T, [[CI(.15, .2, 1, 10).translate(0, -.5, 0), 0x3a3d52, 0]]), mSol, PZ.length), Ic = inst(fusion(T, [[CI(.27, .24, .09, 12).translate(0, -.045, 0), 0x2c2e40, 0], [new T.TorusGeometry(.2, .03, 6, 16).rotateX(Math.PI / 2).translate(0, -.3, 0), 0x22e6ff, 1]]), mSol, PZ.length);
       PZ.forEach((p, k) => { pone(Ip, k, p[0], p[1], p[2], 0, 1, p[1] + 3, 1); pone(Ic, k, p[0], p[1], p[2]); }); zona(Ip, sBah - 260, sHel + 260); zona(Ic, sBah - 260, sHel + 260);
-      for (let k = 0; k < 30; k++) for (let i = 0; i < 20; i++) { const s = sBah + 30 + rnd() * (sHel - sBah - 60), l = (rnd() < .5 ? -1 : 1) * (4 + rnd() * 11); R.en(s, l, 0, v); if (esAgua(v.x, v.z)) { BANCO.push({ s, l, f: rnd(), per: 2 + rnd() * 2, h: 1.4 + rnd() * 2.4, e: 1.2 + rnd() * .9, dir: rnd() < .7 ? 1 : -1, sal: 0 }); break; } } }
+      /* saltos puntuales: cada 45 m o más, uno o dos peces a la vez, cada uno con su lado, su distancia, su tamaño y su arco; junto a un tiburón, solo uno */
+      { const cand = []; for (let k = 0; k < 90; k++) { const s = sBah + 30 + rnd() * (sHel - sBah - 70), l = (rnd() < .5 ? -1 : 1) * (3.2 + rnd() * 9), l2 = l + (rnd() - .5) * 4, av = (9 + rnd() * 7) * (rnd() < .75 ? 1 : -1); if (Math.abs(l2) < 3) continue; R.en(s, l, 0, v); const a = v.clone(), hV = Math.max(2.2, R.en(s, 0, 0).y - 1.1 + rnd() * 2); R.en(s + av, l2, 0, v); if (esAgua(a.x, a.z) && esAgua(v.x, v.z)) cand.push({ s, l, a, b: v.clone(), h: hV, e: 3 + rnd() * 2.6, dur: .95 + hV * .1, ant: 26 + Math.abs(l) * 1.4, u: -1, hecho: 0 }); }
+        cand.sort((x, y) => x.s - y.s); let sU = -1e9; cand.forEach(q => { if (q.s - sU < 45) return; sU = q.s; BANCO.push(q); const par = cand.find(r => r !== q && r.s > q.s + 3 && r.s < q.s + 11 && r.l * q.l < 0); if (par && !PEZ.some(p => Math.abs(p.s - q.s) < 75)) { par.dur = q.dur + .2; BANCO.push(par); } }); }
+    }
     VIVE.push((dt, t, s, corre) => { const I = MOD.banco, on = CIU.visible && s > sBah - 90 && s < sHel + 60; if (MOD.tib) MOD.tib.forEach(q => { if (q.G.visible) q.mx.update(dt * 1.6); }); if (!I) return; I.visible = on; if (!on) return;
-      for (let k = 0; k < BANCO.length; k++) { const q = BANCO[k], ph = (t / q.per + q.f) % 1, u = ph / .5; if (u >= 1) { pone(I, k, 0, -9, 0, 0, 0); q.sal = 0; continue; }
-        R.en(q.s + q.dir * u * 4.5, q.l, 0, v3); pone(I, k, v3.x, -.25 + 4 * u * (1 - u) * q.h, v3.z, R.rumbo(q.s) + (q.dir > 0 ? Math.PI : 0), q.e, q.e, q.e, -Math.atan2(4 * (1 - 2 * u) * q.h, 4.5));
-        if (corre && !q.sal && Math.abs(q.s - s) < 70) { q.sal = 1; chispa(7, v3.x, .1, v3.z, () => [(rnd() - .5) * 2.4, 2.5 + rnd() * 3, (rnd() - .5) * 2.4], [.5, .85, 1], .9, .7, 1, 0); } }
+      for (let k = 0; k < BANCO.length; k++) { const q = BANCO[k], d = q.s - s; if (d > q.ant + 15) q.hecho = 0; if (q.u < 0 && !q.hecho && d <= q.ant && d > q.ant - 14) { q.u = 0; q.hecho = 1; }
+        if (q.u < 0) { pone(I, k, 0, -9, 0, 0, 0); continue; } const u0 = q.u, u = Math.min(u0, 1);
+        v3.lerpVectors(q.a, q.b, u); const dx = q.b.x - q.a.x, dz = q.b.z - q.a.z, hz = Math.hypot(dx, dz); pone(I, k, v3.x, -.3 + 4 * u * (1 - u) * q.h, v3.z, Math.atan2(dx, dz), q.e, q.e, q.e, -Math.atan2(4 * (1 - 2 * u) * q.h, hz)); luz(v3.x, -.3 + 4 * u * (1 - u) * q.h, v3.z, 3, .5, .85, 1);
+        if (corre && u0 === 0 && SN) SN.soplo(.25, 1400, 500, .05, q.l > 0 ? .6 : -.6); if (corre && u0 === 0) chispa(9, q.a.x, .1, q.a.z, () => [(rnd() - .5) * 2.4, 2.5 + rnd() * 3, (rnd() - .5) * 2.4], [.5, .85, 1], .9, .7, 1, 0);
+        q.u += dt / q.dur; if (q.u >= 1) { if (corre) chispa(9, q.b.x, .1, q.b.z, () => [(rnd() - .5) * 2.4, 2.5 + rnd() * 3, (rnd() - .5) * 2.4], [.5, .85, 1], .9, .7, 1, 0); q.u = -1; } }
       I.instanceMatrix.needsUpdate = true; });
 
     /* ---------- interiores: el club y el megabloque. Paredes, suelos y techos propios (por fuera se ven las cáscaras de la ciudad) ---------- */
@@ -864,7 +869,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
     const pezCam = p => (u, o) => { u = cl(u, 0, 1.25); o.lerpVectors(p.a, p.b, u); o.y = -1 + (p.y + 1) * 4 * u * (1 - u); return o; };
     PEZ.forEach(p => { p.f = pezCam(p); });
 
-    const M = { ctrl, dur: DUR, cfg: CFG, est, R, marcas: () => ({ tiburon: PEZ.map(p => p.t0), surtidor: GEI.map(g => R.tDe(g.s - 26)), club: [R.tDe(sKin), R.tDe(sKout)], bloque: [R.tDe(sBin), R.tDe(sBout)], cruza: CRUZA.map(c => R.tDe(c.s - 34)) }),
+    const M = { ctrl, dur: DUR, cfg: CFG, est, R, marcas: () => ({ tiburon: PEZ.map(p => p.t0), peces: BANCO.map(q => R.tDe(q.s - q.ant)), surtidor: GEI.map(g => R.tDe(g.s - 26)), club: [R.tDe(sKin), R.tDe(sKout)], bloque: [R.tDe(sBin), R.tDe(sBout)], cruza: CRUZA.map(c => R.tDe(c.s - 34)) }),
       avanza(dt, Bm) { if (fin) return; tReloj += dt; const corre = !pausa && !acabado, dv = corre ? dt : 0; if (corre) { tt += dt; tVivo += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         donde(tt); const s = est.s, t = tReloj;
         ry.makeRotationY(-yaw); rz.makeRotationZ(-est.ban * .3); mr.copy(mt).multiply(rz).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
