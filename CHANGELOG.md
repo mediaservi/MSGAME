@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v46.0
+- OnRide · **MEVI SKY**:
+  - **Avioneta de frente**: un biplano azul y marfil viene hacia ti por el cielo y te cruza por la derecha, muy cerca. Lo pilota la corredora de MSGAME con gafas de aviadora, cazadora y bufanda roja al viento: levanta el brazo, te saluda y te sigue con la mirada. Motor con cambio de tono al pasar.
+  - **Conejitos de nube** (en lugar de las jirafas): seis nubes de algodón a los lados con conejos de peluche; unos roen zanahorias de gominola que se van acortando y otros brincan en corro como en una cama elástica. Mueven las orejas y te miran al pasar. Zanahorias de gominola gigantes plantadas en las nubes.
+
 ## v45.9
 - OnRide · **salir de un viaje vuelve al menú de OnRide**: Escape, la ✕ (cualquiera de las dos) y el botón «atrás» del mando de la tele ya no sacan al videoclub desde dentro de un viaje, de un vídeo o de una ventana; solo desde el menú de OnRide se sale al cartucho. En las gafas, de un viaje se vuelve a su menú.
 
