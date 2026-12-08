@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '46.5';
+  const VER = '47.7';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -196,9 +196,9 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
     /* golpes sueltos en un punto: ruido filtrado que se apaga (juntas del raíl, rocas, madera que se parte, chispas) */
     const golpe = (o) => { const t = A.currentTime + (o.en || 0), s = A.createBufferSource(); s.buffer = o.grave ? br : nb; const fl = A.createBiquadFilter(); fl.type = o.tipo || 'bandpass'; fl.frequency.setValueAtTime(o.f, t); if (o.f2) fl.frequency.exponentialRampToValueAtTime(o.f2, t + o.dur); fl.Q.value = o.q || 1.4;
       const g = A.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(Math.min(o.vol, 1.1), t + (o.at || .004)); g.gain.exponentialRampToValueAtTime(.0008, t + o.dur); s.connect(fl); fl.connect(g); const p = pan(o.ref || 2.5); pon(p, o.p[0], o.p[1], o.p[2]); sal(g, p, o.rev === undefined ? .5 : o.rev); s.start(t, Math.random() * 1.5); s.stop(t + o.dur + .1); };
-    const bum = (vol_, p, f) => { const t = A.currentTime, o = A.createOscillator(), g = A.createGain(), pp = pan(4); pon(pp, p[0], p[1], p[2]); vol_ = Math.min(vol_, 1.2) * .7; o.frequency.setValueAtTime((f || 110) * 1.7, t); o.frequency.exponentialRampToValueAtTime(62, t + .45); g.gain.setValueAtTime(vol_, t);   /* v43.5 · el bombazo, una octava más arriba y con tope: se oye en altavoz pequeño y no satura */ g.gain.exponentialRampToValueAtTime(.001, t + .7); o.connect(g); sal(g, pp, .7); o.start(t); o.stop(t + .75);
+    const bum = (vol_, p, f) => { const t = A.currentTime, o = A.createOscillator(), g = A.createGain(), pp = pan(4); pon(pp, p[0], p[1], p[2]); vol_ = Math.min(vol_, 1.2) * .7; o.frequency.setValueAtTime((f || 110) * 1.7, t); o.frequency.exponentialRampToValueAtTime(120, t + .45); g.gain.setValueAtTime(vol_, t);   /* v43.5 · el bombazo, una octava más arriba y con tope: se oye en altavoz pequeño y no satura */ g.gain.exponentialRampToValueAtTime(.001, t + .7); o.connect(g); sal(g, pp, .7); o.start(t); o.stop(t + .75);
       golpe({ p, vol: vol_ * .9, f: 380, dur: .4, ref: 4 }); golpe({ p, vol: vol_ * .5, f: 2300, dur: .2, ref: 4 }); };
-    const blup = (vol_, p) => { const t = A.currentTime, o = A.createOscillator(), g = A.createGain(), pp = pan(9); pon(pp, p[0], p[1], p[2]); const f = 45 + Math.random() * 70; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 2.7, t + .13); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol_, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .19); o.connect(g); sal(g, pp, .8); o.start(t); o.stop(t + .22); };
+    const blup = (vol_, p) => { const t = A.currentTime, o = A.createOscillator(), g = A.createGain(), pp = pan(9); pon(pp, p[0], p[1], p[2]); const f = 95 + Math.random() * 110; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 2.7, t + .13); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol_, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .19); o.connect(g); sal(g, pp, .8); o.start(t); o.stop(t + .22); };
     /* gota de agua con eco y campanilla de cristal */
     const tono = (o) => { const t = A.currentTime, os = A.createOscillator(), g = A.createGain(), pp = pan(o.ref || 3); pon(pp, o.p[0], o.p[1], o.p[2]); os.type = 'sine'; os.frequency.setValueAtTime(o.f, t); if (o.f2) os.frequency.exponentialRampToValueAtTime(o.f2, t + o.dur * .3); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.vol, t + (o.at || .005)); g.gain.exponentialRampToValueAtTime(.0006, t + o.dur); os.connect(g); sal(g, pp, o.rev === undefined ? 1.2 : o.rev); os.start(t); os.stop(t + o.dur + .05); };
     const oye = (px, py, pz, fx, fy, fz, ux, uy, uz) => { const l = A.listener; if (l.positionX) { const t = A.currentTime; l.positionX.setValueAtTime(px, t); l.positionY.setValueAtTime(py, t); l.positionZ.setValueAtTime(pz, t); l.forwardX.setValueAtTime(fx, t); l.forwardY.setValueAtTime(fy, t); l.forwardZ.setValueAtTime(fz, t); l.upX.setValueAtTime(ux, t); l.upY.setValueAtTime(uy, t); l.upZ.setValueAtTime(uz, t); } else { l.setPosition(px, py, pz); l.setOrientation(fx, fy, fz, ux, uy, uz); } };
@@ -279,7 +279,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       try { MS = ORMUNDOS.sientaMevi(T, C, MV, { x: u.mevi.x - OX, esc: .7, asiento: u.mevi.y, z: u.mevi.z, barra: { y: u.agarreMevi.y, z: u.agarreMevi.z } }); if (!MS.ok) { MS = null; MV.piv.position.set(u.mevi.x - OX, u.mevi.y - .12, u.mevi.z); MV.piv.scale.setScalar(.7); MV.piv.rotation.y = Math.PI; } } catch (e) { MS = null; } };
     if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) m.quita(); else { m.piv.traverse(o => { if (o.isMesh && o.material && o.material.color) MVm.push(o.material); }); m.piv.position.set(-.33, -.80, -.80); m.piv.scale.set(-.40, .40, .40); m.gira(.25); m.gesto('emocion'); sienta(); } }).catch(() => {});
 
-    const lamparas = [], halos = [], rocasCae = [], tablas = [], ruedas = []; let haloG = null, haloMat = null, criMat = null, lavaMats = [], trozos = [], polvo = null, rayos = null, foco = new T.Vector3(.5, -.58, -1.02);
+    const lamparas = [], halos = [], rocasCae = [], tablas = [], ruedas = []; let cerca = () => {}, haloG = null, haloMat = null, criMat = null, lavaMats = [], trozos = [], polvo = null, rayos = null, foco = new T.Vector3(.5, -.58, -1.02);
     const AUD = { capas: {}, pts: [] };
 
     const carga = (async () => {
@@ -335,18 +335,22 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       const sal = R.de('salto')[0], HU = sal ? [sal.a + 7.5, sal.b - 5.5] : [1e9, 1e9];
       const caida = s => { if (!sal) return null; if (s > HU[0] && s < HU[1]) return null; let u = 0, sg = 1; if (s > sal.a + 2.5 && s <= HU[0]) u = (s - sal.a - 2.5) / (HU[0] - sal.a - 2.5); else if (s >= HU[1] && s < sal.b - 2) { u = 1 - (s - HU[1]) / (sal.b - 2 - HU[1]); sg = -1; u *= .7; } return { dy: -u * u * 2.6, tw: u * u * .5 * sg, u }; };
       /* raíles: perfil barrido a lo largo de la vía (con el andén de detrás) */
-      const railGeo = (lado) => { const pos = [], nor = [], uv = [], idx = [], prof = [[-.035, 0], [.035, 0], [.035, .1], [.06, .1], [.06, .14], [-.06, .14], [-.06, .1], [-.035, .1]]; let tramo = 0;
-        for (let i = 0; i < N; i++) { const c0 = caida(s_(i)); if (!c0) { tramo = 0; continue; }
+      const railGeo = (lado) => { const pos = [], nor = [], uv = [], idx = [], ini = new Uint32Array(N + 1), prof = [[-.035, 0], [.035, 0], [.035, .1], [.06, .1], [.06, .14], [-.06, .14], [-.06, .1], [-.035, .1]]; let tramo = 0;
+        for (let i = 0; i < N; i++) { ini[i] = idx.length; const c0 = caida(s_(i)); if (!c0) { tramo = 0; continue; }
           const c = vA.copy(P[i]).addScaledVector(R.L[i], lado * .55 * (1 + c0.u * .25 * lado)).addScaledVector(up0, c0.dy + (lado > 0 ? c0.dy * .35 : 0)).clone(), base = pos.length / 3, Lr = vB.copy(R.L[i]).applyAxisAngle(R.F[i], c0.tw * lado).clone(), Ur = vC.copy(R.U[i]).applyAxisAngle(R.F[i], c0.tw * lado).clone();
           prof.forEach(([x, y], k) => { const p = c.clone().addScaledVector(Lr, x).addScaledVector(Ur, y); pos.push(p.x, p.y, p.z); nor.push(0, 1, 0); uv.push(k / 8 * .5, s_(i) * .5); });
           if (tramo) for (let k = 0; k < 8; k++) { const a = base - 8 + k, b2 = base - 8 + (k + 1) % 8, c2 = base + k, d2 = base + (k + 1) % 8; idx.push(a, c2, b2, b2, c2, d2); } tramo = 1; }
-        const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g); return g; };
-      [-1, 1].forEach(l => { const m = new T.Mesh(railGeo(l), mRail); m.frustumCulled = false; W.add(m); });
+        const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g); ini[N] = idx.length; g.userData.ini = ini; return g; };
+      /* v47.7 · de los raíles y las traviesas solo se dibuja el trozo cercano (50 m por detrás y 210 por delante): antes iban enteros, 190.000 triángulos en cada fotograma */
+      const railes = [-1, 1].map(l => { const m = new T.Mesh(railGeo(l), [mRail]); m.frustumCulled = false; W.add(m); return m; }), travs = [];
+      const tramoS = (sA, sB) => { const L = R.largo; if (!R.ext || !R.ext.cierra) return [[Math.max(0, sA), Math.min(L, sB)]]; if (sA < 0) return [[sA + L, L], [0, sB]]; if (sB > L) return [[sA, L], [0, sB - L]]; return [[sA, sB]]; };
+      cerca = sv => { const tr = tramoS(sv - 50, sv + 210); railes.forEach(m => { const g = m.geometry, ini = g.userData.ini; g.clearGroups(); tr.forEach(([a, b]) => { const i0 = ini[Math.max(0, Math.min(N, Math.floor(a / R.paso)))], i1 = ini[Math.max(0, Math.min(N, Math.ceil(b / R.paso)))]; if (i1 > i0) g.addGroup(i0, i1 - i0, 0); }); });
+        travs.forEach(o => { o.im.visible = tr.some(([a, b]) => o.b > a && o.a < b); }); };
       /* traviesas */
       /* v44.7 · como en el cartel: tablones gruesos y anchos, de madera oscura y basta, con los cantos comidos y cada uno a su aire */
       const gTrav = new T.BoxGeometry(2.04, .2, .36, 3, 1, 1); { const gp = gTrav.attributes.position, rt = semilla(31); const des = new Map(); for (let i = 0; i < gp.count; i++) { const x = gp.getX(i), y = gp.getY(i), z = gp.getZ(i), k = Math.round(x * 50) + ',' + Math.round(y * 50) + ',' + Math.round(z * 50); let d = des.get(k); if (!d) { d = [Math.abs(x) > 1 ? (rt() - .35) * .16 * Math.sign(x) : (rt() - .5) * .03, y > 0 ? (rt() - .5) * .035 : 0, (rt() - .5) * .07]; des.set(k, d); } gp.setXYZ(i, x + d[0], y + d[1], z + d[2]); } }
-      const ntr = Math.floor(R.largo / .8), trav = inst(cajaUV(gTrav, 1.1), mMadV, ntr); geos.push(trav.geometry); const rs = semilla(7), qT = new T.Quaternion(), eT = new T.Euler();
-      for (let j = 0; j < ntr; j++) { const i = ix(j * .8), c0 = caida(s_(i)); if (!c0) continue; marco(i); qM.setFromRotationMatrix(mb); if (c0.u > 0) qM.multiply(new T.Quaternion().setFromEuler(new T.Euler(c0.u * .5 * (rs() - .3), (rs() - .5) * c0.u, c0.tw * 2 + (rs() - .5) * c0.u)));
+      const ntr = Math.floor(R.largo / .8), gTr = cajaUV(gTrav, 1.1), NTR = 150; geos.push(gTr); let trav = null; const rs = semilla(7), qT = new T.Quaternion(), eT = new T.Euler();
+      for (let j = 0; j < ntr; j++) { if (!(j % NTR)) { trav = inst(gTr, mMadV, NTR); travs.push({ im: trav, a: j * .8, b: (j + NTR) * .8 }); } const i = ix(j * .8), c0 = caida(s_(i)); if (!c0) continue; marco(i); qM.setFromRotationMatrix(mb); if (c0.u > 0) qM.multiply(new T.Quaternion().setFromEuler(new T.Euler(c0.u * .5 * (rs() - .3), (rs() - .5) * c0.u, c0.tw * 2 + (rs() - .5) * c0.u)));
         qM.multiply(qT.setFromEuler(eT.set(0, (rs() - .5) * .09 + (rs() < .5 ? Math.PI : 0), 0))); pone(trav, P[i].x + (rs() - .5) * .04, P[i].y - .105 + c0.dy * 1.1, P[i].z, qM, 1 + (rs() - .5) * .1, 1, .9 + rs() * .2); }
       /* v45.3 · EL APOYO DE LA VÍA. Antes era una cinta de grava de ancho fijo a la altura de la vía: donde el suelo quedaba más bajo se veía flotar, como pegada encima.
          Ahora se mide el suelo de verdad a cada metro y a cada lado: la grava es un terraplén cuyo talud baja hasta tocar tierra; donde el suelo se va (más de 1,3 m),
@@ -387,7 +391,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
                 if (antM[l]) { viga(larg, antM[l], c, 1); viga(larg, antM[l].clone().addScaledVector(up0, -.3), c.clone().addScaledVector(up0, -.3), 1); }
                 if (!antM[l] || !(j % 2)) { const a = c.clone().addScaledVector(R.L[i], sd * .2).addScaledVector(up0, .2), d = fondo(a, zn); viga(postes, a, a.clone().addScaledVector(up0, -d - .2).addScaledVector(lat, sd * Math.min(1.2, d * .05)), .8); }
                 antM[l] = c; } } }
-          [postes, riost, larg].forEach(o => { o.instanceMatrix.needsUpdate = true; }); }
+          [postes, riost, larg].forEach(o => { o.instanceMatrix.needsUpdate = true; let zM = -1e9; const mm = new T.Matrix4(); for (let k = 0; k < o.count; k++) { o.getMatrixAt(k, mm); zM = Math.max(zM, mm.elements[14]); } if (R.isla && zM < 30) soloDentro.push(o); }); }
         SUE.fin(); };
 
       /* ---------- caballetes de madera donde la vía va en el aire (gran sala y cascada) ---------- */
@@ -567,16 +571,16 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
     })().catch(e => { console.warn('volcán', e); ctrl.dispatchEvent(new Event('error')); });
 
     function montaSonido() { if (!SN || !R || AUD.hecho) return; AUD.hecho = 1; const c = AUD.capas, HC = R.hall.c, Lv = R.lava, cs = R.cascada, P = SN.pan, at = (p, x, y, z) => { SN.pon(p, x, y, z); return p; };
-      c.retumbo = SN.capa(SN.br, 'lowpass', 170, .7, null, .15); c.viento = SN.capa(SN.nb, 'bandpass', 650, .45, null, .1); c.volcan = SN.capa(SN.br, 'lowpass', 130, .9, null, .3);
+      c.retumbo = SN.capa(SN.br, 'lowpass', 340, .7, null, .15);   /* v47.7 · con el paso alto común de 100 Hz los graves de antes no se oían: todos los fondos graves suben una octava */ c.viento = SN.capa(SN.nb, 'bandpass', 650, .45, null, .1); c.volcan = SN.capa(SN.br, 'lowpass', 260, .9, null, .3);
       c.rod = SN.capaM('rod', B + 'musica/amb-ruedas.m4a' + q); SN.carga('clac', B + 'musica/fx-clac.m4a' + q); SN.carga('chof', B + 'musica/fx-chapuzon.m4a' + q); SN.carga('loros', B + 'musica/fx-loros.m4a' + q); SN.carga('murc', B + 'musica/fx-murcielagos.m4a' + q);
       c.rI = SN.capa(SN.br, 'lowpass', 420, .8, P(1.2, .6), .25); c.rD = SN.capa(SN.br, 'lowpass', 420, .8, P(1.2, .6), .25); c.chir = SN.capa(SN.nb, 'bandpass', 3200, 11, P(1.2, .6), .5); c.roca = SN.capa(SN.br, 'lowpass', 800, .7, P(1.2, .6), .4);
-      c.lago = [[-22, -8], [24, 18], [2, -30], [30, -18]].map(([x, z]) => SN.capa(SN.br, 'lowpass', 170, .8, at(P(16, 1), HC[0] + x, Lv + 1, HC[2] + z), .6));
-      c.casc = SN.capa(SN.nb, 'lowpass', 520, .5, at(P(9, 1.1), cs.x, cs.y0 + 6, cs.z), .7); c.casc2 = SN.capa(SN.br, 'lowpass', 120, .8, at(P(9, 1.1), cs.x, cs.y0 + 1, cs.z), .7);
+      c.lago = [[-22, -8], [24, 18], [2, -30], [30, -18]].map(([x, z]) => SN.capa(SN.br, 'lowpass', 340, .8, at(P(16, 1), HC[0] + x, Lv + 1, HC[2] + z), .6));
+      c.casc = SN.capa(SN.nb, 'lowpass', 520, .5, at(P(9, 1.1), cs.x, cs.y0 + 6, cs.z), .7); c.casc2 = SN.capa(SN.br, 'lowpass', 240, .8, at(P(9, 1.1), cs.x, cs.y0 + 1, cs.z), .7);
       const rio = R.rio[Math.floor(R.rio.length / 2)]; c.rio = SN.capa(SN.nb, 'bandpass', 900, .6, at(P(4, 1.2), rio[0], rio[1], rio[2]), .5);
       const gr = R.cavs.filter(v => v.id === 'gruta')[0]; AUD.gruta = gr.c;
       /* la isla: rompiente, cascada de la laguna, brisa en las palmeras y el fuego de los ojos de la gran cara */
-      if (R.isla) { const I = R.isla, L = I.laguna, C2 = I.cascada; c.mar = SN.capa(SN.nb, 'lowpass', 620, .4, null, 0); c.mar2 = SN.capa(SN.br, 'lowpass', 150, .7, null, 0); c.brisa = SN.capa(SN.nb, 'bandpass', 2600, .5, null, 0);
-        c.cascE = SN.capa(SN.nb, 'lowpass', 1100, .5, at(P(11, 1.1), C2.x + 6, L.y + 3, C2.z), 0); c.cascE2 = SN.capa(SN.br, 'lowpass', 160, .8, at(P(11, 1.1), C2.x + 8, L.y, C2.z), 0);
+      if (R.isla) { const I = R.isla, L = I.laguna, C2 = I.cascada; c.mar = SN.capa(SN.nb, 'lowpass', 620, .4, null, 0); c.mar2 = SN.capa(SN.br, 'lowpass', 300, .7, null, 0); c.brisa = SN.capa(SN.nb, 'bandpass', 2600, .5, null, 0);
+        c.cascE = SN.capa(SN.nb, 'lowpass', 1100, .5, at(P(11, 1.1), C2.x + 6, L.y + 3, C2.z), 0); c.cascE2 = SN.capa(SN.br, 'lowpass', 320, .8, at(P(11, 1.1), C2.x + 8, L.y, C2.z), 0);
         c.ojos = SN.capa(SN.br, 'lowpass', 420, .7, at(P(7, 1.2), 0, I.ojos[0][1], I.ojos[0][2] + 1), .1); } }
 
     /* ---------- reloj del viaje (se maneja como un <video>) ---------- */
@@ -617,6 +621,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         /* solo se dibuja lo que puede verse desde este tramo */
         const enSala = zona === 1, cercaSala = R.zona[cl(i + 150, 0, R.N - 1)] === 1 || R.zona[cl(i - 60, 0, R.N - 1)] === 1 || enSala, cercaCasc = R.zona[cl(i + 200, 0, R.N - 1)] === 3 || R.zona[cl(i - 50, 0, R.N - 1)] === 3 || zona === 3;
         { const e = st.s < S0E - 130 || st.s > S1E + 150; if (e !== enIsla) { enIsla = e; for (let k = 0; k < soloDentro.length; k++) soloDentro[k].visible = !e; } }
+        cerca(st.s);
         const dentro = st.s > S0E - 130; for (let k = 0; k < trozos.length; k++) { const z = trozos[k]; z.o.visible = dentro && ((z.sala && cercaSala) || (z.casc && cercaCasc) || (z.b > st.s - 75 && z.a < st.s + 95)); }
         UG.uLado.value = st.s > S0E + 250 ? 1 : 0;
         /* explosiones: géiseres del lago, el reventón del falso final, el fuego que persigue por el tubo y la erupción al salir */
@@ -626,13 +631,13 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
           const ex = R.de('explosion')[0], lan = R.de('lanza')[0];
           if (ex) { if (st.s > ex.a - 34 && st.s < ex.a) { tiembla = Math.max(tiembla, .1 + .55 * ss(ex.a - 34, ex.a, st.s)); if (SN && Math.random() < dt * 2.2) SN.golpe({ p: [pos.x + rnd(-6, 6), pos.y - 2, pos.z + rnd(-6, 6)], vol: .8, f: 130, dur: .9, grave: 1, tipo: 'lowpass', ref: 6 }); }
             if (st.s >= ex.a && !EVS.expl) { EVS.expl = 1; tiembla = 1.2; if (MV) MV.gesto('sorpresa'); const b = v2.copy(pos).addScaledVector(fw, -11); for (let j = 0; j < 12; j++) { v1.copy(b).addScaledVector(fw, -j * 1.3); v1.x += rnd(-2.4, 2.4); v1.y += rnd(-1.2, 2.2); v1.z += rnd(-2.4, 2.4); FGO(v1, 5 + Math.random() * 4, .9 + Math.random() * .7, .25); }
-              if (SN) { [0, .16, .42].forEach((en, j) => setTimeout(() => { if (SN && !fin) SN.bum(1.9 - j * .3, [b.x, b.y, b.z], 60 + j * 25); }, en * 1000)); SN.golpe({ p: [b.x, b.y, b.z], vol: 1.6, f: 1400, f2: 120, dur: 2.2, ref: 9, tipo: 'lowpass' }); } chispa(26, 0, .6, 1.6); } }
+              if (SN) { [0, .16, .42].forEach((en, j) => setTimeout(() => { if (SN && !fin) SN.bum(1.9 - j * .3, [b.x, b.y, b.z], 90 + j * 30); }, en * 1000)); SN.golpe({ p: [b.x, b.y, b.z], vol: 1.6, f: 1400, f2: 120, dur: 2.2, ref: 9, tipo: 'lowpass' }); } chispa(26, 0, .6, 1.6); } }
           if (lan && st.s > lan.a + 2 && st.s < lan.b + 40) { tFg -= dt; const u = (st.s - lan.a) / (lan.b - lan.a), dis = 26 - 15 * ss(.1, .9, u), afuera = st.s > lan.b;      /* la lengua de fuego sube detrás; al salir, revienta por la boca del tubo */
             if (tFg <= 0) { tFg = .07; const i2 = cl(Math.round((afuera ? lan.b - 3 : st.s - dis) / R.paso), 0, R.N - 1), q = R.P[i2]; v1.set(q.x + rnd(-1.8, 1.8), q.y + 1.4 + rnd(-1.2, 1.6), q.z + rnd(-1.8, 1.8)); if (afuera) v1.addScaledVector(R.F[i2], rnd(0, 9)); FGO(v1, afuera ? 5 + Math.random() * 5 : 4.5 + Math.random() * 3.5, .7 + Math.random() * .5, afuera ? 1.4 : .3, afuera ? 0 : 1); }
             if (!afuera) { if (Math.random() < dt * 30) chispa(2, rnd(-.7, .7), .9, 1.3); tiembla = Math.max(tiembla, .5); } }
           if (S1E < 1e8 && st.s > R.largo - 7 && !EVS.fin) { EVS.fin = 1; tiembla = 1.2; if (MV) MV.gesto('aplaude'); if (SN) { const vc = R.isla.volcan; [0, .25, .6, 1.1].forEach((en, j) => setTimeout(() => { if (SN && !fin) SN.bum(2 - j * .3, [vc[0], vc[1], vc[2]], 50 + j * 20); }, en * 1000)); } }   /* el remate: la gran explosión al llegar */
           /* fuera, el volcán entra en erupción: truenos graves desde el cráter */
-          if (st.s > S1E && SN && (tErup -= dt) <= 0) { tErup = (st.s > S1E + 230 ? 4.5 : 1.6) + Math.random() * (st.s > S1E + 230 ? 5 : 2.4); const vc = R.isla.volcan; SN.bum(1.6, [vc[0], vc[1], vc[2]], 55); SN.golpe({ p: [vc[0], vc[1], vc[2]], vol: 1.4, f: 300, dur: 2.4, grave: 1, tipo: 'lowpass', ref: 60, rev: 0 }); tiembla = Math.min(1.2, tiembla + .12); } }
+          if (st.s > S1E && SN && (tErup -= dt) <= 0) { tErup = (st.s > S1E + 230 ? 4.5 : 1.6) + Math.random() * (st.s > S1E + 230 ? 5 : 2.4); const vc = R.isla.volcan; SN.bum(1.6, [vc[0], vc[1], vc[2]], 90); SN.golpe({ p: [vc[0], vc[1], vc[2]], vol: 1.4, f: 300, dur: 2.4, grave: 1, tipo: 'lowpass', ref: 60, rev: 0 }); tiembla = Math.min(1.2, tiembla + .12); } }
         fgK = Math.max(0, fgK - dt * fgK * 3.2 - dt * .4); UG.uFg.value.set(fgP.x, fgP.y, fgP.z, fgK * (.72 + .16 * Math.sin(T0 * 31) + .12 * Math.sin(T0 * 12.7 + 1.3) * Math.sin(T0 * 5.1)));
         UHUMO.value += ((zona >= 5 ? .30 : .014) - UHUMO.value) * Math.min(1, dt * 2); if (ISLA) ISLA.avanza(st, dt, T0, zona, expo, fgK, pausa);
         /* luz ambiente del tramo: exposición (como el ojo, se adapta), niebla y luces de Mevi */
