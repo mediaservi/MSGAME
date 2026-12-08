@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v44.2
+- OnRide · **MADMINE**, los detalles que faltaban de su cartel:
+  - **Repisas de roca**: los topos mineros ya no están en tarimas de madera, sino en repisas de roca que salen de la pared.
+  - **Cuerdas en los entibados**: amarres de cuerda en lo alto de los postes y cuerdas con comba entre ellos.
+  - **Dinamita**: mazos de cartuchos atados con la mecha chispeando, junto a cada topo y por el suelo de la galería antes del barreno.
+
 ## v44.1
 - OnRide · **CYBERTRIP**, segunda versión tras la revisión:
   - **Recorrido con mucha más acción** (3 km, 197 s): subida a una cima y caída a la avenida, dos lanzamientos, vuelta y media en espiral al globo de la plaza rozando los edificios, brincos por el mercado, salto sobre la bahía y la espiral de la megatorre.
