@@ -579,7 +579,7 @@ def lantern(loc, iron, glow, part=None, s=1.0, hang=False, w=1.3):
     k = dict(part=part, w=w)
     obs = []
     obs.append(lathe([(.0, 0), (.05 * s, 0), (.056 * s, .008 * s), (.056 * s, .04 * s), (.045 * s, .052 * s), (.024 * s, .058 * s), (.024 * s, .072 * s), (.03 * s, .076 * s), (.03 * s, .084 * s)], (x, y, z), mat=iron, n=18, name='farol_base', **k))
-    obs.append(lathe([(.027 * s, .084 * s), (.04 * s, .105 * s), (.046 * s, .135 * s), (.04 * s, .17 * s), (.026 * s, .192 * s)], (x, y, z), mat=glow, n=18, name='farol_globo', sharp=0, **k))
+    if glow is not None: obs.append(lathe([(.027 * s, .084 * s), (.04 * s, .105 * s), (.046 * s, .135 * s), (.04 * s, .17 * s), (.026 * s, .192 * s)], (x, y, z), mat=glow, n=18, name='farol_globo', sharp=0, **k))
     obs.append(lathe([(.03 * s, .19 * s), (.032 * s, .2 * s), (.022 * s, .212 * s), (.022 * s, .228 * s), (.036 * s, .232 * s), (.03 * s, .246 * s), (.012 * s, .255 * s), (0, .256 * s)], (x, y, z), mat=iron, n=18, name='farol_tapa', **k))
     for sx in (-1, 1):
         obs.append(pipe([(x + sx * .05 * s, y, z + .045 * s), (x + sx * .066 * s, y, z + .06 * s), (x + sx * .066 * s, y, z + .2 * s), (x + sx * .03 * s, y, z + .222 * s)], .0055 * s, .02 * s, iron, n=6, fn=3, name='farol_tubo', **k))

@@ -196,7 +196,8 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
       carro.add(g); vagon = g; };
     /* v42.7 · la vagoneta nueva (ORMUNDOS.vehiculo, onride-vehiculos.js); si no carga, la común de antes */
     const pideVagon = () => ORMUNDOS.vehiculo ? ORMUNDOS.vehiculo(T, 'madmine', { raiz, R: op.R, envInt: .45 }).catch(e => { console.warn('MADMINE · vagoneta nueva', e); if (!ORMUNDOS.vagoneta) throw e; return ORMUNDOS.vagoneta(T, { raiz, R: op.R, lampara: true }); }) : ORMUNDOS.vagoneta(T, { raiz, R: op.R, lampara: true });
-    if (ORMUNDOS.vehiculo || ORMUNDOS.vagoneta) pideVagon().then(G => { if (fin) { G.userData.quita && G.userData.quita(); return; } carro.add(G); vagon = G; ruedas = G.userData.avanza ? [] : G.userData.ruedas || []; reSienta();
+    if (ORMUNDOS.vehiculo || ORMUNDOS.vagoneta) pideVagon().then(G => { if (fin) { G.userData.quita && G.userData.quita(); return; } carro.add(G); vagon = G; G.userData.mundo = W;   /* v46.3 · el candil se balancea con el movimiento real: aquí se mueve el mundo, no la vagoneta */
+      ruedas = G.userData.avanza ? [] : G.userData.ruedas || []; reSienta();
       { const ya = new Set(); G.traverse(o => { if (o.isMesh && o.material.isMeshStandardMaterial && !ya.has(o.material)) { ya.add(o.material); ilum(o.material, { cart: 1 }); } }); } if (G.userData.luz) { G.userData.luz.intensity = 0; } }).catch(e => { console.warn('vagoneta común', e); if (!fin) vagonPropio(); });
     else vagonPropio();
 
