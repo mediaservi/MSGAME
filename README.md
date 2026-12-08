@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v44.9 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v45.0 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v44.9)
+## Cambios de la versión actual (v45.0)
 
-- OnRide · **cada viaje enseña su logo** arriba a la izquierda en vez del nombre escrito (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY y HOLIDAY WORLD), sin tapar el botón ✕ de salir; y los carteles de MEVI SKY y el horizontal de CYBERTRIP llevan ya el filo dorado.
+- OnRide · **VULKAN**: el buggy sale tal cual es su modelo, sin las dos máscaras añadidas en el capó de cara al pasajero.
+- (v44.9) OnRide · **cada viaje enseña su logo** arriba a la izquierda en vez del nombre escrito (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY y HOLIDAY WORLD), sin tapar el botón ✕ de salir; y los carteles de MEVI SKY y el horizontal de CYBERTRIP llevan ya el filo dorado.
 - (v44.8) OnRide · **CYBERTRIP**: los peces de la bahía saltan de cabeza, solo en momentos puntuales y como mucho dos a la vez, cada uno con su trayectoria y su tamaño.
 - (v44.7) OnRide · **VULKAN** con el ambiente de su cartel: atardecer morado y naranja, volcán en erupción todo el viaje (humo oscuro, bombas con estela, coladas por el cono), ríos de lava a los lados de la vía entre roca negra agrietada, vía de tablones gruesos sobre grava volcánica con ascuas, chispas en las curvas, tallas tiki con ojos y boca encendidos, más antorchas y selva, pavesas que cruzan por delante, peces que saltan solo a ratos (dos como mucho) y mariposas nuevas de alas dibujadas.
 - (v44.6) OnRide: el buggy de **VULKAN** ya no lleva las dos antorchas delanteras; delante se ven las máscaras tiki del capó.
