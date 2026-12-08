@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v47.6
+OnRide MEVI SKY más ligero para las gafas: globos, cometas, pájaros y conejitos de nube se dibujan por lotes (casi la mitad de llamadas de dibujo), nubes agrupadas y menos triángulos en patas, conejos lejanos y pompas
+
 ## v47.5
 - OnRide · **WILD WATERS**, segunda ronda de aligerado:
   - De media se dibujan 213 mallas (eran 240 y, al empezar, 318) y 533 k triángulos (eran 565 k y 776 k).
