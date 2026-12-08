@@ -215,6 +215,19 @@
    "hasta": null,
    "vol": 0.35,
    "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    27.9
+   ],
+   "f": "amb-banjo.m4a",
+   "dur": 27.9,
+   "desde": -3.5,
+   "hasta": null,
+   "vol": 0.6,
+   "o": "buzón FX",
+   "nota": "banjo de la estación al llegar (sigue sonando mientras esperas)"
   }
  ],
  "fx": [

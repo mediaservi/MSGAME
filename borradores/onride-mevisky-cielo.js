@@ -235,7 +235,7 @@
     const NC = 150, gCf = new T.PlaneGeometry(.085, .05), mCf = new T.MeshBasicMaterial({ side: T.DoubleSide }), iCf = new T.InstancedMesh(gCf, mCf, NC), CF = []; basura.push(gCf, mCf); iCf.frustumCulled = false; iCf.visible = false; c.C.add(iCf);
     { const rc = semilla(77), PAL = [0xff4d6d, 0xffc21a, 0x4dd0ff, 0x7be36a, 0xb48cff, 0xffffff, 0xff8a3c].map(h => K(h)); for (let i = 0; i < NC; i++) { CF.push({ x: (rc() - .5) * 5.5, y: -.2 + rc() * 2.6, z: -1.2 - rc() * 13, vy: .35 + rc() * .5, f: rc() * 30, w: 3 + rc() * 6 }); iCf.setColorAt(i, PAL[i % PAL.length]); } }
     let tCf = -1, sAnt = 0;
-    const mueveConfeti = (dt, reloj, vivo, est, SN) => { if (sAnt < c.sArco && est.s >= c.sArco && est.s - sAnt < 30) { tCf = 0; if (SN && vivo) SN.toca('magia', .2, 0, 1.2); } sAnt = est.s; if (tCf < 0) { if (iCf.visible) iCf.visible = false; return; }
+    const mueveConfeti = (dt, reloj, vivo, est, SN) => { if (sAnt < c.sArco && est.s >= c.sArco && est.s - sAnt < 30) { tCf = 0; if (SN && vivo) { if (SN.arcoiris) SN.arcoiris(0); else SN.toca('magia', .2, 0, 1.2); } } sAnt = est.s; if (tCf < 0) { if (iCf.visible) iCf.visible = false; return; }
       tCf += dt; if (tCf > 5.5) { tCf = -1; return; } iCf.visible = true; const vel = Math.max(4, est.v || 0) * .55;
       CF.forEach((p, i) => { const z = p.z + tCf * vel, y = p.y - tCf * p.vy, a = reloj * p.w + p.f; o3.position.set(p.x + Math.sin(a * .4) * .18, y + Math.sin(a * .7) * .05, z); o3.rotation.set(a, a * .7, a * .3); o3.scale.setScalar(z > 1.5 || y < -1.1 ? 0 : 1); o3.updateMatrix(); iCf.setMatrixAt(i, o3.matrix); }); iCf.instanceMatrix.needsUpdate = true; };
 

@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '47.4', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '48.2', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: ID, espera: 5, OJO: 1.45, GALIBO: { lado: 1.25, alto: 2.3 } };
@@ -297,17 +297,23 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
       const MUS = { mansion: { e: [0, 3, 7, 8, 7, 3, 10, 7], b: 110, t: 'triangle', c: .42, v: .05 }, cementerio: { e: [0, 3, 6, 7, 10, 7, 6, 3], b: 98, t: 'sawtooth', c: .36, v: .028 }, puertas: { e: [0, 7, 12, 14, 12, 7, 5, 7], b: 130.8, t: 'sine', c: .5, v: .06 },
         navidad: { e: [0, 4, 7, 12, 16, 12, 7, 4, 5, 9, 12, 17, 12, 9, 7, 2], b: 392, t: 'sine', c: .24, v: .05, camp: 1 }, pascua: { e: [0, 4, 7, 9, 12, 9, 7, 4, 2, 5, 9, 12], b: 293.7, t: 'triangle', c: .2, v: .05 }, valentin: { e: [0, 4, 7, 11, 12, 11, 7, 4, 5, 9, 12, 16], b: 261.6, t: 'sine', c: .46, v: .055 },
         patricio: { e: [0, 2, 4, 7, 9, 7, 4, 2, 0, 4, 7, 12, 9, 7, 4, 2], b: 293.7, t: 'square', c: .15, v: .022 }, cosecha: { e: [0, 3, 5, 7, 10, 7, 5, 3, 0, 5, 7, 12], b: 196, t: 'triangle', c: .3, v: .05 }, fuegos: { e: [0, 4, 7, 12, 7, 4, 5, 9, 12, 17, 12, 9, 7, 11, 14, 19], b: 261.6, t: 'square', c: .17, v: .022 } };
+      /* v48 · grabaciones del Buzón FX (packs/onride/holidayworld/musica/): caldero, risa de bruja, órgano, puerta mágica y fuegos; mientras no llegan, suena la síntesis */
+      const GB = {}, GD = raiz + 'packs/onride/holidayworld/musica/'; ['amb-caldero', 'fx-risa', 'fx-organo', 'fx-portal', 'fx-cohete-1', 'fx-cohete-2', 'fx-cohete-3', 'fx-cohete-4']
+        .forEach(n => fetch(GD + n + '.m4a').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { if (!b) return; GB[n] = b; if (n === 'amb-caldero' && A.state !== 'closed') { const s = A.createBufferSource(); s.buffer = b; s.loop = true; s.connect(cal); s.start(); } }).catch(() => {}));
+      const cal = A.createGain(); cal.gain.value = 0; cal.connect(sal);
+      const gr = (n, vol, p, vel) => { const b = GB[n]; if (!b || A.state !== 'running') return false; const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = vel || 1; g.gain.value = vol; s.connect(g); g.connect(pan(p)); s.start(); return true; };
+      let tOrg = -99;
       let mus = null, iMus = 0, tMus = 0, conMusica = !window.ORMUSICA;   /* con la emisora de OnRide sonando, la caja de música propia calla */
       const X = { A, nota, soplo, set musica(v) { conMusica = v; },
         fx(n, p, v, vel) { const b = BUF[n]; if (!b) return; const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = vel || 1; g.gain.value = v === undefined ? .5 : v; s.connect(g); g.connect(pan(p)); s.start(); },
-        zona(id) { if (mus !== MUS[id]) { mus = MUS[id] || null; iMus = 0; } },
-        tic(dt, v, enPortal) { const k = cl(v / 11, 0, 1); rod.g.gain.setTargetAtTime(.02 + .09 * k, A.currentTime, .1); rod.fl.frequency.setTargetAtTime(140 + 260 * k, A.currentTime, .1); vie.g.gain.setTargetAtTime(k * k * .1, A.currentTime, .15); vie.fl.frequency.setTargetAtTime(400 + 900 * k, A.currentTime, .15); amb.g.gain.setTargetAtTime(enPortal ? .07 : .015, A.currentTime, .3);
+        zona(id) { if (mus !== MUS[id]) { if (mus) gr('fx-portal', .35, 0); mus = MUS[id] || null; iMus = 0; } },
+        tic(dt, v, enPortal) { const k = cl(v / 11, 0, 1), gc = !!GB['amb-caldero']; rod.g.gain.setTargetAtTime(gc ? 0 : .02 + .09 * k, A.currentTime, .1); cal.gain.setTargetAtTime(gc ? .14 + .22 * k : 0, A.currentTime, .15); rod.fl.frequency.setTargetAtTime(140 + 260 * k, A.currentTime, .1); vie.g.gain.setTargetAtTime(k * k * .1, A.currentTime, .15); vie.fl.frequency.setTargetAtTime(400 + 900 * k, A.currentTime, .15); amb.g.gain.setTargetAtTime(enPortal ? .07 : .015, A.currentTime, .3);
           if (mus && conMusica && (tMus -= dt) <= 0) { tMus += mus.c; const n = mus.e[iMus % mus.e.length], f = mus.b * Math.pow(2, n / 12), ac = iMus % 4 === 0; nota(f, mus.v * (ac ? 1.25 : .8) * (enPortal ? .3 : 1), mus.c * 2.6, mus.t, Math.sin(iMus * .7) * .4, .008); if (ac) nota(mus.b / 2 * Math.pow(2, mus.e[(iMus >> 2) * 4 % mus.e.length] > 6 ? 5 / 12 : 0), mus.v * .9, mus.c * 4, 'sine', 0, .02); if (mus.camp && iMus % 8 === 4) nota(f * 2, mus.v * .6, 1.2, 'sine', .5, .004); iMus++; } },
-        petardo(x, y, z) { const d = Math.hypot(x - posV.x, y - posV.y, z - posV.z), v = cl(26 / (d + 12), .04, .5); const dx = x - posV.x, dz = z - posV.z; const p = cl((dx * sd.x + dz * sd.z) / (d + 1), -1, 1); setTimeout(() => { if (!fin && A.state === 'running') { soplo(v, 1200, 160, .7, p, .6, 'bandpass'); nota(150, v * .6, .3, 'sine', p, .004, 105); soplo(v * .35, 5000, 1800, 1.1, p, 1.2); } }, Math.min(900, d * 2.9)); },
+        petardo(x, y, z) { const d = Math.hypot(x - posV.x, y - posV.y, z - posV.z), v = cl(26 / (d + 12), .04, .5); const dx = x - posV.x, dz = z - posV.z; const p = cl((dx * sd.x + dz * sd.z) / (d + 1), -1, 1); setTimeout(() => { if (!fin && A.state === 'running' && gr('fx-cohete-' + (1 + Math.floor(Math.random() * 4)), Math.min(.4, v * .9), p, .92 + Math.random() * .16)) return; if (!fin && A.state === 'running') { soplo(v, 1200, 160, .7, p, .6, 'bandpass'); nota(150, v * .6, .3, 'sine', p, .004, 105); soplo(v * .35, 5000, 1800, 1.1, p, 1.2); } }, Math.min(900, d * 2.9)); },
         silbido(p) { nota(700, .05, .9, 'sine', p, .05, 2400); },
         campana(f, v, p) { [1, 2.76, 5.4, 8.9].forEach((h, k) => nota(f * h, (v || .1) / (k + 1), 2.2 / (k + 1) + .4, 'sine', p, .003)); },
-        organo(notas, v, p) { notas.forEach(f => { nota(f, v, 2.6, 'sawtooth', p, .08); nota(f * 2, v * .5, 2.6, 'square', p, .08); }); },
-        risa(p) { for (let k = 0; k < 6; k++) setTimeout(() => { if (!fin) nota(520 - k * 38 + Math.random() * 30, .05, .16, 'sawtooth', p, .01, 300 - k * 20); }, k * 130); },
+        organo(notas, v, p) { if (GB['fx-organo']) { if (A.currentTime - tOrg > 17.5 && gr('fx-organo', .2, p)) tOrg = A.currentTime; return; } notas.forEach(f => { nota(f, v, 2.6, 'sawtooth', p, .08); nota(f * 2, v * .5, 2.6, 'square', p, .08); }); },
+        risa(p) { if (gr('fx-risa', .35, p, .95 + Math.random() * .1)) return; for (let k = 0; k < 6; k++) setTimeout(() => { if (!fin) nota(520 - k * 38 + Math.random() * 30, .05, .16, 'sawtooth', p, .01, 300 - k * 20); }, k * 130); },
         aullido(p) { nota(180, .07, 2.4, 'sine', p, .5, 420); soplo(.05, 500, 900, 2.4, p, 4); },
         latido() { nota(130, .16, .2, 'sine', 0, .01, 110); setTimeout(() => { if (!fin) nota(120, .12, .24, 'sine', 0, .01, 104); }, 260); },
         pausa(p) { try { p ? A.suspend() : A.resume(); } catch (e) {} }, para() { try { sal.gain.setTargetAtTime(0, A.currentTime, .15); setTimeout(() => { try { A.close(); } catch (e) {} }, 500); } catch (e) {} } };

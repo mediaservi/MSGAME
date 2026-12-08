@@ -56,8 +56,9 @@
    "nota": "entras en el club"
   },
   {
-   "f": "fx-laser.m4a",
-   "dur": 2.382,
+   "f": "fx-laserzap.m4a",
+   "dur": 1.51,
+   "o": "buzón FX",
    "en": 45.2,
    "vol": 0.3,
    "nota": "láseres del club"
@@ -70,8 +71,9 @@
    "nota": "confeti"
   },
   {
-   "f": "fx-laser.m4a",
-   "dur": 2.382,
+   "f": "fx-laserzap.m4a",
+   "dur": 1.51,
+   "o": "buzón FX",
    "en": 48.4,
    "vol": 0.3
   },
@@ -168,14 +170,15 @@
   {
    "lazo": [
     0,
-    10.5
+    28.57
    ],
-   "f": "amb-gentio.m4a",
-   "dur": 10.5,
+   "f": "amb-club.m4a",
+   "dur": 28.57,
    "desde": 42.6,
    "hasta": 54,
-   "vol": 0.42,
-   "nota": "el club"
+   "vol": 0.75,
+   "o": "buzón FX",
+   "nota": "el club (Buzón FX)"
   },
   {
    "lazo": [
@@ -185,9 +188,97 @@
    "f": "amb-gentio.m4a",
    "dur": 10.5,
    "desde": 58,
-   "hasta": 98,
+   "hasta": 82.7,
    "vol": 0.26,
-   "nota": "plaza, megabloque y mercado"
+   "nota": "plaza"
+  },
+  {
+   "lazo": [
+    0,
+    28.0
+   ],
+   "f": "amb-recreativo.m4a",
+   "dur": 28.0,
+   "desde": 83.5,
+   "hasta": 92,
+   "vol": 0.7,
+   "o": "buzón FX",
+   "nota": "recreativos del megabloque"
+  },
+  {
+   "lazo": [
+    0,
+    39.15
+   ],
+   "f": "amb-cocina.m4a",
+   "dur": 39.15,
+   "desde": 88,
+   "hasta": 99,
+   "vol": 0.65,
+   "o": "buzón FX",
+   "nota": "casa de comidas del mercado"
+  },
+  {
+   "lazo": [
+    0,
+    57.0
+   ],
+   "f": "amb-ciudad.m4a",
+   "dur": 57.0,
+   "desde": 15.6,
+   "hasta": 43,
+   "vol": 0.5,
+   "o": "buzón FX",
+   "nota": "ciudad de noche"
+  },
+  {
+   "lazo": [
+    0,
+    57.0
+   ],
+   "f": "amb-ciudad.m4a",
+   "dur": 57.0,
+   "desde": 54,
+   "hasta": 119.5,
+   "vol": 0.45,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    57.0
+   ],
+   "f": "amb-ciudad.m4a",
+   "dur": 57.0,
+   "desde": 127,
+   "hasta": 186,
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    7.05
+   ],
+   "f": "amb-neon.m4a",
+   "dur": 7.05,
+   "desde": 22,
+   "hasta": 42.6,
+   "vol": 0.4,
+   "o": "buzón FX",
+   "nota": "zumbido de neón en la avenida"
+  },
+  {
+   "lazo": [
+    0,
+    7.05
+   ],
+   "f": "amb-neon.m4a",
+   "dur": 7.05,
+   "desde": 55,
+   "hasta": 82.7,
+   "vol": 0.35,
+   "o": "buzón FX"
   }
  ],
  "manual": true

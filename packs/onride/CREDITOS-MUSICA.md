@@ -86,6 +86,52 @@ Entregados por Josep el 07-12-2026 en el «Buzón FX OnRide». Recortados y nive
 | MADMINE | Desert Wind 2 | tanweraman | 350417 | `madmine/musica/amb-viento.m4a` |
 | MEVI SKY | A Small Propeller Plane | freesound_community | 14819 | `mevisky/musica/amb-motor.m4a` |
 | MEVI SKY | Children Saying Yay | jesuschristisgod | 299607 | `mevisky/musica/fx-yupi.m4a` |
-| HOLIDAY WORLD (provisional) | Halloween Suspense Horror · Halloween Waltz | bombinsound | 619348 | `holidayworld/musica/durante.m4a, outro.m4a` |
-| HOLIDAY WORLD (provisional) | Halloween Spooky Music | sound4stock | 620458 | `holidayworld/musica/fiestas.m4a` |
-| HOLIDAY WORLD (provisional) | A New Year | starlight_music | 438714 | `holidayworld/musica/fuegos.m4a` |
+| HOLIDAY WORLD (biblioteca: navidad y pascua) | Halloween Spooky Music | sound4stock | 620458 | `holidayworld/musica/fiestas.m4a` |
+| HOLIDAY WORLD (biblioteca: nochevieja) | A New Year | starlight_music | 438714 | `holidayworld/musica/fuegos.m4a` |
+
+## Buzón FX · 08-12-2026 (MSGAME v48)
+Soltados por Josep en el «Buzón FX OnRide» y montados con `fuentes/onride-musica/fx-buzon.py` + `fx-buzon-0812.json` (paso alto de 100 Hz, recorte, costura de bucle y nivel).
+
+| Viaje | Tema o sonido | Autor | Id Pixabay | Archivos (en packs/onride/) |
+|---|---|---|---|---|
+| HOLIDAY WORLD | Spooky Season (mansión, cementerio y vuelta) | the_mountain | 618234 | `holidayworld/musica/mansion.m4a, mansion-outro.m4a` |
+| HOLIDAY WORLD | Organ Religious Majestic Church (órgano del salón) | tunetank | 348337 | `holidayworld/musica/fx-organo.m4a` |
+| HOLIDAY WORLD | Witch Laugh | freesound_community | 28961 | `holidayworld/musica/fx-risa.m4a` |
+| HOLIDAY WORLD | Cauldron Bubbling 1 | lazychillzone | 232444 | `holidayworld/musica/amb-caldero.m4a` |
+| HOLIDAY WORLD | Magic Spell (puerta mágica entre fiestas) | universfield | 278824 | `holidayworld/musica/fx-portal.m4a` |
+| HOLIDAY WORLD | Christmas Sleigh Bells Jingling | dragon-studio | 451852 | `holidayworld/musica/amb-navidad.m4a` |
+| HOLIDAY WORLD | Birds Chirping Ambiance | freesound_community | 26052 | `holidayworld/musica/amb-pascua.m4a` |
+| HOLIDAY WORLD | Harp Arpeggio (San Valentín) | freesound_community | 63018 | `holidayworld/musica/valentin.m4a` |
+| HOLIDAY WORLD | Drowsey (San Patricio) | grumpynora | 310588 | `holidayworld/musica/patricio.m4a` |
+| HOLIDAY WORLD | Riverside Rambler (cosecha) | lp-studio-music | 249590 | `holidayworld/musica/cosecha.m4a` |
+| HOLIDAY WORLD | Street Restaurant Atmosphere | 38534292 | 193447 | `holidayworld/musica/amb-banquete.m4a` |
+| HOLIDAY WORLD | Cake Firework and Mortars 1 | tommylynn | 371028 | `holidayworld/musica/fx-cohete-1…4.m4a` |
+| WILD WATERS | Pirate (gruta del tesoro y kraken) | alex_besss | 455262 | `wildwaters/musica/pirata.m4a` |
+| WILD WATERS | Cave Dripping Water | pwlpl | 473424 | `wildwaters/musica/amb-gotas.m4a` |
+| WILD WATERS | Pirate Character Laugh 01 | applehillstudios | 645450 | `wildwaters/musica/fx-risa-pirata.m4a` |
+| MADMINE | 30 Seconds of Bluegrass (llegada) | caffeine_creek_band | 4649 | `madmine/musica/amb-banjo.m4a` |
+| MEVI SKY | Deep Resonant Whale | soumages | 642879 | `mevisky/musica/fx-ballena.m4a` |
+| MEVI SKY | Balloon Air Out (quemador) | hamster2000 | 228521 | `mevisky/musica/fx-quemador.m4a` |
+| MEVI SKY | Soft Wind | storegraphic | 477404 | `mevisky/musica/amb-viento.m4a` |
+| MEVI SKY | Success Fanfare Trumpets (castillo) | freesound_community | 6185 | `mevisky/musica/fx-campanas.m4a` |
+| MEVI SKY | Magic Descend 3 (arcoíris) | benkirb | 259525 | `mevisky/musica/fx-arcoiris.m4a` |
+| MEVI SKY | Soft Luxury Air Whoosh 4 (nube) | sdanezis | 592512 | `mevisky/musica/fx-nube.m4a` |
+| MEVI SKY | Waterfall 01 Loop | freesound_community | 74884 | `mevisky/musica/amb-cascada.m4a` |
+| MEVI SKY | Windmill Spinning in Wind | jerryblessed | 548127 | `mevisky/musica/fx-molino.m4a` |
+| MEVI SKY | Farm Chicken Rooster Sheep | freesound_community | 20403 | `mevisky/musica/amb-granja.m4a` |
+| MEVI SKY | Cartoon Boing (conejo) | freesound_community | 92413 | `mevisky/musica/fx-conejo.m4a` |
+| MEVI SKY | Airplane Jet Cabin Landing (rodadura) | freesound_community | 53124 | `mevisky/musica/amb-rodadura.m4a` |
+| MEVI SKY | Applause (niños al aterrizar) | driken5482 | 236785 | `mevisky/musica/fx-ninos.m4a` |
+| MEVI SKY | Bubbles (pompas) | voicebosch | 171716 | `mevisky/musica/fx-pompa.m4a, fx-pop.m4a` |
+| CYBERTRIP | Nightclub Ambience Outside Club (loop) | fronbondi_skegs-sfx | 503066 | `cybertrip/musica/amb-club.m4a` |
+| CYBERTRIP | Crowd Cheer and Applause | dragon-studio | 406644 | `cybertrip/musica/fx-vitores.m4a` |
+| CYBERTRIP | Static Noise Mechanical Whoosh 28 (aerocoche) | floraphonic | 191083 | `cybertrip/musica/fx-aerocoche.m4a` |
+| CYBERTRIP | Laser Zap | freesound_community | 90575 | `cybertrip/musica/fx-laserzap.m4a` |
+| CYBERTRIP | Blow Into Microphone 001 (CO2) | edr | 11346 | `cybertrip/musica/fx-humo.m4a` |
+| CYBERTRIP | Talking Robot | kuzu420 | 243649 | `cybertrip/musica/fx-robot-1…3.m4a` |
+| CYBERTRIP | Pinball Arcade Ambience | freesound_community | 16650 | `cybertrip/musica/amb-recreativo.m4a` |
+| CYBERTRIP | Singaporean Food Court Ambience | freesound_community | 68072 | `cybertrip/musica/amb-cocina.m4a` |
+| CYBERTRIP | Seagull City | soundreality | 372653 | `cybertrip/musica/fx-gaviotas.m4a` |
+| CYBERTRIP | Fountain | freesound_community | 73903 | `cybertrip/musica/fx-surtidor.m4a` |
+| CYBERTRIP | Cyberpunk Neon Sign Flicker · Electric Buzz 1 | vadim_makes_sound | 546577 · 547828 | `cybertrip/musica/amb-neon.m4a, fx-zumbido.m4a` |
+| CYBERTRIP | Distant Sirens Urban Night | freesound_community | 49901 | `cybertrip/musica/amb-ciudad.m4a` |

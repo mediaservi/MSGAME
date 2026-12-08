@@ -13,7 +13,8 @@ amb = lambda f, dur, desde, hasta, vol, lazo=None: {"lazo": lazo or [0, dur], "f
 j = {
  "titulo": "WILD WATERS", "vol": .8, "manual": "tiempos de fuentes/onride-wildwaters/musica.py (monta.py no lo pisa)",
  "durante": {"lazo": [55.5795, 105.581], "f": "durante.m4a", "dur": 105.581, "t": "Wild Amazons", "a": "Luminewave"},
- "tramos": [{"lazo": [19.669, 73.7932], "f": "aventura.m4a", "dur": 73.7932, "en": T["laguna"], "t": "African Adventure", "a": "Mickeyscat"}],
+ "tramos": [{"lazo": [19.669, 73.7932], "f": "aventura.m4a", "dur": 73.7932, "en": T["laguna"], "t": "African Adventure", "a": "Mickeyscat"},
+            {"lazo": [0, 92.63], "f": "pirata.m4a", "dur": 92.63, "en": T["boca"], "t": "Pirate", "a": "Alex_Besss", "o": "buzón FX"}],   # v48 · música de cueva pirata de Josep: de la boca a la salida (el final entra solo en dur − 21,8)
  "outro": {"f": "durante-outro.m4a", "dur": 21.7939, "t": "Wild Amazons", "a": "Luminewave"},
  "amb": [
   amb("amb-selva.m4a", 55.1534, 0, T["cadena"] + 4, .5),
@@ -23,9 +24,11 @@ j = {
   amb("amb-jungla.m4a", 29.5384, T["cima"] - 4, T["rapidos"] + 3, .55),
   amb("amb-cascada.m4a", 38.1205, T["rapidos"], T["laguna"] + 9, .8),
   amb("amb-barca.m4a", 7.989, T["laguna"] + 2, T["salida"] - 1, .4),
-  amb("amb-bosque.m4a", 55.5058, T["salida"] + 2, None, .55)],
+  amb("amb-bosque.m4a", 55.5058, T["salida"] + 2, None, .55),
+  dict(amb("amb-gotas.m4a", 18.23, T["boca"] + 1, T["salida"], .7), o="buzón FX")],   # v48 · goteo de la gruta
  "fx": [{"f": "../../fx/fx-salida.m4a", "dur": 3.553, "en": 2.2, "vol": .5},
         {"f": "fx-animales.m4a", "dur": 42.7102, "en": T["rio"] + 3, "vol": .45}]
+       + [{"f": "fx-risa-pirata.m4a", "dur": 2.83, "en": t, "vol": .55, "o": "buzón FX"} for t in (T["tesoro"] + .8, T["kraken"] + 2.5)]   # v48 · carcajada pirata en el tesoro y ante el kraken
        + [{"f": "fx-canonazo.m4a", "dur": 1.581, "en": t, "vol": .85} for t in CANON]
        + [{"f": "../../fx/fx-frenos.m4a", "dur": 4.5, "en": -5.5, "vol": .5}, {"f": "../../fx/fx-llegada.m4a", "dur": 6.873, "en": -3, "vol": .5}],
  "creditos": "Pixabay (licencia de contenido de Pixabay)"}
