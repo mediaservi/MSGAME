@@ -48,6 +48,9 @@ window.ORWILD_ESCENAS = function (c) {
   function reparte(n, cond, intentos) { const L = []; for (let t = 0; t < (intentos || n * 40) && L.length < n; t++) { const x = mz(TG.X0 + 6, XA - 6, rnd()), z = mz(TG.Z0 + 6, ZA - 6, rnd()), h = c.suelo(x, z); if (h < .25) continue; const f = c.campo.de(x, z), w = cond(x, z, h, f.d, R.zona[f.i], f.i); if (w > 0 && rnd() < w) L.push([x, h, z, rnd() * TAU, rnd()]); } return L; }
   const margen = (zn, i, via, agua) => zn === 1 || zn === 2 ? R.ancho[i] * 1.12 + agua : zn === 3 ? 26 : zn >= 4 ? (R.dentro[i] < 14 ? 13 : 0) : via;
 
+  /* junta geometrías (posición, normal, uv y, si se da, un color liso por pieza) en una sola malla */
+  const junta = (L, cols) => { const P = [], N = [], U = [], Cc = [], I = []; let b = 0; L.forEach((g, k) => { const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv, co = g.attributes.color, cf = cols && cols[k]; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); U.push(u ? u.getX(i) : 0, u ? u.getY(i) : 0); if (cols) { if (cf) Cc.push(cf[0], cf[1], cf[2]); else Cc.push(co.getX(i), co.getY(i), co.getZ(i)); } } const ix = g.index ? g.index.array : null, nt = ix ? ix.length : p.count; for (let i = 0; i < nt; i++) I.push(b + (ix ? ix[i] : i)); b += p.count; });
+    const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); if (cols) G.setAttribute('color', new T.Float32BufferAttribute(Cc, 3)); G.setIndex(I); geos.push(G); return G; };
   const ARB = [];   /* los árboles de cerca: [x, y, z, giro, azar]; escala 3 + azar × 2,6 */
   /* árboles de la selva (modelo CC0): cerca del recorrido los detallados, lejos los ligeros */
   { const mTr = c.objeto({ tex: TX.arbol_tronco, tinte: [1.3, 1.25, 1.15] }), mRa = c.objeto({ tex: TX.arbol_ramas, tinte: [1.2, 1.15, 1.05] }), mHo = c.hoja(TX.arbol_hojas, { recorte: 1, tinte: [1.15, 1.75, .8], viento: .05, alto: 3.4 });
@@ -59,7 +62,9 @@ window.ORWILD_ESCENAS = function (c) {
     /* a los del fondo no se les ven las ramas bajo la copa: solo tronco y hojas */
     const medioL = lejosL.filter(o => c.campo.de(o[0], o[2]).d < 48);
     /* los de la orilla: el modelo detallado hasta 70 m y, más lejos, el ligero en su mismo sitio */
-    const S = (l, g, m, a, ce, de) => c.siembra(l, g, m, fa, null, 0, a, ce, de); ['tronco', 'ramas', 'hojas'].forEach((p, k) => { const m = [mTr, mRa, mHo][k]; S(cercaL, PZ['arbol_' + p], m, 70, 56); S(cercaL, PZ['arbol_' + p + '_l'], m, 200, 56, 70); S(k === 1 ? medioL : lejosL, PZ['arbol_' + p + '_l'], m, 200, 112); }); ARB.push(...cercaL); { PZ.arbol_hojas.computeBoundingBox(); PZ.arbol_tronco.computeBoundingBox(); } }
+    const S = (l, g, m, a, ce, de) => c.siembra(l, g, m, fa, null, 0, a, ce, de); ['tronco', 'ramas', 'hojas'].forEach((p, k) => S(cercaL, PZ['arbol_' + p], [mTr, mRa, mHo][k], 70, 56));
+    /* el ligero: tronco y ramas van en una sola malla con la misma corteza */
+    const gTR = junta([PZ.arbol_tronco_l, PZ.arbol_ramas_l]), lejL = lejosL.filter(o => medioL.indexOf(o) < 0); S(cercaL, gTR, mTr, 200, 56, 70); S(cercaL, PZ.arbol_hojas_l, mHo, 200, 56, 70); S(medioL, gTR, mTr, 200, 112); S(lejL, PZ.arbol_tronco_l, mTr, 200, 112); S(lejosL, PZ.arbol_hojas_l, mHo, 200, 112); ARB.push(...cercaL); { PZ.arbol_hojas.computeBoundingBox(); PZ.arbol_tronco.computeBoundingBox(); } }
 
   /* palmeras: tronco curvo de corteza y penacho de hojas (geometría propia, la misma receta que en VULKAN) */
   { const tronco = (alto, curva, NA, NL) => { const pos = [], nor = [], uv = [], idx = []; for (let k = 0; k <= NA; k++) { const t = k / NA, r = .30 - .13 * t + .07 * Math.exp(-t * 9) + .025 * Math.sin(t * 40), x = curva * t * t * alto, y = alto * t;
@@ -83,13 +88,14 @@ window.ORWILD_ESCENAS = function (c) {
     const fn = o => ({ e: .82 + o[4] * .38, rx: (o[4] - .5) * .14, rz: (((o[4] * 7) % 1) - .5) * .14, dy: -.25 });
     VAR.forEach((v, k) => { c.siembra(cer[k], v.t, mTro, fn, null, 0, 120, 112); c.siembra(cer[k], v.p, mPen, fn, null, 0, 120, 112); });
     /* las de lejos, todas de una misma variante: menos mallas que dibujar */
-    { const l = lej[0].concat(lej[1], lej[2]); c.siembra(l, VAR[0].tl, mTro, fn, null, 0, 230, 112); c.siembra(l, VAR[0].pl, mPen, fn, null, 0, 230, 112); } }
+    { const l = lej[0].concat(lej[1], lej[2]); c.siembra(l, junta([VAR[0].tl, VAR[0].pl], [[.5, .4, .3], null]), mPen, fn, null, 0, 230, 112); } }
 
   /* sotobosque: helechos, calateas, anturios y arbolitos; muy tupido en las orillas y junto a la vía */
   { const tipos = [['helecho1', TX.helecho, 2.3, .4], ['helecho2', TX.helecho, 2.0, .4], ['calatea1', TX.calatea, 2.4, .42], ['calatea2', TX.calatea, 2.2, .3], ['anturio1', TX.anturio, 2.2, .49], ['anturio2', TX.anturio, 2.0, .46], ['pachira_hojas', TX.pachira_hojas, 1.9, 1.9]];
     const matsP = tipos.map(tp => c.hoja(tp[1], { tinte: [1.9, 2.0, 1.6], viento: .035, alto: tp[3] })), listas = tipos.map(() => []), pt = [];
     const ok = (x, z, h, d, zn, i) => { if (!libre(x, z, 1) || h > 46 || pend(x, z) > 1.1) return 0; const m = margen(zn, i, 2.9, .4); if (d < m || d > 34) return 0; if (c.mezcla(x, z)[0] > .5) return .05; return d < m + 8 ? 1 : .25; };
-    reparte(860, ok, 400000).forEach(o => { const k = Math.floor(o[4] * 6.999); listas[k].push(o); if (k === 6) pt.push(o); });
+    /* cinco plantas distintas bastan (la escala y el giro las varían): menos mallas por celda */
+    reparte(860, ok, 400000).forEach(o => { const k = [0, 0, 2, 2, 4, 5, 6][Math.floor(o[4] * 6.999)]; listas[k].push(o); if (k === 6) pt.push(o); });
     tipos.forEach((tp, k) => c.siembra(listas[k], PZ[tp[0]], matsP[k], o => ({ e: tp[2] * (.7 + ((o[4] * 13) % 1) * .9), dy: -.04 }), o => { const v = .75 + ((o[4] * 31) % 1) * .4; return [v, v, v * .95]; }, 0, 62));
     c.siembra(pt, PZ.pachira_tronco, c.hoja(TX.pachira_tronco, { tinte: [1.6, 1.5, 1.3], viento: 0, alto: 9 }), o => ({ e: 1.9 * (.7 + ((o[4] * 13) % 1) * .9), dy: -.04 }), null, 0, 62); }
 
@@ -103,9 +109,9 @@ window.ORWILD_ESCENAS = function (c) {
     const gL = new T.IcosahedronGeometry(1, 1), pL = gL.attributes.position; for (let i = 0; i < pL.count; i++) { const x = pL.getX(i), y = pL.getY(i), z = pL.getZ(i), k = .86 + .3 * c.vn(x * 1.7 + 5, z * 1.7 + y * 1.3, 77); pL.setXYZ(i, x * k, Math.max(-.25, y * k * .8), z * k); } gL.computeVertexNormals(); geos.push(gL);
     const fR = o => ({ e: .7 + o[4] * 1.7, ey: .6 + ((o[4] * 5) % 1) * .9, dy: -.15, rx: (o[4] - .5) * .5 });
     const RR0 = [1, 2, 3, 4].map(k => { PZ['roca' + k].computeBoundingSphere(); return PZ['roca' + k].boundingSphere.radius * .8; });
-    L.forEach((ls, k) => { c.siembra(ls, PZ['roca' + (k + 1)], mRoca, fR, null, 0, 26, 40); }); const fL = k => o => { const q = fR(o), r0 = RR0[k]; return { e: q.e * r0, ey: q.ey * r0, dy: q.dy + q.ey * r0 * .25, rx: q.rx }; };
+    L.forEach((ls, k) => { c.siembra(ls, PZ['roca' + (k + 1)], mRoca, fR, null, 0, 26, 56); }); const fL = k => o => { const q = fR(o), r0 = RR0[k]; return { e: q.e * r0, ey: q.ey * r0, dy: q.dy + q.ey * r0 * .25, rx: q.rx }; };
     /* los cantos de lejos, los cuatro tipos en las mismas mallas */
-    L.forEach((ls, k) => ls.forEach(o => { o[5] = k; })); c.siembra(L[0].concat(L[1], L[2], L[3]), gL, mRoca, o => fL(o[5])(o), null, 0, 150, 40, 26); }
+    L.forEach((ls, k) => ls.forEach(o => { o[5] = k; })); c.siembra(L[0].concat(L[1], L[2], L[3]), gL, mRoca, o => fL(o[5])(o), null, 0, 150, 56, 26); }
 
   /* =========================================================== EMBARCADERO =========================================================== */
   /* una caseta de exploradores sobre pilotes, abierta por los dos extremos: tarimas a los lados, tejado de paja a dos aguas, faroles, cajas y barriles
@@ -263,14 +269,14 @@ window.ORWILD_ESCENAS = function (c) {
     const aD = new T.Group(), aI = new T.Group(), eD = new T.Group(), eI = new T.Group(); aD.position.set(.07, .078, -.08); aI.position.set(-.07, .078, -.08); eD.position.set(.3 * k, 0, -.02); eI.position.set(-.3 * k, 0, -.02); ms(g.alaD[0], aD); ms(g.alaD[1], eD); ms(g.alaI[0], aI); ms(g.alaI[1], eI); aD.add(eD); aI.add(eI); B.add(aD, aI);
     G.add(B); G.scale.setScalar(esc || 1); G.userData = { B, H, Pt, aD, aI, eD, eI, pleg, f: rnd() * 9 }; W.add(G); return G; };
   const bate = (G, tr, v) => { const u = G.userData, ph = tr * (v || 9) + u.f, a = Math.sin(ph) * .72 + .1, b = Math.sin(ph - 1.0) * .5 - .12; u.aD.rotation.z = a; u.aI.rotation.z = -a; u.eD.rotation.z = b; u.eI.rotation.z = -b; u.B.position.y = -Math.sin(ph) * .035; u.H.rotation.x = Math.sin(ph) * .05; };
-  /* bandada que cruza por encima, de un lado a otro: t0, duración, k (dónde), cuántos, altura sobre los ojos */
+  /* bandada que llega desde un lado y acompaña a la barca sin pasar sobre el recorrido: t0, duración, k (dónde), cuántos, altura sobre los ojos */
   const cruce = (k, n, lado, alto, pal, dur) => { const t0 = tK(k) - 1.5; for (let i = 0; i < n; i++) { const g = ave(pal[i % pal.length], 1.5); g.visible = false; AVES.push({ g, tipo: 'cruce', t0: t0 + i * .35, dur: dur || 5, lado, alto: alto + rr(-.8, .8), del: 14 + i * 2.2, d2: rr(-3, 3) }); } };
   cruce(4.6, 4, 1, 4.6, [ROJO, AZUL]); cruce(7.6, 5, -1, 5.2, [AZUL, VERDE, ROJO]); cruce(12.4, 4, 1, 5, [ROJO, VERDE]); cruce(15.2, 6, -1, 4.2, [ROJO, AZUL, VERDE]); cruce(16.6, 5, 1, 4.4, [AZUL, ROJO]); cruce(26.2, 5, -1, 6, [BLANCA]); cruce(36.3, 5, 1, 4.6, [ROJO, AZUL, VERDE]);
-  ANI.push((est, dt, t, tr) => { AVES.forEach(a => { const g = a.g, u0 = g.userData; if (a.tipo === 'cruce') { const u = (t - a.t0) / a.dur; g.visible = u > 0 && u < 1; if (!g.visible) return; const s = est.s + a.del + u * 18, lat = a.lado * mz(30, -34, u) + a.d2; R.en(s, lat, a.alto + Math.sin(u * Math.PI) * -1.2 + Math.sin(tr * 2 + u0.f) * .2, v1); g.position.copy(v1); g.rotation.set(0, R.rumbo(s) + a.lado * 1.25, -a.lado * .15, 'YXZ'); bate(g, tr, 10); }
+  ANI.push((est, dt, t, tr) => { AVES.forEach(a => { const g = a.g, u0 = g.userData; if (a.tipo === 'cruce') { const u = (t - a.t0) / a.dur; g.visible = u > 0 && u < 1; if (!g.visible) return; const s = est.s + a.del + u * 18, lat = a.lado * (mz(34, 9, u) + Math.abs(a.d2)); R.en(s, lat, a.alto + Math.sin(u * Math.PI) * -1.2 + Math.sin(tr * 2 + u0.f) * .2, v1); g.position.copy(v1); g.rotation.set(0, R.rumbo(s) + a.lado * .55, -a.lado * .15, 'YXZ'); bate(g, tr, 10); }
       else if (a.tipo === 'posado') { if (!g.visible) return; const ag = Math.sin(tr * .9 + a.f), al = ag > .9; g.rotation.y = a.ry + Math.sin(tr * .6 + a.f) * .5; u0.H.rotation.set(-.9 + Math.sin(tr * 1.7 + a.f) * .12, Math.sin(tr * .8 + a.f * 2) * .7, Math.sin(tr * 1.1 + a.f) * .2); u0.pleg.visible = !al; u0.aD.visible = u0.aI.visible = al;
         if (al) { const w = Math.sin(tr * 16 + a.f) * .6 + .35, w2 = Math.sin(tr * 16 + a.f - 1) * .4; u0.aD.rotation.z = w; u0.aI.rotation.z = -w; u0.eD.rotation.z = w2; u0.eI.rotation.z = -w2; } g.position.y = a.y + (al ? Math.abs(Math.sin(tr * 8 + a.f)) * .05 : 0); } }); });
   /* posado: (x, y, z) es donde apoya las patas */
-  const posado = (x, y, z, ry, pal, esc) => { const g = ave(pal, esc || 1.3), u = g.userData, e = esc || 1.3; { const a = 1.0, py = -.09 * Math.cos(a) - .11 * Math.sin(a), pz = -.09 * Math.sin(a) + .11 * Math.cos(a); u.B.rotation.x = a; u.Pt.rotation.x = -a; u.B.position.set(0, -(py - .09), -(pz - .01)); } g.position.set(x, y, z); u.pleg.visible = true; u.aD.visible = u.aI.visible = false; AVES.push({ g, tipo: 'posado', ry, y, f: rnd() * 9 }); c.pon(g, x, z, 3); return g; };
+  const posado = (x, y, z, ry, pal, esc) => { const g = ave(pal, esc || 1.3), u = g.userData, e = esc || 1.3; { const a = 1.0, py = -.09 * Math.cos(a) - .11 * Math.sin(a), pz = -.09 * Math.sin(a) + .11 * Math.cos(a); u.B.rotation.x = a; u.Pt.rotation.x = -a; u.B.position.set(0, -(py - .09), -(pz - .01)); } g.position.set(x, y, z); u.pleg.visible = true; u.aD.visible = u.aI.visible = false; AVES.push({ g, tipo: 'posado', ry, y, f: rnd() * 9 }); c.pon(g, x, z, 3); c.alcance(75); return g; };
   /* el loro del embarcadero, en su percha, y otro en el tejado */
   { const a = acum(); a.cil(.04, .05, 1.9, 4.3, .74 + .95, -3); a.caja(.7, .05, .05, 4.3, .74 + 1.9, -3); const m = a.malla(mMadO); c.pon(m, 0, 0, 40); posado(4.3, .74 + 1.925, -3, -1.3, ROJO, 1.25); posado(-4.9, 6.64, -7.6, 1.2, AZUL, 1.25); }
 
@@ -330,7 +336,7 @@ window.ORWILD_ESCENAS = function (c) {
     u.bD.rotation.set(mz(-.62, -.25, e), 0, mz(.26, 2.45 + s1 * .28, e)); u.aD.rotation.set(mz(-1.0, -.45 + s2 * .4, e), 0, 0);
     u.bI.rotation.set(mz(mz(-.62, -2.3, rk), -.25, e), 0, -mz(mz(.26, .5, rk), 2.45 + s2 * .28, e)); u.aI.rotation.set(mz(mz(-1.0, -2.0 + Math.sin(tr * 11) * .22, rk), -.45 + s1 * .4, e), 0, 0); };
   const GM = { get o() { const F = figura('o', mOro), L = []; F.updateMatrixWorld(true); F.traverse(o => { if (o.isMesh) { const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); L.push([g, (x, y, z) => [1, 1, 1], null]); } }); const g = une(L); Object.defineProperty(GM, 'o', { value: g }); return g; } };
-  const mono = (tipo, x, y, z, esc, salta, padre) => { let m; if (tipo === 'o') { m = new T.Mesh(GM.o, mOro); m.frustumCulled = false; } else m = figura(tipo, mCol2); m.position.set(x, y, z); m.scale.setScalar(esc || 1); if (padre) padre.add(m); else c.pon(m, x, z, 6); if (tipo !== 'o') MONOS.push({ m, y, f: rnd() * 9, e: 0, salta: salta === undefined ? .22 : salta, padre: padre || null, rasca: MONOS.length % 2 }); return m; };
+  const mono = (tipo, x, y, z, esc, salta, padre) => { let m; if (tipo === 'o') { m = new T.Mesh(GM.o, mOro); m.frustumCulled = false; } else m = figura(tipo, mCol2); m.position.set(x, y, z); m.scale.setScalar(esc || 1); if (padre) padre.add(m); else { c.pon(m, x, z, 6); c.alcance(120); } if (tipo !== 'o') MONOS.push({ m, y, f: rnd() * 9, e: 0, salta: salta === undefined ? .22 : salta, padre: padre || null, rasca: MONOS.length % 2 }); return m; };
   const wp = V3(0, 0, 0);
   ANI.push((est, dt, t, tr) => { for (let i = 0; i < MONOS.length; i++) { const o = MONOS[i], m = o.m; let d2; if (o.padre) { if (!o.padre.visible) continue; m.getWorldPosition(wp); W.worldToLocal(wp); if (!o.fijo) m.rotation.y = mira(wp.x, wp.z, est) - o.padre.rotation.y; d2 = wp.distanceToSquared(est.pos); } else { if (!m.visible) continue; m.rotation.y = mira(m.position.x, m.position.z, est); d2 = m.position.distanceToSquared(est.pos); }
       const ob = d2 < 34 * 34 ? 1 : 0; o.e += (ob - o.e) * Math.min(1, dt * 2.5); posaMono(m.userData, tr, o.e, o.rasca); if (o.fijo) continue; const b = Math.max(0, Math.sin(tr * 5.2 + o.f)); m.position.y = o.y + b * b * o.salta * .6 * o.e; m.rotation.z = Math.sin(tr * 2.3 + o.f) * .06 * o.e; } });
