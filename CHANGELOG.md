@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v46.2
+- OnRide · **CYBERTRIP**: la moto se rehace para ser la de su cartel: carenado plateado con ojos de luz cian y visera magenta, gran turbina cromada delante, depósito y casco de bronce, colín con dos escapes de cobre, cúpula de cristal, y sidecar de cápsula plateada y bronce con franja de luz y barandilla cromada. Rueda sobre los dos raíles de neón del viaje.
+
 ## v46.1
 - OnRide · **estaciones vivas en los seis viajes** (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY y HOLIDAY WORLD), con 10 segundos de espera animada antes de arrancar:
   - **La familia hace cola** tras las barandillas, charla, mira el móvil y saluda; **anima a la salida** con los brazos en alto y **aplaude a la llegada**. Una madre y su hijo con globo esperan el siguiente turno en el andén.
