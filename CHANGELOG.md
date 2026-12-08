@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v48.4
+- OnRide · pegatina **BETA** en todo viaje que aún está en pruebas: cinta diagonal en su tarjeta del menú, en el cartel de carga, junto al logo durante el viaje y en su tarjeta del menú de las gafas. Una sola lista de viajes aprobados en onride.html (`APROBADO`): al aprobar uno, se añade allí y la pegatina desaparece en todas partes. De momento ninguno está aprobado.
+
 ## v48.3
 - OnRide · **VULKAN**: los dos grandes tikis de su cartel ya están en el viaje. Dos tótems de casi 6 m tallados como los del cartel (corona con escudo, ceño en V, ojos rasgados que arden, boca abierta con dos filas de dientes, barba y manos sobre la barriga), uno a cada lado de la vía en la subida de cara al volcán en erupción, con lava a sus pies, bloques de basalto y antorchas a los lados. Las tallas que ya había por el recorrido siguen en su sitio.
 
