@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v44.9
+- OnRide · **logo de cada atracción dentro del viaje**: la barra de arriba enseña el logo de VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY o HOLIDAY WORLD en lugar del nombre escrito (si el logo no carga, vuelve el nombre). Dentro de la consola deja sitio al botón ✕ de salir de arriba a la izquierda, y el tema que suena baja lo justo para no tocarlo. Probado en tele, ordenador, tableta y móvil, en vertical y horizontal.
+- OnRide · **filo dorado** en los carteles que faltaban: MEVI SKY (horizontal y vertical) y CYBERTRIP (horizontal).
+
 ## v44.8
 - OnRide · **CYBERTRIP**, peces de la bahía: saltan de cabeza en el sentido del salto, solo en momentos puntuales y como mucho dos a la vez (dos tiburones de distinto tamaño y trayectoria sobre la vía, y peces sueltos a los lados, cada uno con su arco, su distancia y su tamaño, que suben hasta tu altura).
 
