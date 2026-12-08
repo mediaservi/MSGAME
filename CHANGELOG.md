@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v49.3
+OnRide VULKAN: buggy ajustado a su cartel (máscara tallada a ras del morro con ojos encendidos, placa del techo, ataduras de cuerda en las uniones, tabla turquesa atada al costado, puerta 01) e interior rehecho: butacas de mimbre y cuero con marco de caña, volante de cuatro radios con aro forrado, columna y brida, relojes en el salpicadero, asideros y barra con anclajes.
+
 ## v49.2
 - OnRide · **carteles de los 6 viajes** (horizontal y vertical) con la **placa ONRIDE nueva** en lugar de la pastilla de madera; título, filo dorado y escena se quedan igual. Se ven en las tarjetas, el cartel de carga y el menú de las gafas.
 
