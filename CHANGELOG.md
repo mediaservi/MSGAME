@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v46.5
+- OnRide · **VULKAN**, repaso tras la revisión:
+  - **Mariposas** a la altura de la vista y a los lados y más grandes (antes casi no se veían), siempre fuera del paso del vehículo.
+  - **Tiburón articulado** en el pantalán: salta por delante del buggy, de lado a lado, moviendo el cuerpo y la cola (sustituye al pez grande de antes). Los demás saltos del mar se reparten para que nunca coincidan más de dos.
+  - Recorrido entero comprobado con rayos: nada sólido entra en el paso del vehículo.
+
 ## v46.4
 - OnRide · **WILD WATERS**, más ligero y más vivo:
   - **Rendimiento**: de media se dibuja un 27 % menos de triángulos y un 25 % menos de mallas. Dentro de la gruta ya no se pinta nada de la selva (menos de la mitad que antes); los árboles de la orilla y las rocas pasan a su versión ligera con la distancia, el relieve va en trozos más grandes y hay menos variantes de palmera lejana.
