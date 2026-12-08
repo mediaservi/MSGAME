@@ -26,7 +26,7 @@ j['fx'] = [
  dict(f='fx-whoosh.m4a', dur=1.757, en=82.3, vol=.45, o=B, nota='entra en el megabloque'),
  dict(f='fx-portal.m4a', dur=1.97, en=119.6, vol=.6, nota='entra en el portal'),
  dict(f='fx-whoosh.m4a', dur=1.757, en=126.5, vol=.7, o=B, nota='sale del ciberespacio'),
-] + [dict(chap, en=t, vol=.5, nota='salta un tiburón') for t in (130.7, 133.3, 136.2, 138.9)] + [
+] + [dict(chap, en=t, vol=.5, nota='salta un tiburón') for t in (131.8, 134.4, 137.4, 140.0)] + [
  dict(f='../../fx/fx-frenos.m4a', dur=4.5, en=185.5, vol=.4, o=B),
  dict(f='../../fx/fx-llegada.m4a', dur=6.873, en=-4, vol=.5, o=B)]
 j['amb'] = [dict(lazo=[0, 10.5], f='amb-gentio.m4a', dur=10.5, desde=42.6, hasta=54, vol=.42, nota='el club'),

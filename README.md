@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v44.7 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v44.8 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v44.7)
+## Cambios de la versión actual (v44.8)
 
-- OnRide · **VULKAN** con el ambiente de su cartel: atardecer morado y naranja, volcán en erupción todo el viaje (humo oscuro, bombas con estela, coladas por el cono), ríos de lava a los lados de la vía entre roca negra agrietada, vía de tablones gruesos sobre grava volcánica con ascuas, chispas en las curvas, tallas tiki con ojos y boca encendidos, más antorchas y selva, pavesas que cruzan por delante, peces que saltan solo a ratos (dos como mucho) y mariposas nuevas de alas dibujadas.
+- OnRide · **CYBERTRIP**: los peces de la bahía saltan de cabeza, solo en momentos puntuales y como mucho dos a la vez, cada uno con su trayectoria y su tamaño.
+- (v44.7) OnRide · **VULKAN** con el ambiente de su cartel: atardecer morado y naranja, volcán en erupción todo el viaje (humo oscuro, bombas con estela, coladas por el cono), ríos de lava a los lados de la vía entre roca negra agrietada, vía de tablones gruesos sobre grava volcánica con ascuas, chispas en las curvas, tallas tiki con ojos y boca encendidos, más antorchas y selva, pavesas que cruzan por delante, peces que saltan solo a ratos (dos como mucho) y mariposas nuevas de alas dibujadas.
 - (v44.6) OnRide: el buggy de **VULKAN** ya no lleva las dos antorchas delanteras; delante se ven las máscaras tiki del capó.
 - (v44.5) OnRide · la carátula del juego coloca el logo ONRIDE sin pisar el rótulo «LAB».
 - (v44.4) OnRide: el buggy de **VULKAN** se rehace para ser el de su cartel: estera dorada y bambú, gran máscara tallada en el morro, puerta con el 01, llantas de bronce, techo de paja a dos aguas y cuatro antorchas.
