@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '44.7';
+  const VER = '45.0';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -473,12 +473,9 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       /* ---------- la vagoneta: baja por delante para ver la vía, tablones con flejes de hierro, llantas de verdad, farol y Mevi a la izquierda ---------- */
       /* v42.7 · VULKAN ya no va en vagoneta de mina: lleva el BUGGY TIKI (ORMUNDOS.vehiculo, onride-vehiculos.js). Tú vas en la butaca derecha y Mevi en la izquierda,
          así que el asiento queda 27 cm a la derecha del eje de la vía (OX). Si el buggy no carga, sigue la vagoneta de antes. */
-      /* v43.1 · dos máscaras tiki talladas y pintadas clavadas en el capó, una a cada lado, de cara a quien viaja (mascara.glb, fuentes/onride-volcan/mascara.py).
-         v44.7 · el buggy nuevo ya viene sin antorchas delanteras: aquí solo se montan las máscaras, no se le quita nada a su malla */
-      const tunea = G => { const u = G.userData; glb('mascara.glb').then(gm => { if (fin) return; const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0, envMap: u.mat.envMap || null, envMapIntensity: .25 }); u.mascaras = [];
-          [[-1, 'mascara1'], [1, 'mascara0']].forEach(([sd, nom]) => { const o = gm.scene.getObjectByName(nom); if (!o) return; const x = new T.Mesh(o.geometry, mat); x.position.set(sd * .36, -.47, -.92); x.rotation.set(-.26, -sd * .14, 0, 'YXZ'); x.scale.setScalar(.36); x.frustumCulled = false; G.add(x); u.mascaras.push(x); }); }).catch(e => console.warn('VULKAN · máscaras', e)); };
+      /* v45.0 · el buggy se monta tal cual lo trae su modelo: aquí ya no se le añade ni se le quita nada (ni máscaras ni antorchas) */
       { let G = null; if (ORMUNDOS.vehiculo) { try { G = await ORMUNDOS.vehiculo(T, 'volcan', { raiz, R: op.R }); } catch (e) { console.warn('VULKAN · buggy', e); G = null; } if (fin) { if (G) G.userData.quita(); return; } }
-        if (G) { VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); chPts.position.x = -OX; const f = G.userData.focos; foco.set(0, -.72, -1.6); if (f.length) foco.copy(f[0]).add(f[f.length - 1]).multiplyScalar(.5); foco.x -= OX; luzM.position.set(-OX, -.2, -1.3); sienta(); try { tunea(G); } catch (e) { console.warn('VULKAN · capó', e); } }
+        if (G) { VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); chPts.position.x = -OX; const f = G.userData.focos; foco.set(0, -.72, -1.6); if (f.length) foco.copy(f[0]).add(f[f.length - 1]).multiplyScalar(.5); foco.x -= OX; luzM.position.set(-OX, -.2, -1.3); sienta(); }
         else { G = hazVagoneta(T, Acum, piezas, { mad: mMad, hie: mHie, lla: mLla, far: mFar }); C.add(G); G.userData.ruedas.forEach(r => ruedas.push(r)); mats.push(G.userData.cristal); foco.copy(G.userData.foco); } }
 
       /* ---------- sonido: fuentes fijas en la cueva ---------- */
