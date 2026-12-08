@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '46.0', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '46.3', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -427,6 +427,9 @@
     /* --- v46.0 · nubes de algodón de los conejitos (los pone onride-mevisky-cielo.js): a los lados, por debajo de quien pasa --- */
     const NUBCON = []; [[11.25, -8.2, 1], [11.65, 8.2, .95], [12.05, -8, 1.05], [12.35, 8.4, .9], [12.6, -8.2, 1], [12.85, 8, 1.05]].forEach((q, i) => { const s = sK(q[0]), p = R.en(s, q[1], 0), yo = R.en(s, 0, 0), rr = 3.5 * q[2], y = yo.y - 3.9 - (i % 2) * .4, n0 = NUBES.length; nube(p.x, y, p.z, rr, 9); nube(p.x, y - 3.5, p.z, rr * 1.5, 6); NUBCON.push({ x: p.x, y, z: p.z, r: rr, esf: NUBES.slice(n0, n0 + 9), yo: [yo.x, yo.y, yo.z] }); });
 
+    /* --- v46.3 · nubes de los amigos de MEVILAND que saludan (los pone onride-mevisky-cielo.js) --- */
+    const NUBAMI = []; [[6.6, 8.5, 'buho', 'Wave_One_Hand', 2.5], [8.6, -8.5, 'brocoli', 'Joyful_Dance_with_Hand_Sway', 2.4], [20.1, 8.5, 'maestro', 'Wave_One_Hand', 2.6]].forEach(q => { const s = sK(q[0]), p = R.en(s, q[1], 0), yo = R.en(s, 0, 0), y = yo.y - 4.6, n0 = NUBES.length; nube(p.x, y, p.z, 3.2, 8); nube(p.x, y - 3, p.z, 4.6, 5); NUBAMI.push({ x: p.x, y, z: p.z, r: 3.2, esf: NUBES.slice(n0, n0 + 8), yo: [yo.x, yo.y, yo.z], quien: q[2], clip: q[3], alto: q[4] }); });
+
     /* --- las nubes, ya con todas apuntadas --- */
     { const CUB = new Map(); NUBES.forEach(n => { const k = Math.floor((n[0] + 2000) / 420) + ',' + Math.floor((n[2] + 2000) / 420); if (!CUB.has(k)) CUB.set(k, []); CUB.get(k).push(n); }); const g2 = bola(T, 2), g3 = bola(T, 2), mN = nubeMat(0);
       CUB.forEach(L => { [L.filter(n => R.cerca(n[0], n[2]) - n[3] >= 75), L.filter(n => R.cerca(n[0], n[2]) - n[3] < 75)].forEach((LL, cerca) => { if (!LL.length) return; const g = (cerca ? g3 : g2).clone(), I = new T.InstancedMesh(g, mN, LL.length), bb = new T.Box3(); LL.forEach((n, i) => { pon(I, i, n[0], n[1], n[2], n[3], n[3] * n[4], n[3]); bb.expandByPoint(V3(n[0] - n[3], n[1] - n[3], n[2] - n[3])); bb.expandByPoint(V3(n[0] + n[3], n[1] + n[3], n[2] + n[3])); });
@@ -479,7 +482,7 @@
         .then(() => window.ORMEVISKY_VIDA(ctxV)).then(v => { if (fin) { if (v) v.quita(); return; } VIDA = v; }).catch(e => { try { console.warn('MEVI SKY · decorado', e); } catch (x) {} })
         /* v46.0 · la avioneta de la aviadora y los conejitos de nube: onride-mevisky-cielo.js */
         .then(() => fin ? null : (window.ORMEVISKY_CIELO ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-cielo.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-cielo.js')); document.head.appendChild(s); }))
-          .then(() => window.ORMEVISKY_CIELO(Object.assign({}, ctxV, { nubesConejo: NUBCON, sAvion: sK(9.9), fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } CIELO = v; })).catch(e => { try { console.warn('MEVI SKY · cielo', e); } catch (x) {} })
+          .then(() => window.ORMEVISKY_CIELO(Object.assign({}, ctxV, { nubesConejo: NUBCON, nubesAmigo: NUBAMI, sAvion: sK(9.9), sArco, tramosMariposa: [[sK(.25), sK(2.3), 9], [sK(22.2), sK(23.9), 8]], sMarC: [sK(.35), sK(3.3)], fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } CIELO = v; })).catch(e => { try { console.warn('MEVI SKY · cielo', e); } catch (x) {} })
         .then(() => { listo = true; if (!fin) W.visible = C.visible = true; }); }
 
     /* --- el ultraligero y Mevi --- */
@@ -538,7 +541,7 @@
     const est = { s: 0, v: 0, ban: 0, y: 0 };
     function donde(t) { const s = R.sDe(t), f = cl(s / R.ds, 0, R.N - .001), i = Math.floor(f), j = (i + 1) % R.N, k = f - i; est.s = s; est.v = t <= CFG.espera || t >= DUR ? 0 : mz(R.V[i], R.V[j], k); est.ban = mz(R.ban[i], R.ban[j], k);
       pos.copy(R.P[i]).lerp(R.P[j], k); fw.copy(R.F[i]).lerp(R.F[j], k); fw.y *= .55; fw.normalize(); sd.crossVectors(fw, UP).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); mt.setPosition(pos); est.y = pos.y; }
-    const M = { ctrl, dur: DUR, cfg: CFG, est, R, vida: () => VIDA, cielo: () => CIELO,
+    const M = { ctrl, dur: DUR, cfg: CFG, est, R, vida: () => VIDA, cielo: () => CIELO, ref: REF,
       avanza(dt, B) { if (fin) return; tReloj += dt; const corre = !pausa && !acabado && listo; if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         donde(tt); const enAire = ss(1.3, 4, est.y), rueda = (1 - enAire) * cl(est.v / 8, 0, 1), vivo = corre ? 1 : 0;
         /* el mundo se coloca al revés que el asiento; el horizonte solo se inclina una pizca y el ala hace el resto */

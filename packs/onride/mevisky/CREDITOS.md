@@ -7,3 +7,4 @@
 - **Sonido:** balidos, patos, pájaros, chapuzón, arpa y pompas de la biblioteca común (`packs/comun/fx/`, créditos en su `CREDITOS.md`); viento, quemador de los globos, molino, cascadas, rodadura, campanas y canto de ballena generados en el navegador; motor, cuenta atrás y «¡yupi!» del buzón de efectos (`musica/`).
 - **Música:** ver `packs/onride/CREDITOS-MUSICA.md` (Movie Studio Intro · Luis Humanoide; Playground Adventure · ParadiseKing; Morning Coffee · Mickeyscat; Pixabay).
 - **Piloto de la avioneta:** la corredora de MSGAME (`packs/racer/corredora.glb`, ver sus créditos en `packs/racer/`), con gafas de aviadora, bufanda y cazadora hechas por código.
+- **Amigos que saludan desde las nubes:** el Profesor Búho, el Señor Brócoli y el Maestro de Ceremonias de MEVILAND (`packs/meviland/`, ver sus créditos allí). Mariposas y confeti hechos por código.
