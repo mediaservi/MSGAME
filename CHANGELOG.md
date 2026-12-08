@@ -1,5 +1,15 @@
 # MSGAME · historial de cambios
 
+## v45.1
+- OnRide · **WILD WATERS**, retoques tras la prueba:
+  - **Lianas**: ya no cuelgan del aire. Nacen dentro de la copa de los árboles (grandes árboles nuevos en la misma orilla del río, con las ramas sobre el agua) y caen con sus hojas; algunas van de rama a rama. Los monos que se columpian cuelgan también de un árbol.
+  - **Guacamayos y gaviotas** nuevos: cuerpo liso, cabeza con pico de gancho y ojos, cola de plumas largas y alas de dos tramos con sus hileras de plumas, que baten doblando la punta. Posados pliegan las alas y miran a los lados.
+  - **Monos** nuevos: capuchinos de formas suaves, con cara, orejas, manos y cola enroscada; mueven cabeza, hombros y codos, se rascan y levantan los brazos cuando pasas. Los piratas llevan pañuelo, parche, aro y camiseta de rayas.
+  - **Peces y delfines**: saltan solo en momentos contados y nunca más de dos a la vez, cada uno con su arco, su distancia y su tamaño, y siempre de cabeza en el sentido del salto.
+  - **Cascada**: el agua ya no se ve dentro de la barca (ni al asomarse al borde, ni en la caída, ni al zambullirse); la lámina de agua es turquesa con vetas de espuma. Al caer, un **salpicón enorme**: dos muros de agua que se abren a los lados, la ola de proa que atraviesas, lluvia de gotas, nube de rocío, gotas que resbalan por el visor y un golpe de sonido grave.
+  - **Entrada de la gruta**: un peñón de roca con la cabeza de un kraken tallada sobre el arco, tentáculos de piedra que bajan por los lados y salen del agua, estalactitas, musgo, dos braseros y niebla que sale de dentro.
+  - Mevi ya no se queda en el aire después de un chapuzón: da un respingo y vuelve a su asiento.
+
 ## v45.0
 - OnRide · **VULKAN**: el buggy sale tal cual es su modelo, sin las dos máscaras añadidas en el capó de cara al pasajero.
 
