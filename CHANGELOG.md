@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v47.3
+- OnRide · **WILD WATERS**: la barca se acerca a la de su cartel: casco turquesa gastado más vivo, franja coral con zigzag, postes del toldo pintados de turquesa y cubierta despejada (sin rótulos, foco, farol, salvavidas ni remos).
+
 ## v47.2
 - OnRide · **CYBERTRIP**, repaso general:
   - **Gente de verdad en la fiesta**: en los podios y la pista del club y alrededor del globo de la plaza hay personas animadas que bailan, saludan y aplauden (los androides siguen en el resto de la ciudad).
