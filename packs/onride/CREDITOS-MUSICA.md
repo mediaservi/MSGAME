@@ -20,6 +20,10 @@ Todo de Pixabay (licencia de contenido de Pixabay: uso comercial permitido, sin 
 | CYBERTRIP | Abstract Powerful Intro | SoulProdMusic | 207075 | `cybertrip/musica/intro.m4a` |
 | CYBERTRIP | Synth Runner | Dimmysad | 363896 | `cybertrip/musica/durante.m4a, durante-outro.m4a` |
 | CYBERTRIP | Cyber News | Nesterouk | 538309 | `cybertrip/musica/fx-noticia.m4a` |
+| CYBERTRIP | Laser Charging | freesound_community | 81968 | `cybertrip/musica/fx-carga.m4a` |
+| CYBERTRIP | Scifi Anime Whoosh 8 | floraphonic | 205007 | `cybertrip/musica/fx-whoosh.m4a` |
+| CYBERTRIP | Scifi Anime Whoosh 26 | floraphonic | 201458 | `cybertrip/musica/fx-portal.m4a` |
+| CYBERTRIP | Crowd at Concert | freesound_community | 6183 | `cybertrip/musica/amb-gentio.m4a` |
 | WILD WATERS | Wild Amazons | Luminewave | 629430 | `wildwaters/musica/durante.m4a, durante-outro.m4a` |
 | WILD WATERS | African Adventure | Mickeyscat | 634462 | `wildwaters/musica/aventura.m4a` |
 | WILD WATERS | Jungle Ambience | Emycutiepants | 339096 | `wildwaters/musica/amb-selva.m4a` |
