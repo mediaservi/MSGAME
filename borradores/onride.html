@@ -85,6 +85,14 @@ label{display:block;color:var(--tenue);font-size:13px;margin:.8em 0 .3em}
 .lcd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none}
 .lcd span{display:inline-block;padding-left:100%;animation:corre var(--dur,18s) linear infinite}
 .lcd.quieto span{padding-left:0;animation:none}
+.m-carga{position:absolute;inset:0;background:#000;display:grid;place-items:center;transition:opacity .55s;pointer-events:none}
+.m-carga img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82)}
+.m-carga .lcd{position:absolute;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + clamp(44px,8vh,72px));transform:translateX(-50%);flex:none;width:auto;max-width:80vw;--bt:clamp(40px,6.5vh,58px);padding:0 1.4em;font-size:clamp(13px,1.5vw,20px);justify-content:center;animation:latido 1.4s ease-in-out infinite}
+.m-carga.fuera{opacity:0}
+#capaMundo:has(#mCarga:not(.fuera)) .m-logo,#capaMundo:has(#mCarga:not(.fuera)) .m-tit{opacity:0}   /* mientras carga, el título ya está en el cartel */
+.m-logo,.m-tit{transition:opacity .5s}
+@keyframes latido{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.m-carga .lcd{animation:none}}
 @keyframes corre{to{transform:translateX(-100%)}}
 .mezcla{order:3;flex:none}
 .mandos{order:4;flex:none;display:flex;gap:clamp(5px,.6vw,10px);align-items:center}
@@ -300,7 +308,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 if(N){var P=function(o){var c=o===undefined?new N():new N(o);CT.push(c);return c;};P.prototype=N.prototype;window.AudioContext=P;if(window.webkitAudioContext)window.webkitAudioContext=P;}
 if(A0){var Q=function(u){var a=u===undefined?new A0():new A0(u);AU.push(a);return a;};Q.prototype=A0.prototype;window.Audio=Q;}
 window.ORSON={ctx:CT,aud:AU};})();</script>
-<script src="onride-xr.js?v=47.2"></script><script src="onride-mundos.js?v=45.7"></script><script src="onride-vehiculos.js?v=47.3"></script><script src="onride-volcan.js?v=46.5"></script><script src="onride-madmine.js?v=46.8"></script><script src="onride-mevisky.js?v=46.7"></script><script src="onride-wildwaters.js?v=46.4"></script><script src="onride-cybertrip.js?v=47.2"></script><script src="onride-holidayworld.js?v=47.0"></script><script src="onride-musica.js?v=47.0"></script><script src="onride-estacion.js?v=46.1"></script>
+<script src="onride-xr.js?v=47.2"></script><script src="onride-mundos.js?v=47.4"></script><script src="onride-vehiculos.js?v=47.3"></script><script src="onride-volcan.js?v=46.5"></script><script src="onride-madmine.js?v=46.8"></script><script src="onride-mevisky.js?v=46.7"></script><script src="onride-wildwaters.js?v=46.4"></script><script src="onride-cybertrip.js?v=47.2"></script><script src="onride-holidayworld.js?v=47.4"></script><script src="onride-musica.js?v=47.4"></script><script src="onride-estacion.js?v=47.4"></script><script src="onride-rendimiento.js?v=47.4"></script>
 
 <script>
 'use strict';
@@ -324,7 +332,7 @@ function pinta(){
   const r=$('#rejilla'); r.innerHTML='';
   /* v40.9 · primero, los VIAJES 3D PROPIOS: también se ven en la pantalla, sin gafas */
   if(window.ORMUNDOS)ORMUNDOS.lista.forEach(m=>{const png=posterURL(m);
-    const b=document.createElement('button');b.className='card';b.innerHTML=`<img alt="" src="${png}"><span class="vr">${t('m3d')}</span><div class="info"><h3>${esc(m.titulo)}</h3><p>${esc(m.sub||'OnRide LAB')}</p></div>`;
+    const b=document.createElement('button');b.className='card';b.innerHTML=`<img alt="" src="${png}"><span class="vr">${t('m3d')}</span><div class="info"><h3>${esc(m.titulo)}</h3><p>${esc(subM(m)||'OnRide LAB')}</p></div>`;
     b.onclick=()=>abreMundo(m);r.appendChild(b);});
   ATR.forEach(a=>{const v0=a.videos.find(v=>v.formato==='plano')||a.videos[0], hayVR=a.videos.some(v=>v.formato!=='plano');
     const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" alt="" src="${v0.poster?esc(v0.poster):'https://i.ytimg.com/vi/'+esc(v0.yt)+'/hqdefault.jpg'}">${hayVR?`<span class="vr">${t('vr')}</span>`:''}<div class="info"><h3>${esc(a.nombre)}</h3><p>${BANDERA[a.pais]||''} ${esc(a.parque)}</p></div>`;
@@ -337,6 +345,10 @@ function pinta(){
 const CARTEL={volcan:'vulkan',madmine:'madmine',wildwaters:'wildwaters',cybertrip:'cybertrip',mevisky:'mevisky',holidayworld:'holidayworld'};
 /* v44.9 · dentro del viaje sale el logo de cada atracción en vez del texto (Josep 08-12) */
 const LOGO={...CARTEL,holidayworld:'holidayworld'};
+/* v47.4 · subtítulos de los viajes en español, inglés y catalán (si un viaje cambia el suyo, cámbialo también aquí) */
+const SUBT={volcan:{es:'ATRAVIESA LA ISLA VOLCÁN',en:'CROSS THE VOLCANO ISLAND',ca:'TRAVESSA L\'ILLA VOLCÀ'},madmine:{es:'LA MINA ABANDONADA',en:'THE ABANDONED MINE',ca:'LA MINA ABANDONADA'},wildwaters:{es:'LA GRUTA DEL KRAKEN',en:'THE KRAKEN\'S GROTTO',ca:'LA GRUTA DEL KRAKEN'},
+ cybertrip:{es:'LA CIUDAD DE NEÓN',en:'THE NEON CITY',ca:'LA CIUTAT DE NEÓ'},mevisky:{es:'VUELA SOBRE LAS NUBES',en:'FLY ABOVE THE CLOUDS',ca:'VOLA DAMUNT DELS NÚVOLS'},holidayworld:{es:'LA MANSIÓN DE LAS FIESTAS',en:'THE HOLIDAY MANSION',ca:'LA MANSIÓ DE LES FESTES'}};
+function subM(m){return(SUBT[m.id]&&SUBT[m.id][L])||m.sub;}
 function posterURL(m){if(m.png!==undefined)return m.png;if(CARTEL[m.id])return m.png='../packs/onride/carteles/'+CARTEL[m.id]+'-h.webp?v=44.9';try{m.png=typeof m.poster==='string'?m.poster:m.poster.toDataURL('image/jpeg',.85);}catch(e){m.png='';}return m.png;}
 /* v40.9 · viaje 3D en pantalla completa: arrastrar para mirar, música ONRIDE FM, pausa, centrar, otra vez y salir */
 let MUNDO=null;
@@ -344,6 +356,7 @@ const CRED={holidayworld:'credHoliday'};   /* viajes con crédito propio: sale a
 function abreMundo(m){if(!window.ORXR||!ORXR.mundo)return;cierraMundo();
   const c=document.createElement('div');c.id='capaMundo';c.style.cssText='position:fixed;inset:0;z-index:40;background:#000';
   c.innerHTML=`<div id="mundoVista" style="position:absolute;inset:0"></div>
+  <div id="mCarga" class="m-carga" role="status" aria-live="polite"><picture>${CARTEL[m.id]?`<source media="(orientation:portrait)" srcset="../packs/onride/carteles/${CARTEL[m.id]}-v.webp?v=44.9">`:''}<img alt="" src="${esc(posterURL(m)||'')}" draggable="false" onerror="this.remove()"></picture><p class="lcd quieto"><span>${t('vrCargando')}</span></p></div>
   <div class="m-barra" style="position:absolute;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:max(10px,env(safe-area-inset-top)) 14px 10px;background:linear-gradient(#000a,#0000);pointer-events:none">
    <div style="flex:1;min-width:0;display:flex;align-items:center">${LOGO[m.id]?`<img id="mLogo" class="m-logo" src="../packs/onride/logos/${LOGO[m.id]}.webp?v=44.9" alt="${esc(m.titulo)}" draggable="false" onerror="this.remove();document.getElementById('mTit').hidden=false">`:''}<b id="mTit" class="m-tit"${LOGO[m.id]?' hidden':''}>${esc(m.titulo)}</b></div>
    <button class="redondo" id="mPausa" style="pointer-events:auto;--bt:46px;font-size:20px" title="${t('mPausa')}">⏸&#xFE0E;</button>
@@ -356,7 +369,8 @@ function abreMundo(m){if(!window.ORXR||!ORXR.mundo)return;cierraMundo();
   document.body.appendChild(c);setTimeout(()=>{const a=$('#mAyuda');if(a)a.style.opacity=0;},6000);
   if(!(window.ORMUSICA&&ORMUSICA.CON.includes(m.id)))musicaMenu(true);   /* v41.8 · los viajes con música propia no arrancan la radio */
   mmRot();
-  ORXR.mundo($('#mundoVista'),m.id,{nivel}).then(V=>{if(!document.getElementById('capaMundo')){V.quita();return;}MUNDO=V;
+  const t0Carga=performance.now(),quitaCarga=()=>{const k=$('#mCarga');if(!k)return;const va=()=>{k.classList.add('fuera');setTimeout(()=>k.remove(),600);};const e=900-(performance.now()-t0Carga);if(e>0)setTimeout(va,e);else va();};   /* v47.4 · el cartel del viaje tapa la pantalla negra hasta el primer fotograma */
+  ORXR.mundo($('#mundoVista'),m.id,{nivel}).then(V=>{if(!document.getElementById('capaMundo')){V.quita();return;}MUNDO=V;{const tL=performance.now(),mira=()=>{if(!document.getElementById('mCarga'))return;let ok=(+V.ctrl.readyState||0)>=4;try{const R=window.ORREND&&ORREND.R;if(ok&&R&&R.info)ok=R.info.render.calls>=10;}catch(e){}if(ok||performance.now()-tL>45000)requestAnimationFrame(()=>requestAnimationFrame(quitaCarga));else setTimeout(mira,150);};mira();}   /* el viaje está listo (readyState 4) y ya pinta su mundo */
     const bp=$('#mPausa'),pinta=()=>{bp.textContent=V.ctrl.paused?'▶\uFE0E':'⏸\uFE0E';bp.title=t(V.ctrl.paused?'mSigue':'mPausa');};
     bp.onclick=()=>{if(V.ctrl.paused)V.ctrl.play();else V.ctrl.pause();pinta();};$('#mCentra').onclick=()=>V.centra();
     const cr=$('#mCred');V.ctrl.addEventListener('ended',()=>{$('#mOtra').hidden=false;if(cr)cr.hidden=false;pinta();});
@@ -581,7 +595,7 @@ document.querySelectorAll('.opc').forEach(b=>{b.onclick=()=>{const d=b.dataset.d
 /* lo que se puede ver dentro de las gafas: archivo 360/180, luego «Mis viajes» de archivo, luego archivo plano; y al final, los 360/180 de YouTube para abrir fuera */
 function itemsVR(){const L2=[],sub=a=>[a.parque,paisDe(a)].filter(Boolean).join(' · ');
   /* v39.8 · primero, los VIAJES 3D PROPIOS (onride-mundos.js): siempre funcionan, con Mevi y ONRIDE FM */
-  if(window.ORMUNDOS)ORMUNDOS.lista.forEach(m=>L2.push({tipo:'mundo',id:m.id,a:{nombre:m.titulo,parque:'OnRide LAB'},v:{id:'mundo-'+m.id},titulo:m.titulo,sub:m.sub,poster:posterURL(m),formato:'3d'}));
+  if(window.ORMUNDOS)ORMUNDOS.lista.forEach(m=>L2.push({tipo:'mundo',id:m.id,a:{nombre:m.titulo,parque:'OnRide LAB'},v:{id:'mundo-'+m.id},titulo:m.titulo,sub:subM(m),poster:posterURL(m),formato:'3d'}));
   ATR.forEach(a=>a.videos.forEach(v=>{if(v.mp4&&v.formato!=='plano')L2.push({tipo:'vr',a,v,titulo:a.nombre,sub:sub(a),poster:v.poster,formato:v.formato});}));
   LS.g('mis',[]).filter(v=>v.mp4).forEach((v,i)=>L2.push({tipo:'vr',a:{nombre:t('mio')+' '+(i+1),parque:'',videos:[v]},v,titulo:t('mio')+' '+(i+1),sub:fmtTxt(v.formato)||t('plano'),poster:'../juegos/caratulas/onride.webp',formato:v.formato}));
   ATR.forEach(a=>a.videos.forEach(v=>{if(v.mp4&&v.formato==='plano')L2.push({tipo:'vr',a,v,titulo:a.nombre,sub:sub(a),poster:v.poster,formato:v.formato});}));

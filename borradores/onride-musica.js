@@ -1,4 +1,4 @@
-/* MSGAME · OnRide · MÚSICA DINÁMICA de los viajes 3D (v41.8) · mediaservi.com · GPL-3.0
+/* MSGAME · OnRide · MÚSICA DINÁMICA de los viajes 3D (v41.8) y BUS COMÚN DE SONIDO (v47.4) · mediaservi.com · GPL-3.0
    Se cuelga de ORMUNDOS.monta sin tocar los viajes: si el viaje tiene packs/onride/<id>/musica/musica.json, suena su música
    en vez de la radio del menú (ONRIDE FM), siguiendo el reloj del viaje (ctrl.currentTime):
      intro      → al empezar (opcional)
@@ -11,6 +11,57 @@
    «derrumbe», «derrumbe+2.5», «caverna-1», «freno.b» (el final del evento). Así, si cambia el recorrido, la música le sigue.
    Todo por WebAudio (un solo AudioContext que se despierta con el primer toque): bucles sin hueco, pausa y «otra vez» exactos.
    Para un viaje nuevo basta con su carpeta musica/ y añadir el id a CON. */
+/* v47.4 · BUS COMÚN DE SONIDO de OnRide (auditoría 08-12): cada contexto de audio que se crea en OnRide (la música de los viajes, los ruidos de cada viaje,
+   la estación, la radio del menú) sale por la misma cadena antes de llegar a los altavoces:
+     entrada (nivel del grupo) → paso alto 100 Hz de 4.º orden (fuera el subgrave: en los altavoces de las gafas no se oye y solo distorsiona)
+     → limitador con techo a −1,5 dBFS → compensación de su subida automática → altavoces
+   Y los compresores que crea cada viaje dejan de SUBIR la ganancia sola (WebAudio les añade una «ganancia de compensación» automática):
+   detrás de cada uno se pone una ganancia que la anula, medida con el mismo motor del navegador.
+   Grupos: «musica» (temas de los viajes y radio del menú) a 0 dB; los efectos de cada viaje y de la estación, por debajo (ORBUS.NIVEL; medido para que queden ≥ 6 dB bajo la música).
+   ORBUS.mide() → nivel RMS de cada grupo en dBFS (para las pruebas); ORBUS.lista → contextos con su grupo. */
+(function () {
+  'use strict';
+  const N = window.AudioContext || window.webkitAudioContext; if (!N || window.ORBUS) return;
+  /* niveles medidos el 08-12 (RMS en 5 tramos de cada viaje): los efectos quedan de 6 a 16 dB por debajo de la música; la estación recupera el nivel que tenía antes */
+  const NIVEL = { musica: 1, menu: 1, estacion: 1.6, viaje: .6 };
+  const FIJO = { 'onride-madmine.js': .45, 'onride-mevisky.js': .45, 'onride-holidayworld.js': 2.5 };   /* por archivo del viaje: MADMINE y MEVI SKY tenían tramos a 4 dB de la música; HOLIDAY WORLD quedaba 20 dB por debajo */
+  const HP = 100, TECHO = -1.5;
+  const lista = [];
+  /* quién crea el contexto: el primer onride-*.js de la pila que no sea este */
+  function grupo() { const s = String((new Error()).stack || ''), m = s.match(/onride-[a-z-]+\.js/g) || []; const f = m.find(x => x !== 'onride-musica.js');
+    if (!f) return m.length ? { g: 'musica', f: 'onride-musica.js' } : { g: 'menu', f: 'onride.html' };
+    return { g: f === 'onride-estacion.js' ? 'estacion' : f === 'onride-xr.js' ? 'menu' : 'viaje', f }; }
+  /* subida automática de un compresor (dB) con esos ajustes: se mide una vez con una señal muy baja (por debajo del umbral, solo actúa la compensación) */
+  const CACHE = new Map();
+  function subida(th, kn, ra) { const k = th.toFixed(1) + '|' + kn.toFixed(1) + '|' + ra.toFixed(2); if (CACHE.has(k)) return CACHE.get(k);
+    const aprox = Math.max(0, -.6 * th * (1 - 1 / ra)) * (kn > 0 ? 1 + kn / 40 : 1); const r = { db: aprox, listo: null };
+    try { const O = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 22050, n = Math.round(sr * .25), oc = new O(1, n, sr), b = oc.createBuffer(1, n, sr), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = .001 * Math.sin(i * .3);
+      const s = oc.createBufferSource(); s.buffer = b; const c = oc.createDynamicsCompressor(); c.threshold.value = th; c.knee.value = kn; c.ratio.value = ra; c.attack.value = .003; c.release.value = .1; s.connect(c); c.connect(oc.destination); s.start();
+      r.listo = oc.startRendering().then(o => { const x = o.getChannelData(0); let a = 0, e = 0; for (let i = n >> 1; i < n; i++) { a += x[i] * x[i]; e += d[i] * d[i]; } if (e > 0 && a > 0) r.db = 10 * Math.log10(a / e); return r.db; }).catch(() => r.db);
+    } catch (e) {}
+    CACHE.set(k, r); return r; }
+  function instala(c) { const q = grupo(); let dest = c.destination;
+    const cdc = c.createDynamicsCompressor.bind(c), ent = c.createGain(), h1 = c.createBiquadFilter(), h2 = c.createBiquadFilter(), lim = cdc(), cmp = c.createGain(), an = c.createAnalyser();
+    h1.type = h2.type = 'highpass'; h1.frequency.value = h2.frequency.value = HP; h1.Q.value = .5412; h2.Q.value = 1.3066;   /* Butterworth de 4.º orden */
+    lim.threshold.value = TECHO; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .12;
+    const fijaC = (k, g) => { const r = subida(k.threshold.value, k.knee.value, k.ratio.value); g.gain.value = Math.pow(10, -r.db / 20); if (r.listo) r.listo.then(db => { g.gain.value = Math.pow(10, -db / 20); }); };
+    fijaC(lim, cmp); ent.gain.value = FIJO[q.f] != null ? FIJO[q.f] : NIVEL[q.g];
+    an.fftSize = 2048; ent.connect(h1); h1.connect(h2); h2.connect(lim); lim.connect(cmp); cmp.connect(dest); cmp.connect(an);
+    try { Object.defineProperty(c, 'destination', { value: ent, configurable: true }); } catch (e) { return c; }
+    /* los compresores del viaje, sin subida automática */
+    c.createDynamicsCompressor = function () { const k = cdc(), g = c.createGain(), kc = k.connect.bind(k), kd = k.disconnect.bind(k); kc(g); fijaC(k, g);
+      [k.threshold, k.knee, k.ratio].forEach(p => { const d = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(p), 'value'); if (!d || !d.set) return;
+        Object.defineProperty(p, 'value', { get() { return d.get.call(p); }, set(v) { d.set.call(p, v); fijaC(k, g); }, configurable: true }); });
+      k.connect = function () { return g.connect.apply(g, arguments); }; k.disconnect = function () { return arguments.length ? g.disconnect.apply(g, arguments) : g.disconnect(); }; k._kd = kd; return k; };
+    const x = { c, grupo: q.g, archivo: q.f, ent, an, buf: new Float32Array(2048) }; lista.push(x);
+    for (let i = lista.length - 1; i >= 0; i--) if (lista[i].c.state === 'closed') lista.splice(i, 1);
+    return c; }
+  const P = function (o) { const c = o === undefined ? new N() : new N(o); return instala(c); }; P.prototype = N.prototype;
+  window.AudioContext = P; if (window.webkitAudioContext) window.webkitAudioContext = P;
+  window.ORBUS = { NIVEL, FIJO, HP, TECHO, lista, instala, subida,
+    mide() { const o = {}; lista.forEach(x => { if (x.c.state !== 'running') return; x.an.getFloatTimeDomainData(x.buf); let s = 0; for (let i = 0; i < x.buf.length; i++) s += x.buf[i] * x.buf[i]; const db = 10 * Math.log10(s / x.buf.length + 1e-12); const k = x.grupo === 'viaje' ? x.archivo : x.grupo; o[k] = Math.max(o[k] == null ? -120 : o[k], db); }); return o; } };
+})();
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
@@ -42,7 +93,7 @@
     /* v43.5 · la música sale limpia por su lado (`salM`); ambientes y efectos pasan por un filtro que les quita el subgrave (en unas gafas solo distorsiona)
        y por un limitador que ya no toca la música (antes, un efecto fuerte la agachaba y parecía que se iba) */
     const salM = A.createGain(); salM.gain.value = Math.min(1, sal.gain.value * 1.2); salM.connect(A.destination);
-    try { const pa = A.createBiquadFilter(); pa.type = 'highpass'; pa.frequency.value = 85; pa.Q.value = .7; const lim = A.createDynamicsCompressor(); lim.threshold.value = -8; lim.knee.value = 6; lim.ratio.value = 10; lim.attack.value = .005; lim.release.value = .3; const pos = A.createGain(); pos.gain.value = .62; sal.connect(pa); pa.connect(lim); lim.connect(pos); pos.connect(A.destination); }   /* el limitador del navegador sube solo unos 4 dB: se compensa */ catch (e) { sal.connect(A.destination); }
+    try { const pa = A.createBiquadFilter(); pa.type = 'highpass'; pa.frequency.value = 85; pa.Q.value = .7; const lim = A.createDynamicsCompressor(); lim.threshold.value = -8; lim.knee.value = 6; lim.ratio.value = 10; lim.attack.value = .005; lim.release.value = .3; const pos = A.createGain(); pos.gain.value = 1; sal.connect(pa); pa.connect(lim); lim.connect(pos); pos.connect(A.destination); }   /* v47.4 · la subida automática del limitador ya la anula el bus común (antes se compensaba a mano con .62) */ catch (e) { sal.connect(A.destination); }
     const dur = () => { const d = +ctrl.duration; return isFinite(d) && d > 0 ? d : 60; };
     /* «12», «-5», «derrumbe+2.5», «freno.b» → segundos del viaje (null si no se puede) */
     const T = v => { if (v == null) return null; if (typeof v === 'number') return v < 0 ? dur() + v : v;
