@@ -65,6 +65,25 @@
       const nz = 5, Iz = new T.InstancedMesh(gZan, mZan, nz); for (let k = 0; k < nz; k++) { const a = r() * TAU, d = N.r * (.25 + r() * .55), x = N.x + Math.sin(a) * d, z = N.z + Math.cos(a) * d, y = N.alto(x, z), s = 2.2 + r() * 1.6; o3.position.set(x, (y < -1e8 ? N.y : y) + .36 * s * .45, z); o3.rotation.set(Math.PI + (r() - .5) * .5, r() * TAU, (r() - .5) * .5); o3.scale.setScalar(s); o3.updateMatrix(); Iz.setMatrixAt(k, o3.matrix); } Iz.frustumCulled = false; G.add(Iz); });
 
     const lado = V3(0, 0, 0), panDe = (x, z, pos, fw) => { lado.set(-fw.z, 0, fw.x); const dx = x - pos.x, dz = z - pos.z, d = Math.hypot(dx, dz) || 1; return cl((dx * lado.x + dz * lado.z) / d, -1, 1); };
+    /* v46.7 · conejos de la granja y del prado: el mismo peluche articulado que los de las nubes (cuerpo, cabeza y dos orejas),
+       por instancias y solo los que están cerca. El movimiento (tandas de brincos, sentarse) lo sigue llevando onride-mevisky-vida.js. */
+    const GRJ = [], mA = new T.Matrix4(), mB = new T.Matrix4(), mC2 = new T.Matrix4(), qA = new T.Quaternion(), eA = new T.Euler(), vA = V3(0, 0, 0), vS = V3(1, 1, 1);
+    const montaGranja = () => { const VD = c.vida && c.vida(); if (!VD || !VD.CON || !VD.CON.length) return; const P = []; VD.CON.forEach(o => { if (P.indexOf(o.g) < 0) P.push(o.g); });
+      P.forEach(g => { const L = VD.CON.filter(o => o.g === g), n = L.length, mk = (geo, k) => { const m = new T.InstancedMesh(geo, TINTES[0], n * k); m.frustumCulled = false; m.count = 0; m.setColorAt(0, K(0xffffff)); g.add(m); return m; }; GRJ.push({ g, L, cu: mk(gCuB, 1), ca: mk(gCab, 1), or: mk(gOre, 2) }); }); VD.peluche = 1; };
+    const trs = (m, x, y, z, rx, ry, rz, sx, sy, sz) => { eA.set(rx, ry, rz, 'YXZ'); qA.setFromEuler(eA); vA.set(x, y, z); vS.set(sx, sy, sz); return m.compose(vA, qA, vS); };
+    const mueveGranja = (dt, reloj, pos) => { if (!GRJ.length) { if (c.vida && c.vida()) montaGranja(); return; }
+      GRJ.forEach(G => { let n = 0; if (G.g.visible) G.L.forEach(o => { if (!o.fino || !o.st) return; const q = o.st, s = o.s * .42, t = reloj + o.f, dx = pos.x - q.x, dz = pos.z - q.z;
+          /* cuerpo: se encoge antes de saltar, se estira y cabecea en el aire, se asienta al caer */
+          const cab = q.aire ? (.5 - q.hh) * .75 : q.sen * -.16, est = 1 + q.salto * .16 - q.ap * .16, anc = 1 - q.salto * .07 + q.ap * .1, resp = 1 + Math.sin(t * 2.3) * .012;
+          trs(mA, q.x, q.y + .1, q.z, cab, q.ry, 0, s * anc, s * est * resp, s * anc); G.cu.setMatrixAt(n, mA); G.cu.setColorAt(n, o.col);
+          /* cabeza: compensa el cabeceo, mira a quien pasa cuando está quieto y olisquea */
+          let rel = 0; if (!q.aire && q.d < 30) { rel = Math.atan2(dx, dz) - q.ry; rel = cl(Math.atan2(Math.sin(rel), Math.cos(rel)), -1.2, 1.2); } o.mira = (o.mira || 0) + (rel - (o.mira || 0)) * Math.min(1, dt * 4);
+          const huele = q.tanda ? 0 : Math.sin(t * 9) * .02 + Math.sin(t * .8) * .08; trs(mB, 0, .58, .05, -cab * .8 + huele - q.salto * .1, o.mira, Math.sin(t * .7) * .05 * (1 - q.salto), 1, 1, 1); mB.premultiply(mA); G.ca.setMatrixAt(n, mB); G.ca.setColorAt(n, o.col);
+          /* orejas: hacia atrás con el aire del salto, tiesas al sentarse, con algún temblor */
+          const tic = Math.sin(t * .41 + 1) > .9 ? Math.sin(t * 24) * .18 : 0, atras = -.12 - q.salto * .85 - q.ap * .25 + q.sen * .1;
+          trs(mC2, -.1, .38, -.02, atras + tic, 0, .2 + q.salto * .12, 1, 1, 1); mC2.premultiply(mB); G.or.setMatrixAt(n * 2, mC2); G.or.setColorAt(n * 2, o.col);
+          trs(mC2, .1, .38, -.02, atras - tic * .6 + Math.sin(t * .9) * .05, 0, -.2 - q.salto * .12, 1, 1, 1); mC2.premultiply(mB); G.or.setMatrixAt(n * 2 + 1, mC2); G.or.setColorAt(n * 2 + 1, o.col); n++; });
+        G.cu.count = G.ca.count = n; G.or.count = n * 2; if (n) [G.cu, G.ca, G.or].forEach(m => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; }); }); };
     const mueveConejos = (dt, reloj, pos, fw, SN) => { NUBES.forEach((N, i) => { gNub[i].visible = Math.hypot(N.x - pos.x, N.z - pos.z) < 105; });
       CONEJOS.forEach(b => { if (!b.g.parent.visible) return; const t = reloj + b.f, dx = pos.x - b.x, dz = pos.z - b.z, d = Math.hypot(dx, dz), cerca = d < 34;
         /* la cabeza se vuelve hacia quien pasa */
@@ -236,6 +255,6 @@
 
     return Promise.all([cargaPiloto().catch(e => { try { console.warn('MEVI SKY · piloto', e); } catch (x) {} }), cargaAmigos().catch(e => { try { console.warn('MEVI SKY · amigos', e); } catch (x) {} })]).then(() => ({
       AV, CONEJOS, PILOTO, AMIGOS, MAR,
-      avanza(dt, reloj, pos, vivo, est, fw) { const SN = c.son(); mueveConejos(dt, reloj, pos, fw, SN && vivo ? SN : null); mueveAvion(dt, reloj, pos, vivo, est, fw, SN); mueveMariposas(reloj, pos, est); mueveConfeti(dt, reloj, vivo, est, SN); mueveAmigos(dt, pos); },
+      avanza(dt, reloj, pos, vivo, est, fw) { const SN = c.son(); mueveConejos(dt, reloj, pos, fw, SN && vivo ? SN : null); mueveGranja(dt, reloj, pos); mueveAvion(dt, reloj, pos, vivo, est, fw, SN); mueveMariposas(reloj, pos, est); mueveConfeti(dt, reloj, vivo, est, SN); mueveAmigos(dt, pos); },
       quita() { paraMotor(); basura.forEach(o => { try { o.dispose(); } catch (e) {} }); } })); };
 })();

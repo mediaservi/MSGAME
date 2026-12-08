@@ -26,3 +26,9 @@ Desde la v42.2 el viaje no usa vídeo: es un mundo 3D generado por código al ab
 - **Conejitos**: seis nubes de algodón (`NUBCON` en el archivo principal, donde antes estaban las jirafas) con 3 o 4 conejos de peluche: unos roen una zanahoria de gominola que se acorta y otros brincan en corro. Solo se dibujan a menos de 105 m.
 - Pruebas: `cielo.mjs` + lista de tomas (misma página `_pv.html`).
 - v46.3 (lote de la revisión del 08-12): mariposas (`gMar`, aleteo en el sombreado; tramos `tramosMariposa` y el par de la cabina `sMarC`), confeti al cruzar `sArco`, amigos de MEVILAND en `NUBAMI` (buho, brocoli, maestro: GLB con meshopt y `AnimationMixer`, visibles a < 85 m; su altura se mide con `boneTransform`, no con `Box3`), castillo con piedra por tres ejes y teja en los tejados (`tri` en `parche` de vida.js) y lana con velo de peluche (`peluche`). La gaviota de CYBERTRIP no tiene esqueleto: se quedan los pájaros propios, que sí aletean.
+
+## v46.7 · ovejas que andan, conejos de peluche en el prado y árboles frondosos
+- Ovejas (onride-mevisky-vida.js): el cuerpo, las 4 patas (origen en la cadera, `OV.PATAS`) y la cabeza son mallas por instancias aparte; `ovPon(o, baja, gira, reloj)` las coloca. Cada tanto dan unos pasos a otro pasto a menos de ~2,3 m de su sitio (`o.hx`, `o.hz`), con trote en diagonal; nunca hacia la pista.
+- Conejos del prado: vida sigue llevando el movimiento y deja el estado en `o.st`; a menos de 62 m (`o.fino`) los dibuja onride-mevisky-cielo.js (`mueveGranja`) con el peluche de las nubes (cuerpo, cabeza y 2 orejas por instancias, `count` = los cercanos). De lejos queda el modelo sencillo.
+- Árboles: `arbG(tipo, lod)` por código (tronco + copa de bolas con color por vértice), 2 portes × 2 detalles; ya no se cargan arbol_*/pachira_*.
+- Triángulos tras el cambio: máximo 0,64 M, media 0,53 M.
