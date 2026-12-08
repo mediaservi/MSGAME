@@ -78,15 +78,15 @@
       if (c.REF.suelo) { const s = c.REF.suelo, uv = s.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i) * 7, uv.getX(i) * 4.6); uv.needsUpdate = true; const col = new Float32Array(uv.count * 3).fill(1); s.geometry.setAttribute('color', new T.BufferAttribute(col, 3)); const vj = s.material; s.material = mat({ map: TX.madera, vcol: 1, rug: .62, gana: 1.55, envI: .5, poli: -4 }); vj.dispose(); }
       const yeso = lienzoRelieve(256, (u, v) => fbm(u * 9, v * 9, 51, 4, 9) * .7 + fbm(u * 40, v * 40, 57, 2, 40) * .3, (u, v, h) => { const k = .9 + .1 * h; return [255 * k, 249 * k, 238 * k]; }, 1.4);
       const mYeso = mat({ map: yeso.c, nor: yeso.n, fn: .5, vcol: 1, rug: .86 }), mPinta = mat({ vcol: 1, rug: .6, envI: .35 }), mCristal = mat({ color: K(0x86c5ec), rug: .08, envI: 1.4, emis: K(0xffd9a0), emisI: .12 });
-      const MAT = { yeso: mYeso, madera: mMadera, paja: mPaja, piedra: mPiedra, pinta: mPinta, cristal: mCristal }, ESC = { yeso: 3, madera: 2.2, paja: 2.4, piedra: 2.6, pinta: 1, cristal: 1 };
+      const mTeja = mat({ map: piedra.c, nor: piedra.n, fn: 1.3, vcol: 1, rug: .7, envI: .3 }); const MAT = { teja: mTeja, yeso: mYeso, madera: mMadera, paja: mPaja, piedra: mPiedra, pinta: mPinta, cristal: mCristal }, ESC = { teja: 1.5, yeso: 3, madera: 2.2, paja: 2.4, piedra: 2.6, pinta: 1, cristal: 1 };
 
       /* ---------- casa de entramado: zócalo de piedra, vigas, tejado grueso de paja, chimenea, puerta, ventanas con contraventanas y jardineras ---------- */
       function casa(tp) { const O = obra(), w = 6.2, d = 4.8, hW = 3.0, sube = 2.7, ov = .62, cV = 0xd9b48a, flor = [0xff4d6d, 0xffd23f, 0xff7ab8, 0xffffff, 0xc77dff];
         { const s = new T.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, hW); s.lineTo(0, hW + sube - .55); s.lineTo(-w / 2, hW); s.closePath(); O.pon('yeso', new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }), o => o.position.z = -d / 2, tp.pared); }
         O.caja('piedra', w + .34, .62, d + .34, 0, .31, 0, 0xd8d2c8);
         { const s = new T.Shape(), X = w / 2 + ov, y0 = hW - .3, y1 = hW + sube; s.moveTo(-X, y0); s.quadraticCurveTo(-X * .45, y0 + sube * .66, 0, y1); s.quadraticCurveTo(X * .45, y0 + sube * .66, X, y0); s.lineTo(X - .2, y0 - .22); s.quadraticCurveTo(X * .42, y0 + sube * .5, 0, y1 - .5); s.quadraticCurveTo(-X * .42, y0 + sube * .5, -X + .2, y0 - .22); s.closePath();
-          O.pon('paja', new T.ExtrudeGeometry(s, { depth: d + ov * 2 - .2, bevelEnabled: true, bevelSize: .1, bevelThickness: .1, bevelSegments: 2, curveSegments: 10 }), o => o.position.z = -(d / 2 + ov - .1), tp.paja || 0xf2dfae);
-          O.pon('paja', new T.CylinderGeometry(.26, .26, d + ov * 2 + .1, 12), o => { o.position.set(0, y1 - .05, 0); o.rotation.x = Math.PI / 2; }, 0xe0c88a); }
+          O.pon('teja', new T.ExtrudeGeometry(s, { depth: d + ov * 2 - .2, bevelEnabled: true, bevelSize: .1, bevelThickness: .1, bevelSegments: 2, curveSegments: 10 }), o => o.position.z = -(d / 2 + ov - .1), tp.teja || 0xf08a3c);
+          O.pon('teja', new T.CylinderGeometry(.26, .26, d + ov * 2 + .1, 12), o => { o.position.set(0, y1 - .05, 0); o.rotation.x = Math.PI / 2; }, 0xd9652c); }
         /* entramado de madera */
         [-1, 1].forEach(sx => [-1, 1].forEach(sz => O.caja('madera', .26, hW, .26, sx * (w / 2 - .06), hW / 2, sz * (d / 2 - .06), cV)));
         [-1, 1].forEach(sz => { O.caja('madera', w + .1, .22, .16, 0, hW - .12, sz * (d / 2 + .03), cV); O.caja('madera', w + .1, .2, .16, 0, .72, sz * (d / 2 + .03), cV); O.caja('madera', .2, sube - .7, .14, 0, hW + (sube - .7) / 2, sz * (d / 2 + .03), cV);
@@ -109,7 +109,7 @@
         /* chimenea de piedra */
         O.caja('piedra', .85, sube + 1.5, .85, 1.75, hW + (sube + 1.5) / 2 - .4, -1.0, 0xcfc6ba); O.caja('piedra', 1.08, .2, 1.08, 1.75, hW + sube + 1.12, -1.0, 0xb9b0a6); O.pon('pinta', new T.CylinderGeometry(.2, .26, .5, 12), o => o.position.set(1.75, hW + sube + 1.45, -1.0), 0xc9683c);
         return O.cierra(ESC); }
-      const TIPOS = [{ pared: 0xfff3dc, puerta: 0xe9695a, contra: 0xd9483f, contra2: 0xb93a33, f0: 0 }, { pared: 0xffe9ef, puerta: 0x6f9cf2, contra: 0x4c7fe0, contra2: 0x3a68c4, f0: 1, paja: 0xeed9a4 }, { pared: 0xeef7ff, puerta: 0x66c27a, contra: 0x3fa85a, contra2: 0x2f8f4a, f0: 2, paja: 0xf6e6b8 }];
+      const TIPOS = [{ pared: 0xfff3dc, puerta: 0xe9695a, contra: 0xd9483f, contra2: 0xb93a33, f0: 0 }, { pared: 0xffe9ef, puerta: 0x6f9cf2, contra: 0x4c7fe0, contra2: 0x3a68c4, f0: 1, teja: 0xe9743a }, { pared: 0xeef7ff, puerta: 0x66c27a, contra: 0x3fa85a, contra2: 0x2f8f4a, f0: 2, teja: 0xf59a4a }];
       const CASAS = [[-372, -470, 1.2, 0], [-386, -452, .3, 1], [-360, -452, 2.2, 2], [-285, -505, .8, 1], [-268, -492, -.4, 0], [-398, -500, 2.6, 2], [38, 110, 1.6, 0], [46, 84, 1.3, 1], [-44, 150, -1.5, 2], [52, -40, 1.9, 2], [-52, -70, -1.2, 0], [40, 170, 1.2, 1]];
       const HUMOS = [], OBST = [];   /* chimeneas que humean · sitios ocupados (para no plantar encima) */
       TIPOS.forEach((tp, ti) => { const L = CASAS.filter(h => h[3] === ti), G = casa(tp); for (const k in G) { const I = inst(G[k], MAT[k], L.length); L.forEach((h, i) => { const I0 = h[0] > -150 ? CASA : GRANJA, y = I0.alto(h[0], h[1]) - .3; pon(I, i, h[0], y, h[1], 1.22, h[2]); }); }
@@ -118,7 +118,7 @@
       /* ---------- molino de piedra con galería de madera, caperuza de paja y aspas de celosía con lona ---------- */
       const MOLX = -330, MOLZ = -438, MOLY = GRANJA.alto(MOLX, MOLZ) - .3, MOLR = Math.PI * .1; OBST.push([MOLX, MOLZ, 9]);
       { const O = obra(), pf = [[4.4, 0], [4.25, .5], [3.95, 1.2], [2.95, 12.8], [3.2, 13.1], [3.2, 13.5]].map(p => new T.Vector2(p[0], p[1]));
-        O.pon('piedra', new T.LatheGeometry(pf, 36), null, 0xe9e2d6); O.pon('paja', new T.LatheGeometry([[3.5, 13.3], [3.3, 13.9], [2.4, 15.4], [1.1, 16.6], [.01, 17.1]].map(p => new T.Vector2(p[0], p[1])), 30), null, 0xe6cf98);
+        O.pon('piedra', new T.LatheGeometry(pf, 36), null, 0xe9e2d6); O.pon('teja', new T.LatheGeometry([[3.5, 13.3], [3.3, 13.9], [2.4, 15.4], [1.1, 16.6], [.01, 17.1]].map(p => new T.Vector2(p[0], p[1])), 30), null, 0xd9483f);
         O.pon('madera', new T.TorusGeometry(4.25, .16, 8, 40), o => { o.position.y = 5.4; o.rotation.x = Math.PI / 2; }, 0xd9b48a); O.pon('madera', new T.CylinderGeometry(4.3, 4.3, .16, 40, 1, true), o => { o.position.y = 4.5; }, 0xd9b48a); O.pon('madera', new T.RingGeometry(3.5, 4.3, 40).rotateX(-Math.PI / 2), o => { o.position.y = 4.58; }, 0xd9b48a);
         for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; O.caja('madera', .12, .9, .12, Math.cos(a) * 4.25, 4.98, Math.sin(a) * 4.25, 0xd9b48a); }
         for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .2; O.pon('madera', new T.BoxGeometry(.16, 1.5, .16), o => { o.position.set(Math.cos(a) * 3.95, 3.9, Math.sin(a) * 3.95); o.rotation.y = -a; o.rotation.z = -.55; }, 0xc9a274); }
@@ -131,7 +131,7 @@
         for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2, P = (key, g, x, y, z, cl2, rz2) => O.pon(key, g, o => { o.rotation.z = a; o.translateX(x); o.translateY(y); o.translateZ(z); if (rz2) o.rotation.z += rz2; }, cl2);
           P('madera', new T.BoxGeometry(.22, 9.6, .2), 0, 4.8, 0, 0xc9a274); P('madera', new T.BoxGeometry(.1, 7.4, .1), 1.75, 5.7, -.05, 0xc9a274); P('madera', new T.BoxGeometry(.1, 7.4, .1), .9, 5.7, -.04, 0xd9b48a);
           for (let j = 0; j < 9; j++) P('madera', new T.BoxGeometry(1.8, .09, .09), .9, 2.1 + j * .9, -.05, 0xd9b48a);
-          const lona = new T.PlaneGeometry(1.62, 7.1, 3, 10), p = lona.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -.06 - .16 * Math.sin((p.getX(i) / 1.62 + .5) * Math.PI) - .05 * Math.sin(p.getY(i) * 2.2)); lona.computeVertexNormals(); P('pinta', lona, .92, 5.7, 0, 0xfff4dc); }
+          const lona = new T.PlaneGeometry(1.62, 7.1, 3, 10), p = lona.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -.06 - .16 * Math.sin((p.getX(i) / 1.62 + .5) * Math.PI) - .05 * Math.sin(p.getY(i) * 2.2)); lona.computeVertexNormals(); P('pinta', lona, .92, 5.7, 0, 0xe8483f); }
         const G = O.cierra(ESC); for (const k in G) { const m = new T.Mesh(G[k], k === 'pinta' ? mat({ vcol: 1, rug: .8, doble: 1 }) : MAT[k]); aspas.add(m); }
         v3.set(0, 13.6, -5.3).applyAxisAngle(o3.up, MOLR); aspas.position.set(MOLX + v3.x, MOLY + v3.y, MOLZ + v3.z); aspas.rotation.order = 'YXZ'; aspas.rotation.y = MOLR; W.add(aspas); }
 

@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v43.7 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v43.8 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,12 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v43.7)
+## Cambios de la versión actual (v43.8)
 
-- OnRide · **VULKAN**: flora luminiscente en lugar de cristales (setas, zarcillos colgantes, hongos de repisa, líquenes y esporas que se avivan a tu paso).
-- (v43.6) OnRide · **carteles oficiales** de los cinco viajes propios (VULKAN, MADMINE, WILD WATERS, CYBERTRIP y MEVI SKY), con Mevi a bordo y un estilo común, en las tarjetas del menú y en el menú de las gafas.
-- (v43.5) OnRide · **VULKAN**: sonido rehecho tras escucharlo en las gafas: la música ya no queda tapada, explosiones limpias (sin subgrave que distorsione) y traqueteo del raíl bien audible con «clac-clac» en cada junta.
-- (v43.4) OnRide · **MEVI SKY**, pase de calidad: decorado con árboles, casas de entramado y tejado de paja, molino y castillo de piedra, hierba y flores; ovejas que pastan y te miran, conejitos que brincan; Mevi sentada en su sillita con arnés; y muchos más sonidos por todo el vuelo. Detalle en [CHANGELOG.md](CHANGELOG.md).
+- OnRide · **MEVI SKY** con el ambiente de su cartel: amanecer pastel con nubes doradas y rosadas, islas apoyadas en nubes, casitas de tejado naranja, molino de aspas rojas, globos pastel, ballenas lavanda y gaviotas blancas. Detalle en [CHANGELOG.md](CHANGELOG.md).
 
 ## Fichas de los juegos
 
