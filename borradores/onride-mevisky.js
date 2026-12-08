@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '43.8', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '45.4', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -217,7 +217,9 @@
       campanas(pan) { [523.3, 659.3, 784, 1046.5, 784, 1046.5].forEach((f, i) => setTimeout(() => { if (A.state !== 'running') return; nota(f, .05, 2.2, 'sine', 0, pan); nota(f * 2.76, .014, 1.2, 'sine', 0, pan); nota(f * 5.4, .006, .6, 'sine', 0, pan); }, i * 330)); },
       viento(v) { gv.gain.setTargetAtTime(v, A.currentTime, .4); }, motor(v, rpm) { gm.gain.setTargetAtTime(v, A.currentTime, .5); os.forEach((o, i) => o.frequency.setTargetAtTime([55, 82.6, 110.4][i] * rpm, A.currentTime, .6)); },
       trino(pan) { const f = 2300 + Math.random() * 1400; nota(f, .035, .09, 'sine', f * 1.35, pan); setTimeout(() => nota(f * 1.2, .03, .08, 'sine', f * .9, pan), 110); },
-      pompa(pan) { if (Math.random() < .5 || !toca('pop', .12, pan, .9 + Math.random() * .8)) nota(900 + Math.random() * 900, .03, .07, 'sine', 2600, pan); }, campana(f, pan) { nota(f, .05, 1.6, 'sine', 0, pan); nota(f * 2.01, .018, 1.1, 'sine', 0, pan); },
+      /* v45.4 · pompas: burbujeo al salir (más agudo cuanto más pequeña) y «pop» al estallar, con su lado y su distancia */
+      pompa(pan, k) { if (!toca('burbuja', .2, pan, 1.05 + (k || 0) * .7 + Math.random() * .25)) nota(700 + Math.random() * 700, .05, .09, 'sine', 2200, pan); },
+      estalla(pan, vol) { const f = 1300 + Math.random() * 1500; toca('pop', .34 * vol, pan, 1.15 + Math.random() * .9); nota(f, .03 * vol, .05, 'sine', f * 1.9, pan); }, campana(f, pan) { nota(f, .05, 1.6, 'sine', 0, pan); nota(f * 2.01, .018, 1.1, 'sine', 0, pan); },
       ballena(pan) { const o = A.createOscillator(), g = A.createGain(), t = A.currentTime, f0 = 150 + Math.random() * 60; o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 2.1, t + .9); o.frequency.exponentialRampToValueAtTime(f0 * .8, t + 2.4); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .3); g.gain.linearRampToValueAtTime(.05, t + 1.6); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6);
         let fin = g; if (A.createStereoPanner) { const p = A.createStereoPanner(); p.pan.value = pan || 0; g.connect(p); fin = p; } o.connect(g); fin.connect(sal); o.start(t); o.stop(t + 2.7); },
       chof(pan) { toca('chof', .45, pan, .7 + Math.random() * .2); const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime; s.buffer = buf; f.type = 'lowpass'; f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(300, t + 1.2); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + .06); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4); let fin = g; if (A.createStereoPanner) { const p = A.createStereoPanner(); p.pan.value = pan || 0; g.connect(p); fin = p; } s.connect(f); f.connect(g); fin.connect(sal); s.start(t); s.stop(t + 1.5); },
@@ -493,30 +495,30 @@
 
     /* --- el ultraligero y Mevi --- */
     let POD = trike(T, K, tira, env); C.add(POD);
-    /* v43.4 · Mevi va SENTADA a tu izquierda en su sillita, con arnés de cinco puntos y su barra para agarrarse (ORMUNDOS.sientaMevi, de onride-madmine.js). Si no se puede, queda de pie como antes */
-    let MS = null, SILLA = null;
+    /* v45.4 · Mevi va SENTADA en el asiento amarillo de tu izquierda, a su medida, con arnés de cinco puntos anclado al respaldo y al cojín; se agarra a las cintas del pecho (ORMUNDOS.sientaMevi, de onride-madmine.js). Sin sillita aparte. Si no se puede, queda de pie como antes */
+    let MS = null, SILLA = null, sinAlza = false;
+    const ASI = { x: -.30, y: -.685, z: .37, esc: .74 };   /* asiento izquierdo en coordenadas del vehículo: centro, alto del cojín y cara del respaldo */
     const sienta = () => { if (!MV || MS) return; const p = POD.userData.mevi || V3(-.34, -.76, -.30); MV.piv.position.copy(p).add(POD.position); };
+    /* el cojín elevado que había delante del asiento (era para llevarla de pie) se quita de la malla del vehículo */
+    const quitaAlza = () => { if (sinAlza || !POD.userData.propio && !POD.userData.ojo) return; sinAlza = true; POD.traverse(o => { if (!o.isMesh || o.name !== 'mevisky' || !o.geometry.index) return; const g = o.geometry, P = g.attributes.position, I = g.index, sal = [], v = new T.Vector3(); let n = 0;
+      const dentro = k => { v.fromBufferAttribute(P, k); return v.x > -.47 && v.x < -.07 && v.y > -.845 && v.y < -.70 && v.z > -.45 && v.z < -.07; };
+      for (let k = 0; k < I.count; k += 3) { const a = I.getX(k), b = I.getX(k + 1), c = I.getX(k + 2); if (dentro(a) && dentro(b) && dentro(c)) n++; else sal.push(a, b, c); } if (n) g.setIndex(sal); }); };
     const sientaM = () => { if (!MV || fin || typeof ORMUNDOS.sientaMevi !== 'function') return; if (SILLA) { C.remove(SILLA); SILLA.traverse(o => { if (o.geometry) o.geometry.dispose(); }); SILLA = null; } MS = null;
-      const u = POD.userData, pm = (u.mevi || V3(-.34, -.76, -.30)).clone(); pm.x += POD.position.x; const esc = .6, asY = pm.y + .17, bar = { y: asY + .2, z: pm.z - .2 };
-      try { MV.piv.scale.setScalar(esc); MS = ORMUNDOS.sientaMevi(T, C, MV, { x: pm.x, esc, asiento: asY, barra: bar }); } catch (e) { MS = null; }
+      const u = POD.userData, veh = !!u.ojo, esc = veh ? ASI.esc : .6, k = esc / .6, px = (veh ? ASI.x : (u.mevi || V3(-.34, -.76, -.30)).x) + POD.position.x, asY = veh ? ASI.y : (u.mevi ? u.mevi.y : -.76) + .17; let z0 = veh ? ASI.z - .105 * k : -.3;
+      try { MV.piv.scale.setScalar(esc); MS = ORMUNDOS.sientaMevi(T, C, MV, { x: px, esc, asiento: asY, z: z0, barra: { y: asY + .19 * k, z: z0 - .115 * k } }); } catch (e) { MS = null; }
       if (!MS || !MS.ok) { MS = null; const em = u.propio ? .6 : (u.escMevi || .6); MV.piv.scale.set(-em, em, em); MV.piv.rotation.y = Math.PI; sienta(); return; }
-      const G = new T.Group(), z0 = MS.z, mRojo = std({ color: K(0xe8384f), roughness: .55 }), mGris = std({ color: K(0x3a4250), roughness: .6 }), mCinta = std({ color: K(0xffc21a), roughness: .7, side: T.DoubleSide }), mCromo = std({ color: K(0xdfe6ee), roughness: .25, metalness: .9, envMapIntensity: 1 });
-      const caja = (m, w, h, d, x, y, z, r) => { const g = new T.BoxGeometry(w, h, d, 3, 3, 3), p = g.attributes.position, v = new T.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r, c = new T.Vector3(cl(v.x, -hx, hx), cl(v.y, -hy, hy), cl(v.z, -hz, hz)); v.sub(c); if (v.lengthSq() > 0) v.setLength(r); v.add(c); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); const o = new T.Mesh(g, m); o.position.set(x, y, z); G.add(o); return o; };
-      caja(mGris, .3, asY - pm.y + .02, .27, pm.x, (asY + pm.y) / 2 - .03, z0 + .0, .03); caja(mRojo, .28, .06, .26, pm.x, asY - .01, z0 - .005, .028); caja(mRojo, .28, .34, .06, pm.x, asY + .17, z0 + .135, .028).rotation.x = .1; caja(mGris, .2, .1, .055, pm.x, asY + .385, z0 + .155, .025).rotation.x = .1;
-      [-1, 1].forEach(sd2 => caja(mRojo, .045, .13, .2, pm.x + sd2 * .15, asY + .05, z0 + .02, .02));
-      /* barra en T para agarrarse */
-      { const b1 = new T.Mesh(new T.CylinderGeometry(.013, .013, .3, 10), mCromo); b1.rotation.z = Math.PI / 2; b1.position.set(pm.x, bar.y, bar.z); const b2 = new T.Mesh(new T.CylinderGeometry(.013, .016, bar.y - pm.y, 10), mCromo); b2.position.set(pm.x, (bar.y + pm.y) / 2, bar.z); G.add(b1, b2);
-        [-1, 1].forEach(sd2 => { const e = new T.Mesh(new T.SphereGeometry(.022, 10, 8), mRojo); e.position.set(pm.x + sd2 * .15, bar.y, bar.z); G.add(e); }); }
-      /* arnés: dos cintas por los hombros, una por la cintura y otra entre las piernas, con hebilla redonda en el pecho */
+      if (veh) quitaAlza();
+      const G = new T.Group(), mRojo = std({ color: K(0xe8384f), roughness: .55 }), mCinta = std({ color: K(0xffc21a), roughness: .7, side: T.DoubleSide }), mCromo = std({ color: K(0xdfe6ee), roughness: .25, metalness: .9, envMapIntensity: 1 }); z0 = MS.z;
+      /* arnés: dos cintas por los hombros que salen del respaldo, dos por la cintura desde los lados del cojín y una entre las piernas, con hebilla redonda en el pecho */
       { const H = {}; MV.piv.traverse(b => { if (b.isBone) H[b.name.replace(/^mixamorig:?/, '')] = b; }); C.updateMatrixWorld(true); const loc = n => C.worldToLocal(H[n].getWorldPosition(new T.Vector3()));
-        const hI = loc('LeftArm'), hD = loc('RightArm'), cad = loc('Hips'), pe = loc('Spine2'), gro = .085 * esc / .6, zF = pe.z - gro, heb = V3(pm.x, mz(cad.y, pe.y, .55), zF - .012);
-        const cinta = pts => { const g = new T.TubeGeometry(new T.CatmullRomCurve3(pts), 16, .011, 6, false); g.scale(1, 1, 1); const o = new T.Mesh(g, mCinta); G.add(o); };
-        [hI, hD].forEach(h => { const sx = h.x - pm.x; cinta([V3(pm.x + sx * .75, asY + .33, z0 + .12), V3(pm.x + sx * .8, h.y + .035, h.z + .03), V3(pm.x + sx * .8, h.y + .02, h.z - gro * .75), V3(pm.x + sx * .45, mz(heb.y, h.y, .45), zF - .004), heb.clone()]); });
-        [-1, 1].forEach(sd2 => cinta([V3(pm.x + sd2 * .14, asY + .03, z0 + .06), V3(pm.x + sd2 * .115, cad.y + .02, cad.z - gro * .5), V3(pm.x + sd2 * .06, heb.y - .01, zF - .002), heb.clone()])); cinta([V3(pm.x, asY + .02, z0 - .11), V3(pm.x, mz(asY, heb.y, .5), zF - .03), heb.clone()]);
-        const hb = new T.Mesh(new T.CylinderGeometry(.032, .032, .014, 18), mCromo); hb.rotation.x = Math.PI / 2; hb.position.copy(heb); const hb2 = new T.Mesh(new T.CylinderGeometry(.017, .017, .018, 14), mRojo); hb2.rotation.x = Math.PI / 2; hb2.position.copy(heb); G.add(hb, hb2); }
+        const hI = loc('LeftArm'), hD = loc('RightArm'), cad = loc('Hips'), pe = loc('Spine2'), gro = .085 * k, zF = pe.z - gro, heb = V3(px, mz(cad.y, pe.y, .55), zF - .012), zR = z0 + .105 * k;
+        const cinta = pts => { const o = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 18, .012, 6, false), mCinta); o.scale.set(1, 1, 1); G.add(o); };
+        [hI, hD].forEach(h => { const sx = h.x - px; cinta([V3(px + sx * .8, h.y - .02, h.z + .075 * k), V3(px + sx * .8, h.y + .04, h.z + .03), V3(px + sx * .8, h.y + .025, h.z - gro * .75), V3(px + sx * .45, mz(heb.y, h.y, .45), zF - .004), heb.clone()]); });
+        [-1, 1].forEach(sd2 => cinta([V3(px + sd2 * .2, asY + .005, z0 + .06), V3(px + sd2 * .115 * k, cad.y + .02, cad.z - gro * .5), V3(px + sd2 * .06 * k, heb.y - .01, zF - .002), heb.clone()])); cinta([V3(px, asY + .005, z0 - .16 * k), V3(px, mz(asY, heb.y, .5), zF - .03), heb.clone()]);
+        const hb = new T.Mesh(new T.CylinderGeometry(.036, .036, .014, 18), mCromo); hb.rotation.x = Math.PI / 2; hb.position.copy(heb); const hb2 = new T.Mesh(new T.CylinderGeometry(.019, .019, .018, 14), mRojo); hb2.rotation.x = Math.PI / 2; hb2.position.copy(heb); G.add(hb, hb2); }
       SILLA = G; C.add(G); };
     if (CFG.vehiculo && typeof ORMUNDOS.vehiculo === 'function') { try { Promise.resolve(ORMUNDOS.vehiculo(T, CFG.vehiculo, { raiz, R: op.R })).then(g => { if (!g || !g.isObject3D) return; if (fin) { if (g.userData && g.userData.quita) g.userData.quita(); return; } C.remove(POD); POD.traverse(o => { if (o.geometry) o.geometry.dispose(); }); POD = g; if (g.userData.ojo) POD.position.x = -g.userData.ojo.x; C.add(POD); sientaM(); }).catch(() => {}); } catch (e) {} }
-    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) { m.quita(); return; } m.gira(Math.PI); sientaM(); }).catch(() => {});
+    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) { m.quita(); return; } /* v45.4 · con la luz clara del amanecer su color se quemaba (manos y pies en amarillo chillón): se atenúa y se le quita el reflejo del cielo */ m.piv.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setScalar(.66); if ('envMapIntensity' in o.material) o.material.envMapIntensity = .25; } }); m.gira(Math.PI); sientaM(); }).catch(() => {});
 
     /* --- pájaros: una bandada que se pone a tu izquierda y vuela contigo un rato --- */
     const pz = piezasPajaro(T, K, env), BANDA = new T.Group(); C.add(BANDA); const PAJ = [];
@@ -529,7 +531,7 @@
       vertexShader: 'attribute float fase; varying vec3 vN, vV; varying float vF; void main(){ vec4 mv = modelViewMatrix * instanceMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * mat3(instanceMatrix) * normal); vV = normalize(-mv.xyz); vF = fase; gl_Position = projectionMatrix * mv; }',
       fragmentShader: 'precision highp float; varying vec3 vN, vV; varying float vF; uniform float uT; void main(){ vec3 n = normalize(vN); float f = pow(1. - abs(dot(n, vV)), 2.2); vec3 iri = .55 + .45 * cos(6.2831853 * (vec3(0., .33, .67) + f * 1.3 + vF + uT * .08)); vec3 h = normalize(vV + normalize(vec3(.4, .8, .45))); float sp = pow(max(dot(n, h), 0.), 90.) + .5 * pow(max(dot(n, normalize(vV + vec3(-.5, -.3, .4))), 0.), 60.); gl_FragColor = vec4(mix(vec3(1.), iri, .75) + sp, clamp(.06 + f * .8 + sp, 0., 1.)); }' });
     const pomI = new T.InstancedMesh(pomG, pomM, NB); pomI.frustumCulled = false; pomI.renderOrder = 8; pomG.setAttribute('fase', new T.InstancedBufferAttribute(new Float32Array(NB).map(() => Math.random()), 1)); C.add(pomI);
-    const POM = []; for (let i = 0; i < NB; i++) POM.push({ v: 0, p: V3(0, 0, 0), w: V3(0, 0, 0), r: 0, t: 0, d: 1 }); let tPom = 0; const VENTANAS_POM = [[tK(7.6), tK(9.2)], [tK(13.6), tK(15)], [tK(18.2), tK(19.6)]];
+    const POM = []; for (let i = 0; i < NB; i++) POM.push({ v: 0, p: V3(0, 0, 0), w: V3(0, 0, 0), r: 0, t: 0, d: 1 }); let tPom = 0, nPom = 0; const VENTANAS_POM = [[tK(7.6), tK(9.2)], [tK(13.6), tK(15)], [tK(18.2), tK(19.6)]];
     const enVentana = (Vn, t) => Vn.some(v => t >= v[0] && t < v[1]);
 
     /* --- momentos de Mevi y sonidos, por el reloj del viaje --- */
@@ -590,8 +592,8 @@
               d.alas.forEach(a => { a.h.rotation.z = a.s * (Math.sin(w) * .62 + .1); a.co.rotation.z = a.s * (Math.sin(w - 1.0) * .5 - .05); }); });
             if (SN && corre && Math.random() < dt * 1.1) SN.trino(-.7 + Math.random() * .4); } }
         /* pompas */
-        if (corre && enVentana(VENTANAS_POM, tt) && (tPom -= dt) < 0) { tPom = .09 + Math.random() * .12; const p = POM.find(x => x.v <= 0); if (p) { p.v = 1; p.t = 0; p.d = 5 + Math.random() * 4; p.r = .028 + Math.random() * .055; p.p.copy(U.boca || v3.set(-.42, -.38, -.9)).add(POD.position); p.w.set((Math.random() - .5) * .9 + .25, .35 + Math.random() * .7, .9 + Math.random() * 1.3); if (SN && Math.random() < .3) SN.pompa(-.4); } }
-        POM.forEach((p, i) => { if (p.v > 0) { if (corre) { p.t += dt; p.w.x += (Math.sin(tReloj * 1.7 + i) * .25 - p.w.x * .1) * dt; p.w.y += (.12 + Math.sin(tReloj * 1.3 + i * 2.1) * .3 - p.w.y * .5) * dt; p.w.z += (.55 - p.w.z) * dt * .5; p.p.addScaledVector(p.w, dt); if (p.t > p.d) p.v = 0; }
+        if (corre && enVentana(VENTANAS_POM, tt) && (tPom -= dt) < 0) { tPom = .09 + Math.random() * .12; const p = POM.find(x => x.v <= 0); if (p) { p.v = 1; p.t = 0; p.d = 5 + Math.random() * 4; p.r = .028 + Math.random() * .055; p.p.copy(U.boca || v3.set(-.42, -.38, -.9)).add(POD.position); p.w.set((Math.random() - .5) * .9 + .25, .35 + Math.random() * .7, .9 + Math.random() * 1.3); if (SN && (nPom = (nPom + 1) % 3) === 0) SN.pompa(-.4, 1 - (p.r - .028) / .055); } }
+        POM.forEach((p, i) => { if (p.v > 0) { if (corre) { p.t += dt; p.w.x += (Math.sin(tReloj * 1.7 + i) * .25 - p.w.x * .1) * dt; p.w.y += (.12 + Math.sin(tReloj * 1.3 + i * 2.1) * .3 - p.w.y * .5) * dt; p.w.z += (.55 - p.w.z) * dt * .5; p.p.addScaledVector(p.w, dt); if (p.t > p.d) { p.v = 0; if (SN) { const d2 = p.p.lengthSq(); if (d2 < 60) SN.estalla(cl(p.p.x * .7, -1, 1), 1 / (1 + d2 * .12)); } } }
             const s = p.r * Math.min(1, p.t * 3 + .15) * (1 + .06 * Math.sin(tReloj * 7 + i)) * (p.t > p.d - .12 ? 1.5 : 1); o3.position.copy(p.p); o3.rotation.set(0, 0, 0); o3.scale.setScalar(s); } else o3.scale.setScalar(0); o3.updateMatrix(); pomI.setMatrixAt(i, o3.matrix); }); pomI.instanceMatrix.needsUpdate = true;
         /* Mevi: mira adelante y, en los momentos señalados, hace su gesto mirándote o señalando */
         if (MV) { MV.avanza(dt); if (MS) { MS.inclina = -est.ban * .4; MS.posa(dt); } else sienta();

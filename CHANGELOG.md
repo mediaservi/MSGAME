@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v45.4
+- OnRide · **MEVI SKY**:
+  - **Mevi va en el asiento amarillo de tu izquierda**, a la medida del asiento y con su arnés de cinco puntos; desaparecen la sillita roja y el cojín elevado de delante, y ya nada le atraviesa la cabeza ni queda su pelo pegado a tus ojos.
+  - **Color de Mevi**: con la luz clara del amanecer se quemaba (manos y pies en amarillo chillón); ahora se ve con sus colores.
+  - **Pompas de jabón con sonido**: burbujeo al salir (más agudo cuanto más pequeña la pompa) y un «pop» cuando estalla cada una, por su lado y más flojo cuanto más lejos.
+
 ## v45.3
 - OnRide · **VULKAN**, todo apoyado en el suelo:
   - **La vía**: la grava ya no es una franja de ancho fijo pegada encima del terreno. Se mide el suelo a cada metro: es un terraplén cuyo talud baja hasta tocar tierra; donde el suelo se va, la vía pasa sobre caballetes de madera con los postes hasta el fondo, y si solo falta por un lado, ese borde lo sujeta un muro de troncos.
