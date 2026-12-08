@@ -1,4 +1,4 @@
-# OnRide · MEVI SKY — cómo está hecho (v42.2)
+# OnRide · MEVI SKY — cómo está hecho (v43.4)
 
 Desde la v42.2 el viaje no usa vídeo: es un mundo 3D generado por código al abrirlo (`borradores/onride-mevisky.js`), sin recursos que preparar.
 
@@ -7,3 +7,15 @@ Desde la v42.2 el viaje no usa vídeo: es un mundo 3D generado por código al ab
 - **Vehículo:** `trike()` (origen = ojos; viajero a x = +0,27; Mevi a la izquierda). Si existe `ORMUNDOS.vehiculo(T, 'mevisky', { raiz, R })` y devuelve un modelo, lo sustituye (`CFG.vehiculo`).
 - **Si va justo en las gafas:** bajar cúmulos (36), árboles (`planta`), la rejilla del mar (`NM`) u ovejas.
 - **Ver un instante sin gafas:** copiar `_pv.html` a `borradores/`, servir el repositorio desde la raíz y, en la consola, `foto(segundo, giro, cabeceo, campo)`.
+
+## v43.4 · decorado y vida (`borradores/onride-mevisky-vida.js`)
+
+- Lo carga `onride-mevisky.js` al montar (mientras llega, el mundo no se enseña y el reloj no corre). Si falla, el viaje sale igual, sin árboles ni casas.
+- Usa los modelos y texturas CC0 de `packs/onride/volcan/` (árbol, pachira, helecho, anturio, rocas, barril, caja; `madera_1`, `paja_1/_2`). `mat({ map, nor, recorte, viento… })` es un MeshStandard con el parche para el formato de esos KTX2.
+- `obra()` junta piezas por material (yeso, madera, paja, piedra, pinta, cristal) con coordenadas de textura a escala real: así están hechas la casa (`casa(tp)`), el molino y las balas.
+- Lo menudo (ovejas, conejos, hierba, flores, helechos, rocas) va en un grupo por isla (`gIsla`) que solo se dibuja a menos de 240 m; los árboles de detalle, a menos de 170 m.
+- Ovejas: cuerpo y cabeza son mallas por instancias distintas; la cabeza gira en la nuca (`pasta` 1 = comiendo, 0 = levantada; a menos de 48 m te miran). Conejos: tandas de brincos alrededor de su sitio.
+- Mevi sentada: `sientaM()` en `onride-mevisky.js` (usa `ORMUNDOS.sientaMevi` de onride-madmine.js) y construye la sillita, la barra y el arnés a la medida de sus huesos.
+- Sonido: `sonido(raiz)` baja las grabaciones de `packs/comun/fx/` (`toca(nombre, volumen, lado, velocidad)`) y hace con ruido el quemador, el soplo, la rodadura, el molino y la cascada. Para cambiar un efecto hecho con ruido por una grabación: `carga('nombre', 'archivo')` y `toca` en su sitio.
+- `_pv.html` necesita también `onride-vehiculos.js` y `onride-madmine.js` (ya van en la copia). `vista(t, x,y,z, hacia x,y,z, campo, dt)` mira desde fuera y `cab(...)` desde dentro de la cabina.
+- Triángulos (sin recorte por cámara): media ≈ 0,54 M mirando al frente, máximo ≈ 0,66 M en la pista. Si va justo: `planta(CASA, 28…)`, `siembra(…)`, ovejas (`pone`) y `a.d < 42` (árboles de detalle).
