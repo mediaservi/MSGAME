@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '43.5';
+  const VER = '43.7';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -123,15 +123,35 @@ vec3 e1=pow(texture2D(tE,f1).rgb,vec3(2.2)),e2=pow(texture2D(tE,f2).rgb,vec3(2.2
 float pul=.8+.2*sin(t*.9+u.x*2.+u.y*1.7);vec3 em=e1*6.5+e2*2.4;float cal=max(em.r,max(em.g,em.b));
 vec3 col=cr*vE*.6+(em*vec3(1.,.72,.5)+vec3(1.,.75,.35)*cal*cal*.22)*uK*pul;
 col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
-  const CRI_V = G_V + `
-varying vec3 vP;varying vec3 vN;varying float vY;varying vec3 vC;varying vec4 vF;varying vec3 vCam;
-void main(){vec4 wp=modelMatrix*instanceMatrix*vec4(position,1.);vP=(uCueva*wp).xyz;vN=normalize(mat3(uCueva)*mat3(modelMatrix)*mat3(instanceMatrix)*normal);vY=position.y/2.3;vC=instanceColor;
+  /* v43.7 · flora luminiscente (en lugar de los cristales, que quedan para MADMINE): setas de sombrero moteado y laminillas encendidas, zarcillos que cuelgan del techo
+     con pulsos de luz que bajan, hongos de repisa y manchas de liquen. Todo late despacio y se aviva cuando pasas cerca. TIPO: 0 sombrero, 1 tallo, 2 zarcillo, 3 liquen. */
+  const BIO_V = G_V + `
+uniform float uT;varying vec3 vP;varying vec3 vN;varying vec3 vL;varying vec3 vC;varying vec4 vF;varying vec3 vCam;varying float vFa;
+void main(){vec3 p=position;vec3 o=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;vFa=fract(sin(dot(o,vec3(12.9898,78.233,37.719)))*43758.5453);
+#if TIPO==2
+float k=p.y*p.y;float b=pow(.5+.5*sin(-p.y*16.-uT*1.6+vFa*40.),8.);p.xz*=1.+2.6*b;p.x+=sin(uT*.9+vFa*30.)*.9*k;p.z+=cos(uT*.7+vFa*17.)*.7*k;
+#endif
+#if TIPO==0
+p.y+=sin(uT*1.3+vFa*20.)*.03;
+#endif
+vL=position;vec4 wp=modelMatrix*instanceMatrix*vec4(p,1.);vP=(uCueva*wp).xyz;vN=normalize(mat3(uCueva)*mat3(modelMatrix)*mat3(instanceMatrix)*normal);vC=instanceColor;
 vCam=(uCueva*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,vCam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
-  const CRI_F = `uniform float uPulso;varying vec3 vP;varying vec3 vN;varying float vY;varying vec3 vC;varying vec4 vF;varying vec3 vCam;
+  const BIO_F = `varying vec3 vP;varying vec3 vN;varying vec3 vL;varying vec3 vC;varying vec4 vF;varying vec3 vCam;varying float vFa;
 ` + G_F + `
-void main(){vec3 n=normalize(vN),v=normalize(vCam-vP);float fr=pow(1.-abs(dot(n,v)),2.2);float lat=.82+.18*sin(uT*1.7+vP.x*1.3+vP.y*2.1+vP.z*.9);
-vec3 col=vC*(mix(.10,1.25,vY*vY)*lat*(1.+uPulso)+fr*2.2)+vec3(1.)*pow(fr,5.)*1.4;
-col+=faro(vP,n,v,vC*.3,.12,0.);col=mix(col,vF.rgb,vF.a*.8);gl_FragColor=vec4(cine(col),1.);}`;
+void main(){vec3 n=normalize(vN),v=normalize(vCam-vP);float d=distance(vP,vCam);float cerca=1.-smoothstep(5.,24.,d);
+float late=.72+.28*sin(uT*(.8+vFa*.7)+vFa*50.);float viva=late*(.5+1.15*cerca)+.35*cerca*max(0.,sin(d*.9-uT*3.2));float fr=pow(1.-abs(dot(n,v)),2.);vec3 col;float al=1.;
+#if TIPO==0
+float r=length(vL.xz),an=atan(vL.z,vL.x);float abajo=step(vL.y,.165)*step(r,.93);float motas=smoothstep(.55,.9,sin(an*5.+vFa*30.+r*4.)*sin(r*11.+vFa*9.));
+float borde=smoothstep(.72,1.,r);col=vC*(.07+1.5*motas+.9*borde)*viva;col=mix(col,vC*(.55+.75*pow(.5+.5*sin(an*26.),2.))*viva*1.5,abajo);col+=vC*fr*.5*viva;
+#elif TIPO==1
+col=vC*(.05+.55*vL.y*vL.y)*viva+vC*fr*.25*viva;
+#elif TIPO==2
+float b=pow(.5+.5*sin(-vL.y*16.-uT*1.6+vFa*40.),8.);col=vC*(.16+2.2*b+.5*smoothstep(-.9,-1.,vL.y))*viva;
+#else
+float r=length(vL.xy),an=atan(vL.y,vL.x);float rr=r+.16*sin(an*3.+vFa*20.)+.08*sin(an*7.+vFa*9.);float ven=pow(.5+.5*sin(an*(5.+floor(vFa*5.))+sin(r*9.+vFa*5.)*.8+sin(an*2.+vFa*11.)*1.3),4.)*(.3+.7*r)*(.6+.4*sin(r*23.+an*3.))+.35*smoothstep(.3,0.,r);
+al=(1.-smoothstep(.55,.95,rr))*(1.-vF.a);col=vC*(.18+1.1*ven)*viva*al;gl_FragColor=vec4(cine(col),1.);return;
+#endif
+col=mix(col,vF.rgb,vF.a*.8);gl_FragColor=vec4(cine(col),1.);}`;
   const HALO_V = G_V + `
 attribute vec4 aC;attribute vec4 aK;varying vec2 vQ;varying vec4 vK;varying float vA;uniform float uT2;
 void main(){vec4 mv=modelViewMatrix*vec4(aC.xyz,1.);float fl=1.;if(aK.a>0.)fl=.82+.18*sin(uT2*13.+aK.a*40.)*sin(uT2*7.3+aK.a*71.);
@@ -372,14 +392,42 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
         const o = new T.Mesh(g, lavaM([0, .26], 1.9)); o.position.set(CS.x, CS.y0 + h / 2 - 1, CS.z); o.frustumCulled = false; W.add(o);
         halos.push([CS.x, CS.y0 + 1.5, CS.z, 9, 1.0, .34, .07, 0]); halos.push([CS.x, CS.y0 + 14, CS.z, 6, .5, .16, .03, 0]); }
 
-      /* ---------- cristales: racimos de prismas encendidos (su luz de color ya está horneada en la roca) ---------- */
-      { const lg = new T.LatheGeometry([new T.Vector2(.001, 0), new T.Vector2(.5, .02), new T.Vector2(.42, 1.6), new T.Vector2(.001, 2.3)], 6).toNonIndexed(); lg.computeVertexNormals(); geos.push(lg);
-        criMat = mat(CRI_V, CRI_F, { uPulso: { value: 0 } }); const CC = [[.16, .85, 1.0], [.62, .30, 1.0], [.20, 1.0, .62]], n = R.cristales.length, cr = inst(lg, criMat, n * 8), rc = semilla(31), col = new T.Color(), nn = new T.Vector3(), eje = new T.Vector3();
-        R.cristales.forEach(c => { nn.fromArray(c.n); const k = 4 + Math.floor(rc() * 4), cc2 = CC[c.c];
-          for (let j = 0; j < k; j++) { eje.set(rc() - .5, rc() - .5, rc() - .5).multiplyScalar(j ? 1.25 : .25).add(nn).normalize(); qM.setFromUnitVectors(up0, eje); const sc = c.t * (j ? .25 + rc() * .45 : .62), an = sc * (.42 + rc() * .25);
-            if (cr.count < n * 8) { col.setRGB(cc2[0] * (.8 + rc() * .4), cc2[1] * (.8 + rc() * .4), cc2[2] * (.8 + rc() * .4)); cr.setColorAt(cr.count, col); pone(cr, c.p[0] + (rc() - .5) * c.t * .5 - nn.x * .15, c.p[1] + (rc() - .5) * c.t * .5 - nn.y * .15, c.p[2] + (rc() - .5) * c.t * .5 - nn.z * .15, qM, an, sc, an); } }
-          halos.push([c.p[0] + nn.x * c.t * .7, c.p[1] + nn.y * c.t * .7, c.p[2] + nn.z * c.t * .7, 1.9 * c.t, cc2[0] * .42, cc2[1] * .42, cc2[2] * .42, 0]); });
-        cr.instanceMatrix.needsUpdate = true; if (cr.instanceColor) cr.instanceColor.needsUpdate = true; }
+      /* ---------- v43.7 · flora luminiscente donde antes había cristales (su luz de color sigue horneada en la roca) ---------- */
+      { const CC = [[.10, .95, .85], [.70, .25, 1.0], [.45, 1.0, .25]], n = R.cristales.length, rc = semilla(31), col = new T.Color(), nn = new T.Vector3(), eje = new T.Vector3(), t1 = new T.Vector3(), t2 = new T.Vector3(), qZ = new T.Quaternion(), zz = new T.Vector3(0, 0, 1);
+        const gCap = new T.LatheGeometry([[.001, .30], [.30, .285], [.62, .22], [.88, .12], [1.0, .0], [.93, -.02], [.55, .10], [.12, .16], [.001, .16]].map(a => new T.Vector2(a[0], a[1] + .02)), 14), gTal = new T.CylinderGeometry(.55, 1, 1, 6, 2, true).translate(0, .5, 0),
+          gHil = new T.CylinderGeometry(1, .35, 1, 5, 14, true).translate(0, -.5, 0), gLiq = new T.CircleGeometry(1, 12); geos.push(gCap, gTal, gHil, gLiq);
+        const mB = k => mat(BIO_V, BIO_F, null, Object.assign({ defines: { TIPO: k } }, k === 3 ? { transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide } : k === 0 ? { side: T.DoubleSide } : {}));
+        const cap = inst(gCap, mB(0), n * 9), tal = inst(gTal, mB(1), n * 7), hil = inst(gHil, mB(2), n * 10), liq = inst(gLiq, mB(3), n * 3);
+        const tinte = (im, c, k) => { col.setRGB(c[0] * k * (.8 + rc() * .4), c[1] * k * (.8 + rc() * .4), c[2] * k * (.8 + rc() * .4)); im.setColorAt(im.count, col); };
+        const I0 = 0, esp = [];
+        /* nada dentro del gálibo del buggy: una pieza de radio r en (x, y, z) vale si queda a más de 1,5 m del eje de la vía (o bien por encima o por debajo) */
+        const libre = (x, y, z, r) => { for (let i = I0; i < N; i += 2) { const q = P[i], dy = y - q.y; if (dy - r > 2.5 || dy + r < -1.9) continue; const dx = x - q.x, dz = z - q.z; if (dx * dx + dz * dz < (1.5 + r) * (1.5 + r)) return false; } return true; };
+        R.cristales.forEach(c => { nn.fromArray(c.n); const cc2 = CC[c.c], cc3 = CC[(c.c + 1 + (rc() < .5 ? 1 : 0)) % 3], t = c.t; t1.set(nn.y, -nn.x, 0); if (t1.lengthSq() < .01) t1.set(1, 0, 0); t1.normalize(); t2.crossVectors(nn, t1).normalize(); qZ.setFromUnitVectors(zz, nn);
+          const X = (a, b, h) => c.p[0] + t1.x * a + t2.x * b + nn.x * h, Y = (a, b, h) => c.p[1] + t1.y * a + t2.y * b + nn.y * h, Z = (a, b, h) => c.p[2] + t1.z * a + t2.z * b + nn.z * h;
+          /* liquen pegado a la roca */
+          for (let j = 0, k = 1 + Math.floor(rc() * 2.4); j < k; j++) { const a = (rc() - .5) * t * 1.6, b = (rc() - .5) * t * 1.6, r = t * (.45 + rc() * .55); tinte(liq, j ? cc3 : cc2, .8); qM.copy(qZ).multiply(new T.Quaternion().setFromAxisAngle(zz, rc() * 6.28)); pone(liq, X(a, b, .09), Y(a, b, .09), Z(a, b, .09), qM, r, r * (.7 + rc() * .3), 1); }
+          if (nn.y > .35) {                                                             /* suelo: corro de setas */
+            for (let j = 0, k = 4 + Math.floor(rc() * 4); j < k; j++) { const a = j ? (rc() - .5) * t * 1.3 : 0, b = j ? (rc() - .5) * t * 1.3 : 0, alto = t * (j ? .22 + rc() * .5 : .75 + rc() * .25), rad = alto * (.34 + rc() * .22), gro = Math.max(.025, rad * .16);
+              eje.set((rc() - .5) * .5, 1, (rc() - .5) * .5).normalize(); qM.setFromUnitVectors(up0, eje); const x = X(a, b, -.08), y = Y(a, b, -.08), z = Z(a, b, -.08), cj = j % 3 === 2 ? cc3 : cc2; if (!libre(x + eje.x * alto, y + eje.y * alto, z + eje.z * alto, rad) || !libre(x, y + alto * .5, z, .1)) continue;
+              tinte(tal, cj, 1); pone(tal, x, y, z, qM, gro, alto, gro); tinte(cap, cj, 1); pone(cap, x + eje.x * alto, y + eje.y * alto - rad * .12, z + eje.z * alto, qM, rad, rad * (.8 + rc() * .5), rad); } }
+          else if (nn.y < -.35) {                                                       /* techo: cortina de zarcillos; nunca dentro del gálibo del buggy */
+            let dm = 1e9, ym = -1e9; for (let i = I0; i < N; i += 2) { const dx = P[i].x - c.p[0], dz = P[i].z - c.p[2], d2 = dx * dx + dz * dz; if (d2 < dm && Math.abs(P[i].y - c.p[1]) < 14) { dm = d2; ym = P[i].y; } }
+            const tope = dm < 9 ? Math.max(0, c.p[1] - (ym + 2.9)) : 99;
+            for (let j = 0, k = 5 + Math.floor(rc() * 5); j < k; j++) { const a = (rc() - .5) * t * 1.5, b = (rc() - .5) * t * 1.5; let largo = Math.min(tope, t * (.7 + rc() * 1.5)); const hx = X(a, b, -.1), hy = Y(a, b, -.1) + .1, hz = Z(a, b, -.1); while (largo >= .3 && !(libre(hx, hy - largo, hz, .25) && libre(hx, hy - largo * .5, hz, .25))) largo *= .7; if (largo < .3 || !libre(hx, hy, hz, .1)) continue; const gro = .018 + rc() * .014;
+              tinte(hil, j % 3 === 2 ? cc3 : cc2, 1); pone(hil, X(a, b, -.1), Y(a, b, -.1) + .1, Z(a, b, -.1), null, gro, largo, gro); } }
+          else {                                                                        /* pared: hongos de repisa escalonados */
+            for (let j = 0, k = 3 + Math.floor(rc() * 4); j < k; j++) { const rad = t * (.14 + rc() * .2), a = (rc() - .5) * t * .9, h = (j - k / 2) * t * .26 + (rc() - .5) * .1;
+              if (!libre(c.p[0] + t1.x * a + nn.x * rad * .45, c.p[1] + h, c.p[2] + t1.z * a + nn.z * rad * .45, rad)) continue; tinte(cap, j % 3 === 2 ? cc3 : cc2, 1); pone(cap, c.p[0] + t1.x * a + nn.x * rad * .45, c.p[1] + h, c.p[2] + t1.z * a + nn.z * rad * .45, null, rad, rad * .5, rad); } }
+          for (let j = 0; j < 12; j++) esp.push(c.p[0] + nn.x * t * .8 + (rc() - .5) * t * 3, c.p[1] + nn.y * t * .8 + (rc() - .5) * t * 2.4, c.p[2] + nn.z * t * .8 + (rc() - .5) * t * 3, cc2[0], cc2[1], cc2[2], rc());
+          halos.push([c.p[0] + nn.x * c.t * .6, c.p[1] + nn.y * c.t * .6, c.p[2] + nn.z * c.t * .6, 1.7 * c.t, cc2[0] * .24, cc2[1] * .24, cc2[2] * .24, 0]); });
+        [cap, tal, hil, liq].forEach(o => { o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; });
+        /* esporas que flotan alrededor */
+        { const ne = esp.length / 7, ep = new Float32Array(ne * 3), ec = new Float32Array(ne * 4); for (let i = 0; i < ne; i++) { ep.set(esp.slice(i * 7, i * 7 + 3), i * 3); ec.set(esp.slice(i * 7 + 3, i * 7 + 7), i * 4); }
+          const eG = new T.BufferGeometry(); eG.setAttribute('position', new T.BufferAttribute(ep, 3)); eG.setAttribute('aC', new T.BufferAttribute(ec, 4)); geos.push(eG);
+          const eM = new T.ShaderMaterial({ uniforms: { uT: UG.uT }, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+            vertexShader: 'uniform float uT;attribute vec4 aC;varying vec4 vK;void main(){vec3 p=position;float s=aC.a;p.x+=sin(uT*.35+s*40.)*.5;p.y+=sin(uT*.27+s*23.)*.45+fract(uT*.02+s)*.6;p.z+=cos(uT*.31+s*31.)*.5;vec4 mv=modelViewMatrix*vec4(p,1.);float d=-mv.z;vK=vec4(aC.rgb,(.45+.55*sin(uT*(1.2+s)+s*60.))*(1.-smoothstep(22.,48.,d)));gl_PointSize=clamp(46.*(.5+s)/d,1.,7.);gl_Position=projectionMatrix*mv;}',
+            fragmentShader: 'varying vec4 vK;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vK.rgb*vK.a*(1.-d*2.)*1.4,1.);}' }); mats.push(eM);
+          const es = new T.Points(eG, eM); es.frustumCulled = false; W.add(es); soloDentro.push(es); } }
 
       /* ---------- el cráter: cielo de noche con luna arriba, haz de luz con polvo en suspensión ---------- */
       { const ch = R.chimenea, cv = document.createElement('canvas'); cv.width = cv.height = 256; const x = cv.getContext('2d'); let g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, '#9fc4ff'); g.addColorStop(.25, '#3d68b8'); g.addColorStop(.7, '#12254f'); g.addColorStop(1, '#050a18'); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
@@ -544,7 +592,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         const am = R.amb, ar = am[i * 3], ag = am[i * 3 + 1], ab = am[i * 3 + 2], lum = ar * .3 + ag * .5 + ab * .2, obj = cl(.27 / Math.pow(lum + .012, .55), .42, 2.3); expo += (obj - expo) * Math.min(1, dt * .9); UG.uExp.value = expo;
         UG.uNiebla.value = (zona >= 5 ? .0011 : zona === 1 ? .0048 : zona === 3 ? .007 : .010) * (1 + (B ? (B[0] + B[1]) * .08 : 0));
         const km = 2.4 * expo; colA.setRGB(Math.min(2, ar * km + .03), Math.min(2, ag * km + .03), Math.min(2, ab * km + .03)); hemi.color.copy(colA); hemi.groundColor.setRGB(colA.r * .8, colA.g * .5, colA.b * .4); hemi.intensity = 1; luzM.intensity = .5 * Math.min(1.6, expo);
-        if (criMat) criMat.uniforms.uPulso.value = B ? cl((B[0] + B[1]) * .5, 0, .8) : 0;
+        
         /* el puente se rompe al acercarnos; las tablas caen a la lava */
         const sal = R.de('salto')[0]; if (sal) { const cerca = st.s > sal.a - 26; if (cerca && !EVS.crujido) { EVS.crujido = 1; if (SN) { const p = R.P[cl(Math.round((sal.a + 6) / R.paso), 0, R.N - 1)]; for (let k = 0; k < 7; k++) SN.golpe({ p: [p.x, p.y, p.z], vol: .9, f: 500 + Math.random() * 900, f2: 180, dur: .16 + Math.random() * .2, en: k * .13 + Math.random() * .1, ref: 7, q: 2.5 }); SN.golpe({ p: [p.x, p.y - 3, p.z], vol: 1, f: 160, dur: 1.4, grave: 1, tipo: 'lowpass', ref: 9 }); } if (MV) MV.gesto('sorpresa'); }
           if (cerca) for (let k = 0; k < tablas.length; k++) { const b = tablas[k]; if (b.t === undefined) b.t = -b.t0; if (!pausa) b.t += dt; if (b.t > 0 && b.t < 6) { b.m.position.set(b.p0.x + b.v.x * b.t, b.p0.y + b.v.y * b.t - 4.9 * b.t * b.t, b.p0.z + b.v.z * b.t); b.m.rotation.x += b.w.x * dt; b.m.rotation.y += b.w.y * dt; b.m.rotation.z += b.w.z * dt; } } }

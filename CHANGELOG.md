@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v43.7
+- OnRide · **VULKAN**: la gruta y las galerías cambian los cristales de colores por **flora luminiscente** propia (las gemas quedan para MADMINE): corros de setas de sombrero moteado con las laminillas encendidas, cortinas de zarcillos que cuelgan del techo con pulsos de luz que bajan, hongos de repisa en las paredes, manchas de liquen y esporas flotando. Todo late despacio y se aviva cuando pasas cerca; nada invade el paso del buggy.
+
 ## v43.6
 - OnRide · **carteles oficiales** de los cinco viajes propios: VULKAN, MADMINE, WILD WATERS, CYBERTRIP y MEVI SKY. Estilo común de película de animación, con Mevi en su asiento junto al tuyo, el vehículo de cada viaje y el título en letras temáticas.
   - Sustituyen a las miniaturas dibujadas por código en las tarjetas del menú y en el menú de las gafas (versión horizontal, 1280×720).
