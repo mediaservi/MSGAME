@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v46.0 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v46.1 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v46.0)
+## Cambios de la versión actual (v46.1)
 
-- OnRide · **MEVI SKY**: una avioneta viene de frente y te cruza con la corredora aviadora saludando, y conejitos de peluche brincan por nubes de algodón comiendo zanahorias de gominola (sustituyen a las jirafas).
+- OnRide · **estaciones vivas en los seis viajes**: la familia hace cola, anima a la salida y aplaude a la llegada; torniquete de entrada, puertas del andén y salida aparte; el golfista hace de operador con polo ONRIDE LAB; y un semáforo ambientado en cada viaje se enciende con los pitidos (PREPARADOS, LISTOS, ¡YA!) durante 10 segundos de espera animada.
+- (v46.0) OnRide · **MEVI SKY**: una avioneta viene de frente y te cruza con la corredora aviadora saludando, y conejitos de peluche brincan por nubes de algodón comiendo zanahorias de gominola (sustituyen a las jirafas).
 - (v45.9) OnRide: Escape, la ✕ y el «atrás» del mando, dentro de un viaje, vuelven al menú de OnRide; solo desde ese menú se sale al videoclub.
 - (v45.8) OnRide · **WILD WATERS**, la cámara del tesoro: el oro es metal de verdad (refleja las antorchas y el farol de la barca y centellea), con monedas sueltas por los montones y hasta el agua, pilas de monedas, copas, bandejas y lingotes; y los reflejos del agua bailan sobre el oro y la roca de toda la gruta.
 - (v45.7) OnRide · **HOLIDAY WORLD** (BETA): viaje nuevo sin vía, en un caldero encantado que gira solo hacia cada escena, sube y cae; mansión encantada, cementerio, sala de las puertas y seis mundos de fiesta (Navidad, Pascua, San Valentín, San Patricio, la Cosecha y la Noche de Fuegos). Sustituye a CAÑÓN, que desaparece.

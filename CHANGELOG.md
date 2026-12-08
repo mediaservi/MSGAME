@@ -1,5 +1,13 @@
 # MSGAME · historial de cambios
 
+## v46.1
+- OnRide · **estaciones vivas en los seis viajes** (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY y HOLIDAY WORLD), con 10 segundos de espera animada antes de arrancar:
+  - **La familia hace cola** tras las barandillas, charla, mira el móvil y saluda; **anima a la salida** con los brazos en alto y **aplaude a la llegada**. Una madre y su hijo con globo esperan el siguiente turno en el andén.
+  - **Barreras de entrada y salida**: torniquete con su rótulo ENTRADA, puertas del andén que se abren al llegar y puerta de SALIDA aparte.
+  - **Operador de la atracción**: el jugador de golf con polo rojo del parque y el logo ONRIDE LAB en pecho y espalda («STAFF»), junto a su consola; da la salida con el brazo y despide al pasajero.
+  - **Semáforo ambientado en cada viaje** que se enciende con los pitidos: PREPARADOS (rojo), LISTOS (ámbar), ¡YA! (verde) con confeti y destellos. Antorchas tiki en VULKAN, farol de mina en MADMINE, luces de barco en WILD WATERS, neón en CYBERTRIP, globos en MEVI SKY y calabazas en HOLIDAY WORLD; panel con cuenta atrás en español, inglés y catalán.
+  - **Arco de entrada** con el logo del viaje y ONRIDE LAB, guirnaldas y sonido de gente esperando. Nada cruza ni roza la vía.
+
 ## v46.0
 - OnRide · **MEVI SKY**:
   - **Avioneta de frente**: un biplano azul y marfil viene hacia ti por el cielo y te cruza por la derecha, muy cerca. Lo pilota la corredora de MSGAME con gafas de aviadora, cazadora y bufanda roja al viento: levanta el brazo, te saluda y te sigue con la mirada. Motor con cambio de tono al pasar.

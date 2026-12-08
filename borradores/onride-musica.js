@@ -122,6 +122,7 @@
     const raiz = (op && op.raiz) || '../', base = raiz + 'packs/onride/' + id + '/musica/';
     let mot = null, vivo = true;
     json(base + 'musica.json').then(cfg => { if (!vivo) return null;
+      if (cfg && window.ORMUSICA && typeof ORMUSICA.filtro === 'function') try { cfg = ORMUSICA.filtro(id, cfg) || cfg; } catch (e) {}   /* v46.1 · la estación de cada viaje quita los pitidos y aplausos que ya pone ella */
       if (!cfg || cfg.pendiente) { try { if (typeof musicaMenu === 'function') musicaMenu(true); } catch (e) {} return null; }   /* sin música propia: la radio de siempre */
       const usaRuta = JSON.stringify(cfg).match(/"(en|desde|hasta)":"/);
       return (usaRuta ? json(raiz + 'packs/onride/' + id + '/ruta.json') : Promise.resolve(null)).then(r => {
