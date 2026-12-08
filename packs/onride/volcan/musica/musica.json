@@ -248,6 +248,20 @@
    "en": -6.8,
    "vol": 0.8,
    "o": "buzón FX"
+  },
+  {
+   "f": "../../fx/fx-frenos.m4a",
+   "dur": 4.5,
+   "en": -3.5,
+   "vol": 0.55,
+   "o": "buzón FX"
+  },
+  {
+   "f": "../../fx/fx-llegada.m4a",
+   "dur": 6.873,
+   "en": -3,
+   "vol": 0.5,
+   "o": "buzón FX"
   }
  ]
 }

@@ -13,3 +13,12 @@ Sustituye a TRONIK FM dentro de OnRide (menú, selector de emisora, gafas y viaj
 | African Adventure (`african-adventure-634462.m4a`) | Mickeyscat | Pixabay · uso comercial permitido | https://pixabay.com/music/search/african%20adventure%20background%20music/ |
 | Trailer Cinematic Energetic (`trailer-cinematic-energetic-583436.m4a`) | Echoes of Lumen | Pixabay · uso comercial permitido | https://pixabay.com/music/search/trailer%20cinematic%20energetic/ |
 | Temple of the Dark Side (`temple-of-the-dark-side-219925.m4a`) | Luis Humanoide | Pixabay · uso comercial permitido | https://pixabay.com/music/search/temple%20of%20the%20dark%20side/ |
+
+## Sintonía y cortinilla (v42.8)
+
+Pixabay (licencia de contenido de Pixabay), entregadas por Josep en el buzón FX.
+
+| Uso | Sonido | Autor | Id Pixabay | Archivo |
+|---|---|---|---|---|
+| Sintonía (al encender y cada cuatro temas) | Electric Guitar Riff Jingle | freesound_community | 83860 | `onridefm/fx-sintonia.m4a` |
+| Cortinilla entre temas | Whoosh Cinematic Sound Effect | dragon-studio | 376889 | `onridefm/fx-cortinilla.m4a` |

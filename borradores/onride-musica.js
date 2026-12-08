@@ -124,7 +124,7 @@
         if (!vivo) return; mot = motor(id, cfg, tiemposRuta(r), base, V.ctrl); if (!mot) return;
         if (VIVO && VIVO !== mot) VIVO.quita(); VIVO = mot; despierta();
         /* la radio del menú se calla mientras suena la música del viaje (vuelve sola al volver al menú) */
-        try { if (typeof menuAud !== 'undefined') menuAud.pause(); } catch (e) {} });
+        try { if (typeof menuAud !== 'undefined') menuAud.pause(); if (typeof fmFx !== 'undefined') fmFx.pause(); } catch (e) {} });   /* v42.8 · también la sintonía o la cortinilla de ONRIDE FM */
     });
     const av = V.avanza, qu = V.quita;
     V.avanza = function (dt, B) { const r = av.apply(this, arguments); if (mot) mot.tic(); return r; };

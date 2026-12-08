@@ -143,6 +143,90 @@
    "hasta": "salida+1",
    "vol": 0.4,
    "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    28.0
+   ],
+   "f": "../../fx/amb-cadena.m4a",
+   "dur": 28.0,
+   "desde": "cadena",
+   "hasta": "cadena.b",
+   "vol": 0.45,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    29.393
+   ],
+   "f": "amb-viento.m4a",
+   "dur": 29.393,
+   "desde": 0,
+   "hasta": "portal",
+   "vol": 0.4,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    28.0
+   ],
+   "f": "amb-hoguera.m4a",
+   "dur": 28.0,
+   "desde": 31,
+   "hasta": 42,
+   "vol": 0.6,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    40.0
+   ],
+   "f": "amb-caverna.m4a",
+   "dur": 40.0,
+   "desde": "caverna",
+   "hasta": "caverna.b",
+   "vol": 0.45,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    23.513
+   ],
+   "f": "amb-ascensor.m4a",
+   "dur": 23.513,
+   "desde": "ascensor",
+   "hasta": "ascensor.b",
+   "vol": 0.45,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    29.393
+   ],
+   "f": "amb-viento.m4a",
+   "dur": 29.393,
+   "desde": "salida",
+   "hasta": null,
+   "vol": 0.35,
+   "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    34.033
+   ],
+   "f": "amb-ukelele.m4a",
+   "dur": 34.033,
+   "desde": "llegada",
+   "hasta": null,
+   "vol": 0.28,
+   "o": "buzón FX"
   }
  ],
  "fx": [
@@ -212,6 +296,146 @@
    "dur": 3.4,
    "en": "ascensor-0.3",
    "vol": 0.7,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-buitre.m4a",
+   "dur": 1.233,
+   "en": "cadena+4",
+   "vol": 0.45,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-buitre.m4a",
+   "dur": 1.233,
+   "en": "vuelta+3",
+   "vol": 0.4,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-traqueteo.m4a",
+   "dur": 1.553,
+   "en": "portal-0.5",
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-murcielagos.m4a",
+   "dur": 2.353,
+   "en": "portal+1.5",
+   "vol": 0.6,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-topos-4.m4a",
+   "dur": 1.193,
+   "en": "gemas+8",
+   "vol": 0.6,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-mecha.m4a",
+   "dur": 2.4,
+   "en": "derrumbe-1.7",
+   "vol": 0.9,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-roca.m4a",
+   "dur": 2.113,
+   "en": "derrumbe+2.2",
+   "vol": 0.7,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-roca.m4a",
+   "dur": 2.113,
+   "en": "derrumbe+3.9",
+   "vol": 0.55,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-aterrizaje.m4a",
+   "dur": 2.6,
+   "en": "salto.b",
+   "vol": 0.85,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-topos-5.m4a",
+   "dur": 1.373,
+   "en": "salto.b+0.9",
+   "vol": 0.6,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-murcielagos.m4a",
+   "dur": 2.353,
+   "en": "pozo+2",
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-criatura.m4a",
+   "dur": 4.033,
+   "en": "caverna+8",
+   "vol": 0.8,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-traqueteo.m4a",
+   "dur": 1.553,
+   "en": "tunel+1",
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-chirrido.m4a",
+   "dur": 4.1,
+   "en": "freno",
+   "vol": 0.55,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-topos-1.m4a",
+   "dur": 1.353,
+   "en": "ascensor-0.1",
+   "vol": 0.6,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-traqueteo.m4a",
+   "dur": 1.553,
+   "en": "salida+2",
+   "vol": 0.45,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-topos-2.m4a",
+   "dur": 1.013,
+   "en": "vuelta+1.5",
+   "vol": 0.6,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-topos-3.m4a",
+   "dur": 3.013,
+   "en": "llegada+1",
+   "vol": 0.55,
+   "o": "buzón FX"
+  },
+  {
+   "f": "../../fx/fx-frenos.m4a",
+   "dur": 4.5,
+   "en": -3.5,
+   "vol": 0.55,
+   "o": "buzón FX"
+  },
+  {
+   "f": "../../fx/fx-llegada.m4a",
+   "dur": 6.873,
+   "en": -3,
+   "vol": 0.5,
    "o": "buzón FX"
   }
  ],

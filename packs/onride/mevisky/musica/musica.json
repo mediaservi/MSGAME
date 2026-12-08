@@ -36,5 +36,63 @@
   "t": "Morning Coffee",
   "a": "Mickeyscat"
  },
- "creditos": "Pixabay (licencia de contenido de Pixabay)"
+ "creditos": "Pixabay (licencia de contenido de Pixabay)",
+ "amb": [
+  {
+   "lazo": [
+    0,
+    14.0
+   ],
+   "f": "amb-motor.m4a",
+   "dur": 14.0,
+   "desde": 0,
+   "hasta": null,
+   "vol": 0.22,
+   "o": "buzón FX"
+  }
+ ],
+ "fx": [
+  {
+   "f": "../../fx/fx-salida.m4a",
+   "dur": 3.553,
+   "en": 0.4,
+   "vol": 0.35,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-yupi.m4a",
+   "dur": 2.133,
+   "en": 22,
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-yupi.m4a",
+   "dur": 2.133,
+   "en": 114.5,
+   "vol": 0.6,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-yupi.m4a",
+   "dur": 2.133,
+   "en": 130,
+   "vol": 0.5,
+   "o": "buzón FX"
+  },
+  {
+   "f": "fx-yupi.m4a",
+   "dur": 2.133,
+   "en": 189,
+   "vol": 0.55,
+   "o": "buzón FX"
+  },
+  {
+   "f": "../../fx/fx-llegada.m4a",
+   "dur": 6.873,
+   "en": -4,
+   "vol": 0.5,
+   "o": "buzón FX"
+  }
+ ]
 }

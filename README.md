@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v42.7 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v42.8 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v42.7)
-- OnRide: **cada viaje estrena vehículo propio**, de formas suaves y materiales reales, con Mevi a tu lado en su alza: vagoneta de mina con banco de cuero y farol en **MADMINE**, buggy tiki de bambú con antorchas en **VULKAN**, moto a reacción con sidecar y neones en **CYBERTRIP** (antes NEÓN) y ultraligero detallado en **MEVI SKY**. La barca de **WILD WATERS** queda lista para su viaje.
+## Cambios de la versión actual (v42.8)
+- OnRide: **todos los efectos del buzón FX suenan ya**: MADMINE (viento, cadena, buitres, hoguera, murciélagos, mecha, rocas, aterrizaje, gruta, criatura del mar, ascensor y topos que celebran), MEVI SKY (motor, cuenta atrás y «¡yupi!»), frenada y aplausos al llegar en los tres viajes, y ONRIDE FM con sintonía y cortinilla entre temas.
+- (v42.7) OnRide: **cada viaje estrena vehículo propio**, de formas suaves y materiales reales, con Mevi a tu lado en su alza: vagoneta de mina con banco de cuero y farol en **MADMINE**, buggy tiki de bambú con antorchas en **VULKAN**, moto a reacción con sidecar y neones en **CYBERTRIP** (antes NEÓN) y ultraligero detallado en **MEVI SKY**. La barca de **WILD WATERS** queda lista para su viaje.
 - (v42.6) OnRide: **efectos de sonido reales** en VULKAN (tambores tiki, olas, pájaros, vapor de los géiseres, madera, rocas, explosión y erupción, frenada) y MADMINE (silbato y máquina de vapor, ruedas, goteo, gemas, picos, dinamita, derrumbe, cascada subterránea), cada uno en su momento del viaje.
 - (v42.5) OnRide: el sonido de **VULKAN** se ajusta al circuito cerrado: la selva acompaña la vuelta por la costa hasta la estación y el rugido del volcán se apaga al alejarte.
 - (v42.4) OnRide: **VULKAN** es un circuito cerrado (3 min 25 s): estación en una casa tiki, vuelta por la costa y por un pantalán sobre el mar, peces que saltan por encima de la vía, guacamayos, gaviotas, mariposas, cangrejos y murciélagos, tallas que escupen fuego, bombas de lava que caen al mar y fuego nuevo con volumen, humo y chispas.

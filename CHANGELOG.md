@@ -1,5 +1,12 @@
 # MSGAME · historial de cambios
 
+## v42.8
+- OnRide · **todos los efectos del buzón FX ya suenan**, cada uno en su momento del viaje:
+  - **MADMINE**: viento del desierto en el cañón, subida con cadena, buitres, la hoguera del campamento, chapa del raíl al entrar en la mina, murciélagos, la mecha antes de la dinamita, rocas que caen tras el derrumbe, golpe al aterrizar del salto, gruta misteriosa y criatura del mar subterráneo, chirrido de frenos, jaula del ascensor, ukelele al llegar y los topos celebrando (gemas, salto, ascensor, vuelta y llegada).
+  - **MEVI SKY**: motor suave del ultraligero todo el vuelo, cuenta atrás en la pista y «¡yupi!» de niños al despegar, en el arcoíris, con las ballenas y al aterrizar.
+  - **Los tres viajes** acaban con la frenada de aire y aplausos en la estación.
+- **ONRIDE FM**: sintonía con guitarra al encender la emisora (y cada cuatro temas) y una cortinilla entre tema y tema.
+
 ## v42.7
 - OnRide · **cada viaje estrena vehículo propio**, modelado con formas suaves y materiales reales (madera, hierro, cuero, bambú, lona, pintura metalizada), con dos plazas lado a lado y barra de seguridad. **Mevi va a tu lado, mirando adelante, sentada en su alza y agarrada a su propio asidero**:
   - **MADMINE**: vagoneta de mina de tablones con flejes y remaches de hierro, banco de cuero, barra de seguridad, faros, arcón con cuerda y un farol que se mece con los frenazos.

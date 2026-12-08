@@ -28,7 +28,7 @@ Todo de Pixabay (licencia de contenido de Pixabay: uso comercial permitido, sin 
 | WILD WATERS | Waterfall in Jungle | Mindmist | 305000 | `wildwaters/musica/amb-cascada.m4a` |
 | WILD WATERS | The Desert Jungle | Gsmsea | 431811 | `wildwaters/musica/fx-animales.m4a` |
 
-## Efectos del buzón FX (v42.6)
+## Efectos del buzón FX (v42.6 y v42.8)
 
 Entregados por Josep el 07-12-2026 en el «Buzón FX OnRide». Recortados y nivelados con `fuentes/onride-musica/fx-buzon.py`.
 
@@ -54,3 +54,25 @@ Entregados por Josep el 07-12-2026 en el «Buzón FX OnRide». Recortados y nive
 | MADMINE | Droplets in a Cave | dragon-studio | 482871 | `madmine/musica/amb-gotas.m4a` |
 | MADMINE | Waterfall in the Mountains | nickype | 161925 | `madmine/musica/amb-cascada.m4a` |
 | MADMINE | Burning Fire Steam | freesound_community | 87118 | `madmine/musica/amb-vapor.m4a` |
+| COMÚN (VULKAN, MADMINE, MEVI SKY) | Rain on Chain Ferry | freesound_community | 54507 | `fx/amb-cadena.m4a (subida con cadena de MADMINE)` |
+| COMÚN | Air or Steam Pressure Release | freesound_community | 29600 | `fx/fx-frenos.m4a` |
+| COMÚN | Crowd Clapping | freesound_community | 100071 | `fx/fx-llegada.m4a` |
+| COMÚN | Countdown Sound Effect 8 bit | lesiakower | 151797 | `fx/fx-salida.m4a` |
+| MADMINE | Inside the Elevator | freesound_community | 77213 | `madmine/musica/amb-ascensor.m4a` |
+| MADMINE | Vulture | freesound_community | 88478 | `madmine/musica/fx-buitre.m4a` |
+| MADMINE | Creepy Cave Ambience | tomas_herudek | 612917 | `madmine/musica/amb-caverna.m4a` |
+| MADMINE | Heavy Chains Dragging | dragon-studio | 515264 | `madmine/musica/fx-chirrido.m4a` |
+| MADMINE | Underwater Creature Movement 1 | yodguard | 482557 | `madmine/musica/fx-criatura.m4a` |
+| MADMINE | Campfire Crackling Sound | soundreality | 439573 | `madmine/musica/amb-hoguera.m4a` |
+| MADMINE | Sparkler Fuse | freesound_community | 14738 | `madmine/musica/fx-mecha.m4a` |
+| MADMINE | Birds Taking Off Fly | freesound_community | 6277 | `madmine/musica/fx-murcielagos.m4a` |
+| MADMINE | Heavy Boulder Thud | dragon-studio | 515257 | `madmine/musica/fx-roca.m4a` |
+| MADMINE | A Massive Axe Impact Hitting Metal | yodguard | 450251 | `madmine/musica/fx-aterrizaje.m4a` |
+| MADMINE | Cute Character Wee 1, 2 y 3 | floraphonic | 188162 · 188161 · 188163 | `madmine/musica/fx-topos-1.m4a, fx-topos-2.m4a, fx-topos-3.m4a` |
+| MADMINE | Woo Reaction | universfield | 140506 | `madmine/musica/fx-topos-4.m4a` |
+| MADMINE | Cartoon Woo | universfield | 243761 | `madmine/musica/fx-topos-5.m4a` |
+| MADMINE | Metal Sheet Moving | freesound_community | 81835 | `madmine/musica/fx-traqueteo.m4a` |
+| MADMINE | Ukulele | geriart | 8488 | `madmine/musica/amb-ukelele.m4a` |
+| MADMINE | Desert Wind 2 | tanweraman | 350417 | `madmine/musica/amb-viento.m4a` |
+| MEVI SKY | A Small Propeller Plane | freesound_community | 14819 | `mevisky/musica/amb-motor.m4a` |
+| MEVI SKY | Children Saying Yay | jesuschristisgod | 299607 | `mevisky/musica/fx-yupi.m4a` |
