@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '47.7';
+  const VER = '48.3';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -83,6 +83,9 @@ varying vec3 vCol;
 #ifdef AOV
 attribute vec4 color;
 #endif
+#ifdef LAVALUZ
+varying float vAO;
+#endif
 void main(){vec4 lp=vec4(position,1.);vec3 ln=normal;
 #ifdef USE_INSTANCING
 lp=instanceMatrix*lp;ln=mat3(instanceMatrix)*ln;
@@ -99,11 +102,17 @@ vE=luzVol(vP+vN*.7,vN.y*.5+.5)*uLuzK+solDe(vP,vN);
 #ifdef AOV
 vE=luzVol(vP+vN*.7,vN.y*.5+.5)*uLuzK*(.3+.7*color.r)+solDe(vP,vN)*smoothstep(.3,.72,color.r);
 #endif
+#ifdef LAVALUZ
+vAO=color.r;
+#endif
 #ifdef FAUCES
 {float dn=length(vec2(vP.x,vP.y-1.9));float som=max(smoothstep(4.4,6.6,dn),smoothstep(25.3,26.8,vP.z));vE*=.16+.84*som;}
 #endif
 vCam=(uCueva*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,vCam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
   const ATR_F = `uniform sampler2D t1;uniform sampler2D t2;uniform vec3 uTinte;uniform float uMetal;uniform float uRug;uniform vec3 uEmi;uniform vec2 uGr;
+#ifdef LAVALUZ
+varying float vAO;
+#endif
 varying vec3 vP;varying vec3 vN;varying vec3 vE;varying vec2 vUv;varying vec4 vF;varying vec3 vCam;
 ` + G_F + `
 void main(){vec4 a=texture2D(t1,vUv),b=texture2D(t2,vUv);vec3 alb=pow(a.rgb,vec3(2.2))*uTinte;float rug=clamp(a.a*uRug,.1,1.),metal=uMetal<0.?b.a:uMetal;
@@ -113,6 +122,9 @@ vec2 g=b.xy*2.-1.;g.y=-g.y;n=normalize(tg*il*g.x+bt*il*g.y+n*sqrt(max(0.,1.-dot(
 vec3 v=normalize(vCam-vP);vec3 col=alb*vE*mix(1.,b.b,.8)*(1.-metal*.45);
 col+=vE*mix(.04,.9,metal)*mix(vec3(1.),alb*2.,metal)*pow(1.-max(dot(n,v),0.),3.)*(1.-rug*.7);
 col+=faro(vP,n,v,alb,rug,metal)+uEmi;
+#ifdef LAVALUZ
+col+=alb*vec3(1.,.42,.1)*uGr.y*(.4+.6*clamp(.5-n.y*.8,0.,1.))*(.08+.92*vAO*vAO);   /* v48.3 · la lava alumbra la talla desde abajo; los huecos quedan oscuros */
+#endif
 #ifdef GRIETAS
 {float gr=grieta(vP*uGr.x);col=col*(.3+.7*smoothstep(0.,.22,gr))+vec3(1.,.26,.035)*smoothstep(.075,0.,gr)*(1.+1.7*smoothstep(.028,0.,gr))*uGr.y*(.8+.3*sin(uT*.9+vP.x+vP.z));}
 #endif

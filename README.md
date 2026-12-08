@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v48.2 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v48.3 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v48.2)
+## Cambios de la versión actual (v48.3)
 
-- OnRide: sonido real del Buzón FX en MEVI SKY, CYBERTRIP, HOLIDAY WORLD (con música propia por fiesta), WILD WATERS (música pirata en la gruta) y MADMINE (banjo al llegar).
+- OnRide · **VULKAN**: los dos grandes tikis de su cartel, a los lados de la vía de cara al volcán, con lava a sus pies y antorchas.
+- (v48.2) OnRide: sonido real del Buzón FX en MEVI SKY, CYBERTRIP, HOLIDAY WORLD (con música propia por fiesta), WILD WATERS (música pirata en la gruta) y MADMINE (banjo al llegar).
 - (v48.1) OnRide: el ultraligero de **MEVI SKY** con morro redondeado y parabrisas de burbuja, como en su cartel.
 - (v48.0) OnRide MEVI SKY: un 15 % menos de triángulos (versiones sencillas de lejos)
 - (v47.9) OnRide · **estaciones más ligeras** en los seis viajes: las piezas fijas del andén se dibujan juntas (de unas 118 a unas 53), con el mismo aspecto y las puertas y el torniquete moviéndose igual.
