@@ -27,6 +27,9 @@ Todo de Pixabay (licencia de contenido de Pixabay: uso comercial permitido, sin 
 | WILD WATERS | Jungle | freesound_community | 6432 | `wildwaters/musica/amb-jungla.m4a` |
 | WILD WATERS | Waterfall in Jungle | Mindmist | 305000 | `wildwaters/musica/amb-cascada.m4a` |
 | WILD WATERS | The Desert Jungle | Gsmsea | 431811 | `wildwaters/musica/fx-animales.m4a` |
+| WILD WATERS | Sound of water when sitting in a boat (looped) | kalsstockmedia | 410627 | `wildwaters/musica/amb-barca.m4a` (de la biblioteca común, `bote-agua`) |
+| WILD WATERS | Parrots | freesound_community | 26716 | `wildwaters/musica/amb-loros.m4a` (de la biblioteca común, `loros-selva`) |
+| WILD WATERS | Cannon Shot | universfield | 352459 | `wildwaters/musica/fx-canonazo.m4a` (de la biblioteca común, `canonazo`) |
 
 ## Efectos del buzón FX (v42.6 y v42.8)
 

@@ -127,6 +127,7 @@ def escribe(dest, j):
     # v42.6 · los efectos del buzón FX (marcados «o»: «buzón FX») no salen de aquí: se conservan del musica.json que ya hay
     try:
         with open(os.path.join(dest, 'musica.json')) as f: ant = json.load(f)
+        if ant.get('manual'): return   # v42.9 · tiempos puestos por el guion del propio viaje (WILD WATERS: fuentes/onride-wildwaters/musica.py)
         for k in ('amb', 'fx'):
             extra = [e for e in ant.get(k, []) if e.get('o') == 'buzón FX']
             if extra: j[k] = [e for e in j.get(k, []) if e.get('o') != 'buzón FX'] + extra

@@ -1,7 +1,7 @@
 {
  "titulo": "WILD WATERS",
  "vol": 0.8,
- "pendiente": "el viaje aún no existe",
+ "manual": "tiempos de fuentes/onride-wildwaters/musica.py (monta.py no lo pisa)",
  "durante": {
   "lazo": [
    55.5795,
@@ -20,7 +20,7 @@
    ],
    "f": "aventura.m4a",
    "dur": 73.7932,
-   "en": null,
+   "en": 130.7,
    "t": "African Adventure",
    "a": "Mickeyscat"
   }
@@ -39,18 +39,42 @@
    ],
    "f": "amb-selva.m4a",
    "dur": 55.1534,
-   "desde": null,
-   "vol": 0.6
+   "desde": 0,
+   "hasta": 65.7,
+   "vol": 0.5
   },
   {
    "lazo": [
     0,
-    55.5058
+    7.989
    ],
-   "f": "amb-bosque.m4a",
-   "dur": 55.5058,
-   "desde": null,
-   "vol": 0.6
+   "f": "amb-barca.m4a",
+   "dur": 7.989,
+   "desde": 20.4,
+   "hasta": 61.7,
+   "vol": 0.4
+  },
+  {
+   "lazo": [
+    0,
+    38.956
+   ],
+   "f": "amb-loros.m4a",
+   "dur": 38.956,
+   "desde": 26.9,
+   "hasta": 59.3,
+   "vol": 0.4
+  },
+  {
+   "lazo": [
+    0,
+    28.0
+   ],
+   "f": "../../fx/amb-cadena.m4a",
+   "dur": 28.0,
+   "desde": 62.2,
+   "hasta": 86.4,
+   "vol": 0.45
   },
   {
    "lazo": [
@@ -59,8 +83,9 @@
    ],
    "f": "amb-jungla.m4a",
    "dur": 29.5384,
-   "desde": null,
-   "vol": 0.6
+   "desde": 83.4,
+   "hasta": 106.3,
+   "vol": 0.55
   },
   {
    "lazo": [
@@ -69,17 +94,93 @@
    ],
    "f": "amb-cascada.m4a",
    "dur": 38.1205,
-   "desde": null,
-   "vol": 0.8,
-   "nota": "bajada por la cascada"
+   "desde": 103.3,
+   "hasta": 139.7,
+   "vol": 0.8
+  },
+  {
+   "lazo": [
+    0,
+    7.989
+   ],
+   "f": "amb-barca.m4a",
+   "dur": 7.989,
+   "desde": 132.7,
+   "hasta": 211.0,
+   "vol": 0.4
+  },
+  {
+   "lazo": [
+    0,
+    55.5058
+   ],
+   "f": "amb-bosque.m4a",
+   "dur": 55.5058,
+   "desde": 214.0,
+   "hasta": null,
+   "vol": 0.55
   }
  ],
  "fx": [
   {
+   "f": "../../fx/fx-salida.m4a",
+   "dur": 3.553,
+   "en": 2.2,
+   "vol": 0.5
+  },
+  {
    "f": "fx-animales.m4a",
    "dur": 42.7102,
-   "en": null,
-   "vol": 0.7
+   "en": 23.4,
+   "vol": 0.45
+  },
+  {
+   "f": "fx-canonazo.m4a",
+   "dur": 1.581,
+   "en": 144.4,
+   "vol": 0.85
+  },
+  {
+   "f": "fx-canonazo.m4a",
+   "dur": 1.581,
+   "en": 146.1,
+   "vol": 0.85
+  },
+  {
+   "f": "fx-canonazo.m4a",
+   "dur": 1.581,
+   "en": 147.7,
+   "vol": 0.85
+  },
+  {
+   "f": "fx-canonazo.m4a",
+   "dur": 1.581,
+   "en": 149.3,
+   "vol": 0.85
+  },
+  {
+   "f": "fx-canonazo.m4a",
+   "dur": 1.581,
+   "en": 150.9,
+   "vol": 0.85
+  },
+  {
+   "f": "fx-canonazo.m4a",
+   "dur": 1.581,
+   "en": 152.8,
+   "vol": 0.85
+  },
+  {
+   "f": "../../fx/fx-frenos.m4a",
+   "dur": 4.5,
+   "en": -5.5,
+   "vol": 0.5
+  },
+  {
+   "f": "../../fx/fx-llegada.m4a",
+   "dur": 6.873,
+   "en": -3,
+   "vol": 0.5
   }
  ],
  "creditos": "Pixabay (licencia de contenido de Pixabay)"
