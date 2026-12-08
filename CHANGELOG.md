@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v49.2
+- OnRide · **carteles de los 6 viajes** (horizontal y vertical) con la **placa ONRIDE nueva** en lugar de la pastilla de madera; título, filo dorado y escena se quedan igual. Se ven en las tarjetas, el cartel de carga y el menú de las gafas.
+
 ## v49.1
 - OnRide · **logo ONRIDE nuevo** (placa de acero con franjas de aviso) en todas partes, en alta y con fondo transparente:
   - **Cabecera** de OnRide: mismo ancho que el logo anterior, sin mover ni cortar nada en TV, ordenador, tablet y móvil.
