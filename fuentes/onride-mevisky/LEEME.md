@@ -32,3 +32,8 @@ Desde la v42.2 el viaje no usa vídeo: es un mundo 3D generado por código al ab
 - Conejos del prado: vida sigue llevando el movimiento y deja el estado en `o.st`; a menos de 62 m (`o.fino`) los dibuja onride-mevisky-cielo.js (`mueveGranja`) con el peluche de las nubes (cuerpo, cabeza y 2 orejas por instancias, `count` = los cercanos). De lejos queda el modelo sencillo.
 - Árboles: `arbG(tipo, lod)` por código (tronco + copa de bolas con color por vértice), 2 portes × 2 detalles; ya no se cargan arbol_*/pachira_*.
 - Triángulos tras el cambio: máximo 0,64 M, media 0,53 M.
+
+## v47.6 · menos llamadas de dibujo (gafas)
+- `lote(T, ref)` en onride-mevisky.js: `absorbe(grupo, {max})` deja las mallas del grupo como soportes (capa 31) y las dibuja por instancias juntando las que comparten geometría y tipo de material (el color va por instancia); `monta()` crea las mallas; `tic(pos)` cada fotograma. Lo usan globos y cometas (`LT`), la bandada (`LTB`, referencia `BANDA`) y los conejitos de nube (`LTC` en cielo.js, llega por `ctx.lote`). Para que algo se junte, tiene que COMPARTIR geometría (por eso `comun.gEnv/gAro/gQuem`).
+- Nubes en celdas de 900 m (antes 420). Pompas ocultas si no hay ninguna. Patas de oveja con menos lados; conejos de peluche a < 44 m.
+- Medido (prueba sin estación común, cada 4 s): llamadas mediana 132 y pico 186 (antes 235 / 403); triángulos mediana 527 k, pico 605 k.

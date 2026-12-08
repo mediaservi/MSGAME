@@ -65,6 +65,8 @@
       const nz = 5, Iz = new T.InstancedMesh(gZan, mZan, nz); for (let k = 0; k < nz; k++) { const a = r() * TAU, d = N.r * (.25 + r() * .55), x = N.x + Math.sin(a) * d, z = N.z + Math.cos(a) * d, y = N.alto(x, z), s = 2.2 + r() * 1.6; o3.position.set(x, (y < -1e8 ? N.y : y) + .36 * s * .45, z); o3.rotation.set(Math.PI + (r() - .5) * .5, r() * TAU, (r() - .5) * .5); o3.scale.setScalar(s); o3.updateMatrix(); Iz.setMatrixAt(k, o3.matrix); } Iz.frustumCulled = false; G.add(Iz); });
 
     const lado = V3(0, 0, 0), panDe = (x, z, pos, fw) => { lado.set(-fw.z, 0, fw.x); const dx = x - pos.x, dz = z - pos.z, d = Math.hypot(dx, dz) || 1; return cl((dx * lado.x + dz * lado.z) / d, -1, 1); };
+    /* v47.6 · los conejitos de las nubes se dibujan por lotes (5 llamadas en vez de ~18 por nube) */
+    const LTC = c.lote ? c.lote(W) : null; if (LTC) { gNub.forEach(G => LTC.absorbe(G)); LTC.monta(); }
     /* v46.7 · conejos de la granja y del prado: el mismo peluche articulado que los de las nubes (cuerpo, cabeza y dos orejas),
        por instancias y solo los que están cerca. El movimiento (tandas de brincos, sentarse) lo sigue llevando onride-mevisky-vida.js. */
     const GRJ = [], mA = new T.Matrix4(), mB = new T.Matrix4(), mC2 = new T.Matrix4(), qA = new T.Quaternion(), eA = new T.Euler(), vA = V3(0, 0, 0), vS = V3(1, 1, 1);
@@ -255,6 +257,6 @@
 
     return Promise.all([cargaPiloto().catch(e => { try { console.warn('MEVI SKY · piloto', e); } catch (x) {} }), cargaAmigos().catch(e => { try { console.warn('MEVI SKY · amigos', e); } catch (x) {} })]).then(() => ({
       AV, CONEJOS, PILOTO, AMIGOS, MAR,
-      avanza(dt, reloj, pos, vivo, est, fw) { const SN = c.son(); mueveConejos(dt, reloj, pos, fw, SN && vivo ? SN : null); mueveGranja(dt, reloj, pos); mueveAvion(dt, reloj, pos, vivo, est, fw, SN); mueveMariposas(reloj, pos, est); mueveConfeti(dt, reloj, vivo, est, SN); mueveAmigos(dt, pos); },
-      quita() { paraMotor(); basura.forEach(o => { try { o.dispose(); } catch (e) {} }); } })); };
+      avanza(dt, reloj, pos, vivo, est, fw) { const SN = c.son(); mueveConejos(dt, reloj, pos, fw, SN && vivo ? SN : null); if (LTC) LTC.tic(pos); mueveGranja(dt, reloj, pos); mueveAvion(dt, reloj, pos, vivo, est, fw, SN); mueveMariposas(reloj, pos, est); mueveConfeti(dt, reloj, vivo, est, SN); mueveAmigos(dt, pos); },
+      quita() { paraMotor(); if (LTC) LTC.quita(); basura.forEach(o => { try { o.dispose(); } catch (e) {} }); } })); };
 })();

@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '46.7', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '47.6', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -154,14 +154,30 @@
       else { x.fillStyle = '#8fa8e8'; x.fillRect(0, 0, w, h); x.fillStyle = '#fdeea6'; const est5 = (cx, cy, r) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - Math.PI / 2, rr = i % 2 ? r * .45 : r; x.lineTo(cx + Math.cos(a) * rr * .8, cy + Math.sin(a) * rr); } x.fill(); }; for (let j = 0; j < 7; j++) for (let i = 0; i < 7; i++) est5(i * 73 + (j % 2 ? 36 : 0) + 18, j * 72 + 30, 20); x.fillStyle = '#f58fa0'; x.fillRect(0, 0, w, 44); x.fillRect(0, 400, w, 34); }
       x.fillStyle = 'rgba(0,0,0,.10)'; for (let i = 0; i < 14; i++) x.fillRect(i * w / 14 - 1, 0, 2, h);   /* costuras de los gajos */ }, tira); }
   function globo(T, K, est, tex, env, comun) { const G = new T.Group(), Rm = 8;
-    const env0 = rejilla(T, 42, 20, (a, s) => { const th = s * Math.PI * .8, gajo = 1 + .022 * Math.abs(Math.sin(a * TAU * 7)), r = Rm * Math.sin(th) * (1 - .62 * ss(.55, 1, s)) * gajo; return [Math.sin(a * TAU) * r, 9.5 * Math.cos(th) - 4 * s * s * s, Math.cos(a * TAU) * r]; }, true);
+    const env0 = comun.gEnv || (comun.gEnv = rejilla(T, 34, 16, (a, s) => { const th = s * Math.PI * .8, gajo = 1 + .022 * Math.abs(Math.sin(a * TAU * 7)), r = Rm * Math.sin(th) * (1 - .62 * ss(.55, 1, s)) * gajo; return [Math.sin(a * TAU) * r, 9.5 * Math.cos(th) - 4 * s * s * s, Math.cos(a * TAU) * r]; }, true));
     const tela = new T.MeshStandardMaterial({ map: tex, roughness: .62, metalness: 0, envMap: env, envMapIntensity: .5, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .16, side: T.DoubleSide });
     G.add(new T.Mesh(env0, tela)); const yb = 9.5 * Math.cos(Math.PI * .8) - 4, rb = Rm * Math.sin(Math.PI * .8) * .38;
-    const aro = new T.Mesh(new T.TorusGeometry(rb, .09, 8, 28), comun.metal); aro.rotation.x = Math.PI / 2; aro.position.y = yb; G.add(aro);
+    const aro = new T.Mesh(comun.gAro || (comun.gAro = new T.TorusGeometry(rb, .09, 8, 28)), comun.metal); aro.rotation.x = Math.PI / 2; aro.position.y = yb; G.add(aro);
     const cesta = new T.Mesh(comun.gCesta, comun.mimbre); cesta.position.y = yb - 4.6; G.add(cesta); const rib = new T.Mesh(comun.gRib, comun.cuero); rib.rotation.x = Math.PI / 2; rib.position.y = yb - 3.7; G.add(rib);
     for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + .39, p0 = new T.Vector3(Math.sin(a) * rb, yb, Math.cos(a) * rb), p1 = new T.Vector3(Math.sin(a) * 1.25, yb - 3.7, Math.cos(a) * 1.25), c = new T.Mesh(comun.gCuerda, comun.cuero); c.position.copy(p0).add(p1).multiplyScalar(.5); c.scale.y = p0.distanceTo(p1); c.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), p1.clone().sub(p0).normalize()); G.add(c); }
-    const quem = new T.Mesh(new T.CylinderGeometry(.28, .22, .5, 14), comun.metal); quem.position.y = yb - 2.6; G.add(quem);
+    const quem = new T.Mesh(comun.gQuem || (comun.gQuem = new T.CylinderGeometry(.28, .22, .5, 14)), comun.metal); quem.position.y = yb - 2.6; G.add(quem);
     const llama = new T.Mesh(comun.gLlama, comun.fuego); llama.position.y = yb - 1.5; G.add(llama); G.userData = { llama, est }; return G; }
+
+  /* ---------- v47.6 · lotes: muchas piezas iguales que se mueven cada una con su grupo, en UNA sola llamada de dibujo ----------
+     absorbe(grupo) deja las mallas del grupo como simples soportes (capa 31: no se pintan) y las dibuja por instancias, juntando las que comparten
+     geometría y tipo de material; el color de cada una viaja como color de instancia. tic(pos) recoloca las instancias de lo que esté visible. */
+  function lote(T, ref) { const B = new Map(), RA = [], mR = new T.Matrix4(), mI = new T.Matrix4(), ESP = new T.Matrix4().makeScale(-1, 1, 1), BL = new T.Color(1, 1, 1); let nid = 0;
+    const idm = m => { const u = m.userData; return u.__lt || (u.__lt = ++nid); };
+    const clave = (m, esp) => { const a = m.material; return m.geometry.uuid + '|' + a.type + '|' + (a.map ? a.map.uuid : '') + '|' + a.side + '|' + (a.transparent ? a.opacity : 1) + '|' + (a.roughness || 0) + '|' + (a.metalness || 0) + '|' + (a.vertexColors ? 1 : 0) + '|' + (a.onBeforeCompile && a.userData && a.userData.lote ? a.userData.lote : '') + '|' + esp; };
+    return { B,
+      absorbe(raiz, o) { o = o || {}; const it = { raiz, max: o.max || 0, L: [] }; raiz.updateWorldMatrix(true, true); raiz.traverse(m => { if (!m.isMesh || m.isInstancedMesh || m.isSkinnedMesh || m.userData.suelto) return; const esp = m.matrixWorld.determinant() * ref.matrixWorld.determinant() < 0 ? 1 : 0, k = clave(m, esp); let b = B.get(k);
+          if (!b) { const mt = m.material.clone(); mt.color.set(0xffffff); if (m.material.onBeforeCompile) { mt.onBeforeCompile = m.material.onBeforeCompile; mt.customProgramCacheKey = m.material.customProgramCacheKey; } b = { geo: m.geometry, mat: mt, esp, L: [], I: null }; B.set(k, b); } const e = { m, col: m.material.color, b }; b.L.push(e); it.L.push(e); m.layers.set(31); }); RA.push(it); return it; },
+      monta() { B.forEach(b => { if (b.I) { if (b.I.instanceMatrix.count >= b.L.length) return; ref.remove(b.I); b.I.dispose(); } const I = new T.InstancedMesh(b.geo, b.mat, b.L.length); I.frustumCulled = false; I.count = 0; I.setColorAt(0, BL); if (b.esp) I.scale.x = -1; ref.add(I); b.I = I; }); },
+      tic(pos) { B.forEach(b => { b.n = 0; }); mR.copy(ref.matrixWorld).invert();
+        RA.forEach(it => { const r = it.raiz; let p = r, ve = true; while (p && p !== ref) { if (!p.visible) { ve = false; break; } p = p.parent; } if (!ve) return; if (it.max && pos && r.position.distanceTo(pos) > it.max) return; r.updateMatrixWorld(true);
+          it.L.forEach(e => { const m = e.m; if (!m.visible) return; let q = m.parent, v2 = true; while (q && q !== r) { if (!q.visible) { v2 = false; break; } q = q.parent; } if (!v2) return; const b = e.b; if (!b.I) return; mI.multiplyMatrices(mR, m.matrixWorld); if (b.esp) mI.premultiply(ESP); b.I.setMatrixAt(b.n, mI); b.I.setColorAt(b.n, e.col); b.n++; }); });
+        B.forEach(b => { if (!b.I) return; b.I.count = b.n; if (b.n) { b.I.instanceMatrix.needsUpdate = true; b.I.instanceColor.needsUpdate = true; } }); },
+      quita() { B.forEach(b => { if (b.I) { ref.remove(b.I); b.I.dispose(); b.mat.dispose(); } }); } }; }
 
   /* ---------- pájaro de colores ---------- */
   function pajaro(T, K, c1, c2, comun) { const G = new T.Group(), m1 = new T.MeshStandardMaterial({ color: K(c1), roughness: .55, envMap: comun.env, envMapIntensity: .4, side: T.DoubleSide }), m2 = new T.MeshStandardMaterial({ color: K(c2), roughness: .55, envMap: comun.env, envMapIntensity: .4, side: T.DoubleSide });
@@ -419,7 +435,7 @@
     const cas = new T.Mesh(gCastillo(T, K), mVC2); cas.position.set(REINO.o.x, REINO.alto(REINO.o.x, REINO.o.z) - .6, REINO.o.z); cas.rotation.y = Math.atan2(-400 + 338, 380 - 282); W.add(cas); REF.cas = cas;
     const COM = []; { const sh = new T.Shape(); sh.moveTo(0, 1.5); sh.lineTo(1, 0); sh.lineTo(0, -1.9); sh.lineTo(-1, 0); sh.lineTo(0, 1.5); const gk = new T.ShapeGeometry(sh), lazo = new T.BufferGeometry(); lazo.setAttribute('position', new T.Float32BufferAttribute([-.5, .25, 0, 0, 0, 0, -.5, -.25, 0, .5, .25, 0, .5, -.25, 0, 0, 0, 0], 3)); lazo.computeVertexNormals();
       [[0, 78, 0], [-40, 60, 26], [34, 66, -30], [-16, 92, -44], [48, 84, 30]].forEach((q, i) => { const g = new T.Group(), c = K(PALETA[(i * 3) % 8]), c2 = K(PALETA[(i * 3 + 4) % 8]), m = new T.Mesh(gk, new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); m.scale.setScalar(2.6); g.add(m);
-        const cruz = new T.Mesh(new T.PlaneGeometry(.18, 8.6), new T.MeshBasicMaterial({ color: c2, side: T.DoubleSide })); cruz.position.set(0, -.5, .02); g.add(cruz); const cola = []; for (let k = 0; k < 7; k++) { const l = new T.Mesh(lazo, new T.MeshBasicMaterial({ color: k % 2 ? c : c2, side: T.DoubleSide })); l.scale.setScalar(1.3); g.add(l); cola.push(l); }
+        const cruz = new T.Mesh(gk.userData.cruz || (gk.userData.cruz = new T.PlaneGeometry(.18, 8.6)), new T.MeshBasicMaterial({ color: c2, side: T.DoubleSide })); cruz.position.set(0, -.5, .02); g.add(cruz); const cola = []; for (let k = 0; k < 7; k++) { const l = new T.Mesh(lazo, new T.MeshBasicMaterial({ color: k % 2 ? c : c2, side: T.DoubleSide })); l.scale.setScalar(1.3); g.add(l); cola.push(l); }
         g.position.set(REINO.o.x + q[0], q[1], REINO.o.z + q[2]); W.add(g); COM.push({ g, cola, p0: g.position.clone(), f: i * 1.9 }); }); }
     const BAND = []; { const gf = rejilla(T, 8, 2, (u, v) => [u * 3.2, (v - .5) * 1.7 * (1 - u * .55), 0]); [[0, 77.5, 0, 0], [-8.5, 49.5, 3, 5], [8, 43.5, 4.5, 2], [3.5, 56.5, -8.5, 7], [-5, 38.5, -7.5, 1]].forEach(q => { const m = new T.Mesh(gf, new T.MeshBasicMaterial({ color: K(PALETA[q[3]]), side: T.DoubleSide })); const d = V3(q[0], q[1], q[2]).applyAxisAngle(V3(0, 1, 0), cas.rotation.y); m.position.set(cas.position.x + d.x, cas.position.y + d.y, cas.position.z + d.z); W.add(m); BAND.push(m);
         const mastil = new T.Mesh(new T.CylinderGeometry(.07, .07, 3, 6), std({ color: K(0xffd23f), metalness: .6, roughness: .4 })); mastil.position.copy(m.position); mastil.position.y -= .7; W.add(mastil); }); }
@@ -431,7 +447,7 @@
     const NUBAMI = []; [[6.6, 8.5, 'buho', 'Wave_One_Hand', 2.5], [8.6, -8.5, 'brocoli', 'Joyful_Dance_with_Hand_Sway', 2.4], [20.1, 8.5, 'maestro', 'Wave_One_Hand', 2.6]].forEach(q => { const s = sK(q[0]), p = R.en(s, q[1], 0), yo = R.en(s, 0, 0), y = yo.y - 4.6, n0 = NUBES.length; nube(p.x, y, p.z, 3.2, 8); nube(p.x, y - 3, p.z, 4.6, 5); NUBAMI.push({ x: p.x, y, z: p.z, r: 3.2, esf: NUBES.slice(n0, n0 + 8), yo: [yo.x, yo.y, yo.z], quien: q[2], clip: q[3], alto: q[4] }); });
 
     /* --- las nubes, ya con todas apuntadas --- */
-    { const CUB = new Map(); NUBES.forEach(n => { const k = Math.floor((n[0] + 2000) / 420) + ',' + Math.floor((n[2] + 2000) / 420); if (!CUB.has(k)) CUB.set(k, []); CUB.get(k).push(n); }); const g2 = bola(T, 2), g3 = bola(T, 2), mN = nubeMat(0);
+    { const CUB = new Map(); NUBES.forEach(n => { const k = Math.floor((n[0] + 2000) / 900) + ',' + Math.floor((n[2] + 2000) / 900); if (!CUB.has(k)) CUB.set(k, []); CUB.get(k).push(n); }); const g2 = bola(T, 2), g3 = bola(T, 2), mN = nubeMat(0);
       CUB.forEach(L => { [L.filter(n => R.cerca(n[0], n[2]) - n[3] >= 75), L.filter(n => R.cerca(n[0], n[2]) - n[3] < 75)].forEach((LL, cerca) => { if (!LL.length) return; const g = (cerca ? g3 : g2).clone(), I = new T.InstancedMesh(g, mN, LL.length), bb = new T.Box3(); LL.forEach((n, i) => { pon(I, i, n[0], n[1], n[2], n[3], n[3] * n[4], n[3]); bb.expandByPoint(V3(n[0] - n[3], n[1] - n[3], n[2] - n[3])); bb.expandByPoint(V3(n[0] + n[3], n[1] + n[3], n[2] + n[3])); });
           g.boundingSphere = bb.getBoundingSphere(new T.Sphere()); g.setAttribute('alt', new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1)); W.add(I); }); }); g2.dispose(); g3.dispose(); }
 
@@ -444,6 +460,8 @@
     [[4.5, -34, 2, 1], [5.2, 30, 12, 1.1], [5.9, -70, 26, 1.4], [6.5, 46, -4, 1], [7.1, -120, 40, 1.6], [9.6, 60, 10, 1.2], [13.9, 110, 30, 1.5], [15.3, 52, 6, 1], [16.1, -150, 46, 1.7], [19.4, 44, 2, 1], [20.1, -60, 20, 1.3], [21.0, 70, 22, 1.2], [3.2, 70, 34, 1.3], [18.2, 120, 50, 1.6]].forEach((q, i) => { const g = globo(T, K, i % 5, texG[i % 5], env, comun), p = R.en(sK(q[0]), q[1], q[2]); g.position.copy(p); g.scale.setScalar(q[3]); g.rotation.y = i * 1.3; W.add(g); GLOBOS.push({ g, y0: p.y, f: i * 1.7 }); });
     /* y un globo amarrado junto a la estación */
     { const g = globo(T, K, 0, texG[0], env, comun); g.position.set(26, CASA.alto(26, 66) + 15.5, 66); g.scale.setScalar(.8); W.add(g); GLOBOS.push({ g, y0: g.position.y, f: 9, amarrado: 1 }); }
+    /* v47.6 · globos y cometas por lotes: de ~200 llamadas de dibujo a 14 */
+    const LT = lote(T, W); GLOBOS.forEach(o => LT.absorbe(o.g, { max: 620 })); COM.forEach(c2 => LT.absorbe(c2.g)); LT.monta();
 
     /* --- racimos de globos de fiesta: suben al pasar el arcoíris y al aterrizar --- */
     const gGl = new T.SphereGeometry(1, 18, 13); gGl.scale(1, 1.18, 1); const RACIMOS = [];
@@ -477,7 +495,7 @@
 
     /* --- v43.4 · decorado de cerca y vida (árboles, casas, molino, ovejas, conejos, hierba): onride-mevisky-vida.js. Hasta que llega, el mundo no se enseña y el reloj no corre --- */
     W.visible = C.visible = false;
-    { const ctxV = { T, K, W, C, R, op, raiz, tira, bola, fbm, semilla, cl, ss, mz, TAU, solV, env, CASA, GRANJA, REINO, ISLOTES, REF, VER, son: () => SN };
+    { const ctxV = { T, K, W, C, R, lote: ref => lote(T, ref), op, raiz, tira, bola, fbm, semilla, cl, ss, mz, TAU, solV, env, CASA, GRANJA, REINO, ISLOTES, REF, VER, son: () => SN };
       (window.ORMEVISKY_VIDA ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-vida.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-vida.js')); document.head.appendChild(s); }))
         .then(() => window.ORMEVISKY_VIDA(ctxV)).then(v => { if (fin) { if (v) v.quita(); return; } VIDA = v; }).catch(e => { try { console.warn('MEVI SKY · decorado', e); } catch (x) {} })
         /* v46.0 · la avioneta de la aviadora y los conejitos de nube: onride-mevisky-cielo.js */
@@ -516,6 +534,7 @@
     const pz = piezasPajaro(T, K, env), BANDA = new T.Group(); C.add(BANDA); const PAJ = [];
     [[0xffffff, 0xe3e7f0], [0xffffff, 0xd6dbe8], [0xfdfdfd, 0xe3e7f0], [0xffffff, 0xcfd5e4], [0xffffff, 0xe3e7f0], [0xfdfdfd, 0xd6dbe8], [0xffffff, 0xe3e7f0]].forEach((c, i) => { const p = pajaro(T, K, c[0], c[1], pz), fila = Math.ceil(i / 2), lado = i % 2 ? 1 : -1;
       p.userData.base = V3(i ? lado * fila * 1.25 : 0, (i % 3) * .22 - fila * .1, fila * 1.35); p.scale.setScalar(1.25); BANDA.add(p); PAJ.push(p); });
+    const LTB = lote(T, BANDA); PAJ.forEach(p => LTB.absorbe(p)); LTB.monta();
     BANDA.visible = false; const VENTANAS_PAJ = [[tK(4.6), tK(7.2)], [tK(9.0), tK(10.6)], [tK(18.6), tK(21.2)]];
 
     /* --- pompas de jabón --- */
@@ -583,7 +602,7 @@
         /* pompas */
         if (corre && enVentana(VENTANAS_POM, tt) && (tPom -= dt) < 0) { tPom = .09 + Math.random() * .12; const p = POM.find(x => x.v <= 0); if (p) { p.v = 1; p.t = 0; p.d = 5 + Math.random() * 4; p.r = .028 + Math.random() * .055; p.p.copy(U.boca || v3.set(-.42, -.38, -.9)).add(POD.position); p.w.set((Math.random() - .5) * .9 + .25, .35 + Math.random() * .7, .9 + Math.random() * 1.3); if (SN && (nPom = (nPom + 1) % 3) === 0) SN.pompa(-.4, 1 - (p.r - .028) / .055); } }
         POM.forEach((p, i) => { if (p.v > 0) { if (corre) { p.t += dt; p.w.x += (Math.sin(tReloj * 1.7 + i) * .25 - p.w.x * .1) * dt; p.w.y += (.12 + Math.sin(tReloj * 1.3 + i * 2.1) * .3 - p.w.y * .5) * dt; p.w.z += (.55 - p.w.z) * dt * .5; p.p.addScaledVector(p.w, dt); if (p.t > p.d) { p.v = 0; if (SN) { const d2 = p.p.lengthSq(); if (d2 < 60) SN.estalla(cl(p.p.x * .7, -1, 1), 1 / (1 + d2 * .12)); } } }
-            const s = p.r * Math.min(1, p.t * 3 + .15) * (1 + .06 * Math.sin(tReloj * 7 + i)) * (p.t > p.d - .12 ? 1.5 : 1); o3.position.copy(p.p); o3.rotation.set(0, 0, 0); o3.scale.setScalar(s); } else o3.scale.setScalar(0); o3.updateMatrix(); pomI.setMatrixAt(i, o3.matrix); }); pomI.instanceMatrix.needsUpdate = true;
+            const s = p.r * Math.min(1, p.t * 3 + .15) * (1 + .06 * Math.sin(tReloj * 7 + i)) * (p.t > p.d - .12 ? 1.5 : 1); o3.position.copy(p.p); o3.rotation.set(0, 0, 0); o3.scale.setScalar(s); } else o3.scale.setScalar(0); o3.updateMatrix(); pomI.setMatrixAt(i, o3.matrix); }); pomI.instanceMatrix.needsUpdate = true; pomI.visible = POM.some(p => p.v > 0);
         /* Mevi: mira adelante y, en los momentos señalados, hace su gesto mirándote o señalando */
         if (MV) { MV.avanza(dt); if (MS) { MS.inclina = -est.ban * .4; MS.posa(dt); } else sienta();
           if (corre && iHito < HITOS.length && tt >= HITOS[iHito][0]) { const h = HITOS[iHito++]; MV.gesto(h[1]); MV.gira(h[1] === 'senala' || h[1] === 'mira' ? Math.PI + .45 : Math.PI - .8); cuenta = 5; if (SN && h[2]) { if (h[2] === 'arpa') { SN.toca('arpa', .3, -.2); setTimeout(() => SN && SN.toca('magia', .22, .3), 900); } if (h[2] === 'arpa') [660, 784, 988, 1175].forEach((f, i) => setTimeout(() => SN && SN.campana(f, -.3 + i * .2), i * 220)); else if (h[2] === 'campana') SN.campana(880, -.4); else SN[h[2]](-.3); } }
@@ -595,10 +614,11 @@
           if (corre) { const suelo = enAire < .04; if (suelo && !enSuelo && tt > DUR * .5) SN.golpe(1); enSuelo = suelo;
             GLOBOS.forEach(o => { const p = o.g.position, d = Math.hypot(p.x - pos.x, p.y - pos.y, p.z - pos.z); if (d < 120 && (o.tq = (o.tq || 0) - dt) < 0 && Math.sin(tReloj * .7 + o.f) > .2) { o.tq = 3.5 + Math.random() * 3; SN.quemador(panDe(p.x, p.z), ss(125, 25, d)); } if (d < 40 && !o.paso) { o.paso = 1; SN.paso(panDe(p.x, p.z), .4 + ss(42, 12, d)); } else if (d > 60) o.paso = 0; }); }
           let cv = 0, cp = 0; CASC.forEach(q => { const v = ss(160, 25, Math.hypot(q[0] - pos.x, q[1] - pos.z)); if (v > cv) { cv = v; cp = panDe(q[0], q[1]); } }); SN.cascada(cv * vivo, cp); }
+        LT.tic(pos); if (BANDA.visible) LTB.tic();
         /* viento y motor */
         if (SN) { SN.viento(enAire * .05 * vivo * cl(est.v / 14, 0, 1) + .004); SN.motor((.012 + .012 * (1 - enAire)) * (vivo ? 1 : .35), .75 + .3 * cl(est.v / 14, 0, 1)); } },
       recentra(a) { yaw = a; },
-      quita() { fin = true; if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
+      quita() { fin = true; LT.quita(); LTB.quita(); if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
         S.remove(W, C); S.background = fondoAntes || null; S.environment = envAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     reinicia(); M.avanza(0, null); return M; }
 

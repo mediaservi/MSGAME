@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v47.5 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v47.6 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v47.5)
+## Cambios de la versión actual (v47.6)
 
-- OnRide · **WILD WATERS**, segunda ronda de aligerado: un tercio menos de mallas que al empezar (árboles y palmeras lejanos en una sola pieza, menos variantes de planta, aves y monos solo cuando están cerca) y las bandadas llegan por un lado y acompañan a la barca sin pasar por encima del recorrido.
+- OnRide MEVI SKY: casi la mitad de llamadas de dibujo (globos, cometas, pájaros y conejitos por lotes)
+- (v47.5) OnRide · **WILD WATERS**, segunda ronda de aligerado: un tercio menos de mallas que al empezar (árboles y palmeras lejanos en una sola pieza, menos variantes de planta, aves y monos solo cuando están cerca) y las bandadas llegan por un lado y acompañan a la barca sin pasar por encima del recorrido.
 - (v47.4) OnRide · **arreglos comunes a todos los viajes**: sonido sin distorsión (fuera el subgrave, limitador también en la música y efectos por debajo de ella), el cartel del viaje en lugar de la pantalla negra mientras carga, subtítulos en inglés y catalán, logos nítidos en los rótulos 3D (también en la estación de HOLIDAY WORLD), un solo cargador de texturas y medidor de rendimiento comunes, y el robot con el esqueleto de los personajes para que baile y salude.
 - (v47.3) OnRide: la barca de **WILD WATERS** se acerca a la de su cartel (casco turquesa, franja coral con zigzag, postes pintados y cubierta despejada).
 - (v47.2) OnRide · **CYBERTRIP**: gente animada que baila y saluda en el club y la plaza, escaparates con género y club más ligero; el menú de OnRide cabe entero sin scroll en TV y ordenador, con RESTABLECER en la emisora y en «Mis viajes»; cabecera del menú de gafas corregida.
