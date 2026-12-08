@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v43.3 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v43.4 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,42 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v43.3)
-- OnRide · **MADMINE**: la vía queda empalmada en la estación (circuito cerrado de verdad) y los topos mineros son nuevos, de una sola pieza con esqueleto y cascos de ocho colores.
-- (v43.2) OnRide: en el **menú de las gafas** el cartel de cada viaje 3D se ve entero (antes se recortaba por abajo) y la etiqueta «3D · VR» ya no tapa su rótulo; las descripciones de los viajes son cortas y en mayúsculas.
-- OnRide: **la música y los efectos callan** al ocultar la pestaña, al cerrar la página y al quitarse las gafas (el viaje se pausa y sigue donde estaba al volver), y al salir de un viaje o de las gafas no queda nada sonando.
-- (v43.1) OnRide · **VULKAN** retocado tras la prueba en gafas: Mevi sin manchas ni tirones, **dos máscaras tiki en el capó** del buggy (sin las antorchas de delante), barriles, postes, tallas y rocas apoyados en el suelo, guacamayos más escasos y variados, y sonido nivelado con rodar sobre el raíl, chapuzones, guacamayos y murciélagos grabados.
-- (v43.0) OnRide: nuevo viaje **CYBERTRIP** («LA CIUDAD DE NEÓN», 3 min 21 s), en moto a reacción con sidecar y Mevi a tu lado, en circuito cerrado: terminal con cuenta atrás y lanzamiento por un tubo de anillos, picado a la avenida de rótulos, plaza con el globo holográfico y un dragón de neón que te sobrevuela, mercado de farolillos con robots que saludan y bailan, taller con un robot gigante que te sigue con la cabeza, portal al ciberespacio, bahía con medusas luminosas, peces que saltan por encima y fuegos artificiales, y subida en hélice a la megatorre. Con música propia y efectos de la biblioteca.
-- (v42.9) OnRide: nuevo viaje **WILD WATERS** (3 min 50 s), una barca que alterna raíl y agua en circuito cerrado: embarcadero de paja en la selva, río con peces que saltan por encima de la proa, monos en un puente de cuerda (uno te tira un coco), un ídolo de piedra que escupe agua por encima de la barca y cocodrilos; subida con cadena entre ruinas y antorchas, rápidos y **la gran cascada** con su arcoíris; laguna con delfines, bahía con un **galeón de monos piratas que dispara cañonazos** y levanta columnas de agua a tu lado; la roca del kraken, la gruta de cristales con el pecio y la cámara del tesoro, y **el kraken**, que saca la cabeza y azota el agua con un tentáculo. Mevi va a tu lado. Música y sonidos propios.
-- (v42.9) El contador de visitas anónimo y el botón de avisar de un fallo añaden un número al azar de un solo uso (no se guarda ni te identifica) para frenar abusos; detallado en PRIVACY.md.
-- (v42.8) OnRide: **todos los efectos del buzón FX suenan ya**: MADMINE (viento, cadena, buitres, hoguera, murciélagos, mecha, rocas, aterrizaje, gruta, criatura del mar, ascensor y topos que celebran), MEVI SKY (motor, cuenta atrás y «¡yupi!»), frenada y aplausos al llegar en los tres viajes, y ONRIDE FM con sintonía y cortinilla entre temas.
-- (v42.7) OnRide: **cada viaje estrena vehículo propio**, de formas suaves y materiales reales, con Mevi a tu lado en su alza: vagoneta de mina con banco de cuero y farol en **MADMINE**, buggy tiki de bambú con antorchas en **VULKAN**, moto a reacción con sidecar y neones en **CYBERTRIP** (antes NEÓN) y ultraligero detallado en **MEVI SKY**. La barca de **WILD WATERS** queda lista para su viaje.
-- (v42.6) OnRide: **efectos de sonido reales** en VULKAN (tambores tiki, olas, pájaros, vapor de los géiseres, madera, rocas, explosión y erupción, frenada) y MADMINE (silbato y máquina de vapor, ruedas, goteo, gemas, picos, dinamita, derrumbe, cascada subterránea), cada uno en su momento del viaje.
-- (v42.5) OnRide: el sonido de **VULKAN** se ajusta al circuito cerrado: la selva acompaña la vuelta por la costa hasta la estación y el rugido del volcán se apaga al alejarte.
-- (v42.4) OnRide: **VULKAN** es un circuito cerrado (3 min 25 s): estación en una casa tiki, vuelta por la costa y por un pantalán sobre el mar, peces que saltan por encima de la vía, guacamayos, gaviotas, mariposas, cangrejos y murciélagos, tallas que escupen fuego, bombas de lava que caen al mar y fuego nuevo con volumen, humo y chispas.
-- (v42.3) OnRide: la música de **MADMINE** sigue al recorrido nuevo: coro oscuro en el mundo subterráneo, ambiente de mina en el túnel y el ascensor, la persecución vuelve al salir al sol y un final enérgico al llegar a la estación.
-- (v42.2) OnRide: **MEVI SKY**, rehecho: ya no es un vídeo real, sino un **mundo 3D propio** en circuito cerrado. Despegas de la estación de la isla flotante de Mevi en un ultraligero de ala delta, con Mevi de copiloto mirando adelante, y sobrevuelas un mar de nubes: globos, una isla-granja con molino y ovejas, jirafas gigantes que asoman entre las nubes, un arcoíris que cruzas por debajo, ballenas voladoras y ballenatos que saltan por delante, un castillo de cuento con cometas y vuelta a casa. Dura 3 min 18 s.
-- (v42.1) OnRide: **MADMINE**, rehecho. Circuito cerrado de 2 min 25 s que ya no acaba en vía muerta: tras el mundo subterráneo, una máquina de vapor te sube en el ascensor de la mina y vuelves a la estación por el cañón. Mevi va sentada a tu lado, mirando al frente y agarrada a la barra. Nada del decorado toca la vagoneta. Escenas con topos mineros (campamento, galería de gemas, dinamita y derrumbe, poblado de casas-seta), roca fotográfica, cielo real, cascada, murciélagos, cristales gigantes, setas luminosas y una criatura de luz en el mar subterráneo.
-- (v42.0) OnRide: el vuelo **BAHÍA** sale del menú de viajes de momento.
-- (v41.9) OnRide: el subtítulo de **VULKAN** en el menú pasa a ser «ATRAVIESA LA ISLA VOLCÁN».
-- (v41.8) OnRide: **música propia en cada viaje**. VULKAN, MADMINE y MEVI SKY suenan con su tema: entrada al arrancar, bucle sin cortes mientras dura y final que acaba justo al llegar, con ambientes (selva, lava, mina) y efectos (lobo, rocas) en su momento. Nueva emisora **ONRIDE FM**, con los temas de los viajes, que sustituye a TRONIK FM en el menú y en los viajes; en pantalla, un rótulo dice qué suena.
-- (v41.7) OnRide: **VULKAN** ya no acaba en vía muerta: falso final en el andén, explosión, lanzamiento por un tubo de lava con el fuego detrás, salida a la ladera y llegada a un mirador tiki con el volcán en erupción. Géiseres de lava en el lago y reventones en las paredes. Dura 2 min 49 s.
-- (v41.6) TV SHOW: **voz nueva de Mevi** en VERDAD o MENTIRA, la misma en español, inglés y catalán. Lee la pregunta y sus dos respuestas en el orden en que salen en pantalla; el inglés ya suena nativo y el catalán vuelve a tener voz. Son 1.185 grabaciones guardadas en el juego, así que todos los equipos oyen exactamente la misma voz.
-- (v41.5) OnRide: **VULKAN** empieza ahora en una isla tropical con ambiente tiki (playa, palmeral, laguna con cascada, selva y volcán humeante) y entra en el volcán por las fauces de una gran cara de roca. Dura 2 min 18 s.
-- (v41.4) OnRide: nuevo viaje **MEVI SKY**, un vuelo tranquilo para los más pequeños: un vídeo 360 real sobre glaciares (NASA, dominio público) visto desde una cabina de dos plazas colgada del ala de una avioneta roja, con Mevi de copiloto, globos aerostáticos, racimos de globos, pájaros de colores, un arcoíris y pompas de jabón. En gafas y en pantalla.
-- (v41.3) Sala: Mevi, asomada detrás de la mesa, se ve de pie sobre un taburete; por el hueco de debajo del tablero se le ven las piernas.
-- (v41.2) OnRide: nuevo viaje 3D **MADMINE**, un tren minero de aventura: sube por un cañón de roca roja, entra en una mina de gemas que se derrumba a tu paso, salta un hueco, baja en espiral por un pozo y acaba en un mundo subterráneo con mar, cristales gigantes y setas que brillan.
-- (v41.1) OnRide: el viaje del volcán se llama **VULKAN** y estrena versión de calidad alta: caverna nueva con luz horneada, texturas y modelos reales (CC0), gruta de cristales, lago y cascada de lava, salto con la vía rota, derrumbe con descarrile, niebla, rayos de luz y sonido en 3D.
-- (v41.0) Sala: pasos nuevos de Mevi al pasear por el menú, pisadas reales de zapatilla sobre baldosa, una por pie y al ritmo de la animación.
-- (v40.9) OnRide: los viajes 3D propios (VOLCÁN, NEÓN y CAÑÓN) también se ven en el ordenador, la tele o el móvil, sin gafas: a pantalla completa, arrastrando para mirar alrededor.
-- (v40.8) OnRide VR: dos vídeos 360° nuevos de archivo libre, esquí (10 min) y vuelo en avioneta por la costa de Newport.
-- (v40.7) OnRide VR: nuevo viaje 3D **VOLCÁN** (base): vagoneta de mina por dentro de un volcán, con salto sobre el lago de lava, botes, descarrile, frenada con chispas y sonido propio. Nuevo vídeo 360° largo de parapente en Tolmin.
-- (v40.6) Sala inmersiva: Mevi con dos o tres pistas propias de cada juego en la pared de apoyo (es, en y ca).
-- (v40.5) Gafas VR: el botón 🥽 GAFAS VR sale grande arriba al empezar cada juego («Pulsa aquí para jugar dentro de las gafas») y luego queda abajo a la izquierda con un brillo que late; en el navegador de unas gafas sale siempre.
-- (v40.4) Sala inmersiva: 5.ª salida para el suelo con 4 paredes, y decorado quieto a los lados en la vista continua de BASKET.
-- (v40.3) Todos los juegos en gafas VR: pantalla gigante CINE o 180°, el rayo del mando o la mano como ratón.
+## Cambios de la versión actual (v43.4)
 
-Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
+- OnRide · **MEVI SKY**, pase de calidad: decorado con árboles, casas de entramado y tejado de paja, molino y castillo de piedra, hierba y flores; ovejas que pastan y te miran, conejitos que brincan; Mevi sentada en su sillita con arnés; y muchos más sonidos por todo el vuelo. Detalle en [CHANGELOG.md](CHANGELOG.md).
 
 ## Fichas de los juegos
 

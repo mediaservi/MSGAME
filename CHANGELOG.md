@@ -1,5 +1,14 @@
 # MSGAME · historial de cambios
 
+## v43.4
+- OnRide · **MEVI SKY**, pase de calidad tras la revisión:
+  - **Decorado de verdad**: árboles con tronco, ramas y hojas que se mecen, helechos y rocas; casas de entramado de madera con zócalo de piedra, tejado grueso de paja, chimenea que humea, puerta de arco, contraventanas y jardineras; molino de sillares con galería de madera y aspas de celosía con lona; balas de paja, almiar, valla, barriles y cajas; castillo y torres con sus hiladas de piedra y tejas; tarima de tablones en el hangar; matas de hierba y flores por las islas.
+  - **Ovejas que pastan**: ya no dan saltitos. Bajan la cabeza a comer, mastican, la levantan a ratos y te miran cuando pasas cerca.
+  - **Conejitos**: brincan a tandas junto a la pista y por la granja, y se sientan a mirar.
+  - **Mevi va sentada**: en su sillita a tu izquierda, con arnés de cinco puntos y su barra para agarrarse (antes iba de pie). Tú vas en el asiento derecho de la cabina.
+  - **Muchos más sonidos**: balidos, patos en los estanques, pájaros al acercarte a cada isla, el quemador de cada globo y el soplo al pasar a su lado, el molino que cruje, las cascadas, la rodadura por la pista y la toma de tierra, la nube que lo apaga todo un instante, campanas en el castillo, arpa en el arcoíris y chapuzón de las ballenas. Todo pasa por un limitador para que nada sature.
+  - El detalle menudo de cada isla solo se dibuja cuando la tienes cerca, para no cargar las gafas.
+
 ## v43.3
 - OnRide · **MADMINE**, retoques tras la revisión:
   - **Vía empalmada en la estación**: el recorrido acababa 2,7 m antes del punto de salida y quedaba un corte de vía. Ahora el final llega exactamente al principio: es un circuito cerrado de verdad y el raíl es continuo por delante y por detrás del andén.
