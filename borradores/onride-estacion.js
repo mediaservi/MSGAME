@@ -56,7 +56,7 @@
     const fu = (document.fonts && window.FontFace && ![...document.fonts].some(f => f.family.replace(/['"]/g, '') === 'Russo')) ? new FontFace('Russo', 'url(' + raiz + 'fuentes/russo-one.woff2)').load().then(f => { document.fonts.add(f); }).catch(() => {}) : Promise.resolve();
     PROM = Promise.all([libs, fu]).then(() => { const L = new T.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
       const gl = u => new Promise(ok => L.load(u, ok, null, e => { console.warn('OnRide estación', u, e); ok(null); }));
-      return Promise.all([1, 2, 3, 4, 5].map(i => gl(raiz + 'juegos/diana/fam-' + i + '.glb')).concat([gl(raiz + 'packs/modelos/krazygolf-golfista.glb?v=36.3'), img(raiz + 'packs/onride/logo-onride.webp'), img(raiz + 'packs/onride/avhub-isotipo.webp?v=48.6')])); })
+      return Promise.all([1, 2, 3, 4, 5].map(i => gl(raiz + 'juegos/diana/fam-' + i + '.glb')).concat([gl(raiz + 'packs/modelos/krazygolf-golfista.glb?v=36.3'), img(raiz + 'packs/onride/logo-onride.webp?v=49.1'), img(raiz + 'packs/onride/avhub-isotipo.webp?v=48.6')])); })
       .then(r => ({ fam: r.slice(0, 5), golf: r[5], logo: r[6], iso: r[7] }))
       .catch(e => { console.warn('OnRide estación', e); PROM = null; return { fam: [], golf: null, logo: null, iso: null }; });
     return PROM;
@@ -170,8 +170,9 @@
     const botonV = cil(.06, .06, .05, mb(0x2ad05a), .22, 1.02, .02, con, 16), botonR = cil(.05, .05, .07, mb(0xe02a2a), -.25, 1.03, .05, con, 16);
     const pant = lienzo(256, 128), pantM = cartel(.42, .21, pant, con, 0, 1.18, -.18, 0); pantM.rotation.x = -.35; pantM.material.side = T.FrontSide;
     { const mic = tubo(new T.Vector3(-.12, 1.0, -.1), new T.Vector3(-.05, 1.3, .08), .012, sty.metal, con); esf(.03, mm(0x222222), -.05, 1.31, .09, con, 8); }
+    let logoOR = null;   /* v49.1 · en la pantalla de la consola, el logo ONRIDE en vez de las letras cuando ya ha llegado */
     const pintaPant = (l1, l2, col) => { const x = pant.x; x.fillStyle = '#081018'; x.fillRect(0, 0, 256, 128); x.fillStyle = col || '#39ff8a'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.font = '700 30px ' + fuente; x.fillText(l1, 128, 44); x.font = '700 40px ' + fuente; x.fillText(l2 || '', 128, 92); x.strokeStyle = 'rgba(57,255,138,.3)'; x.lineWidth = 3; x.strokeRect(6, 6, 244, 116); pant.t.needsUpdate = true; };
+      if (logoOR && l1 === 'ONRIDE LAB') { const k = Math.min(228 / logoOR.width, 50 / logoOR.height); x.drawImage(logoOR, 128 - logoOR.width * k / 2, 44 - logoOR.height * k / 2, logoOR.width * k, logoOR.height * k); } else { x.font = '700 30px ' + fuente; x.fillText(l1, 128, 44); } x.font = '700 40px ' + fuente; x.fillText(l2 || '', 128, 92); x.strokeStyle = 'rgba(57,255,138,.3)'; x.lineWidth = 3; x.strokeRect(6, 6, 244, 116); pant.t.needsUpdate = true; };
     pintaPant('ONRIDE LAB', 'OK');
 
     /* ---------- semáforo: tres luces con el estilo del viaje y un panel encima ---------- */
@@ -222,7 +223,7 @@
       const lz = lienzo(1024, 256); arcoLz = lz; const m = cartel(w - .1, (w - .1) / 4, lz, arco, mid, h - .15, .05, 0); m.material.side = T.FrontSide; const m2 = cartel(w - .1, (w - .1) / 4, lz, arco, mid, h - .15, -.05, Math.PI); m2.material.side = T.FrontSide; }
     var arcoLz;
     const pintaArco = (lv, lo) => { const x = arcoLz.x; x.clearRect(0, 0, 1024, 256); if (lv) { const k = Math.min(620 / lv.width, 230 / lv.height); x.drawImage(lv, 20 + (620 - lv.width * k) / 2, (256 - lv.height * k) / 2, lv.width * k, lv.height * k); }
-      if (lo) { const k = Math.min(330 / lo.width, 150 / lo.height); x.drawImage(lo, 670 + (330 - lo.width * k) / 2, 30, lo.width * k, lo.height * k); }
+      if (lo) { const k = Math.min(330 / lo.width, 150 / lo.height); x.drawImage(lo, 670 + (330 - lo.width * k) / 2, 30 + (150 - lo.height * k) * .75, lo.width * k, lo.height * k); }   /* v49.1 · logo apaisado: baja hacia «LAB» */
       x.fillStyle = '#ffe9b0'; x.font = '700 58px ' + fuente; x.textAlign = 'center'; x.fillText('LAB', 835, 222); arcoLz.t.needsUpdate = true; };
     /* guirnaldas de banderines a lo largo del andén (fuera del gálibo) */
     const band = (() => { const n = 64, g = geo(new T.BufferGeometry()); g.setAttribute('position', new T.Float32BufferAttribute([-.09, 0, 0, .09, 0, 0, 0, -.22, 0], 3)); g.computeVertexNormals();
@@ -392,7 +393,7 @@
           const dm2 = new T.SkinnedMesh(g2, mt); dm2.bind(m.skeleton, m.bindMatrix); dm2.position.copy(m.position); dm2.quaternion.copy(m.quaternion); dm2.scale.copy(m.scale); dm2.frustumCulled = false; dm2.renderOrder = 2; m.parent.add(dm2); };
         /* pecho (a su izquierda, que mira hacia +x del modelo; delante = +z) */
         const cx = .115 * p.alto / 1.8, wL = .14 * p.alto / 1.8, hL = wL * .72, cy = yPecho + (yCuello - yPecho) * .15 - .012 * p.alto / 1.8;
-        const lzP = lienzo(512, 368); { const x = lzP.x; x.clearRect(0, 0, 512, 368); if (logo) { const k = Math.min(500 / logo.width, 220 / logo.height); x.drawImage(logo, (512 - logo.width * k) / 2, 18, logo.width * k, logo.height * k); }
+        const lzP = lienzo(512, 368); { const x = lzP.x; x.clearRect(0, 0, 512, 368); if (logo) { const k = Math.min(500 / logo.width, 220 / logo.height); x.drawImage(logo, (512 - logo.width * k) / 2, 18 + (220 - logo.height * k) * .8, logo.width * k, logo.height * k); }
           x.fillStyle = '#f4f1ea'; x.font = '700 120px ' + fuente; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('LAB', 256, 290); borda(lzP); lzP.t.flipY = true; lzP.t.needsUpdate = true; }
         calca((c, n) => n.z > .35 && Math.abs(c.x - cx) < wL * .62 && Math.abs(c.y - cy) < hL * .62 && c.z > 0, v => [.5 + (v.x - cx) / wL, .5 + (v.y - cy) / hL], lzP, 1);
         /* de jersey de pico a polo: la camiseta blanca del pico se tapa con la pechera negra y su tapeta de dos botones */
@@ -416,7 +417,7 @@
               const mK = new T.MeshMatcapMaterial({ color: 0x070708, matcap: MC, side: T.DoubleSide }); mats.push(mK); const K = new T.Mesh(gk, mK); K.position.set(nk.x, 0, nk.z); K.frustumCulled = false; p.raiz.add(K); (B.Spine2 || B.Spine1 || B.Spine).attach(K);
               if (window.ORDEBUG) console.log('EST cuello', ok, Rin[0].toFixed(3), Rin[NS / 2].toFixed(3), Yin[0].toFixed(3), Yin[NS / 2].toFixed(3)); } } } catch (e) { console.warn('OnRide estación · cuello', e); }
         /* espalda */
-        const lzE = lienzo(1024, 400); { const x = lzE.x; x.clearRect(0, 0, 1024, 400); x.fillStyle = '#f4f1ea'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 150px ' + fuente; x.fillText('ONRIDE', 512, 120); x.font = '700 120px ' + fuente; x.fillText('LAB · STAFF', 512, 290); borda(lzE); lzE.t.needsUpdate = true; }
+        const lzE = lienzo(1024, 400); { const x = lzE.x; x.clearRect(0, 0, 1024, 400); x.fillStyle = '#f4f1ea'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (logo) { const k = Math.min(1000 / logo.width, 210 / logo.height); x.drawImage(logo, 512 - logo.width * k / 2, 120 - logo.height * k / 2, logo.width * k, logo.height * k); } else { x.font = '700 150px ' + fuente; x.fillText('ONRIDE', 512, 120); } x.font = '700 120px ' + fuente; x.fillText('LAB · STAFF', 512, 290); borda(lzE); lzE.t.needsUpdate = true; }
         const ey = (yCuello + yCint) / 2 + .02, eW = .36 * p.alto / 1.8, eH = eW * .4;
         calca((c, n) => n.z < -.35 && Math.abs(c.x) < eW * .6 && Math.abs(c.y - ey) < eH * .62 && c.z < 0, v => [.5 - v.x / eW, .5 + (v.y - ey) / eH], lzE, 0);
       } catch (e) { console.warn('OnRide estación · logo del polo', e); } }
@@ -468,7 +469,7 @@
       /* el pequeño lleva un globo del color del viaje */
       if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.globo); const gl = esf(.17, gm, 0, 0, 0, gb, 16); gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); }
       if (papa && papa.B.RightHand) { papa.raiz.updateMatrixWorld(true); const ws = papa.B.RightHand.getWorldScale(new T.Vector3()); const mov = caja(.075, .14, .012, mm(0x1a1a22), 0, 0, 0, papa.B.RightHand); mov.scale.setScalar(1 / Math.max(1e-4, ws.x)); papa.movil = mov; }
-      if (R0.golf) { OP = persona(R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], haciaVia + s * .55); vistePolo(OP, R0.logo); gorra(OP, R0.iso); if (window.ORDEBUG) window.ESTOP = OP; } }
+      if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.golf) { OP = persona(R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], haciaVia + s * .55); vistePolo(OP, R0.logo); gorra(OP, R0.iso); if (window.ORDEBUG) window.ESTOP = OP; } }
       Promise.all([logoViaje(raiz, tm.logo), Promise.resolve(R0.logo)]).then(([lv, lo]) => { if (!estado.fin) pintaArco(lv, lo); });
       listo = true; }).catch(e => { console.warn('OnRide estación', e); listo = true; });
     setTimeout(() => { listo = true; }, 9000);

@@ -1,5 +1,12 @@
 # MSGAME · historial de cambios
 
+## v49.1
+- OnRide · **logo ONRIDE nuevo** (placa de acero con franjas de aviso) en todas partes, en alta y con fondo transparente:
+  - **Cabecera** de OnRide: mismo ancho que el logo anterior, sin mover ni cortar nada en TV, ordenador, tablet y móvil.
+  - **Menú de las gafas**: el logo apaisado con ancho tope, para que el título y la ayuda sigan enteros.
+  - **Carátula** de la portada de MSGAME y **rótulo** del juego (con «LAB» rehecho, ya sin cortar por abajo).
+  - **Estaciones**: arco de entrada, pantalla de la consola (logo en vez de letras) y polo del operador (pecho y espalda).
+
 ## v49.0
 - OnRide · **MADMINE**, vagoneta como la del cartel:
   - **El candil cuelga por fuera** del costado, en su brazo: ya no se cruza con la barra desde ningún ángulo. Sigue balanceándose y con su llama de gas.
