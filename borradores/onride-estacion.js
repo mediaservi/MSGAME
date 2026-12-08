@@ -5,7 +5,7 @@
      · La FAMILIA (juegos/diana/fam-1…5.glb, con esqueleto): dos esperan su turno junto a las puertas del andén y tres hacen cola;
        saludan, charlan, señalan, hacen fotos, vitorean al salir, dicen adiós y aplauden al volver.
      · BARRERAS: puertas del andén (se abren al llegar), torniquete de ENTRADA a la cabeza de la cola y puerta de SALIDA, con luces.
-     · El OPERADOR: el golfista de KRAZYGOLF (packs/modelos/krazygolf-golfista.glb) con el polo rojo del parque y el logo ONRIDE LAB;
+     · El OPERADOR: el golfista de KRAZYGOLF (packs/modelos/krazygolf-golfista.glb) con polo negro liso, el logo ONRIDE LAB bordado y gorra negra con el isotipo de AVHUB;
        saluda, revisa la consola, pulsa el botón y da la salida con el brazo.
      · SEMÁFORO de salida con el estilo de cada viaje (tótem tiki, faroles de mina, farolas de barco, neón, globos, calabazas):
        PREPARADOS (rojo) · LISTOS (ámbar) · ¡YA! (verde), cada luz con su pitido; confeti y fotos al salir, aplausos y confeti al llegar.
@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '46.1', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
+  const VER = '48.8', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -56,9 +56,9 @@
     const fu = (document.fonts && window.FontFace && ![...document.fonts].some(f => f.family.replace(/['"]/g, '') === 'Russo')) ? new FontFace('Russo', 'url(' + raiz + 'fuentes/russo-one.woff2)').load().then(f => { document.fonts.add(f); }).catch(() => {}) : Promise.resolve();
     PROM = Promise.all([libs, fu]).then(() => { const L = new T.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
       const gl = u => new Promise(ok => L.load(u, ok, null, e => { console.warn('OnRide estación', u, e); ok(null); }));
-      return Promise.all([1, 2, 3, 4, 5].map(i => gl(raiz + 'juegos/diana/fam-' + i + '.glb')).concat([gl(raiz + 'packs/modelos/krazygolf-golfista.glb?v=36.3'), img(raiz + 'packs/onride/logo-onride.webp')])); })
-      .then(r => ({ fam: r.slice(0, 5), golf: r[5], logo: r[6] }))
-      .catch(e => { console.warn('OnRide estación', e); PROM = null; return { fam: [], golf: null, logo: null }; });
+      return Promise.all([1, 2, 3, 4, 5].map(i => gl(raiz + 'juegos/diana/fam-' + i + '.glb')).concat([gl(raiz + 'packs/modelos/krazygolf-golfista.glb?v=36.3'), img(raiz + 'packs/onride/logo-onride.webp'), img(raiz + 'packs/onride/avhub-isotipo.webp?v=48.6')])); })
+      .then(r => ({ fam: r.slice(0, 5), golf: r[5], logo: r[6], iso: r[7] }))
+      .catch(e => { console.warn('OnRide estación', e); PROM = null; return { fam: [], golf: null, logo: null, iso: null }; });
     return PROM;
   }
   const logos = {};
@@ -293,13 +293,84 @@
       const dy = Math.atan2(d.y, Math.hypot(d.x, d.z)), iz = cuerpo(p, 1, 0, 0, V2);
       gira(B.Neck, UP, da * .45); gira(h, UP, da * .55); gira(h, iz, -cl(dy, -.5, .4) * .6 * k); }
 
+    /* ---------- bordado: puntada en diagonal, canto marcado y sombra (relieve sin brillo) sobre un lienzo ya pintado ---------- */
+    function borda(lz) { const cv = lz.cv, w = cv.width, h = cv.height, x = lz.x;
+      const A = document.createElement('canvas'); A.width = w; A.height = h; const a = A.getContext('2d'); a.drawImage(cv, 0, 0);
+      const st = document.createElement('canvas'); st.width = 8; st.height = 8; const sx = st.getContext('2d'); sx.strokeStyle = 'rgba(255,255,255,.22)'; sx.lineWidth = 2; sx.beginPath(); sx.moveTo(-2, 10); sx.lineTo(10, -2); sx.stroke(); sx.strokeStyle = 'rgba(0,0,0,.28)'; sx.beginPath(); sx.moveTo(2, 10); sx.lineTo(10, 2); sx.stroke();
+      a.globalCompositeOperation = 'source-atop'; a.fillStyle = a.createPattern(st, 'repeat'); a.fillRect(0, 0, w, h);
+      const E = document.createElement('canvas'); E.width = w; E.height = h; const e = E.getContext('2d'); e.drawImage(cv, 0, 0); e.globalCompositeOperation = 'source-in'; e.fillStyle = '#000'; e.fillRect(0, 0, w, h);
+      x.clearRect(0, 0, w, h); x.save(); x.filter = 'blur(2px)'; x.globalAlpha = .6; x.drawImage(E, w * .006, h * .01); x.restore();
+      x.globalAlpha = .5; for (const [dx, dy] of [[-1.5, 0], [1.5, 0], [0, -1.5], [0, 1.5]]) x.drawImage(E, dx, dy); x.globalAlpha = 1; x.drawImage(A, 0, 0);
+      x.save(); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = .18; x.filter = 'blur(1px)'; x.drawImage(E, 1.5, 2); x.restore(); }
+    /* ---------- gorra negra con el isotipo de AVHUB bordado, colgada del hueso de la cabeza ---------- */
+    function gorra(p, iso) { const H = p.B.Head; if (!H) return; try {
+        if (p.mixer) p.mixer.update(0);   /* la pose con la que se verá (si no, la gorra queda ladeada) */
+        p.raiz.updateMatrixWorld(true); const inv = new T.Matrix4().copy(p.raiz.matrixWorld).invert(), yH = H.getWorldPosition(new T.Vector3()).applyMatrix4(inv).y;
+        const top = p.B.HeadTop_End ? p.B.HeadTop_End.getWorldPosition(new T.Vector3()).applyMatrix4(inv).y : yH + .2 * p.alto / 1.8;
+        /* puntos de la cabeza (pelo incluido) en la pose de reposo; la cinta va por encima de las gafas y de las orejas */
+        const PT = [], v = new T.Vector3(), yMin = yH + (top - yH) * .3; p.mdl.traverse(o => { if (!o.isSkinnedMesh) return; const pa = o.geometry.attributes.position, W0 = new T.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+          for (let i = 0; i < pa.count; i++) { (o.boneTransform ? o.boneTransform(i, v.fromBufferAttribute(pa, i)) : v.fromBufferAttribute(pa, i)).applyMatrix4(W0); if (v.y > yMin) PT.push(v.clone()); } });
+        if (PT.length < 20) return; const yTop = PT.reduce((a, q) => Math.max(a, q.y), -9), yB = yTop - (yTop - yH) * .36;
+        const bx = new T.Box3(); PT.forEach(q => { if (q.y > yB - .015) bx.expandByPoint(q); }); const hx = H.getWorldPosition(new T.Vector3()).applyMatrix4(inv).x;
+        const c = bx.getCenter(new T.Vector3()); c.x = hx; let rx = Math.max(bx.max.x - hx, hx - bx.min.x), rz = (bx.max.z - bx.min.z) / 2, ry = (yTop - yB) * 1.1;
+        if (window.ORDEBUG) console.log('EST gorra', JSON.stringify(bx.min), JSON.stringify(bx.max), yH.toFixed(3), yB.toFixed(3), yTop.toFixed(3));
+        const sc = p.alto / 1.8, G = new T.Group(); G.name = 'gorra'; G.position.set(c.x, yB - .01 * sc, c.z); G.rotation.x = -.08; p.raiz.add(G); G.updateMatrix();
+        const mN = new T.MeshMatcapMaterial({ color: 0x1b1b1f, matcap: MC }); mats.push(mN);
+        /* copa ceñida a la cabeza: una cúpula que parte de un elipsoide y se ensancha, dirección a dirección, hasta tapar todo el pelo */
+        const iG = new T.Matrix4().copy(G.matrix).invert(), QL = PT.map(q => q.clone().applyMatrix4(iG)).filter(q => q.y > -.01 * sc), M8 = .009 * sc;
+        const NW = 48, NH = 16, rad = [], dir = new T.Vector3(), qd = new T.Vector3();
+        for (let j = 0; j <= NH; j++) { const th = Math.PI / 2 * j / NH; for (let i = 0; i <= NW; i++) { const ph = TAU * i / NW; dir.set(-Math.cos(ph) * Math.sin(th), Math.cos(th), Math.sin(ph) * Math.sin(th));
+            const e = 1 / Math.hypot(dir.x / rx, dir.y / ry, dir.z / rz); let r = e; for (const q of QL) { const l = q.length(); if (l < 1e-4) continue; qd.copy(q).multiplyScalar(1 / l); const ca = qd.dot(dir); if (ca > .93) r = Math.max(r, l * (.55 + .45 * ca) + M8); }
+            rad.push(r); } }
+        const id = (i, j) => j * (NW + 1) + i; for (let it = 0; it < 3; it++) { const r2 = rad.slice(); for (let j = 0; j <= NH; j++) for (let i = 0; i <= NW; i++) { const ii = (i + NW) % NW, i1 = (i + 1) % NW, i0 = (ii - 1 + NW) % NW; let m = r2[id(ii, j)] * 2 + r2[id(i0, j)] + r2[id(i1, j)], n = 4; if (j > 0) { m += r2[id(ii, j - 1)]; n++; } if (j < NH) { m += r2[id(ii, j + 1)]; n++; } rad[id(i, j)] = Math.max(r2[id(i, j)], m / n); } }
+        const cop = new T.SphereGeometry(1, NW, NH, 0, TAU, 0, Math.PI / 2), cp = cop.attributes.position; for (let k = 0; k < cp.count; k++) { dir.fromBufferAttribute(cp, k).normalize(); const j = Math.round(Math.acos(cl(dir.y, -1, 1)) / (Math.PI / 2) * NH), ph = Math.atan2(dir.z, -dir.x); const i = Math.round(((ph + TAU) % TAU) / TAU * NW); dir.multiplyScalar(rad[id(i % NW, Math.min(NH, j))]); cp.setXYZ(k, dir.x, dir.y, dir.z); }
+        cop.computeVertexNormals(); geos.push(cop); const C = new T.Mesh(cop, mN); G.add(C);
+        const rB = ph => rad[id(Math.round(((ph + TAU) % TAU) / TAU * NW) % NW, NH)];
+        /* cinta y botón */
+        const bg = new T.BufferGeometry(), bp = [], bi = [], hB = .02 * sc; for (let i = 0; i <= NW; i++) { const ph = TAU * i / NW, r = rB(ph) * 1.006; bp.push(-Math.cos(ph) * r, hB, Math.sin(ph) * r, -Math.cos(ph) * r, -.002, Math.sin(ph) * r); if (i < NW) bi.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3); }
+        bg.setAttribute('position', new T.Float32BufferAttribute(bp, 3)); bg.setIndex(bi); bg.computeVertexNormals(); geos.push(bg); G.add(new T.Mesh(bg, new T.MeshMatcapMaterial({ color: 0x141417, matcap: MC, side: T.DoubleSide })));
+        mats.push(G.children[G.children.length - 1].material);
+        const bot = new T.SphereGeometry(1, 12, 6); geos.push(bot); const Bo = new T.Mesh(bot, mN); Bo.scale.set(.012, .006, .012).multiplyScalar(sc); Bo.position.y = rad[id(0, 0)]; G.add(Bo);
+        /* visera: arranca de la cinta por delante y baja un poco por los lados */
+        const vs = 24, vg = new T.BufferGeometry(), pos = [], ix = [], L = .085 * sc, dV = .01 * sc;
+        for (let i = 0; i <= vs; i++) { const a = Math.PI * (.08 + .84 * i / vs), ca = Math.cos(a), sa = Math.sin(a), ph = Math.atan2(sa, -ca), r = rB(ph) * .985; const xi = ca * r, zi = sa * r, f = Math.pow(sa, 1.6), xo = ca * r * (1 - .1 * f), zo = zi + L * f, lado = Math.abs(ca), yo = -.012 * sc * f - lado * lado * .01 * sc;
+          pos.push(xi, .002, zi, xo, yo, zo, xi, .002 - dV, zi, xo, yo - dV * .6, zo); }
+        for (let i = 0; i < vs; i++) { const a = i * 4, b = a + 4; ix.push(a, a + 1, b, b, a + 1, b + 1, a + 2, b + 2, a + 3, b + 2, b + 3, a + 3, a + 1, a + 3, b + 1, b + 1, a + 3, b + 3); }
+        vg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); vg.setIndex(ix); vg.computeVertexNormals(); geos.push(vg); const Vi = new T.Mesh(vg, mN); G.add(Vi);
+        /* isotipo bordado en el panel frontal: el mismo trozo de copa, un pelo por fuera, con la imagen */
+        if (iso) { const lz = lienzo(512, 420); const x = lz.x; x.clearRect(0, 0, 512, 420); const k = Math.min(440 / iso.width, 360 / iso.height); x.drawImage(iso, (512 - iso.width * k) / 2, (420 - iso.height * k) / 2, iso.width * k, iso.height * k); borda(lz); lz.t.needsUpdate = true;
+          const aW = .8, t0 = .62, t1 = 1.48, fp = [], fu = [], fi = [], nI = 14, nJ = 10;
+          for (let j = 0; j <= nJ; j++) for (let i = 0; i <= nI; i++) { const ph = Math.PI / 2 + aW / 2 - aW * i / nI, th = t0 + (t1 - t0) * j / nJ; const jj = th / (Math.PI / 2) * NH, j0 = Math.floor(jj), fj = jj - j0, ii = ((ph + TAU) % TAU) / TAU * NW, i0 = Math.floor(ii), fi2 = ii - i0;
+            const rr = (rad[id(i0, j0)] * (1 - fi2) + rad[id(i0 + 1, j0)] * fi2) * (1 - fj) + (rad[id(i0, Math.min(NH, j0 + 1))] * (1 - fi2) + rad[id(i0 + 1, Math.min(NH, j0 + 1))] * fi2) * fj + .0015 * sc;
+            fp.push(-Math.cos(ph) * Math.sin(th) * rr, Math.cos(th) * rr, Math.sin(ph) * Math.sin(th) * rr); fu.push(i / nI, 1 - j / nJ); }
+          for (let j = 0; j < nJ; j++) for (let i = 0; i < nI; i++) { const a = j * (nI + 1) + i, b = a + nI + 1; fi.push(a, b, a + 1, a + 1, b, b + 1); }
+          const fg = new T.BufferGeometry(); fg.setAttribute('position', new T.Float32BufferAttribute(fp, 3)); fg.setAttribute('uv', new T.Float32BufferAttribute(fu, 2)); fg.setIndex(fi); fg.computeVertexNormals(); geos.push(fg);
+          const fm = new T.MeshMatcapMaterial({ map: lz.t, matcap: MC, transparent: true, alphaTest: .3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, side: T.DoubleSide }); mats.push(fm);
+          const F = new T.Mesh(fg, fm); F.renderOrder = 2; G.add(F); }
+        G.traverse(o => { o.frustumCulled = false; }); H.attach(G);
+      } catch (e) { console.warn('OnRide estación · gorra', e); } }
     /* ---------- el polo del operador: color y logo ---------- */
     function vistePolo(p, logo) { const sk = []; p.mdl.traverse(o => { if (o.isSkinnedMesh) sk.push(o); }); if (!sk.length) return;
-      const m = sk[0], mp = m.material.map; const POLO = [214, 46, 40];
-      /* 1) el jersey azul marino pasa a rojo ONRIDE en la textura (se respeta el sombreado) */
+      const m = sk[0], mp = m.material.map; const POLO = [30, 30, 34];
+      /* 1) el jersey azul marino de punto pasa a polo negro liso: color de la textura, con el sombreado suavizado para que no se vea el punto */
       try { const im = mp && mp.image; if (im && im.width) { const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0);
           const D0 = x.getImageData(0, 0, cv.width, cv.height), d = D0.data;
-          for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], bb = d[i + 2], mx = Math.max(r, g, bb), mn = Math.min(r, g, bb); if (bb === mx && mx - mn > 30 && bb > r * 1.35 && bb > g * 1.05 && mx < 200) { const l = (r * .3 + g * .59 + bb * .11) / 70; d[i] = cl(POLO[0] * l, 0, 255); d[i + 1] = cl(POLO[1] * l, 0, 255); d[i + 2] = cl(POLO[2] * l, 0, 255); } }
+          const cb = document.createElement('canvas'); cb.width = cv.width; cb.height = cv.height; const xb = cb.getContext('2d'); xb.filter = 'blur(' + Math.max(3, cv.width / 170) + 'px)'; xb.drawImage(im, 0, 0); const db = xb.getImageData(0, 0, cb.width, cb.height).data;
+          const nW = cv.width, nH = cv.height, MK = document.createElement('canvas'); MK.width = nW; MK.height = nH; const xm = MK.getContext('2d'), MD = xm.createImageData(nW, nH), md = MD.data;
+          for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], bb = d[i + 2], mx = Math.max(r, g, bb), mn = Math.min(r, g, bb); if (bb === mx && mx - mn > 30 && bb > r * 1.35 && bb > g * 1.05 && mx < 200) md[i + 3] = 255; }
+          /* las vetas claras del punto (pliegues pintados) caen fuera del azul: se cogen las que quedan rodeadas de jersey */
+          xm.putImageData(MD, 0, 0); const MB = document.createElement('canvas'); MB.width = nW; MB.height = nH; const xmb = MB.getContext('2d'); xmb.filter = 'blur(' + Math.max(3, nW / 250) + 'px)'; xmb.drawImage(MK, 0, 0); const mb = xmb.getImageData(0, 0, nW, nH).data;
+          for (let i = 0; i < d.length; i += 4) { if (md[i + 3] || mb[i + 3] > 105) { const l = .9 + .1 * cl((db[i] * .3 + db[i + 1] * .59 + db[i + 2] * .11) / 70, .3, 1.7); d[i] = POLO[0] * l; d[i + 1] = POLO[1] * l; d[i + 2] = POLO[2] * l; } }
+          /* el punto del jersey está esculpido en la malla: se alisan las normales de la ropa para que el polo se vea liso */
+          try { const gm = m.geometry = m.geometry.clone(), pa = gm.attributes.position, uvA = gm.attributes.uv, ixA = gm.index; geos.push(gm); if (uvA && ixA) {
+              const nA = gm.attributes.normal, N = [], key = new Map(), grp = new Int32Array(pa.count), v = new T.Vector3(); let nG = 0;
+              for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i); const k = Math.round(v.x * 2e3) + ',' + Math.round(v.y * 2e3) + ',' + Math.round(v.z * 2e3); let g = key.get(k); if (g === undefined) { g = nG++; key.set(k, g); } grp[i] = g; }
+              const ropa = new Uint8Array(nG), gn = new Float32Array(nG * 3); for (let i = 0; i < pa.count; i++) { let u = uvA.getX(i), w = uvA.getY(i); u -= Math.floor(u); w -= Math.floor(w); const px = Math.min(nW - 1, u * nW | 0), py = Math.min(nH - 1, (mp.flipY ? 1 - w : w) * nH | 0), o = (py * nW + px) * 4; if (md[o + 3] || mb[o + 3] > 105) ropa[grp[i]] = 1;
+                v.fromBufferAttribute(nA, i); gn[grp[i] * 3] += v.x; gn[grp[i] * 3 + 1] += v.y; gn[grp[i] * 3 + 2] += v.z; }
+              const vec = []; for (let g = 0; g < nG; g++) vec.push([]); for (let f = 0; f < ixA.count; f += 3) { const a = grp[ixA.getX(f)], b = grp[ixA.getX(f + 1)], c2 = grp[ixA.getX(f + 2)]; vec[a].push(b, c2); vec[b].push(a, c2); vec[c2].push(a, b); }
+              let cur = gn; for (let it = 0; it < 10; it++) { const nx = cur.slice(); for (let g = 0; g < nG; g++) { if (!ropa[g]) continue; const L = vec[g]; for (const h of L) { nx[g * 3] += cur[h * 3] * .5; nx[g * 3 + 1] += cur[h * 3 + 1] * .5; nx[g * 3 + 2] += cur[h * 3 + 2] * .5; } const l = Math.hypot(nx[g * 3], nx[g * 3 + 1], nx[g * 3 + 2]) || 1; nx[g * 3] /= l; nx[g * 3 + 1] /= l; nx[g * 3 + 2] /= l; } cur = nx; }
+              const out = new Float32Array(pa.count * 3); for (let i = 0; i < pa.count; i++) { const g = grp[i]; if (ropa[g]) { out[i * 3] = cur[g * 3]; out[i * 3 + 1] = cur[g * 3 + 1]; out[i * 3 + 2] = cur[g * 3 + 2]; } else { v.fromBufferAttribute(nA, i); out[i * 3] = v.x; out[i * 3 + 1] = v.y; out[i * 3 + 2] = v.z; } }
+              gm.setAttribute('normal', new T.BufferAttribute(out, 3)); } } catch (e) { console.warn('OnRide estación · normales del polo', e); }
           x.putImageData(D0, 0, 0); const t = new T.CanvasTexture(cv); t.flipY = mp.flipY; t.wrapS = mp.wrapS; t.wrapT = mp.wrapT; if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; texs.push(t); m.material.map = t; m.material.needsUpdate = true; } } catch (e) { console.warn('OnRide estación · polo', e); }
       /* 2) logo en el pecho y ONRIDE LAB en la espalda: calcas que siguen al esqueleto */
       try { const gm = m.geometry, pa = gm.attributes.position, idx = gm.index, nT = idx ? idx.count / 3 : pa.count / 3; m.updateMatrixWorld(true); p.raiz.updateMatrixWorld(true);
@@ -315,12 +386,12 @@
           const mt = new T.MeshMatcapMaterial({ map: lz.t, matcap: MC, transparent: true, alphaTest: .35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, side: T.FrontSide }); mats.push(mt);
           const dm2 = new T.SkinnedMesh(g2, mt); dm2.bind(m.skeleton, m.bindMatrix); dm2.position.copy(m.position); dm2.quaternion.copy(m.quaternion); dm2.scale.copy(m.scale); dm2.frustumCulled = false; dm2.renderOrder = 2; m.parent.add(dm2); };
         /* pecho (a su izquierda, que mira hacia +x del modelo; delante = +z) */
-        const cx = .085 * p.alto / 1.8, cy = yPecho + (yCuello - yPecho) * .15, wL = .2 * p.alto / 1.8, hL = wL * .72;
+        const cx = .085 * p.alto / 1.8, wL = .15 * p.alto / 1.8, hL = wL * .72, cy = yPecho + (yCuello - yPecho) * .15 - .03 * p.alto / 1.8;
         const lzP = lienzo(512, 368); { const x = lzP.x; x.clearRect(0, 0, 512, 368); if (logo) { const k = Math.min(500 / logo.width, 220 / logo.height); x.drawImage(logo, (512 - logo.width * k) / 2, 18, logo.width * k, logo.height * k); }
-          x.fillStyle = '#ffe9b0'; x.font = '700 120px ' + fuente; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('LAB', 256, 305); lzP.t.flipY = true; lzP.t.needsUpdate = true; }
+          x.fillStyle = '#f4f1ea'; x.font = '700 120px ' + fuente; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('LAB', 256, 305); borda(lzP); lzP.t.flipY = true; lzP.t.needsUpdate = true; }
         calca((c, n) => n.z > .35 && Math.abs(c.x - cx) < wL * .62 && Math.abs(c.y - cy) < hL * .62 && c.z > 0, v => [.5 + (v.x - cx) / wL, .5 + (v.y - cy) / hL], lzP, 1);
         /* espalda */
-        const lzE = lienzo(1024, 400); { const x = lzE.x; x.clearRect(0, 0, 1024, 400); x.fillStyle = '#ffe9b0'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 150px ' + fuente; x.fillText('ONRIDE', 512, 120); x.font = '700 120px ' + fuente; x.fillText('LAB · STAFF', 512, 290); lzE.t.needsUpdate = true; }
+        const lzE = lienzo(1024, 400); { const x = lzE.x; x.clearRect(0, 0, 1024, 400); x.fillStyle = '#f4f1ea'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 150px ' + fuente; x.fillText('ONRIDE', 512, 120); x.font = '700 120px ' + fuente; x.fillText('LAB · STAFF', 512, 290); borda(lzE); lzE.t.needsUpdate = true; }
         const ey = (yCuello + yCint) / 2 + .02, eW = .36 * p.alto / 1.8, eH = eW * .4;
         calca((c, n) => n.z < -.35 && Math.abs(c.x) < eW * .6 && Math.abs(c.y - ey) < eH * .62 && c.z < 0, v => [.5 - v.x / eW, .5 + (v.y - ey) / eH], lzE, 0);
       } catch (e) { console.warn('OnRide estación · logo del polo', e); } }
@@ -369,7 +440,7 @@
       /* el pequeño lleva un globo del color del viaje */
       if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.globo); const gl = esf(.17, gm, 0, 0, 0, gb, 16); gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); }
       if (papa && papa.B.RightHand) { papa.raiz.updateMatrixWorld(true); const ws = papa.B.RightHand.getWorldScale(new T.Vector3()); const mov = caja(.075, .14, .012, mm(0x1a1a22), 0, 0, 0, papa.B.RightHand); mov.scale.setScalar(1 / Math.max(1e-4, ws.x)); papa.movil = mov; }
-      if (R0.golf) { OP = persona(R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], haciaVia + s * .55); vistePolo(OP, R0.logo); } }
+      if (R0.golf) { OP = persona(R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], haciaVia + s * .55); vistePolo(OP, R0.logo); gorra(OP, R0.iso); if (window.ORDEBUG) window.ESTOP = OP; } }
       Promise.all([logoViaje(raiz, tm.logo), Promise.resolve(R0.logo)]).then(([lv, lo]) => { if (!estado.fin) pintaArco(lv, lo); });
       listo = true; }).catch(e => { console.warn('OnRide estación', e); listo = true; });
     setTimeout(() => { listo = true; }, 9000);
