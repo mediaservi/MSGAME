@@ -86,3 +86,6 @@ Entregados por Josep el 07-12-2026 en el «Buzón FX OnRide». Recortados y nive
 | MADMINE | Desert Wind 2 | tanweraman | 350417 | `madmine/musica/amb-viento.m4a` |
 | MEVI SKY | A Small Propeller Plane | freesound_community | 14819 | `mevisky/musica/amb-motor.m4a` |
 | MEVI SKY | Children Saying Yay | jesuschristisgod | 299607 | `mevisky/musica/fx-yupi.m4a` |
+| HOLIDAY WORLD (provisional) | Halloween Suspense Horror · Halloween Waltz | bombinsound | 619348 | `holidayworld/musica/durante.m4a, outro.m4a` |
+| HOLIDAY WORLD (provisional) | Halloween Spooky Music | sound4stock | 620458 | `holidayworld/musica/fiestas.m4a` |
+| HOLIDAY WORLD (provisional) | A New Year | starlight_music | 438714 | `holidayworld/musica/fuegos.m4a` |

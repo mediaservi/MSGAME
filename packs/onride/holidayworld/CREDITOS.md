@@ -10,5 +10,6 @@
 
 - **Personajes** (`personajes.glb`): KayKit · Adventurers y Skeletons, de Kay Lousberg (kaylousberg.com), CC0. Mismo esqueleto y animaciones del propio paquete.
 - **Atrezo** (`atrezo-mansion.glb`, `atrezo-fiestas.glb`) y **texturas** (`tex/`): Poly Haven (polyhaven.com), CC0. Muebles, lámparas, estatuas, comida, rocas y plantas; texturas de piedra, madera, papel pintado, parqué, nieve, hierba, hojas, adoquín, pizarra, paja y terciopelo.
+- **Música** (`musica/`, provisional): tres temas de Pixabay (licencia de contenido de Pixabay) que ya estaban en la biblioteca de MSGAME; autores y números en `packs/onride/CREDITOS-MUSICA.md`.
 - **Sonidos**: biblioteca común de MSGAME (`packs/comun/fx`, ver su fx.json) y síntesis propia.
 - Todo lo demás (edificios, árboles, animales, calabazas, huevos, portales, partículas) está modelado por código.

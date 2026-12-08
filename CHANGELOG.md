@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v47.0
+- OnRide · **HOLIDAY WORLD**:
+  - **Música propia (provisional)**: vals de la mansión, tema de las fiestas y fin de año en los fuegos, con cierre al llegar. Son temas libres que ya estaban en la biblioteca; se cambiarán por los definitivos cuando lleguen.
+  - **Créditos a la vista**: al acabar el viaje, junto a «otra vez», sale el texto de créditos en español, inglés y catalán.
+  - **Sala de las puertas**: un candelabro quedaba demasiado cerca del paso del caldero; ahora hay dos, uno a cada lado de la entrada y bien apartados.
+
 ## v46.9
 - OnRide · **HOLIDAY WORLD**, repaso completo:
   - **Caldero definitivo**: flota sin chasis ni ruedas sobre un aro de runas moradas, con una sola calabaza delante, un bastón de caramelo a un lado y un regalo al otro.
