@@ -1,5 +1,13 @@
 # MSGAME · historial de cambios
 
+## v46.3
+- OnRide · **MEVI SKY**, lote de la revisión:
+  - **Mariposas**: revolotean junto a la pista al salir y al volver, y dos acompañan a la cabina durante el despegue. Alas de dos lóbulos con anillos de color que baten cerrándose en V.
+  - **Amigos de MEVILAND en las nubes**: el Profesor Búho, el Señor Brócoli y el Maestro de Ceremonias, articulados y animados, saludan o bailan desde su nube y se giran hacia ti al pasar.
+  - **Castillo**: la piedra ya no hace costuras en las torres redondas y los tejados llevan teja de escama.
+  - **Ovejas**: lana más suave, sin facetas a la vista.
+  - **Confeti** al cruzar el arcoíris, que cae por dentro de la cabina.
+
 ## v46.2
 - OnRide · **CYBERTRIP**: la moto se rehace para ser la de su cartel: carenado plateado con ojos de luz cian y visera magenta, gran turbina cromada delante, depósito y casco de bronce, colín con dos escapes de cobre, cúpula de cristal, y sidecar de cápsula plateada y bronce con franja de luz y barandilla cromada. Rueda sobre los dos raíles de neón del viaje.
 

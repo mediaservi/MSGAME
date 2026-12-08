@@ -1,7 +1,8 @@
-/* OnRide · MEVI SKY — lo que pasa por el cielo (v46.0)
+/* OnRide · MEVI SKY — lo que pasa por el cielo (v46.3)
    · Una avioneta biplano que viene de frente y pasa a tu derecha, pilotada por la corredora de MSGAME
      (packs/racer/corredora.glb) con gafas de aviadora y bufanda al viento, que te saluda con la mano.
    · Conejitos de peluche que brincan por nubes de algodón y roen zanahorias de gominola.
+   · Mariposas junto a la pista, confeti al cruzar el arcoíris y amigos de MEVILAND (búho, brócoli, maestro) que saludan desde su nube.
    Lo carga onride-mevisky.js al montar el viaje, después del decorado.
    window.ORMEVISKY_CIELO(ctx) → Promise<{ avanza(dt, reloj, pos, vivo, est, fw), quita() }> */
 (function () {
@@ -181,8 +182,60 @@
       if (SN) { const d = AV.position.distanceTo(pos), vr = dt > 0 ? (dAnt - d) / dt : 0; dAnt = d; motor(SN, vivo ? .2 * Math.pow(ss(420, 10, d), 2.2) : 0, cl(1 + vr / 150, .72, 1.4));
         if (vivo && ds < 0 && !cruzo) { cruzo = 1; SN.paso(.6, 1.1); } else if (ds > 0) cruzo = 0; } };
 
-    return cargaPiloto().catch(e => { try { console.warn('MEVI SKY · piloto', e); } catch (x) {} }).then(() => ({
-      AV, CONEJOS, PILOTO,
-      avanza(dt, reloj, pos, vivo, est, fw) { const SN = c.son(); mueveConejos(dt, reloj, pos, fw, SN && vivo ? SN : null); mueveAvion(dt, reloj, pos, vivo, est, fw, SN); },
+    /* =====================================================================
+       MARIPOSAS (v46.3): alas de dos lóbulos por lado, con anillos de color (centro claro, color vivo, filo oscuro), que baten cerrándose en V
+       sobre el cuerpo. Revolotean junto a la pista a la salida y a la vuelta, y un par acompaña a la cabina durante el rodaje.
+       ===================================================================== */
+    const uTm = { value: 0 };
+    const gMar = (() => { const P = [], N = [], C = [], A = [], ANI = [[0, 1.7], [.34, 1.45], [.58, 1], [.8, 1], [.93, .7], [1, .05]], S = 14;
+      const v = (q, col, al) => { P.push(q[0], q[1], q[2]); N.push(0, 1, 0); C.push(col, col, col * (col > 1 ? .8 : 1)); A.push(al); };
+      const lob = (cx, cz, rx, rz, rot, sd) => { const pt = (t, k) => { const a = k / S * TAU, x = Math.cos(a) * rx * t, z = Math.sin(a) * rz * t; return [cx + x * Math.cos(rot) - z * Math.sin(rot), 0, cz + x * Math.sin(rot) + z * Math.cos(rot)]; };
+        for (let r = 0; r < ANI.length - 1; r++) for (let k = 0; k < S; k++) { const t0 = ANI[r][0], t1 = ANI[r + 1][0], c0 = ANI[r][1], c1 = ANI[r + 1][1], a = pt(t0, k), b = pt(t0, k + 1), c2 = pt(t1, k), d = pt(t1, k + 1); if (r > 0) { v(a, c0, sd); v(c2, c1, sd); v(b, c0, sd); } v(b, c0, sd); v(c2, c1, sd); v(d, c1, sd); } };
+      [-1, 1].forEach(sd => { lob(sd * .108, .048, .108, .08, sd * .5, sd); lob(sd * .078, -.062, .074, .06, -sd * .45, sd); });
+      [[.012, .012, .085, 0, 0], [.016, .016, .022, 0, .09]].forEach(q => { const g = new T.SphereGeometry(1, 8, 6).toNonIndexed(); g.applyMatrix4(mt(0, .002, q[4], q[0], q[1], q[2])); const p = g.attributes.position, n = g.attributes.normal; for (let k = 0; k < p.count; k++) { P.push(p.getX(k), p.getY(k), p.getZ(k)); N.push(n.getX(k), n.getY(k), n.getZ(k)); C.push(.06, .05, .07); A.push(0); } g.dispose(); });
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setAttribute('aAla', new T.Float32BufferAttribute(A, 1)); basura.push(g); return g; })();
+    const mMar = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); basura.push(mMar);
+    mMar.onBeforeCompile = sh => { sh.uniforms.uT = uTm; sh.vertexShader = 'attribute float aAla;\nuniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = vec3( position );\n#ifdef USE_INSTANCING\n float fzM = instanceMatrix[3].x * 1.7 + instanceMatrix[3].z * 2.3 + instanceMatrix[3].y;\n#else\n float fzM = 0.;\n#endif\n if ( aAla != 0. ) { float anM = abs( sin( uT * 10.5 + fzM ) ) * 1.2 - .08; float axM = abs( transformed.x ); transformed.y += axM * sin( anM ); transformed.x *= cos( anM ); }');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * .38;'); }; mMar.customProgramCacheKey = () => 'mvsMariposa';
+    const TINTM = [0xff8a1c, 0x38b6ff, 0xffd21a, 0xff5fa8, 0x8a6bff, 0x3fd98a, 0xff5a3c, 0xffffff].map(h => K(h)), MAR = [], rm = semilla(5151);
+    (c.tramosMariposa || []).forEach(q => { for (let k = 0; k < q[2]; k++) { const s = mz(q[0], q[1], (k + rm()) / q[2]), sd = rm() < .5 ? -1 : 1, a = R.en(s, sd * (2.6 + rm() * 3.2), -.45 + rm() * 1.3); MAR.push({ x: a.x, y: a.y, z: a.z, f: rm() * 60, e: 1.5 + rm() * .7, col: TINTM[Math.floor(rm() * TINTM.length)] }); } });
+    const iMar = new T.InstancedMesh(gMar, mMar, Math.max(1, MAR.length)); iMar.frustumCulled = false; MAR.forEach((m, i) => iMar.setColorAt(i, m.col)); W.add(iMar);
+    const iMarC = new T.InstancedMesh(gMar, mMar, 2); iMarC.frustumCulled = false; iMarC.setColorAt(0, TINTM[0]); iMarC.setColorAt(1, TINTM[1]); iMarC.visible = false; c.C.add(iMarC);
+    const mueveMariposas = (reloj, pos, est) => { uTm.value = reloj; let alguna = 0;
+      MAR.forEach((m, i) => { const cerca = Math.abs(m.x - pos.x) + Math.abs(m.z - pos.z) < 90; if (cerca) { alguna = 1; const t = reloj, a = t * .7 + m.f, b = t * .53 + m.f * 1.7; o3.position.set(m.x + Math.sin(a) * 1.3, m.y + Math.sin(t * 1.3 + m.f * 2) * .45 + Math.abs(Math.sin(t * 3.1 + m.f)) * .14, m.z + Math.cos(b) * 1.3); o3.rotation.set(-.3, Math.atan2(Math.cos(a) * .91, -Math.sin(b) * .69), Math.sin(t * 2 + m.f) * .15, 'YXZ'); o3.scale.setScalar(m.e); } else o3.scale.setScalar(0); o3.updateMatrix(); iMar.setMatrixAt(i, o3.matrix); });
+      iMar.visible = !!alguna; if (alguna) iMar.instanceMatrix.needsUpdate = true;
+      /* las dos de la cabina: revolotean delante del morro mientras se rueda y se despega */
+      const k = ss(c.sMarC[0], c.sMarC[0] + 12, est.s) * ss(c.sMarC[1], c.sMarC[1] - 25, est.s); iMarC.visible = k > .01;
+      if (iMarC.visible) { for (let i = 0; i < 2; i++) { const t = reloj * (i ? 1.13 : 1) + i * 2.4, lejos = (1 - k) * 7; o3.position.set((i ? -.55 : .45) + Math.sin(t * .8) * .55 + (i ? -lejos : lejos), -.12 + Math.sin(t * 1.3) * .2 + Math.abs(Math.sin(t * 3.1)) * .06 + lejos * .5, -1.55 + Math.cos(t * .6) * .35 - lejos); o3.rotation.set(-.3, Math.atan2(Math.cos(t * .8) * .44, -Math.sin(t * .6) * .21 - .6), Math.sin(t * 2) * .15, 'YXZ'); o3.scale.setScalar(.95); o3.updateMatrix(); iMarC.setMatrixAt(i, o3.matrix); } iMarC.instanceMatrix.needsUpdate = true; } };
+
+    /* =====================================================================
+       CONFETI al cruzar el arcoíris: cae por dentro de la cabina y se queda atrás
+       ===================================================================== */
+    const NC = 150, gCf = new T.PlaneGeometry(.085, .05), mCf = new T.MeshBasicMaterial({ side: T.DoubleSide }), iCf = new T.InstancedMesh(gCf, mCf, NC), CF = []; basura.push(gCf, mCf); iCf.frustumCulled = false; iCf.visible = false; c.C.add(iCf);
+    { const rc = semilla(77), PAL = [0xff4d6d, 0xffc21a, 0x4dd0ff, 0x7be36a, 0xb48cff, 0xffffff, 0xff8a3c].map(h => K(h)); for (let i = 0; i < NC; i++) { CF.push({ x: (rc() - .5) * 5.5, y: -.2 + rc() * 2.6, z: -1.2 - rc() * 13, vy: .35 + rc() * .5, f: rc() * 30, w: 3 + rc() * 6 }); iCf.setColorAt(i, PAL[i % PAL.length]); } }
+    let tCf = -1, sAnt = 0;
+    const mueveConfeti = (dt, reloj, vivo, est, SN) => { if (sAnt < c.sArco && est.s >= c.sArco && est.s - sAnt < 30) { tCf = 0; if (SN && vivo) SN.toca('magia', .2, 0, 1.2); } sAnt = est.s; if (tCf < 0) { if (iCf.visible) iCf.visible = false; return; }
+      tCf += dt; if (tCf > 5.5) { tCf = -1; return; } iCf.visible = true; const vel = Math.max(4, est.v || 0) * .55;
+      CF.forEach((p, i) => { const z = p.z + tCf * vel, y = p.y - tCf * p.vy, a = reloj * p.w + p.f; o3.position.set(p.x + Math.sin(a * .4) * .18, y + Math.sin(a * .7) * .05, z); o3.rotation.set(a, a * .7, a * .3); o3.scale.setScalar(z > 1.5 || y < -1.1 ? 0 : 1); o3.updateMatrix(); iCf.setMatrixAt(i, o3.matrix); }); iCf.instanceMatrix.needsUpdate = true; };
+
+    /* =====================================================================
+       AMIGOS DE MEVILAND (v46.3): personajes articulados y animados que saludan o bailan desde su nube al verte pasar
+       ===================================================================== */
+    const AMIGOS = [];
+    const techo = N => (x, z) => { let y = -1e9; const E = N.esf; for (let k = 0; k < E.length; k++) { const e = E[k], d2 = (x - e[0]) * (x - e[0]) + (z - e[2]) * (z - e[2]); if (d2 < e[3] * e[3]) y = Math.max(y, e[1] + e[4] * Math.sqrt(e[3] * e[3] - d2)); } return y; };
+    const cargaAmigos = async () => { const LN = c.nubesAmigo || []; if (!LN.length) return; await lib('lib/meshopt.js', () => window.MeshoptDecoder); await lib('lib/gltf.js', () => T.GLTFLoader); if (window.MeshoptDecoder && window.MeshoptDecoder.ready) await window.MeshoptDecoder.ready;
+      const L = new T.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
+      await Promise.all(LN.map(N => new Promise((ok, ko) => L.load(raiz + 'packs/meviland/' + N.quien + '.glb?v=' + c.VER, ok, undefined, ko)).then(gl => { if (c.fin()) return; const g = gl.scene, G = new T.Group();
+        g.traverse(o => { if (o.isMesh) { o.frustumCulled = false; basura.push(o.geometry); [].concat(o.material).forEach(m => { basura.push(m); if (m.map) tira.push(m.map); m.envMap = env || null; m.envMapIntensity = .25; }); } });
+        /* su altura de verdad, medida sobre la malla ya colocada por sus huesos */
+        g.updateMatrixWorld(true); let y0 = 1e9, y1 = -1e9; const tmp = V3(0, 0, 0); g.traverse(o => { if (!o.isMesh) return; const pa = o.geometry.attributes.position, paso = Math.max(1, Math.floor(pa.count / 900)); for (let i = 0; i < pa.count; i += paso) { tmp.fromBufferAttribute(pa, i); if (o.isSkinnedMesh) { if (o.boneTransform) o.boneTransform(i, tmp); else if (o.applyBoneTransform) o.applyBoneTransform(i, tmp); } tmp.applyMatrix4(o.matrixWorld); y0 = Math.min(y0, tmp.y); y1 = Math.max(y1, tmp.y); } });
+        const h = Math.max(.01, y1 - y0), e = N.alto / h; g.scale.multiplyScalar(e); g.position.y -= y0 * e; G.add(g);
+        let y = techo(N)(N.x, N.z); if (y < -1e8) y = N.y; G.position.set(N.x, y - .1, N.z); G.rotation.y = Math.atan2(N.yo[0] - N.x, N.yo[2] - N.z); W.add(G);
+        const mix = new T.AnimationMixer(g), clip = gl.animations.find(a => a.name === N.clip) || gl.animations[0]; if (clip) mix.clipAction(clip).play(); mix.update(Math.random() * 2); AMIGOS.push({ G, mix, N }); }).catch(e => { try { console.warn('MEVI SKY · amigo', N.quien, e); } catch (x) {} }))); };
+    const mueveAmigos = (dt, pos) => { AMIGOS.forEach(a => { const dx = pos.x - a.N.x, dz = pos.z - a.N.z, d = Math.hypot(dx, dz); a.G.visible = d < 85; if (!a.G.visible) return; a.mix.update(dt); if (d < 60) { let r = Math.atan2(dx, dz) - a.G.rotation.y; r = Math.atan2(Math.sin(r), Math.cos(r)); a.G.rotation.y += r * Math.min(1, dt * 2.5); } }); };
+
+    return Promise.all([cargaPiloto().catch(e => { try { console.warn('MEVI SKY · piloto', e); } catch (x) {} }), cargaAmigos().catch(e => { try { console.warn('MEVI SKY · amigos', e); } catch (x) {} })]).then(() => ({
+      AV, CONEJOS, PILOTO, AMIGOS, MAR,
+      avanza(dt, reloj, pos, vivo, est, fw) { const SN = c.son(); mueveConejos(dt, reloj, pos, fw, SN && vivo ? SN : null); mueveAvion(dt, reloj, pos, vivo, est, fw, SN); mueveMariposas(reloj, pos, est); mueveConfeti(dt, reloj, vivo, est, SN); mueveAmigos(dt, pos); },
       quita() { paraMotor(); basura.forEach(o => { try { o.dispose(); } catch (e) {} }); } })); };
 })();
