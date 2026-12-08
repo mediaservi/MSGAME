@@ -1,4 +1,4 @@
-/* OnRide · CYBERTRIP — moto a reacción con sidecar por la ciudad de neón, con Mevi a tu lado (v44.8) · mediaservi.com · GPL-3.0
+/* OnRide · CYBERTRIP — moto a reacción con sidecar por la ciudad de neón, con Mevi a tu lado (v47.2) · mediaservi.com · GPL-3.0
    Un circuito cerrado de 3 km: sale de la estación-hangar de lo alto de la terminal, se lanza por un tubo de anillos de luz, trepa a una cima
    y cae a la gran avenida entre rascacielos; atraviesa un club de fiesta por dentro (pista de luz, DJ, barra, láseres) y sale relanzado,
    rodea dos veces el globo holográfico de la plaza (con un dragón de neón por encima), cruza un megabloque de viviendas (casa de comidas,
@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '44.8', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '47.2', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -249,8 +249,9 @@ void main(){ vec3 c; float sd=floor(vDa.x+.5);
     float aleta=(e3>.5&&e3<.68)?smoothstep(.13,.04,abs(f.x-.5))*step(.72,h11(id.x*.77+s2))*smoothstep(8.,12.,v):0.; c+=vNe*(trim*.95+corona*1.1+banda*.75+aleta*.6)*fl; if(vDa.w>1.5) c*=1.35;
     if(vDa.w<.5){ float ti=floor(u/5.), tf=fract(u/5.), t0=smoothstep(7.,5.6,v)*smoothstep(.3,1.,v); vec3 tc=.5+.5*cos(6.283*(h11(ti+s2)+vec3(0.,.33,.67)));
       float mar=smoothstep(.04,.08,tf)*smoothstep(.96,.92,tf), cri=smoothstep(.1,.14,tf)*smoothstep(.9,.86,tf)*smoothstep(1.,1.3,v)*smoothstep(5.4,5.1,v), mon=1.-.6*smoothstep(.03,.0,abs(fract(tf*3.)-.5)-.47);
-      vec3 esc=mix(tc,vec3(1.,.92,.8),.45)*(.28+.3*smoothstep(5.,1.,v))*mon*(.75+.25*sin(uT*3.*h11(ti*7.+sd)+ti)); c=mix(c,vec3(.02,.02,.04),t0); c+=t0*mar*mix(tc*.9,esc,cri); float hr=h11(ti*3.+s2); if(hr>.3&&v>6.5&&v<8.5){ float wi=floor(hr*40.); wi=mod(wi,12.); vec2 o=vec2(mod(wi,4.)*.25,1.-(1280.+floor(wi/4.)*256.)/2048.); float tu=(vNo.x>.5||vNo.z<-.5)?1.-tf:tf; c+=texture2D(uHoja,o+vec2(clamp(tu,0.02,.98),(v-6.5)/2.)*vec2(.25,.125)).rgb*1.2; } } }
+      vec3 esc=mix(tc,vec3(1.,.92,.8),.45)*(.28+.3*smoothstep(5.,1.,v))*mon*(.75+.25*sin(uT*3.*h11(ti*7.+sd)+ti)); { vec2 pq=vec2(tf*11.,v*2.1), pi=floor(pq), pf=fract(pq); float dn=step(1.35,v)*step(v,4.75), it=step(.38,h11(pi.x*1.7+pi.y*9.1+ti*3.+s2))*smoothstep(.34,.2,length((pf-vec2(.5,.42))*vec2(1.,.8)))*dn; vec3 ic=.5+.5*cos(6.283*(h11(pi.x+pi.y*5.+ti)+vec3(0.,.33,.67))); esc=esc*1.35+ic*it*.85+vec3(.8,.9,1.)*smoothstep(.07,.0,abs(pf.y-.06))*.3*dn; } c=mix(c,vec3(.02,.02,.04),t0); c+=t0*mar*mix(tc*.9,esc,cri); float hr=h11(ti*3.+s2); if(hr>.3&&v>6.5&&v<8.5){ float wi=floor(hr*40.); wi=mod(wi,12.); vec2 o=vec2(mod(wi,4.)*.25,1.-(1280.+floor(wi/4.)*256.)/2048.); float tu=(vNo.x>.5||vNo.z<-.5)?1.-tf:tf; c+=texture2D(uHoja,o+vec2(clamp(tu,0.02,.98),(v-6.5)/2.)*vec2(.25,.125)).rgb*1.2; } } }
   c=niebla(c,vD,vW.y); if(uEsp<0.) c*=.5; gl_FragColor=vec4(c,1.); }`;
+    /* (en FS_EDI) los escaparates de la planta baja llevan género: baldas iluminadas y artículos de colores */
     const VS_EDI = `attribute vec4 aD; attribute vec3 aN; varying vec3 vP; varying vec3 vNo; varying vec3 vSz; varying vec4 vDa; varying vec3 vNe; varying vec3 vNw;
 void main(){ vP=position+vec3(0.,.5,0.); vNo=normal; vSz=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz)); vDa=aD; vNe=aN; vNw=normalW(normal); gl_Position=coloca(vec4(position+vec3(0.,.5,0.),1.)); }`;
     const uCam = { value: V3(0, 0, 0) }, FS_CAM = 'uniform vec3 uCam; uniform sampler2D uHoja; varying vec3 vNw; vec3 cameraW(){ return uCam; }\n';
@@ -295,7 +296,7 @@ void main(){ vec2 u=vU; if(!gl_FrontFacing) u.x=1.-u.x; vec3 c=texture2D(uHoja,v
       ROT.forEach((r, k) => { pone(I, k, r[0], r[1], r[2], r[3], r[4], r[5], 1); aR.set(r[6], k * 4); aF.set([r[7], r[8]], k * 2); });
       g.setAttribute('aR', new T.InstancedBufferAttribute(aR, 4)); g.setAttribute('aF', new T.InstancedBufferAttribute(aF, 2)); I2.instanceMatrix = I.instanceMatrix; I2.renderOrder = -5; I.renderOrder = 2; };
 
-    /* ---------- la vía: dos raíles de luz, viga central, traviesas y pilares ---------- */
+    /* ---------- la vía: dos vigas oscuras con tira de neón (sin traviesas) y pilares ---------- */
     const cinta = (perfil, col, emi, paso, a, b) => { const P = [], C_ = [], E = [], Sx = [], I = [], np = perfil.length, c = new T.Color(col), v = V3(0, 0, 0); let fila = 0; a = a || 0; b = b === undefined ? R.N : b;
       for (let i = a; i <= b; i += paso) { const k = ((i % R.N) + R.N) % R.N; perfil.forEach(q => { v.copy(R.P[k]).addScaledVector(R.SD[k], q[0]).addScaledVector(R.UP[k], q[1]); P.push(v.x, v.y, v.z); C_.push(c.r, c.g, c.b); E.push(emi); Sx.push(i * R.ds); });
         if (fila) for (let j = 0; j < np - 1; j++) { const p0 = (fila - 1) * np + j, p1 = fila * np + j; I.push(p0, p1, p0 + 1, p0 + 1, p1, p1 + 1); } fila++; }
@@ -412,8 +413,11 @@ void main(){ vec3 n=normalize(vNw); float fr=pow(1.-abs(dot(normalize(vW-uCam),n
     const ROB = [], gRob = fusion(T, [[new T.TorusGeometry(.26, .045, 6, 16).rotateX(Math.PI / 2), 0x22e6ff, 1, o => o.position.y = .1], [ES(.33, 14, 10), 0xe9ecf4, 0, o => { o.position.y = .52; o.scale.y = .85; }], [CI(.2, .27, .5, 14), 0xd8dce8, 0, o => o.position.y = .98], [ES(.25, 14, 10), 0xf4f6fb, 0, o => o.position.y = 1.42],
       [B(.36, .1, .14), 0x22e6ff, 1, o => o.position.set(0, 1.45, .18)], [CI(.012, .012, .26, 5), 0x8088a0, 0, o => o.position.y = 1.78], [ES(.05, 8, 6), 0xff2d95, 1, o => o.position.y = 1.93], [B(.2, .14, .03), 0x39ff9c, 1, o => o.position.set(0, 1.0, .262)]]),
       gBra = fusion(T, [[CI(.055, .045, .42, 8), 0xd8dce8, 0, o => o.position.y = -.21], [ES(.078, 8, 6), 0x3a3d52, 0, o => o.position.y = -.45]]), TINTES = [0xffffff, 0xffd23f, 0xff7ab8, 0x58e0d0, 0xffa62b, 0xb9c4ff];
+    /* público de carne y hueso (la familia de MSGAME, con esqueleto): se apunta aquí y se monta al llegar los modelos; `and` = androide que ocupa su sitio hasta entonces */
+    const GENTE = [], persona = (x, y, z, ry, clip, m, alto, sA, sB, and) => { GENTE.push({ x, y, z, ry, clip, m, alto, sA, sB, and: and || null, G: null, mx: null }); };
     const robot = (x, y, z, e, modo) => { const r = { x, y, z, e: e || 1, modo: modo || 'saluda', f: rnd() * 9, ry: rnd() * TAU, c: TINTES[Math.floor(rnd() * TINTES.length)] }; ROB.push(r); androide(x, y, z, r.ry, r.modo, { e: .94 + (r.e - 1) * .4, c: r.c, gira: 1 }); };
     [-1, 1].forEach(sg => { for (let k = 0; k < 5; k++) robot(sg * (3.4 + rnd() * 4.6), y0E + .23, 30 - k * 12.5 + rnd() * 4, .85 + rnd() * .5, 'fiesta'); robot(sg * 3.3, y0E + .23, -29, 1.7, 'fiesta'); });
+    ['saluda', 'feliz', 'aplaude', 'emocion', 'saluda'].forEach((c, k) => { const a = .5 + k * TAU / 5; persona(PLAZA[0] + Math.cos(a) * 11.4, 3.5, PLAZA[1] + Math.sin(a) * 11.4, Math.atan2(Math.cos(a), Math.sin(a)), c, (k + 1) % 5, 1.7 - .04 * k, R.sK('plaza') - 120, R.sK('plazaFin') + 60); });
     for (let k = 0; k < 14; k++) { const a = k / 14 * TAU + rnd() * .3, r = 22 + rnd() * 16; robot(PLAZA[0] + Math.cos(a) * r, 0, PLAZA[1] + Math.sin(a) * r, 1 + rnd() * .6, k % 2 ? 'saluda' : 'baila'); }
 
     /* ---------- el mercado de farolillos (callejón a ras de suelo) y el taller de robots gigantes ---------- */
@@ -567,8 +571,9 @@ void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 al=texture2D(u
     VIVE.push((dt, t, s) => { const A = MOD.and; if (!A) return; const fiesta = tt < tL + 2 || tt > tFre; CAND.length = 0; A.c.n = A.l.n = A.h.n = 0;
       for (let k = 0; k < AND.length; k++) { const a = AND[k]; if (a.pose === 'camina') { const u = (t * a.vel + a.f * 5) % (2 * a.len), q = u < a.len ? u / a.len : 2 - u / a.len, sg = u < a.len ? 1 : -1; a.x = mz(a.xa, a.xb, q); a.z = mz(a.za, a.zb, q); a.ry = Math.atan2(sg * (a.xb - a.xa), sg * (a.zb - a.za)); a.ph = u * 4.4; }
         const dx = a.x - posV.x, dz = a.z - posV.z, dy = a.y - posV.y, d2 = dx * dx + dz * dz + dy * dy; if (a.holo) { if (d2 < 170 * 170 && CIU.visible) { posa(a, t * .5, fiesta); mete(A.h, a); } continue; }
-        if (d2 > 82 * 82 || dx * fw.x + dz * fw.z < -24) continue; a.d2 = d2; CAND.push(a); }
-      if (CIU.visible) { CAND.sort((p, q) => p.d2 - q.d2); for (let k = 0; k < CAND.length; k++) { const a = CAND[k], S0 = a.d2 < 110 && A.c.n < A.c.cap ? A.c : A.l; if (S0.n >= S0.cap) break; posa(a, t, fiesta); mete(S0, a); } }
+        if (a.fuera || d2 > 82 * 82 || dx * fw.x + dz * fw.z < -24) continue; a.d2 = d2; CAND.push(a); }
+      if (CIU.visible) { CAND.sort((p, q) => p.d2 - q.d2); const capC = s > sKin - 40 && s < sKout + 20 ? 3 : A.c.cap;   /* en el club el primer plano es el público de carne y hueso: menos androides de detalle */
+        for (let k = 0; k < CAND.length; k++) { const a = CAND[k], S0 = a.d2 < 110 && A.c.n < capC ? A.c : A.l; if (S0.n >= S0.cap) break; posa(a, t, fiesta); mete(S0, a); } }
       cierra(A.c); cierra(A.l); cierra(A.h); });
 
     /* --- aves que vuelan (bandadas sobre la bahía y alrededor de la megatorre): cuerpo y alas con aleteo en el sombreado --- */
@@ -584,18 +589,28 @@ void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 luz=vec3(.2,.1
 
     /* --- carga --- */
     const BANCO = [], POSTE = [];   /* peces que saltan junto a la vía y postes con gaviotas */
-    cargaLib().then(() => Promise.all(['androide.glb', 'androide_lod.glb', 'aerocoche.glb', 'aerocoche_lod.glb', 'tiburon.glb', 'tiburon.glb', 'pez.glb', 'gaviota.glb'].map(f => glb(f).catch(e => { console.warn('CYBERTRIP · modelo', f, e); return null; })))).then(L => { if (fin) return;
+    cargaLib().then(() => Promise.all(['androide.glb', 'androide_lod.glb', 'aerocoche.glb', 'aerocoche_lod.glb', 'tiburon.glb', null, 'pez.glb', 'gaviota.glb', 'gente-1.glb', 'gente-2.glb', 'gente-3.glb', 'gente-4.glb', 'gente-5.glb', 'gente-clips.glb'].map(f => f ? glb(f).catch(e => { console.warn('CYBERTRIP · modelo', f, e); return null; }) : null))).then(L => { if (fin) return; const SU = T.SkeletonUtils || window.SkeletonUtils;
       if (L[0] && L[1]) { const m = mPBR({ map: texM('androide_color.jpg'), orm: texM('androide_orm.jpg'), emi: texM('androide_emis.jpg'), tin: 1 }), geo = g => PARTES.map(n => g.scene.getObjectByName(n).geometry), G0 = geo(L[0]), G1 = geo(L[1]);
         PARTES.forEach((n, k) => { PIV[k].copy(L[0].scene.getObjectByName(n).position); }); PARTES.forEach((n, k) => { REL[k].copy(PIV[k]); if (k) REL[k].sub(PIV[PADRE[k]]); });
         const GH = G1.map(g => { const h = g.clone(), n = h.attributes.position.count, c = new Float32Array(n * 3).fill(1); h.setAttribute('aC', new T.BufferAttribute(c, 3)); return h; });
         MOD.and = { c: tropa(G0, m, 6), l: tropa(G1, m, 46), h: tropa(GH, mH, 4, CIU) }; MOD.and.h.I.forEach(i => { i.renderOrder = 4; }); IR.visible = IB.visible = false; }
       if (L[2] && L[3]) { const m = mPBR({ map: texM('aerocoche_color.jpg'), orm: texM('aerocoche_orm.jpg'), emi: texM('aerocoche_emis.jpg'), tin: 1, gan: 2.2 }), pre = g => { const q = unaMalla(g).geometry; q.rotateY(Math.PI); q.translate(0, -.62, 0); return q; }, g0 = pre(L[2]), g1 = pre(L[3]);
         ICa.geometry = g0; ICa.material = m; const I = inst(g1, m, 40); I.setColorAt(0, cR0); I.count = 0; MOD.coches = I; }   /* el tráfico lejano sigue siendo de cajas; los 40 coches más próximos pasan a ser aerocoches */
-      [L[4], L[5]].forEach((g, k) => { if (!g) return; const G = new T.Group(); g.scene.traverse(o => { if (o.isMesh) { o.material = mPBR({ map: crudo(o.material.map), rug: .32 }); o.frustumCulled = false; } }); G.add(g.scene); G.scale.setScalar(.36); G.visible = false; CIU.add(G); const mx = new T.AnimationMixer(g.scene); if (g.animations[0]) mx.clipAction(g.animations[0]).play(); (MOD.tib = MOD.tib || []).push({ G, mx }); });
-      if (MOD.tib && MOD.tib.length === 2) PEZ.forEach((p, k) => { p.m.visible = false; p.m = MOD.tib[k % 2].G; p.tib = MOD.tib[k % 2]; p.m.scale.setScalar(.36 * p.esc); });
+      if (L[4]) { const g = L[4]; g.scene.traverse(o => { if (o.isMesh) { o.material = mPBR({ map: crudo(o.material.map), rug: .32 }); o.frustumCulled = false; } });   /* el tiburón se baja una vez; el segundo es un clon con su esqueleto */
+        [g.scene, SU && SU.clone ? SU.clone(g.scene) : null].forEach(sc => { if (!sc) return; const G = new T.Group(); G.add(sc); G.scale.setScalar(.36); G.visible = false; CIU.add(G); const mx = new T.AnimationMixer(sc); if (g.animations[0]) mx.clipAction(g.animations[0]).play(); (MOD.tib = MOD.tib || []).push({ G, mx }); }); }
+      if (MOD.tib && MOD.tib.length) PEZ.forEach((p, k) => { p.m.visible = false; p.m = MOD.tib[k % MOD.tib.length].G; p.tib = MOD.tib[k % MOD.tib.length]; p.m.scale.setScalar(.36 * p.esc); });
       if (L[6]) { const m0 = unaMalla(L[6]), g = m0.geometry; g.computeBoundingBox(); const b = g.boundingBox; g.translate(0, -(b.min.y + b.max.y) / 2, 0); const I = inst(g, mPBR({ map: crudo(m0.material.map), rug: .3, gan: 3.4, onda: [.035, 9, 16, .34] }), BANCO.length); I.visible = false; MOD.banco = I; }
       if (L[7]) { const m0 = unaMalla(L[7]), g = m0.geometry; g.computeBoundingBox(); const b = g.boundingBox, e = .8 / (b.max.y - b.min.y); g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); g.scale(e, e, e); const I = inst(g, mPBR({ map: crudo(m0.material.map), rug: .6 }), POSTE.length); MOD.gav = I; POSTE.forEach((p, k) => pone(I, k, p[0], p[1], p[2], p[3])); zona(I, sBah - 260, sHel + 260); }
+      /* el público: cada persona es un clon con su esqueleto y su mezclador; las animaciones son las de Mevi (mismo esqueleto) */
+      if (SU && SU.clone && L[13] && L[13].animations.length) { const CL = L[13],  MATS = [], CLIPS = {}, v1 = V3(0, 0, 0), v2 = V3(0, 0, 0);
+        const clipDe = nom => { if (CLIPS[nom]) return CLIPS[nom]; const c0 = T.AnimationClip.findByName(CL.animations, nom) || CL.animations[0], c = c0.clone(); c.tracks = c.tracks.filter(tr => /\.quaternion$/.test(tr.name)); return (CLIPS[nom] = c); };   /* solo los giros: la cadera de cada cuerpo se queda a su altura */
+        GENTE.forEach(p => { const g = L[8 + p.m]; if (!g) return; if (!MATS[p.m]) { let mp = null; g.scene.traverse(o => { if (o.isMesh) { if (!mp) mp = o.material.map; if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); } });   /* la familia viene sin normales */ MATS[p.m] = mPBR({ map: crudo(mp), rug: .75, gan: 2.1 }); }
+          const sc = SU.clone(g.scene), G = new T.Group(); sc.traverse(o => { if (o.isMesh) { o.material = MATS[p.m]; o.frustumCulled = false; } }); G.add(sc); G.updateMatrixWorld(true);
+          const B = n => sc.getObjectByName('mixamorig' + n), cab = B('HeadTop_End') || B('Head'), pie = B('LeftToeBase') || B('LeftFoot'), hip = B('Hips'); if (!cab || !pie || !hip) return;
+          cab.getWorldPosition(v1); pie.getWorldPosition(v2); const corto = !B('HeadTop_End'), e = p.alto * (corto ? .83 : 1) / Math.max(.01, v1.y - v2.y); sc.scale.multiplyScalar(e); sc.position.y = -v2.y * e + (corto ? .09 : 0);   /* sin hueso de coronilla ni de puntera se mide de la cabeza al tobillo */ G.position.set(p.x, p.y, p.z); G.rotation.y = p.ry; CIU.add(G);
+          const mx = new T.AnimationMixer(sc), ac = mx.clipAction(clipDe(p.clip)); ac.play(); ac.time = rnd() * 3; G.visible = false; p.G = G; p.mx = mx; if (p.and) p.and.fuera = 1; }); }
     }).catch(e => console.warn('CYBERTRIP · modelos', e));
+    VIVE.push((dt, t, s) => { for (let k = 0; k < GENTE.length; k++) { const p = GENTE[k]; if (!p.G) continue; const on = CIU.visible && s > p.sA && s < p.sB; p.G.visible = on; if (on) p.mx.update(dt); } });
 
     /* --- la bahía: postes con gaviotas junto a la vía y un banco de peces que salta a tu paso --- */
     const esAgua = (x, z) => { const c = mz(174 - 3 * Math.sin(x * .021), 240, ss(-226, -240, x)); return z - c > 4 && Math.hypot(x - TORRE[0], z - TORRE[1]) - 118 > 4; }, sBah = R.sK('bahia'), sHel = R.sK('helice');
@@ -671,7 +686,8 @@ void main(){ vec2 p=(vU-.5)*vec2(2.7,1.); float r=length(p), a=atan(p.y,p.x); ve
       /* tarimas con bailarines, a un lado y otro de la pasarela */
       const PODS = [[-301, -354.6], [-335, -354.6], [-301, -365.4], [-335, -365.4]];
       PODS.forEach((p, k) => { pz.push([CI(1.7, 1.95, 1.3, 28), osc, 0, o => o.position.set(p[0], FL + .65, p[1])], [new T.TorusGeometry(1.72, .06, 6, 36).rotateX(Math.PI / 2), NEON[k % 4], 1, o => o.position.set(p[0], FL + 1.31, p[1])], [CI(1.5, 1.5, .03, 28), NEON[(k + 2) % 4], .45, o => o.position.set(p[0], FL + 1.31, p[1])]);
-        halo(p[0], FL + 1.4, p[1], 5, NV[k % 4], 0); androide(p[0], FL + 1.33, p[1], p[1] > -360 ? Math.PI : 0, 'baila', { e: 1.12, v: [0, 3, 1, 0][k], c: [0xff7ab8, 0x58e0d0, 0xffd23f, 0xffffff][k] }); });
+        halo(p[0], FL + 1.4, p[1], 5, NV[k % 4], 0); persona(p[0], FL + 1.33, p[1], p[1] > -360 ? Math.PI : 0, 'baila', k, 1.74 - .05 * k, sClub - 150, sClubFin + 70, androide(p[0], FL + 1.33, p[1], p[1] > -360 ? Math.PI : 0, 'baila', { e: 1.12, v: [0, 3, 1, 0][k], c: [0xff7ab8, 0x58e0d0, 0xffd23f, 0xffffff][k] })); });
+      persona(-318, FL, -355.4, Math.PI, 'aplaude', 4, 1.68, sClub - 150, sClubFin + 70); persona(-318.6, FL, -364.7, 0, 'feliz', 2, 1.63, sClub - 150, sClubFin + 70);
       /* la barra: mostrador con luz por debajo, estantes con botellas que brillan, taburetes y camareros */
       const zB = q.z1 - 6.2, xB0 = -341, xB1 = -295;
       pz.push([B(xB1 - xB0, 1.12, 1), osc, 0, o => o.position.set(q.bx, FL + .56, zB)], [B(xB1 - xB0 + .3, .08, 1.3), 0x4a4f66, 0, o => o.position.set(q.bx, FL + 1.16, zB)], [B(xB1 - xB0, .5, .04), 0xff2d95, .8, o => o.position.set(q.bx, FL + .45, zB - .53)], [B(xB1 - xB0, .06, .06), 0x22e6ff, 1, o => o.position.set(q.bx, FL + 1.22, zB - .62)],

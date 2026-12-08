@@ -1,5 +1,18 @@
 # MSGAME · historial de cambios
 
+## v47.2
+- OnRide · **CYBERTRIP**, repaso general:
+  - **Gente de verdad en la fiesta**: en los podios y la pista del club y alrededor del globo de la plaza hay personas animadas que bailan, saludan y aplauden (los androides siguen en el resto de la ciudad).
+  - **Escaparates con género**: las tiendas a pie de calle enseñan estanterías con productos de colores en lugar de un cristal vacío.
+  - **Club más ligero**: menos androides detallados a la vez dentro del club.
+  - Los dos tiburones comparten un solo modelo (se descarga una vez).
+- OnRide · **menú**:
+  - **Sin scroll en TV y ordenador**: las tarjetas se encogen y se reparten en más columnas hasta caber enteras en pantalla (en el móvil sigue habiendo desplazamiento).
+  - **RESTABLECER** en la emisora (vuelve a ONRIDE FM) y en «Mis viajes» (los borra todos, con confirmación de dos toques).
+  - En gafas, OnRide abre directamente el modo de ver sin preguntar; el espejo reintenta la conexión con pausas en vez de sin parar.
+  - Ventanas de emisora y de «tu vídeo» con nombre para lectores de pantalla.
+- OnRide · **menú de gafas**: «LAB» ya no cae encima del logo y la ayuda va en dos líneas, sin cortarse.
+
 ## v47.1
 - OnRide · **MEVI SKY**: el ultraligero se pinta como el de su cartel: cabina azul metalizada, asientos de cuero marrón con costuras, ala roja por arriba y blanca por debajo con el borde rojo, carenados de rueda rojos y hélice negra de dos palas con cono plateado (sin aro ni rótulo).
 

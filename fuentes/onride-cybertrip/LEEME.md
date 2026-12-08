@@ -7,7 +7,7 @@ La ciudad se genera por código al abrir el viaje (≈ 0,2 s de montaje). Aparte
 | `borradores/onride-cybertrip.js` | Todo el viaje: recorrido, ciudad, interiores, rótulos, estación, vida, efectos, sonido sintetizado y reloj. |
 | `packs/onride/cybertrip/modelos/` | Androide y aerocoche propios (con versión ligera `_lod`), tiburón, pez y gaviota libres. Créditos en `packs/onride/cybertrip/CREDITOS.md`. |
 | `packs/onride/cybertrip/musica/` | Entrada, tema, final, efectos y `musica.json` (motor: `borradores/onride-musica.js`). |
-| `modelos/modelos.py`, `opt.mjs`, `lod.mjs` | Cómo se hacen los modelos (ver abajo). |
+| `modelos/modelos.py`, `opt.mjs`, `lod.mjs`, `gente.mjs` | Cómo se hacen los modelos (ver abajo). |
 | `musica.py`, `marcas.mjs` | Tiempos de la música y los efectos. |
 | `_pv.html`, `foto.mjs`, `aerea.mjs`, `tris.mjs`, `galibo.mjs`, `flujo.mjs` | Banco de pruebas (ver abajo). |
 
@@ -36,6 +36,7 @@ python3 fuentes/onride-cybertrip/modelos/modelos.py androide 1024     # o aeroco
 npm i @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer sharp
 node fuentes/onride-cybertrip/modelos/opt.mjs entrada.glb salida.glb 512 nado 80   # modelos libres: JPEG y solo la animación que se usa
 node fuentes/onride-cybertrip/modelos/lod.mjs      # versiones ligeras (_lod)
+node fuentes/onride-cybertrip/modelos/gente.mjs    # público (gente-1…5.glb, 7k triángulos) y sus animaciones (gente-clips.glb) a partir de la familia de DIANA y de Mevi; necesita también sharp
 ```
 
 ## Reglas
