@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v48.6
+- OnRide · **VULKAN**: los tikis grandes, aún más cerca de su cartel: la nariz manda en la cara (bola ancha con orificios hondos), la boca va abierta de par en par con el fondo negro entre las dos filas de dientes, la corona tiene el borde liso, y bajan a 4,5 m algo vencidos hacia la vía para que la cara se lea de frente desde el asiento. Sus antorchas pasan a ser de estaca gruesa con cesto grande y llama grande.
+
 ## v48.5
 - OnRide · **VULKAN**: los dos tikis grandes, retallados para que sean los de su cartel: nariz ancha y redonda con sus aletas, boca abierta de labios gruesos con dos filas de dientes bien separadas y el fondo oscuro, barba redonda con vetas, ojos almendrados más grandes de brasa naranja, madera con veta fina y nítida. Ahora se les ven los pies sobre una losa de basalto, y llevan una antorcha a cada lado con la llama a la altura de la cara.
 
