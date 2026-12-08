@@ -215,18 +215,6 @@
    "hasta": null,
    "vol": 0.35,
    "o": "buzón FX"
-  },
-  {
-   "lazo": [
-    0,
-    34.033
-   ],
-   "f": "amb-ukelele.m4a",
-   "dur": 34.033,
-   "desde": "llegada",
-   "hasta": null,
-   "vol": 0.28,
-   "o": "buzón FX"
   }
  ],
  "fx": [

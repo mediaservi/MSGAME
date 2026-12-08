@@ -1,5 +1,12 @@
 # MSGAME · historial de cambios
 
+## v45.2
+- OnRide · **MADMINE**, topos como los del cartel:
+  - **Topo nuevo**: pelaje gris pardo con mechones y pelusa al contraluz, panza y morro claros, mofletes, ojos risueños, boca abierta con su paleta, bigotes, orejas, manos rosas con cuatro dedos y pulgar, y pies con dedos. Casco con banda y una lámpara grande y redonda. Ya no llevan gafas ni pañuelo.
+  - El topo del andén que quedaba **pegado a la vagoneta** se aparta, y los demás se retiran un poco del borde.
+  - **Mevi se ve a tu lado**: iba sentada, pero quedaba fuera de la vista con la vagoneta nueva; ahora va un palmo por delante.
+  - En la llegada **ya no suena el ukelele**.
+
 ## v45.1
 - OnRide · **WILD WATERS**, retoques tras la prueba:
   - **Lianas**: ya no cuelgan del aire. Nacen dentro de la copa de los árboles (grandes árboles nuevos en la misma orilla del río, con las ramas sobre el agua) y caen con sus hojas; algunas van de rama a rama. Los monos que se columpian cuelgan también de un árbol.
