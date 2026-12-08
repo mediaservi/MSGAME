@@ -39,8 +39,10 @@
   function motor(id, cfg, ruta, base, ctrl) {
     const A = ctx(); if (!A) return null;
     const sal = A.createGain(); sal.gain.value = cfg.vol != null ? cfg.vol : .8;
-    /* v43.1 · limitador a la salida: música + ambientes + un efecto fuerte a la vez ya no saturan (y deja sitio a los sonidos propios de cada viaje, que suenan por otro lado) */
-    try { const lim = A.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = .003; lim.release.value = .25; sal.connect(lim); lim.connect(A.destination); } catch (e) { sal.connect(A.destination); }
+    /* v43.5 · la música sale limpia por su lado (`salM`); ambientes y efectos pasan por un filtro que les quita el subgrave (en unas gafas solo distorsiona)
+       y por un limitador que ya no toca la música (antes, un efecto fuerte la agachaba y parecía que se iba) */
+    const salM = A.createGain(); salM.gain.value = Math.min(1, sal.gain.value * 1.2); salM.connect(A.destination);
+    try { const pa = A.createBiquadFilter(); pa.type = 'highpass'; pa.frequency.value = 85; pa.Q.value = .7; const lim = A.createDynamicsCompressor(); lim.threshold.value = -8; lim.knee.value = 6; lim.ratio.value = 10; lim.attack.value = .005; lim.release.value = .3; const pos = A.createGain(); pos.gain.value = .62; sal.connect(pa); pa.connect(lim); lim.connect(pos); pos.connect(A.destination); }   /* el limitador del navegador sube solo unos 4 dB: se compensa */ catch (e) { sal.connect(A.destination); }
     const dur = () => { const d = +ctrl.duration; return isFinite(d) && d > 0 ? d : 60; };
     /* «12», «-5», «derrumbe+2.5», «freno.b» → segundos del viaje (null si no se puede) */
     const T = v => { if (v == null) return null; if (typeof v === 'number') return v < 0 ? dur() + v : v;
@@ -57,12 +59,12 @@
     let G = guion(), dUlt = dur();
 
     const voces = new Set(); let tema = null, temaPieza = null, capas = new Map(), tPrev = -1, aPrev = 0, parado = false;
-    function voz(b, p, off, cuando, vol, fundeEn, loop) { const s = A.createBufferSource(), g = A.createGain(); s.buffer = b;
+    function voz(b, p, off, cuando, vol, fundeEn, loop, mus) { const s = A.createBufferSource(), g = A.createGain(); s.buffer = b;
       if (loop) { s.loop = true; const lz = p.lazo || [0, b.duration]; s.loopStart = Math.min(lz[0], b.duration - .05); s.loopEnd = Math.min(lz[1], b.duration);
         if (off >= s.loopEnd) off = s.loopStart + (off - s.loopStart) % Math.max(.05, s.loopEnd - s.loopStart); }
       if (!loop && off >= b.duration) return null;
       g.gain.value = fundeEn ? 0 : vol; if (fundeEn) { g.gain.setValueAtTime(0, cuando); g.gain.linearRampToValueAtTime(vol, cuando + fundeEn); }
-      s.connect(g); g.connect(sal); s.start(cuando, Math.max(0, off)); const v = { s, g, f: p.f }; voces.add(v); s.onended = () => voces.delete(v); return v; }
+      s.connect(g); g.connect(mus ? salM : sal); s.start(cuando, Math.max(0, off)); const v = { s, g, f: p.f }; voces.add(v); s.onended = () => voces.delete(v); return v; }
     function calla(v, f) { if (!v) return; const n = A.currentTime; try { v.g.gain.cancelScheduledValues(n); v.g.gain.setValueAtTime(v.g.gain.value, n); v.g.gain.linearRampToValueAtTime(0, n + f); v.s.stop(n + f + .05); } catch (e) {} }
     function callaTodo(f) { voces.forEach(v => calla(v, f)); tema = null; temaPieza = null; capas = new Map(); }
 
@@ -78,10 +80,10 @@
       if (tema) calla(tema, fundir ? XF : .25); tema = null; temaPieza = g; rotulo(g);
       buffer(url(g.p)).then(b => { if (parado || !b || temaPieza !== g) return;
         const off = (g.p.inicio || 0) + Math.max(0, t - g.ini) + (A.currentTime - aEnc), cuando = A.currentTime + .02;
-        const v = voz(b, g.p, off, cuando, 1, salto ? .25 : fundir ? XF : 0, !!g.loop); tema = v;
+        const v = voz(b, g.p, off, cuando, 1, salto ? .25 : fundir ? XF : 0, !!g.loop, true); tema = v;
         /* intro pegada: el bucle empieza justo cuando acaba la entrada, a la muestra */
         if (g.sig && v) { const sg = G[G.indexOf(g) + 1]; if (sg) buffer(url(sg.p)).then(b2 => { if (!b2 || parado || temaPieza !== g) return;
-          const ini = cuando + (b.duration - off); if (ini < A.currentTime + .01) return; programada = { g: sg, v: voz(b2, sg.p, sg.p.inicio || 0, ini, 1, 0, true) }; }); }
+          const ini = cuando + (b.duration - off); if (ini < A.currentTime + .01) return; programada = { g: sg, v: voz(b2, sg.p, sg.p.inicio || 0, ini, 1, 0, true, true) }; }); }
       }); }
 
     function capasEn(t, salto) { const d = dur();
@@ -109,7 +111,7 @@
         if (ctrl.ended || t >= d - .01) { tPrev = t; return; }   /* al llegar, el final sigue sonando hasta acabar */
         const g = toca(t); if (g && g !== temaPieza) pon(g, t, salto || tPrev < 0);
         capasEn(t, salto || tPrev < 0); tPrev = t; },
-      quita() { parado = true; const n = A.currentTime; voces.forEach(v => calla(v, .6)); setTimeout(() => { try { sal.disconnect(); } catch (e) {} if (VIVO === M) { VIVO = null; if (A.state === 'running') A.suspend().catch(() => {}); } }, 900); rotulo(null); }
+      quita() { parado = true; const n = A.currentTime; voces.forEach(v => calla(v, .6)); setTimeout(() => { try { sal.disconnect(); salM.disconnect(); } catch (e) {} if (VIVO === M) { VIVO = null; if (A.state === 'running') A.suspend().catch(() => {}); } }, 900); rotulo(null); }
     };
     return M;
   }
