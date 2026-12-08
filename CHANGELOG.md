@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v44.5
+- OnRide · **carátula del juego**: el logo ONRIDE ya no pisa el rótulo «LAB» de la escena; el logo es algo más pequeño, la franja de arriba queda limpia y «LAB» se lee entero y separado.
+
 ## v44.4
 - OnRide · **VULKAN**, el buggy tiki se rehace para ser el de su cartel: carrocería de estera dorada con cañas de bambú, **una gran máscara tallada en el morro** entre dos faros con corona de hojas, parachoques de bambú grueso, capó con rejilla de cañas, volante, puerta pintada con el **01** en turquesa, naranja y rojo, cenefa de triángulos en la caja trasera, llantas de bronce, asientos oscuros, **techo de paja a dos aguas** con escudo tallado y flecos, cuatro antorchas encendidas (las delanteras en los postes del parabrisas), tabla de surf en la aleta y plantas en la caja.
 
