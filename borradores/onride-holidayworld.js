@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '45.7', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '46.9', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: ID, espera: 5, OJO: 1.45, GALIBO: { lado: 1.25, alto: 2.3 } };
@@ -164,7 +164,7 @@ void main(){ vec3 d=normalize(vD); float y=max(d.y,0.); vec3 c=mix(uHor,uTop,pow
   gl_FragColor=vec4(c*uOsc,1.); }` })); cielo.frustumCulled = false; cielo.renderOrder = -10; W.add(cielo);
     const HEMI = new T.HemisphereLight(0xffffff, 0x222222, .6), SOL = new T.DirectionalLight(0xffffff, .6); W.add(HEMI, SOL, SOL.target);
     /* luces de punto: un grupo fijo que salta a los puntos de luz más cercanos del mundo en que estás (así el sombreado no cambia nunca de número de luces) */
-    const NPL = 4, PL = []; for (let k = 0; k < NPL; k++) { const l = new T.PointLight(0xffffff, 0, 16, 1.6); W.add(l); PL.push(l); }
+    const NPL = 1, PL = [];   /* una sola luz de punto móvil (más el farol del caldero): en gafas cada luz cuenta */ for (let k = 0; k < NPL; k++) { const l = new T.PointLight(0xffffff, 0, 16, 1.6); W.add(l); PL.push(l); }
     const FAROL = new T.PointLight(0xffb060, 1, 13, 1.5); FAROL.position.set(0, .35, -.9); C.add(FAROL);
 
     /* ---------- halos (llamas, bombillas, ojos) y chispas ---------- */
@@ -225,14 +225,13 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     function actor(zona, tipo, x, y, z, ry, esc, anim, o) { o = o || {}; const g = T.SkeletonUtils.clone(GL.scene), quita = []; g.traverse(m => { if (m.isSkinnedMesh) { if ((PERS[tipo] || []).indexOf(m.name) < 0) quita.push(m); else { m.frustumCulled = false; if (o.fantasma) { m.material = new T.MeshBasicMaterial({ color: o.fantasma === true ? 0x8fd8ff : o.fantasma, transparent: true, opacity: o.opac || .2, blending: T.AdditiveBlending, depthWrite: false, fog: true }); tira.push(m.material); m.renderOrder = 3; }
             else if (o.tinte !== undefined && m.material.isMeshStandardMaterial) { const k = tipo + o.tinte; if (!MATS[k]) { MATS[k] = m.material.clone(); MATS[k].color.set(o.tinte); tira.push(MATS[k]); } m.material = MATS[k]; } } } });
       quita.forEach(m => m.parent.remove(m)); g.position.set(x, y, z); g.rotation.y = ry || 0; g.scale.setScalar(esc || 1); zona.g.add(g);
-      const mx = new T.AnimationMixer(g), A = { g, mx, zona, act: null, nom: null, vel: o.vel || 1, ryObj: null, vis: true, r2: (o.alcance || 55) ** 2,
+      const mx = new T.AnimationMixer(g), A = { g, mx, zona, act: null, nom: null, vel: o.vel || 1, ryObj: null, vis: true, r2: (o.alcance || 30) ** 2,
         toca(n, p) { p = p || {}; const c = CLIPS[n]; if (!c) return A; if (A.nom === n && !p.otra) return A; const a = mx.clipAction(c); a.reset(); a.setLoop(p.una ? T.LoopOnce : T.LoopRepeat, Infinity); a.clampWhenFinished = !!p.una; a.timeScale = p.vel || A.vel; if (p.fase !== undefined) a.time = p.fase * c.duration; a.play(); if (A.act && A.act !== a) A.act.crossFadeTo(a, p.fundido === undefined ? .25 : p.fundido, false); A.act = a; A.nom = n; if (p.luego) { const fn = e => { if (e.action === a) { mx.removeEventListener('finished', fn); A.toca(p.luego, { fundido: .3 }); } }; mx.addEventListener('finished', fn); } return A; },
         mira(px, pz, dt, k) { const ob = Math.atan2(px - g.position.x, pz - g.position.z); let d = ob - g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); g.rotation.y += d * Math.min(1, (dt || 0) * (k || 3) + (dt ? 0 : 1)); } };
       A.toca(anim || 'Idle', { fase: o.fase === undefined ? rnd() : o.fase }); mx.update(0); zona.act.push(A); return A; }
 
     /* ---------- sin vía: el caldero se desliza libre sobre un resplandor morado ---------- */
     const AURA = new T.Mesh(new T.CircleGeometry(1.5, 40), new T.MeshBasicMaterial({ map: lienzo(128, 128, (x, w) => { const g = x.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(200,120,255,1)'); g.addColorStop(.45, 'rgba(140,60,255,.55)'); g.addColorStop(1, 'rgba(90,30,200,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); }), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false })); AURA.rotation.x = -Math.PI / 2; AURA.position.set(-.27, -1.4, -.05); AURA.renderOrder = 2; C.add(AURA);
-    const AURA2 = new T.PointLight(0xa060ff, .8, 5, 2); AURA2.position.set(-.27, -1.2, -.05); C.add(AURA2);
     /* ---------- portales: túnel de piedra con una puerta de dos hojas a cada lado; las hojas se abren al acercarte y se cierran al pasar ---------- */
     const PUERTAS = [];
     /* portal(s, { largo, tema: color de la luz que se cuela, marcoA / marcoB: color del marco a cada lado }) */
@@ -282,17 +281,16 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     if (CFG.vehiculo && typeof ORMUNDOS.vehiculo === 'function' && (ORMUNDOS.vehiculos || []).indexOf(CFG.vehiculo) >= 0) { try { Promise.resolve(ORMUNDOS.vehiculo(T, CFG.vehiculo, { raiz, R: op.R, envInt: .35 })).then(g => { if (!g || !g.isObject3D) return; if (fin) { g.userData.quita(); return; } C.remove(POD); POD.geometry.dispose(); POD = null; VEH = g; OX = g.userData.ojo.x; /* sin vía: fuera ruedas */ g.traverse(o => { if (/^rueda/.test(o.name)) o.visible = false; }); g.position.x = -OX; C.add(g); MS = null; sienta(); }).catch(e => console.warn('HOLIDAY WORLD · vehículo', e)); } catch (e) {} }
     if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) { m.quita(); return; } sienta(); }).catch(() => {});
     /* la poción del caldero: un resplandor verde que late */
-    const POC = new T.PointLight(0x7dff5a, .5, 3.2, 2); POC.position.set(-.27, -.45, -.75); C.add(POC);
 
     /* ---------- sonido propio: rodadura, viento y los efectos de cada mundo (grabaciones de la biblioteca común + síntesis) ---------- */
     function sonido() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; let A; try { A = new AC(); } catch (e) { return null; }
-      const lim = A.createDynamicsCompressor(); lim.threshold.value = -14; lim.knee.value = 8; lim.ratio.value = 12; lim.attack.value = .004; lim.release.value = .2; const sal = A.createGain(); sal.gain.value = 0; sal.connect(lim); lim.connect(A.destination); sal.gain.setTargetAtTime(.9, A.currentTime, .6);
+      const lim = A.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 2; lim.ratio.value = 20; lim.attack.value = .004; lim.release.value = .2; const sal = A.createGain(); sal.gain.value = 0; sal.connect(lim); lim.connect(A.destination); sal.gain.setTargetAtTime(.5, A.currentTime, .6);
       const rb = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), rd = rb.getChannelData(0); for (let i = 0; i < rd.length; i++) rd[i] = Math.random() * 2 - 1;
       const pan = (p, dst) => { const n = A.createStereoPanner ? A.createStereoPanner() : A.createGain(); if (n.pan) n.pan.value = cl(p || 0, -1, 1); n.connect(dst || sal); return n; };
       const lazo = (tipo, f, Q) => { const s = A.createBufferSource(); s.buffer = rb; s.loop = true; const fl = A.createBiquadFilter(); fl.type = tipo; fl.frequency.value = f; fl.Q.value = Q || .7; const g = A.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(sal); s.start(); return { g, fl }; };
       const rod = lazo('bandpass', 180, .8), vie = lazo('bandpass', 600, .5), amb = lazo('lowpass', 300, .4);
       const BUF = {}, pide = {}; const baja = n => { if (BUF[n] || pide[n]) return; pide[n] = 1; fetch(raiz + 'packs/comun/fx/' + n + '.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { BUF[n] = b; }).catch(() => {}); };
-      ['cuervo-1', 'cuervo-2', 'puerta-madera', 'piedra-puerta', 'magia-acierto', 'pop', 'pop-grave', 'tesoro-arpa', 'moneda', 'gentio', 'ooh', 'chapuzon', 'pato-cuac', 'ambiente-pajaros', 'hueso-cruje', 'sorpresa', 'portal', 'burbuja', 'victoria', 'runa-enciende', 'oveja-1'].forEach(baja);
+      ['cuervo-1', 'cuervo-2', 'puerta-madera', 'piedra-puerta', 'magia-acierto', 'pop', 'pop-grave', 'tesoro-arpa', 'moneda', 'gentio', 'ooh', 'chapuzon', 'pato-cuac', 'ambiente-pajaros', 'hueso-cruje', 'sorpresa', 'portal', 'burbuja', 'victoria', 'runa-enciende', 'oveja-1', 'cristal-1', 'grito-caida', 'trampa'].forEach(baja);
       const nota = (f, v, d, tipo, p, at, f2) => { const o = A.createOscillator(), g = A.createGain(), t = A.currentTime; o.type = tipo || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + (at || .01)); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(pan(p)); o.start(t); o.stop(t + d + .05); };
       const soplo = (v, f0, f1, d, p, Q, tipo) => { const s = A.createBufferSource(), fl = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime; s.buffer = rb; s.loop = true; fl.type = tipo || 'bandpass'; fl.Q.value = Q || 1; fl.frequency.setValueAtTime(f0, t); fl.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + Math.min(.05, d * .3)); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(fl); fl.connect(g); g.connect(pan(p)); s.start(t, Math.random()); s.stop(t + d + .05); };
       /* música de caja de cada mundo: un arpegio sencillo y propio que cambia de escala, timbre y compás */
@@ -305,14 +303,13 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
         zona(id) { if (mus !== MUS[id]) { mus = MUS[id] || null; iMus = 0; } },
         tic(dt, v, enPortal) { const k = cl(v / 11, 0, 1); rod.g.gain.setTargetAtTime(.02 + .09 * k, A.currentTime, .1); rod.fl.frequency.setTargetAtTime(140 + 260 * k, A.currentTime, .1); vie.g.gain.setTargetAtTime(k * k * .1, A.currentTime, .15); vie.fl.frequency.setTargetAtTime(400 + 900 * k, A.currentTime, .15); amb.g.gain.setTargetAtTime(enPortal ? .07 : .015, A.currentTime, .3);
           if (mus && conMusica && (tMus -= dt) <= 0) { tMus += mus.c; const n = mus.e[iMus % mus.e.length], f = mus.b * Math.pow(2, n / 12), ac = iMus % 4 === 0; nota(f, mus.v * (ac ? 1.25 : .8) * (enPortal ? .3 : 1), mus.c * 2.6, mus.t, Math.sin(iMus * .7) * .4, .008); if (ac) nota(mus.b / 2 * Math.pow(2, mus.e[(iMus >> 2) * 4 % mus.e.length] > 6 ? 5 / 12 : 0), mus.v * .9, mus.c * 4, 'sine', 0, .02); if (mus.camp && iMus % 8 === 4) nota(f * 2, mus.v * .6, 1.2, 'sine', .5, .004); iMus++; } },
-        junta(p) { nota(95, .05, .07, 'square', p, .002); soplo(.05, 2600, 900, .05, p, 2); },
-        petardo(x, y, z) { const d = Math.hypot(x - posV.x, y - posV.y, z - posV.z), v = cl(26 / (d + 12), .04, .5); const dx = x - posV.x, dz = z - posV.z; const p = cl((dx * sd.x + dz * sd.z) / (d + 1), -1, 1); setTimeout(() => { if (!fin && A.state === 'running') { soplo(v, 900, 90, .7, p, .6, 'lowpass'); nota(70, v * .8, .35, 'sine', p, .004, 38); soplo(v * .35, 5000, 1800, 1.1, p, 1.2); } }, Math.min(900, d * 2.9)); },
+        petardo(x, y, z) { const d = Math.hypot(x - posV.x, y - posV.y, z - posV.z), v = cl(26 / (d + 12), .04, .5); const dx = x - posV.x, dz = z - posV.z; const p = cl((dx * sd.x + dz * sd.z) / (d + 1), -1, 1); setTimeout(() => { if (!fin && A.state === 'running') { soplo(v, 1200, 160, .7, p, .6, 'bandpass'); nota(150, v * .6, .3, 'sine', p, .004, 105); soplo(v * .35, 5000, 1800, 1.1, p, 1.2); } }, Math.min(900, d * 2.9)); },
         silbido(p) { nota(700, .05, .9, 'sine', p, .05, 2400); },
         campana(f, v, p) { [1, 2.76, 5.4, 8.9].forEach((h, k) => nota(f * h, (v || .1) / (k + 1), 2.2 / (k + 1) + .4, 'sine', p, .003)); },
         organo(notas, v, p) { notas.forEach(f => { nota(f, v, 2.6, 'sawtooth', p, .08); nota(f * 2, v * .5, 2.6, 'square', p, .08); }); },
         risa(p) { for (let k = 0; k < 6; k++) setTimeout(() => { if (!fin) nota(520 - k * 38 + Math.random() * 30, .05, .16, 'sawtooth', p, .01, 300 - k * 20); }, k * 130); },
         aullido(p) { nota(180, .07, 2.4, 'sine', p, .5, 420); soplo(.05, 500, 900, 2.4, p, 4); },
-        latido() { nota(58, .22, .22, 'sine', 0, .01, 40); setTimeout(() => { if (!fin) nota(52, .16, .26, 'sine', 0, .01, 36); }, 260); },
+        latido() { nota(130, .16, .2, 'sine', 0, .01, 110); setTimeout(() => { if (!fin) nota(120, .12, .24, 'sine', 0, .01, 104); }, 260); },
         pausa(p) { try { p ? A.suspend() : A.resume(); } catch (e) {} }, para() { try { sal.gain.setTargetAtTime(0, A.currentTime, .15); setTimeout(() => { try { A.close(); } catch (e) {} }, 500); } catch (e) {} } };
       return X; }
 
@@ -342,7 +339,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
         const k = 1 - ci; cA.set(a.nb[0]).lerp(negro, ci * .92); S.fog.color.copy(cA).convertSRGBToLinear(); S.fog.near = mz(1.5, a.nb[1], k); S.fog.far = mz(9, a.nb[2], k); uNb.value.set(S.fog.near, S.fog.far, 0);
         uCie.uTop.value.set(a.cielo[0]).convertSRGBToLinear(); uCie.uHor.value.set(a.cielo[1]).convertSRGBToLinear(); uCie.uEst.value = a.es * k; uCie.uLun.value = a.lu * k; uCie.uOsc.value = k * k;
         HEMI.color.set(a.he[0]); HEMI.groundColor.set(a.he[1]); HEMI.intensity = a.he[2] * mz(.25, 1, k); SOL.color.set(a.so[0]); SOL.intensity = a.so[1] * k; SOL.position.copy(posV).add(v3.set(a.so[2], a.so[3], a.so[4]).multiplyScalar(40)); SOL.target.position.copy(posV); SOL.target.updateMatrixWorld();
-        FAROL.color.set(a.far[0]); FAROL.intensity = a.far[1] * (.9 + .1 * Math.sin(t * 9) * Math.sin(t * 5.3)) + ci * .5; POC.intensity = .45 + .2 * Math.sin(t * 2.4) + uB.x * .3; AURA.material.opacity = .55 + .2 * Math.sin(t * 3.3) + uB.x * .25; AURA.scale.setScalar(1 + .06 * Math.sin(t * 5.1) + cl(est.v / 12, 0, .4)); AURA2.intensity = .7 + .3 * Math.sin(t * 3.3);
+        FAROL.color.set(a.far[0]); FAROL.intensity = a.far[1] * (.9 + .1 * Math.sin(t * 9) * Math.sin(t * 5.3)) + ci * .5; AURA.material.opacity = .55 + .2 * Math.sin(t * 3.3) + uB.x * .25; AURA.scale.setScalar(1 + .06 * Math.sin(t * 5.1) + cl(est.v / 12, 0, .4));
         /* las luces de punto saltan a los focos más cercanos (por delante cuentan más) */
         { const cand = []; Object.keys(Z).forEach(kz => { const z = Z[kz]; if (!z.vis) return; for (let i = 0; i < z.luces.length; i++) { const l = z.luces[i]; if (!l.on) continue; const dx = l.p.x - posV.x, dz = l.p.z - posV.z, dd = dx * dx + dz * dz + (dx * fw.x + dz * fw.z < 0 ? 180 : 0); if (dd < 2200) cand.push([dd, l]); } }); cand.sort((p, q2) => p[0] - q2[0]);
           for (let i = 0; i < NPL; i++) { const l = cand[i], pl = PL[i]; if (!l) { pl.intensity = 0; continue; } const L0 = l[1]; pl.position.copy(L0.p); pl.color.copy(L0.c); pl.distance = L0.a; pl.intensity = L0.f * (L0.pp ? .82 + .18 * Math.sin(t * (9 + L0.pp)) * Math.sin(t * 4.1 + L0.pp) : 1) * (1 - ss(1500, 2200, l[0])) * k; } }
@@ -367,14 +364,14 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
         S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); if (m.map) m.map.dispose(); if (m.normalMap) m.normalMap.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
 
     /* ---------- carga: modelos y escenas; mientras llegan no se enseña el mundo ni corre el reloj ---------- */
-    cargaTodo().then(() => { if (fin) return; const ES2 = ORMUNDOS.holidayworld.escenas; ['base', 'mansion', 'cementerio', 'puertas', 'navidad', 'pascua', 'valentin', 'patricio', 'cosecha', 'fuegos'].forEach(n => { if (op.solo && n !== 'base' && op.solo.indexOf(n) < 0) return; try { if (ES2[n]) ES2[n](CTX); } catch (e) { console.error('HOLIDAY WORLD · escena ' + n, e); } });
+    cargaTodo().then(() => { if (fin) return; const ES2 = ORMUNDOS.holidayworld.escenas; ['base', 'mansion', 'cementerio', 'puertas', 'navidad', 'pascua', 'valentin', 'patricio', 'cosecha', 'fuegos'].forEach(n => { if (op.solo && n !== 'base' && op.solo.indexOf(n) < 0) return; try { if (ES2[n]) ES2[n](CTX); } catch (e) { console.error('HOLIDAY WORLD · escena ' + n, e); } }); try { if (ES2.fin) ES2.fin(CTX); } catch (e) { console.error('HOLIDAY WORLD · fin', e); }
       Object.keys(Z).forEach(k => cierraHalos(Z[k])); W.visible = true; C.visible = true; listo = true; reinicia(); if (quiere) ctrl.play(); M.avanza(0, null); ctrl.dispatchEvent(new Event('canplay')); ctrl.dispatchEvent(new Event('durationchange')); }).catch(e => { console.error('HOLIDAY WORLD · carga', e); });
     return M; }
 
   /* se cuelga de ORMUNDOS; ocupa en el menú el sitio del antiguo viaje del desierto, que desaparece */
   const montaAntes = ORMUNDOS.monta, dur0 = (() => { try { return recorrido(THREE).dur; } catch (e) { return 0; } });
   ORMUNDOS.monta = (id, S, op) => id === ID ? monta(S, op) : montaAntes(id, S, op);
-  const ficha = { id: ID, titulo: 'HOLIDAY WORLD', sub: 'LA MANSIÓN DE LAS FIESTAS', poster: poster() }, k1 = ORMUNDOS.lista.findIndex(m => m.id === ID);
+  const idi = ((/[?&]lang=(\w\w)/.exec(location.search) || [])[1] || document.documentElement.lang || navigator.language || 'es').slice(0, 2).toLowerCase(), ficha = { id: ID, titulo: 'HOLIDAY WORLD', sub: idi === 'en' ? 'THE HOLIDAY MANSION' : idi === 'ca' ? 'LA MANSIÓ DE LES FESTES' : 'LA MANSIÓN DE LAS FIESTAS', poster: poster() }, k1 = ORMUNDOS.lista.findIndex(m => m.id === ID);
   if (k1 >= 0) ORMUNDOS.lista[k1] = ficha; else ORMUNDOS.lista.push(ficha);
   ORMUNDOS.holidayworld = { monta, CFG, RUTA, KP, VEL, ZONAS, GIRO, ALZA, AMB, recorrido, utiles, get dur() { return dur0(); }, escenas: null };
 })();

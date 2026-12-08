@@ -5,7 +5,7 @@
      wildwaters  barca de exploración: casco de madera pintada, toldo de lona, timón y foco de proa, sobre bogies
      cybertrip   moto a reacción con sidecar: carenado metálico con neones, turbina, tobera y cúpula
      mevisky     ultraligero pendular: cabina blanca y roja, ala delta, motor con hélice y tres ruedas
-     holidayworld caldero de bruja sobre raíles: hierro colado, poción verde que rebosa y brilla, calabazas talladas, alitas de murciélago, butacas de cuero y farol
+     holidayworld caldero de bruja sin raíles ni ruedas (flota): hierro colado, poción verde que rebosa y brilla, una calabaza tallada delante, bastón de caramelo y regalo a los lados, aro de runas moradas, alitas de murciélago, butacas de cuero y farol
    Recursos en packs/onride/vehiculos/<id>/ (vehiculo.glb + color/normal/orm/emis.ktx2); cómo se generan: fuentes/onride-vehiculos/LEEME.md.
 
    ORMUNDOS.vehiculo(T, id, { raiz, R, env, envInt }) → Promise<Group>
@@ -14,7 +14,7 @@
      userData:
        ojo, mevi, agarre   Vector3: ojos del viajero, asiento de Mevi (suela) y punto donde se agarra (barra, manillar o trapecio)
        piezas              { nombre: Object3D } de lo que se mueve: rueda0…3, barra, farol, llama0…3, timon, turbina, helice, ala
-       ruedas              [Object3D] (giran en x)      focos: [Vector3] de los faros
+       ruedas              [Object3D] (giran en x; [] si no hay)      focos: [Vector3] de los faros
        helice, ala         (MEVI SKY) atajos a esas dos piezas; el ala tiene el pivote en el punto de cuelgue      escMevi: escala recomendada de Mevi
        mat                 el material (para cambiarle emissiveIntensity o envMapIntensity según la luz del viaje)
        avanza(dt, v)       gira ruedas, turbina y hélice según la velocidad v (m/s), hace temblar las llamas y mece el farol

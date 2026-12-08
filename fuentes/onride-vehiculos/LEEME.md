@@ -20,6 +20,7 @@ Cada vehículo es un guion de Blender (bpy 5.x, sin interfaz) que lo modela por 
 - Quien viaja va en x = +0,27 y Mevi en x = −0,27 (en CYBERTRIP, en el sidecar, x = −0,50). El eje del vehículo (x = 0) va sobre el eje de la vía.
 - Vía en z = −1,25, raíles en x = ±0,55; suelo en −0,84, asiento hacia −0,71; barra en y = −0,43, z = −0,36.
 - Mevi tiene los brazos cortos: `alza(...)` le pone un cojín alto sobre su asiento con un asidero en arco a su medida (en CYBERTRIP usa el asidero del sidecar y en MEVI SKY va de pie en una peana). El vacío `mevi` es donde apoya (altura del alza y posición de las caderas) y `agarre_mevi`, donde pone las manos.
+- HOLIDAY WORLD no tiene vía ni ruedas: el caldero apoya en tres patas sobre un aro de hierro con runas moradas (base en z = −1,38; el suelo de la sala está en −1,45) y no exporta piezas `rueda*`.
 - Las piezas que se mueven llevan el atributo de cara `part` y salen como mallas aparte con su pivote: `rueda0…3`, `barra`, `farol`, `llama0…3`, `timon`, `turbina`, `helice`, `ala`. Lo transparente se llama `cristal_*`.
 - Los vacíos `ojo`, `mevi`, `agarre`, `agarre_mevi`, `foco_i` y `foco_d` marcan los puntos que usa `ORMUNDOS.vehiculo` (borradores/onride-vehiculos.js).
 - El atlas da más superficie a lo que queda cerca de los ojos. El color lleva la luz de contacto ya multiplicada; ORM = oclusión, rugosidad y metal.
