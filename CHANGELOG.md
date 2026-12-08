@@ -1,5 +1,15 @@
 # MSGAME · historial de cambios
 
+## v47.4
+- OnRide · **arreglos comunes a todos los viajes**:
+  - **Sonido sin distorsión**: todo lo que suena en OnRide (la música de cada viaje, sus efectos, la estación y la radio del menú) pasa por la misma cadena antes de los altavoces: filtro que quita el subgrave por debajo de 100 Hz (en las gafas y en altavoces pequeños solo distorsionaba), limitador de seguridad también para la música, y los compresores de cada viaje ya no suben el volumen solos. Los efectos quedan por debajo de la música (de 7 a 17 dB, medido en cinco tramos de cada viaje).
+  - **El cartel del viaje mientras carga**: en lugar de la pantalla negra con la música sonando, el cartel del viaje (el vertical en móvil y tableta de pie) con el rótulo «Cargando…» hasta que el mundo está listo.
+  - **Subtítulos en inglés y catalán** de los seis viajes, en el menú y en el menú de las gafas.
+  - **Logos nítidos en 3D**: los rótulos de las estaciones y el arco de entrada usan los logos a unos 1.000 px (antes 200 px, borrosos en las gafas); la estación de **HOLIDAY WORLD** lleva también su logo.
+  - **Rendimiento**: un solo cargador de texturas comprimidas para todo OnRide (antes cada viaje creaba el suyo) y una herramienta común que mide cada fotograma (llamadas de dibujo y triángulos) y ayuda a juntar copias, recortar por distancia y poner niveles de detalle. Con `?rend=1` se ve un marcador encima del viaje.
+  - **Robot con esqueleto**: el robot de MSGAME tiene ya el esqueleto común de los personajes, así baila, saluda y anda con las mismas animaciones que Mevi y la familia (versión completa y ligera).
+  - Saltar a otro punto del viaje durante la espera de la estación ya no lo deja en pausa.
+
 ## v47.3
 - OnRide · **WILD WATERS**: la barca se acerca a la de su cartel: casco turquesa gastado más vivo, franja coral con zigzag, postes del toldo pintados de turquesa y cubierta despejada (sin rótulos, foco, farol, salvavidas ni remos).
 
