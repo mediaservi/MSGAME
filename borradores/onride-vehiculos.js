@@ -5,6 +5,7 @@
      wildwaters  barca de exploración: casco de madera pintada, toldo de lona, timón y foco de proa, sobre bogies
      cybertrip   moto a reacción con sidecar: carenado metálico con neones, turbina, tobera y cúpula
      mevisky     ultraligero pendular: cabina blanca y roja, ala delta, motor con hélice y tres ruedas
+     holidayworld caldero de bruja sobre raíles: hierro colado, poción verde que rebosa y brilla, calabazas talladas, alitas de murciélago, butacas de cuero y farol
    Recursos en packs/onride/vehiculos/<id>/ (vehiculo.glb + color/normal/orm/emis.ktx2); cómo se generan: fuentes/onride-vehiculos/LEEME.md.
 
    ORMUNDOS.vehiculo(T, id, { raiz, R, env, envInt }) → Promise<Group>
@@ -29,7 +30,8 @@
     volcan: { r: .33, env: [0x6aa6d8, 0xf2d6a8, 0x3a2a1a, 0xfff0d0] },
     wildwaters: { r: .09, env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
     cybertrip: { r: .31, env: [0x08021c, 0x5a1a8a, 0x05000f, 0x38e6ff], env2: 0xff2d95 },
-    mevisky: { r: .15, env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] }
+    mevisky: { r: .15, env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] },
+    holidayworld: { r: .11, env: [0x140a26, 0x4a1f5c, 0x0a0610, 0xff9a3c], env2: 0x7a3cff }
   };
   const lib = (raiz, src, ya) => ya() ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
 

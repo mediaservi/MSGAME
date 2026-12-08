@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000;overflow:hidden"><script src="../lib/three.min.js"></script>
+<script src="onride-xr.js"></script><script src="onride-mundos.js"></script><script src="onride-vehiculos.js"></script><script src="onride-madmine.js"></script><script src="onride-holidayworld.js"></script>
+<script>
+/* banco de pruebas de HOLIDAY WORLD: copiar a borradores/, servir el repositorio desde la raíz. foto(segundo | 'etiqueta+m', giro, cabeceo, campo, dt) · vista(x, y, z, hacia x, y, z) desde fuera · ?solo=navidad,pascua · ?sinmevi=1 · ?sinveh=1 */
+const q=new URLSearchParams(location.search),T=THREE,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.outputEncoding=T.sRGBEncoding;R.setPixelRatio(1);document.body.appendChild(R.domElement);
+const cam=new T.PerspectiveCamera(+q.get('fov')||80,1,.05,2000),S=new T.Scene();function mide(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}mide();
+window.errores=[];addEventListener('error',e=>errores.push(e.message));const ce=console.error;console.error=function(){errores.push([].map.call(arguments,a=>a&&a.stack?a.stack:String(a)).join(' ').slice(0,900));ce.apply(console,arguments);};const cw=console.warn;console.warn=function(){errores.push('W '+[].map.call(arguments,a=>a&&a.stack?a.stack:String(a)).join(' ').slice(0,500));cw.apply(console,arguments);};
+if(q.get('sinveh'))ORMUNDOS.holidayworld.CFG.vehiculo=null;
+const M=ORMUNDOS.monta('holidayworld',S,{raiz:'../',R,cam,solo:q.get('solo')?q.get('solo').split(','):null,mevi:q.get('sinmevi')?null:(C=>ORXR.mevi(C,{raiz:'../',halo:false}))});window.M=M;M.ctrl.pause();
+const seg=t=>typeof t==='number'?t:M.R.tK(t);
+window.foto=(t,yaw,pit,fov,dt)=>{t=seg(t);M.ctrl.currentTime=t;cam.fov=fov||80;cam.updateProjectionMatrix();cam.position.set(0,0,0);if(dt){M.ctrl.currentTime=Math.max(0,t-dt);M.ctrl.play();for(let i=0;i<Math.round(dt*30);i++)M.avanza(1/30,null);M.ctrl.pause();}M.avanza(0,null);cam.rotation.set((pit||0)*Math.PI/180,(yaw||0)*Math.PI/180,0,'YXZ');R.render(S,cam);return R.info.render;};
+/* cámara libre en coordenadas del mundo */
+window.vista=(t,x,y,z,ax,ay,az,fov,dt)=>{foto(t,0,0,fov,dt);const W=M.CTX.W;W.updateMatrixWorld(true);const p=new T.Vector3(x,y,z).applyMatrix4(W.matrixWorld),a=new T.Vector3(ax,ay,az).applyMatrix4(W.matrixWorld);cam.position.copy(p);cam.up.set(0,1,0).transformDirection(W.matrixWorld);cam.lookAt(a);R.render(S,cam);cam.up.set(0,1,0);return R.info.render;};
+window.R=R;window.S=S;window.cam=cam;
+</script></body></html>

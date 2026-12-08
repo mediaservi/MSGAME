@@ -5,7 +5,7 @@ Cada vehículo es un guion de Blender (bpy 5.x, sin interfaz) que lo modela por 
 | Archivo | Qué es |
 |---|---|
 | `lib.py` | Biblioteca común: formas (cajas biseladas, tubos, tornos, lonas, cojines, remaches, rótulos, cañas de bambú, faroles, bogies), materiales `M(...)`, horneado `finalize(...)` y exportación `export(...)`. |
-| `madmine.py`, `volcan.py`, `wildwaters.py`, `cybertrip.py`, `mevisky.py` | Un vehículo cada uno. |
+| `madmine.py`, `volcan.py`, `wildwaters.py`, `cybertrip.py`, `mevisky.py`, `holidayworld.py` | Un vehículo cada uno. |
 | `empaqueta.sh`, `ktx2.mjs` | Copian el GLB al repo y pasan el atlas a KTX2 (npm `ktx2-encoder` y `pngjs`). |
 
 ## Pasos
