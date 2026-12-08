@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v44.6
+- OnRide · **VULKAN**: el buggy ya no lleva las dos antorchas delanteras; quedan las dos de atrás y, delante, las máscaras tiki del capó a la vista desde el asiento.
+
 ## v44.5
 - OnRide · **carátula del juego**: el logo ONRIDE ya no pisa el rótulo «LAB» de la escena; el logo es algo más pequeño, la franja de arriba queda limpia y «LAB» se lee entero y separado.
 
