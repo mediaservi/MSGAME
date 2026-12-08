@@ -1,5 +1,13 @@
 # MSGAME · historial de cambios
 
+## v45.7
+- OnRide · **HOLIDAY WORLD** (BETA), viaje nuevo que ocupa el sitio de CAÑÓN, que desaparece:
+  - **Sin vía (trackless)**: vas con Mevi en un caldero encantado que se desliza libre sobre un resplandor morado, gira solo para encararse a cada escena, sube como un ascensor y cae.
+  - **El recorrido** (circuito cerrado, 4 min 40 s): el vestíbulo de la mansión encantada (estación), la galería de retratos que te siguen con la mirada, el salón de baile de los fantasmas (lo cruzas flotando), el cementerio con esqueletos que salen de sus tumbas, murciélagos y huerto de calabazas, y la SALA DE LAS PUERTAS, con una puerta para cada fiesta.
+  - **Seis mundos de fiesta**: NAVIDAD (pueblo nevado, tren de juguete, duendes que tiran bolas de nieve y bajada rápida entre bastones de caramelo), PASCUA (huevos gigantes, conejos, mariposas y el gran huevo que se abre), SAN VALENTÍN (lago con cisnes, globos y cenador), SAN PATRICIO (arcoíris, duendes y la olla de oro que salpica monedas), la COSECHA (el banquete de otoño) y la NOCHE DE FUEGOS (la plaza en fiestas, el ascensor-cohete entre fuegos artificiales y la caída hasta la puerta de la mansión).
+  - Personajes con esqueleto y animación, atrezo y texturas de licencia libre (CC0): ver `packs/onride/holidayworld/CREDITOS.md`. Cartel propio en el menú.
+  - Pendiente en esta beta: caldero definitivo (sin ruedas, con una sola calabaza), sonidos grabados, música propia y prueba en gafas.
+
 ## v45.6
 - OnRide · **VULKAN**: el buggy sale limpio, tal como es en su cartel: sin ninguna antorcha en el vehículo y sin máscaras sobre el capó de cara al pasajero; queda la máscara tallada del morro.
 
