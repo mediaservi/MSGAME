@@ -20,9 +20,9 @@
       const P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3); let o = 0;
       G.forEach(e => { const g = e[0], k = g.attributes.position.count, col = e[1]; P.set(g.attributes.position.array, o * 3); N.set(g.attributes.normal.array, o * 3); for (let i = 0; i < k; i++) { C[(o + i) * 3] = col.r; C[(o + i) * 3 + 1] = col.g; C[(o + i) * 3 + 2] = col.b; } o += k; g.dispose(); });
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); g.setAttribute('color', new T.BufferAttribute(C, 3)); g.computeBoundingSphere(); basura.push(g); return g; };
-    const esf = (a, b) => new T.SphereGeometry(1, a || 16, b || 11);
+    const esf = (a, b) => new T.SphereGeometry(1, a || 12, b || 8);
     /* cápsula entre dos puntos */
-    const cap = (a, b, r, col) => { const d = v1.copy(b).sub(a), L = d.length(), g = new T.CapsuleGeometry(r, L, 4, 10), m = new T.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new T.Quaternion().setFromUnitVectors(EJE_Y, d.clone().normalize()), V3(1, 1, 1)); return [g, col, m]; };
+    const cap = (a, b, r, col) => { const d = v1.copy(b).sub(a), L = d.length(), g = new T.CapsuleGeometry(r, L, 3, 8), m = new T.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new T.Quaternion().setFromUnitVectors(EJE_Y, d.clone().normalize()), V3(1, 1, 1)); return [g, col, m]; };
     const cil = (a, b, r, col, n) => { const d = v1.copy(b).sub(a), L = d.length(), g = new T.CylinderGeometry(r, r, L, n || 10), m = new T.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new T.Quaternion().setFromUnitVectors(EJE_Y, d.clone().normalize()), V3(1, 1, 1)); return [g, col, m]; };
     /* peluche: un velo claro en el contorno, como el pelo a contraluz */
     const peluche = m => { m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <output_fragment>', 'outgoingLight += pow( 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ), 2.2 ) * .32 * diffuseColor.rgb;\n#include <output_fragment>'); }; m.customProgramCacheKey = () => 'mvsPeluche'; return m; };
@@ -34,14 +34,14 @@
        ===================================================================== */
     const BL = K(0xffffff), CREMA = K(0xfff1dc), ROSA = K(0xff8fae), NEGRO = K(0x17151c), NARANJA = K(0xff7a1c), NARANJA2 = K(0xffa23a), VERDE = K(0x58d24a), VERDE2 = K(0x2fae3c);
     const cuerpo = come => { const L = [
-        [esf(20, 14), BL, mt(0, .36, 0, .29, .33, .27)], [esf(), BL, mt(-.17, .2, -.03, .15, .17, .2)], [esf(), BL, mt(.17, .2, -.03, .15, .17, .2)],
+        [esf(18, 12), BL, mt(0, .36, 0, .29, .33, .27)], [esf(), BL, mt(-.17, .2, -.03, .15, .17, .2)], [esf(), BL, mt(.17, .2, -.03, .15, .17, .2)],
         [esf(12, 8), BL, mt(-.15, .055, .16, .085, .055, .17)], [esf(12, 8), BL, mt(.15, .055, .16, .085, .055, .17)],
         [esf(8, 6), ROSA, mt(-.15, .03, .2, .05, .03, .09)], [esf(8, 6), ROSA, mt(.15, .03, .2, .05, .03, .09)],
         [esf(12, 9), CREMA, mt(0, .25, -.27, .105)], [esf(), CREMA, mt(0, .34, .1, .2, .24, .19)]];
       [-1, 1].forEach(s => { L.push(come ? cap(V3(s * .2, .47, .08), V3(s * .075, .5, .29), .052, BL) : cap(V3(s * .22, .46, .08), V3(s * .2, .27, .2), .052, BL)); L.push([esf(12, 8), BL, come ? mt(s * .07, .5, .31, .062) : mt(s * .2, .25, .22, .062)]); });
       return junta(L); };
     const gCuA = cuerpo(1), gCuB = cuerpo(0);
-    const gCab = junta([[esf(22, 15), BL, mt(0, .2, .03, .25, .225, .235)], [esf(12, 9), CREMA, mt(-.095, .125, .2, .1, .085, .08)], [esf(12, 9), CREMA, mt(.095, .125, .2, .1, .085, .08)],
+    const gCab = junta([[esf(18, 12), BL, mt(0, .2, .03, .25, .225, .235)], [esf(12, 9), CREMA, mt(-.095, .125, .2, .1, .085, .08)], [esf(12, 9), CREMA, mt(.095, .125, .2, .1, .085, .08)],
       [esf(8, 6), ROSA, mt(0, .19, .268, .038, .026, .026)], [esf(12, 8), NEGRO, mt(-.118, .255, .21, .043, .05, .035)], [esf(12, 8), NEGRO, mt(.118, .255, .21, .043, .05, .035)],
       [esf(6, 4), BL, mt(-.108, .275, .24, .014)], [esf(6, 4), BL, mt(.128, .275, .24, .014)], [esf(8, 5), ROSA, mt(-.17, .15, .15, .05, .035, .03)], [esf(8, 5), ROSA, mt(.17, .15, .15, .05, .035, .03)],
       [new T.BoxGeometry(.052, .05, .02, 1, 1, 1), BL, mt(0, .082, .262)]]);
@@ -86,7 +86,7 @@
           trs(mC2, -.1, .38, -.02, atras + tic, 0, .2 + q.salto * .12, 1, 1, 1); mC2.premultiply(mB); G.or.setMatrixAt(n * 2, mC2); G.or.setColorAt(n * 2, o.col);
           trs(mC2, .1, .38, -.02, atras - tic * .6 + Math.sin(t * .9) * .05, 0, -.2 - q.salto * .12, 1, 1, 1); mC2.premultiply(mB); G.or.setMatrixAt(n * 2 + 1, mC2); G.or.setColorAt(n * 2 + 1, o.col); n++; });
         G.cu.count = G.ca.count = n; G.or.count = n * 2; if (n) [G.cu, G.ca, G.or].forEach(m => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; }); }); };
-    const mueveConejos = (dt, reloj, pos, fw, SN) => { NUBES.forEach((N, i) => { gNub[i].visible = Math.hypot(N.x - pos.x, N.z - pos.z) < 105; });
+    const mueveConejos = (dt, reloj, pos, fw, SN) => { NUBES.forEach((N, i) => { gNub[i].visible = Math.hypot(N.x - pos.x, N.z - pos.z) < 82; });
       CONEJOS.forEach(b => { if (!b.g.parent.visible) return; const t = reloj + b.f, dx = pos.x - b.x, dz = pos.z - b.z, d = Math.hypot(dx, dz), cerca = d < 34;
         /* la cabeza se vuelve hacia quien pasa */
         let rel = 0; if (cerca) { rel = Math.atan2(dx, dz) - b.g.rotation.y; rel = cl(Math.atan2(Math.sin(rel), Math.cos(rel)), -1.1, 1.1); } b.mira += (rel - b.mira) * Math.min(1, dt * 3.5);

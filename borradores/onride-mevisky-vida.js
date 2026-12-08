@@ -210,6 +210,9 @@
         const PATAS = [[-.17, .3], [.17, .3], [-.17, -.3], [.17, -.3]], Op = obra(); Op.pon('piel', new T.CapsuleGeometry(.05, .22, 2, 7), o => o.position.set(0, -.15, 0), 0x3a3238); Op.pon('piel', new T.CylinderGeometry(.058, .068, .07, 7), o => o.position.set(0, -.275, 0), 0x1d191c); Op.pon('lana', lana(1, .085, .09, .085, .5), o => o.position.set(0, .0, 0), 0xfffdf6); const Gp = Op.cierra();
         O.pon('lana', lana(1, .1, .1, .1, .6), o => o.position.set(0, .58, -.52), 0xfffdf6);
         const G = O.cierra(), C2 = obra();
+        /* v48.0 · oveja de lejos (a más de 70 m): una sola pieza por material, paciendo, con la quinta parte de triángulos */
+        const Ol = obra(); Ol.pon('lana', lana(2, .37, .33, .52), o => o.position.set(0, .5, 0), 0xfffdf6); Ol.pon('lana', lana(1, .19, .18, .2, .8), o => { o.position.set(0, .62, .42); o.rotation.x = .84; o.translateZ(.06); }, 0xfffaf0);
+        Ol.pon('piel', new T.SphereGeometry(1, 8, 6).scale(.125, .13, .19), o => { o.position.set(0, .62, .42); o.rotation.x = .84; o.translateZ(.3); }, 0x3a3238); PATAS.forEach(q => Ol.pon('piel', new T.CylinderGeometry(.05, .06, .32, 5, 1, true), o => o.position.set(q[0], .15, q[1]), 0x3a3238)); const Gl = Ol.cierra();
         /* cabeza: el origen es la nuca (donde gira) y mira a +z */
         C2.pon('lana', lana(2, .19, .18, .2, .8), o => o.position.set(0, -.02, .06), 0xfffaf0); C2.pon('lana', lana(1, .13, .1, .12, .7), o => o.position.set(0, .13, .22), 0xfffaf0);
         C2.pon('piel', new T.SphereGeometry(1, 12, 9).scale(.125, .13, .19), o => { o.position.set(0, .0, .3); o.rotation.x = .25; }, 0x3a3238); C2.pon('piel', new T.SphereGeometry(1, 10, 7).scale(.085, .075, .09), o => o.position.set(0, -.06, .45), 0x4a4046);
@@ -218,8 +221,8 @@
         const r = semilla(4242), pone = (I, n, cx, cz, rad) => { for (let k = 0, t = 0; k < n && t < 500; t++) { const a = r() * TAU, d = Math.sqrt(r()) * rad, x = cx + Math.cos(a) * d, z = cz + Math.sin(a) * d; if ((I === CASA && Math.abs(x) < 10.5) || OBST.some(o => Math.hypot(o[0] - x, o[1] - z) < o[2] + 1) || OV.some(o => Math.hypot(o.x - x, o.z - z) < 2.6)) continue;
             OV.push({ I, x, z, y: I.alto(x, z), ry: r() * TAU, f: r() * TAU, s: k % 5 === 4 ? 1.05 : 1.45 + r() * .4, pasta: 1, obj: 1, tc: r() * 9, mira: 0, miraObj: 0, bala: 3 + r() * 20 }); k++; } };
         pone(GRANJA, 10, -372, -470, 18); pone(GRANJA, 7, -300, -478, 28); pone(CASA, 7, 0, 105, 28); pone(CASA, 6, 0, -40, 26); pone(CASA, 4, 22, 30, 13);
-        [CASA, GRANJA].forEach(I => { const L = OV.filter(o => o.I === I), P = gIsla(I), cu = [inst(G.lana, mLana, L.length, P)], pa = [inst(Gp.piel, mPiel, L.length * 4, P), inst(Gp.lana, mLana, L.length * 4, P)], ca = [inst(Gc.lana, mLana, L.length, P), inst(Gc.piel, mPiel, L.length, P)]; OVM.push(ca[0], ca[1], cu[0], pa[0], pa[1]);
-          L.forEach((o, i) => { o.k = i; o.ca = ca; o.cu = cu[0]; o.pa = pa; o.g = P; o.hx = o.x; o.hz = o.z; o.anda = 0; o.fase = 0; o.ta = 2 + r() * 8; o.som = SOMB.length; SOMB.push([o.x, o.y, o.z, .62 * o.s]); }); }); OV.PATAS = PATAS; }
+        [CASA, GRANJA].forEach(I => { const L = OV.filter(o => o.I === I), P = gIsla(I), cu = [inst(G.lana, mLana, L.length, P)], pa = [inst(Gp.piel, mPiel, L.length * 4, P), inst(Gp.lana, mLana, L.length * 4, P)], ca = [inst(Gc.lana, mLana, L.length, P), inst(Gc.piel, mPiel, L.length, P)]; const lj = [inst(Gl.lana, mLana, L.length, P), inst(Gl.piel, mPiel, L.length, P)]; OVM.push(ca[0], ca[1], cu[0], pa[0], pa[1], lj[0], lj[1]);
+          const isl = { cu: cu[0], pa, ca, lj, n: 0, f: 0 }; (OV.ISL || (OV.ISL = [])).push(isl); L.forEach((o, i) => { o.k = i; o.isl = isl; o.lj = lj; o.ca = ca; o.cu = cu[0]; o.pa = pa; o.g = P; o.hx = o.x; o.hz = o.z; o.anda = 0; o.fase = 0; o.ta = 2 + r() * 8; o.som = SOMB.length; SOMB.push([o.x, o.y, o.z, .62 * o.s]); }); }); OV.PATAS = PATAS; }
 
       /* ---------- conejos: brincan a ratos, se sientan, mueven las orejas ---------- */
       const CON = [];
@@ -246,34 +249,38 @@
       const pan = (x, z, pos, fw) => { lado.set(-fw.z, 0, fw.x); const dx = x - pos.x, dz = z - pos.z, d = Math.hypot(dx, dz) || 1; return cl((dx * lado.x + dz * lado.z) / d, -1, 1); };
 
       /* coloca una oveja entera: cuerpo (respira y se mece al andar), 4 patas desde la cadera (trote en diagonal), cabeza y sombra */
-      const ovPon = (o, baja, gira, reloj) => { const s = o.s, an = o.anda || 0, bob = an * Math.abs(Math.sin(o.fase)) * .018 * s, y0 = o.y - .02, P = OV.PATAS;
-        o3.position.set(o.x, y0 + bob, o.z); o3.rotation.set(an * Math.sin(o.fase * 2) * .02, o.ry, an * Math.sin(o.fase) * .035, 'YXZ'); o3.scale.set(s * (1 + .012 * Math.sin(reloj * 1.9 + o.f)), s, s); o3.updateMatrix(); o.cu.setMatrixAt(o.k, o3.matrix);
+      const ovPon = (o, baja, gira, reloj) => { const K2 = o.isl.n++, s = o.s, an = o.anda || 0, bob = an * Math.abs(Math.sin(o.fase)) * .018 * s, y0 = o.y - .02, P = OV.PATAS;
+        o3.position.set(o.x, y0 + bob, o.z); o3.rotation.set(an * Math.sin(o.fase * 2) * .02, o.ry, an * Math.sin(o.fase) * .035, 'YXZ'); o3.scale.set(s * (1 + .012 * Math.sin(reloj * 1.9 + o.f)), s, s); o3.updateMatrix(); o.cu.setMatrixAt(K2, o3.matrix);
         for (let j = 0; j < 4; j++) { const q = P[j], di = j === 0 || j === 3 ? 0 : Math.PI, sw = an * Math.sin(o.fase + di) * .55, sube = an * Math.max(0, Math.cos(o.fase + di)) * .035 + (j < 2 ? o.pasta * .0 : 0);
-          o3.position.set(o.x, y0, o.z); o3.rotation.set(0, o.ry, 0); o3.scale.setScalar(s); o3.translateX(q[0] * s); o3.translateY((.31 + sube) * s); o3.translateZ(q[1] * s); o3.rotateX(sw); o3.updateMatrix(); o.pa[0].setMatrixAt(o.k * 4 + j, o3.matrix); o.pa[1].setMatrixAt(o.k * 4 + j, o3.matrix); }
-        o3.position.set(o.x, y0 + bob, o.z); o3.rotation.set(0, o.ry, 0); o3.scale.setScalar(s); o3.translateY(.62 * s); o3.translateZ(.42 * s); o3.rotateY(gira); o3.rotateX(baja); o3.updateMatrix(); o.ca[0].setMatrixAt(o.k, o3.matrix); o.ca[1].setMatrixAt(o.k, o3.matrix);
+          o3.position.set(o.x, y0, o.z); o3.rotation.set(0, o.ry, 0); o3.scale.setScalar(s); o3.translateX(q[0] * s); o3.translateY((.31 + sube) * s); o3.translateZ(q[1] * s); o3.rotateX(sw); o3.updateMatrix(); o.pa[0].setMatrixAt(K2 * 4 + j, o3.matrix); o.pa[1].setMatrixAt(K2 * 4 + j, o3.matrix); }
+        o3.position.set(o.x, y0 + bob, o.z); o3.rotation.set(0, o.ry, 0); o3.scale.setScalar(s); o3.translateY(.62 * s); o3.translateZ(.42 * s); o3.rotateY(gira); o3.rotateX(baja); o3.updateMatrix(); o.ca[0].setMatrixAt(K2, o3.matrix); o.ca[1].setMatrixAt(K2, o3.matrix);
         if (somI) { o3.position.set(o.x, o.y + .045, o.z); o3.rotation.set(0, 0, 0); o3.scale.set(.66 * s, 1, .66 * s); o3.updateMatrix(); somI.setMatrixAt(o.som, o3.matrix); } };
 
       const V = { OV, CON,
         avanza(dt, reloj, pos, vivo, tt, est, fw) { UT.value = reloj; const SN = c.son(), suena = SN && vivo;
           aspas.rotation.z += dt * .7 * vivo;
-          GRP.forEach(g => { const d = Math.hypot(g.I.o.x - pos.x, g.I.o.z - pos.z) - g.r, cer = d < 170; g.gC.visible = cer; g.gL2.visible = !cer; g.gF2.visible = d < 380; }); GI.forEach((g, I) => { g.visible = Math.hypot(I.o.x - pos.x, I.o.z - pos.z) - Math.max(I.o.rx, I.o.rz) < 240; });
+          GRP.forEach(g => { const d = Math.hypot(g.I.o.x - pos.x, g.I.o.z - pos.z) - g.r, cer = d < 110; g.gC.visible = cer; g.gL2.visible = !cer; g.gF2.visible = d < 300; }); GI.forEach((g, I) => { g.visible = Math.hypot(I.o.x - pos.x, I.o.z - pos.z) - Math.max(I.o.rx, I.o.rz) < 240; });
           /* ovejas */
+          OV.ISL.forEach(q => { q.n = 0; q.f = 0; });
           OV.forEach(o => { if (!o.g.visible) return; const cu = o.ca, i = o.k, dx = pos.x - o.x, dz = pos.z - o.z, d = Math.hypot(dx, dz), dy = pos.y - o.y;
-            if (d < 190) { const junto = d < 48 && dy < 45; if ((o.tc -= dt) < 0) { o.obj = o.obj ? (Math.random() < .35 ? 0 : 1) : 1; o.tc = o.obj ? 6 + Math.random() * 9 : 2 + Math.random() * 2.5; }
+            if (d < 56) { const junto = d < 48 && dy < 45; if ((o.tc -= dt) < 0) { o.obj = o.obj ? (Math.random() < .35 ? 0 : 1) : 1; o.tc = o.obj ? 6 + Math.random() * 9 : 2 + Math.random() * 2.5; }
               /* paseo: de vez en cuando da unos pasos a otro pasto cerca de su sitio (nunca hacia la pista) */
               if (!o.va && !junto && (o.ta -= dt) < 0) { for (let k = 0; k < 6; k++) { const a = Math.random() * TAU, q = .8 + Math.random() * 1.5, x = o.hx + Math.cos(a) * q, z = o.hz + Math.sin(a) * q; if ((o.I === CASA && Math.abs(x) < 10.5) || OBST.some(b => Math.hypot(b[0] - x, b[1] - z) < b[2] + 1) || OV.some(b => b !== o && Math.hypot((b.va ? b.tx : b.x) - x, (b.va ? b.tz : b.z) - z) < 2.2)) continue; o.va = 1; o.tx = x; o.tz = z; break; } o.ta = 7 + Math.random() * 14; }
               if (o.va) { const ex = o.tx - o.x, ez = o.tz - o.z, e = Math.hypot(ex, ez); let g = Math.atan2(ex, ez) - o.ry; g = Math.atan2(Math.sin(g), Math.cos(g)); o.ry += cl(g, -dt * 1.5, dt * 1.5); const v = .42 * o.s * ss(1.2, .35, Math.abs(g)) * Math.min(1, e / .3 + .25); o.x += Math.sin(o.ry) * v * dt; o.z += Math.cos(o.ry) * v * dt; o.y = o.I.alto(o.x, o.z); o.fase += dt * (2.2 + v * 6.5 / o.s); if (e < .12 || junto) o.va = 0; }
               o.anda += ((o.va ? 1 : 0) - o.anda) * Math.min(1, dt * 4);
               const quiere = junto || o.va ? 0 : o.obj; o.pasta += (quiere - o.pasta) * Math.min(1, dt * 2.4); let rel = 0; if (junto) { rel = Math.atan2(dx, dz) - o.ry; rel = Math.atan2(Math.sin(rel), Math.cos(rel)); rel = cl(rel, -1.25, 1.25); } o.mira += (rel - o.mira) * Math.min(1, dt * 3);
               const mas = Math.sin(reloj * 8.5 + o.f), baja = o.pasta * (.84 + .05 * Math.sin(reloj * 5.2 + o.f)) + (1 - o.pasta) * (-.12 + mas * .018 + o.anda * .1 * Math.sin(o.fase * 2) + (junto ? -cl(dy / (d + 1), 0, .5) * .6 : 0)), barre = o.pasta * Math.sin(reloj * .55 + o.f) * .32;
-              ovPon(o, baja, o.mira + barre, reloj); o.lejos = 0;
+              ovPon(o, baja, o.mira + barre, reloj); o.lod = 0;
               if (suena && d < 95 && (o.bala -= dt) < 0) { o.bala = 9 + Math.random() * 22; SN.toca('oveja' + (1 + Math.floor(Math.random() * 3)), .5 * ss(100, 25, d), pan(o.x, o.z, pos, fw), o.s < 1.2 ? 1.25 : .92 + Math.random() * .16); } }
-            else if (!o.lejos) { o.lejos = 1; ovPon(o, .84, 0, 0); } });
+            else { const f = o.isl.f++; o.va = 0; o.anda = 0; o3.position.set(o.x, o.y - .02, o.z); o3.rotation.set(0, o.ry, 0); o3.scale.setScalar(o.s); o3.updateMatrix(); o.lj[0].setMatrixAt(f, o3.matrix); o.lj[1].setMatrixAt(f, o3.matrix);
+              if (somI && o.lod !== 1) { o.lod = 1; o3.position.set(o.x, o.y + .045, o.z); o3.rotation.set(0, 0, 0); o3.scale.set(.66 * o.s, 1, .66 * o.s); o3.updateMatrix(); somI.setMatrixAt(o.som, o3.matrix); }
+              if (suena && d < 95 && (o.bala -= dt) < 0) { o.bala = 9 + Math.random() * 22; SN.toca('oveja' + (1 + Math.floor(Math.random() * 3)), .5 * ss(100, 25, d), pan(o.x, o.z, pos, fw), o.s < 1.2 ? 1.25 : .92 + Math.random() * .16); } } });
+          OV.ISL.forEach(q => { q.cu.count = q.ca[0].count = q.ca[1].count = q.n; q.pa[0].count = q.pa[1].count = q.n * 4; q.lj[0].count = q.lj[1].count = q.f; });
           OVM.forEach(m => { m.instanceMatrix.needsUpdate = true; });
           /* conejos */
           CON.forEach((o, i) => { const d = Math.hypot(o.cx - pos.x, o.cz - pos.z); if (!o.g.visible || (d > 150 && o.puesto)) return; o.puesto = 1; const u = reloj * 1.55 + o.f, tanda = Math.sin(u * .19 + o.f) > -.15, fr = u - Math.floor(u), enAire = tanda && fr < .5 ? 1 : 0, hh = enAire ? fr / .5 : 0; if (enAire) o.a += o.w * dt * 2.3 / o.rad; if (suena && enAire && !o.aire && d < 26) SN.boing(pan(o.cx, o.cz, pos, fw), .5 * ss(28, 6, d)); o.aire = enAire;
             const x = o.cx + Math.cos(o.a) * o.rad, z = o.cz + Math.sin(o.a) * o.rad, y = o.I.alto(x, z), salto = 4 * hh * (1 - hh), sentado = tanda ? 0 : ss(.2, .8, Math.sin(u * .19 + o.f + 2.2) * -1), ap = enAire ? 0 : tanda ? ss(.5, .62, fr) * (1 - ss(.62, .8, fr)) : 0;
-            o3.position.set(x, y + salto * .34 * o.s * .5, z); o3.rotation.set((enAire ? (hh - .5) * .9 : 0) - sentado * .5, -o.a + (o.w > 0 ? Math.PI : 0) + Math.PI / 2 + (tanda ? 0 : Math.sin(u * .7) * .5), 0, 'YXZ'); o3.scale.set(o.s * (1 + ap * .1), o.s * (1 - ap * .16 + salto * .06), o.s * (1 + salto * .12)); o.fino = V.peluche && d < 44 ? 1 : 0; if (o.fino) { const q = o.st || (o.st = {}); q.x = x; q.y = y + salto * .34 * o.s * .5; q.z = z; q.ry = o3.rotation.y; q.hh = hh; q.aire = enAire; q.salto = salto; q.sen = sentado; q.ap = ap; q.tanda = tanda ? 1 : 0; q.u = u; q.d = d; o3.scale.setScalar(0); } o3.updateMatrix(); o.Im.setMatrixAt(o.k, o3.matrix);
+            o3.position.set(x, y + salto * .34 * o.s * .5, z); o3.rotation.set((enAire ? (hh - .5) * .9 : 0) - sentado * .5, -o.a + (o.w > 0 ? Math.PI : 0) + Math.PI / 2 + (tanda ? 0 : Math.sin(u * .7) * .5), 0, 'YXZ'); o3.scale.set(o.s * (1 + ap * .1), o.s * (1 - ap * .16 + salto * .06), o.s * (1 + salto * .12)); o.fino = V.peluche && d < 36 ? 1 : 0; if (o.fino) { const q = o.st || (o.st = {}); q.x = x; q.y = y + salto * .34 * o.s * .5; q.z = z; q.ry = o3.rotation.y; q.hh = hh; q.aire = enAire; q.salto = salto; q.sen = sentado; q.ap = ap; q.tanda = tanda ? 1 : 0; q.u = u; q.d = d; o3.scale.setScalar(0); } o3.updateMatrix(); o.Im.setMatrixAt(o.k, o3.matrix);
             o3.position.set(x, y + .12, z); o3.rotation.set(0, 0, 0); o3.scale.set(.38 * o.s * (1 - salto * .3), 1, .38 * o.s * (1 - salto * .3)); o3.updateMatrix(); somI.setMatrixAt(CON.som + i, o3.matrix); });
           CONM.forEach(m => { m.instanceMatrix.needsUpdate = true; }); somI.instanceMatrix.needsUpdate = true;
           /* humo */
