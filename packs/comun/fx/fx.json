@@ -1,4 +1,16 @@
 {
+ "aguila-grito": {
+  "archivo": "aguila-grito.mp3",
+  "dur": 1.91,
+  "autor": "koiroylers",
+  "titulo": "eagle",
+  "id": "355831",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "PUNTERÍA"
+  ]
+ },
  "ambiente-pajaros": {
   "archivo": "ambiente-pajaros.mp3",
   "dur": 60.0,
@@ -16,6 +28,159 @@
    "KRAZYGOLF CLÁSICO y SIMULATOR",
    "WONDERWALK",
    "PUNTERÍA Alpine"
+  ],
+  "bucle": true
+ },
+ "aro-metal": {
+  "archivo": "aro-metal.mp3",
+  "dur": 0.73,
+  "autor": "floraphonic",
+  "titulo": "metal-hit-10",
+  "id": "193281",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BALLHOP (aros y copas de la diana)"
+  ]
+ },
+ "balon-aro-1": {
+  "archivo": "balon-aro-1.mp3",
+  "dur": 1.33,
+  "autor": "freesound_community",
+  "titulo": "basketball",
+  "id": "85872",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "ENCESTA"
+  ]
+ },
+ "balon-aro-2": {
+  "archivo": "balon-aro-2.mp3",
+  "dur": 1.1,
+  "autor": "freesound_community",
+  "titulo": "basketball",
+  "id": "85872",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "ENCESTA"
+  ]
+ },
+ "balon-bote-1": {
+  "archivo": "balon-bote-1.mp3",
+  "dur": 0.37,
+  "autor": "freesound_community",
+  "titulo": "rubber-ball-bouncing",
+  "id": "98700",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "ENCESTA"
+  ]
+ },
+ "balon-bote-2": {
+  "archivo": "balon-bote-2.mp3",
+  "dur": 0.29,
+  "autor": "freesound_community",
+  "titulo": "rubber-ball-bouncing",
+  "id": "98700",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "ENCESTA"
+  ]
+ },
+ "balon-red": {
+  "archivo": "balon-red.mp3",
+  "dur": 0.89,
+  "autor": "stereogenicstudio",
+  "titulo": "swish-swoosh-woosh-sfx-17",
+  "id": "357183",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "ENCESTA"
+  ]
+ },
+ "bola-agua": {
+  "archivo": "bola-agua.mp3",
+  "dur": 0.97,
+  "autor": "freesound_community",
+  "titulo": "water-splash",
+  "id": "46402",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "KRAZYGOLF (sin montar)"
+  ]
+ },
+ "bola-banda": {
+  "archivo": "bola-banda.mp3",
+  "dur": 0.42,
+  "autor": "ribhavagrawal",
+  "titulo": "hit-by-a-wood",
+  "id": "230542",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "KRAZYGOLF"
+  ]
+ },
+ "bolera-canal": {
+  "archivo": "bolera-canal.mp3",
+  "dur": 2.04,
+  "autor": "freesound_community",
+  "titulo": "bowling-ball",
+  "id": "90863",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BOLERA"
+  ]
+ },
+ "bolera-maquina": {
+  "archivo": "bolera-maquina.mp3",
+  "dur": 3.03,
+  "autor": "freesound_community",
+  "titulo": "machine-for-a-bottles",
+  "id": "108167",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BOLERA"
+  ]
+ },
+ "bolera-retorno": {
+  "archivo": "bolera-retorno.mp3",
+  "dur": 2.43,
+  "autor": "freesound_community",
+  "titulo": "bowling-ball",
+  "id": "90863",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BOLERA",
+   "BALLHOP (bola que vuelve a la bandeja)"
+  ]
+ },
+ "bote-agua": {
+  "archivo": "bote-agua.mp3",
+  "dur": 8.02,
+  "autor": "kalsstockmedia",
+  "titulo": "sound-of-water-when-sitting-in-a-boat-looped",
+  "id": "410627",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "agua",
+   "barca",
+   "chapoteo",
+   "ambiente",
+   "bucle"
+  ],
+  "juegos": [
+   "OnRide WILD WATERS (barca en el agua)",
+   "PATOPESCA"
   ],
   "bucle": true
  },
@@ -131,6 +296,36 @@
    "LA FORTUNA"
   ]
  },
+ "cana": {
+  "archivo": "cana.mp3",
+  "dur": 0.31,
+  "autor": "spinopel",
+  "titulo": "fishing-rod-whoosh",
+  "id": "411640",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "PATOPESCA"
+  ]
+ },
+ "canonazo": {
+  "archivo": "canonazo.mp3",
+  "dur": 1.62,
+  "autor": "universfield",
+  "titulo": "cannon-shot",
+  "id": "352459",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "cañón",
+   "disparo",
+   "explosión",
+   "piratas"
+  ],
+  "juegos": [
+   "OnRide WILD WATERS (piratas)",
+   "PUNTERÍA Western"
+  ]
+ },
  "carta-1": {
   "archivo": "carta-1.mp3",
   "dur": 0.27,
@@ -228,6 +423,46 @@
   "juegos": [
    "repartir turnos",
    "LA FORTUNA (preparar la ruleta)"
+  ]
+ },
+ "chapuzon": {
+  "archivo": "chapuzon.mp3",
+  "dur": 0.68,
+  "autor": "freesound_community",
+  "titulo": "water-splash",
+  "id": "102492",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "PATOPESCA"
+  ]
+ },
+ "choque-coche": {
+  "archivo": "choque-coche.mp3",
+  "dur": 2.8,
+  "autor": "freesound_community",
+  "titulo": "car-accident-with-squeal-and-crash",
+  "id": "6054",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "choque",
+   "accidente",
+   "coche"
+  ],
+  "juegos": [
+   "DUSTY RUN: choque contra un muro (pierde energía)"
+  ]
+ },
+ "corcho": {
+  "archivo": "corcho.mp3",
+  "dur": 0.39,
+  "autor": "vadim_makes_sound",
+  "titulo": "champagne-cork-pop",
+  "id": "631968",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "SHATEKI"
   ]
  },
  "cristal-1": {
@@ -427,6 +662,38 @@
   "juegos": [
    "sorteo de turnos",
    "PUNTERÍA Western (saloon)"
+  ]
+ },
+ "derrape-1": {
+  "archivo": "derrape-1.mp3",
+  "dur": 1.38,
+  "autor": "floraphonic",
+  "titulo": "rubber-tire-screech-4",
+  "id": "202533",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "derrape",
+   "neumático",
+   "coche"
+  ],
+  "juegos": [
+   "DUSTY RUN: cambio de carril brusco (alterna con derrape-2)"
+  ]
+ },
+ "derrape-2": {
+  "archivo": "derrape-2.mp3",
+  "dur": 1.07,
+  "autor": "floraphonic",
+  "titulo": "rubber-tire-screech-7",
+  "id": "202580",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "derrape",
+   "neumático",
+   "coche"
+  ],
+  "juegos": [
+   "DUSTY RUN: cambio de carril brusco (alterna con derrape-1)"
   ]
  },
  "derrota": {
@@ -699,6 +966,35 @@
    "BOLERA (bolos chocando, suave)"
   ]
  },
+ "frenazo": {
+  "archivo": "frenazo.mp3",
+  "dur": 1.41,
+  "autor": "universfield",
+  "titulo": "car-braking",
+  "id": "153305",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "frenazo",
+   "coche"
+  ],
+  "juegos": [
+   "DUSTY RUN: choque con un cono o con el coche patrulla (frena)"
+  ]
+ },
+ "gentio": {
+  "archivo": "gentio.mp3",
+  "dur": 12.04,
+  "autor": "freesound_community",
+  "titulo": "crowd-at-concert",
+  "id": "6183",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "MEVILAND",
+   "TRACA"
+  ],
+  "bucle": true
+ },
  "grito-caida": {
   "archivo": "grito-caida.mp3",
   "dur": 1.06,
@@ -713,6 +1009,18 @@
   ],
   "juegos": [
    "reservado: no se usa en juegos para todos los públicos"
+  ]
+ },
+ "hipo": {
+  "archivo": "hipo.mp3",
+  "dur": 1.65,
+  "autor": "superv007",
+  "titulo": "cartoon-stomach-growling-sfx",
+  "id": "357010",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "CITY RUNNER"
   ]
  },
  "hueso-cruje": {
@@ -746,6 +1054,104 @@
    "PUNTERÍA Galaxy",
    "PALOTERAPIA Aliens",
    "PUNTERÍA Warfront (armas futuristas)"
+  ]
+ },
+ "laser-carga": {
+  "archivo": "laser-carga.mp3",
+  "dur": 4.41,
+  "autor": "freesound_community",
+  "titulo": "laser-charging",
+  "id": "81968",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "láser",
+   "carga",
+   "ciencia ficción",
+   "arranque"
+  ],
+  "juegos": [
+   "OnRide CYBERTRIP (arranque)",
+   "PUNTERÍA Galaxy"
+  ]
+ },
+ "loros-selva": {
+  "archivo": "loros-selva.mp3",
+  "dur": 39.0,
+  "autor": "freesound_community",
+  "titulo": "parrots",
+  "id": "26716",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "animal",
+   "loros",
+   "selva",
+   "ambiente",
+   "bucle"
+  ],
+  "juegos": [
+   "OnRide WILD WATERS (selva)",
+   "WONDERWALK (jungla)"
+  ],
+  "bucle": true
+ },
+ "magia-acierto": {
+  "archivo": "magia-acierto.mp3",
+  "dur": 2.43,
+  "autor": "universfield",
+  "titulo": "magic-spell",
+  "id": "278824",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "RUNAS"
+  ]
+ },
+ "magia-fallo": {
+  "archivo": "magia-fallo.mp3",
+  "dur": 1.33,
+  "autor": "dragon-studio",
+  "titulo": "earth-spell",
+  "id": "393923",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "RUNAS"
+  ]
+ },
+ "mevi-paso-1": {
+  "archivo": "mevi-paso-1.mp3",
+  "dur": 0.17,
+  "autor": "freesound_community",
+  "titulo": "Footsteps sneakers on tile running (una pisada, pie izquierdo, 5,5 s)",
+  "id": "33003",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "pasos",
+   "mevi",
+   "sala",
+   "zapatilla",
+   "baldosa"
+  ],
+  "juegos": [
+   "Sala MSGAME (Mevi andando)"
+  ]
+ },
+ "mevi-paso-2": {
+  "archivo": "mevi-paso-2.mp3",
+  "dur": 0.17,
+  "autor": "freesound_community",
+  "titulo": "Footsteps sneakers on tile running (una pisada, pie derecho, 6,0 s)",
+  "id": "33003",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "pasos",
+   "mevi",
+   "sala",
+   "zapatilla",
+   "baldosa"
+  ],
+  "juegos": [
+   "Sala MSGAME (Mevi andando)"
   ]
  },
  "moneda": {
@@ -815,6 +1221,23 @@
   "juegos": [
    "DUSTY RUN: salida de la carrera"
   ]
+ },
+ "motor-todoterreno": {
+  "archivo": "motor-todoterreno.mp3",
+  "dur": 2.5,
+  "autor": "freesound_community",
+  "titulo": "auto5 (tramo de 34,7 s a 37,2 s, cerrado en bucle)",
+  "id": "34441",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "motor",
+   "coche",
+   "bucle"
+  ],
+  "juegos": [
+   "DUSTY RUN: motor del todoterreno (tono y volumen según la velocidad)"
+  ],
+  "bucle": true
  },
  "nivel": {
   "archivo": "nivel.mp3",
@@ -923,6 +1346,66 @@
    "todos: potenciadores y menús"
   ]
  },
+ "pato-cuac": {
+  "archivo": "pato-cuac.mp3",
+  "dur": 0.55,
+  "autor": "freesound_community",
+  "titulo": "squeaky-toy-1",
+  "id": "6059",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "PATOPESCA"
+  ]
+ },
+ "pelota-pared-1": {
+  "archivo": "pelota-pared-1.mp3",
+  "dur": 0.34,
+  "autor": "freesound_community",
+  "titulo": "ball",
+  "id": "101479",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BALLHOP"
+  ]
+ },
+ "pelota-pared-2": {
+  "archivo": "pelota-pared-2.mp3",
+  "dur": 0.29,
+  "autor": "freesound_community",
+  "titulo": "ball",
+  "id": "101479",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "BALLHOP"
+  ]
+ },
+ "piedra-puerta": {
+  "archivo": "piedra-puerta.mp3",
+  "dur": 2.64,
+  "autor": "freesound_community",
+  "titulo": "stones-falling",
+  "id": "6375",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "EK CHUAH"
+  ]
+ },
+ "pisa-caca": {
+  "archivo": "pisa-caca.mp3",
+  "dur": 1.04,
+  "autor": "floraphonic",
+  "titulo": "slime-squish-11",
+  "id": "219046",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "CITY RUNNER"
+  ]
+ },
  "plato-rompe": {
   "archivo": "plato-rompe.mp3",
   "dur": 1.24,
@@ -973,6 +1456,43 @@
    "LA FORTUNA"
   ]
  },
+ "portal": {
+  "archivo": "portal.mp3",
+  "dur": 2.01,
+  "autor": "floraphonic",
+  "titulo": "scifi-anime-whoosh-26",
+  "id": "201458",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "MEVILAND"
+  ]
+ },
+ "premio-cae": {
+  "archivo": "premio-cae.mp3",
+  "dur": 0.31,
+  "autor": "freesound_community",
+  "titulo": "loud-thud",
+  "id": "45719",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "SHATEKI",
+   "BALLHOP (bola que cae en un agujero)"
+  ]
+ },
+ "puerta-madera": {
+  "archivo": "puerta-madera.mp3",
+  "dur": 0.91,
+  "autor": "universfield",
+  "titulo": "old-wooden-door",
+  "id": "402153",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "PUNTERÍA"
+  ]
+ },
  "puntos": {
   "archivo": "puntos.mp3",
   "dur": 0.6,
@@ -990,6 +1510,18 @@
    "PUNTERÍA y PALOTERAPIA (acierto)",
    "ENCESTA",
    "BALLHOP (puntos)"
+  ]
+ },
+ "resbalon": {
+  "archivo": "resbalon.mp3",
+  "dur": 0.34,
+  "autor": "floraphonic",
+  "titulo": "cartoon-yoink-2",
+  "id": "183916",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "CITY RUNNER"
   ]
  },
  "ruleta-clic": {
@@ -1044,6 +1576,18 @@
    "menús de selección"
   ]
  },
+ "runa-enciende": {
+  "archivo": "runa-enciende.mp3",
+  "dur": 2.53,
+  "autor": "coghezzi",
+  "titulo": "sacred-rune-lock-holy-magic-seal-activation",
+  "id": "533277",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "RUNAS"
+  ]
+ },
  "sorpresa": {
   "archivo": "sorpresa.mp3",
   "dur": 0.56,
@@ -1078,6 +1622,30 @@
    "GRAFFER"
   ]
  },
+ "spray-agita": {
+  "archivo": "spray-agita.mp3",
+  "dur": 1.23,
+  "autor": "freesound_community",
+  "titulo": "spray-paint-shake-seven",
+  "id": "87908",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "GRAFFER"
+  ]
+ },
+ "spray-pinta": {
+  "archivo": "spray-pinta.mp3",
+  "dur": 0.65,
+  "autor": "freesound_community",
+  "titulo": "spray-paint",
+  "id": "86162",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "GRAFFER (sin montar)"
+  ]
+ },
  "telefono-timbre": {
   "archivo": "telefono-timbre.mp3",
   "dur": 4.6,
@@ -1094,6 +1662,30 @@
   "juegos": [
    "sala MSGAME (teléfono rojo: mando móvil)",
    "WONDERWALK (llamadas)"
+  ]
+ },
+ "tesoro-arpa": {
+  "archivo": "tesoro-arpa.mp3",
+  "dur": 1.85,
+  "autor": "sergequadrado",
+  "titulo": "harp-glissando-ascending-short",
+  "id": "103885",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "EK CHUAH"
+  ]
+ },
+ "trampa": {
+  "archivo": "trampa.mp3",
+  "dur": 1.57,
+  "autor": "fronbondi_skegs",
+  "titulo": "sfx-brutally-slow-guillotine-chop-sound-effect",
+  "id": "358690",
+  "origen": "Pixabay",
+  "etiquetas": [],
+  "juegos": [
+   "EK CHUAH"
   ]
  },
  "ventana-rompe": {
@@ -1127,222 +1719,22 @@
    "todos: fin de partida ganada"
   ]
  },
- "spray-agita": {
-  "archivo": "spray-agita.mp3",
-  "dur": 1.23,
-  "autor": "freesound_community",
-  "titulo": "spray-paint-shake-seven",
-  "id": "87908",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "GRAFFER"
-  ]
- },
- "spray-pinta": {
-  "archivo": "spray-pinta.mp3",
-  "dur": 0.65,
-  "autor": "freesound_community",
-  "titulo": "spray-paint",
-  "id": "86162",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "GRAFFER (sin montar)"
-  ]
- },
- "pato-cuac": {
-  "archivo": "pato-cuac.mp3",
-  "dur": 0.55,
-  "autor": "freesound_community",
-  "titulo": "squeaky-toy-1",
-  "id": "6059",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "PATOPESCA"
-  ]
- },
- "chapuzon": {
-  "archivo": "chapuzon.mp3",
-  "dur": 0.68,
-  "autor": "freesound_community",
-  "titulo": "water-splash",
-  "id": "102492",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "PATOPESCA"
-  ]
- },
- "cana": {
-  "archivo": "cana.mp3",
-  "dur": 0.31,
-  "autor": "spinopel",
-  "titulo": "fishing-rod-whoosh",
-  "id": "411640",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "PATOPESCA"
-  ]
- },
- "aro-metal": {
-  "archivo": "aro-metal.mp3",
-  "dur": 0.73,
+ "whoosh-scifi": {
+  "archivo": "whoosh-scifi.mp3",
+  "dur": 1.8,
   "autor": "floraphonic",
-  "titulo": "metal-hit-10",
-  "id": "193281",
+  "titulo": "scifi-anime-whoosh-8",
+  "id": "205007",
   "origen": "Pixabay",
-  "etiquetas": [],
+  "etiquetas": [
+   "whoosh",
+   "portal",
+   "ciencia ficción",
+   "transición"
+  ],
   "juegos": [
-   "BALLHOP (aros y copas de la diana)"
-  ]
- },
- "pelota-pared-1": {
-  "archivo": "pelota-pared-1.mp3",
-  "dur": 0.34,
-  "autor": "freesound_community",
-  "titulo": "ball",
-  "id": "101479",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "BALLHOP"
-  ]
- },
- "pelota-pared-2": {
-  "archivo": "pelota-pared-2.mp3",
-  "dur": 0.29,
-  "autor": "freesound_community",
-  "titulo": "ball",
-  "id": "101479",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "BALLHOP"
-  ]
- },
- "corcho": {
-  "archivo": "corcho.mp3",
-  "dur": 0.39,
-  "autor": "vadim_makes_sound",
-  "titulo": "champagne-cork-pop",
-  "id": "631968",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "SHATEKI"
-  ]
- },
- "premio-cae": {
-  "archivo": "premio-cae.mp3",
-  "dur": 0.31,
-  "autor": "freesound_community",
-  "titulo": "loud-thud",
-  "id": "45719",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "SHATEKI",
-   "BALLHOP (bola que cae en un agujero)"
-  ]
- },
- "balon-bote-1": {
-  "archivo": "balon-bote-1.mp3",
-  "dur": 0.37,
-  "autor": "freesound_community",
-  "titulo": "rubber-ball-bouncing",
-  "id": "98700",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "ENCESTA"
-  ]
- },
- "balon-bote-2": {
-  "archivo": "balon-bote-2.mp3",
-  "dur": 0.29,
-  "autor": "freesound_community",
-  "titulo": "rubber-ball-bouncing",
-  "id": "98700",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "ENCESTA"
-  ]
- },
- "balon-aro-1": {
-  "archivo": "balon-aro-1.mp3",
-  "dur": 1.33,
-  "autor": "freesound_community",
-  "titulo": "basketball",
-  "id": "85872",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "ENCESTA"
-  ]
- },
- "balon-aro-2": {
-  "archivo": "balon-aro-2.mp3",
-  "dur": 1.1,
-  "autor": "freesound_community",
-  "titulo": "basketball",
-  "id": "85872",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "ENCESTA"
-  ]
- },
- "balon-red": {
-  "archivo": "balon-red.mp3",
-  "dur": 0.89,
-  "autor": "stereogenicstudio",
-  "titulo": "swish-swoosh-woosh-sfx-17",
-  "id": "357183",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "ENCESTA"
-  ]
- },
- "bolera-canal": {
-  "archivo": "bolera-canal.mp3",
-  "dur": 2.04,
-  "autor": "freesound_community",
-  "titulo": "bowling-ball",
-  "id": "90863",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "BOLERA"
-  ]
- },
- "bolera-retorno": {
-  "archivo": "bolera-retorno.mp3",
-  "dur": 2.43,
-  "autor": "freesound_community",
-  "titulo": "bowling-ball",
-  "id": "90863",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "BOLERA",
-   "BALLHOP (bola que vuelve a la bandeja)"
-  ]
- },
- "bolera-maquina": {
-  "archivo": "bolera-maquina.mp3",
-  "dur": 3.03,
-  "autor": "freesound_community",
-  "titulo": "machine-for-a-bottles",
-  "id": "108167",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "BOLERA"
+   "OnRide CYBERTRIP (portal o túnel)",
+   "menús y cambios de escena"
   ]
  },
  "zapatilla-cae": {
@@ -1355,304 +1747,6 @@
   "etiquetas": [],
   "juegos": [
    "CITY RUNNER"
-  ]
- },
- "resbalon": {
-  "archivo": "resbalon.mp3",
-  "dur": 0.34,
-  "autor": "floraphonic",
-  "titulo": "cartoon-yoink-2",
-  "id": "183916",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "CITY RUNNER"
-  ]
- },
- "pisa-caca": {
-  "archivo": "pisa-caca.mp3",
-  "dur": 1.04,
-  "autor": "floraphonic",
-  "titulo": "slime-squish-11",
-  "id": "219046",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "CITY RUNNER"
-  ]
- },
- "hipo": {
-  "archivo": "hipo.mp3",
-  "dur": 1.65,
-  "autor": "superv007",
-  "titulo": "cartoon-stomach-growling-sfx",
-  "id": "357010",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "CITY RUNNER"
-  ]
- },
- "aguila-grito": {
-  "archivo": "aguila-grito.mp3",
-  "dur": 1.91,
-  "autor": "koiroylers",
-  "titulo": "eagle",
-  "id": "355831",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "PUNTERÍA"
-  ]
- },
- "puerta-madera": {
-  "archivo": "puerta-madera.mp3",
-  "dur": 0.91,
-  "autor": "universfield",
-  "titulo": "old-wooden-door",
-  "id": "402153",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "PUNTERÍA"
-  ]
- },
- "bola-agua": {
-  "archivo": "bola-agua.mp3",
-  "dur": 0.97,
-  "autor": "freesound_community",
-  "titulo": "water-splash",
-  "id": "46402",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "KRAZYGOLF (sin montar)"
-  ]
- },
- "bola-banda": {
-  "archivo": "bola-banda.mp3",
-  "dur": 0.42,
-  "autor": "ribhavagrawal",
-  "titulo": "hit-by-a-wood",
-  "id": "230542",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "KRAZYGOLF"
-  ]
- },
- "runa-enciende": {
-  "archivo": "runa-enciende.mp3",
-  "dur": 2.53,
-  "autor": "coghezzi",
-  "titulo": "sacred-rune-lock-holy-magic-seal-activation",
-  "id": "533277",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "RUNAS"
-  ]
- },
- "magia-acierto": {
-  "archivo": "magia-acierto.mp3",
-  "dur": 2.43,
-  "autor": "universfield",
-  "titulo": "magic-spell",
-  "id": "278824",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "RUNAS"
-  ]
- },
- "magia-fallo": {
-  "archivo": "magia-fallo.mp3",
-  "dur": 1.33,
-  "autor": "dragon-studio",
-  "titulo": "earth-spell",
-  "id": "393923",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "RUNAS"
-  ]
- },
- "piedra-puerta": {
-  "archivo": "piedra-puerta.mp3",
-  "dur": 2.64,
-  "autor": "freesound_community",
-  "titulo": "stones-falling",
-  "id": "6375",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "EK CHUAH"
-  ]
- },
- "trampa": {
-  "archivo": "trampa.mp3",
-  "dur": 1.57,
-  "autor": "fronbondi_skegs",
-  "titulo": "sfx-brutally-slow-guillotine-chop-sound-effect",
-  "id": "358690",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "EK CHUAH"
-  ]
- },
- "tesoro-arpa": {
-  "archivo": "tesoro-arpa.mp3",
-  "dur": 1.85,
-  "autor": "sergequadrado",
-  "titulo": "harp-glissando-ascending-short",
-  "id": "103885",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "EK CHUAH"
-  ]
- },
- "portal": {
-  "archivo": "portal.mp3",
-  "dur": 2.01,
-  "autor": "floraphonic",
-  "titulo": "scifi-anime-whoosh-26",
-  "id": "201458",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "MEVILAND"
-  ]
- },
- "gentio": {
-  "archivo": "gentio.mp3",
-  "dur": 12.04,
-  "autor": "freesound_community",
-  "titulo": "crowd-at-concert",
-  "id": "6183",
-  "origen": "Pixabay",
-  "etiquetas": [],
-  "juegos": [
-   "MEVILAND",
-   "TRACA"
-  ],
-  "bucle": true
- },
- "mevi-paso-1": {
-  "archivo": "mevi-paso-1.mp3",
-  "dur": 0.17,
-  "autor": "freesound_community",
-  "titulo": "Footsteps sneakers on tile running (una pisada, pie izquierdo, 5,5 s)",
-  "id": "33003",
-  "origen": "Pixabay",
-  "etiquetas": [
-   "pasos",
-   "mevi",
-   "sala",
-   "zapatilla",
-   "baldosa"
-  ],
-  "juegos": [
-   "Sala MSGAME (Mevi andando)"
-  ]
- },
- "mevi-paso-2": {
-  "archivo": "mevi-paso-2.mp3",
-  "dur": 0.17,
-  "autor": "freesound_community",
-  "titulo": "Footsteps sneakers on tile running (una pisada, pie derecho, 6,0 s)",
-  "id": "33003",
-  "origen": "Pixabay",
-  "etiquetas": [
-   "pasos",
-   "mevi",
-   "sala",
-   "zapatilla",
-   "baldosa"
-  ],
-  "juegos": [
-   "Sala MSGAME (Mevi andando)"
-  ]
- },
- "motor-todoterreno": {
-  "archivo": "motor-todoterreno.mp3",
-  "dur": 2.5,
-  "autor": "freesound_community",
-  "titulo": "auto5 (tramo de 34,7 s a 37,2 s, cerrado en bucle)",
-  "id": "34441",
-  "origen": "Pixabay",
-  "etiquetas": [
-   "motor",
-   "coche",
-   "bucle"
-  ],
-  "juegos": [
-   "DUSTY RUN: motor del todoterreno (tono y volumen según la velocidad)"
-  ],
-  "bucle": true
- },
- "derrape-1": {
-  "archivo": "derrape-1.mp3",
-  "dur": 1.38,
-  "autor": "floraphonic",
-  "titulo": "rubber-tire-screech-4",
-  "id": "202533",
-  "origen": "Pixabay",
-  "etiquetas": [
-   "derrape",
-   "neumático",
-   "coche"
-  ],
-  "juegos": [
-   "DUSTY RUN: cambio de carril brusco (alterna con derrape-2)"
-  ]
- },
- "derrape-2": {
-  "archivo": "derrape-2.mp3",
-  "dur": 1.07,
-  "autor": "floraphonic",
-  "titulo": "rubber-tire-screech-7",
-  "id": "202580",
-  "origen": "Pixabay",
-  "etiquetas": [
-   "derrape",
-   "neumático",
-   "coche"
-  ],
-  "juegos": [
-   "DUSTY RUN: cambio de carril brusco (alterna con derrape-1)"
-  ]
- },
- "frenazo": {
-  "archivo": "frenazo.mp3",
-  "dur": 1.41,
-  "autor": "universfield",
-  "titulo": "car-braking",
-  "id": "153305",
-  "origen": "Pixabay",
-  "etiquetas": [
-   "frenazo",
-   "coche"
-  ],
-  "juegos": [
-   "DUSTY RUN: choque con un cono o con el coche patrulla (frena)"
-  ]
- },
- "choque-coche": {
-  "archivo": "choque-coche.mp3",
-  "dur": 2.8,
-  "autor": "freesound_community",
-  "titulo": "car-accident-with-squeal-and-crash",
-  "id": "6054",
-  "origen": "Pixabay",
-  "etiquetas": [
-   "choque",
-   "accidente",
-   "coche"
-  ],
-  "juegos": [
-   "DUSTY RUN: choque contra un muro (pierde energía)"
   ]
  }
 }

@@ -86,3 +86,14 @@ Monedas (Cinematic Sound Design, «Ting Coins») · premio (Epic Stock Media, An
 ## Mevi (v18.37)
 Modelo de Mevi regenerado en Meshy 7.1 a partir de su imagen oficial (mediaservi.com), riggeado en Mixamo; ojos y boca dibujados para MSGAME (`packs/comun/mevi/caras.png`). Propiedad de mediaservi.com.
 - **Voz de Mevi en la sala** (`packs/comun/mevi/voz/<idioma>/*.mp3`, v18.52): voz sintética generada con la función de texto a voz de **Microsoft Clipchamp** (voz «Xiaoyou Multilingual», tono alto), la misma que en MEVILAND, en español, inglés y catalán; cada frase se ha cortado y se ha igualado el volumen. `<idioma>.json` guarda la duración de cada frase.
+
+## Buzón FX de OnRide (07-12-2026)
+Entregados por Josep para WILD WATERS y CYBERTRIP, que aún no tienen viaje propio; mientras, quedan en la biblioteca común.
+
+| Archivo | Etiquetas | Dónde encaja | Original (origen · autor · título · id) |
+|---|---|---|---|
+| `bote-agua.mp3` | agua, barca, chapoteo, ambiente, bucle | OnRide WILD WATERS (barca en el agua); PATOPESCA | Pixabay · kalsstockmedia · sound-of-water-when-sitting-in-a-boat-looped · 410627 |
+| `loros-selva.mp3` | animal, loros, selva, ambiente, bucle | OnRide WILD WATERS (selva); WONDERWALK (jungla) | Pixabay · freesound_community · parrots · 26716 |
+| `canonazo.mp3` | cañón, disparo, explosión, piratas | OnRide WILD WATERS (piratas); PUNTERÍA Western | Pixabay · universfield · cannon-shot · 352459 |
+| `laser-carga.mp3` | láser, carga, ciencia ficción, arranque | OnRide CYBERTRIP (arranque); PUNTERÍA Galaxy | Pixabay · freesound_community · laser-charging · 81968 |
+| `whoosh-scifi.mp3` | whoosh, portal, ciencia ficción, transición | OnRide CYBERTRIP (portal o túnel); menús y cambios de escena | Pixabay · floraphonic · scifi-anime-whoosh-8 · 205007 |
