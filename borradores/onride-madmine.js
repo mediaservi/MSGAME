@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '44.2';
+  const VER = '45.2';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.1, delante: 1.7 };
@@ -204,7 +204,7 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
     let MS = null; const MP = { bote: 0, inclina: 0 };
     /* v42.7 · con la vagoneta nueva, Mevi va en el alza del propio modelo y se agarra a su asidero: sobran el banco bajo, la barra y el cajón de antes */
     let asAct = BANCO.y + .025 + ALZA; const reSienta = () => { const u = vagon && vagon.userData; if (!u || !u.avanza) return; (carro.userData.propios || []).forEach(o => { o.visible = false; }); cajon.visible = false;
-      if (MS && MS.ok) { MS.y0 += u.mevi.y - asAct; asAct = u.mevi.y; MS.x = u.mevi.x - OX; MS.z = u.mevi.z; BAR.y = u.agarreMevi.y; BAR.z = u.agarreMevi.z; } };
+      if (MS && MS.ok) { MS.y0 += u.mevi.y - asAct; asAct = u.mevi.y; MS.x = u.mevi.x - OX; MS.z = u.mevi.z - .34;   /* un palmo por delante de quien viaja: así se la ve sentada al lado sin girar la cabeza */ BAR.y = u.agarreMevi.y; BAR.z = u.agarreMevi.z; } };
     if (op.mevi) op.mevi(C).then(m => { if (fin) { m.quita(); return; } MV = m; m.piv.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) ilum(o.material, { cart: 1 }); });
       const asiento = BANCO.y + .025 + ALZA; MS = sientaMevi(T, C, m, { x: -OX - .25, esc: .7, asiento, barra: BAR });
       if (MS.ok) { const alto = asiento - Y0 - .025; cajon.scale.y = alto; cajon.position.set(MS.x, Y0 + .025 + alto / 2, MS.z + .03); cajon.rotation.y = .05; cajon.visible = true; reSienta(); } else { m.piv.position.set(-OX - .25, Y0, .1); m.piv.scale.setScalar(.7); m.piv.rotation.y = Math.PI; }

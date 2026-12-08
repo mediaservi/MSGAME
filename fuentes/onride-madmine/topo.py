@@ -5,10 +5,10 @@
 # Los huesos apuntan todos hacia arriba y sin giro: en el juego sus ejes locales son los del modelo (x derecha, y arriba, z frente).
 import bpy, bmesh, sys, os, math, numpy as np
 from mathutils import Vector, Matrix, Euler
-SAL = sys.argv[1]; TRI = int(sys.argv[2]) if len(sys.argv) > 2 else 4200
+SAL = sys.argv[1]; TRI = int(sys.argv[2]) if len(sys.argv) > 2 else 7000
 bpy.ops.wm.read_factory_settings(use_empty=True)
 final = bpy.data.collections.new('final'); bpy.context.scene.collection.children.link(final)
-PIEL, PANZA, ROSA, UNA, NEGRO, BLANCO = 0x4a3b36, 0xc9b39a, 0xf2a0a8, 0xf3ead8, 0x15110f, 0xffffff
+PIEL, PANZA, MORRO, ROSA, NARIZ, NEGRO, BLANCO = 0x5e4b40, 0xa88f7c, 0xbfa896, 0xf0a09c, 0x8a443e, 0x15110f, 0xffffff
 ABRE = math.radians(62)                                              # brazos abiertos en reposo (desde colgando)
 PC = (0, -.01, .44)                                                  # pivote de la cabeza
 HOM = lambda s: (s * .175, -.03, .365)                               # hombros
@@ -21,19 +21,22 @@ def gira_brazo(s, c, rot):
 # ───────── la piel: (centro, radios, giro, color, hueso, fuerza del color) ─────────
 E = []
 def el(c, r, col, hueso, rot=(0, 0, 0), M=None, geo=True): E.append(dict(M=(M if M is not None else Matrix.Translation(c) @ Euler(rot).to_matrix().to_4x4()), r=r, col=col, h=hueso, geo=geo))
-el((0, 0, .245), (.2, .185, .245), PIEL, 'cuerpo'); el((0, .012, .125), (.215, .2, .13), PIEL, 'cuerpo'); el((0, -.1, .205), (.13, .095, .155), PANZA, 'cuerpo')
+el((0, 0, .245), (.2, .185, .245), PIEL, 'cuerpo'); el((0, .012, .125), (.215, .2, .13), PIEL, 'cuerpo'); el((0, -.085, .215), (.15, .115, .175), PANZA, 'cuerpo')
 el((0, .2, .1), (.02, .02, .07), ROSA, 'cuerpo', (math.radians(-70), 0, 0))                                 # rabito
 for s in (-1, 1):
-    el((s * .1, -.02, .075), (.075, .08, .075), PIEL, 'raiz'); el((s * .105, -.1, .032), (.068, .115, .034), ROSA, 'raiz')   # muslo y pie
-el((0, -.03, .505), (.172, .165, .152), PIEL, 'cabeza'); el((0, -.19, .468), (.082, .135, .07), PIEL, 'cabeza'); el((0, -.318, .476), (.036, .034, .032), ROSA, 'cabeza')
-el((0, -.2, .432), (.07, .09, .035), PANZA, 'cabeza')
+    el((s * .1, -.02, .075), (.075, .08, .075), PIEL, 'raiz'); el((s * .105, -.095, .032), (.062, .1, .034), ROSA, 'raiz')   # muslo y pie
+    for k in range(3): el((s * .105 + (k - 1) * .04, -.19 + abs(k - 1) * .012, .03), (.023, .03, .024), ROSA, 'raiz')        # dedos del pie
+# cabeza redonda, morro ancho y claro con mofletes, nariz arriba (como en el cartel)
+el((0, -.03, .505), (.172, .165, .152), PIEL, 'cabeza'); el((0, -.15, .472), (.105, .088, .075), MORRO, 'cabeza'); el((0, -.24, .508), (.036, .028, .028), NARIZ, 'cabeza')
 for s in (-1, 1):
-    el((s * .118, 0, .6), (.03, .016, .03), ROSA, 'cabeza')                                                 # orejas
-    el(None, (.062, .062, .062), PIEL, 'brazo', M=gira_brazo(s, (s * .185, -.035, .345), (0, 0, 0))); E[-1]['s'] = s
-    el(None, (.05, .054, .085), PIEL, 'brazo', M=gira_brazo(s, (s * .212, -.045, .29), (0, math.radians(-s * 10), 0))); E[-1]['s'] = s
-    el(None, (.036, .078, .08), ROSA, 'mano', M=gira_brazo(s, (s * .235, -.075, .195), (math.radians(18), math.radians(-s * 8), 0))); E[-1]['s'] = s
-    for k in range(4):
-        el(None, (.0135, .0135, .04), UNA, 'mano', M=gira_brazo(s, (s * .235, -.075 + (k - 1.5) * .034, .118 + abs(k - 1.5) * .01), (0, 0, 0))); E[-1]['s'] = s
+    el((s * .078, -.135, .462), (.074, .072, .064), MORRO, 'cabeza')                                        # mofletes
+    el((s * .135, .01, .575), (.026, .014, .026), PIEL, 'cabeza')   # orejas
+    el(None, (.06, .06, .06), PIEL, 'brazo', M=gira_brazo(s, (s * .185, -.035, .345), (0, 0, 0))); E[-1]['s'] = s
+    el(None, (.046, .05, .095), PIEL, 'brazo', M=gira_brazo(s, (s * .212, -.045, .285), (0, math.radians(-s * 10), 0))); E[-1]['s'] = s
+    el(None, (.04, .03, .05), ROSA, 'mano', M=gira_brazo(s, (s * .235, -.06, .2), (math.radians(10), math.radians(-s * 8), 0))); E[-1]['s'] = s          # palma
+    for k in range(4):                                                                                      # cuatro dedos en abanico
+        el(None, (.0145, .0145, .036), ROSA, 'mano', M=gira_brazo(s, (s * .235 + (k - 1.5) * .0, -.06 + (k - 1.5) * .027, .148 + abs(k - 1.5) * .008), (math.radians((k - 1.5) * 16), 0, 0))); E[-1]['s'] = s
+    el(None, (.014, .014, .03), ROSA, 'mano', M=gira_brazo(s, (s * .235, -.105, .19), (math.radians(-55), 0, 0))); E[-1]['s'] = s                         # pulgar
 for e in E: e['h'] = e['h'] + ('D' if e.get('s') == -1 else 'I' if e.get('s') == 1 else '')   # mira hacia −Y: su derecha es −X
 piezas = []
 for e in E:
@@ -41,8 +44,8 @@ for e in E:
 bpy.ops.object.select_all(action='DESELECT')
 for p in piezas: p.select_set(True)
 bpy.context.view_layer.objects.active = piezas[0]; bpy.ops.object.join(); piel = bpy.context.object; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-m = piel.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = .0055; m.adaptivity = 0; bpy.ops.object.modifier_apply(modifier='r')
-m = piel.modifiers.new('s', 'SMOOTH'); m.factor = .7; m.iterations = 14; bpy.ops.object.modifier_apply(modifier='s')
+m = piel.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = .0042; m.adaptivity = 0; bpy.ops.object.modifier_apply(modifier='r')
+m = piel.modifiers.new('s', 'SMOOTH'); m.factor = .7; m.iterations = 9; bpy.ops.object.modifier_apply(modifier='s')
 n0 = sum(len(p.vertices) - 2 for p in piel.data.polygons)
 m = piel.modifiers.new('d', 'DECIMATE'); m.ratio = TRI / n0; bpy.ops.object.modifier_apply(modifier='d')
 m = piel.modifiers.new('t', 'TRIANGULATE'); bpy.ops.object.modifier_apply(modifier='t')
@@ -58,8 +61,16 @@ def mezcla(tau, clave):
     W = np.exp(-np.maximum(D, -.02) / tau); W /= W.sum(0); ks = sorted(set(e[clave] for e in E)); return ks, np.array([sum(W[i] for i, e in enumerate(E) if e[clave] == k) for k in ks])
 # color: gana la pieza más cercana, con un borde suave
 ks, Wc = mezcla(.004, 'col'); COL = sum(np.outer(Wc[j], lin(k)[:3]) for j, k in enumerate(ks))
+# pelaje: mechones (ruido alargado hacia abajo) que aclaran y oscurecen el pelo, y un punto de relieve; la piel rosa queda lisa
+def ruido(P, f, sem):
+    return np.sin(P[:, 0] * f * 1.0 + sem + 3 * np.sin(P[:, 2] * f * .23 + sem * 1.7)) * np.sin(P[:, 1] * f * 1.1 + sem * 2.3 + 3 * np.sin(P[:, 2] * f * .19 + sem)) 
+pelo = 1 - np.clip(sum(Wc[j] for j, k in enumerate(ks) if k in (ROSA, NARIZ)), 0, 1)
+mech = .5 * ruido(V, 210, 1.3) + .3 * ruido(V, 420, 4.1) + .2 * ruido(V, 95, 2.2)
+COL = COL * (1 + (.2 * mech)[:, None] * pelo[:, None])
+NV = np.array([v.normal[:] for v in me.vertices]); V2 = V + NV * (.0028 * mech * pelo)[:, None]
+for i, v in enumerate(me.vertices): v.co = V2[i]
 a = me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER')
-for l in me.loops: a.data[l.index].color = (*COL[l.vertex_index], 1)
+for l in me.loops: a.data[l.index].color = (*np.clip(COL[l.vertex_index], 0, 1), 1)
 me.color_attributes.active_color = a; me.color_attributes.render_color_index = 0
 # pesos: mezcla más ancha y un suavizado por la malla; después, como mucho 4 huesos por vértice
 hs, Wh = mezcla(.014, 'h'); ady = [[] for _ in range(N)]
@@ -111,17 +122,24 @@ def une(nom, pz, pivote=(0, 0, 0), angulo=None):
     for c in list(o.users_collection): c.objects.unlink(o)
     final.objects.link(o); return o
 R90 = math.radians(90); MARCO = 0x6a4a2a
-# cara: ojos tras las gafas y las dos paletas
-pz = [caja((-.014, -.27, .42), (.024, .014, .036), BLANCO, bisel=.005), caja((.014, -.27, .42), (.024, .014, .036), BLANCO, bisel=.005)]
-for s in (-1, 1): pz += [bola((s * .07, -.17, .548), (.05, .013, .05), 0xeaf6ff, 20, 8), bola((s * .064, -.183, .544), (.023, .007, .026), NEGRO, 12, 6), bola((s * .056, -.19, .553), (.008, .003, .008), BLANCO, 8, 4)]
+# cara como en el cartel: ojos risueños (dos arcos), boca abierta con la paleta y la lengua, y bigotes
+def arco(loc, R, r, h, giro=0):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=24, minor_segments=8, location=(0, 0, 0)); o = bpy.context.object
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -R * .15], context='VERTS'); bm.to_mesh(o.data); bm.free()
+    o.rotation_euler = (R90, 0, giro); o.location = loc; bpy.ops.object.transform_apply(location=True, rotation=True); pinta(o, h); return o
+pz = []
+for s in (-1, 1):
+    pz += [arco((s * .064, -.176, .552), .027, .0075, NEGRO, s * -.35)]
+    for k in range(3): pz.append(cono((s * .165, -.185 + k * .004, .468 + (k - 1) * .022), .0028, .0006, .11, 0xe8ddd0, (0, math.radians(s * (90 + (k - 1) * 14)), math.radians(s * -18)), 5))
+boca = bola((0, -.224, .448), (.05, .022, .034), 0x5a1418, 20, 10)
+bm = bmesh.new(); bm.from_mesh(boca.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > .458], context='VERTS'); bm.to_mesh(boca.data); bm.free()
+pz += [boca, bola((0, -.232, .43), (.028, .014, .014), 0xe8707a, 12, 6), caja((0, -.238, .448), (.026, .01, .022), BLANCO, bisel=.004)]
 une('topo_cara', pz, PC)
-une('topo_gafas', [toro((-.07, -.176, .548), .054, .0105, MARCO, (R90, 0, 0)), toro((.07, -.176, .548), .054, .0105, MARCO, (R90, 0, 0)), caja((0, -.18, .556), (.04, .012, .012), MARCO, bisel=.003),
-    caja((-.14, -.09, .565), (.012, .16, .012), MARCO, (0, 0, math.radians(-12))), caja((.14, -.09, .565), (.012, .16, .012), MARCO, (0, 0, math.radians(12)))], PC)
 # casco de minero con visera, nervio y lámpara (blanco: el color lo pone el juego)
 dome = bola((0, -.02, .598), (.192, .192, .13), BLANCO, 32, 16)
 bm = bmesh.new(); bm.from_mesh(dome.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < .597], context='VERTS'); bm.to_mesh(dome.data); bm.free()
 une('topo_casco', [dome, bola((0, -.04, .6), (.218, .236, .017), BLANCO, 32, 8), caja((0, -.02, .718), (.032, .3, .022), BLANCO, bisel=.009), toro((0, -.02, .612), .19, .009, BLANCO, seg=32, men=8)], PC)
-une('topo_lampara', [cono((0, -.212, .685), .044, .03, .05, 0x8a8f96, (R90, 0, 0), 16), bola((0, -.24, .685), (.038, .01, .038), 0xfff2b0, 16, 6), caja((0, -.186, .66), (.03, .03, .05), 0x3a3a3e, bisel=.004)], PC)
+une('topo_lampara', [cono((0, -.2, .672), .062, .05, .05, 0x8a7a5a, (R90, 0, 0), 20), bola((0, -.226, .672), (.052, .014, .052), 0xfff2b0, 20, 8), caja((0, -.17, .64), (.04, .04, .05), 0x3a3a3e, bisel=.004), toro((0, -.02, .616), .192, .013, 0x4a3524, seg=32, men=8)], PC)
 # pañuelo al cuello (blanco: color en el juego); va con el hueso del cuerpo
 une('topo_panuelo', [toro((0, -.015, .425), .166, .032, BLANCO, seg=32, men=10), cono((0, -.172, .37), .07, .004, .12, BLANCO, (math.radians(200), 0, 0), 3)], (0, 0, .09))
 # el pico: mango de madera y cabeza de hierro (origen en la empuñadura; el mango sube por +Z)

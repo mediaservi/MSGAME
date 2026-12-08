@@ -110,11 +110,11 @@
       /* hombros: un pivote con los ejes del modelo (brazo colgando) y, dentro, el hueso girado desde la pose de brazos abiertos */
       const hombro = (n, sg) => { const b = H[n], pv = new T.Object3D(); pv.position.copy(b.position); b.parent.add(pv); pv.add(b); b.position.set(0, 0, 0); b.rotation.set(0, 0, -sg * ABRE); return pv; };
       const cu = H.cuerpo, ca = H.cabeza, bd = hombro('brazoD', -1), bi = hombro('brazoI', 1);
-      const piel = new T.SkinnedMesh(TP.piel.geometry, mb); piel.bind(new T.Skeleton(hs, sk.boneInverses), TP.piel.bindMatrix); g.add(piel);
+      const piel = new T.SkinnedMesh(TP.piel.geometry, mTopo(lz, 0xffffff, 'diffuseColor.rgb*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2)*.32'));   /* pelusa: el pelo se aclara de canto */ piel.bind(new T.Skeleton(hs, sk.boneInverses), TP.piel.bindMatrix); g.add(piel);
       const mk = (n, m, en) => { const x = new T.Mesh(TP['topo_' + n].geometry, m); en.add(x); return x; };
-      mk('cara', mb, ca); mk('gafas', mb, ca);
+      mk('cara', mb, ca);
       if (!o.sinCasco) { mk('casco', mTopo(lz, o.casco === undefined ? elige(CASCOS) : o.casco), ca); mk('lampara', mTopo(lz, 0xffffff, 'diffuseColor.rgb*1.6'), ca); }
-      mk('panuelo', mTopo(lz, o.panuelo === undefined ? elige(PANU) : o.panuelo), cu); g.scale.setScalar(o.esc || 1.5);
+      g.scale.setScalar(o.esc || 1.5);
       const d = g.userData; d.cu = cu; d.ca = ca; d.bi = bi; d.bd = bd; d.md = H.manoD; d.mi = H.manoI; d.piel = piel; d.f = rnd() * 10; d.modo = o.modo || 'quieto'; d.mira = o.mira !== false; d.y0 = null; d.u = 0;
       if (o.pico && TP.pico) { const pk = new T.Mesh(TP.pico.geometry, mb); pk.position.set(-.05, -.17, .05); pk.rotation.set(1.25, 0, 0); pk.scale.setScalar(1.15); bd.add(pk); d.pico = pk; }
       TOPOS.push(g); return g; }
@@ -214,8 +214,8 @@
       en('escalera', 5.75, 5.6, -1.57, 1.7); en('cubo', 3.1, 11.6, 0); en('taburete', 5.3, 6.6, .3); en('mesa', 5.5, 13.5, 1.57); en('olla', 5.5, 13.4, 0, 1.3, .8); en('farol', 5.5, 13.9, 0, 1, .8); en('cajon', 3.6, 13.6, 1.5, 1.2); en('barril', 4.4, 12.2, 0); en('barril', 3.6, 12.3, 1); en('carretilla', 5.7, 12.2, -1.57, 1);
       en('farol', 2.75, 0, 0, 1, 2.3); en('farol', 2.75, 7, 0, 1, 2.3); pu.pon(pt(k, 2.75, 2.62, 0), .5, AMBAR, null, 0, .3); pu.pon(pt(k, 2.75, 2.62, 7), .5, AMBAR, null, 0, .3);
       /* los topos de la estación: despiden al salir y hacen fiesta al llegar */
-      const ts = [[2.45, -3.6, 0xd8452e, 1.55], [3.3, -5.4, 0xf2c230, 1.4], [2.5, -7.2, 0x3a78c9, 1.5], [3.4, -9.3, 0x4caf50, 1.3], [2.6, -11, 0xff8a1e, 1.45]].map(([x, z, c, e]) => { const t = topo({ lz, casco: c, esc: e }); cuelga(g, t, k, x, .04, z, .5); return t; });
-      const tJefe = topo({ lz, casco: 0x3a78c9, panuelo: 0xd8452e, esc: 1.6 }); cuelga(g, tJefe, k, 2.3, .04, .9, .9);
+      const ts = [[3.2, -3.6, 0xd8452e, 1.5], [3.9, -5.4, 0xf2c230, 1.4], [3.1, -7.2, 0x3a78c9, 1.5], [3.9, -9.3, 0x4caf50, 1.3], [3.2, -11, 0xff8a1e, 1.45]].map(([x, z, c, e]) => { const t = topo({ lz, casco: c, esc: e }); cuelga(g, t, k, x, .04, z, .5); return t; });
+      const tJefe = topo({ lz, casco: 0x3a78c9, panuelo: 0xd8452e, esc: 1.6 }); cuelga(g, tJefe, k, 3.3, .04, -1.2, .7);   /* apartado de la vagoneta: antes quedaba pegado a la cámara */
       L.cierra(); A.cierra(); pu.cierra();
       let tCamp = 0, fiesta = 0;
       vive(g, (dt, st, t) => { aspas.rotation.z -= dt * 1.7; const sale = st.s < 40 && st.t > .2, llega = st.s > 1105; ts.forEach((o, i) => { o.userData.modo = llega ? 'salta' : sale ? (i % 2 ? 'saluda' : 'salta') : 'quieto'; }); tJefe.userData.modo = llega || sale ? 'saluda' : 'quieto';
