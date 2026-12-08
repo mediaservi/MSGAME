@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v43.6
+- OnRide · **carteles oficiales** de los cinco viajes propios: VULKAN, MADMINE, WILD WATERS, CYBERTRIP y MEVI SKY. Estilo común de película de animación, con Mevi en su asiento junto al tuyo, el vehículo de cada viaje y el título en letras temáticas.
+  - Sustituyen a las miniaturas dibujadas por código en las tarjetas del menú y en el menú de las gafas (versión horizontal, 1280×720).
+  - El subtítulo de cada viaje sigue saliendo de la app, en español, inglés y catalán.
+  - Se guardan para el modo sin conexión.
+
 ## v43.5
 - OnRide · **VULKAN**, sonido rehecho tras escucharlo en las gafas (medido segundo a segundo en el viaje real):
   - **La música ya no desaparece**: los ruidos graves del propio viaje (retumbo, volcán, mar) sonaban más fuerte que ella y la tapaban; ahora van unos 6 dB por debajo y sin subgrave, y la música sale por su propio camino, sin que ningún efecto la agache.

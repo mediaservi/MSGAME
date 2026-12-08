@@ -326,7 +326,9 @@ function pinta(){
   mis.forEach((v,i)=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" alt="" src="${v.mp4?'../juegos/caratulas/onride.webp':'https://i.ytimg.com/vi/'+esc(v.yt)+'/hqdefault.jpg'}"><div class="info"><h3>${t('mio')} ${i+1}</h3><p>${esc(fmtTxt(v.formato)||t('plano'))}</p></div>`;b.onclick=()=>monta({nombre:t('mio'),parque:'',videos:[v]},v);m.appendChild(b);});
 }
 /* la miniatura de un viaje 3D puede llegar como texto (data:) o como lienzo */
-function posterURL(m){if(m.png!==undefined)return m.png;try{m.png=typeof m.poster==='string'?m.poster:m.poster.toDataURL('image/jpeg',.85);}catch(e){m.png='';}return m.png;}
+/* v43.6 · carteles oficiales de los viajes propios (pantalla y menú de gafas) */
+const CARTEL={volcan:'vulkan',madmine:'madmine',wildwaters:'wildwaters',cybertrip:'cybertrip',mevisky:'mevisky'};
+function posterURL(m){if(m.png!==undefined)return m.png;if(CARTEL[m.id])return m.png='../packs/onride/carteles/'+CARTEL[m.id]+'-h.webp?v=43.6';try{m.png=typeof m.poster==='string'?m.poster:m.poster.toDataURL('image/jpeg',.85);}catch(e){m.png='';}return m.png;}
 /* v40.9 · viaje 3D en pantalla completa: arrastrar para mirar, música ONRIDE FM, pausa, centrar, otra vez y salir */
 let MUNDO=null;
 function abreMundo(m){if(!window.ORXR||!ORXR.mundo)return;cierraMundo();
