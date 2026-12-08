@@ -121,22 +121,28 @@ def build():
     for sx in (-1, 1): box(.05, .1, .05, (sx * .3, -1.1, -.9), mat=acero, bev=.006, w=.5)
 
     # ---------------- máscara tiki grande en el morro (talla de madera), entre los faros
-    my = 1.52; mz = -.61; TI = -.1; MS_ = 1.3
-    def tk(dx, dz, sx_, sz_, mat_, dy=0, ry=0, bev=.012, th=.04):
-        return box(sx_ * MS_, th, sz_ * MS_, (dx * MS_, my + dy - dz * MS_ * math.tan(-TI), mz + dz * MS_), (TI, ry, 0), mat_, bev=bev, seg=2, name='tiki', w=1.1)
-    prism([(a_ * MS_, b_ * MS_) for a_, b_ in [(-.125, -.235), (.125, -.235), (.165, -.06), (.16, .19), (.1, .245), (-.1, .245), (-.16, .19), (-.165, -.06)]], .07, (0, my - .02, mz), (TI, 0, 0), talla, bev=.016, name='tiki_base', w=1.0)
-    for kx in range(3): tk(0, .215 - kx * .028, .2 - kx * .0, .012, talla2, .026, 0, .003, .03)      # surcos de la frente
-    for sx in (-1, 1):
-        tk(sx * .078, .105, .17, .058, talla, .04, sx * .36, .016, .07)                               # cejas en uve (enfadado)
-        tk(sx * .078, .05, .1, .04, casco, .028, sx * .36, .01, .03)                                  # ojos hundidos
-        tk(sx * .072, .05, .035, .022, lente, .034, sx * .36, .006, .03)
-        tk(sx * .135, -.07, .018, .16, talla2, .026, sx * -.12, .004, .03)                            # surcos de las mejillas
-        tk(sx * .108, -.06, .014, .12, talla2, .026, sx * -.12, .004, .03)
-    prism([(a_ * MS_, b_ * MS_) for a_, b_ in [(-.05, -.075), (.05, -.075), (.028, .085), (-.028, .085)]], .08, (0, my + .028, mz - .013), (TI, 0, 0), talla, bev=.016, name='tiki_nariz', w=1.0)
-    tk(0, -.15, .2, .1, casco, .022, 0, .014)                                                         # boca abierta
-    for kx in range(4): tk(-.066 + kx * .044, -.118, .036, .042, crema, .036, 0, .007, .03)
-    for kx in range(4): tk(-.066 + kx * .044, -.182, .036, .042, crema, .036, 0, .007, .03)
-    tk(0, -.222, .17, .03, talla, .03, 0, .01, .05)                                                   # barbilla
+    def mascara(my, mz, TI, MS_, x0=0.0, gira=False):
+        n0 = len(OBJS)
+        def tk(dx, dz, sx_, sz_, mat_, dy=0, ry=0, bev=.012, th=.04):
+            return box(sx_ * MS_, th, sz_ * MS_, (dx * MS_, my + dy - dz * MS_ * math.tan(-TI), mz + dz * MS_), (TI, ry, 0), mat_, bev=bev, seg=2, name='tiki', w=1.1)
+        prism([(a_ * MS_, b_ * MS_) for a_, b_ in [(-.125, -.235), (.125, -.235), (.165, -.06), (.16, .19), (.1, .245), (-.1, .245), (-.16, .19), (-.165, -.06)]], .07, (0, my - .02, mz), (TI, 0, 0), talla, bev=.016, name='tiki_base', w=1.0)
+        for kx in range(3): tk(0, .215 - kx * .028, .2 - kx * .0, .012, talla2, .026, 0, .003, .03)      # surcos de la frente
+        for sx in (-1, 1):
+            tk(sx * .078, .105, .17, .058, talla, .04, sx * .36, .016, .07)                               # cejas en uve (enfadado)
+            tk(sx * .078, .05, .1, .04, casco, .028, sx * .36, .01, .03)                                  # ojos hundidos
+            tk(sx * .072, .05, .035, .022, lente, .034, sx * .36, .006, .03)
+            tk(sx * .135, -.07, .018, .16, talla2, .026, sx * -.12, .004, .03)                            # surcos de las mejillas
+            tk(sx * .108, -.06, .014, .12, talla2, .026, sx * -.12, .004, .03)
+        prism([(a_ * MS_, b_ * MS_) for a_, b_ in [(-.05, -.075), (.05, -.075), (.028, .085), (-.028, .085)]], .08, (0, my + .028, mz - .013), (TI, 0, 0), talla, bev=.016, name='tiki_nariz', w=1.0)
+        tk(0, -.15, .2, .1, casco, .022, 0, .014)                                                         # boca abierta
+        for kx in range(4): tk(-.066 + kx * .044, -.118, .036, .042, crema, .036, 0, .007, .03)
+        for kx in range(4): tk(-.066 + kx * .044, -.182, .036, .042, crema, .036, 0, .007, .03)
+        tk(0, -.222, .17, .03, talla, .03, 0, .01, .05)                                                   # barbilla
+        if gira or x0:
+            Mx = Matrix.Translation((x0, my, 0)) @ (Matrix.Rotation(PI, 4, 'Z') if gira else Matrix.Identity(4)) @ Matrix.Translation((0, -my, 0))
+            for o in OBJS[n0:]: o.matrix_world = Mx @ o.matrix_world
+    mascara(1.52, -.61, -.1, 1.3)
+    # Josep 08-12 11:17: ninguna máscara de cara al pasajero (solo la tallada del morro)
     # faros grandes con corona de hierba
     for sx in (-1, 1):
         c = (sx * .40, 1.48, -.70)
@@ -200,7 +206,7 @@ def build():
 
     # ---------------- antorchas tiki (llamas = piezas móviles)
     # Josep 08-12: sin antorchas delante (solo las dos de atrás; conservan los nombres llama2 y llama3)
-    tor = [(-(HW + .12), -1.0, .40), ((HW + .12), -1.0, .40)]
+    tor = []   # Josep 08-12 11:17: el vehículo no lleva ninguna antorcha
     for i, (x, y, z) in enumerate(tor, 2):
         base = -.40
         bamboo([(x - math.copysign(.06, x), y, base), (x, y, z - .1)], .017, cana, n=8, node=.2, name='antorcha_palo', w=1.2)

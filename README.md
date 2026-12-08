@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v45.5 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v45.6 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v45.5)
+## Cambios de la versión actual (v45.6)
 
-- OnRide · **los rótulos de las estaciones llevan el logo de cada viaje** en lugar de letras escritas: el pórtico y los carteles de MADMINE, el rótulo tallado de VULKAN, el de WILD WATERS, la puerta de neón de CYBERTRIP y el cartel del hangar de MEVI SKY.
+- OnRide: el buggy de **VULKAN** sale limpio, sin antorchas ni máscaras sobre el capó de cara al pasajero.
+- (v45.5) OnRide · **los rótulos de las estaciones llevan el logo de cada viaje** en lugar de letras escritas: el pórtico y los carteles de MADMINE, el rótulo tallado de VULKAN, el de WILD WATERS, la puerta de neón de CYBERTRIP y el cartel del hangar de MEVI SKY.
 - (v45.4) OnRide · **MEVI SKY**: Mevi va sentada en el asiento amarillo de al lado con su arnés (sin la sillita roja), con sus colores bien, y las pompas de jabón ya suenan.
 - (v45.3) OnRide · **VULKAN**, todo apoyado en el suelo: la grava de la vía es un terraplén que baja hasta tocar tierra, con caballetes de madera donde hay vacío; sin la franja de camino bajo la vía en la isla; cuadros de madera, barriles y cajas asentados en el suelo real.
 - (v45.2) OnRide · **MADMINE**: topos como los del cartel (pelaje, mofletes, ojos risueños, bigotes y manos con dedos), el topo del andén ya no queda pegado a la vagoneta, Mevi se ve sentada a tu lado y en la llegada ya no suena el ukelele.
