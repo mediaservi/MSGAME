@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v47.8
+- OnRide · **MADMINE**: segunda pasada a la vagoneta para parecerse más a la de su cartel: caja más alta, marco y tubos de acero gris con óxido, y cojines gordos de cuero con capitoné y botones de latón, con el respaldo asomando por encima de la caja.
+
 ## v47.7
 - OnRide · **VULKAN**, más ligero para las gafas (de 0,8-1,2 millones de triángulos por fotograma a 0,26-0,67 según el tramo, sin cambiar lo que se ve):
   - Raíles y traviesas: solo se dibuja el tramo cercano (antes, los 1.943 m enteros en cada fotograma).

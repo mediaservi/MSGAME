@@ -88,7 +88,7 @@ def build():
 
     # ---------------- costados: tres tramos (delantero, puerta baja, trasero) con tablones horizontales abiertos hacia fuera
     def xs(z): return HW + (z - FL) * math.tan(INC)     # media anchura a la altura z
-    ZT = -.36; ZD = -.64
+    ZT = -.27; ZD = -.52
     tramos = [(.50, Y1, ZT), (-.02, .50, ZD), (Y0, -.02, ZT)]
     for sx in (-1, 1):
         for (ya, yb, zt) in tramos:
@@ -106,10 +106,10 @@ def build():
         for i in range(len(P) - 1):
             for j in range(4): j2 = (j + 1) % 4; fs.append((i * 4 + j, i * 4 + j2, (i + 1) * 4 + j2, (i + 1) * 4 + j))
         fs.append((0, 1, 2, 3)); e = (len(P) - 1) * 4; fs.append((e + 3, e + 2, e + 1, e))
-        o = mk('marco', vs, fs, iron, sharp=35)
+        o = mk('marco', vs, fs, steel, sharp=35)
         bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bmesh.ops.bevel(bm, geom=[e_ for e_ in bm.edges if e_.calc_length() > .0], offset=.004, segments=1, affect='EDGES'); bm.to_mesh(o.data); bm.free()
         rivets([P[i] + Vector((0, 0, .016)) for i in range(2, len(P) - 2, 3)], (0, 0, 1), .009, iron)
-        pipe([cap(-.26, ZT + .0, .05), cap(-.26, ZT + .075, .05), cap(-.035, ZT + .075, .05), cap(-.035, ZD + .03, .05), cap(.515, ZD + .03, .05), cap(.515, ZT + .075, .05), cap(.74, ZT + .075, .05), cap(.74, ZT + .0, .05)], .02, .06, iron, n=10, fn=6, name='tubo_puerta', w=1.2)
+        pipe([cap(-.26, ZT + .0, .05), cap(-.26, ZT + .075, .05), cap(-.035, ZT + .075, .05), cap(-.035, ZD + .03, .05), cap(.515, ZD + .03, .05), cap(.515, ZT + .075, .05), cap(.74, ZT + .075, .05), cap(.74, ZT + .0, .05)], .022, .06, steel, n=10, fn=6, name='tubo_puerta', w=1.2)
         # flejes verticales por fuera y por dentro, con remaches
         for (y, zt) in [(Y0 + .09, ZT), (-.11, ZT), (.07, ZD), (.41, ZD), (.59, ZT), (Y1 - .09, ZT)][:4] + [(.58, ZT), (Y1 - .07, ZT)]:
             h = zt - FL + .07; zc = FL - .05 + h / 2
@@ -133,7 +133,7 @@ def build():
         h = zt - FL; n = 3; ph = h / n
         for k in range(n):
             zc = FL + ph * (k + .5); box(2 * xs(zc) + .08, .04, ph - .005, (0, y + sg * .0, zc), mat=wood, bev=.005, name='frente')
-        box(2 * xs(zt) + .11, .07, .028, (0, y, zt + .012), mat=iron, bev=.005, name='marco_frente')
+        box(2 * xs(zt) + .11, .07, .028, (0, y, zt + .012), mat=steel, bev=.005, name='marco_frente')
         rivets([(x, y, zt + .028) for x in [-.56 + 1.12 * j / 9 for j in range(10)]], (0, 0, 1), .009, iron)
         for sx in (-1, 1):   # cantoneras
             zc = (FL + zt) / 2
@@ -160,13 +160,13 @@ def build():
     rivets([(x, .118, z) for x in (-.5, -.02, .02, .5) for z in (-.80, -.82)], (0, 1, 0), .009, iron)
     RB = math.radians(11)   # respaldo inclinado
     for sx in (-1, 1):
-        cushion(.535, .50, .085, (sx * .275, -.165, SB + .045), mat=leather, r=.035, puff=.02, name='asiento', w=1.2)
-        cushion(.535, .09, .50, (sx * .275, -.47 - .0, -.47), (RB, 0, 0), leather, r=.035, puff=.022, name='respaldo', w=1.2)
+        cushion(.535, .50, .11, (sx * .275, -.165, SB + .055), mat=leather, r=.05, puff=.045, name='asiento', w=1.2)
+        cushion(.535, .12, .58, (sx * .275, -.47, -.42), (RB, 0, 0), leather, r=.05, puff=.045, name='respaldo', w=1.2)
         # botones de capitoné
-        rivets([(sx * .275 + dx, -.165 + dy, SB + .1) for dx in (-.15, 0, .15) for dy in (-.14, 0, .14)], (0, 0, 1), .012, leather)
-        rivets([(sx * .275 + dx, -.408 - dz * math.tan(RB), -.47 + dz) for dx in (-.15, 0, .15) for dz in (-.14, 0, .14)], (0, 1, 0), .012, leather)
-    box(2 * HW + .02, .035, .60, (0, -.535, -.48), (RB, 0, 0), wood, bev=.006, name='tabla_respaldo')
-    tube([(-.60, -.565, -.205), (.60, -.565, -.205)], .022, iron, n=10, name='remate_respaldo')
+        rivets([(sx * .275 + dx, -.165 + dy, SB + .112 + .03 * (1 - (dx / .15) ** 2 * .5 - (dy / .14) ** 2 * .5)) for dx in (-.15, 0, .15) for dy in (-.14, 0, .14)], (0, 0, 1), .013, brass)
+        rivets([(sx * .275 + dx, -.398 - (dz + .05) * math.tan(RB) + .03 * (1 - (dx / .15) ** 2 * .5 - (dz / .17) ** 2 * .5), -.42 + dz) for dx in (-.15, 0, .15) for dz in (-.17, 0, .17)], (0, 1, 0), .013, brass)
+    box(2 * HW + .02, .035, .66, (0, -.545, -.45), (RB, 0, 0), wood, bev=.006, name='tabla_respaldo')
+    tube([(-.60, -.61, -.13), (.60, -.61, -.13)], .022, steel, n=10, name='remate_respaldo')
 
     # ---------------- barra de regazo (pieza móvil: gira en las bisagras de los costados)
     BZ = -.43; BY = .36; hx = xs(-.70) - .035; hinge = (0, .60, -.74)
