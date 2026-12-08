@@ -86,11 +86,25 @@ def build():
     ev = [dict(e, a=round(float(e['a']), 1), b=round(float(e['b']), 1)) for e in ev]
     return dict(L=float(L), paso=PASO, P=np.round(P, 3).tolist(), F=np.round(F, 4).tolist(), U=np.round(U, 4).tolist(), V=np.round(V, 3).tolist(), zona=Z.tolist(), suelo=np.round(suelo, 2).tolist(),
                 sinvia=[[ev[4]['a'] + 3, ev[4]['b'] - 3], [sB0 - 1.75, sB1 + 1.75]], ev=ev, hall=CAV, sol=[-0.30, 0.74, 0.60], mar=MAR_Y, mesa=MESA_Z, alto=Y_ALTO, asc=dict(x=float(PA[-1, 0]), z=float(PA[-1, 2]), y0=float(yb), y1=float(yt), f=np.round(f0, 4).tolist()))
+def cierra(R, K=30):
+    """Empalma el final con el principio: la recta de llegada se alarga hasta el punto de salida (el paso de esas muestras cambia un 1 %)."""
+    P = np.array(R['P']); d = float(np.linalg.norm(P[-1] - P[0])); extra = int(round(d / R['paso']))
+    if extra < 1: return R
+    n = K + extra; nuevo = [(P[-K] + (P[0] - P[-K]) * i / (n - 1)).round(3).tolist() for i in range(n)]
+    for k in ('F', 'U', 'zona', 'suelo', 'cielo', 'sombra'):
+        if k in R: R[k] = R[k] + [R[k][-1]] * extra
+    R['P'] = R['P'][:-K] + nuevo; N = len(R['P']); L = (N - 1) * R['paso']; R['L'] = float(L)
+    S = np.arange(N) * R['paso']; V = np.array(R['V'] + [R['V'][-1]] * extra); fin = S > L - 26; V[fin] = np.minimum(7.5, .9 + (L - S[fin]) / 26 * 6.6); V[-1] = .5; R['V'] = np.round(V, 3).tolist()
+    for e in R['ev']:
+        if e['t'] == 'llegada': e['b'] = float(L)
+    return R
 if __name__ == '__main__':
     R = build(); f = os.path.join(SAL, 'ruta.json')
     if os.path.exists(f):                                             # la luz en el asiento la añade cueva.py: se conserva si la vía no ha cambiado de sitio
         A = json.load(open(f))
-        if 'cielo' in A and len(A['cielo']) == len(R['V']) and np.abs(np.array(A['P']) - np.array(R['P'])).max() < .01: R['cielo'] = A['cielo']; R['sombra'] = A['sombra']
+        n = len(R['V'])
+        if 'cielo' in A and len(A['cielo']) >= n and np.abs(np.array(A['P'][:n - 40]) - np.array(R['P'][:n - 40])).max() < .01: R['cielo'] = A['cielo'][:n]; R['sombra'] = A['sombra'][:n]
+    R = cierra(R)
     json.dump(R, open(f, 'w'), separators=(',', ':'))
     V = np.array(R['V']); t = np.concatenate([[0], np.cumsum(PASO / np.maximum(.08, (V[1:] + V[:-1]) / 2))]); S = np.arange(len(V)) * PASO
     print('L', round(R['L']), 'm · duración', round(t[-1], 1), 's · vmax', V.max().round(1))

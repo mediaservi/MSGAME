@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v43.2 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v43.3 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v43.2)
-- OnRide: en el **menú de las gafas** el cartel de cada viaje 3D se ve entero (antes se recortaba por abajo) y la etiqueta «3D · VR» ya no tapa su rótulo; las descripciones de los viajes son cortas y en mayúsculas.
+## Cambios de la versión actual (v43.3)
+- OnRide · **MADMINE**: la vía queda empalmada en la estación (circuito cerrado de verdad) y los topos mineros son nuevos, de una sola pieza con esqueleto y cascos de ocho colores.
+- (v43.2) OnRide: en el **menú de las gafas** el cartel de cada viaje 3D se ve entero (antes se recortaba por abajo) y la etiqueta «3D · VR» ya no tapa su rótulo; las descripciones de los viajes son cortas y en mayúsculas.
 - OnRide: **la música y los efectos callan** al ocultar la pestaña, al cerrar la página y al quitarse las gafas (el viaje se pausa y sigue donde estaba al volver), y al salir de un viaje o de las gafas no queda nada sonando.
 - (v43.1) OnRide · **VULKAN** retocado tras la prueba en gafas: Mevi sin manchas ni tirones, **dos máscaras tiki en el capó** del buggy (sin las antorchas de delante), barriles, postes, tallas y rocas apoyados en el suelo, guacamayos más escasos y variados, y sonido nivelado con rodar sobre el raíl, chapuzones, guacamayos y murciélagos grabados.
 - (v43.0) OnRide: nuevo viaje **CYBERTRIP** («LA CIUDAD DE NEÓN», 3 min 21 s), en moto a reacción con sidecar y Mevi a tu lado, en circuito cerrado: terminal con cuenta atrás y lanzamiento por un tubo de anillos, picado a la avenida de rótulos, plaza con el globo holográfico y un dragón de neón que te sobrevuela, mercado de farolillos con robots que saludan y bailan, taller con un robot gigante que te sigue con la cabeza, portal al ciberespacio, bahía con medusas luminosas, peces que saltan por encima y fuegos artificiales, y subida en hélice a la megatorre. Con música propia y efectos de la biblioteca.

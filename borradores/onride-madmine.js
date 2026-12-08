@@ -7,7 +7,8 @@
                   luz del cielo y del sol en el asiento, tramos sin vía (salto y ascensor) y eventos
      mina.glb     terreno troceado (e_* exterior · t_* galerías por tramo · c_* caverna); color de vértice: r oclusión · g cielo visible · b caverna · a sol
      props.json   atrezo colocado sobre la roca (gemas, cristales, setas, estalactitas, faroles, entibado) y el suelo bajo la vía
-     atrezo.glb   modelos CC0 simplificados y los personajes (topos mineros)
+     atrezo.glb   modelos CC0 simplificados
+     topo.glb     el topo minero: piel de una pieza con esqueleto, casco, gafas, pañuelo y pico
      tex/         texturas: <nombre>_1 color · <nombre>_2 normal XY + rugosidad
 
    Este archivo es el motor (terreno, cielo, luz, vía, vagoneta, Mevi, gálibo, sonido). El decorado y las escenas van en onride-madmine-escenas.js, que se carga solo.
@@ -15,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '42.1';
+  const VER = '43.3';
   const GEMA = [0x34e8ff, 0xff4fd8, 0xffb42a, 0x5dff8a];
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.1, delante: 1.7 };
@@ -225,7 +226,7 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
       if (!T.GLTFLoader) await guion('lib/gltf.js');
       if (!T.KTX2Loader) await guion('lib/ktx2.js?v=' + VER); if (fin) return;
       rProp = op.R ? null : new T.WebGLRenderer(); KL = new T.KTX2Loader().setTranscoderPath(raiz + 'lib/basis/').detectSupport(op.R || rProp); cuandoKL.splice(0).forEach(f => f());
-      const [ruta, props, gl, atr] = await Promise.all([fetch(B + 'ruta.json' + q).then(r => r.json()), fetch(B + 'props.json' + q).then(r => r.json()), glb('mina.glb'), glb('atrezo.glb', true),
+      const [ruta, props, gl, atr, tpo] = await Promise.all([fetch(B + 'ruta.json' + q).then(r => r.json()), fetch(B + 'props.json' + q).then(r => r.json()), glb('mina.glb'), glb('atrezo.glb', true), glb('topo.glb', true),
         window.MADMINE_ESCENAS ? 0 : guion('borradores/onride-madmine-escenas.js' + q).catch(e => console.warn('escenas', e))]);
       if (fin) return; R = prepara(T, ruta); PR = props; const P = R.P, N = R.N, E = R.E;
       UL.uSol.value.fromArray(R.sol || [-.3, .74, .6]).normalize();
@@ -313,7 +314,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         const cabs = aV.malla(std('viga', { luz: [.8, .8, .25] })); cabs.frustumCulled = false; geos.push(cabs.geometry); W.add(cabs); W.userData.caballetes = cabs; }
 
       /* ---------- las escenas (decorado, personajes, historias) ---------- */
-      const ctx = { T, W, C, R, E, P, K, VER, B, q, raiz, props, atrezo: atr, GEMA, GALIBO, OJO, OX, hazAcum: () => hazAcum(T), ilum, std, tex, luzGeo, lzDe, geos, mats, tira, UL, chispa, lamparas,
+      const ctx = { T, W, C, R, E, P, K, VER, B, q, raiz, props, atrezo: atr, topo: tpo, GEMA, GALIBO, OJO, OX, hazAcum: () => hazAcum(T), ilum, std, tex, luzGeo, lzDe, geos, mats, tira, UL, chispa, lamparas,
         get SN() { return SN; }, get mevi() { return MV; }, terreno: gl.scene,
         /* punto del mundo a partir de la vía: s (m), a la derecha (+) o izquierda (−), por encima del raíl y hacia delante */
         en(s, lado, alto, av) { const i = cl(Math.round(s / R.paso), 0, N - 1); return P[i].clone().addScaledVector(R.L[i], lado || 0).addScaledVector(R.U[i], alto || 0).addScaledVector(R.F[i], av || 0); },
