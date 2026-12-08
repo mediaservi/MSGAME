@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v48.3
+- OnRide · **VULKAN**: los dos grandes tikis de su cartel ya están en el viaje. Dos tótems de casi 6 m tallados como los del cartel (corona con escudo, ceño en V, ojos rasgados que arden, boca abierta con dos filas de dientes, barba y manos sobre la barriga), uno a cada lado de la vía en la subida de cara al volcán en erupción, con lava a sus pies, bloques de basalto y antorchas a los lados. Las tallas que ya había por el recorrido siguen en su sitio.
+
 ## v48.2
 - OnRide · **sonido real** del Buzón FX en cinco viajes (43 grabaciones, sin graves bajo 100 Hz y al menos 6 dB por debajo de la música): **MEVI SKY** (ballena, quemador, viento, campanas, arcoíris, nube, cascada, molino, granja, conejos, ruedas, niños y pompas), **CYBERTRIP** (club, vítores, coches voladores, láser, humo, androides, recreativos, comidas, gaviotas, surtidores, neón y ciudad), **HOLIDAY WORLD** (música propia de la mansión, San Valentín, San Patricio y la cosecha; órgano, bruja, caldero, puerta mágica, cascabeles, pájaros, banquete y fuegos), **WILD WATERS** (música pirata en la gruta del tesoro y el kraken, goteo y carcajada) y **MADMINE** (banjo al llegar a la estación).
 
