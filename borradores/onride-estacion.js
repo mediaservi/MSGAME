@@ -420,6 +420,21 @@
       /* la consola y el operador se mueven juntos a lo largo del andén */
       for (const dz of [0, -.5, .5, -1, 1, -1.5, 1.5, -2]) { if (performance.now() - t0 > 400) break; const zc = PL.consola[1] + dz; if (!ocupado(PL.consola[0], zc, .42) && !ocupado(PL.operador[0], zc - .05, .22)) { con.position.z = zc; if (OP) pon(OP, PL.operador[0], zc - .05, OP.raiz.rotation.y); PL.consola[1] = zc; break; } }
       if (window.ORDEBUG) console.log('EST huecos', objs.length, Math.round(performance.now() - t0) + ' ms'); }
+    /* v47.9 · menos llamadas de dibujo: dentro de cada grupo, las piezas fijas de matcap opaco con el mismo color se funden en una sola malla
+       (barandillas, postes, consola, semáforo, arco, hojas de las puertas…). Lo que se mueve sigue moviéndose: se funde dentro de su propio grupo. Mismo aspecto. */
+    (function fusiona() { const mueve = new Set([campana, banderin].filter(Boolean)), mI = new T.Matrix4(), nM = new T.Matrix3();
+      const grupos = []; E.traverse(o => { if (o.isGroup || o === E) grupos.push(o); });
+      grupos.forEach(g => { const por = new Map();
+        g.children.forEach(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || mueve.has(o) || !o.visible) return; const m = o.material, ge = o.geometry;
+          if (!m || (m.type !== 'MeshMatcapMaterial' && m.type !== 'MeshBasicMaterial') || m.transparent || m.map || !ge.index || !ge.attributes.normal || !ge.attributes.uv) return;
+          const k = m.type === 'MeshBasicMaterial' ? m.uuid : m.color.getHexString() + '|' + m.side + '|' + (m.matcap && m.matcap.uuid);   /* el básico solo con su mismo material (algunos cambian de color: luces) */ if (!por.has(k)) por.set(k, []); por.get(k).push(o); });
+        por.forEach(L => { if (L.length < 2) return; let nv = 0, ni = 0; L.forEach(o => { nv += o.geometry.attributes.position.count; ni += o.geometry.index.count; });
+          const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let v0 = 0, i0 = 0; const v = new T.Vector3();
+          L.forEach(o => { o.updateMatrix(); mI.copy(o.matrix); nM.getNormalMatrix(mI); const ga = o.geometry.attributes, n = ga.position.count;
+            for (let i = 0; i < n; i++) { v.fromBufferAttribute(ga.position, i).applyMatrix4(mI); pos.set([v.x, v.y, v.z], (v0 + i) * 3); v.fromBufferAttribute(ga.normal, i).applyMatrix3(nM).normalize(); nor.set([v.x, v.y, v.z], (v0 + i) * 3); uv[(v0 + i) * 2] = ga.uv.getX(i); uv[(v0 + i) * 2 + 1] = ga.uv.getY(i); }
+            const ix = o.geometry.index; for (let i = 0; i < ix.count; i++) idx[i0 + i] = ix.getX(i) + v0; v0 += n; i0 += ix.count; g.remove(o); o.geometry.dispose(); });
+          const gm = geo(new T.BufferGeometry()); gm.setAttribute('position', new T.BufferAttribute(pos, 3)); gm.setAttribute('normal', new T.BufferAttribute(nor, 3)); gm.setAttribute('uv', new T.BufferAttribute(uv, 2)); gm.setIndex(new T.BufferAttribute(idx, 1)); gm.computeBoundingSphere();
+          const fm = new T.Mesh(gm, L[0].material); fm.name = 'est-fundida'; g.add(fm); }); }); })();
     const M = {
       G, E,
       coloca(seat) { G.matrix.copy(seat); G.matrix.decompose(G.position, G.quaternion, G.scale); G.matrixAutoUpdate = true; E.position.set(-tm.ox, tm.suelo, 0); G.visible = true; iniciado = true; colocado = false; },
