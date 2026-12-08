@@ -181,7 +181,7 @@ escribe(d, {'titulo': 'MEVI SKY', 'vol': .75,
   'tramos': [dict(caf, en=106, t='Morning Coffee', a='Mickeyscat')],
   'outro': dict(out, t='Morning Coffee', a='Mickeyscat'), 'creditos': CR})
 
-# ---------------- CYBERTRIP (sin viaje todavía) ----------------
+# ---------------- CYBERTRIP (desde la v43.8 su musica.json lleva "manual": los tiempos los pone fuentes/onride-cybertrip/musica.py) ----------------
 d = os.path.join(P, 'cybertrip/musica')
 x, g = carga(fuente('CYBERTRIP', 'abstract-powerful-intro'), MUS); a = recorta_silencio(x)
 intro = pista(d, 'intro.m4a', fundido(x[int(a * SR):int(21.5 * SR)], sal=1.2), 128, t='Abstract Powerful Intro', a='SoulProdMusic')

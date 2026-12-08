@@ -38,7 +38,7 @@
    "en": 11.4,
    "vol": 0.6,
    "o": "buzón FX",
-   "nota": "carga del tubo de lanzamiento (sale en 15,7)"
+   "nota": "carga del tubo de lanzamiento (sale en 15,6)"
   },
   {
    "f": "fx-whoosh.m4a",
@@ -49,24 +49,109 @@
    "nota": "lanzamiento"
   },
   {
+   "f": "fx-ooh.m4a",
+   "dur": 1.916,
+   "en": 43.4,
+   "vol": 0.5,
+   "nota": "entras en el club"
+  },
+  {
+   "f": "fx-laser.m4a",
+   "dur": 2.382,
+   "en": 45.2,
+   "vol": 0.3,
+   "nota": "láseres del club"
+  },
+  {
+   "f": "fx-pop.m4a",
+   "dur": 0.104,
+   "en": 46.6,
+   "vol": 0.4,
+   "nota": "confeti"
+  },
+  {
+   "f": "fx-laser.m4a",
+   "dur": 2.382,
+   "en": 48.4,
+   "vol": 0.3
+  },
+  {
+   "f": "fx-pop.m4a",
+   "dur": 0.104,
+   "en": 49.6,
+   "vol": 0.4
+  },
+  {
+   "f": "fx-carga.m4a",
+   "dur": 4.388,
+   "en": 49.2,
+   "vol": 0.45,
+   "o": "buzón FX",
+   "nota": "carga del segundo lanzamiento (sale del club en 53,5)"
+  },
+  {
+   "f": "fx-whoosh.m4a",
+   "dur": 1.757,
+   "en": 53.4,
+   "vol": 0.7,
+   "o": "buzón FX",
+   "nota": "segundo lanzamiento"
+  },
+  {
+   "f": "fx-whoosh.m4a",
+   "dur": 1.757,
+   "en": 82.3,
+   "vol": 0.45,
+   "o": "buzón FX",
+   "nota": "entra en el megabloque"
+  },
+  {
    "f": "fx-portal.m4a",
    "dur": 1.97,
-   "en": 112.0,
+   "en": 119.6,
    "vol": 0.6,
    "nota": "entra en el portal"
   },
   {
    "f": "fx-whoosh.m4a",
    "dur": 1.757,
-   "en": 124.9,
+   "en": 126.5,
    "vol": 0.7,
    "o": "buzón FX",
    "nota": "sale del ciberespacio"
   },
   {
+   "f": "fx-chapuzon.m4a",
+   "dur": 0.65,
+   "en": 130.7,
+   "vol": 0.5,
+   "nota": "salta un tiburón"
+  },
+  {
+   "f": "fx-chapuzon.m4a",
+   "dur": 0.65,
+   "en": 133.3,
+   "vol": 0.5,
+   "nota": "salta un tiburón"
+  },
+  {
+   "f": "fx-chapuzon.m4a",
+   "dur": 0.65,
+   "en": 136.2,
+   "vol": 0.5,
+   "nota": "salta un tiburón"
+  },
+  {
+   "f": "fx-chapuzon.m4a",
+   "dur": 0.65,
+   "en": 138.9,
+   "vol": 0.5,
+   "nota": "salta un tiburón"
+  },
+  {
    "f": "../../fx/fx-frenos.m4a",
    "dur": 4.5,
-   "en": 189.6,
+   "en": 185.5,
    "vol": 0.4,
    "o": "buzón FX"
   },
@@ -87,10 +172,23 @@
    ],
    "f": "amb-gentio.m4a",
    "dur": 10.5,
-   "desde": 52,
-   "hasta": 92,
-   "vol": 0.3,
-   "nota": "plaza y mercado"
+   "desde": 42.6,
+   "hasta": 54,
+   "vol": 0.42,
+   "nota": "el club"
+  },
+  {
+   "lazo": [
+    0,
+    10.5
+   ],
+   "f": "amb-gentio.m4a",
+   "dur": 10.5,
+   "desde": 58,
+   "hasta": 98,
+   "vol": 0.26,
+   "nota": "plaza, megabloque y mercado"
   }
- ]
+ ],
+ "manual": true
 }

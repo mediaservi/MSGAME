@@ -1,18 +1,42 @@
 # OnRide · CYBERTRIP — cómo está hecho
 
-Todo el viaje se genera por código al abrirlo (≈ 0,2 s de montaje); no hay modelos ni texturas que descargar, salvo la moto (`packs/onride/vehiculos/cybertrip/`) y la música.
+La ciudad se genera por código al abrir el viaje (≈ 0,2 s de montaje). Aparte llegan la moto (`packs/onride/vehiculos/cybertrip/`), la música y, desde la v44.1, los modelos de `packs/onride/cybertrip/modelos/` (2,6 MB): si no cargan, quedan los robots, coches y peces sencillos.
 
 | Archivo | Qué es |
 |---|---|
-| `borradores/onride-cybertrip.js` | Todo el viaje: recorrido, ciudad, rótulos, estación, vida, efectos, sonido sintetizado y reloj. Sustituye a la entrada genérica `cybertrip` de `onride-mundos.js`. |
+| `borradores/onride-cybertrip.js` | Todo el viaje: recorrido, ciudad, interiores, rótulos, estación, vida, efectos, sonido sintetizado y reloj. |
+| `packs/onride/cybertrip/modelos/` | Androide y aerocoche propios (con versión ligera `_lod`), tiburón, pez y gaviota libres. Créditos en `packs/onride/cybertrip/CREDITOS.md`. |
 | `packs/onride/cybertrip/musica/` | Entrada, tema, final, efectos y `musica.json` (motor: `borradores/onride-musica.js`). |
-| `_pv.html`, `foto.mjs`, `galibo.mjs`, `flujo.mjs` | Banco de pruebas (ver abajo). |
+| `modelos/modelos.py`, `opt.mjs`, `lod.mjs` | Cómo se hacen los modelos (ver abajo). |
+| `musica.py`, `marcas.mjs` | Tiempos de la música y los efectos. |
+| `_pv.html`, `foto.mjs`, `aerea.mjs`, `tris.mjs`, `galibo.mjs`, `flujo.mjs` | Banco de pruebas (ver abajo). |
 
-## Recorrido
-- Tabla `RUTA` (x, altura de los ojos, z) con etiquetas `KP`: est, puerta, boca, pica, avenida, media, plaza, plazaFin, mercado, taller, giro, portal, salida, bahia, helice, media2, cima, freno.
-- Velocidades por etiqueta en `VEL`. Con ellas el circuito mide 2539 m y dura 200,9 s.
+## Recorrido (v44.1)
+- Tabla `RUTA` (x, altura de los ojos, z) con etiquetas `KP`: est, puerta, boca, pica, avenida, media, club, clubFin, plaza, orbita, plazaFin, bloque, mercado, taller, giro, portal, salida, bahia, salto, helice, media2, cima, freno.
+- Velocidades por etiqueta en `VEL`. Con ellas el circuito mide 3044 m y dura 196,7 s. Dos lanzamientos: el de la estación y el de la salida del club.
 - Todo se coloca «en la etiqueta»: `R.sK('plaza+20')` (metros), `R.tK('portal')` (segundo), `R.en(s, lateral, altura)` (punto junto a la vía; lateral + = derecha).
-- Segundos de referencia: lanzamiento 15,7 · avenida 32 · plaza 55 · mercado 75 · taller 88 · portal 112,6 · salida 125,5 · bahía 132 · hélice 144 · cima 179 · freno 190.
+- Segundos de referencia: lanzamiento 15,6 · cima 26,6 · avenida 36 · club 43,2–51,6 (relanzamiento 53,5) · plaza 59 (dos vueltas hasta 81) · megabloque 82,6–85,8 · mercado 88 · taller 98,5 · portal 120 · salida 127 · bahía 128 (salto 136) · hélice 146 · cima 176 · freno 186.
+
+## Edificios que se atraviesan
+- `CLUB` y `BLOQ` (con el patio `PAT`) son huecos en la cuadrícula. Por fuera son cajas de la ciudad (`edificio(..., { sin: 1 })`: paredes delgadas, dintel y cubierta); por dentro llevan paredes, suelo y techo propios (`mMuro`) metidos 15 cm.
+- El contenido de cada uno cuelga de un grupo (`GK`, `GB`) que solo se pinta en su tramo (`zona(objeto, desde, hasta)`).
+- Nada del interior se acerca a menos de 3,4 m del eje de la vía.
+
+## Modelos y vida
+- `mPBR`: sombreado propio para modelos con textura (color, ORM, luces propias), con las dos luces de neón de la ciudad, reflejo de un entorno pintado por código, niebla y esqueleto. Las texturas van sin conversión sRGB.
+- Androides: once piezas rígidas, cada una en su malla instanciada. `androide(x, y, z, giro, pose, { e, c, gira, mira, holo })` los apunta en `AND`; cada fotograma se resuelven solo los próximos (6 con todo el detalle, 46 en versión ligera). Poses en `POSE` (quieto, saluda, baila ×4, fiesta, dj, barra, sentado, camina, apoya, juega, aplaude). `robot()` sigue existiendo: crea el robot sencillo y su androide.
+- Tráfico: cajas a lo lejos; los 40 coches más próximos se pintan como aerocoches.
+- Tiburón: dos copias con su animación; saltan donde hay agua a los dos lados de la vía. Peces: banco instanciado con coleteo en el sombreado. Gaviotas: en postes junto a la vía; las bandadas que vuelan son de código.
+- Efectos a tu paso: bloque «efectos a tu paso» (`una(clave, s, s0, f)` dispara una vez al cruzar el metro `s0`).
+
+### Rehacer los modelos
+```
+pip install bpy                                   # Blender como módulo
+python3 fuentes/onride-cybertrip/modelos/modelos.py androide 1024     # o aerocoche; «prev» = solo vista previa. Usa lib.py de fuentes/onride-vehiculos (CT_LIB = su carpeta)
+npm i @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer sharp
+node fuentes/onride-cybertrip/modelos/opt.mjs entrada.glb salida.glb 512 nado 80   # modelos libres: JPEG y solo la animación que se usa
+node fuentes/onride-cybertrip/modelos/lod.mjs      # versiones ligeras (_lod)
+```
 
 ## Reglas
 - Circuito cerrado: la última muestra es la primera (la terminal). Vía a 1,25 m bajo los ojos, raíles a ±0,55 m.
@@ -22,8 +46,8 @@ Todo el viaje se genera por código al abrirlo (≈ 0,2 s de montaje); no hay mo
 - ES2018, sin encadenamiento opcional.
 
 ## Música y efectos
-Tiempos en segundos en `packs/onride/cybertrip/musica/musica.json` (y en la llamada `escribe()` de CYBERTRIP en `fuentes/onride-musica/monta.py`). Si cambian `RUTA` o `VEL`, retocar: megafonía 0,3 · carga 11,4 · lanzamiento 15,6 · portal 112 · salida 124,9 · frenos 189,6 · gentío de 52 a 92.
-Los efectos salen de la biblioteca común (`packs/comun/fx`: laser-carga, whoosh-scifi, portal, gentio) pasados a AAC con ffmpeg; el gentío lleva la cola fundida sobre la cabeza para que el bucle de 10,5 s no se note.
+`packs/onride/cybertrip/musica/musica.json` lleva `"manual": true`: lo escribe `python3 fuentes/onride-cybertrip/musica.py` (no `monta.py`). Los segundos salen de `node fuentes/onride-cybertrip/marcas.mjs` (saltos del tiburón, puertas del club y del megabloque…). Si cambian `RUTA` o `VEL`, volver a ponerlos en `musica.py`.
+Efectos de la biblioteca común (`packs/comun/fx`) pasados a AAC: portal, gentío, chapuzón, láser, ooh, pop. Lo que falta por grabar está pedido en el Buzón FX (casillas `cyber.*`).
 
 ## Pruebas
 Desde la raíz del repositorio, con Playwright y Chromium:
@@ -32,6 +56,8 @@ cp fuentes/onride-cybertrip/_pv.html borradores/_pv_ct.html     # no subirlo
 node fuentes/onride-cybertrip/foto.mjs /tmp/fotos 1280x720 "47,0,0,80,2;96,-40,5,80,2"   # segundo, giro, cabeceo, campo, segundos de simulación previa
 node fuentes/onride-cybertrip/galibo.mjs          # recorre el viaje lanzando rayos por el hueco de la moto; solo deben salir los dos discos del portal
 node fuentes/onride-cybertrip/flujo.mjs /tmp/flujo  # el viaje dentro de onride.html en TV, ordenador, tablet y móvil
+node fuentes/onride-cybertrip/aerea.mjs /tmp/aire "130,-150,260,520,-150,0,180,60"   # vista aérea: segundo, cámara x y z, mira a x y z, campo
+node fuentes/onride-cybertrip/tris.mjs 47 84 134   # triángulos a la vista en esos segundos y qué mallas pesan más
 ```
 `?sinmevi=1&sinveh=1` quitan a Mevi y la moto.
 

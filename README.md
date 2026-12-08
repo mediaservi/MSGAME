@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v44.0 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v44.1 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v44.0)
+## Cambios de la versión actual (v44.1)
 
-- OnRide · **MADMINE** se acerca a su cartel: vía de hierro oxidado con traviesas viejas y chispas en las ruedas, grandes cristales de amatista, esmeralda y rubí que iluminan la roca, y topos que vitorean con el pico en alto al pasar.
+- OnRide · **CYBERTRIP**, segunda versión: recorrido de 3 km con cima, caídas, dos lanzamientos y espirales; se atraviesan por dentro un club de fiesta (pista de luz, DJ, barra, láseres) y un megabloque de viviendas; androides articulados, aerocoches, tiburones que saltan, peces y gaviotas; nada sobre el agua; y muchos más efectos de luz y sonido.
+- (v44.0) OnRide · **MADMINE** se acerca a su cartel: vía de hierro oxidado con traviesas viejas y chispas en las ruedas, grandes cristales de amatista, esmeralda y rubí que iluminan la roca, y topos que vitorean con el pico en alto al pasar.
 - (v43.9) OnRide · **WILD WATERS** con el ambiente de su cartel: agua turquesa-esmeralda con más espuma, rayos de sol dorados entre los árboles, lianas, templos escalonados con glifos asomando en la selva, más cascadas junto a la grande, vía de acero oscuro sobre traviesas mojadas y un **kraken morado y simpático** (con su cría saludando en la bahía, junto al galeón).
 - (v43.8) OnRide · **MEVI SKY** con el ambiente de su cartel: amanecer pastel con nubes doradas y rosadas, islas apoyadas en nubes, casitas de tejado naranja, molino de aspas rojas, globos pastel, ballenas lavanda y gaviotas blancas. Detalle en [CHANGELOG.md](CHANGELOG.md).
 

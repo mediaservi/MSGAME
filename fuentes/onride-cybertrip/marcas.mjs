@@ -1,0 +1,5 @@
+import { createRequire } from 'module'; const require = createRequire('/opt/node-tools/node_modules/'); const { chromium } = require('playwright'); import fs from 'fs'; import path from 'path';
+const raiz=process.cwd(); const b = await chromium.launch({ args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] }); const p = await b.newPage();
+await p.route('http://x/**', r => { const u=new URL(r.request().url()); const f=path.join(raiz, decodeURIComponent(u.pathname)); if(fs.existsSync(f)&&fs.statSync(f).isFile()) r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.html')?'text/html':f.endsWith('.js')?'application/javascript':'application/octet-stream'}); else r.fulfill({status:404,body:''}); });
+await p.goto('http://x/borradores/_pv_ct.html?sinmevi=1&sinveh=1'); await p.waitForFunction('window.listo===1');
+console.log(JSON.stringify(await p.evaluate(()=>{const m=M.marcas();for(const k in m)m[k]=m[k].map(x=>+x.toFixed(1));m.dur=M.dur;return m;}))); await b.close();

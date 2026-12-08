@@ -74,6 +74,7 @@ Entregados por Josep el 07-12-2026 en el «Buzón FX OnRide». Recortados y nive
 | MADMINE | Sparkler Fuse | freesound_community | 14738 | `madmine/musica/fx-mecha.m4a` |
 | MADMINE | Birds Taking Off Fly | freesound_community | 6277 | `madmine/musica/fx-murcielagos.m4a` (y `volcan/musica/fx-murcielagos.m4a`) |
 | VULKAN | parrots | freesound_community | 26716 | `volcan/musica/fx-loros.m4a` (recorte) |
+| CYBERTRIP | chapuzón, láser, «ooh» y pop de la biblioteca común (`packs/comun/fx/chapuzon.mp3`, `laser.mp3`, `ooh.mp3`, `pop.mp3`) | ver `packs/comun/CREDITOS.md` | | `cybertrip/musica/fx-chapuzon.m4a, fx-laser.m4a, fx-ooh.m4a, fx-pop.m4a` |
 | VULKAN | chapuzón de la biblioteca común (`packs/comun/fx/chapuzon.mp3`) | ver `packs/comun/CREDITOS.md` | | `volcan/musica/fx-chapuzon.m4a` |
 | MADMINE | Heavy Boulder Thud | dragon-studio | 515257 | `madmine/musica/fx-roca.m4a` |
 | MADMINE | A Massive Axe Impact Hitting Metal | yodguard | 450251 | `madmine/musica/fx-aterrizaje.m4a` |

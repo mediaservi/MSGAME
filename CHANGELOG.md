@@ -1,5 +1,15 @@
 # MSGAME · historial de cambios
 
+## v44.1
+- OnRide · **CYBERTRIP**, segunda versión tras la revisión:
+  - **Recorrido con mucha más acción** (3 km, 197 s): subida a una cima y caída a la avenida, dos lanzamientos, vuelta y media en espiral al globo de la plaza rozando los edificios, brincos por el mercado, salto sobre la bahía y la espiral de la megatorre.
+  - **Edificios que se atraviesan por dentro**: un **club de fiesta** (pista de baldosas de luz, cabina de DJ con pantalla gigante, barra con camareros, tarimas, láseres, bola de espejos, humo y confeti) y un **megabloque de viviendas** (casa de comidas, patio de vecinos con balcones, ropa tendida, pasarelas y farolillos, y salón recreativo).
+  - **Personajes y animales nuevos**: androides articulados que bailan, pinchan, sirven, juegan, pasean y saludan (sustituyen a los robots sencillos); aerocoches en el tráfico, en la escolta y cruzando por delante; tiburones que saltan sobre la vía, banco de peces, gaviotas en los postes y bandadas en vuelo.
+  - **Nada sobre el agua**: la megatorre queda en una península y la bahía se abre limpia hasta el horizonte.
+  - **Muchos más efectos**: chispas en los raíles al frenar, estelas de luz a gran velocidad, fuegos en la cima y en la plaza, surtidores que se disparan a tu paso, chorros de humo en las puertas; y sonidos nuevos (vítores, láseres, chapuzones, gaviotas, máquinas recreativas, eco al entrar en los edificios).
+  - **Vía futurista como en el cartel**: dos vigas oscuras con tira de neón cian, sin traviesas; y el dragón, cian con melena magenta.
+  - Si los modelos no cargan, el viaje sigue con la versión sencilla.
+
 ## v44.0
 - OnRide · **MADMINE** se acerca a su cartel:
   - **Vía de hierro oxidado**: raíles marrón rojizo, más estrechos, con el canto de rodadura pulido; traviesas viejas torcidas, desiguales y de tonos distintos; **chispas en las ruedas** cuando la vagoneta corre.
