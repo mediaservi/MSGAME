@@ -1,5 +1,12 @@
 # MSGAME · historial de cambios
 
+## v47.7
+- OnRide · **VULKAN**, más ligero para las gafas (de 0,8-1,2 millones de triángulos por fotograma a 0,26-0,67 según el tramo, sin cambiar lo que se ve):
+  - Raíles y traviesas: solo se dibuja el tramo cercano (antes, los 1.943 m enteros en cada fotograma).
+  - Palmeras y árboles pasan a su versión ligera a más de 45 m; las plantas del suelo solo se dibujan de cerca; los árboles lejanos van sin malla de ramas; las hojas de palmera llevan menos piezas.
+  - Mariposas, aves, peces y cangrejos ya no gastan en huecos vacíos; los apoyos de madera del interior no se dibujan en la isla.
+  - Sonido: los fondos graves del viaje (retumbo, volcán, lago, mar, cascadas, burbujas, estampidos) suben una octava para que se oigan con el filtro común de graves.
+
 ## v47.6
 OnRide MEVI SKY más ligero para las gafas: globos, cometas, pájaros y conejitos de nube se dibujan por lotes (casi la mitad de llamadas de dibujo), nubes agrupadas y menos triángulos en patas, conejos lejanos y pompas
 
