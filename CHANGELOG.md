@@ -1,5 +1,11 @@
 # MSGAME · historial de cambios
 
+## v44.0
+- OnRide · **MADMINE** se acerca a su cartel:
+  - **Vía de hierro oxidado**: raíles marrón rojizo, más estrechos, con el canto de rodadura pulido; traviesas viejas torcidas, desiguales y de tonos distintos; **chispas en las ruedas** cuando la vagoneta corre.
+  - **Cristales grandes**: racimos de prismas gruesos de amatista (los que más), esmeralda, rubí y violeta, que iluminan la roca con su color. La galería queda en tonos marrón-morados, con la luz cálida de los faroles de aceite.
+  - **Los topos vitorean**: al pasar la vagoneta dejan de picar, levantan el pico y saltan.
+
 ## v43.9
 - OnRide · **WILD WATERS** con el ambiente de su cartel:
   - **Agua y luz**: río turquesa-esmeralda, más espuma al paso de la barca, rayos de sol dorados entre los árboles y más cascadas (con su bruma) a los lados de la grande.
