@@ -14,7 +14,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 
 ## Cambios de la versión actual (v49.7)
 
-- OnRide · **HOLIDAY WORLD, cambio maestro**: sala central con seis puertas (eliges mirando o tocando, o al azar sin repetir), túneles con portal por fiesta, mundos rehechos, mansión con danza de esqueletos y fantasma cocinero, y música por zonas.
+- OnRide · **HOLIDAY WORLD**: portal de Pascua pastel, túneles sin hueco bajo el portal, arcos de rosas en San Valentín y pergamino más legible en móvil horizontal.
 - (v49.6) OnRide · **HOLIDAY WORLD, cambio maestro**: sala central con seis puertas (eliges mirando o tocando, o al azar sin repetir), túneles con portal por fiesta, mundos rehechos, mansión con danza de esqueletos y fantasma cocinero, y música por zonas.
 - (v49.5) OnRide · **CYBERTRIP**: edificios distintos (torres redondas y escalonadas, cinco materiales de fachada, azoteas con detalle), treinta y dos comercios con rótulo y escaparate propios, la corredora de MSGAME corriendo por la calle del taller y Mevi sentada en la butaca del sidecar.
 - (v49.3) OnRide VULKAN: buggy fiel al cartel e interior rehecho (butacas de mimbre y cuero, volante con columna, salpicadero con relojes).
