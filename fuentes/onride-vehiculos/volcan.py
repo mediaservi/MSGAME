@@ -29,7 +29,7 @@ def build():
     talla3 = M('talla3', color=(.27, .13, .05), rough=.62, bumpnoise=.5, bnscale=40, noise=.6, noisescale=22, noisecol=(.18, .085, .035), wear=.8, wearcol=(.6, .38, .18), dirt=.6, dirtcol=(.06, .03, .012))
     talla4 = M('talla4', color=(.34, .165, .065), rough=.6, bumpnoise=.35, bnscale=60, noise=.7, noisescale=14, noisecol=(.2, .1, .04), dirt=0, wear=0)
     tallaP = M('tallaP', 'rough_wood', size=.6, tint=(.56, .31, .14), sat=1.1, bump=1.0, wear=.4, wearcol=(.62, .4, .2), dirt=.7)
-    tallaM = M('tallaM', color=(.42, .215, .085), rough=.55, bumpnoise=.5, bnscale=50, noise=.7, noisescale=16, noisecol=(.28, .14, .05), dirt=1.0, dirtcol=(.035, .017, .008), wear=.0)
+    tallaM = M('tallaM', color=(.42, .215, .085), rough=.55, bumpnoise=.5, bnscale=50, noise=.7, noisescale=16, noisecol=(.28, .14, .05), dirt=1.9, dirtcol=(.02, .01, .004), wear=.0)
     talla2 = M('talla2', 'rough_wood', size=.6, tint=(.36, .19, .09), sat=1.1, bump=1.0, wear=.5, wearcol=(.5, .3, .15), dirt=.9)
     tabla = M('tabla', 'weathered_brown_planks', size=1.0, tint=(.85, .6, .42), bump=.8, dirt=.8, rot=PI / 2)
     paja = M('paja', 'thatch', size=.75, tint=(2.3, 1.85, 1.0), sat=1.2, bump=1.0, dirt=.5, rmul=1.0)
@@ -164,7 +164,7 @@ def build():
             for o in OBJS[n0:]: o.matrix_world = Mx @ o.matrix_world
     # Josep 12-12: la máscara del capó es la MÁSCARA PROPIA de fuentes/onride-volcan/mascara_capo.py (placa ovalada con uve en la frente, banda de muescas,
     # cejas gruesas, ojos almendrados, nariz ancha, boca con dientes, barbilla con triángulo), de espalda cerrada, pegada al morro y a ras del capó
-    def tikimask(Y0=1.462, Z0=-.865, SX=.78, SH=.55, SD=1.0):
+    def tikimask(Y0=1.462, Z0=-.865, SX=.95, SH=.67, SD=1.0):
         antes = set(bpy.data.objects)
         gl_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mascara-capo.glb')
         if not os.path.exists(gl_): gl_ = '/home/user/msgame/fuentes/onride-vehiculos/mascara-capo.glb'
