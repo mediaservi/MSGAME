@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v50.7
+Icono de la app (Quest y otros): manifiesto con `id`, `scope`, `start_url` coherente y `display: standalone`, para que no abra dos ventanas; guarda anti doble toque al abrir las gafas (VR HEADSET y GAFAS VR de OnRide). Si persiste, desinstalar y reinstalar el icono.
+
 ## v50.6
 OnRide · **MICROCOASTER (BETA, borrador jugable)**: nuevo viaje arcade en un solo archivo (`borradores/microcoaster.html`): vagoneta de dos hormigas por tres zonas cotidianas (desayuno, taller, escritorio) con cambios de escala y de gravedad mediante portales en pleno salto, frenazo al borde de la mesa, rampa que se desmorona, cámara lenta en los saltos, cambio de vía, turbo, freno y barrido de obstáculos (solo o en cooperativo) y teclas 1-4 para el espectador activo (tostadora, viento, encoger pista, turbo de emergencia). Aún sin enlazar desde el menú de OnRide.
 
