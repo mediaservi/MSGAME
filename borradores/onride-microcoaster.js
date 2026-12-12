@@ -71,7 +71,7 @@
       else if (i <= iTop) v = 9;                                     /* cadena */
       else { const roz = (s - iTop * ds) * .016; v = Math.sqrt(Math.max(16, 2 * G * (hTop - P[i].y) + 18 - 2 * G * roz)); }
       if (i < iBorde) { const d = (iBorde - i) * ds; v = Math.min(v, 2.6 + d * .75); }   /* frenada hasta el borde (corta: sin recta muerta antes del salto) */
-      else v = mz(6, 24, ss(0, 7, (i - iBorde) * ds));          /* el salto: arranca despacio desde el borde y acelera al caer */
+      else v = mz(12, 34, ss(0, 4, (i - iBorde) * ds));          /* el salto: arranca despacio desde el borde y acelera al caer */
       V.push(Math.max(1.2, v)); }
     /* peralte suave */
     const ban = new Float32Array(N + 1); for (let i = 0; i <= N; i++) { const a = F[Math.max(0, i - 3)], b = F[Math.min(N, i + 3)], k = b.clone().sub(a).divideScalar(6 * ds), sd = new T.Vector3().crossVectors(F[i], UP).normalize();
@@ -80,7 +80,7 @@
       /* la vía mide 7,4 m de ancho: el peralte no puede hundir el carril bajo en el mantel ni en la caja de cereales */
       const y = P[i].y - CFG.ojo, suelo = Math.abs(y - 30.6) < .5 ? 30.3 : 0, lim = Math.asin(cl((y - suelo - .35) / 3.8, 0, 1)); ban2[i] = cl(ban2[i], -lim, lim); }
     /* tiempo: espera en la salida, parada en el borde (suspense) y cámara lenta en lo alto del salto */
-    const ESPERA_BORDE = 2.4, tAc = new Float32Array(N + 2); tAc[0] = CFG.espera;
+    const ESPERA_BORDE = 1.4, tAc = new Float32Array(N + 2); tAc[0] = CFG.espera;
     for (let i = 0; i < N; i++) { let dt = ds / V[i]; const x = P[i].x; if (i > iBorde) dt *= 1;   /* (sin cámara lenta: la caída acelera seguida hasta el portal) */ if (i === iBorde) dt += ESPERA_BORDE; tAc[i + 1] = tAc[i] + dt; }
     const dur = tAc[iPortal] + .25;   /* acaba en blanco justo al cruzar el portal (sin tiempo muerto) */
     const sDe = t => { if (t <= tAc[0]) return 0; if (t >= tAc[N]) return N * ds; let a = 0, b = N; while (b - a > 1) { const m = (a + b) >> 1; if (tAc[m] <= t) a = m; else b = m; } return (a + cl((t - tAc[a]) / Math.max(1e-6, tAc[a + 1] - tAc[a]), 0, 1)) * ds; };
@@ -146,7 +146,7 @@
         /* filete dorado donde la chapa se dobla y remaches */ [.2, .8].forEach(u => { x.fillStyle = '#f2b632'; x.fillRect(u * w - 3, 0, 6, h); for (let j = 0; j < largo; j++) { const cy = (j + .5) / largo * h, cx2 = u * w + (u < .5 ? -16 : 16); const r = x.createRadialGradient(cx2 - 2, cy - 2, 1, cx2, cy, 7); r.addColorStop(0, '#fff'); r.addColorStop(.4, '#c9ccd2'); r.addColorStop(1, '#6a6d73'); x.fillStyle = r; x.beginPath(); x.arc(cx2, cy, 6.5, 0, TAU); x.fill(); } });
         if (roseta) { const cx2 = w / 2, cy = h * roseta; x.fillStyle = '#1a1a1f'; x.beginPath(); x.arc(cx2, cy, 74, 0, TAU); x.fill(); x.fillStyle = '#fff0d0'; x.beginPath(); x.arc(cx2, cy, 66, 0, TAU); x.fill(); x.fillStyle = '#d4161e'; x.font = '900 92px Arial Black, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('7', cx2, cy + 4); }
         /* desgaste: arañazos y motas que dejan ver el metal */ for (let i = 0; i < 260; i++) { x.strokeStyle = `rgba(230,230,235,${.08 + Math.random() * .18})`; x.lineWidth = .6 + Math.random(); const a = Math.random() * w, b = Math.random() * h, l = 4 + Math.random() * 18, an = Math.random() * TAU; x.beginPath(); x.moveTo(a, b); x.lineTo(a + Math.cos(an) * l, b + Math.sin(an) * l); x.stroke(); } }, tira);
-    const chapa = (map) => new T.MeshPhysicalMaterial({ map, roughness: .62, metalness: .25, clearcoat: .1, clearcoatRoughness: .6, envMap: env, envMapIntensity: .55 });
+    const chapa = (map) => new T.MeshPhysicalMaterial({ map, emissiveMap: map, emissive: new T.Color(0xffffff), emissiveIntensity: 0, roughness: .62, metalness: .25, clearcoat: .1, clearcoatRoughness: .6, envMap: env, envMapIntensity: .55 });
     const cromo = new T.MeshStandardMaterial({ color: K(0xeef1f5), roughness: .1, metalness: 1, envMap: env, envMapIntensity: 1.25 });
     const negro = new T.MeshStandardMaterial({ color: K(0x1a1a1f), roughness: .6, envMap: env, envMapIntensity: .3 });
     const crema = new T.MeshPhysicalMaterial({ color: K(0xfff0d0), roughness: .32, metalness: .3, clearcoat: .6, envMap: env, envMapIntensity: .7 });
@@ -269,8 +269,9 @@
         rB.copy(rr).applyAxisAngle(fw, o.ban); uB.copy(up).applyAxisAngle(fw, o.ban); q0.copy(o.p); q0.y -= CFG.ojo; q0.addScaledVector(rB, CAR.x).addScaledVector(uB, CFG.ojo);
         mt.makeBasis(rr, up, fw.clone().negate()); mt.setPosition(q0); rz.makeRotationZ(-o.ban - CAR.vx * .012); ry.makeRotationY(-yaw);
         /* en el borde el carrito se asoma: cabecea hacia delante para que veas el vacío y el portal abajo */
-        const tB = R.tDe(R.sBorde), cab = Math.asin(cl(o.f.y, -1, 1)), asoma = Math.min(0, -.85 - .2 * ss(R.sBorde, R.sBorde + 25, s) - Math.min(0, s > R.sBorde ? cab : 0)) * ss(tB, tB + 1.6, tt);   /* tras el borde sigue mirando abajo: la vía del salto cabecea menos que el asomo y la cámara no se endereza */ rx.makeRotationX(asoma); if (asoma) { pv.makeTranslation(0, -1.25, -1.1); rx.premultiply(pv); pv.makeTranslation(0, 1.25, 1.1); rx.multiply(pv); }   /* gira sobre las ruedas delanteras, apoyadas en el borde: la cola se levanta y el morro no se mete en la vía */
+        const tB = R.tDe(R.sBorde), cab = Math.asin(cl(o.f.y, -1, 1)), asoma = Math.min(0, -.85 - .2 * ss(R.sBorde, R.sBorde + 25, s) - Math.min(0, s > R.sBorde ? cab : 0)) * ss(tB, tB + .9, tt);   /* tras el borde sigue mirando abajo: la vía del salto cabecea menos que el asomo y la cámara no se endereza */ rx.makeRotationX(asoma); if (asoma) { pv.makeTranslation(0, -1.25, -1.1); rx.premultiply(pv); pv.makeTranslation(0, 1.25, 1.1); rx.multiply(pv); }   /* gira sobre las ruedas delanteras, apoyadas en el borde: la cola se levanta y el morro no se mete en la vía */
         mr.copy(mt).multiply(rz).multiply(rx).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
+        { const U2 = C.userData; if (!U2.mE) { U2.mE = []; C.traverse(q => { const m = q.material; if (m && m.isMeshPhysicalMaterial && m.emissiveMap && !U2.mE.includes(m)) U2.mE.push(m); }); } const k = .32 * ss(tB, tB + .9, tt); U2.mE.forEach(m => { m.emissiveIntensity = k; }); }   /* al asomarse y caer, el morro mira al suelo y se apagaba: la chapa conserva su rojo */
         { const tp = R.tDe(R.sPortal), a = ss(tp - .55, tp - .02, tt); VELO.visible = a > 0; VELO.material.opacity = a; }   /* fundido a blanco de ~1,4 s al cruzar el portal */
         /* vibra al rodar, las ruedas giran y la llave da vueltas */
         const U = POD.userData, rueda = est.salto ? 0 : cl(est.v / 10, 0, 1); POD.position.y = Math.sin(tReloj * 41) * .006 * rueda; U.ruedas.forEach(w => { w.rotation.x -= est.v * dt / .19; }); U.llave.rotation.z += dt * (1 + est.v * .25);
