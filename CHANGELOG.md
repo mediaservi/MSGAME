@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v50.8
+TV SHOW: solo suena la voz oficial de Mevi. Se quita la voz del navegador que entraba en las preguntas propias, las de OpenTDB y en LETRA A LETRA, LA CLAVE y EL GRAN SHOW: sin audio de Mevi, silencio. Comprobado: las 395 preguntas de fábrica por idioma tienen audio de Mevi.
+
 ## v50.7
 Icono de la app (Quest y otros): manifiesto con `id`, `scope`, `start_url` coherente y `display: standalone`, para que no abra dos ventanas; guarda anti doble toque al abrir las gafas (VR HEADSET y GAFAS VR de OnRide). Si persiste, desinstalar y reinstalar el icono.
 
