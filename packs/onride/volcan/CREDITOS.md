@@ -37,3 +37,5 @@ Licencias: https://polyhaven.com/license · https://docs.ambientcg.com/license/
 La isla (`isla.glb`), las tallas tiki y la gran cara de roca (`tikis.glb`), los tótems del cartel (`tiki-cartel.glb`), las palmeras, las antorchas, las cabañas, el mar, la cascada, el humo del volcán y los sonidos de la isla son propios. Las plantas, el árbol y las rocas CC0 van simplificados en `isla-atrezo.glb`; el cielo, recortado y con curva de tonos, en `cielo.jpg`.
 
 El tiburón del pantalán es el modelo `packs/onride/cybertrip/modelos/tiburon.glb` (con esqueleto y animación de nado): Babylon.js (Microsoft), CC BY 4.0, github.com/BabylonJS/Assets · `meshes/shark.glb`.
+
+- Música de la cueva (v50.5, provisional): «Temple of the Dark Side» (Luis Humanoide, Pixabay), la misma de MADMINE.

@@ -277,7 +277,7 @@
     function brazos(p, dt) { const B = p.B, t = p.t, w = p.w, apu = (bo, hi, x, y, z, k) => apunta(bo, hi, cuerpo(p, x, y, z, D), k);
       const base = p.base || 0;   /* el golfista no tiene clip de reposo: sus brazos van siempre por aquí (está en T) */
       if (base) [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .14, -1, .04, 1); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * .08, -1, .16, 1); });
-      if (w.aplaude > .01) { const ab = .5 + .5 * Math.sin(t * 22 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .32, -.5, .8, w.aplaude); apu(B[n + 'ForeArm'], B[n + 'Hand'], -sg * (.5 - .42 * ab), .55, .62, w.aplaude); }); }
+      if (w.aplaude > .01) { const ab = .5 + .5 * Math.sin(t * 22 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .32, -.5, .8, w.aplaude); apu(B[n + 'ForeArm'], B[n + 'Hand'], -sg * (.5 - .5 * ab), .55, .62, w.aplaude); }); }
       if (w.vitorea > .01) { const os = Math.sin(t * 9 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n], i) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .45, .88, .1, w.vitorea); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * (.22 + .14 * (i ? os : -os)), .97, .08, w.vitorea); }); }
       if (w.saluda > .01) { apu(B.RightArm, B.RightForeArm, -.72, .55, .25, w.saluda); apu(B.RightForeArm, B.RightHand, -.15 + .42 * Math.sin(t * 8.5 + p.seed), 1, .2, w.saluda); }
       if (w.adios > .01) { [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .6, .62, .3, w.adios); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * (.1 + .4 * Math.sin(t * 8 + sg + p.seed)), 1, .2, w.adios); }); }

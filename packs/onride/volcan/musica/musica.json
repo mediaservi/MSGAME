@@ -287,5 +287,31 @@
    "vol": 0.5,
    "o": "buzón FX"
   }
+ ],
+ "tramos": [
+  {
+   "lazo": [
+    28.0,
+    91.535
+   ],
+   "f": "../../madmine/musica/caverna.m4a",
+   "dur": 91.535,
+   "en": 66.6,
+   "inicio": 19.5,
+   "t": "Temple of the Dark Side",
+   "a": "Luis Humanoide"
+  },
+  {
+   "lazo": [
+    13.78,
+    62.0409
+   ],
+   "f": "durante.m4a",
+   "dur": 62.0409,
+   "en": 147.2,
+   "inicio": 13.78,
+   "t": "Happy Hawaii Hip Hop",
+   "a": "VJGalaxy"
+  }
  ]
 }
