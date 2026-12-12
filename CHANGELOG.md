@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v49.9
+- OnRide · **HOLIDAY WORLD, salón gótico**: el salón central de las puertas pasa a ser un gran salón de piedra oscura con bóveda de nervios, velas, araña de luz, arcos ojivales con vidriera y cada portal de fiesta asomando, calabazas, fantasmitas y murciélagos, como en la carátula. Corregido un fallo de color en el portal de San Valentín.
+
 ## v49.8
 OnRide VULKAN: la máscara del capó del buggy es ahora la misma talla de los tikis del recorrido (cejas en uve, ojos rasgados con brasa, nariz ancha, boca abierta con dientes), pequeña y a ras del morro, con la cara de madera oscura tallada.
 
