@@ -615,7 +615,7 @@ function itemsVR(){const L2=[],sub=a=>[a.parque,paisDe(a)].filter(Boolean).join(
   /* v39.7 · los 360 de YouTube ya no salen en el menú de las gafas: YouTube no deja reproducirlos dentro y solo daban un aviso */
   if(false)ATR.forEach(a=>a.videos.forEach(v=>{if(!v.mp4&&v.yt&&v.formato!=='plano')L2.push({tipo:'yt',a,v,busca:[a.nombre,a.parque,'360'].filter(Boolean).join(' '),titulo:a.nombre,sub:asientoTxt(v)+' · '+fmtTxt(v.formato),poster:'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg',formato:v.formato});}));
   return L2;}
-function entraGafas(){const items=itemsVR(),u=LS.g('vrUlt',null),f=Math.max(0,items.findIndex(x=>x.v.id===u));let pr;
+function entraGafas(){if(window.ORXR&&ORXR.pidiendo)return;const items=itemsVR(),u=LS.g('vrUlt',null),f=Math.max(0,items.findIndex(x=>x.v.id===u));let pr;
   try{pr=ORXR.menu({items,foco:f,   /* la sesión se pide aquí mismo, dentro del toque */
     tx:{titulo:t('vrTitulo'),ayuda:t('codEsp')+' '+espejoCodigo()+'  ·  '+t('vrAyuda'),yt:t('vrYT'),ytNo1:t('vrYtNo1'),ytNo2:t('vrYtNo2'),volver:t('vrVolver'),menu:t('vrMenu'),pausa:t('vrPausa'),seguir:t('vrSeguir'),salir:t('vrSalir'),cargando:t('vrCargando'),pagina:t('vrPagina'),error:t('vrError'),vr:t('vr')},
     alElegir:it=>{LS.s('vrUlt',it.v.id);return montaVR(it.a,it.v);},

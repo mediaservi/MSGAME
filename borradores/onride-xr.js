@@ -67,7 +67,9 @@
          alElegir(item) → <video> (o Promise) que hay que pintar, alVolver(), alYT(item), alSalir(), alEstado({fase, item}), alMirada(yaw, pitch) }.
        Se apunta con el rayo del mando o de la mano y se elige con el gatillo o pellizcando (el «select» de WebXR, que también da la mirada si no hay mando).
        En el vídeo: el gatillo saca la barra (MENÚ · PAUSA · SALIR); el botón lateral (agarre) vuelve al menú directamente. */
-    menu(op) { const pide = navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'hand-tracking'] });   /* en el mismo toque, antes de cualquier espera */
+    menu(op) { if (ORXR.pidiendo) return Promise.reject(new Error('xr-pidiendo'));   /* v50.6 · un segundo toque mientras se abren las gafas no pide otra sesión */
+      const pide = navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'hand-tracking'] });   /* en el mismo toque, antes de cualquier espera */
+      ORXR.pidiendo = true; pide.then(() => { ORXR.pidiendo = false; }, () => { ORXR.pidiendo = false; });
       return pide.then(ses => menuVR(ses, op)); }
   };
   /* v39.4 · MEVI en 3D de pie sobre la malla del menú, a la izquierda de los paneles, señalándolos.
