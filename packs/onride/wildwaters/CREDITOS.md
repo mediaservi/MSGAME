@@ -1,6 +1,6 @@
 # OnRide · WILD WATERS — créditos de los recursos
 
-El viaje se genera por código (relieve, agua, gruta, construcciones, animales, galeón y kraken son geometría propia). De fuera solo usa recursos con licencia CC0 1.0 (dominio público), los mismos archivos que ya carga VULKAN desde `packs/onride/volcan/` (no se duplican). No exigen atribución; se citan por cortesía.
+El viaje se genera por código (relieve, agua, gruta, construcciones, galeón y kraken son geometría propia; la fauna marina es de modelos libres, ver abajo). De fuera solo usa recursos con licencia CC0 1.0 (dominio público), los mismos archivos que ya carga VULKAN desde `packs/onride/volcan/` (no se duplican). No exigen atribución; se citan por cortesía.
 
 | Recurso | Uso en WILD WATERS | Autor | Fuente |
 |---|---|---|---|
@@ -23,5 +23,6 @@ El viaje se genera por código (relieve, agua, gruta, construcciones, animales, 
 | Lantern 01 | faroles del embarcadero | Rajil Jose Macatangay | Poly Haven · https://polyhaven.com/a/Lantern_01 |
 | Wooden Barrels 01 | barriles | James Ray Cock | Poly Haven · https://polyhaven.com/a/wooden_barrels_01 |
 | Wooden Crate 01 | cajas | James Ray Cock | Poly Haven · https://polyhaven.com/a/wooden_crate_01 |
+| Delfín, peces tropicales (loro, mariposa, payaso, cirujano amarillo), manta, ballena, tiburón y cangrejo | fauna: saltos de delfines y peces, mantas, ballena, tiburones de la bahía y cangrejos del campamento (horneados en `packs/onride/wildwaters/modelos/fauna.glb`; script en `fuentes/onride-wildwaters/hornea.py`) | Quaternius | Poly Pizza · https://poly.pizza (CC0 1.0; ficha de cada modelo en `_cc0/LICENCIAS.md`) |
 
 La barca: `packs/onride/vehiculos/CREDITOS.md`. Música y sonidos: `packs/onride/CREDITOS-MUSICA.md`.

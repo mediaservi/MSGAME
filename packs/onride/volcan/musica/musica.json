@@ -3,19 +3,13 @@
  "vol": 0.8,
  "durante": {
   "lazo": [
-   13.78,
-   62.0409
+   4,
+   60
   ],
-  "f": "durante.m4a",
-  "dur": 62.0409,
-  "t": "Happy Hawaii Hip Hop",
-  "a": "VJGalaxy"
- },
- "outro": {
-  "f": "durante-outro.m4a",
-  "dur": 9.66,
-  "t": "Happy Hawaii Hip Hop",
-  "a": "VJGalaxy"
+  "f": "estacion.m4a",
+  "dur": 60.0,
+  "t": "Happy Island Music (Rhythms of the Tides)",
+  "a": "LP Studio"
  },
  "amb": [
   {
@@ -291,6 +285,30 @@
  "tramos": [
   {
    "lazo": [
+    13.78,
+    62.0409
+   ],
+   "f": "durante.m4a",
+   "dur": 62.0409,
+   "t": "Happy Hawaii Hip Hop",
+   "a": "VJGalaxy",
+   "en": 30,
+   "inicio": 13.78
+  },
+  {
+   "lazo": [
+    4,
+    60
+   ],
+   "f": "isla2.m4a",
+   "dur": 60.0,
+   "en": 50,
+   "inicio": 12,
+   "t": "Hawaii",
+   "a": "echobrainz"
+  },
+  {
+   "lazo": [
     0,
     50.0
    ],
@@ -303,15 +321,27 @@
   },
   {
    "lazo": [
-    13.78,
-    62.0409
+    4,
+    64
    ],
-   "f": "durante.m4a",
-   "dur": 62.0409,
+   "f": "salida.m4a",
+   "dur": 64.0,
    "en": 147.2,
-   "inicio": 13.78,
-   "t": "Happy Hawaii Hip Hop",
-   "a": "VJGalaxy"
+   "inicio": 9,
+   "t": "Hawaiian Ska",
+   "a": "hetyati"
+  },
+  {
+   "lazo": [
+    4,
+    60
+   ],
+   "f": "estacion.m4a",
+   "dur": 60.0,
+   "en": 187,
+   "inicio": 0,
+   "t": "Happy Island Music (Rhythms of the Tides)",
+   "a": "LP Studio"
   }
  ]
 }

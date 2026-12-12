@@ -382,15 +382,18 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
 }`;
 
   /* ---------- sonido propio: agua contra el casco, raíl, viento, chapuzones y rugidos (la música y los efectos grabados van en musica.json) ---------- */
-  function sonido() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; let A; try { A = new AC(); } catch (e) { return null; }
+  function sonido(urlRodar) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; let A; try { A = new AC(); } catch (e) { return null; }
     const sal = A.createGain(); sal.gain.value = 0; const lim = A.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = .003; lim.release.value = .25; sal.connect(lim); lim.connect(A.destination); sal.gain.linearRampToValueAtTime(1, A.currentTime + 2);
     const buf = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = buf.getChannelData(0); let b = 0; for (let i = 0; i < d.length; i++) { b = b * .96 + (Math.random() * 2 - 1) * .04; d[i] = b * 5; }
     const blanco = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), dw = blanco.getChannelData(0); for (let i = 0; i < dw.length; i++) dw[i] = Math.random() * 2 - 1;
     const capa = (bf, tipo, f, q) => { const s = A.createBufferSource(); s.buffer = bf; s.loop = true; const fl = A.createBiquadFilter(); fl.type = tipo; fl.frequency.value = f; fl.Q.value = q; const g = A.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(sal); s.start(); return { g, fl }; };
     const agua = capa(blanco, 'bandpass', 900, .7), rail = capa(buf, 'lowpass', 240, .8), viento = capa(buf, 'bandpass', 520, .5), cascada = capa(blanco, 'lowpass', 1800, .3);
+    /* v50.6 · el rodar de la barca sobre el raíl es una grabación de ruedas (la de VULKAN, ya hecha para altavoz pequeño) que sube y se acelera con la velocidad; el rumor sintético queda de fondo */
+    const rod = { g: A.createGain(), s: null }; rod.g.gain.value = 0; rod.g.connect(sal);
+    if (urlRodar) fetch(urlRodar).then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { if (A.state === 'closed') return; const sc = A.createBufferSource(); sc.buffer = b; sc.loop = true; sc.connect(rod.g); sc.start(); rod.s = sc; }).catch(() => {});
     const pan = (g, p) => { if (A.createStereoPanner) { const n = A.createStereoPanner(); n.pan.value = cl(p || 0, -1, 1); g.connect(n); n.connect(sal); } else g.connect(sal); };
     const pon = (c, v, f) => { c.g.gain.setTargetAtTime(v, A.currentTime, .25); if (f) c.fl.frequency.setTargetAtTime(f, A.currentTime, .3); };
-    return { A, agua(v, f) { pon(agua, v, f); }, rail(v, f) { pon(rail, v, f); }, viento(v, f) { pon(viento, v, f); }, cascada(v) { pon(cascada, v); },
+    return { A, rodar(v, sp) { rod.g.gain.setTargetAtTime(v, A.currentTime, .12); if (rod.s) rod.s.playbackRate.setTargetAtTime(.82 + sp * .5, A.currentTime, .2); }, agua(v, f) { pon(agua, v, f); }, rail(v, f) { pon(rail, v, f); }, viento(v, f) { pon(viento, v, f); }, cascada(v) { pon(cascada, v); },
       chof(fz, p) { const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime; fz = fz || 1; s.buffer = blanco; f.type = 'lowpass'; f.frequency.setValueAtTime(5200, t); f.frequency.exponentialRampToValueAtTime(380, t + .9 + fz * .5); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22 * Math.min(2.2, fz), t + .04); g.gain.exponentialRampToValueAtTime(.0001, t + .8 + fz * .7); s.connect(f); f.connect(g); pan(g, p); s.start(t); s.stop(t + 1.6 + fz); },
       /* la gran zambullida al pie de la cascada: golpe grave, estallido de agua y la lluvia que cae después */
       zambo() { const t = A.currentTime, o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(96, t); o.frequency.exponentialRampToValueAtTime(30, t + .55); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.95, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 1.0); o.connect(g); g.connect(sal); o.start(t); o.stop(t + 1.1);
@@ -658,7 +661,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
     /* --- reloj del viaje (se maneja como un vídeo) --- */
     const ctrl = new EventTarget(); Object.defineProperties(ctrl, { paused: { get: () => pausa }, ended: { get: () => acabado }, duration: { get: () => DUR }, readyState: { get: () => listo ? 4 : 0 },
       currentTime: { get: () => tt, set: v => { tt = cl(v, 0, DUR); acabado = false; reinicia(); } } });
-    ctrl.play = () => { pausa = false; if (SN) SN.pausa(false); else SN = sonido(); return Promise.resolve(); };
+    ctrl.play = () => { pausa = false; if (SN) SN.pausa(false); else SN = sonido(raiz + 'packs/onride/wildwaters/musica/amb-rodar.m4a' + q); return Promise.resolve(); };
     ctrl.pause = () => { pausa = true; if (SN) SN.pausa(true); };
     function reinicia() { iEv = EV.findIndex(e => e.t > tt); if (iEv < 0) iEv = EV.length; iHito = HITOS.findIndex(h => h[0] > tt); if (iHito < 0) iHito = HITOS.length; PAR.limpia(); CHI.limpia(); GOT.a = 0; BOTE.t = 9; if (ESC && ESC.reinicia) ESC.reinicia(tt); est.zAnt = -1; }
 
@@ -712,7 +715,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
           if (corre && iHito < HITOS.length && tt >= HITOS[iHito][0]) { const h = HITOS[iHito++]; if (!MS) MV.gesto(h[1]); cuenta = 5; }
           else if (corre && !MS && (cuenta -= dt) < 0) { cuenta = 6 + Math.random() * 3; MV.gesto(['feliz', 'contenta', 'asiente', 'rie', 'mira'][Math.floor(Math.random() * 5)]); } }
         /* sonido */
-        if (SN) { const vivo = corre ? 1 : 0, rapido = cl(est.v / 12, 0, 1); SN.agua(est.agua * vivo * (.012 + .03 * cl(est.v / 6, 0, 1) + (est.zona === 2 ? .03 : 0)), 700 + est.v * 90); SN.rail((1 - est.agua) * vivo * (.05 + .22 * rapido), 150 + est.v * 16); SN.viento(vivo * rapido * rapido * .16 * dia, 380 + est.v * 30);
+        if (SN) { const vivo = corre ? 1 : 0, rapido = cl(est.v / 12, 0, 1); SN.agua(est.agua * vivo * (.012 + .03 * cl(est.v / 6, 0, 1) + (est.zona === 2 ? .03 : 0)), 700 + est.v * 90); SN.rail((1 - est.agua) * vivo * (.03 + .11 * rapido), 150 + est.v * 16); SN.rodar((1 - est.agua) * vivo * (.10 + .55 * rapido), rapido); SN.viento(vivo * rapido * rapido * .16 * dia, 380 + est.v * 30);
           const dc = Math.hypot(pos.x - 199, pos.z + 150, (pos.y - 10) * .5); SN.cascada(vivo * .11 * ss(170, 20, dc) * dia); } },
       recentra(a) { yaw = a; },
       /* para la música y las pruebas: segundos del viaje en cada momento */

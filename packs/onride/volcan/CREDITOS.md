@@ -39,3 +39,5 @@ La isla (`isla.glb`), las tallas tiki y la gran cara de roca (`tikis.glb`), los 
 El tiburón del pantalán es el modelo `packs/onride/cybertrip/modelos/tiburon.glb` (con esqueleto y animación de nado): Babylon.js (Microsoft), CC BY 4.0, github.com/BabylonJS/Assets · `meshes/shark.glb`.
 
 - Música del volcán por dentro (v50.6): «Dark Ambient Background Music» (cintermon, Pixabay, id 628684 según el nombre del archivo; licencia de contenido de Pixabay, sin comprobar en la web desde la nube). Bucle de 50 s con costura fundida, entra en 65,5 s con fundido.
+
+- Música de VULKAN (v50.6, todas de Pixabay, licencia de contenido de Pixabay; autoría según el nombre de cada archivo, sin comprobar en la web desde la nube): estación de salida y llegada «Happy Island Music (Rhythms of the Tides)» (LP Studio, id 270099); isla «Happy Hawaii Hip Hop» (VJGalaxy) y «Hawaii» (echobrainz, id 623660); volcán «Dark Ambient Background Music» (cintermon, id 628684); salida del túnel «Hawaiian Ska» (hetyati, id 390164). Todas recortadas en bucle con costura fundida.

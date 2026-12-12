@@ -100,14 +100,14 @@ window.ORWILD_ESCENAS = function (c) {
     c.siembra(pt, PZ.pachira_tronco, c.hoja(TX.pachira_tronco, { tinte: [1.6, 1.5, 1.3], viento: 0, alto: 9 }), o => ({ e: 1.9 * (.7 + ((o[4] * 13) % 1) * .9), dy: -.04 }), null, 0, 62); }
 
   /* rocas: en las orillas, en los rápidos (asomando del agua) y al pie de la cascada */
-  { const L = [[], [], [], []], ok = (x, z, h, d, zn, i) => { if (!libre(x, z, 2)) return 0; const m = margen(zn, i, 3.4, .2); if (d < m || d > 34) return 0; return zn === 2 || zn === 3 ? .9 : d < m + 5 ? .5 : .08; };
+  { const L = [[], [], [], []], ok = (x, z, h, d, zn, i) => { if (!libre(x, z, 2)) return 0; const m = margen(zn, i, 3.4, .2); if (d < m || d > 34) return 0; /* ni al borde de un talud: debajo no quedaría suelo */ if (Math.min(c.suelo(x + 2.4, z), c.suelo(x - 2.4, z), c.suelo(x, z + 2.4), c.suelo(x, z - 2.4)) < h - 1.1) return 0; return zn === 2 || zn === 3 ? .9 : d < m + 5 ? .5 : .08; };
     reparte(260, ok, 90000).forEach((o, i) => L[i % 4].push(o));
     /* piedras que asoman en los rápidos: fuera del paso de la barca */
     for (let k = 18.2; k < 21.1; k += .16) { [-1, 1].forEach(sd => { if (rnd() < .3) return; const p = en(k, sd * rr(3.6, 8.5)), hs = c.suelo(p.x, p.z); let y = ALTO - .35 - rnd() * .3; const li = Math.floor(rnd() * 4), an = rnd() * TAU, tm = rnd() * .6; if (hs < y - 2.8) return; /* si el suelo cae lejos (ladera o borde), no hay roca en el aire */ if (hs > y) y = hs - .15; L[li].push([p.x, y, p.z, an, tm]); }); }
     for (let k = 24.1; k < 25.4; k += .12) { [-1, 1].forEach(sd => { const p = en(k, sd * rr(9, 26)); L[Math.floor(rnd() * 4)].push([p.x, -.5 - rnd() * .4, p.z, rnd() * TAU, rnd()]); }); }
     /* de cerca el modelo; de lejos, un canto ligero del mismo tamaño en su sitio */
     const gL = new T.IcosahedronGeometry(1, 1), pL = gL.attributes.position; for (let i = 0; i < pL.count; i++) { const x = pL.getX(i), y = pL.getY(i), z = pL.getZ(i), k = .86 + .3 * c.vn(x * 1.7 + 5, z * 1.7 + y * 1.3, 77); pL.setXYZ(i, x * k, Math.max(-.25, y * k * .8), z * k); } gL.computeVertexNormals(); geos.push(gL);
-    const fR = o => ({ e: .7 + o[4] * 1.7, ey: .6 + ((o[4] * 5) % 1) * .9, dy: -.15, rx: (o[4] - .5) * .5 });
+    /* en ladera la roca se entierra más (la cara de abajo no queda en el aire) */ const fR = o => { const e = .7 + o[4] * 1.7, pe = pend(o[0], o[2]); return { e, ey: .6 + ((o[4] * 5) % 1) * .9, dy: -.15 - (pe > .3 ? .3 * e * Math.min(pe, 1.3) : 0), rx: (o[4] - .5) * .5 }; };
     const RR0 = [1, 2, 3, 4].map(k => { PZ['roca' + k].computeBoundingSphere(); return PZ['roca' + k].boundingSphere.radius * .8; });
     L.forEach((ls, k) => { c.siembra(ls, PZ['roca' + (k + 1)], mRoca, fR, null, 0, 26, 56); }); const fL = k => o => { const q = fR(o), r0 = RR0[k]; return { e: q.e * r0, ey: q.ey * r0, dy: q.dy + q.ey * r0 * .25, rx: q.rx }; };
     /* los cantos de lejos, los cuatro tipos en las mismas mallas */
