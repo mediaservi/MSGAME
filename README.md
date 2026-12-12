@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v50.0 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v50.1 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v50.0)
+## Cambios de la versión actual (v50.1)
 
-- OnRide · **HOLIDAY WORLD**: salón gótico afinado (más oscuro y cálido), portales de Pascua y Fuegos más legibles y entrada oeste de piedra gótica.
+- OnRide · **HOLIDAY WORLD**: rótulos de las puertas en es/en/ca, portal de Cosecha legible, túnel de entrada gótico y charcos de luz en el suelo.
+- (v50.0) OnRide · **HOLIDAY WORLD**: salón gótico afinado (más oscuro y cálido), portales de Pascua y Fuegos más legibles y entrada oeste de piedra gótica.
 - (v49.9) OnRide · **HOLIDAY WORLD**: salón central gótico (piedra, bóveda, velas, arcos ojivales con cada portal de fiesta) como en la carátula.
 - (v49.8) Ride VULKAN: máscara del capó del buggy con la cara de los tikis del recorrido.
 - (v49.7) OnRide · **HOLIDAY WORLD**: portal de Pascua pastel, túneles sin hueco bajo el portal, arcos de rosas en San Valentín y pergamino más legible en móvil horizontal.

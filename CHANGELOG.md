@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v50.1
+- OnRide · **HOLIDAY WORLD, salón gótico**: rótulos de las puertas en español, inglés y catalán (iguales que los del pergamino), portal de Cosecha con campo de trigo, luna y calabazas, galería gótica al fondo del túnel de entrada, charcos de luz en el suelo con el color de cada portal.
+
 ## v50.0
 - OnRide · **HOLIDAY WORLD, salón gótico afinado**: tono más oscuro y cálido como la carátula (sillería casi negra, losas brillantes, luz de velas), rosa de los vientos fina en dorado alineada con cada puerta, calabazas asentadas sin pisar el atrezo, murciélagos dentro de la sala, portales de Pascua (prado con huevos y conejos) y Fuegos (noche con cohetes) que se leen mejor, y entrada oeste vestida de piedra gótica con velas. La puerta recién usada ya no se ve «elegida» al volver.
 
