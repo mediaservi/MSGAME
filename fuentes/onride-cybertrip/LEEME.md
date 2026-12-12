@@ -39,6 +39,15 @@ node fuentes/onride-cybertrip/modelos/lod.mjs      # versiones ligeras (_lod)
 node fuentes/onride-cybertrip/modelos/gente.mjs    # público (gente-1…5.glb, 7k triángulos) y sus animaciones (gente-clips.glb) a partir de la familia de DIANA y de Mevi; necesita también sharp
 ```
 
+## Ciudad: edificios, comercios y corredora
+- **Formas**: en el bucle de lotes, un azar aparte (`rn2`) decide torre redonda (`cil`, malla de cilindro con el mismo sombreado y `#define CIL`), torre escalonada en dos o tres cuerpos o la caja de antes. Para no mover el resto de la ciudad, la caja original se sigue «construyendo» en mudo (`mudo = true`: gasta el mismo azar y no se añade).
+- **Fachadas**: `FS_EDI` elige una de 5 familias de material por edificio (`mt`): vidrio oscuro, hormigón con pilastras, bronce con antepechos, muro cortina azulado y ladrillo con ventanal partido.
+- **Comercios** (bloque «comercios»): tabla `TIENDAS` (nombre, oficio, dos colores de `NEON`). `HT` pinta dos hojas de 2048: rótulos (32 de 1024 × 128, 5 estilos) y escaparates (32 de 512 × 256; un pintor por oficio en `P`). Los edificios con calle a menos de 100 m de la vía llevan `tda = 1`: su planta baja se pinta lisa y encima van los frentes (`FRE`), con toldo, visera, marco de luz o cajón según la tienda. Para añadir una tienda: una fila en `TIENDAS` (hay sitio para 32) y, si el oficio es nuevo, su pintor.
+- **Relieve y azoteas**: cajas con color por pieza (`CAJ` mate, `LUC` de luz) para marquesinas, pilastras, aletas, balcones y cornisas; piezas de azotea (`TAN` depósitos, `CLI` climatización, `ANT` antenas, `PIR` remates, `HEL` helipuertos, `DUC` conductos) y vallas.
+- **Por tramos**: todo ese detalle se reparte con `porTramo(lista, radio, constructor)` en tramos de 300 m de vía y solo se dibuja el tramo en el que vas (`TRAMOS`, `tramoAct`); dentro del club no se dibuja.
+- **Corredora**: `COR` (carril `lat`, velocidad `v`, salida `z0`): corre por la acera derecha de la calle del taller desde que entras (`R.tK('taller')`). La ropa se pinta por huesos con dos atributos (`aTraje`, `aZapa`), igual que en el juego.
+- **Mevi en el sidecar**: `BUT` (altura y fondo de la butaca) y `quitaAlza()` (borra de la malla de la moto el cojín suelto de delante). Si la moto cambia y el cojín no aparece, Mevi vuelve a los anclajes del modelo.
+
 ## Reglas
 - Circuito cerrado: la última muestra es la primera (la terminal). Vía a 1,25 m bajo los ojos, raíles a ±0,55 m.
 - Nada cruza ni toca la vía: los coches van por carriles apartados y el dragón, los drones y los peces pasan por encima del gálibo (±1,2 m de ancho, 2,25 m sobre el raíl).
