@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '50.0', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '50.1', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: ID, espera: 5, OJO: 1.45, GALIBO: { lado: 1.25, alto: 2.3 } };
