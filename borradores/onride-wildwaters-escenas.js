@@ -106,7 +106,7 @@ window.ORWILD_ESCENAS = function (c) {
     reparte(260, ok, 90000).forEach((o, i) => L[i % 4].push(o));
     /* piedras que asoman en los rápidos: fuera del paso de la barca */
     for (let k = 18.2; k < 21.1; k += .16) { [-1, 1].forEach(sd => { if (rnd() < .3) return; const p = en(k, sd * rr(3.6, 8.5)), hs = c.suelo(p.x, p.z); let y = ALTO - .35 - rnd() * .3; const li = Math.floor(rnd() * 4), an = rnd() * TAU, tm = rnd() * .6; if (hs < y - 2.8) return; /* si el suelo cae lejos (ladera o borde), no hay roca en el aire */ if (hs > y) y = hs - .15; L[li].push([p.x, y, p.z, an, tm]); }); }
-    for (let k = 24.1; k < 25.4; k += .12) { [-1, 1].forEach(sd => { const p = en(k, sd * rr(9, 26)); L[Math.floor(rnd() * 4)].push([p.x, -.5 - rnd() * .4, p.z, rnd() * TAU, rnd()]); }); }
+    for (let k = 24.1; k < 25.4; k += .12) { [-1, 1].forEach(sd => { const p = en(k, sd * rr(9, 26)); L[Math.floor(rnd() * 4)].push([p.x, .15 + rnd() * .25, p.z, rnd() * TAU, .35 + rnd() * .65]);   /* v50.8 · asoman con volumen (antes casi sumergidas = discos negros planos) */ }); }
     /* de cerca el modelo; de lejos, un canto ligero del mismo tamaño en su sitio */
     const gL = new T.IcosahedronGeometry(1, 1), pL = gL.attributes.position; for (let i = 0; i < pL.count; i++) { const x = pL.getX(i), y = pL.getY(i), z = pL.getZ(i), k = .86 + .3 * c.vn(x * 1.7 + 5, z * 1.7 + y * 1.3, 77); pL.setXYZ(i, x * k, Math.max(-.25, y * k * .8), z * k); } gL.computeVertexNormals(); geos.push(gL);
     /* en ladera la roca se entierra más (la cara de abajo no queda en el aire) */ const fR = o => { const e = .7 + o[4] * 1.7, pe = pend(o[0], o[2]); return { e, ey: .6 + ((o[4] * 5) % 1) * .9, dy: -.15 - (pe > .3 ? .3 * e * Math.min(pe, 1.3) : 0), rx: (o[4] - .5) * .5 }; };
