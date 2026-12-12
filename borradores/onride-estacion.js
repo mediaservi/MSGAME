@@ -578,7 +578,7 @@
           if (p.mixer) { const m = p.ac.mira; if (m) { const va = p.vuelta && p.vuelta > 0; if (va) { m.paused = false; p.vuelta -= dtA; if (p.vuelta <= 0) { m.paused = true; m.time = 0; } } } p.mixer.update(dtA); }
           p.raiz.updateMatrixWorld(true); coreo(p, dtA, tG, inf); brazos(p, dtA); mira(p, p.ver, p.vk);
           if (p.B.Spine1 && !(p.vuelta > 0)) { gira(p.B.Spine1, cuerpo(p, 1, 0, 0, V2), .025 * Math.sin(p.t * 2.1 + p.seed)); gira(p.B.Spine, cuerpo(p, 0, 0, 1, V2), .035 * Math.sin(p.t * .55 + p.seed)); }
-          if (p.globo) { const h = p.B.LeftHand.getWorldPosition(V1); const loc = p.raiz.worldToLocal(h.clone()); p.globo.g.position.set(loc.x + Math.sin(p.t * 1.3) * .06, loc.y + .62 + Math.sin(p.t * 1.9) * .03, loc.z + Math.cos(p.t * 1.1) * .05);
+          if (p.globo) { const h = p.B.LeftHand.getWorldPosition(V1); const loc = p.raiz.worldToLocal(h.clone()); p.globo.g.position.set(loc.x + Math.sin(p.t * 1.3) * .06, loc.y + 1.2 + Math.sin(p.t * 1.9) * .03,   /* por encima de las cabezas: desde un asiento bajo tapaba la cara de la familia */ loc.z + Math.cos(p.t * 1.1) * .05);
             const pa2 = p.globo.hilo.geometry.attributes.position; pa2.setXYZ(0, loc.x, loc.y, loc.z); pa2.setXYZ(1, p.globo.g.position.x, p.globo.g.position.y - .2, p.globo.g.position.z); pa2.needsUpdate = true; }
           if (p.movil) { p.movil.visible = (p.w.foto || 0) > .3; if ((p.w.foto || 0) > .8 && Math.random() < dtA * (fase === 'sale' && tFase < 2 ? 5 : .5)) flash(E.worldToLocal(p.movil.getWorldPosition(new T.Vector3()))); } });
       },

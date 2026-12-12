@@ -12,78 +12,6 @@
   "a": "The_Mountain",
   "o": "buzón FX"
  },
- "tramos": [
-  {
-   "lazo": [
-    4.072,
-    76.072
-   ],
-   "f": "fiestas.m4a",
-   "dur": 76.072,
-   "en": 97.5,
-   "t": "Halloween Spooky Music",
-   "a": "Sound4Stock"
-  },
-  {
-   "lazo": [
-    0,
-    40.19
-   ],
-   "f": "valentin.m4a",
-   "dur": 40.19,
-   "en": 156.6,
-   "t": "Harp Arpeggio",
-   "a": "freesound_community",
-   "o": "buzón FX"
-  },
-  {
-   "lazo": [
-    0,
-    84.85
-   ],
-   "f": "patricio.m4a",
-   "dur": 84.85,
-   "en": 187.8,
-   "t": "Drowsey",
-   "a": "GrumpyNora",
-   "o": "buzón FX"
-  },
-  {
-   "lazo": [
-    0,
-    78.87
-   ],
-   "f": "cosecha.m4a",
-   "dur": 78.87,
-   "en": 219.7,
-   "t": "Riverside Rambler",
-   "a": "LP-Studio-Music",
-   "o": "buzón FX"
-  },
-  {
-   "lazo": [
-    8.034,
-    61.904
-   ],
-   "f": "fuegos.m4a",
-   "dur": 61.904,
-   "en": 247.5,
-   "t": "A New Year",
-   "a": "starlight_music"
-  },
-  {
-   "lazo": [
-    0,
-    63.5
-   ],
-   "f": "mansion.m4a",
-   "dur": 63.5,
-   "t": "Spooky Season",
-   "a": "The_Mountain",
-   "o": "buzón FX",
-   "en": 284
-  }
- ],
  "outro": {
   "f": "mansion-outro.m4a",
   "dur": 10.43,
@@ -92,47 +20,128 @@
   "o": "buzón FX"
  },
  "creditos": "Pixabay (licencia de contenido de Pixabay)",
- "amb": [
-  {
-   "lazo": [
-    0,
-    2.49
-   ],
-   "f": "amb-navidad.m4a",
-   "dur": 2.49,
-   "desde": 97.5,
-   "hasta": 137.4,
-   "vol": 0.45,
-   "o": "buzón FX",
-   "nota": "cascabeles de trineo"
-  },
-  {
-   "lazo": [
-    0,
-    17.15
-   ],
-   "f": "amb-pascua.m4a",
-   "dur": 17.15,
-   "desde": 137.4,
-   "hasta": 156.6,
-   "vol": 0.6,
-   "o": "buzón FX",
-   "nota": "pradera con pajaritos"
-  },
-  {
-   "lazo": [
-    0,
-    37.0
-   ],
-   "f": "amb-banquete.m4a",
-   "dur": 37.0,
-   "desde": 219.7,
-   "hasta": 247.5,
-   "vol": 0.55,
-   "o": "buzón FX",
-   "nota": "banquete de la cosecha"
-  }
- ],
  "fx": [],
- "nota": "v48 · música y ambientes del Buzón FX por fiesta; «fiestas» y «fuegos» siguen siendo de la biblioteca (navidad, pascua y nochevieja). Segundos = M.R.tK de cada etiqueta"
+ "nota": "v50 · modo ZONAS: suena el tema de la zona (ctrl.zona) con fundido; cascabeles 2 veces al entrar en Navidad; sala = pista neutra propia",
+ "zonas": {
+  "mansion": {
+   "lazo": [
+    0,
+    63.5
+   ],
+   "f": "mansion.m4a",
+   "dur": 63.5,
+   "t": "Spooky Season",
+   "a": "The_Mountain",
+   "o": "buzón FX"
+  },
+  "hall": {
+   "lazo": [
+    0,
+    29.091
+   ],
+   "f": "hall.m4a",
+   "dur": 29.091,
+   "t": "Sala de las fiestas",
+   "a": "arreglo propio (FluidR3_GM, MIT)"
+  },
+  "navidad": {
+   "lazo": [
+    0,
+    66.207
+   ],
+   "f": "navidad.m4a",
+   "dur": 66.207,
+   "t": "Jingle Bells (J. Pierpont, 1857)",
+   "a": "arreglo propio",
+   "una": [
+    {
+     "f": "amb-navidad.m4a",
+     "dur": 2.49,
+     "en": 1.0,
+     "vol": 0.45
+    },
+    {
+     "f": "amb-navidad.m4a",
+     "dur": 2.49,
+     "en": 9.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  "pascua": {
+   "lazo": [
+    0,
+    33.6
+   ],
+   "f": "pascua.m4a",
+   "dur": 33.6,
+   "t": "La primavera (A. Vivaldi, 1725)",
+   "a": "arreglo propio",
+   "amb": [
+    {
+     "lazo": [
+      0,
+      17.15
+     ],
+     "f": "amb-pascua.m4a",
+     "dur": 17.15,
+     "vol": 0.6
+    }
+   ]
+  },
+  "valentin": {
+   "lazo": [
+    0,
+    40.19
+   ],
+   "f": "valentin.m4a",
+   "dur": 40.19,
+   "t": "Harp Arpeggio",
+   "a": "freesound_community",
+   "o": "buzón FX"
+  },
+  "patricio": {
+   "lazo": [
+    0,
+    84.85
+   ],
+   "f": "patricio.m4a",
+   "dur": 84.85,
+   "t": "Drowsey",
+   "a": "GrumpyNora",
+   "o": "buzón FX"
+  },
+  "cosecha": {
+   "lazo": [
+    0,
+    78.87
+   ],
+   "f": "cosecha.m4a",
+   "dur": 78.87,
+   "t": "Riverside Rambler",
+   "a": "LP-Studio-Music",
+   "o": "buzón FX",
+   "amb": [
+    {
+     "lazo": [
+      0,
+      37.0
+     ],
+     "f": "amb-banquete.m4a",
+     "dur": 37.0,
+     "vol": 0.55
+    }
+   ]
+  },
+  "fuegos": {
+   "lazo": [
+    8.034,
+    61.904
+   ],
+   "f": "fuegos.m4a",
+   "dur": 61.904,
+   "t": "A New Year",
+   "a": "starlight_music"
+  }
+ }
 }

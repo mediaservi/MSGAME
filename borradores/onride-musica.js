@@ -101,7 +101,7 @@
     const url = p => base + p.f;
 
     /* guion de temas: cada pieza con su inicio en el reloj del viaje */
-    function guion() { const L = []; let t0 = 0;
+    function guion() { const L = []; let t0 = 0; if (cfg.zonas) return L;   /* modo ZONAS: el viaje dice en qué zona está (ctrl.zona) y suena el tema de esa zona, con fundido */
       if (cfg.intro) { L.push({ p: cfg.intro, ini: 0, sig: cfg.durante && cfg.durante.pegado !== false }); t0 = cfg.intro.dur - (cfg.durante && cfg.durante.pegado !== false ? 0 : XF * .7); }
       if (cfg.durante) L.push({ p: cfg.durante, ini: Math.max(0, t0), loop: true });
       (cfg.tramos || []).forEach(tr => { const e = T(tr.en); if (e != null) L.push({ p: tr, ini: e, loop: true }); });
@@ -123,6 +123,11 @@
     const toca = t => { let x = null; for (const g of G) if (g.ini <= t + 1e-3) x = g; return x; };
     const rotulo = g => { try { window.ORMUSICA.actual = g && g.p.t ? { t: g.p.t, a: g.p.a || '' } : null; window.ORMUSICA.alCambiar && window.ORMUSICA.alCambiar(window.ORMUSICA.actual); } catch (e) {} };
 
+    /* modo ZONAS: cada zona trae su tema («f») y, si quiere, «amb»: [{f, vol}] bucles de ambiente mientras estás en ella y «una»: [{f, vol, en}] sonidos sueltos (en = segundos tras entrar) */
+    let zonaAct = null, zonaT = 0, zonaV = [];
+    function zonaCapas(zp, t, salto) { zonaV.forEach(v => { if (v.tm) clearTimeout(v.tm); if (v.v) calla(v.v, XA); }); zonaV = [];
+      (zp.amb || []).forEach(c => { const o = { v: null }; zonaV.push(o); buffer(url(c)).then(b => { if (parado || !b || zonaV.indexOf(o) < 0) return; o.v = voz(b, c, 0, A.currentTime + .02, c.vol != null ? c.vol : .5, salto ? .4 : XA, true); }); });
+      (zp.una || []).forEach(c => { const o = { tm: setTimeout(() => { if (parado) return; buffer(url(c)).then(b => { if (!parado && b && zonaV.indexOf(o) >= 0) voz(b, c, 0, A.currentTime, c.vol != null ? c.vol : .6, 0, false); }); }, Math.max(0, (c.en || 0) * 1000)) }; zonaV.push(o); }); }
     let programada = null;   /* el bucle que ya está colocado para entrar pegado a la intro */
     function pon(g, t, salto) {
       if (programada && programada.g === g && !salto) { tema = programada.v; temaPieza = g; programada = null; rotulo(g); return; }
@@ -146,7 +151,7 @@
       if (!salto && tPrev >= 0) (cfg.fx || []).forEach(f => { const e = T(f.en); if (e != null && tPrev < e && t >= e) buffer(url(f)).then(b => { if (!parado && b) voz(b, f, 0, A.currentTime, f.vol != null ? f.vol : .8, 0, false); }); }); }
 
     /* prepara lo primero que va a sonar y luego el resto, sin bloquear */
-    const orden = [cfg.intro, cfg.durante].concat(cfg.tramos || [], [cfg.outro], cfg.amb || [], cfg.fx || []).filter(p => p && p.f);
+    const orden = [cfg.intro, cfg.durante].concat(cfg.tramos || [], [cfg.outro], cfg.amb || [], cfg.fx || [], cfg.zonas ? Object.keys(cfg.zonas).reduce((a, k) => a.concat([cfg.zonas[k]], cfg.zonas[k].amb || [], cfg.zonas[k].una || []), []) : []).filter(p => p && p.f);
     orden.reduce((pr, p) => pr.then(() => buffer(url(p))), Promise.resolve());
 
     const M = {
@@ -158,10 +163,12 @@
         const d = dur(); if (Math.abs(d - dUlt) > .5) { dUlt = d; G = guion(); const igual = x => x && G.find(g => g.p === x.p) || null; temaPieza = igual(temaPieza); if (programada) programada.g = igual(programada.g) || programada.g; }   /* la duración llega cuando el viaje acaba de cargar: se recoloca el guion sin cortar lo que suena */
         /* salto (otra vez, centrar a mano el reloj…): se recoloca todo al instante */
         const dA = A.currentTime - aPrev; aPrev = A.currentTime; const salto = tPrev >= 0 && (t < tPrev - .3 || t > tPrev + Math.max(1.5, dA * 3 + .5));
-        if (salto) { callaTodo(.25); programada = null; }
+        if (salto) { callaTodo(.25); programada = null; zonaAct = null; }
         if (ctrl.ended || t >= d - .01) { tPrev = t; return; }   /* al llegar, el final sigue sonando hasta acabar */
+        if (cfg.zonas) { const zid = ctrl.zona, zp = cfg.zonas[zid]; if (zp && zid !== zonaAct) { zonaAct = zid; zonaT = t; const g = { p: zp, ini: t, loop: true }; pon(g, t, salto || tPrev < 0); zonaCapas(zp, t, salto || tPrev < 0); } tPrev = t; return; }
         const g = toca(t); if (g && g !== temaPieza) pon(g, t, salto || tPrev < 0);
         capasEn(t, salto || tPrev < 0); tPrev = t; },
+      /* baja la música mientras un viaje narra algo (k = 1 la devuelve) */ agacha(k) { try { salM.gain.setTargetAtTime(Math.min(1, sal.gain.value * 1.2) * k, A.currentTime, .3); } catch (e) {} },
       quita() { parado = true; const n = A.currentTime; voces.forEach(v => calla(v, .6)); setTimeout(() => { try { sal.disconnect(); salM.disconnect(); } catch (e) {} if (VIVO === M) { VIVO = null; if (A.state === 'running') A.suspend().catch(() => {}); } }, 900); rotulo(null); }
     };
     return M;
@@ -187,5 +194,5 @@
     V.quita = function () { vivo = false; if (mot) mot.quita(); mot = null; return qu.apply(this, arguments); };
     return V;
   };
-  window.ORMUSICA = { CON, actual: null, alCambiar: null, ctx, get info() { return VIVO ? VIVO.info : null; } };
+  window.ORMUSICA = { CON, actual: null, alCambiar: null, ctx, agacha(k) { if (VIVO && VIVO.agacha) VIVO.agacha(k); }, get info() { return VIVO ? VIVO.info : null; } };
 })();
