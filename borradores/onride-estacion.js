@@ -35,9 +35,9 @@
       luz: [0xfff2d8, 0x2a5a4a], guirnalda: [0x1fb5c0, 0xffd23a, 0xff6a3a, 0xffffff, 0x7a4ad8], confeti: [0x1fb5c0, 0xffd23a, 0xff6a3a, 0xffffff, 0x3fdf8a], globo: 0x1fb5c0 },
     cybertrip: { logo: 'cybertrip', estilo: 'neon', lado: 1, ox: .27, suelo: -1.0, xMin: 2.1, xMax: 7.5, zA: -9, zB: 6, techo: 3.2, espera: 4.2,
       luz: [0xd8c8ff, 0x2a1050], guirnalda: [0x38e6ff, 0xff2d95, 0xb02ae0, 0xfff176], confeti: [0x38e6ff, 0xff2d95, 0xfff176, 0xb02ae0, 0xffffff], globo: 0xff2d95 },
-    mevisky: { logo: 'mevisky', estilo: 'cielo', lado: 1, ox: .27, suelo: -1.15, xMin: 5.2, xMax: 9.2, zA: -9, zB: 6, techo: 3.2, espera: 2.5,
+    mevisky: { logo: 'mevisky', estilo: 'cielo', lado: 1, ox: .27, suelo: -1.35, opZ: -.65, xMin: 5.2, xMax: 9.2, zA: -9, zB: 6, techo: 3.2, espera: 2.5,
       luz: [0xfff0e8, 0xb89ad8], guirnalda: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xc8a8ff], confeti: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xffffff], globo: 0xff8fb1 },
-    holidayworld: { logo: 'holidayworld', estilo: 'fiesta', lado: 1, ox: .27, suelo: -1.48, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
+    holidayworld: { logo: 'holidayworld', estilo: 'fiesta', lado: 1, ox: .27, suelo: -.95, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
       luz: [0xffd8b0, 0x3a2a5a], guirnalda: [0xff7a1a, 0x7a3ad8, 0x3fbf5a, 0xe63b2e, 0xffffff], confeti: [0xff7a1a, 0x7a3ad8, 0x3fdf6a, 0xe63b2e, 0xffffff], globo: 0xff7a1a }
   };
   /* textos del panel del semáforo */
@@ -227,7 +227,7 @@
         for (let k = 0; k < 8; k++) cil(.06, .06, .33, mm(k % 2 ? 0xffffff : 0xff8fb1), 0, .165 + k * .33, 0, cara, 12);
         [[0, 2.85, 0, .3], [.22, 2.78, 0, .22], [-.22, 2.8, 0, .2]].forEach(([x, y, z, r]) => esf(r, mm(0xffffff), x, y, z, cara, 14));
         hy.forEach((y, i) => { tubo(new T.Vector3(0, y, 0), new T.Vector3(s * .08, y, .22), .01, mm(0xffffff), cara); [[-.2, -.05, .05], [.2, -.08, .02], [0, -.17, .08], [-.12, .13, -.02], [.14, .14, .04]].forEach(q => esf(.1, mm(0xffffff), s * .08 + q[0], y + q[1], .28 + q[2], cara, 10)); lente(i, .15, s * .08, y, .36); });   /* v50.6 · cada luz, entre nubecitas */
-        globos = new T.Group(); globos.position.set(0, 0, 0); cara.add(globos); [[.0, 3.35, 0xff8fb1], [.28, 3.2, 0x8fd6ff], [-.28, 3.25, 0xffd36b], [.1, 3.55, 0xb9f28f]].forEach(q => { tubo(new T.Vector3(0, 2.95, 0), new T.Vector3(q[0] * 1.2, q[1] - .17, 0), .006, mm(0xffffff), globos); const gb = esf(.17, mm(q[2]), q[0] * 1.2, q[1], 0, globos, 14); gb.scale.set(1, 1.18, 1); }); }
+        globos = new T.Group(); globos.position.set(0, 0, 0); cara.add(globos); [[.0, 3.35, 0xff8fb1], [.28, 3.2, 0x8fd6ff], [-.28, 3.25, 0xffd36b], [.1, 3.55, 0xb9f28f]].forEach(q => { tubo(new T.Vector3(0, 2.95, 0), new T.Vector3(q[0] * 1.2 - s * .85, q[1] - .17, 0), .006, mm(0xffffff), globos); const gb = esf(.17, mm(q[2]), q[0] * 1.2 - s * .85, q[1], 0, globos, 14);   /* v52.1 · el racimo se ata al poste pero flota a un lado: ya no tapa «WELCOME BACK!» del panel */ gb.scale.set(1, 1.18, 1); }); }
       else { /* fiesta: poste torcido con tres calabazas talladas y una estrella */
         cil(.07, .1, 3.0, mm(0x2a2238), 0, 1.5, 0, cara, 7); esf(.14, mb(0xfff1a0), 0, 3.1, 0, cara, 5);
         hy.forEach((y, i) => { const cal = esf(.2, mm(0xff7a1a), 0, y, .14, cara, 12); cal.scale.set(1.15, .85, 1); cil(.02, .03, .08, mm(0x3f8a3a), 0, y + .2, .14, cara, 6); [-1, 1].forEach(k => { const oj = caja(.07, .07, .02, mb(0x120a1a), k * .08, y + .05, .335, cara); oj.rotation.z = Math.PI / 4; }); caja(.16, .03, .02, mb(0x120a1a), 0, y - .09, .335, cara); lente(i, .07, 0, y - .01, .3); });   /* v50.6 · calabazas talladas con la luz dentro */
@@ -598,7 +598,7 @@
     function preparaOP(R0) { if (!OP) return; const ca = ((R0.fam[0] && R0.fam[0].animations) || []).find(c => c.name === 'anda');
       if (ca && OP.mixer) { const c2 = ca.clone(); c2.tracks = c2.tracks.filter(t => !/Hips\.(position|quaternion)/.test(t.name));   /* v50.8 · sin el giro de la cadera del clip: el esqueleto del golfista tiene otra cadera en reposo y lo dejaba tumbado al andar */ OP.ac.anda = OP.mixer.clipAction(c2); OP.ac.anda.play(); OP.ac.anda.setEffectiveWeight(0); }
       AY.bl = creaGlobo(tm.globo); }
-    function planea() { const H = AY.home, dT = a + .4, zT = ZD + .55, pts = [[H.d, H.z]]; if (H.z < -2.7) pts.push([H.d, -2.7]);
+    function planea() { const H = AY.home, dT = a + .4, zT = ZD + (tm.opZ != null ? tm.opZ : .55), pts = [[H.d, H.z]]; if (H.z < -2.7) pts.push([H.d, -2.7]);
       const q = pts[pts.length - 1]; pts.push([dT, Math.min(zT - .3, q[1] + .5)]); pts.push([dT, zT]);
       const L = mkLens(pts), tW = L[L.length - 1] / V_OP, uArr = -.45, Q = P(a - .1, 0, ZD), Tp = P(dT, 0, zT);
       return { pts, L, uOp0: uArr - tW, uArr, yawQ: Math.atan2(Q.x - Tp.x, Q.z - Tp.z), T: [dT, zT] }; }
@@ -664,7 +664,7 @@
       G, E,
       coloca(seat) { G.matrix.copy(seat); G.matrix.decompose(G.position, G.quaternion, G.scale); G.matrixAutoUpdate = true; E.position.set(-tm.ox, tm.suelo, 0); G.visible = true; iniciado = true; colocado = false; },
       fase(f) { if (f !== fase) { fPrev = fase; fase = f; tFase = 0; entra = true; } },
-      get fas() { return fase; }, get listo() { return listo; },
+      get fas() { return fase; }, get listo() { return listo; }, get finSec() { return fase === 'fin' && (AY.act ? AY.u > AY.uG1 + 4.5 : tFase > 4); },
       pausa(p) { estado.pausa = p; if (SN) SN.pausa(p); },
       /* k: segundo de la pre-estación (0…PRE) o del viaje; cerca: si el viajero está a la vista */
       avanza(dt, info) { if (!iniciado || estado.fin) return; const cerca = info.cerca; G.visible = cerca; tG += dt; tFase += estado.pausa ? 0 : dt; if (fase === 'pre') tFase = info.k;
@@ -722,11 +722,14 @@
     const T = THREE, tm = TEMA[id], ic = M.ctrl, espera = (ORMUNDOS[id] && ORMUNDOS[id].CFG && ORMUNDOS[id].CFG.espera != null) ? +ORMUNDOS[id].CFG.espera : (tm.espera || 0);
     let W = nuevos.find(o => o.matrixAutoUpdate === false) || null, EST = null, k = 0, pre = true, pausa = false, yaw = 0, fin = false, err = false, pegado = false;
     const ctrl = new EventTarget();
-    ['ended', 'error', 'canplay', 'playing', 'play', 'pause', 'timeupdate'].forEach(ev => ic.addEventListener(ev, () => ctrl.dispatchEvent(new Event(ev))));
+    /* v50.9 · 'ended' espera a que acabe la secuencia de llegada (Mevi baja, el operador le da el globo): el botón «otra vez» y el crédito la tapaban a los 0,3 s */
+    let retiene = false, tRet = 0;
+    ['error', 'canplay', 'playing', 'play', 'pause', 'timeupdate'].forEach(ev => ic.addEventListener(ev, () => ctrl.dispatchEvent(new Event(ev))));
+    ic.addEventListener('ended', () => { if (EST && !err && !pre) { retiene = true; tRet = 0; } else ctrl.dispatchEvent(new Event('ended')); });
     const relevo = () => { pre = false; if (EST) EST.fase('sale'); if (!pausa && ic.paused) ic.play(); };
     Object.defineProperties(ctrl, {
-      paused: { get: () => pre ? pausa : ic.paused }, ended: { get: () => !pre && ic.ended }, duration: { get: () => ic.duration }, readyState: { get: () => ic.readyState },
-      currentTime: { get: () => pre ? 0 : ic.currentTime, set: v => { if (v <= .05) { pre = !err; k = 0; ic.currentTime = 0; if (pre) { ic.pause(); if (EST) EST.fase('pre'); } } else { const eraPre = pre; pre = false; ic.currentTime = v; if (EST) EST.fase('fuera'); if (eraPre && !pausa && ic.paused) ic.play(); } } }   /* v47 · saltar fuera de la pre-estación deja el viaje andando (antes se quedaba en pausa) */
+      paused: { get: () => pre ? pausa : ic.paused }, ended: { get: () => !pre && ic.ended && !retiene }, duration: { get: () => ic.duration }, readyState: { get: () => ic.readyState },
+      currentTime: { get: () => pre ? 0 : ic.currentTime, set: v => { retiene = false; if (v <= .05) { pre = !err; k = 0; ic.currentTime = 0; if (pre) { ic.pause(); if (EST) EST.fase('pre'); } } else { const eraPre = pre; pre = false; ic.currentTime = v; if (EST) EST.fase('fuera'); if (eraPre && !pausa && ic.paused) ic.play(); } } }   /* v47 · saltar fuera de la pre-estación deja el viaje andando (antes se quedaba en pausa) */
     });
     ctrl.play = () => { pausa = false; if (EST) EST.pausa(false); if (!pre || k >= PRE - espera) return ic.play(); return Promise.resolve(); };
     ctrl.pause = () => { pausa = true; if (EST) EST.pausa(true); ic.pause(); };
@@ -752,7 +755,9 @@
         if (EST && pegado) { mi.copy(W.matrix).invert(); pS.setFromMatrixPosition(mi); pE.setFromMatrixPosition(EST.G.matrix); const dist = pS.distanceTo(pE);
           const t = ic.currentTime || 0, du = ic.duration || 1, resta = du - t;
           if (!pre) { const f = ic.ended || resta < .05 ? 'fin' : resta < 16 ? 'llega' : t < espera + 14 ? 'sale' : 'fuera'; if (f !== EST.fas && !(f === 'sale' && EST.fas !== 'pre' && EST.fas !== 'sale')) EST.fase(f); }
-          EST.avanza(dt, { k, cerca: dist < 110 || pre, resta }); }
+          EST.avanza(dt, { k, cerca: dist < 110 || pre, resta });
+          if (retiene) { tRet += dt; if (EST.finSec || tRet > 26) { retiene = false; ctrl.dispatchEvent(new Event('ended')); } } }
+        else if (retiene) { retiene = false; ctrl.dispatchEvent(new Event('ended')); }
       } catch (e) { console.warn('OnRide estación', e); err = true; pre = false; try { if (EST) EST.quita(); } catch (e2) {} EST = null; if (!pausa && ic.paused) ic.play(); }
       return r; };
     O.quita = function () { fin = true; try { if (EST) EST.quita(); } catch (e) {} return M.quita.apply(M, arguments); };
