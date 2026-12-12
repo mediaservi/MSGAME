@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v51.0
+OnRide MICROCOASTER en 3D (BETA): encoges al tamaño de una hormiga y recorres en carrito de hojalata la mesa del desayuno. Sales por el mantel esquivando azucarillos, subes por una espátula hasta la caja de cereales, la tostadora dispara tostadas por encima de la vía, cruzas un charco de leche entre aros de cereal y saltas desde el borde de la mesa a un portal sobre el suelo de la cocina. Tres carriles, Mevi a tu lado, música y sonido propios y subtítulos en tres idiomas. Primera zona (DESAYUNO); el taller y el escritorio llegarán después.
+
 ## v50.8
 TV SHOW: solo suena la voz oficial de Mevi. Se quita la voz del navegador que entraba en las preguntas propias, las de OpenTDB y en LETRA A LETRA, LA CLAVE y EL GRAN SHOW: sin audio de Mevi, silencio. Comprobado: las 395 preguntas de fábrica por idioma tienen audio de Mevi.
 

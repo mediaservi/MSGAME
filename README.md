@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v50.8 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v51.0 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,10 +12,11 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v50.8)
+## Cambios de la versión actual (v51.0)
 
-TV SHOW: solo suena la voz oficial de Mevi (se quita la voz del navegador; sin audio de Mevi, silencio).
+OnRide MICROCOASTER en 3D (BETA): encoges al tamaño de una hormiga y recorres en carrito de hojalata la mesa del desayuno. Sales por el mantel esquivando azucarillos, subes por una espátula hasta la caja de cereales, la tostadora dispara tostadas por encima de la vía, cruzas un charco de leche entre aros de cereal y saltas desde el borde de la mesa a un portal sobre el suelo de la cocina. Tres carriles, Mevi a tu lado, música y sonido propios y subtítulos en tres idiomas. Primera zona (DESAYUNO); el taller y el escritorio llegarán después.
 
+- (v50.8) TV SHOW: solo suena la voz oficial de Mevi (se quita la voz del navegador; sin audio de Mevi, silencio).
 - (v50.7) Icono de la app (Quest y otros): manifiesto con `id`, `scope`, `start_url` coherente y `display: standalone`, para que no abra dos ventanas; guarda anti doble toque al abrir las gafas (VR HEADSET y GAFAS VR de OnRide). Si persiste, desinstalar y reinstalar el icono.
 - (v50.5) OnRide VULKAN: la cascada de la laguna ya no nace en el aire (nace de un manantial en la ladera y baja pegada a la roca hasta la laguna); la lava de fuera serpentea con ancho y bordes de costra irregulares y se apoya en el suelo real (sigue habiendo cauce excavado, mejorable); un tiburón salta de frente en diagonal en el pantalán; la música cambia al entrar en el volcán (provisional: pista de cueva de MADMINE hasta tener una propia) y el rodar de la vagoneta se oye más. MADMINE: la mandolina ya no suena dentro de la mina. Estaciones: los aplausos juntan las manos.
 - (v50.4) Página `/que-es.html` con el texto de la herramienta para buscadores, enlazada desde la ventana de información; `sitemap.xml` y `robots.txt` nuevos.
