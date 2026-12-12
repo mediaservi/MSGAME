@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v50.6
+OnRide · **MICROCOASTER (BETA, borrador jugable)**: nuevo viaje arcade en un solo archivo (`borradores/microcoaster.html`): vagoneta de dos hormigas por tres zonas cotidianas (desayuno, taller, escritorio) con cambios de escala y de gravedad mediante portales en pleno salto, frenazo al borde de la mesa, rampa que se desmorona, cámara lenta en los saltos, cambio de vía, turbo, freno y barrido de obstáculos (solo o en cooperativo) y teclas 1-4 para el espectador activo (tostadora, viento, encoger pista, turbo de emergencia). Aún sin enlazar desde el menú de OnRide.
+
 ## v50.5
 OnRide VULKAN: la cascada de la laguna ya no nace en el aire (nace de un manantial en la ladera y baja pegada a la roca hasta la laguna); la lava de fuera serpentea con ancho y bordes de costra irregulares y se apoya en el suelo real (sigue habiendo cauce excavado, mejorable); un tiburón salta de frente en diagonal en el pantalán; la música cambia al entrar en el volcán (provisional: pista de cueva de MADMINE hasta tener una propia) y el rodar de la vagoneta se oye más. MADMINE: la mandolina ya no suena dentro de la mina. Estaciones: los aplausos juntan las manos.
 
