@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v50.0
+- OnRide · **HOLIDAY WORLD, salón gótico afinado**: tono más oscuro y cálido como la carátula (sillería casi negra, losas brillantes, luz de velas), rosa de los vientos fina en dorado alineada con cada puerta, calabazas asentadas sin pisar el atrezo, murciélagos dentro de la sala, portales de Pascua (prado con huevos y conejos) y Fuegos (noche con cohetes) que se leen mejor, y entrada oeste vestida de piedra gótica con velas. La puerta recién usada ya no se ve «elegida» al volver.
+
 ## v49.9
 - OnRide · **HOLIDAY WORLD, salón gótico**: el salón central de las puertas pasa a ser un gran salón de piedra oscura con bóveda de nervios, velas, araña de luz, arcos ojivales con vidriera y cada portal de fiesta asomando, calabazas, fantasmitas y murciélagos, como en la carátula. Corregido un fallo de color en el portal de San Valentín.
 
