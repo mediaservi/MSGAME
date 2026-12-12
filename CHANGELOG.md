@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v50.4
+Página `/que-es.html` con el texto de la herramienta para buscadores, enlazada desde la ventana de información; `sitemap.xml` y `robots.txt` nuevos.
+
 ## v50.3
 Buggy de VULKAN: máscara del capó propia, más grande y de más relieve (ceño, ojos hondos, boca con dientes).
 

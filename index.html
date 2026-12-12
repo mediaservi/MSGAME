@@ -4047,7 +4047,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '50.3';
+    const APP_VERSION = '50.4';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -12514,6 +12514,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
   let ult = null;
   function pinta() { const a = aqui(), k = a + '|' + T('COPIAR'); if (k === ult) return; ult = k; const O = L.slice().sort((p, q) => (q[0] === a && a ? 1 : 0) - (p[0] === a && a ? 1 : 0)); caja.textContent = '';
     const h = document.createElement('h4'); h.textContent = T('ACCESOS DIRECTOS'); caja.appendChild(h);
+    const q = document.createElement('p'); q.className = 'que-es'; const qa = document.createElement('a'); qa.href = 'https://msgame.mediaservi.com/que-es.html'; qa.textContent = ['Qué es MSGame', 'What is MSGame', 'Què és MSGame'][({ en: 1, ca: 2 })[(document.documentElement.lang || 'es').slice(0, 2)] || 0]; q.appendChild(qa); caja.appendChild(q);
     O.forEach(([r, n]) => { const u = B + (r ? r + '/' : ''), d = document.createElement('div'); d.className = 'l' + (r && r === a ? ' aqui' : ''); const A = document.createElement('a'); A.href = u; A.target = '_blank'; A.rel = 'noopener'; A.className = 'tv-focusable'; A.textContent = n; const c = document.createElement('code'); c.textContent = u; const b = document.createElement('button'); b.type = 'button'; b.className = 'tv-focusable'; b.textContent = T('COPIAR');
       b.addEventListener('click', () => { const ok = () => { b.textContent = T('COPIADO'); b.classList.add('ok'); setTimeout(() => { b.textContent = T('COPIAR'); b.classList.remove('ok'); }, 1600); }; try { navigator.clipboard.writeText(u).then(ok, () => { const s = getSelection(), rg = document.createRange(); rg.selectNodeContents(c); s.removeAllRanges(); s.addRange(rg); try { document.execCommand('copy'); ok(); } catch (e) {} }); } catch (e) { const s = getSelection(), rg = document.createRange(); rg.selectNodeContents(c); s.removeAllRanges(); s.addRange(rg); try { document.execCommand('copy'); ok(); } catch (e2) {} } });
       d.appendChild(A); d.appendChild(c); d.appendChild(b); caja.appendChild(d); }); }
