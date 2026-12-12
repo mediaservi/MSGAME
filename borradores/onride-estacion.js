@@ -127,6 +127,23 @@
         if (tm.estilo === 'tiki' || tm.estilo === 'mina' || tm.estilo === 'barco') esf(sty.r * 2.2, sty.poste, p.x, h + .02, p.z, null, 8);
         if (tm.estilo === 'neon') cil(sty.r * 1.6, sty.r * 1.6, .06, sty.neon || (sty.neon = mb(0xff2d95)), p.x, h - .02, p.z, null, 8);
         if (i) { const q = pts[i - 1]; [h * .52, h * .95].forEach((yy, k) => { if (sty.cuerda && k === 0) return; tubo(new T.Vector3(q.x, yy, q.z), new T.Vector3(p.x, yy, p.z), sty.cuerda ? sty.r * .7 : sty.r * .55, sty.tubo); }); } } };
+    /* v50.6 · PANELES DE TEXTO LED DE PUNTOS: se dibuja el texto/logo en una rejilla pequeña (cols × filas, sin suavizado) y cada celda pasa a ser un LED redondo
+       encendido (con su color y un halo) o apagado (gris oscuro), sobre fondo negro. paso = lado de cada LED en píxeles del lienzo. */
+    const ledMats = [];
+    const led = (lz, paso, dibuja, fondo) => { const cols = Math.floor(lz.cv.width / paso), filas = Math.floor(lz.cv.height / paso), sm = led.sm || (led.sm = document.createElement('canvas')); sm.width = cols; sm.height = filas;
+      const sx = sm.getContext('2d', { willReadFrequently: true }); sx.clearRect(0, 0, cols, filas); sx.imageSmoothingEnabled = true; dibuja(sx, cols, filas);
+      const d = sx.getImageData(0, 0, cols, filas).data, x = lz.x, r = paso * .37, w = lz.cv.width, h = lz.cv.height;
+      x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = fondo || '#05060b'; x.fillRect(0, 0, w, h);
+      const on = [];
+      for (let j = 0; j < filas; j++) for (let i = 0; i < cols; i++) { const k = (j * cols + i) * 4, a = d[k + 3], cx = (i + .5) * paso, cy = (j + .5) * paso;
+        if (a < 80) { x.fillStyle = 'rgba(74,80,100,.30)'; x.beginPath(); x.arc(cx, cy, r * .78, 0, TAU); x.fill(); }
+        else on.push([cx, cy, Math.min(255, d[k] * 1.12 + 22) | 0, Math.min(255, d[k + 1] * 1.12 + 22) | 0, Math.min(255, d[k + 2] * 1.12 + 22) | 0]); }
+      x.globalCompositeOperation = 'lighter'; on.forEach(q => { x.fillStyle = 'rgba(' + q[2] + ',' + q[3] + ',' + q[4] + ',.20)'; x.beginPath(); x.arc(q[0], q[1], r * 1.9, 0, TAU); x.fill(); });
+      x.globalCompositeOperation = 'source-over'; on.forEach(q => { x.fillStyle = 'rgb(' + q[2] + ',' + q[3] + ',' + q[4] + ')'; x.beginPath(); x.arc(q[0], q[1], r, 0, TAU); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.arc(q[0] - r * .25, q[1] - r * .25, r * .38, 0, TAU); x.fill(); });
+      x.restore(); lz.t.needsUpdate = true; };
+    /* texto en una rejilla: se ajusta el cuerpo para que quepa; marco de puntos opcional */
+    const ledTexto = (x, cols, filas, t, y, px, col) => { x.fillStyle = col; x.textAlign = 'center'; x.textBaseline = 'middle'; let sz = px; x.font = '700 ' + sz + 'px ' + fuente; while (sz > 6 && x.measureText(t).width > cols - 6) { sz--; x.font = '700 ' + sz + 'px ' + fuente; } x.fillText(t, cols / 2, y); };
+    const ledMarco = (x, cols, filas, col) => { x.fillStyle = col; x.fillRect(1, 1, cols - 2, 1); x.fillRect(1, filas - 2, cols - 2, 1); x.fillRect(1, 1, 1, filas - 2); x.fillRect(cols - 2, 1, 1, filas - 2); };
     const linea = (d, z0, z1, paso) => { const n = Math.max(1, Math.round(Math.abs(z1 - z0) / paso)), r = []; for (let i = 0; i <= n; i++) r.push(P(d, 0, z0 + (z1 - z0) * i / n)); return r; };
     barandilla(linea(d1, PL.colaZ[0] + .35, PL.colaZ[1], 1.3), 1.0);
     if (d2 < b - .05) barandilla(linea(d2, PL.colaZ[0], PL.colaZ[1], 1.3), 1.0);
@@ -149,9 +166,7 @@
     caja(.22, .95, .32, sty.base, 0, .475, 0, torno); const aspas = new T.Group(); aspas.position.set(-s * .14, .85, 0); torno.add(aspas);
     for (let k = 0; k < 3; k++) { const br = new T.Mesh(geo(new T.CylinderGeometry(.018, .018, .5, 6)), sty.metal); br.rotation.z = Math.PI / 2; br.position.x = -s * .25; const pv = new T.Group(); pv.rotation.x = k * TAU / 3; pv.add(br); aspas.add(pv); }
     const lzEnt = esf(.04, mb(0x33ff66), 0, 1.0, .1, torno, 8);
-    const cartelTxt = (txt, col, flecha) => { const lz = lienzo(512, 128), x = lz.x; x.fillStyle = col; x.beginPath(); x.roundRect ? x.roundRect(4, 4, 504, 120, 26) : x.rect(4, 4, 504, 120); x.fill();
-      x.lineWidth = 8; x.strokeStyle = 'rgba(255,255,255,.85)'; x.stroke(); x.fillStyle = '#fff'; x.font = '700 64px ' + fuente; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillText((flecha === -1 ? '◀ ' : '') + txt + (flecha === 1 ? ' ▶' : ''), 256, 68); lz.t.needsUpdate = true; return lz; };
+    const cartelTxt = (txt, col, flecha) => { const lz = lienzo(512, 128); led(lz, 4, (x, c, f) => { const cc = col === '#1f9d4a' ? '#3dff7a' : col === '#d23a2a' ? '#ff4a3a' : '#ffd23f'; ledMarco(x, c, f, cc); ledTexto(x, c, f, (flecha === -1 ? '◀ ' : '') + txt + (flecha === 1 ? ' ▶' : ''), f * .54, 21, cc); }); return lz; };
     { const p = P(d1 - .02, 0, PL.colaZ[0] - .25); cil(.035, .035, 2.05, sty.poste, p.x, 1.02, p.z, null, 8); cartel(.9, .225, cartelTxt(tx.ent, '#1f9d4a', 0), null, p.x + s * .45, 1.92, p.z, 0); }
 
     /* ---------- puerta de SALIDA (delante, de lado a lado del andén) ---------- */
@@ -207,24 +222,25 @@
         cil(.07, .1, 3.0, mm(0x2a2238), 0, 1.5, 0, cara, 7); esf(.14, mb(0xfff1a0), 0, 3.1, 0, cara, 5);
         hy.forEach((y, i) => { const cal = esf(.2, mm(0xff7a1a), 0, y, .14, cara, 12); cal.scale.set(1.15, .85, 1); cil(.02, .03, .08, mm(0x3f8a3a), 0, y + .2, .14, cara, 6); lente(i, .1, 0, y - .02, .33); }); }
       /* panel con el texto encima */
-      const pz = lienzo(512, 192); pnl = pz; const pm = cartel(1.45, .54, pz, sem, s * .4, 3.4, .02, 0); pm.material.side = T.FrontSide;
+      const pz = lienzo(512, 192); pnl = pz; const pm = cartel(1.45, .54, pz, sem, s * .4, 3.4, .02, 0); pm.material.side = T.FrontSide; pz.m = pm.material;
       caja(1.52, .61, .06, sty.base, s * .4, 3.4, -.03, sem); })();
     let panelTxt = '';
-    const pintaPanel = (t1, t2, col) => { const k = t1 + '|' + t2 + '|' + col; if (k === panelTxt || !pnl) return; panelTxt = k; const x = pnl.x; x.clearRect(0, 0, 512, 192);
-      x.fillStyle = 'rgba(8,10,20,.92)'; x.fillRect(0, 0, 512, 192); x.strokeStyle = col || '#ffd23f'; x.lineWidth = 8; x.strokeRect(6, 6, 500, 180);
-      x.fillStyle = col || '#ffd23f'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 ' + (t2 ? 40 : 76) + 'px ' + fuente; x.fillText(t1, 256, t2 ? 52 : 98, 480);
-      if (t2) { x.font = '700 82px ' + fuente; x.fillText(t2, 256, 128, 480); } pnl.t.needsUpdate = true; };
+    const pintaPanel = (t1, t2, col) => { const k = t1 + '|' + t2 + '|' + col; if (k === panelTxt || !pnl) return; panelTxt = k; const cc = col || '#ffd23f';
+      led(pnl, 5, (x, c, f) => { ledMarco(x, c, f, cc); if (t2) { ledTexto(x, c, f, t1, f * .27, 12, cc); ledTexto(x, c, f, t2, f * .70, 21, cc); } else ledTexto(x, c, f, t1, f * .53, 24, cc); }); };
+    if (pnl) { ledMats.push(pnl.m); pintaPanel('ONRIDE', '', '#ffd23f'); }
 
     /* ---------- arco de entrada con el logo del viaje y del parque, y guirnaldas ---------- */
     const arco = new T.Group(); arco.position.set(0, 0, PL.arco); E.add(arco); { const h = Math.min(2.55, tm.techo - .05);
       [d1 - .25, d2 + .2].forEach(d => cil(.07, .08, h, sty.poste, s * Math.min(d, b - .05), h / 2, 0, arco, 10));
       const w = Math.abs(Math.min(d2 + .2, b - .05) - (d1 - .25)) + .2, mid = s * ((d1 - .25) + Math.min(d2 + .2, b - .05)) / 2;
       caja(w, .5, .08, sty.base, mid, h - .15, 0, arco);
-      const lz = lienzo(1024, 256); arcoLz = lz; const m = cartel(w - .1, (w - .1) / 4, lz, arco, mid, h - .15, .05, 0); m.material.side = T.FrontSide; const m2 = cartel(w - .1, (w - .1) / 4, lz, arco, mid, h - .15, -.05, Math.PI); m2.material.side = T.FrontSide; }
+      const lz = lienzo(1024, 256); arcoLz = lz; const m = cartel(w - .1, (w - .1) / 4, lz, arco, mid, h - .15, .05, 0); m.material.side = T.FrontSide; const m2 = cartel(w - .1, (w - .1) / 4, lz, arco, mid, h - .15, -.05, Math.PI); m2.material.side = T.FrontSide; lz.m = m.material; lz.m2 = m2.material; }
     var arcoLz;
-    const pintaArco = (lv, lo) => { const x = arcoLz.x; x.clearRect(0, 0, 1024, 256); if (lv) { const k = Math.min(620 / lv.width, 230 / lv.height); x.drawImage(lv, 20 + (620 - lv.width * k) / 2, (256 - lv.height * k) / 2, lv.width * k, lv.height * k); }
-      if (lo) { const k = Math.min(330 / lo.width, 150 / lo.height); x.drawImage(lo, 670 + (330 - lo.width * k) / 2, 30 + (150 - lo.height * k) * .75, lo.width * k, lo.height * k); }   /* v49.1 · logo apaisado: baja hacia «LAB» */
-      x.fillStyle = '#ffe9b0'; x.font = '700 58px ' + fuente; x.textAlign = 'center'; x.fillText('LAB', 835, 222); arcoLz.t.needsUpdate = true; };
+    const pintaArco = (lv, lo) => led(arcoLz, 5, (x, c, f) => { const W5 = c * 5, k5 = 5;   /* el logo se dibuja en la rejilla de LEDs (c × f puntos): cada punto toma el color del logo */
+      if (lv) { const k = Math.min(.6 * c / lv.width, .9 * f / lv.height); x.drawImage(lv, c * .02 + (.6 * c - lv.width * k) / 2, (f - lv.height * k) / 2, lv.width * k, lv.height * k); }
+      if (lo) { const k = Math.min(.32 * c / lo.width, .56 * f / lo.height); x.drawImage(lo, c * .66 + (.32 * c - lo.width * k) / 2, f * .1, lo.width * k, lo.height * k); }
+      x.fillStyle = '#ffe9b0'; x.font = '700 ' + Math.round(f * .27) + 'px ' + fuente; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('LAB', c * .82, f * .84); ledMarco(x, c, f, '#ffb62a'); });
+    ledMats.push(arcoLz.m, arcoLz.m2);
     /* guirnaldas de banderines a lo largo del andén (fuera del gálibo) */
     const band = (() => { const n = 64, g = geo(new T.BufferGeometry()); g.setAttribute('position', new T.Float32BufferAttribute([-.09, 0, 0, .09, 0, 0, 0, -.22, 0], 3)); g.computeVertexNormals();
       const m = mm(0xffffff, { side: T.DoubleSide }), I = new T.InstancedMesh(g, m, n); E.add(I); const L = [], o = new T.Object3D(), h0 = Math.min(tm.techo - .1, 2.75);
@@ -572,6 +588,7 @@
         if (campana) campana.rotation.z = (fase === 'sale' && tFase < 2.5 ? Math.sin(tFase * 16) * .5 * (1 - tFase / 2.5) : 0);
         if (banderin) banderin.rotation.y = Math.sin(tG * 3) * .25;
         band.avanza(tG); conf.avanza(dtA, tG);
+        ledMats.forEach((m, i) => { m.color.setScalar(.93 + .07 * Math.sin(tG * 3.1 + i * 1.7) + (Math.sin(tG * 41 + i) > .985 ? -.12 : 0)); });   /* v50.6 · el brillo de los paneles LED respira y parpadea leve */
         for (let i = flashes.length - 1; i >= 0; i--) { const f = flashes[i]; f.t += dt; const k = f.t < .06 ? f.t / .06 : Math.max(0, 1 - (f.t - .06) / .25); f.f.scale.setScalar(.05 + k * .9); f.f.material.opacity = k; if (f.t > .35) { E.remove(f.f); f.f.material.dispose(); flashes.splice(i, 1); } }
         /* gente */
         GENTE.forEach(p => { if (!p) return; p.t += dtA; p.tEst += dtA; p.rest.forEach(r => r[0].quaternion.copy(r[1])); if (p.hip) p.B.Hips.position.copy(p.hip);

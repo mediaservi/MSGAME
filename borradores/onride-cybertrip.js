@@ -1052,7 +1052,7 @@ void main(){ vec3 n=normalize(vL); vec2 g=vec2(atan(n.z,n.x)*5.5+uT*.6,n.y*9.); 
     for (let k = 0; k < NHE; k++) { pone(IHe, k, 0, -9999, 0, 0, 0, 0, 0); pone(IHR, k, 0, -9999, 0, 0, 0, 0, 0); } IHe.instanceMatrix.needsUpdate = IHR.instanceMatrix.needsUpdate = true;
     VIVE.push((dt, t, s, corre) => { if (!HEC.length) return; let cambio = false; HEC.forEach((h, k) => { const ok = CIU.visible && (h.x - posV.x) ** 2 + (h.z - posV.z) ** 2 < 170 * 170; if (!ok) { if (h.c) { h.c = 0; pone(IHe, k, 0, -9999, 0, 0, 0, 0, 0); pone(IHR, k, 0, -9999, 0, 0, 0, 0, 0); cambio = true; } return; } h.c = 1; cambio = true;
         const u = (t + h.f) % 36, up = ss(10, 14, u) * (1 - ss(30, 35, u)), r = 16 * ss(13, 17, u) * (1 - ss(30, 34, u)), an = (u - 13) * .4, hx = h.x + Math.cos(an) * r, hz = h.z + Math.sin(an) * r, hy = h.y + 1.15 + up * 9 + Math.sin(t * .9 + h.f) * .25 * up, ry = r > .5 ? Math.PI - an : 0, om = ss(7, 10.5, u) * (1 - ss(36, 36.1, u));
-        pone(IHe, k, hx, hy, hz, ry, 1.2, 1.2, 1.2, r > .5 ? .08 : 0, 0); pone(IHR, k, hx, hy, hz, t * (om * 22), 1.2, 1.2, 1.2, 0, 0);
+        h.px = hx; h.py = hy; h.pz = hz; pone(IHe, k, hx, hy, hz, ry, 1.2, 1.2, 1.2, r > .5 ? .08 : 0, 0); pone(IHR, k, hx, hy, hz, t * (om * 22), 1.2, 1.2, 1.2, 0, 0);
         if (Math.sin(t * 5 + k * 2) > .2 && up > .05) luz(hx, hy - .1, hz, 3, 1, .1, .1); else if (om > .3 && Math.sin(t * 3 + k) > .4) luz(hx, hy + 1.6, hz, 2.6, 1, 1, 1); });
       if (cambio) IHe.instanceMatrix.needsUpdate = IHR.instanceMatrix.needsUpdate = true; });
     /* ---------- v50.6 · ritmo y acción: pilonaje de neón y rayas de luz pegados a la vía, carteles holográficos y 4 eventos que saltan al pasajero ----------
@@ -1192,7 +1192,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
     /* robots riggeados: se montan al llegar los modelos (L[16] robot-rig, L[17] mixamo-clips); solo se pinta lo que está a < 60 m */
     const RR = [], RRD = [[-564.6, -182, Math.PI / 2, 'Waving', 0], [-555.4, -150, -Math.PI / 2, 'Interact', 1, 1], [-557.4, -132, 0, 'Walking_A', 2, 0, -86, 1.3], [-555.4, -72, -Math.PI / 2, 'Cheering', 3], [-564.5, -4, Math.PI / 2, 'PickUp', 4], [-555.4, 40, -Math.PI / 2, 'Interact', 5, 1], [-564.5, 84, Math.PI / 2, 'Waving', 1], [4.8, 10, -Math.PI / 2, 'Cheering', 3]];
     const TIR = [[1, 1, 1], [1, .78, .12], [1, .35, .65], [.2, .9, .8], [1, .55, .1], [.65, .6, 1]];
-    let SUk = null; window.__D = { AND, RR, W, GENTE, get posV() { return posV; } };
+    let SUk = null; window.__D = { AND, RR, W, GENTE, get HEC() { return HEC; }, IHe, IHR, get posV() { return posV; } };
     const montaRR = (L) => { const g = L[16], cl = L[17]; if (!g || !cl || !SUk || !cl.animations.length) return; const mats = [], ys = [0, 0, 0, 0, 0, 0, 0, y0E + .23];
       RRD.forEach((d, k) => { const sc = SUk.clone(g.scene), G = new T.Group(); let mp = null; sc.traverse(o => { if (o.isMesh) { if (!mp) mp = o.material.map; o.frustumCulled = false; } }); if (!mats[d[4]]) { const m = mPBR({ map: crudo(mp), tin: .5, rug: .55, gan: 1.3 }); m.vertexShader = m.vertexShader.replace('uniform vec4 uOnda;', 'uniform vec4 uOnda; uniform vec3 uTi;').replace('vTi=vec3(1.);', 'vTi=uTi;'); m.uniforms.uTi = { value: new T.Vector3().fromArray(TIR[d[4]]) }; mats[d[4]] = m; }
         sc.traverse(o => { if (o.isMesh) o.material = mats[d[4]]; }); G.add(sc); G.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(sc), alto = bb.max.y - bb.min.y; if (alto > .1) { const e = 1.8 / alto; sc.scale.multiplyScalar(e); sc.position.y = -bb.min.y * e; }
