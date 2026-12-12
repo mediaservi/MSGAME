@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://msgame.mediaservi.com/sitemap.xml
