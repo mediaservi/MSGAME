@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v50.7
+Icono de la app (Quest y otros): manifiesto con `id`, `scope`, `start_url` coherente y `display: standalone`, para que no abra dos ventanas; guarda anti doble toque al abrir las gafas (VR HEADSET y GAFAS VR de OnRide). Si persiste, desinstalar y reinstalar el icono.
+
 ## v50.5
 OnRide VULKAN: la cascada de la laguna ya no nace en el aire (nace de un manantial en la ladera y baja pegada a la roca hasta la laguna); la lava de fuera serpentea con ancho y bordes de costra irregulares y se apoya en el suelo real (sigue habiendo cauce excavado, mejorable); un tiburón salta de frente en diagonal en el pantalán; la música cambia al entrar en el volcán (provisional: pista de cueva de MADMINE hasta tener una propia) y el rodar de la vagoneta se oye más. MADMINE: la mandolina ya no suena dentro de la mina. Estaciones: los aplausos juntan las manos.
 
