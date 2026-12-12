@@ -37,7 +37,10 @@
     mevisky: { logo: 'mevisky', estilo: 'cielo', lado: 1, ox: .27, suelo: -1.15, xMin: 5.2, xMax: 9.2, zA: -9, zB: 6, techo: 3.2, espera: 2.5,
       luz: [0xfff0e8, 0xb89ad8], guirnalda: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xc8a8ff], confeti: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xffffff], globo: 0xff8fb1 },
     holidayworld: { logo: 'holidayworld', estilo: 'fiesta', lado: 1, ox: .27, suelo: -1.48, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
-      luz: [0xffd8b0, 0x3a2a5a], guirnalda: [0xff7a1a, 0x7a3ad8, 0x3fbf5a, 0xe63b2e, 0xffffff], confeti: [0xff7a1a, 0x7a3ad8, 0x3fdf6a, 0xe63b2e, 0xffffff], globo: 0xff7a1a }
+      luz: [0xffd8b0, 0x3a2a5a], guirnalda: [0xff7a1a, 0x7a3ad8, 0x3fbf5a, 0xe63b2e, 0xffffff], confeti: [0xff7a1a, 0x7a3ad8, 0x3fdf6a, 0xe63b2e, 0xffffff], globo: 0xff7a1a },
+    /* v51.1 · MICROCOASTER: andén en el lado de Mevi (sobre la mesa del desayuno); al volver, el pequeño le da su globo (el viaje lo recoge en G.userData.hijo) */
+    microcoaster: { logo: 'microcoaster', estilo: 'cielo', lado: -1, ox: .27, xMin: 1.75, xMax: 6, zA: -9, zB: 5, techo: 2.6, espera: 0, daGlobo: true,
+      luz: [0xfff0dc, 0x8a6a4a], guirnalda: [0xe8322e, 0xffc23a, 0x2fa0e0, 0x4fc05a, 0xffffff], confeti: [0xe8322e, 0xffc23a, 0x2fa0e0, 0x4fc05a, 0xffffff], globo: 0xe8322e }
   };
   /* textos del panel del semáforo */
   const TX = {
@@ -467,7 +470,7 @@
       pon(mama, PL.embarque[0][0], PL.embarque[0][1], haciaVia + s * .35); pon(hijo, PL.embarque[1][0], PL.embarque[1][1], haciaVia - s * .25);
       pon(abuela, PL.cola[0][0], PL.cola[0][1], Math.PI + s * .5); pon(abuelo, PL.cola[1][0], PL.cola[1][1], Math.PI + s * .3); pon(papa, PL.cola[2][0], PL.cola[2][1], Math.PI);
       /* el pequeño lleva un globo del color del viaje */
-      if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.globo); const gl = esf(.17, gm, 0, 0, 0, gb, 16); gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); }
+      if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.globo); const gl = esf(.17, gm, 0, 0, 0, gb, 16); gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); if (tm.daGlobo) G.userData.hijo = hijo; }
       if (papa && papa.B.RightHand) { papa.raiz.updateMatrixWorld(true); const ws = papa.B.RightHand.getWorldScale(new T.Vector3()); const mov = caja(.075, .14, .012, mm(0x1a1a22), 0, 0, 0, papa.B.RightHand); mov.scale.setScalar(1 / Math.max(1e-4, ws.x)); papa.movil = mov; }
       if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.golf) { OP = persona(R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], haciaVia + s * .55); vistePolo(OP, R0.logo); gorra(OP, R0.iso); if (window.ORDEBUG) window.ESTOP = OP; } }
       Promise.all([logoViaje(raiz, tm.logo), Promise.resolve(R0.logo)]).then(([lv, lo]) => { if (!estado.fin) pintaArco(lv, lo); });
@@ -498,7 +501,8 @@
           else if (tf < PRE - 3) { if (n === 'papa') { o.foto = tf > 4 ? 1 : 0; ver = cam; vk = .6; } else if (n === 'abuela') { o.aplaude = tf < 5 ? 1 : 0; ver = info.vecino(p); vk = .8; } else if (n === 'hijo') { o.senala = tf > 5 ? 1 : 0; p.objetivo = info.sem; ver = info.sem; vk = 1; } else { ver = (tf + ord) % 4 < 2 ? info.vecino(p) : cam; vk = .8; } }
           else { o.cuenta = n === 'papa' ? 0 : 1; if (n === 'papa') o.foto = 1; ver = info.sem; vk = 1; }
         } else if (fase === 'sale') { if (tf < 1.6) { o.vitorea = n === 'papa' ? 0 : 1; o.foto = n === 'papa' ? 1 : 0; } else if (tf < 6) o.adios = 1; else if (tf < 8) o.saluda = 1; ver = cam; vk = 1; }
-        else if (fase === 'llega') { if (tf > 2) { o.aplaude = 1; } ver = cam; vk = 1; if (n === 'hijo' && tf < 3) { o.senala = 1; p.objetivo = cam; } }
+        else if (fase === 'llega') { if (tf > 2) { o.aplaude = 1; } ver = cam; vk = 1; if (n === 'hijo' && tf < 3) { o.senala = 1; p.objetivo = cam; }
+          if (n === 'hijo' && tm.daGlobo && info.resta < 6.4 && info.resta > 2.4) { o.aplaude = 0; o.senala = 0; o.da = 1; ver = G.userData.mevi || cam; vk = 1; } }   /* le da el globo a Mevi */
         else if (fase === 'fin') { if (fase2 < 3.4) o.aplaude = 1; else if (fase2 < 4.8) o.vitorea = 1; else o.saluda = 1; if (n === 'papa' && fase2 > 5.5) { o.saluda = 0; o.foto = 1; } ver = cam; vk = 1; }
         else { ver = info.vecino(p); vk = .5; } }
       if (p.vuelta > 0) { vk = 0; } pesos(p, o, dt, 7); p.ver = ver; p.vk = (p.vk || 0) + (vk - (p.vk || 0)) * (1 - Math.exp(-4 * dt));
@@ -548,7 +552,7 @@
         G.updateMatrixWorld(true); mInv.copy(E.matrixWorld);
         /* puntos en el mundo: la cámara (el viajero) es el origen de la escena */
         cam0.set(0, 0, 0); semW.copy(P(PL.semaforo[0], 2.2, PL.semaforo[1])).applyMatrix4(mInv); conW.copy(P(PL.consola[0], .9, PL.consola[1])).applyMatrix4(mInv); viaW.copy(P(0, .8, -12)).applyMatrix4(mInv);
-        const inf = { cam: cam0, sem: semW, consola: conW, via: viaW, vecino: p => { const i = GENTE.indexOf(p), q = GENTE[(i + 1) % GENTE.length]; return q && q !== OP ? q.raiz.getWorldPosition(new T.Vector3()).add(V3.set(0, 1.25, 0)) : cam0; } };
+        const inf = { resta: info.resta, cam: cam0, sem: semW, consola: conW, via: viaW, vecino: p => { const i = GENTE.indexOf(p), q = GENTE[(i + 1) % GENTE.length]; return q && q !== OP ? q.raiz.getWorldPosition(new T.Vector3()).add(V3.set(0, 1.25, 0)) : cam0; } };
         const dtA = estado.pausa ? 0 : dt;
         /* semáforo y panel */
         if (fase === 'pre') { const k = info.k, quedan = Math.ceil(PRE - k);

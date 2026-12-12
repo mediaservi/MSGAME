@@ -333,6 +333,10 @@
       /* el polvo te sigue */
       polvo.position.set(o.p.x, Math.max(0, o.p.y - 8), o.p.z); };
     Z.fundidas = X.util.funde(T, W, [portal, tostadora.userData.pal, polvo, mosca, VAP.m].concat(TOSTADAS.map(q => q.m)));   /* lo fijo de la cocina, en pocas mallas */
+    /* la vuelta a la estación: el mismo mundo del desayuno; un portal junto al borde de la mesa te devuelve a tu tamaño de hormiga y el carrito rueda despacio hasta el andén */
+    Z.vuelta = (X2) => { const R2 = X2.R, P2 = X2.util.portal(X2); P2.position.copy(R2.en(0, 0, CFG.ojo)).addScaledVector(R2.F[0], -6); P2.lookAt(P2.position.clone().add(R2.F[0])); W.add(P2);
+      return { obstaculos: [], escala: 100, reinicia: Z.reinicia, quita() {},   /* el portal sale con W al desmontar (y así se liberan sus recursos) */
+        avanza: (dt, tR, tt, est, o, corre, q0) => { P2.userData.avanza(tR); Z.avanza(dt, tR, 999, est, o, corre, q0); } }; };
     Z.quita = () => { fin = true; try { sol.shadow.dispose(); } catch (e) {} };
     return Z; };
 })();
