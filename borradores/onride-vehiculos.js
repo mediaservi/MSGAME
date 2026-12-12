@@ -23,7 +23,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '49.8';
+  const VER = '50.3';
   /* radio de las ruedas (m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
   const INFO = {
     madmine: { r: .19, env: [0x7a6a58, 0xc9a37a, 0x2a1d14, 0xffd9a0] },

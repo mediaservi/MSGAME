@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v50.3
+Buggy de VULKAN: máscara del capó propia, más grande y de más relieve (ceño, ojos hondos, boca con dientes).
+
 ## v50.2
 - **Carteles y carátulas siempre al día**: las imágenes de las carátulas de la sala y los carteles de OnRide llevan ahora la versión en la dirección, así que el modo feria (copia guardada) y el navegador no enseñan el cartel antiguo tras una actualización.
 
