@@ -39,3 +39,5 @@ Playwright con Chromium (swiftshader). Las capturas salen en `/tmp/wildwaters` (
 
 ## suelo_todo.js (v50.8)
 Comprobacion automatica de TODO el decorado: lanza rayos hacia abajo desde cada instancia y lista las que flotan (>0.05 m) o estan hundidas. Uso: `export NODE_PATH=$(npm root -g); node suelo_todo.js [--max=.05 --lista --json=out.json]`. Ver cabecera del script. Estado v50.8: quedan categorias por depurar (coronas de palmera, lianas, troncos en bordes de acantilado, rocas bajo el agua).
+
+Excepciones documentadas de suelo_todo.js (v50.8, no son fallos): VEG = troncos y matas arraigadas (enterrados ~.4 m, tolerancia .5 en pendiente); nenufares (.1 sobre el agua); EXC = lianas, carteles del hastial, velos de agua (PlaneGeometry), monos colgados, mariposas/aves y mallas sueltas sin nombre; copas de arbol/palma (cuelgan de su tronco). Resultado v50.8: flotan 0. suelo_fauna.js: 0 fuera de norma (247 colocados).

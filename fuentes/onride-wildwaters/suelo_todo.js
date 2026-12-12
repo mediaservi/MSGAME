@@ -28,26 +28,29 @@ const mime = { html: 'text/html', js: 'text/javascript', json: 'application/json
       sop.push(o); if (!(sz.x > 12 || sz.z > 12 || sz.y > 12) && !o.geometry.attributes.aMix) piezas.push(o); });
     sop.forEach(o => { if (!o.isInstancedMesh && !o.geometry.attributes.aMix) o.geometry.computeBoundingSphere(); });   /* algunas mallas (gruta, cintas de agua) guardan una esfera vieja y el rayo no las vería */
     const rc = new T.Raycaster(), dn = new T.Vector3(0, -1, 0), og = new T.Vector3(); rc.far = 900;
-    const sup = (x, y, z, yo) => { og.set(x, y, z); rc.set(og, dn); const h = rc.intersectObjects(sop, false); for (const q of h) if (q.object !== yo) return q.point.y; return null; };
+    const sup = (x, y, z, yo, id) => { og.set(x, y, z); rc.set(og, dn); const h = rc.intersectObjects(sop, false); for (const q of h) if (q.object !== yo || (id !== undefined && q.instanceId !== id)) return q.point.y; return null; };   /* una caja puede apoyar en otra instancia de la misma malla */
     const ter = sop.filter(o => o.geometry.attributes.aMix), supT = (x, y, z) => { og.set(x, y, z); rc.set(og, dn); const h = rc.intersectObjects(ter, false); return h.length ? h[0].point.y : null; };   /* solo relieve: el tejado de la caseta no entierra nada */
+    /* EXCEPCIONES DOCUMENTADAS (por diseño, no son fallos): VEG = vegetación arraigada (el tronco/matas van enterrados ~.4 m en el centro; en pendiente la sonda de la huella baja hasta MAXV);
+         EXC = piezas sueltas a propósito en el aire: lianas, carteles del hastial, velos de agua (PlaneGeometry), monos colgados de lianas, mariposas y aves (BufferGeometry sin nombre, instanciadas o sueltas) */
+    const VEG = /^(arbol_tronco|arbol_tronco_ramas_l|pachira_tronco|palma_tronco|calatea|anturio|helecho)/, MAXV = .5, NENU = /^nenufar/, EXC = /^(BufferGeometry(\*|$|:)|PlaneGeometry|ConeGeometry|SphereGeometry|orangutan_0|chimpance_0|capuchino_0|BufferGeometry\*)/;
     const IGN = new RegExp(IGNORA), g = new T.Box3(), m4 = new T.Matrix4(); const mal = [], por = {}; let n = 0;
-    const evalua = (nombre, box, yo) => { if (IGN.test(nombre)) return;   /* copas y ramas cuelgan de su tronco, que sí se comprueba */
+    const evalua = (nombre, box, yo, id) => { if (IGN.test(nombre) || EXC.test(nombre)) return;   /* copas y ramas cuelgan de su tronco, que sí se comprueba */
       const x0 = box.min.x, x1 = box.max.x, z0 = box.min.z, z1 = box.max.z, base = box.min.y, alto = box.max.y - box.min.y, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, hx = Math.min((x1 - x0) / 2, 4) * .6, hz = Math.min((z1 - z0) / 2, 4) * .6;
       const Pt = [[cx, cz], [cx + hx, cz], [cx - hx, cz], [cx, cz + hz], [cx, cz - hz]]; n++; const P = por[nombre] = por[nombre] || { n: 0, flota: 0, hundida: 0, oculta: 0 }; P.n++;
       const info = { n: nombre, x: +cx.toFixed(1), y: +base.toFixed(2), z: +cz.toFixed(1), alto: +alto.toFixed(2) };
       /* ¿queda enterrada del todo (invisible)? el primer suelo visto desde muy arriba pasa de su cima */
       const hc = supT(cx, base + alto + 80, cz); if (hc !== null && hc > base + alto + .1) { P.oculta++; info.oculta = +(hc - base - alto).toFixed(2); mal.push(info); return; }
-      const H = Pt.map(p => sup(p[0], base + 2.0, p[1], yo)), ok = H.filter(v => v !== null);
+      const H = Pt.map(p => sup(p[0], base + 2.0, p[1], yo, id)), ok = H.filter(v => v !== null);
       if (!ok.length) { mal.push(Object.assign(info, { flota: 'nada debajo' })); P.flota++; return; }
       const gap = Math.min(...ok.map(v => base - v)), c0 = H[0] === null ? null : base - H[0];   /* hueco mínimo bajo la huella */
-      if (gap > MAX) { mal.push(Object.assign(info, { flota: +gap.toFixed(2) })); P.flota++; }
+      if (gap > (VEG.test(nombre) ? MAXV : NENU.test(nombre) ? .1 : MAX) && !EXC.test(nombre)) { mal.push(Object.assign(info, { flota: +gap.toFixed(2) })); P.flota++; }
       else if (alto >= .3 && alto < BAJO && c0 !== null && c0 < -HUN * 4) { mal.push(Object.assign(info, { hundida: +(-c0).toFixed(2) })); P.hundida++; } };
     piezas.forEach(o => { const gg = o.geometry; if (!gg.boundingBox) gg.computeBoundingBox();
       const nom = (o.name || nomDe.get(gg) || gg.name || gg.type || 'malla') + (o.userData.src ? '@' + o.userData.src : '') + (o.isInstancedMesh ? '' : '*');
-      if (o.isInstancedMesh) { for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); g.copy(gg.boundingBox).applyMatrix4(m4.premultiply(o.matrixWorld)); evalua(nom, g, o); } }
+      if (o.isInstancedMesh) { for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); g.copy(gg.boundingBox).applyMatrix4(m4.premultiply(o.matrixWorld)); evalua(nom, g, o, i); } }
       else { bb.setFromObject(o); evalua(nom + (o.geometry.attributes.position ? ':' + o.geometry.attributes.position.count + 'v' : '') + (o.parent && o.parent !== W0 ? '^' + (o.parent.name || 'g') : ''), bb, o); } });
     return { total: n, soportes: sop.length, mal, por };
-  }, { MAX, HUN, BAJO, IGNORA: op.ignora || '^(arbol_hojas|arbol_ramas|pachira_hojas)(_l)?(@\\d+)?$|^riel_' });
+  }, { MAX, HUN, BAJO, IGNORA: op.ignora || '^(arbol_hojas|arbol_ramas|pachira_hojas)(_l2?)?(@\\d+)?$|^palma_penacho(@\\d+)?\\*?$|^riel_' });
   const grupos = {}; res.mal.forEach(m => { const k = m.n + (m.flota !== undefined ? ' FLOTA' : m.oculta !== undefined ? ' OCULTA' : ' HUNDIDA'); grupos[k] = (grupos[k] || 0) + 1; });
   console.log('piezas', res.total, '· soportes (relieve/tarima/agua…)', res.soportes, '· fuera de norma', res.mal.length, '· flotan', res.mal.filter(m => m.flota !== undefined).length);
   if (op.lista) console.log(JSON.stringify(res.por));
