@@ -240,7 +240,7 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
     let asAct = BANCO.y + .025 + ALZA; const reSienta = () => { const u = vagon && vagon.userData; if (!u || !u.avanza) return; (carro.userData.propios || []).forEach(o => { o.visible = false; }); cajon.visible = false;
       if (MS && MS.ok) { MS.y0 += u.mevi.y - asAct; asAct = u.mevi.y; MS.x = u.mevi.x - OX; MS.z = u.mevi.z;   /* en su alza del banco, con las manos en su asidero, como en el cartel */ BAR.y = u.agarreMevi.y; BAR.z = u.agarreMevi.z; } };
     if (op.mevi) op.mevi(C).then(m => { if (fin) { m.quita(); return; } MV = m; m.piv.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) ilum(o.material, { cart: 1 }); });
-      const asiento = BANCO.y + .025 + ALZA; MS = sientaMevi(T, C, m, { x: -OX - .25, esc: .7, asiento, barra: BAR });
+      const asiento = BANCO.y + .025 + ALZA; MS = ORMUNDOS.sientaMevi(T, C, m, { x: -OX - .25, esc: .7, asiento, barra: BAR });
       if (MS.ok) { const alto = asiento - Y0 - .025; cajon.scale.y = alto; cajon.position.set(MS.x, Y0 + .025 + alto / 2, MS.z + .03); cajon.rotation.y = .05; cajon.visible = true; reSienta(); } else { m.piv.position.set(-OX - .25, Y0, .1); m.piv.scale.setScalar(.7); m.piv.rotation.y = Math.PI; }
     }).catch(e => console.warn('Mevi', e));
 
