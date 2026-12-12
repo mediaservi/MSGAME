@@ -1,4 +1,4 @@
-/* OnRide · CYBERTRIP — moto a reacción con sidecar por la ciudad de neón, con Mevi a tu lado (v49.4) · mediaservi.com · GPL-3.0
+/* OnRide · CYBERTRIP — moto a reacción con sidecar por la ciudad de neón, con Mevi a tu lado (v49.5) · mediaservi.com · GPL-3.0
    Un circuito cerrado de 3 km: sale de la estación-hangar de lo alto de la terminal, se lanza por un tubo de anillos de luz, trepa a una cima
    y cae a la gran avenida entre rascacielos; atraviesa un club de fiesta por dentro (pista de luz, DJ, barra, láseres) y sale relanzado,
    rodea dos veces el globo holográfico de la plaza (con un dragón de neón por encima), cruza un megabloque de viviendas (casa de comidas,
@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '49.4', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '49.5', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -1043,7 +1043,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
         const fuera = new Uint8Array(n), nv = new Int32Array(n); for (let k = 0; k < n; k++) { const r0 = raizDe(k), x = P.getX(k), y = P.getY(k), z = P.getZ(k); nv[r0]++; if (x < BUT.x0 || x > BUT.x1 || y < BUT.y0 || y > BUT.y1 || z < BUT.z0 || z > BUT.z1) fuera[r0] = 1; }
         const sal = []; let quit = 0; for (let k = 0; k < I.count; k += 3) { const r0 = raizDe(I.getX(k)); if (!fuera[r0] && nv[r0] > 30) quit++; else sal.push(I.getX(k), I.getX(k + 1), I.getX(k + 2)); }
         if (quit > 40 && quit < I.count / 3 * .2) { g.setIndex(sal); hecho = true; } }); return hecho; };
-    const sienta = () => { if (!MV || fin) return; if (VEH && !MS) { const u = VEH.userData, k = .7 / .6; let en = null; try { if (quitaAlza()) en = { x: u.mevi.x - OX, esc: .7, asiento: BUT.y, z: BUT.z, barra: { y: BUT.y + .125 * k, z: BUT.z - .15 * k } }; } catch (e) { en = null; }
+    let alzaFuera = false; const sienta = () => { if (!MV || fin) return; if (VEH && !MS) { const u = VEH.userData, k = .7 / .6; let en = null; try { if (quitaAlza() || alzaFuera) { alzaFuera = true; en = { x: u.mevi.x - OX, esc: .7, asiento: BUT.y, z: BUT.z, barra: { y: BUT.y + .125 * k, z: BUT.z - .15 * k } }; } } catch (e) { en = null; }
         try { if (ORMUNDOS.sientaMevi) MS = ORMUNDOS.sientaMevi(T, C, MV, en || { x: u.mevi.x - OX, esc: .7, asiento: u.mevi.y, z: u.mevi.z, barra: { y: u.agarreMevi.y, z: u.agarreMevi.z } }); } catch (e) { MS = null; }
         if (MS && MS.ok && en && !LAP) { /* su barra de seguridad: un arco bajo que sale del asiento y le queda a la altura de las manos */ const bx = en.x, by = en.barra.y, bz = en.barra.z, pz = [[CI(.016, .016, .34, 10).rotateZ(Math.PI / 2), 0xb9c0d4, 0, o => o.position.set(bx, by, bz)], [CI(.021, .021, .2, 10).rotateZ(Math.PI / 2), 0x22262f, 0, o => o.position.set(bx, by, bz)]];
           [-1, 1].forEach(sg => { pz.push([ES(.02, 8, 6), 0xb9c0d4, 0, o => o.position.set(bx + sg * .17, by, bz)], [CI(.014, .014, 1, 8), 0xb9c0d4, 0, o => { const y1 = BUT.y - .03, z1 = bz - .05, L = Math.hypot(by - y1, bz - z1); o.position.set(bx + sg * .17, (by + y1) / 2, (bz + z1) / 2); o.scale.y = L; o.rotation.x = Math.atan2(bz - z1, by - y1); }]); });
@@ -1165,7 +1165,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
         if (MV) { MV.avanza(dt); if (MS) MS.posa(dt); }
         if (SN) { const k = cl(est.v / 29, 0, 1), vivo = corre ? 1 : .3; SN.motor((.02 + .035 * k + Math.max(0, ac) * .004) * vivo, .8 + k * 1.5 + Math.max(0, ac) * .04); SN.viento(k * k * .11 * vivo, 500 + 900 * k); } },
       recentra(a) { yaw = a; },
-      quita() { fin = true; if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (VEH) try { VEH.userData.quita(); } catch (e) {}
+      quita() { fin = true; try { [COR.mx].concat(GENTE.map(q => q.mx), (MOD.tib || []).map(q => q.mx)).forEach(m => { if (m) { m.stopAllAction(); m.uncacheRoot(m.getRoot()); } }); } catch (e) {} if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (VEH) try { VEH.userData.quita(); } catch (e) {}
         S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     const IR = inst(gRob, mSol, ROB.length, W), IB = inst(gBra, mSol, ROB.length * 2, W), cR = new T.Color(); ROB.forEach((r, k) => { IR.setColorAt(k, cR.set(r.c)); IB.setColorAt(k * 2, cR); IB.setColorAt(k * 2 + 1, cR); });
     reinicia(); M.avanza(0, null); return M; }

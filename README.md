@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v49.4 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v49.5 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v49.4)
+## Cambios de la versión actual (v49.5)
 
 - OnRide · **CYBERTRIP**: edificios distintos (torres redondas y escalonadas, cinco materiales de fachada, azoteas con detalle), treinta y dos comercios con rótulo y escaparate propios, la corredora de MSGAME corriendo por la calle del taller y Mevi sentada en la butaca del sidecar.
 - (v49.3) OnRide VULKAN: buggy fiel al cartel e interior rehecho (butacas de mimbre y cuero, volante con columna, salpicadero con relojes).
