@@ -95,6 +95,8 @@
     const caja = (w, h, d, mat, x, y, z, padre) => { const o = new T.Mesh(geo(new T.BoxGeometry(w, h, d)), mat); o.position.set(x, y, z); (padre || E).add(o); return o; };
     const cil = (r1, r2, h, mat, x, y, z, padre, n) => { const o = new T.Mesh(geo(new T.CylinderGeometry(r1, r2, h, n || 10)), mat); o.position.set(x, y, z); (padre || E).add(o); return o; };
     const esf = (r, mat, x, y, z, padre, n) => { const o = new T.Mesh(geo(new T.SphereGeometry(r, n || 14, Math.max(6, (n || 14) >> 1))), mat); o.position.set(x, y, z); (padre || E).add(o); return o; };
+    const tor = (R, r, mat, x, y, z, padre, rx, seg) => { const o = new T.Mesh(geo(new T.TorusGeometry(R, r, 8, seg || 18)), mat); o.position.set(x, y, z); o.rotation.x = rx || 0; (padre || E).add(o); return o; };
+    const cono = (r, h, mat, x, y, z, padre, rx, rz) => { const o = new T.Mesh(geo(new T.ConeGeometry(r, h, 8)), mat); o.position.set(x, y, z); o.rotation.set(rx || 0, 0, rz || 0); (padre || E).add(o); return o; };
     const tubo = (a, b, r, mat, padre) => { const d = b.clone().sub(a), o = new T.Mesh(geo(new T.CylinderGeometry(r, r, d.length(), 8)), mat); o.position.copy(a).add(b).multiplyScalar(.5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); (padre || E).add(o); return o; };
     const lienzo = (w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const t = new T.CanvasTexture(cv); if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; t.anisotropy = 4; texs.push(t); return { cv, x: cv.getContext('2d'), t }; };
     const cartel = (w, h, lz, padre, x, y, z, ry) => { const m = mb(0xffffff, { map: lz.t, transparent: true, side: T.DoubleSide }); const o = new T.Mesh(geo(new T.PlaneGeometry(w, h)), m); o.position.set(x, y, z); o.rotation.y = ry || 0; (padre || E).add(o); return o; };
@@ -193,7 +195,7 @@
     /* ---------- semáforo: tres luces con el estilo del viaje y un panel encima ---------- */
     const sem = new T.Group(); sem.position.copy(P(PL.semaforo[0], 0, PL.semaforo[1])); E.add(sem);
     const LUZ = [0xff2a1a, 0xffb21a, 0x2aff5a], lamp = [];
-    let fuegos = [], campana = null, banderin = null, aros = [], pnl = null;
+    let fuegos = [], campana = null, banderin = null, aros = [], pnl = null, holo = null, globos = null;
     const hy = [2.35, 1.95, 1.55];   /* alturas de las tres luces sobre el andén */
     (function semaforo() { const e = tm.estilo, cara = new T.Group(); cara.position.set(s * .05, 0, 0); sem.add(cara);
       const lente = (i, r, x, y, z, padre) => { const m = esf(r, mb(LUZ[i], { transparent: true, opacity: 1 }), x, y, z, padre || cara, 16); m.material.color.copy(K(LUZ[i])).multiplyScalar(.16); const g = brillo(LUZ[i], r * 9); g.position.set(x, y, z + r * .6); g.visible = false; (padre || cara).add(g); lamp.push({ m, g, c: K(LUZ[i]) }); };
@@ -201,26 +203,35 @@
         const tal = mm(0x8a5a30), pin = mb(0x2fc4a8), roj = mm(0xc8402a);
         [[.26, .5, .25], [.3, .62, .87], [.27, .6, 1.47], [.32, .7, 2.12]].forEach(([r, h, y], k) => { cil(r * .92, r, h, k % 2 ? tal : mm(0x6e4424), 0, y, 0, cara, 12); });
         caja(.62, .08, .2, roj, 0, 2.5, 0, cara); caja(.1, .3, .1, pin, -.28, 1.9, .2, cara); caja(.1, .3, .1, pin, .28, 1.9, .2, cara);
-        hy.forEach((y, i) => { caja(.3, .28, .08, mm(0x3a2212), 0, y, .26, cara); lente(i, .12, 0, y, .33); });
+        hy.forEach((y, i) => { tor(.17, .055, mm(0x3a2212), 0, y, .27, cara); for (let k = 0; k < 6; k++) { const an = k * TAU / 6; cono(.035, .14, mm(k % 2 ? 0xff7a2a : 0x2fc4a8), Math.cos(an) * .26, y + Math.sin(an) * .26, .27, cara, 0, an - Math.PI / 2); } lente(i, .12, 0, y, .31); });   /* v50.6 · cada luz, en un aro de madera con plumas de fuego, como un ojo del tótem */
+        cil(.46, .3, .34, mm(0xd9b877), 0, 2.38, 0, cara, 14); cil(.52, .46, .1, mm(0x6a4424), 0, 2.2, 0, cara, 14);   /* falda de paja y collar */
+        [.9, 1.5].forEach(y => tor(.33, .035, mm(0xd9b877), 0, y, 0, cara, Math.PI / 2, 14)); [-1, 1].forEach(k => cono(.06, .5, mb(k > 0 ? 0xff5a3c : 0x2fc4a8), k * .17, 3.0, 0, cara, 0, -k * .3)); cono(.08, .6, mb(0xffc23a), 0, 3.15, 0, cara);   /* cuerdas de bambú y plumas */
         [-.32, .32].forEach(x => { cil(.03, .035, .55, mm(0xd9b877), x, 2.75, 0, cara, 8); const f = brillo(0xff8a2a, .5); f.position.set(x, 3.08, 0); cara.add(f); fuegos.push(f); }); }
       else if (e === 'mina') { /* poste de madera con travesaño, tres faroles de minero colgados y una campana */
         cil(.09, .11, 3.0, mm(0x6a4a2c), 0, 1.5, 0, cara, 8); caja(.9, .1, .12, mm(0x6a4a2c), 0, 2.7, 0, cara);
-        hy.forEach((y, i) => { caja(.36, .36, .3, mm(0x3a3a3e), 0, y, .16, cara); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([u, v]) => cil(.014, .014, .36, mm(0x2a2a2a), u * .16, y, .16 + v * .13, cara, 4)); lente(i, .13, 0, y, .24); });
+        for (let q = 0; q < 6; q++) cil(.1, .1, .22, mm(q % 2 ? 0xffd23a : 0x2a2a2e), 0, .11 + q * .22, 0, cara, 8); [-1, 1].forEach(k => { const pa = new T.Vector3(k * .1, 2.6, .02), pb = new T.Vector3(k * .45, 2.95, .02); tubo(pa, pb, .018, mm(0x6a6a70), cara); cono(.07, .2, mm(0x8a8a90), k * .45, 2.98, .02, cara, 0, -k * 1.2); });   /* v50.6 · franjas de peligro y picos cruzados */
+        hy.forEach((y, i) => { tubo(new T.Vector3(0, y + .2, .16), new T.Vector3(0, 2.7, .08), .012, mm(0x2a2a2a), cara); cil(.2, .2, .04, mm(0x3a3a3e), 0, y + .2, .16, cara, 12); cil(.2, .2, .04, mm(0x3a3a3e), 0, y - .2, .16, cara, 12); tor(.19, .015, mm(0x6a6a70), 0, y, .16, cara, Math.PI / 2, 14); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([u, v]) => cil(.014, .014, .36, mm(0x2a2a2a), u * .16, y, .16 + v * .13, cara, 4)); lente(i, .13, 0, y, .24); });
         const cam = new T.Mesh(geo(new T.CylinderGeometry(.06, .16, .2, 12, 1, true)), mm(0xd8a030, { side: T.DoubleSide })); cam.position.set(.38, 2.52, 0); cara.add(cam); campana = cam; }
       else if (e === 'barco') { /* farola de puerto con franjas rojas y blancas, faroles de latón y banderín */
-        for (let k = 0; k < 6; k++) cil(.085, .085, .45, mm(k % 2 ? 0xffffff : 0xd8322a), 0, .225 + k * .45, 0, cara, 12);
+        cil(.09, .11, 3.0, mm(0x8a5a32), 0, 1.5, 0, cara, 10); [.35, .5, .65, 2.9].forEach(y => tor(.115, .028, mm(0xd8c08a), 0, y, 0, cara, Math.PI / 2, 12)); tor(.2, .05, mm(0xd8c08a), .1, .12, .2, cara, Math.PI / 2, 14); tor(.15, .05, mm(0xd8c08a), .1, .2, .22, cara, Math.PI / 2, 14);   /* v50.6 · mástil de madera con vueltas de cuerda y un rollo de cable al pie */
         cil(.03, .03, .8, mm(0x8a5a32), 0, 3.0, 0, cara, 6); const ban = new T.Mesh(geo(new T.PlaneGeometry(.5, .28)), mm(0x1fb5c0, { side: T.DoubleSide })); ban.position.set(s * .25, 3.25, 0); cara.add(ban); banderin = ban;
-        hy.forEach((y, i) => { caja(.32, .34, .3, mm(0xc8a048), 0, y, .17, cara); caja(.36, .05, .34, mm(0x8a6a28), 0, y + .19, .17, cara); lente(i, .13, 0, y, .28); }); }
+        hy.forEach((y, i) => { caja(.05, .05, .3, mm(0x8a5a32), 0, y + .3, .16, cara); tubo(new T.Vector3(0, y + .3, .3), new T.Vector3(0, y + .17, .3), .012, mm(0xd8c08a), cara); const fl = esf(.17, mm(0xe8d8b0), 0, y, .3, cara, 12); fl.scale.set(1, 1.15, 1); cil(.06, .17, .1, mm(0x8a6a28), 0, y + .2, .3, cara, 10); cil(.1, .06, .06, mm(0x8a6a28), 0, y - .19, .3, cara, 10); lente(i, .12, 0, y, .3); });   /* farolillos de papel colgando de la madera */ }
       else if (e === 'neon') { /* monolito negro con tres aros de neón */
         caja(.42, 2.9, .3, mm(0x15162a), 0, 1.45, 0, cara); caja(.46, .04, .34, mb(0x38e6ff), 0, 2.88, 0, cara); caja(.46, .04, .34, mb(0xff2d95), 0, .04, 0, cara);
-        hy.forEach((y, i) => { const ar = new T.Mesh(geo(new T.TorusGeometry(.17, .026, 8, 28)), mb(LUZ[i])); ar.position.set(0, y, .16); cara.add(ar); lente(i, .13, 0, y, .16); aros.push(ar); }); }
+        hy.forEach((y, i) => { const ar = new T.Mesh(geo(new T.TorusGeometry(.17, .026, 8, 28)), mb(LUZ[i])); ar.position.set(0, y, .16); cara.add(ar); lente(i, .13, 0, y, .16); aros.push(ar); });
+        [-.21, .21].forEach((x, k) => caja(.016, 2.9, .016, mb(k ? 0xff2d95 : 0x38e6ff), x, 1.45, .16, cara)); caja(.3, .018, .016, mb(0xb02ae0), 0, 2.2, .165, cara); caja(.3, .018, .016, mb(0xb02ae0), 0, 1.75, .165, cara);   /* v50.6 · filos de neón y rejillas holográficas */
+        holo = new T.Group(); holo.position.set(0, 3.15, 0); cara.add(holo); const oct = new T.Mesh(geo(new T.OctahedronGeometry(.2)), mb(0x38e6ff, { wireframe: true })); holo.add(oct); const oc2 = new T.Mesh(geo(new T.OctahedronGeometry(.12)), mb(0xff2d95, { wireframe: true })); holo.add(oc2); const hg = brillo(0x38e6ff, 1.0); hg.position.set(0, 3.15, 0); cara.add(hg);
+        [-1, 1].forEach(k => caja(.02, .02, .5, mb(0x38e6ff), k * .22, .05, .3, cara)); }
       else if (e === 'cielo') { /* poste de caramelo con tres globos que se encienden y una nube arriba */
         for (let k = 0; k < 8; k++) cil(.06, .06, .33, mm(k % 2 ? 0xffffff : 0xff8fb1), 0, .165 + k * .33, 0, cara, 12);
         [[0, 2.85, 0, .3], [.22, 2.78, 0, .22], [-.22, 2.8, 0, .2]].forEach(([x, y, z, r]) => esf(r, mm(0xffffff), x, y, z, cara, 14));
-        hy.forEach((y, i) => { tubo(new T.Vector3(0, y, 0), new T.Vector3(s * .08, y, .22), .01, mm(0xffffff), cara); lente(i, .17, s * .08, y, .3); }); }
+        hy.forEach((y, i) => { tubo(new T.Vector3(0, y, 0), new T.Vector3(s * .08, y, .22), .01, mm(0xffffff), cara); [[-.2, -.05, .05], [.2, -.08, .02], [0, -.17, .08], [-.12, .13, -.02], [.14, .14, .04]].forEach(q => esf(.1, mm(0xffffff), s * .08 + q[0], y + q[1], .28 + q[2], cara, 10)); lente(i, .15, s * .08, y, .36); });   /* v50.6 · cada luz, entre nubecitas */
+        globos = new T.Group(); globos.position.set(0, 0, 0); cara.add(globos); [[.0, 3.35, 0xff8fb1], [.28, 3.2, 0x8fd6ff], [-.28, 3.25, 0xffd36b], [.1, 3.55, 0xb9f28f]].forEach(q => { tubo(new T.Vector3(0, 2.95, 0), new T.Vector3(q[0] * 1.2, q[1] - .17, 0), .006, mm(0xffffff), globos); const gb = esf(.17, mm(q[2]), q[0] * 1.2, q[1], 0, globos, 14); gb.scale.set(1, 1.18, 1); }); }
       else { /* fiesta: poste torcido con tres calabazas talladas y una estrella */
         cil(.07, .1, 3.0, mm(0x2a2238), 0, 1.5, 0, cara, 7); esf(.14, mb(0xfff1a0), 0, 3.1, 0, cara, 5);
-        hy.forEach((y, i) => { const cal = esf(.2, mm(0xff7a1a), 0, y, .14, cara, 12); cal.scale.set(1.15, .85, 1); cil(.02, .03, .08, mm(0x3f8a3a), 0, y + .2, .14, cara, 6); lente(i, .1, 0, y - .02, .33); }); }
+        hy.forEach((y, i) => { const cal = esf(.2, mm(0xff7a1a), 0, y, .14, cara, 12); cal.scale.set(1.15, .85, 1); cil(.02, .03, .08, mm(0x3f8a3a), 0, y + .2, .14, cara, 6); [-1, 1].forEach(k => { const oj = caja(.07, .07, .02, mb(0x120a1a), k * .08, y + .05, .335, cara); oj.rotation.z = Math.PI / 4; }); caja(.16, .03, .02, mb(0x120a1a), 0, y - .09, .335, cara); lente(i, .07, 0, y - .01, .3); });   /* v50.6 · calabazas talladas con la luz dentro */
+        [-.55, .55].forEach(k => { tubo(new T.Vector3(0, 2.7, 0), new T.Vector3(k, 2.95, 0), .022, mm(0x15101c), cara); cil(.07, .05, .04, mm(0x15101c), k, 2.97, 0, cara, 8); cil(.03, .03, .22, mm(0xf4ecd0), k, 3.09, 0, cara, 8); const f = brillo(0xff9a3a, .4); f.position.set(k, 3.26, 0); cara.add(f); fuegos.push(f); });   /* velas en los brazos de hierro */
+        for (let k = -2; k <= 2; k++) cono(.045, .3, mm(0x15101c), k * .11, 3.25 - Math.abs(k) * .06, 0, cara); cil(.03, .03, .2, mm(0xf4ecd0), 0, 3.3, 0, cara, 8); { const f = brillo(0xff9a3a, .5); f.position.set(0, 3.5, 0); cara.add(f); fuegos.push(f); }   /* corona de lanzas góticas y vela central */ }
       /* panel con el texto encima */
       const pz = lienzo(512, 192); pnl = pz; const pm = cartel(1.45, .54, pz, sem, s * .4, 3.4, .02, 0); pm.material.side = T.FrontSide; pz.m = pm.material;
       caja(1.52, .61, .06, sty.base, s * .4, 3.4, -.03, sem); })();
@@ -587,6 +598,8 @@
         if (fuegos) fuegos.forEach((f, i) => { const g = fase === 'sale' && tFase < 2 ? 2.2 : 1; f.scale.setScalar((.45 + .08 * Math.sin(tG * 13 + i * 2) + .05 * Math.sin(tG * 23 + i)) * g); });
         if (campana) campana.rotation.z = (fase === 'sale' && tFase < 2.5 ? Math.sin(tFase * 16) * .5 * (1 - tFase / 2.5) : 0);
         if (banderin) banderin.rotation.y = Math.sin(tG * 3) * .25;
+        if (holo) { holo.rotation.y = tG * 1.6; holo.rotation.x = Math.sin(tG * .9) * .4; }
+        if (globos) { globos.position.y = Math.sin(tG * 1.3) * .05; globos.rotation.z = Math.sin(tG * .8) * .04; }
         band.avanza(tG); conf.avanza(dtA, tG);
         ledMats.forEach((m, i) => { m.color.setScalar(.93 + .07 * Math.sin(tG * 3.1 + i * 1.7) + (Math.sin(tG * 41 + i) > .985 ? -.12 : 0)); });   /* v50.6 · el brillo de los paneles LED respira y parpadea leve */
         for (let i = flashes.length - 1; i >= 0; i--) { const f = flashes[i]; f.t += dt; const k = f.t < .06 ? f.t / .06 : Math.max(0, 1 - (f.t - .06) / .25); f.f.scale.setScalar(.05 + k * .9); f.f.material.opacity = k; if (f.t > .35) { E.remove(f.f); f.f.material.dispose(); flashes.splice(i, 1); } }

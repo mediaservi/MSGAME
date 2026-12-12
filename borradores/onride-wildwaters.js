@@ -382,7 +382,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
 }`;
 
   /* ---------- sonido propio: agua contra el casco, raíl, viento, chapuzones y rugidos (la música y los efectos grabados van en musica.json) ---------- */
-  function sonido(urlRodar) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; let A; try { A = new AC(); } catch (e) { return null; }
+  function sonido(urlRodar, urlChapuzon) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; let A; try { A = new AC(); } catch (e) { return null; }
     const sal = A.createGain(); sal.gain.value = 0; const lim = A.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = .003; lim.release.value = .25; sal.connect(lim); lim.connect(A.destination); sal.gain.linearRampToValueAtTime(1, A.currentTime + 2);
     const buf = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = buf.getChannelData(0); let b = 0; for (let i = 0; i < d.length; i++) { b = b * .96 + (Math.random() * 2 - 1) * .04; d[i] = b * 5; }
     const blanco = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), dw = blanco.getChannelData(0); for (let i = 0; i < dw.length; i++) dw[i] = Math.random() * 2 - 1;
@@ -391,9 +391,12 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     /* v50.6 · el rodar de la barca sobre el raíl es una grabación de ruedas (la de VULKAN, ya hecha para altavoz pequeño) que sube y se acelera con la velocidad; el rumor sintético queda de fondo */
     const rod = { g: A.createGain(), s: null }; rod.g.gain.value = 0; rod.g.connect(sal);
     if (urlRodar) fetch(urlRodar).then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { if (A.state === 'closed') return; const sc = A.createBufferSource(); sc.buffer = b; sc.loop = true; sc.connect(rod.g); sc.start(); rod.s = sc; }).catch(() => {});
+    /* v50.6 · el golpe de la barca contra el agua es la grabación del buzón (packs/comun/fx/chapuzon.mp3), con el golpe sintético debajo */
+    const MU = {}; (urlChapuzon ? [urlChapuzon] : []).forEach(u => fetch(u).then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { MU.chap = b; }).catch(() => {}));
+    const muestra = (b, v, rate) => { if (!b || A.state === 'closed') return; const sc = A.createBufferSource(), g = A.createGain(); sc.buffer = b; sc.playbackRate.value = rate || 1; g.gain.value = v; sc.connect(g); g.connect(sal); sc.start(); };
     const pan = (g, p) => { if (A.createStereoPanner) { const n = A.createStereoPanner(); n.pan.value = cl(p || 0, -1, 1); g.connect(n); n.connect(sal); } else g.connect(sal); };
     const pon = (c, v, f) => { c.g.gain.setTargetAtTime(v, A.currentTime, .25); if (f) c.fl.frequency.setTargetAtTime(f, A.currentTime, .3); };
-    return { A, rodar(v, sp) { rod.g.gain.setTargetAtTime(v, A.currentTime, .12); if (rod.s) rod.s.playbackRate.setTargetAtTime(.82 + sp * .5, A.currentTime, .2); }, agua(v, f) { pon(agua, v, f); }, rail(v, f) { pon(rail, v, f); }, viento(v, f) { pon(viento, v, f); }, cascada(v) { pon(cascada, v); },
+    return { A, chapa(v, rate) { muestra(MU.chap, v, rate); }, rodar(v, sp) { rod.g.gain.setTargetAtTime(v, A.currentTime, .12); if (rod.s) rod.s.playbackRate.setTargetAtTime(.82 + sp * .5, A.currentTime, .2); }, agua(v, f) { pon(agua, v, f); }, rail(v, f) { pon(rail, v, f); }, viento(v, f) { pon(viento, v, f); }, cascada(v) { pon(cascada, v); },
       chof(fz, p) { const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime; fz = fz || 1; s.buffer = blanco; f.type = 'lowpass'; f.frequency.setValueAtTime(5200, t); f.frequency.exponentialRampToValueAtTime(380, t + .9 + fz * .5); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22 * Math.min(2.2, fz), t + .04); g.gain.exponentialRampToValueAtTime(.0001, t + .8 + fz * .7); s.connect(f); f.connect(g); pan(g, p); s.start(t); s.stop(t + 1.6 + fz); },
       /* la gran zambullida al pie de la cascada: golpe grave, estallido de agua y la lluvia que cae después */
       zambo() { const t = A.currentTime, o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(96, t); o.frequency.exponentialRampToValueAtTime(30, t + .55); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.95, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 1.0); o.connect(g); g.connect(sal); o.start(t); o.stop(t + 1.1);
@@ -661,7 +664,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
     /* --- reloj del viaje (se maneja como un vídeo) --- */
     const ctrl = new EventTarget(); Object.defineProperties(ctrl, { paused: { get: () => pausa }, ended: { get: () => acabado }, duration: { get: () => DUR }, readyState: { get: () => listo ? 4 : 0 },
       currentTime: { get: () => tt, set: v => { tt = cl(v, 0, DUR); acabado = false; reinicia(); } } });
-    ctrl.play = () => { pausa = false; if (SN) SN.pausa(false); else SN = sonido(raiz + 'packs/onride/wildwaters/musica/amb-rodar.m4a' + q); return Promise.resolve(); };
+    ctrl.play = () => { pausa = false; if (SN) SN.pausa(false); else SN = sonido(raiz + 'packs/onride/wildwaters/musica/amb-rodar.m4a' + q, raiz + 'packs/comun/fx/chapuzon.mp3'); return Promise.resolve(); };
     ctrl.pause = () => { pausa = true; if (SN) SN.pausa(true); };
     function reinicia() { iEv = EV.findIndex(e => e.t > tt); if (iEv < 0) iEv = EV.length; iHito = HITOS.findIndex(h => h[0] > tt); if (iHito < 0) iHito = HITOS.length; PAR.limpia(); CHI.limpia(); GOT.a = 0; BOTE.t = 9; if (ESC && ESC.reinicia) ESC.reinicia(tt); est.zAnt = -1; }
 
@@ -702,8 +705,8 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         if (MS) { if (dt > 0) BOTE.t += dt; MS.bote = BOTE.t < 3 ? BOTE.a * Math.abs(Math.sin(BOTE.t * 8)) * Math.exp(-BOTE.t * 3.2) : 0; }
         if (GOT.m) { if (GOT.a > 0 && dt > 0) { GOT.t += dt; GOT.a = Math.max(0, GOT.a - dt * (GOT.t < .8 ? 0 : .22)); } GOT.m.visible = GOT.a > .01; GOT.m.material.uniforms.uA.value = Math.min(1, GOT.a * 1.3) * Math.min(1, GOT.t * 5); GOT.m.material.uniforms.uG.value = GOT.t; }
         /* chapuzones y rocío de la propia barca */
-        if (corre) { const z = est.zona, za = est.zAnt; if (za >= 0 && z !== za) { if ((z === 1 || z === 2) && (za === 0 || za === 5)) { v3.copy(pos).addScaledVector(fw, 2.6).setY((z === 2 ? ALTO : 0) + .05); salpica(v3, 2.2, 34); v3.addScaledVector(sd, 1.2); salpica(v3, 1.6, 16); v3.addScaledVector(sd, -2.4); salpica(v3, 1.6, 16); if (SN) SN.chof(1.5, 0); BOTE.t = 0; BOTE.a = .09; moja(.45); }
-              if (z === 1 && za === 3) { splax(pos, fw, sd, est.v); if (SN) { SN.zambo(); SN.chof(2.2, 0); } BOTE.t = 0; BOTE.a = .15; moja(1); }
+        if (corre) { const z = est.zona, za = est.zAnt; if (za >= 0 && z !== za) { if ((z === 1 || z === 2) && (za === 0 || za === 5)) { v3.copy(pos).addScaledVector(fw, 2.6).setY((z === 2 ? ALTO : 0) + .05); salpica(v3, 2.2, 34); if (SN) SN.chapa(.9, 1.05); v3.addScaledVector(sd, 1.2); salpica(v3, 1.6, 16); v3.addScaledVector(sd, -2.4); salpica(v3, 1.6, 16); if (SN) SN.chof(1.5, 0); BOTE.t = 0; BOTE.a = .09; moja(.45); }
+              if (z === 1 && za === 3) { splax(pos, fw, sd, est.v); if (SN) { SN.zambo(); SN.chof(2.2, 0); SN.chapa(1.6, .8); } BOTE.t = 0; BOTE.a = .15; moja(1); }
               if ((z === 0 || z === 5) && za !== 0 && za !== 5 && SN) SN.clac(); } est.zAnt = z;
           if (est.agua > .5 && est.v > 3 && Math.random() < dt * est.v * (z === 2 ? 6 : 3.2)) { const lado = Math.random() < .5 ? -1 : 1; v3.copy(pos).addScaledVector(fw, 2.4 + Math.random()).addScaledVector(sd, lado * (.5 + Math.random() * .5)).setY(pos.y - AG + .05); v4.copy(fw).multiplyScalar(est.v * .5).addScaledVector(sd, lado * (1 + Math.random() * 2)).setY(1.2 + Math.random() * (z === 2 ? 3.2 : 1.6)); PAR.emite({ p: v3, w: v4, d: .5 + Math.random() * .4, g: 9.8, r0: .16, r1: .5, c: BLANCO, a: .85 }); }
           if (z === 3) { for (let k = 0; k < 3; k++) { v3.copy(pos).addScaledVector(fw, 2 + Math.random() * 3).addScaledVector(sd, (Math.random() - .5) * 5).setY(pos.y - AG + .2); v4.copy(fw).multiplyScalar(est.v * .7).setY(fw.y * est.v * .7 + 1 + Math.random() * 2).addScaledVector(sd, (Math.random() - .5) * 3); PAR.emite({ p: v3, w: v4, d: .6, g: 6, r0: .3, r1: 1.2, c: BLANCO, a: .5 }); } }
