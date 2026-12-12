@@ -313,9 +313,9 @@ vec3 alb=pow(tx.rgb,vec3(2.2))*uTinte*vCol;
 #endif
 vec3 col=alb*vE+alb*vec3(1.5,1.9,.5)*vTr*.7;col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
   /* agua: reflejo del cielo, color según el fondo, espuma en la orilla y bajo la cascada. RIO = corre a lo largo de la cinta; CUEVA = oscura y con luz propia */
-  const AGUA_V = G_V + `attribute vec3 aAgua;varying vec3 vP;varying vec4 vF;varying vec3 vCam;varying vec3 vA;varying vec2 vUv;
+  const AGUA_V = G_V + `attribute vec4 aAgua;varying vec3 vP;varying vec4 vF;varying vec3 vCam;varying vec4 vA;varying vec2 vUv;
 void main(){vec4 wp=modelMatrix*vec4(position,1.);vP=(uInv*wp).xyz;vA=aAgua;vUv=uv;vCam=(uInv*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,vCam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
-  const AGUA_F = `uniform sampler2D tOla;uniform vec3 uSol;uniform float uT;varying vec3 vP;varying vec4 vF;varying vec3 vCam;varying vec3 vA;varying vec2 vUv;
+  const AGUA_F = `uniform sampler2D tOla;uniform vec3 uSol;uniform float uT;varying vec3 vP;varying vec4 vF;varying vec3 vCam;varying vec4 vA;varying vec2 vUv;
 ` + G_F + CIELO_F + `
 void main(){float dist=length(vP-vCam);
 #ifdef RIO
@@ -345,16 +345,16 @@ vec3 col=mix(mix(somero,hondo,h)*1.9,refl,fr)+${SOLC}*pow(max(dot(r,uSol),0.),42
 float ru=texture2D(tOla,p*.21+c1*1.6).z;float ori=smoothstep(.5,0.,vA.x)*smoothstep(.3,.7,ru+sin(vA.x*14.-uT*1.5)*.25);
 #ifdef RIO
 float ray=texture2D(tOla,vec2(p.x*.19,p.y*.03)+c1*.4).z*texture2D(tOla,vec2(p.x*.07+.3,p.y*.012)+c2*.25).w;
-float esp=clamp(smoothstep(.56,.8,o1.z*.5+o2.z*.5+vA.z*.3)*(.35+vA.z)+smoothstep(.2,.42,ray)*(.3+vA.z*.5)+ori*.6,0.,1.);esp=min(esp,.22+.78*smoothstep(.16,.46,ray+o1.z*.22));
+float esp=clamp(smoothstep(.56,.8,o1.z*.5+o2.z*.5+vA.z*.3)*(.35+vA.z)+smoothstep(.2,.42,ray)*(.3+vA.z*.5)+ori*.6,0.,1.);esp=min(esp,.22+.78*smoothstep(.16,.46,ray+o1.z*.22));esp=smoothstep(.3,.66,esp);   /* v50.9 · sin parches de espuma a medias: o es espuma o es agua */
 #else
-float esp=clamp(ori*.75+vA.z*smoothstep(.42,.95,ru*.75+o2.z*.45+vA.z*.28),0.,1.);
+float esp=clamp(ori*.7+vA.z*smoothstep(.56,1.08,ru*.75+o2.z*.45+vA.z*.2+(o1.w-.5)*.3)*.8,0.,1.);
 #endif
 col=mix(col,vec3(2.3),esp);
 #ifdef RIO
 float alfa=max(mix(.5,.97,h),max(fr,esp));
 #else
 // el mar no deja ver el fondo de la rejilla (franjas en zigzag en la orilla empinada)
-float alfa=max(mix(.8,.97,h),max(fr,esp));
+/* v50.9 · orilla blanda (sin dientes de rejilla) y el agua entra poco a poco al empezar el río: vA.w */ float alfa=max(max(mix(.8,.97,h),fr)*smoothstep(-.02,.35,vA.x),esp*smoothstep(-.02,.12,vA.x))*vA.w;
 #endif
 #ifdef RIO
 alfa=max(alfa,.86);
@@ -367,8 +367,8 @@ col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),alfa);
   const CAS_F = `uniform sampler2D tOla;uniform float uT;uniform float uVel;uniform float uDia;uniform vec3 uTono;varying vec2 vE;varying vec2 vUv;varying vec4 vF;varying float vD;
 ` + G_F + `
 void main(){float a=texture2D(tOla,vec2(vUv.x*.6,vUv.y*.11-uT*.55*uVel)).z,b=texture2D(tOla,vec2(vUv.x*1.7+.3,vUv.y*.27-uT*.9*uVel)).w,c=texture2D(tOla,vec2(vUv.x*4.3,vUv.y*.6-uT*1.4*uVel)).z;
-float h=a*b*2.2+c*.35*smoothstep(30.,6.,vD);float u=abs(vUv.x*2.-1.),rag=texture2D(tOla,vec2(vUv.y*.21+.1,vUv.x*.4)).z,rag2=texture2D(tOla,vec2(vUv.y*.6,vUv.x*1.3+.4)).w;float borde=(1.-smoothstep(.5+.3*rag,1.,u+.12*rag2))*vE.x;
-float esp=max(smoothstep(.5,1.25,h),max(smoothstep(.42,.92,u+.28*(rag-.5))*.95,vE.y*.9));vec3 col=mix(uTono*(.75+h*.7),vec3(1.5,1.62,1.66),esp)*1.2*uDia;col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),borde*clamp(.78+h*.5,0.,1.));}`;
+float h=a*b*2.2+c*.35*smoothstep(30.,6.,vD);float u=abs(vUv.x*2.-1.),rag=texture2D(tOla,vec2(vUv.y*.21+.1,vUv.x*.4)).z,rag2=texture2D(tOla,vec2(vUv.y*.6,vUv.x*1.3+.4)).w;float borde=(1.-smoothstep(.32+.25*rag,.97,u+.1*rag2))*vE.x;
+float esp=max(smoothstep(.5,1.25,h),max(smoothstep(.42,.92,u+.28*(rag-.5))*.4,vE.y*.7));vec3 col=mix(uTono*(.75+h*.7),vec3(1.5,1.62,1.66),esp)*1.2*uDia;col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),borde*clamp(.78+h*.5,0.,1.)*(1.-smoothstep(.15,1.,vE.y)));}`;
   /* partículas: cuadros que miran siempre a quien viaja (rocío, niebla de la cascada, humo, destellos) */
   const PAR_V = G_V + `attribute vec4 aPos;attribute vec4 aDat;varying vec2 vUv;varying vec4 vDat;varying vec4 vF;
 void main(){vUv=uv;vDat=aDat;vec4 mv=viewMatrix*modelMatrix*vec4(aPos.xyz,1.);float c=cos(aDat.w),s=sin(aDat.w);vec2 q=vec2(position.x*c-position.y*s,position.x*s+position.y*c)*aPos.w;mv.xy+=q;
@@ -391,7 +391,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); g.setIndex(idx); geos.push(g); return g; }
   /* el enganche: el perro del carro que agarra la cadena, sus dos uñas de trinquete y el vástago hasta el casco; y0 = altura del eje de la cadena en el sistema del vehículo */
   function hazGancho(T, y0, mat, geos) { const L = [], I = cadV(1, 0, 0), J = cadV(0, 1, 0), Kz = cadV(0, 0, -1), c0 = cadV(0, 0, 0);
-    cadCaja(L, .09, .3, .3, c0, I, J, Kz, 0, y0 + .15, 0); cadCaja(L, .2, .035, .34, c0, I, J, Kz, 0, y0 + .02, 0); [-1, 1].forEach(sg => cadCaja(L, .03, .13, .28, c0, I, J, Kz, sg * .135, y0 + .08, .02)); cadCaja(L, .05, .1, .12, c0, I, J, Kz, 0, y0 + .33, 0);
+    /* v50.9 · más grande y de acero claro: oscuro y de 9 cm quedaba escondido entre las ruedas y el casco */ cadCaja(L, .15, .36, .34, c0, I, J, Kz, 0, y0 + .17, 0); cadCaja(L, .32, .05, .46, c0, I, J, Kz, 0, y0 + .02, 0); [-1, 1].forEach(sg => cadCaja(L, .05, .17, .36, c0, I, J, Kz, sg * .2, y0 + .09, .02)); cadCaja(L, .09, .14, .18, c0, I, J, Kz, 0, y0 + .38, 0);
     const m = new T.Mesh(cadUne(L, geos), mat); m.frustumCulled = false; m.visible = false; return m; }
   function hazCadena(T, fr, ds, mViga, mEsl, geos) {
     const n = fr.length, Lc = (n - 1) * ds, NE = Math.max(2, 2 * Math.round(Lc / .2 / 2)), PE = Lc / NE, DIENTE = 1.2, mb = new T.Matrix4(), V = cadV;
@@ -520,7 +520,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
             if (!q.v) { P[j + 3] = 0; D[j + 3] = 0; continue; } const u = q.t / q.d; P[j] = q.p.x; P[j + 1] = q.p.y; P[j + 2] = q.p.z; P[j + 3] = mz(q.r0, q.r1, u); D[j] = q.c[0]; D[j + 1] = q.c[1]; D[j + 2] = q.c[2]; D[j + 3] = q.a * Math.min(1, u * 8) * (1 - u) * (1 - u); }
           aP.needsUpdate = true; aD.needsUpdate = true; },
         limpia() { L.forEach(q => { q.v = 0; }); } }; }
-    const PAR = particulas(1000, false), CHI = particulas(260, true);
+    const PAR = particulas(1500, false), CHI = particulas(320, true);
     const BLANCO = [2.1, 2.2, 2.3];
     /* un chapuzón: columna de gotas y una nube de rocío. p en coordenadas del mundo */
     function salpica(p, fz, n) { fz = fz || 1; n = n || 14; for (let i = 0; i < n; i++) { const a = Math.random() * TAU, r = Math.random(); v1.set(Math.cos(a) * (1 + r * 2.2) * fz, (3.5 + Math.random() * 4.5) * Math.sqrt(fz), Math.sin(a) * (1 + r * 2.2) * fz);
@@ -658,7 +658,9 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       const mCas = mat(CAS_V, CAS_F, { uVel: { value: 1 }, uDia: { value: 1 }, uTono: { value: V3(.10, .50, .52) } }, { transparent: true, side: T.DoubleSide, depthWrite: false });
       { const pos = [], uv = [], aF = [], idx = [], sdv = V3(0, 0, 0); let nr = 0; const NL = 12, i0 = c0 - 6;
         for (let i = i0; i <= zcE; i++) { const p = R.P[i], f = R.F[i], w = hwC(Math.max(i, c0)) * (i < c0 + 14 ? 1 : 1 - .45 * ss(c0 + 14, c0 + 24, i)), yc = ycR(i), fin = ss(i0, c0 + 4, i), toe = ss(zcE - 7, zcE, i); sdv.set(-f.z, 0, f.x).normalize();
-                    for (let a = 0; a <= NL; a++) { const u = a / NL * 2 - 1, x = p.x + sdv.x * u * w, z = p.z + sdv.z * u * w; pos.push(x, i < c0 + 14 ? yc : Math.min(yc, suelo(x, z) + .25), z); uv.push(a / NL, i * R.ds); aF.push(fin, toe); }
+                    /* v50.9 · la lámina llega hasta la orilla de roca de cada lado (antes colgaba 1-2 m sobre la ladera, con aristas rectas) */
+          const banco = sg => { for (let l = .7; l <= w; l += .35) { if (suelo(p.x + sdv.x * sg * l, p.z + sdv.z * sg * l) >= yc + .02) return Math.max(1.4, l - .15); } return w; }, eL = banco(-1), eR = banco(1);
+                    for (let a = 0; a <= NL; a++) { const u = a / NL * 2 - 1, wl = u < 0 ? eL : eR, x = p.x + sdv.x * u * wl, z = p.z + sdv.z * u * wl, hs = suelo(x, z) + .25; pos.push(x, i < c0 + 14 ? yc + (Math.min(yc, hs) - yc) * ss(.5, 1, Math.abs(u)) : Math.min(yc, hs), z); uv.push(a / NL, i * R.ds); aF.push(fin, toe); }
           if (nr) { const a0 = (nr - 1) * (NL + 1), b0 = nr * (NL + 1); for (let a = 0; a < NL; a++) idx.push(a0 + a, b0 + a, a0 + a + 1, a0 + a + 1, b0 + a, b0 + a + 1); } nr++; }
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aF', new T.Float32BufferAttribute(aF, 2)); g.setIndex(idx); geos.push(g); const m = new T.Mesh(g, mCas); m.frustumCulled = false; m.renderOrder = 4; W.add(m); AGUAS.cascada = m; AGUAS.c0 = c0; AGUAS.c1 = c1; AGUAS.r0 = r0; AGUAS.r1 = r1; }
       const pCae = R.P[c1 + 2];   /* donde rompe la cascada */
@@ -704,7 +706,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         
         for (let cj = 0; cj < NZ; cj += CH) for (let ci = 0; ci < NX; ci += CH) { const i1 = Math.min(NX, ci + CH), j1 = Math.min(NZ, cj + CH), w = i1 - ci + 1, pos = [], nor = [], mx = [], idx = [], apos = [], aag = [], aidx = []; let ymin = 1e9, ymax = -1e9, hayAgua = false; const amap = new Map(), okc = [];
             for (let j = cj; j <= j1; j++) for (let i = ci; i <= i1; i++) { const k = j * (NX + 1) + i, h = H[k], n = nrm(i, j); pos.push(X0 + i * PASO, h, Z0 + j * PASO); nor.push(n[0], n[1], n[2]); mx.push(MX[k * 4] / 255, MX[k * 4 + 1] / 255, MX[k * 4 + 2] / 255, MX[k * 4 + 3] / 255); ymin = Math.min(ymin, h); ymax = Math.max(ymax, h); }
-            const av = (i, j) => { const k = j * (NX + 1) + i; let a = amap.get(k); if (a === undefined) { a = apos.length / 3; amap.set(k, a); const x = X0 + i * PASO, z = Z0 + j * PASO, f = CAMPO.de(x, z), Wd = R.zona[f.i] === 1 ? R.ancho[f.i] : 0, m = marDe(x, z); apos.push(x, 0, z); aag.push(cl(-H[k], 0, 8), Math.max(m, .6 + ss(14, 30, Wd) * .3), ss(22, 3, Math.hypot(x - pCae.x, z - pCae.z))); } return a; };
+            const av = (i, j) => { const k = j * (NX + 1) + i; let a = amap.get(k); if (a === undefined) { a = apos.length / 3; amap.set(k, a); const x = X0 + i * PASO, z = Z0 + j * PASO, f = CAMPO.de(x, z), Wd = R.zona[f.i] === 1 ? R.ancho[f.i] : 0, m = marDe(x, z); apos.push(x, 0, z); aag.push(cl(-H[k], 0, 8), Math.max(m, .6 + ss(14, 30, Wd) * .3), ss(17, 2, Math.hypot(x - pCae.x, z - pCae.z)), 1 - (1 - ss(2.95, 3.4, R.kDe[f.i])) * (1 - ss(40, 58, f.d))); } return a; };
             for (let j = cj; j < j1; j++) for (let i = ci; i < i1; i++) { const a = (j - cj) * w + (i - ci), b = a + 1, c = a + w, d = c + 1, k = j * (NX + 1) + i, x = X0 + (i + .5) * PASO, z = Z0 + (j + .5) * PASO, hm = (H[k] + H[k + 1] + H[k + NX + 1] + H[k + NX + 2]) / 4;
               const oks = !(hueco(x, z, hm) || hueco(x - PASO / 2, z - PASO / 2, H[k]) || hueco(x + PASO / 2, z - PASO / 2, H[k + 1]) || hueco(x - PASO / 2, z + PASO / 2, H[k + NX + 1]) || hueco(x + PASO / 2, z + PASO / 2, H[k + NX + 2])); okc[(j - cj) * (i1 - ci) + (i - ci)] = oks ? 1 : 0; if (oks) idx.push(a, c, b, b, c, d);
               if (Math.min(H[k], H[k + 1], H[k + NX + 1], H[k + NX + 2]) < .3 && !(R.zona[CAMPO.de(x, z).i] >= 4 && CAMPO.de(x, z).d < 30 && hm > -1) && !((R.kDe[CAMPO.de(x, z).i] < 3 || R.kDe[CAMPO.de(x, z).i] > 36.2) && CAMPO.de(x, z).d < 45 && hm > -1.5) && !(CAMPO.de(x, z).i >= zq0 - 24 && CAMPO.de(x, z).i <= zq1 + 6 && CAMPO.de(x, z).d < 40 && hm > -2.5)) {   /* v50.8 · sin lámina de agua suelta alrededor del embarcadero */ const A = av(i, j), B = av(i + 1, j), Cc = av(i, j + 1), D = av(i + 1, j + 1); aidx.push(A, Cc, B, B, Cc, D); hayAgua = true; } }
@@ -719,12 +721,12 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
                     if (!todo) { cel(i, j); continue; } const a = j0 * w + i0, b = a + st, c = a + st * w, d = c + st; o.push(a, c, b, b, c, d); }
                   return new T.Uint32BufferAttribute(o, 1); };
                 VIS[VIS.length - 1].ter = { g, f: g.index, c2: lv(2), c4: lv(4), n: 0 }; } }
-            if (hayAgua) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(apos, 3)); g.setAttribute('aAgua', new T.Float32BufferAttribute(aag, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(apos.length / 3 * 2), 2)); g.setIndex(aidx); g.boundingSphere = new T.Sphere(V3(cx, 0, cz), rad); geos.push(g); const m = new T.Mesh(g, mAgua); m.renderOrder = 2; pon(m, cx, cz, rad + 60); VIS[VIS.length - 1].lejos = 1; } }
+            if (hayAgua) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(apos, 3)); g.setAttribute('aAgua', new T.Float32BufferAttribute(aag, 4)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(apos.length / 3 * 2), 2)); g.setIndex(aidx); g.boundingSphere = new T.Sphere(V3(cx, 0, cz), rad); geos.push(g); const m = new T.Mesh(g, mAgua); m.renderOrder = 2; pon(m, cx, cz, rad + 60); VIS[VIS.length - 1].lejos = 1; } }
         /* el mar abierto, más allá de la rejilla */
         const XA = X0 + NX * PASO, ZA = Z0 + NZ * PASO; [[XA, Z0, XA + 2400, ZA + 2400], [X0 - 600, ZA, XA, ZA + 2400]].forEach(q4 => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([q4[0], 0, q4[1], q4[2], 0, q4[1], q4[0], 0, q4[3], q4[2], 0, q4[3]], 3)); g.setAttribute('aAgua', new T.Float32BufferAttribute([7, 1, 0, 7, 1, 0, 7, 1, 0, 7, 1, 0], 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(8), 2)); g.setIndex([0, 2, 1, 1, 2, 3]); geos.push(g); const m = new T.Mesh(g, mAgua); m.frustumCulled = false; m.renderOrder = 2; W.add(m); }); }
 
       /* --- la barca --- */
-      try { if (CFG.vehiculo && ORMUNDOS.vehiculo) { const G = await ORMUNDOS.vehiculo(T, CFG.vehiculo, { raiz, R: op.R }); if (fin) { G.userData.quita(); return; } VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); tapaCasco(G); GAN = hazGancho(T, .015 - VIA, new T.MeshStandardMaterial({ color: K(0x35353a), metalness: .75, roughness: .42 }), geos); G.add(GAN); mats.push(GAN.material); } } catch (e) { console.warn('WILD WATERS · barca', e); }
+      try { if (CFG.vehiculo && ORMUNDOS.vehiculo) { const G = await ORMUNDOS.vehiculo(T, CFG.vehiculo, { raiz, R: op.R }); if (fin) { G.userData.quita(); return; } VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); tapaCasco(G); GAN = hazGancho(T, .015 - VIA, new T.MeshStandardMaterial({ color: K(0xc7ccd4), metalness: .75, roughness: .36 }), geos); G.add(GAN); mats.push(GAN.material); } } catch (e) { console.warn('WILD WATERS · barca', e); }
       if (!VEH) { /* barca de reserva, por si el modelo no llega */ const g = new T.Group(), m = new T.MeshStandardMaterial({ color: K(0x1f8a84), roughness: .7 }); const c = new T.Mesh(new T.BoxGeometry(1.5, .5, 3.4), m); c.position.set(-OX, -.95, -.3); g.add(c); C.add(g); }
       /* estela de espuma, pegada al casco mientras flota */
       { const g = new T.PlaneGeometry(1, 1, 1, 8); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i) + .5, x = p.getX(i); p.setXYZ(i, x * (2.1 + z * 3.2), 0, -2.2 + z * 9); } geos.push(g);
