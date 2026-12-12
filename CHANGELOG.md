@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v49.5
+OnRide **CYBERTRIP**: retoques de limpieza.
+- Al salir del viaje se paran las animaciones de la corredora, la gente y los peces.
+- Si Mevi no puede sentarse a la primera, ya no vuelve al cojín antiguo.
+
 ## v49.4
 OnRide **CYBERTRIP**: una ciudad menos repetida.
 - **Edificios distintos**: torres redondas, torres escalonadas en dos o tres cuerpos y cinco materiales de fachada (vidrio oscuro, hormigón con pilastras, bronce con antepechos, muro cortina azulado y ladrillo con ventanal). Cornisas, balcones y aletas por la calle; en las azoteas, depósitos de agua, climatización, conductos, antenas con luz roja, helipuertos, remates en pirámide y vallas luminosas.
