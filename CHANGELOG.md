@@ -1,5 +1,53 @@
 # MSGAME · historial de cambios
 
+## v50.4
+Página `/que-es.html` con el texto de la herramienta para buscadores, enlazada desde la ventana de información; `sitemap.xml` y `robots.txt` nuevos.
+
+## v50.3
+Buggy de VULKAN: máscara del capó propia, más grande y de más relieve (ceño, ojos hondos, boca con dientes).
+
+## v50.2
+- **Carteles y carátulas siempre al día**: las imágenes de las carátulas de la sala y los carteles de OnRide llevan ahora la versión en la dirección, así que el modo feria (copia guardada) y el navegador no enseñan el cartel antiguo tras una actualización.
+
+## v50.1
+- OnRide · **HOLIDAY WORLD, salón gótico**: rótulos de las puertas en español, inglés y catalán (iguales que los del pergamino), portal de Cosecha con campo de trigo, luna y calabazas, galería gótica al fondo del túnel de entrada, charcos de luz en el suelo con el color de cada portal.
+
+## v50.0
+- OnRide · **HOLIDAY WORLD, salón gótico afinado**: tono más oscuro y cálido como la carátula (sillería casi negra, losas brillantes, luz de velas), rosa de los vientos fina en dorado alineada con cada puerta, calabazas asentadas sin pisar el atrezo, murciélagos dentro de la sala, portales de Pascua (prado con huevos y conejos) y Fuegos (noche con cohetes) que se leen mejor, y entrada oeste vestida de piedra gótica con velas. La puerta recién usada ya no se ve «elegida» al volver.
+
+## v49.9
+- OnRide · **HOLIDAY WORLD, salón gótico**: el salón central de las puertas pasa a ser un gran salón de piedra oscura con bóveda de nervios, velas, araña de luz, arcos ojivales con vidriera y cada portal de fiesta asomando, calabazas, fantasmitas y murciélagos, como en la carátula. Corregido un fallo de color en el portal de San Valentín.
+
+## v49.8
+OnRide VULKAN: la máscara del capó del buggy es ahora la misma talla de los tikis del recorrido (cejas en uve, ojos rasgados con brasa, nariz ancha, boca abierta con dientes), pequeña y a ras del morro, con la cara de madera oscura tallada.
+
+## v49.7
+- OnRide · **HOLIDAY WORLD, pulido**:
+  - Portal de Pascua en tonos pastel y suelo del túnel hasta el portal, sin hueco oscuro.
+  - Arcos de San Valentín cubiertos de rosas (antes eran postes lisos).
+  - Pergamino más grande y legible en móviles en horizontal.
+
+## v49.6
+- OnRide · **HOLIDAY WORLD, cambio maestro**:
+  - **Sala central con puertas**: el viaje empieza en un salón con seis puertas, una por fiesta (Navidad, Pascua, San Valentín, San Patricio, Cosecha y Fin de año), cada una con su emblema. Eliges mirándola un momento o tocando; si no haces nada, el sistema elige una al azar sin repetir. Cada puerta da a un túnel con portal ambientado en su fiesta; al acabar el mundo vuelves a la sala, y tras las seis termina el viaje. El modo demo usa el mismo sistema.
+  - **Mundos rehechos**, con identidad propia: aurora y casitas de jengibre, jardín gigante de Pascua, jardín de rosas, costa irlandesa, granja con molino y plaza con torre de reloj y dragón de linternas.
+  - **Mansión**: sin la sala de baile; ahora «El baile de las doce», una danza de esqueletos alrededor de un gran reloj, con el fantasma cocinero y paredes rematadas.
+  - **Música por zonas**: cada sala o mundo corta la anterior con fundido y suena la suya; los cascabeles de Navidad suenan solo dos veces; pista neutra propia en la sala. Cascabeles y borboteo del caldero solo en los portales.
+  - **Pergamino con voz** de cada fiesta, en español, inglés y catalán.
+
+## v49.5
+OnRide **CYBERTRIP**: retoques de limpieza.
+- Al salir del viaje se paran las animaciones de la corredora, la gente y los peces.
+- Si Mevi no puede sentarse a la primera, ya no vuelve al cojín antiguo.
+
+## v49.4
+OnRide **CYBERTRIP**: una ciudad menos repetida.
+- **Edificios distintos**: torres redondas, torres escalonadas en dos o tres cuerpos y cinco materiales de fachada (vidrio oscuro, hormigón con pilastras, bronce con antepechos, muro cortina azulado y ladrillo con ventanal). Cornisas, balcones y aletas por la calle; en las azoteas, depósitos de agua, climatización, conductos, antenas con luz roja, helipuertos, remates en pirámide y vallas luminosas.
+- **Treinta y dos comercios, cada uno distinto**: en lugar de repetir siempre «TRONIK», cada bajo lleva su nombre, su rótulo (cinco estilos: cajón, marco de neón, bombillas, panel liso…), su escaparate con género según el oficio (clínicas de implantes, fideos, armería, bar de bebidas, arcade, tatuajes, criogenia, veterinario…) y su toldo o visera. Se pintan en el propio código.
+- **La corredora de MSGAME** corre por la acera de la calle del taller, en tu mismo sentido, con su ropa de correr y una estela de luz; la dejas atrás a media calle.
+- **Mevi, bien sentada**: ya no va subida en un cojín delante del asiento; va en la butaca del sidecar, con la espalda en el respaldo y una barra de seguridad a la altura de las manos.
+- Todo el detalle nuevo se dibuja solo en el tramo de calle donde vas (y no dentro del club), para no pasar de los 500 000 triángulos.
+
 ## v49.3
 OnRide VULKAN: buggy ajustado a su cartel (máscara tallada a ras del morro con ojos encendidos, placa del techo, ataduras de cuerda en las uniones, tabla turquesa atada al costado, puerta 01) e interior rehecho: butacas de mimbre y cuero con marco de caña, volante de cuatro radios con aro forrado, columna y brida, relojes en el salpicadero, asideros y barra con anclajes.
 

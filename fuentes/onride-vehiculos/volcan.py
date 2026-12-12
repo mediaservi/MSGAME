@@ -1,5 +1,5 @@
 # VULKAN · buggy tiki: carrocería de estera de bambú con marco de cañas, ruedas todoterreno de adorno sobre bogies de raíl, máscara tiki, butacas, techo de paja y antorchas.
-import sys, math
+import sys, math, os
 sys.path.insert(0, '/home/user/veh/src')
 from lib import *
 
@@ -27,6 +27,9 @@ def build():
     estera2 = M('estera2', 'bamboo_wall', size=.42, tint=(1.3, 1.0, .52), sat=1.0, bump=1.0, dirt=.7, rot=PI / 2)
     talla = M('talla', color=(.46, .25, .1), rough=.6, bumpnoise=.5, bnscale=40, noise=.6, noisescale=22, noisecol=(.3, .15, .06), wear=.7, wearcol=(.72, .5, .26), dirt=.55, dirtcol=(.12, .06, .02))
     talla3 = M('talla3', color=(.27, .13, .05), rough=.62, bumpnoise=.5, bnscale=40, noise=.6, noisescale=22, noisecol=(.18, .085, .035), wear=.8, wearcol=(.6, .38, .18), dirt=.6, dirtcol=(.06, .03, .012))
+    talla4 = M('talla4', color=(.34, .165, .065), rough=.6, bumpnoise=.35, bnscale=60, noise=.7, noisescale=14, noisecol=(.2, .1, .04), dirt=0, wear=0)
+    tallaP = M('tallaP', 'rough_wood', size=.6, tint=(.56, .31, .14), sat=1.1, bump=1.0, wear=.4, wearcol=(.62, .4, .2), dirt=.7)
+    tallaM = M('tallaM', color=(.42, .215, .085), rough=.55, bumpnoise=.5, bnscale=50, noise=.7, noisescale=16, noisecol=(.28, .14, .05), dirt=1.9, dirtcol=(.02, .01, .004), wear=.0)
     talla2 = M('talla2', 'rough_wood', size=.6, tint=(.36, .19, .09), sat=1.1, bump=1.0, wear=.5, wearcol=(.5, .3, .15), dirt=.9)
     tabla = M('tabla', 'weathered_brown_planks', size=1.0, tint=(.85, .6, .42), bump=.8, dirt=.8, rot=PI / 2)
     paja = M('paja', 'thatch', size=.75, tint=(2.3, 1.85, 1.0), sat=1.2, bump=1.0, dirt=.5, rmul=1.0)
@@ -116,7 +119,7 @@ def build():
         for (yy, zz) in ((-1.06, -.40), (-.44, -.40), (1.46, -.60)): atado((sx * (HW + .012), yy, zz - .05), 'z', .03)
         for yy in (-1.0, -.4, .55, 1.4): atado((sx * (HW + .012), yy, ZB + .045), 'y', .034)
     slab([(-HW, 1.40, -.52), (HW, 1.40, -.52), (HW, 1.47, -.60), (-HW, 1.47, -.60)], .03, estera2, bev=.004, name='morro1')
-    slab([(-HW, 1.47, -.60), (HW, 1.47, -.60), (HW, 1.47, ZB + .04), (-HW, 1.47, ZB + .04)], .03, talla2, bev=.004, name='morro2')
+    slab([(-HW, 1.47, -.60), (HW, 1.47, -.60), (HW, 1.47, ZB + .04), (-HW, 1.47, ZB + .04)], .03, tallaP, bev=.004, name='morro2')
     bamboo([(-HW - .01, 1.48, -.595), (HW + .01, 1.48, -.595)], .022, cana, n=8, name='morro_cana')
     # viga tallada bajo los faros, con zigzag y pilotos
     box(1.06, .04, .085, (0, 1.49, -.87), mat=talla, bev=.006, name='viga_morro', w=.9)
@@ -159,7 +162,29 @@ def build():
         if gira or x0:
             Mx = Matrix.Translation((x0, my, 0)) @ (Matrix.Rotation(PI, 4, 'Z') if gira else Matrix.Identity(4)) @ Matrix.Translation((0, -my, 0))
             for o in OBJS[n0:]: o.matrix_world = Mx @ o.matrix_world
-    mascara(1.492, -.655, -.05, 1.0)      # Josep 08-12 13:16: a ras del morro, con la frente asomando lo justo sobre el capó
+    # Josep 12-12: la máscara del capó es la MÁSCARA PROPIA de fuentes/onride-volcan/mascara_capo.py (placa ovalada con uve en la frente, banda de muescas,
+    # cejas gruesas, ojos almendrados, nariz ancha, boca con dientes, barbilla con triángulo), de espalda cerrada, pegada al morro y a ras del capó
+    def tikimask(Y0=1.462, Z0=-.865, SX=.95, SH=.67, SD=1.0):
+        antes = set(bpy.data.objects)
+        gl_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mascara-capo.glb')
+        if not os.path.exists(gl_): gl_ = '/home/user/msgame/fuentes/onride-vehiculos/mascara-capo.glb'
+        bpy.ops.import_scene.gltf(filepath=gl_)
+        nuevos = [o for o in bpy.data.objects if o not in antes]
+        src = [o for o in nuevos if o.type == 'MESH'][0]
+        bm = bmesh.new(); bm.from_mesh(src.data); bm.transform(src.matrix_world)
+        for o in nuevos: bpy.data.objects.remove(o)
+        for l in list(bm.loops.layers.color): bm.loops.layers.color.remove(l)
+        for l in list(bm.verts.layers.color): bm.verts.layers.color.remove(l)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
+        for v in bm.verts:   # importado: x, -profundidad, alto  →  vehículo: x, profundidad hacia +y, alto
+            x, y, z = v.co; v.co = (x * SX, Y0 + (-y + .008) * SD, Z0 + (z - .24) * SH)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.normal_update()
+        vol = sum(f.calc_center_median().dot(f.normal) * f.calc_area() for f in bm.faces)
+        print('MASCARA vol', round(vol, 4))
+        if vol < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+        ob = bm_fin(bm, 'tiki_capo', tallaM, sharp=0, wn=False, w=4.0)
+        print('MASCARA', len(ob.data.polygons), [round(c, 3) for c in ob.bound_box[0]], [round(c, 3) for c in ob.bound_box[6]])
+    tikimask()
     # Josep 08-12 11:17: ninguna máscara de cara al pasajero (solo la tallada del morro)
     # faros grandes con corona de hierba
     for sx in (-1, 1):
@@ -281,7 +306,12 @@ if __name__ == '__main__':
     mode = sys.argv[-1]
     reset(); piv = build()
     print('OBJETOS', len(OBJS))
-    if mode == 'prev':
+    if mode == 'mask':
+        setup_world(1.0, 2.2); g = suelo(-1.42)
+        render(OUT + 'mask_f.jpg', (0, 2.3, -.75), (0, 1.45, -.68), 50, (1000, 700), 24)
+        render(OUT + 'mask_3.jpg', (.9, 2.1, -.45), (0, 1.45, -.7), 50, (1000, 700), 24)
+        render(OUT + 'mask_t.jpg', (.0, .3, -.05), (0, 1.45, -.7), 40, (1000, 700), 24)
+    elif mode == 'prev':
         previews(TAG, samples=24, dist=5.4)
     else:
         objs, glass = finalize(TAG, res=int(mode) if mode.isdigit() else 2048, pivots=piv, emis=True)

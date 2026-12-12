@@ -26,7 +26,7 @@ header{display:flex;align-items:center;gap:clamp(8px,1.5vw,20px);padding:clamp(8
   .m-logo{display:block;height:clamp(46px,min(9vh,7vw),88px);width:auto;max-width:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 3px 10px rgba(0,0,0,.75))}
   .m-tit{font-family:Russo;font-weight:400;font-size:clamp(16px,2vw,24px);color:#fff;text-shadow:0 2px 8px #000;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .m-mus{top:calc(max(10px,env(safe-area-inset-top)) + clamp(46px,min(9vh,7vw),88px) + 20px)}
-  body.emb .m-barra{padding-left:calc(max(8px,env(safe-area-inset-left)) + 52px)!important}
+  body.emb .m-barra{padding-left:calc(max(8px,env(safe-area-inset-left)) + 72px)!important}
 .logo{font-family:Audiowide;font-size:clamp(22px,2.6vw,40px);line-height:1;background:linear-gradient(#ffe08a,#ff8a1e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,140,40,.45));white-space:nowrap}
 .logo{display:inline-flex;align-items:center}.logo-img{width:4.6em;height:auto;display:block;filter:drop-shadow(0 0 6px rgba(120,190,255,.3))}   /* v49.1 · logo ONRIDE apaisado: mismo ancho que el anterior, no empuja la cabecera */
 .logo b{font-family:Russo;font-weight:400;color:var(--cian);-webkit-text-fill-color:var(--cian);font-size:.62em;margin-left:.35em;filter:drop-shadow(0 0 8px rgba(56,230,255,.7))}
@@ -317,7 +317,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 if(N){var P=function(o){var c=o===undefined?new N():new N(o);CT.push(c);return c;};P.prototype=N.prototype;window.AudioContext=P;if(window.webkitAudioContext)window.webkitAudioContext=P;}
 if(A0){var Q=function(u){var a=u===undefined?new A0():new A0(u);AU.push(a);return a;};Q.prototype=A0.prototype;window.Audio=Q;}
 window.ORSON={ctx:CT,aud:AU};})();</script>
-<script src="onride-xr.js?v=49.1"></script><script src="onride-mundos.js?v=47.4"></script><script src="onride-vehiculos.js?v=49.3"></script><script src="onride-volcan.js?v=48.7"></script><script src="onride-madmine.js?v=49.0"></script><script src="onride-mevisky.js?v=48.2"></script><script src="onride-wildwaters.js?v=47.5"></script><script src="onride-cybertrip.js?v=48.2"></script><script src="onride-holidayworld.js?v=48.2"></script><script src="onride-musica.js?v=47.4"></script><script src="onride-estacion.js?v=49.1"></script><script src="onride-rendimiento.js?v=47.4"></script>
+<script src="onride-xr.js?v=49.1"></script><script src="onride-mundos.js?v=47.4"></script><script src="onride-vehiculos.js?v=50.3"></script><script src="onride-volcan.js?v=48.7"></script><script src="onride-madmine.js?v=49.0"></script><script src="onride-mevisky.js?v=48.2"></script><script src="onride-wildwaters.js?v=47.5"></script><script src="onride-cybertrip.js?v=49.5"></script><script src="onride-holidayworld.js?v=50.2"></script><script src="onride-musica.js?v=50.2"></script><script src="onride-estacion.js?v=49.1"></script><script src="onride-rendimiento.js?v=47.4"></script>
 
 <script>
 'use strict';
@@ -362,14 +362,14 @@ const SUBT={volcan:{es:'ATRAVIESA LA ISLA VOLCÁN',en:'CROSS THE VOLCANO ISLAND'
 const APROBADO={};
 const esBeta=id=>!APROBADO[id];window.ORBETA=esBeta;
 function subM(m){return(SUBT[m.id]&&SUBT[m.id][L])||m.sub;}
-function posterURL(m){if(m.png!==undefined)return m.png;if(CARTEL[m.id])return m.png='../packs/onride/carteles/'+CARTEL[m.id]+'-h.webp?v=49.2';try{m.png=typeof m.poster==='string'?m.poster:m.poster.toDataURL('image/jpeg',.85);}catch(e){m.png='';}return m.png;}
+function posterURL(m){if(m.png!==undefined)return m.png;if(CARTEL[m.id])return m.png='../packs/onride/carteles/'+CARTEL[m.id]+'-h.webp?v=50.2';try{m.png=typeof m.poster==='string'?m.poster:m.poster.toDataURL('image/jpeg',.85);}catch(e){m.png='';}return m.png;}
 /* v40.9 · viaje 3D en pantalla completa: arrastrar para mirar, música ONRIDE FM, pausa, centrar, otra vez y salir */
 let MUNDO=null;
 const CRED={holidayworld:'credHoliday'};   /* viajes con crédito propio: sale al acabar, junto a «otra vez» */
 function abreMundo(m){if(!window.ORXR||!ORXR.mundo)return;cierraMundo();
   const c=document.createElement('div');c.id='capaMundo';c.style.cssText='position:fixed;inset:0;z-index:40;background:#000';
   c.innerHTML=`<div id="mundoVista" style="position:absolute;inset:0"></div>
-  <div id="mCarga" class="m-carga" role="status" aria-live="polite"><picture>${CARTEL[m.id]?`<source media="(orientation:portrait)" srcset="../packs/onride/carteles/${CARTEL[m.id]}-v.webp?v=49.2">`:''}<img alt="" src="${esc(posterURL(m)||'')}" draggable="false" onerror="this.remove()"></picture>${esBeta(m.id)?'<span class="beta">BETA</span>':''}<p class="lcd quieto"><span>${t('vrCargando')}</span></p></div>
+  <div id="mCarga" class="m-carga" role="status" aria-live="polite"><picture>${CARTEL[m.id]?`<source media="(orientation:portrait)" srcset="../packs/onride/carteles/${CARTEL[m.id]}-v.webp?v=50.2">`:''}<img alt="" src="${esc(posterURL(m)||'')}" draggable="false" onerror="this.remove()"></picture>${esBeta(m.id)?'<span class="beta">BETA</span>':''}<p class="lcd quieto"><span>${t('vrCargando')}</span></p></div>
   <div class="m-barra" style="position:absolute;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:max(10px,env(safe-area-inset-top)) 14px 10px;background:linear-gradient(#000a,#0000);pointer-events:none">
    <div style="flex:1;min-width:0;display:flex;align-items:center">${LOGO[m.id]?`<img id="mLogo" class="m-logo" src="../packs/onride/logos/${LOGO[m.id]}.webp?v=44.9" alt="${esc(m.titulo)}" draggable="false" onerror="this.remove();document.getElementById('mTit').hidden=false">`:''}<b id="mTit" class="m-tit"${LOGO[m.id]?' hidden':''}>${esc(m.titulo)}</b>${esBeta(m.id)?'<span class="beta m-beta">BETA</span>':''}</div>
    <button class="redondo" id="mPausa" style="pointer-events:auto;--bt:46px;font-size:20px" title="${t('mPausa')}">⏸&#xFE0E;</button>
