@@ -1,5 +1,13 @@
 # MSGAME · historial de cambios
 
+## v49.4
+OnRide **CYBERTRIP**: una ciudad menos repetida.
+- **Edificios distintos**: torres redondas, torres escalonadas en dos o tres cuerpos y cinco materiales de fachada (vidrio oscuro, hormigón con pilastras, bronce con antepechos, muro cortina azulado y ladrillo con ventanal). Cornisas, balcones y aletas por la calle; en las azoteas, depósitos de agua, climatización, conductos, antenas con luz roja, helipuertos, remates en pirámide y vallas luminosas.
+- **Treinta y dos comercios, cada uno distinto**: en lugar de repetir siempre «TRONIK», cada bajo lleva su nombre, su rótulo (cinco estilos: cajón, marco de neón, bombillas, panel liso…), su escaparate con género según el oficio (clínicas de implantes, fideos, armería, bar de bebidas, arcade, tatuajes, criogenia, veterinario…) y su toldo o visera. Se pintan en el propio código.
+- **La corredora de MSGAME** corre por la acera de la calle del taller, en tu mismo sentido, con su ropa de correr y una estela de luz; la dejas atrás a media calle.
+- **Mevi, bien sentada**: ya no va subida en un cojín delante del asiento; va en la butaca del sidecar, con la espalda en el respaldo y una barra de seguridad a la altura de las manos.
+- Todo el detalle nuevo se dibuja solo en el tramo de calle donde vas (y no dentro del club), para no pasar de los 500 000 triángulos.
+
 ## v49.3
 OnRide VULKAN: buggy ajustado a su cartel (máscara tallada a ras del morro con ojos encendidos, placa del techo, ataduras de cuerda en las uniones, tabla turquesa atada al costado, puerta 01) e interior rehecho: butacas de mimbre y cuero con marco de caña, volante de cuatro radios con aro forrado, columna y brida, relojes en el salpicadero, asideros y barra con anclajes.
 
