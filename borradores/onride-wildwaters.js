@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '50.6', ID = 'wildwaters', TAU = Math.PI * 2;
+  const VER = '50.7', ID = 'wildwaters', TAU = Math.PI * 2;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const AG = .92;      /* altura de los ojos sobre el agua cuando la barca flota */
   const VIA = 1.25;    /* altura de los ojos sobre el raíl (convenio de los vehículos) */
@@ -381,13 +381,40 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
 #endif
 }`;
 
+  /* v50.7 · CADENA DE LA SUBIDA: viga central con cremallera de trinquete y cajones de cabeza, eslabones que avanzan a la velocidad de la subida
+     (un InstancedMesh) y el enganche bajo el vehículo. fr[i] = {p (eje de la cadena), f, u} cada ds metros; en total +3 llamadas de dibujo. */
+  const cadV = (x, y, z) => new THREE.Vector3(x, y, z); let cadMb = null;
+  function cadCaja(L, w, h, l, p, s, u, f, dx, dy, dz) { const T = THREE, g = new T.BoxGeometry(w, h, l); if (!cadMb) cadMb = new T.Matrix4(); cadMb.makeBasis(s, u, cadV(-f.x, -f.y, -f.z)); cadMb.setPosition(p.x + s.x * dx + u.x * dy + f.x * dz, p.y + s.y * dx + u.y * dy + f.y * dz, p.z + s.z * dx + u.z * dy + f.z * dz); g.applyMatrix4(cadMb); L.push(g); }
+  function cadUne(lista, geos) { const T = THREE, pos = [], nor = [], idx = []; lista.forEach(g => { const b = pos.length / 3, p = g.attributes.position, nn = g.attributes.normal; for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nor.push(nn.getX(i), nn.getY(i), nn.getZ(i)); } for (let i = 0; i < g.index.count; i++) idx.push(b + g.index.getX(i)); g.dispose(); });
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); g.setIndex(idx); geos.push(g); return g; }
+  /* el enganche: el perro del carro que agarra la cadena, sus dos uñas de trinquete y el vástago hasta el casco; y0 = altura del eje de la cadena en el sistema del vehículo */
+  function hazGancho(T, y0, mat, geos) { const L = [], I = cadV(1, 0, 0), J = cadV(0, 1, 0), Kz = cadV(0, 0, -1), c0 = cadV(0, 0, 0);
+    cadCaja(L, .09, .3, .3, c0, I, J, Kz, 0, y0 + .15, 0); cadCaja(L, .2, .035, .34, c0, I, J, Kz, 0, y0 + .02, 0); [-1, 1].forEach(sg => cadCaja(L, .03, .13, .28, c0, I, J, Kz, sg * .135, y0 + .08, .02)); cadCaja(L, .05, .1, .12, c0, I, J, Kz, 0, y0 + .33, 0);
+    const m = new T.Mesh(cadUne(L, geos), mat); m.frustumCulled = false; m.visible = false; return m; }
+  function hazCadena(T, fr, ds, mViga, mEsl, geos) {
+    const n = fr.length, Lc = (n - 1) * ds, NE = Math.max(2, 2 * Math.round(Lc / .2 / 2)), PE = Lc / NE, DIENTE = 1.2, mb = new T.Matrix4(), V = cadV;
+    const en = (u0, o) => { const f = Math.min(n - 2, Math.max(0, u0 / ds)), i = Math.floor(f), t = f - i, a = fr[i], b = fr[i + 1]; o.p.lerpVectors(a.p, b.p, t); o.f.lerpVectors(a.f, b.f, t).normalize(); o.u.lerpVectors(a.u, b.u, t).normalize(); o.s.crossVectors(o.f, o.u).normalize(); o.u.crossVectors(o.s, o.f); return o; };
+    const M = { p: V(0, 0, 0), f: V(0, 0, 0), u: V(0, 0, 0), s: V(0, 0, 0) }, L = [];
+    /* viga con dientes de trinquete a cada lado y un cajón en cada extremo (por donde la cadena se hunde) */
+    for (let i = 0; i < n; i++) { const q = fr[i]; M.p.copy(q.p); M.f.copy(q.f); M.u.copy(q.u); M.s.crossVectors(q.f, q.u).normalize(); cadCaja(L, .2, .075, ds * 1.08, M.p, M.s, M.u, M.f, 0, -.07, 0); }
+    for (let d = DIENTE * .5; d < Lc - .3; d += DIENTE) { en(d, M); [-1, 1].forEach(sg => { cadCaja(L, .045, .075, .17, M.p, M.s, M.u, M.f, sg * .14, .005, 0); cadCaja(L, .045, .04, .12, M.p, M.s, M.u, M.f, sg * .14, -.03, -.13); }); }
+    [[0, -1], [Lc, 1]].forEach(e => { en(e[0], M); cadCaja(L, .5, .3, .55, M.p, M.s, M.u, M.f, 0, -.19, e[1] * .12); });
+    const viga = new T.Mesh(cadUne(L, geos), mViga); viga.frustumCulled = false; viga.visible = false;
+    /* eslabones: aros alargados, uno plano y el siguiente de canto */
+    const gE = new T.TorusGeometry(.04, .0125, 4, 8); gE.rotateX(Math.PI / 2); gE.scale(1.6, 1.6, 2.7); geos.push(gE);
+    const esl = new T.InstancedMesh(gE, mEsl, NE); esl.frustumCulled = false; esl.visible = false;
+    const q1 = new T.Quaternion(), qA = new T.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI / 2), sc = V(1, 1, 1), X = { p: V(0, 0, 0), f: V(0, 0, 0), u: V(0, 0, 0), s: V(0, 0, 0) }; let fase = 0;
+    const coloca = () => { for (let e = 0; e < NE; e++) { let u0 = (e * PE + fase) % Lc; if (u0 < 0) u0 += Lc; en(u0, X); mb.makeBasis(X.s, X.u, sc.copy(X.f).negate()); q1.setFromRotationMatrix(mb); if (e & 1) q1.multiply(qA); sc.setScalar(Math.max(.001, Math.min(1, u0 / .6, (Lc - u0) / .6))); mb.compose(X.p, q1, sc); esl.setMatrixAt(e, mb); } esl.instanceMatrix.needsUpdate = true; };
+    return { viga, esl, Lc, DIENTE, add(W) { W.add(viga, esl); }, vis(b) { viga.visible = esl.visible = b; }, anima(dt, v) { fase += v * dt; coloca(); } };
+  }
+
   /* ---------- sonido propio: agua contra el casco, raíl, viento, chapuzones y rugidos (la música y los efectos grabados van en musica.json) ---------- */
   function sonido(urlRodar, urlChapuzon) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; let A; try { A = new AC(); } catch (e) { return null; }
     const sal = A.createGain(); sal.gain.value = 0; const lim = A.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = .003; lim.release.value = .25; sal.connect(lim); lim.connect(A.destination); sal.gain.linearRampToValueAtTime(1, A.currentTime + 2);
     const buf = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = buf.getChannelData(0); let b = 0; for (let i = 0; i < d.length; i++) { b = b * .96 + (Math.random() * 2 - 1) * .04; d[i] = b * 5; }
     const blanco = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), dw = blanco.getChannelData(0); for (let i = 0; i < dw.length; i++) dw[i] = Math.random() * 2 - 1;
     const capa = (bf, tipo, f, q) => { const s = A.createBufferSource(); s.buffer = bf; s.loop = true; const fl = A.createBiquadFilter(); fl.type = tipo; fl.frequency.value = f; fl.Q.value = q; const g = A.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(sal); s.start(); return { g, fl }; };
-    const agua = capa(blanco, 'bandpass', 900, .7), rail = capa(buf, 'lowpass', 240, .8), viento = capa(buf, 'bandpass', 520, .5), cascada = capa(blanco, 'lowpass', 1800, .3);
+    const cadn = capa(blanco, 'bandpass', 2600, 1.3), agua = capa(blanco, 'bandpass', 900, .7), rail = capa(buf, 'lowpass', 240, .8), viento = capa(buf, 'bandpass', 520, .5), cascada = capa(blanco, 'lowpass', 1800, .3);
     /* v50.6 · el rodar de la barca sobre el raíl es una grabación de ruedas (la de VULKAN, ya hecha para altavoz pequeño) que sube y se acelera con la velocidad; el rumor sintético queda de fondo */
     const rod = { g: A.createGain(), s: null }; rod.g.gain.value = 0; rod.g.connect(sal);
     if (urlRodar) fetch(urlRodar).then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { if (A.state === 'closed') return; const sc = A.createBufferSource(); sc.buffer = b; sc.loop = true; sc.connect(rod.g); sc.start(); rod.s = sc; }).catch(() => {});
@@ -401,6 +428,14 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
       /* la gran zambullida al pie de la cascada: golpe grave, estallido de agua y la lluvia que cae después */
       zambo() { const t = A.currentTime, o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(96, t); o.frequency.exponentialRampToValueAtTime(30, t + .55); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.95, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 1.0); o.connect(g); g.connect(sal); o.start(t); o.stop(t + 1.1);
         [[blanco, 'lowpass', 6500, 600, .75, 3.4, 0], [buf, 'lowpass', 1100, 140, 1.0, 2.6, 0], [blanco, 'highpass', 2600, 3400, .2, 3.2, .8]].forEach(q => { const s = A.createBufferSource(), fl = A.createBiquadFilter(), gg = A.createGain(), t0 = t + q[6]; s.buffer = q[0]; s.loop = true; fl.type = q[1]; fl.frequency.setValueAtTime(q[2], t0); fl.frequency.exponentialRampToValueAtTime(q[3], t0 + q[5]); gg.gain.setValueAtTime(0, t0); gg.gain.linearRampToValueAtTime(q[4], t0 + (q[6] ? .5 : .03)); gg.gain.exponentialRampToValueAtTime(.0001, t0 + q[5]); s.connect(fl); fl.connect(gg); gg.connect(sal); s.start(t0); s.stop(t0 + q[5] + .1); }); },
+      /* v50.7 · el trinquete de la subida: la uña cae diente a diente sobre la cremallera. Un «clac» de chapa (ruido de 2-4 kHz, dos tonos metálicos por encima de 400 Hz y un golpe seco
+         de 200-300 Hz: nada por debajo de 150 Hz, que el altavoz pequeño no reproduce) y un «tac» flojo detrás. vel acelera el tono y sube el volumen. */
+      trinq(vel, vol) { const t = A.currentTime, k = .88 + Math.min(vel, 8) / 8 * .3, v = .3 * (vol || 1) * (.7 + Math.min(vel, 8) / 8 * .3);
+        [[0, 1], [.052, .42]].forEach(h => { const t0 = t + h[0], w = h[1] * v, s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); s.buffer = blanco; f.type = 'bandpass'; f.frequency.value = (h[0] ? 3100 : 2300) * k; f.Q.value = .8; g.gain.setValueAtTime(1.1 * w, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + .055); s.connect(f); f.connect(g); g.connect(sal); s.start(t0, Math.random()); s.stop(t0 + .07);
+          [[h[0] ? 1480 : 1090, .3, .06, 'triangle'], [h[0] ? 540 : 410, .5, .09, 'square'], [h[0] ? 270 : 215, .55, .07, 'sine']].forEach(q => { const o = A.createOscillator(), gg = A.createGain(); o.type = q[3]; o.frequency.setValueAtTime(q[0] * k, t0); o.frequency.exponentialRampToValueAtTime(q[0] * k * .8, t0 + q[2]); gg.gain.setValueAtTime(q[1] * w, t0); gg.gain.exponentialRampToValueAtTime(.0001, t0 + q[2]); o.connect(gg); gg.connect(sal); o.start(t0); o.stop(t0 + q[2] + .02); }); }); },
+      /* el enganche: el perro del carro agarra la cadena (golpe metálico más grave y un tintineo de eslabones) */
+      engancha() { const t = A.currentTime; this.trinq(2, 1.8); [[0, 310, .5], [.09, 520, .4], [.17, 760, .3]].forEach(q => { const o = A.createOscillator(), g = A.createGain(); o.type = 'square'; o.frequency.setValueAtTime(q[1], t + q[0]); o.frequency.exponentialRampToValueAtTime(q[1] * .7, t + q[0] + .12); g.gain.setValueAtTime(q[2], t + q[0]); g.gain.exponentialRampToValueAtTime(.0001, t + q[0] + .14); o.connect(g); g.connect(sal); o.start(t + q[0]); o.stop(t + q[0] + .16); }); },
+      cadena(v) { pon(cadn, v, 2200); },
       clac() { const o = A.createOscillator(), g = A.createGain(), t = A.currentTime; o.type = 'square'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(60, t + .06); g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0001, t + .08); o.connect(g); g.connect(sal); o.start(t); o.stop(t + .1); },
       rugido(p) { const t = A.currentTime, g = A.createGain(), f = A.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(120, t); f.frequency.linearRampToValueAtTime(420, t + 1.1); f.frequency.linearRampToValueAtTime(90, t + 3.2); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + .7); g.gain.linearRampToValueAtTime(.3, t + 2); g.gain.exponentialRampToValueAtTime(.0001, t + 3.6);
         [46, 61.3, 92.4].forEach((fr, i) => { const o = A.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(fr, t); o.frequency.linearRampToValueAtTime(fr * 1.5, t + 1); o.frequency.exponentialRampToValueAtTime(fr * .6, t + 3.4); const l = A.createOscillator(), lg = A.createGain(); l.frequency.value = 17 + i * 5; lg.gain.value = 9; l.connect(lg); lg.connect(o.frequency); o.connect(f); o.start(t); l.start(t); o.stop(t + 3.7); l.stop(t + 3.7); });
@@ -415,7 +450,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     const W = new T.Group(); W.matrixAutoUpdate = false; W.visible = false; S.add(W);   /* el mundo */
     const C = new T.Group(); C.visible = false; S.add(C);                                /* la barca, Mevi y lo que viaja contigo */
     const R = recorrido(T), CAMPO = campo(R), sK = R.sK, tK = R.tK, DUR = R.dur;
-    let fin = false, listo = false, pausa = true, tt = 0, acabado = false, yaw = 0, MV = null, MS = null, VEH = null, OX = .27, SN = null, tReloj = 0, ESC = null, cuenta = 4, cuadro = 0;
+    let fin = false, listo = false, pausa = true, tt = 0, acabado = false, yaw = 0, MV = null, MS = null, VEH = null, CAD = null, GAN = null, dCad = 0, tCad = 0, OX = .27, SN = null, tReloj = 0, ESC = null, cuenta = 4, cuadro = 0;
     const fondoAntes = S.background, nieblaAntes = S.fog; S.background = new T.Color(0x000000);
 
     /* --- uniformes comunes --- */
@@ -620,6 +655,13 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
           if (t[4] > 3) { eu.set(0, t[3], .55); qq.setFromEuler(eu); m4.compose(v1.set(t[0], t[1] + t[4] * .5, t[2]), qq, v2.set(1.05, 1, 1)); iV.setMatrixAt(kv++, m4); eu.set(0, t[3], -.55); qq.setFromEuler(eu); m4.compose(v1.set(t[0], t[1] + t[4] * .5, t[2]), qq, v2.set(1.05, 1, 1)); iV.setMatrixAt(kv++, m4); } });
         iV.count = kv; W.add(iP, iV); }
 
+      /* --- v50.7 · la cadena de la subida de las ruinas (k 10 → 13,9): viga con cremallera, eslabones y enganche --- */
+      { let ca = -1, cb = -1; for (let i = 0; i < R.N; i++) if (R.kDe[i] >= 10 && R.kDe[i] <= 13.9) { if (ca < 0) ca = i; cb = i; }
+        if (ca >= 0) { const fr = [], f0 = V3(0, 1, 0); for (let i = ca - 2; i <= cb + 2; i++) { const im = ((i % R.N) + R.N) % R.N, f = R.F[im].clone(), sd2 = V3(0, 0, 0).crossVectors(f, f0).normalize(), up2 = V3(0, 0, 0).crossVectors(sd2, f).normalize(); up2.applyAxisAngle(f, -R.ban[im]);
+            fr.push({ p: R.P[im].clone().addScaledVector(up2, .015 - VIA), f, u: up2 }); }
+          const mV = objeto({ tex: TX.hierro, tri: 1, rep: .7, tinte: [.3, .31, .35], brillo: 1.5 }), mE = objeto({ tinte: [.15, .155, .18], brillo: 1.3 });
+          CAD = hazCadena(T, fr, R.ds, mV, mE, geos); CAD.add(W); CAD.s0 = (ca - 2) * R.ds; CAD.s1 = (cb + 2) * R.ds; CAD.sg = ca * R.ds; CAD.sh = cb * R.ds; } }
+
       /* --- el decorado y la vida --- */
       M.suelo = suelo; M.PAR = PAR; const ctx = { T, W, C, R, K, V3, UG, TX, piezas, mat, objeto, hoja, siembra, pon, alcance: a => { VIS[VIS.length - 1].alc = a; }, luz, LUCES, PAR, CHI, salpica, suelo, sombra, marDe, TG: () => TG, mezcla: (x, z) => { const i = cl(Math.round((x - X0) / PASO), 0, NX), j = cl(Math.round((z - Z0) / PASO), 0, NZ), k = (j * (NX + 1) + i) * 4; return [MX[k] / 255, MX[k + 1] / 255, MX[k + 2] / 255]; }, campo: CAMPO, al, sK, tK, fbm, vn, semilla, rejilla, fusion, bola, lienzo, tira, geos, mats, cl, ss, mz, AG, VIA, ALTO, MES, CAB, RUTA, G_V, G_F, CIELO_F, SOLC, AMB, mMadera, mHierro, mGruta, pCae, AGUAS, raiz, sonido: () => SN, estado: () => est, mevi: () => MV, BLANCO };
       ESC = window.ORWILD_ESCENAS(ctx);
@@ -644,7 +686,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         const XA = X0 + NX * PASO, ZA = Z0 + NZ * PASO; [[XA, Z0, XA + 2400, ZA + 2400], [X0 - 600, ZA, XA, ZA + 2400]].forEach(q4 => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([q4[0], 0, q4[1], q4[2], 0, q4[1], q4[0], 0, q4[3], q4[2], 0, q4[3]], 3)); g.setAttribute('aAgua', new T.Float32BufferAttribute([7, 1, 0, 7, 1, 0, 7, 1, 0, 7, 1, 0], 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(8), 2)); g.setIndex([0, 2, 1, 1, 2, 3]); geos.push(g); const m = new T.Mesh(g, mAgua); m.frustumCulled = false; m.renderOrder = 2; W.add(m); }); }
 
       /* --- la barca --- */
-      try { if (CFG.vehiculo && ORMUNDOS.vehiculo) { const G = await ORMUNDOS.vehiculo(T, CFG.vehiculo, { raiz, R: op.R }); if (fin) { G.userData.quita(); return; } VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); tapaCasco(G); } } catch (e) { console.warn('WILD WATERS · barca', e); }
+      try { if (CFG.vehiculo && ORMUNDOS.vehiculo) { const G = await ORMUNDOS.vehiculo(T, CFG.vehiculo, { raiz, R: op.R }); if (fin) { G.userData.quita(); return; } VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); tapaCasco(G); GAN = hazGancho(T, .015 - VIA, new T.MeshStandardMaterial({ color: K(0x35353a), metalness: .75, roughness: .42 }), geos); G.add(GAN); mats.push(GAN.material); } } catch (e) { console.warn('WILD WATERS · barca', e); }
       if (!VEH) { /* barca de reserva, por si el modelo no llega */ const g = new T.Group(), m = new T.MeshStandardMaterial({ color: K(0x1f8a84), roughness: .7 }); const c = new T.Mesh(new T.BoxGeometry(1.5, .5, 3.4), m); c.position.set(-OX, -.95, -.3); g.add(c); C.add(g); }
       /* estela de espuma, pegada al casco mientras flota */
       { const g = new T.PlaneGeometry(1, 1, 1, 8); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i) + .5, x = p.getX(i); p.setXYZ(i, x * (2.1 + z * 3.2), 0, -2.2 + z * 9); } geos.push(g);
@@ -689,6 +731,10 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         PAR.m.uniforms.uDiaP.value = mz(.12, 1, dia); if (C.userData.estela) { C.userData.estela.uniforms.uFz.value = est.agua * cl(est.v / 4.5, 0, 1.3) * (est.zona === 3 ? 0 : 1); C.userData.estela.uniforms.uDia.value = dia; }
         if (VEH) { const u = VEH.userData; u.avanza(corre ? dt : 0, est.agua > .5 ? 0 : est.v); if (u.mat) { u.mat.envMapIntensity = mz(.7, .12, noche); if (u.mat.emissiveMap) u.mat.emissiveIntensity = mz(.9, 2.4, noche); }
           /* la barca tiembla sobre el raíl y cabecea al caer al agua */ VEH.position.y = est.agua < .5 ? Math.sin(tReloj * 37) * .004 * cl(est.v / 6, 0, 1) : 0; }
+        /* v50.7 · cadena de la subida: los eslabones corren a la velocidad de la barca; el trinquete marca un «clac» por diente (1,2 m), así que su ritmo es la velocidad */
+        if (CAD) { const cerc = est.s > CAD.s0 - 45 && est.s < CAD.s1 + 8, eng = est.s > CAD.sg - .4 && est.s < CAD.sh + .6; if (cerc !== CAD.on) { CAD.on = cerc; CAD.vis(cerc); } if (cerc) CAD.anima(corre ? dt : 0, est.v);
+          if (GAN) GAN.visible = eng; if (eng && !CAD.eng && corre && SN) { SN.engancha(); dCad = 0; } CAD.eng = eng;
+          if (eng && corre && est.v > .2) { dCad += est.v * dt; if (dCad >= CAD.DIENTE) { dCad %= CAD.DIENTE; if (SN) SN.trinq(est.v, 1); } } if (SN) SN.cadena(eng && corre ? .07 + .05 * cl(est.v / 6, 0, 1) : 0); }
         /* foco de proa: ilumina la roca por delante en la gruta */
         UG.uFocoI.value = noche * 3.4; UG.uFocoP.value.copy(pos).addScaledVector(fw, 1.6).setY(pos.y - .25); UG.uFocoD.value.copy(fw).addScaledVector(UP, -.06).normalize();
         /* luces de gruta: las seis más cercanas */

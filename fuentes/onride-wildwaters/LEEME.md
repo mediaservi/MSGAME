@@ -31,3 +31,8 @@ node foto.js --ak="7,13.5,22,5,5,44"                     # vista de cerca del pu
 node foto.js --jsf=galibo.js                             # rayos a lo ancho del gálibo cada 2,5 m: debe dar hits=0
 ```
 Playwright con Chromium (swiftshader). Las capturas salen en `/tmp/wildwaters` (o `SALIDA=...`).
+
+## Fauna libre (v50.7)
+- `fauna_hornea.py` (bpy en un venv; `LITE=1` para las versiones ligeras) prepara los modelos de Poly Pizza (`_cc0/fauna2/`) → `packs/modelos/fauna/*.glb` (biblioteca común con `LICENCIAS.md`). Se unen con `une.py` a `packs/onride/wildwaters/modelos/fauna.glb` (lo único que carga el motor): `<nombre>_N` fotogramas y `<nombre>L_N` versión ligera.
+- En `onride-wildwaters-escenas.js`: monos (puente, lianas, piratas), cocodrilos, tortugas, cobras y el bloque «fauna de las laderas» (manadas fundidas por celda de 100 m, una llamada por celda; encogen entre 205 y 260 m antes de ocultarse a 290 m) usan esos modelos; si no llegan, quedan los de código.
+- `suelo_fauna.js`: comprobación automática de suelo. Cada colocación se apunta en `window.ORWILD_FAUNA` (con sus cuatro apoyos) y el script lanza rayos contra la malla real del relieve: `node suelo_fauna.js [--lista]` debe salir con 0 fuera de norma.

@@ -1,6 +1,6 @@
 # OnRide · WILD WATERS — créditos de los recursos
 
-El viaje se genera por código (relieve, agua, gruta, construcciones, galeón y kraken son geometría propia; la fauna marina es de modelos libres, ver abajo). De fuera solo usa recursos con licencia CC0 1.0 (dominio público), los mismos archivos que ya carga VULKAN desde `packs/onride/volcan/` (no se duplican). No exigen atribución; se citan por cortesía.
+El viaje se genera por código (relieve, agua, gruta, construcciones, galeón y kraken son geometría propia; la fauna marina es de modelos libres, ver abajo). De fuera usa recursos con licencia CC0 1.0 (dominio público; los mismos archivos que ya carga VULKAN desde `packs/onride/volcan/` no se duplican) y, desde v50.7, modelos de fauna **CC-BY 3.0, que SÍ exigen crédito visible** (sección «Fauna con crédito obligatorio» al final). Lo CC0 no exige atribución; se cita por cortesía.
 
 | Recurso | Uso en WILD WATERS | Autor | Fuente |
 |---|---|---|---|
@@ -28,3 +28,23 @@ El viaje se genera por código (relieve, agua, gruta, construcciones, galeón y 
 La barca: `packs/onride/vehiculos/CREDITOS.md`. Música y sonidos: `packs/onride/CREDITOS-MUSICA.md`.
 
 - Loro hablando (v50.6): «Talking Parrot» (Magiaz, Pixabay, id 431693 según el nombre del archivo; licencia de contenido de Pixabay, sin comprobar en la web desde la nube): `musica/fx-loro-habla.m4a`.
+
+## Fauna con crédito obligatorio (v50.7, Poly Pizza, CC-BY 3.0)
+
+Biblioteca común: `packs/modelos/fauna/` (con su `LICENCIAS.md`: autor, ficha, licencia, triángulos y peso de cada modelo). En WILD WATERS van horneados en `packs/onride/wildwaters/modelos/fauna.glb` (script: `fuentes/onride-wildwaters/fauna_hornea.py`).
+Licencia: https://creativecommons.org/licenses/by/3.0/ . **Texto para los créditos del juego** (uno por autor, o la cadena de abajo):
+`Modelos 3D: <autor> (Poly Pizza, CC-BY 3.0)` ·
+**`Modelos 3D de fauna: jeremy, Google Data Arts Team, Poly by Google, elkiotbear, Tom VanAntwerp y cameron_ (Poly Pizza, CC-BY 3.0); Quaternius (CC0).`**
+
+| Modelo | Uso en WILD WATERS | Autor | Ficha | Licencia |
+|---|---|---|---|---|
+| León, tigre, guepardo | felinos de las laderas | jeremy | https://poly.pizza/m/cC_IFclYA4c · /54KLm0HdFWy · /ew0sr-amXFo | CC-BY 3.0 |
+| Puma, pantera negra | felinos de las laderas | Google Data Arts Team | https://poly.pizza/m/MKOuVluVBe · /JcAlAQynld | CC-BY 3.0 |
+| Elefante, hipopótamo | manadas de las laderas y de la colina de la estación; hipopótamos en las orillas | jeremy | https://poly.pizza/m/9J-cG39KYFC · /6fQJsxfOGUP | CC-BY 3.0 |
+| Jirafa | laderas | elkiotbear | https://poly.pizza/m/gTFDiaGp8D | CC-BY 3.0 |
+| Rinoceronte | laderas | Tom VanAntwerp | https://poly.pizza/m/9deYXdpoeTC | CC-BY 3.0 |
+| Capuchino, chimpancé | monos del puente de cuerda y piratas del galeón; monos junto al templo | Poly by Google | https://poly.pizza/m/29hG1_J1Uiq · /6m3diqGPysx | CC-BY 3.0 |
+| Orangután | monos de las lianas; monos junto al templo | cameron_ | https://poly.pizza/m/kD8hdFa32e | CC-BY 3.0 |
+| Cocodrilo, tortuga | cocodrilos y tortugas del embarcadero y del río | jeremy | https://poly.pizza/m/fnUp2MrGjmr · /0Sylqo1dCfu | CC-BY 3.0 |
+| Caimán corriendo (clip «gator_runB») | el cocodrilo que se lanza al agua | Google Data Arts Team | https://poly.pizza/m/152velOiyX | CC-BY 3.0 |
+| Cebra, ciervo, alce, lobo, zorro, cobra | laderas y orillas | Quaternius | https://poly.pizza/m/iclPBR6SBZ · /T6Cs7tmMHJ · /tQdzbZ1Cmw · /P1gU3Qkr9r · /Bc97C66HKi · /x9x0viZs8V | CC0 1.0 |

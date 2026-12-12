@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '49.0';
+  const VER = '50.7';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.1, delante: 1.7 };
@@ -58,15 +58,47 @@
       return null; };
     return R; }
 
+  /* v50.7 · CADENA DE LA SUBIDA: viga central con cremallera de trinquete y cajones de cabeza, eslabones que avanzan a la velocidad de la subida
+     (un InstancedMesh) y el enganche bajo el vehículo. fr[i] = {p (eje de la cadena), f, u} cada ds metros; en total +3 llamadas de dibujo. */
+  const cadV = (x, y, z) => new THREE.Vector3(x, y, z); let cadMb = null;
+  function cadCaja(L, w, h, l, p, s, u, f, dx, dy, dz) { const T = THREE, g = new T.BoxGeometry(w, h, l); if (!cadMb) cadMb = new T.Matrix4(); cadMb.makeBasis(s, u, cadV(-f.x, -f.y, -f.z)); cadMb.setPosition(p.x + s.x * dx + u.x * dy + f.x * dz, p.y + s.y * dx + u.y * dy + f.y * dz, p.z + s.z * dx + u.z * dy + f.z * dz); g.applyMatrix4(cadMb); L.push(g); }
+  function cadUne(lista, geos) { const T = THREE, pos = [], nor = [], idx = []; lista.forEach(g => { const b = pos.length / 3, p = g.attributes.position, nn = g.attributes.normal; for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nor.push(nn.getX(i), nn.getY(i), nn.getZ(i)); } for (let i = 0; i < g.index.count; i++) idx.push(b + g.index.getX(i)); g.dispose(); });
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); g.setIndex(idx); geos.push(g); return g; }
+  /* el enganche: el perro del carro que agarra la cadena, sus dos uñas de trinquete y el vástago hasta el casco; y0 = altura del eje de la cadena en el sistema del vehículo */
+  function hazGancho(T, y0, mat, geos) { const L = [], I = cadV(1, 0, 0), J = cadV(0, 1, 0), Kz = cadV(0, 0, -1), c0 = cadV(0, 0, 0);
+    cadCaja(L, .09, .3, .3, c0, I, J, Kz, 0, y0 + .15, 0); cadCaja(L, .2, .035, .34, c0, I, J, Kz, 0, y0 + .02, 0); [-1, 1].forEach(sg => cadCaja(L, .03, .13, .28, c0, I, J, Kz, sg * .135, y0 + .08, .02)); cadCaja(L, .05, .1, .12, c0, I, J, Kz, 0, y0 + .33, 0);
+    const m = new T.Mesh(cadUne(L, geos), mat); m.frustumCulled = false; m.visible = false; return m; }
+  function hazCadena(T, fr, ds, mViga, mEsl, geos) {
+    const n = fr.length, Lc = (n - 1) * ds, NE = Math.max(2, 2 * Math.round(Lc / .2 / 2)), PE = Lc / NE, DIENTE = 1.2, mb = new T.Matrix4(), V = cadV;
+    const en = (u0, o) => { const f = Math.min(n - 2, Math.max(0, u0 / ds)), i = Math.floor(f), t = f - i, a = fr[i], b = fr[i + 1]; o.p.lerpVectors(a.p, b.p, t); o.f.lerpVectors(a.f, b.f, t).normalize(); o.u.lerpVectors(a.u, b.u, t).normalize(); o.s.crossVectors(o.f, o.u).normalize(); o.u.crossVectors(o.s, o.f); return o; };
+    const M = { p: V(0, 0, 0), f: V(0, 0, 0), u: V(0, 0, 0), s: V(0, 0, 0) }, L = [];
+    /* viga con dientes de trinquete a cada lado y un cajón en cada extremo (por donde la cadena se hunde) */
+    for (let i = 0; i < n; i++) { const q = fr[i]; M.p.copy(q.p); M.f.copy(q.f); M.u.copy(q.u); M.s.crossVectors(q.f, q.u).normalize(); cadCaja(L, .2, .075, ds * 1.08, M.p, M.s, M.u, M.f, 0, -.07, 0); }
+    for (let d = DIENTE * .5; d < Lc - .3; d += DIENTE) { en(d, M); [-1, 1].forEach(sg => { cadCaja(L, .045, .075, .17, M.p, M.s, M.u, M.f, sg * .14, .005, 0); cadCaja(L, .045, .04, .12, M.p, M.s, M.u, M.f, sg * .14, -.03, -.13); }); }
+    [[0, -1], [Lc, 1]].forEach(e => { en(e[0], M); cadCaja(L, .5, .3, .55, M.p, M.s, M.u, M.f, 0, -.19, e[1] * .12); });
+    const viga = new T.Mesh(cadUne(L, geos), mViga); viga.frustumCulled = false; viga.visible = false;
+    /* eslabones: aros alargados, uno plano y el siguiente de canto */
+    const gE = new T.TorusGeometry(.04, .0125, 4, 8); gE.rotateX(Math.PI / 2); gE.scale(1.6, 1.6, 2.7); geos.push(gE);
+    const esl = new T.InstancedMesh(gE, mEsl, NE); esl.frustumCulled = false; esl.visible = false;
+    const q1 = new T.Quaternion(), qA = new T.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI / 2), sc = V(1, 1, 1), X = { p: V(0, 0, 0), f: V(0, 0, 0), u: V(0, 0, 0), s: V(0, 0, 0) }; let fase = 0;
+    const coloca = () => { for (let e = 0; e < NE; e++) { let u0 = (e * PE + fase) % Lc; if (u0 < 0) u0 += Lc; en(u0, X); mb.makeBasis(X.s, X.u, sc.copy(X.f).negate()); q1.setFromRotationMatrix(mb); if (e & 1) q1.multiply(qA); sc.setScalar(Math.max(.001, Math.min(1, u0 / .6, (Lc - u0) / .6))); mb.compose(X.p, q1, sc); esl.setMatrixAt(e, mb); } esl.instanceMatrix.needsUpdate = true; };
+    return { viga, esl, Lc, DIENTE, add(W) { W.add(viga, esl); }, vis(b) { viga.visible = esl.visible = b; }, anima(dt, v) { fase += v * dt; coloca(); } };
+  }
+
   /* ---------- sonido procedural ---------- */
   function sonido() { let A; try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } try { A.resume(); } catch (e) {}
     const M = A.createGain(); M.gain.value = .9; M.connect(A.destination);
     const nb = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const br = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), e = br.getChannelData(0); let b = 0; for (let i = 0; i < e.length; i++) { b = (b + .02 * (Math.random() * 2 - 1)) / 1.02; e[i] = b * 3.5; }
     const capa = (buf, tipo, f, q) => { const s = A.createBufferSource(); s.buffer = buf; s.loop = true; s.start(); const fl = A.createBiquadFilter(); fl.type = tipo; fl.frequency.value = f; fl.Q.value = q || .7; const g = A.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(M); return { g, fl }; };
-    const retumbo = capa(br, 'lowpass', 110), viento = capa(nb, 'bandpass', 700, .4), chirrido = capa(nb, 'bandpass', 3100, 9), derr = capa(br, 'lowpass', 420), agua = capa(nb, 'lowpass', 520), eco = capa(nb, 'bandpass', 240, .8), vapor = capa(nb, 'highpass', 2400, .5), cascada = capa(nb, 'bandpass', 900, .3);
+    const cadn = capa(nb, 'bandpass', 2600, 1.3), retumbo = capa(br, 'lowpass', 110), viento = capa(nb, 'bandpass', 700, .4), chirrido = capa(nb, 'bandpass', 3100, 9), derr = capa(br, 'lowpass', 420), agua = capa(nb, 'lowpass', 520), eco = capa(nb, 'bandpass', 240, .8), vapor = capa(nb, 'highpass', 2400, .5), cascada = capa(nb, 'bandpass', 900, .3);
     const golpe = (vol, f0, dur, pan) => { const t = A.currentTime, s = A.createBufferSource(); s.buffer = nb; const fl = A.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.value = f0; fl.Q.value = 1.4; const g = A.createGain(), p = A.createStereoPanner(); p.pan.value = cl(pan || 0, -1, 1);
       g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); s.connect(fl); fl.connect(g); g.connect(p); p.connect(M); s.start(t, Math.random()); s.stop(t + dur + .05); };
+    /* v50.7 · trinquete de la subida: «clac» de chapa (ruido de 2-4 kHz, tonos metálicos sobre 400 Hz y un golpe seco de 200-300 Hz; nada por debajo de 150 Hz, que el altavoz pequeño no reproduce) y un «tac» flojo detrás; vel acelera el tono y sube el volumen */
+    const trinq = (vel, vol) => { const t = A.currentTime, k = .88 + Math.min(vel, 8) / 8 * .3, v = .3 * (vol || 1) * (.7 + Math.min(vel, 8) / 8 * .3);
+      [[0, 1], [.052, .42]].forEach(h => { const t0 = t + h[0], w = h[1] * v, s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); s.buffer = nb; f.type = 'bandpass'; f.frequency.value = (h[0] ? 3100 : 2300) * k; f.Q.value = .8; g.gain.setValueAtTime(1.1 * w, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + .055); s.connect(f); f.connect(g); g.connect(M); s.start(t0, Math.random()); s.stop(t0 + .07);
+        [[h[0] ? 1480 : 1090, .3, .06, 'triangle'], [h[0] ? 540 : 410, .5, .09, 'square'], [h[0] ? 270 : 215, .55, .07, 'sine']].forEach(q => { const o = A.createOscillator(), gg = A.createGain(); o.type = q[3]; o.frequency.setValueAtTime(q[0] * k, t0); o.frequency.exponentialRampToValueAtTime(q[0] * k * .8, t0 + q[2]); gg.gain.setValueAtTime(q[1] * w, t0); gg.gain.exponentialRampToValueAtTime(.0001, t0 + q[2]); o.connect(gg); gg.connect(M); o.start(t0); o.stop(t0 + q[2] + .02); }); }); };
+    const engancha = () => { const t = A.currentTime; trinq(2, 1.8); [[0, 310, .5], [.09, 520, .4], [.17, 760, .3]].forEach(q => { const o = A.createOscillator(), g = A.createGain(); o.type = 'square'; o.frequency.setValueAtTime(q[1], t + q[0]); o.frequency.exponentialRampToValueAtTime(q[1] * .7, t + q[0] + .12); g.gain.setValueAtTime(q[2], t + q[0]); g.gain.exponentialRampToValueAtTime(.0001, t + q[0] + .14); o.connect(g); g.connect(M); o.start(t + q[0]); o.stop(t + q[0] + .16); }); };
     const bum = vol => { const t = A.currentTime, o = A.createOscillator(), g = A.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(30, t + .45); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .6); o.connect(g); g.connect(M); o.start(t); o.stop(t + .65); golpe(vol * .9, 380, .4); golpe(vol * .4, 2200, .15); };
     const nota = (f, vol, dur, pan, tipo, t0) => { const t = A.currentTime + (t0 || 0), o = A.createOscillator(), g = A.createGain(), p = A.createStereoPanner(); p.pan.value = cl(pan || 0, -1, 1); o.type = tipo || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + dur); o.connect(g); g.connect(p); p.connect(M); o.start(t); o.stop(t + dur + .05); };
     const campana = (vol, pan) => { const f = [880, 1175, 1318, 1568, 1760, 2093][Math.floor(Math.random() * 6)]; [1, 2.76, 5.4].forEach((k, j) => nota(f * k, vol / (j + 1), 2.2 / (j + 1), pan)); };
@@ -76,7 +108,7 @@
     const silbato = (vol, dur) => { [587, 740, 880].forEach((f, j) => { const t = A.currentTime, o = A.createOscillator(), g = A.createGain(); o.type = 'square'; o.frequency.setValueAtTime(f * .97, t); o.frequency.linearRampToValueAtTime(f, t + .12); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol / (2 + j), t + .06); g.gain.setValueAtTime(vol / (2 + j), t + dur - .12); g.gain.exponentialRampToValueAtTime(.0005, t + dur);
         const fl = A.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 2600; o.connect(fl); fl.connect(g); g.connect(M); o.start(t); o.stop(t + dur + .05); }); golpe(vol * .5, 5200, dur, 0); };
     const pon = (c, v) => c.g.gain.setTargetAtTime(v, A.currentTime, .1);
-    return { A, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
+    return { A, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
 
   /* ---------- acumulador de piezas: muchas cajas, cilindros o mallas en una sola geometría (una llamada de dibujo) ---------- */
   function hazAcum(T) { const pos = [], nor = [], uv = [], idx = [], m4 = new T.Matrix4(), n3 = new T.Matrix3(), v = new T.Vector3(), e = new T.Euler(), q = new T.Quaternion(), s1 = new T.Vector3(1, 1, 1);
@@ -181,6 +213,7 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
     /* ---------- la vagoneta (la de VULKAN), con banco, barra para agarrarse y el asiento desplazado: tú a la derecha, Mevi a la izquierda ---------- */
     const foco = new T.SpotLight(K(0xffd2a0), 0, 60, .6, .7, 1.2); foco.position.set(.5 - OX, -.44, -1.1); foco.target.position.set(-OX + .1, -1.2, -14); C.add(foco, foco.target);
     const carro = new T.Group(); carro.position.x = -OX; C.add(carro); let ruedas = [], vagon = null;
+    let CAD = null, dCad = 0; const GAN = hazGancho(T, .06 - OJO, new T.MeshStandardMaterial({ color: K(0x35353a), metalness: .75, roughness: .42 }), geos); carro.add(GAN); mats.push(GAN.material);
     const mViga = std('banco', { cart: 1, suelta: 1 }), mHierro = ilum(new T.MeshStandardMaterial({ color: K(0x5a5350), roughness: .5, metalness: .85 }), { cart: 1 });
     const Y0 = -.84, BAR = { y: -.43, z: -.36 }, BANCO = { y: Y0 + .13, z0: .08, z1: .42 }, ALZA = .2;
     { const a = hazAcum(T), h = hazAcum(T);
@@ -290,12 +323,10 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         for (let j = 0; j < ntr; j++) { const i = Math.min(N - 1, Math.round(j * .8 / R.paso)); if (sinVia(i)) continue; mb.makeBasis(R.L[i], R.U[i], R.F[i].clone().negate()); o.quaternion.setFromRotationMatrix(mb); o.rotateY(Math.sin(j * 12.9898) * .1); o.rotateZ(Math.sin(j * 5.31) * .03);
           o.position.copy(P[i]).addScaledVector(R.U[i], -.07).addScaledVector(R.L[i], Math.sin(j * 78.233) * .09); o.scale.set(1 + Math.sin(j * 3.7) * .1, 1, 1 + Math.sin(j * 9.1) * .22); o.updateMatrix(); lz.set(lzDe(i), k * 3); const tv = .62 + .38 * (.5 + .5 * Math.sin(j * 4.7 + Math.sin(j * 1.3) * 3)); trav.setColorAt(k, cTr.setRGB(tv, tv * .93, tv * .86)); trav.setMatrixAt(k++, o.matrix); }
         trav.count = k; g.setAttribute('aLuz', new T.InstancedBufferAttribute(lz, 3)); trav.frustumCulled = false; trav.userData.via = 1; W.add(trav); }
-      /* cadena de la subida */
-      { const cv = document.createElement('canvas'); cv.width = 32; cv.height = 128; const x = cv.getContext('2d'); x.fillStyle = '#222'; x.fillRect(0, 0, 32, 128); x.strokeStyle = '#9a9aa0'; x.lineWidth = 5; for (let y = 0; y < 128; y += 32) x.strokeRect(9, y + 3, 14, 26);
-        const txc = new T.CanvasTexture(cv); txc.wrapS = txc.wrapT = T.RepeatWrapping; tira.push(txc); const a = Math.round(E.cadena.a / R.paso), b = Math.round(E.cadena.b / R.paso), pos = [], uv = [], idx = [];
-        for (let i = a; i <= b; i++) { const c = P[i].clone().addScaledVector(R.U[i], .03); [-.09, .09].forEach((x2, k2) => { const p = c.clone().addScaledVector(R.L[i], x2); pos.push(p.x, p.y, p.z); uv.push(k2, (i - a) * R.paso / .6); }); if (i > a) { const n = (i - a) * 2; idx.push(n - 2, n - 1, n, n - 1, n + 1, n); } }
-        const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g);
-        const cad = new T.Mesh(g, ilum(new T.MeshStandardMaterial({ map: txc, metalness: .6, roughness: .5 }), { luz: [1, 1, 0] })); cad.userData.via = 1; W.add(cad); W.userData.cadena = txc; }
+      /* v50.7 · cadena de la subida: viga central con cremallera de trinquete, eslabones que avanzan a la velocidad de la subida (InstancedMesh) y enganche bajo la vagoneta */
+      { const a = Math.round(E.cadena.a / R.paso), b = Math.round(E.cadena.b / R.paso), fr = []; for (let i = a - 2; i <= b + 2; i++) { const im = cl(i, 0, N - 1); fr.push({ p: P[im].clone().addScaledVector(R.U[im], .06), f: R.F[im].clone(), u: R.U[im].clone() }); }
+        CAD = hazCadena(T, fr, R.paso, ilum(new T.MeshStandardMaterial({ color: K(0x5c5c66), metalness: .7, roughness: .5 }), { luz: [1, 1, 0] }), ilum(new T.MeshStandardMaterial({ color: K(0x8a8a98), metalness: .8, roughness: .42 }), { luz: [1, 1, 0] }), geos);
+        CAD.add(W); CAD.s0 = (a - 2) * R.paso; CAD.s1 = (b + 2) * R.paso; CAD.sg = a * R.paso; CAD.sh = b * R.paso; }
       /* balasto donde el suelo queda cerca, caballetes donde queda lejos (si no cruzan otro tramo de vía) y ménsulas a la pared en el pozo */
       { const pos = [], uv = [], idx = [], lz = [], aV = hazAcum(T), POZ = props.pozo, cab = new T.Vector3(), pie = new T.Vector3(), pr = new T.Vector3();
         const libre = (a, b, i, ex) => { const n = Math.max(4, Math.ceil(a.distanceTo(b) / .3)); ex = ex === undefined ? 30 : ex; for (let k = 0; k <= n; k++) { pr.lerpVectors(a, b, k / n); if (R.galibo(pr, .2, [i - ex, i + ex])) return false; } return true; }; let ult = -9;
@@ -376,7 +407,10 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         const enCav = st.s > E.caverna.a - 60 && st.s < E.caverna.b + 30;
         for (let i = 0; i < trozos.length; i++) { const z = trozos[i]; z.m.visible = z.tipo === 'e' ? cercaExt : z.tipo === 'c' ? (st.s > E.caverna.a - 90 && st.s < E.caverna.b + 60) : ((st.s > z.s - 130 && st.s < z.s + 160) || (enCav && z.s > E.portal.b && z.s < E.ascensor.a + 40)); }
         for (let i = 0; i < tramos.length; i++) { const g = tramos[i]; g.visible = st.s >= g.userData.t[0] && st.s <= g.userData.t[1]; }
-        if (W.userData.cadena && st.s > E.cadena.a - 2 && st.s < E.cadena.b) W.userData.cadena.offset.y -= dt * 3.2 / .6;
+        /* v50.7 · cadena: los eslabones corren a la velocidad de la vagoneta; el trinquete marca un «clac» por diente (1,2 m), así que su ritmo es la velocidad */
+        if (CAD) { const cerc = st.s > CAD.s0 - 45 && st.s < CAD.s1 + 8, eng = st.s > CAD.sg - .4 && st.s < CAD.sh + .6; if (cerc !== CAD.on) { CAD.on = cerc; CAD.vis(cerc); } if (cerc) CAD.anima(pausa ? 0 : dt, st.v);
+          GAN.visible = eng; if (eng && !CAD.eng && !pausa && SN) { SN.engancha(); dCad = 0; } CAD.eng = eng;
+          if (eng && !pausa && st.v > .2) { dCad += st.v * dt; if (dCad >= CAD.DIENTE) { dCad %= CAD.DIENTE; if (SN) SN.trinq(st.v, 1); } } if (SN) SN.cadena(eng && !pausa ? .07 + .05 * cl(st.v / 6, 0, 1) : 0); }
         /* aterrizajes */
         const vh = (st.h - hAnt) / Math.max(dt, 1e-3); if (vAnt < -1.2 && vh >= -.2 && st.h < .25) { const i = cl(-vAnt / 9, .2, 1); if (SN) SN.bum(i); chispa(Math.round(40 * i), -OX, -.4, 1 + i); sacude = Math.max(sacude, i); MP.bote = -.03 * i; } vAnt = vh; hAnt = st.h; sacude = Math.max(0, sacude - dt * 1.2);
         /* Mevi acompaña los frenazos y los acelerones, y bota un poco */
@@ -386,7 +420,6 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         /* sonido */
         if (SN) { const sp = st.v / 16.5; SN.pon(SN.retumbo, aire || st.enAsc ? .05 : .22 + sp * .45); SN.pon(SN.viento, (.04 + sp * sp * .3) * (.6 + .4 * wExt)); SN.pon(SN.agua, wCav * .3); SN.pon(SN.eco, (1 - wExt) * (1 - wCav) * .12 + (st.z === 2 ? .2 : 0));
           SN.pon(SN.chirrido, aire || st.enAsc ? 0 : cl((1 - Math.abs(R.U[st.lo].y)) * 2.2, 0, 1) * .12 * sp);
-          if (st.s > E.cadena.a && st.s < E.cadena.b && (tCad -= dt) < 0) { tCad = .19; SN.golpe(.22, 2600, .04, 0); SN.golpe(.12, 900, .05, 0); }
           if (!aire && !st.enAsc && Math.floor(st.s / 1.8) !== Math.floor(sAnt / 1.8)) { SN.golpe(.6 + sp * .5, 1700, .06, -.2); setTimeout(() => SN && SN.golpe(.5 + sp * .4, 1500, .06, .2), 1.4 / Math.max(st.v, 1) * 1000); }
           if (((st.s > E.gemas.a && st.s < E.gemas.b) || wCav > .5) && (tCamp -= dt) < 0) { tCamp = .35 + Math.random() * 1.1; SN.campana(.05 + Math.random() * .05, Math.random() * 2 - 1); }
           if (wExt < .5 && Math.random() < dt * 1.5) SN.gota(.08, Math.random() * 2 - 1); }

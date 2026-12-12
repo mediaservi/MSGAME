@@ -123,6 +123,7 @@ def build():
         cyl(.035, .06, (sx * (hx + .02), .6, -.72), (0, PI / 2, 0), hierro, n=14, bev=.004, name='bisagra')
         box(.06, .1, .14, (sx * (hx + .05), .6, -.76), mat=oscura, bev=.008)
 
+    # v50.7: el timón nuevo (rueda de 8 radios torneados con virolas de latón, cubo, columna y brida atornillada al panel) se aplicó sobre el GLB con wildwaters-timon-glb.py; al regenerar desde Blender hay que portarlo aquí.
     # ---------------- consola de proa: timón (pieza móvil) delante de Mevi, brújula, foco y cabo
     cy = .98
     box(2 * (Bf(cy) - .06), .05, .34, (0, cy, -.62), (-.22, 0, 0), madera, bev=.008, name='consola')
