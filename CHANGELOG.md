@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v50.2
+- **Carteles y carátulas siempre al día**: las imágenes de las carátulas de la sala y los carteles de OnRide llevan ahora la versión en la dirección, así que el modo feria (copia guardada) y el navegador no enseñan el cartel antiguo tras una actualización.
+
 ## v50.1
 - OnRide · **HOLIDAY WORLD, salón gótico**: rótulos de las puertas en español, inglés y catalán (iguales que los del pergamino), portal de Cosecha con campo de trigo, luna y calabazas, galería gótica al fondo del túnel de entrada, charcos de luz en el suelo con el color de cada portal.
 
