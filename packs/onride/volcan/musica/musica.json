@@ -291,15 +291,15 @@
  "tramos": [
   {
    "lazo": [
-    28.0,
-    91.535
+    0,
+    50.0
    ],
-   "f": "../../madmine/musica/caverna.m4a",
-   "dur": 91.535,
-   "en": 66.6,
-   "inicio": 19.5,
-   "t": "Temple of the Dark Side",
-   "a": "Luis Humanoide"
+   "f": "cueva.m4a",
+   "dur": 54.0,
+   "en": 65.5,
+   "inicio": 0,
+   "t": "Dark Ambient Background Music",
+   "a": "cintermon"
   },
   {
    "lazo": [

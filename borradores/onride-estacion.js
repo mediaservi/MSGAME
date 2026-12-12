@@ -62,7 +62,7 @@
     return PROM;
   }
   const logos = {};
-  const logoViaje = (raiz, n) => logos[n] || (logos[n] = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = raiz + 'packs/onride/logos/hd/' + n + '.webp?v=47.4'; }));
+  const logoViaje = (raiz, n) => logos[n] || (logos[n] = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = raiz + 'packs/onride/logos/hd/' + n + '.webp?v=50.6'; }));
   const AUD = {};
   const audio = (A, u) => AUD[u] || (AUD[u] = fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
     .then(ab => new Promise((ok, ko) => { const p = A.decodeAudioData(ab, ok, ko); if (p && p.then) p.then(ok, ko); })).catch(() => { delete AUD[u]; return null; }));

@@ -101,6 +101,28 @@
           fuera.scale.set(1 + .12 * Math.sin(t * 31), k * 1.05, 1 + .12 * Math.cos(t * 27)); dentro.scale.set(1, .85 + .25 * k, 1); azul.scale.setScalar(.9 + .15 * Math.sin(t * 41));
           fuera.material.opacity = .4 + .25 * k; halo.scale.setScalar(.34 + .12 * k); mh.opacity = .55 + .35 * k; U.candil.brillo = k; LL.getWorldPosition(U.candil.pos); }; }
       let va = 0; U.acelera = v => { U.acel = v - va; va = v; };
+      /* v50.6 · salpicadero vivo de la moto: pantalla de 256×128 que se redibuja a ~12 Hz (velocímetro con aguja y km/h, ecualizador y aviso al acelerar o frenar). U.dash(v, ac, uB, t) */
+      if (id === 'cybertrip') { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const F = cv.getContext('2d'), tx = new T.CanvasTexture(cv); texs.push(tx); tx.minFilter = T.LinearFilter; tx.generateMipmaps = false; if (T.sRGBEncoding) tx.encoding = T.sRGBEncoding;
+        const mp = new T.MeshBasicMaterial({ map: tx, toneMapped: false, fog: false, depthWrite: false, side: T.DoubleSide }); mts.push(mp); const gp = new T.PlaneGeometry(.2, .075); geos.push(gp); const pl = new T.Mesh(gp, mp);
+        pl.position.set(.27, -.3317, -.6488); pl.rotation.x = -(Math.PI / 2 - .95); pl.renderOrder = 3; pl.frustumCulled = false; G.add(pl);
+        let ult = -9, vs = 0; const eq = [0, 0, 0, 0, 0, 0, 0, 0];
+        U.dash = (v, ac, uB, tm) => { if (Math.abs(tm - ult) < 1 / 12) return; ult = tm; const kmh = Math.round(v * 3.6); vs += (v - vs) * .5;
+          F.fillStyle = '#02161c'; F.fillRect(0, 0, 256, 128);
+          F.strokeStyle = 'rgba(56,230,255,.15)'; F.lineWidth = 1; for (let y = 0; y < 128; y += 8) { F.beginPath(); F.moveTo(0, y + .5); F.lineTo(256, y + .5); F.stroke(); }
+          /* velocímetro semicircular */
+          const cx0 = 76, cy0 = 92, r = 56, a0 = Math.PI * 1.08, a1 = Math.PI * 1.92, f = Math.max(0, Math.min(1, vs / 31)); F.lineCap = 'round';
+          F.lineWidth = 7; F.strokeStyle = '#0b3a44'; F.beginPath(); F.arc(cx0, cy0, r, a0, a1); F.stroke();
+          F.strokeStyle = f > .8 ? '#ff2d95' : '#38e6ff'; F.beginPath(); F.arc(cx0, cy0, r, a0, a0 + (a1 - a0) * Math.max(.002, f)); F.stroke();
+          F.lineWidth = 2; F.strokeStyle = '#7ff3ff'; for (let i = 0; i <= 10; i++) { const a = a0 + (a1 - a0) * i / 10, q = r - (i % 5 ? 15 : 19); F.beginPath(); F.moveTo(cx0 + Math.cos(a) * (r - 11), cy0 + Math.sin(a) * (r - 11)); F.lineTo(cx0 + Math.cos(a) * q, cy0 + Math.sin(a) * q); F.stroke(); }
+          const aa = a0 + (a1 - a0) * f; F.lineWidth = 3; F.strokeStyle = '#ffffff'; F.beginPath(); F.moveTo(cx0, cy0); F.lineTo(cx0 + Math.cos(aa) * (r - 8), cy0 + Math.sin(aa) * (r - 8)); F.stroke(); F.fillStyle = '#ff2d95'; F.beginPath(); F.arc(cx0, cy0, 4, 0, 6.3); F.fill();
+          F.textAlign = 'center'; F.fillStyle = '#ffffff'; F.font = 'bold 30px monospace'; F.fillText(String(kmh), cx0, cy0 + 28); F.fillStyle = '#38e6ff'; F.font = '12px monospace'; F.fillText('KM/H', cx0, cy0 + 42);
+          /* ecualizador */
+          const bx = 150, base = 100; for (let i = 0; i < 8; i++) { const m = i < 3 ? uB.x : i < 6 ? uB.y : uB.z, al = Math.min(1, m * .9 + .15 + .25 * Math.abs(Math.sin(tm * (5 + i * 1.7) + i * 2.1))); eq[i] += (al - eq[i]) * .6; const h = 8 + eq[i] * 70; F.fillStyle = i % 2 ? '#ff2d95' : '#38e6ff'; F.fillRect(bx + i * 12, base - h, 8, h); F.fillStyle = '#ffffff'; F.fillRect(bx + i * 12, base - h - 3, 8, 2); }
+          F.fillStyle = '#7ff3ff'; F.font = '11px monospace'; F.textAlign = 'left'; F.fillText('ONRIDE FM', bx, 118);
+          /* aviso: parpadea al acelerar (ámbar) y al frenar (rojo) */
+          const on = Math.floor(tm * 6) % 2 === 0; if (ac > 3 && on) { F.fillStyle = '#ffb020'; F.fillRect(150, 8, 98, 18); F.fillStyle = '#000'; F.font = 'bold 13px monospace'; F.fillText('>>> BOOST', 156, 22); } else if (ac < -3 && on) { F.fillStyle = '#ff2030'; F.fillRect(150, 8, 98, 18); F.fillStyle = '#fff'; F.font = 'bold 13px monospace'; F.fillText('!! BRAKE', 158, 22); } else { F.fillStyle = '#7ff3ff'; F.font = '12px monospace'; F.fillText('SYS OK  ' + (Math.floor(tm * 2) % 2 ? '|' : ' '), 152, 22); }
+          tx.needsUpdate = true; };
+        U.dash(0, 0, { x: 0, y: 0, z: 0 }, 0); }
       U.quita = () => { if (G.parent) G.parent.remove(G); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); mts.forEach(m => m.dispose()); };
       return G; })(); }
 

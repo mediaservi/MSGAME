@@ -232,7 +232,7 @@
     const cRod = capa(110, .7), cCas = capa(1500, .35, 'bandpass'); const gPaj = A.createGain(); gPaj.gain.value = 0; gPaj.connect(sal); carga('paj', 'ambiente-pajaros.mp3').then(b => { if (!b || A.state === 'closed') return; const s = A.createBufferSource(); s.buffer = b; s.loop = true; s.connect(gPaj); s.start(); });
     return { A, sal, toca, soplo,
       pajaros(v) { gPaj.gain.setTargetAtTime(v * .55, A.currentTime, .8); }, granja(v) { if (gGrG.ok) gGrG.g.gain.setTargetAtTime(v * .55, A.currentTime, .8); },
-      rodar(v) { const g = gRoG.ok; cRod.g.gain.setTargetAtTime(g ? 0 : v * .5, A.currentTime, .12); cRod.f.frequency.setTargetAtTime(80 + v * 90, A.currentTime, .2); if (g) gRoG.g.gain.setTargetAtTime(v * .5, A.currentTime, .12); },
+      rodar(v) { const g = gRoG.ok; cRod.g.gain.setTargetAtTime(g ? 0 : v * 1.0, A.currentTime, .12); cRod.f.frequency.setTargetAtTime(80 + v * 90, A.currentTime, .2); if (g) gRoG.g.gain.setTargetAtTime(v * 1.0, A.currentTime, .12); },
       cascada(v, pan) { const g = gCaG.ok; cCas.g.gain.setTargetAtTime(g ? 0 : v * .16, A.currentTime, .4); if (cCas.p.pan) cCas.p.pan.setTargetAtTime(cl(pan, -1, 1), A.currentTime, .3); if (g) { gCaG.g.gain.setTargetAtTime(v * .7, A.currentTime, .4); if (gCaG.p.pan) gCaG.p.pan.setTargetAtTime(cl(pan, -1, 1), A.currentTime, .3); } },
       nube(k) { lp.frequency.setTargetAtTime(18000 * Math.pow(.045, k), A.currentTime, .25); },
       boing(pan, vol) { if (toca('conejo', .3 * vol, pan, .95 + Math.random() * .2)) return; nota(300 + Math.random() * 60, .028 * vol, .13, 'sine', 640, pan); },

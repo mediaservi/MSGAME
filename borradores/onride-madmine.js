@@ -387,7 +387,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         if (SN) { const sp = st.v / 16.5; SN.pon(SN.retumbo, aire || st.enAsc ? .05 : .22 + sp * .45); SN.pon(SN.viento, (.04 + sp * sp * .3) * (.6 + .4 * wExt)); SN.pon(SN.agua, wCav * .3); SN.pon(SN.eco, (1 - wExt) * (1 - wCav) * .12 + (st.z === 2 ? .2 : 0));
           SN.pon(SN.chirrido, aire || st.enAsc ? 0 : cl((1 - Math.abs(R.U[st.lo].y)) * 2.2, 0, 1) * .12 * sp);
           if (st.s > E.cadena.a && st.s < E.cadena.b && (tCad -= dt) < 0) { tCad = .19; SN.golpe(.22, 2600, .04, 0); SN.golpe(.12, 900, .05, 0); }
-          if (!aire && !st.enAsc && Math.floor(st.s / 1.8) !== Math.floor(sAnt / 1.8)) { SN.golpe(.22 + sp * .25, 1700, .05, -.2); setTimeout(() => SN && SN.golpe(.18 + sp * .2, 1500, .05, .2), 1.4 / Math.max(st.v, 1) * 1000); }
+          if (!aire && !st.enAsc && Math.floor(st.s / 1.8) !== Math.floor(sAnt / 1.8)) { SN.golpe(.6 + sp * .5, 1700, .06, -.2); setTimeout(() => SN && SN.golpe(.5 + sp * .4, 1500, .06, .2), 1.4 / Math.max(st.v, 1) * 1000); }
           if (((st.s > E.gemas.a && st.s < E.gemas.b) || wCav > .5) && (tCamp -= dt) < 0) { tCamp = .35 + Math.random() * 1.1; SN.campana(.05 + Math.random() * .05, Math.random() * 2 - 1); }
           if (wExt < .5 && Math.random() < dt * 1.5) SN.gota(.08, Math.random() * 2 - 1); }
         /* frenos: chispas en las ruedas antes del ascensor y al llegar */

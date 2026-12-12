@@ -676,7 +676,7 @@ void main(){ vL=position; vQ=aQ; float k=fract(aP.z-uT*aP.w); float an=aP.x+uT*.
     const ICo = inst(gCo, mSol, COCHES.length), cTmp = new T.Color(); COCHES.forEach((c, k) => ICo.setColorAt(k, cTmp.set(NEON[k % 7])));
     /* los que te acompañan en la bajada y los drones */
     const gDr = fusion(T, [[ES(.24, 10, 8), 0xc9cee0, 0], [B(1.1, .05, .09), 0x8088a0, 0, o => o.rotation.y = .785], [B(1.1, .05, .09), 0x8088a0, 0, o => o.rotation.y = -.785]].concat([[-1, -1], [1, -1], [-1, 1], [1, 1]].map(q => [CI(.2, .2, .03, 12), 0x22e6ff, .7, o => o.position.set(q[0] * .39, .05, q[1] * .39)])).concat([[ES(.1, 8, 6), 0xff3030, 1, o => o.position.set(0, -.04, -.22)]]));
-    const ND1 = 26, IDr = inst(gDr, mSol, ND1 + 1, W), DRON = Array.from({ length: ND1 }, (_, k) => ({ l: (rnd() - .5) * 5, h: -1 + rnd() * 3.6, f: rnd() * 9, k })), ICa = inst(gCo, mSol, 4, W); for (let k = 0; k < 4; k++) ICa.setColorAt(k, cTmp.set(NEON[[1, 0, 3, 2][k]]));
+    const ND1 = 26, IDr = inst(gDr, mSol, ND1 + 5, W), DRON = Array.from({ length: ND1 }, (_, k) => ({ l: (rnd() - .5) * 5, h: -1 + rnd() * 3.6, f: rnd() * 9, k })), ICa = inst(gCo, mSol, 10, W); for (let k = 0; k < 10; k++) ICa.setColorAt(k, cTmp.set(NEON[[1, 0, 3, 2, 0, 1, 3, 6, 7, 2][k]]));   /* 0-3 escolta y cruce de la avenida; 4-9 los eventos de v50.6 */
     const sDr1 = R.sK('boca') + 6, sDr2 = R.sK('avenida') + 150, tDr2 = R.tDe(sDr2);
 
     /* ---------- modelos: androides articulados, aerocoches, tiburones, peces y gaviotas. Llegan después de montar; hasta entonces (o si fallan) queda lo sencillo ---------- */
@@ -1007,6 +1007,53 @@ void main(){ vec3 n=normalize(vL); vec2 g=vec2(atan(n.z,n.x)*5.5+uT*.6,n.y*9.); 
       /* bahía: surtidores que se disparan a tu paso y gaviotas */
       for (let k = 0; k < GEI.length; k++) { const g = GEI[k]; una('g' + g.k, s, g.s - 26, () => { chispa(40, g.x, .2, g.z, () => [(rnd() - .5) * 1.6, 13 + rnd() * 8, (rnd() - .5) * 1.6], [.55, .88, 1], 2.2, 1.9, 1, 0); chispa(20, g.x, .2, g.z, () => [(rnd() - .5) * 5, 3 + rnd() * 4, (rnd() - .5) * 5], [.8, .95, 1], 1.4, 1, 1, 0); if (SN) SN.surtidor(pan(g.x)); }); }
       if (s > sBah + 20 && s < sHel && (tGav += dt) > 2.4) { tGav = 0; if (SN) SN.gaviota(rnd() * 2 - 1); } });
+
+    /* ---------- v50.6 · ritmo y acción: pilonaje de neón y rayas de luz pegados a la vía, carteles holográficos y 4 eventos que saltan al pasajero ----------
+       Todo va por instancias (2 llamadas nuevas: pilonaje + carteles; los coches y drones de los eventos usan huecos nuevos de ICa e IDr). Nada entra en el gálibo (±1,2 m, 2,25 m sobre el raíl = hasta +1 sobre los ojos):
+       pilonaje a ±3,1 m y viga a +2,9 sobre los ojos; coches siempre a ≥ +3,4 si están a menos de 3 m del eje; drones rasantes a ≥ 2,55 m del eje. Los eventos salen del reloj (tt), no de lo recorrido: se ven igual si el reloj salta. */
+    const PER = 16, NAR = 18, PHO = 48, NHO = 8, ZON = [[R.sK('boca') + 10, sKin - 30], [sKout + 40, sBin - 30], [sBout + 24, sP - 70], [sSal + 40, sSalto - 70], [sSalto + 45, R.sK('freno') - 40]];
+    const enZon = x => { for (let k = 0; k < ZON.length; k++) if (x > ZON[k][0] && x < ZON[k][1]) return true; return false; };
+    const gArc = fusion(T, [[B(.16, 4.4, .16), 0x2a2f45, 0, o => o.position.set(-3.1, .85, 0)], [B(.16, 4.4, .16), 0x2a2f45, 0, o => o.position.set(3.1, .85, 0)], [B(6.5, .14, .22), 0x2a2f45, 0, o => o.position.set(0, 2.9, 0)],
+      [B(6.1, .07, .26), 0xffffff, 2, o => o.position.set(0, 2.78, 0)], [B(.05, 4.2, .2), 0xffffff, 2, o => o.position.set(-3.01, .85, 0)], [B(.05, 4.2, .2), 0xffffff, 2, o => o.position.set(3.01, .85, 0)]]
+      .concat([0, 5.3, 10.6].reduce((a, z) => a.concat([[B(.1, .04, 2.3), 0xffffff, 2, o => o.position.set(-1.55, -1.2, z - 8)], [B(.1, .04, 2.3), 0xffffff, 2, o => o.position.set(1.55, -1.2, z - 8)]]), [])));   /* rayas de pista a los lados del gálibo, tres por tramo */
+    const mArc = MAT(), IAR = inst(gArc, mArc, NAR); const gHol = fusion(T, [[B(2.6, 1.5, .03), 0x0a0c20, 0, o => o.position.z = -.03], [B(2.6, .06, .05), 0xffffff, 2, o => o.position.y = .75], [B(2.6, .06, .05), 0xffffff, 2, o => o.position.y = -.75], [B(.06, 1.5, .05), 0xffffff, 2, o => o.position.x = -1.3], [B(.06, 1.5, .05), 0xffffff, 2, o => o.position.x = 1.3],
+      [B(1.5, .16, .04), 0xffffff, 2, o => o.position.set(-.4, .38, 0)], [B(2.0, .1, .04), 0xffffff, 1.2, o => o.position.set(0, .06, 0)], [B(1.1, .1, .04), 0xffffff, 1.2, o => o.position.set(-.5, -.2, 0)], [CI(.2, .2, .04, 14), 0xffffff, 2, o => { o.rotation.x = Math.PI / 2; o.position.set(.9, -.45, 0); }]]), IHO = inst(gHol, mArc, NHO);
+    const cNe = new T.Color(), nvIdx = [0, 1, 2, 3, 4, 1, 0, 2];
+    const EVS = [R.sK('plaza') - 30, R.sK('giro') - 40, R.sK('helice') + 70, R.sK('media2') + 20], evF = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], evOn = [0, 0, 0, 0];
+    const ocu = (I, a, b) => { for (let k = a; k < b; k++) pone(I, k, 0, -9999, 0, 0, 0, 0, 0); I.instanceMatrix.needsUpdate = true; };
+    ocu(ICa, 4, 10); ocu(IDr, ND1 + 1, ND1 + 5); for (let k = 0; k < NAR; k++) { pone(IAR, k, 0, -9999, 0, 0, 0, 0, 0); IAR.setColorAt(k, cNe.set(NEON[0])); } for (let k = 0; k < NHO; k++) { pone(IHO, k, 0, -9999, 0, 0, 0, 0, 0); IHO.setColorAt(k, cNe.set(NEON[1])); }   /* el color por instancia existe desde el principio (si no, el primer programa se compila sin él) */
+    VIVE.push((dt, t, s, corre) => {
+      /* pilonaje y carteles: se reparten por metro absoluto, así pasan quietos por el mundo */
+      { const i0 = Math.floor((s - 14) / PER), mostrar = CIU.visible; for (let k = 0; k < NAR; k++) { const i = i0 + k, sk = i * PER; if (!mostrar || !enZon(sk) || sk < 0 || sk > R.L - 8) { pone(IAR, k, 0, -9999, 0, 0, 0, 0, 0); continue; }
+          R.en(sk, 0, 0, v3); const ii = Math.floor(sk / R.ds) % R.N; pone(IAR, k, v3.x, v3.y, v3.z, R.rumbo(sk), 1, 1, 1, Math.asin(cl(R.F[ii].y, -1, 1)), 0); IAR.setColorAt(k, cNe.set(NEON[nvIdx[((i % 8) + 8) % 8]])); }
+        IAR.instanceMatrix.needsUpdate = true; if (IAR.instanceColor) IAR.instanceColor.needsUpdate = true;
+        const h0 = Math.floor((s - 20) / PHO); for (let k = 0; k < NHO; k++) { const i = h0 + k, sk = i * PHO + 9, sg = i % 2 ? 1 : -1; if (!mostrar || !enZon(sk) || sk < 0 || sk > R.L - 8) { pone(IHO, k, 0, -9999, 0, 0, 0, 0, 0); continue; }
+          R.en(sk, sg * (5.4 + (i % 3) * .9), .7 + (i % 3) * .8 + Math.sin(t * 1.3 + i) * .08, v3); pone(IHO, k, v3.x, v3.y, v3.z, R.rumbo(sk) - sg * .75, 1, 1, 1, 0, 0); IHO.setColorAt(k, cNe.set(NEON[nvIdx[((i * 3) % 8 + 8) % 8]])); }
+        IHO.instanceMatrix.needsUpdate = true; if (IHO.instanceColor) IHO.instanceColor.needsUpdate = true; }
+      /* 1 · dos aerocoches cruzan en diagonal por delante, bien por encima del gálibo (tras el relanzamiento del club) */
+      { const e = EVS[0], tc = R.tDe(e - 30), on = CIU.visible && tt > tc - 2.6 && tt < tc + 2.6; if (on) { ICa.visible = true; evOn[0] = 1;
+          for (let k = 0; k < 2; k++) { const sg = k ? -1 : 1, u = tt - tc - k * .5, lat = sg * u * 36, sc = e - 30 + 30 + k * 10 + u * 17, dy = Math.max(3.6, (k ? 4.5 + u * 1.5 : 7.5 - u * 2.4));
+            R.en(sc, lat, dy + Math.sin(t * 2 + k) * .15, v3); pone(ICa, 4 + k, v3.x, v3.y, v3.z, R.rumbo(sc) - sg * 1.13, 1.3, 1.3, 1.3, k ? .08 : -.1, sg * .14); R.en(sc, lat + sg * 3, dy, v4); luz(v4.x, v4.y, v4.z, 3, 1, .95, .8); R.en(sc, lat - sg * 3, dy, v4); luz(v4.x, v4.y, v4.z, 2.6, 1, .1, .1);
+            if (corre && !evF[k] && u > -1.5) { evF[k] = 1; if (SN) SN.cruza(-sg * .6); } else if (u < -2) evF[k] = 0; }
+          ICa.instanceMatrix.needsUpdate = true; } else if (evOn[0]) { evOn[0] = 0; ocu(ICa, 4, 6); evF[0] = evF[1] = 0; } }
+      /* 2 · drones rasantes: dos parejas vienen de frente y pasan a 2,5 m del eje (a ~100 km/h de cierre), tras el taller */
+      { const e = EVS[1], tE = R.tDe(e - 50), u = tt - tE, rel0 = 90 - u * 42, on = CIU.visible && rel0 + 8 * 3 > -40 && rel0 < 175 && u > -.2; if (on) { IDr.visible = true; evOn[1] = 1;
+          for (let k = 0; k < 4; k++) { const sg = k % 2 ? 1 : -1, sd = e + 90 + k * 8 - u * 42, rel = sd - s, lat = sg * (2.7 + .3 * (k >> 1)) + Math.sin(t * 3 + k) * .12, dy = -.5 + k * .45 + Math.sin(t * 5 + k * 2) * .08;
+            R.en(sd, lat, dy, v3); pone(IDr, ND1 + 1 + k, v3.x, v3.y, v3.z, R.rumbo(sd) + Math.PI, 1.5, 1.5, 1.5, .1, sg * .35 * Math.sin(t * 4 + k)); luz(v3.x, v3.y, v3.z, 1.4, 1, .15, .15);
+            if (corre && !evF[2 + k] && rel < 45 && rel > -10) { evF[2 + k] = 1; if (SN) SN.zumbido(sg * .6); } else if (rel > 100) evF[2 + k] = 0; }
+          IDr.instanceMatrix.needsUpdate = true; } else if (evOn[1]) { evOn[1] = 0; ocu(IDr, ND1 + 1, ND1 + 5); evF[2] = evF[3] = evF[4] = evF[5] = 0; } }
+      /* 3 · persecución en la bahía: un aerocoche te adelanta por la derecha y dos más lo persiguen con luces azules y rojas */
+      { const e = EVS[2], u = tt - R.tDe(e), on = CIU.visible && u > -.3 && u < 8.5; if (on) { ICa.visible = true; evOn[2] = 1; const dd = R.tDe(e);
+          for (let k = 0; k < 3; k++) { const rel = -40 + u * 24 - (k ? 10 + k * 7 : 0), sc = s + rel, esF = u * 1.7 + k, lat = k ? 5.2 + 1.6 * Math.sin(u * 2.3 + k * 1.7) : 5.8 + 1.3 * Math.sin(esF), dy = (k ? .2 + 1.2 * Math.sin(u * 3 + k) : .8 + ss(2, 6, u) * 10 + Math.sin(u * 3) * .5) + (k && u > 5 ? ss(5, 8, u) * 8 : 0);
+            R.en(sc, lat, dy, v3); const ii = Math.floor(sc / R.ds) % R.N; pone(ICa, 6 + k, v3.x, v3.y, v3.z, R.rumbo(sc) - Math.cos(esF) * .1, 1.3, 1.3, 1.3, Math.asin(cl(R.F[ii].y, -1, 1)) + (k ? 0 : ss(2, 6, u) * .25), -Math.cos(esF) * .3);
+            R.en(sc - 3.2, lat, dy, v4); luz(v4.x, v4.y, v4.z, 2.6, 1, .12, .12); if (k) { const az = Math.sin(t * 16 + k * 3.1) > 0; R.en(sc, lat, dy + 1.4, v4); luz(v4.x, v4.y, v4.z, 4.2, az ? .1 : 1, az ? .3 : .08, az ? 1 : .08); } }
+          if (corre && !evF[6] && u > .3) { evF[6] = 1; if (SN) SN.cruza(.7); } ICa.instanceMatrix.needsUpdate = true; } else { if (evOn[2]) { evOn[2] = 0; ocu(ICa, 6, 9); } if (tt < R.tDe(EVS[2]) - 1) evF[6] = 0; } }
+      /* 4 · picado: un aerocoche baja de frente desde lo alto y te pasa rozando por encima de la cabeza, a ≥ 3,6 m sobre los ojos */
+      { const e = EVS[3], tE = R.tDe(e - 70), u = tt - tE, sc = e + 100 - u * 48, rel = sc - s, on = CIU.visible && rel > -60 && rel < 190 && u > -.2; if (on) { ICa.visible = true; evOn[3] = 1;
+          const f = ss(0, 1, rel / 110), lat = rel > 0 ? -15 * f : 7 * ss(0, 1, -rel / 40), dy = rel > 0 ? 3.6 + 24 * f : 3.6 + (-rel) * .3, pit = rel > 0 ? -.3 * ss(0, 1, rel / 110) : .35 * ss(0, 1, -rel / 40);
+          R.en(sc, lat, dy, v3); pone(ICa, 9, v3.x, v3.y, v3.z, R.rumbo(sc) + Math.PI + (rel > 0 ? .13 * f : 0), 1.3, 1.3, 1.3, pit, -.2 * f); R.en(sc, lat, dy, v4); luz(v4.x, v4.y, v4.z, 3.6, 1, .95, .8);
+          if (corre && !evF[7] && rel < 80) { evF[7] = 1; if (SN) SN.cruza(-.3); } ICa.instanceMatrix.needsUpdate = true; } else { if (evOn[3]) { evOn[3] = 0; ocu(ICa, 9, 10); } if (rel > 190) evF[7] = 0; } }
+    });
     /* ---------- luces sueltas: halos fijos (con su reflejo), luces que se mueven y chispas ---------- */
     const uPx = { value: 800 }, VS_H = `attribute float aT; attribute vec3 aCo; attribute float aPp; uniform float uPx; varying vec3 vCo;
 void main(){ gl_Position=coloca(vec4(position,1.)); vCo=aCo*(aPp>0.?step(.5,fract(uT*.55+aPp)):1.); gl_PointSize=min(aT*uPx/max(vD,1.),uPx*.22); }`, FS_H = `varying vec3 vCo; void main(){ float r=length(gl_PointCoord-.5)*2.; float a=pow(max(1.-r,0.),2.3); gl_FragColor=vec4(vCo*a*(1.-nbF(vD)*.85)*(uEsp<0.?.35:.75),1.); }`;
@@ -1106,7 +1153,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
     const M = { ctrl, dur: DUR, cfg: CFG, est, R, marcas: () => ({ tiburon: PEZ.map(p => p.t0), peces: BANCO.map(q => R.tDe(q.s - q.ant)), surtidor: GEI.map(g => R.tDe(g.s - 26)), club: [R.tDe(sKin), R.tDe(sKout)], bloque: [R.tDe(sBin), R.tDe(sBout)], cruza: CRUZA.map(c => R.tDe(c.s - 34)) }),
       avanza(dt, Bm) { if (fin) return; tReloj += dt; const corre = !pausa && !acabado, dv = corre ? dt : 0; if (corre) { tt += dt; tVivo += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         donde(tt); const s = est.s, t = tReloj;
-        ry.makeRotationY(-yaw); rz.makeRotationZ(-est.ban * .3); mr.copy(mt).multiply(rz).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
+        ry.makeRotationY(-yaw); rz.makeRotationZ(-est.ban * .3 + (Math.sin(t * 41) * .0016 + Math.sin(t * 27.3 + 1) * .0012) * (est.v / 31) ** 2 * (pausa ? 0 : 1));   /* v50.6 · vibración de viento proporcional a v² (≈ ±0,16° a 31 m/s) */ mr.copy(mt).multiply(rz).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
         UC.uT.value = t; uTv.value = tVivo; UC.uSeat.value.copy(mr); uCam.value.copy(posV); cielo.position.copy(posV); if (op.R) uPx.value = (op.R.xr && op.R.xr.isPresenting ? 1900 : op.R.domElement.height) * .62;
         /* la música mueve las luces; si no llegan las bandas, un pulso propio */
         if (Bm) bandas.set(Bm[0] || 0, Bm[1] || 0, Bm[2] || 0); else { const p = Math.exp(-((tt * 2.05) % 1) * 4); bandas.set(p * .8, .35 + .3 * Math.sin(tt * 3.1), .3 + .3 * Math.sin(tt * 5.3 + 1)); } UC.uB.value.lerp(bandas, Math.min(1, dt * 12 + (dt ? 0 : 1)));
@@ -1160,7 +1207,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
         LUZg.setDrawRange(0, nLuz); LUZg.attributes.position.needsUpdate = true; LUZg.attributes.aT.needsUpdate = true; LUZg.attributes.aCo.needsUpdate = true;
         /* la moto, Mevi y el sonido */
         const ac = dt > 0 ? cl((est.v - vAnt) / dt, -12, 12) : 0; vAnt = est.v;
-        if (VEH) { const u = VEH.userData; u.avanza(dv, est.v); u.mat.emissiveIntensity = 1 + UC.uB.value.x * .8; if (MS) { MS.bote = 0; MS.inclina = cl(-ac * .05, -.45, .5); } }
+        if (VEH) { const u = VEH.userData; u.avanza(dv, est.v); if (u.dash) u.dash(est.v, ac, UC.uB.value, t); u.mat.emissiveIntensity = 1 + UC.uB.value.x * .8; if (MS) { MS.bote = 0; MS.inclina = cl(-ac * .05, -.45, .5); } }
         L1.intensity = .7 + .5 * UC.uB.value.y; L2.intensity = .55 + .5 * UC.uB.value.x; if (enTunel) { const h = t * .17 + s * .011; L1.color.setHSL(h % 1, .9, .6); L2.color.setHSL((h + .4) % 1, .9, .6); } else { L1.color.setHex(0x58d8ff); L2.color.setHex(0xff4da6); }
         if (MV) { MV.avanza(dt); if (MS) MS.posa(dt); }
         if (SN) { const k = cl(est.v / 29, 0, 1), vivo = corre ? 1 : .3; SN.motor((.02 + .035 * k + Math.max(0, ac) * .004) * vivo, .8 + k * 1.5 + Math.max(0, ac) * .04); SN.viento(k * k * .11 * vivo, 500 + 900 * k); } },

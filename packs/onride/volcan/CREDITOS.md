@@ -38,4 +38,4 @@ La isla (`isla.glb`), las tallas tiki y la gran cara de roca (`tikis.glb`), los 
 
 El tiburón del pantalán es el modelo `packs/onride/cybertrip/modelos/tiburon.glb` (con esqueleto y animación de nado): Babylon.js (Microsoft), CC BY 4.0, github.com/BabylonJS/Assets · `meshes/shark.glb`.
 
-- Música de la cueva (v50.5, provisional): «Temple of the Dark Side» (Luis Humanoide, Pixabay), la misma de MADMINE.
+- Música del volcán por dentro (v50.6): «Dark Ambient Background Music» (cintermon, Pixabay, id 628684 según el nombre del archivo; licencia de contenido de Pixabay, sin comprobar en la web desde la nube). Bucle de 50 s con costura fundida, entra en 65,5 s con fundido.

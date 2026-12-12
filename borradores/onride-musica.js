@@ -43,7 +43,7 @@
     CACHE.set(k, r); return r; }
   function instala(c) { const q = grupo(); let dest = c.destination;
     const cdc = c.createDynamicsCompressor.bind(c), ent = c.createGain(), h1 = c.createBiquadFilter(), h2 = c.createBiquadFilter(), lim = cdc(), cmp = c.createGain(), an = c.createAnalyser();
-    h1.type = h2.type = 'highpass'; h1.frequency.value = h2.frequency.value = HP; h1.Q.value = .5412; h2.Q.value = 1.3066;   /* Butterworth de 4.º orden */
+    h1.type = h2.type = 'highpass'; h1.frequency.value = h2.frequency.value = HP; h1.Q.value = -5.33; h2.Q.value = 2.32;   /* Butterworth de 4.º orden */
     lim.threshold.value = TECHO; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .12;
     const fijaC = (k, g) => { const r = subida(k.threshold.value, k.knee.value, k.ratio.value); g.gain.value = Math.pow(10, -r.db / 20); if (r.listo) r.listo.then(db => { g.gain.value = Math.pow(10, -db / 20); }); };
     fijaC(lim, cmp); ent.gain.value = FIJO[q.f] != null ? FIJO[q.f] : NIVEL[q.g];
