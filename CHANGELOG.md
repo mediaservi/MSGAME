@@ -1,12 +1,10 @@
 # MSGAME · historial de cambios
 
 ## v49.7
-- OnRide · **HOLIDAY WORLD, cambio maestro**:
-  - **Sala central con puertas**: el viaje empieza en un salón con seis puertas, una por fiesta (Navidad, Pascua, San Valentín, San Patricio, Cosecha y Fin de año), cada una con su emblema. Eliges mirándola un momento o tocando; si no haces nada, el sistema elige una al azar sin repetir. Cada puerta da a un túnel con portal ambientado en su fiesta; al acabar el mundo vuelves a la sala, y tras las seis termina el viaje. El modo demo usa el mismo sistema.
-  - **Mundos rehechos**, con identidad propia: aurora y casitas de jengibre, jardín gigante de Pascua, jardín de rosas, costa irlandesa, granja con molino y plaza con torre de reloj y dragón de linternas.
-  - **Mansión**: sin la sala de baile; ahora «El baile de las doce», una danza de esqueletos alrededor de un gran reloj, con el fantasma cocinero y paredes rematadas.
-  - **Música por zonas**: cada sala o mundo corta la anterior con fundido y suena la suya; los cascabeles de Navidad suenan solo dos veces; pista neutra propia en la sala. Cascabeles y borboteo del caldero solo en los portales.
-  - **Pergamino con voz** de cada fiesta, en español, inglés y catalán.
+- OnRide · **HOLIDAY WORLD, pulido**:
+  - Portal de Pascua en tonos pastel y suelo del túnel hasta el portal, sin hueco oscuro.
+  - Arcos de San Valentín cubiertos de rosas (antes eran postes lisos).
+  - Pergamino más grande y legible en móviles en horizontal.
 
 ## v49.6
 - OnRide · **HOLIDAY WORLD, cambio maestro**:
