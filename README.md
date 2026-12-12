@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v49.8 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v50.2 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,13 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v49.8)
+## Cambios de la versión actual (v50.2)
 
-OnRide VULKAN: máscara del capó del buggy con la cara de los tikis del recorrido.
+- Carteles y carátulas de OnRide con versión en la dirección: ya no se ve el cartel antiguo tras actualizar.
+- (v50.1) OnRide · **HOLIDAY WORLD**: rótulos de las puertas en es/en/ca, portal de Cosecha legible, túnel de entrada gótico y charcos de luz en el suelo.
+- (v50.0) OnRide · **HOLIDAY WORLD**: salón gótico afinado (más oscuro y cálido), portales de Pascua y Fuegos más legibles y entrada oeste de piedra gótica.
+- (v49.9) OnRide · **HOLIDAY WORLD**: salón central gótico (piedra, bóveda, velas, arcos ojivales con cada portal de fiesta) como en la carátula.
+- (v49.8) Ride VULKAN: máscara del capó del buggy con la cara de los tikis del recorrido.
 - (v49.7) OnRide · **HOLIDAY WORLD**: portal de Pascua pastel, túneles sin hueco bajo el portal, arcos de rosas en San Valentín y pergamino más legible en móvil horizontal.
 - (v49.6) OnRide · **HOLIDAY WORLD, cambio maestro**: sala central con seis puertas (eliges mirando o tocando, o al azar sin repetir), túneles con portal por fiesta, mundos rehechos, mansión con danza de esqueletos y fantasma cocinero, y música por zonas.
 - (v49.5) OnRide · **CYBERTRIP**: edificios distintos (torres redondas y escalonadas, cinco materiales de fachada, azoteas con detalle), treinta y dos comercios con rótulo y escaparate propios, la corredora de MSGAME corriendo por la calle del taller y Mevi sentada en la butaca del sidecar.
