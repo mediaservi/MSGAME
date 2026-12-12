@@ -147,6 +147,13 @@
  ],
  "fx": [
   {
+   "f": "fx-loro-habla.m4a",
+   "dur": 5.2,
+   "en": 9.32,
+   "vol": 0.6,
+   "o": "la guacamaya del embarcadero habla al pasar la barca (tK(1,2) - 3,5 s; si cambia el tiempo de salida, ajustar aquí y en onride-wildwaters-escenas.js)"
+  },
+  {
    "f": "../../fx/fx-salida.m4a",
    "dur": 3.553,
    "en": 2.2,
