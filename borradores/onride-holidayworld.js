@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '49.6', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '49.7', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: ID, espera: 5, OJO: 1.45, GALIBO: { lado: 1.25, alto: 2.3 } };
@@ -396,7 +396,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
       const cv = document.createElement('canvas'), tex = new T.CanvasTexture(cv); tex.encoding = T.sRGBEncoding; tex.anisotropy = 4; tira.push(tex);
       const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); m.renderOrder = 999; m.visible = false; m.frustumCulled = false; C.add(m);
       let act = null, k = 0, an = 1, al = 1; const CEN = FIESTAS.map(f => R.sK(f.en) + PAR.a);   /* centro de cada parada; el pliego sale 5 m antes y se recoge al arrancar */
-      const pinta = f => { const el = op.R && op.R.domElement, asp = el && el.height ? el.width / el.height : 1.7, vert = asp < .8 && !(op.R && op.R.xr && op.R.xr.isPresenting); cv.width = vert ? 720 : 960; cv.height = vert ? 960 : 640; an = vert ? .9 : 1.72; al = an * cv.height / cv.width; if (vert) { const hf = Math.atan(Math.tan(35 * RAD) * asp); an = Math.min(an, 2 * 1.7 * Math.tan(hf) * .92); al = an * cv.height / cv.width; }
+      const pinta = f => { const el = op.R && op.R.domElement, asp = el && el.height ? el.width / el.height : 1.7, vert = asp < .8 && !(op.R && op.R.xr && op.R.xr.isPresenting); cv.width = vert ? 720 : 960; cv.height = vert ? 960 : 640; an = vert ? .9 : 1.72; if (!vert && el && el.height && el.height < 520) an = Math.min(2.5, 1.72 * 1.5, 2 * 1.7 * Math.tan(Math.atan(Math.tan(35 * RAD) * asp)) * .8); al = an * cv.height / cv.width; if (vert) { const hf = Math.atan(Math.tan(35 * RAD) * asp); an = Math.min(an, 2 * 1.7 * Math.tan(hf) * .92); al = an * cv.height / cv.width; }
         const x = cv.getContext('2d'), Wc = cv.width, Hc = cv.height, r = semilla(977), mg = 34, rol = 58; x.clearRect(0, 0, Wc, Hc);
         /* el pliego, con el borde mordido */ x.save(); x.beginPath(); const pts = []; for (let i = 0; i <= 40; i++) pts.push([mg + (r() - .5) * 9, rol + (Hc - 2 * rol) * i / 40]); for (let i = 40; i >= 0; i--) pts.push([Wc - mg + (r() - .5) * 9, rol + (Hc - 2 * rol) * i / 40]); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 26; x.shadowOffsetY = 8; x.fillStyle = '#ecd9a6'; x.fill(); x.shadowColor = 'transparent'; x.clip();
         const g = x.createRadialGradient(Wc / 2, Hc / 2, Hc * .2, Wc / 2, Hc / 2, Wc * .62); g.addColorStop(0, '#f6e8bf'); g.addColorStop(.7, '#e8d09a'); g.addColorStop(1, '#b98f52'); x.fillStyle = g; x.fillRect(0, 0, Wc, Hc);
