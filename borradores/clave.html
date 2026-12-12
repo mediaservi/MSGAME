@@ -238,7 +238,7 @@ const jugando = () => ['cuenta', 'juega', 'res'].includes(E.fase);
 let MUDO = false; const mudo = () => MUDO || (EMB && (() => { try { return !!parent.APP_MUTED; } catch (e) { return false; } })());
 /* v36.0 · voz de Mevi con la voz del navegador (el mismo mecanismo de VERDAD o MENTIRA cuando no hay mp3): respeta el silencio, el interruptor de voces de MSGAME y que en catalán el concurso va sin voz */
 const vozOk = () => { if (mudo() || LG === 'ca') return false; try { if (EMB && parent.MS_VOCES === false) return false; } catch (e) {} try { return localStorage.getItem('MSGAME_VOCES') !== '0'; } catch (e) { return true; } };
-function voz(t) { try { if (!t || !vozOk() || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/[«»¡!¿·]/g, ' ')), l = LG === 'en' ? 'en' : 'es', v = speechSynthesis.getVoices().find(q => q.lang.toLowerCase().startsWith(l)); if (v) u.voice = v; u.lang = l === 'en' ? 'en-GB' : 'es-ES'; u.rate = 1.03; speechSynthesis.speak(u); } catch (e) {} }
+function voz(t) { try { if (!t || !vozOk() || !window.speechSynthesis) return; speechSynthesis.cancel(); /* v50.8 · TV SHOW solo suena con la voz de Mevi: sin su audio, silencio (antes entraba la voz del navegador) */ } catch (e) {} }
 const vozCalla = () => { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
 let M = null, FX = null; const TEMA = ['clave-148496', '«Thinking Time» · music_for_videos · Pixabay'];   /* v38.4 · música propia del concurso */
 function au() { if (!window.MSAudio) return false; MSAudio.mudo = mudo; MSAudio.despierta(); return true; }
