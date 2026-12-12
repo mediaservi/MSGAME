@@ -60,6 +60,8 @@ window.ORWILD_ESCENAS = function (c) {
   /* junta geometrías (posición, normal, uv y, si se da, un color liso por pieza) en una sola malla */
   const junta = (L, cols) => { const P = [], N = [], U = [], Cc = [], I = []; let b = 0; L.forEach((g, k) => { const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv, co = g.attributes.color, cf = cols && cols[k]; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); U.push(u ? u.getX(i) : 0, u ? u.getY(i) : 0); if (cols) { if (cf) Cc.push(cf[0], cf[1], cf[2]); else Cc.push(co.getX(i), co.getY(i), co.getZ(i)); } } const ix = g.index ? g.index.array : null, nt = ix ? ix.length : p.count; for (let i = 0; i < nt; i++) I.push(b + (ix ? ix[i] : i)); b += p.count; });
     const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); if (cols) G.setAttribute('color', new T.Float32BufferAttribute(Cc, 3)); G.setIndex(I); geos.push(G); return G; };
+  /* v50.9 · copia de una lista de siembra con su propio tramo de distancia (desde dn hasta dx m, con fundido fu al final): permite juntar varios niveles en una sola malla */
+  const tg = (L, dn, dx, fu) => L.map(o => { const q = o.slice(); q.dn = dn; q.dx = dx; q.fu = fu || 0; return q; });
   const ARB = [];   /* los árboles de cerca: [x, y, z, giro, azar]; escala 3 + azar × 2,6 */
   const ARBT = [];  /* v50.7 · todos los árboles de la selva (cerca y lejos), para no plantar animales dentro de un tronco */
   /* árboles de la selva (modelo CC0): cerca del recorrido los detallados, lejos los ligeros */
@@ -72,16 +74,20 @@ window.ORWILD_ESCENAS = function (c) {
     /* a los del fondo no se les ven las ramas bajo la copa: solo tronco y hojas */
     const medioL = lejosL.filter(o => c.campo.de(o[0], o[2]).d < 48);
     /* los de la orilla: el modelo detallado hasta 70 m y, más lejos, el ligero en su mismo sitio */
-    const S = (l, g, m, a, ce, de, fu) => c.siembra(l, g, m, fa, null, 0, a, ce, de, fu); ['tronco', 'ramas', 'hojas'].forEach((p, k) => S(cercaL, PZ['arbol_' + p], [mTr, mRa, mHo][k], 60, 56));
+    const S = (l, g, m, a, ce, de, fu) => c.siembra(l, g, m, fa, null, 0, a, ce, de, fu); S(cercaL, PZ.arbol_tronco, mTr, 30); S(cercaL, PZ.arbol_ramas, mRa, 30); S(cercaL, PZ.arbol_hojas, mHo, 30);
     /* el ligero: tronco y ramas van en una sola malla con la misma corteza */
     const gTR = junta([PZ.arbol_tronco_l, PZ.arbol_ramas_l]); gTR.name = 'arbol_tronco_ramas_l'; const lejL = lejosL.filter(o => medioL.indexOf(o) < 0);
-    /* v50.9 · copas ligeras por niveles: a 60-130 m la mitad de las hojas (algo más grandes) y a más de 130 m la cuarta parte (el doble de grandes); a 190-230 m encogen hasta desaparecer */
+    /* v50.9 · niveles por distancia a quien mira, cada pieza en una sola malla instanciada: modelo completo hasta 30 m; de 30 a 75-85 m el ligero; de 75 a 140 m copas con la mitad de las hojas
+       (algo más grandes); de 140 a 230 m la cuarta parte (el doble de grandes) y troncos sin ramas; de 190 a 230 m encogen hasta desaparecer */
     const dec = (g, mod, esc, nom) => { const G = g.clone(), I = g.index, P = g.attributes.position, nq = I.count / 6, o = [], cx = new Float32Array(P.array); for (let q = 0; q < nq; q++) if (q % mod === 0) { const a = I.getX(q * 6), b = I.getX(q * 6 + 1), c3 = I.getX(q * 6 + 2), d = I.getX(q * 6 + 4), vs = [a, b, c3, d]; let mx = 0, my = 0, mzz = 0; vs.forEach(v => { mx += P.getX(v) / 4; my += P.getY(v) / 4; mzz += P.getZ(v) / 4; }); vs.forEach(v => { cx[v * 3] = mx + (P.getX(v) - mx) * esc; cx[v * 3 + 1] = my + (P.getY(v) - my) * esc; cx[v * 3 + 2] = mzz + (P.getZ(v) - mzz) * esc; }); for (let k = 0; k < 6; k++) o.push(I.getX(q * 6 + k)); }
       G.setAttribute('position', new T.BufferAttribute(cx, 3)); G.setIndex(o); G.name = nom; geos.push(G); return G; };
     const hojasL2 = dec(PZ.arbol_hojas_l, 2, 1.2, 'arbol_hojas_l2'), hojasL3 = dec(PZ.arbol_hojas_l, 4, 1.7, 'arbol_hojas_l3');
-    S(cercaL, gTR, mTr, 130, 56, 60); S(cercaL, PZ.arbol_tronco_l, mTr, 230, 56, 130, 40); S(cercaL, PZ.arbol_hojas_l, mHo, 90, 56, 60); S(cercaL, hojasL2, mHo, 150, 56, 90); S(cercaL, hojasL3, mHo, 230, 56, 150, 40);
-    S(medioL, gTR, mTr, 110, 112); S(medioL, PZ.arbol_tronco_l, mTr, 230, 112, 110, 40); S(lejL, PZ.arbol_tronco_l, mTr, 230, 112, 0, 40);
-    S(lejosL, PZ.arbol_hojas_l, mHo, 80, 112); S(lejosL, hojasL2, mHo, 140, 112, 80); S(lejosL, hojasL3, mHo, 230, 112, 140, 40); ARB.push(...cercaL); ARBT.push(...todos); { PZ.arbol_hojas.computeBoundingBox(); PZ.arbol_tronco.computeBoundingBox(); } }
+    S(tg(cercaL, 30, 110).concat(tg(medioL, 0, 110)), gTR, mTr);
+    S(tg(cercaL, 110, 230, 40).concat(tg(medioL, 110, 230, 40), tg(lejL, 0, 230, 40)), PZ.arbol_tronco_l, mTr);
+    S(tg(cercaL, 30, 85).concat(tg(lejosL, 0, 75)), PZ.arbol_hojas_l, mHo);
+    S(tg(cercaL, 85, 140).concat(tg(lejosL, 75, 140)), hojasL2, mHo);
+    S(tg(cercaL, 140, 230, 40).concat(tg(lejosL, 140, 230, 40)), hojasL3, mHo);
+    ARB.push(...cercaL); ARBT.push(...todos); { PZ.arbol_hojas.computeBoundingBox(); PZ.arbol_tronco.computeBoundingBox(); } }
 
   /* palmeras: tronco curvo de corteza y penacho de hojas (geometría propia, la misma receta que en VULKAN) */
   { const tronco = (alto, curva, NA, NL) => { const pos = [], nor = [], uv = [], idx = []; for (let k = 0; k <= NA; k++) { const t = k / NA, r = .30 - .13 * t + .07 * Math.exp(-t * 9) + .025 * Math.sin(t * 40), x = curva * t * t * alto, y = alto * t;
@@ -104,11 +110,11 @@ window.ORWILD_ESCENAS = function (c) {
     const ok = (x, z, h, d, zn, i) => { if (!libre(x, z, 3) || h > 44 || pend(x, z) > .6) return 0; const m = margen(zn, i, 6.5, 2.6); if (d < m) return 0; const arena = c.mezcla(x, z)[0], costa = c.marDe(x, z); if (costa > .5) return 0; return (arena > .3 ? .9 : d < 30 ? .5 : .1) * (d < 120 ? 1 : .3); };
     const todas = reparte(235, ok, 60000), cer = [[], [], []], lej = [[], [], []]; todas.forEach((o, i) => { (c.campo.de(o[0], o[2]).d < 20 ? cer : lej)[i % 3].push(o); c.sombra(o[0] + 2, o[2] - 3, 4.5, .4); });
     const fn = o => ({ e: .82 + o[4] * .38, rx: (o[4] - .5) * .14, rz: (((o[4] * 7) % 1) - .5) * .14, dy: -.25 });
-    /* v50.9 · cerca (hasta 60 m) el modelo completo; de 60 a 110 m el ligero de su misma variante; de 110 a 230 m un penacho con la mitad de hojas (algo mayores), encogiendo al final */
+    /* v50.9 · cerca (hasta 40 m) el modelo completo; de 40 a 110 m el ligero (las de lejos, todas de la variante 0); de 110 a 230 m un penacho con la mitad de hojas (algo mayores), encogiendo al final */
     const decP = (g, mod, esc, nom) => { const G = g.clone(), I = g.index, P = g.attributes.position, o = [], cx = new Float32Array(P.array); for (let q = 0; q < I.count / 6; q++) if (q % mod === 0) { const vs = [I.getX(q * 6), I.getX(q * 6 + 1), I.getX(q * 6 + 2), I.getX(q * 6 + 4)]; let mx = 0, my = 0, mzz = 0; vs.forEach(v => { mx += P.getX(v) / 4; my += P.getY(v) / 4; mzz += P.getZ(v) / 4; }); vs.forEach(v => { cx[v * 3] = mx + (P.getX(v) - mx) * esc; cx[v * 3 + 1] = my + (P.getY(v) - my) * esc; cx[v * 3 + 2] = mzz + (P.getZ(v) - mzz) * esc; }); for (let k = 0; k < 6; k++) o.push(I.getX(q * 6 + k)); }
       G.setAttribute('position', new T.BufferAttribute(cx, 3)); G.setIndex(o); geos.push(G); return G; };
     const gLej = VAR.map(v => junta([v.tl, v.pl], [[.5, .4, .3], null])), gLej2 = VAR.map(v => junta([v.tl, decP(v.pl, 2, 1.3)], [[.5, .4, .3], null]));
-    VAR.forEach((v, k) => { c.siembra(cer[k], v.t, mTro, fn, null, 0, 60, 112); c.siembra(cer[k], v.p, mPen, fn, null, 0, 60, 112); c.siembra(cer[k], gLej[k], mPen, fn, null, 0, 110, 112, 60); c.siembra(cer[k], gLej2[k], mPen, fn, null, 0, 230, 112, 110, 40); c.siembra(lej[k], gLej[k], mPen, fn, null, 0, 110, 112); c.siembra(lej[k], gLej2[k], mPen, fn, null, 0, 230, 112, 110, 40); }); }
+    VAR.forEach((v, k) => { c.siembra(cer[k], v.t, mTro, fn, null, 0, 40); c.siembra(cer[k], v.p, mPen, fn, null, 0, 40); c.siembra(tg(cer[k], 40, 110).concat(tg(k ? [] : lej[0].concat(lej[1], lej[2]), 0, 110)), gLej[k], mPen, fn, null, 0, 110); }); c.siembra(tg(cer[0].concat(cer[1], cer[2], lej[0], lej[1], lej[2]), 110, 230, 40), gLej2[0], mPen, fn, null, 0, 230, 0, 110, 40); }
 
   /* sotobosque: helechos, calateas, anturios y arbolitos; muy tupido en las orillas y junto a la vía */
   { const tipos = [['helecho1', TX.helecho, 2.3, .4], ['helecho2', TX.helecho, 2.0, .4], ['calatea1', TX.calatea, 2.4, .42], ['calatea2', TX.calatea, 2.2, .3], ['anturio1', TX.anturio, 2.2, .49], ['anturio2', TX.anturio, 2.0, .46], ['pachira_hojas', TX.pachira_hojas, 1.9, 1.9]];
@@ -116,8 +122,8 @@ window.ORWILD_ESCENAS = function (c) {
     const ok = (x, z, h, d, zn, i) => { if (!libre(x, z, 1) || h > 46 || pend(x, z) > 1.1) return 0; const m = margen(zn, i, 2.9, .4); if (d < m || d > 34) return 0; if (c.mezcla(x, z)[0] > .5) return .05; return d < m + 8 ? 1 : .25; };
     /* cinco plantas distintas bastan (la escala y el giro las varían): menos mallas por celda */
     reparte(860, ok, 400000).forEach(o => { const k = [0, 0, 2, 2, 4, 5, 6][Math.floor(o[4] * 6.999)]; listas[k].push(o); if (k === 6) pt.push(o); });
-    tipos.forEach((tp, k) => c.siembra(listas[k], PZ[tp[0]], matsP[k], o => ({ e: tp[2] * (.7 + ((o[4] * 13) % 1) * .9), dy: -.04 }), o => { const v = .75 + ((o[4] * 31) % 1) * .4; return [v, v, v * .95]; }, 0, 50, 56, 0, 20));   /* v50.9 · plantas solo hasta 50 m (las últimas encogen) */
-    c.siembra(pt, PZ.pachira_tronco, c.hoja(TX.pachira_tronco, { tinte: [1.6, 1.5, 1.3], viento: 0, alto: 9 }), o => ({ e: 1.9 * (.7 + ((o[4] * 13) % 1) * .9), dy: -.04 }), null, 0, 50, 56, 0, 20); }
+    tipos.forEach((tp, k) => c.siembra(listas[k], PZ[tp[0]], matsP[k], o => ({ e: tp[2] * (.7 + ((o[4] * 13) % 1) * .9), dy: -.04 }), o => { const v = .75 + ((o[4] * 31) % 1) * .4; return [v, v, v * .95]; }, 0, 42, 56, 0, 16));   /* v50.9 · plantas solo hasta 42 m (las últimas encogen) */
+    c.siembra(pt, PZ.pachira_tronco, c.hoja(TX.pachira_tronco, { tinte: [1.6, 1.5, 1.3], viento: 0, alto: 9 }), o => ({ e: 1.9 * (.7 + ((o[4] * 13) % 1) * .9), dy: -.04 }), null, 0, 42, 56, 0, 16); }
 
   /* rocas: en las orillas, en los rápidos (asomando del agua) y al pie de la cascada */
   { const L = [[], [], [], []], ok = (x, z, h, d, zn, i) => { if (!libre(x, z, 2)) return 0; const m = margen(zn, i, 3.4, .2); if (d < m || d > 34) return 0; /* ni al borde de un talud: debajo no quedaría suelo */ if (Math.min(c.suelo(x + 3.6, z), c.suelo(x - 3.6, z), c.suelo(x, z + 3.6), c.suelo(x, z - 3.6), c.suelo(x + 2.6, z + 2.6), c.suelo(x - 2.6, z + 2.6), c.suelo(x + 2.6, z - 2.6), c.suelo(x - 2.6, z - 2.6)) < h - .7) return 0;   /* v50.8 · radio mayor y menos desnivel: sin rocas colgando del borde de un acantilado */ return zn === 2 || zn === 3 ? .9 : d < m + 5 ? .5 : .08; };
@@ -126,7 +132,7 @@ window.ORWILD_ESCENAS = function (c) {
     for (let k = 18.2; k < 21.1; k += .16) { [-1, 1].forEach(sd => { if (rnd() < .3) return; const p = en(k, sd * rr(3.6, 8.5)), hs = c.suelo(p.x, p.z); let y = ALTO - .35 - rnd() * .3; const li = Math.floor(rnd() * 4), an = rnd() * TAU, tm = rnd() * .6; if (hs < y - 2.8) return; /* si el suelo cae lejos (ladera o borde), no hay roca en el aire */ if (hs > y) y = hs - .15; L[li].push([p.x, y, p.z, an, tm]); }); }
     for (let k = 24.1; k < 25.4; k += .12) { [-1, 1].forEach(sd => { const p = en(k, sd * rr(9, 26)); L[Math.floor(rnd() * 4)].push([p.x, -.02 + rnd() * .14, p.z, rnd() * TAU, .35 + rnd() * .65]);   /* v50.8 · asoman con volumen (antes casi sumergidas = discos negros planos) */ }); }
     /* de cerca el modelo; de lejos, un canto ligero del mismo tamaño en su sitio */
-    const gL = new T.IcosahedronGeometry(1, 1), pL = gL.attributes.position; for (let i = 0; i < pL.count; i++) { const x = pL.getX(i), y = pL.getY(i), z = pL.getZ(i), k = .86 + .3 * c.vn(x * 1.7 + 5, z * 1.7 + y * 1.3, 77); pL.setXYZ(i, x * k, Math.max(-.25, y * k * .8), z * k); } gL.computeVertexNormals(); geos.push(gL);
+    const gL = new T.IcosahedronGeometry(1, 1), pL = gL.attributes.position; for (let i = 0; i < pL.count; i++) { const x = pL.getX(i), y = pL.getY(i), z = pL.getZ(i), k = .86 + .3 * c.vn(x * 1.7 + 5, z * 1.7 + y * 1.3, 77); pL.setXYZ(i, x * k, Math.max(-.25, y * k * .8), z * k); } { const uvL = gL.attributes.uv, uvR = PZ.roca1.attributes.uv; for (let t = 0; t < pL.count / 3; t++) { const q = Math.floor(((t * 7919) % 1000) / 1000 * uvR.count); for (let k = 0; k < 3; k++) uvL.setXY(t * 3 + k, uvR.getX(q), uvR.getY(q)); } }   /* v50.9 · el mapa de roca es un atlas con huecos negros: cada cara toma el color de un punto válido del modelo (antes los cantos de lejos salían negros) */ gL.computeVertexNormals(); suaviza(gL); geos.push(gL);
     /* en ladera la roca se entierra más (la cara de abajo no queda en el aire) */ const fR = o => { const e = .7 + o[4] * 1.7, pe = pend(o[0], o[2]); return { e, ey: .6 + ((o[4] * 5) % 1) * .9, dy: -.15 - (pe > .3 ? .3 * e * Math.min(pe, 1.3) : 0), rx: (o[4] - .5) * .5 }; };
     const RR0 = [1, 2, 3, 4].map(k => { PZ['roca' + k].computeBoundingSphere(); return PZ['roca' + k].boundingSphere.radius * .8; });
     L.forEach((ls, k) => { c.siembra(ls, PZ['roca' + (k + 1)], mRoca, fR, null, 0, 26, 56); }); const fL = k => o => { const q = fR(o), r0 = RR0[k]; return { e: q.e * r0, ey: q.ey * r0, dy: q.dy + q.ey * r0 * .25, rx: q.rx }; };
@@ -459,7 +465,7 @@ window.ORWILD_ESCENAS = function (c) {
     /* v50.6 · FAUNA DEL EMBARCADERO: el agua llega hasta |x| < 7 y sigue por el canal; cocodrilos a los lados de la caseta y a la salida (ojos y lomo asomando, dos se deslizan),
        dos al sol en las orillas, y tortugas nadando o sobre un tronco. Todo ≥ 3,8 m del eje: fuera del gálibo de la barca. Una malla instanciada por tipo. */
     { const ES = [[3.7, -10.5, 3.3, 1.5, 0], [-3.9, -14.5, 2.9, 1.4, 1], [4.3, -19, 3.5, 1.6, 2], [-3.5, -24, 3.2, 1.7, 0], [3.6, 27, .2, 1.5, 1], [-3.9, 30, -.3, 1.4, 0]], IC0 = new T.InstancedMesh(g0, mCol2, ES.length), IC1 = new T.InstancedMesh(g1, mCol2, 2);
-      [IC0, IC1].forEach(I => { I.frustumCulled = false; W.add(I); }); c.pon(IC0, 0, 0, 90); c.pon(IC1, 0, 0, 90);
+      [IC0, IC1].forEach(I => { I.frustumCulled = false; W.add(I); }); c.pon(IC0, 0, 3, 40); c.alcance(160); c.pon(IC1, 0, 3, 40); c.alcance(160);   /* v50.9 · antes radio 90 desde el origen: se pintaban desde cualquier punto del viaje */
       const SOL = [[7.9, -9, 2.3, 1.5], [-8.1, -17, -2.4, 1.4]].map(q => ({ x: q[0], z: q[1], ry: q[2], e: q[3], y: Math.max(.1, c.suelo(q[0], q[1]) + yA) })); if (gCm) SOL.forEach(q => apunta('cocodrilo', q.x, q.y, q.z, .6 * q.e));
       const poner = (I, i, x, y, z, ry, e, rz) => { o3.position.set(x, y, z); o3.rotation.set(0, ry, rz || 0); o3.scale.setScalar(e); o3.updateMatrix(); I.setMatrixAt(i, o3.matrix); };
       const mueve = (tr, dt) => { ES.forEach((q, i) => { const d = q[4] === 2 ? Math.sin(tr * .13 + i) * 1.8 : q[4] === 1 ? Math.sin(tr * .1 + i * 2) * 1.2 : 0;   /* los de tipo 1 y 2 se deslizan despacio a lo largo del canal */
@@ -471,7 +477,7 @@ window.ORWILD_ESCENAS = function (c) {
       const gTo = gTm || c.fusion(T, K, [pz(esf(.34, 1, .5, 1.2, 12), 0x4a5a22, 0, .08, 0), pz(esf(.26, 1, .42, 1.0, 10), 0x6a7a30, 0, .15, 0), pz(esf(.3, 1.02, .28, 1.22, 10), 0xc8b878, 0, -.02, 0), pz(esf(.1, 1, .9, 1.4, 8), 0x7a8a40, 0, .04, -.46), pz(esf(.04, 1, 1, 1, 5), 0x111111, -.06, .08, -.55), pz(esf(.04, 1, 1, 1, 5), 0x111111, .06, .08, -.55)].concat([[-1, -.22], [1, -.22], [-1, .24], [1, .24]].map(q => pz(esf(.13, 1, .3, 1.6, 6), 0x7a8a40, q[0] * .36, -.02, q[1], 0, q[0] * .5, 0)))); geos.push(gTo);
       const TS = [[3.9, -8.3, 1], [-3.9, -12.5, 1], [4.2, -16.5, 1], [-3.6, -21, 1], [3.5, 25, 1]].map((q, i) => ({ x: q[0], z: q[1], r: 1.1 + i * .15, w: .22 + i * .05, f: i * 1.9, ry: 0 }));
       const TL = [[-4.2, -8.0, .5], [-4.2, -9.4, -.9]].map(q => ({ x: q[0], z: q[1], ry: q[2] }));   /* sobre el tronco de la orilla */
-      const IT = new T.InstancedMesh(gTo, mCol2, TS.length + TL.length); IT.frustumCulled = false; W.add(IT); c.pon(IT, 0, 0, 90);
+      const IT = new T.InstancedMesh(gTo, mCol2, TS.length + TL.length); IT.frustumCulled = false; W.add(IT); c.pon(IT, 0, 3, 40); c.alcance(160);
       const nada = tr => { TS.forEach((o, i) => { const an = tr * o.w + o.f; o3.position.set(o.x + Math.cos(an) * o.r, -.1 + Math.sin(tr * .9 + o.f) * .02, o.z + Math.sin(an) * o.r); o.ry = Math.atan2(-Math.sin(an) * 1, Math.cos(an) * 1) + Math.PI / 2 + Math.PI; o3.rotation.set(0, -an + Math.PI + ct, 0); o3.scale.setScalar(gTm ? 1.15 : 1.4); o3.updateMatrix(); IT.setMatrixAt(i, o3.matrix); });
         TL.forEach((o, i) => { o3.position.set(o.x, .27, o.z); o3.rotation.set(0, o.ry + ct + Math.sin(tr * .2 + i) * .05, 0); o3.scale.setScalar(gTm ? 1.1 : 1.3); o3.updateMatrix(); IT.setMatrixAt(TS.length + i, o3.matrix); }); IT.instanceMatrix.needsUpdate = true; };
       nada(0); ANI.push((est, dt, t, tr) => nada(tr));

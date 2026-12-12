@@ -19,7 +19,7 @@ const mime = { html: 'text/html', js: 'text/javascript', json: 'application/json
     if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: 'no' }); r.fulfill({ status: 200, contentType: mime[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) }); });
   await pg.goto('http://ww/borradores/_pv.html?sinmevi=1'); await pg.waitForFunction('window.listo', null, { timeout: 240000 });
   const res = await pg.evaluate(({ MAX, HUN, BAJO, IGNORA }) => {
-    const T = THREE; for (let i = 0; i < 3; i++) M.avanza(0, null); const W0 = S.children[0]; W0.matrix.identity(); W0.matrixWorldNeedsUpdate = true; S.updateMatrixWorld(true);
+    const T = THREE; for (let i = 0; i < 3; i++) M.avanza(0, null); if (M.revela) M.revela(); const W0 = S.children[0]; W0.matrix.identity(); W0.matrixWorldNeedsUpdate = true; S.updateMatrixWorld(true);
     const nomDe = new Map(); Object.keys(window.ORWILD_PZ || {}).forEach(k => { const g = window.ORWILD_PZ[k]; if (g && g.isBufferGeometry) nomDe.set(g, k); });
     const bb = new T.Box3(), sz = new T.Vector3(), sop = [], piezas = [];
     W0.traverse(o => { if (!o.isMesh || !o.geometry || o.isSkinnedMesh) return; if (o.material && o.material.transparent && o.renderOrder >= 8) return;   /* partículas */
@@ -50,7 +50,7 @@ const mime = { html: 'text/html', js: 'text/javascript', json: 'application/json
       if (o.isInstancedMesh) { for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); g.copy(gg.boundingBox).applyMatrix4(m4.premultiply(o.matrixWorld)); evalua(nom, g, o, i); } }
       else { bb.setFromObject(o); evalua(nom + (o.geometry.attributes.position ? ':' + o.geometry.attributes.position.count + 'v' : '') + (o.parent && o.parent !== W0 ? '^' + (o.parent.name || 'g') : ''), bb, o); } });
     return { total: n, soportes: sop.length, mal, por };
-  }, { MAX, HUN, BAJO, IGNORA: op.ignora || '^(arbol_hojas|arbol_ramas|pachira_hojas)(_l2?)?(@\\d+)?$|^palma_penacho(@\\d+)?\\*?$|^riel_' });
+  }, { MAX, HUN, BAJO, IGNORA: op.ignora || '^(arbol_hojas|arbol_ramas|pachira_hojas)(_l[23]?)?(@\\d+)?$|^palma_penacho(@\\d+)?\\*?$|^riel_' });
   const grupos = {}; res.mal.forEach(m => { const k = m.n + (m.flota !== undefined ? ' FLOTA' : m.oculta !== undefined ? ' OCULTA' : ' HUNDIDA'); grupos[k] = (grupos[k] || 0) + 1; });
   console.log('piezas', res.total, '· soportes (relieve/tarima/agua…)', res.soportes, '· fuera de norma', res.mal.length, '· flotan', res.mal.filter(m => m.flota !== undefined).length);
   if (op.lista) console.log(JSON.stringify(res.por));

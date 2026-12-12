@@ -473,7 +473,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
 
     /* --- registro de lo que se oculta cuando queda lejos (por celdas de terreno) --- */
     const VIS = [], HONDO = 46, porCerca = (a, b) => a.dq / (a.r * a.r) - b.dq / (b.r * b.r); let GRU = null;   /* { o, x, z, r, cueva } */
-    const pon = (o, x, z, r, cueva) => { try { const mm = /escenas\.js[^\n]*?:(\d+):\d+/.exec(new Error().stack); if (mm) o.userData.pon = +mm[1]; } catch (e) { } W.add(o); if (x !== undefined) VIS.push({ o, x, z, r: r || 30, cueva: cueva ? 1 : 0 }); return o; };
+    const pon = (o, x, z, r, cueva) => { try { const mm = new Error().stack.match(/escenas\.js[^\n]*?:(\d+):\d+/g); if (mm) o.userData.pon = mm.slice(0, 3).map(q => +/:(\d+):\d+$/.exec(q)[1]).join('/'); } catch (e) { } W.add(o); if (x !== undefined) VIS.push({ o, x, z, r: r || 30, cueva: cueva ? 1 : 0 }); return o; };
     const CELDA = 56; const v1 = V3(0, 0, 0), v2 = V3(0, 0, 0), qq = new T.Quaternion(), eu = new T.Euler(), m4 = new T.Matrix4(), colT = new T.Color();
     /* reparte una lista de [x, y, z, giro, azar] en mallas instanciadas por celda. fn(o) → { e, ey, rx, rz, dy }; color(o) → [r, g, b] */
     function siembraFija(lista, geo, mate, fn, color, cueva, alcance, celda, desde) { const por = new Map(), CE = celda || CELDA; lista.forEach(o => { const k = Math.floor(o[0] / CE) + ',' + Math.floor(o[2] / CE); if (!por.has(k)) por.set(k, []); por.get(k).push(o); });
@@ -485,19 +485,21 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
        a más de la mitad del alcance no hace falta más y, si se pide fundido (m), las últimas instancias encogen hasta 0 antes de desaparecer (sin saltos). Lo de la gruta (cueva) sigue por celdas. */
     const DIN = []; let DIN_TODO = false;
     function siembra(lista, geo, mate, fn, color, cueva, alcance, celda, desde, fundido) { if (cueva || !lista.length) return siembraFija(lista, geo, mate, fn, color, cueva, alcance, celda, desde);
-      const n = lista.length; if (!geo.boundingSphere) geo.computeBoundingSphere(); const rb = geo.boundingSphere.radius + geo.boundingSphere.center.length(), im = new T.InstancedMesh(geo, mate, n), A = new Float32Array(n * 16), Rd = new Float32Array(n), Cc = color ? new Float32Array(n * 3) : null;
+      const n = lista.length; if (!geo.boundingSphere) geo.computeBoundingSphere(); const rb = geo.boundingSphere.radius + geo.boundingSphere.center.length(), im = new T.InstancedMesh(geo, mate, n), A = new Float32Array(n * 16), Rd = new Float32Array(n), Cc = color ? new Float32Array(n * 3) : null, Dn = new Float32Array(n), Dx = new Float32Array(n), Fu = new Float32Array(n);
       try { const mm = /escenas\.js[^\n]*?:(\d+):\d+/.exec(new Error().stack); if (mm) im.userData.src = +mm[1]; } catch (e) { }
+      /* cada instancia puede traer su propio tramo (o.dn = desde, o.dx = hasta, o.fu = fundido) para juntar en una sola malla lo que antes eran varias */
       lista.forEach((o, i) => { const r = fn ? fn(o) : { e: 1 }; if (r.m) r.m.toArray(A, i * 16); else { eu.set(r.rx || 0, o[3], r.rz || 0); qq.setFromEuler(eu); m4.compose(v1.set(o[0], o[1] + (r.dy || 0), o[2]), qq, v2.set(r.e, r.ey || r.e, r.ez || r.e)); m4.toArray(A, i * 16); } Rd[i] = rb * Math.max(r.e, r.ey || r.e, r.ez || r.e);
+        Dn[i] = o.dn !== undefined ? o.dn : desde || 0; Dx[i] = o.dx !== undefined ? o.dx : alcance || 330; Fu[i] = o.fu !== undefined ? o.fu : fundido || 0;
         if (color) { const cc = color(o); Cc[i * 3] = cc[0]; Cc[i * 3 + 1] = cc[1]; Cc[i * 3 + 2] = cc[2]; } });
       if (color) im.setColorAt(0, colT.setRGB(1, 1, 1)); im.frustumCulled = false; im.count = 0; im.visible = false; W.add(im);
-      DIN.push({ im, A, Rd, Cc, n, alc: alcance || 0, min: desde || 0, fun: fundido || 0, ph: DIN.length & 1, ok: false }); }
+      DIN.push({ im, A, Rd, Cc, Dn, Dx, Fu, n, ph: DIN.length & 1, ok: false }); }
     /* para las pruebas de suelo: pone todas las instancias, sin recortes */
     function revelaTodo() { DIN_TODO = true; DIN.forEach(d => { d.im.instanceMatrix.array.set(d.A); if (d.Cc) d.im.instanceColor.array.set(d.Cc); d.im.count = d.n; d.im.instanceMatrix.needsUpdate = true; if (d.im.instanceColor) d.im.instanceColor.needsUpdate = true; d.im.instanceMatrix.updateRange.count = -1; if (d.im.instanceColor) d.im.instanceColor.updateRange.count = -1; d.im.visible = true; }); }
-    function actualizaDin(px, py, pz, alc, hondo, dentro, cono, fx, fz) { const CT = .4;
+    function actualizaDin(px, py, pz, alc, hondo, dentro, cono, fx, fz) { const CT = .4, ka = alc / 330;
       for (let q = 0; q < DIN.length; q++) { const d = DIN[q], im = d.im; if (hondo) { im.visible = false; d.ok = false; continue; } if (d.ok && ((cuadro + d.ph) & 1)) continue; d.ok = true;
-        let dmax = d.alc ? d.alc * alc / 330 : alc; if (dentro && dmax > 24) dmax = 24; const dmin = d.min, fl = d.fun ? Math.min(d.fun, dmax - dmin) : 0, A = d.A, Rd = d.Rd, a = im.instanceMatrix.array, ca = d.Cc ? im.instanceColor.array : null; let j = 0;
-        if (dmax > dmin) for (let i = 0, n = d.n; i < n; i++) { const o = i * 16, dx = A[o + 12] - px, dy = A[o + 13] - py, dz = A[o + 14] - pz, dh2 = dx * dx + dz * dz, dd = Math.sqrt(dh2 + dy * dy); if (dd > dmax || dd < dmin) continue;
-          if (cono && dd > 8 && dx * fx + dz * fz + Rd[i] * 1.2 + 2 < Math.sqrt(dh2) * CT) continue; let s = 1; if (fl && dd > dmax - fl) { s = (dmax - dd) / fl; if (s < .03) continue; s = s * s * (3 - 2 * s); }
+        const A = d.A, Rd = d.Rd, Dn = d.Dn, Dx = d.Dx, Fu = d.Fu, a = im.instanceMatrix.array, ca = d.Cc ? im.instanceColor.array : null; let j = 0;
+        for (let i = 0, n = d.n; i < n; i++) { const o = i * 16, dx = A[o + 12] - px, dy = A[o + 13] - py, dz = A[o + 14] - pz, dh2 = dx * dx + dz * dz, dd = Math.sqrt(dh2 + dy * dy); let dmax = Dx[i] * ka; if (dentro && dmax > 24) dmax = 24; const dmin = Dn[i]; if (dd > dmax || dd < dmin) continue;
+          if (cono && dd > 8 && dx * fx + dz * fz + Rd[i] * 1.2 + 2 < Math.sqrt(dh2) * CT) continue; let s = 1; const fl = Fu[i] ? Math.min(Fu[i], dmax - dmin) : 0; if (fl && dd > dmax - fl) { s = (dmax - dd) / fl; if (s < .03) continue; s = s * s * (3 - 2 * s); }
           const w = j * 16; for (let k = 0; k < 12; k++) a[w + k] = A[o + k] * s; a[w + 12] = A[o + 12]; a[w + 13] = A[o + 13]; a[w + 14] = A[o + 14]; a[w + 15] = 1; if (ca) { ca[j * 3] = d.Cc[i * 3]; ca[j * 3 + 1] = d.Cc[i * 3 + 1]; ca[j * 3 + 2] = d.Cc[i * 3 + 2]; } j++; }
         im.count = j; im.visible = j > 0; if (j) { im.instanceMatrix.updateRange.offset = 0; im.instanceMatrix.updateRange.count = j * 16; im.instanceMatrix.needsUpdate = true; if (ca) { im.instanceColor.updateRange.offset = 0; im.instanceColor.updateRange.count = j * 3; im.instanceColor.needsUpdate = true; } } } }
 
@@ -728,6 +730,11 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         const m = mat(G_V + 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', 'uniform sampler2D tOla;uniform float uT;uniform float uFz;uniform float uDia;varying vec2 vUv;' + G_F + 'void main(){float a=texture2D(tOla,vec2(vUv.x*1.2,vUv.y*1.6+uT*.5)).z,b=texture2D(tOla,vec2(vUv.x*3.1,vUv.y*3.3+uT*.9)).w;float lado=abs(vUv.x-.5)*2.;float v=smoothstep(.35,.75,a*.6+b*.6+lado*.25-(1.-vUv.y)*.35)*smoothstep(1.,.8,lado)*smoothstep(0.,.25,vUv.y)*smoothstep(.05,.3,1.-vUv.y)*uFz;if(v<.01)discard;gl_FragColor=vec4(cine(vec3(2.2)*mix(.07,1.,uDia)),v*.85);}', { uFz: { value: 0 }, uDia: { value: 1 } }, { transparent: true, depthWrite: false });
         const e = new T.Mesh(g, m); e.position.set(-OX, -AG + .03, 0); e.frustumCulled = false; e.renderOrder = 3; C.add(e); C.userData.estela = m; }
       EV.sort((a, b) => a.t - b.t);
+      /* v50.9 · recorte por cono de visión de three.js para las mallas sueltas (casi todas iban con frustumCulled = false y se pintaban a la espalda o de lado): solo las de sombreado de objeto
+         o de hoja (sin desplazamientos grandes en el vértice), con 4 m de margen por el viento, y las de menos de 250 m de radio; agua, cascadas, cielo y partículas quedan como estaban */
+      W.updateMatrixWorld(true); W.traverse(o => { if (o.frustumCulled || !o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(o.material) || !o.geometry || !o.geometry.attributes.position) return; const m = o.material, df = m.defines || {};
+        if (!m.isShaderMaterial || (m.vertexShader !== OBJ_V && m.vertexShader !== FOL_V) || df.ONDA || df.RIO || df.ADITIVA || o.renderOrder > 1) return; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingSphere || g.boundingSphere.radius > 250) return;
+        if (!g.userData.recortado) { g.boundingSphere.radius += 4; g.userData.recortado = 1; } o.frustumCulled = true; });
       W.visible = C.visible = true; listo = true; reinicia(); ctrl.dispatchEvent(new Event('canplay')); M.avanza(0, null);
     })().catch(e => { console.error('WILD WATERS', e); ctrl.dispatchEvent(new Event('error')); });
 
@@ -780,8 +787,8 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         { const alc = mz(40, 330, dia), dn = R.dentro[est.i], dentro = dn > 30, hondo = dn > HONDO; let cono = 0, fx = 0, fz = 0; const cm = op.cam;
           /* tampoco lo que queda a la espalda de quien mira (con margen de sobra) */
           if (cm && cm.matrixWorld && cuadro > 3) { v3.set(0, 0, -1).transformDirection(cm.matrixWorld).transformDirection(mr); const h = Math.hypot(v3.x, v3.z); if (h > .8) { cono = 1; fx = v3.x / h; fz = v3.z / h; } }
-          for (let i = 0; i < VIS.length; i++) { const o = VIS[i], dx = o.x - pos.x, dz = o.z - pos.z, dc = Math.hypot(dx, dz), d = dc - o.r; let v = o.cueva ? (dia < .995 || d < 120) && d < 150 : !hondo && d < (o.lejos ? alc * 2.6 : o.alc ? o.alc * alc / 330 : alc) && !(dentro && d > 20) && !(o.min && d < o.min);
-            if (v && cono && d > 6 && dx * fx + dz * fz + o.r * 1.15 < dc * .38) v = false; o.o.visible = v; if (v && o.ter) { const n = d > 130 ? 2 : d > 30 ? 1 : 0;   /* v50.9 · los bloques gruesos del relieve empiezan a unos 90 y 190 m (antes 300 y 480) */ if (n !== o.ter.n) { o.ter.n = n; o.ter.g.setIndex(n === 2 ? o.ter.c4 : n === 1 ? o.ter.c2 : o.ter.f); } } }
+          for (let i = 0; i < VIS.length; i++) { const o = VIS[i], dx = o.x - pos.x, dz = o.z - pos.z, dc = Math.hypot(dx, dz), d = dc - o.r; let v = o.cueva ? (dia < .995 || d < 60) && d < 150 : !hondo && d < (o.lejos ? alc * 2.6 : o.alc ? o.alc * alc / 330 : alc) && !(dentro && d > 20) && !(o.min && d < o.min);
+            if (v && cono && d > 6 && dx * fx + dz * fz + o.r * 1.15 < dc * .38) v = false; o.o.visible = v; if (v && o.ter) { const n = d > 420 ? 2 : d > 240 ? 1 : 0; if (n !== o.ter.n) { o.ter.n = n; o.ter.g.setIndex(n === 2 ? o.ter.c4 : n === 1 ? o.ter.c2 : o.ter.f); } } }
           if (!DIN_TODO) actualizaDin(pos.x, pos.y, pos.z, alc, hondo, dentro, cono, fx, fz);
           if (GRU) GRU.visible = dn >= 0 || Math.min(pos.distanceTo(R.P[R.g0]), pos.distanceTo(R.P[R.g1])) < 170; }
         if (MS) { if (dt > 0) BOTE.t += dt; MS.bote = BOTE.t < 3 ? BOTE.a * Math.abs(Math.sin(BOTE.t * 8)) * Math.exp(-BOTE.t * 3.2) : 0; }
