@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v49.8
+OnRide VULKAN: la máscara del capó del buggy es ahora la misma talla de los tikis del recorrido (cejas en uve, ojos rasgados con brasa, nariz ancha, boca abierta con dientes), pequeña y a ras del morro, con la cara de madera oscura tallada.
+
 ## v49.7
 - OnRide · **HOLIDAY WORLD, pulido**:
   - Portal de Pascua en tonos pastel y suelo del túnel hasta el portal, sin hueco oscuro.

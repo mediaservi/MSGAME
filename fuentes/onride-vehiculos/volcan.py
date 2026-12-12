@@ -1,5 +1,5 @@
 # VULKAN · buggy tiki: carrocería de estera de bambú con marco de cañas, ruedas todoterreno de adorno sobre bogies de raíl, máscara tiki, butacas, techo de paja y antorchas.
-import sys, math
+import sys, math, os
 sys.path.insert(0, '/home/user/veh/src')
 from lib import *
 
@@ -27,6 +27,7 @@ def build():
     estera2 = M('estera2', 'bamboo_wall', size=.42, tint=(1.3, 1.0, .52), sat=1.0, bump=1.0, dirt=.7, rot=PI / 2)
     talla = M('talla', color=(.46, .25, .1), rough=.6, bumpnoise=.5, bnscale=40, noise=.6, noisescale=22, noisecol=(.3, .15, .06), wear=.7, wearcol=(.72, .5, .26), dirt=.55, dirtcol=(.12, .06, .02))
     talla3 = M('talla3', color=(.27, .13, .05), rough=.62, bumpnoise=.5, bnscale=40, noise=.6, noisescale=22, noisecol=(.18, .085, .035), wear=.8, wearcol=(.6, .38, .18), dirt=.6, dirtcol=(.06, .03, .012))
+    talla4 = M('talla4', color=(.34, .165, .065), rough=.6, bumpnoise=.35, bnscale=60, noise=.7, noisescale=14, noisecol=(.2, .1, .04), dirt=0, wear=0)
     talla2 = M('talla2', 'rough_wood', size=.6, tint=(.36, .19, .09), sat=1.1, bump=1.0, wear=.5, wearcol=(.5, .3, .15), dirt=.9)
     tabla = M('tabla', 'weathered_brown_planks', size=1.0, tint=(.85, .6, .42), bump=.8, dirt=.8, rot=PI / 2)
     paja = M('paja', 'thatch', size=.75, tint=(2.3, 1.85, 1.0), sat=1.2, bump=1.0, dirt=.5, rmul=1.0)
@@ -159,7 +160,36 @@ def build():
         if gira or x0:
             Mx = Matrix.Translation((x0, my, 0)) @ (Matrix.Rotation(PI, 4, 'Z') if gira else Matrix.Identity(4)) @ Matrix.Translation((0, -my, 0))
             for o in OBJS[n0:]: o.matrix_world = Mx @ o.matrix_world
-    mascara(1.492, -.655, -.05, 1.0)      # Josep 08-12 13:16: a ras del morro, con la frente asomando lo justo sobre el capó
+    # Josep 08-12 15:21: la máscara del capó es la misma talla que los tikis del recorrido (packs/onride/volcan/tiki-cartel.glb, de fuentes/onride-volcan/tiki_cartel.py):
+    # su cabeza entera, achatada y a ras del morro; por detrás queda la nuca redonda de la talla, no una tabla
+    def tikimask(Y0=1.37, Z0=-.865, SX=.98, SH=.62, SD=.40, CUT=.30, TOP=.835):
+        antes = set(bpy.data.objects)
+        gl_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tiki-cartel.glb')
+        if not os.path.exists(gl_): gl_ = '/home/user/msgame/packs/onride/volcan/tiki-cartel.glb'   # en el repo: packs/onride/volcan/tiki-cartel.glb
+        bpy.ops.import_scene.gltf(filepath=gl_)
+        nuevos = [o for o in bpy.data.objects if o not in antes]
+        src = [o for o in nuevos if o.type == 'MESH' and 'tikiA' in o.name][0]
+        bm = bmesh.new(); bm.from_mesh(src.data); bm.transform(src.matrix_world)
+        for o in nuevos: bpy.data.objects.remove(o)
+        for l in list(bm.loops.layers.color): bm.loops.layers.color.remove(l)
+        for l in list(bm.verts.layers.color): bm.verts.layers.color.remove(l)
+        g = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, CUT), plane_no=(0, 0, -1), clear_outer=True)
+        g = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, TOP), plane_no=(0, 0, 1), clear_outer=True)
+        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary])
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        for v in bm.verts:   # importado: x, -frente, alto  →  vehículo: x, frente hacia +y, alto
+            x, y, z = v.co; v.co = (x * SX, Y0 + (-y + .15) * SD, Z0 + (z - CUT) * SH)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.normal_update()
+        vol = sum(f.calc_center_median().dot(f.normal) * f.calc_area() for f in bm.faces)   # >0: normales hacia fuera
+        print('TIKI vol', round(vol, 4))
+        if vol < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+        ob = bm_fin(bm, 'tiki_capo', talla3, sharp=0, wn=False, w=1.6)
+        md = ob.modifiers.new('dec', 'DECIMATE'); md.ratio = 11000 / max(1, len(ob.data.polygons))
+        print('TIKI', len(ob.data.polygons), [round(c, 3) for c in ob.bound_box[0]], [round(c, 3) for c in ob.bound_box[6]])
+        for sx in (-1, 1):   # brasa en las cuencas
+            sphere(.01, (sx * .086 * SX, Y0 + (.126 + .15) * SD, Z0 + (.665 - CUT) * SH), lente, 14, 8, (3.0, .55, .8), (0, sx * -.16, 0), name='tiki_brasa', w=1.0)
+        box(.27, .012, .115, (0, Y0 + .08, Z0 + (.436 - CUT) * SH), mat=casco, bev=.004, name='tiki_fondo_boca', w=1.0)   # el interior de la boca, oscuro (si no se ve el capó a través)
+    tikimask()
     # Josep 08-12 11:17: ninguna máscara de cara al pasajero (solo la tallada del morro)
     # faros grandes con corona de hierba
     for sx in (-1, 1):
@@ -281,7 +311,12 @@ if __name__ == '__main__':
     mode = sys.argv[-1]
     reset(); piv = build()
     print('OBJETOS', len(OBJS))
-    if mode == 'prev':
+    if mode == 'mask':
+        setup_world(1.0, 2.2); g = suelo(-1.42)
+        render(OUT + 'mask_f.jpg', (0, 2.3, -.75), (0, 1.45, -.68), 50, (1000, 700), 24)
+        render(OUT + 'mask_3.jpg', (.9, 2.1, -.45), (0, 1.45, -.7), 50, (1000, 700), 24)
+        render(OUT + 'mask_t.jpg', (.0, .3, -.05), (0, 1.45, -.7), 40, (1000, 700), 24)
+    elif mode == 'prev':
         previews(TAG, samples=24, dist=5.4)
     else:
         objs, glass = finalize(TAG, res=int(mode) if mode.isdigit() else 2048, pivots=piv, emis=True)
