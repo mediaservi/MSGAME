@@ -26,3 +26,5 @@ El viaje se genera por código (relieve, agua, gruta, construcciones, galeón y 
 | Delfín, peces tropicales (loro, mariposa, payaso, cirujano amarillo), manta, ballena, tiburón y cangrejo | fauna: saltos de delfines y peces, mantas, ballena, tiburones de la bahía y cangrejos del campamento (horneados en `packs/onride/wildwaters/modelos/fauna.glb`; script en `fuentes/onride-wildwaters/hornea.py`) | Quaternius | Poly Pizza · https://poly.pizza (CC0 1.0; ficha de cada modelo en `_cc0/LICENCIAS.md`) |
 
 La barca: `packs/onride/vehiculos/CREDITOS.md`. Música y sonidos: `packs/onride/CREDITOS-MUSICA.md`.
+
+- Loro hablando (v50.6): «Talking Parrot» (Magiaz, Pixabay, id 431693 según el nombre del archivo; licencia de contenido de Pixabay, sin comprobar en la web desde la nube): `musica/fx-loro-habla.m4a`.
