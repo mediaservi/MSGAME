@@ -1,7 +1,13 @@
 # MSGAME · historial de cambios
 
-## v50.6
-OnRide · **MICROCOASTER (BETA, borrador jugable)**: nuevo viaje arcade en un solo archivo (`borradores/microcoaster.html`): vagoneta de dos hormigas por tres zonas cotidianas (desayuno, taller, escritorio) con cambios de escala y de gravedad mediante portales en pleno salto, frenazo al borde de la mesa, rampa que se desmorona, cámara lenta en los saltos, cambio de vía, turbo, freno y barrido de obstáculos (solo o en cooperativo) y teclas 1-4 para el espectador activo (tostadora, viento, encoger pista, turbo de emergencia). Aún sin enlazar desde el menú de OnRide.
+## v51.0
+OnRide MICROCOASTER en 3D (BETA): encoges al tamaño de una hormiga y recorres en carrito de hojalata la mesa del desayuno. Sales por el mantel esquivando azucarillos, subes por una espátula hasta la caja de cereales, la tostadora dispara tostadas por encima de la vía, cruzas un charco de leche entre aros de cereal y saltas desde el borde de la mesa a un portal sobre el suelo de la cocina. Tres carriles, Mevi a tu lado, música y sonido propios y subtítulos en tres idiomas. Primera zona (DESAYUNO); el taller y el escritorio llegarán después.
+
+## v50.8
+TV SHOW: solo suena la voz oficial de Mevi. Se quita la voz del navegador que entraba en las preguntas propias, las de OpenTDB y en LETRA A LETRA, LA CLAVE y EL GRAN SHOW: sin audio de Mevi, silencio. Comprobado: las 395 preguntas de fábrica por idioma tienen audio de Mevi.
+
+## v50.7
+Icono de la app (Quest y otros): manifiesto con `id`, `scope`, `start_url` coherente y `display: standalone`, para que no abra dos ventanas; guarda anti doble toque al abrir las gafas (VR HEADSET y GAFAS VR de OnRide). Si persiste, desinstalar y reinstalar el icono.
 
 ## v50.5
 OnRide VULKAN: la cascada de la laguna ya no nace en el aire (nace de un manantial en la ladera y baja pegada a la roca hasta la laguna); la lava de fuera serpentea con ancho y bordes de costra irregulares y se apoya en el suelo real (sigue habiendo cauce excavado, mejorable); un tiburón salta de frente en diagonal en el pantalán; la música cambia al entrar en el volcán (provisional: pista de cueva de MADMINE hasta tener una propia) y el rodar de la vagoneta se oye más. MADMINE: la mandolina ya no suena dentro de la mina. Estaciones: los aplausos juntan las manos.
