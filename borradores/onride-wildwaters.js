@@ -473,13 +473,33 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
 
     /* --- registro de lo que se oculta cuando queda lejos (por celdas de terreno) --- */
     const VIS = [], HONDO = 46, porCerca = (a, b) => a.dq / (a.r * a.r) - b.dq / (b.r * b.r); let GRU = null;   /* { o, x, z, r, cueva } */
-    const pon = (o, x, z, r, cueva) => { W.add(o); if (x !== undefined) VIS.push({ o, x, z, r: r || 30, cueva: cueva ? 1 : 0 }); return o; };
+    const pon = (o, x, z, r, cueva) => { try { const mm = /escenas\.js[^\n]*?:(\d+):\d+/.exec(new Error().stack); if (mm) o.userData.pon = +mm[1]; } catch (e) { } W.add(o); if (x !== undefined) VIS.push({ o, x, z, r: r || 30, cueva: cueva ? 1 : 0 }); return o; };
     const CELDA = 56; const v1 = V3(0, 0, 0), v2 = V3(0, 0, 0), qq = new T.Quaternion(), eu = new T.Euler(), m4 = new T.Matrix4(), colT = new T.Color();
     /* reparte una lista de [x, y, z, giro, azar] en mallas instanciadas por celda. fn(o) → { e, ey, rx, rz, dy }; color(o) → [r, g, b] */
-    function siembra(lista, geo, mate, fn, color, cueva, alcance, celda, desde) { const por = new Map(), CE = celda || CELDA; lista.forEach(o => { const k = Math.floor(o[0] / CE) + ',' + Math.floor(o[2] / CE); if (!por.has(k)) por.set(k, []); por.get(k).push(o); });
+    function siembraFija(lista, geo, mate, fn, color, cueva, alcance, celda, desde) { const por = new Map(), CE = celda || CELDA; lista.forEach(o => { const k = Math.floor(o[0] / CE) + ',' + Math.floor(o[2] / CE); if (!por.has(k)) por.set(k, []); por.get(k).push(o); });
       por.forEach(ls => { const im = new T.InstancedMesh(geo, mate, ls.length); im.frustumCulled = false; let cx = 0, cz = 0; try { const mm = /escenas\.js[^\n]*?:(\d+):\d+/.exec(new Error().stack); if (mm) im.userData.src = +mm[1]; } catch (e) { }   /* v50.8 · línea de escenas que lo sembró (para suelo_todo.js) */
         ls.forEach((o, i) => { const r = fn ? fn(o) : { e: 1 }; eu.set(r.rx || 0, o[3], r.rz || 0); qq.setFromEuler(eu); m4.compose(v1.set(o[0], o[1] + (r.dy || 0), o[2]), qq, v2.set(r.e, r.ey || r.e, r.ez || r.e)); im.setMatrixAt(i, m4); if (color) { const cc = color(o); im.setColorAt(i, colT.setRGB(cc[0], cc[1], cc[2])); } cx += o[0]; cz += o[2]; });
         cx /= ls.length; cz /= ls.length; let rad = 0; ls.forEach(o => { rad = Math.max(rad, Math.hypot(o[0] - cx, o[2] - cz)); }); im.instanceMatrix.needsUpdate = true; pon(im, cx, cz, rad + 14, cueva); if (alcance) VIS[VIS.length - 1].alc = alcance; if (desde) VIS[VIS.length - 1].min = desde; }); }
+
+    /* v50.9 · siembra dinámica: una sola malla instanciada por pieza y, cada dos fotogramas, solo las instancias que caen entre desde (min) y alcance (alc) de quien mira y delante de él;
+       a más de la mitad del alcance no hace falta más y, si se pide fundido (m), las últimas instancias encogen hasta 0 antes de desaparecer (sin saltos). Lo de la gruta (cueva) sigue por celdas. */
+    const DIN = []; let DIN_TODO = false;
+    function siembra(lista, geo, mate, fn, color, cueva, alcance, celda, desde, fundido) { if (cueva || !lista.length) return siembraFija(lista, geo, mate, fn, color, cueva, alcance, celda, desde);
+      const n = lista.length; if (!geo.boundingSphere) geo.computeBoundingSphere(); const rb = geo.boundingSphere.radius + geo.boundingSphere.center.length(), im = new T.InstancedMesh(geo, mate, n), A = new Float32Array(n * 16), Rd = new Float32Array(n), Cc = color ? new Float32Array(n * 3) : null;
+      try { const mm = /escenas\.js[^\n]*?:(\d+):\d+/.exec(new Error().stack); if (mm) im.userData.src = +mm[1]; } catch (e) { }
+      lista.forEach((o, i) => { const r = fn ? fn(o) : { e: 1 }; if (r.m) r.m.toArray(A, i * 16); else { eu.set(r.rx || 0, o[3], r.rz || 0); qq.setFromEuler(eu); m4.compose(v1.set(o[0], o[1] + (r.dy || 0), o[2]), qq, v2.set(r.e, r.ey || r.e, r.ez || r.e)); m4.toArray(A, i * 16); } Rd[i] = rb * Math.max(r.e, r.ey || r.e, r.ez || r.e);
+        if (color) { const cc = color(o); Cc[i * 3] = cc[0]; Cc[i * 3 + 1] = cc[1]; Cc[i * 3 + 2] = cc[2]; } });
+      if (color) im.setColorAt(0, colT.setRGB(1, 1, 1)); im.frustumCulled = false; im.count = 0; im.visible = false; W.add(im);
+      DIN.push({ im, A, Rd, Cc, n, alc: alcance || 0, min: desde || 0, fun: fundido || 0, ph: DIN.length & 1, ok: false }); }
+    /* para las pruebas de suelo: pone todas las instancias, sin recortes */
+    function revelaTodo() { DIN_TODO = true; DIN.forEach(d => { d.im.instanceMatrix.array.set(d.A); if (d.Cc) d.im.instanceColor.array.set(d.Cc); d.im.count = d.n; d.im.instanceMatrix.needsUpdate = true; if (d.im.instanceColor) d.im.instanceColor.needsUpdate = true; d.im.instanceMatrix.updateRange.count = -1; if (d.im.instanceColor) d.im.instanceColor.updateRange.count = -1; d.im.visible = true; }); }
+    function actualizaDin(px, py, pz, alc, hondo, dentro, cono, fx, fz) { const CT = .4;
+      for (let q = 0; q < DIN.length; q++) { const d = DIN[q], im = d.im; if (hondo) { im.visible = false; d.ok = false; continue; } if (d.ok && ((cuadro + d.ph) & 1)) continue; d.ok = true;
+        let dmax = d.alc ? d.alc * alc / 330 : alc; if (dentro && dmax > 24) dmax = 24; const dmin = d.min, fl = d.fun ? Math.min(d.fun, dmax - dmin) : 0, A = d.A, Rd = d.Rd, a = im.instanceMatrix.array, ca = d.Cc ? im.instanceColor.array : null; let j = 0;
+        if (dmax > dmin) for (let i = 0, n = d.n; i < n; i++) { const o = i * 16, dx = A[o + 12] - px, dy = A[o + 13] - py, dz = A[o + 14] - pz, dh2 = dx * dx + dz * dz, dd = Math.sqrt(dh2 + dy * dy); if (dd > dmax || dd < dmin) continue;
+          if (cono && dd > 8 && dx * fx + dz * fz + Rd[i] * 1.2 + 2 < Math.sqrt(dh2) * CT) continue; let s = 1; if (fl && dd > dmax - fl) { s = (dmax - dd) / fl; if (s < .03) continue; s = s * s * (3 - 2 * s); }
+          const w = j * 16; for (let k = 0; k < 12; k++) a[w + k] = A[o + k] * s; a[w + 12] = A[o + 12]; a[w + 13] = A[o + 13]; a[w + 14] = A[o + 14]; a[w + 15] = 1; if (ca) { ca[j * 3] = d.Cc[i * 3]; ca[j * 3 + 1] = d.Cc[i * 3 + 1]; ca[j * 3 + 2] = d.Cc[i * 3 + 2]; } j++; }
+        im.count = j; im.visible = j > 0; if (j) { im.instanceMatrix.updateRange.offset = 0; im.instanceMatrix.updateRange.count = j * 16; im.instanceMatrix.needsUpdate = true; if (ca) { im.instanceColor.updateRange.offset = 0; im.instanceColor.updateRange.count = j * 3; im.instanceColor.needsUpdate = true; } } } }
 
     /* --- luces de la gruta: se pasan al sombreado las seis más cercanas --- */
     const LUCES = [];   /* { p: Vector3, c: [r, g, b], r, pulso, f, k } */
@@ -669,7 +689,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
           CAD = hazCadena(T, fr, R.ds, mV, mE, geos); CAD.add(W); CAD.s0 = (ca - 2) * R.ds; CAD.s1 = (cb + 2) * R.ds; CAD.sg = ca * R.ds; CAD.sh = cb * R.ds; } }
 
       /* --- el decorado y la vida --- */
-      M.suelo = suelo; M.PAR = PAR; const ctx = { T, W, C, R, K, V3, UG, TX, piezas, mat, objeto, hoja, siembra, pon, alcance: a => { VIS[VIS.length - 1].alc = a; }, luz, LUCES, PAR, CHI, salpica, suelo, sombra, marDe, TG: () => TG, mezcla: (x, z) => { const i = cl(Math.round((x - X0) / PASO), 0, NX), j = cl(Math.round((z - Z0) / PASO), 0, NZ), k = (j * (NX + 1) + i) * 4; return [MX[k] / 255, MX[k + 1] / 255, MX[k + 2] / 255]; }, campo: CAMPO, al, sK, tK, fbm, vn, semilla, rejilla, fusion, bola, lienzo, tira, geos, mats, cl, ss, mz, AG, VIA, ALTO, MES, CAB, RUTA, G_V, G_F, CIELO_F, SOLC, AMB, mMadera, mHierro, mGruta, pCae, AGUAS, raiz, sonido: () => SN, estado: () => est, mevi: () => MV, BLANCO };
+      M.suelo = suelo; M.revela = revelaTodo; M.PAR = PAR; const ctx = { T, W, C, R, K, V3, UG, TX, piezas, mat, objeto, hoja, siembra, pon, alcance: a => { VIS[VIS.length - 1].alc = a; }, luz, LUCES, PAR, CHI, salpica, suelo, sombra, marDe, TG: () => TG, mezcla: (x, z) => { const i = cl(Math.round((x - X0) / PASO), 0, NX), j = cl(Math.round((z - Z0) / PASO), 0, NZ), k = (j * (NX + 1) + i) * 4; return [MX[k] / 255, MX[k + 1] / 255, MX[k + 2] / 255]; }, campo: CAMPO, al, sK, tK, fbm, vn, semilla, rejilla, fusion, bola, lienzo, tira, geos, mats, cl, ss, mz, AG, VIA, ALTO, MES, CAB, RUTA, G_V, G_F, CIELO_F, SOLC, AMB, mMadera, mHierro, mGruta, pCae, AGUAS, raiz, sonido: () => SN, estado: () => est, mevi: () => MV, BLANCO };
       ESC = window.ORWILD_ESCENAS(ctx);
       if (fin) return;
 
@@ -761,7 +781,8 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
           /* tampoco lo que queda a la espalda de quien mira (con margen de sobra) */
           if (cm && cm.matrixWorld && cuadro > 3) { v3.set(0, 0, -1).transformDirection(cm.matrixWorld).transformDirection(mr); const h = Math.hypot(v3.x, v3.z); if (h > .8) { cono = 1; fx = v3.x / h; fz = v3.z / h; } }
           for (let i = 0; i < VIS.length; i++) { const o = VIS[i], dx = o.x - pos.x, dz = o.z - pos.z, dc = Math.hypot(dx, dz), d = dc - o.r; let v = o.cueva ? (dia < .995 || d < 120) && d < 150 : !hondo && d < (o.lejos ? alc * 2.6 : o.alc ? o.alc * alc / 330 : alc) && !(dentro && d > 20) && !(o.min && d < o.min);
-            if (v && cono && d > 6 && dx * fx + dz * fz + o.r * 1.15 < dc * .38) v = false; o.o.visible = v; if (v && o.ter) { const n = d > 420 ? 2 : d > 240 ? 1 : 0; if (n !== o.ter.n) { o.ter.n = n; o.ter.g.setIndex(n === 2 ? o.ter.c4 : n === 1 ? o.ter.c2 : o.ter.f); } } }
+            if (v && cono && d > 6 && dx * fx + dz * fz + o.r * 1.15 < dc * .38) v = false; o.o.visible = v; if (v && o.ter) { const n = d > 130 ? 2 : d > 30 ? 1 : 0;   /* v50.9 · los bloques gruesos del relieve empiezan a unos 90 y 190 m (antes 300 y 480) */ if (n !== o.ter.n) { o.ter.n = n; o.ter.g.setIndex(n === 2 ? o.ter.c4 : n === 1 ? o.ter.c2 : o.ter.f); } } }
+          if (!DIN_TODO) actualizaDin(pos.x, pos.y, pos.z, alc, hondo, dentro, cono, fx, fz);
           if (GRU) GRU.visible = dn >= 0 || Math.min(pos.distanceTo(R.P[R.g0]), pos.distanceTo(R.P[R.g1])) < 170; }
         if (MS) { if (dt > 0) BOTE.t += dt; MS.bote = BOTE.t < 3 ? BOTE.a * Math.abs(Math.sin(BOTE.t * 8)) * Math.exp(-BOTE.t * 3.2) : 0; }
         if (GOT.m) { if (GOT.a > 0 && dt > 0) { GOT.t += dt; GOT.a = Math.max(0, GOT.a - dt * (GOT.t < .8 ? 0 : .22)); } GOT.m.visible = GOT.a > .01; GOT.m.material.uniforms.uA.value = Math.min(1, GOT.a * 1.3) * Math.min(1, GOT.t * 5); GOT.m.material.uniforms.uG.value = GOT.t; }
