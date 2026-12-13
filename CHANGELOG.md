@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.45
+- **OnRide MADMINE (BETA)**: vuelve a main lo que solo estaba en beta (por eso Josep veía el viaje antiguo): pistoleros del Oeste (3 tipos con tintes) y topos armados que disparan con fogonazo y sonido con eco; monstruo marino de malla suave que llega desde lejos sin parpadear; explosión con fuego, humo y BOOM; cadenas más bajas y música sobre los efectos; raíl apoyado en caballetes; cartucho con mecha envolvente; todos los topos suenan al pasar.
+
 ## v52.42
 - SHRINK RALLY (el viaje que era MICROCOASTER, mismo id interno `microcoaster`): ya sale con su nombre y su carátula aprobada (cocina, camión nº 7, logo ONRIDE metálico, filo dorado) en el menú de OnRide, la tarjeta y el menú de gafas (`packs/onride/carteles/shrinkrally-h/-v.webp`), y en una balda de la sala (`juegos/caratulas/onride-shrinkrally[-beta].webp`), con pegatina BETA (no está en APROBADO). Al elegirla abre el viaje actual (aún la versión anterior: el camión nuevo sigue en otra rama).
 
