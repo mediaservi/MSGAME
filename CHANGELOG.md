@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.44
+- Home: la recomendación de Mevi ya no hace brillar la caja en la estantería: su carátula (la del propio juego o variante recomendada) aparece apoyada sobre el monitor, centrada junto al cubo de Rubik, con destello mientras habla; clicable, abre el juego. Usa las recomendaciones ya grabadas (MEVI_REC/MEVI_TGT), sin regrabar. Un viaje de ONRIDE recomendado sin caja propia abre ese viaje. Arreglo: las chispas del destello fallaban por un comentario que se comía una línea.
+
 ## v52.43
 - WONDERWALK: el vídeo del monitor de la home (`juegos/demo/walk.mp4`) pasa de un prado a un paseo lento por el castillo de la promoción (640×480, 8 s, sin audio). Se deshace la v52.41, que había cambiado otra imagen (`juegos/wonderwalk.webp`).
 
