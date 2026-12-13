@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.38
+- OnRide: cuenta atrás de Josep a doble velocidad (golpes a 1,33 s, ¡YA! a los 4 s, fundido de 3 s a partir de 3 s después del ¡YA!); la pre-estación dura 7 s (antes 10) y las luces 3 · 2 · 1 siguen los golpes; golpes de llegada recortados del mismo audio.
+
 ## v52.37
 - OnRide (estación de todos los viajes): se eliminan el «tiqui» (clic del torniquete, 3 notas cuadradas a 2200 Hz cada pocos segundos desde el segundo 2) y el «ding dong» (dos campanas a los 5 s de la pre-estación). La cuenta atrás de Josep y los golpes de llegada no se tocan.
 
