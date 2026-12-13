@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.35
+- TV SHOW (VERDAD O MENTIRA, LETRA A LETRA, LA CLAVE y EL GRAN SHOW): la respuesta correcta suena ahora con el audio de Josep (efecto nuevo «acierto-tv», 1,3 s, nivel como el resto de efectos) en lugar de «puntos» y «magia-acierto». Fallo, tiempo, voces y los demás juegos no cambian.
+
 ## v52.34
 - OnRide VULKAN: el salto del tramo cortado se ve venir: la cámara ya no se levanta hacia el techo (mira al hueco y a la otra orilla), cuatro balizas de fuego marcan los bordes del corte y llamaradas lamen el fondo desde 55 m antes. La elección «Primera / Segunda fila» ya no se guarda entre visitas (solo durante la sesión): al entrar siempre empiezas en la primera fila, pegado al volante, salvo que la cambies en el menú
 
