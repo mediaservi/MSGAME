@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.54
+- **HOLIDAY WORLD (BETA)**: la explicación de cada fiesta sale **en el túnel** (el caldero se detiene ante el pergamino mientras suena la voz, y al entrar en el mundo ya no se explica nada); niebla del color del portal al abrirse la puerta; túneles sin los cuatro arcos de oro cruzados; el decorado se carga con versión para no ver copias viejas.
+
 ## v52.53
 - Mevi y los juegos de estantería: si el juego recomendado está en una estantería, alterna tres variantes: (1) lo coge de su balda (queda el hueco vacío) y lo pone sobre el monitor; (2) lo coge y lo lleva en la mano a un lado de la consola, con halo y pulsable; (3) lo señala en la estantería con una mano de tres dedos (nunca uno) que toca la caja, con halo, y se puede elegir pulsándola. Si no está en la estantería, lo saca de la caja de cartón (v52.51).
 
