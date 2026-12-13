@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.2
+OnRide SHRINK RALLY, fase 1 (BETA, solo con ?rally=1; el viaje MICROCOASTER de la v52.1 sigue igual): monster truck nº 7 naranja y turquesa en 3D (ojos a 2,1 m, Mevi sentada a la izquierda), con suspensión que sube y baja por rueda y se estira en el aire; camino de juguete de plástico naranja (bordillos a rayas, línea de puntos, juntas y clips) en lugar de raíles; pista de pruebas con joroba, curva y rampa de salto sobre un hueco. El motor de tramos pasa a «modo rally» sin tocar el modo anterior.
+
 ## v52.1
 OnRide MICROCOASTER en 3D (BETA): encoges al tamaño de una hormiga y recorres en carrito de hojalata, con Mevi a tu lado, un circuito cerrado de tres mundos. DESAYUNO: mantel con azucarillos, subida por una espátula hasta la caja de cereales, tostadora que dispara tostadas, charco de leche entre aros de cereal y salto desde el borde de la mesa a un portal. TALLER: banco de carpintero con martillo, tornillos, tuercas, cinta métrica y virutas. ESCRITORIO: teclado con teclas que se hunden, libro que se cierra, grapadora que dispara, hoja de libreta, regla, monedas, clips y flexo con charco de luz. Vuelta por la mesa del desayuno hasta la estación del cielo, donde el niño de la familia le da su globo rojo a Mevi. Tres carriles, música y sonido propios y subtítulos en tres idiomas.
 

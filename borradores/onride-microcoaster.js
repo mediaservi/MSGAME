@@ -250,8 +250,9 @@
     const std = o => new T.MeshStandardMaterial(Object.assign({ envMap: env, envMapIntensity: .5, roughness: .7 }, o));
     let pausa = false, acabado = false, fin = false, tt = 0, tReloj = 0, yaw = 0, MV = null, MS = null;
     /* los tramos: cada zona en su grupo, separado de las demás (solo se ve la del tramo en curso); la vuelta a la estación reutiliza el mundo del desayuno */
-    const MC = ORMUNDOS.microcoaster, DEFS = [DESAYUNO].concat(MC.orden.map(id => MC.rutas[id]).filter(d => d && MC.zonas[d.zona]));
-    if (DEFS.length > 1 && MC.vuelta) DEFS.push(MC.vuelta);   /* sin más zonas, el viaje acaba en el portal como en la v51.0 */
+    const MC = ORMUNDOS.microcoaster, RALLY = MC.rally || null, DEFS = RALLY ? RALLY.defs.slice() : [DESAYUNO].concat(MC.orden.map(id => MC.rutas[id]).filter(d => d && MC.zonas[d.zona]));
+    if (RALLY) CFG.ojo = RALLY.ojo || CFG.ojo;   /* el camión va más alto: ojos a 2,1 m del camino */
+    if (!RALLY && DEFS.length > 1 && MC.vuelta) DEFS.push(MC.vuelta);   /* v52.2 · modo SHRINK RALLY: la lista de tramos la da MC.rally (onride-shrinkrally.js) */   /* sin más zonas, el viaje acaba en el portal como en la v51.0 */
     /* modelos GLB para las zonas (CC0), cargados una vez por montaje: glb(url) → promesa de { nombre: malla } */
     const GLBS = {}, libGLB = () => { const carga = (src, ya) => ya() ? Promise.resolve() : new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = raiz + src; sc.onload = ok; sc.onerror = () => ko(new Error(src)); document.head.appendChild(sc); });
       return carga('lib/meshopt.js', () => window.MeshoptDecoder).catch(() => {}).then(() => carga('lib/gltf.js', () => T.GLTFLoader)); };
@@ -260,7 +261,7 @@
         ok(fin ? {} : mapa); }, undefined, e => { console.warn('MICROCOASTER · GLB', url, e); ok({}); }); })).catch(e => { console.warn('MICROCOASTER · cargador GLB', e); return {}; }));
     const TR = []; let tAcum = 0;
     DEFS.forEach((def, k) => { const R = recorrido(T, def), de = def.de != null ? TR[def.de] : null, Wz = de ? de.Wz : new T.Group(); if (!de) { if (def.pos) Wz.position.fromArray(def.pos); W.add(Wz); }
-      const VIA = via(T, K, R, std, tira); Wz.add(VIA); VIA.traverse(q => { if (q.isMesh) { q.castShadow = true; q.receiveShadow = true; } }); VIA.userData.espina.castShadow = false;
+      const VIA = RALLY ? new T.Group() : via(T, K, R, std, tira); Wz.add(VIA); VIA.traverse(q => { if (q.isMesh) { q.castShadow = true; q.receiveShadow = true; } }); if (VIA.userData.espina) VIA.userData.espina.castShadow = false;
       const ctx = { T, K, W: Wz, C, S, R, env, std, tira, raiz, lienzo, normales, fbm, vn, semilla, ss, cl, mz, CFG, op, via: VIA, sombras, util: { funde, portal }, tramo: k, def, glb };
       let Z = null; try { Z = de ? (de.Z.vuelta ? de.Z.vuelta(ctx) : null) : (MC.zonas[def.zona] || (() => null))(ctx); } catch (e) { console.warn('MICROCOASTER · zona', def.zona, e); }
       Z = Z || { avanza() {}, quita() {}, obstaculos: [] }; if (!Z.avanza) Z.avanza = () => {};
@@ -272,12 +273,19 @@
     /* que cada mundo compile sus materiales al montar (si no, el primer fotograma de cada zona se atasca) */
     if (op.R && op.cam && TR.length > 1) { const vis = TR.map(q => q.Wz.visible); try { TR.forEach(q => { if (q.de) return; TR.forEach(w => { w.Wz.visible = w.Wz === q.Wz; }); S.background = q.fondo; S.fog = q.niebla; op.R.compile(S, op.cam); }); } catch (e) { console.warn('MICROCOASTER · compila', e); } TR.forEach((q, i) => { q.Wz.visible = vis[i]; }); }
     /* el carrito: el eje sobre el carril y los ojos a la derecha (x +.27), como en todos los viajes */
-    const POD = carrito(T, K, env, tira); POD.position.x = -.27; C.add(POD);
+    const POD = RALLY ? new T.Group() : carrito(T, K, env, tira); POD.position.x = -.27; C.add(POD);
+    /* v52.2 · SHRINK RALLY: en vez del carrito va el camión nº 7 (GLB). Hasta que carga, un grupo vacío con los mismos datos de asiento; el camión cuelga de C como el vehículo de CYBERTRIP (eje a −.27) */
+    let VEH = null, OX = .27;
+    if (RALLY) { POD.userData = { ruedas: [], llave: { rotation: { z: 0 } }, mevi: { x: -.27, esc: .7 }, asiento: -.69, agarre: { y: -.4, z: .3 } };
+      if (typeof ORMUNDOS.vehiculo === 'function') ORMUNDOS.vehiculo(T, RALLY.vehiculo || 'shrinkrally', { raiz, R: op.R, envInt: .6 }).then(g => { if (!g || !g.isObject3D) return; if (fin) { g.userData.quita(); return; } VEH = g; OX = g.userData.ojo.x; g.position.x = -OX; C.add(g); sienta(); }).catch(e => console.warn('SHRINK RALLY · camión', e)); }
     /* al cruzar el portal todo se funde a blanco (velo pegado a los ojos) */
     const VELO = new T.Mesh(new T.SphereGeometry(.6, 16, 10), new T.MeshBasicMaterial({ color: K(0xfff6fb), side: T.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false })); VELO.renderOrder = 999; VELO.visible = false; C.add(VELO);
     /* sin luces propias en el carrito: lo que se añade a C ilumina también el mundo y lo aplanaba; lo alumbran el sol y el cielo de la cocina */
     /* Mevi a tu izquierda, agarrada a la barra */
-    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) { m.quita(); return; } m.gira(Math.PI); if (ORMUNDOS.sientaMevi) MS = ORMUNDOS.sientaMevi(T, C, m, { x: POD.position.x + POD.userData.mevi.x, esc: POD.userData.mevi.esc, asiento: POD.userData.asiento, barra: { y: POD.userData.agarre.y, z: POD.userData.agarre.z } }); }).catch(() => {});
+    const sienta = () => { if (!MV || MS || fin) return;
+      if (RALLY) { if (!VEH) return; const u = VEH.userData; try { if (ORMUNDOS.sientaMevi) MS = ORMUNDOS.sientaMevi(T, C, MV, { x: u.mevi.x - OX, esc: .7, asiento: u.mevi.y, z: u.mevi.z, barra: { y: u.agarreMevi.y, z: u.agarreMevi.z } }); } catch (e) { MS = null; } return; }
+      if (ORMUNDOS.sientaMevi) MS = ORMUNDOS.sientaMevi(T, C, MV, { x: POD.position.x + POD.userData.mevi.x, esc: POD.userData.mevi.esc, asiento: POD.userData.asiento, barra: { y: POD.userData.agarre.y, z: POD.userData.agarre.z } }); };
+    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) { m.quita(); return; } m.gira(Math.PI); sienta(); }).catch(() => {});
     /* carriles: −1 izquierda, 0 centro, +1 derecha. El piloto automático elige el carril libre; el jugador manda con M.carril() */
     const CAR = { obj: 0, x: 0, vx: 0, tMan: 0 };
     /* piloto automático: planifica de antemano un carril libre por cada fila de obstáculos con los mínimos cambios (programación dinámica)
@@ -298,6 +306,12 @@
     const panDe = p => { v3.copy(p).sub(o.p); const dd = v3.length() || 1; return -v3.dot(o.l) / dd; }; TR.forEach(q => { q.Z.son = (n, p, vol) => { if (SN && !pausa && q.Z === Z) SN.fx(n, p ? panDe(p) : 0, vol); }; }); let SN = null, sPrev = 0, tClac = 0, tAud = 0;
     const mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), rz = new T.Matrix4(), rx = new T.Matrix4(), pv = new T.Matrix4(), o = { p: new T.Vector3(), f: new T.Vector3(), l: new T.Vector3(), u: new T.Vector3(), ban: 0, v: 0 }, rr = new T.Vector3(), rB = new T.Vector3(), uB = new T.Vector3(), q0 = new T.Vector3(), v3 = new T.Vector3(), v4 = new T.Vector3(), v5 = new T.Vector3();
     const est = { s: 0, v: 0, carril: 0, x: 0, salto: 0, borde: 0 };
+    /* v52.2 · camión: gira las ruedas y mueve la suspensión (muelle con amortiguador por rueda). Empuja la curvatura vertical de la ruta (valles comprimen, crestas alivian), el aire estira del todo y el firme da pequeños golpes */
+    const SU = { x: [0, 0, 0, 0], v: [0, 0, 0, 0], ph: [0, 1.7, 3.1, 4.4] };
+    const camion = (dt, s) => { const U = VEH.userData; U.avanza(dt, est.v); if (!U.susp || !(dt > 0)) return; const h = Math.min(dt, .04), th = q => Math.asin(cl(R.F[cl(Math.round(q / R.ds), 0, R.N)].y, -1, 1));
+      const k = (th(s + 3) - th(s - 3)) / 6, aire = Z.aire ? Z.aire(s) : 0, base = cl(est.v * est.v * k / G * .14, -.2, .2) * (1 - aire) - .2 * aire, rug = (1 - aire) * cl(est.v / 9, 0, 1) * .014;
+      for (let i = 0; i < 4; i++) { const tg = base + rug * Math.sin(tReloj * (9 + est.v * .8) + SU.ph[i]), a = -170 * (SU.x[i] - tg) - 15 * SU.v[i]; SU.v[i] += a * h; SU.x[i] += SU.v[i] * h; }
+      U.susp(SU.x); };
     /* el globo de la estación: al volver, el pequeño del andén se lo da a Mevi (sube flotando de su mano a la de ella); si se rebobina, vuelve a él */
     const GL = { est: null, h: null, g: null, p0: new T.Vector3(), m: new T.Vector3(), pm: new T.Vector3(), hilo: null, busca: 0 }, tDa = DUR - 4.6;
     const globoMevi = t => { if (TR.length < 2) return; if (!GL.est) { if ((GL.busca = (GL.busca + 1) % 30) !== 1) return; GL.est = W.children.find(q => q.userData && q.userData.hijo) || null; if (!GL.est) return; }
@@ -329,7 +343,7 @@
         { const U2 = C.userData; if (!U2.mE) { U2.mE = []; C.traverse(q => { const m = q.material; if (m && m.isMeshPhysicalMaterial && m.emissiveMap && !U2.mE.includes(m)) U2.mE.push(m); }); } const k = .32 * ss(tB, tB + .9, tl); U2.mE.forEach(m => { m.emissiveIntensity = k; }); }   /* al asomarse y caer, el morro mira al suelo y se apagaba: la chapa conserva su rojo */
         { const tp = R.salto ? R.tDe(R.sPortal) : 1e9, a = Math.max(ss(tp - .55, tp - .02, tl), TI > 0 ? 1 - ss(.05, .9, tl) : 0); VELO.visible = a > 0; VELO.material.opacity = a; }   /* fundido a blanco de ~1,4 s al cruzar el portal; al salir del siguiente, se aclara */
         /* vibra al rodar, las ruedas giran y la llave da vueltas */
-        const U = POD.userData, rueda = est.salto ? 0 : cl(est.v / 10, 0, 1); POD.position.y = Math.sin(tReloj * 41) * .006 * rueda; U.ruedas.forEach(w => { w.rotation.x -= est.v * dt / .19; }); U.llave.rotation.z += dt * (1 + est.v * .25);
+        const U = POD.userData; if (RALLY) { if (VEH) camion(dt, s); } else { const rueda = est.salto ? 0 : cl(est.v / 10, 0, 1); POD.position.y = Math.sin(tReloj * 41) * .006 * rueda; U.ruedas.forEach(w => { w.rotation.x -= est.v * dt / .19; }); U.llave.rotation.z += dt * (1 + est.v * .25); }
         if (MV) { MV.avanza(dt); if (MS && MS.ok) { MS.inclina = o.ban * .4; MS.posa(dt); } }
         globoMevi(tt);
         if (U.relojes) U.relojes(est.v, Z.escala || 100);
