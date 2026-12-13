@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.12
+- **CYBERTRIP (BETA)**: **cuadro de mandos nuevo** de la moto: marco biselado con luces ámbar y cian, radar con barrido y puntos, arco segmentado de velocidad con km/h grande, tres anillos de porcentaje, gráfica de velocidad en vivo, cuatro barras de energía, aviso BOOST/BRAKE y ecualizador de la música. Lienzo de 512×256 a ~15 Hz sobre las barritas en relieve del modelo (que quedan tapadas), todo ligado a la velocidad real.
+
 ## v52.11
 - **CYBERTRIP (BETA)**: la pirotecnia de la costa y de la cima suena con las grabaciones «Cake Firework and Mortars» (tommylynn, Pixabay) que ya usa HOLIDAY WORLD, una por estallido y casi sin retardo, por el bus de sonido de OnRide.
 
