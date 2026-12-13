@@ -182,6 +182,7 @@
 <script src="../lib/creditos.js?v=41.6"></script>
 <script src="../lib/podio.js?v=36.0"></script>
 <script src="../lib/msaudio.js?v=30.6"></script>
+<script src="../lib/vozconc.js?v=52.15"></script>
 <script src="../lib/focos-plato.js?v=37.7"></script>
 <script src="../lib/mevi2d.js?v=12.22"></script>
 <script src="../packs/letra/definiciones.js?v=34.9"></script>
@@ -249,9 +250,9 @@ const E = { fase: 'ini', pausa: false, cuenta: 0, lg: 'es', letras: [], act: nul
 const jugando = () => ['cuenta', 'juega'].includes(E.fase);
 let MUDO = false; const mudo = () => MUDO || (EMB && (() => { try { return !!parent.APP_MUTED; } catch (e) { return false; } })());
 /* v36.0 · voz de Mevi con la voz del navegador (el mismo mecanismo de VERDAD o MENTIRA cuando no hay mp3): respeta el silencio, el interruptor de voces de MSGAME y que en catalán el concurso va sin voz */
-const vozOk = () => { if (mudo() || LG === 'ca') return false; try { if (EMB && parent.MS_VOCES === false) return false; } catch (e) {} try { return localStorage.getItem('MSGAME_VOCES') !== '0'; } catch (e) { return true; } };
-function voz(t) { try { if (!t || !vozOk() || !window.speechSynthesis) return; speechSynthesis.cancel(); /* v50.8 · TV SHOW solo suena con la voz de Mevi: sin su audio, silencio (antes entraba la voz del navegador) */ } catch (e) {} }
-const vozCalla = () => { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
+const vozOk = () => { if (mudo()) return false; try { if (EMB && parent.MS_VOCES === false) return false; } catch (e) {} try { return localStorage.getItem('MSGAME_VOCES') !== '0'; } catch (e) { return true; } };
+function voz(t, partes) { try { if (!t || !vozOk()) return; try { speechSynthesis.cancel(); } catch (e) {} window.MVOZ && MVOZ.di(LG, partes || t); } catch (e) {} }   /* v52.15 · solo la voz de Mevi (audios por huella); sin audio, silencio */
+const vozCalla = () => { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} try { window.MVOZ && MVOZ.calla(); } catch (e) {} };
 let M = null, FX = null; const TEMA = ['letra-358426', '«Video Game Music» · maksymmalko · Pixabay'];   /* v38.4 · música propia del concurso */
 function au() { if (!window.MSAudio) return false; MSAudio.mudo = mudo; MSAudio.despierta(); return true; }
 function musica(q) { if (!au()) return; if (q === 'empieza') { if (M) M.para(.3); M = MSAudio.musica('../packs/musica/' + TEMA[0] + '/'); M.empieza(); } else if (q === 'final') { if (M) M.final(); } else if (q === 'para') { if (M) M.para(.8); } }

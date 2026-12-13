@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.15
+TV SHOW: LETRA A LETRA, LA CLAVE y EL GRAN SHOW suenan con la voz oficial de Mevi (1.380 audios en es, en y ca; 240 definiciones, palabras y frases de la clave, presentaciones de bloque). Sin audio de Mevi (preguntas propias, OpenTDB, frases con nombre) no suena nada: ya no entra la voz del navegador. El catalán deja de estar mudo en estos tres concursos. Créditos de voz como en VERDAD O MENTIRA.
+
 ## v52.14
 OnRide MADMINE (BETA): la música se oye por encima de los efectos (efectos más bajos y música algo más alta, con un bajón breve de la música solo en la explosión). La explosión de la dinamita ahora se ve y se oye: fogonazo, bola de fuego, humo oscuro que sube, onda de choque, brasas, luz naranja, cámara temblando y un gran BOOM grave con eco y cola. El monstruo acuático de la caverna se rehace con malla suave (caballito de mar de luz: piel azul con puntitos luminosos, cresta y filamentos con la punta encendida, ojos dorados) y asoma por el lado izquierdo mirándote. A la salida de la mina, pistoleros del Oeste (los de WESTERN) disparan desde la izquierda; los topos de la derecha llevan fusil o pistola y nos cubren; de vez en cuando una bala furtiva golpea el metal de la vagoneta con chispas y rebote sonoro.
 
