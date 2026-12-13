@@ -1,7 +1,16 @@
 # MSGAME · historial de cambios
 
-## v52.27
+## v52.30
 - OnRide VULKAN: barril TNT con la mecha libre (se quitan barriles y cajas de su tramo): salpicadura de lava a 30 m, la mecha arde mientras pasas y revienta el barril; guacamayo que acompaña sin saltos ni parpadeo (posición interpolada); fiesta en la playa a la izquierda de la estación (hoguera con llamas, troncos, piedras, brasas y cuatro antorchas) con crepitar sintético que suena en la estación de salida y al llegar
+
+## v52.29
+- OnRide MEVI SKY: el castillo de cuento se sustituye por un palacio de fantasía de colores vivos (alas amarilla y roja, torre del reloj de tejado rojo, torres con cúpulas, almenas, puerta de arco de herradura, ventanas apuntadas) sobre una cima rocosa; las banderas y cometas siguen en lo alto de sus torres.
+
+## v52.28
+- OnRide MEVI SKY: pulido de las bases de las islas (sin costura de sombreado vertical, columnas redondas en la isla alargada).
+
+## v52.27
+- OnRide MEVI SKY: las bases de las islas flotantes se veían como cáscaras huecas (la malla estaba del revés y solo se veía el interior); ahora son roca maciza con costillas verticales, columnas de roca colgando por debajo, raíces y lianas, y las islas grandes tienen una cascada que cae del borde a las nubes.
 
 ## v52.26
 - OnRide (todos los viajes): la música arranca con un reloj propio desde que existe el motor, sin esperar al primer fotograma con el mundo cargando; y los scripts de música y VULKAN llevan versión nueva en la URL (el service worker servía la copia vieja una vez más: de ahí «me sale 52.6» y «la música no suena al empezar»)
