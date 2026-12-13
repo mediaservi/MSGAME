@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="../lib/msxr.js?v=40.5"></script>
+<script src="../lib/msxr.js?v=52.3"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OnRide Lab · MSGAME</title>
@@ -189,6 +189,24 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 .esp-codigo{margin-top:.6em;color:var(--tenue);font-size:clamp(13px,1vw,16px)}
 .esp-codigo b{font-family:ui-monospace,monospace;font-weight:400;color:#7dff9a;letter-spacing:.2em;font-size:1.25em;text-shadow:0 0 6px rgba(125,255,154,.6)}
 #capaExport textarea{width:100%;min-height:180px;border-radius:10px;border:1px solid var(--borde);background:#06120a;color:#7dff9a;font:13px/1.4 ui-monospace,monospace;padding:.7em;resize:vertical}
+/* MSGAME v52.3 · menú en móvil vertical: ni un píxel fuera de pantalla y márgenes iguales a izquierda y derecha. Cabecera = logo (con sitio para el ✕ de la consola) + una fila de herramientas que ocupa todo el ancho; la rejilla nunca es más ancha que su caja. */
+.app{grid-template-columns:minmax(0,1fr)}header,main{min-width:0}
+.rejilla{grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(150px,17vw,250px)),1fr))}
+@media (orientation:portrait) and (max-width:900px){
+  header{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
+  body.emb header{padding-left:max(12px,env(safe-area-inset-left))}
+  body.emb header .logo{margin-left:52px}
+  header .logo{min-height:44px;justify-self:start}
+  .herr{margin:0;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.7fr);gap:8px}
+  .herr .btn{min-width:0;width:100%;justify-content:center;padding:.55em .4em}
+  .herr .btn.grande{grid-column:1/-1;order:-1;font-size:clamp(16px,4.6vw,20px)}
+  .herr .b-ver{order:0}.herr select.btn{width:100%!important;max-width:100%;text-overflow:ellipsis;padding-left:.5em;padding-right:.2em}
+  main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .rejilla{grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(150px,22vw,250px)),1fr))}
+}
+@media (orientation:portrait) and (max-width:700px){.rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* móvil apaisado: cabecera en una sola fila (logo + herramientas con solo iconos) para dejar sitio a la rejilla */
+@media (orientation:landscape) and (max-height:520px){header{flex-wrap:nowrap}.herr{flex-wrap:nowrap;min-width:0;gap:6px}.herr .btn span.t{display:none}.herr .btn{padding:.5em .75em}.herr select.btn{max-width:116px}header .logo{flex:none}}
 </style>
 </head>
 <body>
@@ -317,7 +335,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 if(N){var P=function(o){var c=o===undefined?new N():new N(o);CT.push(c);return c;};P.prototype=N.prototype;window.AudioContext=P;if(window.webkitAudioContext)window.webkitAudioContext=P;}
 if(A0){var Q=function(u){var a=u===undefined?new A0():new A0(u);AU.push(a);return a;};Q.prototype=A0.prototype;window.Audio=Q;}
 window.ORSON={ctx:CT,aud:AU};})();</script>
-<script src="onride-xr.js?v=49.1"></script><script src="onride-mundos.js?v=47.4"></script><script src="onride-vehiculos.js?v=52.3"></script><script src="onride-volcan.js?v=52.0"></script><script src="onride-madmine.js?v=52.3"></script><script src="onride-mevisky.js?v=52.0"></script><script src="onride-wildwaters.js?v=52.0"></script><script src="onride-cybertrip.js?v=52.0"></script><script src="onride-holidayworld.js?v=52.0"></script><script src="onride-microcoaster.js?v=52.1"></script><script src="onride-microcoaster-desayuno.js?v=52.1"></script><script src="onride-microcoaster-taller.js?v=52.1"></script><script src="onride-microcoaster-escritorio.js?v=52.1"></script><script src="onride-musica.js?v=50.6"></script><script src="onride-estacion.js?v=52.3"></script><script src="onride-rendimiento.js?v=47.4"></script>
+<script src="onride-xr.js?v=52.3"></script><script src="onride-mundos.js?v=52.3"></script><script src="onride-vehiculos.js?v=52.3"></script><script src="onride-volcan.js?v=52.3"></script><script src="onride-madmine.js?v=52.3"></script><script src="onride-mevisky.js?v=52.0"></script><script src="onride-wildwaters.js?v=52.3"></script><script src="onride-cybertrip.js?v=52.3"></script><script src="onride-holidayworld.js?v=52.0"></script><script src="onride-microcoaster.js?v=52.1"></script><script src="onride-microcoaster-desayuno.js?v=52.1"></script><script src="onride-microcoaster-taller.js?v=52.1"></script><script src="onride-microcoaster-escritorio.js?v=52.1"></script><script src="onride-musica.js?v=52.3"></script><script src="onride-estacion.js?v=52.3"></script><script src="onride-rendimiento.js?v=47.4"></script>
 
 <script>
 'use strict';

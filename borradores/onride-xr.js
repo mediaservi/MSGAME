@@ -32,7 +32,7 @@
     return { S, tx };
   }
   const ORXR = {
-    soporta() { try { return navigator.xr && navigator.xr.isSessionSupported ? navigator.xr.isSessionSupported('immersive-vr').then(ok => { if (ok) three().catch(() => {}); return ok; }).catch(() => false) : Promise.resolve(false); } catch (e) { return Promise.resolve(false); } },   /* v38.5 · si hay gafas, three.js se carga ya, para que entrar sea inmediato */
+    soporta() { try { return (window.MSXR && MSXR.soporta ? MSXR.soporta() : navigator.xr && navigator.xr.isSessionSupported ? navigator.xr.isSessionSupported('immersive-vr') : Promise.resolve(false)).then(ok => { if (ok) three().catch(() => {}); return ok; }).catch(() => false); } catch (e) { return Promise.resolve(false); } },   /* v52.3 · usa la detección de MSXR (un móvil normal no cuenta como gafas; ?gafas=1 fuerza); v38.5 · si hay gafas, three.js se carga ya, para que entrar sea inmediato */
     /* en la pantalla: la vista desde dentro, arrastrando para mirar (para el ojo izquierdo en los formatos 3D) */
     async ventana(caja, video, f) { await three(); const T = THREE, { S, tx } = escena(video, f), cam = new T.PerspectiveCamera(75, 1, .1, 200), R = new T.WebGLRenderer({ antialias: true });
       cam.layers.enable(1); R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); if (T.sRGBEncoding) R.outputEncoding = T.sRGBEncoding; caja.innerHTML = ''; caja.appendChild(R.domElement); R.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none;cursor:grab';
