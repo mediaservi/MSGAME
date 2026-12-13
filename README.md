@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.44 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.45 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.44)
+## Cambios de la versión actual (v52.45)
 
-- Mevi recomienda (v52.44): cuando recomienda un juego, su carátula aparece apoyada encima del monitor, junto al cubo de Rubik, con un destello mientras habla; al pulsarla se abre el juego. Ya no brilla la caja en la estantería, así que puede recomendar juegos que no estén en ella (puesto comodín). Arreglo: las chispas del destello daban error por un comentario mal cerrado.
+- Mevi recomienda (v52.45): cuando recomienda un juego, su carátula aparece apoyada encima del monitor, junto al cubo de Rubik, con un destello mientras habla; al pulsarla se abre el juego. Ya no brilla la caja en la estantería, así que puede recomendar juegos que no estén en ella (puesto comodín). Arreglo: las chispas del destello daban error por un comentario mal cerrado.
+- Sala 3D: reparto PREMIUM de las estanterías. Las dos primeras filas de cada lado (I1–I8 y D1–D8) llevan los títulos principales: los 6 viajes de ONRIDE LAB, SHRINK RALLY y ONRIDE LAB genérica a la izquierda; MEVILAND, WONDERWALK, TV SHOW, EK CHUAH, PUNTERÍA, PALOTERAPIA, ENCESTA y LA FORTUNA a la derecha. Debajo, el resto (PLOP!, DIANA, KRAZYGOLF, LA PARED, TRACA, RUNAS, BOLERA, LUCKY DUCK, GRAFFER, SHATEKI, CITY RUNNER). Posiciones fake (tapadas por mesa, teléfono o Mevi): I13, I15, I16, D13 (DUSTY RUN), D14.
 - WONDERWALK (v52.43): el monitor de la home, cuando Mevi lo recomienda, enseña un paseo por el castillo (la misma imagen de la promoción, `juegos/demo/walk.mp4`, 640×480, 8 s, 113 KB) en lugar del prado. La v52.41 (cambio del fondo de la sala) se deshace.
 - SHRINK RALLY (v52.42): el viaje que era MICROCOASTER ya lleva su nombre y su carátula (con BETA) en el menú de OnRide y en una balda de la sala.
 - WONDERWALK (v52.41): en la sala, el monitor donde Mevi presenta el juego enseña un trozo del castillo (la misma imagen de la promoción) en lugar de la carátula desenfocada.

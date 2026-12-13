@@ -1,7 +1,10 @@
 # MSGAME · historial de cambios
 
-## v52.44
+## v52.45
 - Home: la recomendación de Mevi ya no hace brillar la caja en la estantería: su carátula (la del propio juego o variante recomendada) aparece apoyada sobre el monitor, centrada junto al cubo de Rubik, con destello mientras habla; clicable, abre el juego. Usa las recomendaciones ya grabadas (MEVI_REC/MEVI_TGT), sin regrabar. Un viaje de ONRIDE recomendado sin caja propia abre ese viaje. Arreglo: las chispas del destello fallaban por un comentario que se comía una línea.
+
+## v52.44
+- Sala 3D: reparto PREMIUM de las estanterías. Las dos primeras filas de cada lado (I1–I8 y D1–D8) llevan los títulos principales: los 6 viajes de ONRIDE LAB, SHRINK RALLY y ONRIDE LAB genérica a la izquierda; MEVILAND, WONDERWALK, TV SHOW, EK CHUAH, PUNTERÍA, PALOTERAPIA, ENCESTA y LA FORTUNA a la derecha. Debajo, el resto (PLOP!, DIANA, KRAZYGOLF, LA PARED, TRACA, RUNAS, BOLERA, LUCKY DUCK, GRAFFER, SHATEKI, CITY RUNNER). Posiciones fake (tapadas por mesa, teléfono o Mevi): I13, I15, I16, D13 (DUSTY RUN), D14.
 
 ## v52.43
 - WONDERWALK: el vídeo del monitor de la home (`juegos/demo/walk.mp4`) pasa de un prado a un paseo lento por el castillo de la promoción (640×480, 8 s, sin audio). Se deshace la v52.41, que había cambiado otra imagen (`juegos/wonderwalk.webp`).
