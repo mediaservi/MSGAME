@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.25
+- OnRide VULKAN: justo antes del reventón del falso final hay un barril de dinamita con «TNT» estampado como un sello negro antiguo sobre madera vieja; una salpicadura de lava enciende su mecha, la chispa corre por el suelo mientras pasas y la mecha es la que revienta el barril. Los bailarines y músicos de luau conservan el color de su cara (ojos, cejas y boca): antes salían manchados.
+
 ## v52.24
 - OnRide VULKAN: sobre raíl suenan los audios de tren de Josep (el «ta-tac» sintético de la rodadura baja a un rumor de fondo y sus juntas se espacian), drums de transición a 0,65 y el primer tema se precarga para que la música tiki suene desde el segundo 0; se quita el ukelele ambiente de la salida para que no se pise con la música.
 
