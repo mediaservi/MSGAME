@@ -2,8 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.69 · **Licencia:** [GPL-3.0](LICENSE)
-
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.73 · **Licencia:** [GPL-3.0](LICENSE)
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
 - Hasta 4 jugadores con el móvil como mando (sin instalar nada), o con ratón, teclado, pantalla táctil, mando de la tele, la mano o el cuerpo ante la cámara.
@@ -12,7 +11,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.69)
+## Cambios de la versión actual (v52.73)
+- Sala 3D: Mevi recomienda UN juego una sola vez cada ronda (antes las «estrella» repetían: EK CHUAH ×4, WONDERWALK ×4…). Baraja de 39 frases, una por juego/viaje, mezclada al cargar. Frases nuevas (es/en/ca) para los 6 viajes de ONRIDE LAB, SHRINK RALLY, PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, BURBUJAS y LETRA A LETRA/LA CLAVE/EL GRAN SHOW; EK CHUAH invita a la selva maya con sus guías Eduardo y Naomi. Las frases nuevas salen sin voz hasta que se graben (solo bocadillo).
+- Gafas VR: guarda anti doble toque (no se abren dos pantallas a la vez).
+- Puerta de publicación `fuentes/regresion/`: regresión de las peticiones de Josep y coherencia de versiones antes de cada subida a main.
 - MADMINE: raíl del pozo apoyado (viga a la pared cada 3 m) con comprobación automática de apoyos; monstruo dentro del agua y sin campana (v52.64).
 - MADMINE: el monstruo del agua sale del agua en su sitio (dentro del agua) y se quita la campana.
 - Estanterías llenas (v52.62): la sala no deja huecos, con variantes de carátula y repetidos espaciados.
