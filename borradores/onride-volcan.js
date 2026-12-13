@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '52.23';
+  const VER = '52.24';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -222,7 +222,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
     const tono = (o) => { const t = A.currentTime, os = A.createOscillator(), g = A.createGain(), pp = pan(o.ref || 3); pon(pp, o.p[0], o.p[1], o.p[2]); os.type = 'sine'; os.frequency.setValueAtTime(o.f, t); if (o.f2) os.frequency.exponentialRampToValueAtTime(o.f2, t + o.dur * .3); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.vol, t + (o.at || .005)); g.gain.exponentialRampToValueAtTime(.0006, t + o.dur); os.connect(g); sal(g, pp, o.rev === undefined ? 1.2 : o.rev); os.start(t); os.stop(t + o.dur + .05); };
     const oye = (px, py, pz, fx, fy, fz, ux, uy, uz) => { const l = A.listener; if (l.positionX) { const t = A.currentTime; l.positionX.setValueAtTime(px, t); l.positionY.setValueAtTime(py, t); l.positionZ.setValueAtTime(pz, t); l.forwardX.setValueAtTime(fx, t); l.forwardY.setValueAtTime(fy, t); l.forwardZ.setValueAtTime(fz, t); l.upX.setValueAtTime(ux, t); l.upY.setValueAtTime(uy, t); l.upZ.setValueAtTime(uz, t); } else { l.setPosition(px, py, pz); l.setOrientation(fx, fy, fz, ux, uy, uz); } };
     /* v52.3 · rodadura común (ORMUNDOS.rodadura): rumor de ruedas, «ta-tac» de las juntas, chirrido en curva, gravilla de la isla y tablones del puente; sale por el mismo bus M */
-    const rod = window.ORMUNDOS && ORMUNDOS.rodadura ? ORMUNDOS.rodadura(A, M, { tipo: 'madera', nivel: 1.7, junta: 1.8, rev: envio }) : null;
+    const rod = window.ORMUNDOS && ORMUNDOS.rodadura ? ORMUNDOS.rodadura(A, M, { tipo: 'madera', nivel: .2, junta: 40, rev: envio }) : null;
     return { A, rod, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, pos, .46) : null, nb, br, pan, pon, capa, vol, golpe, bum, blup, tono, oye, carga, toca, capaM, libre(k) { envio.gain.setTargetAtTime(1 - k * .93, A.currentTime, .35); }, sala(k) { gL.gain.setTargetAtTime(.75 * k, A.currentTime, .5); gC.gain.setTargetAtTime(.55 * (1 - k * .6), A.currentTime, .5); },
       para() { try { M.gain.setTargetAtTime(0, A.currentTime, .12); setTimeout(() => { try { A.close(); } catch (e) {} }, 500); } catch (e) {} } }; }
 

@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.23 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.24 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.23)
+## Cambios de la versión actual (v52.24)
 
-- OnRide VULKAN (aprobado): 10 criaturas de Hawái en calidad (nēnē, foca monje, honu, ʻiʻiwi, humuhumu, ballena jorobada, ʻōhiʻa lehua, espada de plata, araña de cara feliz, pueo), cangrejos nuevos, mariposas repartidas, paneles tiki y bailarines de luau en la estación, sonido real de tren y grava, ríos y centro de lava, explosiones del volcán y golpes de drums en los cambios de tema
+- OnRide VULKAN: la rodadura usa los audios de tren de Josep (se baja el «ta-tac» sintético), los 3 golpes de drums suenan más fuertes entre canciones y la música tiki de la estación se descarga antes para sonar desde el primer momento (se quita el ukelele ambiente de la salida)
+- (v52.23) OnRide VULKAN (aprobado): 10 criaturas de Hawái en calidad (nēnē, foca monje, honu, ʻiʻiwi, humuhumu, ballena jorobada, ʻōhiʻa lehua, espada de plata, araña de cara feliz, pueo), cangrejos nuevos, mariposas repartidas, paneles tiki y bailarines de luau en la estación, sonido real de tren y grava, ríos y centro de lava, explosiones del volcán y golpes de drums en los cambios de tema
 - (v52.6) PUNTERÍA HAUNTED (y ZOMBIELAND): los relámpagos ahora suenan, con trueno sintetizado que acompaña a cada destello.
 - (v52.4) Actualización automática: el modo sin conexión borra las copias de versiones anteriores al actualizarse, para que nadie vea contenido antiguo.
 - (v52.3) OnRide (BETA): MADMINE con gran salto espectacular (rampa, vuelo, lava, aterrizaje), dinamita que pasa de topo en topo con explosión y empujón, ascensor con aspas fijadas, murciélagos y voz propia por topo, logo nuevo y vagoneta de 2 filas; VULKAN, MEVI SKY y CYBERTRIP con 2.ª fila (selector Primera/Segunda fila); jugador y Mevi siempre en la primera por defecto; semáforo común rehecho; brazos y manos del operador bien riggeados; el globo del niño Héctor pasa a Mevi; ruedas sobre raíl, gravilla y chirridos audibles, cadena más baja que la música, FX de tramo cortados y música de estación al llegar; GAFAS VR solo en gafas reales y menú sin cortes en móvil.

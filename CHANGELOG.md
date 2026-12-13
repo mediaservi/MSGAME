@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.24
+- OnRide VULKAN: sobre raíl suenan los audios de tren de Josep (el «ta-tac» sintético de la rodadura baja a un rumor de fondo y sus juntas se espacian), drums de transición a 0,65 y el primer tema se precarga para que la música tiki suene desde el segundo 0; se quita el ukelele ambiente de la salida para que no se pise con la música.
+
 ## v52.23
 - OnRide VULKAN: diez criaturas de Hawái en calidad repartidas por el recorrido y que solo se dibujan de cerca; cangrejos de malla suave y mariposas repartidas; estación con 24 paneles de celosía cerámica en bambú quemado y cuatro bailarines de luau (hula, falda de hojas, ukelele, percusión) más un grupo de hula en la playa; sonido de tren sobre raíl y de grava al descarrilar, ríos de lava donde tocan, lava-flow en el centro del volcán, explosiones del volcán y 3 golpes de drums en los cambios de tema. Esta versión de main lleva solo lo de VULKAN; el resto de novedades siguen en beta.
 
