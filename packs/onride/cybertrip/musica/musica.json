@@ -281,5 +281,17 @@
    "o": "buzón FX"
   }
  ],
- "manual": true
+ "manual": true,
+ "llegada": {
+  "lazo": [
+   15.1319,
+   66.5571
+  ],
+  "f": "durante.m4a",
+  "dur": 66.5571,
+  "t": "Synth Runner",
+  "a": "Dimmysad",
+  "inicio": 0,
+  "vol": 0.8
+ }
 }

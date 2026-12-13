@@ -23,11 +23,11 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '50.7';
-  /* radio de las ruedas (m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
+  const VER = '52.3';
+  /* radio de las ruedas (m), separación entre la 1.ª y la 2.ª fila en los vehículos que la tienen (fila2, m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
   const INFO = {
-    madmine: { r: .19, env: [0x7a6a58, 0xc9a37a, 0x2a1d14, 0xffd9a0] },
-    volcan: { r: .33, env: [0x6aa6d8, 0xf2d6a8, 0x3a2a1a, 0xfff0d0] },
+    madmine: { r: .19, fila2: .66, env: [0x7a6a58, 0xc9a37a, 0x2a1d14, 0xffd9a0] },
+    volcan: { r: .33, fila2: .62, env: [0x6aa6d8, 0xf2d6a8, 0x3a2a1a, 0xfff0d0] },
     wildwaters: { r: .09, env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
     cybertrip: { r: .31, env: [0x08021c, 0x5a1a8a, 0x05000f, 0x38e6ff], env2: 0xff2d95 },
     mevisky: { r: .15, env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] },
@@ -65,7 +65,12 @@
       gl.scene.updateMatrixWorld(true);
       gl.scene.children.slice().forEach(o => { if (o.isMesh) { geos.push(o.geometry); if (o.geometry.attributes.uv) o.geometry.setAttribute('uv2', o.geometry.attributes.uv); const esC = /^cristal/.test(o.name); o.material = esC ? cri : mat; o.frustumCulled = false; if (esC) o.renderOrder = 2; G.add(o); if (!esC) pz[o.name] = o; } else pts[o.name] = o.position.clone(); });
       delete pz[id];
-      U.id = id; U.mat = mat; U.cristal = cri; U.piezas = pz; U.ojo = pts.ojo || new T.Vector3(.27, 0, 0); U.mevi = pts.mevi || new T.Vector3(-.27, -.69, .165); U.agarre = pts.agarre || new T.Vector3(0, -.43, -.36); U.agarreMevi = pts.agarre_mevi || U.agarre;
+      /* v52.3 · fila 2: quien viaja (y Mevi) se sienta en la 2.ª fila del vehículo. El origen sigue siendo el ojo, así que el vehículo entero retrocede fila2 metros respecto a él;
+         ojo y mevi quedan donde estaban (son relativos al asiento) y el agarre pasa a ser el del respaldo de la 1.ª fila (agarre2 / agarre_mevi2) si el modelo lo trae. U.fila = 1 | 2 */
+      const fl = (op.fila || ORMUNDOS.fila) == 2 && inf.fila2 ? inf.fila2 : 0;
+      if (fl) { Object.keys(pts).forEach(n => { if (!/^(ojo|mevi|agarre\w*)$/.test(n)) pts[n].z -= fl; }); G.children.forEach(o => { o.position.z -= fl; });
+        if (pts.agarre2) pts.agarre = pts.agarre2; if (pts.agarre_mevi2) pts.agarre_mevi = pts.agarre_mevi2; }
+      U.id = id; U.fila = fl ? 2 : 1; U.mat = mat; U.cristal = cri; U.piezas = pz; U.ojo = pts.ojo || new T.Vector3(.27, 0, 0); U.mevi = pts.mevi || new T.Vector3(-.27, -.69, .165); U.agarre = pts.agarre || new T.Vector3(0, -.43, -.36); U.agarreMevi = pts.agarre_mevi || U.agarre;
       U.focos = ['foco_i', 'foco_d'].map(n => pts[n]).filter(Boolean); U.ruedas = Object.keys(pz).filter(n => /^rueda\d/.test(n)).sort().map(n => pz[n]);
       U.helice = pz.helice || null; U.ala = pz.ala || null; U.escMevi = .62;
       const llamas = Object.keys(pz).filter(n => /^llama\d/.test(n)).map(n => pz[n]); let t = 0, fa = 0, fv = 0;
@@ -126,5 +131,5 @@
       U.quita = () => { if (G.parent) G.parent.remove(G); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); mts.forEach(m => m.dispose()); };
       return G; })(); }
 
-  ORMUNDOS.vehiculo = vehiculo; ORMUNDOS.vehiculos = Object.keys(INFO);
+  ORMUNDOS.vehiculo = vehiculo; ORMUNDOS.vehiculos = Object.keys(INFO); ORMUNDOS.dosFilas = Object.keys(INFO).filter(k => INFO[k].fila2);   /* ORMUNDOS.fila = 1 | 2 (o op.fila al montar el vehículo): fila en la que se sienta quien viaja */
 })();

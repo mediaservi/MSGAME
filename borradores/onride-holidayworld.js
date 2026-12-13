@@ -359,6 +359,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
       let mus = null, iMus = 0, tMus = 0, conMusica = !window.ORMUSICA;   /* con la emisora de OnRide sonando, la caja de música propia calla */
       const X = { A, nota, soplo, set musica(v) { conMusica = v; },
         fx(n, p, v, vel) { const b = BUF[n]; if (!b) return; const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = vel || 1; g.gain.value = v === undefined ? .5 : v; s.connect(g); g.connect(pan(p)); s.start(); },
+        fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, sal, .5) : null,   /* v52.3 · en la estación final solo suena la música */
         precargaVoz(L) { FIESTAS.forEach(f => pideVoz(f.id, L)); },
         voz(id, L) { this.callaVoz(); const mia = {}; vozS = mia; pideVoz(id, L).then(b => { if (!b || vozS !== mia || A.state !== 'running') return; const s = A.createBufferSource(); s.buffer = b; s.connect(gVoz); s.start(A.currentTime + .7); mia.s = s; }); },
         callaVoz() { if (vozS && vozS.s) try { vozS.s.stop(); } catch (e) {} vozS = null; },
@@ -490,7 +491,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
         const ac = dt > 0 ? cl((est.v - vAnt) / dt, -12, 12) : 0; vAnt = est.v;
         if (VEH) { const u = VEH.userData; u.avanza(dv, est.v); if (u.mat) u.mat.emissiveIntensity = 1 + uB.x * .6; }
         if (MS) { MS.bote = 0; MS.inclina = cl(-ac * .05, -.4, .45); } if (MV) { MV.avanza(dt); if (MS) MS.posa(dt); }
-        PERG.tic(dt === 0 ? 1 : dv || 0, s); if (SN) { SN.tic(dv, corre ? est.v : 0, ci > .5, !!PERG.activo); } sAnt = s; },
+        PERG.tic(dt === 0 ? 1 : dv || 0, s); if (SN) { if (SN.fin) SN.fin(acabado); SN.tic(dv, corre ? est.v : 0, ci > .5, !!PERG.activo); } sAnt = s; },
       recentra(a) { yaw = a; },
       quita() { fin = true; if (elCv) { elCv.removeEventListener('pointerdown', elPd); elCv.removeEventListener('pointerup', elPu); } removeEventListener('keydown', elKd); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (VEH) try { VEH.userData.quita(); } catch (e) {}
         S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); if (m.map) m.map.dispose(); if (m.normalMap) m.normalMap.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };

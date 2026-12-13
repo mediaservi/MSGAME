@@ -24,7 +24,7 @@
   const N = window.AudioContext || window.webkitAudioContext; if (!N || window.ORBUS) return;
   /* niveles medidos el 08-12 (RMS en 5 tramos de cada viaje): los efectos quedan de 6 a 16 dB por debajo de la música; la estación recupera el nivel que tenía antes */
   const NIVEL = { musica: 1, menu: 1, estacion: 1.6, viaje: .6 };
-  const FIJO = { 'onride-madmine.js': .45, 'onride-mevisky.js': .45, 'onride-holidayworld.js': 2.5 };   /* por archivo del viaje: MADMINE y MEVI SKY tenían tramos a 4 dB de la música; HOLIDAY WORLD quedaba 20 dB por debajo */
+  const FIJO = { 'onride-madmine.js': .30, 'onride-mevisky.js': .36, 'onride-holidayworld.js': 2.5, 'onride-wildwaters.js': .38, 'onride-cybertrip.js': .36 };   /* v52.3 · pasada de mezcla (13-12): ruedas, cadena, grava y efectos del viaje a 8-12 dB de la música a velocidad media (medido en el audio real; antes: -1 a -7 dB) */   /* por archivo del viaje: MADMINE y MEVI SKY tenían tramos a 4 dB de la música; HOLIDAY WORLD quedaba 20 dB por debajo */
   const HP = 100, TECHO = -1.5;
   const lista = [];
   /* quién crea el contexto: el primer onride-*.js de la pila que no sea este */
@@ -74,7 +74,7 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
   let VIVO = null;   /* el motor que está sonando (solo uno a la vez) */
 
-  const VERM = '52.0';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
+  const VERM = '52.3';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
   const json = u => fetch(u + (u.indexOf('?') < 0 ? '?v=' + VERM : '')).then(r => r.ok ? r.json() : null).catch(() => null);
   const BUF = new Map();
   function buffer(u) { if (!BUF.has(u)) BUF.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })
@@ -111,6 +111,7 @@
     let G = guion(), dUlt = dur();
 
     const voces = new Set(); let tema = null, temaPieza = null, capas = new Map(), tPrev = -1, aPrev = 0, parado = false;
+    let llV = null;   /* v52.3 · tema de la ESTACIÓN FINAL (cfg.llegada): entra con fundido suave poco antes de llegar y sigue en bucle hasta «otra vez» o salir */
     function voz(b, p, off, cuando, vol, fundeEn, loop, mus) { const s = A.createBufferSource(), g = A.createGain(); s.buffer = b;
       if (loop) { s.loop = true; const lz = p.lazo || [0, b.duration]; s.loopStart = Math.min(lz[0], b.duration - .05); s.loopEnd = Math.min(lz[1], b.duration);
         if (off >= s.loopEnd) off = s.loopStart + (off - s.loopStart) % Math.max(.05, s.loopEnd - s.loopStart); }
@@ -118,7 +119,7 @@
       g.gain.value = fundeEn ? 0 : vol; if (fundeEn) { g.gain.setValueAtTime(0, cuando); g.gain.linearRampToValueAtTime(vol, cuando + fundeEn); }
       s.connect(g); g.connect(mus ? salM : sal); s.start(cuando, Math.max(0, off)); const v = { s, g, f: p.f }; voces.add(v); s.onended = () => voces.delete(v); return v; }
     function calla(v, f) { if (!v) return; const n = A.currentTime; try { v.g.gain.cancelScheduledValues(n); v.g.gain.setValueAtTime(v.g.gain.value, n); v.g.gain.linearRampToValueAtTime(0, n + f); v.s.stop(n + f + .05); } catch (e) {} }
-    function callaTodo(f) { voces.forEach(v => calla(v, f)); tema = null; temaPieza = null; capas = new Map(); }
+    function callaTodo(f) { voces.forEach(v => calla(v, f)); tema = null; temaPieza = null; capas = new Map(); llV = null; }
 
     /* qué pieza toca en el instante t */
     const toca = t => { let x = null; for (const g of G) if (g.ini <= t + 1e-3) x = g; return x; };
@@ -151,20 +152,30 @@
         else if (!dentro && v) { if (v !== 'cargando') calla(v, XA); capas.delete(i); } });
       if (!salto && tPrev >= 0) (cfg.fx || []).forEach(f => { const e = T(f.en); if (e != null && tPrev < e && t >= e) buffer(url(f)).then(b => { if (!parado && b) voz(b, f, 0, A.currentTime, f.vol != null ? f.vol : .8, 0, false); }); }); }
 
+    /* v52.3 · ESTACIÓN FINAL (Josep 13-12: «al llegar debe sonar solo la música estilo estación»): los efectos de tramo los corta ORMUNDOS.finSonido; aquí la música.
+       cfg.llegada = { f, lazo, dur, vol?, inicio? }: el tema de la estación, que entra con fundido de XL s empezando XL·.66 s antes de llegar (sobre la cola del outro) y se queda en bucle
+       con el viaje parado (también tras 'ended'). Si el viaje ya acaba en un tema en bucle (VULKAN: estacion.m4a) no hace falta. «Otra vez», retroceso o salir lo callan (callaTodo / quita). */
+    const XL = 3;
+    function llegadaOn(t, d) { const L = cfg.llegada; if (!L || llV || parado || !isFinite(+ctrl.duration) || t < d - XL * .66) return; const tk = llV = { cargando: 1 };
+      buffer(url(L)).then(b => { if (llV !== tk) return; if (parado || !b) { llV = null; return; }
+        const v = llV = voz(b, L, L.inicio != null ? L.inicio : (L.lazo ? L.lazo[0] : 0), A.currentTime + .02, L.vol != null ? L.vol : .8, XL, true, true); if (v) v.s.addEventListener('ended', () => { if (llV === v) llV = null; }); }); }
+
     /* prepara lo primero que va a sonar y luego el resto, sin bloquear */
-    const orden = [cfg.intro, cfg.durante].concat(cfg.tramos || [], [cfg.outro], cfg.amb || [], cfg.fx || [], cfg.zonas ? Object.keys(cfg.zonas).reduce((a, k) => a.concat([cfg.zonas[k]], cfg.zonas[k].amb || [], cfg.zonas[k].una || []), []) : []).filter(p => p && p.f);
+    const orden = [cfg.intro, cfg.durante].concat(cfg.tramos || [], [cfg.outro, cfg.llegada], cfg.amb || [], cfg.fx || [], cfg.zonas ? Object.keys(cfg.zonas).reduce((a, k) => a.concat([cfg.zonas[k]], cfg.zonas[k].amb || [], cfg.zonas[k].una || []), []) : []).filter(p => p && p.f);
     orden.reduce((pr, p) => pr.then(() => buffer(url(p))), Promise.resolve());
 
     const M = {
       get info() { return { id, tema: temaPieza && temaPieza.p.f, programada: programada && programada.g.p.f, capas: [...capas.keys()].map(i => cfg.amb[i].f), voces: [...voces].map(v => v.f).join(','), ctx: A.state, t: +ctrl.currentTime || 0 }; },
       tic() { if (parado) return; const t = +ctrl.currentTime || 0, pausa = !!ctrl.paused && !ctrl.ended;
-        if (pausa) { if (A.state === 'running') A.suspend().catch(() => {}); return; }
+        if (pausa) { if (llV && llV.s && t < dur() - XL - .3) { const v = llV; llV = null; try { v.g.gain.cancelScheduledValues(A.currentTime); v.g.gain.value = 0; v.s.stop(); } catch (e) {} voces.delete(v); }   /* v52.3 · «otra vez» desde la estación final (el reloj vuelve atrás y el viaje espera en la pre-estación con el contexto suspendido): el tema de llegada se corta ya, no al reanudar */
+          if (A.state === 'running') A.suspend().catch(() => {}); return; }
         if (A.state === 'suspended') { A.resume().catch(() => {}); }
         if (A.state !== 'running') return;
         const d = dur(); if (Math.abs(d - dUlt) > .5) { dUlt = d; G = guion(); const igual = x => x && G.find(g => g.p === x.p) || null; temaPieza = igual(temaPieza); if (programada) programada.g = igual(programada.g) || programada.g; }   /* la duración llega cuando el viaje acaba de cargar: se recoloca el guion sin cortar lo que suena */
         /* salto (otra vez, centrar a mano el reloj…): se recoloca todo al instante */
         const dA = A.currentTime - aPrev; aPrev = A.currentTime; const salto = tPrev >= 0 && (t < tPrev - .3 || t > tPrev + Math.max(1.5, dA * 3 + .5));
         if (salto) { callaTodo(.25); programada = null; zonaAct = null; }
+        if (!cfg.zonas && t >= d - XL) llegadaOn(t, d);   /* v52.3 */
         if (ctrl.ended || t >= d - .01) { tPrev = t; return; }   /* al llegar, el final sigue sonando hasta acabar */
         if (cfg.zonas) { const zid = ctrl.zona, zp = cfg.zonas[zid]; if (zp && zid !== zonaAct) { zonaAct = zid; zonaT = t; const g = { p: zp, ini: t, loop: true }; pon(g, t, salto || tPrev < 0); zonaCapas(zp, t, salto || tPrev < 0); } tPrev = t; return; }
         const g = toca(t); if (g && g !== temaPieza) pon(g, t, salto || tPrev < 0);
