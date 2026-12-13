@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.23
+- OnRide VULKAN (BETA de pruebas): sonido del centro del volcán con el lava-flow elegido (los demás lazos de lava quedan de fondo) y el track de 3 drums cortado en tres golpes que se oyen en cada cambio de tema (30, 50, 65,5, 147 y 187 s).
+
 ## v52.22
 - **HOLIDAY WORLD (BETA)**: narraciones provisionales de las 8 fiestas del hilo de Cataluña (castanyada, tió, mona, Sant Jordi, Solsona, castells, falles y Patum) en es/en/ca; las voces están en una sola carpeta para poder cambiarlas.
 
