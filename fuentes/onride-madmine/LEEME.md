@@ -24,7 +24,7 @@ Los modelos y las texturas de origen son CC0 (Poly Haven) y no van al repositori
 
 ## Gálibo
 
-Nada del decorado puede entrar en la caja que barre la vagoneta (`GALIBO` en el motor: 1,2 m a cada lado, de 0,2 m bajo el raíl a 2,9 m sobre él, 1,1 m por detrás y 1,7 m por delante del asiento; en el salto, la caja sigue el arco).
+Nada del decorado puede entrar en la caja que barre la vagoneta (`GALIBO` en el motor: 1,2 m a cada lado, de 0,2 m bajo el raíl a 2,9 m sobre él, 1,5 m por detrás (v52.3: la segunda fila alarga la vagoneta; antes 1,1 m) y 1,7 m por delante del asiento; en el salto, la caja sigue el arco).
 
 - Al colocar cada pieza, las escenas llaman a `choca()` o `segLibre()` y la descartan si invade la caja. La consola dice cuántas se han descartado.
 - `galibo.js` es la comprobación final: se evalúa en la página con el viaje cargado (expuesto como `M`) y recorre todos los triángulos del decorado y del terreno, con un punto cada 35 cm. Tiene que devolver `res: {}`. Hay que pasarla cada vez que cambie la vía, el terreno o una escena.

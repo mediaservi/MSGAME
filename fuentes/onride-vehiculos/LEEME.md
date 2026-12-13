@@ -25,3 +25,13 @@ Cada vehículo es un guion de Blender (bpy 5.x, sin interfaz) que lo modela por 
 - Los vacíos `ojo`, `mevi`, `agarre`, `agarre_mevi`, `foco_i` y `foco_d` marcan los puntos que usa `ORMUNDOS.vehiculo` (borradores/onride-vehiculos.js).
 - El atlas da más superficie a lo que queda cerca de los ojos. El color lleva la luz de contacto ya multiplicada; ORM = oclusión, rugosidad y metal.
 - Gálibo de VULKAN: techo dentro de ±0,75 de ancho y +0,60 sobre los ojos.
+
+## v52.3 · MADMINE con dos filas
+
+Josep (13-12): «en la vagoneta caben 2 filas de asientos pero has puesto solo 1 y van sentados muy atrás, de tal forma que la vista se tapa con el frontal vacío». El `vehiculo.glb` de `madmine` de la v52.3 sale de **`madmine-dosfilas.py`** (solo numpy y scipy): parte del GLB de la v52.2 y lo reordena sin volver a hornear (se reutilizan el atlas y las UV, así que los `.ktx2` no cambian):
+
+- el frontal y el tren delantero se acercan 0,50 m a los ojos, y el frontal pierde su tablón alto (remate, asa interior y remaches bajan 19 cm): la vía se ve desde ~1,3 m;
+- los costados traseros se estiran 0,35 m, el arcón trasero se quita y la segunda fila es copia del banco (cojines de la derecha, espejados, con su tabla de respaldo); el tren trasero viaja con la trasera;
+- la primera fila, la barra, las bisagras, los ojos y los puntos `ojo`/`mevi`/`agarre`/`agarre_mevi` no cambian de sitio.
+
+Los guiones `madmine.py` y `lib.py` siguen generando la vagoneta de una fila: para regenerar la de la v52.3 hay que pasar después `madmine-dosfilas.py` (o portar sus cambios al guion cuando se vuelvan a tener las texturas CC0). El gálibo de MADMINE pasa a `atras: 1.5` (la trasera llega a 1,42 m del asiento).

@@ -1,3 +1,4 @@
+# v52.3: el GLB publicado lleva dos filas (ver madmine-dosfilas.py y LEEME.md); este guion genera la versión de una fila.
 # MADMINE · vagoneta de mina del Oeste: tablones con flejes de hierro oxidado, banco de cuero para dos, barra de regazo, faros, topes, ballestas, arcón, cuerda y faroles.
 import sys, math
 sys.path.insert(0, '/home/user/veh/src')
