@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.11
+- **CYBERTRIP (BETA)**: la pirotecnia de la costa y de la cima suena con las grabaciones «Cake Firework and Mortars» (tommylynn, Pixabay) que ya usa HOLIDAY WORLD, una por estallido y casi sin retardo, por el bus de sonido de OnRide.
+
 ## v52.10
 - **CYBERTRIP (BETA)**: se quitan los arcos rectos de pilonaje, las rayas de pista discontinuas y los carteles de «palos». Los sustituyen **flechas holograma** gruesas (dos chevrones con relleno tenue que corre y contorno de luz), de pie junto a la vía a 4,6-6,3 m del eje, en tandas de unas 5 en el lado izquierdo y luego en el derecho. Una sola llamada de dibujo.
 

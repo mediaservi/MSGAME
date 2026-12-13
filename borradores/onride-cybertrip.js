@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.10', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.11', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => { const f = () => (s = (s * 16807) % 2147483647) / 2147483647; f.g = () => s; f.p = v => { s = v; }; return f; };   /* g/p: guardar y devolver el estado, para añadir cosas sin mover el azar del resto */
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -1196,6 +1196,8 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
       /* v48 · grabaciones del Buzón FX (packs/onride/cybertrip/musica/): sustituyen a la síntesis en cuanto llegan; mientras, suena lo de antes */
       const GB = {}, GD = raiz + 'packs/onride/cybertrip/musica/'; [['laser', 'fx-laserzap'], ['humo', 'fx-humo'], ['vitores', 'fx-vitores'], ['gaviotas', 'fx-gaviotas'], ['robot1', 'fx-robot-1'], ['robot2', 'fx-robot-2'], ['robot3', 'fx-robot-3'], ['zumbido', 'fx-zumbido'], ['aerocoche', 'fx-aerocoche'], ['surtidor', 'fx-surtidor']]
         .forEach(q => fetch(GD + q[1] + '.m4a').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { if (b) GB[q[0]] = b; }).catch(() => {}));
+      /* v52.11 · pirotecnia: las 4 grabaciones «Cake Firework and Mortars» (tommylynn, Pixabay) que ya usa HOLIDAY WORLD (packs/onride/holidayworld/musica/fx-cohete-1…4.m4a), una por estallido y casi sin retardo */
+      [1, 2, 3, 4].forEach(k => fetch(raiz + 'packs/onride/holidayworld/musica/fx-cohete-' + k + '.m4a').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { if (b) GB['cohete' + k] = b; }).catch(() => {}));
       const gr = (n, vol, p, vel) => { const b = GB[n]; if (!b || A.state !== 'running') return false; const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = vel || 1; g.gain.value = vol; s.connect(g); pan(g, p); s.start(); return true; };
       const vr = () => .94 + Math.random() * .12;
       /* v52.3 · rodadura común (ORMUNDOS.rodadura, tipo neón): neumáticos sobre el asfalto de la calzada elevada, juntas de dilatación y chirrido en las curvas */
@@ -1205,7 +1207,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
         lanza() { nota(70, .16, 2.4, 'sawtooth', 620, 0); nota(35, .2, 2.6, 'sine', 90, 0); soplo(2.8, 250, 5200, .2, 0); }, zumbido(p) { if (gr('zumbido', .3, p, vr())) return; nota(190, .035, .7, 'square', 300, p); nota(285, .02, .7, 'sawtooth', 240, p); },
         rugido(p) { nota(62, .16, 2.6, 'sawtooth', 128, p); nota(93, .1, 2.6, 'sawtooth', 61, p); nota(420, .03, 1.6, 'sine', 1400, p, .3); soplo(2.6, 200, 1500, .14, p); }, portal() { nota(160, .09, 1.3, 'sine', 2600, 0); nota(240, .05, 1.3, 'triangle', 3200, 0, .08); soplo(1.6, 500, 7000, .14, 0); },
         salto(p) { nota(1180, .05, .9, 'sine', 0, p); nota(1770, .03, .7, 'sine', 0, p, .09); soplo(.5, 1800, 600, .07, p); }, vapor(p) { soplo(.7, 2600, 5200, .035, p, 0, 1.4); }, chisporroteo(p) { soplo(.06, 5200, 7000, .03, p, 0, 2); },
-        petardo(p, dist) { const t0 = Math.min(1.4, dist / 340), v = cl(26 / Math.max(30, dist), .03, .22); soplo(.9, 700, 90, v, p, t0, .5); soplo(.5, 4200, 2600, v * .35, p, t0 + .1, 1.5); }, fiesta() { [523, 659, 784, 1047, 1319].forEach((f, i) => nota(f, .05, .9, 'triangle', 0, -.3 + i * .15, i * .13)); },
+        petardo(p, dist) { const t0 = Math.min(.35, dist / 900), v = cl(26 / Math.max(30, dist), .03, .22), bf = GB['cohete' + (1 + Math.floor(Math.random() * 4))]; if (bf && A.state === 'running') { const s0 = A.createBufferSource(), g0 = A.createGain(); s0.buffer = bf; s0.playbackRate.value = .94 + Math.random() * .12; g0.gain.value = v * 1.5; s0.connect(g0); pan(g0, p); s0.start(A.currentTime + t0); return; } soplo(.9, 700, 90, v, p, t0, .5); soplo(.5, 4200, 2600, v * .35, p, t0 + .1, 1.5); }, fiesta() { [523, 659, 784, 1047, 1319].forEach((f, i) => nota(f, .05, .9, 'triangle', 0, -.3 + i * .15, i * .13)); },
         laser(p) { if (gr('laser', .3, p, .9 + Math.random() * .25)) return; const f = 1500 + Math.random() * 900; nota(f, .028, .16, 'sawtooth', f * .22, p); }, co2(p) { if (gr('humo', .6, p, vr())) return; soplo(1.2, 2600, 6200, .1, p, 0, .7); soplo(.5, 900, 2200, .06, p); }, confeti(p) { soplo(.1, 1400, 3200, .09, p, 0, 1.2); nota(880, .03, .12, 'triangle', 1500, p); },
         chapuzon(p) { soplo(.8, 1000, 260, .1, p, 0, .6); soplo(.5, 3200, 1600, .05, p, .08, 1.2); }, gaviota(p) { if (gr('gaviotas', .45, p, vr())) return; [0, .2, .38].forEach((d, i) => { nota(1350 - i * 60, .022, .16, 'sawtooth', 950, p, d); nota(2700 - i * 120, .008, .16, 'sine', 1900, p, d); }); },
         vitores(p) { if (gr('vitores', .7, p)) return; soplo(1.5, 600, 1500, .07, p - .3, 0, .7); soplo(1.3, 900, 2100, .06, p + .3, .15, .7); [520, 660, 580].forEach((f, i) => nota(f, .02, .35, 'triangle', f * 1.7, p + (i - 1) * .4, .1 + i * .12)); },
