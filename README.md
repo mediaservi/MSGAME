@@ -16,7 +16,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 
 TV SHOW: LETRA A LETRA, LA CLAVE y EL GRAN SHOW con la voz oficial de Mevi (1.380 audios; sin audio de Mevi, silencio).
 
-- (v52.14) OnRide MADMINE (BETA): música por encima de los efectos; explosión de la dinamita con fuego, humo, onda y gran BOOM; monstruo marino de malla suave por la izquierda; pistoleros del Oeste a la salida de la mina, topos con arma que nos cubren y balas furtivas que rebotan en la vagoneta con chispas.
+- (v52.15) OnRide MADMINE (BETA): música por encima de los efectos; explosión de la dinamita con fuego, humo, onda y gran BOOM; monstruo marino de malla suave por la izquierda; pistoleros del Oeste a la salida de la mina, topos con arma que nos cubren y balas furtivas que rebotan en la vagoneta con chispas.
 - (v52.13) CYBERTRIP: dragón de drones que serpentea, te embiste y se deshace en luces
 - (v52.12) CYBERTRIP (BETA): cuadro de mandos nuevo con radar, anillos, gráfica y velocímetro en vivo.
 - (v52.11) CYBERTRIP (BETA): la pirotecnia suena con las grabaciones de fuegos artificiales que ya teníamos, sincronizadas con cada estallido.

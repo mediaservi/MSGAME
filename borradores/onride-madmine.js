@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '52.14';
+  const VER = '52.15';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.5, delante: 1.7 };
@@ -104,7 +104,7 @@
     const golpe = (vol, f0, dur, pan) => { const t = A.currentTime, s = A.createBufferSource(); s.buffer = nb; const fl = A.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.value = f0; fl.Q.value = 1.4; const g = A.createGain(), p = A.createStereoPanner(); p.pan.value = cl(pan || 0, -1, 1);
       g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); s.connect(fl); fl.connect(g); g.connect(p); p.connect(M); s.start(t, Math.random()); s.stop(t + dur + .05); };
     /* v50.7 · trinquete de la subida: «clac» de chapa (ruido de 2-4 kHz, tonos metálicos sobre 400 Hz y un golpe seco de 200-300 Hz; nada por debajo de 150 Hz, que el altavoz pequeño no reproduce) y un «tac» flojo detrás; vel acelera el tono y sube el volumen */
-    const trinq = (vel, vol) => { const t = A.currentTime, k = .88 + Math.min(vel, 8) / 8 * .3, v = 0.150 * (vol || 1) * (.7 + Math.min(vel, 8) / 8 * .3);   /* v52.3 · el clac de la cadena sobresalía de la música (Josep 13-12): -6 dB */
+    const trinq = (vel, vol) => { const t = A.currentTime, k = .88 + Math.min(vel, 8) / 8 * .3, v = 0.055 * (vol || 1) * (.7 + Math.min(vel, 8) / 8 * .3);   /* v52.3 · el clac de la cadena sobresalía de la música (Josep 13-12): -6 dB */
       [[0, 1], [.052, .42]].forEach(h => { const t0 = t + h[0], w = h[1] * v, s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); s.buffer = nb; f.type = 'bandpass'; f.frequency.value = (h[0] ? 3100 : 2300) * k; f.Q.value = .8; g.gain.setValueAtTime(1.1 * w, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + .055); s.connect(f); f.connect(g); g.connect(M); s.start(t0, Math.random()); s.stop(t0 + .07);
         [[h[0] ? 1480 : 1090, .3, .06, 'triangle'], [h[0] ? 540 : 410, .5, .09, 'square'], [h[0] ? 270 : 215, .55, .07, 'sine']].forEach(q => { const o = A.createOscillator(), gg = A.createGain(); o.type = q[3]; o.frequency.setValueAtTime(q[0] * k, t0); o.frequency.exponentialRampToValueAtTime(q[0] * k * .8, t0 + q[2]); gg.gain.setValueAtTime(q[1] * w, t0); gg.gain.exponentialRampToValueAtTime(.0001, t0 + q[2]); o.connect(gg); gg.connect(M); o.start(t0); o.stop(t0 + q[2] + .02); }); }); };
     const engancha = () => { const t = A.currentTime; trinq(2, 1.8); [[0, 310, 0.250], [.09, 520, 0.200], [.17, 760, 0.150]].forEach(q => { const o = A.createOscillator(), g = A.createGain(); o.type = 'square'; o.frequency.setValueAtTime(q[1], t + q[0]); o.frequency.exponentialRampToValueAtTime(q[1] * .7, t + q[0] + .12); g.gain.setValueAtTime(q[2], t + q[0]); g.gain.exponentialRampToValueAtTime(.0001, t + q[0] + .14); o.connect(g); g.connect(M); o.start(t + q[0]); o.stop(t + q[0] + .16); }); };
@@ -183,8 +183,9 @@
       exR(t + .35, 2.8, 'lowpass', 900, 150, .3, .7 * v, .25, -.5); exR(t + .55, 2.8, 'lowpass', 900, 150, .3, .7 * v, .25, .5);   /* eco que vuelve de las paredes */
       for (let k = 0; k < 14; k++) exR(t + .2 + Math.random() * 1.6, .05, 'bandpass', 500 + Math.random() * 1500, 400, 1.5, (.35 + Math.random() * .4) * v, .002, Math.random() * 2 - 1); };    /* piedrecitas */
     /* v52.7 · TIROTEO: disparo (chasquido + cuerpo + retumbo; más apagado cuanto más lejos), rebote metálico de una bala en la vagoneta (campanilla de cuatro parciales + chasquido seco + silbido que se va) y zumbido de bala que pasa */
-    const disparo = (vol, pan, dist) => { const t = A.currentTime + .003, v = vol || 1, lp = cl(5200 - (dist || 0) * 55, 1300, 5200);
-      exR(t, .05, 'highpass', 2200, 2200, .7, 1.0 * v, .0008, pan); exR(t, .24, 'bandpass', lp, 360, .8, 1.5 * v, .001, pan); exR(t + .02, .55, 'lowpass', 520, 110, .5, .8 * v, .004, pan); exT(t, .16, 'triangle', 190, 65, .55 * v, .001, pan); };
+    const disparo = (vol, pan, dist) => { const t = A.currentTime + .003, v = (vol || 1) * 2.4, lp = cl(5200 - (dist || 0) * 55, 1300, 5200);
+      exR(t, .05, 'highpass', 2200, 2200, .7, 1.0 * v, .0008, pan); exR(t, .24, 'bandpass', lp, 360, .8, 1.5 * v, .001, pan); exR(t + .02, .55, 'lowpass', 520, 110, .5, .8 * v, .004, pan); exT(t, .16, 'triangle', 190, 65, .55 * v, .001, pan);
+      exR(t + .21, .4, 'bandpass', 1500, 380, .8, .5 * v, .01, -(pan || 0) * .6); exR(t + .43, .6, 'lowpass', 900, 200, .6, .26 * v, .03, (pan || 0) * .4); };   /* v52.15 · eco que rebota en la galería */
     const rebote = (vol, pan) => { const t = A.currentTime + .003, v = vol || 1; exR(t, .03, 'highpass', 3500, 3500, .7, 1.7 * v, .0006, pan);
       [[1750, 1, .6], [2630, .7, .45], [3920, .5, .32], [5400, .28, .22]].forEach(([f, k, d]) => exT(t, d, 'sine', f * 1.01, f * .985, .6 * k * v, .0008, pan));
       exT(t + .1, .5, 'sine', 3400, 1400, .14 * v, .02, pan); exR(t + .08, .35, 'bandpass', 4200, 1300, 3, .28 * v, .03, pan); };
@@ -418,13 +419,13 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         const libre = (a, b, i, ex) => { const n = Math.max(4, Math.ceil(a.distanceTo(b) / .3)); ex = ex === undefined ? 30 : ex; for (let k = 0; k <= n; k++) { pr.lerpVectors(a, b, k / n); if (R.galibo(pr, .2, [i - ex, i + ex])) return false; } return true; }; let ult = -9;
         props.suelo.forEach((gy, j) => { const i = j * 6; if (gy === null || i >= N || sinVia(i)) return; const p = P[i], z = R.zona[i], suelo = z === 3 ? Math.max(gy, R.mar - 3) : gy, h = p.y - .2 - suelo, ld = R.L[i].clone().setY(0).normalize(), l = lzDe(i);
           if (z === 2 && POZ) {       /* pozo: una viga hasta la pared y su jabalcón */
-            if (j % 2 || (E.vuelo && i * R.paso < E.vuelo.b + 26)) return; /* v52.6 · ni una viga cruza el hueco ni la vía justo tras el aterrizaje */ const out = new T.Vector3(p.x - POZ[0], 0, p.z - POZ[1]), r = out.length(); out.normalize(); const baja = .46 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35, pared = p.clone().addScaledVector(out, 17.2 - r).setY(p.y - baja), a0 = p.clone().addScaledVector(out, -1.0).setY(p.y - baja);
+            if (j % 2 || (E.vuelo && i * R.paso < E.vuelo.b + 26)) return; /* v52.6 · ni una viga cruza el hueco ni la vía justo tras el aterrizaje */ const out = new T.Vector3(p.x - POZ[0], 0, p.z - POZ[1]), r = out.length(); out.normalize(); const baja = .29 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35, pared = p.clone().addScaledVector(out, 17.2 - r).setY(p.y - baja), a0 = p.clone().addScaledVector(out, -1.0).setY(p.y - baja);
             if (libre(a0, pared, i, -1) && libre(p.clone().addScaledVector(out, .4).setY(p.y - baja - .12), pared.clone().setY(p.y - 3.4), i, -1)) { aV.viga(a0, pared, .24, .24, 1); aV.viga(p.clone().addScaledVector(out, .4).setY(p.y - baja - .12), pared.clone().setY(p.y - 3.4), .2, .2, 1); } return; }
           if (h < 1.5) {              /* balasto: un lomo de grava desde las traviesas hasta el suelo */
             if (z === 3 || h < -.6) return; const hh = Math.max(.12, h + .25), b0 = pos.length / 3; [[-1.05, 0], [1.05, 0], [1.05 + hh * 1.8, -hh - .1], [-1.05 - hh * 1.8, -hh - .1]].forEach(([x, y], k) => { const v = p.clone().addScaledVector(ld, x); v.y += y - .13; pos.push(v.x, v.y, v.z); { const fk = E.vuelo && s_(i) > E.vuelo.a - 34 && s_(i) < E.vuelo.a + 1 ? .68 : 1; col.push(fk, (k > 1 ? .68 : .9) * fk, (k > 1 ? .52 : .8) * fk); }   /* v52.6 · el balasto antes del salto, menos chillón (la losa naranja lisa) */ uv.push(x * .5, i * R.paso * .5 + (k > 1 ? .37 : 0)); lz.push(l[0], l[1], l[2]); });
             if (ult === j - 1) { const a = b0 - 4; idx.push(a, a + 1, b0, a + 1, b0 + 1, b0, a + 1, a + 2, b0 + 1, a + 2, b0 + 2, b0 + 1, a + 3, a, b0 + 3, a, b0, b0 + 3); } ult = j; return; }
           if (j % 2 || R.sinVia(s_(i) + 9) || R.sinVia(s_(i) - 9)) return;          /* caballetes cada 6 m: dos pies abiertos, riostras en aspa y travesaños */
-          const top = p.clone(); top.y -= .46 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35; let hecho = false;
+          const top = p.clone(); top.y -= .29 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35; let hecho = false;
           [-1, 1].forEach(s => { cab.copy(top).addScaledVector(ld, s * .78); pie.copy(top).addScaledVector(ld, s * (.78 + h * .09)); pie.y = suelo - .3; if (!libre(cab, pie, i)) return; aV.viga(cab, pie, .26, .26, 1); hecho = true; });
           if (hecho) { aV.viga(top.clone().addScaledVector(ld, -1.05), top.clone().addScaledVector(ld, 1.05), .22, .26, 1); for (let y = 3.2; y < h - .6; y += 3.6) { const a = top.clone().addScaledVector(ld, -(.78 + y * .09) - .12), b = top.clone().addScaledVector(ld, .78 + y * .09 + .12); a.y -= y; b.y -= y; if (libre(a, b, i)) aV.viga(a, b, .16, .2, 1);
               const c = top.clone().addScaledVector(ld, -(.78 + (y - 3.2) * .09)), d = top.clone().addScaledVector(ld, .78 + y * .09); c.y -= y - 3.2 + .3; d.y -= y; if (libre(c, d, i)) aV.viga(c, d, .12, .16, 1); } } });
@@ -508,7 +509,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         /* v50.7 · cadena: los eslabones corren a la velocidad de la vagoneta; el trinquete marca un «clac» por diente (1,2 m), así que su ritmo es la velocidad */
         if (CAD) { const cerc = st.s > CAD.s0 - 45 && st.s < CAD.s1 + 8, eng = st.s > CAD.sg - .4 && st.s < CAD.sh + .6; if (cerc !== CAD.on) { CAD.on = cerc; CAD.vis(cerc); } if (cerc) CAD.anima(pausa ? 0 : dt, st.v);
           GAN.visible = eng; if (eng && !CAD.eng && !pausa && SN) { SN.engancha(); dCad = 0; } CAD.eng = eng;
-          if (eng && !pausa && st.v > .2) { dCad += st.v * dt; if (dCad >= CAD.DIENTE) { dCad %= CAD.DIENTE; if (SN) SN.trinq(st.v, 1); } } if (SN) SN.cadena(eng && !pausa ? (0.035 + 0.025 * cl(st.v / 6, 0, 1)) : 0); }
+          if (eng && !pausa && st.v > .2) { dCad += st.v * dt; if (dCad >= CAD.DIENTE) { dCad %= CAD.DIENTE; if (SN) SN.trinq(st.v, 1); } } if (SN) SN.cadena(eng && !pausa ? (0.011 + 0.008 * cl(st.v / 6, 0, 1)) : 0); }
         /* aterrizajes */
         const V1 = R.vuelo, vh = (st.h - hAnt) / Math.max(dt, 1e-3), enVu = V1 && st.t > V1.tA - 1 && st.t < V1.tB + 1.7;
         /* v52.4 · el gran salto, por ESTADO del reloj (no por cruce entre dos fotogramas): suena aunque se salte con currentTime dentro de la ventana, no se repite al seguir en ella, se rearma al volver atrás («otra vez») y calla en pausa */
