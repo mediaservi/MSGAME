@@ -1748,5 +1748,20 @@
   "juegos": [
    "CITY RUNNER"
   ]
+ },
+ "acierto-tv": {
+  "archivo": "acierto-tv.mp3",
+  "dur": 1.34,
+  "autor": "floraphonic",
+  "titulo": "arcade-ui-18",
+  "id": "229517",
+  "origen": "Pixabay",
+  "etiquetas": [
+   "acierto",
+   "respuesta correcta"
+  ],
+  "juegos": [
+   "TV SHOW (VERDAD O MENTIRA, LETRA A LETRA, LA CLAVE, EL GRAN SHOW)"
+  ]
  }
 }

@@ -128,6 +128,7 @@ def escribe(dest, j):
     try:
         with open(os.path.join(dest, 'musica.json')) as f: ant = json.load(f)
         if ant.get('manual'): return   # v43.1 · tiempos puestos por el guion del propio viaje (WILD WATERS: fuentes/onride-wildwaters/musica.py)
+        if ant.get('llegada'): j['llegada'] = ant['llegada']   # v52.3 · tema de la estación final (onride-musica.js): se conserva
         for k in ('amb', 'fx'):
             extra = [e for e in ant.get(k, []) if e.get('o') == 'buzón FX']
             if extra: j[k] = [e for e in j.get(k, []) if e.get('o') != 'buzón FX'] + extra

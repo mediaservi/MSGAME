@@ -46,7 +46,7 @@
    "f": "amb-motor.m4a",
    "dur": 14.0,
    "desde": 0,
-   "hasta": null,
+   "hasta": -3,
    "vol": 0.6,
    "o": "buzón FX"
   }
@@ -94,5 +94,17 @@
    "vol": 0.5,
    "o": "buzón FX"
   }
- ]
+ ],
+ "llegada": {
+  "lazo": [
+   13.8126,
+   56.4793
+  ],
+  "f": "cafe.m4a",
+  "dur": 56.4793,
+  "t": "Morning Coffee",
+  "a": "Mickeyscat",
+  "inicio": 0,
+  "vol": 0.8
+ }
 }

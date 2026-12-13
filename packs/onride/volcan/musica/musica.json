@@ -53,7 +53,7 @@
    "f": "amb-selva.m4a",
    "dur": 47.5246,
    "desde": 147,
-   "hasta": null,
+   "hasta": "freno",
    "vol": 0.75
   },
   {
@@ -233,15 +233,15 @@
    "o": "buzón FX"
   },
   {
-   "f": "fx-explosion.m4a",
-   "dur": 2.913,
+   "f": "fx-expl-a.m4a",
+   "dur": 2.904,
    "en": "explosion",
-   "vol": 0.9,
+   "vol": 0.8,
    "o": "buzón FX"
   },
   {
-   "f": "fx-erupcion.m4a",
-   "dur": 15.073,
+   "f": "fx-expl-b.m4a",
+   "dur": 15.072,
    "en": "lanza+0.4",
    "vol": 0.75,
    "o": "buzón FX"
@@ -280,6 +280,78 @@
    "en": -3,
    "vol": 0.5,
    "o": "buzón FX"
+  },
+  {
+   "f": "fx-expl-c.m4a",
+   "dur": 12.288,
+   "en": "lanza+1.2",
+   "vol": 0.5
+  },
+  {
+   "f": "fx-drum-a.m4a",
+   "dur": 1.75,
+   "en": 29.15,
+   "vol": 0.65
+  },
+  {
+   "f": "fx-drum-c.m4a",
+   "dur": 1.64,
+   "en": 65.35,
+   "vol": 0.65
+  },
+  {
+   "f": "fx-drum-a.m4a",
+   "dur": 1.75,
+   "en": 146.35,
+   "vol": 0.65
+  },
+  {
+   "f": "fx-drum-b.m4a",
+   "dur": 1.25,
+   "en": 186.85,
+   "vol": 0.65
+  },
+  {
+   "f": "fx-clac.m4a",
+   "dur": 0.164,
+   "en": "salto",
+   "vol": 1.0
+  },
+  {
+   "f": "fx-rail-enganche.m4a",
+   "dur": 2.6,
+   "en": "salto.b+0.02",
+   "vol": 0.9
+  },
+  {
+   "f": "fx-clac.m4a",
+   "dur": 0.164,
+   "en": "salto.b",
+   "vol": 1.0
+  },
+  {
+   "f": "fx-clac.m4a",
+   "dur": 0.164,
+   "en": "salto.b+0.14",
+   "vol": 0.9
+  },
+  {
+   "f": "fx-clac.m4a",
+   "dur": 0.164,
+   "en": "salto.b+0.5",
+   "vol": 0.7
+  },
+  {
+   "f": "fx-chirrido.m4a",
+   "dur": 4.1,
+   "en": "descarrila",
+   "vol": 0.6
+  },
+  {
+   "f": "fx-erupcion.m4a",
+   "dur": 15.073,
+   "en": "lanza.b",
+   "vol": 0.6
   }
  ],
  "tramos": [
@@ -294,18 +366,6 @@
    "a": "VJGalaxy",
    "en": 30,
    "inicio": 13.78
-  },
-  {
-   "lazo": [
-    4,
-    60
-   ],
-   "f": "isla2.m4a",
-   "dur": 60.0,
-   "en": 50,
-   "inicio": 12,
-   "t": "Hawaii",
-   "a": "echobrainz"
   },
   {
    "lazo": [

@@ -19,8 +19,11 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.0', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
+  const VER = '52.39', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
+  /* v52.30 · cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a): golpes 3 · 2 · 1 a CTA s del primer y ¡YA! largo a DUR s; arranca en T0 */
+  const CTA = [0, 1.33, 2.67], DUR = 4.0, T0 = PRE - DUR;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  let HIJO = null;   /* v52.3 · Héctor (el niño de la cola) */
   let MEVI = null;   /* v50.7 · la Mevi sentada del viaje (la captura el envoltorio de ORMUNDOS.sientaMevi, abajo) */
   const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -66,7 +69,7 @@
     return PROM;
   }
   const logos = {};
-  const logoViaje = (raiz, n) => logos[n] || (logos[n] = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = raiz + 'packs/onride/logos/hd/' + n + '.webp?v=50.6'; }));
+  const logoViaje = (raiz, n) => logos[n] || (logos[n] = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = raiz + 'packs/onride/logos/hd/' + n + '.webp?v=52.3'; }));
   const AUD = {};
   const audio = (A, u) => AUD[u] || (AUD[u] = fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
     .then(ab => new Promise((ok, ko) => { const p = A.decodeAudioData(ab, ok, ko); if (p && p.then) p.then(ok, ko); })).catch(() => { delete AUD[u]; return null; }));
@@ -200,42 +203,66 @@
     const sem = new T.Group(); sem.position.copy(P(PL.semaforo[0], 0, PL.semaforo[1])); E.add(sem);
     const LUZ = [0xff2a1a, 0xffb21a, 0x2aff5a], lamp = [];
     let fuegos = [], campana = null, banderin = null, aros = [], pnl = null, holo = null, globos = null;
-    const hy = [2.35, 1.95, 1.55];   /* alturas de las tres luces sobre el andén */
+    const hy = [2.19, 1.9, 1.61];   /* v52.3 · alturas de los tres focos (rojo, ámbar, verde) dentro de la caja, 0,29 m entre centros */
     (function semaforo() { const e = tm.estilo, cara = new T.Group(); cara.position.set(s * .05, 0, 0); sem.add(cara);
-      const lente = (i, r, x, y, z, padre) => { const m = esf(r, mb(LUZ[i], { transparent: true, opacity: 1 }), x, y, z, padre || cara, 16); m.material.color.copy(K(LUZ[i])).multiplyScalar(.16); const g = brillo(LUZ[i], r * 9); g.position.set(x, y, z + r * .6); g.visible = false; (padre || cara).add(g); lamp.push({ m, g, c: K(LUZ[i]) }); };
-      if (e === 'tiki') { /* tótem tallado con las luces en los ojos y la boca, y dos antorchas arriba */
-        const tal = mm(0x8a5a30), pin = mb(0x2fc4a8), roj = mm(0xc8402a);
-        [[.26, .5, .25], [.3, .62, .87], [.27, .6, 1.47], [.32, .7, 2.12]].forEach(([r, h, y], k) => { cil(r * .92, r, h, k % 2 ? tal : mm(0x6e4424), 0, y, 0, cara, 12); });
-        caja(.62, .08, .2, roj, 0, 2.5, 0, cara); caja(.1, .3, .1, pin, -.28, 1.9, .2, cara); caja(.1, .3, .1, pin, .28, 1.9, .2, cara);
-        hy.forEach((y, i) => { tor(.17, .055, mm(0x3a2212), 0, y, .27, cara); for (let k = 0; k < 6; k++) { const an = k * TAU / 6; cono(.035, .14, mm(k % 2 ? 0xff7a2a : 0x2fc4a8), Math.cos(an) * .26, y + Math.sin(an) * .26, .27, cara, 0, an - Math.PI / 2); } lente(i, .12, 0, y, .31); });   /* v50.6 · cada luz, en un aro de madera con plumas de fuego, como un ojo del tótem */
-        cil(.46, .3, .34, mm(0xd9b877), 0, 2.38, 0, cara, 14); cil(.52, .46, .1, mm(0x6a4424), 0, 2.2, 0, cara, 14);   /* falda de paja y collar */
-        [.9, 1.5].forEach(y => tor(.33, .035, mm(0xd9b877), 0, y, 0, cara, Math.PI / 2, 14)); [-1, 1].forEach(k => cono(.06, .5, mb(k > 0 ? 0xff5a3c : 0x2fc4a8), k * .17, 3.0, 0, cara, 0, -k * .3)); cono(.08, .6, mb(0xffc23a), 0, 3.15, 0, cara);   /* cuerdas de bambú y plumas */
-        [-.32, .32].forEach(x => { cil(.03, .035, .55, mm(0xd9b877), x, 2.75, 0, cara, 8); const f = brillo(0xff8a2a, .5); f.position.set(x, 3.08, 0); cara.add(f); fuegos.push(f); }); }
-      else if (e === 'mina') { /* poste de madera con travesaño, tres faroles de minero colgados y una campana */
-        cil(.09, .11, 3.0, mm(0x6a4a2c), 0, 1.5, 0, cara, 8); caja(.9, .1, .12, mm(0x6a4a2c), 0, 2.7, 0, cara);
-        for (let q = 0; q < 6; q++) cil(.1, .1, .22, mm(q % 2 ? 0xffd23a : 0x2a2a2e), 0, .11 + q * .22, 0, cara, 8); [-1, 1].forEach(k => { const pa = new T.Vector3(k * .1, 2.6, .02), pb = new T.Vector3(k * .45, 2.95, .02); tubo(pa, pb, .018, mm(0x6a6a70), cara); cono(.07, .2, mm(0x8a8a90), k * .45, 2.98, .02, cara, 0, -k * 1.2); });   /* v50.6 · franjas de peligro y picos cruzados */
-        hy.forEach((y, i) => { tubo(new T.Vector3(0, y + .2, .16), new T.Vector3(0, 2.7, .08), .012, mm(0x2a2a2a), cara); cil(.2, .2, .04, mm(0x3a3a3e), 0, y + .2, .16, cara, 12); cil(.2, .2, .04, mm(0x3a3a3e), 0, y - .2, .16, cara, 12); tor(.19, .015, mm(0x6a6a70), 0, y, .16, cara, Math.PI / 2, 14); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([u, v]) => cil(.014, .014, .36, mm(0x2a2a2a), u * .16, y, .16 + v * .13, cara, 4)); lente(i, .13, 0, y, .24); });
-        const cam = new T.Mesh(geo(new T.CylinderGeometry(.06, .16, .2, 12, 1, true)), mm(0xd8a030, { side: T.DoubleSide })); cam.position.set(.38, 2.52, 0); cara.add(cam); campana = cam; }
-      else if (e === 'barco') { /* farola de puerto con franjas rojas y blancas, faroles de latón y banderín */
-        cil(.09, .11, 3.0, mm(0x8a5a32), 0, 1.5, 0, cara, 10); [.35, .5, .65, 2.9].forEach(y => tor(.115, .028, mm(0xd8c08a), 0, y, 0, cara, Math.PI / 2, 12)); tor(.2, .05, mm(0xd8c08a), .1, .12, .2, cara, Math.PI / 2, 14); tor(.15, .05, mm(0xd8c08a), .1, .2, .22, cara, Math.PI / 2, 14);   /* v50.6 · mástil de madera con vueltas de cuerda y un rollo de cable al pie */
-        cil(.03, .03, .8, mm(0x8a5a32), 0, 3.0, 0, cara, 6); const ban = new T.Mesh(geo(new T.PlaneGeometry(.5, .28)), mm(0x1fb5c0, { side: T.DoubleSide })); ban.position.set(s * .25, 3.25, 0); cara.add(ban); banderin = ban;
-        hy.forEach((y, i) => { caja(.05, .05, .3, mm(0x8a5a32), 0, y + .3, .16, cara); tubo(new T.Vector3(0, y + .3, .3), new T.Vector3(0, y + .17, .3), .012, mm(0xd8c08a), cara); const fl = esf(.17, mm(0xe8d8b0), 0, y, .3, cara, 12); fl.scale.set(1, 1.15, 1); cil(.06, .17, .1, mm(0x8a6a28), 0, y + .2, .3, cara, 10); cil(.1, .06, .06, mm(0x8a6a28), 0, y - .19, .3, cara, 10); lente(i, .12, 0, y, .3); });   /* farolillos de papel colgando de la madera */ }
-      else if (e === 'neon') { /* monolito negro con tres aros de neón */
-        caja(.42, 2.9, .3, mm(0x15162a), 0, 1.45, 0, cara); caja(.46, .04, .34, mb(0x38e6ff), 0, 2.88, 0, cara); caja(.46, .04, .34, mb(0xff2d95), 0, .04, 0, cara);
-        hy.forEach((y, i) => { const ar = new T.Mesh(geo(new T.TorusGeometry(.17, .026, 8, 28)), mb(LUZ[i])); ar.position.set(0, y, .16); cara.add(ar); lente(i, .13, 0, y, .16); aros.push(ar); });
-        [-.21, .21].forEach((x, k) => caja(.016, 2.9, .016, mb(k ? 0xff2d95 : 0x38e6ff), x, 1.45, .16, cara)); caja(.3, .018, .016, mb(0xb02ae0), 0, 2.2, .165, cara); caja(.3, .018, .016, mb(0xb02ae0), 0, 1.75, .165, cara);   /* v50.6 · filos de neón y rejillas holográficas */
-        holo = new T.Group(); holo.position.set(0, 3.15, 0); cara.add(holo); const oct = new T.Mesh(geo(new T.OctahedronGeometry(.2)), mb(0x38e6ff, { wireframe: true })); holo.add(oct); const oc2 = new T.Mesh(geo(new T.OctahedronGeometry(.12)), mb(0xff2d95, { wireframe: true })); holo.add(oc2); const hg = brillo(0x38e6ff, 1.0); hg.position.set(0, 3.15, 0); cara.add(hg);
-        [-1, 1].forEach(k => caja(.02, .02, .5, mb(0x38e6ff), k * .22, .05, .3, cara)); }
-      else if (e === 'cielo') { /* poste de caramelo con tres globos que se encienden y una nube arriba */
-        for (let k = 0; k < 8; k++) cil(.06, .06, .33, mm(k % 2 ? 0xffffff : 0xff8fb1), 0, .165 + k * .33, 0, cara, 12);
-        [[0, 2.85, 0, .3], [.22, 2.78, 0, .22], [-.22, 2.8, 0, .2]].forEach(([x, y, z, r]) => esf(r, mm(0xffffff), x, y, z, cara, 14));
-        hy.forEach((y, i) => { tubo(new T.Vector3(0, y, 0), new T.Vector3(s * .08, y, .22), .01, mm(0xffffff), cara); [[-.2, -.05, .05], [.2, -.08, .02], [0, -.17, .08], [-.12, .13, -.02], [.14, .14, .04]].forEach(q => esf(.1, mm(0xffffff), s * .08 + q[0], y + q[1], .28 + q[2], cara, 10)); lente(i, .15, s * .08, y, .36); });   /* v50.6 · cada luz, entre nubecitas */
-        globos = new T.Group(); globos.position.set(0, 0, 0); cara.add(globos); [[.0, 3.35, 0xff8fb1], [.28, 3.2, 0x8fd6ff], [-.28, 3.25, 0xffd36b], [.1, 3.55, 0xb9f28f]].forEach(q => { tubo(new T.Vector3(0, 2.95, 0), new T.Vector3(q[0] * 1.2 - s * .85, q[1] - .17, 0), .006, mm(0xffffff), globos); const gb = esf(.17, mm(q[2]), q[0] * 1.2 - s * .85, q[1], 0, globos, 14);   /* v52.1 · el racimo se ata al poste pero flota a un lado: ya no tapa «WELCOME BACK!» del panel */ gb.scale.set(1, 1.18, 1); }); }
-      else { /* fiesta: poste torcido con tres calabazas talladas y una estrella */
-        cil(.07, .1, 3.0, mm(0x2a2238), 0, 1.5, 0, cara, 7); esf(.14, mb(0xfff1a0), 0, 3.1, 0, cara, 5);
-        hy.forEach((y, i) => { const cal = esf(.2, mm(0xff7a1a), 0, y, .14, cara, 12); cal.scale.set(1.15, .85, 1); cil(.02, .03, .08, mm(0x3f8a3a), 0, y + .2, .14, cara, 6); [-1, 1].forEach(k => { const oj = caja(.07, .07, .02, mb(0x120a1a), k * .08, y + .05, .335, cara); oj.rotation.z = Math.PI / 4; }); caja(.16, .03, .02, mb(0x120a1a), 0, y - .09, .335, cara); lente(i, .07, 0, y - .01, .3); });   /* v50.6 · calabazas talladas con la luz dentro */
-        [-.55, .55].forEach(k => { tubo(new T.Vector3(0, 2.7, 0), new T.Vector3(k, 2.95, 0), .022, mm(0x15101c), cara); cil(.07, .05, .04, mm(0x15101c), k, 2.97, 0, cara, 8); cil(.03, .03, .22, mm(0xf4ecd0), k, 3.09, 0, cara, 8); const f = brillo(0xff9a3a, .4); f.position.set(k, 3.26, 0); cara.add(f); fuegos.push(f); });   /* velas en los brazos de hierro */
-        for (let k = -2; k <= 2; k++) cono(.045, .3, mm(0x15101c), k * .11, 3.25 - Math.abs(k) * .06, 0, cara); cil(.03, .03, .2, mm(0xf4ecd0), 0, 3.3, 0, cara, 8); { const f = brillo(0xff9a3a, .5); f.position.set(0, 3.5, 0); cara.add(f); fuegos.push(f); }   /* corona de lanzas góticas y vela central */ }
+      const lente = (i, r, x, y, z, padre) => { const m = esf(r, mb(LUZ[i], { transparent: true, opacity: 1 }), x, y, z, padre || cara, 16); m.scale.z = .6; m.material.color.copy(K(LUZ[i])).multiplyScalar(.2); const g = brillo(LUZ[i], r * 8); g.position.set(x, y, z + .12); g.visible = false; (padre || cara).add(g); lamp.push({ m, g, c: K(LUZ[i]) }); };
+      /* v52.3 · CUERPO COMÚN de semáforo (Josep: «mal construido»): peana, poste, caja de 0,36 × 1,04 m con TRES focos alineados (rojo arriba, ámbar en medio, verde abajo),
+         cada uno con su aro, su fondo negro y su visera propia (media caña encima), y dos abrazaderas que sujetan la caja al poste. Los focos no los tapa nada: lo demás va por encima o a los lados. */
+      const CY = 1.9, BW = .36, BH = 1.04, BD = .2, BZ = .115, FZ = BZ + BD / 2, TOP = CY + BH / 2, negro = mb(0x07070a);
+      const cuerpo = o => {
+        cil(.3, .34, .1, o.mBase, 0, .05, 0, cara, o.nb || 16); cil(.2, .27, .14, o.mBase2 || o.mBase, 0, .17, 0, cara, o.nb || 16); cil(.1, .15, .1, o.mBase, 0, .29, 0, cara, o.nb || 16);   /* peana escalonada */
+        cil(.05, .06, TOP - .34, o.mP, 0, .34 + (TOP - .34) / 2, 0, cara, o.np || 10);   /* poste hasta lo alto de la caja */
+        caja(BW, BH, BD, o.mC, 0, CY, BZ, cara);
+        [CY - .5, CY + .47].forEach(y => { caja(BW + .03, .045, .3, o.mBand, 0, y, .08, cara); if (o.rem) [-1, 1].forEach(k => esf(.014, o.rem, k * .13, y, .232, cara, 6)); });   /* abrazaderas: rodean la caja y el poste */
+        hy.forEach((y, i) => { const fd = cil(.115, .115, .012, negro, 0, y, FZ + .004, cara, 20); fd.rotation.x = Math.PI / 2;
+          const ar = o.neon ? new T.Mesh(geo(new T.TorusGeometry(.125, .02, 8, 28)), mb(LUZ[i])) : new T.Mesh(geo(new T.TorusGeometry(.115, .02, 8, 24)), o.mBis); ar.position.set(0, y, FZ + .008); cara.add(ar); if (o.neon) aros.push(ar);
+          lente(i, .095, 0, y, FZ + .002);
+          const vi = new T.Mesh(geo(new T.CylinderGeometry(.13, .13, .17, 16, 1, true, Math.PI / 2, Math.PI)), o.mV); vi.rotation.x = Math.PI / 2; vi.position.set(0, y + .004, FZ + .075); cara.add(vi); });   /* viseras: media caña sobre cada foco */
+      };
+      const D = { side: T.DoubleSide };
+      if (e === 'tiki') { /* poste de madera tallada con bandas de ratán, cabezal con tiki, plumas y puntas a los lados */
+        const rat = mm(0xd9b877), tal = mm(0x6e4424), osc = mm(0x2a1608), pin = [mm(0x2fc4a8), mm(0xff7a2a), mm(0xffc23a), mm(0xc8402a)];
+        cuerpo({ mBase: mm(0x5a3418), mBase2: mm(0x4a2a14), mP: mm(0x4a2a14), mC: mm(0x3a2010), mBand: rat, mBis: mm(0x1c0e06), mV: mm(0x7a4a26, D), nb: 12, np: 8 });
+        tor(.27, .025, rat, 0, .2, 0, cara, Math.PI / 2, 14); [.55, .8, 1.05, 1.25].forEach((y, k) => tor(.062, .014, k % 2 ? osc : rat, 0, y, 0, cara, Math.PI / 2, 10));   /* anillos tallados y cuerda en el poste */
+        caja(.4, .3, .26, tal, 0, TOP + .15, BZ, cara); caja(.34, .05, .04, mm(0xc8402a), 0, TOP + .22, FZ + .04, cara);   /* cabezal con frente roja */
+        [-1, 1].forEach(k => { caja(.07, .06, .03, mb(0xfff1c0), k * .09, TOP + .175, FZ + .035, cara); caja(.03, .03, .03, mb(0x140a04), k * .09, TOP + .175, FZ + .05, cara); caja(.04, .12, .08, tal, k * .22, TOP + .15, BZ, cara); cono(.045, .34, pin[k > 0 ? 0 : 1], k * .27, TOP + .2, BZ, cara, 0, -k * 1.1); });   /* ojos, orejas y puntas laterales */
+        caja(.05, .09, .06, tal, 0, TOP + .13, FZ + .05, cara); caja(.2, .06, .03, mb(0x140a04), 0, TOP + .065, FZ + .04, cara); [-.06, 0, .06].forEach(x => caja(.03, .035, .03, mb(0xf4ecd0), x, TOP + .07, FZ + .05, cara));   /* nariz, boca y dientes */
+        caja(.46, .04, .3, pin[0], 0, TOP + .32, BZ, cara); for (let k = -2; k <= 2; k++) cono(.04, .3 - Math.abs(k) * .04, pin[(k + 2) % 4], k * .09, TOP + .49 - Math.abs(k) * .02, BZ, cara, 0, -k * .2); }   /* diadema de plumas, por encima de todo */
+      else if (e === 'mina') { /* hierro oxidado y madera de mina: remaches, franjas de peligro, picos cruzados, farol y campana */
+        const fe = mm(0x7a4a2a), fe2 = mm(0x2a2a2e), mad = mm(0x6a4a2c), lat = mm(0xb88a3a);
+        cuerpo({ mBase: mad, mBase2: mm(0x5a3a22), mP: fe, mC: mm(0x4a3426), mBand: fe2, mBis: lat, mV: mm(0x8a4a24, D), rem: lat, nb: 8, np: 8 });
+        for (let q = 0; q < 6; q++) cil(.066, .066, .1, q % 2 ? mm(0xffd23a) : fe2, 0, .45 + q * .1, 0, cara, 8);   /* franjas de peligro */
+        caja(.5, .06, .1, mad, 0, TOP + .03, BZ, cara); [-1, 1].forEach(k => { tubo(new T.Vector3(-k * .2, TOP + .08, BZ), new T.Vector3(k * .22, TOP + .5, BZ), .018, mad, cara); caja(.2, .04, .04, mm(0x8a8a90), k * .22, TOP + .5, BZ, cara).rotation.z = k * .5; });   /* picos cruzados */
+        tubo(new T.Vector3(BW / 2, 2.25, BZ), new T.Vector3(.3, 2.25, BZ), .014, fe2, cara); tubo(new T.Vector3(.3, 2.25, BZ), new T.Vector3(.3, 2.12, BZ), .008, fe2, cara);   /* farol de minero colgado de un brazo, a la derecha */
+        cil(.07, .05, .02, lat, .3, 2.11, BZ, cara, 8); cil(.045, .045, .12, mb(0xffc060), .3, 2.04, BZ, cara, 8); cil(.07, .07, .02, lat, .3, 1.97, BZ, cara, 8); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([u, v]) => cil(.006, .006, .14, fe2, .3 + u * .05, 2.04, BZ + v * .05, cara, 4));
+        { const f = brillo(0xff9a3a, .45); f.position.set(.3, 2.04, BZ); cara.add(f); fuegos.push(f); }
+        tubo(new T.Vector3(-BW / 2, 2.25, BZ), new T.Vector3(-.3, 2.25, BZ), .014, fe2, cara);
+        }   /* v52.63 · sin campana (Josep: en MADMINE no) */
+      else if (e === 'barco') { /* mástil de bambú y madera con vueltas de cuerda, salvavidas y banderín */
+        const mad = mm(0x8a5a32), cue = mm(0xd8c08a), lat = mm(0x8a6a28);
+        cuerpo({ mBase: mm(0x6a4424), mBase2: mad, mP: mm(0xcfae62), mC: mad, mBand: cue, mBis: lat, mV: mm(0x1fb5c0, D), nb: 12 });
+        [.55, .85, 1.15].forEach(y => tor(.058, .012, mm(0x9a7a32), 0, y, 0, cara, Math.PI / 2, 10)); tor(.2, .05, cue, .1, .43, .12, cara, Math.PI / 2, 14); tor(.15, .05, cue, .1, .5, .13, cara, Math.PI / 2, 14);   /* nudos de bambú y rollo de cabo */
+        tor(.14, .045, mm(0xe8322e), 0, .95, .1, cara, 0, 16); for (let k = 0; k < 4; k++) { const an = k * Math.PI / 2; caja(.06, .09, .1, mm(0xffffff), Math.cos(an) * .14, .95 + Math.sin(an) * .14, .1, cara); }   /* salvavidas */
+        cil(.02, .02, .5, mad, 0, TOP + .25, BZ, cara, 6); const ban = new T.Mesh(geo(new T.PlaneGeometry(.45, .26)), mm(0x1fb5c0, { side: T.DoubleSide })); ban.position.set(s * .25, TOP + .4, BZ); cara.add(ban); banderin = ban; }
+      else if (e === 'neon') { /* caja negra con filos de neón y aros que se encienden; holograma encima */
+        const nc = mb(0x38e6ff), nm = mb(0xff2d95);
+        cuerpo({ mBase: mm(0x15162a), mBase2: mm(0x1e1f3a), mP: mm(0x15162a), mC: mm(0x15162a), mBand: mm(0x2a2a50), mBis: null, mV: mm(0x1e1f3a, D), neon: true, nb: 6, np: 8 });
+        tor(.3, .012, nm, 0, .1, 0, cara, Math.PI / 2, 6); caja(.01, TOP - .4, .01, nc, 0, .4 + (TOP - .4) / 2, .06, cara);   /* aro de neón en la peana y filo en el poste */
+        [-1, 1].forEach(k => { caja(.012, BH, .012, k > 0 ? nm : nc, k * BW / 2, CY, FZ, cara); caja(.4, .018, .02, k > 0 ? nm : nc, 0, k > 0 ? CY - BH / 2 : TOP, FZ, cara); });
+        holo = new T.Group(); holo.position.set(0, TOP + .3, BZ); cara.add(holo); const oct = new T.Mesh(geo(new T.OctahedronGeometry(.16)), mb(0x38e6ff, { wireframe: true })); holo.add(oct); const oc2 = new T.Mesh(geo(new T.OctahedronGeometry(.1)), mb(0xff2d95, { wireframe: true })); holo.add(oc2); const hg = brillo(0x38e6ff, .8); hg.position.set(0, TOP + .3, BZ); cara.add(hg); }
+      else if (e === 'cielo') { /* poste de caramelo, caja blanca con viseras rosas, nubes en la peana y arriba, y un racimo de globos atado al cabezal */
+        const bl = mm(0xffffff), ro = mm(0xff8fb1);
+        cuerpo({ mBase: ro, mBase2: mm(0xfff7fb), mP: bl, mC: mm(0xfff7fb), mBand: mm(0xffd36b), mBis: mm(0x8fd6ff), mV: mm(0xff8fb1, D), nb: 14, np: 12 });
+        for (let k = 0; k < 6; k++) cil(.056, .056, .16, ro, 0, .5 + k * .32, 0, cara, 12);   /* franjas de caramelo */
+        [[-.2, .3, .16], [.2, .3, .15], [0, .36, .18]].forEach(q => esf(q[2], bl, q[0], q[1] - .1, .12, cara, 12));   /* nubecitas al pie */
+        [[0, 0, .17], [.17, -.03, .13], [-.17, -.03, .13]].forEach(q => esf(q[2], bl, q[0], TOP + .15 + q[1], BZ, cara, 12));   /* nube sobre la caja */
+        globos = new T.Group(); cara.add(globos); [[.0, 3.35, 0xff8fb1], [.28, 3.2, 0x8fd6ff], [-.28, 3.25, 0xffd36b], [.1, 3.55, 0xb9f28f]].forEach(q => { tubo(new T.Vector3(0, TOP + .3, BZ), new T.Vector3(q[0] * 1.2 - s * .85, q[1] - .17, 0), .006, bl, globos); const gb = esf(.17, mm(q[2]), q[0] * 1.2 - s * .85, q[1], 0, globos, 14);   /* el racimo se ata al cabezal pero flota a un lado: no tapa el panel */ gb.scale.set(1, 1.18, 1); }); }
+      else { /* fiesta: hierro negro, caja morada con aros naranjas, calabaza tallada de remate y velas en los brazos */
+        const fe = mm(0x15101c), nar = mm(0xff7a1a), cre = mm(0xf4ecd0);
+        cuerpo({ mBase: mm(0x3a3048), mBase2: mm(0x2a2238), mP: mm(0x2a2238), mC: mm(0x241c32), mBand: fe, mBis: nar, mV: mm(0x3a2a5a, D), rem: nar, nb: 8, np: 8 });
+        const cal = esf(.2, nar, 0, TOP + .22, BZ, cara, 14); cal.scale.set(1.15, .85, 1); cil(.025, .035, .08, mm(0x3f8a3a), 0, TOP + .4, BZ, cara, 6);   /* calabaza de remate */
+        [-1, 1].forEach(k => { const oj = caja(.07, .07, .02, mb(0x120a1a), k * .08, TOP + .26, BZ + .19, cara); oj.rotation.z = Math.PI / 4; }); caja(.16, .03, .02, mb(0x120a1a), 0, TOP + .15, BZ + .19, cara);
+        [-1, 1].forEach(k => { tubo(new T.Vector3(k * BW / 2, 2.3, BZ), new T.Vector3(k * .42, 2.55, BZ), .02, fe, cara); cil(.06, .045, .04, fe, k * .42, 2.56, BZ, cara, 8); cil(.03, .03, .2, cre, k * .42, 2.68, BZ, cara, 8); const f = brillo(0xff9a3a, .4); f.position.set(k * .42, 2.88, BZ); cara.add(f); fuegos.push(f); }); }   /* velas en los brazos de hierro */
       /* panel con el texto encima */
       const pz = lienzo(512, 192); pnl = pz; const pm = cartel(1.45, .54, pz, sem, s * .4, 3.4, .02, 0); pm.material.side = T.FrontSide; pz.m = pm.material;
       caja(1.52, .61, .06, sty.base, s * .4, 3.4, -.03, sem); })();
@@ -287,6 +314,54 @@
       bo.quaternion.slerp(Q3, cl(w, 0, 1)); bo.updateMatrixWorld(true); }
     function gira(bo, eje, ang) { if (!bo || !ang) return; bo.getWorldQuaternion(Q2); bo.parent.getWorldQuaternion(Q3).invert(); Q1.setFromAxisAngle(eje, ang).multiply(Q2); bo.quaternion.copy(Q3.multiply(Q1)); bo.updateMatrixWorld(true); }
 
+    /* ---------- v52.3 · RIG DE LOS BRAZOS (hombro → codo → muñeca → mano) ----------
+       Causa de las manos deformes: apunta() sólo resolvía la DIRECCIÓN de cada hueso (arco más corto), así que el giro del brazo sobre su eje (roll) salía de donde caía:
+       el codo se doblaba en un plano cualquiera (torsión en el codo), la palma quedaba mirando a cualquier sitio (de canto o plana) y la mano (hueso hoja, sin dedos propios)
+       no se orientaba nunca: heredaba el roll del antebrazo. Ahora: (1) rigBrazos() mide en el reposo el eje de bisagra del codo y la normal de la palma de cada mano (cada modelo tiene
+       los ejes locales distintos); (2) brazoR() resuelve el brazo entero: el húmero gira para que el codo sea una bisagra pura en el plano hombro-codo-muñeca (sin torsión), el antebrazo
+       y la mano se reparten el giro para que la palma mire donde toca (pronación/supinación) y la muñeca se flexiona un ángulo acotado (±55°). */
+    const qBase = (a, b, out) => { const c = new T.Vector3().crossVectors(a, b), m = new T.Matrix4().makeBasis(a, b, c); return out.setFromRotationMatrix(m); };
+    const dirHueso = (a, b) => b.getWorldPosition(new T.Vector3()).sub(a.getWorldPosition(new T.Vector3())).normalize();
+    function rigBrazos(p) { p.rg = {}; const B = p.B; p.raiz.updateMatrixWorld(true); const fw = cuerpo(p, 0, 0, 1, new T.Vector3());
+      [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { const A = B[n + 'Arm'], F = B[n + 'ForeArm'], H = B[n + 'Hand']; if (!A || !F || !H) return;
+        const q0 = F.quaternion.clone(), d0 = dirHueso(F, H); let h = null, sc = -9;
+        [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].forEach(e => { const ax = new T.Vector3(...e); F.quaternion.copy(new T.Quaternion().setFromAxisAngle(ax, 1).multiply(q0)); F.updateMatrixWorld(true); const v = dirHueso(F, H).dot(fw) - d0.dot(fw); if (v > sc) { sc = v; h = ax; } });
+        F.quaternion.copy(q0); F.updateMatrixWorld(true);   /* h: eje (en el sistema del brazo) cuyo giro positivo dobla el codo hacia delante */
+        const qh = H.getWorldQuaternion(new T.Quaternion()), tg = cuerpo(p, -sg * .5, -.85, 0, new T.Vector3()); let pl = null, sp = -9;
+        [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].forEach(e => { const ax = new T.Vector3(...e), v = ax.clone().applyQuaternion(qh).dot(tg); if (v > sp) { sp = v; pl = ax; } });   /* palma: el eje de la mano que en reposo mira al muslo/suelo */
+        /* eje de los dedos de la malla (centroide de la mitad de los dedos): la malla de la mano no está alineada con el hueso, vienen curvadas ~15°; se compensa para que la mano quede recta con el antebrazo */
+        const ax = new T.Vector3(0, 1, 0), acc = new T.Vector3(); let nn = 0;
+        try { p.mdl.traverse(o => { if (!o.isSkinnedMesh) return; const sk = o.skeleton, hi = sk.bones.indexOf(H); if (hi < 0) return; const ga = o.geometry.attributes, pa = ga.position, si = ga.skinIndex, sw = ga.skinWeight, m = new T.Matrix4().multiplyMatrices(sk.boneInverses[hi], o.bindMatrix), pts = []; let ym = 0;
+            for (let i = 0; i < pa.count; i++) { const I = [si.getX(i), si.getY(i), si.getZ(i), si.getW(i)], Wt = [sw.getX(i), sw.getY(i), sw.getZ(i), sw.getW(i)]; let wsum = 0; for (let j = 0; j < 4; j++) if (I[j] === hi) wsum += Wt[j]; if (wsum < .5) continue; const q = new T.Vector3().fromBufferAttribute(pa, i).applyMatrix4(m); pts.push(q); ym = Math.max(ym, q.y); }
+            pts.forEach(q => { if (q.y > ym * .55) { acc.add(q); nn++; } }); });
+          if (nn) { acc.divideScalar(nn); if (acc.length() > 1e-6) { acc.normalize(); if (acc.y > .8) ax.copy(acc); } } } catch (e) { console.warn('OnRide estación · mano', e); }
+        p.rg[n] = { h, q0, pl, ax }; if (window.ORDEBUG) console.log('EST RIG', p.nombre, n, 'codo', h.toArray(), 'palma', pl.toArray(), 'dedos', ax.toArray().map(v => +v.toFixed(2))); }); }
+    /* gira el hueso bo (mundo) con el cuaternión q, sin tocar sus hijos locales */
+    function rota(bo, q) { const a = new T.Quaternion(), b = new T.Quaternion(); bo.getWorldQuaternion(a); a.premultiply(q); bo.parent.getWorldQuaternion(b).invert(); bo.quaternion.copy(b.multiply(a)); bo.updateMatrixWorld(true); }
+    const palmaW = (p, n) => p.rg[n].pl.clone().applyQuaternion(p.B[n + 'Hand'].getWorldQuaternion(new T.Quaternion()));
+    /* roll necesario (rad, mundo, alrededor de eje) para que la palma mire a pal */
+    function rollPalma(p, n, eje, pal) { const pc = palmaW(p, n), pt = pal.clone(); pc.addScaledVector(eje, -pc.dot(eje)); pt.addScaledVector(eje, -pt.dot(eje)); if (pc.lengthSq() < 1e-6 || pt.lengthSq() < 1e-6) return 0; pc.normalize(); pt.normalize(); return Math.atan2(new T.Vector3().crossVectors(pc, pt).dot(eje), pc.dot(pt)); }
+    /* u: dirección hombro→codo, f: codo→muñeca, pal: adonde mira la palma, mu: adonde apunta la mano (por defecto f), w: peso. Todo en el MUNDO */
+    function brazoR(p, n, u, f, pal, w, mu) { const g = p.rg && p.rg[n]; if (!g || w <= .01) return; const A = p.B[n + 'Arm'], F = p.B[n + 'ForeArm'], H = p.B[n + 'Hand']; if (!A || !F || !H) return;
+      const cA = A.quaternion.clone(), cF = F.quaternion.clone(), cH = H.quaternion.clone();
+      u = u.clone().normalize(); f = f.clone().normalize(); const th = Math.acos(cl(u.dot(f), -1, 1));
+      /* plano del codo: normal = u×f; casi estirado se queda con el plano «el codo se dobla hacia delante» (sin saltos) */
+      const nr = new T.Vector3().crossVectors(u, f), sn = nr.length(), fb = new T.Vector3().crossVectors(u, cuerpo(p, 0, 0, 1, new T.Vector3())); if (fb.lengthSq() < 1e-3) fb.crossVectors(u, cuerpo(p, 0, 1, 0, new T.Vector3())); fb.normalize();
+      if (sn > 1e-5) nr.divideScalar(sn); else nr.copy(fb); if (nr.dot(fb) < 0 && sn < .3) nr.negate(); const kk = ss(.02, .3, sn); nr.multiplyScalar(kk).addScaledVector(fb, 1 - kk).normalize();
+      const yl = F.position.clone().normalize(), hl = g.h.clone().addScaledVector(yl, -g.h.dot(yl)).normalize();
+      const qW = qBase(nr, u, new T.Quaternion()).multiply(qBase(hl, yl, new T.Quaternion()).invert()), qP = A.parent.getWorldQuaternion(new T.Quaternion()).invert();
+      A.quaternion.copy(qP.multiply(qW)); A.updateMatrixWorld(true);
+      F.quaternion.copy(new T.Quaternion().setFromAxisAngle(g.h, th).multiply(g.q0)); H.quaternion.copy(p.rest.find(r => r[0] === H)[1]); F.updateMatrixWorld(true);
+      apunta(F, H, f, 1);                                                    /* corrige la pequeña inclinación del reposo del antebrazo */
+      const pr = pal.clone().normalize(); F.updateMatrixWorld(true);
+      gira(F, f, rollPalma(p, n, f, pr) * .5);                               /* el antebrazo se lleva la mitad del giro de la palma... */
+      const m = (mu || f).clone().normalize(), dedos = () => g.ax.clone().applyQuaternion(H.getWorldQuaternion(new T.Quaternion())), ya = dedos(), an = ya.angleTo(m);
+      if (an > 1e-4) rota(H, new T.Quaternion().setFromUnitVectors(ya, ya.clone().lerp(m, Math.min(1, .96 / an)).normalize()));   /* la mano apunta a m (flexión de la muñeca acotada a ~55°) */
+      { const ej = dedos(); gira(H, ej, rollPalma(p, n, ej, pr)); }   /* ...y la mano se lleva el resto del giro de la palma */
+      if (w < .999) { [[A, cA], [F, cF], [H, cH]].forEach(([b, c]) => { const t = b.quaternion.clone(); b.quaternion.copy(c).slerp(t, cl(w, 0, 1)); }); A.updateMatrixWorld(true); } }
+    /* mano continuando a f, doblada ang rad hacia la palma (+) o el dorso (−) y desviada lado (rad, hacia el dedo meñique +) */
+    const muneca = (f, pal, ang, lado, side) => { const e = f.clone().normalize(), pp = pal.clone().addScaledVector(e, -pal.dot(e)).normalize(), sd = new T.Vector3().crossVectors(e, pp).normalize(); return e.clone().multiplyScalar(Math.cos(ang) * Math.cos(lado)).addScaledVector(pp, Math.sin(ang)).addScaledVector(sd, Math.sin(lado) * (side || 1)).normalize(); };
+
     /* v50.8 · el pelo y la ropa negros de la familia salían en negro liso (negro × matcap = negro): se levantan los oscuros de la textura para que se vea el sombreado */
     const claras = new Map();
     function aclara(mp) { if (!mp) return null; if (claras.has(mp)) return claras.get(mp); let r = mp;
@@ -305,6 +380,7 @@
       if (gl.animations && gl.animations.length) { p.mixer = new T.AnimationMixer(mdl); gl.animations.forEach(c => { p.ac[c.name] = p.mixer.clipAction(c); }); if (p.ac.mira) { p.ac.mira.play(); p.ac.mira.paused = true; p.ac.mira.time = 0; } }
       /* sin clip, los huesos vuelven a su reposo en cada fotograma (si no, los giros se acumularían) */
       p.rest = []; mdl.traverse(o => { if (o.isBone) p.rest.push([o, o.quaternion.clone()]); }); p.hip = B.Hips ? B.Hips.position.clone() : null;
+      rigBrazos(p);
       E.add(raizP); GENTE.push(p); return p; }
     const pon = (p, d, z, ry) => { if (!p) return; p.raiz.position.copy(P(d, 0, z)); p.yaw = ry; p.raiz.rotation.y = ry; };
     const haciaVia = Math.atan2(-s, 0);   /* mirando a la vía */
@@ -312,20 +388,31 @@
     const cuerpo = (p, x, y, z, out) => { const q = p.raiz.getWorldQuaternion(Q2); out = out || new T.Vector3(); return out.set(x, y, z).applyQuaternion(q); };
     const D = new T.Vector3(), D2 = new T.Vector3();
     /* gestos: pesos de cada uno (0..1) que van hacia su objetivo poco a poco */
-    function brazos(p, dt) { const B = p.B, t = p.t, w = p.w, apu = (bo, hi, x, y, z, k) => apunta(bo, hi, cuerpo(p, x, y, z, D), k);
+    function brazos(p, dt) { const B = p.B, t = p.t, w = p.w, C = (x, y, z) => cuerpo(p, x, y, z, new T.Vector3());
+      /* br(lado, hombro→codo, codo→muñeca, adónde mira la palma, peso, mano): todo en el cuerpo de p (x = su izquierda, y = arriba, z = delante) */
+      const br = (n, u, f, pa, k, mu) => { const fv = C(f[0], f[1], f[2]), pv = C(pa[0], pa[1], pa[2]); brazoR(p, n, C(u[0], u[1], u[2]), fv, pv, k, mu ? C(mu[0], mu[1], mu[2]) : null); };
+      const brW = (n, u, f, pa, k, ang, lado) => { const fv = f.clone().normalize(), pv = C(pa[0], pa[1], pa[2]); brazoR(p, n, u.clone().normalize(), fv, pv, k, muneca(fv, pv, ang || 0, lado || 0, n === 'Left' ? 1 : -1)); };
       const base = p.base || 0;   /* el golfista no tiene clip de reposo: sus brazos van siempre por aquí (está en T) */
-      if (base) [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .14, -1, .04, 1); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * .08, -1, .16, 1); });
-      if (w.aplaude > .01) { const ab = .5 + .5 * Math.sin(t * 22 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .32, -.5, .8, w.aplaude); apu(B[n + 'ForeArm'], B[n + 'Hand'], -sg * (.5 - .5 * ab), .55, .62, w.aplaude); }); }
-      if (w.vitorea > .01) { const os = Math.sin(t * 9 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n], i) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .45, .88, .1, w.vitorea); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * (.22 + .14 * (i ? os : -os)), .97, .08, w.vitorea); }); }
-      if (w.saluda > .01) { apu(B.RightArm, B.RightForeArm, -.72, .55, .25, w.saluda); apu(B.RightForeArm, B.RightHand, -.15 + .42 * Math.sin(t * 8.5 + p.seed), 1, .2, w.saluda); }
-      if (w.adios > .01) { [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .6, .62, .3, w.adios); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * (.1 + .4 * Math.sin(t * 8 + sg + p.seed)), 1, .2, w.adios); }); }
-      if (w.cuenta > .01) { const pu = Math.max(0, Math.sin(t * 6.3 + p.seed)); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .4, -.1 + .45 * pu, .7, w.cuenta); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * .05, .9, .35, w.cuenta); }); }
-      if (w.senala > .01 && p.objetivo) { const o = p.objetivo, h = B.RightArm.getWorldPosition(D2), dd = D.copy(o).sub(h).normalize(); apunta(B.RightArm, B.RightForeArm, dd, w.senala); apunta(B.RightForeArm, B.RightHand, dd, w.senala); }
-      if (w.foto > .01) { apu(B.RightArm, B.RightForeArm, -.28, -.15, .95, w.foto); apu(B.RightForeArm, B.RightHand, .25, .85, .45, w.foto); apu(B.LeftArm, B.LeftForeArm, .28, -.2, .95, w.foto * .8); apu(B.LeftForeArm, B.LeftHand, -.3, .8, .5, w.foto * .8); }
-      if (w.boton > .01) { const pr = Math.max(0, Math.sin(p.tEst * 5)); apu(B.RightArm, B.RightForeArm, -.18, -.62, .78, w.boton); apu(B.RightForeArm, B.RightHand, -.05, -.55 - .3 * pr, .8, w.boton); }
-      if (w.da > .01) { const k = ss(0, .7, p.tEst); apu(B.RightArm, B.RightForeArm, -.6 * (1 - k) - .08, .15 + .35 * (1 - k), .2 + .8 * k, w.da); apu(B.RightForeArm, B.RightHand, -.1 * (1 - k), .2 + .5 * (1 - k), .95 * k + .2, w.da); }
-      if (w.ok > .01) { apu(B.RightArm, B.RightForeArm, -.55, .7, .35, w.ok); apu(B.RightForeArm, B.RightHand, -.1, 1, .12, w.ok); }
-      if (w.cintura > .01) [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .55, -.8, -.05, w.cintura); apu(B[n + 'ForeArm'], B[n + 'Hand'], -sg * .7, .1, .35, w.cintura); }); }
+      if (base) [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => br(n, [sg * .14, -1, .04], [sg * .08, -1, .16], [-sg, 0, .12], 1));
+      /* aplauso: manos juntas a la altura del pecho, palmas enfrentadas */
+      if (w.aplaude > .01) { const ab = .5 + .5 * Math.sin(t * 22 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => br(n, [sg * .32, -.5, .8], [-sg * (.5 - .5 * ab), .55, .62], [-sg, .1, 0], w.aplaude)); }
+      /* vitoreo: los dos brazos arriba, palmas hacia delante-dentro, puños sueltos (la mano sin dedos propios se deja abierta y relajada) */
+      if (w.vitorea > .01) { const os = Math.sin(t * 9 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n], i) => br(n, [sg * .42, .9, .1], [sg * (.2 + .14 * (i ? os : -os)), .97, .08], [-sg * .35, 0, .9], w.vitorea)); }
+      /* saludo: codo bajo y hacia fuera, antebrazo vertical, palma abierta hacia delante; el vaivén sale del codo (el antebrazo oscila) y la muñeca lo sigue con retraso */
+      if (w.saluda > .01) { const sw = Math.sin(t * 8.5 + p.seed), la = Math.sin(t * 8.5 + p.seed - 1);
+        brW('Right', C(-.62, -.4, .38), C(-.2 + .5 * sw, 1, .22), [0, 0, 1], w.saluda, -.05, .15 * la); }
+      if (w.adios > .01) { [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { const sw = Math.sin(t * 8 + sg + p.seed), la = Math.sin(t * 8 + sg + p.seed - 1); brW(n, C(sg * .62, -.4, .38), C(sg * (.2 + .5 * sw), 1, .22), [0, 0, 1], w.adios, -.05, .15 * la); }); }
+      if (w.cuenta > .01) { const pu = Math.max(0, Math.sin(t * 6.3 + p.seed)); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => br(n, [sg * .4, -.3 + .4 * pu, .7], [sg * .05, .9, .35], [-sg * .25, .1, .95], w.cuenta)); }
+      /* señalar: brazo estirado hacia el objetivo, palma hacia abajo-dentro (sin dedos propios, no se puede cerrar el puño con el índice fuera) */
+      if (w.senala > .01 && p.objetivo) { const o = p.objetivo, h = B.RightArm.getWorldPosition(new T.Vector3()), dd = o.clone().sub(h).normalize(); brW('Right', dd, dd, [.5, -.8, 0], w.senala, 0, 0); }
+      /* v52.3 · tiende el brazo izquierdo con el globo hacia Mevi, palma arriba */
+      if (w.daI > .01) br('Left', [.45, -.12, .75], [.32, .08, .93], [0, 1, .25], w.daI);
+      if (w.foto > .01) { br('Right', [-.28, -.15, .95], [.25, .85, .45], [.15, .3, -.95], w.foto); br('Left', [.28, -.2, .95], [-.3, .8, .5], [-.15, .3, -.95], w.foto * .8); }
+      if (w.boton > .01) { const pr = Math.max(0, Math.sin(p.tEst * 5)); br('Right', [-.18, -.62, .78], [-.05, -.55 - .3 * pr, .8], [.15, -1, .15], w.boton); }
+      /* dar la mano: antebrazo hacia delante, palma de canto (pulgar arriba) */
+      if (w.da > .01) { const k = ss(0, .7, p.tEst); br('Right', [-.6 * (1 - k) - .08, .15 + .35 * (1 - k), .2 + .8 * k], [-.1 * (1 - k), .2 + .5 * (1 - k), .95 * k + .2], [1, .25 * (1 - k) , .15], w.da); }
+      if (w.ok > .01) brW('Right', C(-.62, -.4, .38), C(-.15, 1, .2), [0, 0, 1], w.ok, -.12, 0);
+      if (w.cintura > .01) [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => br(n, [sg * .55, -.8, -.05], [-sg * .7, .1, .35], [-sg, -.15, -.2], w.cintura)); }
     /* la cabeza mira a un punto (mundo) sin pasarse de giro */
     function mira(p, o, k) { if (!o || k <= 0) return; const B = p.B, h = (B.Head || B.Neck); if (!h) return; const ph = h.getWorldPosition(V1), d = D.copy(o).sub(ph); const f = cuerpo(p, 0, 0, 1, D2);
       const a1 = Math.atan2(f.x, f.z), a2 = Math.atan2(d.x, d.z); let da = a2 - a1; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU; da = cl(da, -1.1, 1.1) * k;
@@ -473,7 +560,7 @@
       /* pitido de cada estilo: corto (k = 0, 1) y largo (k = 2, el ¡YA!) */
       const pita = k => { const t0 = A.currentTime + .01, lar = k === 2, e = tm.estilo;
         if (e === 'tiki') { nota(lar ? 196 : 147, t0, lar ? 1.1 : .35, 'sine', .55, lar ? 98 : 110); nota(lar ? 392 : 294, t0, lar ? .9 : .25, 'triangle', .18); if (lar) nota(262, t0 + .05, 1.2, 'sawtooth', .07, 330); }
-        else if (e === 'mina') campana(lar ? 660 : 880, t0, lar ? 2.2 : .9, lar ? .32 : .22);
+        else if (e === 'mina') { /* sin campana */ }
         else if (e === 'barco') { campana(lar ? 520 : 780, t0, lar ? 2 : .8, .26); if (lar) { nota(110, t0 + .05, 1.4, 'sawtooth', .07); nota(165, t0 + .05, 1.4, 'sawtooth', .05); } }
         else if (e === 'neon') { nota(lar ? 1320 : 880, t0, lar ? .7 : .16, 'square', .1, lar ? 1760 : 0); if (lar) nota(440, t0, .6, 'sawtooth', .08, 1760); }
         else if (e === 'cielo') { const f = lar ? [784, 988, 1175, 1568] : [988]; f.forEach((q, i) => nota(q, t0 + i * .07, lar ? 1 : .5, 'sine', .22)); }
@@ -486,11 +573,13 @@
       audio(A, raiz + 'packs/comun/fx/gentio.mp3').then(bf => { if (!bf || cerrado) return; rumor = A.createBufferSource(); rumor.buffer = bf; rumor.loop = true; rumor.connect(gR); rumor.start(); });
       const aplauso = (vol, dur) => audio(A, raiz + 'packs/onride/fx/fx-llegada.m4a').then(bf => { if (!bf || cerrado) return; const s0 = A.createBufferSource(), g = A.createGain(); s0.buffer = bf; s0.connect(g); g.connect(bus); const t0 = A.currentTime + .02;
         g.gain.setValueAtTime(vol, t0); if (dur) g.gain.setTargetAtTime(0, t0 + dur, .5); s0.start(t0); });
-      /* los cuatro pitidos de salida de siempre (packs/onride/fx/fx-salida.m4a: uno por segundo, el cuarto es el ¡YA!) */
-      let bS = null; audio(A, raiz + 'packs/onride/fx/fx-salida.m4a').then(b => { bS = b; });
-      const salida = () => { if (!bS || cerrado) return false; const s0 = A.createBufferSource(); s0.buffer = bS; s0.connect(bus); s0.start(A.currentTime + .01); return true; };
+      /* v52.30 · la cuenta atrás de Josep: tres golpes (3·2·1) y el ¡YA! largo en un solo audio, y los golpes de la llegada; con graves (paso alto del bus a 30 Hz) */
+      if (window.ORBUS) ORBUS.graves(A, 30);
+      let bS = null, bL = null; audio(A, raiz + 'packs/onride/fx/cuenta-atras.m4a').then(b => { bS = b; }); audio(A, raiz + 'packs/onride/fx/llegada-golpes.m4a').then(b => { bL = b; });
+      const toca = (b, vol) => { if (!b || cerrado) return false; const s0 = A.createBufferSource(), g = A.createGain(); s0.buffer = b; g.gain.value = vol; s0.connect(g); g.connect(bus); s0.start(A.currentTime + .01); return true; };
+      const salida = () => toca(bS, .42), llegada = () => toca(bL, .4);
       let cerrado = false;
-      return { A, pita, salida, din, neum, clic, aplauso, rumor(v) { gR.gain.setTargetAtTime(v, A.currentTime, .6); },
+      return { A, pita, salida, llegada, din, neum, clic, aplauso, rumor(v) { gR.gain.setTargetAtTime(v, A.currentTime, .6); },
         pausa(p) { try { p ? A.suspend() : A.resume(); } catch (e) {} }, para() { cerrado = true; try { sal.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => { try { A.close(); } catch (e) {} }, 400); } catch (e) {} } }; })();
     const despierta = () => { if (SN && SN.A.state === 'suspended' && !estado.pausa) SN.A.resume().catch(() => {}); };
     ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
@@ -501,11 +590,12 @@
     const objetivoVia = new T.Vector3();
     recursos(raiz).then(R0 => { if (estado.fin) return; const nom = ['papa', 'mama', 'hijo', 'abuelo', 'abuela'], alto = [1.5, 1.42, 1.46, 1.45, 1.34];
       FAM = R0.fam.map((g, i) => persona(g, { nombre: nom[i], alto: alto[i] }));
-      const [papa, mama, hijo, abuelo, abuela] = FAM;
+      const [papa, mama, hijo, abuelo, abuela] = FAM; if (window.ORDEBUG) window.ESFAM = FAM;
       pon(mama, PL.embarque[0][0], PL.embarque[0][1], haciaVia + s * .35); pon(hijo, PL.embarque[1][0], PL.embarque[1][1], haciaVia - s * .25);
       pon(abuela, PL.cola[0][0], PL.cola[0][1], Math.PI + s * .5); pon(abuelo, PL.cola[1][0], PL.cola[1][1], Math.PI + s * .3); pon(papa, PL.cola[2][0], PL.cola[2][1], Math.PI);
       /* el pequeño lleva un globo del color del viaje */
-      if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.daGlobo ? tm.globo : (tm.guirnalda.find(c => c !== tm.globo && c !== 0xffffff) || 0xffd23a)); const gl = esf(.17, gm, 0, 0, 0, gb, 16);   /* v50.8 · distinto del globo del operador/Mevi: un globo por personaje */ gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); if (tm.daGlobo) G.userData.hijo = hijo; }
+      HIJO = hijo;   /* v52.3 · su globo es el que le da a Mevi en la llegada */
+      if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.daGlobo ? tm.globo : (tm.guirnalda.find(c => c !== tm.globo && c !== 0xffffff) || 0xffd23a)); const gl = esf(.17, gm, 0, 0, 0, gb, 16);   /* v50.8 · distinto del globo del operador/Mevi: un globo por personaje */ gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, f: new T.Vector3(), h: new T.Vector3(), libre: false, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); if (tm.daGlobo) G.userData.hijo = hijo; }
       if (papa && papa.B.RightHand) { papa.raiz.updateMatrixWorld(true); const ws = papa.B.RightHand.getWorldScale(new T.Vector3()); const mov = caja(.075, .14, .012, mm(0x1a1a22), 0, 0, 0, papa.B.RightHand); mov.scale.setScalar(1 / Math.max(1e-4, ws.x)); papa.movil = mov; }
       if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.golf) { OP = persona(R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], haciaVia + s * .55); vistePolo(OP, R0.logo); gorra(OP, R0.iso); preparaOP(R0); if (window.ORDEBUG) window.ESTOP = OP; } }
       Promise.all([logoViaje(raiz, tm.logo), Promise.resolve(R0.logo)]).then(([lv, lo]) => { if (!estado.fin) pintaArco(lv, lo); });
@@ -514,8 +604,8 @@
 
     /* ---------- estados ---------- */
     let entra = true, fase = 'pre', fPrev = '', tFase = 0, tG = 0, verde = -1, luzOn = -1, ultCuenta = -1, fxSal = false;
-    const pesos = (p, obj, dt, vel) => { const w = p.w, k = 1 - Math.exp(-(vel || 6) * dt); ['aplaude', 'vitorea', 'saluda', 'adios', 'cuenta', 'senala', 'foto', 'boton', 'da', 'ok', 'cintura'].forEach(n => { w[n] = (w[n] || 0) + ((obj[n] || 0) - (w[n] || 0)) * k; }); };
-    const ponLuz = i => { if (luzOn === i) return; luzOn = i; lamp.forEach((l, j) => { const on = j === i; l.m.material.color.copy(l.c).multiplyScalar(on ? 1.6 : .16); l.g.visible = on; }); if (aros) aros.forEach((r, j) => { r.material.color.copy(K(LUZ[j])).multiplyScalar(j === i ? 1.4 : .25); }); };
+    const pesos = (p, obj, dt, vel) => { const w = p.w, k = 1 - Math.exp(-(vel || 6) * dt); ['aplaude', 'vitorea', 'saluda', 'adios', 'cuenta', 'senala', 'foto', 'boton', 'da', 'daI', 'ok', 'cintura'].forEach(n => { w[n] = (w[n] || 0) + ((obj[n] || 0) - (w[n] || 0)) * k; }); };
+    const ponLuz = i => { if (luzOn === i) return; luzOn = i; lamp.forEach((l, j) => { const on = j === i; l.m.material.color.copy(l.c).multiplyScalar(on ? 1.6 : .2); l.g.visible = on; }); if (aros) aros.forEach((r, j) => { r.material.color.copy(K(LUZ[j])).multiplyScalar(j === i ? 1.4 : .25); }); };
     const ponPuertas = (abre, dt) => { hojas.forEach((h, i) => { h.abre += ((abre ? 1 : 0) - h.abre) * (1 - Math.exp(-3 * dt)); h.g.rotation.y = s * h.abre * 1.45; }); luces.forEach(l => { const c = abre ? 0x33ff66 : 0xff3322; l.m.material.color.copy(K(c)); l.g.material.color.copy(K(c)); }); };
     let salAbre = 0;
     const ponSalida = (abre, dt) => { salAbre += ((abre ? 1 : 0) - salAbre) * (1 - Math.exp(-2.5 * dt)); salida.forEach(h => { h.g.rotation.y = h.k * s * salAbre * 1.4; }); if (lzSal) lzSal.material.color.copy(K(abre ? 0x33ff66 : 0xff3322)); };
@@ -533,13 +623,14 @@
         if (fase === 'pre') { if (tf < 1) p.yaMiro = 0;
           if (tf < 3) { if (n === 'mama' || n === 'hijo') o.saluda = tf > .4 + ord * .3 ? 1 : 0; else if (n === 'abuelo') { o.senala = 1; p.objetivo = info.via; } ver = cam; vk = 1; }
           else if (n === 'abuelo' && tf < 3.2 + dt && p.ac.mira && !p.yaMiro) { p.yaMiro = 1; p.vuelta = p.ac.mira.getClip().duration; }
-          else if (tf < PRE - 3) { if (n === 'papa') { o.foto = tf > 4 ? 1 : 0; ver = cam; vk = .6; } else if (n === 'abuela') { o.aplaude = tf < 5 ? 1 : 0; ver = info.vecino(p); vk = .8; } else if (n === 'hijo') { o.senala = tf > 5 ? 1 : 0; p.objetivo = info.sem; ver = info.sem; vk = 1; } else { ver = (tf + ord) % 4 < 2 ? info.vecino(p) : cam; vk = .8; } }
+          else if (tf < T0) { if (n === 'papa') { o.foto = tf > 4 ? 1 : 0; ver = cam; vk = .6; } else if (n === 'abuela') { o.aplaude = tf < 5 ? 1 : 0; ver = info.vecino(p); vk = .8; } else if (n === 'hijo') { o.senala = tf > 5 ? 1 : 0; p.objetivo = info.sem; ver = info.sem; vk = 1; } else { ver = (tf + ord) % 4 < 2 ? info.vecino(p) : cam; vk = .8; } }
           else { o.cuenta = n === 'papa' ? 0 : 1; if (n === 'papa') o.foto = 1; ver = info.sem; vk = 1; }
         } else if (fase === 'sale') { if (tf < 1.6) { o.vitorea = n === 'papa' ? 0 : 1; o.foto = n === 'papa' ? 1 : 0; } else if (tf < 6) o.adios = 1; else if (tf < 8) o.saluda = 1; ver = cam; vk = 1; }
         else if (fase === 'llega') { if (tf > 2) { o.aplaude = 1; } ver = cam; vk = 1; if (n === 'hijo' && tf < 3) { o.senala = 1; p.objetivo = cam; }
           if (n === 'hijo' && tm.daGlobo && info.resta < 6.4 && info.resta > 2.4) { o.aplaude = 0; o.senala = 0; o.da = 1; ver = G.userData.mevi || cam; vk = 1; } }   /* MICROCOASTER: Héctor le da el globo a Mevi */
         else if (fase === 'fin') { if (fase2 < 3.4) o.aplaude = 1; else if (fase2 < 4.8) o.vitorea = 1; else o.saluda = 1; if (n === 'papa' && fase2 > 5.5) { o.saluda = 0; o.foto = 1; } ver = cam; vk = 1; }
         else { ver = info.vecino(p); vk = .5; } }
+      if (n === 'hijo' && AY.da) { o.aplaude = o.vitorea = o.saluda = o.senala = o.foto = o.cuenta = o.adios = o.da = 0; o.daI = 1; ver = AY.ver || cam; vk = 1; }   /* v52.3 · le da su globo a Mevi (todos los viajes con bajada) */
       if (p.vuelta > 0) { vk = 0; } pesos(p, o, dt, 7); p.ver = ver; p.vk = (p.vk || 0) + (vk - (p.vk || 0)) * (1 - Math.exp(-4 * dt));
       /* saltitos al vitorear */
       const sal = (p.w.vitorea || 0) * Math.abs(Math.sin(p.t * 7 + sd)) * .09 + (p.w.cuenta || 0) * Math.max(0, Math.sin(p.t * 6.3 + sd)) * .03; p.raiz.position.y = sal; }
@@ -578,30 +669,42 @@
        Todo es función del tiempo u (0 = el vehículo ya está parado: fase «fin»; antes, −segundos que faltan). Mevi se captura con ORMUNDOS.sientaMevi (abajo):
        al parar se levanta (mezcla de su pose sentada con su clip), anda hasta las puertas del andén (que se abren), el operador le da la mano, la recibe en el andén,
        le pasa el globo (una sola cuerda atada a una mano y luego a la otra) y ella salta de alegría y se queda con él. Si no hay Mevi, todo sigue como antes. */
-    const AY = { on: false, act: false, libre: false, ver: null, mando: null, ges: '', tg: 0, home: null, plan: null, mp: null, wk: 0, bl: null, myaw: 0, pm: null, p0: null };
+    const AY = { on: false, act: false, libre: false, ver: null, mando: null, ges: '', tg: 0, home: null, plan: null, mp: null, wk: 0, hg: null, da: false, myaw: 0, pm: null, p0: null };
     if (window.ORDEBUG) window.ESTAY = AY;
     const ZD = .2, V_OP = 1.1, V_MV = .95, U_S = .6, U_W0 = 1.5;
     const yawA = (a0, b0, k) => { let d = b0 - a0; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; return a0 + d * k; };
     const mkLens = pts => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return L; };
     const alo = (pts, L, sd) => { sd = cl(sd, 0, L[L.length - 1]); let i = 1; while (i < L.length - 1 && L[i] < sd) i++; const f = cl((sd - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]), 0, 1), A = pts[i - 1], B = pts[i];
       return { d: A[0] + (B[0] - A[0]) * f, z: A[1] + (B[1] - A[1]) * f, y: (A[2] || 0) + ((B[2] || 0) - (A[2] || 0)) * f, hd: Math.atan2(s * (B[0] - A[0]), B[1] - A[1]) }; };
-    /* cuerda corta: el globo flota sobre la mano y la cuerda nunca pasa de .7 m (sin teletransportes: lo único que cambia de dueño es la mano de la que cuelga) */
-    function creaGlobo(col) { const g = new T.Group(), gl = esf(.17, mm(col), 0, 0, 0, g, 16); gl.scale.set(1, 1.18, 1); g.visible = false;
-      const hilo = new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3(0, 1, 0)])), new T.LineBasicMaterial({ color: 0xffffff })); mats.push(hilo.material); hilo.frustumCulled = false; hilo.visible = false; E.add(g, hilo);
-      return { g, hilo, pos: new T.Vector3(), ini: false }; }
+    /* v52.3 · el globo de Mevi es el de Héctor (el mismo objeto que lleva en la mano desde la salida): sale de su mano, sube en arco y se ata a la mano derecha de Mevi; no hay globo del operador.
+       Cuerda corta: el globo flota sobre la mano y la cuerda nunca pasa de .7 m. Todo se calcula en el espacio de la estación (E) y se pasa a las coordenadas del niño (el globo sigue siendo hijo suyo: mismo tamaño, sin duplicar) */
     const vB = new T.Vector3(), vC = new T.Vector3();
-    function globoSigue(b, h, dt) { const tt = tG; vB.set(h.x + Math.sin(tt * 1.3) * .05, h.y + .6 + Math.sin(tt * 1.9) * .03, h.z + Math.cos(tt * 1.1) * .05);
-      if (!b.ini) { b.pos.copy(vB); b.ini = true; } else b.pos.lerp(vB, 1 - Math.exp(-12 * dt));
-      vC.copy(b.pos).sub(h); const l = vC.length(); if (l > .7) b.pos.copy(h).addScaledVector(vC, .7 / l);
-      b.g.position.copy(b.pos); b.g.visible = b.hilo.visible = true; const pa = b.hilo.geometry.attributes.position; pa.setXYZ(0, h.x, h.y, h.z); pa.setXYZ(1, b.pos.x, b.pos.y - .2, b.pos.z); pa.needsUpdate = true; }
+    function globoHector(u, dt) { const p = HIJO, G0 = p && p.globo; if (!G0) return; const R = p.raiz, H = AY.mando && AY.mando.H;
+      if (!AY.on || u < AY.uG0 - .5 || !H || !H.RightHand) { if (G0.libre) { G0.libre = false; AY.hg = null; } return; }
+      R.updateMatrixWorld(true); E.updateMatrixWorld(true);
+      const aR = v => R.worldToLocal(E.localToWorld(v.clone())), aE = v => E.worldToLocal(R.localToWorld(v.clone())), tt = tG, uR = AY.uG0 - .5, uA = AY.uG0 + .8;
+      const hE = aE(G0.h), fE = aE(G0.f), mE = E.worldToLocal(H.RightHand.getWorldPosition(new T.Vector3()));
+      vB.set(mE.x + Math.sin(tt * 1.3) * .05, mE.y + .6 + Math.sin(tt * 1.9) * .03, mE.z + Math.cos(tt * 1.1) * .05);
+      let b = AY.hg; if (!b) { b = AY.hg = { pos: new T.Vector3(), ini: false }; } G0.libre = true;
+      const k = ss(uR, uA, u);
+      if (k < 1) { b.pos.copy(fE).lerp(vB, k); b.pos.y += Math.sin(k * Math.PI) * .5; b.ini = true; }
+      else { if (!b.ini) { b.pos.copy(vB); b.ini = true; } else b.pos.lerp(vB, 1 - Math.exp(-12 * dt)); vC.copy(b.pos).sub(mE); const l = vC.length(); if (l > .7) b.pos.copy(mE).addScaledVector(vC, .7 / l); }
+      /* la cuerda va de la mano (la de Héctor y luego la de Mevi) al globo */
+      const q0 = aR(hE.lerp(mE, k)), q1 = aR(new T.Vector3(b.pos.x, b.pos.y - .2, b.pos.z)), pa = G0.hilo.geometry.attributes.position;
+      G0.g.position.copy(aR(b.pos)); pa.setXYZ(0, q0.x, q0.y, q0.z); pa.setXYZ(1, q1.x, q1.y, q1.z); pa.needsUpdate = true; G0.g.visible = G0.hilo.visible = true; }
     /* dos huesos hasta un punto (mundo): codo hacia «polo» */
     function ik(A, F, Hn, tgt, polo, w) { if (!A || !F || !Hn || w <= .01) return; const a0 = A.getWorldPosition(new T.Vector3()), f0 = F.getWorldPosition(new T.Vector3()), h0 = Hn.getWorldPosition(new T.Vector3()), l1 = a0.distanceTo(f0), l2 = f0.distanceTo(h0);
       const d0 = tgt.clone().sub(a0), d = cl(d0.length(), .05, (l1 + l2) * .995), dn = d0.normalize(), x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, l1 * l1 - x * x));
       const pl = polo.clone(); pl.addScaledVector(dn, -pl.dot(dn)).normalize(); const codo = a0.clone().addScaledVector(dn, x).addScaledVector(pl, hh);
       apunta(A, F, codo.clone().sub(a0), w); F.getWorldPosition(f0); apunta(F, Hn, a0.clone().addScaledVector(dn, d).sub(f0), w); }
+    /* igual que ik() pero con el rig nuevo (codo-bisagra, palma orientada) para las personas con p.rg: el operador */
+    function ikO(p, n, tgt, polo, pal, w) { const A = p.B[n + 'Arm'], F = p.B[n + 'ForeArm'], Hn = p.B[n + 'Hand']; if (!A || !F || !Hn || w <= .01) return; if (!p.rg || !p.rg[n]) return ik(A, F, Hn, tgt, polo, w);
+      const a0 = A.getWorldPosition(new T.Vector3()), l1 = a0.distanceTo(F.getWorldPosition(new T.Vector3())), l2 = F.getWorldPosition(new T.Vector3()).distanceTo(Hn.getWorldPosition(new T.Vector3()));
+      const d0 = tgt.clone().sub(a0), d = cl(d0.length(), .05, (l1 + l2) * .995), dn = d0.normalize(), x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+      const pl = polo.clone(); pl.addScaledVector(dn, -pl.dot(dn)).normalize(); const codo = a0.clone().addScaledVector(dn, x).addScaledVector(pl, hh), mano = a0.clone().addScaledVector(dn, d);
+      brazoR(p, n, codo.clone().sub(a0), mano.clone().sub(codo), pal, w); }
     function preparaOP(R0) { if (!OP) return; const ca = ((R0.fam[0] && R0.fam[0].animations) || []).find(c => c.name === 'anda');
-      if (ca && OP.mixer) { const c2 = ca.clone(); c2.tracks = c2.tracks.filter(t => !/Hips\.(position|quaternion)/.test(t.name));   /* v50.8 · sin el giro de la cadera del clip: el esqueleto del golfista tiene otra cadera en reposo y lo dejaba tumbado al andar */ OP.ac.anda = OP.mixer.clipAction(c2); OP.ac.anda.play(); OP.ac.anda.setEffectiveWeight(0); }
-      AY.bl = creaGlobo(tm.globo); }
+      if (ca && OP.mixer) { const c2 = ca.clone(); c2.tracks = c2.tracks.filter(t => !/Hips\.(position|quaternion)/.test(t.name));   /* v50.8 · sin el giro de la cadera del clip: el esqueleto del golfista tiene otra cadera en reposo y lo dejaba tumbado al andar */ OP.ac.anda = OP.mixer.clipAction(c2); OP.ac.anda.play(); OP.ac.anda.setEffectiveWeight(0); } }
     function planea() { const H = AY.home, dT = a + .4, zT = ZD + (tm.opZ != null ? tm.opZ : .55), pts = [[H.d, H.z]]; if (H.z < -2.7) pts.push([H.d, -2.7]);
       const q = pts[pts.length - 1]; pts.push([dT, Math.min(zT - .3, q[1] + .5)]); pts.push([dT, zT]);
       const L = mkLens(pts), tW = L[L.length - 1] / V_OP, uArr = -.45, Q = P(a - .1, 0, ZD), Tp = P(dT, 0, zT);
@@ -626,18 +729,19 @@
       E.attach(piv); K.mando = true; AY.mando = K; AY.ges = ''; AY.tg = 0; AY.p0 = piv.position.clone(); K.sv = { p: piv.position.clone(), q: piv.quaternion.clone(), s: piv.scale.clone() }; AY.pm = { raiz: piv };
       const f = new T.Vector3(0, 0, 1).applyQuaternion(piv.quaternion); AY.myaw = Math.atan2(f.x, f.z); AY.mp = trayecto();
       if (window.ORDEBUG) console.log('EST Mevi toma', AY.p0.toArray().map(v => +v.toFixed(2)), 'camino', AY.mp.L[AY.mp.L.length - 1].toFixed(2)); }
-    function suelta() { const K = AY.mando; if (K) { K.mando = false; if (K.m.piv.parent === E && K.C.parent) { K.C.add(K.m.piv); if (K.sv) { K.m.piv.position.copy(K.sv.p); K.m.piv.quaternion.copy(K.sv.q); K.m.piv.scale.copy(K.sv.s); } } if (K.seat) K.seat.forEach(r => { r[0].quaternion.copy(r[1]); r[0].position.copy(r[2]); }); } if (AY.bl) { AY.bl.g.visible = false; AY.bl.hilo.visible = false; } AY.mando = null; AY.mp = null; AY.cph = null; AY.ges = ''; }
+    function suelta() { const K = AY.mando; if (K) { K.mando = false; if (K.m.piv.parent === E && K.C.parent) { K.C.add(K.m.piv); if (K.sv) { K.m.piv.position.copy(K.sv.p); K.m.piv.quaternion.copy(K.sv.q); K.m.piv.scale.copy(K.sv.s); } } if (K.seat) K.seat.forEach(r => { r[0].quaternion.copy(r[1]); r[0].position.copy(r[2]); }); } if (HIJO && HIJO.globo) HIJO.globo.libre = false; AY.hg = null; AY.mando = null;   /* v52.3 · el globo vuelve a la mano de Héctor */
+      AY.mp = null; AY.cph = null; AY.ges = ''; }
     const gest = (n, dt) => { const K = AY.mando; if (!K) return; if (AY.ges !== n) { K.m.gesto(n); AY.ges = n; AY.tg = 0; } else { AY.tg += dt; if (n === 'andar' && AY.tg >= 1) { K.m.gesto('andar'); AY.tg = 0; } } };
     const OFR = () => P(a - .05, .95, ZD + .15);
     const tiempos = () => { const mp = AY.mp, uL = U_W0 + (mp ? mp.tW : 4), uG0 = uL + .6, uG1 = uG0 + 1.6; return { uL, uG0, uG1 }; };
     /* operador: sitio, rumbo y piernas según u (antes de animar a la gente) */
     function ayudaPre(dt, info) { const u = fase === 'fin' ? tFase : fase === 'llega' ? -info.resta : -99;
-      const K = MEVI && MEVI.m.piv.parent && MEVI.C.parent ? MEVI : null; AY.on = !!(OP && AY.bl && K && u > -16 && !tm.daGlobo); AY.u = u;
-      if (!AY.on) { if (AY.act) { suelta(); AY.act = false; AY.plan = null; AY.libre = false; AY.ver = null; AY.wk = 0; if (OP && AY.home) { OP.raiz.position.copy(P(AY.home.d, 0, AY.home.z)); OP.raiz.rotation.y = AY.home.yaw; if (OP.ac.anda) OP.ac.anda.setEffectiveWeight(0); } if (AY.bl) AY.bl.ini = false; }
+      const K = MEVI && MEVI.m.piv.parent && MEVI.C.parent ? MEVI : null; AY.on = !!(OP && HIJO && K && u > -16 && !tm.daGlobo); AY.u = u;
+      if (!AY.on) { if (AY.act) { suelta(); AY.act = false; AY.plan = null; AY.libre = false; AY.ver = null; AY.da = false; AY.wk = 0; if (OP && AY.home) { OP.raiz.position.copy(P(AY.home.d, 0, AY.home.z)); OP.raiz.rotation.y = AY.home.yaw; if (OP.ac.anda) OP.ac.anda.setEffectiveWeight(0); } }
         else if (AY.mando) suelta();
         if (OP && !AY.act) AY.home = { d: s * OP.raiz.position.x, z: OP.raiz.position.z, yaw: OP.raiz.rotation.y }; return; }
       AY.act = true; AY.K = K; if (!AY.plan) AY.plan = planea(); const pl = AY.plan, sd = (u - pl.uOp0) * V_OP, q = alo(pl.pts, pl.L, sd), mov = u > pl.uOp0 && sd < pl.L[pl.L.length - 1] - .02, { uL, uG0, uG1 } = tiempos();
-      AY.libre = u > uG1 + .3; AY.uL = uL; AY.uG0 = uG0; AY.uG1 = uG1;
+      AY.libre = u > uG1 + .3; AY.uL = uL; AY.uG0 = uG0; AY.uG1 = uG1; AY.da = u > uG0 - 1.7 && u < uG0 + 1;   /* Héctor tiende el globo */
       OP.raiz.position.copy(P(q.d, 0, q.z));
       const Tp = P(pl.T[0], 0, pl.T[1]), mv = AY.mando && AY.mp ? OP.raiz.position : null; let yT = mov ? q.hd : pl.yawQ;
       if (!mov && AY.mando) { const mp = K.m.piv.position; if (u > uG0 - .3 && u < uG1 + .6) yT = Math.atan2(mp.x - OP.raiz.position.x, mp.z - OP.raiz.position.z); else if (AY.libre) yT = Math.atan2(-OP.raiz.position.x, -OP.raiz.position.z + .0); }
@@ -648,7 +752,7 @@
     function ayudaPost(dt) { if (!AY.on) return; const u = AY.u, K = AY.K, pl = AY.plan, { uL, uG0, uG1 } = tiempos();
       if (u < U_S) { if (AY.mando) suelta(); } else { if (!AY.mando) toma(K); const mp = AY.mp, piv = K.m.piv, H = K.H, sd = cl((u - U_W0) / mp.tW, 0, 1) * mp.L[mp.L.length - 1], q = alo(mp.pts, mp.L, sd), cam = E.worldToLocal(cam0.clone());
         const Tp = P(pl.T[0], 0, pl.T[1]);
-        let yT; if (u < uL) yT = q.hd; else if (u < uG1 - .2) yT = Math.atan2(Tp.x - piv.position.x, Tp.z - piv.position.z); else yT = Math.atan2(cam.x - piv.position.x, cam.z - piv.position.z);
+        let yT; if (u < uL) yT = q.hd; else if (u < uG1 - .2) { const hp = HIJO ? E.worldToLocal(HIJO.raiz.getWorldPosition(new T.Vector3())) : Tp; yT = Math.atan2(hp.x - piv.position.x, hp.z - piv.position.z); } else yT = Math.atan2(cam.x - piv.position.x, cam.z - piv.position.z);
         AY.myaw = yawA(AY.myaw, yT, 1 - Math.exp(-(u < uL ? 6 : 8) * dt));
         piv.position.copy(P(q.d, q.y, q.z)); piv.rotation.set(0, AY.myaw, 0); piv.updateMatrixWorld(true);
         gest(u < U_W0 ? 'reposo' : u < uL ? 'andar' : u < uG1 ? 'reposo' : u < uG1 + 2.5 ? 'salta' : 'feliz', dt);
@@ -656,14 +760,13 @@
         const ofr = OFR(), seg = ss(a - .6, a - .1, q.d), cpM = P(q.d + .35, q.y + .8, q.z + .15), cph = E.localToWorld(ofr.clone().lerp(cpM, seg)), wH = ss(a - .85, a - .55, q.d) * (1 - ss(uL + .2, uL + .7, u));
         AY.cph = cph; AY.wH = wH;
         ik(H.LeftArm, H.LeftForeArm, H.LeftHand, cph, cuerpo(AY.pm, .55, -1, .1, V3.clone()), wH);
-        const m2 = P((pl.T[0] + piv.position.x * s) / 2, .95, (pl.T[1] + piv.position.z) / 2), w2 = ss(uG0, uG0 + .45, u) * (1 - ss(uG1 - .4, uG1, u)); AY.cp2 = E.localToWorld(m2.clone()); AY.w2 = w2;
+        const hp = HIJO ? E.worldToLocal(HIJO.raiz.getWorldPosition(new T.Vector3())) : P(pl.T[0], 0, pl.T[1]), dx = hp.x - piv.position.x, dz = hp.z - piv.position.z, dl = Math.hypot(dx, dz) || 1,
+          m2 = new T.Vector3(piv.position.x + dx / dl * .4, piv.position.y + .95, piv.position.z + dz / dl * .4), w2 = ss(uG0 - .6, uG0 + .2, u) * (1 - ss(uG1 - .4, uG1, u)); AY.cp2 = E.localToWorld(m2.clone()); AY.w2 = w2;   /* v52.3 · tiende la mano derecha hacia el globo que le llega de Héctor */
         ik(H.RightArm, H.RightForeArm, H.RightHand, AY.cp2, cuerpo(AY.pm, -.55, -1, .1, V3.clone()), w2); }
-      const B = OP.B, wR = ss(pl.uArr - .35, pl.uArr + .25, u) * (1 - ss(uL + .2, uL + .7, u)), w2 = ss(uG0, uG0 + .45, u) * (1 - ss(uG1 - .4, uG1, u));
+      const B = OP.B, wR = ss(pl.uArr - .35, pl.uArr + .25, u) * (1 - ss(uL + .2, uL + .7, u));
       OP.raiz.updateMatrixWorld(true);
-      ik(B.RightArm, B.RightForeArm, B.RightHand, AY.cph || E.localToWorld(OFR()), cuerpo(OP, -.55, -1, .1, V3.clone()), wR);
-      if (AY.mando) ik(B.LeftArm, B.LeftForeArm, B.LeftHand, AY.cp2, cuerpo(OP, .55, -1, .1, V3.clone()), w2);
-      const hO = E.worldToLocal(B.LeftHand.getWorldPosition(new T.Vector3())), hM = AY.mando && AY.mando.H.RightHand ? E.worldToLocal(AY.mando.H.RightHand.getWorldPosition(new T.Vector3())) : hO, k = AY.mando ? ss(uG0 + .4, uG0 + .9, u) : 0;
-      globoSigue(AY.bl, hO.lerp(hM, k), dt); }
+      ikO(OP, 'Right', AY.cph || E.localToWorld(OFR()), cuerpo(OP, -.55, -1, .1, V3.clone()), cuerpo(OP, 1, .25, .15, new T.Vector3()), wR);
+      globoHector(u, dt); }
     const M = {
       G, E,
       coloca(seat) { G.matrix.copy(seat); G.matrix.decompose(G.position, G.quaternion, G.scale); G.matrixAutoUpdate = true; E.position.set(-tm.ox, tm.suelo, 0); G.visible = true; iniciado = true; colocado = false; },
@@ -681,20 +784,20 @@
         const dtA = estado.pausa ? 0 : dt;
         /* semáforo y panel */
         if (fase === 'pre') { const k = info.k, quedan = Math.ceil(PRE - k);
-          if (k < PRE - 3) { ponLuz(-1); pintaPanel(tx.prox, quedan > 0 ? String(quedan) : '', '#ffd23f'); pintaPant('ONRIDE LAB', k < 3.6 ? 'OK' : '» ' + quedan, '#39ff8a'); }
-          else if (k < PRE - 1) { ponLuz(0); pintaPanel(tx.prep, '', '#ff4a3a'); }   /* 1.º y 2.º pitido: rojo */
-          else if (k < PRE) { ponLuz(1); pintaPanel(tx.listos, '', '#ffb21a'); }
-          const c = k < PRE - 3 ? -1 : k < PRE - 2 ? 3 : k < PRE - 1 ? 0 : k < PRE ? 1 : 2; if (c !== ultCuenta) { if (c === -1) fxSal = false; if (c === 3 && SN) { fxSal = SN.salida(); if (window.ORDEBUG) console.log('EST pitidos', fxSal); } if (c >= 0 && c < 3 && SN && !fxSal) SN.pita(c); ultCuenta = c; }
-          if (tFase > 5 && tFase - dt <= 5 && SN) SN.din();
+          const h = k < T0 ? -1 : k < T0 + CTA[1] ? 0 : k < T0 + CTA[2] ? 1 : 2;   /* golpe 3 · 2 · 1 */
+          if (h < 0) { ponLuz(-1); pintaPanel(tx.prox, quedan > 0 ? String(quedan) : '', '#ffd23f'); pintaPant('ONRIDE LAB', k < 3.6 ? 'OK' : '» ' + quedan, '#39ff8a'); }
+          else { ponLuz(h < 2 ? 0 : 1); pintaPanel(h < 2 ? tx.prep : tx.listos, String(3 - h), h < 2 ? '#ff4a3a' : '#ffb21a'); pintaPant('ONRIDE LAB', String(3 - h), h < 2 ? '#ff4a3a' : '#ffb21a'); }
+          if (h !== ultCuenta) { if (h < 0) fxSal = false; else if (h === 0) { fxSal = SN ? SN.salida() : false; if (window.ORDEBUG) console.log('EST cuenta', fxSal); } if (h >= 0 && SN && !fxSal) SN.pita(h < 2 ? 0 : 1); ultCuenta = h; }
+          /* v52.37 · sin «ding dong» de timbre (Josep 13-12) */
           ponPuertas(false, dtA); ponSalida(false, dtA); }
         else if (fase === 'sale') { if (ent && SN) { if (!fxSal) SN.pita(2); fxSal = false; SN.aplauso(.45, 2.2); } ponLuz(tFase < 2.5 ? 2 : tFase < 5 && Math.floor(tFase * 3) % 2 ? 2 : -1); pintaPanel(tFase < 4 ? tx.ya : tx.viaje, '', tFase < 4 ? '#3aff6a' : '#ffd23f'); pintaPant('ONRIDE LAB', '• • •', '#39ff8a');
           if (ent) { conf.lanza(P(PL.semaforo[0] + .3, 3.1, PL.semaforo[1]), 90, 2.4); conf.lanza(P(a + 1, 1.6, 0), 60, 1.8); }
           ponPuertas(false, dtA); ponSalida(false, dtA); }
-        else if (fase === 'llega') { ponLuz(-1); pintaPanel(tx.llega, '', '#ffd23f'); pintaPant('ONRIDE LAB', '» 0', '#ffd23f'); if (tFase > 3 && tFase - dtA <= 3 && SN) SN.aplauso(.55); ponPuertas(info.resta < 2.4, dtA); ponSalida(info.resta < 2.4, dtA); }
+        else if (fase === 'llega') { if (ent && SN) SN.llegada(); ponLuz(-1); pintaPanel(tx.llega, '', '#ffd23f'); pintaPant('ONRIDE LAB', '» 0', '#ffd23f'); if (tFase > 3 && tFase - dtA <= 3 && SN) SN.aplauso(.55); ponPuertas(info.resta < 2.4, dtA); ponSalida(info.resta < 2.4, dtA); }
         else if (fase === 'fin') { ponLuz(-1); pintaPanel(tx.llega, '', '#ffd23f'); if (ent) { conf.lanza(P(a + 1.2, 2.4, -1), 120, 2.2); conf.lanza(P(a + 1.2, 2.4, 2), 80, 2); if (SN) { SN.neum(true); SN.aplauso(.4, 4); } } ponPuertas(true, dtA); ponSalida(true, dtA); }   /* v50.8 · abiertas desde antes de parar y sin volver a cerrarse */
         else { ponLuz(-1); ponPuertas(false, dtA); ponSalida(false, dtA); }
         /* torniquete: gira un tercio de vez en cuando */
-        aspas.rotation.x += dtA * (Math.sin(tG * .7) > .93 ? 4 : 0); if (Math.sin(tG * .7) > .93 && Math.sin((tG - dt) * .7) <= .93 && SN && fase !== 'fuera') SN.clic();
+        aspas.rotation.x += dtA * (Math.sin(tG * .7) > .93 ? 4 : 0); if (Math.sin(tG * .7) > .93 && Math.sin((tG - dt) * .7) <= .93 && false) SN.clic();   /* v52.37 · sin «tiqui» del torniquete (Josep 13-12): el giro de las aspas sigue, sin sonido */
         lzEnt.material.color.copy(K(fase === 'pre' || fase === 'sale' ? 0x33ff66 : 0xff3322));
         /* estilo: antorchas, campana, banderín */
         if (fuegos) fuegos.forEach((f, i) => { const g = fase === 'sale' && tFase < 2 ? 2.2 : 1; f.scale.setScalar((.45 + .08 * Math.sin(tG * 13 + i * 2) + .05 * Math.sin(tG * 23 + i)) * g); });
@@ -711,8 +814,9 @@
           if (p.mixer) { const m = p.ac.mira; if (m) { const va = p.vuelta && p.vuelta > 0; if (va) { m.paused = false; p.vuelta -= dtA; if (p.vuelta <= 0) { m.paused = true; m.time = 0; } } } p.mixer.update(dtA); }
           p.raiz.updateMatrixWorld(true); coreo(p, dtA, tG, inf); brazos(p, dtA); mira(p, p.ver, p.vk);
           if (p.B.Spine1 && !(p.vuelta > 0)) { gira(p.B.Spine1, cuerpo(p, 1, 0, 0, V2), .025 * Math.sin(p.t * 2.1 + p.seed)); gira(p.B.Spine, cuerpo(p, 0, 0, 1, V2), .035 * Math.sin(p.t * .55 + p.seed)); }
-          if (p.globo) { const h = p.B.LeftHand.getWorldPosition(V1); const loc = p.raiz.worldToLocal(h.clone()); p.globo.g.position.set(loc.x + Math.sin(p.t * 1.3) * .06, loc.y + 1.2 + Math.sin(p.t * 1.9) * .03,   /* por encima de las cabezas: desde un asiento bajo tapaba la cara de la familia */ loc.z + Math.cos(p.t * 1.1) * .05);
-            const pa2 = p.globo.hilo.geometry.attributes.position; pa2.setXYZ(0, loc.x, loc.y, loc.z); pa2.setXYZ(1, p.globo.g.position.x, p.globo.g.position.y - .2, p.globo.g.position.z); pa2.needsUpdate = true; }
+          if (p.globo) { const gl = p.globo, h = p.B.LeftHand.getWorldPosition(V1); const loc = p.raiz.worldToLocal(h.clone()); gl.h.copy(loc); gl.f.set(loc.x + Math.sin(p.t * 1.3) * .06, loc.y + 1.2 + Math.sin(p.t * 1.9) * .03,   /* por encima de las cabezas: desde un asiento bajo tapaba la cara de la familia */ loc.z + Math.cos(p.t * 1.1) * .05);
+            if (!gl.libre) { gl.g.position.copy(gl.f);   /* v52.3 · libre: lo lleva la llegada (de su mano a la de Mevi) */
+              const pa2 = gl.hilo.geometry.attributes.position; pa2.setXYZ(0, loc.x, loc.y, loc.z); pa2.setXYZ(1, gl.g.position.x, gl.g.position.y - .2, gl.g.position.z); pa2.needsUpdate = true; } }
           if (p.movil) { p.movil.visible = (p.w.foto || 0) > .3; if ((p.w.foto || 0) > .8 && Math.random() < dtA * (fase === 'sale' && tFase < 2 ? 5 : .5)) flash(E.worldToLocal(p.movil.getWorldPosition(new T.Vector3()))); } });
         ayudaPost(dtA);
       },

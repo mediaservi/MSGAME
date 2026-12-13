@@ -414,5 +414,5 @@
 
   ORMUNDOS.microcoaster = { monta, CFG, RUTA, DESAYUNO, recorrido, zonas: {}, rutas: {}, orden: ['taller', 'escritorio'], vuelta: { zona: 'desayuno', de: 0, ruta: [[156, 24, 47.6], [140, 17, 49.56], [124, 7, 51.55], [108, E, 53.53], [94, E, 55.27], [82, E, 56.76], [72, E, 58]], op: { energia: true, v0: 8, vmin: 2.5, vmax: 9, roz: .02, final: true, cola: 6 } }, VER, util: { lienzo, normales, fbm, vn, semilla, funde } };
   const montaAntes = ORMUNDOS.monta; ORMUNDOS.monta = (id, S, op) => id === ID ? monta(S, op) : montaAntes(id, S, op);
-  const ficha = { id: ID, titulo: 'MICROCOASTER', sub: 'ENCOGE Y AGÁRRATE', poster: poster() }, k0 = ORMUNDOS.lista.findIndex(m => m.id === ID); if (k0 >= 0) ORMUNDOS.lista[k0] = ficha; else ORMUNDOS.lista.push(ficha);
+  const ficha = { id: ID, titulo: 'SHRINK RALLY', sub: 'ENCOGE Y AGÁRRATE', poster: poster() }, k0 = ORMUNDOS.lista.findIndex(m => m.id === ID); if (k0 >= 0) ORMUNDOS.lista[k0] = ficha; else ORMUNDOS.lista.push(ficha);
 })();

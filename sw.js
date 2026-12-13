@@ -1,8 +1,9 @@
 /* MSGAME · service worker del «modo feria»: guarda la app, las imágenes, las fuentes y las librerías para usarla sin internet */
-const CACHE = 'msgame-feria-v1';   /* v14.7 · sin conexión, /bolera/ (y cada dirección directa) abre la sala con ?juego=bolera */
+const CACHE = 'msgame-feria-v52.66';   /* v14.7 · sin conexión, /bolera/ (y cada dirección directa) abre la sala con ?juego=bolera */
 const CDN = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com|cdnjs\.cloudflare\.com)$/;
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+/* v52.4 · cada versión nueva borra las copias guardadas de las anteriores (antes se quedaban imágenes, sonidos y modelos viejos) */
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).catch(() => {}).then(() => self.clients.claim())));
 /* v12.87 · sin caché: lo de la propia app se pide al servidor revalidando, sin pasar por la copia del navegador */
 const SIN = { cache: 'no-cache', credentials: 'same-origin' };
 const put = (req, res) => caches.open(CACHE).then(c => c.put(req, res)).catch(() => {});

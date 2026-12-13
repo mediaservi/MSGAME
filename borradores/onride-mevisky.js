@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.0', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.47', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -229,9 +229,9 @@
     /* ambientes en bucle de grabación: el nivel lo lleva el viaje igual que con el ruido */
     const lazoG = (a, k) => { const g = A.createGain(); g.gain.value = 0; const p = conPan(g, 0); p.connect(sal); const L = { g, p, ok: false }; cargaG('_' + a, a).then(b => { if (!b || A.state === 'closed') return; const s = A.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g); s.start(0, Math.random() * b.duration); L.ok = true; }); return L; };
     let tBal = -99;   /* el canto de la ballena dura 20 s: no se pisa */
-    const gViG = lazoG('amb-viento.m4a'), gCaG = lazoG('amb-cascada.m4a'), gRoG = lazoG('amb-rodadura.m4a'), gGrG = lazoG('amb-granja.m4a');
+    const gViG = lazoG('amb-viento.m4a'), gCaG = lazoG('amb-cascada.m4a'), gRoG = { ok: false } /* v52.34: amb-rodadura.m4a (cabina de avión) llevaba pasajeros hablando; se queda el rumor sintético */, gGrG = lazoG('amb-granja.m4a');
     const cRod = capa(110, .7), cCas = capa(1500, .35, 'bandpass'); const gPaj = A.createGain(); gPaj.gain.value = 0; gPaj.connect(sal); carga('paj', 'ambiente-pajaros.mp3').then(b => { if (!b || A.state === 'closed') return; const s = A.createBufferSource(); s.buffer = b; s.loop = true; s.connect(gPaj); s.start(); });
-    return { A, sal, toca, soplo,
+    return { A, sal, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, sal, 1) : null, toca, soplo,
       pajaros(v) { gPaj.gain.setTargetAtTime(v * .55, A.currentTime, .8); }, granja(v) { if (gGrG.ok) gGrG.g.gain.setTargetAtTime(v * .55, A.currentTime, .8); },
       rodar(v) { const g = gRoG.ok; cRod.g.gain.setTargetAtTime(g ? 0 : v * 1.0, A.currentTime, .12); cRod.f.frequency.setTargetAtTime(80 + v * 90, A.currentTime, .2); if (g) gRoG.g.gain.setTargetAtTime(v * 1.0, A.currentTime, .12); },
       cascada(v, pan) { const g = gCaG.ok; cCas.g.gain.setTargetAtTime(g ? 0 : v * .16, A.currentTime, .4); if (cCas.p.pan) cCas.p.pan.setTargetAtTime(cl(pan, -1, 1), A.currentTime, .3); if (g) { gCaG.g.gain.setTargetAtTime(v * .7, A.currentTime, .4); if (gCaG.p.pan) gCaG.p.pan.setTargetAtTime(cl(pan, -1, 1), A.currentTime, .3); } },
@@ -319,27 +319,83 @@
     const cima = rejilla(T, NA, NR, (a, r) => { const th = a * TAU, b = borde(th), rr = Math.pow(r, .8), x = Math.cos(th) * o.rx * b * rr, z = Math.sin(th) * o.rz * b * rr; return [x, alto(x, z) * (1 - Math.pow(rr, 6)) - 3.2 * Math.pow(rr, 9), z]; }, true, true);
     { const p = cima.attributes.position, uv = cima.attributes.uv, col = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), m = fbm((x + o.x) / 38, (z + o.z) / 38, 91, 3), q = r01(x, z), s = 1 - .35 * ss(.9, 1, q); uv.setXY(i, (x + o.x) / 11, (z + o.z) / 11);
         col[i * 3] = mz(.86, 1.22, m) * s; col[i * 3 + 1] = mz(.9, 1.05, m) * s; col[i * 3 + 2] = mz(.95, .8, m) * s; } cima.setAttribute('color', new T.BufferAttribute(col, 3)); }
-    const D = o.hondo, bajo = rejilla(T, NA, NT, (a, t) => { const th = a * TAU, b = borde(th), n1 = fbm(a * 9, t * 3, o.sem + 5, 3, 9), n2 = fbm(a * 5, .3, o.sem + 9, 2, 5), rad = (1 - .92 * Math.pow(t, 1.5)) * (1 + (n1 - .5) * .5 * Math.sin(Math.PI * Math.min(1, t * 1.15))), k = Math.pow(.9999, 0) * rad;
-        const x0 = Math.cos(th) * o.rx * b, z0 = Math.sin(th) * o.rz * b; return [x0 * k, -3.2 - D * Math.pow(t, .72) * (.72 + n2 * .56) * (t > 0 ? 1 : 0), z0 * k]; }, true, false);
-    { const p = bajo.attributes.position, uv = bajo.attributes.uv, col = new Float32Array(p.count * 3), per = Math.max(4, Math.round((o.rx + o.rz) * Math.PI / 26)), c0 = K(0x9fcf6a), c1 = K(0xfffaf2), c2 = K(0xffe2d6), c3 = K(0xe2c6e8), c = new T.Color();
-      for (let i = 0; i < p.count; i++) { const a = uv.getX(i), t = 1 - uv.getY(i), y = p.getY(i); uv.setXY(i, a * per, y / 26); if (t < .045) c.copy(c0).lerp(c1, t / .045); else if (t < .5) c.copy(c1).lerp(c2, (t - .045) / .455); else c.copy(c2).lerp(c3, (t - .5) / .5); c.multiplyScalar(1.12 - .12 * t); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; } bajo.setAttribute('color', new T.BufferAttribute(col, 3)); }
-    const G = new T.Group(); G.position.set(o.x, o.y, o.z); G.add(new T.Mesh(cima, o.mHierba), new T.Mesh(bajo, o.mRoca)); G.userData = { r01 };
+    /* v52.27 · base MACIZA: cono de roca con costillas verticales, columnas colgantes que sobresalen por debajo, raíces y lianas, y (en las grandes) una cascada; todo en UNA malla con color por vértice */
+    const D = o.hondo, NC = 6 + (o.sem % 4) * 2, RID = [];
+    const pal = (c, t, rid) => { const c0 = K(0x9fcf6a), c1 = K(0xfffaf2), c2 = K(0xffe2d6), c3 = K(0xd6b9e0); if (t < .05) c.copy(c0).lerp(c1, t / .05); else if (t < .5) c.copy(c1).lerp(c2, (t - .05) / .45); else c.copy(c2).lerp(c3, (t - .5) / .5); c.multiplyScalar((1.12 - .14 * t) * (.8 + .34 * rid)); };
+    const bajo = rejilla(T, NA, NT, (a, t) => { const th = a * TAU, b = borde(th), n1 = fbm(a * 9, t * 3, o.sem + 5, 3, 9), n2 = fbm(a * 5, .3, o.sem + 9, 2, 5), n3 = fbm(a * 6, t * 2, o.sem + 3, 2, 6),
+        rid = Math.abs(Math.sin(th * NC / 2 + n3 * 2.4)), sw = Math.sin(Math.PI * Math.min(1, t * 1.2));
+      RID.push(rid); const rad = Math.pow(1 - t, .78) * (1 + (n1 - .5) * .42 * sw + (rid - .5) * .34 * sw);
+      const x0 = Math.cos(th) * o.rx * b, z0 = Math.sin(th) * o.rz * b; return [x0 * rad, -3.2 - D * 1.3 * Math.pow(t, .8) * (.72 + n2 * .56), z0 * rad]; }, true, true);
+    const P = [], U = [], C = [], I = [], N = []; let nv = 0;
+    const fusiona = (g, col) => { const p = g.attributes.position, u = g.attributes.uv, ix = g.index.array; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(g.attributes.normal.getX(i), g.attributes.normal.getY(i), g.attributes.normal.getZ(i)); U.push(u.getX(i), u.getY(i)); col(i, p.getY(i)); } for (let i = 0; i < ix.length; i++) I.push(ix[i] + nv); nv += p.count; };
+    const c = new T.Color(), per = Math.max(4, Math.round((o.rx + o.rz) * Math.PI / 26));
+    { const u = bajo.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * per, bajo.attributes.position.getY(i) / 26); }
+    fusiona(bajo, (i) => { const j = (i / (NA + 1)) | 0; pal(c, j / NT, RID[i]); C.push(c.r, c.g, c.b); });
+    const rr = semilla(Math.floor(o.sem * 977) + 13), ref = o.rx + o.rz;
+    /* columnas colgantes */
+    const ns = Math.max(2, Math.min(6, Math.round(ref / 55)));
+    for (let k = 0; k < ns; k++) { const th = (k + rr() * .6) / ns * TAU + o.sem, t0 = .22 + rr() * .2, R0 = Math.pow(1 - t0, .78), fr = .4 + rr() * .12, cx = Math.cos(th) * o.rx * R0 * fr, cz = Math.sin(th) * o.rz * R0 * fr, y0 = -3.2 - D * 1.3 * Math.pow(t0, .8) * .9, r0 = Math.min(o.rx, o.rz) * R0 * (.2 + rr() * .08), len = D * (.7 + rr() * .7), sm = rr() * 50, nc = 5 + Math.floor(rr() * 4);
+      const g = rejilla(T, 18, 9, (a, t) => { const q = a * TAU, ri = Math.abs(Math.sin(q * nc / 2 + t * 1.5 + sm)), rd = r0 * Math.pow(1 - t, .7) * (1 + .3 * (ri - .5) + .25 * (fbm(a * 6, t * 3, sm, 2, 6) - .5)) + .25 * (1 - t); return [cx + Math.cos(q) * rd, y0 - len * t, cz + Math.sin(q) * rd]; }, true, true);
+      const ru = g.attributes.uv; for (let i = 0; i < ru.count; i++) ru.setXY(i, ru.getX(i) * Math.max(2, per / 3), ru.getY(i) * len / 26);
+      fusiona(g, (i, y) => { const j = (i / 19) | 0; pal(c, Math.min(1, (-y - 3.2) / (D * 1.3)), .75 + .25 * Math.sin(j * 1.7 + i)); C.push(c.r, c.g, c.b); }); }
+    /* raíces y lianas colgando del borde */
+    const nr = Math.max(5, Math.round(ref / 14));
+    for (let k = 0; k < nr; k++) { const th = rr() * TAU, b = borde(th), x0 = Math.cos(th) * o.rx * b * .95, z0 = Math.sin(th) * o.rz * b * .95, lia = rr() < .6, L = (lia ? 9 + rr() * 16 : 6 + rr() * 9) * (.6 + ref / 220), rw = (lia ? .35 : .5) + rr() * .2, sx = (rr() - .5) * 3, sz = (rr() - .5) * 3, ph = rr() * 6;
+      const g = rejilla(T, 6, 7, (a, t) => { const q = a * TAU, rd = rw * (1 - .8 * t); return [x0 + sx * t + Math.sin(t * 3 + ph) * .7 + Math.cos(q) * rd, -3.4 - L * t, z0 + sz * t + Math.cos(t * 2.4 + ph) * .6 + Math.sin(q) * rd]; }, true, true);
+      fusiona(g, (i) => { const j = (i / 7) | 0; if (lia) c.set(0x6fae4a).multiplyScalar(.85 + .3 * (j / 7)); else c.set(0x8a6a55); C.push(c.r * 1.6, c.g * 1.6, c.b * 1.6); }); }
+    const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.Float32BufferAttribute(P, 3)); bg.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); bg.setAttribute('color', new T.Float32BufferAttribute(C, 3)); bg.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); bg.setIndex(I);
+    const G = new T.Group(); G.position.set(o.x, o.y, o.z); G.add(new T.Mesh(cima, o.mHierba), new T.Mesh(bg, o.mRoca)); G.userData = { r01 };
+    /* cascada que cae del borde a la nube (solo islas grandes) */
+    if (o.rx > 60) { const th = o.sem * 2.2, b = borde(th), x0 = Math.cos(th) * o.rx * b * .96, z0 = Math.sin(th) * o.rz * b * .96, W = 2.6 + ref / 80, L = D * 1.15, nx = Math.cos(th), nz = Math.sin(th);
+      const cg = rejilla(T, 6, 14, (a, t) => { const w = (a - .5) * W * (1 + t * .8); return [x0 + nx * (t * 2.4 + 1.2) - nz * w, -2.6 - L * t, z0 + nz * (t * 2.4 + 1.2) + nx * w]; }, false, false), ccol = new Float32Array(cg.attributes.position.count * 3); for (let i = 0; i < ccol.length; i += 3) { ccol[i] = 1; ccol[i + 1] = .97; ccol[i + 2] = 1; } cg.setAttribute('color', new T.BufferAttribute(ccol, 3));
+      const cm = new T.Mesh(cg, new T.MeshBasicMaterial({ color: 0xf2e6ff, vertexColors: true, transparent: true, opacity: .55, depthWrite: false, side: T.DoubleSide })); cm.renderOrder = 2; G.add(cm); }
     return { g: G, o, r01: (x, z) => r01(x - o.x, z - o.z), alto: (x, z) => { const q = Math.pow(r01(x - o.x, z - o.z), .8); return o.y + alto(x - o.x, z - o.z) * (1 - Math.pow(Math.min(1, q), 6)); } }; }
 
   /* ---------- piezas de animales y edificios ---------- */
   function torre(T, pz, x, z, r, h, y0, tejado, o2) { o2 = o2 || {}; const pf = [[r * 1.12, 0], [r, h * .06], [r * .94, h * .82], [r * 1.14, h * .86], [r * 1.14, h * .93], [r * .98, h * .93], [r * .98, h]].map(p => new T.Vector2(p[0], p[1]));
     pz.push([new T.LatheGeometry(pf, 28), o2.pared || 0xf6eadb, o => o.position.set(x, y0, z)], [new T.ConeGeometry(r * 1.32, r * (o2.pico || 2.6), 28), tejado, o => o.position.set(x, y0 + h + r * (o2.pico || 2.6) / 2, z)], [new T.SphereGeometry(r * .16, 12, 10), 0xffd23f, o => o.position.set(x, y0 + h + r * (o2.pico || 2.6) + r * .1, z)]);
     const nv = Math.max(1, Math.round(h / 9)); for (let k = 0; k < nv; k++) for (let j = 0; j < 3; j++) { const a = j * TAU / 3 + k * .9 + x; pz.push([new T.BoxGeometry(r * .3, r * .55, .25), 0x5a78c8, o => { o.position.set(x + Math.sin(a) * r * .96, y0 + h * (.3 + .5 * k / nv), z + Math.cos(a) * r * .96); o.rotation.y = a; }]); } }
-  function gCastillo(T, K) { const pz = [], rosa = 0xff7ab8, azul = 0x5b8cff, lila = 0xb07cf5, tur = 0x35c9f2;
-    /* muralla redonda con almenas y puerta */
-    pz.push([new T.CylinderGeometry(27, 28.5, 9, 64, 1, true), 0xf6eadb, o => o.position.y = 4.5], [new T.CylinderGeometry(25.6, 25.6, 9, 64, 1, true), 0xe9dccb, o => { o.position.y = 4.5; o.scale.x = -1; }], [new T.RingGeometry(25.6, 27, 64), 0xfff9f0, o => { o.rotation.x = -Math.PI / 2; o.position.y = 9; }]);
-    for (let i = 0; i < 44; i++) { const a = i * TAU / 44; pz.push([new T.BoxGeometry(2, 1.5, 1.5), 0xf6eadb, o => { o.position.set(Math.sin(a) * 26.4, 9.75, Math.cos(a) * 26.4); o.rotation.y = a; }]); }
-    pz.push([new T.BoxGeometry(6.4, 7.4, 1.2), 0x8a5a2b, o => { o.position.set(0, 3.7, 27.6); }], [new T.CylinderGeometry(3.2, 3.2, 1.2, 24, 1, false, 0, Math.PI), 0x8a5a2b, o => { o.position.set(0, 7.4, 27.6); o.rotation.x = Math.PI / 2; o.rotation.y = Math.PI / 2; }]);
-    [[0, 6, rosa], [1, 5, azul], [2, 6, lila], [3, 5, tur], [4, 6, rosa], [5, 5, azul]].forEach(q => { const a = q[0] * TAU / 6 + .52; torre(T, pz, Math.sin(a) * 27, Math.cos(a) * 27, 4.2, 15 + q[1], 0, q[2]); });
-    /* el palacio: cuerpo central y un ramillete de torres */
-    pz.push([new T.CylinderGeometry(13, 14, 16, 48), 0xf6eadb, o => o.position.y = 8], [new T.ConeGeometry(14.6, 7, 48), azul, o => o.position.y = 19.5]);
-    torre(T, pz, 0, 0, 5.4, 52, 6, rosa, { pico: 3.4 }); torre(T, pz, -8.5, 3, 3.4, 36, 4, lila); torre(T, pz, 8, 4.5, 3.1, 31, 4, tur); torre(T, pz, 3.5, -8.5, 3.6, 41, 4, azul, { pico: 3 }); torre(T, pz, -5, -7.5, 2.6, 27, 4, rosa); torre(T, pz, 11, -5, 2.4, 22, 4, lila); torre(T, pz, -12, -3.5, 2.5, 24, 4, tur);
-    pz.push([new T.CylinderGeometry(7.2, 6.4, 1.2, 36), 0xfff9f0, o => o.position.y = 44], [new T.TorusGeometry(7.1, .28, 10, 44), 0xffd23f, o => { o.position.y = 44.9; o.rotation.x = Math.PI / 2; }]);
+  /* v52.29 · palacio de fantasía sobre una cima rocosa: alas amarilla y roja, torre del reloj de tejado rojo, torres redondas con cúpulas, almenas, arcos de herradura y ventanas apuntadas (inspiración, todo propio) */
+  function gCastillo(T, K) { const pz = [], AMA = 0xffc83a, ROJ = 0xd9433b, OCRE = 0xe39a45, CRE = 0xfff0cf, TUR = 0x3fb0cf, ORO = 0xffd23f, ROC = 0x946e52, ROC2 = 0xb98e68, OSC = 0x4a3354, Y0 = 12;
+    const cil = (x, z, r, y1, y2, c, r2, seg) => pz.push([new T.CylinderGeometry(r2 || r, r, y2 - y1, seg || 28), c, o => o.position.set(x, (y1 + y2) / 2, z)]);
+    const caja = (x, y, z, w, h, d, c, ry) => pz.push([new T.BoxGeometry(w, h, d), c, o => { o.position.set(x, y, z); if (ry) o.rotation.y = ry; }]);
+    const cono = (x, z, r, y1, h, c, seg, ry) => pz.push([new T.ConeGeometry(r, h, seg || 28), c, o => { o.position.set(x, y1 + h / 2, z); if (ry) o.rotation.y = ry; }]);
+    const cupula = (x, z, r, y, c, alto) => { pz.push([new T.SphereGeometry(r, 28, 16, 0, TAU, 0, Math.PI / 2), c, o => { o.position.set(x, y, z); o.scale.y = alto || 1.25; }]); pz.push([new T.TorusGeometry(r * .98, r * .09, 8, 32), ORO, o => { o.position.set(x, y + .1, z); o.rotation.x = Math.PI / 2; }]); };
+    const remate = (x, z, y, h) => { pz.push([new T.CylinderGeometry(.14, .14, h, 6), ORO, o => o.position.set(x, y + h / 2, z)], [new T.SphereGeometry(.55, 12, 10), ORO, o => o.position.set(x, y + h * .35, z)]); };
+    /* almenas a lo largo de un lado */
+    const almenas = (x0, z0, x1, z1, y, c) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(2, Math.round(L / 2.4)), ang = Math.atan2(x1 - x0, z1 - z0); for (let i = 0; i <= n; i++) { const u = i / n; caja(x0 + (x1 - x0) * u, y + .8, z0 + (z1 - z0) * u, 1.3, 1.6, 1, c, ang); } };
+    /* ventana apuntada: marco claro, hueco oscuro y remate de medio círculo */
+    const ventana = (x, y, z, ry, w, h) => { const nx = Math.sin(ry), nz = Math.cos(ry), cir = (r, c, d, yy) => pz.push([new T.CylinderGeometry(r, r, .3, 14), c, o => { o.rotation.order = 'YXZ'; o.rotation.set(Math.PI / 2, ry, 0); o.position.set(x + nx * d, yy, z + nz * d); }]), cja = (ww, hh, c, d) => pz.push([new T.BoxGeometry(ww, hh, .3), c, o => { o.position.set(x + nx * d, y, z + nz * d); o.rotation.y = ry; }]);
+      cja(w + .7, h + .7, CRE, .05); cir((w + .7) / 2, CRE, .05, y + (h + .7) / 2 - .35); cja(w, h, OSC, .2); cir(w / 2, OSC, .2, y + h / 2); };
+    /* cima rocosa entre las nubes: peñasco de capas con riscos y bloques */
+    { const pf = [[31, -6], [29, -1], [30, 3], [25, 6], [26, 9.5], [21, 11.4], [19.5, 12]].map(q => new T.Vector2(q[0], q[1])); pz.push([new T.LatheGeometry(pf, 22), (x, y, z) => { const k = .84 + .16 * Math.sin(y * 1.9 + x * .3) + .06 * Math.sin(z * .7); const c = new T.Color(ROC).lerp(new T.Color(ROC2), .5 + .5 * Math.sin(y * 1.3)); return [c.r * k, c.g * k, c.b * k]; }]);
+      const rr = semilla(77); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + rr() * .3, rd = 20 + rr() * 8, sz = 2.6 + rr() * 3.2; pz.push([new T.DodecahedronGeometry(1, 0), rr() < .5 ? ROC : ROC2, o => { o.position.set(Math.sin(a) * rd, 3 + rr() * 7, Math.cos(a) * rd); o.scale.set(sz, sz * (.9 + rr() * .8), sz); o.rotation.set(rr() * 3, rr() * 3, rr() * 3); }]); }
+      cil(0, 0, 20, Y0 - .6, Y0 + .4, CRE, 20.6, 40); }
+    /* muralla de terraza con almenas y puerta de herradura */
+    for (let i = 0; i < 40; i++) { const a = i * TAU / 40; if (Math.abs(((a + Math.PI) % TAU) - Math.PI) < .22) continue; caja(Math.sin(a) * 19.2, Y0 + 1.6, Math.cos(a) * 19.2, 2.2, 3.2, 1.2, OCRE, a); if (i % 2) caja(Math.sin(a) * 19.2, Y0 + 3.7, Math.cos(a) * 19.2, 1.2, 1.2, 1.1, CRE, a); }
+    caja(0, Y0 + 5.2, 19.5, 9, 10.4, 4.4, ROJ); almenas(-4.2, 19.5, 4.2, 19.5, Y0 + 10.4, CRE);
+    pz.push([new T.TorusGeometry(2.4, .5, 8, 24), CRE, o => o.position.set(0, Y0 + 5.6, 21.75)], [new T.CircleGeometry(2.3, 24), OSC, o => o.position.set(0, Y0 + 5.6, 21.74)], [new T.BoxGeometry(4.2, 5.6, .1), OSC, o => o.position.set(0, Y0 + 2.8, 21.74)]);
+    /* ala amarilla larga (fachada principal) */
+    caja(2, Y0 + 7, 1, 28, 14, 10, AMA); almenas(-12, 6, 16, 6, Y0 + 14, CRE); almenas(-12, -4, 16, -4, Y0 + 14, CRE); caja(2, Y0 + 14.2, 1, 28.4, .8, 10.4, OCRE);
+    for (let i = 0; i < 6; i++) { ventana(-8 + i * 4.4, Y0 + 7.6, 6.05, 0, 1.7, 3.6); ventana(-8 + i * 4.4, Y0 + 7.6, -4.05, Math.PI, 1.7, 3.6); }
+    /* ala roja con arcos */
+    caja(13, Y0 + 8, -6, 14, 16, 9, ROJ); almenas(6, -1.5, 20, -1.5, Y0 + 16, CRE); caja(13, Y0 + 16.2, -6, 14.4, .8, 9.4, CRE);
+    for (let i = 0; i < 3; i++) ventana(8.5 + i * 4.5, Y0 + 9.5, -1.45, 0, 1.6, 4.4);
+    /* torre del reloj: cuadrada, amarilla, tejado de pirámide roja y mástil dorado (arriba del todo) */
+    caja(0, Y0 + 20, 0, 8, 40, 8, AMA); caja(0, Y0 + 39.5, 0, 9.4, 1.4, 9.4, OCRE); almenas(-4.7, 4.7, 4.7, 4.7, Y0 + 40.2, CRE); almenas(-4.7, -4.7, 4.7, -4.7, Y0 + 40.2, CRE);
+    pz.push([new T.ConeGeometry(7, 17, 4), ROJ, o => { o.position.set(0, Y0 + 40.5 + 8.5, 0); o.rotation.y = Math.PI / 4; }]); remate(0, 0, Y0 + 57, 8.5);
+    pz.push([new T.CylinderGeometry(2.1, 2.1, .4, 24), CRE, o => { o.position.set(0, Y0 + 32, 4.25); o.rotation.x = Math.PI / 2; }], [new T.BoxGeometry(.25, 1.7, .3), OSC, o => o.position.set(0, Y0 + 32.6, 4.5)], [new T.BoxGeometry(1.3, .25, .3), OSC, o => o.position.set(.5, Y0 + 32, 4.5)]);
+    ventana(0, Y0 + 22, 4.05, 0, 1.6, 4); ventana(0, Y0 + 22, -4.05, Math.PI, 1.6, 4);
+    /* torre redonda roja de tejado ocre */
+    cil(-8.5, 3, 3.6, Y0, Y0 + 30, ROJ); cil(-8.5, 3, 4.3, Y0 + 28, Y0 + 30.8, OCRE, 4.3); cono(-8.5, 3, 4.6, Y0 + 30.8, 6.7, OCRE); remate(-8.5, 3, Y0 + 37.4, 4); for (let i = 0; i < 4; i++) ventana(-8.5 + Math.sin(i * 1.57 + .8) * 3.55, Y0 + 20, 3 + Math.cos(i * 1.57 + .8) * 3.55, i * 1.57 + .8, 1.1, 3);
+    /* torre de cúpula morisca amarilla con franjas turquesa */
+    cil(8, 4.5, 4, Y0, Y0 + 24, AMA); for (let k = 0; k < 3; k++) cil(8, 4.5, 4.12, Y0 + 5 + k * 6, Y0 + 6 + k * 6, TUR); cil(8, 4.5, 4.7, Y0 + 24, Y0 + 25, OCRE); cupula(8, 4.5, 4.6, Y0 + 25, OCRE, 1.2); remate(8, 4.5, Y0 + 30.5, 7);
+    /* torre esbelta con tejado cónico */
+    cil(3.5, -8.5, 2.8, Y0, Y0 + 38, AMA); cil(3.5, -8.5, 3.5, Y0 + 36.5, Y0 + 38.5, ROJ, 3.5); cono(3.5, -8.5, 3.9, Y0 + 38.5, 6.5, ROJ); remate(3.5, -8.5, Y0 + 44.5, 4.2); for (let k = 0; k < 3; k++) ventana(3.5 + Math.sin(k * 2.1) * 2.75, Y0 + 28, -8.5 + Math.cos(k * 2.1) * 2.75, k * 2.1, .9, 2.8);
+    /* torrecilla con cúpula turquesa */
+    cil(-5, -7.5, 2.4, Y0, Y0 + 20, OCRE); cupula(-5, -7.5, 2.9, Y0 + 20, TUR, 1.3); remate(-5, -7.5, Y0 + 23.6, 3.6);
+    /* mirador redondeado en la esquina de la terraza, con cúpula amarilla */
+    cil(-15, -9, 3, Y0, Y0 + 13, ROJ); cupula(-15, -9, 3.5, Y0 + 13, AMA, 1.1); remate(-15, -9, Y0 + 17, 3);
     return fusion(T, K, pz); }
   function gBallena(T, K) { const lomo = K(0x8d92dc), panza = K(0xfff0e4), col = new T.Color(), perfil = t => Math.pow(Math.sin(Math.PI * Math.pow(cl(t, 0, 1), .62)), .72);
     const cuerpo = rejilla(T, 40, 30, (a, t) => { const an = a * TAU, r = perfil(t * .93 + .003), sy = Math.cos(an), w = .21 * r, h = (sy > 0 ? .17 : .15) * r; return [Math.sin(an) * w, sy * h + .02 * Math.sin(t * Math.PI), -.5 + t * .93]; }, true, false);
@@ -358,7 +414,7 @@
     const V3 = (x, y, z) => new T.Vector3(x, y, z), rnd = semilla(20261207), o3 = new T.Object3D(), solV = V3(SOL[0], SOL[1], SOL[2]).normalize();
     const W = new T.Group(); W.matrixAutoUpdate = false; S.add(W);   /* el mundo */
     const C = new T.Group(); S.add(C);                                /* el ultraligero, Mevi y lo que vuela contigo */
-    const REF = {}, CASC = []; let VIDA = null, CIELO = null, listo = false, enNube = 0, enSuelo = 1; let fin = false, pausa = false, tt = 0, acabado = false, yaw = 0, MV = null, SN = null, tReloj = 0, cuenta = 3;
+    const REF = {}, CASC = []; let VIDA = null, CIELO = null, AERO = null, FAUNA = null, PUEBLO = null, listo = false, enNube = 0, enSuelo = 1; let fin = false, pausa = false, tt = 0, acabado = false, yaw = 0, MV = null, SN = null, tReloj = 0, cuenta = 3;
     const fondoAntes = S.background, envAntes = S.environment, nieblaAntes = S.fog; const cN = K(NIEBLA); S.background = cN.clone(); S.fog = new T.Fog(cN.clone(), 380, 1500);
     const env = reflejos(T, op.R, tira); if (env) S.environment = env;
     const R = recorrido(T), TX = texturas(T, tira), sK = R.sK, tK = R.tK;
@@ -529,6 +585,15 @@
         /* v46.0 · la avioneta de la aviadora y los conejitos de nube: onride-mevisky-cielo.js */
         .then(() => fin ? null : (window.ORMEVISKY_CIELO ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-cielo.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-cielo.js')); document.head.appendChild(s); }))
           .then(() => window.ORMEVISKY_CIELO(Object.assign({}, ctxV, { vida: () => VIDA, nubesConejo: NUBCON, nubesAmigo: NUBAMI, sAvion: sK(9.9), sArco, tramosMariposa: [[sK(.25), sK(2.3), 9], [sK(22.2), sK(23.9), 8]], sMarC: [sK(.35), sK(3.3)], fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } CIELO = v; })).catch(e => { try { console.warn('MEVI SKY · cielo', e); } catch (x) {} })
+        /* v52.30 · zepelín steampunk, ornitóptero y tornillo aéreo: onride-mevisky-aero.js */
+        .then(() => fin ? null : (window.ORMEVISKY_AERO ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-aero.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-aero.js')); document.head.appendChild(s); }))
+          .then(() => window.ORMEVISKY_AERO(Object.assign({}, ctxV, { sZep: 1480, sOrni: 960, sTorn: 2060 }))).then(v => { if (fin) { if (v) v.quita(); return; } AERO = v; })).catch(e => { try { console.warn('MEVI SKY · ingenios', e); } catch (x) {} })
+        /* v52.32 · mantarrayas, delfines y bancos de peces de colores: onride-mevisky-fauna.js */
+        .then(() => fin ? null : (window.ORMEVISKY_FAUNA ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-fauna.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-fauna.js')); document.head.appendChild(s); }))
+          .then(() => window.ORMEVISKY_FAUNA(Object.assign({}, ctxV, { fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } FAUNA = v; })).catch(e => { try { console.warn('MEVI SKY · fauna', e); } catch (x) {} })
+        /* v52.32 · vecinos que aplauden y guirnaldas en los pueblos: onride-mevisky-pueblo.js */
+        .then(() => fin ? null : (window.ORMEVISKY_PUEBLO ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-pueblo.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-pueblo.js')); document.head.appendChild(s); }))
+          .then(() => window.ORMEVISKY_PUEBLO(Object.assign({}, ctxV, { fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } PUEBLO = v; })).catch(e => { try { console.warn('MEVI SKY · pueblos', e); } catch (x) {} })
         .then(() => { listo = true; if (!fin) W.visible = C.visible = true; }); }
 
     /* --- el ultraligero y Mevi --- */
@@ -588,7 +653,7 @@
     const est = { s: 0, v: 0, ban: 0, y: 0 };
     function donde(t) { const s = R.sDe(t), f = cl(s / R.ds, 0, R.N - .001), i = Math.floor(f), j = (i + 1) % R.N, k = f - i; est.s = s; est.v = t <= CFG.espera || t >= DUR ? 0 : mz(R.V[i], R.V[j], k); est.ban = mz(R.ban[i], R.ban[j], k);
       pos.copy(R.P[i]).lerp(R.P[j], k); fw.copy(R.F[i]).lerp(R.F[j], k); fw.y *= .55; fw.normalize(); sd.crossVectors(fw, UP).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); mt.setPosition(pos); est.y = pos.y; }
-    const M = { ctrl, dur: DUR, cfg: CFG, est, R, vida: () => VIDA, cielo: () => CIELO, ref: REF,
+    const M = { ctrl, dur: DUR, cfg: CFG, est, R, vida: () => VIDA, cielo: () => CIELO, aero: () => AERO, fauna: () => FAUNA, pueblo: () => PUEBLO, ref: REF,
       avanza(dt, B) { if (fin) return; tReloj += dt; const corre = !pausa && !acabado && listo; if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         donde(tt); const enAire = ss(1.5, 4.2, est.y), rueda = (1 - enAire) * cl(est.v / 8, 0, 1), vivo = corre ? 1 : 0;
         /* el mundo se coloca al revés que el asiento; el horizonte solo se inclina una pizca y el ala hace el resto */
@@ -606,7 +671,7 @@
         BAND.forEach((b, i) => { b.rotation.y = .6 + Math.sin(tReloj * 1.7 + i) * .35; b.scale.y = 1 + Math.sin(tReloj * 5 + i) * .08; });
         COM.forEach(c => { c.g.position.set(c.p0.x + Math.sin(tReloj * .5 + c.f) * 4, c.p0.y + Math.sin(tReloj * .8 + c.f * 2) * 2.5, c.p0.z + Math.cos(tReloj * .4 + c.f) * 3); c.g.rotation.set(-.5 + Math.sin(tReloj * .9 + c.f) * .1, c.f + Math.sin(tReloj * .3 + c.f) * .5, Math.sin(tReloj * 1.1 + c.f) * .2); c.cola.forEach((l, k) => { l.position.set(Math.sin(tReloj * 2.2 + c.f + k * .7) * (.4 + k * .22), -5.6 - k * 1.5, .3 + k * .25); l.rotation.z = Math.sin(tReloj * 3 + k) * .5; });
           v3.copy(c.g.position); v3.y -= 1.4; v4.copy(v3).sub(c.anc); const ln = v4.length(); c.cuerda.position.copy(c.anc).addScaledVector(v4, .5); c.cuerda.quaternion.setFromUnitVectors(UP, v4.multiplyScalar(1 / ln)); c.cuerda.scale.set(1, ln, 1); });
-        if (VIDA) VIDA.avanza(dt, tReloj, pos, vivo, tt, est, fw); if (CIELO) CIELO.avanza(dt, tReloj, pos, vivo, est, fw);
+        if (VIDA) VIDA.avanza(dt, tReloj, pos, vivo, tt, est, fw); if (CIELO) CIELO.avanza(dt, tReloj, pos, vivo, est, fw); if (AERO) AERO.avanza(dt, tReloj, pos, est); if (FAUNA) FAUNA.avanza(dt, tReloj, pos, est); if (PUEBLO) PUEBLO.avanza(dt, tReloj, pos, est);
         /* globos */
         GLOBOS.forEach(o => { const g = o.g; g.position.y = o.y0 + Math.sin(tReloj * .5 + o.f) * (o.amarrado ? .4 : 1.6); g.rotation.y += dt * .05; g.userData.llama.scale.set(1, .6 + .5 * Math.abs(Math.sin(tReloj * 9 + o.f)) * (Math.sin(tReloj * .7 + o.f) > .2 ? 1 : .15), 1); });
         RACIMOS.forEach((o, k) => { const e = tt - o.t0; o.g.visible = e > 0 && e < 40; if (o.g.visible) { o.g.position.set(o.p0.x + Math.sin(e * .5 + k) * 1.5, o.p0.y + e * o.v, o.p0.z); o.g.rotation.y = e * .25 + k; o.g.rotation.z = Math.sin(tReloj * .9 + k) * .06; } });
@@ -640,7 +705,7 @@
         else if (corre && iHito < HITOS.length && tt >= HITOS[iHito][0]) iHito++;
         /* v43.4 · sonidos del vuelo: rodadura y toma de tierra, el quemador de cada globo y el soplo al pasar junto a él, la nube que lo apaga todo un momento, las cascadas */
         if (SN) { const panDe = (x, z) => { const dx = x - pos.x, dz = z - pos.z, d = Math.hypot(dx, dz) || 1; return cl((-fw.z * dx + fw.x * dz) / d, -1, 1); }, kN = 1 - ss(8, 40, Math.abs(est.s - sVelo));
-          SN.rodar(rueda * vivo); SN.nube(kN * .9); if (kN > .5 && !enNube) { enNube = 1; if (corre) SN.paso(0, 1.3); } else if (kN < .1) enNube = 0;
+          if (SN.fin) SN.fin(acabado); SN.rodar(rueda * vivo); SN.nube(kN * .9); if (kN > .5 && !enNube) { enNube = 1; if (corre) SN.paso(0, 1.3); } else if (kN < .1) enNube = 0;
           if (corre) { const suelo = enAire < .04; if (suelo && !enSuelo && tt > DUR * .5) SN.golpe(1); enSuelo = suelo;
             GLOBOS.forEach(o => { const p = o.g.position, d = Math.hypot(p.x - pos.x, p.y - pos.y, p.z - pos.z); if (d < 120 && (o.tq = (o.tq || 0) - dt) < 0 && Math.sin(tReloj * .7 + o.f) > .2) { o.tq = 3.5 + Math.random() * 3; SN.quemador(panDe(p.x, p.z), ss(125, 25, d)); } if (d < 40 && !o.paso) { o.paso = 1; SN.paso(panDe(p.x, p.z), .4 + ss(42, 12, d)); } else if (d > 60) o.paso = 0; }); }
           let cv = 0, cp = 0; CASC.forEach(q => { const v = ss(160, 25, Math.hypot(q[0] - pos.x, q[1] - pos.z)); if (v > cv) { cv = v; cp = panDe(q[0], q[1]); } }); SN.cascada(cv * vivo, cp); }
@@ -648,7 +713,7 @@
         /* viento y motor */
         if (SN) { SN.viento(enAire * .05 * vivo * cl(est.v / 14, 0, 1) + .004); SN.motor((.012 + .012 * (1 - enAire)) * (vivo ? 1 : .35), .75 + .3 * cl(est.v / 14, 0, 1)); } },
       recentra(a) { yaw = a; },
-      quita() { fin = true; LT.quita(); LTB.quita(); if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
+      quita() { fin = true; LT.quita(); LTB.quita(); if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (AERO) AERO.quita(); if (FAUNA) FAUNA.quita(); if (PUEBLO) PUEBLO.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
         S.remove(W, C); S.background = fondoAntes || null; S.environment = envAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     reinicia(); M.avanza(0, null); return M; }
 
