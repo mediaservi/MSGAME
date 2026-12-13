@@ -1,0 +1,10 @@
+{ "reglas": [
+ { "id": "GEN-version-coherente", "area": "general", "fecha": "2026-12-07", "cita": "En cada cambio sube la versión (vX.Y, nunca 3 cifras) y actualiza el changelog y el README", "tipo": "exprJs",
+   "expr": "const sw=leer('sw.js').match(/CACHE\\s*=\\s*'[^']*?v(\\d+\\.\\d+)'/); const ch=leer('CHANGELOG.md').match(/^## v(\\d+\\.\\d+)\\s*$/m); const rd=leer('README.md').match(/Versi[oó]n actual:\\*\\*\\s*v(\\d+\\.\\d+)/); if(!sw||!ch||!rd) return 'no se encuentra la versión en sw.js ('+!!sw+'), CHANGELOG ('+!!ch+') o README ('+!!rd+')'; return (sw[1]===ch[1]&&ch[1]===rd[1])||('versiones distintas: sw.js v'+sw[1]+', CHANGELOG v'+ch[1]+', README v'+rd[1]);" },
+ { "id": "GEN-sin-tres-cifras", "area": "general", "fecha": "2026-12-07", "cita": "vX.Y, nunca 3 cifras", "tipo": "exprJs",
+   "expr": "const m=leer('sw.js').match(/CACHE\\s*=\\s*'[^']*?v(\\d+\\.\\d+\\.\\d+)'/); return !m||('versión de 3 cifras en sw.js: '+m[1]);" },
+ { "id": "GEN-sintaxis-js-onride", "area": "general", "fecha": "2026-12-07", "cita": "Antes de entregar: comprobación de sintaxis", "tipo": "exprJs",
+   "expr": "const fl=expande(['borradores/onride*.js','lib/*.js','borradores/meviland*.js']).filter(f=>!/min\\.js$|mediapipe|basis/.test(f)); const bad=[]; for(const f of fl){ try{ new Function(leer(f)); }catch(e){ if(!/import|export/.test(e.message)) bad.push(f+': '+e.message); } } return bad.length?bad.join(' | '):true;" },
+ { "id": "GEN-sintaxis-html-scripts", "area": "general", "fecha": "2026-12-07", "cita": "Antes de entregar: comprobación de sintaxis", "tipo": "exprJs",
+   "expr": "const bad=[]; for(const f of ['index.html','borradores/onride.html']){ const t=leer(f); const re=/<script(?![^>]*\\bsrc=)([^>]*)>([\\s\\S]*?)<\\/script>/gi; let m,i=0; while((m=re.exec(t))){ i++; if(/type=[\"']?(module|application\\/json|text\\/template|x-shader)/i.test(m[1])) continue; try{ new Function(m[2]); }catch(e){ bad.push(f+' script#'+i+': '+e.message); } } } return bad.length?bad.join(' | '):true;" }
+]}

@@ -1,0 +1,313 @@
+{
+  "reglas": [
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-07",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-01",
+      "cita": "todos los juegos de MSGAME se pueden jugar en gafas VR (botón en todos)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const f = expande(['borradores/*.html']).filter(x => !/(^|\\/)(_tk|index|microcoaster)\\.html$/.test(x)); f.push('index.html'); const sin = f.filter(x => !/lib\\/msxr\\.js/.test(leer(x))); return sin.length ? 'sin lib/msxr.js: ' + sin.join(', ') : true;",
+      "nota": "index.html y cada borrador de juego deben cargar lib/msxr.js. Se excluyen _tk.html (utilidad), borradores/index.html (redirección) y microcoaster.html (prototipo viejo, ya sin uso: OnRide usa onride-microcoaster.js)."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-07",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-02",
+      "cita": "msxr.js va lo primero (parchea requestAnimationFrame/getContext para que los juegos sigan en VR)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const t = leer('index.html'); const m = t.match(/<script[^>]*\\ssrc=[\"']([^\"']+)/i); return m && /lib\\/msxr\\.js/.test(m[1]) ? true : 'el primer <script src> de index.html es ' + (m && m[1]);",
+      "nota": "En index.html lib/msxr.js debe ser el primer script con src."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-07",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-03",
+      "cita": "no detecta las gafas o no he visto cómo activarlo con gafas (TRACA) → botón GAFAS VR grande y evidente",
+      "tipo": "presente",
+      "archivos": [
+        "lib/msxr.js"
+      ],
+      "patron": "Pulsa aquí para jugar dentro de las gafas",
+      "min": 1,
+      "nota": "Botón 🥽 GAFAS VR grande arriba 9 s al empezar cada juego y luego esquina; frase de invitación."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-07",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-04",
+      "cita": "no detecta las gafas… (Quest real)",
+      "tipo": "presente",
+      "archivos": [
+        "lib/msxr.js"
+      ],
+      "patron": "navGafas",
+      "min": 2,
+      "nota": "En el navegador de unas gafas (Quest, Pico) el botón sale siempre, aunque navigator.xr.isSessionSupported tarde o falle."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-12",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-05",
+      "cita": "cuando le doy al icono se me abren dos pantallas a la vez y es una locura",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const m = JSON.parse(leer('manifest.webmanifest')); const mal = []; if (m.display !== 'standalone') mal.push('display=' + m.display); if (!m.id) mal.push('sin id'); if (!m.scope) mal.push('sin scope'); if (!m.start_url) mal.push('sin start_url'); return mal.length ? mal.join(', ') : true;",
+      "nota": "Manifiesto de la PWA: display standalone + id + scope + start_url (hipótesis del arreglo del icono de la Quest)."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-12",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-06",
+      "cita": "cuando le doy al icono se me abren dos pantallas a la vez (guarda anti doble toque)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const a = leer('lib/msxr.js'); const i = a.indexOf('MSXR.entra ='); const j = a.indexOf('requestSession', i); const c1 = i >= 0 && j > i ? a.slice(i, j) : ''; const b = leer('borradores/onride-xr.js'); const k = b.indexOf('menu(op)', b.indexOf('async gafas')); const l = b.indexOf('requestSession', k); const c2 = k >= 0 && l > k ? b.slice(k, l) : ''; const mal = []; if (!/MSXR\\.pide\\b|\\b(entrando|ocupado|abriendo|enCurso|busy)\\b/.test(c1)) mal.push('lib/msxr.js MSXR.entra sin guarda de doble toque (MSXR.pide)'); if (!/ORXR\\.pidiendo|\\b(entrando|ocupado|abriendo|enCurso|busy)\\b/.test(c2)) mal.push('onride-xr.js ORXR.menu sin guarda de doble toque (ORXR.pidiendo)'); return mal.length ? mal.join(' | ') : true;",
+      "nota": "El CHANGELOG v50.7 dice que se añadió, pero en main y beta no está: solo existe en la rama claude/project-thread-fua3uc (commit 25e8656, «sin publicar»), con MSXR.pide en lib/msxr.js y ORXR.pidiendo en onride-xr.js. Si se implementa con otros nombres, ajustar este patrón."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-13",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-07",
+      "cita": "lo detecta como si fueran unas gafas. Y además que ese botón en el móvil tapa todo el resto de botones",
+      "tipo": "presente",
+      "archivos": [
+        "lib/msxr.js"
+      ],
+      "patron": "movilNormal",
+      "min": 3,
+      "nota": "En un móvil o tableta normal (no Quest/Pico) lib/msxr.js no ofrece gafas: movilNormal corta MSXR.soporta() y el botón solo sale en navegadores de gafas (o con ?gafas=1). Si ese botón sale, se recoloca en una esquina libre (sitio())."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-12",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-10",
+      "cita": "audita y corrige TV SHOW porque salen voces mezcladas y solo debería salir la de mevi oficial",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/verdad.html",
+        "borradores/letra.html",
+        "borradores/clave.html",
+        "borradores/gran.html"
+      ],
+      "patron": "SpeechSynthesisUtterance",
+      "sinComentarios": true,
+      "nota": "VERDAD O MENTIRA, LETRA A LETRA, LA CLAVE y EL GRAN SHOW: ninguna voz del navegador. Sin audio de Mevi = silencio."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-07",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-11",
+      "cita": "voz sintética… lo más parecida a la voz que ahora tiene Maybe (es y en; catalán también) · solo TV Show",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const mal = []; for (const l of ['es','en','ca']) { let n = 0; try { n = Object.keys(JSON.parse(leer('packs/verdad/voz/' + l + '.json'))).length; } catch (e) { mal.push(l + '.json ilegible'); continue; } if (n < 395) mal.push(l + ': ' + n + ' huellas (<395)'); } if (!/packs\\/verdad\\/voz\\//.test(leer('borradores/verdad.html'))) mal.push('verdad.html no usa packs/verdad/voz'); return mal.length ? mal.join(' | ') : true;",
+      "nota": "Las 395 preguntas de fábrica por idioma tienen audio de Mevi (Kokoro+OpenVoice; ca Piper+OpenVoice), indexadas por huella FNV."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-07",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-12",
+      "cita": "Y lo probamos también en catalán, ¿por qué no?",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/verdad.html"
+      ],
+      "patron": "const VOZ_NO\\s*=\\s*\\{\\s*\\}",
+      "min": 1,
+      "nota": "El catalán de VERDAD O MENTIRA tiene voz (VOZ_NO vacío)."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-13",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-13",
+      "cita": "Usa este audio cuando una respuesta sea correcta en TV Show y en el resto de variantes",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const mal = []; for (const f of ['borradores/verdad.html','borradores/letra.html','borradores/clave.html','borradores/gran.html']) { if (!/n === 'magia-acierto' \\|\\| n === 'puntos'\\) n = 'acierto-tv'/.test(leer(f))) mal.push(f + ' no mapea el acierto a acierto-tv'); } const hayBin = expande(['packs/**/*.mp3']).length > 0; if (hayBin && !fs.existsSync(path.join(raiz, 'packs/comun/fx/acierto-tv.mp3'))) mal.push('falta packs/comun/fx/acierto-tv.mp3'); return mal.length ? mal.join(' | ') : true;",
+      "nota": "El audio de Josep (floraphonic-arcade-ui-18, mp3 de 22 KB) suena en acierto y puntos de los 4 concursos. En árbol de solo texto no se comprueba el mp3 (comprobar con git ls-tree origin/main)."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-13",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-14",
+      "cita": "punteria haunted no suenan los relámpagos",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const t = leer('index.html'); const mal = []; if (!/thunder:\\s*\\(\\)\\s*=>/.test(t)) mal.push('falta la definición SFX thunder'); if (!/sid === 'haunted'[^\\n]{0,160}SFX\\.play\\('thunder'/.test(t)) mal.push('el relámpago de haunted no llama a SFX.play(thunder)'); return mal.length ? mal.join(' | ') : true;",
+      "nota": "PUNTERÍA HAUNTED (y ZOMBIELAND): cada relámpago lleva trueno sintetizado."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-13",
+      "flags": "i",
+      "nivel": "aviso",
+      "id": "JV-15",
+      "cita": "Josep prefiere oírlo primero: se queda en beta (v52.15), no pases a main hasta que él lo confirme",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const mal = []; if (fs.existsSync(path.join(raiz, 'lib/vozconc.js'))) mal.push('existe lib/vozconc.js'); if (fs.existsSync(path.join(raiz, 'packs/concursos'))) mal.push('existe packs/concursos'); for (const f of ['borradores/letra.html','borradores/clave.html','borradores/gran.html']) if (/vozconc/.test(leer(f))) mal.push(f + ' carga vozconc'); return mal.length ? mal.join(' | ') : true;",
+      "nota": "Voces de Mevi de LETRA/CLAVE/GRAN (1.380 audios): RETENIDAS en beta hasta que Josep las oiga. Debe PASAR en main y FALLAR en beta (es lo esperado). Cuando Josep las apruebe: borrar esta regla y añadir la inversa."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-12",
+      "flags": "i",
+      "nivel": "aviso",
+      "id": "JV-16",
+      "cita": "me pones los widgets con los audios y si hay algo que suene mal, lo corregimos antes de subirlo a main",
+      "tipo": "noExiste",
+      "archivos": [
+        "packs/onride/holidayworld/voz/es/castanyada.m4a",
+        "packs/onride/holidayworld/voz/es/tio.m4a",
+        "packs/onride/holidayworld/voz/es/mona.m4a",
+        "packs/onride/holidayworld/voz/es/santjordi.m4a",
+        "packs/onride/holidayworld/voz/es/solsona.m4a",
+        "packs/onride/holidayworld/voz/es/castells.m4a",
+        "packs/onride/holidayworld/voz/es/falles.m4a",
+        "packs/onride/holidayworld/voz/es/patum.m4a",
+        "packs/onride/holidayworld/voz/en/castanyada.m4a",
+        "packs/onride/holidayworld/voz/en/tio.m4a",
+        "packs/onride/holidayworld/voz/en/mona.m4a",
+        "packs/onride/holidayworld/voz/en/santjordi.m4a",
+        "packs/onride/holidayworld/voz/en/solsona.m4a",
+        "packs/onride/holidayworld/voz/en/castells.m4a",
+        "packs/onride/holidayworld/voz/en/falles.m4a",
+        "packs/onride/holidayworld/voz/en/patum.m4a",
+        "packs/onride/holidayworld/voz/ca/castanyada.m4a",
+        "packs/onride/holidayworld/voz/ca/tio.m4a",
+        "packs/onride/holidayworld/voz/ca/mona.m4a",
+        "packs/onride/holidayworld/voz/ca/santjordi.m4a",
+        "packs/onride/holidayworld/voz/ca/solsona.m4a",
+        "packs/onride/holidayworld/voz/ca/castells.m4a",
+        "packs/onride/holidayworld/voz/ca/falles.m4a",
+        "packs/onride/holidayworld/voz/ca/patum.m4a"
+      ],
+      "nota": "Voces provisionales (Clipchamp Xiaoyou) de las 8 fiestas de Cataluña de HOLIDAY WORLD: retenidas en beta hasta que Josep las oiga. En main no debe haber ninguna; en beta fallará (esperado). En árbol de solo texto pasa siempre: comprobar con git ls-tree origin/main | grep holidayworld/voz."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-13",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-20",
+      "cita": "lo del caché es una pesadilla. No me carga esa versión (Pages cancelaba despliegues)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "if (!fs.existsSync(path.join(raiz, '.github/workflows/pages.yml'))) return 'falta .github/workflows/pages.yml (la web dejaría de desplegarse)'; const t = leer('.github/workflows/pages.yml'); if (!/cancel-in-progress:\\s*false/.test(t)) return 'pages.yml sin cancel-in-progress: false (los despliegues se cancelan entre sí)'; if (!/group:\\s*pages/.test(t)) return 'pages.yml sin concurrency group'; return true;",
+      "nota": "La fusión beta→main borró pages.yml en la 2.ª integración; restaurarlo en cada fusión."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-13",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-21",
+      "cita": "no me carga esa versión (versión servida ≠ main)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const app = (leer('index.html').match(/APP_VERSION\\s*=\\s*'([\\d.]+)'/) || [])[1]; const sw = (leer('sw.js').match(/msgame-feria-v([\\d.]+)/) || [])[1]; const rd = (leer('README.md').match(/Versión actual:\\*\\*\\s*v([\\d.]+)/) || [])[1]; const cl = (leer('CHANGELOG.md').match(/^## v([\\d.]+)/m) || [])[1]; const v = { index: app, sw, README: rd, CHANGELOG: cl }; const dist = new Set(Object.values(v)); return dist.size === 1 && app ? true : 'versiones distintas: ' + JSON.stringify(v);",
+      "nota": "APP_VERSION (index.html) = CACHE de sw.js = «Versión actual» del README = primera cabecera del CHANGELOG. Tras publicar, comprobar también https://msgame.mediaservi.com/sw.js?x=1 (primera línea)."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-13",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-22",
+      "cita": "no me carga esa versión (?v de caché retrocedidos por el enlace -s ours de beta)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const num = s => s.split('.').map(Number); const ge = (a, b) => { const x = num(a), y = num(b); for (let i = 0; i < 2; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return true; }; const mal = []; const o = leer('borradores/onride.html'); for (const n of ['onride-mundos', 'onride-musica']) { const m = o.match(new RegExp(n + '\\\\.js\\\\?v=([\\\\d.]+)')); if (!m) mal.push(n + ' sin ?v'); else if (!ge(m[1], '52.61')) mal.push(n + ' ?v=' + m[1] + ' (<52.61)'); } const vm = (leer('borradores/onride-musica.js').match(/const VERM = '([\\d.]+)'/) || [])[1]; if (!vm || !ge(vm, '52.61')) mal.push('VERM=' + vm + ' (<52.61)'); return mal.length ? mal.join(' | ') : true;",
+      "nota": "Los ?v de onride-mundos.js, onride-musica.js y VERM nunca deben bajar de 52.61 (la fusión beta→main los revertía en cada ronda)."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-13",
+      "flags": "i",
+      "nivel": "aviso",
+      "id": "JV-23",
+      "cita": "el sitio pesa 801 MB (el límite de Pages es 1 GB)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "let tot = 0; (function rec(d) { for (const e of fs.readdirSync(path.join(raiz, d), { withFileTypes: true })) { if (e.name === '.git' || e.name === 'node_modules') continue; const rel = d ? d + '/' + e.name : e.name; if (e.isDirectory()) rec(rel); else tot += fs.statSync(path.join(raiz, rel)).size; } })(''); const mb = tot / 1048576; return mb <= 900 ? true : 'el sitio pesa ' + mb.toFixed(0) + ' MB (límite de Pages 1024 MB; aviso a 900)';",
+      "nota": "Solo tiene sentido en un clon completo con binarios. En el árbol de solo texto de /tmp/claude-0/w pasa siempre."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-10",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-24",
+      "cita": "Resumen para Claude — cambios SEO (que-es.html, enlace dentro del pop-up de información, sitemap)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const mal = []; if (!fs.existsSync(path.join(raiz, 'que-es.html'))) mal.push('falta que-es.html'); if (!/que-es\\.html/.test(leer('index.html'))) mal.push('index.html no enlaza que-es.html'); if (!/que-es\\.html/.test(leer('sitemap.xml'))) mal.push('sitemap.xml sin que-es.html'); if (/Disallow:\\s*\\/\\s*$/m.test(leer('robots.txt'))) mal.push('robots.txt bloquea todo'); return mal.length ? mal.join(' | ') : true;",
+      "nota": "SEO de MSGAME según la nota que Josep pegó el 10-12: página aparte que-es.html + enlace «Qué es MSGAME» en el modal de ayuda + sitemap."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-13",
+      "flags": "i",
+      "nivel": "aviso",
+      "id": "JV-31",
+      "cita": "Mevi promociona 2 veces algún juego como Echua. Solo debe promocionarlo una vez y no repetirse",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const t = leer('index.html'); const i = t.indexOf('const MEVI_REC0 ='); const j = t.indexOf('const MEVI_REC = []', i); if (i < 0 || j < 0) return 'no encuentro MEVI_REC0/MEVI_REC en index.html'; const n = (t.slice(i, j).match(/EK CHUAH/g) || []).length; return n <= 1 ? true : 'EK CHUAH sale ' + n + ' veces en MEVI_REC0 + MEVI_TOP (debe ser una sola promoción por juego)';",
+      "nota": "Recomendaciones de Mevi (index.html, MEVI_REC0 + MEVI_TOP): una sola frase por juego. Hoy EK CHUAH sale 4 veces en los textos (1 en REC0 y 3 en TOP). Nivel aviso: el hilo que regrabe las recomendaciones puede reescribir las listas; ajustar el patrón si cambia la estructura."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-13",
+      "flags": "i",
+      "nivel": "aviso",
+      "id": "JV-32",
+      "cita": "graba para Maybe y piensa más recomendaciones para los juegos nuevos y las experiencias nuevas que hemos añadido, para que no queden olvidadas",
+      "tipo": "exprJs",
+      "archivos": [],
+      "expr": "const t = leer('index.html'); const i = t.indexOf('const MEVI_REC0 ='); const j = t.indexOf('const MEVI_REC = []', i); if (i < 0 || j < 0) return 'no encuentro MEVI_REC0/MEVI_REC en index.html'; const s = t.slice(i, j); const ok = ['VULKAN','MADMINE','MEVI SKY','CYBERTRIP','WILD WATERS','HOLIDAY WORLD'].filter(n => s.includes(n)); return ok.length >= 3 ? true : 'las recomendaciones de Mevi solo nombran ' + ok.length + ' de las 6 atracciones ONRIDE (' + ok.join(', ') + ')';",
+      "nota": "Recomendaciones de Mevi en la home (index.html MEVI_REC0/MEVI_TOP): hoy no hay ninguna de las experiencias ONRIDE LAB (VULKAN, MADMINE, MEVI SKY, CYBERTRIP, WILD WATERS, HOLIDAY WORLD). Nivel aviso: ajustar al texto real cuando se grabe."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-08",
+      "flags": "i",
+      "nivel": "aviso",
+      "id": "JV-30",
+      "cita": "fondos para la capa mas atrás en PLOP se cambian cada partida aleatoriamente",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/burbujas.html"
+      ],
+      "patron": "(plop[-_/ ]?(background|fondo)|FONDOS[_ ]?PLOP|PLOP[_ ]?BG)",
+      "min": 1,
+      "nota": "PLOP! = BURBUJAS (borradores/burbujas.html). Josep adjuntó 6 imágenes plop-background1-6.jpeg: no están en el repo y el fondo sigue dibujado por código. Nivel aviso: ajustar el patrón al nombre real al implementarlo."
+    }
+  ]
+}

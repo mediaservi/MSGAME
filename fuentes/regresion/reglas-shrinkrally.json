@@ -1,0 +1,497 @@
+{
+  "reglas": [
+    {
+      "id": "SR-03",
+      "area": "shrinkrally",
+      "fecha": "2026-12-12",
+      "cita": "Integrar teclas dedicadas para que la gente que está mirando la pantalla pueda interactuar en tiempo real durante la partida",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-microcoaster*.js",
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "espectador|spectator",
+      "flags": "i",
+      "min": 1,
+      "nivel": "aviso",
+      "nota": "Pilar 5 del encargo del 12-12 (espectador activo, turbo/freno/despejar). Solo existía en el prototipo 2D borradores/microcoaster.html; el 3D no lo tiene y el rediseño SHRINK RALLY del 13-12 no lo menciona: preguntar a Josep si sigue vigente. Si dice que no, borrar esta regla."
+    },
+    {
+      "id": "SR-04",
+      "area": "shrinkrally",
+      "fecha": "2026-12-12",
+      "cita": "frenazos en seco al borde de un abismo",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-microcoaster*.js",
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "ESPERA_BORDE|esperaBorde|frenazo",
+      "flags": "",
+      "min": 1,
+      "sinComentarios": true,
+      "nivel": "aviso",
+      "nota": "Pilar 4. En main (viaje antiguo) la espera en el borde es ESPERA_BORDE (1,4 s) en onride-microcoaster.js. SHRINK RALLY debe conservar la parada de suspense antes del salto (guion §6)."
+    },
+    {
+      "id": "SR-05",
+      "area": "shrinkrally",
+      "fecha": "2026-12-12",
+      "cita": "micro-pausas en cámara lenta (bullet time) durante los saltos clave",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-microcoaster*.js",
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "c[aá]mara lenta|slow ?mo|bullet|ralent[ií]|timeScale|dtLento",
+      "flags": "i",
+      "min": 1,
+      "sinComentarios": true,
+      "nivel": "aviso",
+      "nota": "Se hizo en la 2.ª pasada del DESAYUNO y se quitó en la 9.ª («caída continua sin cámara lenta»). En main solo queda un comentario. El guion aprobado (§6 SALTO ESPECTACULAR) vuelve a pedir «cámara lenta arriba»."
+    },
+    {
+      "id": "SR-10",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "al pasar de una estancia a otra, sin que tú veas la siguiente estancia",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "paso oscuro|puerta oscura|gatera|oscuridad",
+      "flags": "i",
+      "min": 2,
+      "nivel": "aviso",
+      "nota": "Cada cambio de escala se tapa con un paso oscuro (puerta bajo el salón, gatera al jardín, embudo) + destello + «pop». El guion tiene 3 pasos (tramos 2, 4 y 7); el aviso pide ≥ 2 menciones en el código del viaje nuevo."
+    },
+    {
+      "id": "SR-11a",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "en la estación de salida todo es a tamaño normal. Luego entras en una estancia y todo es gigante, tú eres una miniatura",
+      "tipo": "existe",
+      "archivos": [
+        "borradores/onride-shrinkrally.js",
+        "borradores/onride-shrinkrally-cocina.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Motor y cocina gigante (×100) de SHRINK RALLY. Hoy solo están en la rama claude/project-thread-moxuvh (7e40f3d), sin publicar."
+    },
+    {
+      "id": "SR-11b",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "En la siguiente estancia es al revés, tú eres gigante y los objetos son muy pequeños",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "sal[oó]n|maqueta",
+      "flags": "i",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "Tramo 3 del guion: SALÓN-MAQUETA (el camión es colosal, mundo diminuto). Aún no construido ni en la rama."
+    },
+    {
+      "id": "SR-12",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "En cuanto al vehículo, no me gusta",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-microcoaster*.js"
+      ],
+      "patron": "function\\s+carrito\\b|carrito\\(T,\\s*K",
+      "flags": "",
+      "sinComentarios": true,
+      "nivel": "bloquea",
+      "nota": "El carrito de hojalata rojo (función carrito() de onride-microcoaster.js) debe desaparecer cuando entre el camión. Sin archivos que comprobar = falla (la ruta cambió)."
+    },
+    {
+      "id": "SR-12b",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "En cuanto al vehículo, no me gusta ... Fuera todos los tracks de tren",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-microcoaster*.js",
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "\\[\\?&\\]rally=",
+      "flags": "",
+      "sinComentarios": true,
+      "nivel": "aviso",
+      "nota": "SHRINK RALLY no puede quedarse escondido tras ?rally=1 (en la rama moxuvh onride-shrinkrally.js:79 solo activa el camión con esa URL, y el viaje por defecto sigue siendo el carrito antiguo). Al publicar, el viaje nuevo debe ser el único."
+    },
+    {
+      "id": "SR-13a",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "algo tipo un monster truck de estos, o sea, un vehículo de estos con ruedas gigantes que tenga mucha amortiguación",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vehiculos.js"
+      ],
+      "patron": "shrinkrally",
+      "flags": "i",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "El camión nº 7 se registra en INFO de onride-vehiculos.js (id shrinkrally, r .54). Hoy solo en las ramas moxuvh/yqiick."
+    },
+    {
+      "id": "SR-13b",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "Josep aprobó el camión (ficha camion-v1)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nivel": "bloquea",
+      "expr": "const base = 'packs/onride/vehiculos/'; if (!fs.existsSync(path.join(raiz, base + 'volcan/vehiculo.glb'))) return true; /* extracción solo-texto: sin binarios, no se puede comprobar aquí (usar git ls-tree) */ const falta = ['vehiculo.glb','color.ktx2','normal.ktx2','orm.ktx2','emis.ktx2'].filter(f => !fs.existsSync(path.join(raiz, base + 'shrinkrally/' + f))); return falta.length ? 'falta el modelo del camión nº 7 en ' + base + 'shrinkrally/: ' + falta.join(', ') : true;",
+      "nota": "Modelo 3D refinado (commit ba12430, rama claude/project-thread-yqiick, cherry-pick 1c7bec0 en moxuvh). En una extracción solo-texto (sin juegos/ ni .glb) la regla se da por buena: comprobar con el repo real o git ls-tree."
+    },
+    {
+      "id": "SR-14",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "Fuera todos los tracks de tren",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-microcoaster*.js",
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "function\\s+via\\b|rielR|tubo\\(c\\s*\\*\\s*Lc|raíles? (rojos|de acero)",
+      "flags": "i",
+      "sinComentarios": true,
+      "nivel": "bloquea",
+      "nota": "En main sigue function via() con raíles tubulares (rielR). Sin raíles: el camino son piezas de plástico y objetos."
+    },
+    {
+      "id": "SR-15",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "podemos usar el concepto de vías de plástico tipo micro machines o elementos comunes",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "pl[aá]stico",
+      "flags": "i",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "Camino de juguete de plástico naranja (función camino() de onride-shrinkrally.js en la rama)."
+    },
+    {
+      "id": "SR-16",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "Me aburre el concepto de hay 3 vías y voy saltando de una a otra porque están bloqueadas. Eso está más visto que el tebeo",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-microcoaster*.js",
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "\\bcarril(es)?\\b",
+      "flags": "i",
+      "sinComentarios": true,
+      "nivel": "bloquea",
+      "nota": "Cualquier mención a carriles en código = quedan las 3 vías (CFG.carril = 3 m, 21 menciones en main). Solo 1-2 cambios de camino, para el salto. Si el desvío del salto usa otra palabra (desvío, rampa B) no salta."
+    },
+    {
+      "id": "SR-17a",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "la cinta métrica puede ser uno de los puentes que nos lleve entre una mesa y otra",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "cinta m[eé]trica",
+      "flags": "i",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "Puente de cinta métrica amarilla al final de la cocina (en la rama moxuvh, onride-shrinkrally-cocina.js)."
+    },
+    {
+      "id": "SR-17b",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "Elementos habituales, como ... la cinta métrica o una cuchara o cualquier otra cosa, que sirvan para que el vehículo vaya de un lado a otro",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "mango[^\\n]{0,40}cuchara|cuchara[^\\n]{0,60}(puente|mango)",
+      "flags": "i",
+      "min": 1,
+      "nivel": "aviso",
+      "nota": "Guion §5 (jardín): puente con el mango de una cuchara de madera. En la cocina la cuchara solo cae (obstáculo)."
+    },
+    {
+      "id": "SR-18",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "escenarios habituales, por ejemplo, del interior de una casa o el jardín de una casa. Hay tramos donde puede haber tierra",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "jard[ií]n",
+      "flags": "i",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "Tramo 5 del guion: JARDÍN DE TIERRA (hierba, lombrices, mariquitas, regadera, macetas). Ni main ni la rama lo tienen."
+    },
+    {
+      "id": "SR-19",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "Cambios de track, solo 1 o 2 veces para hacer algún salto espectacular o caer al vacío y encestar en un embudo",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "embudo",
+      "flags": "i",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "Tramo 6 del guion: rampa grande, salto entre tiestos con cámara lenta y caída a un EMBUDO naranja gigante. El «embudo» de onride-microcoaster-desayuno.js es otro (remolino del portal) y no cuenta."
+    },
+    {
+      "id": "SR-21a",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "Josep elige el nombre SHRINK RALLY para el viaje (sustituye a MICROCOASTER)",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "microcoaster:\\s*'SHRINK RALLY'",
+      "flags": "",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "OR_NOM de index.html (tarjeta y estantería de la sala)."
+    },
+    {
+      "id": "SR-21b",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "Úsalo en el título y la carátula y en el guion; el id interno puede cambiarse más adelante, no ahora",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-microcoaster.js"
+      ],
+      "patron": "titulo:\\s*'SHRINK RALLY'",
+      "flags": "",
+      "min": 1,
+      "sinComentarios": true,
+      "nivel": "bloquea",
+      "nota": "ficha de ORMUNDOS.lista (menú, menú de gafas, pantalla de carga). El id sigue siendo 'microcoaster' a propósito."
+    },
+    {
+      "id": "SR-21c",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "Úsalo en el título y la carátula",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-microcoaster.js"
+      ],
+      "patron": "fillText\\('MICROCOASTER'",
+      "flags": "",
+      "sinComentarios": true,
+      "nivel": "aviso",
+      "nota": "Resto del nombre viejo: el póster provisional (poster()) aún pinta «MICROCOASTER». Solo se ve si no hay cartel, pero está en el código."
+    },
+    {
+      "id": "SR-21d",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "el nombre micro... no es el más idóneo ... proponme 3 nombres",
+      "tipo": "jsonAusente",
+      "archivos": [
+        "packs/onride/microcoaster/musica/musica.json"
+      ],
+      "patron": "MICROCOASTER",
+      "flags": "",
+      "nivel": "aviso",
+      "nota": "musica.json aún lleva titulo «MICROCOASTER» (campo visible en créditos/música). Cambiar a SHRINK RALLY; el nombre de la carpeta/id no."
+    },
+    {
+      "id": "SR-22a",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "yo creo que ya hicimos la carátula y la tarjeta. ¿Por qué no está actualizado?",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "patron": "microcoaster:'shrinkrally'",
+      "flags": "",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "Mapa CARTEL de onride.html (tarjeta del menú, pantalla de carga y menú de gafas usan packs/onride/carteles/shrinkrally-h|v.webp)."
+    },
+    {
+      "id": "SR-22b",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "haremos el concepto del título y de la carátula",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nivel": "bloquea",
+      "expr": "const t = leer('index.html'); if (!/OR_IMG\\s*=\\s*\\{\\s*microcoaster:\\s*'shrinkrally'/.test(t)) return 'index.html ya no mapea microcoaster → caratulas/onride-shrinkrally'; if (!/\\['onride',\\s*null,\\s*'microcoaster',\\s*'caratulas\\/onride-shrinkrally'\\]/.test(t)) return 'falta la entrada de la sala (juego onride/microcoaster con la carátula onride-shrinkrally)'; if (!fs.existsSync(path.join(raiz, 'juegos'))) return true; /* extracción solo-texto: sin binarios */ const falta = ['juegos/caratulas/onride-shrinkrally.webp','juegos/caratulas/onride-shrinkrally-beta.webp','packs/onride/carteles/shrinkrally-h.webp','packs/onride/carteles/shrinkrally-v.webp'].filter(f => !fs.existsSync(path.join(raiz, f))); return falta.length ? 'faltan las imágenes: ' + falta.join(', ') : true;",
+      "nota": "Carátula de sala (768×980, con y sin BETA) y carteles h/v. Con la extracción solo-texto solo se comprueba el código."
+    },
+    {
+      "id": "SR-23",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "el cartel onride ha de ser el aprobado el resto guay / ... pon a los dos lados el logo ... en grande",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nivel": "aviso",
+      "expr": "if (!fs.existsSync(path.join(raiz, 'juegos'))) return true; /* extracción solo-texto */ const esp = { 'juegos/caratulas/onride-shrinkrally.webp': '71dd2f79:127148', 'juegos/caratulas/onride-shrinkrally-beta.webp': '6f2d2c23:128566', 'packs/onride/carteles/shrinkrally-h.webp': '75aebc91:153326', 'packs/onride/carteles/shrinkrally-v.webp': 'd40b837f:165686' }; const mal = []; for (const f of Object.keys(esp)) { const p = path.join(raiz, f); if (!fs.existsSync(p)) { mal.push(f + ' (falta)'); continue; } const b = fs.readFileSync(p); let h = 0x811c9dc5; for (const x of b) { h ^= x; h = Math.imul(h, 0x01000193) >>> 0; } const k = h.toString(16) + ':' + b.length; if (k !== esp[f]) mal.push(f + ' ' + k + ' ≠ ' + esp[f]); } return mal.length ? 'la imagen no es la aprobada (v52.60: placa ONRIDE de acero + logo grande a cada lado + BETA): ' + mal.join(' | ') : true;",
+      "nota": "Huella FNV-1a:tamaño de las 4 imágenes de SHRINK RALLY tal como están en main v52.63 (7478d5f) y verificadas a ojo el 13-12 (logo metálico aprobado, nunca el de madera; carátula de sala con logo grande girado hacia dentro a cada lado y pegatina BETA). Si Josep pide rehacer la carátula a propósito, actualizar las huellas aquí. Aviso porque un cambio legítimo también salta."
+    },
+    {
+      "id": "SR-24",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "versión horizontal, filo dorado, BETA (en vertical y horizontal)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "patron": "esBeta\\(",
+      "flags": "",
+      "min": 3,
+      "nivel": "bloquea",
+      "nota": "La pegatina BETA la pone la app (esBeta) en tarjeta, pantalla de carga, barra del viaje y menú de gafas, sobre los carteles h/v. Los carteles h y v existen (ver SR-22b); el filo dorado se mira a ojo (SR-23 vigila que no cambien)."
+    },
+    {
+      "id": "SR-27",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "unas señalizaciones semitransparentes tipo holograma de flechas gruesas que indiquen el sentido del camino ... solo en el lateral izquierdo o el lateral derecho",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "holograma",
+      "flags": "i",
+      "min": 1,
+      "nivel": "aviso",
+      "nota": "Hecho en la rama moxuvh (7e40f3d, función flechas()). Aviso y no bloqueo porque el coordinador no estaba seguro de que el mensaje (13-12 15:59) fuese de SHRINK RALLY: CYBERTRIP lo aplicó en v52.10 (ya en main). Confirmar con Josep."
+    },
+    {
+      "id": "SR-28",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "No me gustan ni las líneas discontinuas ni los arcos en forma recta ... nada de esos recuadros hechos con palos y las líneas que se van de madre",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-shrinkrally*.js"
+      ],
+      "patron": "discontinu|dashed|l[ií]nea de puntos|COL\\.punto|\\bvallas?\\b|\\bpalos?\\b",
+      "flags": "i",
+      "sinComentarios": true,
+      "permiteSinArchivos": true,
+      "nivel": "aviso",
+      "nota": "Sin línea discontinua en el camino, sin vallas de palos. Pasa en vacío mientras el viaje nuevo no esté en el árbol (lo cubre SR-11a). Los «arcos rectos» no se pueden detectar por texto: mirarlos en el vídeo."
+    },
+    {
+      "id": "SR-30",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "Swing Rally ya podría ser una de las que ponemos en la estantería",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "\\['onride',\\s*'microcoaster'\\]",
+      "flags": "",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "Balda de la sala (LADO de index.html): hoy 2 sitios (fila 2 del lado −1 y fila 4 del lado 1). Al pulsarla abre el viaje (c.viaje)."
+    },
+    {
+      "id": "SR-31a",
+      "area": "shrinkrally",
+      "fecha": "2026-12-08",
+      "cita": "A los on-write que aún no te haya dado la aprobación 100% total ... les pones tanto en la carátula como en la cinta como en todas partes una pegatina de beta",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nivel": "bloquea",
+      "expr": "const m = leer('borradores/onride.html').match(/const\\s+APROBADO\\s*=\\s*\\{([^}]*)\\}/); if (!m) return 'no encuentro const APROBADO en borradores/onride.html'; return /microcoaster|shrinkrally/.test(m[1]) ? 'SHRINK RALLY está en APROBADO (' + m[1].trim() + ') y Josep no lo ha aprobado' : true;",
+      "nota": "Josep solo ha aprobado VULKAN. SHRINK RALLY sigue con BETA hasta que él lo diga (el cambio es añadir microcoaster:1 a APROBADO y a OR_APROB)."
+    },
+    {
+      "id": "SR-31b",
+      "area": "shrinkrally",
+      "fecha": "2026-12-08",
+      "cita": "pegatina de beta ... en todas partes",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nivel": "bloquea",
+      "expr": "const m = leer('index.html').match(/const\\s+OR_APROB\\s*=\\s*\\{([^}]*)\\}/); if (!m) return 'no encuentro const OR_APROB en index.html'; return /microcoaster|shrinkrally/.test(m[1]) ? 'SHRINK RALLY está en OR_APROB (' + m[1].trim() + ') y Josep no lo ha aprobado' : true;",
+      "nota": "Misma lista APROBADO, versión de la carátula de la sala (usa onride-shrinkrally-beta.webp mientras no esté aprobado)."
+    },
+    {
+      "id": "SR-34",
+      "area": "shrinkrally",
+      "fecha": "2026-12-07",
+      "cita": "el inicio y fin de los tracks no deben estar desconectados, es un circuito con estación de carga y lanzamiento",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "microcoaster:\\s*\\{[^}]*estilo:\\s*'cielo'",
+      "flags": "",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "TEMA.microcoaster de la estación común (andén en el lado de Mevi). Además el viaje debe volver a la estación (MC.vuelta en onride-microcoaster.js; guion §7)."
+    },
+    {
+      "id": "SR-35",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "lo que quiero es que Héctor, el globo que lleva él, se lo dé a Maybe. Esto para todos los juegos",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "microcoaster:\\s*\\{[^}]*daGlobo:\\s*true",
+      "flags": "",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "daGlobo:true en TEMA.microcoaster: el niño le da su globo rojo a Mevi y se salta la bajada con el operador."
+    },
+    {
+      "id": "SR-36",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "todos los vehículos deberían tener 2 filas y siempre, si no se dice nada, las personas deberían ir en la primera fila",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vehiculos.js"
+      ],
+      "patron": "shrinkrally:\\s*\\{[^}]*fila2",
+      "flags": "",
+      "min": 1,
+      "nivel": "bloquea",
+      "nota": "El camión nº 7 (INFO.shrinkrally en la rama: {r:.54, env}) no declara fila2. Hace falta una 2.ª fila en el modelo, fila2 en INFO y por defecto Mevi (izquierda) + jugador en la 1.ª. En main solo volcan y madmine tienen fila2 (regla general de Josep, la vigila el hilo de vehículos)."
+    },
+    {
+      "id": "SR-39",
+      "area": "shrinkrally",
+      "fecha": "2026-12-13",
+      "cita": "los títulos principales o que más hemos trabajado tienen que estar en las posiciones premium. ¿Qué son las posiciones premium? Pues las dos primeras filas de las dos estanterías",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nivel": "aviso",
+      "expr": "const L = leer('index.html').split('\\n'); const out = []; for (const lado of [\"'-1': [[\", \"'1': [[\"]) { const i = L.findIndex(l => l.includes(lado) && l.includes(\"['onride'\")); if (i < 0) { out.push('no encuentro la fila 1 del lado ' + lado); continue; } if (!(L[i] + L[i + 1]).includes(\"['onride', 'microcoaster']\")) out.push('SHRINK RALLY no está en las 2 primeras filas del lado ' + lado); } return out.length === 2 ? out.join(' | ') : true;",
+      "nota": "Basta con que SHRINK RALLY esté en las dos primeras filas (premium) de AL MENOS una estantería (en main v52.63: fila 2 de la izquierda). Si el reparto de la sala cambia de formato (LADO en index.html) hay que adaptar el patrón; el resto de repeticiones abajo son libres (Josep 13-12 21:18: todo lleno, aunque se repita)."
+    }
+  ]
+}
