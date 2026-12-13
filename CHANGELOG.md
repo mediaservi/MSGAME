@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.70
+- HOLIDAY WORLD (BETA): vitrales de plomo pintados (celdas de colores, plomos oscuros), quitado el rótulo duplicado sobre las puertas y hechicera en una esquina del hall.
+
 ## v52.69
 - Sala 3D: ENCESTA «basket» y ENCESTA «calle» con carátula propia (placa BASKET / CALLE; la de calle con el fondo en otro tono), ya no comparten la de ENCESTA.
 

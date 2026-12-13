@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.69 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.70 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.69)
+## Cambios de la versión actual (v52.70)
+- HOLIDAY WORLD (BETA): vitrales de plomo pintados, sin rótulo duplicado sobre las puertas, hechicera en una esquina del hall.
 
 - Sala 3D: BASKET y CALLE de ENCESTA con carátula propia.
 - (v52.68) VULKAN (v52.68, beta): oleaje de fondo en el mar; mecha TNT sin sonido sintético.
