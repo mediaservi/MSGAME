@@ -19,9 +19,9 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.32', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
+  const VER = '52.39', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
   /* v52.30 · cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a): golpes 3 · 2 · 1 a CTA s del primer y ¡YA! largo a DUR s; arranca en T0 */
-  const CTA = [0, 2.69, 5.33], DUR = 8.02, T0 = PRE - DUR;
+  const CTA = [0, 1.33, 2.67], DUR = 4.0, T0 = PRE - DUR;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   let HIJO = null;   /* v52.3 · Héctor (el niño de la cola) */
   let MEVI = null;   /* v50.7 · la Mevi sentada del viaje (la captura el envoltorio de ORMUNDOS.sientaMevi, abajo) */
@@ -788,7 +788,7 @@
           if (h < 0) { ponLuz(-1); pintaPanel(tx.prox, quedan > 0 ? String(quedan) : '', '#ffd23f'); pintaPant('ONRIDE LAB', k < 3.6 ? 'OK' : '» ' + quedan, '#39ff8a'); }
           else { ponLuz(h < 2 ? 0 : 1); pintaPanel(h < 2 ? tx.prep : tx.listos, String(3 - h), h < 2 ? '#ff4a3a' : '#ffb21a'); pintaPant('ONRIDE LAB', String(3 - h), h < 2 ? '#ff4a3a' : '#ffb21a'); }
           if (h !== ultCuenta) { if (h < 0) fxSal = false; else if (h === 0) { fxSal = SN ? SN.salida() : false; if (window.ORDEBUG) console.log('EST cuenta', fxSal); } if (h >= 0 && SN && !fxSal) SN.pita(h < 2 ? 0 : 1); ultCuenta = h; }
-          if (tFase > 5 && tFase - dt <= 5 && SN) SN.din();
+          /* v52.37 · sin «ding dong» de timbre (Josep 13-12) */
           ponPuertas(false, dtA); ponSalida(false, dtA); }
         else if (fase === 'sale') { if (ent && SN) { if (!fxSal) SN.pita(2); fxSal = false; SN.aplauso(.45, 2.2); } ponLuz(tFase < 2.5 ? 2 : tFase < 5 && Math.floor(tFase * 3) % 2 ? 2 : -1); pintaPanel(tFase < 4 ? tx.ya : tx.viaje, '', tFase < 4 ? '#3aff6a' : '#ffd23f'); pintaPant('ONRIDE LAB', '• • •', '#39ff8a');
           if (ent) { conf.lanza(P(PL.semaforo[0] + .3, 3.1, PL.semaforo[1]), 90, 2.4); conf.lanza(P(a + 1, 1.6, 0), 60, 1.8); }
@@ -797,7 +797,7 @@
         else if (fase === 'fin') { ponLuz(-1); pintaPanel(tx.llega, '', '#ffd23f'); if (ent) { conf.lanza(P(a + 1.2, 2.4, -1), 120, 2.2); conf.lanza(P(a + 1.2, 2.4, 2), 80, 2); if (SN) { SN.neum(true); SN.aplauso(.4, 4); } } ponPuertas(true, dtA); ponSalida(true, dtA); }   /* v50.8 · abiertas desde antes de parar y sin volver a cerrarse */
         else { ponLuz(-1); ponPuertas(false, dtA); ponSalida(false, dtA); }
         /* torniquete: gira un tercio de vez en cuando */
-        aspas.rotation.x += dtA * (Math.sin(tG * .7) > .93 ? 4 : 0); if (Math.sin(tG * .7) > .93 && Math.sin((tG - dt) * .7) <= .93 && SN && fase !== 'fuera') SN.clic();
+        aspas.rotation.x += dtA * (Math.sin(tG * .7) > .93 ? 4 : 0); if (Math.sin(tG * .7) > .93 && Math.sin((tG - dt) * .7) <= .93 && false) SN.clic();   /* v52.37 · sin «tiqui» del torniquete (Josep 13-12): el giro de las aspas sigue, sin sonido */
         lzEnt.material.color.copy(K(fase === 'pre' || fase === 'sale' ? 0x33ff66 : 0xff3322));
         /* estilo: antorchas, campana, banderín */
         if (fuegos) fuegos.forEach((f, i) => { const g = fase === 'sale' && tFase < 2 ? 2.2 : 1; f.scale.setScalar((.45 + .08 * Math.sin(tG * 13 + i * 2) + .05 * Math.sin(tG * 23 + i)) * g); });

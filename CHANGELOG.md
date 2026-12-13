@@ -1,7 +1,18 @@
 # MSGAME · historial de cambios
 
+## v52.39
+- Sala 3D: se acabaron las carátulas repetidas en las estanterías (PALOTERAPIA, PUNTERÍA, CITY RUNNER, LA FORTUNA, MEVILAND y SHATEKI aparecen una sola vez). Los huecos pasan a los seis viajes de ONRIDE LAB (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD) con su carátula (juegos/caratulas/onride-<viaje>.webp) y pegatina BETA en los no aprobados (lista OR_APROB en index.html, la misma que APROBADO de onride.html: al aprobar uno, añadirlo en las dos). Al elegir una, el cartucho entra y el viaje se abre directo (?viaje=<id> en borradores/onride.html). Las baldas sobrantes quedan vacías (['-']).
+
+## v52.38
+- OnRide: cuenta atrás de Josep a doble velocidad, pre-estación de 7 s (antes 10), fundido del ¡YA! al salir y golpes de llegada recortados del mismo audio.
+- OnRide: cuenta atrás de Josep a doble velocidad (golpes a 1,33 s, ¡YA! a los 4 s, fundido de 3 s a partir de 3 s después del ¡YA!); la pre-estación dura 7 s (antes 10) y las luces 3 · 2 · 1 siguen los golpes; golpes de llegada recortados del mismo audio.
+
+## v52.37
+- OnRide (estación de todos los viajes): se eliminan el «tiqui» (clic del torniquete) y el «ding dong» (dos campanas a los 5 s de la pre-estación). La cuenta atrás de Josep y los golpes de llegada no se tocan.
+
 ## v52.35
 - OnRide VULKAN: música (Josep 13-12): se elimina el tema «Hawaii» que sonaba justo antes de entrar en la boca del volcán y el anterior («Happy Hawaii Hip Hop») se alarga hasta la entrada, como único tema del doble tramo (isla hasta la boca); se quita el golpe de tambores de la transición que ya no existe. El archivo isla2.m4a queda sin usar en la carpeta
+- TV SHOW (VERDAD O MENTIRA, LETRA A LETRA, LA CLAVE y EL GRAN SHOW): la respuesta correcta suena ahora con el audio de Josep (efecto nuevo «acierto-tv», 1,3 s, nivel como el resto de efectos) en lugar de «puntos» y «magia-acierto». Fallo, tiempo, voces y los demás juegos no cambian.
 
 ## v52.34
 - OnRide VULKAN: el salto del tramo cortado se ve venir: la cámara ya no se levanta hacia el techo (mira al hueco y a la otra orilla), cuatro balizas de fuego marcan los bordes del corte y llamaradas lamen el fondo desde 55 m antes. La elección «Primera / Segunda fila» ya no se guarda entre visitas (solo durante la sesión): al entrar siempre empiezas en la primera fila, pegado al volante, salvo que la cambies en el menú

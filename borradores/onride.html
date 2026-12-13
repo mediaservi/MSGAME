@@ -345,7 +345,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 if(N){var P=function(o){var c=o===undefined?new N():new N(o);CT.push(c);return c;};P.prototype=N.prototype;window.AudioContext=P;if(window.webkitAudioContext)window.webkitAudioContext=P;}
 if(A0){var Q=function(u){var a=u===undefined?new A0():new A0(u);AU.push(a);return a;};Q.prototype=A0.prototype;window.Audio=Q;}
 window.ORSON={ctx:CT,aud:AU};})();</script>
-<script src="onride-xr.js?v=52.3"></script><script src="onride-mundos.js?v=52.13"></script><script src="onride-vehiculos.js?v=52.12"></script><script src="onride-volcan.js?v=52.35"></script><script src="onride-madmine.js?v=52.17"></script><script src="onride-mevisky.js?v=52.33"></script><script src="onride-wildwaters.js?v=52.3"></script><script src="onride-cybertrip.js?v=52.19"></script><script src="onride-holidayworld.js?v=52.22"></script><script src="onride-microcoaster.js?v=52.1"></script><script src="onride-microcoaster-desayuno.js?v=52.1"></script><script src="onride-microcoaster-taller.js?v=52.1"></script><script src="onride-microcoaster-escritorio.js?v=52.1"></script><script src="onride-musica.js?v=52.35"></script><script src="onride-estacion.js?v=52.32"></script><script src="onride-rendimiento.js?v=47.4"></script>
+<script src="onride-xr.js?v=52.3"></script><script src="onride-mundos.js?v=52.13"></script><script src="onride-vehiculos.js?v=52.12"></script><script src="onride-volcan.js?v=52.35"></script><script src="onride-madmine.js?v=52.17"></script><script src="onride-mevisky.js?v=52.33"></script><script src="onride-wildwaters.js?v=52.3"></script><script src="onride-cybertrip.js?v=52.19"></script><script src="onride-holidayworld.js?v=52.22"></script><script src="onride-microcoaster.js?v=52.1"></script><script src="onride-microcoaster-desayuno.js?v=52.1"></script><script src="onride-microcoaster-taller.js?v=52.1"></script><script src="onride-microcoaster-escritorio.js?v=52.1"></script><script src="onride-musica.js?v=52.35"></script><script src="onride-estacion.js?v=52.39"></script><script src="onride-rendimiento.js?v=47.4"></script>
 
 <script>
 'use strict';
@@ -743,6 +743,8 @@ $('#selIdioma').onchange=e=>{L=e.target.value;LS.s('lang',L);traduce();lcd();};
 $('#bInfMenu').onclick=()=>{infinito=true;$('#bInf').setAttribute('aria-pressed','true');siguiente();};
 /* --- arranque --- */
 fetch('onride-atracciones.json?v=3').then(r=>r.json()).then(d=>{ATR=d.atracciones||[];traduce();}).catch(()=>{traduce();});
+/* v52.35 · ?viaje=<id>: desde una carátula de la sala de MSGAME se abre directo ese viaje (al salir, queda el menú de OnRide) */
+{const vj=qs.get('viaje');if(vj&&/^[a-z]+$/.test(vj)){let n=0;const abre1=()=>{const m=window.ORMUNDOS&&ORMUNDOS.lista.find(x=>x.id===vj);if(m&&window.ORXR&&ORXR.mundo)abreMundo(m);else if(++n<40)setTimeout(abre1,150);};setTimeout(abre1,60);}}
 if(ESPEJO){ponEspejo(true);}else if(!dispo||dispo==='gafas'||ES_QUEST)abreVer();else pintaVer();   /* v38.7 · ¿con qué lo vas a ver? · solo la primera vez o con gafas (hace falta el toque para entrar); después, con el botón de la cabecera */
 </script>
 </body>
