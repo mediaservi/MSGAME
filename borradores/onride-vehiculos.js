@@ -31,7 +31,7 @@
     wildwaters: { r: .09, env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
     cybertrip: { r: .31, env: [0x08021c, 0x5a1a8a, 0x05000f, 0x38e6ff], env2: 0xff2d95 },
     mevisky: { r: .15, env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] },
-    shrinkrally: { r: .66, env: [0x9fc4e8, 0xfff0d8, 0x6b5a48, 0xfff4e0] },
+    shrinkrally: { r: .54, env: [0x9fc4e8, 0xfff0d8, 0x6b5a48, 0xfff4e0] },
     holidayworld: { r: .11, env: [0x140a26, 0x4a1f5c, 0x0a0610, 0xff9a3c], env2: 0x7a3cff }
   };
   const lib = (raiz, src, ya) => ya() ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
@@ -127,7 +127,7 @@
       /* v52.2 · suspensión (SHRINK RALLY): U.susp([d0..d3]) = cuánto sube cada rueda respecto a la carrocería (m, + = comprime). Mueve rueda y eje, y estira o encoge el muelle. */
       { const ru = [0, 1, 2, 3].map(i => pz['rueda' + i]), mu = [0, 1, 2, 3].map(i => pz['muelle' + i]), ej = [pz.eje0, pz.eje1], LM = .79, y0 = ru.map(o => o ? o.position.y : 0), e0 = ej.map(o => o ? o.position.y : 0);
         if (ru[0] && mu[0]) U.susp = d => { for (let i = 0; i < 4; i++) { const k = Math.max(-.2, Math.min(.2, d[i])); ru[i].position.y = y0[i] + k; mu[i].scale.y = (LM - k) / LM; }
-          ej.forEach((o, i) => { if (o) { o.position.y = e0[i] + (d[i * 2] + d[i * 2 + 1]) / 2; o.rotation.z = Math.atan2(d[i * 2 + 1] - d[i * 2], 1.64); } }); }; }
+          ej.forEach((o, i) => { if (o) { o.position.y = e0[i] + (d[i * 2] + d[i * 2 + 1]) / 2; o.rotation.z = Math.atan2(d[i * 2 + 1] - d[i * 2], 2.10); } }); }; }
       U.quita = () => { if (G.parent) G.parent.remove(G); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); mts.forEach(m => m.dispose()); };
       return G; })(); }
 
