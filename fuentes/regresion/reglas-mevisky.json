@@ -416,6 +416,76 @@
    "min": 2,
    "nivel": "aviso",
    "nota": "La ballena salpica y suena al entrar/salir (chof). Verificar tamaño en captura"
+  },
+  {
+   "id": "MS-29a",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "Pueblos con vida: «carros» (coord.)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-extra.js"
+   ],
+   "patron": "carro\\(\\)|buey",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "Carro de heno tirado por un buey que va y viene entre casas (extra.js)"
+  },
+  {
+   "id": "MS-29b",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "Pueblos con vida: «barcos» (coord.)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-extra.js"
+   ],
+   "patron": "velero",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "Veleros que navegan por el mar de nubes junto al recorrido (extra.js)"
+  },
+  {
+   "id": "MS-30a",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "Usar fauna.glb de VULKAN como fauna extra (coord.)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-extra.js"
+   ],
+   "patron": "volcan/fauna\\.glb",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "iiwi, pueo, honu y nene de fauna.glb"
+  },
+  {
+   "id": "MS-30b",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "La paloma como fauna extra (coord.)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-extra.js"
+   ],
+   "patron": "paloma",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "Bandadas de palomas por código sobre los pueblos y el castillo"
+  },
+  {
+   "id": "MS-29c",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "Gancho de los extras en el viaje",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "ORMEVISKY_EXTRA",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "El módulo extra se carga y avanza desde onride-mevisky.js"
   }
  ]
 }

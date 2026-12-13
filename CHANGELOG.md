@@ -1,9 +1,10 @@
 # MSGAME · historial de cambios
 
-## v52.73
+## v52.74
 - Sala 3D : Mevi ya no repite juego. Las recomendaciones pasan a una baraja de 39 frases, una por juego o viaje, que se mezcla al cargar y se recorre entera antes de repetir (`MEVI_REC0` + baraja; antes 13 frases «estrella» repetían EK CHUAH ×4, WONDERWALK ×4, MEVILAND/RUNAS/TRACA ×3). 20 frases nuevas en es/en/ca (diccionario `D`): VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD, SHRINK RALLY, PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, BURBUJAS, LETRA A LETRA, LA CLAVE, EL GRAN SHOW. EK CHUAH: «¡Te invitamos a la selva maya! Eduardo y Naomi te guían en EK CHUAH.» Las frases nuevas no tienen voz todavía (solo bocadillo) y los juegos sin clip siguen con la carátula en movimiento en el monitor.
 - Gafas de realidad virtual: guarda anti doble toque; un segundo toque al icono mientras se abre la sesión ya no pide otra, y por eso no se abren dos pantallas a la vez (`MSXR.pide`, `ORXR.pidiendo`).
 - Control de publicación: `fuentes/regresion/` (motor, reglas con las peticiones de Josep, libros y `antes-de-publicar.sh`). Nada va a main si hay una regresión nueva o si `?v=`, `VER`/`VERM`, `sw.js` y `APP_VERSION` no coinciden.
+- OnRide MEVI SKY (MS-29, MS-30): módulo nuevo onride-mevisky-extra.js. Carros de heno tirados por un buey que van y vienen por los prados de la granja y la isla de salida (fuera de la vía), 5 veleros que navegan por el mar de nubes junto al recorrido, bandadas de palomas sobre los pueblos y el castillo, y fauna de VULKAN (fauna.glb): colibríes iiwi, lechuzas pueo sobre el castillo, tortugas honu planeando sobre las nubes y gansos nene en la granja. La fauna del GLB llega cuando llega y no retrasa el inicio del viaje.
 
 ## v52.69
 - Sala 3D: ENCESTA «basket» y ENCESTA «calle» con carátula propia (placa BASKET / CALLE; la de calle con el fondo en otro tono), ya no comparten la de ENCESTA.
