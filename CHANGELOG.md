@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.27
+- OnRide VULKAN: barril TNT con la mecha libre (se quitan barriles y cajas de su tramo): salpicadura de lava a 30 m, la mecha arde mientras pasas y revienta el barril; guacamayo que acompaña sin saltos ni parpadeo (posición interpolada); fiesta en la playa a la izquierda de la estación (hoguera con llamas, troncos, piedras, brasas y cuatro antorchas) con crepitar sintético que suena en la estación de salida y al llegar
+
 ## v52.26
 - OnRide (todos los viajes): la música arranca con un reloj propio desde que existe el motor, sin esperar al primer fotograma con el mundo cargando; y los scripts de música y VULKAN llevan versión nueva en la URL (el service worker servía la copia vieja una vez más: de ahí «me sale 52.6» y «la música no suena al empezar»)
 
