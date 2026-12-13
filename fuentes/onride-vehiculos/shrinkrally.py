@@ -6,11 +6,28 @@ from lib import *
 TAG = 'shrinkrally'
 RZ = -2.1                         # suelo (ojos a 2,1 m del suelo: camión alto de verdad)
 HW = .56                          # media anchura de la carrocería
-WR = .66; WW = .5; WX = .84      # ruedas
+WR = .66; WW = .5; WX = .98      # ruedas
 AY = [1.18, -1.0]                 # ejes (delante, detrás)
 AZ = RZ + WR                      # centro de rueda
 ZT = -.62                         # soporte alto de los muelles
 random.seed(11)
+
+
+def arco(mat, cx, y, z0, Rf, w, t, a0, a1, n=18):
+    """Paso de rueda: cáscara cilíndrica turquesa con reborde, alrededor del eje x en (cx, y, z0), de a0° a a1° (arriba)."""
+    vs = []; fs = []; xs = [-w / 2, -w / 2 + .05, w / 2 - .05, w / 2]
+    rr = [(Rf + .045, 0), (Rf, 0), (Rf, 0), (Rf + .045, 0)]
+    for i in range(n + 1):
+        a = math.radians(a0 + (a1 - a0) * i / n)
+        for k, (dx, ro) in enumerate(zip(xs, rr)):
+            for r_ in (Rf + .0, Rf + t):
+                pass
+        for dx, r_ in ((-w / 2, Rf - .02), (-w / 2, Rf + t + .02), (-w / 2 + .06, Rf + t), (w / 2 - .06, Rf + t), (w / 2, Rf + t + .02), (w / 2, Rf - .02)):
+            vs.append(Vector((cx + dx, y + r_ * math.cos(a), z0 + r_ * math.sin(a))))
+    m = 6
+    for i in range(n):
+        for j in range(m - 1): fs.append((i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1))
+    mk('paso', vs, fs, mat, sharp=40, part='', w=1.0, wn=False)
 
 
 def siete(cx, cy, cz, nrm, sc, mat, w=1.0):
@@ -51,6 +68,10 @@ def build():
         cyl(.16, .014, (sx * (HW + .036), -.04, -.66), (0, PI / 2, 0), bla, n=28, bev=.003, name='disco', w=1.0)
         siete(sx * (HW + .045), -.04, -.66, sx, .21, tur)
         box(.04, .1, .05, (sx * (HW + .045), .3, -.5), mat=acero, bev=.005, name='tirador', w=.7)
+    for sx in (-1, 1):
+        for off, mt_, rr_ in ((0, ama, .02), (.05, nar, .016), (.1, ama, .014)):
+            pts = [Vector((sx * (HW + .04), yy, -.7 + off + .09 * (1 - (yy + .5) / 1.0) ** 2)) for yy in (.5, .3, .1, -.1, -.3, -.5)]
+            tube([Vector(p) for p in catmull(pts, 6)], rr_, mt_, n=6, name='franja', w=.9)
     box(HW * 2, .1, .24, (0, .50, -.52), (-.35, 0, 0), tur, bev=.02, name='salpicadero', w=1.2)
     box(HW * 2 - .1, .07, .06, (0, .45, -.40), mat=negro, bev=.01, name='visera_cuadro', w=1.2)
     for sx in (-1, 1):
@@ -66,17 +87,28 @@ def build():
     # alza para Mevi (brazos cortos)
     alza(-.27, -.05, -.69, tur, acero)
     # ---------------- capó, aletas y frontal
-    box(HW * 2 - .02, 1.0, .22, (0, 1.05, -.67), mat=nar, bev=.035, seg=3, name='capo', w=1.0)
+    # capó curvo (loft de anillos superelípticos: cowl alto, morro bajo y redondeado)
+    secs = []
+    for yy in [.5 + 1.08 * k / 12 for k in range(13)]:
+        u = (yy - .5) / 1.08; hw_ = HW - .01 - .06 * u ** 2; zt = -.5 - .06 * u - .02 * u ** 4; zb = -.86
+        ring = []
+        for j in range(28):
+            t = 2 * PI * j / 28; c_ = math.cos(t); s_ = math.sin(t)
+            ring.append((hw_ * math.copysign(abs(c_) ** .45, c_), yy, (zt + zb) / 2 + (zt - zb) / 2 * math.copysign(abs(s_) ** .55, s_)))
+        secs.append(ring)
+    loft(secs, nar, name='capo', w=1.1)
     box(.4, .9, .02, (0, 1.07, -.555), mat=tur, bev=.004, name='raya_capo', w=1.0)
     box(.12, .9, .02, (0, 1.07, -.552), mat=ama, bev=.003, name='raya_capo2', w=1.0)
     box(.6, .6, .012, (0, .86, -.545), mat=bla, bev=.003, name='x', w=.1) if False else None
     cyl(.15, .012, (0, 1.1, -.545), (0, 0, 0), bla, n=28, bev=.003, name='disco_capo', w=1.0)
     siete(0, 1.1, -.538, 'z', .19, tur)
-    for sx in (-1, 1):
-        box(.07, 1.0, .3, (sx * (HW - .01), 1.05, -.7), mat=tur, bev=.03, seg=3, name='aleta', w=1.0)
     box(HW * 2, .1, .3, (0, 1.58, -.72), mat=tur, bev=.03, seg=3, name='frontal', w=1.2)
-    box(HW * 2 + .04, .06, .08, (0, 1.66, -.84), mat=acero, bev=.015, name='defensa', w=1.2)
-    box(.5, .05, .08, (0, 1.69, -.76), mat=acero, bev=.015, name='defensa2', w=1.2)
+    pipe([(-.6, 1.52, -.8), (-.6, 1.72, -.82), (-.34, 1.8, -.84), (.34, 1.8, -.84), (.6, 1.72, -.82), (.6, 1.52, -.8)], .038, .09, acero, n=10, fn=7, name='defensa', w=1.2)
+    tube([Vector((-.6, 1.72, -.88)), Vector((.6, 1.72, -.88))], .03, acero, n=10, name='defensa_baja', w=1.1)
+    for sx in (-1, 1): tube([Vector((sx * .6, 1.68, -.8)), Vector((sx * .5, 1.5, -.74))], .028, acero, n=8, name='defensa_soporte', w=1.0)
+    for sx in (-1, 1): box(.14, .04, .06, (sx * .45, 1.74, -.76), mat=ama, bev=.01, name='intermitente', w=1.0)
+    cyl(.06, .22, (0, 1.8, -.9), (0, PI / 2, 0), oscu, n=14, name='cabrestante_tambor', w=1.1)
+    tube([Vector((.0, 1.84, -.92)), Vector((.0, 1.9, -1.0)), Vector((.0, 1.88, -1.1)), Vector((.0, 1.8, -1.12)), Vector((.0, 1.78, -1.05))], .03, nar, n=8, name='gancho', w=1.2)
     # parrilla con sonrisa
     box(.62, .02, .17, (0, 1.642, -.68), mat=oscu, bev=.008, name='parrilla', w=1.2)
     torus(.2, .012, (0, 1.655, -.62), (PI / 2, 0, 0), bla, n=14, m=6, arc=PI, a0=PI, name='sonrisa', w=1.2)
@@ -85,7 +117,6 @@ def build():
         sphere(.09, (sx * .43, 1.5, -.5), ojob, u=18, v=12, name='ojo_faro', w=1.2)
         sphere(.045, (sx * .43, 1.585, -.5), negro, u=12, v=8, name='pupila', w=1.2)
         sphere(.042, (sx * .43, 1.62, -.66), luz, u=12, v=8, sca=(1.3, .5, 1), name='faro', w=1.1)
-    cyl(.045, .09, (0, 1.69, -.86), (PI / 2, 0, 0), nar, n=14, name='cabrestante', w=1.1)
     # ---------------- caja de pickup
     box(HW * 2 - .02, 1.1, .05, (0, -1.1, -.82), mat=tur, bev=.01, name='caja_suelo', w=.8)
     for sx in (-1, 1):
@@ -116,7 +147,6 @@ def build():
     box(.34, .3, .16, (0, .35, -1.1), mat=oscu, bev=.02, name='caja_transfer', w=.4)
     tube([Vector((.0, .35, -1.1)), Vector((0, 1.18, AZ))], .035, oscu, n=8, name='cardan', w=.4)
     tube([Vector((.0, .35, -1.1)), Vector((0, -1.0, AZ))], .035, oscu, n=8, name='cardan', w=.4)
-    tube([Vector((.0, 1.75, -.95)), Vector((.0, 1.78, -.82)), Vector((.05, 1.8, -.76)), Vector((.05, 1.8, -.9))], .022, nar, n=8, name='gancho', w=1.0)
     # ---------------- ejes, enlaces y muelles
     for i, y in enumerate(AY):
         e = 'eje%d' % i; piv[e] = (0, y, AZ)
@@ -129,21 +159,20 @@ def build():
         for sx in (-1, 1):
             nm = 'rueda%d' % (i * 2 + (0 if sx < 0 else 1)); piv[nm] = (sx * WX, y, AZ)
             ruedaGigante(sx, y, nm, goma, tur, nar, acero)
-            mu = 'muelle%d' % (i * 2 + (0 if sx < 0 else 1)); top = (sx * .62, y, ZT); piv[mu] = top
-            tube([Vector((sx * HW, y, -.6)), Vector((sx * .62, y, ZT + .03))], .03, oscu, n=8, name='soporte_muelle', w=.5)
-            cyl(.034, .26, (sx * .62, y, -.5 + -.0), (0, 0, 0), oscu, n=10, name='amort', part=mu, w=.5, bev=0) if False else None
+            mu = 'muelle%d' % (i * 2 + (0 if sx < 0 else 1)); top = (sx * .66, y, ZT); piv[mu] = top
+            tube([Vector((sx * HW, y, -.6)), Vector((sx * .66, y, ZT + .03))], .03, oscu, n=8, name='soporte_muelle', w=.5)
+            cyl(.034, .26, (sx * .66, y, -.5 + -.0), (0, 0, 0), oscu, n=10, name='amort', part=mu, w=.5, bev=0) if False else None
             pts = []
             for k in range(0, 41):
                 t = k / 40; a = t * 2 * PI * 6.5
-                pts.append(Vector((sx * .62 + math.cos(a) * .055, y + math.sin(a) * .055, ZT - t * (ZT - (AZ + .03)))))
-            tube(pts, .011, acero, n=6, name='muelle', part=mu, w=.5)
-            cyl(.026, (ZT - (AZ + .03)) * .9, (sx * .62, y, ZT - (ZT - (AZ + .03)) * .45), (0, 0, 0), ama, n=10, name='amortiguador', part=mu, w=.6, bev=0)
+                pts.append(Vector((sx * .66 + math.cos(a) * .075, y + math.sin(a) * .075, ZT - t * (ZT - (AZ + .03)))))
+            tube(pts, .017, acero, n=6, name='muelle', part=mu, w=.5)
+            cyl(.026, (ZT - (AZ + .03)) * .9, (sx * .66, y, ZT - (ZT - (AZ + .03)) * .45), (0, 0, 0), ama, n=10, name='amortiguador', part=mu, w=.6, bev=0)
     # guardabarros / pasos de rueda
     for i, y in enumerate(AY):
         for sx in (-1, 1):
             torus(WR + .07, .035, (sx * (WX - .1), y, AZ), (0, PI / 2, 0), tur, n=22, m=8, arc=PI * .95, a0=PI * .025 + PI / 2 * 0 + 0, name='paso', w=1.0) if False else None
-            box(.3, 1.05, .07, (sx * (WX - .08), y, AZ + WR + .13), mat=tur, bev=.03, seg=3, name='aleta_rueda', w=1.0)
-            box(.06, 1.05, .22, (sx * (WX - .2), y, AZ + WR + .05), mat=tur, bev=.02, name='aleta_rueda2', w=.8)
+            arco(tur, sx * WX, y, AZ, WR + .09, .66, .035, 22, 158)
     return piv
 
 
