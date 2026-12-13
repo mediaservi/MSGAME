@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.63 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.64 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.63)
-- Estanterías llenas (v52.62): la sala no deja huecos, con variantes de carátula y repetidos espaciados. Integrado en main junto a lo último de beta; las voces nuevas de concursos y fiestas de Cataluña siguen en beta.
+## Cambios de la versión actual (v52.64)
+- MADMINE: el monstruo del agua sale del agua en su sitio (dentro del agua) y se quita la campana.
+- Estanterías llenas (v52.62): la sala no deja huecos, con variantes de carátula y repetidos espaciados.
 
 - Comparte con tus amigos: botón con icono y texto en la lista de juegos, en el menú de cada juego y en AJUSTES; abre las opciones de compartir y, si no hay, copia el enlace (con el juego y el idioma).
 - Sala 3D: estanterías llenas, con variantes de carátula y repetidos espaciados; los principales, arriba.

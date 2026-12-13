@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.64
+- MADMINE (beta): el monstruo acuático va dentro del agua (solo asoma la cabeza, con ondas y salpicaduras) y se ve dos veces: curva izquierda y, bajo la vía, curva derecha. Quitada la campana de MADMINE (escena, estación y sonido).
+
 ## v52.63
 - **Comparte con tus amigos**: icono y texto en la lista de todos los juegos (uno por fila), en el menú de cada juego (hueco a la derecha del logo MSGAME) y en AJUSTES. Abre las opciones de compartir del móvil u ordenador (Web Share) y, si no las hay, copia el enlace con el aviso «Enlace copiado». El enlace usa las direcciones que ya existían (`?juego=…`) y añade `&lang=es|en|ca` con el idioma en que se juega; el texto sale en ese idioma. Juego e idioma salen de una tabla cerrada y una lista blanca (nada se copia de la dirección).
 

@@ -324,9 +324,6 @@
         const R0 = ctx.hazAcum(), R1 = ctx.hazAcum(); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, m = new T.Matrix4().makeRotationZ(a).multiply(new T.Matrix4().makeTranslation(0, 1.05, 0)).multiply(new T.Matrix4().makeRotationY(.45)); R0.caja(.36, 1.3, .02, 0, 0, 0, 0, 0, 0, 1, m); }
         const ar = new T.TorusGeometry(1.7, .03, 5, 28), ar2 = new T.TorusGeometry(.45, .03, 5, 16); R1.geo(ar); R1.geo(ar2); aspas.add(R0.malla(mat('chapa', lz, { doble: 1 })), R1.malla(HIERRO(lz))); cuelga(g, aspas, k, x, H + .25, z - .55, 0);
         A.chapa.caja(.03, .8, 1.5, x, H + .3, z + 1.3, 0, 0, 0, 1, M4); A.hierro.caja(.06, .06, 2.0, x, H + .25, z + .3, 0, 0, 0, 1, M4); }
-      /* campana de la estación */
-      const camp = new T.Group(); { const c = new T.Mesh(new T.CylinderGeometry(.07, .2, .3, 14, 1, true), mat(null, lz, { color: K(0xc9973a), rug: .35, metal: .9, doble: 1 })); c.position.y = -.2; const b = new T.Mesh(new T.SphereGeometry(.05, 8, 6), HIERRO(lz)); b.position.y = -.36; camp.add(c, b); cuelga(g, camp, k, 2.2, 2.55, -2.2);
-        A.viga.caja(.14, 2.8, .14, 2.75, 1.4, -2.2, 0, 0, 0, 1, M4); A.viga.caja(.75, .1, .1, 2.45, 2.62, -2.2, 0, 0, 0, 1, M4); }
       /* banderines de fiesta entre postes */
       { const po = [], co = [], COL = [0xd8452e, 0xf2c230, 0x3a78c9, 0x4caf50, 0xe8e4da, 0xff8a1e].map(c => K(c));
         const tira = (a, b, comba) => { const n = Math.round(a.distanceTo(b) / .55); for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + .8) / n, p0 = a.clone().lerp(b, u0), p1 = a.clone().lerp(b, u1); p0.y -= comba * 4 * u0 * (1 - u0); p1.y -= comba * 4 * u1 * (1 - u1); const pm = p0.clone().lerp(p1, .5); pm.y -= .42; const c = COL[i % 6]; po.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, pm.x, pm.y, pm.z); for (let j = 0; j < 3; j++) co.push(c.r, c.g, c.b); } A.hierro.tubo(a, a.clone().lerp(b, .5).setY(Math.min(a.y, b.y) - comba), .008, 4); A.hierro.tubo(a.clone().lerp(b, .5).setY(Math.min(a.y, b.y) - comba), b, .008, 4); };
@@ -344,7 +341,7 @@
       L.cierra(); A.cierra(); pu.cierra();
       let tCamp = 0, fiesta = 0;
       vive(g, (dt, st, t) => { aspas.rotation.z -= dt * 1.7; const sale = st.s < 40 && st.t > .2, llega = st.s > 1105; ts.forEach((o, i) => { o.userData.modo = llega ? 'salta' : sale ? (i % 2 ? 'saluda' : 'salta') : 'quieto'; }); tJefe.userData.modo = llega || sale ? 'saluda' : 'quieto';
-        const toca = (st.t > .3 && st.t < 4) || st.s > 1128; camp.rotation.z = toca ? .5 * Math.sin(t * 9) : camp.rotation.z * .9; if (toca && !st.pausa && (tCamp -= dt) < 0) { tCamp = .7; const s = SN(); if (s) { s.nota(1320, .1, 1.4, .4, 'triangle'); s.nota(1320 * 2.76, .04, .7, .4); } }
+        /* v52.63 · sin campana en la estación */
         if (llega && !st.pausa && (fiesta -= dt) < 0) { fiesta = .45 + Math.random() * .4; const s = SN(); if (s) s.nota([660, 784, 880, 988, 1175][Math.floor(Math.random() * 5)], .035, .35, Math.random() * 1.2 - .2, 'square'); } });
     }
     /* ══════════ 2 · EL CAÑÓN: rocas, troncos y matas sobre el terreno; postes de telégrafo; buitres ══════════ */
@@ -607,7 +604,7 @@
           barca.position.copy(bp); barca.rotation.y = giroY(ks, 1.2); g.add(barca); pu.pon(bp.clone().setY(bp.y + .5).addScaledVector(v2.set(Math.sin(barca.rotation.y), 0, Math.cos(barca.rotation.y)), -1.0), .7, AMBAR, null, 0, .3); ctx.farol(bp.clone().setY(bp.y + 1), 6, null, E.caverna.a + 105); } }
       /* v52.7 · LA CRIATURA: un dragón marino de luz (caballito de mar abisal) con malla suave (76 anillos × 20 lados), piel con puntitos luminosos y manchas, cresta de filamentos con la punta encendida, ojos y aletas de hilo.
          Asoma desde el lado IZQUIERDO, de cara a la vagoneta, y se mece mientras pasas. */
-      const semC = sem; const NS = 76, NR = 20, NC = NR + 1, nv = NS * NC, pC = new Float32Array(nv * 3), nC = new Float32Array(nv * 3), uvC = new Float32Array(nv * 2), iC = [], SCc = 2.5;
+      const semC = sem; const NS = 76, NR = 20, NC = NR + 1, nv = NS * NC, pC = new Float32Array(nv * 3), nC = new Float32Array(nv * 3), uvC = new Float32Array(nv * 2), iC = [], SCc = 4.2;
       for (let j = 0; j < NS; j++) for (let q = 0; q < NC; q++) { uvC[(j * NC + q) * 2] = j / (NS - 1) * 3; uvC[(j * NC + q) * 2 + 1] = q / NR; }
       for (let j = 0; j < NS - 1; j++) for (let q = 0; q < NR; q++) { const a = j * NC + q, b = a + 1, c = a + NC, d = c + 1; iC.push(a, c, b, b, c, d); }
       const geoS = new T.BufferGeometry(); geoS.setAttribute('position', new T.BufferAttribute(pC, 3)); geoS.setAttribute('normal', new T.BufferAttribute(nC, 3)); geoS.setAttribute('uv', new T.BufferAttribute(uvC, 2)); geoS.setIndex(iC);
@@ -640,18 +637,25 @@
       setas.cierra(); est.cierra(); gm.cierra(); pu.cierra();
       /* v52.52 · el monstruo hace DOS apariciones: en la primera curva a la izquierda sube desde el fondo, asoma la cabeza y avanza hacia ti; en la primera curva a la derecha cruza POR DEBAJO de la vía y sale por el otro lado */
       let sL = E.caverna.a + 90, sR = E.caverna.a + 200; { let hL = 0, hR = 0; for (let s0 = E.caverna.a + 40; s0 < E.caverna.b - 60; s0 += 5) { const i = ctx.idx(s0), j = ctx.idx(s0 + 30), d_ = R.F[j].dot(R.L[i]); if (!hL && d_ < -.12) { sL = s0 + 24; hL = 1; } else if (hL && !hR && s0 > sL + 90 && d_ > .12) { sR = s0 + 24; hR = 1; } } if (sR < sL + 100) sR = sL + 100; sR = Math.min(sR, E.caverna.b - 45); console.info('madmine · monstruo en s =', sL | 0, sR | 0); }
+      const texR = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 40, 64, 64, 62); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.75, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); const tx = new T.CanvasTexture(c); ctx.tira.push(tx); return tx; })();
+      const ondas = [8, 8, 8, 22, 38].map((j, k) => { const m = new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: texR, color: 0xbfeaff, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false, side: T.DoubleSide })); m.rotation.x = -Math.PI / 2; m.frustumCulled = false; m.renderOrder = 4; g.add(m); ctx.mats.push(m.material); return { m, j, k }; });
+      const gotas = []; for (let i = 0; i < 22; i++) { const e = new T.Sprite(new T.SpriteMaterial({ map: texB, color: 0xdff6ff, blending: T.AdditiveBlending, depthWrite: false, fog: false, transparent: true })); e.visible = false; e.frustumCulled = false; g.add(e); ctx.mats.push(e.material); gotas.push({ e, v: new T.Vector3(), t: 9 }); } let emAnt = 0;
       const mons = [cri, fil, ...brillos, ...ojos], FP = (s_, lat) => { const fi = cl(s_ / R.paso, 0, R.P.length - 2), k0 = Math.floor(fi), kf = fi - k0; return { x: lerp(R.P[k0].x, R.P[k0 + 1].x, kf) + R.L[k0].x * lat, z: lerp(R.P[k0].z, R.P[k0 + 1].z, kf) + R.L[k0].z * lat, k0 }; };
       vive(g, (dt, st, t) => { if (mAgua.normalMap) mAgua.normalMap.offset.x = t * .01; const seg2 = st.s > (sL + sR) / 2, sc0 = seg2 ? sR : sL, pD = sc0 - st.s, ea = ss(0, 1, cl(pD / 100, 0, 1)), sm = sc0 + 52 * ea;
-        const lat = seg2 ? lerp(7.5, -10, ss(0, 1, cl(pD / 70, 0, 1))) : -(7.5 + 7 * ea), fp = FP(sm, lat), km = fp.k0, ax = fp.x, az = fp.z;
-        let em = ss(0, 1, cl(1 - (pD - 34) / 66, 0, 1)) * (1 - ss(0, 1, cl((-pD - 30) / 30, 0, 1))); if (seg2) em *= ss(0, 1, cl(Math.abs(lat) / 4.5, 0, 1));
-        const vis = em > .02; mons.forEach(o => { o.visible = vis; }); if (!vis) { luzC.k = 0; barca.position.y = MAR + .12 + .05 * Math.sin(t * 1.3); barca.rotation.z = .04 * Math.sin(t * 1.1); return; }
+        const lat = seg2 ? lerp(7.5, -10, ss(0, 1, cl(pD / 70, 0, 1))) : -(6 + 6 * ea), fp = FP(sm, lat), km = fp.k0, ax = fp.x, az = fp.z;
+        let em = ss(0, 1, cl(1 - (pD - 40) / 55, 0, 1)) * (1 - ss(0, 1, cl((-pD - 45) / 30, 0, 1))); if (seg2) em *= ss(0, 1, cl(Math.abs(lat) / 4.5, 0, 1));
+        const vis = em > .02; mons.forEach(o => { o.visible = vis; }); if (!vis) { ondas.forEach(o => { o.m.visible = false; }); emAnt = em; luzC.k = 0; barca.position.y = MAR + .12 + .05 * Math.sin(t * 1.3); barca.rotation.z = .04 * Math.sin(t * 1.1); return; }
         luzC.k = 10 * em;
-        cF.set(st.pos.x - ax, 0, st.pos.z - az).normalize().multiplyScalar(.5 + .5 * ea).addScaledVector(R.F[km], .85 * (1 - ea) + .2); if (seg2) cF.addScaledVector(R.L[km], .9 * (pD > 30 ? 1 : -.2) * Math.sin(Math.min(1, Math.abs(lat) / 6) * 1.5)); cF.y = 0; cF.normalize(); cS0.crossVectors(UP, cF); const SC = SCc, hund = -(1 - em) * 6.2 * SC;
+        cF.set(st.pos.x - ax, 0, st.pos.z - az).normalize().multiplyScalar(.5 + .5 * ea).addScaledVector(R.F[km], .85 * (1 - ea) + .2); if (seg2) cF.addScaledVector(R.L[km], .9 * (pD > 30 ? 1 : -.2) * Math.sin(Math.min(1, Math.abs(lat) / 6) * 1.5)); cF.y = 0; cF.normalize(); cS0.crossVectors(UP, cF); const SC = SCc, hund = -(5.25 * SC - 4.8) - (1 - em) * 4.5 * SC + .3 * Math.sin(t * .8);   /* sumergido: solo asoma la cabeza (≈2 m sobre el agua) */
         for (let j = 0; j < NS; j++) { const e = eP[j], u = j / (NS - 1), mec = Math.sin(t * 1.1 - u * 5), lado = .55 * Math.sin(t * .9 - u * 6.5) * (.25 + u) + .25 * mec * u, ad = (u > .3 ? .12 * mec : 0) + .12 * Math.sin(t * .7);
           cP[j].set(ax, MAR - .2 * SC + hund + .1 * Math.sin(t * 1.3), az).addScaledVector(cF, (e.x + ad) * SC).addScaledVector(cS0, lado * SC).addScaledVector(UP, e.y * SC); }
         for (let j = 0; j < NS; j++) { const u = j / (NS - 1), p = cP[j]; cT.subVectors(cP[Math.min(NS - 1, j + 1)], cP[Math.max(0, j - 1)]).normalize(); cU.crossVectors(cT, cS0).normalize(); cS.crossVectors(cU, cT).normalize(); const r = rad(u) * SC;
           for (let q = 0; q < NC; q++) { const f = q / NR * TAU, c = Math.cos(f), sn = Math.sin(f), k = (j * NC + q) * 3, nx = cS.x * c + cU.x * sn, ny = cS.y * c + cU.y * sn, nz = cS.z * c + cU.z * sn; pC[k] = p.x + nx * r * .88; pC[k + 1] = p.y + ny * r * (sn < 0 ? .95 : 1.02); pC[k + 2] = p.z + nz * r * .88; nC[k] = nx; nC[k + 1] = ny; nC[k + 2] = nz; } }
         geoS.attributes.position.needsUpdate = true; geoS.attributes.normal.needsUpdate = true;
+        /* ondas en el agua alrededor de la cabeza y de la estela, y salpicadura al asomar */
+        ondas.forEach(o => { const ph = (t * .42 + o.k / 3) % 1, p = cP[o.j]; o.m.visible = true; o.m.position.set(p.x, MAR + .05, p.z); const sc2 = (o.k < 3 ? .8 + ph * SC * 2.6 : 1 + ph * SC * 1.4); o.m.scale.setScalar(sc2); o.m.material.opacity = (1 - ph) * (o.k < 3 ? .5 : .25) * em; });
+        if (emAnt < .2 && em >= .2) { const p = cP[8]; gotas.forEach(q => { q.t = 0; q.e.position.set(p.x, MAR, p.z); q.v.set((Math.random() - .5) * 5, 3 + Math.random() * 4, (Math.random() - .5) * 5); }); } emAnt = em;
+        gotas.forEach(q => { if (q.t > 1.1) { q.e.visible = false; return; } q.t += dt; q.v.y -= 9 * dt; q.e.position.addScaledVector(q.v, dt); q.e.visible = q.e.position.y > MAR - .1; q.e.scale.setScalar(.22 * (1 - q.t / 1.2)); q.e.material.opacity = 1 - q.t / 1.1; });
         /* filamentos y brillos de las puntas */
         FIL.forEach((f, i) => { const jf = f.u * (NS - 1), j0 = Math.min(NS - 2, Math.floor(jf)), fr = jf - j0, p = cA.lerpVectors(cP[j0], cP[j0 + 1], fr); cT.subVectors(cP[Math.min(NS - 1, j0 + 2)], cP[Math.max(0, j0 - 1)]).normalize(); cU.crossVectors(cT, cS0).normalize(); cS.crossVectors(cU, cT).normalize();
           const rr = rad(f.u) * SC, nx = cS.x * Math.cos(f.ang) + cU.x * Math.sin(f.ang), ny = cS.y * Math.cos(f.ang) + cU.y * Math.sin(f.ang), nz = cS.z * Math.cos(f.ang) + cU.z * Math.sin(f.ang), bx0 = p.x + nx * rr * .9, by0 = p.y + ny * rr * .9, bz0 = p.z + nz * rr * .9;
@@ -728,7 +732,7 @@
         w += ((st.enAsc || tira >= 1 ? 9 : parado ? .6 : 2.2) - w) * Math.min(1, dt * 1.5); volante.rotation.x += w * dt; biela.position.y = volante.position.y + Math.cos(volante.rotation.x) * 1.0; biela.rotation.x = Math.sin(volante.rotation.x) * .2;
         jalean.forEach(tp => { tp.userData.modo = tira > 0 ? 'salta' : 'saluda'; });
         if (S) { S.pon(S.vapor, st.s > S0 - 40 && st.s < S1 + 4 ? (st.enAsc ? .22 : .08 + .06 * Math.max(0, Math.sin(volante.rotation.x * 2))) : 0); if (st.enAsc && !st.pausa && Math.floor(st.rail.y / 7.8) !== Math.floor((st.rail.y - st.v * dt) / 7.8)) S.golpe(.2, 1400, .06, 0); }
-        if (st.s >= S1 && !llego) { llego = true; if (S) { S.bum(.35); S.campana(.12, 0); } } });
+        if (st.s >= S1 && !llego) { llego = true; if (S) { S.bum(.35); } } });
     }
     /* ══════════ 10 · LA VUELTA: topos que saludan al paso ══════════ */
     {
