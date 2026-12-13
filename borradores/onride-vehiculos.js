@@ -23,7 +23,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.74';
+  const VER = '52.75';
   /* radio de las ruedas (m), separación entre la 1.ª y la 2.ª fila en los vehículos que la tienen (fila2, m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
   const INFO = {
     madmine: { r: .19, fila2: .66, env: [0x7a6a58, 0xc9a37a, 0x2a1d14, 0xffd9a0] },

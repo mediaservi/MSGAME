@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.74 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.75 · **Licencia:** [GPL-3.0](LICENSE)
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
 - Hasta 4 jugadores con el móvil como mando (sin instalar nada), o con ratón, teclado, pantalla táctil, mando de la tele, la mano o el cuerpo ante la cámara.
@@ -11,7 +11,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.74)
+## Cambios de la versión actual (v52.75)
+- PLOP! (JV-28, JV-29): seis fondos ilustrados (juegos/plop/fondos/*.webp, ~0,85 MB en total) que cambian cada partida al azar, sin repetir el anterior; delante de cada fondo va una capa dinámica propia (motas y brillos en el baño, nieve y estrellas con aurora, mariposas y pétalos en el prado, confeti en la feria, vapor en la fábrica, ondas y libélulas en el estanque) y desaparecen los focos de plató. El menú se simplifica: solo destaca «¡A jugar!» (grande, con latido) y jugadores, modo, cámara, logo y cómo se juega quedan tras «Ajustes ▾». Piloto de PLOP; el resto de juegos pendiente de visto bueno.
 - OnRide MEVI SKY: carros de heno con buey y veleros en el mar de nubes (los pueblos cobran vida) y más fauna: palomas, colibríes, lechuzas, tortugas y gansos.
 - Sala 3D: Mevi recomienda UN juego una sola vez cada ronda (antes las «estrella» repetían: EK CHUAH ×4, WONDERWALK ×4…). Baraja de 39 frases, una por juego/viaje, mezclada al cargar. Frases nuevas (es/en/ca) para los 6 viajes de ONRIDE LAB, SHRINK RALLY, PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, BURBUJAS y LETRA A LETRA/LA CLAVE/EL GRAN SHOW; EK CHUAH invita a la selva maya con sus guías Eduardo y Naomi. Las frases nuevas salen sin voz hasta que se graben (solo bocadillo).
 - Gafas VR: guarda anti doble toque (no se abren dos pantallas a la vez).
