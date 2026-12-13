@@ -35,3 +35,18 @@ Josep (13-12): «en la vagoneta caben 2 filas de asientos pero has puesto solo 1
 - la primera fila, la barra, las bisagras, los ojos y los puntos `ojo`/`mevi`/`agarre`/`agarre_mevi` no cambian de sitio.
 
 Los guiones `madmine.py` y `lib.py` siguen generando la vagoneta de una fila: para regenerar la de la v52.3 hay que pasar después `madmine-dosfilas.py` (o portar sus cambios al guion cuando se vuelvan a tener las texturas CC0). El gálibo de MADMINE pasa a `atras: 1.5` (la trasera llega a 1,42 m del asiento).
+
+## v52.3 · VULKAN con dos filas
+
+Mismo método con **`volcan-dosfilas.py`** (importa las utilidades de `madmine-dosfilas.py`; numpy y scipy): del `vehiculo.glb` de la v52.2 se quitan el arcón de carga (cocos, aro de cuerda, mata y su suelo de tablas), se alargan 0,30 m por detrás costados, suelo, guardabarros, techo y caballete (se estira el tramo z 0,50…1,00 y lo de atrás se desplaza; el tren trasero y las ruedas 2/3 avanzan 0,18 m) y la segunda fila es copia del banco 0,62 m detrás (cojines de la derecha espejados, respaldo, tapa y remates, con el alza y el asidero de Mevi a la izquierda). Primera fila, barra, ojos y puntos `ojo`/`mevi`/`agarre`/`agarre_mevi` no se tocan; se añaden los vacíos `agarre2` y `agarre_mevi2` (agarre en 2.ª fila, medido desde su ojo). Gálibo: ±0,92 m de ancho, +0,69 m sobre los ojos (+1,94 sobre el raíl), el vehículo llega a z = 1,49 (antes 1,19).
+
+**Fila 2 (ORMUNDOS.fila / `?fila=2`)**: `ORMUNDOS.vehiculo(T, id, { fila: 2 })` o `ORMUNDOS.fila = 2` sientan a quien viaja y a Mevi en la 2.ª fila de los vehículos con `fila2` en `INFO` (madmine 0,66 m; volcan 0,62 m): el origen sigue siendo el ojo, así que todo el vehículo retrocede esa distancia (piezas, focos y llama del farol) y `ojo`/`mevi` no cambian. `ORMUNDOS.dosFilas` lista los vehículos que la tienen.
+
+## v52.3 · dos filas en MEVI SKY y CYBERTRIP; WILD WATERS ya las tenía; HOLIDAY WORLD no las admite
+
+Mismo método que MADMINE (numpy y scipy sobre el GLB, sin Blender; atlas y UV reutilizados, los `.ktx2` no cambian). Se parte del `vehiculo.glb` de la v52.2:
+
+- **MEVI SKY** (`mevisky-dosfilas.py`): la bañera se alarga 0,80 m por detrás de los respaldos (tramo de ancho constante estirado, cola entera desplazada, con borda, franja y suelo); la segunda fila es copia de la primera 0,76 m más atrás; motor, bancada, hélice (nodo) y la mitad del tren trasero (0,40 m) viajan con la cola. Mástil, trapecio, ala, parabrisas y puntos `ojo`/`mevi`/`agarre` no se tocan.
+- **CYBERTRIP** (`cybertrip-dosfilas.py`): el sidecar se alarga 0,66 m detrás de la butaca de Mevi (casco y neones) y lleva una segunda butaca con su arco, copia de la primera (sin el alza ni el asidero, que busca `onride-cybertrip.js`). La moto no se toca: no admite asiento de paquete (la rueda trasera con su carenado empieza a 0,55 m del respaldo).
+- **WILD WATERS**: sin cambio. Fila delantera (viajero x = +0,27 y Mevi x = −0,27, ojos en la fila) y banco trasero.
+- **HOLIDAY WORLD**: sin cambio. El caldero tiene suelo circular de 0,86 m de radio y tras los respaldos quedan solo 0,28 m hasta la pared; una segunda fila exigiría ovalarlo o agrandarlo (rompe la silueta, el aro de runas y el gálibo `lado: 1.25`).
