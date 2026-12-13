@@ -90,6 +90,6 @@
     return Z; };
 
   MC.rallyDefs.defs = [MC.rutas.cocina];
-  if (/[?&]rally=pista/.test(location.search)) { MC.rallyDefs.defs = [MC.rutas.pista]; MC.rally = MC.rallyDefs; }
-  else if (MC.rally) MC.rally.defs = MC.rallyDefs.defs;
+  if (/[?&]rally=pista/.test(location.search)) MC.rallyDefs.defs = [MC.rutas.pista];
+  if (MC.rally) MC.rally.defs = MC.rallyDefs.defs;
 })();

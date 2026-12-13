@@ -410,7 +410,7 @@
     for (let j = 0; j < 8; j++) for (let i = 0; i < 14; i++) { x.fillStyle = (i + j) % 2 ? '#fff4ea' : '#e8424a'; x.fillRect(i * 36, 120 + j * 22, 36, 22); }
     const g = x.createLinearGradient(0, 0, 0, 130); g.addColorStop(0, '#ffe2b8'); g.addColorStop(1, '#ffc98a'); x.fillStyle = g; x.fillRect(0, 0, 480, 125);
     x.strokeStyle = '#e8322e'; x.lineWidth = 6; x.beginPath(); x.moveTo(-10, 260); x.bezierCurveTo(140, 40, 260, 60, 300, 200); x.bezierCurveTo(330, 270, 420, 140, 500, 120); x.stroke();
-    x.font = '900 56px Arial Black, sans-serif'; x.textAlign = 'center'; x.fillStyle = '#1a1a1f'; x.fillText('MICROCOASTER', 240, 70); return cv.toDataURL('image/jpeg', .85); }
+    x.font = '900 56px Arial Black, sans-serif'; x.textAlign = 'center'; x.fillStyle = '#1a1a1f'; x.fillText('SHRINK RALLY', 240, 70); return cv.toDataURL('image/jpeg', .85); }
 
   ORMUNDOS.microcoaster = { monta, CFG, RUTA, DESAYUNO, recorrido, zonas: {}, rutas: {}, orden: ['taller', 'escritorio'], vuelta: { zona: 'desayuno', de: 0, ruta: [[156, 24, 47.6], [140, 17, 49.56], [124, 7, 51.55], [108, E, 53.53], [94, E, 55.27], [82, E, 56.76], [72, E, 58]], op: { energia: true, v0: 8, vmin: 2.5, vmax: 9, roz: .02, final: true, cola: 6 } }, VER, util: { lienzo, normales, fbm, vn, semilla, funde } };
   const montaAntes = ORMUNDOS.monta; ORMUNDOS.monta = (id, S, op) => id === ID ? monta(S, op) : montaAntes(id, S, op);
