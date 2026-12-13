@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.60 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.61 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.60)
-- Segunda integración beta → main (v52.60): MADMINE, HOLIDAY WORLD, CYBERTRIP, Mevi recomienda y MEVI SKY de beta hasta la v52.59, en la web pública. Las voces nuevas de concursos y fiestas de Cataluña siguen en beta hasta que Josep las oiga.
+## Cambios de la versión actual (v52.61)
+- Segunda integración beta → main (v52.61): MADMINE, HOLIDAY WORLD, CYBERTRIP, Mevi recomienda, MEVI SKY y las carátulas ONRIDE nuevas (placa de acero y logo grande a los dos lados) de beta hasta la v52.60, en la web pública. Las voces nuevas de concursos y fiestas de Cataluña siguen en beta hasta que Josep las oiga.
 - CYBERTRIP (BETA, v52.59): montaje de drones reencuadrado (formas más grandes, centradas en pantalla y en el tramo abierto de la bajada; cubo de aristas nítido).
 - (v52.58) Al acabar la recomendación, el cartucho sobre el monitor se evapora en píxeles hacia su hueco de la estantería o la caja de cartón; el que lleva en la mano desde la estantería lo devuelve a su balda (v52.58).
 - (v52.48) Integración beta → main (v52.48): MADMINE (pistoleros, topos armados, monstruo suave, explosión y disparos con eco), CYBERTRIP (moto, persecución, dragón de drones), HOLIDAY WORLD (música, ascensor, puertas con nombre) y la cuenta atrás del semáforo vuelven a estar en la web pública. Las voces nuevas de los concursos y de las fiestas de Cataluña esperan en beta a que Josep las oiga.
