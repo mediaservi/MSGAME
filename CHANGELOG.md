@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.40
+- OnRide WILD WATERS (estación, segunda pasada): el canal nace bajo el muelle a nivel de agua 0 y sigue junto al raíl con orillas y dársena coherentes (el raíl entra en el agua por una rampa de varada con pilotes); cocodrilos nuevos con morro, dientes, ojos con párpado, crestas de escamas, patas dobladas y cola ondulada (el saltador mira al pasajero con la boca abierta); cuerdas trenzadas de tres cordones con catenaria y vueltas atadas en los postes (barreras de la estación, pasarela y puente de monos; también cambian en VULKAN y MADMINE); mapa del tesoro con la ruta real y la X en la cueva sobre pergamino envejecido; bolardos, cabos, sacos, ancla, red con boyas, cartel de cocodrilos, juncos, helechos y rocas; precalentado de shaders y texturas antes de salir.
+
 ## v52.39
 - Sala 3D: se acabaron las carátulas repetidas en las estanterías (PALOTERAPIA, PUNTERÍA, CITY RUNNER, LA FORTUNA, MEVILAND y SHATEKI aparecen una sola vez). Los huecos pasan a los seis viajes de ONRIDE LAB (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD) con su carátula (juegos/caratulas/onride-<viaje>.webp) y pegatina BETA en los no aprobados (lista OR_APROB en index.html, la misma que APROBADO de onride.html: al aprobar uno, añadirlo en las dos). Al elegir una, el cartucho entra y el viaje se abre directo (?viaje=<id> en borradores/onride.html). Las baldas sobrantes quedan vacías (['-']).
 
