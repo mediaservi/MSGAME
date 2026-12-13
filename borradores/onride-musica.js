@@ -195,7 +195,8 @@
     let mot = null, vivo = true;
     json(base + 'musica.json').then(cfg => { if (!vivo) return null;
       if (cfg && window.ORMUSICA && typeof ORMUSICA.filtro === 'function') try { cfg = ORMUSICA.filtro(id, cfg) || cfg; } catch (e) {}   /* v46.1 · la estación de cada viaje quita los pitidos y aplausos que ya pone ella */
-      if (!cfg || cfg.pendiente) { try { if (typeof musicaMenu === 'function') musicaMenu(true); } catch (e) {} return null; }   /* sin música propia: la radio de siempre */
+      if (!cfg || cfg.pendiente) { try { if (typeof musicaMenu === 'function') musicaMenu(true); } catch (e) {} return null; }
+      try { [cfg.intro, cfg.durante, (cfg.tramos || [])[0]].forEach(p => { if (p && p.f) buffer(base + p.f).catch(() => {}); }); } catch (e) {}   /* v52.24 · el primer tema se descarga ya, mientras llega la ruta: suena desde el primer momento */   /* sin música propia: la radio de siempre */
       const usaRuta = JSON.stringify(cfg).match(/"(en|desde|hasta)":"/);
       return (usaRuta ? json(raiz + 'packs/onride/' + id + '/ruta.json') : Promise.resolve(null)).then(r => {
         if (!vivo) return; mot = motor(id, cfg, tiemposRuta(r), base, V.ctrl); if (!mot) return;

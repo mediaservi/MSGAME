@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.24
+- OnRide VULKAN: sobre raíl suenan los audios de tren de Josep (el «ta-tac» sintético de la rodadura baja a un rumor de fondo y sus juntas se espacian), drums de transición a 0,65 y el primer tema se precarga para que la música tiki suene desde el segundo 0; se quita el ukelele ambiente de la salida para que no se pise con la música.
+
 ## v52.23
 - OnRide VULKAN (BETA de pruebas): sonido del centro del volcán con el lava-flow elegido (los demás lazos de lava quedan de fondo) y el track de 3 drums cortado en tres golpes que se oyen en cada cambio de tema (30, 50, 65,5, 147 y 187 s).
 

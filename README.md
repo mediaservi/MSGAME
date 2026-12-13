@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.23 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.24 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.23)
+## Cambios de la versión actual (v52.24)
 
-- OnRide VULKAN (BETA de pruebas, v52.23): el lava-flow de Josep suena en el centro del volcán y los 3 golpes de drums cortados marcan los cambios de canción y de zona
+- OnRide VULKAN: la rodadura usa los audios de tren de Josep (se baja el «ta-tac» sintético), los 3 golpes de drums suenan más fuertes entre canciones y la música tiki de la estación se descarga antes para sonar desde el primer momento (se quita el ukelele ambiente de la salida)
+- (v52.23) OnRide VULKAN (BETA de pruebas, v52.23): el lava-flow de Josep suena en el centro del volcán y los 3 golpes de drums cortados marcan los cambios de canción y de zona
 - (v52.22) HOLIDAY WORLD (BETA): narraciones provisionales de las 8 fiestas de Cataluña en es/en/ca.
 - (v52.21) OnRide VULKAN (BETA de pruebas, v52.21): 10 criaturas de Hawái en calidad repartidas por el recorrido (nēnē, foca monje, honu, ʻiʻiwi, humuhumunukunukuāpuaʻa, ballena jorobada que salta, ʻōhiʻa lehua, espada de plata, araña de cara feliz y pueo), paneles de celosía cerámica tiki con bambú quemado y cuerda en la estación, bailarines de hula/luau y ukelele ambiente
 - (v52.20) HOLIDAY WORLD (BETA): la jaula del ascensor es más ancha y el caldero ya no atraviesa las maderas.

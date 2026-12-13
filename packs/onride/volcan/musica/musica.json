@@ -186,17 +186,6 @@
    "hasta": null,
    "vol": 1.0,
    "o": "buzón FX"
-  },
-  {
-   "lazo": [
-    0,
-    22.713
-   ],
-   "f": "amb-ukelele.m4a",
-   "dur": 22.713,
-   "desde": 0,
-   "hasta": 20,
-   "vol": 0.3
   }
  ],
  "creditos": "Pixabay (licencia de contenido de Pixabay)",
@@ -302,31 +291,31 @@
    "f": "fx-drum-a.m4a",
    "dur": 1.75,
    "en": 29.15,
-   "vol": 0.55
+   "vol": 0.65
   },
   {
    "f": "fx-drum-b.m4a",
    "dur": 1.25,
    "en": 49.85,
-   "vol": 0.55
+   "vol": 0.65
   },
   {
    "f": "fx-drum-c.m4a",
    "dur": 1.64,
    "en": 65.35,
-   "vol": 0.6
+   "vol": 0.65
   },
   {
    "f": "fx-drum-a.m4a",
    "dur": 1.75,
    "en": 146.35,
-   "vol": 0.55
+   "vol": 0.65
   },
   {
    "f": "fx-drum-b.m4a",
    "dur": 1.25,
    "en": 186.85,
-   "vol": 0.55
+   "vol": 0.65
   }
  ],
  "tramos": [
