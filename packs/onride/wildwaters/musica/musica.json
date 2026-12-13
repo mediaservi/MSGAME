@@ -82,7 +82,7 @@
     0,
     28.0
    ],
-   "f": "../../fx/amb-cadena.m4a",
+   "f": "amb-cadena.m4a",
    "dur": 28.0,
    "desde": 62.2,
    "hasta": 86.4,
@@ -180,40 +180,40 @@
    "o": "buzón FX"
   },
   {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
+   "f": "fx-explosion.m4a",
+   "dur": 2.9,
    "en": 144.4,
-   "vol": 0.85
+   "vol": 1.0
   },
   {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
+   "f": "fx-explosion.m4a",
+   "dur": 2.9,
    "en": 146.1,
-   "vol": 0.85
+   "vol": 1.0
   },
   {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
+   "f": "fx-explosion.m4a",
+   "dur": 2.9,
    "en": 147.7,
-   "vol": 0.85
+   "vol": 1.0
   },
   {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
+   "f": "fx-explosion.m4a",
+   "dur": 2.9,
    "en": 149.3,
-   "vol": 0.85
+   "vol": 1.0
   },
   {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
+   "f": "fx-explosion.m4a",
+   "dur": 2.9,
    "en": 150.9,
-   "vol": 0.85
+   "vol": 1.0
   },
   {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
+   "f": "fx-explosion.m4a",
+   "dur": 2.9,
    "en": 152.8,
-   "vol": 0.85
+   "vol": 1.0
   },
   {
    "f": "../../fx/fx-frenos.m4a",
