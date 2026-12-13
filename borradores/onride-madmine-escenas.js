@@ -132,27 +132,56 @@
       if (!TP.pielG) mk('cara', mb, ca);
       if (!o.sinCasco) { const col = o.casco === undefined ? elige(CASCOS) : o.casco; if (TP.cascoG) ca.add(new T.Mesh(TP.cascoG, mTopo(lz, col, 'vColor.rgb*1.7*(1.-vColor.a)'))); else { mk('casco', mTopo(lz, col), ca); mk('lampara', mTopo(lz, 0xffffff, 'diffuseColor.rgb*1.6'), ca); } }
       g.scale.setScalar(o.esc || 1.5);
-      const d = g.userData; d.cu = cu; d.ca = ca; d.bi = bi; d.bd = bd; d.md = H.manoD; d.mi = H.manoI; d.piel = piel; d.f = rnd() * 10; d.modo = o.modo || 'quieto'; d.mira = o.mira !== false; d.y0 = null; d.u = 0;
+      const d = g.userData; d.cu = cu; d.ca = ca; d.bi = bi; d.bd = bd; d.md = H.manoD; d.mi = H.manoI; d.piel = piel; d.f = rnd() * 10; d.vz = vozDe(TOPOS.length); d.modo = o.modo || 'quieto'; d.mira = o.mira !== false; d.y0 = null; d.u = 0;
       if (o.pico && TP.pico) { const pk = new T.Mesh(TP.pico.geometry, mb); pk.position.set(-.05, -.17, .05); pk.rotation.set(1.25, 0, 0); pk.scale.setScalar(1.15); bd.add(pk); d.pico = pk; }
       TOPOS.push(g); return g; }
+    /* v52.3 · VOCES DE LOS TOPOS: cada topo tiene su sonidito (seis timbres × tono, formantes y ritmo propios según su número) y lo suelta al pasar junto a él.
+       Se sintetiza en el AudioContext del viaje (sale por ORBUS, grupo «viaje»): fuente en diente de sierra con vibrato → dos formantes en paralelo + un soplo de aire. Todo entre 300 Hz y 6 kHz (el paso alto de 100 Hz no se come nada).
+       sílaba: [inicio s, duración s, f0 inicial Hz, f0 final Hz, F1, F2, amplitud] */
+    /*VOZ-INI*/
+    const VOZ = [{ n: 'chillido', s: [[0, .26, 1500, 2700, 2300, 4000, 1]], vb: [38, .035], aire: .07 },
+      { n: 'risita', s: [[0, .075, 950, 900, 900, 2400, .9], [.115, .075, 900, 850, 900, 2400, .85], [.23, .075, 860, 800, 900, 2400, .8], [.345, .075, 820, 740, 900, 2400, .7], [.46, .09, 780, 650, 900, 2400, .6]], vb: [0, 0], aire: .35 },
+      { n: 'uh-oh', s: [[0, .16, 560, 470, 620, 1150, 1], [.24, .26, 430, 290, 480, 900, .9]], vb: [5, .03], aire: .1 },
+      { n: 'wiii', s: [[0, .55, 750, 2300, 850, 2900, 1]], vb: [6.5, .05], aire: .08 },
+      { n: 'hup-hup', s: [[0, .085, 330, 240, 520, 1500, 1], [.15, .1, 300, 200, 480, 1400, .9]], vb: [0, 0], aire: .5 },
+      { n: 'yiha', s: [[0, .13, 800, 1400, 750, 2400, .9], [.17, .13, 1450, 1000, 1500, 2700, 1], [.36, .24, 1000, 1900, 800, 2800, 1]], vb: [9, .025], aire: .12 }];
+    const frac = x => x - Math.floor(x);
+    const NV = [0.72, 1.22, 0.7, 1.17, 0.95, 0.64, 0.31, 0.5, 0.86, 1.17, 0.68, 0.97, 0.32, 0.55, 0.34, 0.39, 0.97, 0.83, 0.73, 0.87, 0.33, 0.4, 0.49, 0.68, 0.41, 0.79, 0.43, 0.88, 0.98, 0.52, 0.4, 0.7];   /* nivelación medida con OfflineAudioContext: todas las voces a −17 dBFS RMS con vol .5 */
+    const vozDe = i => ({ g: NV[i % 32], t: VOZ[i % 6], k: .72 + .95 * frac(i * .618034 + .13), fk: .86 + .3 * frac(i * .7548777 + .4), r: .85 + .38 * frac(i * .5698403 + .7) });   /* tono, formantes y ritmo propios de cada topo */
+    const RUIDO_V = new WeakMap();
+    function vozSuena(S, v, vol, pan, t0) { const A = S.A; if (!A || A.state === 'closed') return 0; let nb = RUIDO_V.get(A); if (!nb) { nb = A.createBuffer(1, A.sampleRate >> 1, A.sampleRate); const x = nb.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; RUIDO_V.set(A, nb); }
+      const t00 = t0 === undefined ? A.currentTime + .01 : t0, pn = A.createStereoPanner(); pn.pan.value = cl(pan || 0, -1, 1); pn.connect(A.destination); let fin = 0;
+      v.t.s.forEach(([dt, du, fa, fb, F1, F2, am]) => { const t = t00 + dt / v.r, d = du / v.r, o = A.createOscillator(), g = A.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(fa * v.k, t); o.frequency.exponentialRampToValueAtTime(fb * v.k, t + d);
+        if (v.t.vb[0]) { const l = A.createOscillator(), lg = A.createGain(); l.frequency.value = v.t.vb[0] * (.9 + .2 * v.k); lg.gain.value = fa * v.k * v.t.vb[1]; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + d + .05); }
+        [[F1, 5, 1], [F2, 7, .55]].forEach(([F, Q, k2]) => { const b = A.createBiquadFilter(), gg = A.createGain(); b.type = 'bandpass'; b.frequency.value = cl(F * v.fk * (.92 + .1 * v.k), 300, 6000); b.Q.value = Q; gg.gain.value = 5.5 * k2; o.connect(b); b.connect(gg); gg.connect(g); });
+        const ns = A.createBufferSource(), hb = A.createBiquadFilter(), ng = A.createGain(); ns.buffer = nb; hb.type = 'bandpass'; hb.frequency.value = cl(F2 * v.fk, 1500, 5500); hb.Q.value = 1.2; ng.gain.value = v.t.aire * 2.2; ns.connect(hb); hb.connect(ng); ng.connect(g);
+        g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(am * vol * v.g, t + Math.min(.012, d * .25)); g.gain.setValueAtTime(am * vol * v.g, t + d * .55); g.gain.exponentialRampToValueAtTime(.0005, t + d); g.connect(pn);
+        o.start(t); o.stop(t + d + .05); ns.start(t, 0); ns.stop(t + d + .05); fin = Math.max(fin, t + d - t00); });
+      return fin; }
+    /*VOZ-FIN*/
+    const VR = 9;   /* m: radio en el que un topo reacciona a la vagoneta */
+    function vozProx(g, dt, st) { const d = g.userData, S = SN(); if (!S || !S.A || st.pausa || d.vz === undefined) return; const p = v1.setFromMatrixPosition(g.matrixWorld), dw = p.length();
+      if (d.dm === undefined || dw > VR + 3) { d.dm = 99; d.vf = 0; d.tc = 0; if (dw > VR + 3) return; }
+      if (d.vf) return; d.tc += dt; if (dw < d.dm) d.dm = dw;
+      if ((dw > d.dm + .35 && d.dm < VR) || (d.tc > 2.2 && dw < VR)) { d.vf = 1; vozSuena(S, d.vz, cl(1.2 - d.dm / VR, .2, 1) * .5, cl(p.x / 6, -1, 1)); } }   /* suena cuando la vagoneta lo deja atrás (su punto más cercano) o, si va parada, a los 2 s */
     const qh = new T.Quaternion();
-    function mueveTopo(g, dt, t) { const d = g.userData, f = d.f, cu = d.cu, bi = d.bi, bd = d.bd; if (!cu) return; if (d.y0 === null) d.y0 = g.position.y; let salto = 0, bx = 0, bz = 0;
+    function mueveTopo(g, dt, t) { const d = g.userData, f = d.f, cu = d.cu, bi = d.bi, bd = d.bd; if (!cu) return; if (d.y0 === null) d.y0 = g.position.y; let salto = 0, bx = 0, bz = 0, yLo = -1.35, yHi = 1.35;   /* yLo/yHi: cuánto puede girar la cabeza hacia cada lado sin que el hocico roce el brazo levantado */
       let modo = d.modo; if (modo === 'pica') { const cerca = v1.setFromMatrixPosition(g.matrixWorld).length() < 9; d.vit = (d.vit || 0) + ((cerca ? 1 : 0) - (d.vit || 0)) * Math.min(1, dt * 6); if (d.vit > .5) modo = 'vitorea'; }   /* al pasar la vagoneta dejan de picar y vitorean con el pico en alto */
       switch (modo) {
-        case 'saluda': bd.rotation.set(-2.75, 0, .35 * Math.sin(t * 9 + f)); bi.rotation.set(.1 * Math.sin(t * 2 + f), 0, 0); bz = .05 * Math.sin(t * 4.5 + f); break;
-        case 'salta': { const u = Math.abs(Math.sin(t * 5.2 + f)); salto = u * .28; bd.rotation.set(-2.9, 0, .3 + .25 * Math.sin(t * 10.4 + f)); bi.rotation.set(-2.9, 0, -.3 - .25 * Math.sin(t * 10.4 + f)); bx = -.1 * u; break; }
-        case 'pica': { const u = (t / 1.15 + f * .1) % 1, a = u < .55 ? lerp(-.9, -2.85, ss(0, .55, u)) : u < .68 ? lerp(-2.85, -.75, ss(.55, .68, u)) : lerp(-.75, -.9, ss(.68, 1, u)); bd.rotation.set(a, 0, -.22); bi.rotation.set(a, 0, .22); bx = (a + 1.9) * -.13;
+        case 'saluda': yLo = -.12; bd.rotation.set(.3, 0, -1.85 - .12 * Math.sin(t * 9 + f)); bi.rotation.set(.1 * Math.sin(t * 2 + f), 0, 0); bz = .05 * Math.sin(t * 4.5 + f); break;
+        case 'salta': { yLo = -.12; yHi = .12; const u = Math.abs(Math.sin(t * 5.2 + f)); salto = u * .28; bd.rotation.set(.25, 0, -1.9 - .15 * Math.sin(t * 10.4 + f)); bi.rotation.set(.25, 0, 1.9 + .15 * Math.sin(t * 10.4 + f)); bx = -.1 * u; break; }
+        case 'pica': { yLo = -.25; yHi = .25; const u = (t / 1.15 + f * .1) % 1, a = u < .55 ? lerp(-.9, -2.35, ss(0, .55, u)) : u < .68 ? lerp(-2.35, -.75, ss(.55, .68, u)) : lerp(-.75, -.9, ss(.68, 1, u)); bd.rotation.set(a, 0, -.65); bi.rotation.set(a, 0, .65); bx = (a + 1.9) * -.13;
           if (d.u < .68 && u >= .68 && d.golpe) d.golpe(g); d.u = u; break; }
-        case 'vitorea': { const u = Math.abs(Math.sin(t * 6 + f)); salto = u * .16; bd.rotation.set(-2.7 + .18 * Math.sin(t * 12 + f), 0, .25); bi.rotation.set(-2.8, 0, -.45 + .4 * Math.sin(t * 11 + f)); bz = .07 * Math.sin(t * 6 + f); break; }
+        case 'vitorea': { yLo = -.12; yHi = .12; const u = Math.abs(Math.sin(t * 6 + f)); salto = u * .16; bd.rotation.set(.25, 0, -1.9 - .15 * Math.sin(t * 12 + f)); bi.rotation.set(.25, 0, 1.9 + .15 * Math.sin(t * 11 + f)); bz = .07 * Math.sin(t * 6 + f); break; }
         case 'toca': bi.rotation.set(-1.25, 0, -.5); bd.rotation.set(-.95 + .22 * Math.sin(t * 11 + f), 0, .55); bz = .06 * Math.sin(t * 2.2 + f); break;
         case 'palanca': { const k = d.tira || 0; bd.rotation.set(-1.7 + k * .9, 0, -.25); bi.rotation.set(-1.7 + k * .9, 0, .25); bx = .15 - k * .4; break; }
-        case 'bandera': bd.rotation.set(-2.6, 0, .7 * Math.sin(t * 13 + f)); bi.rotation.set(-2.6, 0, -.7 * Math.sin(t * 13 + f + 1)); salto = .06 * Math.abs(Math.sin(t * 9 + f)); break;
-        case 'bombea': { const k = Math.sin(t * 6 + (d.fb || 0)); bd.rotation.set(-1.5 - k * .55, 0, -.2); bi.rotation.set(-1.5 - k * .55, 0, .2); bx = .12 - k * .16; break; }
+        case 'bandera': yLo = -.12; yHi = .12; bd.rotation.set(.2, 0, -1.9 - .22 * Math.sin(t * 13 + f)); bi.rotation.set(.2, 0, 1.9 + .22 * Math.sin(t * 13 + f + 1)); salto = .06 * Math.abs(Math.sin(t * 9 + f)); break;
+        case 'bombea': { const k = Math.sin(t * 6 + (d.fb || 0)); bd.rotation.set(-1.5 - k * .55, 0, -.4); bi.rotation.set(-1.5 - k * .55, 0, .4); bx = .12 - k * .16; break; }
         default: bd.rotation.set(.12 * Math.sin(t * 1.7 + f), 0, 0); bi.rotation.set(-.12 * Math.sin(t * 1.7 + f), 0, 0); }
-      if (d.md) { const w = d.modo === 'saluda' ? .45 * Math.sin(t * 9 + f + .8) : d.modo === 'salta' || d.modo === 'bandera' ? .3 * Math.sin(t * 10.4 + f) : .08 * Math.sin(t * 2.1 + f); d.md.rotation.set(0, 0, w); d.mi.rotation.set(0, 0, d.modo === 'saluda' ? .05 : -w); }
+      if (d.md) { const w = d.modo === 'saluda' ? .6 * Math.sin(t * 9 + f + .8) : d.modo === 'salta' || d.modo === 'bandera' ? .3 * Math.sin(t * 10.4 + f) : .08 * Math.sin(t * 2.1 + f); d.md.rotation.set(0, 0, w); d.mi.rotation.set(0, 0, d.modo === 'saluda' ? .05 : -w); }
       cu.rotation.set(bx, 0, bz); cu.scale.y = 1 + .02 * Math.sin(t * 2.6 + f); g.position.y = d.y0 + salto * g.scale.y;
       /* la cabeza sigue a la vagoneta (quien viaja está en el origen de la escena) */
-      if (d.mira) { g.worldToLocal(v1.copy(CERO)); const dist = v1.length(), yaw = cl(Math.atan2(v1.x, v1.z), -1.35, 1.35), cab = cl(Math.atan2(v1.y - .5, Math.hypot(v1.x, v1.z)), -.5, .6), k = dist < 40 / g.scale.y ? 1 : 0;
+      if (d.mira) { g.worldToLocal(v1.copy(CERO)); const dist = v1.length(), yaw = cl(Math.atan2(v1.x, v1.z), yLo, yHi), cab = cl(Math.atan2(v1.y - .5, Math.hypot(v1.x, v1.z)), -.5, .6), k = dist < 40 / g.scale.y ? 1 : 0;
         d.cy = (d.cy || 0) + (yaw * k - (d.cy || 0)) * Math.min(1, dt * 5); d.cx = (d.cx || 0) + (-cab * k * .7 - (d.cx || 0)) * Math.min(1, dt * 5); d.ca.rotation.set(d.cx - bx, d.cy, .06 * Math.sin(t * 3 + f)); } }
 
     /* tarima de madera a la altura del raíl, con sus pies hasta el suelo: devuelve el centro (mundo) o null */
@@ -709,7 +738,7 @@
     let reloj = 0;
     ctx.anima((dt, st) => { reloj += dt; for (let i = 0; i < vis.length; i++) vis[i][0].visible = vis[i][1](st);
       for (let i = 0; i < vivos.length; i++) if (vivos[i][0].visible) vivos[i][1](dt, st, reloj);
-      for (let i = 0; i < TOPOS.length; i++) { const g = TOPOS[i]; let o = g, v = true; while (o && o !== W) { if (!o.visible) { v = false; break; } o = o.parent; } if (v) mueveTopo(g, dt, reloj); } });
+      for (let i = 0; i < TOPOS.length; i++) { const g = TOPOS[i]; let o = g, v = true; while (o && o !== W) { if (!o.visible) { v = false; break; } o = o.parent; } if (v) { mueveTopo(g, dt, reloj); vozProx(g, dt, st); } } });
     if (malos) console.info('madmine · piezas descartadas por gálibo:', malos);
     return ESC; };
 })();
