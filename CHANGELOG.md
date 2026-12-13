@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.33
+- OnRide MEVI SKY: más vida. Fauna de cielo (mantas, delfines y bancos de peces, modelos CC0 con animación) y pueblos vivos: ocho vecinos por pueblo que pasean y aplauden al verte, guirnaldas de bombillas que parpadean y banderines que ondean (archivos nuevos onride-mevisky-fauna.js y onride-mevisky-pueblo.js).
+
 ## v52.32
 - OnRide (6 viajes + MICROCOASTER): semáforo con la cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a): tres golpes (3 · 2 · 1) y ¡YA! largo sincronizados con las luces y el panel (ya no hay pitido previo ni pitidos sueltos); golpes de llegada (llegada-golpes.m4a) al entrar en la estación; el bus de sonido deja pasar los graves de ese audio en la estación (paso alto a 30 Hz).
 
