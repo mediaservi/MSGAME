@@ -4047,7 +4047,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '52.49';
+    const APP_VERSION = '52.50';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -11059,13 +11059,14 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       const capsule = (r, len) => { const g = new T.CapsuleGeometry(r, len, 6, 14); g.rotateX(-Math.PI / 2); g.translate(0, 0, -len / 2); return g; };   // de la articulación hacia -Z
 
       /* ---------- muebles del videoclub ---------- */
-      const BOX = { w: .21, h: .3, d: .05 }, slots = [], SH = { k: .92, x: 1.34, y: .09, z: .05, r: .75 };
+      const BOX = { w: .21, h: .3, d: .05 }, slots = [], SH = { k: .88, x: 1.32, y: .09, z: .05, r: .75 };
       function frame(g, W, H, D) { const wm = M.wood, t = .028;
         inkm(new T.BoxGeometry(t, H, D), wm, -W / 2 + t / 2, H / 2, D / 2, g); inkm(new T.BoxGeometry(t, H, D), wm, W / 2 - t / 2, H / 2, D / 2, g);
         mesh(new T.BoxGeometry(W, H, .012), M.woodIn, 0, H / 2, .006, g); inkm(new T.BoxGeometry(W + .02, .03, D + .03), wm, 0, H + .015, D / 2 + .005, g); }   /* v52.45 · sin cabecera con banda negra y logo: el título ya está en el header, todo es estantería */
       function unitF(W, H, D, side, rows) {   // expositor: baldas con las cajas de frente y la etiqueta de cada juego; el rótulo de arriba lleva el logo
         const g = new T.Group(); frame(g, W, H, D); const t = .028, IW = W - 2 * t;
-        rows.forEach((cells, r) => { const y = .06 + (rows.length - 1 - r) * .31; inkm(new T.BoxGeometry(IW, .016, .1), M.wood, 0, y, D - .06, g); inkm(new T.BoxGeometry(IW, .03, .014), M.wood, 0, y + .011, D - .006, g);
+        inkm(new T.BoxGeometry(IW, .15, D - .03), M.woodDk, 0, .075, (D - .03) / 2 + .02, g);   /* v52.50 · zócalo marrón en la base: ninguna carátula a media altura */
+        rows.forEach((cells, r) => { const y = .16 + (rows.length - 1 - r) * .34; inkm(new T.BoxGeometry(IW, .016, .1), M.wood, 0, y, D - .06, g); inkm(new T.BoxGeometry(IW, .03, .014), M.wood, 0, y + .011, D - .006, g);
           const n = cells.length, gap = (IW - n * BOX.w) / (n + 1), X = k => -IW / 2 + gap + BOX.w / 2 + k * (BOX.w + gap);
           const gk = q => q[0] === 'race' || q[0] === 'onride' ? q[0] + q[1] : q[0];   /* v18.53 · CITY RUNNER y DUSTY RUN, cada uno con su etiqueta */
           for (let a = 0; a < n;) { if (cells[a][0] === '-') { a++; continue; } let b = a; while (b + 1 < n && gk(cells[b + 1]) === gk(cells[a])) b++; const tw = Math.min(.3, (b - a + 1) * (BOX.w + gap) - gap - .012);   // v8.5 · una etiqueta por juego dentro de la balda
@@ -11691,7 +11692,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
           '1': [[['meviland'], ['walk'], ['verdad'], ['ekchuah'], ['shoot', 'hits']], [['hit', 'hits'], ['hoop', 'mix'], ['wheel'], ['golf'], ['pared']],
           [['race', 'runner'], ['race', 'dirty'], ['osaka'], ['-'], ['-']], [['-'], ['-'], ['-'], ['-'], ['-']], [['-'], ['-'], ['-'], ['-'], ['-']]] };
         // v8.5 · girados hacia la cámara y enteros en pantalla, de pie sobre un zócalo
-        [-1, 1].forEach(s2 => { const u = unitF(1.32, 1.66, .42, s2, LADO[s2]); u.scale.setScalar(SH.k); u.position.set(s2 * SH.x, SH.y, SH.z); u.rotation.y = -s2 * SH.r; u.userData.noTap = true; inkm(new T.BoxGeometry(1.24, SH.y / SH.k, .34), toon({ color: 0x2a180f }), 0, -SH.y / SH.k / 2, .2, u); S.add(u); });
+        [-1, 1].forEach(s2 => { const u = unitF(1.4, 1.9, .42, s2, LADO[s2]); u.scale.setScalar(SH.k); u.position.set(s2 * SH.x, SH.y, SH.z); u.rotation.y = -s2 * SH.r; u.userData.noTap = true; inkm(new T.BoxGeometry(1.32, SH.y / SH.k, .34), toon({ color: 0x2a180f }), 0, -SH.y / SH.k / 2, .2, u); S.add(u); });
         // cajas en el expositor: cada una es un punto para elegir (mando de la tele, teclado, ratón y dedo)
         const covG = new T.PlaneGeometry(BOX.w, BOX.h), bodG = smoothN(new T.BoxGeometry(BOX.w, BOX.h, BOX.d)), dummy = new T.Object3D(); S.updateMatrixWorld(true);
         const byC = CV.map(() => []); slots.forEach(q => byC[q.c].push(q));
