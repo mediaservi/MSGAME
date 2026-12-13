@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.14
+- CYBERTRIP: los aerocoches de escolta ya no se juntan ni desaparecen: van a tu lado y, al final de la bajada, se marchan en formación en V (carriles propios) subiendo hasta perderse por el horizonte de la ciudad
+
 ## v52.13
 - CYBERTRIP: el dragón ahora es un DRAGÓN DE DRONES (≈1.700 puntos de luz en una sola llamada): se ve serpentear desde lejos sobre la plaza, baja hacia ti con la boca abierta y se deshace en luces que se separan, con zumbido de enjambre y soplo al romperse
 

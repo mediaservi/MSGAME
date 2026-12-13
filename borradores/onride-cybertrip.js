@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.13', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.14', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => { const f = () => (s = (s * 16807) % 2147483647) / 2147483647; f.g = () => s; f.p = v => { s = v; }; return f; };   /* g/p: guardar y devolver el estado, para añadir cosas sin mover el azar del resto */
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -1332,8 +1332,8 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
             if (fd > .5) { luz(x + ax * 2.8, c.alt, z + az * 2.8, 2.6, 1, .95, .8); luz(x - ax * 2.8, c.alt, z - az * 2.8, 2.2, 1, .1, .1); }
             if (In && nn < 40 && (x - posV.x) ** 2 + (z - posV.z) ** 2 + (c.alt - posV.y) ** 2 < 13000) { const o2 = nn * 16; for (let i = 0; i < 16; i++) e2[o2 + i] = e[o + i]; In.setColorAt(nn, cTmp.set(NEON[k % 7])); nn++; e[o] = e[o + 2] = e[o + 5] = e[o + 8] = e[o + 10] = 0; } }
           ICo.instanceMatrix.needsUpdate = true; if (In) { In.count = nn; In.visible = nn > 0; In.instanceMatrix.needsUpdate = true; In.instanceColor.needsUpdate = true; } }
-        /* escolta en la bajada: cuatro coches que te adelantan y se abren */
-        { const sA = R.sK('boca') + 20, sB = R.sK('avenida') - 20, on = s > sA - 20 && s < sB + 58; ICa.visible = on; if (on) { const k0 = ss(sA, sA + 120, s), k1 = ss(sB - 70, sB + 40, s); for (let k = 0; k < 4; k++) { const rel = -26 + k0 * (38 + k * 11) + k1 * 60 + Math.sin(t * .9 + k * 2) * 2.5, lat = [-5.4, 5.2, -6.3, 6.4][k] * (1 + k1 * 2.4), dy = [1.2, -.6, 3.4, 2.4][k] + k1 * (14 + k * 9) + Math.sin(t * 1.3 + k) * .5, ii = Math.floor((((s + rel) / R.ds) % R.N + R.N) % R.N);
+        /* escolta en la bajada: cuatro coches que te adelantan y, al acabar, se van en formación en V (carriles propios, sin tocarse) y suben hasta perderse por el horizonte de la ciudad (v52.14) */
+        { const sA = R.sK('boca') + 20, sB = R.sK('avenida') - 20, on = s > sA - 20 && s < sB + 340; ICa.visible = on; if (on) { const k0 = ss(sA, sA + 120, s), k1 = ss(sB - 70, sB + 40, s), k2 = ss(sB, sB + 330, s); for (let k = 0; k < 4; k++) { const rel = -26 + k0 * (38 + k * 11) + k1 * [0, 14, 28, 42][k] + k2 * (160 + k * 75) + Math.sin(t * .9 + k * 2) * 2.5 * (1 - k1), lat0 = [-5.4, 5.2, -6.3, 6.4][k], lat = lat0 + k1 * ([-8, 8, -16, 16][k] - lat0), dy = [1.2, -.6, 3.4, 2.4][k] + k1 * (8 + k * 5) + k2 * (45 + k * 28) + Math.sin(t * 1.3 + k) * .5, ii = Math.floor((((s + rel) / R.ds) % R.N + R.N) % R.N);
               R.en(s + rel, lat, dy, v3); pone(ICa, k, v3.x, v3.y, v3.z, R.rumbo(s + rel) - lat * k1 * .08, 1.3, 1.3, 1.3, Math.asin(cl(R.F[ii].y, -1, 1)) + k1 * .35, -lat * .03); R.en(s + rel - 3.2, lat, dy, v4); luz(v4.x, v4.y, v4.z, 2.6, 1, .12, .12); } ICa.instanceMatrix.needsUpdate = true; } }
         /* drones: una bandada sale en estampida de la boca del tubo; otra viene de frente por la avenida y se abre al llegar a ti */
         { const tB = R.tDe(sDr1), a1 = tt > tB - 1.5 && tt < tB + 7, a2 = tt > tDr2 - 8 && tt < tDr2 + 1.2; IDr.visible = a1 || a2;
