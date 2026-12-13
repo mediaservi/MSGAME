@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.25 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.26 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.25)
+## Cambios de la versión actual (v52.26)
 
+- OnRide (todos los viajes): la música arranca con un reloj propio desde que existe el motor, sin esperar al primer fotograma con el mundo cargando; y los scripts de música y VULKAN llevan versión nueva en la URL (el service worker servía la copia vieja una vez más: de ahí «me sale 52.6» y «la música no suena al empezar»)
 - OnRide VULKAN: barril de dinamita antes del reventón (TNT en sello negro antiguo, mecha encendida por una salpicadura de lava que explota al final) y ojos limpios en los bailarines de luau
 - (v52.24) OnRide VULKAN: la rodadura usa los audios de tren de Josep (se baja el «ta-tac» sintético), los 3 golpes de drums suenan más fuertes entre canciones y la música tiki de la estación se descarga antes para sonar desde el primer momento (se quita el ukelele ambiente de la salida)
 - (v52.23) OnRide VULKAN (BETA de pruebas, v52.23): el lava-flow de Josep suena en el centro del volcán y los 3 golpes de drums cortados marcan los cambios de canción y de zona
