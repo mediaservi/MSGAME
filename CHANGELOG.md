@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.51
+- Sala: caja de cartón con cartuchos en el suelo, detrás de la mesa (se ve por el hueco de debajo del tablero). Mevi saca de ella el cartucho que recomienda: variante «monitor» (desde detrás de la mesa lo pasa a su mano y lo deja sobre el monitor junto al cubo, y al acabar lo recoge y lo guarda) y variante «manos» (lo lleva en la mano, a un lado de la consola, con el halo; se puede elegir pulsándolo). Alternan en cada recomendación. El cartucho en la mano se pinta por delante de Mevi.
+
 ## v52.50
 - Sala 3D: las estanterías empiezan más arriba y las baldas tienen más aire (paso 0,34 en vez de 0,31 entre filas, columnas más separadas); 5 filas de juegos y, en la base, un zócalo marrón sin carátulas (ninguna a media altura). Premium = las dos primeras filas de cada lado. Visibles ahora 3 filas por lado.
 
