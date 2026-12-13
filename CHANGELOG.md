@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.5
+- **HOLIDAY WORLD (BETA)**: el viaje ya no sale de una estación: empieza bajando al salón en un **ascensor de madera estilo Leonardo** (jaula, cuerdas, poleas y contrapeso, con crujidos), el caldero avanza al centro y el salón gira despacio una vuelta para ver las seis puertas; si no eliges, decide solo tras la cuenta atrás. Al volver de cada fiesta se baja otra vez por el mismo ascensor. `?estacion=1` recupera el arranque antiguo.
+
 ## v52.4
 Actualización automática: el service worker borra las copias guardadas de versiones anteriores al activarse (caché por versión), para que no se vea contenido antiguo.
 
