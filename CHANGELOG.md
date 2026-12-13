@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.6
+PUNTERÍA HAUNTED y ZOMBIELAND: los relámpagos tenían destello pero ningún sonido; ahora cada uno lleva un trueno sintetizado (chasquido y rumor grave), con el volumen de los efectos del juego.
+
 ## v52.4
 Actualización automática: el service worker borra las copias guardadas de versiones anteriores al activarse (caché por versión), para que no se vea contenido antiguo.
 

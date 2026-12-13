@@ -4047,7 +4047,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '52.4';
+    const APP_VERSION = '52.6';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -5852,6 +5852,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
           bat: p => { noise(.07, 3200, 1100, .8, .6); tone(270, 85, .15, 'triangle', Math.min(.9, .45 + (p || 1) * .12)); },
           homerun: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, f, .18, 'square', .11, .12 + i * .09)); noise(1.5, 700, 1500, .4, .14, 'bandpass', .2); },
           boom: () => { noise(.75, 1300, 55, .6, .9, 'lowpass'); tone(95, 30, .6, 'sine', .9); },
+          thunder: () => { noise(.14, 3200, 380, .8, .75, 'bandpass'); noise(2.4, 260, 55, .5, .95, 'lowpass', .1); tone(78, 30, 1.7, 'sine', .8, .12); noise(1.5, 420, 80, .6, .5, 'lowpass', .55); },   /* v52.6 · trueno de los relámpagos de HAUNTED y ZOMBIELAND (antes solo se veía el destello) */
           pop: () => { tone(600, 1500, .08, 'sine', .35); noise(.05, 4200, 4200, 1, .2, 'highpass'); },
           /* v12.48 · un sonido para cada paso: la caja sale del estante, se abre, sale el cartucho, todo se evapora al volver; y en PUNTERÍA, puertas, tumbas y la valla */
           cajasale: () => { noise(.26, 1300, 700, 1.4, .14, 'bandpass'); noise(.05, 3600, 2400, 2, .06, 'bandpass', .05); tone(170, 110, .07, 'triangle', .16, .24); },
@@ -8172,7 +8173,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
           FX.smoke.forEach(s => { s.t += dt; s.y -= H * .03 * dt; s.x += H * .012 * dt; s.r += H * .012 * dt; }); FX.smoke = FX.smoke.filter(s => s.t < 4);
           if (sid === 'western' || sid === 'warfront' || sid === 'zombieland' || sid === 'haunted') { while (FX.dust.length < 40) FX.dust.push({ x: rr() * W, y: H * (sid === 'warfront' ? rr() : .55 + rr() * .45), v: .3 + rr(), s: rr() * 2 + .6 }); FX.dust.forEach(d => { d.x += (sid === 'warfront' ? -8 : 14) * d.v * dt; d.y += (sid === 'warfront' ? 10 : -2) * d.v * dt; if (d.x > W) d.x = 0; if (d.x < 0) d.x = W; if (d.y > H) d.y = 0; }); }
           if (sid === 'western') { if (!FX.tw && rr() < dt * .08) FX.tw = { x: -H * .06, y: H * (.86 + rr() * .06), a: 0, v: W * .12 }; if (FX.tw) { FX.tw.x += FX.tw.v * dt; FX.tw.a += dt * 4; FX.tw.b = Math.abs(Math.sin(FX.tw.x * .02)) * H * .02; if (FX.tw.x > W + H * .1) FX.tw = null; } }
-          if ((sid === 'haunted' || sid === 'zombieland') && audioMetrics.beatHit && rr() < (sid === 'haunted' ? .25 : .1)) { FX.bolt = .35; FX.bx = W * (.1 + rr() * .8); }
+          if ((sid === 'haunted' || sid === 'zombieland') && audioMetrics.beatHit && rr() < (sid === 'haunted' ? .25 : .1)) { FX.bolt = .35; FX.bx = W * (.1 + rr() * .8); try { SFX.play('thunder', 0, 700); } catch (e) {} }
           if (sid === 'warfront' && audioMetrics.beatHit && rr() < .3) FX.boom.push({ x: W * rr(), y: H * (.6 + rr() * .05), t: 0 });
           FX.boom.forEach(b => b.t += dt); FX.boom = FX.boom.filter(b => b.t < .8); FX.bolt = Math.max(0, FX.bolt - dt);
         }
