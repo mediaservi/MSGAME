@@ -355,16 +355,47 @@
   function torre(T, pz, x, z, r, h, y0, tejado, o2) { o2 = o2 || {}; const pf = [[r * 1.12, 0], [r, h * .06], [r * .94, h * .82], [r * 1.14, h * .86], [r * 1.14, h * .93], [r * .98, h * .93], [r * .98, h]].map(p => new T.Vector2(p[0], p[1]));
     pz.push([new T.LatheGeometry(pf, 28), o2.pared || 0xf6eadb, o => o.position.set(x, y0, z)], [new T.ConeGeometry(r * 1.32, r * (o2.pico || 2.6), 28), tejado, o => o.position.set(x, y0 + h + r * (o2.pico || 2.6) / 2, z)], [new T.SphereGeometry(r * .16, 12, 10), 0xffd23f, o => o.position.set(x, y0 + h + r * (o2.pico || 2.6) + r * .1, z)]);
     const nv = Math.max(1, Math.round(h / 9)); for (let k = 0; k < nv; k++) for (let j = 0; j < 3; j++) { const a = j * TAU / 3 + k * .9 + x; pz.push([new T.BoxGeometry(r * .3, r * .55, .25), 0x5a78c8, o => { o.position.set(x + Math.sin(a) * r * .96, y0 + h * (.3 + .5 * k / nv), z + Math.cos(a) * r * .96); o.rotation.y = a; }]); } }
-  function gCastillo(T, K) { const pz = [], rosa = 0xff7ab8, azul = 0x5b8cff, lila = 0xb07cf5, tur = 0x35c9f2;
-    /* muralla redonda con almenas y puerta */
-    pz.push([new T.CylinderGeometry(27, 28.5, 9, 64, 1, true), 0xf6eadb, o => o.position.y = 4.5], [new T.CylinderGeometry(25.6, 25.6, 9, 64, 1, true), 0xe9dccb, o => { o.position.y = 4.5; o.scale.x = -1; }], [new T.RingGeometry(25.6, 27, 64), 0xfff9f0, o => { o.rotation.x = -Math.PI / 2; o.position.y = 9; }]);
-    for (let i = 0; i < 44; i++) { const a = i * TAU / 44; pz.push([new T.BoxGeometry(2, 1.5, 1.5), 0xf6eadb, o => { o.position.set(Math.sin(a) * 26.4, 9.75, Math.cos(a) * 26.4); o.rotation.y = a; }]); }
-    pz.push([new T.BoxGeometry(6.4, 7.4, 1.2), 0x8a5a2b, o => { o.position.set(0, 3.7, 27.6); }], [new T.CylinderGeometry(3.2, 3.2, 1.2, 24, 1, false, 0, Math.PI), 0x8a5a2b, o => { o.position.set(0, 7.4, 27.6); o.rotation.x = Math.PI / 2; o.rotation.y = Math.PI / 2; }]);
-    [[0, 6, rosa], [1, 5, azul], [2, 6, lila], [3, 5, tur], [4, 6, rosa], [5, 5, azul]].forEach(q => { const a = q[0] * TAU / 6 + .52; torre(T, pz, Math.sin(a) * 27, Math.cos(a) * 27, 4.2, 15 + q[1], 0, q[2]); });
-    /* el palacio: cuerpo central y un ramillete de torres */
-    pz.push([new T.CylinderGeometry(13, 14, 16, 48), 0xf6eadb, o => o.position.y = 8], [new T.ConeGeometry(14.6, 7, 48), azul, o => o.position.y = 19.5]);
-    torre(T, pz, 0, 0, 5.4, 52, 6, rosa, { pico: 3.4 }); torre(T, pz, -8.5, 3, 3.4, 36, 4, lila); torre(T, pz, 8, 4.5, 3.1, 31, 4, tur); torre(T, pz, 3.5, -8.5, 3.6, 41, 4, azul, { pico: 3 }); torre(T, pz, -5, -7.5, 2.6, 27, 4, rosa); torre(T, pz, 11, -5, 2.4, 22, 4, lila); torre(T, pz, -12, -3.5, 2.5, 24, 4, tur);
-    pz.push([new T.CylinderGeometry(7.2, 6.4, 1.2, 36), 0xfff9f0, o => o.position.y = 44], [new T.TorusGeometry(7.1, .28, 10, 44), 0xffd23f, o => { o.position.y = 44.9; o.rotation.x = Math.PI / 2; }]);
+  /* v52.29 · palacio de fantasía sobre una cima rocosa: alas amarilla y roja, torre del reloj de tejado rojo, torres redondas con cúpulas, almenas, arcos de herradura y ventanas apuntadas (inspiración, todo propio) */
+  function gCastillo(T, K) { const pz = [], AMA = 0xffc83a, ROJ = 0xd9433b, OCRE = 0xe39a45, CRE = 0xfff0cf, TUR = 0x3fb0cf, ORO = 0xffd23f, ROC = 0x946e52, ROC2 = 0xb98e68, OSC = 0x4a3354, Y0 = 12;
+    const cil = (x, z, r, y1, y2, c, r2, seg) => pz.push([new T.CylinderGeometry(r2 || r, r, y2 - y1, seg || 28), c, o => o.position.set(x, (y1 + y2) / 2, z)]);
+    const caja = (x, y, z, w, h, d, c, ry) => pz.push([new T.BoxGeometry(w, h, d), c, o => { o.position.set(x, y, z); if (ry) o.rotation.y = ry; }]);
+    const cono = (x, z, r, y1, h, c, seg, ry) => pz.push([new T.ConeGeometry(r, h, seg || 28), c, o => { o.position.set(x, y1 + h / 2, z); if (ry) o.rotation.y = ry; }]);
+    const cupula = (x, z, r, y, c, alto) => { pz.push([new T.SphereGeometry(r, 28, 16, 0, TAU, 0, Math.PI / 2), c, o => { o.position.set(x, y, z); o.scale.y = alto || 1.25; }]); pz.push([new T.TorusGeometry(r * .98, r * .09, 8, 32), ORO, o => { o.position.set(x, y + .1, z); o.rotation.x = Math.PI / 2; }]); };
+    const remate = (x, z, y, h) => { pz.push([new T.CylinderGeometry(.14, .14, h, 6), ORO, o => o.position.set(x, y + h / 2, z)], [new T.SphereGeometry(.55, 12, 10), ORO, o => o.position.set(x, y + h * .35, z)]); };
+    /* almenas a lo largo de un lado */
+    const almenas = (x0, z0, x1, z1, y, c) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(2, Math.round(L / 2.4)), ang = Math.atan2(x1 - x0, z1 - z0); for (let i = 0; i <= n; i++) { const u = i / n; caja(x0 + (x1 - x0) * u, y + .8, z0 + (z1 - z0) * u, 1.3, 1.6, 1, c, ang); } };
+    /* ventana apuntada: marco claro, hueco oscuro y remate de medio círculo */
+    const ventana = (x, y, z, ry, w, h) => { const nx = Math.sin(ry), nz = Math.cos(ry), cir = (r, c, d, yy) => pz.push([new T.CylinderGeometry(r, r, .3, 14), c, o => { o.rotation.order = 'YXZ'; o.rotation.set(Math.PI / 2, ry, 0); o.position.set(x + nx * d, yy, z + nz * d); }]), cja = (ww, hh, c, d) => pz.push([new T.BoxGeometry(ww, hh, .3), c, o => { o.position.set(x + nx * d, y, z + nz * d); o.rotation.y = ry; }]);
+      cja(w + .7, h + .7, CRE, .05); cir((w + .7) / 2, CRE, .05, y + (h + .7) / 2 - .35); cja(w, h, OSC, .2); cir(w / 2, OSC, .2, y + h / 2); };
+    /* cima rocosa entre las nubes: peñasco de capas con riscos y bloques */
+    { const pf = [[31, -6], [29, -1], [30, 3], [25, 6], [26, 9.5], [21, 11.4], [19.5, 12]].map(q => new T.Vector2(q[0], q[1])); pz.push([new T.LatheGeometry(pf, 22), (x, y, z) => { const k = .84 + .16 * Math.sin(y * 1.9 + x * .3) + .06 * Math.sin(z * .7); const c = new T.Color(ROC).lerp(new T.Color(ROC2), .5 + .5 * Math.sin(y * 1.3)); return [c.r * k, c.g * k, c.b * k]; }]);
+      const rr = semilla(77); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + rr() * .3, rd = 20 + rr() * 8, sz = 2.6 + rr() * 3.2; pz.push([new T.DodecahedronGeometry(1, 0), rr() < .5 ? ROC : ROC2, o => { o.position.set(Math.sin(a) * rd, 3 + rr() * 7, Math.cos(a) * rd); o.scale.set(sz, sz * (.9 + rr() * .8), sz); o.rotation.set(rr() * 3, rr() * 3, rr() * 3); }]); }
+      cil(0, 0, 20, Y0 - .6, Y0 + .4, CRE, 20.6, 40); }
+    /* muralla de terraza con almenas y puerta de herradura */
+    for (let i = 0; i < 40; i++) { const a = i * TAU / 40; if (Math.abs(((a + Math.PI) % TAU) - Math.PI) < .22) continue; caja(Math.sin(a) * 19.2, Y0 + 1.6, Math.cos(a) * 19.2, 2.2, 3.2, 1.2, OCRE, a); if (i % 2) caja(Math.sin(a) * 19.2, Y0 + 3.7, Math.cos(a) * 19.2, 1.2, 1.2, 1.1, CRE, a); }
+    caja(0, Y0 + 5.2, 19.5, 9, 10.4, 4.4, ROJ); almenas(-4.2, 19.5, 4.2, 19.5, Y0 + 10.4, CRE);
+    pz.push([new T.TorusGeometry(2.4, .5, 8, 24), CRE, o => o.position.set(0, Y0 + 5.6, 21.75)], [new T.CircleGeometry(2.3, 24), OSC, o => o.position.set(0, Y0 + 5.6, 21.74)], [new T.BoxGeometry(4.2, 5.6, .1), OSC, o => o.position.set(0, Y0 + 2.8, 21.74)]);
+    /* ala amarilla larga (fachada principal) */
+    caja(2, Y0 + 7, 1, 28, 14, 10, AMA); almenas(-12, 6, 16, 6, Y0 + 14, CRE); almenas(-12, -4, 16, -4, Y0 + 14, CRE); caja(2, Y0 + 14.2, 1, 28.4, .8, 10.4, OCRE);
+    for (let i = 0; i < 6; i++) { ventana(-8 + i * 4.4, Y0 + 7.6, 6.05, 0, 1.7, 3.6); ventana(-8 + i * 4.4, Y0 + 7.6, -4.05, Math.PI, 1.7, 3.6); }
+    /* ala roja con arcos */
+    caja(13, Y0 + 8, -6, 14, 16, 9, ROJ); almenas(6, -1.5, 20, -1.5, Y0 + 16, CRE); caja(13, Y0 + 16.2, -6, 14.4, .8, 9.4, CRE);
+    for (let i = 0; i < 3; i++) ventana(8.5 + i * 4.5, Y0 + 9.5, -1.45, 0, 1.6, 4.4);
+    /* torre del reloj: cuadrada, amarilla, tejado de pirámide roja y mástil dorado (arriba del todo) */
+    caja(0, Y0 + 20, 0, 8, 40, 8, AMA); caja(0, Y0 + 39.5, 0, 9.4, 1.4, 9.4, OCRE); almenas(-4.7, 4.7, 4.7, 4.7, Y0 + 40.2, CRE); almenas(-4.7, -4.7, 4.7, -4.7, Y0 + 40.2, CRE);
+    pz.push([new T.ConeGeometry(7, 17, 4), ROJ, o => { o.position.set(0, Y0 + 40.5 + 8.5, 0); o.rotation.y = Math.PI / 4; }]); remate(0, 0, Y0 + 57, 8.5);
+    pz.push([new T.CylinderGeometry(2.1, 2.1, .4, 24), CRE, o => { o.position.set(0, Y0 + 32, 4.25); o.rotation.x = Math.PI / 2; }], [new T.BoxGeometry(.25, 1.7, .3), OSC, o => o.position.set(0, Y0 + 32.6, 4.5)], [new T.BoxGeometry(1.3, .25, .3), OSC, o => o.position.set(.5, Y0 + 32, 4.5)]);
+    ventana(0, Y0 + 22, 4.05, 0, 1.6, 4); ventana(0, Y0 + 22, -4.05, Math.PI, 1.6, 4);
+    /* torre redonda roja de tejado ocre */
+    cil(-8.5, 3, 3.6, Y0, Y0 + 30, ROJ); cil(-8.5, 3, 4.3, Y0 + 28, Y0 + 30.8, OCRE, 4.3); cono(-8.5, 3, 4.6, Y0 + 30.8, 6.7, OCRE); remate(-8.5, 3, Y0 + 37.4, 4); for (let i = 0; i < 4; i++) ventana(-8.5 + Math.sin(i * 1.57 + .8) * 3.55, Y0 + 20, 3 + Math.cos(i * 1.57 + .8) * 3.55, i * 1.57 + .8, 1.1, 3);
+    /* torre de cúpula morisca amarilla con franjas turquesa */
+    cil(8, 4.5, 4, Y0, Y0 + 24, AMA); for (let k = 0; k < 3; k++) cil(8, 4.5, 4.12, Y0 + 5 + k * 6, Y0 + 6 + k * 6, TUR); cil(8, 4.5, 4.7, Y0 + 24, Y0 + 25, OCRE); cupula(8, 4.5, 4.6, Y0 + 25, OCRE, 1.2); remate(8, 4.5, Y0 + 30.5, 7);
+    /* torre esbelta con tejado cónico */
+    cil(3.5, -8.5, 2.8, Y0, Y0 + 38, AMA); cil(3.5, -8.5, 3.5, Y0 + 36.5, Y0 + 38.5, ROJ, 3.5); cono(3.5, -8.5, 3.9, Y0 + 38.5, 6.5, ROJ); remate(3.5, -8.5, Y0 + 44.5, 4.2); for (let k = 0; k < 3; k++) ventana(3.5 + Math.sin(k * 2.1) * 2.75, Y0 + 28, -8.5 + Math.cos(k * 2.1) * 2.75, k * 2.1, .9, 2.8);
+    /* torrecilla con cúpula turquesa */
+    cil(-5, -7.5, 2.4, Y0, Y0 + 20, OCRE); cupula(-5, -7.5, 2.9, Y0 + 20, TUR, 1.3); remate(-5, -7.5, Y0 + 23.6, 3.6);
+    /* mirador redondeado en la esquina de la terraza, con cúpula amarilla */
+    cil(-15, -9, 3, Y0, Y0 + 13, ROJ); cupula(-15, -9, 3.5, Y0 + 13, AMA, 1.1); remate(-15, -9, Y0 + 17, 3);
     return fusion(T, K, pz); }
   function gBallena(T, K) { const lomo = K(0x8d92dc), panza = K(0xfff0e4), col = new T.Color(), perfil = t => Math.pow(Math.sin(Math.PI * Math.pow(cl(t, 0, 1), .62)), .72);
     const cuerpo = rejilla(T, 40, 30, (a, t) => { const an = a * TAU, r = perfil(t * .93 + .003), sy = Math.cos(an), w = .21 * r, h = (sy > 0 ? .17 : .15) * r; return [Math.sin(an) * w, sy * h + .02 * Math.sin(t * Math.PI), -.5 + t * .93]; }, true, false);

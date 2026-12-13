@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.29
+- OnRide MEVI SKY: el castillo de cuento se sustituye por un palacio de fantasía de colores vivos (alas amarilla y roja, torre del reloj de tejado rojo, torres con cúpulas, almenas, puerta de arco de herradura, ventanas apuntadas) sobre una cima rocosa; las banderas y cometas siguen en lo alto de sus torres.
+
 ## v52.28
 - OnRide MEVI SKY: pulido de las bases de las islas (sin costura de sombreado vertical, columnas redondas en la isla alargada).
 
