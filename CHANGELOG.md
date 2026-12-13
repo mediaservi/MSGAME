@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.2
+- **HOLIDAY WORLD (BETA)**: el hall suena con «Turning Pages» y el paso hacia las puertas con «The Mountain» (músicas elegidas por Josep), con fundido entre zonas. Autor y licencia por confirmar en CREDITOS.md.
+
 ## v52.1
 OnRide MICROCOASTER en 3D (BETA): encoges al tamaño de una hormiga y recorres en carrito de hojalata, con Mevi a tu lado, un circuito cerrado de tres mundos. DESAYUNO: mantel con azucarillos, subida por una espátula hasta la caja de cereales, tostadora que dispara tostadas, charco de leche entre aros de cereal y salto desde el borde de la mesa a un portal. TALLER: banco de carpintero con martillo, tornillos, tuercas, cinta métrica y virutas. ESCRITORIO: teclado con teclas que se hunden, libro que se cierra, grapadora que dispara, hoja de libreta, regla, monedas, clips y flexo con charco de luz. Vuelta por la mesa del desayuno hasta la estación del cielo, donde el niño de la familia le da su globo rojo a Mevi. Tres carriles, música y sonido propios y subtítulos en tres idiomas.
 
