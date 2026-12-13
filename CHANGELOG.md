@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.20
+- OnRide VULKAN (BETA de pruebas): diez criaturas de Hawái en calidad (malla suave con textura por vértice, piezas que se mueven): nēnē que pasea, foca monje en la orilla, honu que nada, ʻiʻiwi que revolotea en las ʻōhiʻa lehua, humuhumunukunukuāpuaʻa que salta, ballena jorobada que sale del mar, espada de plata en las laderas, araña de cara feliz sobre su hoja y pueo que cruza la vía. Solo se dibujan las cercanas. Estación con 24 paneles de celosía cerámica verde-azulada en marcos de bambú quemado atados con cuerda, y cuatro bailarines de luau (hula, falda de hojas, ukelele, percusión) sobre el esqueleto común, con ukelele ambiente; un grupo de hula en la playa. Si una animación falla, se desactiva sola sin romper el viaje.
+
 ## v52.19
 - CYBERTRIP más rápido y más adulto: velocidad de crucero +25% (viaje de 197 s a 167 s, música y efectos reajustados), lluvia de neón, niebla más densa, persecución de tres patrulleros que disparan trazadoras y revientan fachadas por delante (salida de la plaza y mercado→portal)
 
