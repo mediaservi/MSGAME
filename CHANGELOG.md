@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.65
+- MADMINE (beta): el raíl del pozo ya no flota: viga a la pared cada 3 m (antes cada 6 m y ninguna en los 26 m tras el aterrizaje), con otras direcciones o un puntal si la recta choca. Nueva comprobación automática de apoyos (fuentes/onride-madmine/apoyos.js): sin hueco de más de 6 m sin soporte.
+
 ## v52.64
 - MADMINE (beta): el monstruo acuático va dentro del agua (solo asoma la cabeza, con ondas y salpicaduras) y se ve dos veces: curva izquierda y, bajo la vía, curva derecha. Quitada la campana de MADMINE (escena, estación y sonido).
 
