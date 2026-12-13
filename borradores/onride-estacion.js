@@ -30,17 +30,17 @@
   /* ---------- cada viaje: lado del andén (+1 derecha), ojos del viajero respecto al eje (ox), suelo del andén respecto a los ojos,
      hueco libre (distancia al eje: xMin…xMax; a lo largo: zA delante … zB detrás), segundos de espera propios del viaje y estilo ---------- */
   const TEMA = {
-    volcan: { logo: 'vulkan', estilo: 'tiki', lado: 1, ox: .27, suelo: -1.62, xMin: 1.75, xMax: 4.05, zA: -8.5, zB: 5, techo: 2.6, espera: 0,
+    volcan: { logo: 'vulkan', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-herrero-lite.glb'], estilo: 'tiki', lado: 1, ox: .27, suelo: -1.62, xMin: 1.75, xMax: 4.05, zA: -8.5, zB: 5, techo: 2.6, espera: 0,
       luz: [0xffd6a0, 0x7a4a7a], guirnalda: [0xff5a3c, 0xffc23a, 0x2fc4a8, 0xff7ac0, 0x8fe04a], confeti: [0xff5a3c, 0xffc23a, 0x2fc4a8, 0xff7ac0, 0xffffff], globo: 0xff5a3c },
-    madmine: { logo: 'madmine', estilo: 'mina', lado: 1, ox: .27, suelo: -1.21, xMin: 1.75, xMax: 5.4, zA: -9, zB: 5.5, techo: 2.45, espera: 0,
+    madmine: { logo: 'madmine', gente: ['packs/modelos/a3D-herrero-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb'], estilo: 'mina', lado: 1, ox: .27, suelo: -1.21, xMin: 1.75, xMax: 5.4, zA: -9, zB: 5.5, techo: 2.45, espera: 0,
       luz: [0xffe2b8, 0x6a4a3a], guirnalda: [0xe63b2e, 0xffc23a, 0x2f8fd8, 0x3fbf5a, 0xffffff], confeti: [0xe63b2e, 0xffc23a, 0x9a5cff, 0x2fd08a, 0xffffff], globo: 0x9a5cff },
-    wildwaters: { logo: 'wildwaters', estilo: 'barco', lado: 1, ox: .27, suelo: -.9, xMin: 1.75, xMax: 4.6, zA: -9, zB: 2.5, techo: 2.5, espera: 3,
+    wildwaters: { logo: 'wildwaters', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-herrero-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb'], estilo: 'barco', lado: 1, ox: .27, suelo: -.9, xMin: 1.75, xMax: 4.6, zA: -9, zB: 2.5, techo: 2.5, espera: 3,
       luz: [0xfff2d8, 0x2a5a4a], guirnalda: [0x1fb5c0, 0xffd23a, 0xff6a3a, 0xffffff, 0x7a4ad8], confeti: [0x1fb5c0, 0xffd23a, 0xff6a3a, 0xffffff, 0x3fdf8a], globo: 0x1fb5c0 },
-    cybertrip: { logo: 'cybertrip', estilo: 'neon', lado: 1, ox: .27, suelo: -1.0, xMin: 2.1, xMax: 7.5, zA: -9, zB: 6, techo: 3.2, espera: 4.2,
+    cybertrip: { logo: 'cybertrip', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-robot-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/onride/cybertrip/modelos/robot-rig.glb'], estilo: 'neon', lado: 1, ox: .27, suelo: -1.0, xMin: 2.1, xMax: 7.5, zA: -9, zB: 6, techo: 3.2, espera: 4.2,
       luz: [0xd8c8ff, 0x2a1050], guirnalda: [0x38e6ff, 0xff2d95, 0xb02ae0, 0xfff176], confeti: [0x38e6ff, 0xff2d95, 0xfff176, 0xb02ae0, 0xffffff], globo: 0xff2d95 },
-    mevisky: { logo: 'mevisky', estilo: 'cielo', lado: 1, ox: .27, suelo: -1.35, opZ: -.65, xMin: 5.2, xMax: 9.2, zA: -9, zB: 6, techo: 3.2, espera: 2.5,
+    mevisky: { logo: 'mevisky', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb'], estilo: 'cielo', lado: 1, ox: .27, suelo: -1.35, opZ: -.65, xMin: 5.2, xMax: 9.2, zA: -9, zB: 6, techo: 3.2, espera: 2.5,
       luz: [0xfff0e8, 0xb89ad8], guirnalda: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xc8a8ff], confeti: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xffffff], globo: 0xff8fb1 },
-    holidayworld: { logo: 'holidayworld', estilo: 'fiesta', lado: 1, ox: .27, suelo: -.95, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
+    holidayworld: { logo: 'holidayworld', gente: ['packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb'], estilo: 'fiesta', lado: 1, ox: .27, suelo: -.95, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
       luz: [0xffd8b0, 0x3a2a5a], guirnalda: [0xff7a1a, 0x7a3ad8, 0x3fbf5a, 0xe63b2e, 0xffffff], confeti: [0xff7a1a, 0x7a3ad8, 0x3fdf6a, 0xe63b2e, 0xffffff], globo: 0xff7a1a },
     /* v52.1 · MICROCOASTER: andén en el lado de Mevi (sobre la mesa del desayuno); al volver, el pequeño (Héctor) le da su globo sin que ella baje (el viaje lo recoge en G.userData.hijo; daGlobo salta la bajada con el operador) */
     microcoaster: { logo: 'microcoaster', estilo: 'cielo', lado: -1, ox: .27, xMin: 1.75, xMax: 6, zA: -9, zB: 5, techo: 2.6, espera: 0, daGlobo: true,
@@ -68,6 +68,8 @@
       .catch(e => { console.warn('OnRide estación', e); PROM = null; return { fam: [], golf: null, logo: null, iso: null }; });
     return PROM;
   }
+  /* v52.67 · modelos riggeados extra para variar la gente de la cola (uno por personaje, con caché) */
+  const GXC = {}, cargaX = (raiz, u) => GXC[u] || (GXC[u] = new Promise(ok => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + u, ok, null, e => { console.warn('OnRide estación', u, e); ok(null); }); }));
   const logos = {};
   const logoViaje = (raiz, n) => logos[n] || (logos[n] = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = raiz + 'packs/onride/logos/hd/' + n + '.webp?v=52.3'; }));
   const AUD = {};
@@ -370,7 +372,7 @@
           x.putImageData(D, 0, 0); r = new T.CanvasTexture(cv); r.flipY = mp.flipY; r.wrapS = mp.wrapS; r.wrapT = mp.wrapT; if (T.sRGBEncoding) r.encoding = T.sRGBEncoding; r.anisotropy = 4; texs.push(r); } } catch (e) { console.warn('OnRide estación · pelo', e); }
       claras.set(mp, r); return r; }
     function persona(gl, op2) { if (!gl) return null; const su = T.SkeletonUtils || window.SkeletonUtils; const raizP = new T.Group(), mdl = su && su.clone ? su.clone(gl.scene) : gl.scene; raizP.add(mdl);
-      mdl.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const m0 = o.material; o.material = new T.MeshMatcapMaterial({ map: op2.nombre === 'operador' ? (m0.map || null) : aclara(m0.map), color: m0.color ? m0.color.clone() : new T.Color(1, 1, 1), matcap: MC, side: m0.side }); mats.push(o.material); } });
+      mdl.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const m0 = o.material; o.material = new T.MeshMatcapMaterial({ map: op2.nombre === 'operador' ? (m0.map || null) : aclara(m0.map), color: m0.color ? m0.color.clone() : new T.Color(1, 1, 1), matcap: MC, side: m0.side, vertexColors: !!(o.geometry && o.geometry.attributes.color) });   /* v52.67 · los modelos «lite» llevan el color en los vértices */ mats.push(o.material); } });
       const B = {}; mdl.traverse(o => { if (o.isBone) { const n = o.name.replace(/^mixamorig:?/, ''); if (!B[n]) B[n] = o; } });
       /* tamaño: de los pies a la cabeza */
       raizP.updateMatrixWorld(true); let alto, pieY; if (B.HeadTop_End) { const cab = B.HeadTop_End.getWorldPosition(new T.Vector3()), pie = (B.LeftToe_End || B.LeftToeBase || B.LeftFoot).getWorldPosition(new T.Vector3()); alto = cab.y - pie.y; pieY = pie.y; }
@@ -547,6 +549,43 @@
         calca((c, n) => n.z < -.35 && Math.abs(c.x) < eW * .6 && Math.abs(c.y - ey) < eH * .62 && c.z < 0, v => [.5 - v.x / eW, .5 + (v.y - ey) / eH], lzE, 0);
       } catch (e) { console.warn('OnRide estación · logo del polo', e); } }
 
+    /* v52.67 · ENCARGADO nuevo (Josep 13-12, concepto B de NanoBanana): el cuerpo de fam-4 (barba blanca, gafas redondas; camisa → polo negro, pantalón → gris), la cabeza un poco más pequeña, gorra negra con el isotipo de AVHUB y el logo ONRIDE LAB bordado grande en pecho y espalda */
+    function visteEncargado(p, logo, iso) { try {
+        const sk = []; p.mdl.traverse(o => { if (o.isSkinnedMesh && !o.userData.dec) sk.push(o); }); const m = sk[0]; if (!m) return;
+        const sc = p.alto / 1.8; if (p.mixer) p.mixer.update(0); m.updateMatrixWorld(true); p.raiz.updateMatrixWorld(true);
+        const B = p.B; let inv = new T.Matrix4().copy(p.raiz.matrixWorld).invert(), W0 = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld);
+        let gm = m.geometry; const pa = gm.attributes.position, uv = gm.attributes.uv, idx = gm.index; if (!idx || !uv) return;
+        const loc = i => (m.boneTransform ? m.boneTransform(i, new T.Vector3().fromBufferAttribute(pa, i)) : new T.Vector3().fromBufferAttribute(pa, i)).applyMatrix4(W0);
+        /* altura real: persona() mide la caja de la malla sin piel y en este modelo sale corta; aquí se mide con los vértices ya posados y se reescala a p.alto */
+        { let y0 = 9, y1 = -9; for (let i = 0; i < pa.count; i += 3) { const v = loc(i); if (v.y < y0) y0 = v.y; if (v.y > y1) y1 = v.y; } const k2 = p.alto / Math.max(.1, y1 - y0);
+          if (Math.abs(k2 - 1) > .03) { p.mdl.scale.multiplyScalar(k2); p.mdl.position.y = k2 * (p.mdl.position.y - y0); p.raiz.updateMatrixWorld(true); m.updateMatrixWorld(true); inv = new T.Matrix4().copy(p.raiz.matrixWorld).invert(); W0 = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld); } }
+        const yb = o => o.getWorldPosition(new T.Vector3()).applyMatrix4(inv).y;
+        const yH = yb(B.Head), top = B.HeadTop_End ? yb(B.HeadTop_End) : yH + .2 * sc, yCuello = yb(B.Neck), yPecho = yb(B.Spine2), yCint = yb(B.Spine), hx = B.Head.getWorldPosition(new T.Vector3()).applyMatrix4(inv).x;
+        /* 1) la camisa azul claro pasa a polo negro y el pantalón azul marino a gris oscuro (color de la textura, conservando el sombreado) */
+        try { const mp = m.material.map, im = mp && mp.image; if (im && im.width) { const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0); const ID = x.getImageData(0, 0, cv.width, cv.height), d = ID.data; let nC = 0, nP = 0;
+            for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b2 = d[i + 2], l = r * .3 + g * .59 + b2 * .11;
+              if (b2 > r * 1.18 && b2 > g * 1.02 && l > 105 && b2 - r > 22) { const k = cl(l / 215, .25, 1.1); d[i] = 24 * k + 6; d[i + 1] = 24 * k + 6; d[i + 2] = 28 * k + 6; nC++; }
+              else if (b2 > r * 1.35 && l < 100 && l > 18 && b2 - r > 14) { const k = cl(l / 55, .4, 1.3); d[i] = 58 * k; d[i + 1] = 60 * k; d[i + 2] = 64 * k; nP++; } }
+            if (window.ORDEBUG) console.log('EST encargado recolor', nC, nP);
+            x.putImageData(ID, 0, 0); const t = new T.CanvasTexture(cv); t.flipY = mp.flipY; t.wrapS = mp.wrapS; t.wrapT = mp.wrapT; if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; texs.push(t); m.material.map = t; m.material.needsUpdate = true; } } catch (e) { console.warn('OnRide estación · polo del encargado', e); }
+        /* 2) logo ONRIDE LAB bordado: pecho (su izquierda) y espalda; calcas que siguen al esqueleto */
+        const calca = (dentro, uvf, lz) => { const sel = [], uvA = new Float32Array(pa.count * 2), a0 = new T.Vector3(), b0 = new T.Vector3(), c0 = new T.Vector3(), nn = new T.Vector3();
+          for (let f = 0; f < idx.count; f += 3) { const i0 = idx.getX(f), i1 = idx.getX(f + 1), i2 = idx.getX(f + 2); a0.copy(loc(i0)); b0.copy(loc(i1)); c0.copy(loc(i2)); nn.subVectors(b0, a0).cross(c0.clone().sub(a0)).normalize(); const cen = a0.clone().add(b0).add(c0).multiplyScalar(1 / 3);
+            if (!dentro(cen, nn)) continue; sel.push(i0, i1, i2); [[i0, a0], [i1, b0], [i2, c0]].forEach(([i, v]) => { const u = uvf(v); uvA[i * 2] = u[0]; uvA[i * 2 + 1] = u[1]; }); }
+          if (sel.length < 9) return; const g2 = new T.BufferGeometry(); for (const k in gm.attributes) if (k !== 'uv' && k !== 'uv2') g2.setAttribute(k, gm.attributes[k]); g2.setAttribute('uv', new T.BufferAttribute(uvA, 2)); g2.setIndex(sel); geos.push(g2);
+          const mt = new T.MeshMatcapMaterial({ map: lz.t, matcap: MC, transparent: true, alphaTest: .35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); mats.push(mt);
+          const d2 = new T.SkinnedMesh(g2, mt); d2.userData.dec = 1; d2.bind(m.skeleton, m.bindMatrix); d2.position.copy(m.position); d2.quaternion.copy(m.quaternion); d2.scale.copy(m.scale); d2.frustumCulled = false; d2.renderOrder = 2; m.parent.add(d2); };
+        const rotulo = (w, h, k0) => { const lz = lienzo(w, h), x = lz.x; x.clearRect(0, 0, w, h);
+          if (logo) { const k = Math.min((w - 16) / logo.width, h * .56 / logo.height); x.drawImage(logo, (w - logo.width * k) / 2, h * .06 + (h * .56 - logo.height * k) * .8, logo.width * k, logo.height * k); }
+          x.fillStyle = '#f4f1ea'; x.font = '700 ' + Math.round(h * .33) + 'px ' + fuente; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('LAB', w / 2, h * .81); borda(lz); lz.t.flipY = true; lz.t.needsUpdate = true; return lz; };
+        { const cx = .118 * sc, wL = .24 * sc, hL = wL * .72, cy = yPecho + (yCuello - yPecho) * .12 - .012 * sc;
+          calca((c, n) => n.z > .35 && Math.abs(c.x - cx) < wL * .62 && Math.abs(c.y - cy) < hL * .62 && c.z > 0, v => [.5 + (v.x - cx) / wL, .5 + (v.y - cy) / hL], rotulo(1024, 737)); }
+        { const wE = .36 * sc, hE = wE * .72, ey = (yCuello + yCint) / 2 + .01;
+          calca((c, n) => n.z < -.35 && Math.abs(c.x) < wE * .62 && Math.abs(c.y - ey) < hE * .62 && c.z < 0, v => [.5 - v.x / wE, .5 + (v.y - ey) / hE], rotulo(1024, 737)); }
+        /* 3) la gorra con el isotipo (se calcula sobre la cabeza a tamaño normal) y después la cabeza entera se reduce un poco: proporciones menos «cabezonas» */
+        gorra(p, iso); B.Head.scale.multiplyScalar(.84);
+      } catch (e) { console.warn('OnRide estación · encargado', e); } }
+
     /* ---------- sonido propio de la estación ---------- */
     const SN = (() => { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; let A; try { A = new C(); } catch (e) { return null; }
       const sal = A.createGain(); sal.gain.value = .9; const lim = A.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 8; sal.connect(lim); lim.connect(A.destination);
@@ -565,7 +604,6 @@
         else if (e === 'neon') { nota(lar ? 1320 : 880, t0, lar ? .7 : .16, 'square', .1, lar ? 1760 : 0); if (lar) nota(440, t0, .6, 'sawtooth', .08, 1760); }
         else if (e === 'cielo') { const f = lar ? [784, 988, 1175, 1568] : [988]; f.forEach((q, i) => nota(q, t0 + i * .07, lar ? 1 : .5, 'sine', .22)); }
         else { nota(lar ? 523 : 392, t0, lar ? 1.2 : .45, 'triangle', .25); if (lar) [659, 784, 1047].forEach((q, i) => nota(q, t0 + .08 * (i + 1), .9, 'triangle', .14)); } };
-      const din = () => { const t0 = A.currentTime + .01; campana(784, t0, 1.2, .14); campana(622, t0 + .42, 1.4, .14); };
       const neum = (abre) => soplo(A.currentTime + .01, abre ? .45 : .3, abre ? 2600 : 1800, .12);
       const clic = () => { const t0 = A.currentTime + .01; for (let i = 0; i < 3; i++) nota(2200, t0 + i * .09, .03, 'square', .05); };
       /* aplausos y rumor de gente (grabaciones de la biblioteca común) */
@@ -579,7 +617,7 @@
       const toca = (b, vol) => { if (!b || cerrado) return false; const s0 = A.createBufferSource(), g = A.createGain(); s0.buffer = b; g.gain.value = vol; s0.connect(g); g.connect(bus); s0.start(A.currentTime + .01); return true; };
       const salida = () => toca(bS, .42), llegada = () => toca(bL, .4);
       let cerrado = false;
-      return { A, pita, salida, llegada, din, neum, clic, aplauso, rumor(v) { gR.gain.setTargetAtTime(v, A.currentTime, .6); },
+      return { A, pita, salida, llegada, neum, clic, aplauso, rumor(v) { gR.gain.setTargetAtTime(v, A.currentTime, .6); },
         pausa(p) { try { p ? A.suspend() : A.resume(); } catch (e) {} }, para() { cerrado = true; try { sal.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => { try { A.close(); } catch (e) {} }, 400); } catch (e) {} } }; })();
     const despierta = () => { if (SN && SN.A.state === 'suspended' && !estado.pausa) SN.A.resume().catch(() => {}); };
     ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
@@ -588,16 +626,22 @@
     let FAM = [], OP = null, listo = false;
     const estado = { pausa: false };
     const objetivoVia = new T.Vector3();
-    recursos(raiz).then(R0 => { if (estado.fin) return; const nom = ['papa', 'mama', 'hijo', 'abuelo', 'abuela'], alto = [1.5, 1.42, 1.46, 1.45, 1.34];
-      FAM = R0.fam.map((g, i) => persona(g, { nombre: nom[i], alto: alto[i] }));
-      const [papa, mama, hijo, abuelo, abuela] = FAM; if (window.ORDEBUG) window.ESFAM = FAM;
+    recursos(raiz).then(R0 => Promise.all((tm.gente || []).map(u => cargaX(raiz, u))).then(GX => { R0.gx = GX.filter(Boolean); return R0; })).then(R0 => { if (estado.fin) return; const nom = ['papa', 'mama', 'hijo', 'abuelo', 'abuela'], alto = [1.5, 1.42, 1.46, 1.45, 1.34];
+      /* v52.67 · fam-4 (el abuelo) pasa a ser el ENCARGADO; en su sitio de la cola va otro cuerpo (con los mismos clips de fam-4) y la cola gana 3 personas más */
+      const gx = R0.gx || [], gP = gx[0] && R0.fam[3] ? { scene: gx[0].scene, animations: R0.fam[3].animations } : R0.fam[3];
+      FAM = R0.fam.map((g, i) => persona(i === 3 ? gP : g, { nombre: nom[i], alto: alto[i] }));
+      const [papa, mama, hijo, abuelo, abuela] = FAM;
+      if (gx[0] && FAM[3]) FAM[3].base = 1;   /* los modelos «lite» vienen en T: brazos caídos por el rig de brazos */
+      const EXT = [[dm, 4.05, 1.62], [d2, 1.3, 1.55], [d2, 2.6, 1.68]].filter((q, i) => gx[i + 1] && (i === 0 ? q[1] <= PL.colaZ[1] + .2 : d2 < b - .05));
+      EXT.forEach((q, i) => { const e = persona(R0.fam[1] ? { scene: gx[i + 1].scene, animations: R0.fam[1].animations } : gx[i + 1], { nombre: 'extra' + (i + 1), alto: q[2] }); if (!e) return; e.base = 1; e.ext = 5 + i * 1.3; pon(e, q[0], q[1], Math.PI + s * (.25 + .12 * i)); FAM.push(e); });
+      if (window.ORDEBUG) window.ESFAM = FAM;
       pon(mama, PL.embarque[0][0], PL.embarque[0][1], haciaVia + s * .35); pon(hijo, PL.embarque[1][0], PL.embarque[1][1], haciaVia - s * .25);
       pon(abuela, PL.cola[0][0], PL.cola[0][1], Math.PI + s * .5); pon(abuelo, PL.cola[1][0], PL.cola[1][1], Math.PI + s * .3); pon(papa, PL.cola[2][0], PL.cola[2][1], Math.PI);
       /* el pequeño lleva un globo del color del viaje */
       HIJO = hijo;   /* v52.3 · su globo es el que le da a Mevi en la llegada */
       if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.daGlobo ? tm.globo : (tm.guirnalda.find(c => c !== tm.globo && c !== 0xffffff) || 0xffd23a)); const gl = esf(.17, gm, 0, 0, 0, gb, 16);   /* v50.8 · distinto del globo del operador/Mevi: un globo por personaje */ gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, f: new T.Vector3(), h: new T.Vector3(), libre: false, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); if (tm.daGlobo) G.userData.hijo = hijo; }
       if (papa && papa.B.RightHand) { papa.raiz.updateMatrixWorld(true); const ws = papa.B.RightHand.getWorldScale(new T.Vector3()); const mov = caja(.075, .14, .012, mm(0x1a1a22), 0, 0, 0, papa.B.RightHand); mov.scale.setScalar(1 / Math.max(1e-4, ws.x)); papa.movil = mov; }
-      if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.golf) { OP = persona(R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], haciaVia + s * .55); vistePolo(OP, R0.logo); gorra(OP, R0.iso); preparaOP(R0); if (window.ORDEBUG) window.ESTOP = OP; } }
+      if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.fam[3] || R0.golf) { const enc = !!R0.fam[3]; OP = persona(enc ? R0.fam[3] : R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { if (!enc) OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], haciaVia + s * .55); if (enc) visteEncargado(OP, R0.logo, R0.iso); else { vistePolo(OP, R0.logo); gorra(OP, R0.iso); } preparaOP(R0); if (window.ORDEBUG) window.ESTOP = OP; } }
       Promise.all([logoViaje(raiz, tm.logo), Promise.resolve(R0.logo)]).then(([lv, lo]) => { if (!estado.fin) pintaArco(lv, lo); });
       listo = true; }).catch(e => { console.warn('OnRide estación', e); listo = true; });
     setTimeout(() => { listo = true; }, 9000);
@@ -619,7 +663,7 @@
         else if (fase === 'fin') { const lib = !AY.on || AY.libre; o.aplaude = lib && (tf % 6) < 3 ? 1 : 0; o.saluda = lib && (tf % 6) >= 3 ? 1 : 0; ver = !lib && AY.ver ? AY.ver : cam; vk = 1; }
         else { ver = info.consola; vk = .5; }
       } else {
-        const ord = { mama: 0, hijo: 1, abuela: 2, abuelo: 3, papa: 4 }[n] || 0, fase2 = (tf + ord * .7) % 7;
+        const ord = { mama: 0, hijo: 1, abuela: 2, abuelo: 3, papa: 4 }[n] || p.ext || 0, fase2 = (tf + ord * .7) % 7;
         if (fase === 'pre') { if (tf < 1) p.yaMiro = 0;
           if (tf < 3) { if (n === 'mama' || n === 'hijo') o.saluda = tf > .4 + ord * .3 ? 1 : 0; else if (n === 'abuelo') { o.senala = 1; p.objetivo = info.via; } ver = cam; vk = 1; }
           else if (n === 'abuelo' && tf < 3.2 + dt && p.ac.mira && !p.yaMiro) { p.yaMiro = 1; p.vuelta = p.ac.mira.getClip().duration; }
