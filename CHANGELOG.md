@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.60
+- Carátulas de ONRIDE LAB de la sala (las 7, con y sin BETA): rehechas desde los carteles vigentes, con la placa de acero ONRIDE (5 llevaban todavía la pastilla vieja) y el logo ONRIDE grande a cada lado, girado hacia dentro (izquierdo y derecho invertidos), sin tapar el arte.
+
 ## v52.59
 - CYBERTRIP · montaje de drones reencuadrado: formas un 25 % mayores que siguen la bajada y quedan centradas en pantalla, cubo de aristas (sin caras borrosas), cola del dragón sin amontonarse.
 
