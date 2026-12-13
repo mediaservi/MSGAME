@@ -95,6 +95,7 @@
   }
 
   /* ---------- sonido procedural ---------- */
+  let RAIZ = '../';
   function sonido() { let A; try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } try { A.resume(); } catch (e) {}
     const M = A.createGain(); M.gain.value = .9; M.connect(A.destination);
     const nb = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -183,7 +184,14 @@
       exR(t + .35, 2.8, 'lowpass', 900, 150, .3, .7 * v, .25, -.5); exR(t + .55, 2.8, 'lowpass', 900, 150, .3, .7 * v, .25, .5);   /* eco que vuelve de las paredes */
       for (let k = 0; k < 14; k++) exR(t + .2 + Math.random() * 1.6, .05, 'bandpass', 500 + Math.random() * 1500, 400, 1.5, (.35 + Math.random() * .4) * v, .002, Math.random() * 2 - 1); };    /* piedrecitas */
     /* v52.7 · TIROTEO: disparo (chasquido + cuerpo + retumbo; más apagado cuanto más lejos), rebote metálico de una bala en la vagoneta (campanilla de cuatro parciales + chasquido seco + silbido que se va) y zumbido de bala que pasa */
-    const disparo = (vol, pan, dist) => { const t = A.currentTime + .003, v = (vol || 1) * 2.4, lp = cl(5200 - (dist || 0) * 55, 1300, 5200);
+    /* v52.52 · grabaciones reales: el disparo del juego WESTERN y los sonidos de arco y hacha de HACHAS Y ARCO; si aún no han cargado, suena la síntesis */
+    const MU = {}, MURL = { disparo: 'sonidos/fx_gunshot.mp3', arco: 'packs/diana/fx/arcosuelta.mp3', flecha: 'packs/diana/fx/flecha.mp3', flechaclava: 'packs/diana/fx/flechaclava.mp3', hachavuela: 'packs/diana/fx/hachavuela.mp3', hachaclava: 'packs/diana/fx/hachaclava-1.mp3', hachaclava2: 'packs/diana/fx/hachaclava-2.mp3' };
+    Object.keys(MURL).forEach(k => { try { fetch(RAIZ + MURL[k]).then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(x => { MU[k] = x; }).catch(() => {}); } catch (e) {} });
+    const muestra = (k, vol, pan, rate, lp, eco) => { const b = MU[k]; if (!b || A.state === 'closed') return false; const t = A.currentTime + .005;
+      const una = (dt, v, p, f) => { const s_ = A.createBufferSource(), g = A.createGain(), pn = A.createStereoPanner(), fl = A.createBiquadFilter(); s_.buffer = b; s_.playbackRate.value = rate || 1; fl.type = 'lowpass'; fl.frequency.value = f || 12000; g.gain.value = v; pn.pan.value = cl(p || 0, -1, 1); s_.connect(fl); fl.connect(g); g.connect(pn); pn.connect(A.destination); s_.start(t + dt); };
+      una(0, vol, pan, lp); if (eco) { una(.19, vol * .34, -(pan || 0) * .5, 2600); una(.41, vol * .16, (pan || 0) * .4, 1500); } return true; };
+    const arcoSuelta = (vol, pan) => muestra('arco', 1.3 * (vol || 1), pan, 1, 9000, false), hachaVuela = (vol, pan) => muestra('hachavuela', 1.3 * (vol || 1), pan, 1, 9000, false), clava = (tipo, vol, pan) => muestra(tipo === 'hacha' ? (Math.random() < .5 ? 'hachaclava' : 'hachaclava2') : 'flechaclava', 1.3 * (vol || 1), pan, .96 + Math.random() * .1, 9000, false);
+    const disparo = (vol, pan, dist) => { if (muestra('disparo', 1.8 * (vol || 1), pan, .94 + Math.random() * .12, cl(9000 - (dist || 0) * 90, 1800, 9000), true)) return; const t = A.currentTime + .003, v = (vol || 1) * 2.4, lp = cl(5200 - (dist || 0) * 55, 1300, 5200);
       exR(t, .05, 'highpass', 2200, 2200, .7, 1.0 * v, .0008, pan); exR(t, .24, 'bandpass', lp, 360, .8, 1.5 * v, .001, pan); exR(t + .02, .55, 'lowpass', 520, 110, .5, .8 * v, .004, pan); exT(t, .16, 'triangle', 190, 65, .55 * v, .001, pan);
       exR(t + .21, .4, 'bandpass', 1500, 380, .8, .5 * v, .01, -(pan || 0) * .6); exR(t + .43, .6, 'lowpass', 900, 200, .6, .26 * v, .03, (pan || 0) * .4); };   /* v52.15 · eco que rebota en la galería */
     const rebote = (vol, pan) => { const t = A.currentTime + .003, v = vol || 1; exR(t, .03, 'highpass', 3500, 3500, .7, 1.7 * v, .0006, pan);
@@ -192,7 +200,7 @@
     const silbido = (vol, pan) => { const t = A.currentTime + .003; exT(t, .24, 'sine', 5600, 2400, .3 * (vol || 1), .03, pan); exR(t, .22, 'bandpass', 4800, 2000, 2.5, .22 * (vol || 1), .04, pan); };
     /* v52.3 · rodadura común (ORMUNDOS.rodadura): ruedas de hierro sobre el raíl, juntas, chirrido en curva, gravilla del cañón y tablones de la mina */
     const rodC = window.ORMUNDOS && ORMUNDOS.rodadura ? ORMUNDOS.rodadura(A, M, { tipo: 'metal', nivel: .2, techo: -10 }) : null;
-    return { A, rodC, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, M, .9) : null, aleteo, chillido, mecha, explosion, disparo, rebote, silbido, saltoRampa, saltoDespegue, saltoVuelo, saltoAterriza, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
+    return { A, rodC, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, M, .9) : null, aleteo, chillido, mecha, explosion, disparo, arcoSuelta, hachaVuela, clava, rebote, silbido, saltoRampa, saltoDespegue, saltoVuelo, saltoAterriza, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
 
   /* ---------- acumulador de piezas: muchas cajas, cilindros o mallas en una sola geometría (una llamada de dibujo) ---------- */
   function hazAcum(T) { const pos = [], nor = [], uv = [], idx = [], m4 = new T.Matrix4(), n3 = new T.Matrix3(), v = new T.Vector3(), e = new T.Euler(), q = new T.Quaternion(), s1 = new T.Vector3(1, 1, 1);
@@ -246,7 +254,7 @@
       giraW(H.Neck, q1.setFromAxisAngle(eY, MP.mira * .4)); giraW(H.Head, q1.setFromAxisAngle(eY, MP.mira * .6)); giraW(H.Head, q1.setFromAxisAngle(eX, .16 + MP.cab + MP.inclina * .3)); };
     MP.posa(0); return MP; }
 
-  function monta(S, op) { op = op || {}; const T = THREE, raiz = op.raiz || '../', B = raiz + 'packs/onride/madmine/', q = '?v=' + VER;
+  function monta(S, op) { op = op || {}; const T = THREE, raiz = RAIZ = op.raiz || '../', B = raiz + 'packs/onride/madmine/', q = '?v=' + VER;
     const K = h => { const c = new T.Color(h); return T.sRGBEncoding ? c.convertSRGBToLinear() : c; };
     const W = new T.Group(); W.matrixAutoUpdate = false; W.visible = false; S.add(W); const C = new T.Group(); C.visible = false; S.add(C);   /* ocultos mientras carga */
     const NIEB = { ext: K(0xd6c9bd), mina: K(0x160d15), cav: K(0x0a1630) }, colF = new T.Color();
