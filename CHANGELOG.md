@@ -1,6 +1,8 @@
 # MSGAME · historial de cambios
 
 ## v52.2
+
+- Fase 2 SHRINK RALLY (BETA, `?rally=1`): zona COCINA GIGANTE ×100 (`onride-shrinkrally-cocina.js`): encimera, cañón de tenedores, tazón con leche y cereales (se circula por el borde), tostada, cinta métrica como puente, gato, hormiga, mosca y cuchara que cae. Ruta de ~107 s. El núcleo acepta `op.velo` (velo blanco al final del tramo). `?rally=pista` conserva la pista de pruebas.
 OnRide SHRINK RALLY, fase 1 (BETA, solo con ?rally=1; el viaje MICROCOASTER de la v52.1 sigue igual): monster truck nº 7 naranja y turquesa en 3D (ojos a 2,1 m, Mevi sentada a la izquierda), con suspensión que sube y baja por rueda y se estira en el aire; camino de juguete de plástico naranja (bordillos a rayas, línea de puntos, juntas y clips) en lugar de raíles; pista de pruebas con joroba, curva y rampa de salto sobre un hueco. El motor de tramos pasa a «modo rally» sin tocar el modo anterior.
 
 ## v52.1
