@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.3', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
+  const VER = '52.9', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   let HIJO = null;   /* v52.3 · Héctor (el niño de la cola) */
   let MEVI = null;   /* v50.7 · la Mevi sentada del viaje (la captura el envoltorio de ORMUNDOS.sientaMevi, abajo) */
@@ -571,11 +571,12 @@
       audio(A, raiz + 'packs/comun/fx/gentio.mp3').then(bf => { if (!bf || cerrado) return; rumor = A.createBufferSource(); rumor.buffer = bf; rumor.loop = true; rumor.connect(gR); rumor.start(); });
       const aplauso = (vol, dur) => audio(A, raiz + 'packs/onride/fx/fx-llegada.m4a').then(bf => { if (!bf || cerrado) return; const s0 = A.createBufferSource(), g = A.createGain(); s0.buffer = bf; s0.connect(g); g.connect(bus); const t0 = A.currentTime + .02;
         g.gain.setValueAtTime(vol, t0); if (dur) g.gain.setTargetAtTime(0, t0 + dur, .5); s0.start(t0); });
-      /* los cuatro pitidos de salida de siempre (packs/onride/fx/fx-salida.m4a: uno por segundo, el cuarto es el ¡YA!) */
-      let bS = null; audio(A, raiz + 'packs/onride/fx/fx-salida.m4a').then(b => { bS = b; });
-      const salida = () => { if (!bS || cerrado) return false; const s0 = A.createBufferSource(); s0.buffer = bS; s0.connect(bus); s0.start(A.currentTime + .01); return true; };
+      /* v52.9 · CUENTA ATRÁS (Josep 13-12: «quita los pitidos y el pitido inicial del semáforo, que queda horrible, y pon esta»): packs/onride/fx/fx-cuenta.m4a = «hybrid teaser countdown ident» (alex_besss), 13,6 s,
+         recortado y alineado para que su golpe final caiga justo en el ¡YA! (segundo PRE de la pre-estación) y el resto se apague en 3 s. cuenta(k) arranca en el segundo k de la pre-estación; devuelve false si aún no ha cargado. */
+      let bS = null, sC = null; audio(A, raiz + 'packs/onride/fx/fx-cuenta.m4a').then(b => { bS = b; });
+      const cuenta = k => { if (!bS || cerrado) return false; try { if (sC) sC.stop(); } catch (e) {} const s0 = A.createBufferSource(), g = A.createGain(); g.gain.value = .75; s0.buffer = bS; s0.connect(g); g.connect(bus); s0.start(A.currentTime + .01, Math.max(0, Math.min(bS.duration - .1, k || 0))); sC = s0; return true; };
       let cerrado = false;
-      return { A, pita, salida, din, neum, clic, aplauso, rumor(v) { gR.gain.setTargetAtTime(v, A.currentTime, .6); },
+      return { A, cuenta, din, neum, clic, aplauso, rumor(v) { gR.gain.setTargetAtTime(v, A.currentTime, .6); },
         pausa(p) { try { p ? A.suspend() : A.resume(); } catch (e) {} }, para() { cerrado = true; try { sal.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => { try { A.close(); } catch (e) {} }, 400); } catch (e) {} } }; })();
     const despierta = () => { if (SN && SN.A.state === 'suspended' && !estado.pausa) SN.A.resume().catch(() => {}); };
     ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
@@ -599,7 +600,7 @@
     setTimeout(() => { listo = true; }, 9000);
 
     /* ---------- estados ---------- */
-    let entra = true, fase = 'pre', fPrev = '', tFase = 0, tG = 0, verde = -1, luzOn = -1, ultCuenta = -1, fxSal = false;
+    let entra = true, fase = 'pre', fPrev = '', tFase = 0, tG = 0, verde = -1, luzOn = -1, cuentaOn = false, kPrev = 0;
     const pesos = (p, obj, dt, vel) => { const w = p.w, k = 1 - Math.exp(-(vel || 6) * dt); ['aplaude', 'vitorea', 'saluda', 'adios', 'cuenta', 'senala', 'foto', 'boton', 'da', 'daI', 'ok', 'cintura'].forEach(n => { w[n] = (w[n] || 0) + ((obj[n] || 0) - (w[n] || 0)) * k; }); };
     const ponLuz = i => { if (luzOn === i) return; luzOn = i; lamp.forEach((l, j) => { const on = j === i; l.m.material.color.copy(l.c).multiplyScalar(on ? 1.6 : .2); l.g.visible = on; }); if (aros) aros.forEach((r, j) => { r.material.color.copy(K(LUZ[j])).multiplyScalar(j === i ? 1.4 : .25); }); };
     const ponPuertas = (abre, dt) => { hojas.forEach((h, i) => { h.abre += ((abre ? 1 : 0) - h.abre) * (1 - Math.exp(-3 * dt)); h.g.rotation.y = s * h.abre * 1.45; }); luces.forEach(l => { const c = abre ? 0x33ff66 : 0xff3322; l.m.material.color.copy(K(c)); l.g.material.color.copy(K(c)); }); };
@@ -783,10 +784,10 @@
           if (k < PRE - 3) { ponLuz(-1); pintaPanel(tx.prox, quedan > 0 ? String(quedan) : '', '#ffd23f'); pintaPant('ONRIDE LAB', k < 3.6 ? 'OK' : '» ' + quedan, '#39ff8a'); }
           else if (k < PRE - 1) { ponLuz(0); pintaPanel(tx.prep, '', '#ff4a3a'); }   /* 1.º y 2.º pitido: rojo */
           else if (k < PRE) { ponLuz(1); pintaPanel(tx.listos, '', '#ffb21a'); }
-          const c = k < PRE - 3 ? -1 : k < PRE - 2 ? 3 : k < PRE - 1 ? 0 : k < PRE ? 1 : 2; if (c !== ultCuenta) { if (c === -1) fxSal = false; if (c === 3 && SN) { fxSal = SN.salida(); if (window.ORDEBUG) console.log('EST pitidos', fxSal); } if (c >= 0 && c < 3 && SN && !fxSal) SN.pita(c); ultCuenta = c; }
+          if (SN && (!cuentaOn || k < kPrev - .5) && k < PRE - .2) cuentaOn = SN.cuenta(k); kPrev = k;   /* v52.9 · cuenta atrás de Josep (sin pitidos); si se vuelve atrás («otra vez») se rearma */
           if (tFase > 5 && tFase - dt <= 5 && SN) SN.din();
           ponPuertas(false, dtA); ponSalida(false, dtA); }
-        else if (fase === 'sale') { if (ent && SN) { if (!fxSal) SN.pita(2); fxSal = false; SN.aplauso(.45, 2.2); } ponLuz(tFase < 2.5 ? 2 : tFase < 5 && Math.floor(tFase * 3) % 2 ? 2 : -1); pintaPanel(tFase < 4 ? tx.ya : tx.viaje, '', tFase < 4 ? '#3aff6a' : '#ffd23f'); pintaPant('ONRIDE LAB', '• • •', '#39ff8a');
+        else if (fase === 'sale') { if (ent && SN) { SN.aplauso(.45, 2.2); } ponLuz(tFase < 2.5 ? 2 : tFase < 5 && Math.floor(tFase * 3) % 2 ? 2 : -1); pintaPanel(tFase < 4 ? tx.ya : tx.viaje, '', tFase < 4 ? '#3aff6a' : '#ffd23f'); pintaPant('ONRIDE LAB', '• • •', '#39ff8a');
           if (ent) { conf.lanza(P(PL.semaforo[0] + .3, 3.1, PL.semaforo[1]), 90, 2.4); conf.lanza(P(a + 1, 1.6, 0), 60, 1.8); }
           ponPuertas(false, dtA); ponSalida(false, dtA); }
         else if (fase === 'llega') { ponLuz(-1); pintaPanel(tx.llega, '', '#ffd23f'); pintaPant('ONRIDE LAB', '» 0', '#ffd23f'); if (tFase > 3 && tFase - dtA <= 3 && SN) SN.aplauso(.55); ponPuertas(info.resta < 2.4, dtA); ponSalida(info.resta < 2.4, dtA); }

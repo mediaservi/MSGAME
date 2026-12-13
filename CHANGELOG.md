@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v52.9
+- **OnRide, todos los viajes**: se quitan los pitidos del semáforo de salida y el pitido inicial. Suena en su lugar una **cuenta atrás** (`fx-cuenta.m4a`, «Hybrid Teaser Countdown Ident», alineada para que su golpe final caiga en el ¡YA! y se apague en 3 s); sigue los reinicios («otra vez») y las pausas.
+- **CYBERTRIP (BETA)**: el «fluosh» de la moto usa los audios de Josep: turbina que baja en bucle (tono según velocidad), pasadas que caen de tono cada 40 m y empuje de nitro + riser al acelerar fuerte. El zumbido del motor pasa a senos suaves (sin dientes de sierra). Créditos en `packs/onride/CREDITOS-MUSICA.md`.
+
 ## v52.8
 - **CYBERTRIP (BETA)**: el sonido de la moto por la vía es ahora un **«fluosh» moderno**: rumor de aire que respira con la velocidad y ráfagas suaves que suben y bajan de tono cada pocos metros; desaparecen el ta-tac de juntas, el tintineo y el chirrido metálico. Opción `fluido` en `ORMUNDOS.rodadura` (los demás viajes no cambian).
 
