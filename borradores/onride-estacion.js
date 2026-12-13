@@ -20,6 +20,8 @@
   'use strict';
   if (!window.ORMUNDOS) return;
   const VER = '52.3', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
+  /* v52.30 · cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a): golpes 3 · 2 · 1 a CTA s del primer y ¡YA! largo a DUR s; arranca en T0 */
+  const CTA = [0, 2.69, 5.33], DUR = 8.02, T0 = PRE - DUR;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   let HIJO = null;   /* v52.3 · Héctor (el niño de la cola) */
   let MEVI = null;   /* v50.7 · la Mevi sentada del viaje (la captura el envoltorio de ORMUNDOS.sientaMevi, abajo) */
@@ -571,11 +573,13 @@
       audio(A, raiz + 'packs/comun/fx/gentio.mp3').then(bf => { if (!bf || cerrado) return; rumor = A.createBufferSource(); rumor.buffer = bf; rumor.loop = true; rumor.connect(gR); rumor.start(); });
       const aplauso = (vol, dur) => audio(A, raiz + 'packs/onride/fx/fx-llegada.m4a').then(bf => { if (!bf || cerrado) return; const s0 = A.createBufferSource(), g = A.createGain(); s0.buffer = bf; s0.connect(g); g.connect(bus); const t0 = A.currentTime + .02;
         g.gain.setValueAtTime(vol, t0); if (dur) g.gain.setTargetAtTime(0, t0 + dur, .5); s0.start(t0); });
-      /* los cuatro pitidos de salida de siempre (packs/onride/fx/fx-salida.m4a: uno por segundo, el cuarto es el ¡YA!) */
-      let bS = null; audio(A, raiz + 'packs/onride/fx/fx-salida.m4a').then(b => { bS = b; });
-      const salida = () => { if (!bS || cerrado) return false; const s0 = A.createBufferSource(); s0.buffer = bS; s0.connect(bus); s0.start(A.currentTime + .01); return true; };
+      /* v52.30 · la cuenta atrás de Josep: tres golpes (3·2·1) y el ¡YA! largo en un solo audio, y los golpes de la llegada; con graves (paso alto del bus a 30 Hz) */
+      if (window.ORBUS) ORBUS.graves(A, 30);
+      let bS = null, bL = null; audio(A, raiz + 'packs/onride/fx/cuenta-atras.m4a').then(b => { bS = b; }); audio(A, raiz + 'packs/onride/fx/llegada-golpes.m4a').then(b => { bL = b; });
+      const toca = (b, vol) => { if (!b || cerrado) return false; const s0 = A.createBufferSource(), g = A.createGain(); s0.buffer = b; g.gain.value = vol; s0.connect(g); g.connect(bus); s0.start(A.currentTime + .01); return true; };
+      const salida = () => toca(bS, .42), llegada = () => toca(bL, .4);
       let cerrado = false;
-      return { A, pita, salida, din, neum, clic, aplauso, rumor(v) { gR.gain.setTargetAtTime(v, A.currentTime, .6); },
+      return { A, pita, salida, llegada, din, neum, clic, aplauso, rumor(v) { gR.gain.setTargetAtTime(v, A.currentTime, .6); },
         pausa(p) { try { p ? A.suspend() : A.resume(); } catch (e) {} }, para() { cerrado = true; try { sal.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => { try { A.close(); } catch (e) {} }, 400); } catch (e) {} } }; })();
     const despierta = () => { if (SN && SN.A.state === 'suspended' && !estado.pausa) SN.A.resume().catch(() => {}); };
     ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
@@ -619,7 +623,7 @@
         if (fase === 'pre') { if (tf < 1) p.yaMiro = 0;
           if (tf < 3) { if (n === 'mama' || n === 'hijo') o.saluda = tf > .4 + ord * .3 ? 1 : 0; else if (n === 'abuelo') { o.senala = 1; p.objetivo = info.via; } ver = cam; vk = 1; }
           else if (n === 'abuelo' && tf < 3.2 + dt && p.ac.mira && !p.yaMiro) { p.yaMiro = 1; p.vuelta = p.ac.mira.getClip().duration; }
-          else if (tf < PRE - 3) { if (n === 'papa') { o.foto = tf > 4 ? 1 : 0; ver = cam; vk = .6; } else if (n === 'abuela') { o.aplaude = tf < 5 ? 1 : 0; ver = info.vecino(p); vk = .8; } else if (n === 'hijo') { o.senala = tf > 5 ? 1 : 0; p.objetivo = info.sem; ver = info.sem; vk = 1; } else { ver = (tf + ord) % 4 < 2 ? info.vecino(p) : cam; vk = .8; } }
+          else if (tf < T0) { if (n === 'papa') { o.foto = tf > 4 ? 1 : 0; ver = cam; vk = .6; } else if (n === 'abuela') { o.aplaude = tf < 5 ? 1 : 0; ver = info.vecino(p); vk = .8; } else if (n === 'hijo') { o.senala = tf > 5 ? 1 : 0; p.objetivo = info.sem; ver = info.sem; vk = 1; } else { ver = (tf + ord) % 4 < 2 ? info.vecino(p) : cam; vk = .8; } }
           else { o.cuenta = n === 'papa' ? 0 : 1; if (n === 'papa') o.foto = 1; ver = info.sem; vk = 1; }
         } else if (fase === 'sale') { if (tf < 1.6) { o.vitorea = n === 'papa' ? 0 : 1; o.foto = n === 'papa' ? 1 : 0; } else if (tf < 6) o.adios = 1; else if (tf < 8) o.saluda = 1; ver = cam; vk = 1; }
         else if (fase === 'llega') { if (tf > 2) { o.aplaude = 1; } ver = cam; vk = 1; if (n === 'hijo' && tf < 3) { o.senala = 1; p.objetivo = cam; }
@@ -780,16 +784,16 @@
         const dtA = estado.pausa ? 0 : dt;
         /* semáforo y panel */
         if (fase === 'pre') { const k = info.k, quedan = Math.ceil(PRE - k);
-          if (k < PRE - 3) { ponLuz(-1); pintaPanel(tx.prox, quedan > 0 ? String(quedan) : '', '#ffd23f'); pintaPant('ONRIDE LAB', k < 3.6 ? 'OK' : '» ' + quedan, '#39ff8a'); }
-          else if (k < PRE - 1) { ponLuz(0); pintaPanel(tx.prep, '', '#ff4a3a'); }   /* 1.º y 2.º pitido: rojo */
-          else if (k < PRE) { ponLuz(1); pintaPanel(tx.listos, '', '#ffb21a'); }
-          const c = k < PRE - 3 ? -1 : k < PRE - 2 ? 3 : k < PRE - 1 ? 0 : k < PRE ? 1 : 2; if (c !== ultCuenta) { if (c === -1) fxSal = false; if (c === 3 && SN) { fxSal = SN.salida(); if (window.ORDEBUG) console.log('EST pitidos', fxSal); } if (c >= 0 && c < 3 && SN && !fxSal) SN.pita(c); ultCuenta = c; }
+          const h = k < T0 ? -1 : k < T0 + CTA[1] ? 0 : k < T0 + CTA[2] ? 1 : 2;   /* golpe 3 · 2 · 1 */
+          if (h < 0) { ponLuz(-1); pintaPanel(tx.prox, quedan > 0 ? String(quedan) : '', '#ffd23f'); pintaPant('ONRIDE LAB', k < 3.6 ? 'OK' : '» ' + quedan, '#39ff8a'); }
+          else { ponLuz(h < 2 ? 0 : 1); pintaPanel(h < 2 ? tx.prep : tx.listos, String(3 - h), h < 2 ? '#ff4a3a' : '#ffb21a'); pintaPant('ONRIDE LAB', String(3 - h), h < 2 ? '#ff4a3a' : '#ffb21a'); }
+          if (h !== ultCuenta) { if (h < 0) fxSal = false; else if (h === 0) { fxSal = SN ? SN.salida() : false; if (window.ORDEBUG) console.log('EST cuenta', fxSal); } if (h >= 0 && SN && !fxSal) SN.pita(h < 2 ? 0 : 1); ultCuenta = h; }
           if (tFase > 5 && tFase - dt <= 5 && SN) SN.din();
           ponPuertas(false, dtA); ponSalida(false, dtA); }
         else if (fase === 'sale') { if (ent && SN) { if (!fxSal) SN.pita(2); fxSal = false; SN.aplauso(.45, 2.2); } ponLuz(tFase < 2.5 ? 2 : tFase < 5 && Math.floor(tFase * 3) % 2 ? 2 : -1); pintaPanel(tFase < 4 ? tx.ya : tx.viaje, '', tFase < 4 ? '#3aff6a' : '#ffd23f'); pintaPant('ONRIDE LAB', '• • •', '#39ff8a');
           if (ent) { conf.lanza(P(PL.semaforo[0] + .3, 3.1, PL.semaforo[1]), 90, 2.4); conf.lanza(P(a + 1, 1.6, 0), 60, 1.8); }
           ponPuertas(false, dtA); ponSalida(false, dtA); }
-        else if (fase === 'llega') { ponLuz(-1); pintaPanel(tx.llega, '', '#ffd23f'); pintaPant('ONRIDE LAB', '» 0', '#ffd23f'); if (tFase > 3 && tFase - dtA <= 3 && SN) SN.aplauso(.55); ponPuertas(info.resta < 2.4, dtA); ponSalida(info.resta < 2.4, dtA); }
+        else if (fase === 'llega') { if (ent && SN) SN.llegada(); ponLuz(-1); pintaPanel(tx.llega, '', '#ffd23f'); pintaPant('ONRIDE LAB', '» 0', '#ffd23f'); if (tFase > 3 && tFase - dtA <= 3 && SN) SN.aplauso(.55); ponPuertas(info.resta < 2.4, dtA); ponSalida(info.resta < 2.4, dtA); }
         else if (fase === 'fin') { ponLuz(-1); pintaPanel(tx.llega, '', '#ffd23f'); if (ent) { conf.lanza(P(a + 1.2, 2.4, -1), 120, 2.2); conf.lanza(P(a + 1.2, 2.4, 2), 80, 2); if (SN) { SN.neum(true); SN.aplauso(.4, 4); } } ponPuertas(true, dtA); ponSalida(true, dtA); }   /* v50.8 · abiertas desde antes de parar y sin volver a cerrarse */
         else { ponLuz(-1); ponPuertas(false, dtA); ponSalida(false, dtA); }
         /* torniquete: gira un tercio de vez en cuando */
