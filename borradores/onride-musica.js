@@ -54,7 +54,7 @@
       [k.threshold, k.knee, k.ratio].forEach(p => { const d = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(p), 'value'); if (!d || !d.set) return;
         Object.defineProperty(p, 'value', { get() { return d.get.call(p); }, set(v) { d.set.call(p, v); fijaC(k, g); }, configurable: true }); });
       k.connect = function () { return g.connect.apply(g, arguments); }; k.disconnect = function () { return arguments.length ? g.disconnect.apply(g, arguments) : g.disconnect(); }; k._kd = kd; return k; };
-    const x = { c, grupo: q.g, archivo: q.f, ent, an, buf: new Float32Array(2048) }; lista.push(x);
+    const x = { c, grupo: q.g, archivo: q.f, ent, an, h1, h2, buf: new Float32Array(2048) }; lista.push(x);
     for (let i = lista.length - 1; i >= 0; i--) if (lista[i].c.state === 'closed') lista.splice(i, 1);
     return c; }
   const P = function (o) { const c = o === undefined ? new N() : new N(o); return instala(c); }; P.prototype = N.prototype;
@@ -62,6 +62,8 @@
   /* v52.7 · duck(dB, mantén s, vuelta s): baja un momento la música (ducking breve) para que un golpe puntual, como la explosión de MADMINE, destaque sin enterrarla */
   function duck(db, hold, rel) { lista.forEach(x => { if (x.grupo !== 'musica' || x.c.state !== 'running') return; const g = x.ent.gain, t = x.c.currentTime, b = NIVEL.musica, d = b * Math.pow(10, -(db || 8) / 20); try { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(d, t + .04); g.setValueAtTime(d, t + (hold || .3)); g.linearRampToValueAtTime(b, t + (hold || .3) + (rel || 1.6)); } catch (e) {} }); }
   window.ORBUS = { NIVEL, FIJO, HP, TECHO, lista, instala, subida, duck,
+    /* v52.32 · baja el paso alto de un contexto (la cuenta atrás de Josep tiene graves por debajo de 100 Hz que el bus recortaría) */
+    graves(c, hz) { const x = lista.find(y => y.c === c); if (x) { x.h1.frequency.value = x.h2.frequency.value = hz || 30; } return !!x; },
     mide() { const o = {}; lista.forEach(x => { if (x.c.state !== 'running') return; x.an.getFloatTimeDomainData(x.buf); let s = 0; for (let i = 0; i < x.buf.length; i++) s += x.buf[i] * x.buf[i]; const db = 10 * Math.log10(s / x.buf.length + 1e-12); const k = x.grupo === 'viaje' ? x.archivo : x.grupo; o[k] = Math.max(o[k] == null ? -120 : o[k], db); }); return o; } };
 })();
 (function () {

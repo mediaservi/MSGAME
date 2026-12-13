@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.31 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.32 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.31)
+## Cambios de la versión actual (v52.32)
 
-- OnRide MEVI SKY: un zepelín steampunk (latón, cobre, remaches, hélices de madera, engranajes, chimeneas con vapor y faroles), un ornitóptero de madera y lona de alas batientes y un tornillo aéreo con piloto vuelan por el recorrido.
+- OnRide (todos los viajes): la cuenta atrás del semáforo usa el audio de Josep (3 golpes de cuenta atrás y un ¡YA! largo) en lugar de los pitidos; luces 3 · 2 · 1 sincronizadas con los golpes y golpes de llegada al entrar en la estación.
+- (v52.31) OnRide MEVI SKY: un zepelín steampunk (latón, cobre, remaches, hélices de madera, engranajes, chimeneas con vapor y faroles), un ornitóptero de madera y lona de alas batientes y un tornillo aéreo con piloto vuelan por el recorrido.
 <<<<<<< HEAD
 - OnRide VULKAN: barril TNT con la mecha libre (se quitan barriles y cajas de su tramo): salpicadura de lava a 30 m, la mecha arde mientras pasas y revienta el barril; guacamayo que acompaña sin saltos ni parpadeo (posición interpolada); fiesta en la playa a la izquierda de la estación (hoguera con llamas, troncos, piedras, brasas y cuatro antorchas) con crepitar sintético que suena en la estación de salida y al llegar
 =======

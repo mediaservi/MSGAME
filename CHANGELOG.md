@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.32
+- OnRide: semáforo con la cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a), que sustituye al audio provisional fx-cuenta y a los pitidos: tres golpes (3 · 2 · 1) y ¡YA! largo sincronizados con las luces y el panel; golpes de llegada (llegada-golpes.m4a) al entrar en la estación; el bus de sonido deja pasar sus graves en la estación (paso alto a 30 Hz).
+
 ## v52.31
 - OnRide MEVI SKY: tres ingenios voladores de fantasía con toque steampunk (archivo nuevo onride-mevisky-aero.js): un zepelín grande que avanza despacio por el interior del bucle (latón y cobre, remaches, hélices de madera que giran, engranajes, chimeneas con vapor, ojos de buey y faroles con luz), un ornitóptero de madera y lona de alas batientes con piloto y caldera humeante que pasa muy cerca por la derecha, y un tornillo aéreo con piloto que gira despacio. Solo se dibujan de cerca.
 
