@@ -61,6 +61,8 @@
      tramo de la RUTA de arriba, pero ya no se recorre de corrido: se recorre por tramos y el salto de uno a otro ocurre en el centro de un túnel, bajo un destello que lo
      oculta. En el hall la posición es libre (fase 'libre' / 'espera'), no de la ruta. Para probar un mundo suelto: ?lineal=1 (el viaje de siempre, sin hall).
      PARA AÑADIR UNA FIESTA: su línea en MUNDOS (y las de ZONAS/AMB/FIESTAS más abajo); las puertas del hall se reparten solas (HALL.ang). */
+  /* ÚNICO sitio de las voces de las narraciones: <idioma>/<id>.m4a. Para cambiar de voz basta con sustituir los archivos (o esta ruta) */
+  const VOZ_DIR = 'packs/onride/holidayworld/voz/';
   const MUNDOS = [{ id: 'navidad', en: 'pNavidad', fin: 'pPascua', tema: 0xcfe4ff }, { id: 'pascua', en: 'pPascua', fin: 'pValentin', tema: 0xfff2a0 }, { id: 'valentin', en: 'pValentin', fin: 'pPatricio', tema: 0xff8fc0 },
     { id: 'patricio', en: 'pPatricio', fin: 'pCosecha', tema: 0x7dff7a }, { id: 'cosecha', en: 'pCosecha', fin: 'pFuegos', tema: 0xffa040 }, { id: 'fuegos', en: 'pFuegos', fin: 'verja', tema: 0x7090ff }];
   const HALL = { x: SALA.x, z: SALA.z, R: SALA.R, rp: 22, espera: 12, mira: 1.8, neutro: 0xd8c8ff, ang: k => Math.PI + (k + 1) * TAU / (MUNDOS.length + 1) };   /* rp = distancia del centro al plano del portal; la llegada (y la vuelta) es por el oeste */
@@ -355,7 +357,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
       const cal = A.createGain(); cal.gain.value = 0; cal.connect(sal);
       const gr = (n, vol, p, vel) => { const b = GB[n]; if (!b || A.state !== 'running') return false; const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = vel || 1; g.gain.value = vol; s.connect(g); g.connect(pan(p)); s.start(); return true; };
       let tOrg = -99, narraba = false, vozS = null; const VOZ = {}, gVoz = A.createGain(); gVoz.gain.value = 2.2; gVoz.connect(sal);
-      const pideVoz = (id, L) => { const kk = L + '/' + id; if (!VOZ[kk]) VOZ[kk] = fetch(raiz + 'packs/onride/holidayworld/voz/' + kk + '.m4a').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).catch(() => null); return VOZ[kk]; };
+      const pideVoz = (id, L) => { const kk = L + '/' + id; if (!VOZ[kk]) VOZ[kk] = fetch(raiz + VOZ_DIR + kk + '.m4a').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).catch(() => null); return VOZ[kk]; };
       let mus = null, iMus = 0, tMus = 0, conMusica = !window.ORMUSICA;   /* con la emisora de OnRide sonando, la caja de música propia calla */
       const X = { A, nota, soplo, set musica(v) { conMusica = v; },
         fx(n, p, v, vel) { const b = BUF[n]; if (!b) return; const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = vel || 1; g.gain.value = v === undefined ? .5 : v; s.connect(g); g.connect(pan(p)); s.start(); },
