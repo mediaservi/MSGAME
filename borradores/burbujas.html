@@ -78,6 +78,15 @@
   button.jg span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   button.jg em{font-style:normal;font-size:max(11px,calc(var(--u)*1.15));opacity:.85}
   #jugs{max-height:calc(var(--u)*13);overflow:auto}
+  /* v52.74 · menú sin agobio (Josep 08-12 14:26): lo único grande es «¡A jugar!»; jugadores, modo, cámara, logo y reglas quedan tras «Ajustes» */
+  #bJugar{font-size:max(22px,calc(var(--u)*3.2));padding:calc(var(--u)*1.2) calc(var(--u)*5.5);animation:latido 1.8s ease-in-out infinite}
+  @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  @media (prefers-reduced-motion:reduce){#bJugar{animation:none}}
+  button.peq{font-size:max(12px,calc(var(--u)*1.2));padding:calc(var(--u)*.5) calc(var(--u)*1.2)}
+  #bAj::after{content:" \25BE"} #bAj[aria-expanded="true"]::after{content:" \25B4"}
+  #ajustes{display:none;flex-direction:column;align-items:center;gap:calc(var(--u)*1.1)}
+  #ajustes.on{display:flex}
+  #ini.aj .logo{width:min(28vw,24vh)} #ini.aj .sub{display:none}
   .modos{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.6);justify-content:center;font:700 max(12px,calc(var(--u)*1.15))/1.3 BSC,sans-serif;color:#d6e6f7;max-width:96%}
   .modos div{flex:1 1 calc(var(--u)*15);max-width:max(230px,calc(var(--u)*23))}
   .modos svg{display:block;margin:0 auto calc(var(--u)*.3);width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);color:#5ff0ff}
@@ -108,6 +117,9 @@
   <div class="pan" id="ini">
     <img class="logo cartel" data-cartel alt="PLOP!" draggable="false">
     <div class="sub" data-t="sub"></div>
+    <div class="fila"><button id="bJugar" data-t="jugar"></button></div>
+    <button id="bAj" class="sec peq" data-t="ajustes" aria-expanded="false" aria-controls="ajustes"></button>
+    <div id="ajustes">
     <div class="modos">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><circle cx="12" cy="10" r="2.6"/><path d="M12 5.2v1.6M12 13.2v1.6M7.9 10h1.3M14.8 10h1.3"/></svg><span data-t="mMovil"></span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="2.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16" cy="12.5" r="1.6"/></svg><span data-t="mTecla"></span></div>
@@ -120,7 +132,8 @@
       <div class="caja"><b data-t="camT"></b><div class="fila" id="camsel"></div><small id="camEst"></small></div>
       <div class="caja"><b data-t="logoT"></b><div class="fila"><img id="logoMini" alt=""><button type="button" class="sec" id="bLogo" data-t="subir"></button><button type="button" class="sec" id="bLogoX" data-t="quitar"></button></div><small id="logoEst"></small></div>
     </div>
-    <div class="fila"><button id="bJugar" data-t="jugar"></button><button id="bRes" class="sec" data-t="restablecer"></button></div>
+      <div class="fila"><button id="bRes" class="sec" data-t="restablecer"></button></div>
+    </div>
     <input type="file" id="fLogo" accept="image/*" hidden>
   </div>
   <div class="pan" id="reglas" role="dialog"><img class="cartel mini" data-cartel alt="PLOP!" draggable="false"><h2 data-t="reglasT"></h2><div class="tarj"><p data-t="reglas1"></p><p data-t="reglas2"></p><p data-t="reglas3"></p></div><button id="bReg" data-t="empezar"></button></div>
@@ -136,7 +149,7 @@
 'use strict';
 /* ---------------- textos (es · en · ca) ---------------- */
 const TX = {
-  es: { sub: 'Revienta con PLOP todas las que puedas', jugar: '¡A jugar!', restablecer: 'Restablecer', jugadores: 'Jugadores y nivel', modo: 'Modo', partida: 'Partida', libre: 'Libre (showroom)', seg: '{n} s', camT: 'Cámara',
+  es: { ajustes: 'Ajustes', sub: 'Revienta con PLOP todas las que puedas', jugar: '¡A jugar!', restablecer: 'Restablecer', jugadores: 'Jugadores y nivel', modo: 'Modo', partida: 'Partida', libre: 'Libre (showroom)', seg: '{n} s', camT: 'Cámara',
     camSi: 'Cámara: sí', camNo: 'Cámara: no', logoT: 'Logo en las burbujas', subir: 'Subir logo', quitar: 'Quitar', facil: 'Fácil', medio: 'Medio', dificil: 'Difícil', jug: 'Jugador {n}', saltar: 'Saltar intro',
     mMovil: 'Móvil: apunta a una burbuja y pulsa el botón. En FÁCIL basta con tocarla con el puntero.',
     mTecla: 'Teclado o mando: mueve el puntero con las flechas y revienta con OK o Espacio.',
@@ -146,7 +159,7 @@ const TX = {
     podio: '¡PODIO!', libreT: 'MODO LIBRE', libreS: 'Revienta las burbujas', nb: 'Burbujas: {n}', nd: 'Doradas: {n}', ng: 'Globos: {n}', nm: 'Gigantes: {n}',
     abriendo: 'Abriendo la cámara…', cargando: 'Cargando el detector de siluetas…', camOk: 'Cámara lista: {n} personas a la vista', sinCam: 'Sin cámara: se juega con el móvil, el teclado o tocando la pantalla', sinPerm: 'Sin permiso para la cámara', errDet: 'No se pudo cargar el detector',
     privado: 'La imagen se procesa en este equipo: no se graba ni se envía.', logoOk: 'Guardado en este equipo', logoNo: 'Sin logo', logoErr: 'No se pudo leer la imagen' },
-  en: { sub: 'Pop as many as you can with PLOP', jugar: 'Play!', restablecer: 'Reset', jugadores: 'Players and level', modo: 'Mode', partida: 'Game', libre: 'Free (showroom)', seg: '{n} s', camT: 'Camera',
+  en: { ajustes: 'Settings', sub: 'Pop as many as you can with PLOP', jugar: 'Play!', restablecer: 'Reset', jugadores: 'Players and level', modo: 'Mode', partida: 'Game', libre: 'Free (showroom)', seg: '{n} s', camT: 'Camera',
     camSi: 'Camera: on', camNo: 'Camera: off', logoT: 'Logo in the bubbles', subir: 'Upload logo', quitar: 'Remove', facil: 'Easy', medio: 'Medium', dificil: 'Hard', jug: 'Player {n}', saltar: 'Skip intro',
     mMovil: 'Phone: aim at a bubble and press the button. On EASY, just touching it with the pointer is enough.',
     mTecla: 'Keyboard or remote: move the pointer with the arrows and pop with OK or Space.',
@@ -156,7 +169,7 @@ const TX = {
     podio: 'PODIUM!', libreT: 'FREE MODE', libreS: 'Pop the bubbles', nb: 'Bubbles: {n}', nd: 'Golden: {n}', ng: 'Balloons: {n}', nm: 'Giant: {n}',
     abriendo: 'Opening the camera…', cargando: 'Loading the silhouette detector…', camOk: 'Camera ready: {n} people in view', sinCam: 'No camera: play with phones, the keyboard or by touching the screen', sinPerm: 'No permission for the camera', errDet: 'The detector could not be loaded',
     privado: 'The image is processed on this computer: nothing is recorded or sent.', logoOk: 'Saved on this computer', logoNo: 'No logo', logoErr: 'The image could not be read' },
-  ca: { sub: 'Peta amb en PLOP totes les que puguis', jugar: 'A jugar!', restablecer: 'Restableix', jugadores: 'Jugadors i nivell', modo: 'Mode', partida: 'Partida', libre: 'Lliure (showroom)', seg: '{n} s', camT: 'Càmera',
+  ca: { ajustes: 'Ajustos', sub: 'Peta amb en PLOP totes les que puguis', jugar: 'A jugar!', restablecer: 'Restableix', jugadores: 'Jugadors i nivell', modo: 'Mode', partida: 'Partida', libre: 'Lliure (showroom)', seg: '{n} s', camT: 'Càmera',
     camSi: 'Càmera: sí', camNo: 'Càmera: no', logoT: 'Logo a les bombolles', subir: 'Puja el logo', quitar: 'Treu', facil: 'Fàcil', medio: 'Mitjà', dificil: 'Difícil', jug: 'Jugador {n}', saltar: "Salta l'intro",
     mMovil: 'Mòbil: apunta a una bombolla i prem el botó. En FÀCIL n’hi ha prou de tocar-la amb el punter.',
     mTecla: 'Teclat o comandament: mou el punter amb les fletxes i peta amb OK o Espai.',
@@ -257,7 +270,7 @@ function avisa2(s) { E.aviso = { s, t: 0, T: 2.4 }; }
 
 /* ---------------- la partida ---------------- */
 function empieza() { if (!EMB) { E.fase = 'reglas'; paneles(); $('bReg').focus(); return; } arranca(); }
-function arranca() { try { MSCRED.quita(); } catch (e) {} clearTimeout(E.finT); J.forEach(j => { j.pts = 0; j.nb = j.nd = j.ng = j.nm = 0; j.cur.on = false; j.cmbN = 0; j.cmbT = -9; j.x2 = 0; j.atur = 0; });
+function arranca() { nuevaEscena(); try { MSCRED.quita(); } catch (e) {} clearTimeout(E.finT); J.forEach(j => { j.pts = 0; j.nb = j.nd = j.ng = j.nm = 0; j.cur.on = false; j.cmbN = 0; j.cmbT = -9; j.x2 = 0; j.atur = 0; });
   E.B = E.B.filter(b => b.k !== 'm'); E.P = []; E.txt = []; E.total = 0; E.lluvia = 0; E.regalo = null; E.fin10 = false; E.tic = -1; E.aviso = null; E.resto = CFG.dur; E.proxLl = R(16, 20); E.proxRegalo = R(9, 13); E.pausa = false;
   E.fase = 'cuenta'; E.cuenta = 3.2; E.t = 0; paneles(); musica('empieza'); manda({ t: 'pts', v: 0 }); E.ptsEnv = 0; }
 const mejor = () => J.reduce((m, j) => Math.max(m, j.pts), 0);
@@ -379,12 +392,51 @@ function pintaBurbuja(b, t, p) { const a = lim(b.t * 4, 0, 1), k = 1 + .03 * p +
     if (b.k === 'd') { x.globalAlpha = a * (.6 + .4 * Math.sin(t * 9 + b.ph)); estrella(b.x + b.r * .75, b.y - b.r * .7, b.r * .28, '#fff', t * 2); }
     if (b.k === 'm') { for (let i = 0; i < 5; i++) { const an = t * .7 + i * TAU / 5; x.globalAlpha = a * (.55 + .45 * Math.sin(t * 5 + i)); estrella(b.x + Math.cos(an) * b.r * .55, b.y + Math.sin(an) * b.r * .55, b.r * .1, i % 2 ? ORO : '#fff', an); } } }
   x.globalAlpha = 1; }
+/* v52.74 · FONDOS DE PLOP (Josep 08-12 14:37): seis escenas ilustradas (juegos/plop/fondos/*.webp); cada partida estrena una distinta al azar (nunca la misma dos veces seguidas).
+   Delante del fondo va una capa dinámica propia de cada escena (capa()); los focos de plató (rayos) ya no existen. Mientras carga la imagen se ve el degradado azul de siempre. */
+const ESC = ['bano', 'noche', 'prado', 'feria', 'fabrica', 'estanque'], ESCI = {};
+let ESCN = (Math.random() * ESC.length) | 0, CAPA = [], CAPAN = -1;
+function escenaImg() { const n = ESC[ESCN]; if (!ESCI[n]) { const im = new Image(); im.onload = () => { FONDO = null; }; im.src = '../juegos/plop/fondos/' + n + '.webp?v=52.74'; ESCI[n] = im; } return ESCI[n]; }
+function nuevaEscena() { let n; do { n = (Math.random() * ESC.length) | 0; } while (n === ESCN); ESCN = n; FONDO = null; CAPA = []; CAPAN = -1; escenaImg(); }
 function pintaFondo() { if (FONDO && FONDO.w === W && FONDO.h === H) return; const c = lienzo(Math.max(1, Math.round(W * DPR)), Math.max(1, Math.round(H * DPR))), g = c.getContext('2d'); g.scale(DPR, DPR);
-  let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0a2a66'); gr.addColorStop(.45, '#0d5a9a'); gr.addColorStop(.8, '#3b2a8f'); gr.addColorStop(1, '#4a1670'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  [[.15, .1, '80,230,255', .5], [.9, .2, '255,120,220', .36], [.75, .95, '255,170,60', .22], [.1, .85, '120,90,255', .4]].forEach(([fx2, fy, col, al]) => { const q = g.createRadialGradient(W * fx2, H * fy, 0, W * fx2, H * fy, Math.max(W, H) * .55); q.addColorStop(0, 'rgba(' + col + ',' + al + ')'); q.addColorStop(1, 'rgba(' + col + ',0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); });
-  /* luces desenfocadas del fondo */ let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < (LITE ? 16 : 36); i++) { const X = rnd() * W, Y = rnd() * H, r = U * (.02 + rnd() * .07); const q = g.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, 'rgba(255,255,255,' + (.05 + rnd() * .08) + ')'); q.addColorStop(.7, 'rgba(255,255,255,.03)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.beginPath(); g.arc(X, Y, r, 0, TAU); g.fill(); }
-  const v = g.createRadialGradient(W / 2, H * .5, Math.min(W, H) * .35, W / 2, H * .5, Math.max(W, H) * .8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,6,30,.5)'); g.fillStyle = v; g.fillRect(0, 0, W, H); FONDO = { c, w: W, h: H }; }
-function rayos(t) { if (LITE) return; x.save(); x.globalCompositeOperation = 'lighter'; [[.2, CIAN, 1], [.55, '#ffffff', -.7], [.85, ROSA, .8]].forEach(([f, c, s], i) => { const a = Math.sin(t * .3 + i * 2) * .22 * s, X = W * f, len = H * 1.1; x.save(); x.translate(X, -H * .03); x.rotate(a); const g = x.createLinearGradient(0, 0, 0, len); g.addColorStop(0, c + '26'); g.addColorStop(1, c + '00'); x.fillStyle = g; x.beginPath(); x.moveTo(-W * .01, 0); x.lineTo(W * .01, 0); x.lineTo(W * .12, len); x.lineTo(-W * .12, len); x.fill(); x.restore(); }); x.restore(); }
+  const im = escenaImg();
+  if (im.complete && im.naturalWidth) { const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); g.fillStyle = 'rgba(2,10,30,.14)'; g.fillRect(0, 0, W, H); }
+  else { let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0a2a66'); gr.addColorStop(.45, '#0d5a9a'); gr.addColorStop(.8, '#3b2a8f'); gr.addColorStop(1, '#4a1670'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  const v = g.createRadialGradient(W / 2, H * .5, Math.min(W, H) * .45, W / 2, H * .5, Math.max(W, H) * .85); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,6,30,.38)'); g.fillStyle = v; g.fillRect(0, 0, W, H); FONDO = { c, w: W, h: H }; }
+/* capa dinámica de cada escena: [tipo, cuántas]. Posiciones en 0–1 de la pantalla; todo muy suave para no competir con las burbujas. */
+const CAPAS = { bano: [['mota', 26, '255,236,190'], ['brillo', 8, '255,255,255']], noche: [['estrella', 26, '255,255,230'], ['nieve', 46, '255,255,255']],
+  prado: [['mariposa', 5], ['petalo', 16, '255,190,210'], ['mota', 12, '255,250,200']], feria: [['confeti', 26], ['mota', 14, '255,214,120']],
+  fabrica: [['vapor', 8, .17, .42], ['vapor', 8, .86, .40], ['mota', 18, '255,225,170']], estanque: [['onda', 7], ['libelula', 5]] };
+const COLS = ['255,90,120', '255,210,63', '90,220,255', '170,120,255', '120,235,140'];
+function nacePart(t, a, ini) { const R = Math.random, p = { t, x: R(), y: R(), ph: R() * 6.28, v: .6 + R() * .8, c: a[2], r: 1, a: 1, T: 0 };
+  switch (t) {
+    case 'mota': p.y = ini ? R() : 1.02; p.vy = -.012 - R() * .02; p.vx = (R() - .5) * .01; p.r = .002 + R() * .004; break;
+    case 'brillo': p.x = .12 + R() * .2; p.y = .08 + R() * .35; p.T = 2 + R() * 2; p.age = R() * p.T; break;
+    case 'estrella': p.y = R() * .5; p.r = .002 + R() * .003; break;
+    case 'nieve': p.y = ini ? R() : -.02; p.vy = .03 + R() * .04; p.vx = -.006; p.r = .0016 + R() * .0028; break;
+    case 'petalo': p.y = ini ? R() : -.03; p.x = R(); p.vy = .02 + R() * .02; p.vx = .012 + R() * .012; p.r = .006 + R() * .005; break;
+    case 'mariposa': p.x = R(); p.y = .35 + R() * .35; p.r = .012 + R() * .006; p.c = COLS[(R() * 5) | 0]; p.vx = (R() < .5 ? -1 : 1) * (.03 + R() * .03); break;
+    case 'confeti': p.y = ini ? R() : -.03; p.vy = .04 + R() * .04; p.vx = (R() - .5) * .02; p.r = .005 + R() * .004; p.c = COLS[(R() * 5) | 0]; break;
+    case 'vapor': p.x = a[2] + (R() - .5) * .02; p.y = a[3]; p.T = 4 + R() * 3; p.age = ini ? R() * p.T : 0; p.r = .02; break;
+    case 'onda': p.x = .15 + R() * .7; p.y = .78 + R() * .17; p.T = 3 + R() * 2; p.age = ini ? R() * p.T : 0; break;
+    case 'libelula': p.x = R(); p.y = .55 + R() * .25; p.r = .003; p.vx = (R() - .5) * .08; break;
+  } return p; }
+function capa(dt, t) { if (CAPAN !== ESCN) { CAPAN = ESCN; CAPA = []; (CAPAS[ESC[ESCN]] || []).forEach(a => { const n = LITE ? Math.ceil(a[1] / 2) : a[1]; for (let i = 0; i < n; i++) CAPA.push(nacePart(a[0], a, true)); }); }
+  const u = Math.min(W, H); x.save();
+  CAPA.forEach((p, i) => { const a0 = (CAPAS[ESC[ESCN]].find(q => q[0] === p.t) || []);
+    switch (p.t) {
+      case 'mota': p.x += (p.vx + Math.sin(t * .6 + p.ph) * .004) * dt; p.y += p.vy * dt; if (p.y < -.02) Object.assign(p, nacePart('mota', a0, false)); x.fillStyle = 'rgba(' + p.c + ',' + (.25 + .35 * Math.sin(t * 1.2 + p.ph) ** 2) + ')'; x.beginPath(); x.arc(p.x * W, p.y * H, p.r * u * 1.6, 0, TAU); x.fill(); break;
+      case 'brillo': p.age += dt; if (p.age > p.T) { Object.assign(p, nacePart('brillo', a0, false)); p.age = 0; } { const k = Math.sin(Math.PI * p.age / p.T), X = p.x * W, Y = p.y * H, r = u * .03 * k; x.strokeStyle = 'rgba(255,255,255,' + k * .7 + ')'; x.lineWidth = 2; x.beginPath(); x.moveTo(X - r, Y); x.lineTo(X + r, Y); x.moveTo(X, Y - r); x.lineTo(X, Y + r); x.stroke(); } break;
+      case 'estrella': x.fillStyle = 'rgba(' + p.c + ',' + (.15 + .6 * Math.sin(t * p.v * 2 + p.ph) ** 2) + ')'; x.beginPath(); x.arc(p.x * W, p.y * H, p.r * u, 0, TAU); x.fill(); break;
+      case 'nieve': p.y += p.vy * dt; p.x += (p.vx + Math.sin(t * .8 + p.ph) * .01) * dt; if (p.y > 1.02) Object.assign(p, nacePart('nieve', a0, false)); x.fillStyle = 'rgba(255,255,255,.75)'; x.beginPath(); x.arc(((p.x % 1 + 1) % 1) * W, p.y * H, p.r * u * 1.5, 0, TAU); x.fill(); break;
+      case 'petalo': p.y += p.vy * dt; p.x += p.vx * dt + Math.sin(t + p.ph) * .003 * dt; if (p.y > 1.03 || p.x > 1.03) Object.assign(p, nacePart('petalo', a0, false)); x.save(); x.translate(p.x * W, p.y * H); x.rotate(t * p.v + p.ph); x.scale(1, .55 + .45 * Math.cos(t * 2 + p.ph)); x.fillStyle = 'rgba(' + p.c + ',.85)'; x.beginPath(); x.ellipse(0, 0, p.r * u, p.r * u * .55, 0, 0, TAU); x.fill(); x.restore(); break;
+      case 'mariposa': p.x += p.vx * dt; if (p.x < -.05 || p.x > 1.05) p.vx = -p.vx; { const Y = (p.y + Math.sin(t * .9 + p.ph) * .06) * H, X = p.x * W, ab = Math.abs(Math.sin(t * 9 + p.ph)), r = p.r * u; x.save(); x.translate(X, Y); x.fillStyle = 'rgba(' + p.c + ',.9)'; [-1, 1].forEach(sg => { x.beginPath(); x.ellipse(sg * r * .55 * ab, -r * .2, r * .6 * (.25 + .75 * ab), r * .8, sg * .4, 0, TAU); x.fill(); }); x.fillStyle = '#2b1b3a'; x.fillRect(-r * .08, -r * .6, r * .16, r * 1.2); x.restore(); } break;
+      case 'confeti': p.y += p.vy * dt; p.x += p.vx * dt; if (p.y > 1.03) Object.assign(p, nacePart('confeti', a0, false)); x.save(); x.translate(p.x * W, p.y * H); x.rotate(t * p.v * 2 + p.ph); x.scale(1, Math.cos(t * 3 + p.ph)); x.fillStyle = 'rgba(' + p.c + ',.8)'; x.fillRect(-p.r * u, -p.r * u * .6, p.r * u * 2, p.r * u * 1.2); x.restore(); break;
+      case 'vapor': p.age += dt; if (p.age > p.T) { Object.assign(p, nacePart('vapor', a0, false)); } { const k = p.age / p.T, X = (p.x + Math.sin(k * 5 + p.ph) * .01 + k * .03) * W, Y = (p.y - k * .26) * H, r = u * (.02 + k * .06), g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, 'rgba(255,255,255,' + (.38 * Math.sin(Math.PI * k)) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill(); } break;
+      case 'onda': p.age += dt; if (p.age > p.T) { Object.assign(p, nacePart('onda', a0, false)); } { const k = p.age / p.T; x.strokeStyle = 'rgba(255,255,255,' + .5 * (1 - k) + ')'; x.lineWidth = Math.max(1.5, u * .003); x.beginPath(); x.ellipse(p.x * W, p.y * H, u * (.01 + k * .07), u * (.004 + k * .025), 0, 0, TAU); x.stroke(); } break;
+      case 'libelula': p.x += p.vx * dt + Math.sin(t * 2 + p.ph) * .01 * dt; if (p.x < -.05) p.x = 1.04; if (p.x > 1.05) p.x = -.04; { const X = p.x * W, Y = (p.y + Math.sin(t * 1.3 + p.ph) * .08) * H; x.fillStyle = 'rgba(190,255,235,' + (.55 + .35 * Math.sin(t * 7 + p.ph)) + ')'; x.shadowColor = '#9fffe0'; x.shadowBlur = LITE ? 0 : 10; x.beginPath(); x.arc(X, Y, p.r * u * 1.6, 0, TAU); x.fill(); x.shadowBlur = 0; } break;
+    } });
+  x.restore(); }
 function pintaParticulas() { E.P.forEach(p => { const k = p.t / p.T, a = lim(1 - k, 0, 1);
   if (p.k === 'aro') { x.globalAlpha = a * .9; x.strokeStyle = p.c; x.lineWidth = Math.max(1.5, p.r * .12 * (1 - k)); x.beginPath(); x.arc(p.x, p.y, p.r * (1 + k * .7), 0, TAU); x.stroke(); }
   else if (p.k === 'gota') { x.globalAlpha = a; x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, p.r, 0, TAU); x.fill(); }
@@ -446,7 +498,7 @@ function pintaPortada(t) { if (!PORT) { let s = 21; const rnd = () => (s = (s * 
   PORT.forEach(b => pintaBurbuja(b, 1.3, 0)); const S = U * .34, cx = S * .62, cy = H - S * .56, gr = U * .2;   /* v36.2 · PLOP (fotograma de picar, sin burbuja propia) con el pico en la gigante */
   pintaBurbuja({ k: 'm', r: gr, x: cx + S * .4 + gr * .96, y: cy - S * .08, t: 1, ph: 0, giro: 0, col: 0 }, 1.3, 0); if (PLOPI.complete && PLOPI.naturalWidth) { const c = PLOPI.naturalWidth / 4; x.drawImage(PLOPI, c, 2 * c, c, c, cx - S / 2, cy - S / 2, S, S); }
   cartel(W / 2, H * .16, W * .86); }
-function pinta(t) { pintaFondo(); x.drawImage(FONDO.c, 0, 0, W, H); rayos(t); const u = Math.min(W, H), p = pulso();
+function pinta(t) { pintaFondo(); x.drawImage(FONDO.c, 0, 0, W, H); capa(CDT, t); const u = Math.min(W, H), p = pulso();
   if (PORTADA) { pintaPortada(t); return; }
   E.B.forEach(b => { if (!b.muerta) pintaBurbuja(b, t, p); });
   pintaSiluetas(); pintaRegalo(t); pintaParticulas(); pintaPlop(t);
@@ -497,7 +549,8 @@ function paso(dt) { mandos(dt); plopPaso(dt);
     regaloPaso(dt);
     if (!CFG.libre) { E.resto -= dt; if (E.resto <= 10 && !E.fin10) { E.fin10 = true; avisa('ultimos'); E.lluvia = 10; } const s = Math.ceil(E.resto); if (s <= 5 && s > 0 && s !== E.tic) { E.tic = s; fx('ruleta-clic', { v: .6 }); } if (E.resto <= 0) { finPartida(); return; }
       E.ptsT -= dt; if (E.ptsT <= 0) { E.ptsT = .5; const m = mejor(); if (m !== E.ptsEnv) { E.ptsEnv = m; manda({ t: 'pts', v: m }); } } } } }
-function bucle(n) { const dt = Math.min(.05, (n - ult) / 1000); ult = n; camara(n); paso(dt); pinta((n - T0) / 1000); $('ctl').classList.toggle('on', jugando()); requestAnimationFrame(bucle); }
+let CDT = 0;
+function bucle(n) { const dt = Math.min(.05, (n - ult) / 1000); ult = n; CDT = dt; camara(n); paso(dt); pinta((n - T0) / 1000); $('ctl').classList.toggle('on', jugando()); requestAnimationFrame(bucle); }
 
 /* ---------------- paneles y menú ---------------- */
 function paneles() { ['intro', 'ini', 'reglas', 'fin'].forEach(k => $(k).classList.toggle('on', E.fase === k)); $('pausaP').classList.toggle('on', E.pausa && jugando()); if (E.fase === 'ini') { menu(); if (CFG.cam) abreCam(); } musicaMenu(E.fase === 'ini'); }
@@ -508,6 +561,7 @@ function menu() { const Jg = $('jugs'); Jg.innerHTML = '';
   const Du = $('dursel'); Du.innerHTML = ''; Du.hidden = CFG.libre; if (!CFG.libre) DURS.forEach(d => Du.appendChild(boton(esc(T('seg', { n: d })), CFG.dur === d, () => { CFG.dur = d; })));
   const Ca = $('camsel'); Ca.innerHTML = ''; [[true, 'camSi'], [false, 'camNo']].forEach(m => Ca.appendChild(boton(esc(T(m[1])), CFG.cam === m[0], () => { CFG.cam = m[0]; if (CFG.cam) abreCam(); else { cierraCam(); estado(''); } })));
   if (!CFG.cam) estado(''); logoEstado(); }
+$('bAj').onclick = () => { const o = !$('ajustes').classList.contains('on'); $('ajustes').classList.toggle('on', o); $('ini').classList.toggle('aj', o); $('bAj').setAttribute('aria-expanded', o ? 'true' : 'false'); };
 $('bJugar').onclick = empieza; $('bReg').onclick = arranca;
 $('bRes').onclick = () => { CFG = Object.assign({}, DEF); guarda(); cierraCam(); J.forEach(j => { j.nvTocado = false; j.nv = 'medio'; }); try { localStorage.removeItem('MSGAME_BURBUJAS_LOGO'); } catch (e) {} logoPon(''); menu(); estado(''); };
 $('bOtra').onclick = () => { try { MSCRED.quita(); } catch (e) {} clearTimeout(E.finT); arranca(); }; $('bSal').onclick = fin2;
