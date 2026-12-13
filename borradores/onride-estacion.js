@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.0', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
+  const VER = '52.3', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   let MEVI = null;   /* v50.7 · la Mevi sentada del viaje (la captura el envoltorio de ORMUNDOS.sientaMevi, abajo) */
   const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -200,42 +200,66 @@
     const sem = new T.Group(); sem.position.copy(P(PL.semaforo[0], 0, PL.semaforo[1])); E.add(sem);
     const LUZ = [0xff2a1a, 0xffb21a, 0x2aff5a], lamp = [];
     let fuegos = [], campana = null, banderin = null, aros = [], pnl = null, holo = null, globos = null;
-    const hy = [2.35, 1.95, 1.55];   /* alturas de las tres luces sobre el andén */
+    const hy = [2.19, 1.9, 1.61];   /* v52.3 · alturas de los tres focos (rojo, ámbar, verde) dentro de la caja, 0,29 m entre centros */
     (function semaforo() { const e = tm.estilo, cara = new T.Group(); cara.position.set(s * .05, 0, 0); sem.add(cara);
-      const lente = (i, r, x, y, z, padre) => { const m = esf(r, mb(LUZ[i], { transparent: true, opacity: 1 }), x, y, z, padre || cara, 16); m.material.color.copy(K(LUZ[i])).multiplyScalar(.16); const g = brillo(LUZ[i], r * 9); g.position.set(x, y, z + r * .6); g.visible = false; (padre || cara).add(g); lamp.push({ m, g, c: K(LUZ[i]) }); };
-      if (e === 'tiki') { /* tótem tallado con las luces en los ojos y la boca, y dos antorchas arriba */
-        const tal = mm(0x8a5a30), pin = mb(0x2fc4a8), roj = mm(0xc8402a);
-        [[.26, .5, .25], [.3, .62, .87], [.27, .6, 1.47], [.32, .7, 2.12]].forEach(([r, h, y], k) => { cil(r * .92, r, h, k % 2 ? tal : mm(0x6e4424), 0, y, 0, cara, 12); });
-        caja(.62, .08, .2, roj, 0, 2.5, 0, cara); caja(.1, .3, .1, pin, -.28, 1.9, .2, cara); caja(.1, .3, .1, pin, .28, 1.9, .2, cara);
-        hy.forEach((y, i) => { tor(.17, .055, mm(0x3a2212), 0, y, .27, cara); for (let k = 0; k < 6; k++) { const an = k * TAU / 6; cono(.035, .14, mm(k % 2 ? 0xff7a2a : 0x2fc4a8), Math.cos(an) * .26, y + Math.sin(an) * .26, .27, cara, 0, an - Math.PI / 2); } lente(i, .12, 0, y, .31); });   /* v50.6 · cada luz, en un aro de madera con plumas de fuego, como un ojo del tótem */
-        cil(.46, .3, .34, mm(0xd9b877), 0, 2.38, 0, cara, 14); cil(.52, .46, .1, mm(0x6a4424), 0, 2.2, 0, cara, 14);   /* falda de paja y collar */
-        [.9, 1.5].forEach(y => tor(.33, .035, mm(0xd9b877), 0, y, 0, cara, Math.PI / 2, 14)); [-1, 1].forEach(k => cono(.06, .5, mb(k > 0 ? 0xff5a3c : 0x2fc4a8), k * .17, 3.0, 0, cara, 0, -k * .3)); cono(.08, .6, mb(0xffc23a), 0, 3.15, 0, cara);   /* cuerdas de bambú y plumas */
-        [-.32, .32].forEach(x => { cil(.03, .035, .55, mm(0xd9b877), x, 2.75, 0, cara, 8); const f = brillo(0xff8a2a, .5); f.position.set(x, 3.08, 0); cara.add(f); fuegos.push(f); }); }
-      else if (e === 'mina') { /* poste de madera con travesaño, tres faroles de minero colgados y una campana */
-        cil(.09, .11, 3.0, mm(0x6a4a2c), 0, 1.5, 0, cara, 8); caja(.9, .1, .12, mm(0x6a4a2c), 0, 2.7, 0, cara);
-        for (let q = 0; q < 6; q++) cil(.1, .1, .22, mm(q % 2 ? 0xffd23a : 0x2a2a2e), 0, .11 + q * .22, 0, cara, 8); [-1, 1].forEach(k => { const pa = new T.Vector3(k * .1, 2.6, .02), pb = new T.Vector3(k * .45, 2.95, .02); tubo(pa, pb, .018, mm(0x6a6a70), cara); cono(.07, .2, mm(0x8a8a90), k * .45, 2.98, .02, cara, 0, -k * 1.2); });   /* v50.6 · franjas de peligro y picos cruzados */
-        hy.forEach((y, i) => { tubo(new T.Vector3(0, y + .2, .16), new T.Vector3(0, 2.7, .08), .012, mm(0x2a2a2a), cara); cil(.2, .2, .04, mm(0x3a3a3e), 0, y + .2, .16, cara, 12); cil(.2, .2, .04, mm(0x3a3a3e), 0, y - .2, .16, cara, 12); tor(.19, .015, mm(0x6a6a70), 0, y, .16, cara, Math.PI / 2, 14); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([u, v]) => cil(.014, .014, .36, mm(0x2a2a2a), u * .16, y, .16 + v * .13, cara, 4)); lente(i, .13, 0, y, .24); });
-        const cam = new T.Mesh(geo(new T.CylinderGeometry(.06, .16, .2, 12, 1, true)), mm(0xd8a030, { side: T.DoubleSide })); cam.position.set(.38, 2.52, 0); cara.add(cam); campana = cam; }
-      else if (e === 'barco') { /* farola de puerto con franjas rojas y blancas, faroles de latón y banderín */
-        cil(.09, .11, 3.0, mm(0x8a5a32), 0, 1.5, 0, cara, 10); [.35, .5, .65, 2.9].forEach(y => tor(.115, .028, mm(0xd8c08a), 0, y, 0, cara, Math.PI / 2, 12)); tor(.2, .05, mm(0xd8c08a), .1, .12, .2, cara, Math.PI / 2, 14); tor(.15, .05, mm(0xd8c08a), .1, .2, .22, cara, Math.PI / 2, 14);   /* v50.6 · mástil de madera con vueltas de cuerda y un rollo de cable al pie */
-        cil(.03, .03, .8, mm(0x8a5a32), 0, 3.0, 0, cara, 6); const ban = new T.Mesh(geo(new T.PlaneGeometry(.5, .28)), mm(0x1fb5c0, { side: T.DoubleSide })); ban.position.set(s * .25, 3.25, 0); cara.add(ban); banderin = ban;
-        hy.forEach((y, i) => { caja(.05, .05, .3, mm(0x8a5a32), 0, y + .3, .16, cara); tubo(new T.Vector3(0, y + .3, .3), new T.Vector3(0, y + .17, .3), .012, mm(0xd8c08a), cara); const fl = esf(.17, mm(0xe8d8b0), 0, y, .3, cara, 12); fl.scale.set(1, 1.15, 1); cil(.06, .17, .1, mm(0x8a6a28), 0, y + .2, .3, cara, 10); cil(.1, .06, .06, mm(0x8a6a28), 0, y - .19, .3, cara, 10); lente(i, .12, 0, y, .3); });   /* farolillos de papel colgando de la madera */ }
-      else if (e === 'neon') { /* monolito negro con tres aros de neón */
-        caja(.42, 2.9, .3, mm(0x15162a), 0, 1.45, 0, cara); caja(.46, .04, .34, mb(0x38e6ff), 0, 2.88, 0, cara); caja(.46, .04, .34, mb(0xff2d95), 0, .04, 0, cara);
-        hy.forEach((y, i) => { const ar = new T.Mesh(geo(new T.TorusGeometry(.17, .026, 8, 28)), mb(LUZ[i])); ar.position.set(0, y, .16); cara.add(ar); lente(i, .13, 0, y, .16); aros.push(ar); });
-        [-.21, .21].forEach((x, k) => caja(.016, 2.9, .016, mb(k ? 0xff2d95 : 0x38e6ff), x, 1.45, .16, cara)); caja(.3, .018, .016, mb(0xb02ae0), 0, 2.2, .165, cara); caja(.3, .018, .016, mb(0xb02ae0), 0, 1.75, .165, cara);   /* v50.6 · filos de neón y rejillas holográficas */
-        holo = new T.Group(); holo.position.set(0, 3.15, 0); cara.add(holo); const oct = new T.Mesh(geo(new T.OctahedronGeometry(.2)), mb(0x38e6ff, { wireframe: true })); holo.add(oct); const oc2 = new T.Mesh(geo(new T.OctahedronGeometry(.12)), mb(0xff2d95, { wireframe: true })); holo.add(oc2); const hg = brillo(0x38e6ff, 1.0); hg.position.set(0, 3.15, 0); cara.add(hg);
-        [-1, 1].forEach(k => caja(.02, .02, .5, mb(0x38e6ff), k * .22, .05, .3, cara)); }
-      else if (e === 'cielo') { /* poste de caramelo con tres globos que se encienden y una nube arriba */
-        for (let k = 0; k < 8; k++) cil(.06, .06, .33, mm(k % 2 ? 0xffffff : 0xff8fb1), 0, .165 + k * .33, 0, cara, 12);
-        [[0, 2.85, 0, .3], [.22, 2.78, 0, .22], [-.22, 2.8, 0, .2]].forEach(([x, y, z, r]) => esf(r, mm(0xffffff), x, y, z, cara, 14));
-        hy.forEach((y, i) => { tubo(new T.Vector3(0, y, 0), new T.Vector3(s * .08, y, .22), .01, mm(0xffffff), cara); [[-.2, -.05, .05], [.2, -.08, .02], [0, -.17, .08], [-.12, .13, -.02], [.14, .14, .04]].forEach(q => esf(.1, mm(0xffffff), s * .08 + q[0], y + q[1], .28 + q[2], cara, 10)); lente(i, .15, s * .08, y, .36); });   /* v50.6 · cada luz, entre nubecitas */
-        globos = new T.Group(); globos.position.set(0, 0, 0); cara.add(globos); [[.0, 3.35, 0xff8fb1], [.28, 3.2, 0x8fd6ff], [-.28, 3.25, 0xffd36b], [.1, 3.55, 0xb9f28f]].forEach(q => { tubo(new T.Vector3(0, 2.95, 0), new T.Vector3(q[0] * 1.2 - s * .85, q[1] - .17, 0), .006, mm(0xffffff), globos); const gb = esf(.17, mm(q[2]), q[0] * 1.2 - s * .85, q[1], 0, globos, 14);   /* v52.1 · el racimo se ata al poste pero flota a un lado: ya no tapa «WELCOME BACK!» del panel */ gb.scale.set(1, 1.18, 1); }); }
-      else { /* fiesta: poste torcido con tres calabazas talladas y una estrella */
-        cil(.07, .1, 3.0, mm(0x2a2238), 0, 1.5, 0, cara, 7); esf(.14, mb(0xfff1a0), 0, 3.1, 0, cara, 5);
-        hy.forEach((y, i) => { const cal = esf(.2, mm(0xff7a1a), 0, y, .14, cara, 12); cal.scale.set(1.15, .85, 1); cil(.02, .03, .08, mm(0x3f8a3a), 0, y + .2, .14, cara, 6); [-1, 1].forEach(k => { const oj = caja(.07, .07, .02, mb(0x120a1a), k * .08, y + .05, .335, cara); oj.rotation.z = Math.PI / 4; }); caja(.16, .03, .02, mb(0x120a1a), 0, y - .09, .335, cara); lente(i, .07, 0, y - .01, .3); });   /* v50.6 · calabazas talladas con la luz dentro */
-        [-.55, .55].forEach(k => { tubo(new T.Vector3(0, 2.7, 0), new T.Vector3(k, 2.95, 0), .022, mm(0x15101c), cara); cil(.07, .05, .04, mm(0x15101c), k, 2.97, 0, cara, 8); cil(.03, .03, .22, mm(0xf4ecd0), k, 3.09, 0, cara, 8); const f = brillo(0xff9a3a, .4); f.position.set(k, 3.26, 0); cara.add(f); fuegos.push(f); });   /* velas en los brazos de hierro */
-        for (let k = -2; k <= 2; k++) cono(.045, .3, mm(0x15101c), k * .11, 3.25 - Math.abs(k) * .06, 0, cara); cil(.03, .03, .2, mm(0xf4ecd0), 0, 3.3, 0, cara, 8); { const f = brillo(0xff9a3a, .5); f.position.set(0, 3.5, 0); cara.add(f); fuegos.push(f); }   /* corona de lanzas góticas y vela central */ }
+      const lente = (i, r, x, y, z, padre) => { const m = esf(r, mb(LUZ[i], { transparent: true, opacity: 1 }), x, y, z, padre || cara, 16); m.scale.z = .6; m.material.color.copy(K(LUZ[i])).multiplyScalar(.2); const g = brillo(LUZ[i], r * 8); g.position.set(x, y, z + .12); g.visible = false; (padre || cara).add(g); lamp.push({ m, g, c: K(LUZ[i]) }); };
+      /* v52.3 · CUERPO COMÚN de semáforo (Josep: «mal construido»): peana, poste, caja de 0,36 × 1,04 m con TRES focos alineados (rojo arriba, ámbar en medio, verde abajo),
+         cada uno con su aro, su fondo negro y su visera propia (media caña encima), y dos abrazaderas que sujetan la caja al poste. Los focos no los tapa nada: lo demás va por encima o a los lados. */
+      const CY = 1.9, BW = .36, BH = 1.04, BD = .2, BZ = .115, FZ = BZ + BD / 2, TOP = CY + BH / 2, negro = mb(0x07070a);
+      const cuerpo = o => {
+        cil(.3, .34, .1, o.mBase, 0, .05, 0, cara, o.nb || 16); cil(.2, .27, .14, o.mBase2 || o.mBase, 0, .17, 0, cara, o.nb || 16); cil(.1, .15, .1, o.mBase, 0, .29, 0, cara, o.nb || 16);   /* peana escalonada */
+        cil(.05, .06, TOP - .34, o.mP, 0, .34 + (TOP - .34) / 2, 0, cara, o.np || 10);   /* poste hasta lo alto de la caja */
+        caja(BW, BH, BD, o.mC, 0, CY, BZ, cara);
+        [CY - .5, CY + .47].forEach(y => { caja(BW + .03, .045, .3, o.mBand, 0, y, .08, cara); if (o.rem) [-1, 1].forEach(k => esf(.014, o.rem, k * .13, y, .232, cara, 6)); });   /* abrazaderas: rodean la caja y el poste */
+        hy.forEach((y, i) => { const fd = cil(.115, .115, .012, negro, 0, y, FZ + .004, cara, 20); fd.rotation.x = Math.PI / 2;
+          const ar = o.neon ? new T.Mesh(geo(new T.TorusGeometry(.125, .02, 8, 28)), mb(LUZ[i])) : new T.Mesh(geo(new T.TorusGeometry(.115, .02, 8, 24)), o.mBis); ar.position.set(0, y, FZ + .008); cara.add(ar); if (o.neon) aros.push(ar);
+          lente(i, .095, 0, y, FZ + .002);
+          const vi = new T.Mesh(geo(new T.CylinderGeometry(.13, .13, .17, 16, 1, true, Math.PI / 2, Math.PI)), o.mV); vi.rotation.x = Math.PI / 2; vi.position.set(0, y + .004, FZ + .075); cara.add(vi); });   /* viseras: media caña sobre cada foco */
+      };
+      const D = { side: T.DoubleSide };
+      if (e === 'tiki') { /* poste de madera tallada con bandas de ratán, cabezal con tiki, plumas y puntas a los lados */
+        const rat = mm(0xd9b877), tal = mm(0x6e4424), osc = mm(0x2a1608), pin = [mm(0x2fc4a8), mm(0xff7a2a), mm(0xffc23a), mm(0xc8402a)];
+        cuerpo({ mBase: mm(0x5a3418), mBase2: mm(0x4a2a14), mP: mm(0x4a2a14), mC: mm(0x3a2010), mBand: rat, mBis: mm(0x1c0e06), mV: mm(0x7a4a26, D), nb: 12, np: 8 });
+        tor(.27, .025, rat, 0, .2, 0, cara, Math.PI / 2, 14); [.55, .8, 1.05, 1.25].forEach((y, k) => tor(.062, .014, k % 2 ? osc : rat, 0, y, 0, cara, Math.PI / 2, 10));   /* anillos tallados y cuerda en el poste */
+        caja(.4, .3, .26, tal, 0, TOP + .15, BZ, cara); caja(.34, .05, .04, mm(0xc8402a), 0, TOP + .22, FZ + .04, cara);   /* cabezal con frente roja */
+        [-1, 1].forEach(k => { caja(.07, .06, .03, mb(0xfff1c0), k * .09, TOP + .175, FZ + .035, cara); caja(.03, .03, .03, mb(0x140a04), k * .09, TOP + .175, FZ + .05, cara); caja(.04, .12, .08, tal, k * .22, TOP + .15, BZ, cara); cono(.045, .34, pin[k > 0 ? 0 : 1], k * .27, TOP + .2, BZ, cara, 0, -k * 1.1); });   /* ojos, orejas y puntas laterales */
+        caja(.05, .09, .06, tal, 0, TOP + .13, FZ + .05, cara); caja(.2, .06, .03, mb(0x140a04), 0, TOP + .065, FZ + .04, cara); [-.06, 0, .06].forEach(x => caja(.03, .035, .03, mb(0xf4ecd0), x, TOP + .07, FZ + .05, cara));   /* nariz, boca y dientes */
+        caja(.46, .04, .3, pin[0], 0, TOP + .32, BZ, cara); for (let k = -2; k <= 2; k++) cono(.04, .3 - Math.abs(k) * .04, pin[(k + 2) % 4], k * .09, TOP + .49 - Math.abs(k) * .02, BZ, cara, 0, -k * .2); }   /* diadema de plumas, por encima de todo */
+      else if (e === 'mina') { /* hierro oxidado y madera de mina: remaches, franjas de peligro, picos cruzados, farol y campana */
+        const fe = mm(0x7a4a2a), fe2 = mm(0x2a2a2e), mad = mm(0x6a4a2c), lat = mm(0xb88a3a);
+        cuerpo({ mBase: mad, mBase2: mm(0x5a3a22), mP: fe, mC: mm(0x4a3426), mBand: fe2, mBis: lat, mV: mm(0x8a4a24, D), rem: lat, nb: 8, np: 8 });
+        for (let q = 0; q < 6; q++) cil(.066, .066, .1, q % 2 ? mm(0xffd23a) : fe2, 0, .45 + q * .1, 0, cara, 8);   /* franjas de peligro */
+        caja(.5, .06, .1, mad, 0, TOP + .03, BZ, cara); [-1, 1].forEach(k => { tubo(new T.Vector3(-k * .2, TOP + .08, BZ), new T.Vector3(k * .22, TOP + .5, BZ), .018, mad, cara); caja(.2, .04, .04, mm(0x8a8a90), k * .22, TOP + .5, BZ, cara).rotation.z = k * .5; });   /* picos cruzados */
+        tubo(new T.Vector3(BW / 2, 2.25, BZ), new T.Vector3(.3, 2.25, BZ), .014, fe2, cara); tubo(new T.Vector3(.3, 2.25, BZ), new T.Vector3(.3, 2.12, BZ), .008, fe2, cara);   /* farol de minero colgado de un brazo, a la derecha */
+        cil(.07, .05, .02, lat, .3, 2.11, BZ, cara, 8); cil(.045, .045, .12, mb(0xffc060), .3, 2.04, BZ, cara, 8); cil(.07, .07, .02, lat, .3, 1.97, BZ, cara, 8); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([u, v]) => cil(.006, .006, .14, fe2, .3 + u * .05, 2.04, BZ + v * .05, cara, 4));
+        { const f = brillo(0xff9a3a, .45); f.position.set(.3, 2.04, BZ); cara.add(f); fuegos.push(f); }
+        tubo(new T.Vector3(-BW / 2, 2.25, BZ), new T.Vector3(-.3, 2.25, BZ), .014, fe2, cara);
+        const cam = new T.Mesh(geo(new T.CylinderGeometry(.04, .1, .13, 12, 1, true)), mm(0xd8a030, { side: T.DoubleSide })); cam.position.set(-.3, 2.17, BZ); cara.add(cam); campana = cam; }   /* campana a la izquierda */
+      else if (e === 'barco') { /* mástil de bambú y madera con vueltas de cuerda, salvavidas y banderín */
+        const mad = mm(0x8a5a32), cue = mm(0xd8c08a), lat = mm(0x8a6a28);
+        cuerpo({ mBase: mm(0x6a4424), mBase2: mad, mP: mm(0xcfae62), mC: mad, mBand: cue, mBis: lat, mV: mm(0x1fb5c0, D), nb: 12 });
+        [.55, .85, 1.15].forEach(y => tor(.058, .012, mm(0x9a7a32), 0, y, 0, cara, Math.PI / 2, 10)); tor(.2, .05, cue, .1, .43, .12, cara, Math.PI / 2, 14); tor(.15, .05, cue, .1, .5, .13, cara, Math.PI / 2, 14);   /* nudos de bambú y rollo de cabo */
+        tor(.14, .045, mm(0xe8322e), 0, .95, .1, cara, 0, 16); for (let k = 0; k < 4; k++) { const an = k * Math.PI / 2; caja(.06, .09, .1, mm(0xffffff), Math.cos(an) * .14, .95 + Math.sin(an) * .14, .1, cara); }   /* salvavidas */
+        cil(.02, .02, .5, mad, 0, TOP + .25, BZ, cara, 6); const ban = new T.Mesh(geo(new T.PlaneGeometry(.45, .26)), mm(0x1fb5c0, { side: T.DoubleSide })); ban.position.set(s * .25, TOP + .4, BZ); cara.add(ban); banderin = ban; }
+      else if (e === 'neon') { /* caja negra con filos de neón y aros que se encienden; holograma encima */
+        const nc = mb(0x38e6ff), nm = mb(0xff2d95);
+        cuerpo({ mBase: mm(0x15162a), mBase2: mm(0x1e1f3a), mP: mm(0x15162a), mC: mm(0x15162a), mBand: mm(0x2a2a50), mBis: null, mV: mm(0x1e1f3a, D), neon: true, nb: 6, np: 8 });
+        tor(.3, .012, nm, 0, .1, 0, cara, Math.PI / 2, 6); caja(.01, TOP - .4, .01, nc, 0, .4 + (TOP - .4) / 2, .06, cara);   /* aro de neón en la peana y filo en el poste */
+        [-1, 1].forEach(k => { caja(.012, BH, .012, k > 0 ? nm : nc, k * BW / 2, CY, FZ, cara); caja(.4, .018, .02, k > 0 ? nm : nc, 0, k > 0 ? CY - BH / 2 : TOP, FZ, cara); });
+        holo = new T.Group(); holo.position.set(0, TOP + .3, BZ); cara.add(holo); const oct = new T.Mesh(geo(new T.OctahedronGeometry(.16)), mb(0x38e6ff, { wireframe: true })); holo.add(oct); const oc2 = new T.Mesh(geo(new T.OctahedronGeometry(.1)), mb(0xff2d95, { wireframe: true })); holo.add(oc2); const hg = brillo(0x38e6ff, .8); hg.position.set(0, TOP + .3, BZ); cara.add(hg); }
+      else if (e === 'cielo') { /* poste de caramelo, caja blanca con viseras rosas, nubes en la peana y arriba, y un racimo de globos atado al cabezal */
+        const bl = mm(0xffffff), ro = mm(0xff8fb1);
+        cuerpo({ mBase: ro, mBase2: mm(0xfff7fb), mP: bl, mC: mm(0xfff7fb), mBand: mm(0xffd36b), mBis: mm(0x8fd6ff), mV: mm(0xff8fb1, D), nb: 14, np: 12 });
+        for (let k = 0; k < 6; k++) cil(.056, .056, .16, ro, 0, .5 + k * .32, 0, cara, 12);   /* franjas de caramelo */
+        [[-.2, .3, .16], [.2, .3, .15], [0, .36, .18]].forEach(q => esf(q[2], bl, q[0], q[1] - .1, .12, cara, 12));   /* nubecitas al pie */
+        [[0, 0, .17], [.17, -.03, .13], [-.17, -.03, .13]].forEach(q => esf(q[2], bl, q[0], TOP + .15 + q[1], BZ, cara, 12));   /* nube sobre la caja */
+        globos = new T.Group(); cara.add(globos); [[.0, 3.35, 0xff8fb1], [.28, 3.2, 0x8fd6ff], [-.28, 3.25, 0xffd36b], [.1, 3.55, 0xb9f28f]].forEach(q => { tubo(new T.Vector3(0, TOP + .3, BZ), new T.Vector3(q[0] * 1.2 - s * .85, q[1] - .17, 0), .006, bl, globos); const gb = esf(.17, mm(q[2]), q[0] * 1.2 - s * .85, q[1], 0, globos, 14);   /* el racimo se ata al cabezal pero flota a un lado: no tapa el panel */ gb.scale.set(1, 1.18, 1); }); }
+      else { /* fiesta: hierro negro, caja morada con aros naranjas, calabaza tallada de remate y velas en los brazos */
+        const fe = mm(0x15101c), nar = mm(0xff7a1a), cre = mm(0xf4ecd0);
+        cuerpo({ mBase: mm(0x3a3048), mBase2: mm(0x2a2238), mP: mm(0x2a2238), mC: mm(0x241c32), mBand: fe, mBis: nar, mV: mm(0x3a2a5a, D), rem: nar, nb: 8, np: 8 });
+        const cal = esf(.2, nar, 0, TOP + .22, BZ, cara, 14); cal.scale.set(1.15, .85, 1); cil(.025, .035, .08, mm(0x3f8a3a), 0, TOP + .4, BZ, cara, 6);   /* calabaza de remate */
+        [-1, 1].forEach(k => { const oj = caja(.07, .07, .02, mb(0x120a1a), k * .08, TOP + .26, BZ + .19, cara); oj.rotation.z = Math.PI / 4; }); caja(.16, .03, .02, mb(0x120a1a), 0, TOP + .15, BZ + .19, cara);
+        [-1, 1].forEach(k => { tubo(new T.Vector3(k * BW / 2, 2.3, BZ), new T.Vector3(k * .42, 2.55, BZ), .02, fe, cara); cil(.06, .045, .04, fe, k * .42, 2.56, BZ, cara, 8); cil(.03, .03, .2, cre, k * .42, 2.68, BZ, cara, 8); const f = brillo(0xff9a3a, .4); f.position.set(k * .42, 2.88, BZ); cara.add(f); fuegos.push(f); }); }   /* velas en los brazos de hierro */
       /* panel con el texto encima */
       const pz = lienzo(512, 192); pnl = pz; const pm = cartel(1.45, .54, pz, sem, s * .4, 3.4, .02, 0); pm.material.side = T.FrontSide; pz.m = pm.material;
       caja(1.52, .61, .06, sty.base, s * .4, 3.4, -.03, sem); })();
@@ -514,8 +538,8 @@
 
     /* ---------- estados ---------- */
     let entra = true, fase = 'pre', fPrev = '', tFase = 0, tG = 0, verde = -1, luzOn = -1, ultCuenta = -1, fxSal = false;
-    const pesos = (p, obj, dt, vel) => { const w = p.w, k = 1 - Math.exp(-(vel || 6) * dt); ['aplaude', 'vitorea', 'saluda', 'adios', 'cuenta', 'senala', 'foto', 'boton', 'da', 'ok', 'cintura'].forEach(n => { w[n] = (w[n] || 0) + ((obj[n] || 0) - (w[n] || 0)) * k; }); };
-    const ponLuz = i => { if (luzOn === i) return; luzOn = i; lamp.forEach((l, j) => { const on = j === i; l.m.material.color.copy(l.c).multiplyScalar(on ? 1.6 : .16); l.g.visible = on; }); if (aros) aros.forEach((r, j) => { r.material.color.copy(K(LUZ[j])).multiplyScalar(j === i ? 1.4 : .25); }); };
+    const pesos = (p, obj, dt, vel) => { const w = p.w, k = 1 - Math.exp(-(vel || 6) * dt); ['aplaude', 'vitorea', 'saluda', 'adios', 'cuenta', 'senala', 'foto', 'boton', 'da', 'daI', 'ok', 'cintura'].forEach(n => { w[n] = (w[n] || 0) + ((obj[n] || 0) - (w[n] || 0)) * k; }); };
+    const ponLuz = i => { if (luzOn === i) return; luzOn = i; lamp.forEach((l, j) => { const on = j === i; l.m.material.color.copy(l.c).multiplyScalar(on ? 1.6 : .2); l.g.visible = on; }); if (aros) aros.forEach((r, j) => { r.material.color.copy(K(LUZ[j])).multiplyScalar(j === i ? 1.4 : .25); }); };
     const ponPuertas = (abre, dt) => { hojas.forEach((h, i) => { h.abre += ((abre ? 1 : 0) - h.abre) * (1 - Math.exp(-3 * dt)); h.g.rotation.y = s * h.abre * 1.45; }); luces.forEach(l => { const c = abre ? 0x33ff66 : 0xff3322; l.m.material.color.copy(K(c)); l.g.material.color.copy(K(c)); }); };
     let salAbre = 0;
     const ponSalida = (abre, dt) => { salAbre += ((abre ? 1 : 0) - salAbre) * (1 - Math.exp(-2.5 * dt)); salida.forEach(h => { h.g.rotation.y = h.k * s * salAbre * 1.4; }); if (lzSal) lzSal.material.color.copy(K(abre ? 0x33ff66 : 0xff3322)); };
