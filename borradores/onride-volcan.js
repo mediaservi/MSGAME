@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '52.24';
+  const VER = '52.25';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -270,6 +270,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
     S.background = new T.Color(0x000000); S.fog = null;
     let R = null, listo = false, fin = false, t = 0, pausa = true, yaw = 0, cuenta = 0, MV = null, VEH = null, MS = null, OX = 0, SN = null, volMus = null, expo = 1.6, rProp = null, S0E = 0, S1E = 1e9, ISLA = null, enIsla = false, FGO = null, fgK = 0, tFg = 0, tErup = 0, tEA = 6; const UHUMO = { value: .05 }; const fgP = new T.Vector3(), EXPL = [], enLaIsla = s => S0E ? Math.max(cl((S0E - 6 - s) / 16, 0, 1), cl((s - S1E - 2) / 14, 0, 1)) : 0; const soloDentro = [];
     const texs = [], mats = [], geos = [];
+    let TNT = null;   /* v52.25 · el barril de dinamita antes del reventón: { avanza(s, dt, t), explota() } */
     /* uniformes compartidos por todos los materiales */
     const UG = { uVis: { value: new T.Vector3() }, uCueva: { value: new T.Matrix4() }, tLuz: { value: null }, uVLo: { value: new T.Vector3() }, uVInv: { value: new T.Vector3(1, 1, 1) }, uNiebla: { value: .011 }, uSol: { value: new T.Vector3(-.45, .74, .5).normalize() }, uLuzK: { value: 1.0 }, uLado: { value: 0 }, uSal: { value: new T.Vector3(0, 0, 1e6) }, uSalN: { value: new T.Vector3(0, 0, 1) }, uFg: { value: new T.Vector4(0, 0, 0, 0) }, tLuz2: { value: null },
       uFaro: { value: new T.Vector3(0, -999, 0) }, uFaroD: { value: new T.Vector3(0, 0, -1) }, uFaroK: { value: 0 }, uExp: { value: expo }, uT: { value: 0 } };
@@ -469,6 +470,47 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
             else { const y = asienta(p.x, y0, p.z, .45, .14); if (y === null) return; qM.setFromEuler(new T.Euler(Math.PI / 2 - .12, 0, rc() * 6)); pone(lla, p.x, y + .1, p.z, qM, 1.7); if (rc() < .5) { qM.setFromEuler(new T.Euler(.2, a, .1)); pone(lla, p.x + R.F[i].x * .6, y + .33, p.z + R.F[i].z * .6, qM, 1.7); } } }); }
         [fa, fc, ba1, ba2, caj, pic, lla].forEach(o => { o.instanceMatrix.needsUpdate = true; }); }
 
+      /* ---------- v52.25 · BARRIL DE DINAMITA justo antes del reventón del falso final (Josep 13-12): TNT estampado como un sello negro antiguo sobre madera vieja,
+         y una mecha que va por el suelo hasta el barril; una salpicadura de lava la enciende, la chispa avanza mientras pasas y al final es ella la que revienta el barril ---------- */
+      try { const ex0 = R.de('explosion')[0]; if (ex0) {
+        const sB = ex0.a - 7, sI = sB - 15, cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const cx = cv.getContext('2d'), rq = semilla(1062);
+        cx.fillStyle = '#6b4a2a'; cx.fillRect(0, 0, 512, 256);
+        for (let k = 0; k < 16; k++) { cx.fillStyle = `rgba(${40 + rq() * 40 | 0},${25 + rq() * 25 | 0},${10 + rq() * 15 | 0},${.25 + rq() * .3})`; cx.fillRect(k * 32, 0, 30, 256); cx.fillStyle = 'rgba(20,10,4,.55)'; cx.fillRect(k * 32 - 1, 0, 3, 256); }
+        for (let k = 0; k < 900; k++) { cx.fillStyle = `rgba(${rq() < .5 ? '25,14,6' : '150,110,70'},${rq() * .22})`; cx.fillRect(rq() * 512, rq() * 256, 1 + rq() * 3, 2 + rq() * 18); }
+        /* el sello: caja y letras negras, gastadas, dos veces alrededor */
+        [64, 192, 320, 448].forEach(x0 => { cx.save(); cx.translate(x0, 128); cx.rotate((rq() - .5) * .06); cx.strokeStyle = '#0b0805'; cx.lineWidth = 6; cx.strokeRect(-54, -58, 108, 116); cx.lineWidth = 2; cx.strokeRect(-47, -51, 94, 102);
+          cx.fillStyle = '#0b0805'; cx.font = 'bold 66px Impact, "Arial Black", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('TNT', 0, 4); cx.restore(); });
+        for (let k = 0; k < 1500; k++) { cx.fillStyle = `rgba(${95 + rq() * 30 | 0},${68 + rq() * 20 | 0},${40 + rq() * 12 | 0},${.55 + rq() * .4})`; cx.fillRect(10 + rq() * 492, 70 + rq() * 116, 1 + rq() * 2.5, 1 + rq() * 2.5); }   /* el desgaste se come parte de las letras */
+        cx.fillStyle = '#1b1a1c'; [14, 84, 172, 242].forEach(y => { cx.fillRect(0, y, 512, 14); cx.fillStyle = 'rgba(120,100,85,.35)'; cx.fillRect(0, y, 512, 3); cx.fillStyle = '#1b1a1c'; });
+        const tx = new T.CanvasTexture(cv); tx.wrapS = T.RepeatWrapping; tx.anisotropy = 4; texs.push(tx);
+        const mT = mat(G_V + `varying vec3 vE;varying vec2 vUv;varying vec4 vF;
+void main(){vec4 wp=modelMatrix*vec4(position,1.);vec3 p=(uCueva*wp).xyz;vec3 n=normalize(mat3(uCueva)*mat3(modelMatrix)*normal);vec3 cam=(uCueva*vec4(cameraPosition,1.)).xyz;vE=luzVol(p,.5+.4*n.y)*(.8+.2*n.y)*1.45;vUv=uv;vF=niebla(p,cam);gl_Position=projectionMatrix*viewMatrix*wp;}`,
+          `uniform sampler2D tB;varying vec3 vE;varying vec2 vUv;varying vec4 vF;` + G_F + `void main(){vec3 col=texture2D(tB,vUv).rgb*vE;col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`, { tB: { value: tx } }, { side: T.DoubleSide });
+        mats.push(mT);
+        const sdOk = sd => { const i = ix(sB), q = P[i].clone().addScaledVector(R.L[i], sd * 2.75), y = asienta(q.x, q.y - .36, q.z, .45); return y === null ? null : { q, y }; };
+        const sd0 = sdOk(1) ? 1 : sdOk(-1) ? -1 : 0, e0 = sd0 ? sdOk(sd0) : null;
+        if (e0) { const gB = new T.CylinderGeometry(.4, .4, 1.04, 28, 6, false); { const pp = gB.attributes.position; for (let k = 0; k < pp.count; k++) { const yy = pp.getY(k) / .52, f = 1 + .09 * (1 - yy * yy); pp.setX(k, pp.getX(k) * f); pp.setZ(k, pp.getZ(k) * f); } gB.computeVertexNormals(); } geos.push(gB);
+          const barril = new T.Mesh(gB, mT); barril.frustumCulled = false; barril.position.set(e0.q.x, e0.y + .52, e0.q.z); { const Lb = R.L[ix(sB)]; barril.rotation.y = Math.atan2(-Lb.z, Lb.x) + sd0 * .5; } barril.rotation.z = (rq() - .5) * .05;   /* el sello mira a la vía */ W.add(barril);
+          /* la mecha: cuerda trenzada por el suelo desde donde cae la lava hasta la tapa del barril */
+          const iF = ix(sI), pts = [], NP = 14; for (let k = 0; k <= NP; k++) { const u = k / NP, ss_ = sI + (sB - sI) * u, ii = ix(ss_), lat = sd0 * (3.7 - 1.0 * u + Math.sin(u * 7) * .22), q = P[ii].clone().addScaledVector(R.L[ii], lat), yg = pisa(q.x, q.y - .36, q.z); pts.push(new T.Vector3(q.x, (yg === null ? q.y - .36 : yg) + .045, q.z)); }
+          pts[NP].set(e0.q.x - R.L[ix(sB)].x * sd0 * .0, e0.y + 1.06, e0.q.z); pts.splice(NP, 0, new T.Vector3((pts[NP - 1].x + e0.q.x) / 2, e0.y + .5, (pts[NP - 1].z + e0.q.z) / 2 + 0));
+          const cur = new T.CatmullRomCurve3(pts), TS = 120, gM = new T.TubeGeometry(cur, TS, .05, 6, false); geos.push(gM);
+          const mM = new T.MeshBasicMaterial({ color: new T.Color(.50, .40, .24) }); mats.push(mM); const mecha = new T.Mesh(gM, mM); mecha.frustumCulled = false; W.add(mecha);
+          const mCh = new T.MeshBasicMaterial({ color: new T.Color(5, 3, 1.1) }); mCh.toneMapped = false; mats.push(mCh); const gCh = new T.SphereGeometry(.06, 8, 6); geos.push(gCh); const chi = new T.Mesh(gCh, mCh); chi.frustumCulled = false; chi.visible = false; W.add(chi);
+          if (window.ORVULKAN_DEBUG) console.warn('VULKAN · TNT dbg', sB.toFixed(1), sI.toFixed(1), sd0, barril.position.toArray().map(x => +x.toFixed(1)).join(','), P[ix(sB)].toArray().map(x => +x.toFixed(1)).join(','));
+          const RS = 6; let encendida = 0, volada = 0, tCh = 0; const p0 = cur.getPoint(0), pc = new T.Vector3(), pq = new T.Vector3();
+          TNT = {
+            avanza(s, dt, t0) { if (volada) return; const u = Math.max(0, Math.min(1, (s - (sI + 1.5)) / (ex0.a - 1.5 - sI - 1.5)));
+              if (!encendida && s > sI - 20) { encendida = 1; if (window.ORVULKAN_DEBUG) console.warn('VULKAN · TNT enciende', s.toFixed(1)); /* la salpicadura de lava que la enciende */
+                if (FGO) { for (let j = 0; j < 5; j++) { pq.copy(p0); pq.y += .2 + j * .35; pq.x += rnd(-.5, .5); pq.z += rnd(-.5, .5); FGO(pq, 1.5 + Math.random() * 1.2, .7 + Math.random() * .4, 1.1, 0.5); } }
+                if (SN) SN.bum(.9, [p0.x, p0.y, p0.z], 45); }
+              if (!encendida) { chi.visible = false; return; }
+              const k0 = Math.floor(u * TS); gM.setDrawRange(k0 * RS * 6, (TS - k0) * RS * 6); cur.getPoint(u, pc); chi.position.copy(pc); chi.visible = true; chi.scale.setScalar(.8 + .5 * Math.random());
+              if ((tCh -= dt) <= 0 && FGO) { tCh = .07; pq.copy(pc); pq.y += .08; FGO(pq, .22 + Math.random() * .12, .35, .8, .12); }
+              if (SN && Math.random() < dt * 14) { /* sin sonido propio: el chisporroteo es la capa de chispas */ } },
+            explota() { if (volada) return; volada = 1; if (window.ORVULKAN_DEBUG) console.warn('VULKAN · TNT explota'); barril.visible = false; mecha.visible = false; chi.visible = false; if (FGO) { for (let j = 0; j < 9; j++) { pq.copy(barril.position); pq.x += rnd(-.7, .7); pq.y += rnd(-.2, 1.1); pq.z += rnd(-.7, .7); FGO(pq, 3.2 + Math.random() * 3.2, .9 + Math.random() * .6, .5); } } }
+          }; } } } catch (e) { console.warn('VULKAN · barril TNT', e); }
+
       /* ---------- lava: lago, charca de la cascada, río de la cornisa y la cascada ---------- */
       const lavaM = (flujo, k, viva) => { const m = mat(LAVA_V, LAVA_F, { tC: { value: tLav[0] }, tE: { value: tLav[1] }, uFlujo: { value: new T.Vector2(flujo[0], flujo[1]) }, uK: { value: k || 1 }, uViva: { value: viva || 0 } }); lavaMats.push(m); return m; };
       const disco = (c, rx, rz, y, m) => { const g = new T.CircleGeometry(1, 48); g.rotateX(-Math.PI / 2); g.scale(rx, 1, rz); const u = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, p.getX(i) * .06, p.getZ(i) * .06); geos.push(g); const o = new T.Mesh(g, m); o.position.set(c[0], y, c[2]); o.frustumCulled = false; W.add(o); return o; };
@@ -661,9 +703,10 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         if (FGO && !pausa) { for (let k = 0; k < EXPL.length; k++) { const e = EXPL[k]; if (e.hecho || st.s < e.s || st.s > e.s + 30) continue; e.hecho = 1;
             if (e.tipo === 'geiser') { const H = (pos.y - e.p.y + 7) / 13; for (let j = 0; j < 14; j++) { v1.copy(e.p); v1.x += rnd(-1.4, 1.4) * (1 + j * .12); v1.z += rnd(-1.4, 1.4) * (1 + j * .12); v1.y += j * H; FGO(v1, (7.5 - j * .22) * e.k, 1.3 + j * .09, .6 + j * .06); } tiembla = Math.min(1.2, tiembla + .45); if (SN) { SN.bum(1.5 * e.k, [e.p.x, e.p.y, e.p.z], 70); SN.golpe({ p: [e.p.x, e.p.y + 4, e.p.z], vol: 1.2, f: 900, f2: 200, dur: 1.3, ref: 14, tipo: 'lowpass' }); } }
             else { for (let j = 0; j < 4; j++) { v1.copy(e.p); v1.x += rnd(-.8, .8); v1.y += rnd(-.6, .9); v1.z += rnd(-.8, .8); FGO(v1, (3.8 + j * .8) * e.k, .6 + j * .12, .5); } tiembla = Math.min(1.2, tiembla + .3); if (SN) SN.bum(1.2 * e.k, [e.p.x, e.p.y, e.p.z], 95); chispa(10, (Math.random() < .5 ? -1 : 1) * .5, -.6, 1.2); } }
+          if (TNT && !pausa) TNT.avanza(st.s, dt, T0);
           const ex = R.de('explosion')[0], lan = R.de('lanza')[0];
           if (ex) { if (st.s > ex.a - 34 && st.s < ex.a) { tiembla = Math.max(tiembla, .1 + .55 * ss(ex.a - 34, ex.a, st.s)); if (SN && Math.random() < dt * 2.2) SN.golpe({ p: [pos.x + rnd(-6, 6), pos.y - 2, pos.z + rnd(-6, 6)], vol: .8, f: 130, dur: .9, grave: 1, tipo: 'lowpass', ref: 6 }); }
-            if (st.s >= ex.a && !EVS.expl) { EVS.expl = 1; tiembla = 1.2; flash = 1; if (MV) MV.gesto('sorpresa'); const b = v2.copy(pos).addScaledVector(fw, -11); for (let j = 0; j < 12; j++) { v1.copy(b).addScaledVector(fw, -j * 1.3); v1.x += rnd(-2.4, 2.4); v1.y += rnd(-1.2, 2.2); v1.z += rnd(-2.4, 2.4); FGO(v1, 5 + Math.random() * 4, .9 + Math.random() * .7, .25); }
+            if (st.s >= ex.a && !EVS.expl) { EVS.expl = 1; tiembla = 1.2; flash = 1; if (TNT) TNT.explota(); if (MV) MV.gesto('sorpresa'); const b = v2.copy(pos).addScaledVector(fw, -11); for (let j = 0; j < 12; j++) { v1.copy(b).addScaledVector(fw, -j * 1.3); v1.x += rnd(-2.4, 2.4); v1.y += rnd(-1.2, 2.2); v1.z += rnd(-2.4, 2.4); FGO(v1, 5 + Math.random() * 4, .9 + Math.random() * .7, .25); }
               if (SN) { [0, .16, .42].forEach((en, j) => setTimeout(() => { if (SN && !fin) SN.bum(1.9 - j * .3, [b.x, b.y, b.z], 90 + j * 30); }, en * 1000)); SN.golpe({ p: [b.x, b.y, b.z], vol: 1.6, f: 1400, f2: 120, dur: 2.2, ref: 9, tipo: 'lowpass' }); } chispa(26, 0, .6, 1.6); } }
           if (lan && st.s > lan.a + 2 && st.s < lan.b + 40) { tFg -= dt; const u = (st.s - lan.a) / (lan.b - lan.a), dis = 26 - 15 * ss(.1, .9, u), afuera = st.s > lan.b;      /* la lengua de fuego sube detrás; al salir, revienta por la boca del tubo */
             if (tFg <= 0) { tFg = .07; const i2 = cl(Math.round((afuera ? lan.b - 3 : st.s - dis) / R.paso), 0, R.N - 1), q = R.P[i2]; v1.set(q.x + rnd(-1.8, 1.8), q.y + 1.4 + rnd(-1.2, 1.6), q.z + rnd(-1.8, 1.8)); if (afuera) v1.addScaledVector(R.F[i2], rnd(0, 9)); FGO(v1, afuera ? 5 + Math.random() * 5 : 4.5 + Math.random() * 3.5, .7 + Math.random() * .5, afuera ? 1.4 : .3, afuera ? 0 : 1); }

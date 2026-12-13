@@ -103,7 +103,8 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
       const esPiel = (r, g_, b) => Math.hypot(r - sr, g_ - sg, b - sb) < .26 && r > g_ && g_ > b * .9;
       for (let i = 0; i < n; i++) { const nm = dom(i), z = zona(nm), r = co.getX(i), g_ = co.getY(i), b = co.getZ(i), l = lum(r, g_, b), y = pa.getY(i); let o = [r, g_, b], sk = esPiel(r, g_, b);
         const mod = (c0, k) => { const f = Math.max(.55, Math.min(1.25, (l + .04) / (pl + .04))) * (k === undefined ? 1 : k); return [c0[0] * f, c0[1] * f, c0[2] * f]; };
-        if (z === 'cab') { if (sk) o = [r * tono[0], g_ * tono[1], b * tono[2]]; else if (l < .12 || (r > g_ * 1.8 && r > b * 2)) { o = d.tipo === 'hula' ? [.03, .022, .026] : [.045, .03, .025]; if (d.tipo === 'falda') o = [r, g_, b]; } else if (d.base === 'herrero') o = [r, g_, b]; else o = d.tipo === 'hula' ? [.035, .025, .028] : [.05, .033, .026]; }
+        if (z === 'cab') { if (sk) o = [r * tono[0], g_ * tono[1], b * tono[2]]; else if (pa.getZ(i) > .1 && y < .72) o = [r, g_, b];   /* v52.25 · la cara (ojos, boca, cejas) conserva su color: antes todo lo que no era piel se volvía negro y los ojos salían manchados */
+          else if (l < .12 || (r > g_ * 1.8 && r > b * 2)) { o = d.tipo === 'hula' ? [.03, .022, .026] : [.045, .03, .025]; if (d.tipo === 'falda') o = [r, g_, b]; } else if (d.base === 'herrero') o = [r, g_, b]; else o = d.tipo === 'hula' ? [.035, .025, .028] : [.05, .033, .026]; }
         else if (z === 'mano') o = [r * tono[0], g_ * tono[1], b * tono[2]];
         else if (z === 'pie') o = mod(piel, .92);
         else if (z === 'pierna') { if (d.tipo === 'uke' && y > -.62) { o = mod([.10, .20, .34]); } else o = mod(piel); }
