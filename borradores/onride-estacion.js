@@ -311,6 +311,54 @@
       bo.quaternion.slerp(Q3, cl(w, 0, 1)); bo.updateMatrixWorld(true); }
     function gira(bo, eje, ang) { if (!bo || !ang) return; bo.getWorldQuaternion(Q2); bo.parent.getWorldQuaternion(Q3).invert(); Q1.setFromAxisAngle(eje, ang).multiply(Q2); bo.quaternion.copy(Q3.multiply(Q1)); bo.updateMatrixWorld(true); }
 
+    /* ---------- v52.3 · RIG DE LOS BRAZOS (hombro → codo → muñeca → mano) ----------
+       Causa de las manos deformes: apunta() sólo resolvía la DIRECCIÓN de cada hueso (arco más corto), así que el giro del brazo sobre su eje (roll) salía de donde caía:
+       el codo se doblaba en un plano cualquiera (torsión en el codo), la palma quedaba mirando a cualquier sitio (de canto o plana) y la mano (hueso hoja, sin dedos propios)
+       no se orientaba nunca: heredaba el roll del antebrazo. Ahora: (1) rigBrazos() mide en el reposo el eje de bisagra del codo y la normal de la palma de cada mano (cada modelo tiene
+       los ejes locales distintos); (2) brazoR() resuelve el brazo entero: el húmero gira para que el codo sea una bisagra pura en el plano hombro-codo-muñeca (sin torsión), el antebrazo
+       y la mano se reparten el giro para que la palma mire donde toca (pronación/supinación) y la muñeca se flexiona un ángulo acotado (±55°). */
+    const qBase = (a, b, out) => { const c = new T.Vector3().crossVectors(a, b), m = new T.Matrix4().makeBasis(a, b, c); return out.setFromRotationMatrix(m); };
+    const dirHueso = (a, b) => b.getWorldPosition(new T.Vector3()).sub(a.getWorldPosition(new T.Vector3())).normalize();
+    function rigBrazos(p) { p.rg = {}; const B = p.B; p.raiz.updateMatrixWorld(true); const fw = cuerpo(p, 0, 0, 1, new T.Vector3());
+      [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { const A = B[n + 'Arm'], F = B[n + 'ForeArm'], H = B[n + 'Hand']; if (!A || !F || !H) return;
+        const q0 = F.quaternion.clone(), d0 = dirHueso(F, H); let h = null, sc = -9;
+        [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].forEach(e => { const ax = new T.Vector3(...e); F.quaternion.copy(new T.Quaternion().setFromAxisAngle(ax, 1).multiply(q0)); F.updateMatrixWorld(true); const v = dirHueso(F, H).dot(fw) - d0.dot(fw); if (v > sc) { sc = v; h = ax; } });
+        F.quaternion.copy(q0); F.updateMatrixWorld(true);   /* h: eje (en el sistema del brazo) cuyo giro positivo dobla el codo hacia delante */
+        const qh = H.getWorldQuaternion(new T.Quaternion()), tg = cuerpo(p, -sg * .5, -.85, 0, new T.Vector3()); let pl = null, sp = -9;
+        [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].forEach(e => { const ax = new T.Vector3(...e), v = ax.clone().applyQuaternion(qh).dot(tg); if (v > sp) { sp = v; pl = ax; } });   /* palma: el eje de la mano que en reposo mira al muslo/suelo */
+        /* eje de los dedos de la malla (centroide de la mitad de los dedos): la malla de la mano no está alineada con el hueso, vienen curvadas ~15°; se compensa para que la mano quede recta con el antebrazo */
+        const ax = new T.Vector3(0, 1, 0), acc = new T.Vector3(); let nn = 0;
+        try { p.mdl.traverse(o => { if (!o.isSkinnedMesh) return; const sk = o.skeleton, hi = sk.bones.indexOf(H); if (hi < 0) return; const ga = o.geometry.attributes, pa = ga.position, si = ga.skinIndex, sw = ga.skinWeight, m = new T.Matrix4().multiplyMatrices(sk.boneInverses[hi], o.bindMatrix), pts = []; let ym = 0;
+            for (let i = 0; i < pa.count; i++) { const I = [si.getX(i), si.getY(i), si.getZ(i), si.getW(i)], Wt = [sw.getX(i), sw.getY(i), sw.getZ(i), sw.getW(i)]; let wsum = 0; for (let j = 0; j < 4; j++) if (I[j] === hi) wsum += Wt[j]; if (wsum < .5) continue; const q = new T.Vector3().fromBufferAttribute(pa, i).applyMatrix4(m); pts.push(q); ym = Math.max(ym, q.y); }
+            pts.forEach(q => { if (q.y > ym * .55) { acc.add(q); nn++; } }); });
+          if (nn) { acc.divideScalar(nn); if (acc.length() > 1e-6) { acc.normalize(); if (acc.y > .8) ax.copy(acc); } } } catch (e) { console.warn('OnRide estación · mano', e); }
+        p.rg[n] = { h, q0, pl, ax }; if (window.ORDEBUG) console.log('EST RIG', p.nombre, n, 'codo', h.toArray(), 'palma', pl.toArray(), 'dedos', ax.toArray().map(v => +v.toFixed(2))); }); }
+    /* gira el hueso bo (mundo) con el cuaternión q, sin tocar sus hijos locales */
+    function rota(bo, q) { const a = new T.Quaternion(), b = new T.Quaternion(); bo.getWorldQuaternion(a); a.premultiply(q); bo.parent.getWorldQuaternion(b).invert(); bo.quaternion.copy(b.multiply(a)); bo.updateMatrixWorld(true); }
+    const palmaW = (p, n) => p.rg[n].pl.clone().applyQuaternion(p.B[n + 'Hand'].getWorldQuaternion(new T.Quaternion()));
+    /* roll necesario (rad, mundo, alrededor de eje) para que la palma mire a pal */
+    function rollPalma(p, n, eje, pal) { const pc = palmaW(p, n), pt = pal.clone(); pc.addScaledVector(eje, -pc.dot(eje)); pt.addScaledVector(eje, -pt.dot(eje)); if (pc.lengthSq() < 1e-6 || pt.lengthSq() < 1e-6) return 0; pc.normalize(); pt.normalize(); return Math.atan2(new T.Vector3().crossVectors(pc, pt).dot(eje), pc.dot(pt)); }
+    /* u: dirección hombro→codo, f: codo→muñeca, pal: adonde mira la palma, mu: adonde apunta la mano (por defecto f), w: peso. Todo en el MUNDO */
+    function brazoR(p, n, u, f, pal, w, mu) { const g = p.rg && p.rg[n]; if (!g || w <= .01) return; const A = p.B[n + 'Arm'], F = p.B[n + 'ForeArm'], H = p.B[n + 'Hand']; if (!A || !F || !H) return;
+      const cA = A.quaternion.clone(), cF = F.quaternion.clone(), cH = H.quaternion.clone();
+      u = u.clone().normalize(); f = f.clone().normalize(); const th = Math.acos(cl(u.dot(f), -1, 1));
+      /* plano del codo: normal = u×f; casi estirado se queda con el plano «el codo se dobla hacia delante» (sin saltos) */
+      const nr = new T.Vector3().crossVectors(u, f), sn = nr.length(), fb = new T.Vector3().crossVectors(u, cuerpo(p, 0, 0, 1, new T.Vector3())); if (fb.lengthSq() < 1e-3) fb.crossVectors(u, cuerpo(p, 0, 1, 0, new T.Vector3())); fb.normalize();
+      if (sn > 1e-5) nr.divideScalar(sn); else nr.copy(fb); if (nr.dot(fb) < 0 && sn < .3) nr.negate(); const kk = ss(.02, .3, sn); nr.multiplyScalar(kk).addScaledVector(fb, 1 - kk).normalize();
+      const yl = F.position.clone().normalize(), hl = g.h.clone().addScaledVector(yl, -g.h.dot(yl)).normalize();
+      const qW = qBase(nr, u, new T.Quaternion()).multiply(qBase(hl, yl, new T.Quaternion()).invert()), qP = A.parent.getWorldQuaternion(new T.Quaternion()).invert();
+      A.quaternion.copy(qP.multiply(qW)); A.updateMatrixWorld(true);
+      F.quaternion.copy(new T.Quaternion().setFromAxisAngle(g.h, th).multiply(g.q0)); H.quaternion.copy(p.rest.find(r => r[0] === H)[1]); F.updateMatrixWorld(true);
+      apunta(F, H, f, 1);                                                    /* corrige la pequeña inclinación del reposo del antebrazo */
+      const pr = pal.clone().normalize(); F.updateMatrixWorld(true);
+      gira(F, f, rollPalma(p, n, f, pr) * .5);                               /* el antebrazo se lleva la mitad del giro de la palma... */
+      const m = (mu || f).clone().normalize(), dedos = () => g.ax.clone().applyQuaternion(H.getWorldQuaternion(new T.Quaternion())), ya = dedos(), an = ya.angleTo(m);
+      if (an > 1e-4) rota(H, new T.Quaternion().setFromUnitVectors(ya, ya.clone().lerp(m, Math.min(1, .96 / an)).normalize()));   /* la mano apunta a m (flexión de la muñeca acotada a ~55°) */
+      { const ej = dedos(); gira(H, ej, rollPalma(p, n, ej, pr)); }   /* ...y la mano se lleva el resto del giro de la palma */
+      if (w < .999) { [[A, cA], [F, cF], [H, cH]].forEach(([b, c]) => { const t = b.quaternion.clone(); b.quaternion.copy(c).slerp(t, cl(w, 0, 1)); }); A.updateMatrixWorld(true); } }
+    /* mano continuando a f, doblada ang rad hacia la palma (+) o el dorso (−) y desviada lado (rad, hacia el dedo meñique +) */
+    const muneca = (f, pal, ang, lado, side) => { const e = f.clone().normalize(), pp = pal.clone().addScaledVector(e, -pal.dot(e)).normalize(), sd = new T.Vector3().crossVectors(e, pp).normalize(); return e.clone().multiplyScalar(Math.cos(ang) * Math.cos(lado)).addScaledVector(pp, Math.sin(ang)).addScaledVector(sd, Math.sin(lado) * (side || 1)).normalize(); };
+
     /* v50.8 · el pelo y la ropa negros de la familia salían en negro liso (negro × matcap = negro): se levantan los oscuros de la textura para que se vea el sombreado */
     const claras = new Map();
     function aclara(mp) { if (!mp) return null; if (claras.has(mp)) return claras.get(mp); let r = mp;
@@ -329,6 +377,7 @@
       if (gl.animations && gl.animations.length) { p.mixer = new T.AnimationMixer(mdl); gl.animations.forEach(c => { p.ac[c.name] = p.mixer.clipAction(c); }); if (p.ac.mira) { p.ac.mira.play(); p.ac.mira.paused = true; p.ac.mira.time = 0; } }
       /* sin clip, los huesos vuelven a su reposo en cada fotograma (si no, los giros se acumularían) */
       p.rest = []; mdl.traverse(o => { if (o.isBone) p.rest.push([o, o.quaternion.clone()]); }); p.hip = B.Hips ? B.Hips.position.clone() : null;
+      rigBrazos(p);
       E.add(raizP); GENTE.push(p); return p; }
     const pon = (p, d, z, ry) => { if (!p) return; p.raiz.position.copy(P(d, 0, z)); p.yaw = ry; p.raiz.rotation.y = ry; };
     const haciaVia = Math.atan2(-s, 0);   /* mirando a la vía */
@@ -336,20 +385,29 @@
     const cuerpo = (p, x, y, z, out) => { const q = p.raiz.getWorldQuaternion(Q2); out = out || new T.Vector3(); return out.set(x, y, z).applyQuaternion(q); };
     const D = new T.Vector3(), D2 = new T.Vector3();
     /* gestos: pesos de cada uno (0..1) que van hacia su objetivo poco a poco */
-    function brazos(p, dt) { const B = p.B, t = p.t, w = p.w, apu = (bo, hi, x, y, z, k) => apunta(bo, hi, cuerpo(p, x, y, z, D), k);
+    function brazos(p, dt) { const B = p.B, t = p.t, w = p.w, C = (x, y, z) => cuerpo(p, x, y, z, new T.Vector3());
+      /* br(lado, hombro→codo, codo→muñeca, adónde mira la palma, peso, mano): todo en el cuerpo de p (x = su izquierda, y = arriba, z = delante) */
+      const br = (n, u, f, pa, k, mu) => { const fv = C(f[0], f[1], f[2]), pv = C(pa[0], pa[1], pa[2]); brazoR(p, n, C(u[0], u[1], u[2]), fv, pv, k, mu ? C(mu[0], mu[1], mu[2]) : null); };
+      const brW = (n, u, f, pa, k, ang, lado) => { const fv = f.clone().normalize(), pv = C(pa[0], pa[1], pa[2]); brazoR(p, n, u.clone().normalize(), fv, pv, k, muneca(fv, pv, ang || 0, lado || 0, n === 'Left' ? 1 : -1)); };
       const base = p.base || 0;   /* el golfista no tiene clip de reposo: sus brazos van siempre por aquí (está en T) */
-      if (base) [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .14, -1, .04, 1); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * .08, -1, .16, 1); });
-      if (w.aplaude > .01) { const ab = .5 + .5 * Math.sin(t * 22 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .32, -.5, .8, w.aplaude); apu(B[n + 'ForeArm'], B[n + 'Hand'], -sg * (.5 - .5 * ab), .55, .62, w.aplaude); }); }
-      if (w.vitorea > .01) { const os = Math.sin(t * 9 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n], i) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .45, .88, .1, w.vitorea); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * (.22 + .14 * (i ? os : -os)), .97, .08, w.vitorea); }); }
-      if (w.saluda > .01) { apu(B.RightArm, B.RightForeArm, -.72, .55, .25, w.saluda); apu(B.RightForeArm, B.RightHand, -.15 + .42 * Math.sin(t * 8.5 + p.seed), 1, .2, w.saluda); }
-      if (w.adios > .01) { [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .6, .62, .3, w.adios); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * (.1 + .4 * Math.sin(t * 8 + sg + p.seed)), 1, .2, w.adios); }); }
-      if (w.cuenta > .01) { const pu = Math.max(0, Math.sin(t * 6.3 + p.seed)); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .4, -.1 + .45 * pu, .7, w.cuenta); apu(B[n + 'ForeArm'], B[n + 'Hand'], sg * .05, .9, .35, w.cuenta); }); }
-      if (w.senala > .01 && p.objetivo) { const o = p.objetivo, h = B.RightArm.getWorldPosition(D2), dd = D.copy(o).sub(h).normalize(); apunta(B.RightArm, B.RightForeArm, dd, w.senala); apunta(B.RightForeArm, B.RightHand, dd, w.senala); }
-      if (w.foto > .01) { apu(B.RightArm, B.RightForeArm, -.28, -.15, .95, w.foto); apu(B.RightForeArm, B.RightHand, .25, .85, .45, w.foto); apu(B.LeftArm, B.LeftForeArm, .28, -.2, .95, w.foto * .8); apu(B.LeftForeArm, B.LeftHand, -.3, .8, .5, w.foto * .8); }
-      if (w.boton > .01) { const pr = Math.max(0, Math.sin(p.tEst * 5)); apu(B.RightArm, B.RightForeArm, -.18, -.62, .78, w.boton); apu(B.RightForeArm, B.RightHand, -.05, -.55 - .3 * pr, .8, w.boton); }
-      if (w.da > .01) { const k = ss(0, .7, p.tEst); apu(B.RightArm, B.RightForeArm, -.6 * (1 - k) - .08, .15 + .35 * (1 - k), .2 + .8 * k, w.da); apu(B.RightForeArm, B.RightHand, -.1 * (1 - k), .2 + .5 * (1 - k), .95 * k + .2, w.da); }
-      if (w.ok > .01) { apu(B.RightArm, B.RightForeArm, -.55, .7, .35, w.ok); apu(B.RightForeArm, B.RightHand, -.1, 1, .12, w.ok); }
-      if (w.cintura > .01) [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { apu(B[n + 'Arm'], B[n + 'ForeArm'], sg * .55, -.8, -.05, w.cintura); apu(B[n + 'ForeArm'], B[n + 'Hand'], -sg * .7, .1, .35, w.cintura); }); }
+      if (base) [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => br(n, [sg * .14, -1, .04], [sg * .08, -1, .16], [-sg, 0, .12], 1));
+      /* aplauso: manos juntas a la altura del pecho, palmas enfrentadas */
+      if (w.aplaude > .01) { const ab = .5 + .5 * Math.sin(t * 22 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => br(n, [sg * .32, -.5, .8], [-sg * (.5 - .5 * ab), .55, .62], [-sg, .1, 0], w.aplaude)); }
+      /* vitoreo: los dos brazos arriba, palmas hacia delante-dentro, puños sueltos (la mano sin dedos propios se deja abierta y relajada) */
+      if (w.vitorea > .01) { const os = Math.sin(t * 9 + p.seed); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n], i) => br(n, [sg * .42, .9, .1], [sg * (.2 + .14 * (i ? os : -os)), .97, .08], [-sg * .35, 0, .9], w.vitorea)); }
+      /* saludo: codo bajo y hacia fuera, antebrazo vertical, palma abierta hacia delante; el vaivén sale del codo (el antebrazo oscila) y la muñeca lo sigue con retraso */
+      if (w.saluda > .01) { const sw = Math.sin(t * 8.5 + p.seed), la = Math.sin(t * 8.5 + p.seed - 1);
+        brW('Right', C(-.62, -.4, .38), C(-.2 + .5 * sw, 1, .22), [0, 0, 1], w.saluda, -.05, .15 * la); }
+      if (w.adios > .01) { [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => { const sw = Math.sin(t * 8 + sg + p.seed), la = Math.sin(t * 8 + sg + p.seed - 1); brW(n, C(sg * .62, -.4, .38), C(sg * (.2 + .5 * sw), 1, .22), [0, 0, 1], w.adios, -.05, .15 * la); }); }
+      if (w.cuenta > .01) { const pu = Math.max(0, Math.sin(t * 6.3 + p.seed)); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => br(n, [sg * .4, -.3 + .4 * pu, .7], [sg * .05, .9, .35], [-sg * .25, .1, .95], w.cuenta)); }
+      /* señalar: brazo estirado hacia el objetivo, palma hacia abajo-dentro (sin dedos propios, no se puede cerrar el puño con el índice fuera) */
+      if (w.senala > .01 && p.objetivo) { const o = p.objetivo, h = B.RightArm.getWorldPosition(new T.Vector3()), dd = o.clone().sub(h).normalize(); brW('Right', dd, dd, [.5, -.8, 0], w.senala, 0, 0); }
+      if (w.foto > .01) { br('Right', [-.28, -.15, .95], [.25, .85, .45], [.15, .3, -.95], w.foto); br('Left', [.28, -.2, .95], [-.3, .8, .5], [-.15, .3, -.95], w.foto * .8); }
+      if (w.boton > .01) { const pr = Math.max(0, Math.sin(p.tEst * 5)); br('Right', [-.18, -.62, .78], [-.05, -.55 - .3 * pr, .8], [.15, -1, .15], w.boton); }
+      /* dar la mano: antebrazo hacia delante, palma de canto (pulgar arriba) */
+      if (w.da > .01) { const k = ss(0, .7, p.tEst); br('Right', [-.6 * (1 - k) - .08, .15 + .35 * (1 - k), .2 + .8 * k], [-.1 * (1 - k), .2 + .5 * (1 - k), .95 * k + .2], [1, .25 * (1 - k) , .15], w.da); }
+      if (w.ok > .01) brW('Right', C(-.62, -.4, .38), C(-.15, 1, .2), [0, 0, 1], w.ok, -.12, 0);
+      if (w.cintura > .01) [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => br(n, [sg * .55, -.8, -.05], [-sg * .7, .1, .35], [-sg, -.15, -.2], w.cintura)); }
     /* la cabeza mira a un punto (mundo) sin pasarse de giro */
     function mira(p, o, k) { if (!o || k <= 0) return; const B = p.B, h = (B.Head || B.Neck); if (!h) return; const ph = h.getWorldPosition(V1), d = D.copy(o).sub(ph); const f = cuerpo(p, 0, 0, 1, D2);
       const a1 = Math.atan2(f.x, f.z), a2 = Math.atan2(d.x, d.z); let da = a2 - a1; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU; da = cl(da, -1.1, 1.1) * k;
@@ -525,7 +583,7 @@
     const objetivoVia = new T.Vector3();
     recursos(raiz).then(R0 => { if (estado.fin) return; const nom = ['papa', 'mama', 'hijo', 'abuelo', 'abuela'], alto = [1.5, 1.42, 1.46, 1.45, 1.34];
       FAM = R0.fam.map((g, i) => persona(g, { nombre: nom[i], alto: alto[i] }));
-      const [papa, mama, hijo, abuelo, abuela] = FAM;
+      const [papa, mama, hijo, abuelo, abuela] = FAM; if (window.ORDEBUG) window.ESFAM = FAM;
       pon(mama, PL.embarque[0][0], PL.embarque[0][1], haciaVia + s * .35); pon(hijo, PL.embarque[1][0], PL.embarque[1][1], haciaVia - s * .25);
       pon(abuela, PL.cola[0][0], PL.cola[0][1], Math.PI + s * .5); pon(abuelo, PL.cola[1][0], PL.cola[1][1], Math.PI + s * .3); pon(papa, PL.cola[2][0], PL.cola[2][1], Math.PI);
       /* el pequeño lleva un globo del color del viaje */
@@ -623,6 +681,12 @@
       const d0 = tgt.clone().sub(a0), d = cl(d0.length(), .05, (l1 + l2) * .995), dn = d0.normalize(), x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, l1 * l1 - x * x));
       const pl = polo.clone(); pl.addScaledVector(dn, -pl.dot(dn)).normalize(); const codo = a0.clone().addScaledVector(dn, x).addScaledVector(pl, hh);
       apunta(A, F, codo.clone().sub(a0), w); F.getWorldPosition(f0); apunta(F, Hn, a0.clone().addScaledVector(dn, d).sub(f0), w); }
+    /* igual que ik() pero con el rig nuevo (codo-bisagra, palma orientada) para las personas con p.rg: el operador */
+    function ikO(p, n, tgt, polo, pal, w) { const A = p.B[n + 'Arm'], F = p.B[n + 'ForeArm'], Hn = p.B[n + 'Hand']; if (!A || !F || !Hn || w <= .01) return; if (!p.rg || !p.rg[n]) return ik(A, F, Hn, tgt, polo, w);
+      const a0 = A.getWorldPosition(new T.Vector3()), l1 = a0.distanceTo(F.getWorldPosition(new T.Vector3())), l2 = F.getWorldPosition(new T.Vector3()).distanceTo(Hn.getWorldPosition(new T.Vector3()));
+      const d0 = tgt.clone().sub(a0), d = cl(d0.length(), .05, (l1 + l2) * .995), dn = d0.normalize(), x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+      const pl = polo.clone(); pl.addScaledVector(dn, -pl.dot(dn)).normalize(); const codo = a0.clone().addScaledVector(dn, x).addScaledVector(pl, hh), mano = a0.clone().addScaledVector(dn, d);
+      brazoR(p, n, codo.clone().sub(a0), mano.clone().sub(codo), pal, w); }
     function preparaOP(R0) { if (!OP) return; const ca = ((R0.fam[0] && R0.fam[0].animations) || []).find(c => c.name === 'anda');
       if (ca && OP.mixer) { const c2 = ca.clone(); c2.tracks = c2.tracks.filter(t => !/Hips\.(position|quaternion)/.test(t.name));   /* v50.8 · sin el giro de la cadera del clip: el esqueleto del golfista tiene otra cadera en reposo y lo dejaba tumbado al andar */ OP.ac.anda = OP.mixer.clipAction(c2); OP.ac.anda.play(); OP.ac.anda.setEffectiveWeight(0); }
       AY.bl = creaGlobo(tm.globo); }
@@ -684,8 +748,8 @@
         ik(H.RightArm, H.RightForeArm, H.RightHand, AY.cp2, cuerpo(AY.pm, -.55, -1, .1, V3.clone()), w2); }
       const B = OP.B, wR = ss(pl.uArr - .35, pl.uArr + .25, u) * (1 - ss(uL + .2, uL + .7, u)), w2 = ss(uG0, uG0 + .45, u) * (1 - ss(uG1 - .4, uG1, u));
       OP.raiz.updateMatrixWorld(true);
-      ik(B.RightArm, B.RightForeArm, B.RightHand, AY.cph || E.localToWorld(OFR()), cuerpo(OP, -.55, -1, .1, V3.clone()), wR);
-      if (AY.mando) ik(B.LeftArm, B.LeftForeArm, B.LeftHand, AY.cp2, cuerpo(OP, .55, -1, .1, V3.clone()), w2);
+      ikO(OP, 'Right', AY.cph || E.localToWorld(OFR()), cuerpo(OP, -.55, -1, .1, V3.clone()), cuerpo(OP, 1, .25, .15, new T.Vector3()), wR);
+      if (AY.mando) ikO(OP, 'Left', AY.cp2, cuerpo(OP, .55, -1, .1, V3.clone()), cuerpo(OP, -1, .35, .3, new T.Vector3()), w2);
       const hO = E.worldToLocal(B.LeftHand.getWorldPosition(new T.Vector3())), hM = AY.mando && AY.mando.H.RightHand ? E.worldToLocal(AY.mando.H.RightHand.getWorldPosition(new T.Vector3())) : hO, k = AY.mando ? ss(uG0 + .4, uG0 + .9, u) : 0;
       globoSigue(AY.bl, hO.lerp(hM, k), dt); }
     const M = {
