@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.41
+- OnRide WILD WATERS (integración de las ramas de estación, barca, fila, fauna, cueva y sonido): estación segunda pasada (canal a nivel de agua, cocodrilos nuevos con el saltador de cara, cuerdas trenzadas también en VULKAN y MADMINE, mapa del tesoro con la ruta y la X, detalles y precalentado); barca con interior de tablones y cuadernas, panel de proa nítido y timón apartado de la borda; primera fila por defecto en todos los viajes (ojos más altos y adelantados por vehículo, `INFO[id].ojo`); menos fauna y más lejana, animales con idle, serpientes que nadan y precarga; cueva pirata con esqueletos y capitán y kraken amenazante; sonido: raíles de VULKAN, cadena de MADMINE, chapuzón y cañonazos con la explosión de VULKAN.
+
 ## v52.40
 - VULKAN: la hoguera de la playa suena con TU audio de fogata (amb-antorchas); ballena con salpicadura y chapuzón; bombas de lava al mar con chapuzón; traqueteo común `ORMUNDOS.traqueteo`; clac al despegar y clan-clon al caer del salto; chirrido al descarrilar y erupción al salir del tubo.
 
