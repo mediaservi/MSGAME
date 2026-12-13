@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.33 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.34 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.33)
+## Cambios de la versión actual (v52.34)
 
+- OnRide VULKAN: el salto del tramo cortado se ve venir: la cámara ya no se levanta hacia el techo (mira al hueco y a la otra orilla), cuatro balizas de fuego marcan los bordes del corte y llamaradas lamen el fondo desde 55 m antes. La elección «Primera / Segunda fila» ya no se guarda entre visitas (solo durante la sesión): al entrar siempre empiezas en la primera fila, pegado al volante, salvo que la cambies en el menú
 - OnRide MEVI SKY: mantas, delfines y bancos de peces con animación propia, y vecinos que pasean entre las casas, aplauden al pasar y guirnaldas de bombillas y banderines en los pueblos.
 - OnRide (todos los viajes): la cuenta atrás del semáforo usa un único audio de Josep (3 golpes de cuenta atrás y un ¡YA! largo) en lugar del pitido previo y los pitidos sueltos; luces 3 · 2 · 1 sincronizadas con los golpes y golpes de llegada al entrar en la estación.
 - (v52.31) OnRide MEVI SKY: un zepelín steampunk (latón, cobre, remaches, hélices de madera, engranajes, chimeneas con vapor y faroles), un ornitóptero de madera y lona de alas batientes y un tornillo aéreo con piloto vuelan por el recorrido.

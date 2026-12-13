@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '52.30';
+  const VER = '52.34';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -270,7 +270,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
     S.background = new T.Color(0x000000); S.fog = null;
     let R = null, listo = false, fin = false, t = 0, pausa = true, yaw = 0, cuenta = 0, MV = null, VEH = null, MS = null, OX = 0, SN = null, volMus = null, expo = 1.6, rProp = null, S0E = 0, S1E = 1e9, ISLA = null, enIsla = false, FGO = null, fgK = 0, tFg = 0, tErup = 0, tEA = 6; const UHUMO = { value: .05 }; const fgP = new T.Vector3(), EXPL = [], enLaIsla = s => S0E ? Math.max(cl((S0E - 6 - s) / 16, 0, 1), cl((s - S1E - 2) / 14, 0, 1)) : 0; const soloDentro = [];
     const texs = [], mats = [], geos = [];
-    let TNT = null;   /* v52.25 · el barril de dinamita antes del reventón: { avanza(s, dt, t), explota() } */
+    let TNT = null, GAP = null; const pq2 = { x: 0, y: 0, z: 0, copy(v) { this.x = v.x; this.y = v.y; this.z = v.z; return this; }, addScaledVector(v, k) { this.x += v.x * k; this.y += v.y * k; this.z += v.z * k; return this; } };   /* v52.25 · el barril de dinamita antes del reventón: { avanza(s, dt, t), explota() } */
     /* uniformes compartidos por todos los materiales */
     const UG = { uVis: { value: new T.Vector3() }, uCueva: { value: new T.Matrix4() }, tLuz: { value: null }, uVLo: { value: new T.Vector3() }, uVInv: { value: new T.Vector3(1, 1, 1) }, uNiebla: { value: .011 }, uSol: { value: new T.Vector3(-.45, .74, .5).normalize() }, uLuzK: { value: 1.0 }, uLado: { value: 0 }, uSal: { value: new T.Vector3(0, 0, 1e6) }, uSalN: { value: new T.Vector3(0, 0, 1) }, uFg: { value: new T.Vector4(0, 0, 0, 0) }, tLuz2: { value: null },
       uFaro: { value: new T.Vector3(0, -999, 0) }, uFaroD: { value: new T.Vector3(0, 0, -1) }, uFaroK: { value: 0 }, uExp: { value: expo }, uT: { value: 0 } };
@@ -511,6 +511,16 @@ void main(){vec4 wp=modelMatrix*vec4(position,1.);vec3 p=(uCueva*wp).xyz;vec3 n=
               if (SN && Math.random() < dt * 14) { /* sin sonido propio: el chisporroteo es la capa de chispas */ } },
             explota() { if (volada) return; volada = 1; if (window.ORVULKAN_DEBUG) console.warn('VULKAN · TNT explota'); barril.visible = false; mecha.visible = false; chi.visible = false; if (FGO) { for (let j = 0; j < 9; j++) { pq.copy(barril.position); pq.x += rnd(-.7, .7); pq.y += rnd(-.2, 1.1); pq.z += rnd(-.7, .7); FGO(pq, 3.2 + Math.random() * 3.2, .9 + Math.random() * .6, .5); } } }
           }; } } } catch (e) { console.warn('VULKAN · barril TNT', e); }
+      /* ---------- v52.30 · EL CORTE SE VE VENIR (Josep 13-12: «no se ve el corte ni la rampa antes de saltar»): un lago de lava que brilla en el fondo del hueco, cuatro balizas de fuego en sus bordes y llamaradas que lamen la cueva desde 50 m antes ---------- */
+      try { const sj = R.de('salto')[0]; if (sj) { const g0 = sj.a + 7.5, g1 = sj.b - 5.5, im = ix((g0 + g1) / 2), pc = P[im].clone().addScaledVector(up0, -3.4), Fm = R.F[im];
+          const gl = new T.PlaneGeometry(2.4, g1 - g0 + 1); geos.push(gl); const ml = new T.MeshBasicMaterial({ color: new T.Color(2.4, .62, .06), side: T.DoubleSide }); ml.toneMapped = false; mats.push(ml);
+          const lago = new T.Mesh(gl, ml); lago.frustumCulled = false; lago.position.copy(pc); lago.rotation.order = 'YXZ'; lago.rotation.y = Math.atan2(Fm.x, Fm.z); lago.rotation.x = -Math.PI / 2; /* sin lago de plano: flotaba en el aire junto a la vía (franja amarilla); el fondo ya brilla con las llamaradas */
+          const gb = new T.SphereGeometry(.16, 8, 6); geos.push(gb); const mbz = new T.MeshBasicMaterial({ color: new T.Color(5, 2.2, .5) }); mbz.toneMapped = false; mats.push(mbz); const bal = [];
+          [g0 - .3, g1 + .3].forEach(sv => [-1, 1].forEach(sdd => { const i2 = ix(sv), m = new T.Mesh(gb, mbz); m.frustumCulled = false; m.position.copy(P[i2]).addScaledVector(R.L[i2], sdd * .95).addScaledVector(up0, .22); W.add(m); bal.push(m); }));
+          const pg = P[im].clone().addScaledVector(up0, -3.2); let tG = 0, tB = 0;
+          GAP = { avanza(s, dt, t0) { if (s < sj.a - 55 || s > sj.b + 12) { bal.forEach(m => { m.visible = false; }); return; }
+              tB += dt; bal.forEach((m, k) => { m.visible = true; m.scale.setScalar(.7 + .6 * Math.abs(Math.sin(tB * 4.2 + k * 1.7))); });
+              if (FGO && (tG -= dt) <= 0) { tG = .16; for (let j = 0; j < 2; j++) { pq2.copy(pg).addScaledVector(R.F[im], rnd(-(g1 - g0) / 2, (g1 - g0) / 2)).addScaledVector(R.L[im], rnd(-1.6, 1.6)); pq2.y += rnd(0, 1.2); FGO(pq2, 2.4 + Math.random() * 1.6, .8 + Math.random() * .5, .9, .5); } } } }; } } catch (e) { console.warn('VULKAN · hueco del salto', e); }
 
       /* ---------- lava: lago, charca de la cascada, río de la cornisa y la cascada ---------- */
       const lavaM = (flujo, k, viva) => { const m = mat(LAVA_V, LAVA_F, { tC: { value: tLav[0] }, tE: { value: tLav[1] }, uFlujo: { value: new T.Vector2(flujo[0], flujo[1]) }, uK: { value: k || 1 }, uViva: { value: viva || 0 } }); lavaMats.push(m); return m; };
@@ -675,7 +685,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
       pos.copy(R.P[lo]).lerp(R.P[j], f); fw.copy(R.F[lo]).lerp(R.F[j], f).normalize(); up.copy(R.U[lo]).lerp(R.U[j], f).normalize(); sd.crossVectors(fw, up).normalize(); up.crossVectors(sd, fw).normalize();
       let h = 0, x = 0, cab = 0, bal = 0, gui = 0; aire = false; fuera = 0;
       for (let k = 0; k < R.ev.length; k++) { const e = R.ev[k]; if (s < e.a || s > e.b) continue; const u = (s - e.a) / (e.b - e.a);
-        if (e.t === 'salto') { h += e.h * 4 * u * (1 - u); cab += .26 * (1 - 2.3 * u) * ss(0, .08, u) * (1 - ss(.9, 1, u)); bal += .07 * Math.sin(u * TAU); aire = u > .1 && u < .97; }
+        if (e.t === 'salto') { h += e.h * 4 * u * (1 - u); cab += .05 * ss(0, .08, u) * (1 - ss(.08, .22, u)) - .15 * ss(.2, .5, u) * (1 - ss(.82, 1, u));   /* v52.30 · antes la cámara se levantaba .26 rad y solo veía el techo: ahora un cabeceo mínimo al despegar y mirada hacia el hueco y la otra orilla */ bal += .07 * Math.sin(u * TAU); aire = u > .1 && u < .97; }
         else if (e.t === 'botes') { const w = Math.abs(Math.sin(u * Math.PI * 3)) * Math.pow(1 - u, 1.6); h += e.h * w; cab += .06 * Math.sin(u * Math.PI * 6) * (1 - u); bal += .03 * Math.sin(u * Math.PI * 4.3) * (1 - u); }
         else if (e.t === 'descarrila') { const a = ss(0, .14, u) * (1 - ss(.86, 1, u)); fuera = a; x += e.x * a; const sr = s * 1.9, sg = e.x < 0 ? -1 : 1; h += a * (-.2 + .10 * Math.abs(Math.sin(sr)) + .06 * Math.abs(Math.sin(sr * 2.7 + 1))) + .5 * ss(.86, .93, u) * (1 - ss(.93, 1, u)); bal += sg * a * (.13 + .07 * Math.sin(sr * 1.3)); cab += a * .045 * Math.sin(sr * 3.1); gui += sg * (ss(0, .1, u) * (1 - ss(.1, .3, u)) - ss(.78, .9, u) * (1 - ss(.9, 1, u))) * .22; }
         else if (e.t === 'freno') { sacude = Math.max(sacude, .5 * (1 - u)); }
@@ -704,7 +714,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         if (FGO && !pausa) { for (let k = 0; k < EXPL.length; k++) { const e = EXPL[k]; if (e.hecho || st.s < e.s || st.s > e.s + 30) continue; e.hecho = 1;
             if (e.tipo === 'geiser') { const H = (pos.y - e.p.y + 7) / 13; for (let j = 0; j < 14; j++) { v1.copy(e.p); v1.x += rnd(-1.4, 1.4) * (1 + j * .12); v1.z += rnd(-1.4, 1.4) * (1 + j * .12); v1.y += j * H; FGO(v1, (7.5 - j * .22) * e.k, 1.3 + j * .09, .6 + j * .06); } tiembla = Math.min(1.2, tiembla + .45); if (SN) { SN.bum(1.5 * e.k, [e.p.x, e.p.y, e.p.z], 70); SN.golpe({ p: [e.p.x, e.p.y + 4, e.p.z], vol: 1.2, f: 900, f2: 200, dur: 1.3, ref: 14, tipo: 'lowpass' }); } }
             else { for (let j = 0; j < 4; j++) { v1.copy(e.p); v1.x += rnd(-.8, .8); v1.y += rnd(-.6, .9); v1.z += rnd(-.8, .8); FGO(v1, (3.8 + j * .8) * e.k, .6 + j * .12, .5); } tiembla = Math.min(1.2, tiembla + .3); if (SN) SN.bum(1.2 * e.k, [e.p.x, e.p.y, e.p.z], 95); chispa(10, (Math.random() < .5 ? -1 : 1) * .5, -.6, 1.2); } }
-          if (TNT && !pausa) TNT.avanza(st.s, dt, T0);
+          if (TNT && !pausa) TNT.avanza(st.s, dt, T0); if (GAP && !pausa) GAP.avanza(st.s, dt, T0);
           const ex = R.de('explosion')[0], lan = R.de('lanza')[0];
           if (ex) { if (st.s > ex.a - 34 && st.s < ex.a) { tiembla = Math.max(tiembla, .1 + .55 * ss(ex.a - 34, ex.a, st.s)); if (SN && Math.random() < dt * 2.2) SN.golpe({ p: [pos.x + rnd(-6, 6), pos.y - 2, pos.z + rnd(-6, 6)], vol: .8, f: 130, dur: .9, grave: 1, tipo: 'lowpass', ref: 6 }); }
             if (st.s >= ex.a && !EVS.expl) { EVS.expl = 1; tiembla = 1.2; flash = 1; if (TNT) TNT.explota(); if (MV) MV.gesto('sorpresa'); const b = v2.copy(pos).addScaledVector(fw, -11); for (let j = 0; j < 12; j++) { v1.copy(b).addScaledVector(fw, -j * 1.3); v1.x += rnd(-2.4, 2.4); v1.y += rnd(-1.2, 2.2); v1.z += rnd(-2.4, 2.4); FGO(v1, 5 + Math.random() * 4, .9 + Math.random() * .7, .25); }
