@@ -1,7 +1,19 @@
 # MSGAME · historial de cambios
 
+## v52.18
+- CYBERTRIP: los aerocoches de escolta ya no se juntan ni desaparecen: van a tu lado y, al final de la bajada, se marchan en formación en V (carriles propios) y suben hasta perderse por el horizonte de la ciudad
+
+## v52.17
+OnRide MADMINE (BETA): cadena del ascensor y su «clac» mucho más bajos (música ~17 dB por encima de los efectos); los topos suenan todos al pasar (radio mayor, voz propia cada uno); caballetes y vigas pegados a las traviesas (el raíl ya no flota); el cartucho encendido pasa en arco por un lado y más alto y lejos de la cara, con sonido de mecha con panorama más abierto; el monstruo marino ya no sigue a la vagoneta: nada desde lejos hacia ti, sin parpadeo; pistoleros del Oeste de tres tipos (bandido, malo y Annie) con tintes, tamaños y giros distintos; nueve topos más armados a la derecha; los disparos suenan más fuertes y con eco en la galería.
+
+## v52.16
+OnRide VULKAN: cangrejos rehechos con malla suave y color por vértice (caparazón, ojos en pedúnculo, ocho patas y dos pinzas que se abren y cierran), más grandes y junto a la vía; se vuelven de cara a ti y se apartan de lado al pasar. Mariposas repartidas: una cada 16 m a trechos, con huecos (antes 132 en el recorrido). Sonido: el rodar sobre la vía es ahora el de dos trenes reales que se mezclan con la velocidad, la carreta descarrilada suena sobre grava, el río de lava suena donde hay lava (y en el volcán), y las explosiones del volcán usan los FX reales (la de la carreta que sale despedida, la del falso final y erupciones lejanas al verlo).
+
+## v52.15
+TV SHOW: LETRA A LETRA, LA CLAVE y EL GRAN SHOW suenan con la voz oficial de Mevi (1.380 audios en es, en y ca; 240 definiciones, palabras y frases de la clave, presentaciones de bloque). Sin audio de Mevi (preguntas propias, OpenTDB, frases con nombre) no suena nada: ya no entra la voz del navegador. El catalán deja de estar mudo en estos tres concursos. Créditos de voz como en VERDAD O MENTIRA.
+
 ## v52.14
-- CYBERTRIP: los aerocoches de escolta ya no se juntan ni desaparecen: van a tu lado y, al final de la bajada, se marchan en formación en V (carriles propios) subiendo hasta perderse por el horizonte de la ciudad
+OnRide MADMINE (BETA): la música se oye por encima de los efectos (efectos más bajos y música algo más alta, con un bajón breve de la música solo en la explosión). La explosión de la dinamita ahora se ve y se oye: fogonazo, bola de fuego, humo oscuro que sube, onda de choque, brasas, luz naranja, cámara temblando y un gran BOOM grave con eco y cola. El monstruo acuático de la caverna se rehace con malla suave (caballito de mar de luz: piel azul con puntitos luminosos, cresta y filamentos con la punta encendida, ojos dorados) y asoma por el lado izquierdo mirándote. A la salida de la mina, pistoleros del Oeste (los de WESTERN) disparan desde la izquierda; los topos de la derecha llevan fusil o pistola y nos cubren; de vez en cuando una bala furtiva golpea el metal de la vagoneta con chispas y rebote sonoro.
 
 ## v52.13
 - CYBERTRIP: el dragón ahora es un DRAGÓN DE DRONES (≈1.700 puntos de luz en una sola llamada): se ve serpentear desde lejos sobre la plaza, baja hacia ti con la boca abierta y se deshace en luces que se separan, con zumbido de enjambre y soplo al romperse
