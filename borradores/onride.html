@@ -235,7 +235,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
     <script>document.addEventListener('DOMContentLoaded',function(){var box=document.getElementById('filaSel');if(!box||!window.ORMUNDOS||!(ORMUNDOS.dosFilas||[]).length)return;
       var TX={es:['Dónde te sientas','Primera fila','Segunda fila'],en:['Where you sit','Front row','Second row'],ca:['On seus','Primera fila','Segona fila']},q=new URLSearchParams(location.search).get('fila'),f=1;
       try{f=JSON.parse(localStorage.getItem('onride_fila'))==2?2:1;}catch(e){}if(q==='1'||q==='2')f=+q;
-      var pinta=function(){var L=document.documentElement.lang||'es',T=TX[L]||TX.es;ORMUNDOS.fila=f;document.getElementById('filaTx').textContent=T[0];
+      var pinta=function(){var L=document.documentElement.lang||'es',T=TX[L]||TX.es;ORMUNDOS.fila=f;document.getElementById('filaTx').textContent=T[0]+' · '+ORMUNDOS.dosFilas.map(function(k){return k==='volcan'?'VULKAN':k.toUpperCase();}).join(' · ');
         box.querySelectorAll('button').forEach(function(b){var n=+b.dataset.fila;b.textContent=T[n];b.setAttribute('aria-pressed',n===f?'true':'false');});};
       box.addEventListener('click',function(e){var b=e.target.closest('button[data-fila]');if(!b)return;f=+b.dataset.fila;try{localStorage.setItem('onride_fila',JSON.stringify(f));}catch(x){}pinta();});
       new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});box.hidden=false;pinta();});</script>
