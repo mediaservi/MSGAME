@@ -1,5 +1,77 @@
 # MSGAME · historial de cambios
 
+## v52.66
+- MADMINE (beta): revisión del raíl del pozo (v52.65) pasada: gálibo sin invasiones nuevas, revisión de código y seguridad sin fallos. Nuevo arnés fuentes/onride-madmine/galibo-corre.js; el escenario solo se expone con ?prueba=1.
+
+## v52.65
+- MADMINE (beta): el raíl del pozo ya no flota: viga a la pared cada 3 m (antes cada 6 m y ninguna en los 26 m tras el aterrizaje), con otras direcciones o un puntal si la recta choca. Nueva comprobación automática de apoyos (fuentes/onride-madmine/apoyos.js): sin hueco de más de 6 m sin soporte.
+
+## v52.64
+- MADMINE (beta): el monstruo acuático va dentro del agua (solo asoma la cabeza, con ondas y salpicaduras) y se ve dos veces: curva izquierda y, bajo la vía, curva derecha. Quitada la campana de MADMINE (escena, estación y sonido).
+
+## v52.63
+- **Comparte con tus amigos**: icono y texto en la lista de todos los juegos (uno por fila), en el menú de cada juego (hueco a la derecha del logo MSGAME) y en AJUSTES. Abre las opciones de compartir del móvil u ordenador (Web Share) y, si no las hay, copia el enlace con el aviso «Enlace copiado». El enlace usa las direcciones que ya existían (`?juego=…`) y añade `&lang=es|en|ca` con el idioma en que se juega; el texto sale en ese idioma. Juego e idioma salen de una tabla cerrada y una lista blanca (nada se copia de la dirección).
+
+## v52.62
+- Sala 3D (Josep 13-12): estanterías TODAS llenas, sin huecos; se repiten juegos y salen variantes con su propia carátula (escenarios de PUNTERÍA, temas de PALOTERAPIA, viajes ONRIDE), sin repetir el mismo juego pegado; los títulos principales siguen en las dos primeras filas.
+
+## v52.60
+- Carátulas de ONRIDE LAB de la sala (las 7, con y sin BETA): rehechas desde los carteles vigentes, con la placa de acero ONRIDE (5 llevaban todavía la pastilla vieja) y el logo ONRIDE grande a cada lado, girado hacia dentro (izquierdo y derecho invertidos), sin tapar el arte.
+
+## v52.59
+- CYBERTRIP · montaje de drones reencuadrado: formas un 25 % mayores que siguen la bajada y quedan centradas en pantalla, cubo de aristas (sin caras borrosas), cola del dragón sin amontonarse.
+
+## v52.58
+- Mevi recomienda: al acabar, el cartucho que estaba sobre el monitor (o en la mano si venía de la caja) se evapora en píxeles —la misma evaporación digital de cuando se expulsa un cartucho— y los píxeles vuelan hacia su hueco de la estantería (donde se recompone la caja) o hacia la caja de cartón. Si lo llevaba en la mano desde la estantería, lo devuelve a su balda. Los juegos sin estantería salen de la caja de cartón: sobre el monitor si Mevi está detrás de la mesa, y en la mano si está delante.
+
+## v52.57
+- **OnRide MADMINE (BETA)**: el monstruo del agua hace dos apariciones (sube desde el fondo en la primera curva a la izquierda y cruza por debajo de la vía en la curva a la derecha), más grande y visible; los topos de la derecha ya no llevan rifles: tensan el arco o lanzan hachas de verdad contra los pistoleros, a los que miran de frente; el resto de topos se giran hacia la vagoneta; los pistoleros del Oeste son 9 aspectos distintos (3 personajes × 3 colores de ropa) y reaccionan al ser alcanzados; los disparos usan la grabación real del juego WESTERN, con eco y panorama, y los arcos y hachas los sonidos de HACHAS Y ARCO.
+
+## v52.56
+- **HOLIDAY WORLD (BETA)**: arreglos de la revisión: la puerta visitada se cierra al volver por el ascensor, la parada del pergamino tiene tope y se corrige la URL de las escenas.
+
+## v52.55
+- CYBERTRIP · montaje de drones: en la bajada, ~1.300 luces forman en el cielo una esfera, una doble hélice y un cubo (con transformación), se funden en el dragón, que zigzaguea hacia ti; 4,4 s antes del club se separa en drones de colores que suben y se pierden en el cielo. Dragón más grande y puntos más visibles
+
+## v52.54
+- **HOLIDAY WORLD (BETA)**: la explicación de cada fiesta sale **en el túnel** (el caldero se detiene ante el pergamino mientras suena la voz, y al entrar en el mundo ya no se explica nada); niebla del color del portal al abrirse la puerta; túneles sin los cuatro arcos de oro cruzados; el decorado se carga con versión para no ver copias viejas.
+
+## v52.53
+- Mevi y los juegos de estantería: si el juego recomendado está en una estantería, alterna tres variantes: (1) lo coge de su balda (queda el hueco vacío) y lo pone sobre el monitor; (2) lo coge y lo lleva en la mano a un lado de la consola, con halo y pulsable; (3) lo señala en la estantería con una mano de tres dedos (nunca uno) que toca la caja, con halo, y se puede elegir pulsándola. Si no está en la estantería, lo saca de la caja de cartón (v52.51).
+
+## v52.52
+- Sala 3D: el zócalo y el fondo de las baldas pasan a la misma madera maciza y con veta que el resto de la estantería (antes un marrón plano y un fondo más claro, tono pastel). Solo color/material; la geometría no cambia.
+
+## v52.51
+- Sala: caja de cartón con cartuchos en el suelo, detrás de la mesa (se ve por el hueco de debajo del tablero). Mevi saca de ella el cartucho que recomienda: variante «monitor» (desde detrás de la mesa lo pasa a su mano y lo deja sobre el monitor junto al cubo, y al acabar lo recoge y lo guarda) y variante «manos» (lo lleva en la mano, a un lado de la consola, con el halo; se puede elegir pulsándolo). Alternan en cada recomendación. El cartucho en la mano se pinta por delante de Mevi.
+
+## v52.50
+- Sala 3D: las estanterías empiezan más arriba y las baldas tienen más aire (paso 0,34 en vez de 0,31 entre filas, columnas más separadas); 5 filas de juegos y, en la base, un zócalo marrón sin carátulas (ninguna a media altura). Premium = las dos primeras filas de cada lado. Visibles ahora 3 filas por lado.
+
+## v52.49
+- Sala 3D: estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una), sin la cabecera con banda negra y logo (el título ya está en el header). Premium = las dos primeras filas de cada lado (10 + 10): viajes de ONRIDE LAB, SHRINK RALLY y títulos principales; debajo, el resto. Las filas de abajo quedan vacías porque la mesa las tapa. Mesa más estrecha (1,46 → 1,18 m) con casete, mando, lata y teléfono más juntos para tapar menos las carátulas; monitor y consola no cambian de tamaño.
+
+## v52.47
+- OnRide MEVI SKY: se cuela de menos gente. Se quita packs/onride/mevisky/musica/amb-rodadura.m4a (grabación de cabina de avión con pasajeros hablando, detectada en el espectrograma) y la rodadura usa solo el rumor sintético ya existente.
+
+## v52.46
+- MADMINE: la carátula de la estantería de la sala (`juegos/caratulas/onride-madmine[-beta].webp`) llevaba todavía el logotipo de madera; ahora lleva el autorizado de acero con la «I» de cartucho de dinamita y la placa ONRIDE nueva (la misma arte que los carteles de `packs/onride/carteles/` y el logo de los rótulos, que ya eran los buenos).
+
+## v52.45
+- Home: la recomendación de Mevi ya no hace brillar la caja en la estantería: su carátula (la del propio juego o variante recomendada) aparece apoyada sobre el monitor, centrada junto al cubo de Rubik, con destello mientras habla; clicable, abre el juego. Usa las recomendaciones ya grabadas (MEVI_REC/MEVI_TGT), sin regrabar. Un viaje de ONRIDE recomendado sin caja propia abre ese viaje. Arreglo: las chispas del destello fallaban por un comentario que se comía una línea.
+
+## v52.44
+- Sala 3D: reparto PREMIUM de las estanterías. Las dos primeras filas de cada lado (I1–I8 y D1–D8) llevan los títulos principales: los 6 viajes de ONRIDE LAB, SHRINK RALLY y ONRIDE LAB genérica a la izquierda; MEVILAND, WONDERWALK, TV SHOW, EK CHUAH, PUNTERÍA, PALOTERAPIA, ENCESTA y LA FORTUNA a la derecha. Debajo, el resto (PLOP!, DIANA, KRAZYGOLF, LA PARED, TRACA, RUNAS, BOLERA, LUCKY DUCK, GRAFFER, SHATEKI, CITY RUNNER). Posiciones fake (tapadas por mesa, teléfono o Mevi): I13, I15, I16, D13 (DUSTY RUN), D14.
+
+## v52.43
+- WONDERWALK: el vídeo del monitor de la home (`juegos/demo/walk.mp4`) pasa de un prado a un paseo lento por el castillo de la promoción (640×480, 8 s, sin audio). Se deshace la v52.41, que había cambiado otra imagen (`juegos/wonderwalk.webp`).
+
+## v52.42
+- SHRINK RALLY (el viaje que era MICROCOASTER, mismo id interno `microcoaster`): ya sale con su nombre y su carátula aprobada (cocina, camión nº 7, logo ONRIDE metálico, filo dorado) en el menú de OnRide, la tarjeta y el menú de gafas (`packs/onride/carteles/shrinkrally-h/-v.webp`), y en una balda de la sala (`juegos/caratulas/onride-shrinkrally[-beta].webp`), con pegatina BETA (no está en APROBADO). Al elegirla abre el viaje actual (aún la versión anterior: el camión nuevo sigue en otra rama).
+
+## v52.41
+- WONDERWALK: la imagen de fondo de `juegos/wonderwalk.webp` (monitor de Mevi en la sala y pantallas de la bolera) pasa a ser el castillo de la promoción (1920×1080, 87 KB, antes 137 KB). Solo cambia ese archivo, la versión y el caché.
+
 ## v52.40
 - VULKAN: la hoguera de la playa suena con TU audio de fogata (amb-antorchas), colocado en la hoguera; quitado el crepitar sintético. Ballena: salpicadura grande (columna, gotas, onda) y chapuzón grave al salir y al entrar, más cerca del coche. Bombas de lava al mar con chapuzón. Traqueteo común (`ORMUNDOS.traqueteo`, reutilizable en WILD WATERS): los lazos de rodar en banda 300 Hz–3 kHz + clac de junta cada 6 m; los efectos del viaje suben unos 7 dB (de −14 a −7 dB bajo la música). Salto: clac al despegar y clan-clon al caer (fx-clac + fx-rail-enganche de Josep), chirrido al descarrilar y erupción al salir del tubo.
 

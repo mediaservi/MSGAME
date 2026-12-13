@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.40 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.66 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,33 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.40)
+## Cambios de la versión actual (v52.66)
 
+- Comparte con tus amigos: botón con icono y texto en la lista de juegos, en el menú de cada juego y en AJUSTES; abre las opciones de compartir y, si no hay, copia el enlace (con el juego y el idioma).
+- Sala 3D: estanterías llenas, con variantes de carátula y repetidos espaciados; los principales, arriba.
+- (v52.60) Carátulas ONRIDE (v52.60): placa de acero en las 7 y logo ONRIDE grande a los dos lados.- CYBERTRIP (BETA, v52.59): montaje de drones reencuadrado (formas más grandes, centradas en pantalla y en el tramo abierto de la bajada; cubo de aristas nítido).
+- (v52.58) Al acabar la recomendación, el cartucho sobre el monitor se evapora en píxeles hacia su hueco de la estantería o la caja de cartón; el que lleva en la mano desde la estantería lo devuelve a su balda (v52.58).
+
+- OnRide MADMINE (BETA): monstruo con dos apariciones, topos con arco y hachas contra pistoleros variados y disparos reales del juego WESTERN.
+- HOLIDAY WORLD (BETA): arreglos de la revisión (puerta visitada cerrada al volver, tope de la parada del pergamino).
+- (v52.55) - CYBERTRIP (BETA, v52.55): montaje de drones (esfera, hélice, cubo, dragón) y drones de colores que se pierden en el cielo; antes, +25% de velocidad, lluvia y persecución con disparos
+- (v52.54) HOLIDAY WORLD (BETA): pergamino y voz en el túnel con parada, niebla del color del portal y túneles sin arcos cruzados.
+- (v52.53) Si el juego que Mevi recomienda está en una estantería, alterna tres variantes: lo coge de la balda y lo pone sobre el monitor, lo lleva en la mano (con halo, pulsable) o lo señala con una mano de tres dedos sin cogerlo (v52.53).
+
+- CYBERTRIP (BETA, v52.55): montaje de drones y dragón que se deshace en drones de colores
+- Sala 3D: zócalo y fondo de las baldas con la misma madera maciza de la estantería (sin el tono pastel).
+- (v52.51) Mevi saca de una caja de cartón (detrás de la mesa) el cartucho que recomienda: lo deja sobre el monitor o lo lleva en las manos, a un lado de la consola, con halo y pulsable (v52.51).
+
+- (v52.50) Sala 3D: las estanterías empiezan más arriba y las baldas tienen más aire (paso 0,34 en vez de 0,31 entre filas, columnas más separadas); 5 filas de juegos y, en la base, un zócalo marrón sin carátulas (ninguna a media altura). Premium = las dos primeras filas de cada lado. Visibles ahora 3 filas por lado.
+- (v52.49) Sala 3D: estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una), sin la cabecera con banda negra y logo (el título ya está en el header). Premium = las dos primeras filas de cada lado (10 + 10): viajes de ONRIDE LAB, SHRINK RALLY y títulos principales; debajo, el resto. Las filas de abajo quedan vacías porque la mesa las tapa. Mesa más estrecha (1,46 → 1,18 m) con casete, mando, lata y teléfono más juntos para tapar menos las carátulas; monitor y consola no cambian de tamaño.
+- (v52.47) OnRide MEVI SKY: quitado el audio de rodadura que llevaba personas hablando (era una grabación de cabina de avión); la rodadura vuelve a ser el rumor sintético.
+- MADMINE (v52.46): la carátula de la sala ya lleva el logotipo de acero con la «I» de dinamita (antes el de madera).
+
+- Mevi recomienda (v52.45): cuando recomienda un juego, su carátula aparece apoyada encima del monitor, junto al cubo de Rubik, con un destello mientras habla; al pulsarla se abre el juego. Ya no brilla la caja en la estantería, así que puede recomendar juegos que no estén en ella (puesto comodín). Arreglo: las chispas del destello daban error por un comentario mal cerrado.
+- Sala 3D: reparto PREMIUM de las estanterías. Las dos primeras filas de cada lado (I1–I8 y D1–D8) llevan los títulos principales: los 6 viajes de ONRIDE LAB, SHRINK RALLY y ONRIDE LAB genérica a la izquierda; MEVILAND, WONDERWALK, TV SHOW, EK CHUAH, PUNTERÍA, PALOTERAPIA, ENCESTA y LA FORTUNA a la derecha. Debajo, el resto (PLOP!, DIANA, KRAZYGOLF, LA PARED, TRACA, RUNAS, BOLERA, LUCKY DUCK, GRAFFER, SHATEKI, CITY RUNNER). Posiciones fake (tapadas por mesa, teléfono o Mevi): I13, I15, I16, D13 (DUSTY RUN), D14.
+- WONDERWALK (v52.43): el monitor de la home, cuando Mevi lo recomienda, enseña un paseo por el castillo (la misma imagen de la promoción, `juegos/demo/walk.mp4`, 640×480, 8 s, 113 KB) en lugar del prado. La v52.41 (cambio del fondo de la sala) se deshace.
+- SHRINK RALLY (v52.42): el viaje que era MICROCOASTER ya lleva su nombre y su carátula (con BETA) en el menú de OnRide y en una balda de la sala.
+- WONDERWALK (v52.41): en la sala, el monitor donde Mevi presenta el juego enseña un trozo del castillo (la misma imagen de la promoción) en lugar de la carátula desenfocada.
 - VULKAN (v52.40): hoguera con tu audio de fogata (amb-antorchas), ballena con salpicadura y chapuzón, traqueteo audible (módulo común `ORMUNDOS.traqueteo`), clac y clan-clon del salto.
 - (v52.39) Sala 3D: se acabaron las carátulas repetidas en las estanterías (PALOTERAPIA, PUNTERÍA, CITY RUNNER, LA FORTUNA, MEVILAND y SHATEKI aparecen una sola vez). Los huecos pasan a los seis viajes de ONRIDE LAB (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD) con su carátula (juegos/caratulas/onride-<viaje>.webp) y pegatina BETA en los no aprobados (lista OR_APROB en index.html, la misma que APROBADO de onride.html: al aprobar uno, añadirlo en las dos). Al elegir una, el cartucho entra y el viaje se abre directo (?viaje=<id> en borradores/onride.html). Las baldas sobrantes quedan vacías (['-']).
 - (v52.38) OnRide (todos los viajes): la cuenta atrás del semáforo va al doble de velocidad (aprobada por Josep) y la pre-estación pasa de 10 a 7 s (3 golpes + ¡YA!); el ¡YA! se apaga con un fundido al salir para dejar paso a la música.

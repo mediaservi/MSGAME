@@ -345,7 +345,7 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
 if(N){var P=function(o){var c=o===undefined?new N():new N(o);CT.push(c);return c;};P.prototype=N.prototype;window.AudioContext=P;if(window.webkitAudioContext)window.webkitAudioContext=P;}
 if(A0){var Q=function(u){var a=u===undefined?new A0():new A0(u);AU.push(a);return a;};Q.prototype=A0.prototype;window.Audio=Q;}
 window.ORSON={ctx:CT,aud:AU};})();</script>
-<script src="onride-xr.js?v=52.3"></script><script src="onride-mundos.js?v=52.40"></script><script src="onride-vehiculos.js?v=52.12"></script><script src="onride-volcan.js?v=52.40"></script><script src="onride-madmine.js?v=52.17"></script><script src="onride-mevisky.js?v=52.33"></script><script src="onride-wildwaters.js?v=52.3"></script><script src="onride-cybertrip.js?v=52.19"></script><script src="onride-holidayworld.js?v=52.22"></script><script src="onride-microcoaster.js?v=52.1"></script><script src="onride-microcoaster-desayuno.js?v=52.1"></script><script src="onride-microcoaster-taller.js?v=52.1"></script><script src="onride-microcoaster-escritorio.js?v=52.1"></script><script src="onride-musica.js?v=52.40"></script><script src="onride-estacion.js?v=52.39"></script><script src="onride-rendimiento.js?v=47.4"></script>
+<script src="onride-xr.js?v=52.3"></script><script src="onride-mundos.js?v=52.40"></script><script src="onride-vehiculos.js?v=52.12"></script><script src="onride-volcan.js?v=52.40"></script><script src="onride-madmine.js?v=52.66"></script><script src="onride-mevisky.js?v=52.47"></script><script src="onride-wildwaters.js?v=52.3"></script><script src="onride-cybertrip.js?v=52.59"></script><script src="onride-holidayworld.js?v=52.56"></script><script src="onride-microcoaster.js?v=52.42"></script><script src="onride-microcoaster-desayuno.js?v=52.1"></script><script src="onride-microcoaster-taller.js?v=52.1"></script><script src="onride-microcoaster-escritorio.js?v=52.1"></script><script src="onride-musica.js?v=52.56"></script><script src="onride-estacion.js?v=52.64"></script><script src="onride-rendimiento.js?v=47.4"></script>
 
 <script>
 'use strict';
@@ -379,9 +379,9 @@ function pinta(){
 }
 /* la miniatura de un viaje 3D puede llegar como texto (data:) o como lienzo */
 /* v43.6 · carteles oficiales de los viajes propios (pantalla y menú de gafas) */
-const CARTEL={volcan:'vulkan',madmine:'madmine',wildwaters:'wildwaters',cybertrip:'cybertrip',mevisky:'mevisky',holidayworld:'holidayworld'};
+const CARTEL={volcan:'vulkan',madmine:'madmine',wildwaters:'wildwaters',cybertrip:'cybertrip',mevisky:'mevisky',holidayworld:'holidayworld',microcoaster:'shrinkrally'};
 /* v44.9 · dentro del viaje sale el logo de cada atracción en vez del texto (Josep 08-12) */
-const LOGO={...CARTEL,holidayworld:'holidayworld'};
+const LOGO={...CARTEL,holidayworld:'holidayworld'};delete LOGO.microcoaster;   /* v52.42 · SHRINK RALLY aún sin logo suelto: sale el título en texto */
 /* v47.4 · subtítulos de los viajes en español, inglés y catalán (si un viaje cambia el suyo, cámbialo también aquí) */
 const SUBT={volcan:{es:'ATRAVIESA LA ISLA VOLCÁN',en:'CROSS THE VOLCANO ISLAND',ca:'TRAVESSA L\'ILLA VOLCÀ'},madmine:{es:'LA MINA ABANDONADA',en:'THE ABANDONED MINE',ca:'LA MINA ABANDONADA'},wildwaters:{es:'LA GRUTA DEL KRAKEN',en:'THE KRAKEN\'S GROTTO',ca:'LA GRUTA DEL KRAKEN'},
  cybertrip:{es:'LA CIUDAD DE NEÓN',en:'THE NEON CITY',ca:'LA CIUTAT DE NEÓ'},mevisky:{es:'VUELA SOBRE LAS NUBES',en:'FLY ABOVE THE CLOUDS',ca:'VOLA DAMUNT DELS NÚVOLS'},holidayworld:{es:'LA MANSIÓN DE LAS FIESTAS',en:'THE HOLIDAY MANSION',ca:'LA MANSIÓ DE LES FESTES'},

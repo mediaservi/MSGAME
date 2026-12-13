@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '52.17';
+  const VER = '52.66';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.5, delante: 1.7 };
@@ -95,6 +95,7 @@
   }
 
   /* ---------- sonido procedural ---------- */
+  let RAIZ = '../';
   function sonido() { let A; try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } try { A.resume(); } catch (e) {}
     const M = A.createGain(); M.gain.value = .9; M.connect(A.destination);
     const nb = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -183,7 +184,14 @@
       exR(t + .35, 2.8, 'lowpass', 900, 150, .3, .7 * v, .25, -.5); exR(t + .55, 2.8, 'lowpass', 900, 150, .3, .7 * v, .25, .5);   /* eco que vuelve de las paredes */
       for (let k = 0; k < 14; k++) exR(t + .2 + Math.random() * 1.6, .05, 'bandpass', 500 + Math.random() * 1500, 400, 1.5, (.35 + Math.random() * .4) * v, .002, Math.random() * 2 - 1); };    /* piedrecitas */
     /* v52.7 · TIROTEO: disparo (chasquido + cuerpo + retumbo; más apagado cuanto más lejos), rebote metálico de una bala en la vagoneta (campanilla de cuatro parciales + chasquido seco + silbido que se va) y zumbido de bala que pasa */
-    const disparo = (vol, pan, dist) => { const t = A.currentTime + .003, v = (vol || 1) * 2.4, lp = cl(5200 - (dist || 0) * 55, 1300, 5200);
+    /* v52.52 · grabaciones reales: el disparo del juego WESTERN y los sonidos de arco y hacha de HACHAS Y ARCO; si aún no han cargado, suena la síntesis */
+    const MU = {}, MURL = { disparo: 'sonidos/fx_gunshot.mp3', arco: 'packs/diana/fx/arcosuelta.mp3', flecha: 'packs/diana/fx/flecha.mp3', flechaclava: 'packs/diana/fx/flechaclava.mp3', hachavuela: 'packs/diana/fx/hachavuela.mp3', hachaclava: 'packs/diana/fx/hachaclava-1.mp3', hachaclava2: 'packs/diana/fx/hachaclava-2.mp3' };
+    Object.keys(MURL).forEach(k => { try { fetch(RAIZ + MURL[k]).then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(x => { MU[k] = x; }).catch(() => {}); } catch (e) {} });
+    const muestra = (k, vol, pan, rate, lp, eco) => { const b = MU[k]; if (!b || A.state === 'closed') return false; const t = A.currentTime + .005;
+      const una = (dt, v, p, f) => { const s_ = A.createBufferSource(), g = A.createGain(), pn = A.createStereoPanner(), fl = A.createBiquadFilter(); s_.buffer = b; s_.playbackRate.value = rate || 1; fl.type = 'lowpass'; fl.frequency.value = f || 12000; g.gain.value = v; pn.pan.value = cl(p || 0, -1, 1); s_.connect(fl); fl.connect(g); g.connect(pn); pn.connect(A.destination); s_.start(t + dt); };
+      una(0, vol, pan, lp); if (eco) { una(.19, vol * .34, -(pan || 0) * .5, 2600); una(.41, vol * .16, (pan || 0) * .4, 1500); } return true; };
+    const arcoSuelta = (vol, pan) => muestra('arco', 1.3 * (vol || 1), pan, 1, 9000, false), hachaVuela = (vol, pan) => muestra('hachavuela', 1.3 * (vol || 1), pan, 1, 9000, false), clava = (tipo, vol, pan) => muestra(tipo === 'hacha' ? (Math.random() < .5 ? 'hachaclava' : 'hachaclava2') : 'flechaclava', 1.3 * (vol || 1), pan, .96 + Math.random() * .1, 9000, false);
+    const disparo = (vol, pan, dist) => { if (muestra('disparo', 1.8 * (vol || 1), pan, .94 + Math.random() * .12, cl(9000 - (dist || 0) * 90, 1800, 9000), true)) return; const t = A.currentTime + .003, v = (vol || 1) * 2.4, lp = cl(5200 - (dist || 0) * 55, 1300, 5200);
       exR(t, .05, 'highpass', 2200, 2200, .7, 1.0 * v, .0008, pan); exR(t, .24, 'bandpass', lp, 360, .8, 1.5 * v, .001, pan); exR(t + .02, .55, 'lowpass', 520, 110, .5, .8 * v, .004, pan); exT(t, .16, 'triangle', 190, 65, .55 * v, .001, pan);
       exR(t + .21, .4, 'bandpass', 1500, 380, .8, .5 * v, .01, -(pan || 0) * .6); exR(t + .43, .6, 'lowpass', 900, 200, .6, .26 * v, .03, (pan || 0) * .4); };   /* v52.15 · eco que rebota en la galería */
     const rebote = (vol, pan) => { const t = A.currentTime + .003, v = vol || 1; exR(t, .03, 'highpass', 3500, 3500, .7, 1.7 * v, .0006, pan);
@@ -192,7 +200,7 @@
     const silbido = (vol, pan) => { const t = A.currentTime + .003; exT(t, .24, 'sine', 5600, 2400, .3 * (vol || 1), .03, pan); exR(t, .22, 'bandpass', 4800, 2000, 2.5, .22 * (vol || 1), .04, pan); };
     /* v52.3 · rodadura común (ORMUNDOS.rodadura): ruedas de hierro sobre el raíl, juntas, chirrido en curva, gravilla del cañón y tablones de la mina */
     const rodC = window.ORMUNDOS && ORMUNDOS.rodadura ? ORMUNDOS.rodadura(A, M, { tipo: 'metal', nivel: .2, techo: -10 }) : null;
-    return { A, rodC, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, M, .9) : null, aleteo, chillido, mecha, explosion, disparo, rebote, silbido, saltoRampa, saltoDespegue, saltoVuelo, saltoAterriza, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
+    return { A, rodC, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, M, .9) : null, aleteo, chillido, mecha, explosion, disparo, arcoSuelta, hachaVuela, clava, rebote, silbido, saltoRampa, saltoDespegue, saltoVuelo, saltoAterriza, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
 
   /* ---------- acumulador de piezas: muchas cajas, cilindros o mallas en una sola geometría (una llamada de dibujo) ---------- */
   function hazAcum(T) { const pos = [], nor = [], uv = [], idx = [], m4 = new T.Matrix4(), n3 = new T.Matrix3(), v = new T.Vector3(), e = new T.Euler(), q = new T.Quaternion(), s1 = new T.Vector3(1, 1, 1);
@@ -246,7 +254,7 @@
       giraW(H.Neck, q1.setFromAxisAngle(eY, MP.mira * .4)); giraW(H.Head, q1.setFromAxisAngle(eY, MP.mira * .6)); giraW(H.Head, q1.setFromAxisAngle(eX, .16 + MP.cab + MP.inclina * .3)); };
     MP.posa(0); return MP; }
 
-  function monta(S, op) { op = op || {}; const T = THREE, raiz = op.raiz || '../', B = raiz + 'packs/onride/madmine/', q = '?v=' + VER;
+  function monta(S, op) { op = op || {}; const T = THREE, raiz = RAIZ = op.raiz || '../', B = raiz + 'packs/onride/madmine/', q = '?v=' + VER;
     const K = h => { const c = new T.Color(h); return T.sRGBEncoding ? c.convertSRGBToLinear() : c; };
     const W = new T.Group(); W.matrixAutoUpdate = false; W.visible = false; S.add(W); const C = new T.Group(); C.visible = false; S.add(C);   /* ocultos mientras carga */
     const NIEB = { ext: K(0xd6c9bd), mina: K(0x160d15), cav: K(0x0a1630) }, colF = new T.Color();
@@ -416,22 +424,26 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         CAD.add(W); CAD.s0 = (a - 2) * R.paso; CAD.s1 = (b + 2) * R.paso; CAD.sg = a * R.paso; CAD.sh = b * R.paso; }
       /* balasto donde el suelo queda cerca, caballetes donde queda lejos (si no cruzan otro tramo de vía) y ménsulas a la pared en el pozo */
       { const pos = [], uv = [], idx = [], lz = [], col = [], aV = hazAcum(T), POZ = props.pozo, cab = new T.Vector3(), pie = new T.Vector3(), pr = new T.Vector3();
-        const libre = (a, b, i, ex) => { const n = Math.max(4, Math.ceil(a.distanceTo(b) / .3)); ex = ex === undefined ? 30 : ex; for (let k = 0; k <= n; k++) { pr.lerpVectors(a, b, k / n); if (R.galibo(pr, .2, [i - ex, i + ex])) return false; } return true; }; let ult = -9;
-        props.suelo.forEach((gy, j) => { const i = j * 6; if (gy === null || i >= N || sinVia(i)) return; const p = P[i], z = R.zona[i], suelo = z === 3 ? Math.max(gy, R.mar - 3) : gy, h = p.y - .2 - suelo, ld = R.L[i].clone().setY(0).normalize(), l = lzDe(i);
-          if (z === 2 && POZ) {       /* pozo: una viga hasta la pared y su jabalcón */
-            if (j % 2 || (E.vuelo && i * R.paso < E.vuelo.b + 26)) return; /* v52.6 · ni una viga cruza el hueco ni la vía justo tras el aterrizaje */ const out = new T.Vector3(p.x - POZ[0], 0, p.z - POZ[1]), r = out.length(); out.normalize(); const baja = .29 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35, pared = p.clone().addScaledVector(out, 17.2 - r).setY(p.y - baja), a0 = p.clone().addScaledVector(out, -1.0).setY(p.y - baja);
-            if (libre(a0, pared, i, -1) && libre(p.clone().addScaledVector(out, .4).setY(p.y - baja - .12), pared.clone().setY(p.y - 3.4), i, -1)) { aV.viga(a0, pared, .24, .24, 1); aV.viga(p.clone().addScaledVector(out, .4).setY(p.y - baja - .12), pared.clone().setY(p.y - 3.4), .2, .2, 1); } return; }
+        const libre = (a, b, i, ex) => { const n = Math.max(4, Math.ceil(a.distanceTo(b) / .3)); ex = ex === undefined ? 30 : ex; for (let k = 0; k <= n; k++) { pr.lerpVectors(a, b, k / n); if (R.galibo(pr, .2, [i - ex, i + ex])) return false; } return true; }; let ult = -9; const AP = [];   /* v52.65 · registro de apoyos: cada 3 m dice qué sostiene el raíl (balasto, caballete, viga del pozo o nada y por qué); lo lee la comprobación automática */
+        props.suelo.forEach((gy, j) => { const i = j * 6; if (i >= N) return; if (gy === null || sinVia(i)) { AP.push([i, 0, gy === null ? 'sin-suelo' : 'sin-via']); return; } const p = P[i], z = R.zona[i], suelo = z === 3 ? Math.max(gy, R.mar - 3) : gy, h = p.y - .2 - suelo, ld = R.L[i].clone().setY(0).normalize(), l = lzDe(i);
+          if (z === 2 && POZ) {       /* pozo: una viga hasta la pared y su jabalcón cada 3 m; si la recta choca con otro tramo, prueba otras dos direcciones (v52.65: antes saltaba 1 de cada 2 y los 26 m tras el aterrizaje, y el raíl quedaba flotando) */
+            const q = new T.Vector3(p.x - POZ[0], 0, p.z - POZ[1]), r = q.length(), baja = .29 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35; let puesto = false;
+            for (const ang of [0, .45, -.45, .9, -.9]) { if (puesto) break; const c = Math.cos(ang), sn = Math.sin(ang), qn = q.clone().normalize(), out = new T.Vector3(qn.x * c - qn.z * sn, 0, qn.x * sn + qn.z * c), qo = q.dot(out), tt = -qo + Math.sqrt(Math.max(0, qo * qo - r * r + 17.2 * 17.2)), pared = p.clone().addScaledVector(out, tt).setY(p.y - baja), a0 = p.clone().addScaledVector(out, -1.0).setY(p.y - baja);
+              const a1 = p.clone().addScaledVector(out, .4).setY(p.y - baja - .12), pa2 = pared.clone().setY(p.y - 3.4 - Math.abs(ang) * 3);
+              if (libre(a0, pared, i, -1) && libre(a1, pa2, i, -1)) { aV.viga(a0, pared, .24, .24, 1); aV.viga(a1, pa2, .2, .2, 1); puesto = true; } }
+            if (!puesto) { const top = p.clone(); top.y -= baja; const ld2 = R.L[i].clone().setY(0).normalize(); for (const k of [0, 1, -1]) { const t0 = top.clone().addScaledVector(ld2, k * .6), t1 = t0.clone(); t1.y = suelo - .3; if (libre(t0, t1, i)) { aV.viga(t0, t1, .3, .3, 1); puesto = true; break; } } }   /* sin pared libre: un puntal vertical al fondo */
+            AP.push([i, h, puesto ? 'pozo' : 'pozo-no']); return; }
           if (h < 1.5) {              /* balasto: un lomo de grava desde las traviesas hasta el suelo */
-            if (z === 3 || h < -.6) return; const hh = Math.max(.12, h + .25), b0 = pos.length / 3; [[-1.05, 0], [1.05, 0], [1.05 + hh * 1.8, -hh - .1], [-1.05 - hh * 1.8, -hh - .1]].forEach(([x, y], k) => { const v = p.clone().addScaledVector(ld, x); v.y += y - .13; pos.push(v.x, v.y, v.z); { const fk = E.vuelo && s_(i) > E.vuelo.a - 34 && s_(i) < E.vuelo.a + 1 ? .68 : 1; col.push(fk, (k > 1 ? .68 : .9) * fk, (k > 1 ? .52 : .8) * fk); }   /* v52.6 · el balasto antes del salto, menos chillón (la losa naranja lisa) */ uv.push(x * .5, i * R.paso * .5 + (k > 1 ? .37 : 0)); lz.push(l[0], l[1], l[2]); });
+            if (z === 3 || h < -.6) { AP.push([i, h, z === 3 ? 'agua' : 'enterrado']); return; } AP.push([i, h, 'balasto']); const hh = Math.max(.12, h + .25), b0 = pos.length / 3; [[-1.05, 0], [1.05, 0], [1.05 + hh * 1.8, -hh - .1], [-1.05 - hh * 1.8, -hh - .1]].forEach(([x, y], k) => { const v = p.clone().addScaledVector(ld, x); v.y += y - .13; pos.push(v.x, v.y, v.z); { const fk = E.vuelo && s_(i) > E.vuelo.a - 34 && s_(i) < E.vuelo.a + 1 ? .68 : 1; col.push(fk, (k > 1 ? .68 : .9) * fk, (k > 1 ? .52 : .8) * fk); }   /* v52.6 · el balasto antes del salto, menos chillón (la losa naranja lisa) */ uv.push(x * .5, i * R.paso * .5 + (k > 1 ? .37 : 0)); lz.push(l[0], l[1], l[2]); });
             if (ult === j - 1) { const a = b0 - 4; idx.push(a, a + 1, b0, a + 1, b0 + 1, b0, a + 1, a + 2, b0 + 1, a + 2, b0 + 2, b0 + 1, a + 3, a, b0 + 3, a, b0, b0 + 3); } ult = j; return; }
-          if (j % 2 || R.sinVia(s_(i) + 9) || R.sinVia(s_(i) - 9)) return;          /* caballetes cada 6 m: dos pies abiertos, riostras en aspa y travesaños */
+          if (j % 2 || R.sinVia(s_(i) + 9) || R.sinVia(s_(i) - 9)) { AP.push([i, h, j % 2 ? 'cab-salta' : 'cab-cerca-sinvia']); return; }          /* caballetes cada 6 m: dos pies abiertos, riostras en aspa y travesaños */
           const top = p.clone(); top.y -= .29 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35; let hecho = false;
           [-1, 1].forEach(s => { cab.copy(top).addScaledVector(ld, s * .78); pie.copy(top).addScaledVector(ld, s * (.78 + h * .09)); pie.y = suelo - .3; if (!libre(cab, pie, i)) return; aV.viga(cab, pie, .26, .26, 1); hecho = true; });
-          if (hecho) { aV.viga(top.clone().addScaledVector(ld, -1.05), top.clone().addScaledVector(ld, 1.05), .22, .26, 1); for (let y = 3.2; y < h - .6; y += 3.6) { const a = top.clone().addScaledVector(ld, -(.78 + y * .09) - .12), b = top.clone().addScaledVector(ld, .78 + y * .09 + .12); a.y -= y; b.y -= y; if (libre(a, b, i)) aV.viga(a, b, .16, .2, 1);
+          AP.push([i, h, hecho ? 'cab' : 'cab-no']); if (hecho) { aV.viga(top.clone().addScaledVector(ld, -1.05), top.clone().addScaledVector(ld, 1.05), .22, .26, 1); for (let y = 3.2; y < h - .6; y += 3.6) { const a = top.clone().addScaledVector(ld, -(.78 + y * .09) - .12), b = top.clone().addScaledVector(ld, .78 + y * .09 + .12); a.y -= y; b.y -= y; if (libre(a, b, i)) aV.viga(a, b, .16, .2, 1);
               const c = top.clone().addScaledVector(ld, -(.78 + (y - 3.2) * .09)), d = top.clone().addScaledVector(ld, .78 + y * .09); c.y -= y - 3.2 + .3; d.y -= y; if (libre(c, d, i)) aV.viga(c, d, .12, .16, 1); } } });
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aLuz', new T.Float32BufferAttribute(lz, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g);
         const bal = new T.Mesh(g, mGrava); bal.frustumCulled = false; bal.userData.via = 1; W.add(bal);
-        const cabs = aV.malla(std('viga', { luz: [.8, .8, .25] })); cabs.frustumCulled = false; geos.push(cabs.geometry); W.add(cabs); W.userData.caballetes = cabs; }
+        const cabs = aV.malla(std('viga', { luz: [.8, .8, .25] })); cabs.frustumCulled = false; geos.push(cabs.geometry); W.add(cabs); W.userData.caballetes = cabs; W.userData.apoyos = AP; try { (window.ORMUNDOS.madmine || {}).apoyos = AP; if (/[?&]prueba=1/.test(location.search)) window.ORMUNDOS.madmine.mundo = { R, W }; } catch (e) {} }   /* v52.65 · expuestos para las comprobaciones (galibo.js, apoyos.js) */
 
       /* ---------- las escenas (decorado, personajes, historias) ---------- */
       const ctx = { T, W, C, R, E, P, K, VER, B, q, raiz, props, atrezo: atr, topo: tpo, GEMA, GALIBO, OJO, OX, hazAcum: () => hazAcum(T), ilum, std, tex, luzGeo, lzDe, geos, mats, tira, UL, chispa, lamparas, chispaEn,
@@ -533,7 +545,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
           if (SN.fin) SN.fin(t >= R.dur);
           if (SN.rodC) SN.rodC.tick(dt, { v: st.enAsc ? 0 : st.v, s: st.s, fx: R.F[st.lo].x, fz: R.F[st.lo].z, pausa, aire: aire ? 1 : 0, suelo: { grava: st.z === 0 || st.z === 5 ? .9 : st.z === 2 ? .3 : 0, madera: st.z === 1 ? .6 : 0 }, tunel: st.z === 1 || st.z === 4 ? 1 : st.z === 3 ? .8 : st.z === 2 ? .4 : 0 });
           if (!aire && !st.enAsc && Math.floor(st.s / 1.8) !== Math.floor(sAnt / 1.8)) { SN.golpe(.6 + sp * .5, 1700, .06, -.2); setTimeout(() => SN && SN.golpe(.5 + sp * .4, 1500, .06, .2), 1.4 / Math.max(st.v, 1) * 1000); }
-          if (((st.s > E.gemas.a && st.s < E.gemas.b) || wCav > .5) && (tCamp -= dt) < 0) { tCamp = .35 + Math.random() * 1.1; SN.campana(.05 + Math.random() * .05, Math.random() * 2 - 1); }
+          if (((st.s > E.gemas.a && st.s < E.gemas.b) || wCav > .5) && (tCamp -= dt) < 0) { tCamp = .35 + Math.random() * 1.1; }
           if (wExt < .5 && Math.random() < dt * 1.5) SN.gota(.08, Math.random() * 2 - 1); }
         /* frenos: chispas en las ruedas antes del ascensor y al llegar */
         const fr = (st.s > E.freno.a && st.s < E.freno.b - 3) || (st.s > E.llegada.a && st.s < E.llegada.b - 4);

@@ -237,7 +237,7 @@
         cil(.07, .05, .02, lat, .3, 2.11, BZ, cara, 8); cil(.045, .045, .12, mb(0xffc060), .3, 2.04, BZ, cara, 8); cil(.07, .07, .02, lat, .3, 1.97, BZ, cara, 8); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([u, v]) => cil(.006, .006, .14, fe2, .3 + u * .05, 2.04, BZ + v * .05, cara, 4));
         { const f = brillo(0xff9a3a, .45); f.position.set(.3, 2.04, BZ); cara.add(f); fuegos.push(f); }
         tubo(new T.Vector3(-BW / 2, 2.25, BZ), new T.Vector3(-.3, 2.25, BZ), .014, fe2, cara);
-        const cam = new T.Mesh(geo(new T.CylinderGeometry(.04, .1, .13, 12, 1, true)), mm(0xd8a030, { side: T.DoubleSide })); cam.position.set(-.3, 2.17, BZ); cara.add(cam); campana = cam; }   /* campana a la izquierda */
+        }   /* v52.63 · sin campana (Josep: en MADMINE no) */
       else if (e === 'barco') { /* mástil de bambú y madera con vueltas de cuerda, salvavidas y banderín */
         const mad = mm(0x8a5a32), cue = mm(0xd8c08a), lat = mm(0x8a6a28);
         cuerpo({ mBase: mm(0x6a4424), mBase2: mad, mP: mm(0xcfae62), mC: mad, mBand: cue, mBis: lat, mV: mm(0x1fb5c0, D), nb: 12 });
@@ -560,7 +560,7 @@
       /* pitido de cada estilo: corto (k = 0, 1) y largo (k = 2, el ¡YA!) */
       const pita = k => { const t0 = A.currentTime + .01, lar = k === 2, e = tm.estilo;
         if (e === 'tiki') { nota(lar ? 196 : 147, t0, lar ? 1.1 : .35, 'sine', .55, lar ? 98 : 110); nota(lar ? 392 : 294, t0, lar ? .9 : .25, 'triangle', .18); if (lar) nota(262, t0 + .05, 1.2, 'sawtooth', .07, 330); }
-        else if (e === 'mina') campana(lar ? 660 : 880, t0, lar ? 2.2 : .9, lar ? .32 : .22);
+        else if (e === 'mina') { /* sin campana */ }
         else if (e === 'barco') { campana(lar ? 520 : 780, t0, lar ? 2 : .8, .26); if (lar) { nota(110, t0 + .05, 1.4, 'sawtooth', .07); nota(165, t0 + .05, 1.4, 'sawtooth', .05); } }
         else if (e === 'neon') { nota(lar ? 1320 : 880, t0, lar ? .7 : .16, 'square', .1, lar ? 1760 : 0); if (lar) nota(440, t0, .6, 'sawtooth', .08, 1760); }
         else if (e === 'cielo') { const f = lar ? [784, 988, 1175, 1568] : [988]; f.forEach((q, i) => nota(q, t0 + i * .07, lar ? 1 : .5, 'sine', .22)); }
