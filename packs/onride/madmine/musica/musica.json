@@ -440,5 +440,17 @@
    "o": "buzón FX"
   }
  ],
- "creditos": "Pixabay (licencia de contenido de Pixabay)"
+ "creditos": "Pixabay (licencia de contenido de Pixabay)",
+ "llegada": {
+  "lazo": [
+   4.64,
+   41.143
+  ],
+  "f": "durante.m4a",
+  "dur": 41.143,
+  "t": "Pursuit and Escape",
+  "a": "Luis Humanoide",
+  "inicio": 0,
+  "vol": 0.8
+ }
 }

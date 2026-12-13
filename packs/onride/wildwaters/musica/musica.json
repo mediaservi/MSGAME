@@ -228,5 +228,17 @@
    "vol": 0.5
   }
  ],
- "creditos": "Pixabay (licencia de contenido de Pixabay)"
+ "creditos": "Pixabay (licencia de contenido de Pixabay)",
+ "llegada": {
+  "lazo": [
+   55.5795,
+   105.581
+  ],
+  "f": "durante.m4a",
+  "dur": 105.581,
+  "t": "Wild Amazons",
+  "a": "Luminewave",
+  "inicio": 0,
+  "vol": 0.8
+ }
 }
