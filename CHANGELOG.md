@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.27
+- OnRide MEVI SKY: las bases de las islas flotantes se veían como cáscaras huecas (la malla estaba del revés y solo se veía el interior); ahora son roca maciza con costillas verticales, columnas de roca colgando por debajo, raíces y lianas, y las islas grandes tienen una cascada que cae del borde a las nubes.
+
 ## v52.26
 - OnRide (todos los viajes): la música arranca con un reloj propio desde que existe el motor, sin esperar al primer fotograma con el mundo cargando; y los scripts de música y VULKAN llevan versión nueva en la URL (el service worker servía la copia vieja una vez más: de ahí «me sale 52.6» y «la música no suena al empezar»)
 

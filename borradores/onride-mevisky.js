@@ -319,11 +319,36 @@
     const cima = rejilla(T, NA, NR, (a, r) => { const th = a * TAU, b = borde(th), rr = Math.pow(r, .8), x = Math.cos(th) * o.rx * b * rr, z = Math.sin(th) * o.rz * b * rr; return [x, alto(x, z) * (1 - Math.pow(rr, 6)) - 3.2 * Math.pow(rr, 9), z]; }, true, true);
     { const p = cima.attributes.position, uv = cima.attributes.uv, col = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), m = fbm((x + o.x) / 38, (z + o.z) / 38, 91, 3), q = r01(x, z), s = 1 - .35 * ss(.9, 1, q); uv.setXY(i, (x + o.x) / 11, (z + o.z) / 11);
         col[i * 3] = mz(.86, 1.22, m) * s; col[i * 3 + 1] = mz(.9, 1.05, m) * s; col[i * 3 + 2] = mz(.95, .8, m) * s; } cima.setAttribute('color', new T.BufferAttribute(col, 3)); }
-    const D = o.hondo, bajo = rejilla(T, NA, NT, (a, t) => { const th = a * TAU, b = borde(th), n1 = fbm(a * 9, t * 3, o.sem + 5, 3, 9), n2 = fbm(a * 5, .3, o.sem + 9, 2, 5), rad = (1 - .92 * Math.pow(t, 1.5)) * (1 + (n1 - .5) * .5 * Math.sin(Math.PI * Math.min(1, t * 1.15))), k = Math.pow(.9999, 0) * rad;
-        const x0 = Math.cos(th) * o.rx * b, z0 = Math.sin(th) * o.rz * b; return [x0 * k, -3.2 - D * Math.pow(t, .72) * (.72 + n2 * .56) * (t > 0 ? 1 : 0), z0 * k]; }, true, false);
-    { const p = bajo.attributes.position, uv = bajo.attributes.uv, col = new Float32Array(p.count * 3), per = Math.max(4, Math.round((o.rx + o.rz) * Math.PI / 26)), c0 = K(0x9fcf6a), c1 = K(0xfffaf2), c2 = K(0xffe2d6), c3 = K(0xe2c6e8), c = new T.Color();
-      for (let i = 0; i < p.count; i++) { const a = uv.getX(i), t = 1 - uv.getY(i), y = p.getY(i); uv.setXY(i, a * per, y / 26); if (t < .045) c.copy(c0).lerp(c1, t / .045); else if (t < .5) c.copy(c1).lerp(c2, (t - .045) / .455); else c.copy(c2).lerp(c3, (t - .5) / .5); c.multiplyScalar(1.12 - .12 * t); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; } bajo.setAttribute('color', new T.BufferAttribute(col, 3)); }
-    const G = new T.Group(); G.position.set(o.x, o.y, o.z); G.add(new T.Mesh(cima, o.mHierba), new T.Mesh(bajo, o.mRoca)); G.userData = { r01 };
+    /* v52.27 · base MACIZA: cono de roca con costillas verticales, columnas colgantes que sobresalen por debajo, raíces y lianas, y (en las grandes) una cascada; todo en UNA malla con color por vértice */
+    const D = o.hondo, NC = 6 + (o.sem % 4) * 2, RID = [];
+    const pal = (c, t, rid) => { const c0 = K(0x9fcf6a), c1 = K(0xfffaf2), c2 = K(0xffe2d6), c3 = K(0xd6b9e0); if (t < .05) c.copy(c0).lerp(c1, t / .05); else if (t < .5) c.copy(c1).lerp(c2, (t - .05) / .45); else c.copy(c2).lerp(c3, (t - .5) / .5); c.multiplyScalar((1.12 - .14 * t) * (.8 + .34 * rid)); };
+    const bajo = rejilla(T, NA, NT, (a, t) => { const th = a * TAU, b = borde(th), n1 = fbm(a * 9, t * 3, o.sem + 5, 3, 9), n2 = fbm(a * 5, .3, o.sem + 9, 2, 5), n3 = fbm(a * 6, t * 2, o.sem + 3, 2, 6),
+        rid = Math.abs(Math.sin(th * NC / 2 + n3 * 2.4)), sw = Math.sin(Math.PI * Math.min(1, t * 1.2));
+      RID.push(rid); const rad = Math.pow(1 - t, .78) * (1 + (n1 - .5) * .42 * sw + (rid - .5) * .34 * sw);
+      const x0 = Math.cos(th) * o.rx * b, z0 = Math.sin(th) * o.rz * b; return [x0 * rad, -3.2 - D * 1.3 * Math.pow(t, .8) * (.72 + n2 * .56), z0 * rad]; }, true, true);
+    const P = [], U = [], C = [], I = []; let nv = 0;
+    const fusiona = (g, col) => { const p = g.attributes.position, u = g.attributes.uv, ix = g.index.array; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); U.push(u.getX(i), u.getY(i)); col(i, p.getY(i)); } for (let i = 0; i < ix.length; i++) I.push(ix[i] + nv); nv += p.count; };
+    const c = new T.Color(), per = Math.max(4, Math.round((o.rx + o.rz) * Math.PI / 26));
+    { const u = bajo.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * per, bajo.attributes.position.getY(i) / 26); }
+    fusiona(bajo, (i) => { const t = 1 - (i / (NA + 1) | 0) / NT * 0 - 0, j = (i / (NA + 1)) | 0; pal(c, j / NT, RID[i]); C.push(c.r, c.g, c.b); });
+    const rr = semilla(Math.floor(o.sem * 977) + 13), ref = o.rx + o.rz;
+    /* columnas colgantes */
+    const ns = Math.max(2, Math.min(6, Math.round(ref / 55)));
+    for (let k = 0; k < ns; k++) { const th = (k + rr() * .6) / ns * TAU + o.sem, t0 = .22 + rr() * .2, R0 = Math.pow(1 - t0, .78), fr = .4 + rr() * .12, cx = Math.cos(th) * o.rx * R0 * fr, cz = Math.sin(th) * o.rz * R0 * fr, y0 = -3.2 - D * 1.3 * Math.pow(t0, .8) * .9, r0 = Math.min(o.rx, o.rz) * R0 * (.2 + rr() * .08), len = D * (.7 + rr() * .7), sm = rr() * 50, nc = 5 + Math.floor(rr() * 4);
+      const g = rejilla(T, 18, 9, (a, t) => { const q = a * TAU, ri = Math.abs(Math.sin(q * nc / 2 + t * 1.5 + sm)), rd = r0 * Math.pow(1 - t, .7) * (1 + .3 * (ri - .5) + .25 * (fbm(a * 6, t * 3, sm, 2, 6) - .5)) + .25 * (1 - t); return [cx + Math.cos(q) * rd, y0 - len * t, cz + Math.sin(q) * rd * (o.rz / o.rx)]; }, true, true);
+      const ru = g.attributes.uv; for (let i = 0; i < ru.count; i++) ru.setXY(i, ru.getX(i) * Math.max(2, per / 3), ru.getY(i) * len / 26);
+      fusiona(g, (i, y) => { const j = (i / 19) | 0; pal(c, Math.min(1, (-y - 3.2) / (D * 1.3)), .75 + .25 * Math.sin(j * 1.7 + i)); C.push(c.r, c.g, c.b); }); }
+    /* raíces y lianas colgando del borde */
+    const nr = Math.max(5, Math.round(ref / 14));
+    for (let k = 0; k < nr; k++) { const th = rr() * TAU, b = borde(th), x0 = Math.cos(th) * o.rx * b * .95, z0 = Math.sin(th) * o.rz * b * .95, lia = rr() < .6, L = (lia ? 9 + rr() * 16 : 6 + rr() * 9) * (.6 + ref / 220), rw = (lia ? .35 : .5) + rr() * .2, sx = (rr() - .5) * 3, sz = (rr() - .5) * 3, ph = rr() * 6;
+      const g = rejilla(T, 6, 7, (a, t) => { const q = a * TAU, rd = rw * (1 - .8 * t); return [x0 + sx * t + Math.sin(t * 3 + ph) * .7 + Math.cos(q) * rd, -3.4 - L * t, z0 + sz * t + Math.cos(t * 2.4 + ph) * .6 + Math.sin(q) * rd]; }, true, true);
+      fusiona(g, (i) => { const j = (i / 7) | 0; if (lia) c.set(0x6fae4a).multiplyScalar(.85 + .3 * (j / 7)); else c.set(0x8a6a55); C.push(c.r * 1.6, c.g * 1.6, c.b * 1.6); }); }
+    const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.Float32BufferAttribute(P, 3)); bg.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); bg.setAttribute('color', new T.Float32BufferAttribute(C, 3)); bg.setIndex(I); bg.computeVertexNormals();
+    const G = new T.Group(); G.position.set(o.x, o.y, o.z); G.add(new T.Mesh(cima, o.mHierba), new T.Mesh(bg, o.mRoca)); G.userData = { r01 };
+    /* cascada que cae del borde a la nube (solo islas grandes) */
+    if (o.rx > 60) { const th = o.sem * 2.2, b = borde(th), x0 = Math.cos(th) * o.rx * b * .96, z0 = Math.sin(th) * o.rz * b * .96, W = 2.6 + ref / 80, L = D * 1.15, nx = Math.cos(th), nz = Math.sin(th);
+      const cg = rejilla(T, 6, 14, (a, t) => { const w = (a - .5) * W * (1 + t * .8); return [x0 + nx * (t * 2.4 + 1.2) - nz * w, -2.6 - L * t, z0 + nz * (t * 2.4 + 1.2) + nx * w]; }, false, false), cu = cg.attributes.color || null, ccol = new Float32Array(cg.attributes.position.count * 3); for (let i = 0; i < ccol.length; i += 3) { ccol[i] = 1; ccol[i + 1] = .97; ccol[i + 2] = 1; } cg.setAttribute('color', new T.BufferAttribute(ccol, 3));
+      const cm = new T.Mesh(cg, new T.MeshBasicMaterial({ color: 0xf2e6ff, vertexColors: true, transparent: true, opacity: .55, depthWrite: false, side: T.DoubleSide })); cm.renderOrder = 2; G.add(cm); }
     return { g: G, o, r01: (x, z) => r01(x - o.x, z - o.z), alto: (x, z) => { const q = Math.pow(r01(x - o.x, z - o.z), .8); return o.y + alto(x - o.x, z - o.z) * (1 - Math.pow(Math.min(1, q), 6)); } }; }
 
   /* ---------- piezas de animales y edificios ---------- */
