@@ -220,11 +220,11 @@
       for (let i = 0; i < n; i++) { const arriba = rnd() < (o.arriba === undefined ? .35 : o.arriba), x = arriba ? ra(-1.3, 1.3) : (rnd() < .5 ? -1 : 1) * ra(o.x0 || 1.9, o.x1 || 2.5), y = arriba ? ra(o.y2 || 3.6, o.y3 || 4.1) : ra(o.y0 || 1.3, o.y1 || 2.8); B.push({ x, y, d: rnd() * largo, f: rnd() * 9, e: esc * ra(.8, 1.25), ok: null }); }
       /* dentro de la mina: el carril de cada uno no puede meterse en la roca */
       if (o.roca) { const N = Math.ceil((s1 - s0) / 3) + 1; for (const b of B) { b.ok = new Uint8Array(N); for (let j = 0; j < N; j++) { const km = marco(s0 + j * 3), c = pt(km, 0, 1.7, 0), q = pt(km, b.x, b.y, 0), d = q.clone().sub(c), L_ = d.length(); b.ok[j] = rayo(c, d.normalize(), L_ + .55) ? 0 : 1; } } }
-      vive(g, (dt, st, t) => { const sc = k < 0 ? s0 + 4 - (st.s - (s0 - 12)) * k : s1 + largo * .5 - (st.s - (s0 - 12)) * k;   /* k < 0: huyen por delante y los adelantas */
+      vive(g, (dt, st, t) => { const kc = SN() && !st.pausa ? marco(st.s) : null, sc = k < 0 ? s0 + 4 - (st.s - (s0 - 12)) * k : s1 + largo * .5 - (st.s - (s0 - 12)) * k;   /* k < 0: huyen por delante y los adelantas */
         for (let i = 0; i < n; i++) { const b = B[i], s = sc + b.d; let e = b.e; if (s < s0 || s > s1 || (b.ok && !b.ok[Math.round((s - s0) / 3)])) e = 0;
           if (e) { const j = ctx.idx(s), p = P[j], f = R.F[j], fl = Math.hypot(f.x, f.z) || 1, fx = f.x / fl, fz = f.z / fl, x = b.x + .13 * Math.sin(t * 3.1 + b.f), y = b.y + .14 * Math.sin(t * 4.3 + b.f * 2);
             oV.position.set(p.x - fz * x, p.y + y, p.z + fx * x); if (R.galibo(oV.position, e + .12)) e = 0; oV.rotation.set(.1 * Math.sin(t * 5 + b.f), Math.atan2(fx, fz) + (k < 0 ? Math.PI : 0), .35 * Math.sin(t * 2.3 + b.f)); }
-          oV.scale.setScalar(e); oV.updateMatrix(); im.setMatrixAt(i, oV.matrix); } im.instanceMatrix.needsUpdate = true; }); return im; }
+          oV.scale.setScalar(e); if (e && kc) sonaBat(b, oV.position, st, kc, dt); oV.updateMatrix(); im.setMatrixAt(i, oV.matrix); } im.instanceMatrix.needsUpdate = true; }); return im; }
 
     const ESC = { malos: () => malos, topos: TOPOS }; ctx.esc = ESC;
     /* ══════════ 1 · LA ESTACIÓN (salida y llegada: el circuito se cierra aquí) ══════════ */
@@ -245,6 +245,11 @@
       [-2.25, 2.25].forEach(x => { const y = gy(x, -17); A.viga.caja(.3, 4.5 - y, .3, x, (4.5 + y) / 2, -17, 0, 0, 0, 1, M4); A.viga.caja(.16, 1.5, .16, x * .78, 3.85, -17, 0, 0, x > 0 ? .75 : -.75, 1, M4); }); A.viga.caja(5.6, .3, .3, 0, 4.5, -17, 0, 0, 0, 1, M4);
       const car = cartelMina(4.2, 1.05, lz); cuelga(g, car, k, 0, 3.72, -16.8); A.hierro.caja(.03, .3, .03, -1.8, 4.3, -16.8, 0, 0, 0, 1, M4); A.hierro.caja(.03, .3, .03, 1.8, 4.3, -16.8, 0, 0, 0, 1, M4);
       const car2 = cartelMina(3.0, .75, lz); cuelga(g, car2, k, 4.3, 3.9, -1.75); A.viga.caja(3.3, .12, .12, 4.3, 4.32, -1.8, 0, 0, 0, 1, M4); [3, 5.6].forEach(x => A.viga.caja(.1, 1.2, .1, x, 3.75, -1.85, 0, 0, 0, 1, M4));
+    /* v52.5 · sonido de los murciélagos: aleteo (ráfaga de aire de 0,4 s de periodo) y chillido agudo, con el pan según su posición respecto a la vista y el volumen según la distancia */
+    let bBud = 0, bBudT = -1; const sonaBat = (b, pos, st, kc, dt) => { const S = SN(); if (!S || st.pausa || !dt) return; if (bBudT !== st.t) { bBudT = st.t; bBud = 0; } const d = pos.distanceTo(st.pos); if (d > 12) { b.ch = 0; return; }
+      v2.copy(pos).sub(st.pos); const pan = cl(v2.dot(kc.l) / Math.max(1.2, d) * 1.3, -1, 1), gn = 1 / (1 + d * d * .08);
+      b.tf = (b.tf || rnd() * .4) - dt; if (b.tf <= 0 && bBud < 3) { bBud++; b.tf = .4 + rnd() * .06; S.aleteo(gn, pan, 700 + rnd() * 700); }
+      if (d < 6.5 && !b.ch) b.ch = rnd() < .65 ? 1 : 3; if (b.ch === 1) { b.ch = 3; S.chillido(gn, pan); } if (d > 9.5) b.ch = 0; };
       /* depósito de agua a la izquierda */
       { const x = -7.6, z = -7, y0 = gy(x, z), r = 1.75; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => { A.v(pt(k, x + a * 1.5, y0, z + b * 1.5), pt(k, x + a * 1.15, 4.2, z + b * 1.15), .24); A.v(pt(k, x + a * 1.45, y0 + .8, z + b * 1.45), pt(k, x - a * 1.2 * (b ? 0 : 1) + (b ? a * 1.2 : 0), 3.6, z - b * 1.2), .1); });
         A.tabla.caja(3.3, .12, 3.3, x, 4.26, z, 0, 0, 0, 1, M4); const c = new T.CylinderGeometry(r, r * .94, 2.7, 20, 1), te = new T.ConeGeometry(r * 1.12, .9, 20), m = new T.Matrix4();
@@ -359,23 +364,20 @@
         const tp = topo({ lz: NEG, esc: 1.45, pico: true, modo: 'pica' }); tp.position.copy(c).setY(c.y + .04).addScaledVector(k.l, sg * .15); tp.rotation.y = giroY(k, sg * (Math.PI / 2 - .55)); X.g.add(tp);
         const dir = k.l.clone().multiplyScalar(sg).addScaledVector(k.f, .45).normalize(), h = rayo(c.clone().setY(c.y + .9), dir, 8), col = i % 4; let luz = null; if (h && X.gm.pon(h.p, h.n, 1.6, col)) luz = ctx.farol(h.p.clone().addScaledVector(h.n, .5), 2, LUZG[col], s);
         X.L.pon('cubo', c.clone().addScaledVector(k.l, -sg * .45).addScaledVector(k.f, .5).setY(c.y + .04), 0, 1.1, NEG); X.gm.pon(c.clone().addScaledVector(k.l, -sg * .45).addScaledVector(k.f, .5).setY(c.y + .5), UP, .45, col);
-        dinamita(X.Dr, X.Dn, X.pu, c.clone().addScaledVector(k.l, -sg * .5).addScaledVector(k.f, -.6).setY(c.y + .03), rnd() * 6, i % 2 === 1);
-        tp.userData.golpe = () => { const S = SN(); v1.copy(CERO); tp.worldToLocal(v1); const dist = v1.length() * 1.45; if (S && dist < 30) S.pico(.16 * (1 - dist / 30), sg * .7); if (luz) luz.k = 7; }; mineros.push({ luz, s }); });
-      for (let s = E.gemas.b + 6, j = 0; s < DER + 14; s += 7, j++) { const k = marco(s), w = paredes(k), sg = j % 2 ? 1 : -1, d = sg > 0 ? w.r : w.l; if (!d || d.d < 2.3) continue; const p = pt(k, sg * Math.min(d.d - .35, 2.4), 1, ra(-1, 1)), y = suelo(p, 9); if (y === null || R.galibo(p.setY(y + .2), .3)) continue; dinamita(de(s).Dr, de(s).Dn, de(s).pu, p.setY(y), rnd() * 6, j % 3 === 0); }
+        rnd(); if (i % 2 !== 1) rnd();      /* (v52.5: sin el cartucho junto al topo; se gasta lo mismo del azar para que el resto del decorado no cambie de sitio) */
+        tp.userData.golpe = () => { const S = SN(); v1.copy(CERO); tp.worldToLocal(v1); const dist = v1.length() * 1.45; if (S && dist < 30) S.pico(.16 * (1 - dist / 30), sg * .7); if (luz) luz.k = 7; }; mineros.push({ luz, s, tp, sg }); });
+      for (let s = E.gemas.b + 6, j = 0; s < DER + 14; s += 7, j++) { const k = marco(s), w = paredes(k), sg = j % 2 ? 1 : -1, d = sg > 0 ? w.r : w.l; if (!d || d.d < 2.3) continue; const p = pt(k, sg * Math.min(d.d - .35, 2.4), 1, ra(-1, 1)), y = suelo(p, 9); if (y === null || R.galibo(p.setY(y + .2), .3)) continue; dinamita(de(s).Dr, de(s).Dn, null, p.setY(y), rnd() * 6, j % 3 === 0); }
       /* un cartel con el pictograma de las gemas a la entrada de la galería */
       { const s = E.gemas.a - 10, k = marco(s), w = paredes(k), X = de(s); if (w.r && w.r.d > 2.6) { const c = rotulo(1.1, 1.1, (x, a, b) => { madera(x, a, b, '#70502e'); gemaIco(x, a * .5, b * .5, a * .3, hex(GEMA[0])); gemaIco(x, a * .24, b * .68, a * .14, hex(GEMA[1])); gemaIco(x, a * .76, b * .68, a * .14, hex(GEMA[2])); }, NEG); cuelga(X.g, c, k, Math.min(w.r.d - .3, 2.3), 1.9, 0, -.5); X.A.v(pt(k, Math.min(w.r.d - .3, 2.3), 2.4, .06), pt(k, Math.min(w.r.d - .3, 2.3), -1, .06), .1); } }
 
       /* ══════════ 6 · LA DINAMITA Y EL DERRUMBE ══════════ */
-      const SD = DER - 7, kd = marco(SD), wd = paredes(kd), sgD = wd.r && wd.r.d > 3.2 ? 1 : -1, dD = sgD > 0 ? wd.r : wd.l, XD = de(SD); let dina = null, mecha = null, camino = [], BUM_S = SD + 30, luzBum = null;
+      const SD = DER - 7, kd = marco(SD), wd = paredes(kd), sgD = wd.r && wd.r.d > 3.2 ? 1 : -1, dD = sgD > 0 ? wd.r : wd.l, XD = de(SD); let dina = null, luzBum = null; const BOOM_S = E.empuje ? E.empuje.a : DER + 3.3, BUM_S = BOOM_S + 5;   /* v52.5 · BOOM_S: donde estalla el barreno y la explosión empuja la vagoneta (evento `empuje`); BUM_S: los barriles, 5 m más allá */
       { const x0 = sgD * 1.72, x1 = sgD * Math.min((dD ? dD.d : 3.2) - .4, 3.4), c = tarima(XD.A, kd, Math.min(x0, x1), Math.max(x0, x1), -.8, .8);
         if (c) { dina = topo({ lz: NEG, casco: 0xd8452e, panuelo: 0xf2c230, esc: 1.5, modo: 'palanca' }); dina.position.copy(c).setY(c.y + .04).addScaledVector(k_(kd), 0); dina.rotation.y = giroY(kd, -sgD * .5 + Math.PI); XD.g.add(dina);
           /* el detonador: caja roja con su émbolo en T */
           const caja = new T.Group(), m = mat(null, NEG, { color: K(0xb5301e), rug: .7 }), cj = new T.Mesh(new T.BoxGeometry(.42, .36, .32), m), em = new T.Group(), vg = new T.Mesh(new T.CylinderGeometry(.022, .022, .4, 8), HIERRO(NEG)), as = new T.Mesh(new T.CylinderGeometry(.03, .03, .36, 8), mat('viga', NEG)); as.rotation.z = Math.PI / 2; as.position.y = .2; em.add(vg, as); em.position.y = .34; cj.position.y = .18; caja.add(cj, em);
           caja.position.copy(dina.position).addScaledVector(kd.f, .55); caja.rotation.y = giroY(kd, 0); XD.g.add(caja); dina.userData.embolo = em; }
-        /* la mecha corre por la pared hasta el barreno */
-        for (let s = SD + 1; s <= BUM_S; s += 1.5) { const k = marco(s), h = rayo(pt(k, 0, .9, 0), k.l.clone().multiplyScalar(sgD), 10); if (h) camino.push(h.p.clone().addScaledVector(h.n, .12)); }
-        mecha = new T.Sprite(new T.SpriteMaterial({ map: texB, color: 0xffc060, blending: T.AdditiveBlending, depthWrite: false, fog: false })); mecha.scale.setScalar(.7); mecha.visible = false; XD.g.parent.add(mecha); ctx.mats.push(mecha.material);
-        const pb = camino.length ? camino[camino.length - 1] : pt(BUM_S, sgD * 2.5, 1, 0); luzBum = ctx.farol(pb, 0, [1, .7, .35], BUM_S); luzBum.fijo = true;
+        const pb = pt(BUM_S, sgD * 2.5, 1, 0); luzBum = ctx.farol(pb, 0, [1, .7, .35], BUM_S); luzBum.fijo = true;
         /* barriles de pólvora junto al barreno */
         const kb = marco(BUM_S), X = de(BUM_S); [0, .8, -.7].forEach((dz, i) => { const p = pt(kb, sgD * (2.3 + i * .25), 1, dz), y = suelo(p, 8); if (y !== null) X.L.pon('barril', p.setY(y), i, .9, NEG); }); }
       function k_(k) { return k.f; }
@@ -394,18 +396,52 @@
       { const X = de(S_B), sv = R.sinvia[0], h = ctx.hazAcum(); [[sv[0], 1], [sv[1], -1]].forEach(([s, dir]) => { const hr = dir > 0 && E.vuelo ? E.vuelo.hr : 0;   /* v52.2 · el raíl del despegue está sobre la rampa */
         [-.55, .55].forEach((x, j) => { let a = ctx.en(s, x, .07 + hr, 0); for (let i = 1; i <= 5; i++) { const b = ctx.en(s + dir * i * .42, x + (j ? .09 : -.12) * i * i * .2, .07 + hr - i * i * (hr ? .05 : .04), 0); h.tubo(a, b, .055, 6); a = b; } }); }); const m = h.malla(HIERRO(NEG)); m.userData.via = 1; X.g.add(m); }
       secc.forEach(X => { [[X.Rk, mat('roca', NEG, { color: K(0xb89a8c) })], [X.Cu, CUERDA(NEG)], [X.Dr, ROJO_D(NEG)], [X.Dn, NEGRO_D(NEG)]].forEach(([a, mt]) => { if (!a.n) return; const x = a.malla(mt); x.geometry.computeBoundingSphere(); X.g.add(x); }); X.L.cierra(); X.A.cierra(); X.pu.cierra(); X.ph.cierra(); X.gm.cierra(); });
-      /* la secuencia: el topo baja el émbolo cuando pasas, la mecha corre por la pared y el barreno revienta por delante */
-      let fase = 0, tF = 0, flash = 0; const gT = tramo(S_A - 60, S_B + 40);
-      vive(gT, (dt, st, t) => { mineros.forEach(m => { if (m.luz) m.luz.k += (2 - m.luz.k) * Math.min(1, dt * 6); });
-        const S = SN(); if (S) S.pon(S.derr, st.s > BUM_S - 6 && st.s < S_B + 6 && fase >= 2 ? .5 : 0);
-        if (st.s < SD - 30) { fase = 0; tF = 0; if (mecha) mecha.visible = false; if (dina) { dina.userData.tira = 0; dina.userData.embolo.position.y = .34; } if (luzBum) luzBum.k = 0; return; }
-        if (fase === 0 && st.s > SD - 13) { fase = 1; tF = 0; }
-        if (fase >= 1) { tF += st.pausa ? 0 : dt; const u = cl(tF / .35, 0, 1); if (dina) { dina.userData.tira = u; dina.userData.embolo.position.y = .34 - .2 * u; if (fase === 1 && u >= 1 && tF < .5 && S && !dina.userData.clic) { dina.userData.clic = 1; S.golpe(.3, 900, .08, sgD * .6); } }
-          if (fase === 1 && camino.length > 1) { const dur = 1.9, v = cl((tF - .35) / dur, 0, 1), f = v * (camino.length - 1), i = Math.min(camino.length - 2, Math.floor(f)); mecha.visible = tF > .35; mecha.position.lerpVectors(camino[i], camino[i + 1], f - i); mecha.scale.setScalar(.5 + .3 * Math.sin(t * 40)); if (S && Math.random() < dt * 25) S.golpe(.05, 6000, .04, sgD * .5);
-            if (v >= 1) { fase = 2; flash = 1; mecha.visible = false; if (S) { S.bum(1); S.golpe(.6, 300, .9, sgD * .4); } ctx.chispa(90, 0, -3, 1, true); ctx.chispa(40, sgD * 1.5, -4, 2); } }
-          else if (fase === 1 && tF > 2.2) { fase = 2; flash = 1; if (S) S.bum(1); } }
-        if (fase >= 2) { flash = Math.max(0, flash - dt * 1.4); if (luzBum) luzBum.k = 90 * flash * flash; if (!st.pausa && st.s < S_B && Math.random() < dt * 5) ctx.chispa(8, 0, -2, 1, true); }
-        if (dina && st.s < SD - 13) dina.userData.clic = 0; });
+      /* v52.5 · LA DINAMITA EN CADENA: UN solo cartucho viaja de topo en topo. El primero lo tiene con la mecha recién encendida y se lo lanza al siguiente POR ENCIMA de tu cabeza (parábola que pasa a un palmo de la cara, delante del asiento);
+         el siguiente lo atrapa en la mano y se lo pasa al otro, y así por la galería de las gemas (los topos están a ambos lados). La mecha se acorta y la chispa crece con el avance. El último topo lo lanza hacia los barriles, donde se pierde de vista,
+         y un instante después estalla el barreno (evento `empuje`): golpe grave con armónicos, luz naranja, polvo, sacudida y el empujón que acelera la vagoneta (la V de ruta.json). Todo va por la posición en la vía (st.s): sigue al reloj, a la pausa y al «otra vez». */
+      let flash = 0, boom = false; const gT = tramo(S_A - 60, S_B + 40), kb2 = marco(BUM_S);
+      const nodos = mineros.filter(m => m.tp).sort((a, b) => a.s - b.s).map(m => ({ tp: m.tp, s: m.s })); if (dina) nodos.push({ tp: dina, s: SD });
+      const BARRIL = pt(kb2, sgD * 2.3, 1.05, 0), tmpM = new T.Matrix4(), tmpV = new T.Vector3();
+      /* la mano libre (izquierda) del topo en el espacio del mundo; si el esqueleto aún no se ha dibujado, a la altura del pecho */
+      const manoW = (n, out) => { const tp = n.tp, d = tp.userData; if (d.mi && d.mi.matrixWorld) { tmpM.copy(tp.matrixWorld).invert().multiply(d.mi.matrixWorld); out.setFromMatrixPosition(tmpM).applyMatrix4(tp.matrix); } else out.copy(tp.position); if (out.distanceTo(tp.position) > 1.6 || out.distanceTo(tp.position) < .02) out.copy(tp.position).y += .75 * tp.scale.y; return out; };
+      const legs = []; for (let i = 0; i + 1 < nodos.length; i++) { const sA = nodos[i].s - 2, sB = Math.min(nodos[i + 1].s - 4, sA + 14); legs.push({ a: nodos[i], b: nodos[i + 1], sA, sB, M: pt(marco((sA + sB) / 2), ctx.OX, ctx.OJO + .3, -.9) }); }
+      if (nodos.length) legs.push({ a: nodos[nodos.length - 1], b: { fijo: BARRIL }, sA: SD + 1, sB: SD + 7.5, M: null });
+      const S_LIT = nodos.length ? nodos[0].s - 17 : SD - 20, S_VIS = SD + 7.5;
+      /* el cartucho: barra roja con tapas negras, mecha (se acorta) y chispa con su luz; una estela de chispitas */
+      const cart = new T.Group(), cuerpo = new T.Mesh(new T.CylinderGeometry(.045, .045, .3, 10), ROJO_D(NEG)), tp1 = new T.Mesh(new T.CylinderGeometry(.049, .049, .03, 10), NEGRO_D(NEG)), tp2 = tp1.clone(), mecha = new T.Mesh(new T.CylinderGeometry(.011, .011, 1, 5), CUERDA(NEG)),
+        chisp = new T.Sprite(new T.SpriteMaterial({ map: texB, color: 0xffc060, blending: T.AdditiveBlending, depthWrite: false, fog: false })), estela = [];
+      tp1.position.y = .135; tp2.position.y = -.135; cart.add(cuerpo, tp1, tp2, mecha, chisp); cart.scale.setScalar(1.35); cart.visible = false; cart.frustumCulled = false; W.add(cart); ctx.mats.push(chisp.material);
+      for (let i = 0; i < 6; i++) { const e = new T.Sprite(new T.SpriteMaterial({ map: texB, color: 0xff9a40, blending: T.AdditiveBlending, depthWrite: false, fog: false, transparent: true })); e.visible = false; W.add(e); estela.push({ e, p: new T.Vector3(), t: -9 }); ctx.mats.push(e.material); }
+      const luzC = ctx.farol(new T.Vector3(), 0, [1, .62, .3], SD), pa = new T.Vector3(), pb2 = new T.Vector3(), pm = new T.Vector3(), cp = new T.Vector3(), cpAnt = new T.Vector3();
+      let dAnt = 0, tEst = 0, sonando = false;
+      const lag = (u, A_, M_, B_, o) => { const k0 = (1 - u) * (1 - 2 * u), k1 = 4 * u * (1 - u), k2 = u * (2 * u - 1); return o.set(0, 0, 0).addScaledVector(A_, k0).addScaledVector(M_, k1).addScaledVector(B_, k2); };
+      vive(gT, (dt, st, t) => { const S = SN(), s = st.s; flash = Math.max(0, flash - dt * 1.4);
+        if (S) S.pon(S.derr, s > BOOM_S - 6 && s < S_B + 6 && boom ? .5 : 0);
+        if (s < S_LIT - 4) { boom = false; flash = 0; if (dina) { dina.userData.tira = 0; dina.userData.embolo.position.y = .34; dina.userData.clic = 0; } if (luzBum) luzBum.k = 0; }
+        nodos.forEach(n => { n.tp.userData.cartucho = 0; });
+        const ve = s > S_LIT && s < S_VIS && !boom; let pos = null, rot = 0;
+        if (ve && nodos.length) {
+          const leg = legs.find(l => s >= l.sA && s <= l.sB);
+          if (leg) { const u = (s - leg.sA) / (leg.sB - leg.sA); manoW(leg.a, pa); if (leg.b.fijo) pb2.copy(leg.b.fijo); else manoW(leg.b, pb2); if (leg.M) pm.copy(leg.M); else pm.lerpVectors(pa, pb2, .5).y += 1.5;
+            lag(u, pa, pm, pb2, cp); pos = cp; rot = u * 11; leg.a.tp.userData.cartucho = u < .4 ? 'lanza' : 0; if (!leg.b.fijo) leg.b.tp.userData.cartucho = u > .6 ? 'recibe' : 0; }
+          else { let h = nodos[0]; for (let i = 0; i < legs.length; i++) if (s > legs[i].sB && legs[i].b.tp) h = legs[i].b; manoW(h, cp); pos = cp; h.tp.userData.cartucho = 'tiene'; rot = .25 * Math.sin(t * 2); } }
+        if (pos) {
+          const p = cl((s - S_LIT) / (BOOM_S - S_LIT), 0, 1), L = lerp(.3, .03, p), fl = .75 + .25 * Math.sin(t * 47) * Math.sin(t * 31 + 1);
+          cart.position.copy(pos); cart.rotation.set(rot * .6, rot, .35 * Math.sin(rot * .5) + .3); cart.visible = true; mecha.scale.y = L; mecha.position.y = .15 + L / 2; chisp.position.y = .15 + L; chisp.scale.setScalar((.2 + .3 * p) * (.7 + .6 * fl) / 1.35);
+          luzC.p.copy(cart.position).y += (.15 + L) * 1.35; luzC.k = 1.4 + 5 * p + 1.6 * fl; luzC.s = s;
+          /* estela de chispitas */
+          if (!st.pausa) tEst -= dt; if (tEst <= 0) { tEst = .035; const e = estela.reduce((a, b) => a.t < b.t ? a : b); e.p.copy(luzC.p).add(tmpV.set(ra(-.05, .05), ra(-.03, .05), ra(-.05, .05))); e.t = t; }
+          estela.forEach(e => { const ed = t - e.t; e.e.visible = ed >= 0 && ed < .3; if (e.e.visible) { e.e.position.copy(e.p).y -= ed * .5; e.e.scale.setScalar(.07 * (1 - ed / .3) * (.6 + .8 * p)); e.e.material.opacity = 1 - ed / .3; } });
+          /* sonido: crepitar espacial con Doppler */
+          if (S && !st.pausa) { const d = luzC.p.distanceTo(st.pos), vr = dt > 1e-4 ? (dAnt - d) / dt : 0; dAnt = d; v2.copy(luzC.p).sub(st.pos); const kc = marco(s), pan = cl(v2.dot(kc.l) / Math.max(1, d) * 1.2, -1, 1), g = Math.min(1.6, 3 * (.35 + .7 * p) / (1 + d * d * .05)); S.mecha(g, pan, cl(1 + vr * .02, .7, 1.45), 3600 + 2600 * p + vr * 90); sonando = true; }
+          else if (S && sonando) { S.mecha(0, 0, 1, 4000); sonando = false; }
+        } else { cart.visible = false; estela.forEach(e => { e.e.visible = false; }); luzC.k = 0; if (S && sonando) { S.mecha(0, 0, 1, 4000); sonando = false; } }
+        /* el estallido */
+        if (!boom && s >= BOOM_S && s < BOOM_S + 4) { boom = true; flash = 1; if (dina) { dina.userData.tira = 1; dina.userData.embolo.position.y = .14; }
+          if (S && !st.pausa) { S.explosion(1); S.golpe(.6, 300, .9, sgD * .4); } ctx.chispa(90, 0, -3, 1, true); ctx.chispa(40, sgD * 1.5, -4, 2); ctx.chispa(60, 0, -2, 2.4, true); ctx.sacude(2.2); }
+        if (boom && s < BOOM_S - .5) { boom = false; }
+        if (boom) { if (luzBum) luzBum.k = 90 * flash * flash; if (!st.pausa && s < S_B && Math.random() < dt * 5) ctx.chispa(8, 0, -2, 1, true); }
+        if (dina && s < SD - 13) dina.userData.clic = 0; });
     }
     /* instancias de una geometría cualquiera, con color por pieza y comprobación de gálibo */
     const Insta = (g, geo, m, lzFija) => { const a = []; if (!geo.boundingBox) geo.computeBoundingBox(); return { n: 0, pon(p, q, esc, col, margen) { const mm = new T.Matrix4().compose(p, q, typeof esc === 'number' ? new T.Vector3(esc, esc, esc) : esc); if (choca(geo.boundingBox, mm, margen)) { malos++; return false; } a.push([mm, col]); this.n++; return true; },
@@ -444,9 +480,9 @@
         if (gm.pon(h.p.clone().addScaledVector(h.n, -.08), h.n, e, c) && e > 1.7) { ctx.farol(h.p.clone().addScaledVector(h.n, 1), 4, LUZG[c], s); pu.pon(h.p.clone().addScaledVector(h.n, 1), 3.5, LUZG[c].map(v => v * .45), null, 0, .2); } }
       L.cierra(); A.cierra(); pu.cierra(); ph.cierra(); gm.cierra();
       /* murciélagos: dan vueltas a la cascada a tu altura; el que fuera a rozar la vía, se esconde */
-      const NB = 34, bats = volador(g, 'murcielago', NB, [0, 0, 0]), o = new T.Object3D();
-      vive(g, (dt, st, t) => { if (texA) texA.offset.y += dt * 1.6; const S = SN(), d = Math.hypot(st.pos.x - cx, st.pos.z - cz); if (S) S.pon(S.cascada, rc && st.s > E.salto.a && st.s < E.caverna.a + 40 ? cl(1.2 - d / 30, .08, .6) : 0);
-        for (let i = 0; i < NB; i++) { const r = 3.6 + (i * 37 % 10) * .62, w = (.9 + (i % 5) * .22) * (i % 2 ? 1 : -1), a = t * w + i * 2.4, y = cl(st.pos.y + ((i * 53) % 17) - 8 + Math.sin(t * 1.3 + i) * 1.2, yb + 2, yt + 4); o.position.set(cx + Math.cos(a) * r, y, cz + Math.sin(a) * r); o.rotation.set(.12 * Math.sin(t * 6 + i), -a + (w > 0 ? Math.PI : 0), (w > 0 ? -.45 : .45)); o.scale.setScalar(R.galibo(o.position, .9) ? 0 : .42 + (i % 3) * .1); o.updateMatrix(); bats.setMatrixAt(i, o.matrix); } bats.instanceMatrix.needsUpdate = true; });
+      const NB = 34, bats = volador(g, 'murcielago', NB, [0, 0, 0]), o = new T.Object3D(), bst = Array.from({ length: NB }, () => ({}));
+      vive(g, (dt, st, t) => { const kc = SN() && !st.pausa ? marco(st.s) : null; if (texA) texA.offset.y += dt * 1.6; const S = SN(), d = Math.hypot(st.pos.x - cx, st.pos.z - cz); if (S) S.pon(S.cascada, rc && st.s > E.salto.a && st.s < E.caverna.a + 40 ? cl(1.2 - d / 30, .08, .6) : 0);
+        for (let i = 0; i < NB; i++) { const r = 3.6 + (i * 37 % 10) * .62, w = (.9 + (i % 5) * .22) * (i % 2 ? 1 : -1), a = t * w + i * 2.4, y = cl(st.pos.y + ((i * 53) % 17) - 8 + Math.sin(t * 1.3 + i) * 1.2, yb + 2, yt + 4); o.position.set(cx + Math.cos(a) * r, y, cz + Math.sin(a) * r); o.rotation.set(.12 * Math.sin(t * 6 + i), -a + (w > 0 ? Math.PI : 0), (w > 0 ? -.45 : .45)); o.scale.setScalar(R.galibo(o.position, .9) ? 0 : .42 + (i % 3) * .1); o.updateMatrix(); if (o.scale.x && kc) sonaBat(bst[i], o.position, st, kc, dt); bats.setMatrixAt(i, o.matrix); } bats.instanceMatrix.needsUpdate = true; });
     }
 
     /* ══════════ 8 · EL MUNDO SUBTERRÁNEO: mar, cristales gigantes, bosque de setas, luciérnagas, el poblado de los topos y la criatura ══════════ */
@@ -546,7 +582,10 @@
 
       /* la jaula: sube con la vagoneta. Plataforma con su tramo de vía, cuatro montantes, techo de rejilla, farol y cable */
       const jaula = new T.Group(), gj = tramo(S0 - 75, S1 + 60); gj.add(jaula); jaula.position.set(AS.x, AS.y0, AS.z); jaula.rotation.y = giroY(k);
-      { const a = ctx.hazAcum(), h = ctx.hazAcum(); a.caja(2.9, .1, 3.6, 0, -.37, 0); [-1, 1].forEach(sx => { [-1, 1].forEach(sz => a.caja(.14, 3.5, .14, sx * 1.42, 1.35, sz * 1.78)); a.caja(.12, .12, 3.6, sx * 1.42, 3.08, 0); a.caja(.1, .1, 3.5, sx * 1.42, .9, 0); h.caja(.03, 2.3, .03, sx * 1.42, 1.95, 0, 1.0, 0, 0); h.caja(.03, 2.3, .03, sx * 1.42, 1.95, 0, -1.0, 0, 0); h.caja(.1, .14, 3.5, sx * .55, .07, 0); });
+      { const a = ctx.hazAcum(), h = ctx.hazAcum(); a.caja(2.9, .1, 3.6, 0, -.37, 0); [-1, 1].forEach(sx => { [-1, 1].forEach(sz => a.caja(.14, 3.5, .14, sx * 1.42, 1.35, sz * 1.78)); a.caja(.12, .12, 3.6, sx * 1.42, 3.08, 0); a.caja(.1, .1, 3.5, sx * 1.42, .9, 0); { const X_ = sx * 1.42, Z_ = 1.78, Y0_ = .9, Y1_ = 3.08, V_ = (y, z) => new T.Vector3(X_, y, z);       /* v52.5 · las aspas llegan al eje de los montantes (y de los travesaños) y se atornillan con placas */
+          h.viga(V_(Y0_, -Z_), V_(Y1_, Z_), .06, .05); h.viga(V_(Y0_, Z_), V_(Y1_, -Z_), .06, .05);
+          [[Y0_, -Z_], [Y0_, Z_], [Y1_, -Z_], [Y1_, Z_]].forEach(([y, z]) => { const ys = y < 2 ? 1 : -1, zs = z < 0 ? 1 : -1; h.caja(.05, .3, .3, X_, y + ys * .12, z + zs * .12, 0, 0, 0); [[.06, .06], [.2, .2]].forEach(([a, b]) => h.caja(.07, .05, .05, X_, y + ys * a, z + zs * b)); });
+          h.caja(.05, .3, .3, X_, (Y0_ + Y1_) / 2, 0, .9, 0, 0); h.caja(.07, .06, .06, X_, (Y0_ + Y1_) / 2, 0); } h.caja(.1, .14, 3.5, sx * .55, .07, 0); });
         [-1.78, 1.78].forEach(z => a.caja(2.9, .12, .12, 0, 3.08, z)); for (let i = -3; i <= 3; i++) h.caja(.03, .03, 3.6, i * .45, 3.16, 0); for (let i = -4; i <= 4; i++) h.caja(2.9, .03, .03, 0, 3.16, i * .44); for (let z = -1.6; z <= 1.6; z += .8) a.caja(1.62, .12, .2, 0, -.07, z);
         h.caja(.3, .5, .3, 0, 3.4, 0); h.tubo(new T.Vector3(0, 3.6, 0), new T.Vector3(0, 130, 0), .028, 6);
         const m1 = a.malla(mat('viga', [.15, 0, 0])), m2 = h.malla(HIERRO([.15, 0, 0])); m1.frustumCulled = m2.frustumCulled = false; m1.userData.via = m2.userData.via = 1; jaula.add(m1, m2); const f = suelto('farol', NEG); f.position.set(1.42, 2.3, -1.5); f.scale.setScalar(1.2); jaula.add(f); }
@@ -571,6 +610,8 @@
       let tPar = 0, w = 0, pito = false, llego = false;
       vive(gj, (dt, st, t) => { const S = SN(), y = st.s <= S0 ? AS.y0 : st.s >= S1 ? AS.y1 : st.rail.y; jaula.position.y = y; luzJ.p.set(AS.x, y + 2.6, AS.z); luzJ.s = st.s; contra.position.y = AS.y0 + AS.y1 - y + 1.2; polea.rotation.x += dt * (st.enAsc ? st.v : 0) / 1.25;
         const parado = st.s > S0 - .8 && st.s <= S0 + .3; if (st.s < S0 - 20) { tPar = 0; pito = false; llego = false; } if (parado && !st.pausa) tPar += dt; const tira = cl((tPar - 1.3) / .4, 0, 1) * (st.s > S1 - 4 ? 0 : 1); maq.userData.tira = tira; palanca.rotation.x = .5 - tira * 1.0;
+      /* v52.5 · el suelo de la sala a la derecha de la vía quedaba a oscuras (la luz de los faroles no llega y la cocida de la roca allí es casi nula): dos luces cálidas de relleno sobre él, a la altura del pecho, fuera del gálibo */
+      [3.2, -1.4].forEach(z => { const x = Math.min(dR - 1.3, 3.6), p = pt(k, x, 1.0, z); if (libre(p, .3)) ctx.farol(p, 6.5, [1, .72, .45], S0 - 2 + z); });
         if (tira > .5 && !pito) { pito = true; if (S) { S.silbato(.22, .9); S.golpe(.3, 700, .12, .5); } }
         w += ((st.enAsc || tira >= 1 ? 9 : parado ? .6 : 2.2) - w) * Math.min(1, dt * 1.5); volante.rotation.x += w * dt; biela.position.y = volante.position.y + Math.cos(volante.rotation.x) * 1.0; biela.rotation.x = Math.sin(volante.rotation.x) * .2;
         jalean.forEach(tp => { tp.userData.modo = tira > 0 ? 'salta' : 'saluda'; });

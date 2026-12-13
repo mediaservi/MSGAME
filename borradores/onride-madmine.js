@@ -127,7 +127,26 @@
       f1.type = 'bandpass'; f1.frequency.value = 900; f1.Q.value = 4; f2.type = 'bandpass'; f2.frequency.value = 2900; f2.Q.value = 5; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol * .5, t + .08); g.gain.setValueAtTime(vol * .5, t + .6); g.gain.exponentialRampToValueAtTime(.001, t + d);
       o.connect(f1); o.connect(f2); f1.connect(g); f2.connect(g); g.connect(p); p.connect(M); o.start(t); vb.start(t); o.stop(t + d + .05); vb.stop(t + d + .05); };
     const pon = (c, v) => c.g.gain.setTargetAtTime(v, A.currentTime, .1);
-    return { A, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
+    /* v52.5 · murciélagos (aleteo y chillido, estéreo), mecha que viaja con la dinamita (crepitar con efecto Doppler: tono y volumen según la velocidad radial y la distancia) y EXPLOSIÓN (golpe grave + armónicos de 150-800 Hz + chasquido + estruendo + piedrecitas) */
+    const aleteo = (vol, pan, f) => { const t = A.currentTime, s = A.createBufferSource(), fl = A.createBiquadFilter(), g = A.createGain(), p = A.createStereoPanner(), o = A.createOscillator(), og = A.createGain(); s.buffer = nb; fl.type = 'bandpass'; fl.frequency.setValueAtTime(f, t); fl.frequency.exponentialRampToValueAtTime(f * .55, t + .12); fl.Q.value = 1.1;
+      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol * 1.9, t + .02); g.gain.exponentialRampToValueAtTime(.0005, t + .16); p.pan.value = cl(pan, -1, 1); s.connect(fl); fl.connect(g); g.connect(p); s.start(t, Math.random()); s.stop(t + .2);
+      o.type = 'triangle'; o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(130, t + .14); og.gain.setValueAtTime(.0001, t); og.gain.linearRampToValueAtTime(vol * .8, t + .02); og.gain.exponentialRampToValueAtTime(.0005, t + .15); o.connect(og); og.connect(p); p.connect(M); o.start(t); o.stop(t + .2); };
+    const chillido = (vol, pan) => { const t = A.currentTime, p = A.createStereoPanner(); p.pan.value = cl(pan, -1, 1); p.connect(M); [0, .09].forEach((d, j) => { const o = A.createOscillator(), g = A.createGain(); o.type = j ? 'triangle' : 'sine'; o.frequency.setValueAtTime(4300 + Math.random() * 900, t + d); o.frequency.exponentialRampToValueAtTime(7400 + Math.random() * 900, t + d + .07); o.frequency.exponentialRampToValueAtTime(5200, t + d + .13);
+        g.gain.setValueAtTime(.0001, t + d); g.gain.linearRampToValueAtTime(vol * 1.0, t + d + .01); g.gain.exponentialRampToValueAtTime(.0005, t + d + .14); o.connect(g); g.connect(p); o.start(t + d); o.stop(t + d + .16); }); };
+    const crep = (() => { const n = A.sampleRate * 2, b = A.createBuffer(1, n, A.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() < .014 ? (Math.random() * 2 - 1) * 2 : 0) + (Math.random() < .5 ? (Math.random() * 2 - 1) * .22 : 0); return b; })();
+    const mchS = A.createBufferSource(); mchS.buffer = crep; mchS.loop = true; mchS.start(); const mchF = A.createBiquadFilter(), mchH = A.createBiquadFilter(), mchG = A.createGain(), mchP = A.createStereoPanner(); mchF.type = 'bandpass'; mchF.frequency.value = 4200; mchF.Q.value = .9; mchH.type = 'highpass'; mchH.frequency.value = 1500; mchG.gain.value = 0; mchS.connect(mchH); mchH.connect(mchF); mchF.connect(mchG); mchG.connect(mchP); mchP.connect(M);
+    const mecha = (vol, pan, rate, bri) => { const t = A.currentTime; mchG.gain.setTargetAtTime(vol, t, .03); mchP.pan.setTargetAtTime(cl(pan || 0, -1, 1), t, .03); mchS.playbackRate.setTargetAtTime(rate || 1, t, .03); mchF.frequency.setTargetAtTime(bri || 4200, t, .05); };
+    const exR = (t0, dur, tipo, f0, f1, Q, vol, atk, pan) => { const s = A.createBufferSource(), fl = A.createBiquadFilter(), g = A.createGain(), p = A.createStereoPanner(); s.buffer = nb; s.loop = true; fl.type = tipo; fl.frequency.setValueAtTime(f0, t0); fl.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur); fl.Q.value = Q; p.pan.value = cl(pan || 0, -1, 1);
+      g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + atk); g.gain.exponentialRampToValueAtTime(.0005, t0 + dur); s.connect(fl); fl.connect(g); g.connect(p); p.connect(M); s.start(t0, Math.random()); s.stop(t0 + dur + .05); };
+    const exT = (t0, dur, tipo, f0, f1, vol, atk, pan) => { const o = A.createOscillator(), g = A.createGain(), p = A.createStereoPanner(); o.type = tipo; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur); p.pan.value = cl(pan || 0, -1, 1);
+      g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + atk); g.gain.exponentialRampToValueAtTime(.0005, t0 + dur); o.connect(g); g.connect(p); p.connect(M); o.start(t0); o.stop(t0 + dur + .05); };
+    const explosion = vol => { const t = A.currentTime + .005, v = vol || 1; bum(.9 * v);
+      exR(t, .12, 'bandpass', 1400, 600, .7, 1.5 * v, .001, 0);                    /* chasquido */
+      exR(t, .9, 'bandpass', 420, 160, .6, 1.6 * v, .004, 0);                      /* cuerpo: rumor de 150-800 Hz */
+      exR(t + .03, 2.4, 'lowpass', 600, 120, .5, 1.3 * v, .02, 0);                 /* estruendo con cola */
+      [[80, 1, .9], [165, .9, .8], [240, .8, .7], [330, .7, .6], [470, .5, .5], [700, .4, .4]].forEach(([f, k, d], j) => exT(t, d, j % 2 ? 'triangle' : 'square', f * 1.2, f * .7, k * .32 * v, .002, j % 2 ? .3 : -.3));
+      for (let k = 0; k < 14; k++) exR(t + .2 + Math.random() * 1.6, .05, 'bandpass', 500 + Math.random() * 1500, 400, 1.5, (.35 + Math.random() * .4) * v, .002, Math.random() * 2 - 1); };    /* piedrecitas */
+    return { A, aleteo, chillido, mecha, explosion, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
 
   /* ---------- acumulador de piezas: muchas cajas, cilindros o mallas en una sola geometría (una llamada de dibujo) ---------- */
   function hazAcum(T) { const pos = [], nor = [], uv = [], idx = [], m4 = new T.Matrix4(), n3 = new T.Matrix3(), v = new T.Vector3(), e = new T.Euler(), q = new T.Quaternion(), s1 = new T.Vector3(1, 1, 1);
@@ -373,7 +392,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         idx: s => cl(Math.round(s / R.paso), 0, N - 1),
         /* grupo que solo se dibuja cuando la vagoneta anda entre s0 − antes y s1 + despues */
         tramo(s0, s1, antes, despues) { const g = new T.Group(); g.userData.t = [s0 - (antes === undefined ? 90 : antes), s1 + (despues === undefined ? 40 : despues)]; W.add(g); tramos.push(g); return g; },
-        anima(fn) { animas.push(fn); }, farol(p, k, col, s) { const l = { p: p.clone(), k: k || 9, c: col ? new T.Vector3().fromArray(col) : new T.Vector3(1, .62, .3), f: Math.random() * 10, s: s === undefined ? ctx.sDe(p) : s, fijo: !!col }; lamparas.push(l); return l; },
+        anima(fn) { animas.push(fn); }, sacude(v) { sacude = Math.max(sacude, v); }, farol(p, k, col, s) { const l = { p: p.clone(), k: k || 9, c: col ? new T.Vector3().fromArray(col) : new T.Vector3(1, .62, .3), f: Math.random() * 10, s: s === undefined ? ctx.sDe(p) : s, fijo: !!col }; lamparas.push(l); return l; },
         sDe(p) { let best = 0, bd = 1e9; for (let i = 0; i < N; i += 4) { const d = P[i].distanceToSquared(p); if (d < bd) { bd = d; best = i; } } return best * R.paso; },
         /* suelo bajo un punto (rayo hacia abajo contra el terreno) */
         suelo: (() => { const rc = new T.Raycaster(), dn = new T.Vector3(0, -1, 0); return (x, y, z, lejos) => { rc.set(new T.Vector3(x, y, z), dn); rc.far = lejos || 60; const h = rc.intersectObject(gl.scene, true); return h.length ? h[0].point.y : null; }; })(),
@@ -405,6 +424,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
       else if (s > E.salto.a && s < E.salto.b) { const u = (s - E.salto.a) / (E.salto.b - E.salto.a); h += E.salto.h * 4 * u * (1 - u); cab += .2 * (1 - 2 * u); bal += .05 * Math.sin(u * TAU); aire = u > .08 && u < .97; }
       if (s > E.botes.a && s < E.botes.b) { const u = (s - E.botes.a) / (E.botes.b - E.botes.a); h += E.botes.h * Math.abs(Math.sin(u * Math.PI * 3)) * Math.pow(1 - u, 1.6); }
       if (s > E.derrumbe.a && s < E.derrumbe.b) sacude = Math.max(sacude, .45);
+      if (E.empuje) { const dd = tt - R.tDe(E.empuje.a); if (dd > 0 && dd < 1.4) cab += .1 * Math.exp(-3.2 * dd) * Math.sin(Math.min(1, dd / .12) * Math.PI / 2) - .04 * Math.exp(-5 * dd) * Math.sin(14 * dd); }   /* v52.5 · el empujón de la dinamita: la cabeza se echa atrás (mira arriba) y rebota */
       const enAsc = s > E.ascensor.a && s < E.ascensor.b; if (enAsc) sacude = Math.max(sacude, .22 * ss(0, 6, R.V[lo]));
       const v = lerp(R.V[lo], R.V[j], f); h += (enAsc ? 0 : .008 * Math.sin(s * 11) * v / 12) + sacude * .012 * Math.sin(tt * 61) * (1 + .5 * Math.min(1, sacude / 1.5)); bal += sacude * .012 * Math.sin(tt * 47); cab += sacude * sacude * .0035 * Math.sin(tt * 53);
       pos.addScaledVector(up, OJO + h).addScaledVector(sd, OX);
@@ -413,7 +433,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
       mt.makeBasis(sd, up, fwN.copy(fw).negate()); mt.setPosition(pos); ST.lo = lo; ST.f = f; ST.s = s; ST.h = h; ST.v = v; ST.z = R.zona[lo]; ST.t = tt; ST.rail = rail; ST.cab = cab; ST.bal = bal; ST.enAsc = enAsc; ST.aire = aire; ST.pos = pos; return ST; }
 
     const cabeza = new T.Vector3();
-    const M = { ctrl, get dur() { return R ? R.dur : 142; }, get R() { return R; }, W, C, GALIBO,
+    const M = { ctrl, get dur() { return R ? R.dur : 142; }, get R() { return R; }, get SN() { return SN; }, W, C, GALIBO,
       avanza(dt, B) { if (fin) return; UL.uT.value += dt; C.rotation.y = yaw;
         if (MV) { MV.avanza(dt); if (MS && MS.ok) { MS.bote = MP.bote; MS.inclina = MP.inclina; const V1 = R && R.vuelo, ms = M.st; MS.brazo += ((V1 && ms && ms.s > V1.s0 + 1 && ms.t < V1.tB + .45 ? 1 : 0) - MS.brazo) * Math.min(1, dt * 7); MS.posa(dt); } }   /* Mevi levanta las manos en el salto */
         if (!listo || !R) return;
