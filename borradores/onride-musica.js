@@ -24,7 +24,7 @@
   const N = window.AudioContext || window.webkitAudioContext; if (!N || window.ORBUS) return;
   /* niveles medidos el 08-12 (RMS en 5 tramos de cada viaje): los efectos quedan de 6 a 16 dB por debajo de la música; la estación recupera el nivel que tenía antes */
   const NIVEL = { musica: 1, menu: 1, estacion: 1.6, viaje: .6 };
-  const FIJO = { 'onride-madmine.js': .45, 'onride-mevisky.js': .45, 'onride-holidayworld.js': 2.5 };   /* por archivo del viaje: MADMINE y MEVI SKY tenían tramos a 4 dB de la música; HOLIDAY WORLD quedaba 20 dB por debajo */
+  const FIJO = { 'onride-madmine.js': .30, 'onride-mevisky.js': .36, 'onride-holidayworld.js': 2.5, 'onride-wildwaters.js': .38, 'onride-cybertrip.js': .36 };   /* v52.3 · pasada de mezcla (13-12): ruedas, cadena, grava y efectos del viaje a 8-12 dB de la música a velocidad media (medido en el audio real; antes: -1 a -7 dB) */   /* por archivo del viaje: MADMINE y MEVI SKY tenían tramos a 4 dB de la música; HOLIDAY WORLD quedaba 20 dB por debajo */
   const HP = 100, TECHO = -1.5;
   const lista = [];
   /* quién crea el contexto: el primer onride-*.js de la pila que no sea este */
@@ -74,7 +74,7 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
   let VIVO = null;   /* el motor que está sonando (solo uno a la vez) */
 
-  const VERM = '52.0';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
+  const VERM = '52.3';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
   const json = u => fetch(u + (u.indexOf('?') < 0 ? '?v=' + VERM : '')).then(r => r.ok ? r.json() : null).catch(() => null);
   const BUF = new Map();
   function buffer(u) { if (!BUF.has(u)) BUF.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })

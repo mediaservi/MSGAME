@@ -92,7 +92,7 @@
    "f": "amb-rodar.m4a",
    "dur": 3.703,
    "desde": "salida",
-   "hasta": null,
+   "hasta": "llegada.b-2",
    "vol": 0.9,
    "o": "buzón FX"
   },
@@ -212,7 +212,7 @@
    "f": "amb-viento.m4a",
    "dur": 29.393,
    "desde": "salida",
-   "hasta": null,
+   "hasta": "llegada",
    "vol": 0.35,
    "o": "buzón FX"
   },

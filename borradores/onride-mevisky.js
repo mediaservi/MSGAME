@@ -231,7 +231,7 @@
     let tBal = -99;   /* el canto de la ballena dura 20 s: no se pisa */
     const gViG = lazoG('amb-viento.m4a'), gCaG = lazoG('amb-cascada.m4a'), gRoG = lazoG('amb-rodadura.m4a'), gGrG = lazoG('amb-granja.m4a');
     const cRod = capa(110, .7), cCas = capa(1500, .35, 'bandpass'); const gPaj = A.createGain(); gPaj.gain.value = 0; gPaj.connect(sal); carga('paj', 'ambiente-pajaros.mp3').then(b => { if (!b || A.state === 'closed') return; const s = A.createBufferSource(); s.buffer = b; s.loop = true; s.connect(gPaj); s.start(); });
-    return { A, sal, toca, soplo,
+    return { A, sal, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, sal, 1) : null, toca, soplo,
       pajaros(v) { gPaj.gain.setTargetAtTime(v * .55, A.currentTime, .8); }, granja(v) { if (gGrG.ok) gGrG.g.gain.setTargetAtTime(v * .55, A.currentTime, .8); },
       rodar(v) { const g = gRoG.ok; cRod.g.gain.setTargetAtTime(g ? 0 : v * 1.0, A.currentTime, .12); cRod.f.frequency.setTargetAtTime(80 + v * 90, A.currentTime, .2); if (g) gRoG.g.gain.setTargetAtTime(v * 1.0, A.currentTime, .12); },
       cascada(v, pan) { const g = gCaG.ok; cCas.g.gain.setTargetAtTime(g ? 0 : v * .16, A.currentTime, .4); if (cCas.p.pan) cCas.p.pan.setTargetAtTime(cl(pan, -1, 1), A.currentTime, .3); if (g) { gCaG.g.gain.setTargetAtTime(v * .7, A.currentTime, .4); if (gCaG.p.pan) gCaG.p.pan.setTargetAtTime(cl(pan, -1, 1), A.currentTime, .3); } },
@@ -640,7 +640,7 @@
         else if (corre && iHito < HITOS.length && tt >= HITOS[iHito][0]) iHito++;
         /* v43.4 · sonidos del vuelo: rodadura y toma de tierra, el quemador de cada globo y el soplo al pasar junto a él, la nube que lo apaga todo un momento, las cascadas */
         if (SN) { const panDe = (x, z) => { const dx = x - pos.x, dz = z - pos.z, d = Math.hypot(dx, dz) || 1; return cl((-fw.z * dx + fw.x * dz) / d, -1, 1); }, kN = 1 - ss(8, 40, Math.abs(est.s - sVelo));
-          SN.rodar(rueda * vivo); SN.nube(kN * .9); if (kN > .5 && !enNube) { enNube = 1; if (corre) SN.paso(0, 1.3); } else if (kN < .1) enNube = 0;
+          if (SN.fin) SN.fin(acabado); SN.rodar(rueda * vivo); SN.nube(kN * .9); if (kN > .5 && !enNube) { enNube = 1; if (corre) SN.paso(0, 1.3); } else if (kN < .1) enNube = 0;
           if (corre) { const suelo = enAire < .04; if (suelo && !enSuelo && tt > DUR * .5) SN.golpe(1); enSuelo = suelo;
             GLOBOS.forEach(o => { const p = o.g.position, d = Math.hypot(p.x - pos.x, p.y - pos.y, p.z - pos.z); if (d < 120 && (o.tq = (o.tq || 0) - dt) < 0 && Math.sin(tReloj * .7 + o.f) > .2) { o.tq = 3.5 + Math.random() * 3; SN.quemador(panDe(p.x, p.z), ss(125, 25, d)); } if (d < 40 && !o.paso) { o.paso = 1; SN.paso(panDe(p.x, p.z), .4 + ss(42, 12, d)); } else if (d > 60) o.paso = 0; }); }
           let cv = 0, cp = 0; CASC.forEach(q => { const v = ss(160, 25, Math.hypot(q[0] - pos.x, q[1] - pos.z)); if (v > cv) { cv = v; cp = panDe(q[0], q[1]); } }); SN.cascada(cv * vivo, cp); }
