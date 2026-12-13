@@ -54,7 +54,7 @@
       [k.threshold, k.knee, k.ratio].forEach(p => { const d = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(p), 'value'); if (!d || !d.set) return;
         Object.defineProperty(p, 'value', { get() { return d.get.call(p); }, set(v) { d.set.call(p, v); fijaC(k, g); }, configurable: true }); });
       k.connect = function () { return g.connect.apply(g, arguments); }; k.disconnect = function () { return arguments.length ? g.disconnect.apply(g, arguments) : g.disconnect(); }; k._kd = kd; return k; };
-    const x = { c, grupo: q.g, archivo: q.f, ent, an, buf: new Float32Array(2048) }; lista.push(x);
+    const x = { c, grupo: q.g, archivo: q.f, ent, an, h1, h2, buf: new Float32Array(2048) }; lista.push(x);
     for (let i = lista.length - 1; i >= 0; i--) if (lista[i].c.state === 'closed') lista.splice(i, 1);
     return c; }
   const P = function (o) { const c = o === undefined ? new N() : new N(o); return instala(c); }; P.prototype = N.prototype;
@@ -62,6 +62,8 @@
   /* v52.7 · duck(dB, mantén s, vuelta s): baja un momento la música (ducking breve) para que un golpe puntual, como la explosión de MADMINE, destaque sin enterrarla */
   function duck(db, hold, rel) { lista.forEach(x => { if (x.grupo !== 'musica' || x.c.state !== 'running') return; const g = x.ent.gain, t = x.c.currentTime, b = NIVEL.musica, d = b * Math.pow(10, -(db || 8) / 20); try { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(d, t + .04); g.setValueAtTime(d, t + (hold || .3)); g.linearRampToValueAtTime(b, t + (hold || .3) + (rel || 1.6)); } catch (e) {} }); }
   window.ORBUS = { NIVEL, FIJO, HP, TECHO, lista, instala, subida, duck,
+    /* v52.32 · baja el paso alto de un contexto (la cuenta atrás de Josep tiene graves por debajo de 100 Hz que el bus recortaría) */
+    graves(c, hz) { const x = lista.find(y => y.c === c); if (x) { x.h1.frequency.value = x.h2.frequency.value = hz || 30; } return !!x; },
     mide() { const o = {}; lista.forEach(x => { if (x.c.state !== 'running') return; x.an.getFloatTimeDomainData(x.buf); let s = 0; for (let i = 0; i < x.buf.length; i++) s += x.buf[i] * x.buf[i]; const db = 10 * Math.log10(s / x.buf.length + 1e-12); const k = x.grupo === 'viaje' ? x.archivo : x.grupo; o[k] = Math.max(o[k] == null ? -120 : o[k], db); }); return o; } };
 })();
 (function () {
@@ -76,7 +78,7 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
   let VIVO = null;   /* el motor que está sonando (solo uno a la vez) */
 
-  const VERM = '52.3';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
+  const VERM = '52.40';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
   const json = u => fetch(u + (u.indexOf('?') < 0 ? '?v=' + VERM : '')).then(r => r.ok ? r.json() : null).catch(() => null);
   const BUF = new Map();
   function buffer(u) { if (!BUF.has(u)) BUF.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })
@@ -192,20 +194,23 @@
   ORMUNDOS.monta = (id, S, op) => {
     const V = montaAntes(id, S, op); if (!V || CON.indexOf(id) < 0) return V;
     const raiz = (op && op.raiz) || '../', base = raiz + 'packs/onride/' + id + '/musica/';
-    let mot = null, vivo = true;
+    let mot = null, vivo = true, reloj = 0;
     json(base + 'musica.json').then(cfg => { if (!vivo) return null;
       if (cfg && window.ORMUSICA && typeof ORMUSICA.filtro === 'function') try { cfg = ORMUSICA.filtro(id, cfg) || cfg; } catch (e) {}   /* v46.1 · la estación de cada viaje quita los pitidos y aplausos que ya pone ella */
-      if (!cfg || cfg.pendiente) { try { if (typeof musicaMenu === 'function') musicaMenu(true); } catch (e) {} return null; }   /* sin música propia: la radio de siempre */
+      if (!cfg || cfg.pendiente) { try { if (typeof musicaMenu === 'function') musicaMenu(true); } catch (e) {} return null; }
+      try { [cfg.intro, cfg.durante, (cfg.tramos || [])[0]].forEach(p => { if (p && p.f) buffer(base + p.f).catch(() => {}); }); } catch (e) {}   /* v52.24 · el primer tema se descarga ya, mientras llega la ruta: suena desde el primer momento */   /* sin música propia: la radio de siempre */
       const usaRuta = JSON.stringify(cfg).match(/"(en|desde|hasta)":"/);
       return (usaRuta ? json(raiz + 'packs/onride/' + id + '/ruta.json') : Promise.resolve(null)).then(r => {
         if (!vivo) return; mot = motor(id, cfg, tiemposRuta(r), base, V.ctrl); if (!mot) return;
+        /* v52.26 · la música no espera al primer fotograma del viaje (con el mundo cargando tardaba en llegar): un reloj propio la lleva desde que el motor existe */
+        clearInterval(reloj); const m0 = mot; reloj = setInterval(() => { if (mot === m0) { try { m0.tic(); } catch (e) {} } else clearInterval(reloj); }, 100);
         if (VIVO && VIVO !== mot) VIVO.quita(); VIVO = mot; despierta();
         /* la radio del menú se calla mientras suena la música del viaje (vuelve sola al volver al menú) */
         try { if (typeof menuAud !== 'undefined') menuAud.pause(); if (typeof fmFx !== 'undefined') fmFx.pause(); } catch (e) {} });   /* v42.8 · también la sintonía o la cortinilla de ONRIDE FM */
     });
     const av = V.avanza, qu = V.quita;
     V.avanza = function (dt, B) { const r = av.apply(this, arguments); if (mot) mot.tic(); return r; };
-    V.quita = function () { vivo = false; if (mot) mot.quita(); mot = null; return qu.apply(this, arguments); };
+    V.quita = function () { vivo = false; clearInterval(reloj); if (mot) mot.quita(); mot = null; return qu.apply(this, arguments); };
     return V;
   };
   window.ORMUSICA = { CON, actual: null, alCambiar: null, ctx, agacha(k) { if (VIVO && VIVO.agacha) VIVO.agacha(k); }, get info() { return VIVO ? VIVO.info : null; } };

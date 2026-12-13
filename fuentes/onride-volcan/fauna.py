@@ -88,7 +88,6 @@ if __name__ == '__main__':
     for nom in pedidas:
         print('==', nom); ps = ESPECIES[nom](); pickle.dump(ps, open(os.path.join(CACHE, nom+'.pkl'), 'wb'))
     todas = []
-    for nom in ESPECIES:
-        f = os.path.join(CACHE, nom+'.pkl')
-        if os.path.exists(f): todas += pickle.load(open(f, 'rb'))
+    for f in sorted(os.listdir(CACHE)):   # todas las especies cacheadas (cada fauna_<especie>.py deja su .pkl aquí)
+        if f.endswith('.pkl'): todas += pickle.load(open(os.path.join(CACHE, f), 'rb'))
     nb = escribe(todas, os.path.join(SAL, 'fauna.glb')); print('fauna.glb', round(nb/1e6, 2), 'MB', len(todas), 'piezas')

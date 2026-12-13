@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.7', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.54', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: ID, espera: 5, OJO: 1.45, GALIBO: { lado: 1.25, alto: 2.3 } };
@@ -61,6 +61,8 @@
      tramo de la RUTA de arriba, pero ya no se recorre de corrido: se recorre por tramos y el salto de uno a otro ocurre en el centro de un túnel, bajo un destello que lo
      oculta. En el hall la posición es libre (fase 'libre' / 'espera'), no de la ruta. Para probar un mundo suelto: ?lineal=1 (el viaje de siempre, sin hall).
      PARA AÑADIR UNA FIESTA: su línea en MUNDOS (y las de ZONAS/AMB/FIESTAS más abajo); las puertas del hall se reparten solas (HALL.ang). */
+  /* ÚNICO sitio de las voces de las narraciones: <idioma>/<id>.m4a. Para cambiar de voz basta con sustituir los archivos (o esta ruta) */
+  const VOZ_DIR = 'packs/onride/holidayworld/voz/';
   const MUNDOS = [{ id: 'navidad', en: 'pNavidad', fin: 'pPascua', tema: 0xcfe4ff }, { id: 'pascua', en: 'pPascua', fin: 'pValentin', tema: 0xfff2a0 }, { id: 'valentin', en: 'pValentin', fin: 'pPatricio', tema: 0xff8fc0 },
     { id: 'patricio', en: 'pPatricio', fin: 'pCosecha', tema: 0x7dff7a }, { id: 'cosecha', en: 'pCosecha', fin: 'pFuegos', tema: 0xffa040 }, { id: 'fuegos', en: 'pFuegos', fin: 'verja', tema: 0x7090ff }];
   const HALL = { x: SALA.x, z: SALA.z, R: SALA.R, rp: 22, espera: 12, mira: 1.8, neutro: 0xd8c8ff, ang: k => Math.PI + (k + 1) * TAU / (MUNDOS.length + 1) };   /* rp = distancia del centro al plano del portal; la llegada (y la vuelta) es por el oeste */
@@ -244,7 +246,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     function cargaTodo() { return carga(raiz, 'lib/meshopt.js', () => window.MeshoptDecoder).catch(() => {}).then(() => carga(raiz, 'lib/gltf.js', () => T.GLTFLoader && T.SkeletonUtils)).then(() => { const L = new T.GLTFLoader(); if (window.MeshoptDecoder && L.setMeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
       const glb = f => new Promise((ok, ko) => L.load(PK + f + q, ok, undefined, ko));
       const gl2 = u => new Promise(ok => L.load(raiz + u + q, ok, undefined, () => { console.warn('HOLIDAY WORLD · falta', u); ok(null); }));
-      return Promise.all([Promise.all([gl2('packs/wonderwalk/mixamo-clips.glb'), gl2('packs/comun/mevi/mevi.glb')].concat(TIPOS.map(n => gl2(MODS[n][0])))), glb('atrezo-mansion.glb'), glb('atrezo-fiestas.glb'), carga(raiz, 'borradores/' + (op.escenas || 'onride-holidayworld-escenas.js') + q, () => ORMUNDOS.holidayworld.escenas)]); }).then(r => { if (fin) return;
+      return Promise.all([Promise.all([gl2('packs/wonderwalk/mixamo-clips.glb'), gl2('packs/comun/mevi/mevi.glb')].concat(TIPOS.map(n => gl2(MODS[n][0])))), glb('atrezo-mansion.glb'), glb('atrezo-fiestas.glb'), carga(raiz, 'borradores/' + (op.escenas || 'onride-holidayworld-escenas.js?v=' + VER) + q, () => ORMUNDOS.holidayworld.escenas)]); }).then(r => { if (fin) return;
       const P0 = r[0]; [P0[0], P0[1]].forEach(g => { if (g) g.animations.forEach(c => { if (!CLIPS[c.name]) CLIPS[c.name] = c; }); });
       /* un molde por personaje: escala a su altura, pies en el suelo y las animaciones con la cadera a su medida */
       TIPOS.forEach((n, i) => { const gl = P0[2 + i]; if (!gl) return; const sc = gl.scene; sc.updateMatrixWorld(true); const bx = new T.Box3().setFromObject(sc), k = MODS[n][1] / Math.max(.01, bx.max.y - bx.min.y), hue = {}; let hips = null, tri = 0;
@@ -355,13 +357,14 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
       const cal = A.createGain(); cal.gain.value = 0; cal.connect(sal);
       const gr = (n, vol, p, vel) => { const b = GB[n]; if (!b || A.state !== 'running') return false; const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = vel || 1; g.gain.value = vol; s.connect(g); g.connect(pan(p)); s.start(); return true; };
       let tOrg = -99, narraba = false, vozS = null; const VOZ = {}, gVoz = A.createGain(); gVoz.gain.value = 2.2; gVoz.connect(sal);
-      const pideVoz = (id, L) => { const kk = L + '/' + id; if (!VOZ[kk]) VOZ[kk] = fetch(raiz + 'packs/onride/holidayworld/voz/' + kk + '.m4a').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).catch(() => null); return VOZ[kk]; };
+      const DVOZ = {}, pideVoz = (id, L) => { const kk = L + '/' + id; if (!VOZ[kk]) VOZ[kk] = fetch(raiz + VOZ_DIR + kk + '.m4a').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(b => { if (b) DVOZ[kk] = b.duration; return b; }).catch(() => null); return VOZ[kk]; };
       let mus = null, iMus = 0, tMus = 0, conMusica = !window.ORMUSICA;   /* con la emisora de OnRide sonando, la caja de música propia calla */
       const X = { A, nota, soplo, set musica(v) { conMusica = v; },
         fx(n, p, v, vel) { const b = BUF[n]; if (!b) return; const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = vel || 1; g.gain.value = v === undefined ? .5 : v; s.connect(g); g.connect(pan(p)); s.start(); },
         fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, sal, .5) : null,   /* v52.3 · en la estación final solo suena la música */
         precargaVoz(L) { FIESTAS.forEach(f => pideVoz(f.id, L)); },
         voz(id, L) { this.callaVoz(); const mia = {}; vozS = mia; pideVoz(id, L).then(b => { if (!b || vozS !== mia || A.state !== 'running') return; const s = A.createBufferSource(); s.buffer = b; s.connect(gVoz); s.start(A.currentTime + .7); mia.s = s; }); },
+        durVoz(id, L) { return DVOZ[L + '/' + id] || 0; },
         callaVoz() { if (vozS && vozS.s) try { vozS.s.stop(); } catch (e) {} vozS = null; },
         zona(id) { if (mus !== MUS[id]) { if (mus) gr('fx-portal', .35, 0); mus = MUS[id] || null; iMus = 0; } },
         tic(dt, v, enPortal, narra) { const k = cl(v / 11, 0, 1), gc = !!GB['amb-caldero']; rod.g.gain.setTargetAtTime(.012 + .05 * k, A.currentTime, .1); if (narra !== narraba) { narraba = narra; try { if (window.ORMUSICA && ORMUSICA.agacha) ORMUSICA.agacha(narra ? .32 : 1); } catch (e) {} } cal.gain.setTargetAtTime(gc && enPortal ? .3 : 0, A.currentTime, enPortal ? .25 : .5);   /* el burbujeo del caldero, solo al pasar de un mundo a otro */ rod.fl.frequency.setTargetAtTime(140 + 260 * k, A.currentTime, .1); vie.g.gain.setTargetAtTime(k * k * .1, A.currentTime, .15); vie.fl.frequency.setTargetAtTime(400 + 900 * k, A.currentTime, .15); amb.g.gain.setTargetAtTime(enPortal ? .07 : .015, A.currentTime, .3);
@@ -416,7 +419,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
       return { get activo() { return act; }, get k() { return k; }, L,
         abre(f) { if (act === f) return; act = f; pinta(f); if (SN) SN.voz(f.id, L); },
         cierra(ya) { act = null; if (ya) { k = 0; m.visible = false; } if (SN) SN.callaVoz(); },
-        tic(dt, s) { let f = null; for (let i = 0; i < CEN.length; i++) if (s > CEN[i] - 5 && s < CEN[i] + PAR.m + 1.2) f = FIESTAS[i]; if (f !== act) { if (f) this.abre(f); else act = null; } k = cl(k + (act ? dt / .7 : -dt / .5), 0, 1); if (k <= 0) { m.visible = false; return; } m.visible = true; const e = ss(0, 1, k); m.scale.set(an * (.96 + .04 * e), al * Math.max(.02, e), 1); m.position.set(0, .2 + Math.sin(tReloj * 1.3) * .008, -1.7); m.rotation.z = Math.sin(tReloj * .9) * .006; m.material.opacity = cl(k * 3, 0, 1); } }; })();
+        tic(dt, s) { let f = null; if (HM) f = FASE.m === 'libre' && FASE.tipo === 'lee' ? FASE.fi : null; else for (let i = 0; i < CEN.length; i++) if (s > CEN[i] - 5 && s < CEN[i] + PAR.m + 1.2) f = FIESTAS[i]; if (f !== act) { if (f) this.abre(f); else { act = null; if (HM && SN) SN.callaVoz(); } } k = cl(k + (act ? dt / .7 : -dt / .5), 0, 1); if (k <= 0) { m.visible = false; return; } m.visible = true; const e = ss(0, 1, k); m.scale.set(an * (.96 + .04 * e), al * Math.max(.02, e), 1); m.position.set(0, .2 + Math.sin(tReloj * 1.3) * .008, -1.7); m.rotation.z = Math.sin(tReloj * .9) * .006; m.material.opacity = cl(k * 3, 0, 1); } }; })();
     /* ---------- el hall: tramos, elección por mirada, destello del salto y cartel de cuenta atrás ---------- */
     const angd = a => Math.atan2(Math.sin(a), Math.cos(a)), gz = V3(0, 0, 0), gp = V3(0, 0, 0), gw = V3(0, 0, 0);
     const FL = { k: 0 }, flash = new T.Mesh(new T.SphereGeometry(1.25, 16, 12), new T.MeshBasicMaterial({ color: 0xffffff, side: T.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); flash.renderOrder = 998; flash.visible = false; flash.frustumCulled = false; C.add(flash); tira.push(flash.geometry, flash.material);
@@ -428,7 +431,9 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     function aEspera() { FASE.est = false; FASE.m = 'espera'; FASE.tipo = 'espera'; FASE.x = HALL.x; FASE.z = HALL.z; FASE.v = 0; FASE.t = 0; HUB.resta = HUB.demo ? 6 : HALL.espera; if (HUB.vistas.length >= MUNDOS.length - 1) HUB.resta = Math.min(HUB.resta, 5); HUB.vuelta = HUB.demo || HUB.vistas.length >= MUNDOS.length - 1 ? 0 : 18; HUB.resta += HUB.vuelta;   /* una vuelta lenta para ver las puertas, y luego la cuenta atrás */ HUB.dwell = 0; HUB.hover = -1; HUB.elegida = -1; HUB.confirma = false; reinicia(); }
     function iniViaje() { tt = 0; acabado = false; HUB.vistas = []; HUB.dentro = false; HUB.elegida = -1; FL.k = 0; if (op.estacion || /[?&]estacion=1/.test(location.search)) { aRuta(0, R.sK('cripta')); FASE.tb = 0; } else aBaja(); FASE.resto = null; reinicia(); }
     function finViaje() { tt = DURV; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); }
-    function elegir(k) { const p = HUB.puertas[k]; if (!p || HUB.vistas.indexOf(k) >= 0) return; HUB.elegida = k; HUB.vistas.push(k); flash.material.color.set(MUNDOS[k].tema); aLibre('sale', HALL.x, HALL.z, p.x, p.z, 0, 5, FASE.h, p.a, 2.6); if (SN) { SN.fx('puerta-madera', 0, .4); SN.fx('portal', 0, .35); } }
+    /* punto de la puerta p a «d» metros del centro del salón, camino del portal */
+    const pT = (p, d) => ({ x: HALL.x + (p.x - HALL.x) * d / HALL.rp, z: HALL.z + (p.z - HALL.z) * d / HALL.rp });
+    function elegir(k) { const p = HUB.puertas[k]; if (!p || HUB.vistas.indexOf(k) >= 0) return; HUB.elegida = k; HUB.vistas.push(k); flash.material.color.set(MUNDOS[k].tema); { const q = pT(p, 18); aLibre('camina', HALL.x, HALL.z, q.x, q.z, 3.6, .3, FASE.h, p.a, 2.6); } if (SN) { SN.fx('puerta-madera', 0, .4); SN.fx('portal', 0, .35); } }
     const azar = () => { const l = []; MUNDOS.forEach((m, k) => { if (HUB.vistas.indexOf(k) < 0) l.push(k); }); return l.length ? l[Math.floor(Math.random() * l.length)] : 0; };
     /* hacia dónde mira el viajero (cámara o cabeza), en el sistema de coordenadas del mundo */
     function mirada() { const c = op.R && op.R.xr && op.R.xr.isPresenting ? op.R.xr.getCamera() : op.cam; if (!c) return false; c.updateMatrixWorld(true); gz.set(0, 0, -1).transformDirection(c.matrixWorld); c.getWorldPosition(gp); return true; }
@@ -442,7 +447,9 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
         if (f.t >= f.T) { f.y = 0; if (SN) SN.golpe(); aLibre('llega', ASC.x, ASC.z, HALL.x, HALL.z, 2.6, 0, Math.PI, Math.PI, 3); } }
       else if (f.m === 'libre') { f.t += dv; const T2 = f.T, u0 = Math.min(f.t, T2), sg = f.v0 * u0 + (f.v1 - f.v0) * u0 * u0 / (2 * T2), u = f.d ? sg / f.d : 1; f.x = mz(f.x0, f.x1, u); f.z = mz(f.z0, f.z1, u); f.v = f.v0 + (f.v1 - f.v0) * u0 / T2; f.h = f.h0 + angd(f.h1 - f.h0) * ss(0, f.th, f.t);
         if (f.tipo === 'sale') f.resto = Math.max(0, T2 - f.t);
-        if (f.t >= T2) { if (f.tipo === 'sale') { HUB.dentro = true; const m = MUNDOS[HUB.elegida]; aRuta(R.sK(m.en), R.sK(m.fin) - .3); } else if (HUB.vistas.length >= MUNDOS.length) { f.m = 'fin'; f.t = 0; } else aEspera(); } }
+        if (f.t >= T2 && f.tipo === 'camina') { const p = HUB.puertas[HUB.elegida], fi = FIESTAS.filter(q => q.id === MUNDOS[HUB.elegida].id)[0], q = pT(p, 18), Ld = PERG.L, dv0 = SN && fi ? SN.durVoz(fi.id, Ld) : 0; aLibre('lee', q.x, q.z, q.x, q.z, 0, 0, p.a, p.a, 1); FASE.T = Math.max(9, (dv0 || 12) + 1.6); FASE.fi = fi; if (fi) PERG.abre(fi); }
+        else if (f.t >= T2 && f.tipo === 'lee') { PERG.cierra(false); const p = HUB.puertas[HUB.elegida], a = pT(p, 18); aLibre('sale', a.x, a.z, p.x, p.z, .3, 5, p.a, p.a, 1); }
+        else if (f.t >= T2) { if (f.tipo === 'sale') { HUB.dentro = true; const m = MUNDOS[HUB.elegida]; aRuta(R.sK(m.en), R.sK(m.fin) - .3); } else if (HUB.vistas.length >= MUNDOS.length) { f.m = 'fin'; f.t = 0; } else aEspera(); } }
       else if (f.m === 'espera') { f.t += dv; HUB.resta -= dv; if (HUB.resta > HALL.espera && !HUB.demo) f.h += dv * TAU / 18; const nv = HUB.demo ? -1 : hover(); if (nv >= 0 && nv === HUB.hover) HUB.dwell += dv; else { HUB.dwell = 0; HUB.hover = nv; }
         const pick = HUB.hover >= 0 && (HUB.dwell >= HALL.mira || HUB.confirma) ? HUB.hover : HUB.resta <= 0 ? azar() : -1; HUB.confirma = false; if (pick >= 0) elegir(pick); }
       else if (f.m === 'fin') { f.t += dv; if (f.t > (f.est ? .3 : 6)) finViaje(); } }
@@ -473,7 +480,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
         uCie.uT.value = t; uTh.value = t; uTv.value = tVivo; cielo.position.copy(posV); if (op.R) uPx.value = (op.R.xr && op.R.xr.isPresenting ? 1900 : op.R.domElement.height) * .62;
         if (Bm) bandas.set(Bm[0] || 0, Bm[1] || 0, Bm[2] || 0); else { const p = Math.exp(-((tt * 1.6) % 1) * 4); bandas.set(p * .7, .35 + .3 * Math.sin(tt * 3.1), .3 + .3 * Math.sin(tt * 5.3 + 1)); } uB.lerp(bandas, Math.min(1, dt * 12 + (dt ? 0 : 1)));
         /* mundo actual, niebla, cielo y luces */
-        const zl = HM && FASE.m !== 'ruta' ? (FASE.est ? ZL[0] : ZLH) : zonaDe(s), za = zl.z, a = za.amb, ci = cierre(); if (za !== zAct) { zAct = za; if (SN) SN.zona(za.id); } zonaM = za.id === 'cementerio' ? 'mansion' : za.id === 'puertas' ? (HM && FASE.m === 'libre' && FASE.tipo === 'sale' ? 'tunel' : 'hall') : za.id;
+        const zl = HM && FASE.m !== 'ruta' ? (FASE.est ? ZL[0] : ZLH) : zonaDe(s), za = zl.z, a = za.amb, ci = cierre(); if (za !== zAct) { zAct = za; if (SN) SN.zona(za.id); } zonaM = za.id === 'cementerio' ? 'mansion' : za.id === 'puertas' ? (HM && FASE.m === 'libre' && (FASE.tipo === 'sale' || FASE.tipo === 'camina' || FASE.tipo === 'lee') ? 'tunel' : 'hall') : za.id;
         ZL.forEach(q => { q.z._v = false; }); if (HM && FASE.m !== 'ruta') { if (FASE.est) ZL[0].z._v = true; else Z.puertas._v = true; } else { ZL.forEach(q => { if (s > q.s0 - 15 && s < q.s1 + 24) q.z._v = true; }); if (s > R.L - 26) ZL[0].z._v = true; } Object.keys(Z).forEach(k => { const z = Z[k]; if (z.vis !== z._v) { z.vis = z._v; z.g.visible = z._v; } });
         const k = 1 - ci; cA.set(a.nb[0]).lerp(negro, ci * .92); S.fog.color.copy(cA).convertSRGBToLinear(); S.fog.near = mz(1.5, a.nb[1], k); S.fog.far = mz(9, a.nb[2], k); uNb.value.set(S.fog.near, S.fog.far, 0);
         uCie.uTop.value.set(a.cielo[0]).convertSRGBToLinear(); uCie.uHor.value.set(a.cielo[1]).convertSRGBToLinear(); uCie.uEst.value = a.es * k; uCie.uLun.value = a.lu * k; uCie.uOsc.value = k * k;

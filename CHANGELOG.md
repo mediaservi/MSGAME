@@ -1,7 +1,109 @@
 # MSGAME · historial de cambios
 
-## v52.20
+## v52.55
 - CYBERTRIP · montaje de drones: en la bajada, ~1.300 luces forman en el cielo una esfera, una doble hélice y un cubo (con transformación), se funden en el dragón, que zigzaguea hacia ti; 4,4 s antes del club se separa en drones de colores que suben y se pierden en el cielo. Dragón más grande y puntos más visibles
+
+## v52.54
+- **HOLIDAY WORLD (BETA)**: la explicación de cada fiesta sale **en el túnel** (el caldero se detiene ante el pergamino mientras suena la voz, y al entrar en el mundo ya no se explica nada); niebla del color del portal al abrirse la puerta; túneles sin los cuatro arcos de oro cruzados; el decorado se carga con versión para no ver copias viejas.
+
+## v52.53
+- Mevi y los juegos de estantería: si el juego recomendado está en una estantería, alterna tres variantes: (1) lo coge de su balda (queda el hueco vacío) y lo pone sobre el monitor; (2) lo coge y lo lleva en la mano a un lado de la consola, con halo y pulsable; (3) lo señala en la estantería con una mano de tres dedos (nunca uno) que toca la caja, con halo, y se puede elegir pulsándola. Si no está en la estantería, lo saca de la caja de cartón (v52.51).
+
+## v52.52
+- Sala 3D: el zócalo y el fondo de las baldas pasan a la misma madera maciza y con veta que el resto de la estantería (antes un marrón plano y un fondo más claro, tono pastel). Solo color/material; la geometría no cambia.
+
+## v52.51
+- Sala: caja de cartón con cartuchos en el suelo, detrás de la mesa (se ve por el hueco de debajo del tablero). Mevi saca de ella el cartucho que recomienda: variante «monitor» (desde detrás de la mesa lo pasa a su mano y lo deja sobre el monitor junto al cubo, y al acabar lo recoge y lo guarda) y variante «manos» (lo lleva en la mano, a un lado de la consola, con el halo; se puede elegir pulsándolo). Alternan en cada recomendación. El cartucho en la mano se pinta por delante de Mevi.
+
+## v52.50
+- Sala 3D: las estanterías empiezan más arriba y las baldas tienen más aire (paso 0,34 en vez de 0,31 entre filas, columnas más separadas); 5 filas de juegos y, en la base, un zócalo marrón sin carátulas (ninguna a media altura). Premium = las dos primeras filas de cada lado. Visibles ahora 3 filas por lado.
+
+## v52.49
+- Sala 3D: estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una), sin la cabecera con banda negra y logo (el título ya está en el header). Premium = las dos primeras filas de cada lado (10 + 10): viajes de ONRIDE LAB, SHRINK RALLY y títulos principales; debajo, el resto. Las filas de abajo quedan vacías porque la mesa las tapa. Mesa más estrecha (1,46 → 1,18 m) con casete, mando, lata y teléfono más juntos para tapar menos las carátulas; monitor y consola no cambian de tamaño.
+
+## v52.47
+- OnRide MEVI SKY: se cuela de menos gente. Se quita packs/onride/mevisky/musica/amb-rodadura.m4a (grabación de cabina de avión con pasajeros hablando, detectada en el espectrograma) y la rodadura usa solo el rumor sintético ya existente.
+
+## v52.46
+- MADMINE: la carátula de la estantería de la sala (`juegos/caratulas/onride-madmine[-beta].webp`) llevaba todavía el logotipo de madera; ahora lleva el autorizado de acero con la «I» de cartucho de dinamita y la placa ONRIDE nueva (la misma arte que los carteles de `packs/onride/carteles/` y el logo de los rótulos, que ya eran los buenos).
+
+## v52.45
+- Home: la recomendación de Mevi ya no hace brillar la caja en la estantería: su carátula (la del propio juego o variante recomendada) aparece apoyada sobre el monitor, centrada junto al cubo de Rubik, con destello mientras habla; clicable, abre el juego. Usa las recomendaciones ya grabadas (MEVI_REC/MEVI_TGT), sin regrabar. Un viaje de ONRIDE recomendado sin caja propia abre ese viaje. Arreglo: las chispas del destello fallaban por un comentario que se comía una línea.
+
+## v52.44
+- Sala 3D: reparto PREMIUM de las estanterías. Las dos primeras filas de cada lado (I1–I8 y D1–D8) llevan los títulos principales: los 6 viajes de ONRIDE LAB, SHRINK RALLY y ONRIDE LAB genérica a la izquierda; MEVILAND, WONDERWALK, TV SHOW, EK CHUAH, PUNTERÍA, PALOTERAPIA, ENCESTA y LA FORTUNA a la derecha. Debajo, el resto (PLOP!, DIANA, KRAZYGOLF, LA PARED, TRACA, RUNAS, BOLERA, LUCKY DUCK, GRAFFER, SHATEKI, CITY RUNNER). Posiciones fake (tapadas por mesa, teléfono o Mevi): I13, I15, I16, D13 (DUSTY RUN), D14.
+
+## v52.43
+- WONDERWALK: el vídeo del monitor de la home (`juegos/demo/walk.mp4`) pasa de un prado a un paseo lento por el castillo de la promoción (640×480, 8 s, sin audio). Se deshace la v52.41, que había cambiado otra imagen (`juegos/wonderwalk.webp`).
+
+## v52.42
+- SHRINK RALLY (el viaje que era MICROCOASTER, mismo id interno `microcoaster`): ya sale con su nombre y su carátula aprobada (cocina, camión nº 7, logo ONRIDE metálico, filo dorado) en el menú de OnRide, la tarjeta y el menú de gafas (`packs/onride/carteles/shrinkrally-h/-v.webp`), y en una balda de la sala (`juegos/caratulas/onride-shrinkrally[-beta].webp`), con pegatina BETA (no está en APROBADO). Al elegirla abre el viaje actual (aún la versión anterior: el camión nuevo sigue en otra rama).
+
+## v52.41
+- WONDERWALK: la imagen de fondo de `juegos/wonderwalk.webp` (monitor de Mevi en la sala y pantallas de la bolera) pasa a ser el castillo de la promoción (1920×1080, 87 KB, antes 137 KB). Solo cambia ese archivo, la versión y el caché.
+
+## v52.40
+- VULKAN: la hoguera de la playa suena con TU audio de fogata (amb-antorchas), colocado en la hoguera; quitado el crepitar sintético. Ballena: salpicadura grande (columna, gotas, onda) y chapuzón grave al salir y al entrar, más cerca del coche. Bombas de lava al mar con chapuzón. Traqueteo común (`ORMUNDOS.traqueteo`, reutilizable en WILD WATERS): los lazos de rodar en banda 300 Hz–3 kHz + clac de junta cada 6 m; los efectos del viaje suben unos 7 dB (de −14 a −7 dB bajo la música). Salto: clac al despegar y clan-clon al caer (fx-clac + fx-rail-enganche de Josep), chirrido al descarrilar y erupción al salir del tubo.
+
+## v52.39
+- Sala 3D: se acabaron las carátulas repetidas en las estanterías (PALOTERAPIA, PUNTERÍA, CITY RUNNER, LA FORTUNA, MEVILAND y SHATEKI aparecen una sola vez). Los huecos pasan a los seis viajes de ONRIDE LAB (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD) con su carátula (juegos/caratulas/onride-<viaje>.webp) y pegatina BETA en los no aprobados (lista OR_APROB en index.html, la misma que APROBADO de onride.html: al aprobar uno, añadirlo en las dos). Al elegir una, el cartucho entra y el viaje se abre directo (?viaje=<id> en borradores/onride.html). Las baldas sobrantes quedan vacías (['-']).
+
+## v52.38
+- OnRide: cuenta atrás de Josep a doble velocidad, pre-estación de 7 s (antes 10), fundido del ¡YA! al salir y golpes de llegada recortados del mismo audio.
+- OnRide: cuenta atrás de Josep a doble velocidad (golpes a 1,33 s, ¡YA! a los 4 s, fundido de 3 s a partir de 3 s después del ¡YA!); la pre-estación dura 7 s (antes 10) y las luces 3 · 2 · 1 siguen los golpes; golpes de llegada recortados del mismo audio.
+
+## v52.37
+- OnRide (estación de todos los viajes): se eliminan el «tiqui» (clic del torniquete) y el «ding dong» (dos campanas a los 5 s de la pre-estación). La cuenta atrás de Josep y los golpes de llegada no se tocan.
+
+## v52.35
+- OnRide VULKAN: música (Josep 13-12): se elimina el tema «Hawaii» que sonaba justo antes de entrar en la boca del volcán y el anterior («Happy Hawaii Hip Hop») se alarga hasta la entrada, como único tema del doble tramo (isla hasta la boca); se quita el golpe de tambores de la transición que ya no existe. El archivo isla2.m4a queda sin usar en la carpeta
+- TV SHOW (VERDAD O MENTIRA, LETRA A LETRA, LA CLAVE y EL GRAN SHOW): la respuesta correcta suena ahora con el audio de Josep (efecto nuevo «acierto-tv», 1,3 s, nivel como el resto de efectos) en lugar de «puntos» y «magia-acierto». Fallo, tiempo, voces y los demás juegos no cambian.
+
+## v52.34
+- OnRide VULKAN: el salto del tramo cortado se ve venir: la cámara ya no se levanta hacia el techo (mira al hueco y a la otra orilla), cuatro balizas de fuego marcan los bordes del corte y llamaradas lamen el fondo desde 55 m antes. La elección «Primera / Segunda fila» ya no se guarda entre visitas (solo durante la sesión): al entrar siempre empiezas en la primera fila, pegado al volante, salvo que la cambies en el menú
+
+## v52.33
+- OnRide MEVI SKY: más vida. Fauna de cielo (mantas, delfines y bancos de peces, modelos CC0 con animación) y pueblos vivos: ocho vecinos por pueblo que pasean y aplauden al verte, guirnaldas de bombillas que parpadean y banderines que ondean (archivos nuevos onride-mevisky-fauna.js y onride-mevisky-pueblo.js).
+
+## v52.32
+- OnRide: semáforo con la cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a), que sustituye al audio provisional fx-cuenta y a los pitidos: tres golpes (3 · 2 · 1) y ¡YA! largo sincronizados con las luces y el panel; golpes de llegada (llegada-golpes.m4a) al entrar en la estación; el bus de sonido deja pasar sus graves en la estación (paso alto a 30 Hz).
+
+## v52.31
+- OnRide MEVI SKY: tres ingenios voladores de fantasía con toque steampunk (archivo nuevo onride-mevisky-aero.js): un zepelín grande que avanza despacio por el interior del bucle (latón y cobre, remaches, hélices de madera que giran, engranajes, chimeneas con vapor, ojos de buey y faroles con luz), un ornitóptero de madera y lona de alas batientes con piloto y caldera humeante que pasa muy cerca por la derecha, y un tornillo aéreo con piloto que gira despacio. Solo se dibujan de cerca.
+
+## v52.30
+- OnRide VULKAN: barril TNT con la mecha libre (se quitan barriles y cajas de su tramo): salpicadura de lava a 30 m, la mecha arde mientras pasas y revienta el barril; guacamayo que acompaña sin saltos ni parpadeo (posición interpolada); fiesta en la playa a la izquierda de la estación (hoguera con llamas, troncos, piedras, brasas y cuatro antorchas) con crepitar sintético que suena en la estación de salida y al llegar
+- OnRide MEVI SKY: tres ingenios voladores de fantasía con toque steampunk (archivo nuevo onride-mevisky-aero.js): un zepelín grande que avanza despacio por el interior del bucle (latón y cobre, remaches, hélices de madera que giran, engranajes, chimeneas con vapor, ojos de buey y faroles con luz), un ornitóptero de madera y lona de alas batientes con piloto y caldera humeante que pasa muy cerca por la derecha, y un tornillo aéreo con piloto que gira despacio. Solo se dibujan de cerca.
+
+## v52.29
+- OnRide MEVI SKY: el castillo de cuento se sustituye por un palacio de fantasía de colores vivos (alas amarilla y roja, torre del reloj de tejado rojo, torres con cúpulas, almenas, puerta de arco de herradura, ventanas apuntadas) sobre una cima rocosa; las banderas y cometas siguen en lo alto de sus torres.
+
+## v52.28
+- OnRide MEVI SKY: pulido de las bases de las islas (sin costura de sombreado vertical, columnas redondas en la isla alargada).
+
+## v52.27
+- OnRide MEVI SKY: las bases de las islas flotantes se veían como cáscaras huecas (la malla estaba del revés y solo se veía el interior); ahora son roca maciza con costillas verticales, columnas de roca colgando por debajo, raíces y lianas, y las islas grandes tienen una cascada que cae del borde a las nubes.
+
+## v52.26
+- OnRide (todos los viajes): la música arranca con un reloj propio desde que existe el motor, sin esperar al primer fotograma con el mundo cargando; y los scripts de música y VULKAN llevan versión nueva en la URL (el service worker servía la copia vieja una vez más: de ahí «me sale 52.6» y «la música no suena al empezar»)
+
+## v52.25
+- OnRide VULKAN: justo antes del reventón del falso final hay un barril de dinamita con «TNT» estampado como un sello negro antiguo sobre madera vieja; una salpicadura de lava enciende su mecha, la chispa corre por el suelo mientras pasas y la mecha es la que revienta el barril. Los bailarines y músicos de luau conservan el color de su cara (ojos, cejas y boca): antes salían manchados.
+
+## v52.24
+- OnRide VULKAN: sobre raíl suenan los audios de tren de Josep (el «ta-tac» sintético de la rodadura baja a un rumor de fondo y sus juntas se espacian), drums de transición a 0,65 y el primer tema se precarga para que la música tiki suene desde el segundo 0; se quita el ukelele ambiente de la salida para que no se pise con la música.
+
+## v52.23
+- OnRide VULKAN (BETA de pruebas): sonido del centro del volcán con el lava-flow elegido (los demás lazos de lava quedan de fondo) y el track de 3 drums cortado en tres golpes que se oyen en cada cambio de tema (30, 50, 65,5, 147 y 187 s).
+
+## v52.22
+- **HOLIDAY WORLD (BETA)**: narraciones provisionales de las 8 fiestas del hilo de Cataluña (castanyada, tió, mona, Sant Jordi, Solsona, castells, falles y Patum) en es/en/ca; las voces están en una sola carpeta para poder cambiarlas.
+
+## v52.21
+- OnRide VULKAN (BETA de pruebas): diez criaturas de Hawái en calidad (malla suave con color por vértice, piezas que se mueven): nēnē que pasea, foca monje en la orilla, honu que nada, ʻiʻiwi que revolotea en las ʻōhiʻa lehua, humuhumunukunukuāpuaʻa que salta, ballena jorobada que sale del mar, espada de plata en las laderas, araña de cara feliz sobre su hoja y pueo que cruza la vía. Solo se dibujan las cercanas. Estación con 24 paneles de celosía cerámica verde-azulada en marcos de bambú quemado atados con cuerda, y cuatro bailarines de luau (hula, falda de hojas, ukelele, percusión) sobre el esqueleto común, con ukelele ambiente; grupo de hula en la playa. Si una animación falla, se desactiva sola sin romper el viaje.
+
+## v52.20
+- **HOLIDAY WORLD (BETA)**: la jaula del ascensor es más ancha y el caldero ya no atraviesa las maderas; las cuerdas llegan a una viga en cruz.
 
 ## v52.19
 - CYBERTRIP más rápido y más adulto: velocidad de crucero +25% (viaje de 197 s a 167 s, música y efectos reajustados), lluvia de neón, niebla más densa, persecución de tres patrulleros que disparan trazadoras y revientan fachadas por delante (salida de la plaza y mercado→portal)
