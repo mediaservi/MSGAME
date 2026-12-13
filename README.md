@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.41 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.42 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.41)
+## Cambios de la versión actual (v52.42)
 
+- SHRINK RALLY (v52.42): el viaje que era MICROCOASTER ya lleva su nombre y su carátula (con BETA) en el menú de OnRide y en una balda de la sala.
 - WONDERWALK (v52.41): en la sala, el monitor donde Mevi presenta el juego enseña un trozo del castillo (la misma imagen de la promoción) en lugar de la carátula desenfocada.
 - VULKAN (v52.40): hoguera con tu audio de fogata (amb-antorchas), ballena con salpicadura y chapuzón, traqueteo audible (módulo común `ORMUNDOS.traqueteo`), clac y clan-clon del salto.
 - (v52.39) Sala 3D: se acabaron las carátulas repetidas en las estanterías (PALOTERAPIA, PUNTERÍA, CITY RUNNER, LA FORTUNA, MEVILAND y SHATEKI aparecen una sola vez). Los huecos pasan a los seis viajes de ONRIDE LAB (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD) con su carátula (juegos/caratulas/onride-<viaje>.webp) y pegatina BETA en los no aprobados (lista OR_APROB en index.html, la misma que APROBADO de onride.html: al aprobar uno, añadirlo en las dos). Al elegir una, el cartucho entra y el viaje se abre directo (?viaje=<id> en borradores/onride.html). Las baldas sobrantes quedan vacías (['-']).

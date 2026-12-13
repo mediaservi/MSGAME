@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.42
+- SHRINK RALLY (el viaje que era MICROCOASTER, mismo id interno `microcoaster`): ya sale con su nombre y su carátula aprobada (cocina, camión nº 7, logo ONRIDE metálico, filo dorado) en el menú de OnRide, la tarjeta y el menú de gafas (`packs/onride/carteles/shrinkrally-h/-v.webp`), y en una balda de la sala (`juegos/caratulas/onride-shrinkrally[-beta].webp`), con pegatina BETA (no está en APROBADO). Al elegirla abre el viaje actual (aún la versión anterior: el camión nuevo sigue en otra rama).
+
 ## v52.41
 - WONDERWALK: la imagen de fondo de `juegos/wonderwalk.webp` (monitor de Mevi en la sala y pantallas de la bolera) pasa a ser el castillo de la promoción (1920×1080, 87 KB, antes 137 KB). Solo cambia ese archivo, la versión y el caché.
 
