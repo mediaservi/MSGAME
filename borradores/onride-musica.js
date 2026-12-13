@@ -78,7 +78,7 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
   let VIVO = null;   /* el motor que está sonando (solo uno a la vez) */
 
-  const VERM = '52.36';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
+  const VERM = '52.40';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
   const json = u => fetch(u + (u.indexOf('?') < 0 ? '?v=' + VERM : '')).then(r => r.ok ? r.json() : null).catch(() => null);
   const BUF = new Map();
   function buffer(u) { if (!BUF.has(u)) BUF.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })
@@ -122,19 +122,8 @@
       if (!loop && off >= b.duration) return null;
       g.gain.value = fundeEn ? 0 : vol; if (fundeEn) { g.gain.setValueAtTime(0, cuando); g.gain.linearRampToValueAtTime(vol, cuando + fundeEn); }
       s.connect(g); g.connect(mus ? salM : sal); s.start(cuando, Math.max(0, off)); const v = { s, g, f: p.f }; voces.add(v); s.onended = () => voces.delete(v); return v; }
-    /* v52.27 · CREPITAR DE UNA HOGUERA en la estación (cfg.fuego = { vol, hasta, pan }): una capa sintética (brasa grave + chasquidos al azar) a un lado, mientras estás en la estación de salida (t < hasta) y al llegar a la final, también con el viaje parado */
-    let fgV = null, fgB = null;
-    function fuegoBuf() { if (fgB) return fgB; const sr = A.sampleRate, n = sr * 8 | 0; fgB = A.createBuffer(1, n, sr); const d = fgB.getChannelData(0); let b0 = 0, lp = 0, env = 0, amp = 0;
-      for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; b0 = (b0 + .03 * w) / 1.03; lp += (w - lp) * .5;
-        if (Math.random() < 9 / sr * (1 + 2 * Math.random())) { env = 1; amp = .25 + Math.random() * .75; }   /* chasquido: ruido agudo que se apaga en unas centésimas */
-        env *= Math.exp(-1 / (sr * (.004 + .02 * Math.random()))); d[i] = b0 * 1.4 + (w - lp) * env * amp * 1.6; }
-      const f = sr * .05 | 0; for (let i = 0; i < f; i++) { const k = i / f; d[i] *= k; d[n - 1 - i] *= k; } return fgB; }
-    function fuegoTic(t, d) { const F = cfg.fuego; if (!F || parado) return; const on = t < (F.hasta != null ? F.hasta : 16) || t >= d - XL;
-      if (on && !fgV) { const s0 = A.createBufferSource(), g = A.createGain(); s0.buffer = fuegoBuf(); s0.loop = true; g.gain.value = 0; g.gain.setValueAtTime(0, A.currentTime); g.gain.linearRampToValueAtTime(F.vol != null ? F.vol : 1, A.currentTime + 2); s0.connect(g);
-        let sk = g; try { const pn = A.createStereoPanner(); pn.pan.value = F.pan != null ? F.pan : -.55; g.connect(pn); sk = pn; } catch (e) {} sk.connect(sal); s0.start(0, Math.random() * 4); fgV = { s: s0, g, f: 'fuego' }; voces.add(fgV); s0.onended = () => { voces.delete(fgV); }; }
-      else if (!on && fgV) { calla(fgV, 1.5); fgV = null; } }
     function calla(v, f) { if (!v) return; const n = A.currentTime; try { v.g.gain.cancelScheduledValues(n); v.g.gain.setValueAtTime(v.g.gain.value, n); v.g.gain.linearRampToValueAtTime(0, n + f); v.s.stop(n + f + .05); } catch (e) {} }
-    function callaTodo(f) { voces.forEach(v => calla(v, f)); tema = null; temaPieza = null; capas = new Map(); llV = null; fgV = null; }
+    function callaTodo(f) { voces.forEach(v => calla(v, f)); tema = null; temaPieza = null; capas = new Map(); llV = null; }
 
     /* qué pieza toca en el instante t */
     const toca = t => { let x = null; for (const g of G) if (g.ini <= t + 1e-3) x = g; return x; };
@@ -190,7 +179,7 @@
         /* salto (otra vez, centrar a mano el reloj…): se recoloca todo al instante */
         const dA = A.currentTime - aPrev; aPrev = A.currentTime; const salto = tPrev >= 0 && (t < tPrev - .3 || t > tPrev + Math.max(1.5, dA * 3 + .5));
         if (salto) { callaTodo(.25); programada = null; zonaAct = null; }
-        fuegoTic(t, d); if (!cfg.zonas && t >= d - XL) llegadaOn(t, d);   /* v52.3 */
+        if (!cfg.zonas && t >= d - XL) llegadaOn(t, d);   /* v52.3 */
         if (ctrl.ended || t >= d - .01) { tPrev = t; return; }   /* al llegar, el final sigue sonando hasta acabar */
         if (cfg.zonas) { const zid = ctrl.zona, zp = cfg.zonas[zid]; if (zp && zid !== zonaAct) { zonaAct = zid; zonaT = t; const g = { p: zp, ini: t, loop: true }; pon(g, t, salto || tPrev < 0); zonaCapas(zp, t, salto || tPrev < 0); } tPrev = t; return; }
         const g = toca(t); if (g && g !== temaPieza) pon(g, t, salto || tPrev < 0);

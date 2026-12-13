@@ -310,6 +310,48 @@
    "dur": 1.25,
    "en": 186.85,
    "vol": 0.65
+  },
+  {
+   "f": "fx-clac.m4a",
+   "dur": 0.164,
+   "en": "salto",
+   "vol": 1.0
+  },
+  {
+   "f": "fx-rail-enganche.m4a",
+   "dur": 2.6,
+   "en": "salto.b+0.02",
+   "vol": 0.9
+  },
+  {
+   "f": "fx-clac.m4a",
+   "dur": 0.164,
+   "en": "salto.b",
+   "vol": 1.0
+  },
+  {
+   "f": "fx-clac.m4a",
+   "dur": 0.164,
+   "en": "salto.b+0.14",
+   "vol": 0.9
+  },
+  {
+   "f": "fx-clac.m4a",
+   "dur": 0.164,
+   "en": "salto.b+0.5",
+   "vol": 0.7
+  },
+  {
+   "f": "fx-chirrido.m4a",
+   "dur": 4.1,
+   "en": "descarrila",
+   "vol": 0.6
+  },
+  {
+   "f": "fx-erupcion.m4a",
+   "dur": 15.073,
+   "en": "lanza.b",
+   "vol": 0.6
   }
  ],
  "tramos": [
@@ -361,10 +403,5 @@
    "t": "Happy Island Music (Rhythms of the Tides)",
    "a": "LP Studio"
   }
- ],
- "fuego": {
-  "vol": 1.1,
-  "hasta": 18,
-  "pan": -0.55
- }
+ ]
 }

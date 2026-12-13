@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.40
+- VULKAN: la hoguera de la playa suena con TU audio de fogata (amb-antorchas); ballena con salpicadura y chapuzón; bombas de lava al mar con chapuzón; traqueteo común `ORMUNDOS.traqueteo`; clac al despegar y clan-clon al caer del salto; chirrido al descarrilar y erupción al salir del tubo.
+
 ## v52.39
 - Sala 3D: se acabaron las carátulas repetidas en las estanterías (PALOTERAPIA, PUNTERÍA, CITY RUNNER, LA FORTUNA, MEVILAND y SHATEKI aparecen una sola vez). Los huecos pasan a los seis viajes de ONRIDE LAB (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD) con su carátula (juegos/caratulas/onride-<viaje>.webp) y pegatina BETA en los no aprobados (lista OR_APROB en index.html, la misma que APROBADO de onride.html: al aprobar uno, añadirlo en las dos). Al elegir una, el cartucho entra y el viaje se abre directo (?viaje=<id> en borradores/onride.html). Las baldas sobrantes quedan vacías (['-']).
 
