@@ -24,7 +24,7 @@
   const N = window.AudioContext || window.webkitAudioContext; if (!N || window.ORBUS) return;
   /* niveles medidos el 08-12 (RMS en 5 tramos de cada viaje): los efectos quedan de 6 a 16 dB por debajo de la música; la estación recupera el nivel que tenía antes */
   const NIVEL = { musica: 1, menu: 1, estacion: 1.6, viaje: .6 };
-  const FIJO = { 'onride-madmine.js': .30, 'onride-mevisky.js': .36, 'onride-holidayworld.js': 2.5, 'onride-wildwaters.js': .38, 'onride-cybertrip.js': .36 };   /* v52.3 · pasada de mezcla (13-12): ruedas, cadena, grava y efectos del viaje a 8-12 dB de la música a velocidad media (medido en el audio real; antes: -1 a -7 dB) */   /* por archivo del viaje: MADMINE y MEVI SKY tenían tramos a 4 dB de la música; HOLIDAY WORLD quedaba 20 dB por debajo */
+  const FIJO = { 'onride-madmine.js': .24, 'onride-mevisky.js': .36, 'onride-holidayworld.js': 2.5, 'onride-wildwaters.js': .38, 'onride-cybertrip.js': .36 };   /* v52.3 · pasada de mezcla (13-12): ruedas, cadena, grava y efectos del viaje a 8-12 dB de la música a velocidad media (medido en el audio real; antes: -1 a -7 dB) */   /* por archivo del viaje: MADMINE y MEVI SKY tenían tramos a 4 dB de la música; HOLIDAY WORLD quedaba 20 dB por debajo */
   const HP = 100, TECHO = -1.5;
   const lista = [];
   /* quién crea el contexto: el primer onride-*.js de la pila que no sea este */
@@ -59,8 +59,10 @@
     return c; }
   const P = function (o) { const c = o === undefined ? new N() : new N(o); return instala(c); }; P.prototype = N.prototype;
   window.AudioContext = P; if (window.webkitAudioContext) window.webkitAudioContext = P;
-  window.ORBUS = { NIVEL, FIJO, HP, TECHO, lista, instala, subida,
-    /* v52.30 · baja el paso alto de un contexto (la cuenta atrás de Josep tiene graves por debajo de 100 Hz que el bus recortaría) */
+  /* v52.7 · duck(dB, mantén s, vuelta s): baja un momento la música (ducking breve) para que un golpe puntual, como la explosión de MADMINE, destaque sin enterrarla */
+  function duck(db, hold, rel) { lista.forEach(x => { if (x.grupo !== 'musica' || x.c.state !== 'running') return; const g = x.ent.gain, t = x.c.currentTime, b = NIVEL.musica, d = b * Math.pow(10, -(db || 8) / 20); try { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(d, t + .04); g.setValueAtTime(d, t + (hold || .3)); g.linearRampToValueAtTime(b, t + (hold || .3) + (rel || 1.6)); } catch (e) {} }); }
+  window.ORBUS = { NIVEL, FIJO, HP, TECHO, lista, instala, subida, duck,
+    /* v52.32 · baja el paso alto de un contexto (la cuenta atrás de Josep tiene graves por debajo de 100 Hz que el bus recortaría) */
     graves(c, hz) { const x = lista.find(y => y.c === c); if (x) { x.h1.frequency.value = x.h2.frequency.value = hz || 30; } return !!x; },
     mide() { const o = {}; lista.forEach(x => { if (x.c.state !== 'running') return; x.an.getFloatTimeDomainData(x.buf); let s = 0; for (let i = 0; i < x.buf.length; i++) s += x.buf[i] * x.buf[i]; const db = 10 * Math.log10(s / x.buf.length + 1e-12); const k = x.grupo === 'viaje' ? x.archivo : x.grupo; o[k] = Math.max(o[k] == null ? -120 : o[k], db); }); return o; } };
 })();
@@ -76,7 +78,7 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
   let VIVO = null;   /* el motor que está sonando (solo uno a la vez) */
 
-  const VERM = '52.30';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
+  const VERM = '52.36';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
   const json = u => fetch(u + (u.indexOf('?') < 0 ? '?v=' + VERM : '')).then(r => r.ok ? r.json() : null).catch(() => null);
   const BUF = new Map();
   function buffer(u) { if (!BUF.has(u)) BUF.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })
