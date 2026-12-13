@@ -215,8 +215,14 @@ float w=uT*uOnda.y+lp.x*uOnda.z+lp.y*uOnda.w;lp.z+=sin(w)*uOnda.x*smoothstep(0.,
 #ifdef USE_INSTANCING
 ph=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)))*43758.5453)*6.2831;
 #endif
-float zz=(lp.z-uAn.x)/uAn.y,hd=smoothstep(.15,.6,zz),tl=smoothstep(.15,.6,-zz),fy=clamp(lp.y/uAn.z,0.,1.);
-lp.y+=lp.y*.014*sin(uT*1.6+ph);lp.x+=hd*uAn.y*.05*sin(uT*.55+ph)*(.4+fy)+tl*uAn.y*.07*sin(uT*2.1+ph+zz)*fy;lp.y+=hd*uAn.y*.025*sin(uT*.9+ph*1.3)+tl*uAn.y*.02*sin(uT*1.7+ph);}
+float zz=(lp.z-uAn.x)/uAn.y,hd=smoothstep(.1,.7,zz),tl=smoothstep(.1,.7,-zz),fy=clamp(lp.y/uAn.z,0.,1.),am=max(uAn.y,uAn.z*.6);
+/* v53.1 · idle PERCEPTIBLE a 30-60 m: respiración 3,5 %, cabeza y cuello que giran y cabecean (20 % del medio largo), cola que se agita y balanceo del peso (antes 1,4 % y 5 %: sub-píxel) */
+lp.y+=lp.y*.04*sin(uT*1.7+ph);lp.x+=lp.y*.04*sin(uT*.9+ph*.7);
+lp.x+=hd*am*.26*sin(uT*1.5+ph)*(.3+fy)+tl*am*.3*sin(uT*3.1+ph+zz)*fy;lp.y+=hd*am*.14*sin(uT*2.1+ph*1.3)*(.2+fy)+tl*am*.05*sin(uT*2.4+ph);
+if(uAn.w>.5){/* marcha lenta en círculo (R ≈ 1,4 m del modelo, .6 m/s): las patas se balancean en diagonal y el cuerpo sube y baja */
+float R=1.4*(.8+.4*fract(ph*1.7)),dr=ph>3.14159?-1.:1.,sp=.6,lh=uAn.z*.46,st=sp*uT*6.283/(lh*1.6)+ph,lw=1.-clamp(lp.y/lh,0.,1.),sd=lp.x>0.?1.:-1.,fo=lp.z>uAn.x?1.:-1.,ps=sin(st+(sd*fo>0.?0.:3.14159));
+lp.z+=lw*lh*.42*ps;lp.y+=lw*lh*.12*max(0.,cos(st+(sd*fo>0.?0.:3.14159)))+uAn.z*.012*sin(st*2.);
+float fi=dr*sp*uT/R,cf=cos(fi),sf=sin(fi);vec2 q=vec2(cf*lp.x+sf*lp.z,-sf*lp.x+cf*lp.z);lp.x=q.x+dr*R*(1.-cf);lp.z=q.y+dr*R*sf;}}
 #endif
 #ifdef USE_INSTANCING
 lp=instanceMatrix*lp;ln=mat3(instanceMatrix)*ln;
