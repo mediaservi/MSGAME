@@ -1,5 +1,26 @@
 # MSGAME · historial de cambios
 
+## v52.73
+- OnRide MEVI SKY (MS-29, MS-30): módulo nuevo onride-mevisky-extra.js. Carros de heno tirados por un buey que van y vienen por los prados de la granja y la isla de salida (fuera de la vía), 5 veleros que navegan por el mar de nubes junto al recorrido, bandadas de palomas sobre los pueblos y el castillo, y fauna de VULKAN (fauna.glb): colibríes iiwi, lechuzas pueo sobre el castillo, tortugas honu planeando sobre las nubes y gansos nene en la granja. La fauna del GLB llega cuando llega y no retrasa el inicio del viaje.
+
+## v52.72
+- Sala 3D (BETA): Mevi ya no repite juego. Las recomendaciones pasan a una baraja de 39 frases, una por juego o viaje, que se mezcla al cargar y se recorre entera antes de repetir (`MEVI_REC0` + baraja; antes 13 frases «estrella» repetían EK CHUAH ×4, WONDERWALK ×4, MEVILAND/RUNAS/TRACA ×3). 20 frases nuevas en es/en/ca (diccionario `D`): VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD, SHRINK RALLY, PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, BURBUJAS, LETRA A LETRA, LA CLAVE, EL GRAN SHOW. EK CHUAH: «¡Te invitamos a la selva maya! Eduardo y Naomi te guían en EK CHUAH.» Las frases nuevas no tienen voz todavía (solo bocadillo) y los juegos sin clip siguen con la carátula en movimiento en el monitor.
+
+## v52.71
+- HOLIDAY WORLD (BETA): la hechicera ya se ve en el hall (aldeana con sombrero de bruja sobre un pedestal de piedra, entre las puertas 2 y 3); en v52.70 no llegaba a verse.
+
+## v52.70
+- HOLIDAY WORLD (BETA): vitrales de plomo pintados (celdas de colores, plomos oscuros), quitado el rótulo duplicado sobre las puertas y hechicera en una esquina del hall.
+
+## v52.69
+- Sala 3D: ENCESTA «basket» y ENCESTA «calle» con carátula propia (placa BASKET / CALLE; la de calle con el fondo en otro tono), ya no comparten la de ENCESTA.
+
+## v52.68
+- VULKAN (BETA): oleaje de fondo en el mar (de cerca se veía plano); la mecha del barril vuelve a no tener sonido sintético (queda pendiente su FX de Josep).
+
+## v52.67
+- VULKAN (BETA, noche 13-12): cueva con más luz de fondo (la sala del salto y la cueva se veían casi negras), la mecha del barril chisporrotea y silba al arder, los soplos de fuego de las tallas suenan con tu fx-vapor, el humuhumu salpica y chapotea al salir y al entrar.
+
 ## v52.66
 - MADMINE (beta): revisión del raíl del pozo (v52.65) pasada: gálibo sin invasiones nuevas, revisión de código y seguridad sin fallos. Nuevo arnés fuentes/onride-madmine/galibo-corre.js; el escenario solo se expone con ?prueba=1.
 
