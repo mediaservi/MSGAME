@@ -326,16 +326,16 @@
         rid = Math.abs(Math.sin(th * NC / 2 + n3 * 2.4)), sw = Math.sin(Math.PI * Math.min(1, t * 1.2));
       RID.push(rid); const rad = Math.pow(1 - t, .78) * (1 + (n1 - .5) * .42 * sw + (rid - .5) * .34 * sw);
       const x0 = Math.cos(th) * o.rx * b, z0 = Math.sin(th) * o.rz * b; return [x0 * rad, -3.2 - D * 1.3 * Math.pow(t, .8) * (.72 + n2 * .56), z0 * rad]; }, true, true);
-    const P = [], U = [], C = [], I = []; let nv = 0;
-    const fusiona = (g, col) => { const p = g.attributes.position, u = g.attributes.uv, ix = g.index.array; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); U.push(u.getX(i), u.getY(i)); col(i, p.getY(i)); } for (let i = 0; i < ix.length; i++) I.push(ix[i] + nv); nv += p.count; };
+    const P = [], U = [], C = [], I = [], N = []; let nv = 0;
+    const fusiona = (g, col) => { const p = g.attributes.position, u = g.attributes.uv, ix = g.index.array; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(g.attributes.normal.getX(i), g.attributes.normal.getY(i), g.attributes.normal.getZ(i)); U.push(u.getX(i), u.getY(i)); col(i, p.getY(i)); } for (let i = 0; i < ix.length; i++) I.push(ix[i] + nv); nv += p.count; };
     const c = new T.Color(), per = Math.max(4, Math.round((o.rx + o.rz) * Math.PI / 26));
     { const u = bajo.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * per, bajo.attributes.position.getY(i) / 26); }
-    fusiona(bajo, (i) => { const t = 1 - (i / (NA + 1) | 0) / NT * 0 - 0, j = (i / (NA + 1)) | 0; pal(c, j / NT, RID[i]); C.push(c.r, c.g, c.b); });
+    fusiona(bajo, (i) => { const j = (i / (NA + 1)) | 0; pal(c, j / NT, RID[i]); C.push(c.r, c.g, c.b); });
     const rr = semilla(Math.floor(o.sem * 977) + 13), ref = o.rx + o.rz;
     /* columnas colgantes */
     const ns = Math.max(2, Math.min(6, Math.round(ref / 55)));
     for (let k = 0; k < ns; k++) { const th = (k + rr() * .6) / ns * TAU + o.sem, t0 = .22 + rr() * .2, R0 = Math.pow(1 - t0, .78), fr = .4 + rr() * .12, cx = Math.cos(th) * o.rx * R0 * fr, cz = Math.sin(th) * o.rz * R0 * fr, y0 = -3.2 - D * 1.3 * Math.pow(t0, .8) * .9, r0 = Math.min(o.rx, o.rz) * R0 * (.2 + rr() * .08), len = D * (.7 + rr() * .7), sm = rr() * 50, nc = 5 + Math.floor(rr() * 4);
-      const g = rejilla(T, 18, 9, (a, t) => { const q = a * TAU, ri = Math.abs(Math.sin(q * nc / 2 + t * 1.5 + sm)), rd = r0 * Math.pow(1 - t, .7) * (1 + .3 * (ri - .5) + .25 * (fbm(a * 6, t * 3, sm, 2, 6) - .5)) + .25 * (1 - t); return [cx + Math.cos(q) * rd, y0 - len * t, cz + Math.sin(q) * rd * (o.rz / o.rx)]; }, true, true);
+      const g = rejilla(T, 18, 9, (a, t) => { const q = a * TAU, ri = Math.abs(Math.sin(q * nc / 2 + t * 1.5 + sm)), rd = r0 * Math.pow(1 - t, .7) * (1 + .3 * (ri - .5) + .25 * (fbm(a * 6, t * 3, sm, 2, 6) - .5)) + .25 * (1 - t); return [cx + Math.cos(q) * rd, y0 - len * t, cz + Math.sin(q) * rd]; }, true, true);
       const ru = g.attributes.uv; for (let i = 0; i < ru.count; i++) ru.setXY(i, ru.getX(i) * Math.max(2, per / 3), ru.getY(i) * len / 26);
       fusiona(g, (i, y) => { const j = (i / 19) | 0; pal(c, Math.min(1, (-y - 3.2) / (D * 1.3)), .75 + .25 * Math.sin(j * 1.7 + i)); C.push(c.r, c.g, c.b); }); }
     /* raíces y lianas colgando del borde */
@@ -343,11 +343,11 @@
     for (let k = 0; k < nr; k++) { const th = rr() * TAU, b = borde(th), x0 = Math.cos(th) * o.rx * b * .95, z0 = Math.sin(th) * o.rz * b * .95, lia = rr() < .6, L = (lia ? 9 + rr() * 16 : 6 + rr() * 9) * (.6 + ref / 220), rw = (lia ? .35 : .5) + rr() * .2, sx = (rr() - .5) * 3, sz = (rr() - .5) * 3, ph = rr() * 6;
       const g = rejilla(T, 6, 7, (a, t) => { const q = a * TAU, rd = rw * (1 - .8 * t); return [x0 + sx * t + Math.sin(t * 3 + ph) * .7 + Math.cos(q) * rd, -3.4 - L * t, z0 + sz * t + Math.cos(t * 2.4 + ph) * .6 + Math.sin(q) * rd]; }, true, true);
       fusiona(g, (i) => { const j = (i / 7) | 0; if (lia) c.set(0x6fae4a).multiplyScalar(.85 + .3 * (j / 7)); else c.set(0x8a6a55); C.push(c.r * 1.6, c.g * 1.6, c.b * 1.6); }); }
-    const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.Float32BufferAttribute(P, 3)); bg.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); bg.setAttribute('color', new T.Float32BufferAttribute(C, 3)); bg.setIndex(I); bg.computeVertexNormals();
+    const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.Float32BufferAttribute(P, 3)); bg.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); bg.setAttribute('color', new T.Float32BufferAttribute(C, 3)); bg.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); bg.setIndex(I);
     const G = new T.Group(); G.position.set(o.x, o.y, o.z); G.add(new T.Mesh(cima, o.mHierba), new T.Mesh(bg, o.mRoca)); G.userData = { r01 };
     /* cascada que cae del borde a la nube (solo islas grandes) */
     if (o.rx > 60) { const th = o.sem * 2.2, b = borde(th), x0 = Math.cos(th) * o.rx * b * .96, z0 = Math.sin(th) * o.rz * b * .96, W = 2.6 + ref / 80, L = D * 1.15, nx = Math.cos(th), nz = Math.sin(th);
-      const cg = rejilla(T, 6, 14, (a, t) => { const w = (a - .5) * W * (1 + t * .8); return [x0 + nx * (t * 2.4 + 1.2) - nz * w, -2.6 - L * t, z0 + nz * (t * 2.4 + 1.2) + nx * w]; }, false, false), cu = cg.attributes.color || null, ccol = new Float32Array(cg.attributes.position.count * 3); for (let i = 0; i < ccol.length; i += 3) { ccol[i] = 1; ccol[i + 1] = .97; ccol[i + 2] = 1; } cg.setAttribute('color', new T.BufferAttribute(ccol, 3));
+      const cg = rejilla(T, 6, 14, (a, t) => { const w = (a - .5) * W * (1 + t * .8); return [x0 + nx * (t * 2.4 + 1.2) - nz * w, -2.6 - L * t, z0 + nz * (t * 2.4 + 1.2) + nx * w]; }, false, false), ccol = new Float32Array(cg.attributes.position.count * 3); for (let i = 0; i < ccol.length; i += 3) { ccol[i] = 1; ccol[i + 1] = .97; ccol[i + 2] = 1; } cg.setAttribute('color', new T.BufferAttribute(ccol, 3));
       const cm = new T.Mesh(cg, new T.MeshBasicMaterial({ color: 0xf2e6ff, vertexColors: true, transparent: true, opacity: .55, depthWrite: false, side: T.DoubleSide })); cm.renderOrder = 2; G.add(cm); }
     return { g: G, o, r01: (x, z) => r01(x - o.x, z - o.z), alto: (x, z) => { const q = Math.pow(r01(x - o.x, z - o.z), .8); return o.y + alto(x - o.x, z - o.z) * (1 - Math.pow(Math.min(1, q), 6)); } }; }
 
