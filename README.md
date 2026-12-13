@@ -15,7 +15,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 ## Cambios de la versión actual (v52.18)
 
 - CYBERTRIP (BETA, v52.18): la escolta se va en formación y se pierde por el horizonte
-- (v52.17) - OnRide MADMINE (BETA, v52.17): cadenas más bajas, todos los topos suenan, raíl apoyado en caballetes, cartucho y mecha mejorados, monstruo que llega desde lejos, más tipos de pistoleros y más topos armados con disparos sonoros.
+- (v52.17) OnRide MADMINE (BETA, v52.17): cadenas más bajas, todos los topos suenan, raíl apoyado en caballetes, cartucho y mecha mejorados, monstruo que llega desde lejos, más tipos de pistoleros y más topos armados con disparos sonoros.
 - (v52.16) OnRide VULKAN (BETA de pruebas): cangrejos nuevos de malla suave (8 patas, pinzas que se mueven, se apartan de lado), mariposas repartidas (una cada 16 m en vez de 132), sonido real de tren sobre la vía, grava al descarrilar, río de lava donde hay lava y explosiones del volcán.
 
 - (v52.15) TV SHOW: LETRA A LETRA, LA CLAVE y EL GRAN SHOW con la voz oficial de Mevi (1.380 audios; sin audio de Mevi, silencio).
