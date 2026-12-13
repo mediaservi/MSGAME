@@ -131,11 +131,29 @@
       salida: [-5.9, a + .55, Math.min(b - .1, a + 2.3)], semaforo: [a + .15, -7.4], arco: Math.min(tm.zB - .3, 4.4)
     };
 
+  /* v52.31 · CUERDA TRENZADA: un tubo de sección trilobulada (tres cordones) que gira a lo largo del recorrido (paso de torsión = giro), con las crestas más claras y las hendiduras oscuras (color por vértice).
+     cuerdaAnade(acc, pts, r, nr, paso, giro, claro, oscuro) suma una cuerda siguiendo la poligonal pts; cuerdaVueltas ata un cabo alrededor de un poste (vueltas + cabo suelto); cuerdaMalla(T, acc) la vuelve geometría. */
+  function cuerdaAnade(acc, pts, r, nr, paso, giro, cA, cB) { const n0 = pts.length, S = [0]; for (let i = 1; i < n0; i++) S.push(S[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2])); const Lg = S[n0 - 1]; if (Lg < 1e-3) return;
+    const n = Math.max(3, Math.round(Lg / paso) + 1), at = s => { let i = 1; while (i < n0 - 1 && S[i] < s) i++; const t = Math.min(1, Math.max(0, (s - S[i - 1]) / Math.max(1e-6, S[i] - S[i - 1]))); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t, pts[i - 1][2] + (pts[i][2] - pts[i - 1][2]) * t]; };
+    const base = acc.P.length / 3; let u = [0, 0, 0];
+    for (let j = 0; j < n; j++) { const s = j / (n - 1) * Lg, p = at(s), a = at(Math.max(0, s - paso * .6)), b = at(Math.min(Lg, s + paso * .6)); let t = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; const lt = Math.hypot(t[0], t[1], t[2]) || 1; t = [t[0] / lt, t[1] / lt, t[2] / lt];
+      if (j === 0) { const ref = Math.abs(t[1]) < .9 ? [0, 1, 0] : [1, 0, 0]; u = [t[1] * ref[2] - t[2] * ref[1], t[2] * ref[0] - t[0] * ref[2], t[0] * ref[1] - t[1] * ref[0]]; } else { const d = u[0] * t[0] + u[1] * t[1] + u[2] * t[2]; u = [u[0] - t[0] * d, u[1] - t[1] * d, u[2] - t[2] * d]; }
+      const lu = Math.hypot(u[0], u[1], u[2]) || 1; u = [u[0] / lu, u[1] / lu, u[2] / lu]; const v = [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]], tp = j === 0 || j === n - 1 ? .45 : 1, tw = 6.2832 * s / giro;
+      for (let k = 0; k < nr; k++) { const an = k / nr * 6.2832, lo = Math.cos(3 * an - tw), rho = r * (1 + .27 * lo) * tp, ca = Math.cos(an) * rho, sa = Math.sin(an) * rho, sh = .62 + .38 * (lo * .5 + .5), fb = .93 + .07 * Math.sin(s * 70 + k * 5.1);
+        acc.P.push(p[0] + u[0] * ca + v[0] * sa, p[1] + u[1] * ca + v[1] * sa, p[2] + u[2] * ca + v[2] * sa); acc.C.push((cB[0] + (cA[0] - cB[0]) * sh) * fb, (cB[1] + (cA[1] - cB[1]) * sh) * fb, (cB[2] + (cA[2] - cB[2]) * sh) * fb); }
+      if (j) { const a0 = base + (j - 1) * nr, b0 = base + j * nr; for (let k = 0; k < nr; k++) { const k2 = (k + 1) % nr; acc.I.push(a0 + k, b0 + k, a0 + k2, a0 + k2, b0 + k, b0 + k2); } } } }
+  function cuerdaVueltas(acc, cx, cy, cz, R, r, vueltas, nr, paso, giro, cA, cB) { const pts = [], m = 12; for (let q = 0; q <= vueltas * m; q++) { const an = q / m * 6.2832 + .5; pts.push([cx + Math.cos(an) * (R + r * .9), cy + q / m * r * 2.1, cz + Math.sin(an) * (R + r * .9)]); }
+    const l = pts[pts.length - 1]; pts.push([l[0] + (l[0] - cx) * .35, l[1] - r * 1.5, l[2] + (l[2] - cz) * .35], [l[0] + (l[0] - cx) * .6, l[1] - r * 5.5, l[2] + (l[2] - cz) * .6], [l[0] + (l[0] - cx) * .75, l[1] - r * 9, l[2] + (l[2] - cz) * .75]); cuerdaAnade(acc, pts, r * .85, nr, paso, giro, cA, cB); }
+  function cuerdaMalla(T, acc) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(acc.P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(acc.C, 3)); g.setIndex(acc.I); g.computeVertexNormals(); return g; }
+    const ROPE = { P: [], C: [], I: [] };   /* v52.31 · todas las cuerdas de las barreras, en una sola malla */
     /* ---------- barandillas de la cola y del andén ---------- */
     const barandilla = (pts, h) => { for (let i = 0; i < pts.length; i++) { const p = pts[i]; cil(sty.r * 1.5, sty.r * 1.8, h, sty.poste, p.x, h / 2, p.z, null, 8);
         if (tm.estilo === 'tiki' || tm.estilo === 'mina' || tm.estilo === 'barco') esf(sty.r * 2.2, sty.poste, p.x, h + .02, p.z, null, 8);
         if (tm.estilo === 'neon') cil(sty.r * 1.6, sty.r * 1.6, .06, sty.neon || (sty.neon = mb(0xff2d95)), p.x, h - .02, p.z, null, 8);
-        if (i) { const q = pts[i - 1]; [h * .52, h * .95].forEach((yy, k) => { if (sty.cuerda && k === 0) return; tubo(new T.Vector3(q.x, yy, q.z), new T.Vector3(p.x, yy, p.z), sty.cuerda ? sty.r * .7 : sty.r * .55, sty.tubo); }); } } };
+        if (sty.cuerda) { const cA = [sty.tubo.color.r, sty.tubo.color.g, sty.tubo.color.b], cB = cA.map(v => v * .42), rp = sty.r * .78, Rp = sty.r * 1.7, yy = h * .95;
+          cuerdaVueltas(ROPE, p.x, yy - rp * 1.2, p.z, Rp, rp, 2, 8, .035, .13, cA, cB);   /* tres cordones; dos vueltas de cabo atadas a cada poste */
+          if (i) { const q = pts[i - 1], L = Math.hypot(p.x - q.x, p.z - q.z), sag = Math.min(.16, L * .09), ln = []; for (let j = 0; j <= 16; j++) { const t = j / 16; ln.push([q.x + (p.x - q.x) * t, yy - sag * (1 - (2 * t - 1) * (2 * t - 1)), q.z + (p.z - q.z) * t]); } cuerdaAnade(ROPE, ln, rp, 8, .035, .13, cA, cB); } }   /* cuerda con caída (catenaria) entre postes */
+        else if (i) { const q = pts[i - 1]; [h * .52, h * .95].forEach(yy => tubo(new T.Vector3(q.x, yy, q.z), new T.Vector3(p.x, yy, p.z), sty.r * .55, sty.tubo)); } } };
     /* v50.6 · PANELES DE TEXTO LED DE PUNTOS: se dibuja el texto/logo en una rejilla pequeña (cols × filas, sin suavizado) y cada celda pasa a ser un LED redondo
        encendido (con su color y un halo) o apagado (gris oscuro), sobre fondo negro. paso = lado de cada LED en píxeles del lienzo. */
     const ledMats = [];
@@ -159,6 +177,7 @@
     /* al final de la cola, la barandilla dobla hacia fuera (la gente llega por detrás, bajo el arco) */
     barandilla([P(d1, 0, PL.colaZ[0] + .35), P(a + .35, 0, PL.colaZ[0] + .35)], 1.0);
     barandilla([P(a + .35, 0, -2.25), P(a + .35, 0, -4.6)], 1.0);
+    if (ROPE.P.length) { const gr = geo(cuerdaMalla(T, ROPE)), mr = mm(0xffffff, { vertexColors: true }); const mc = new T.Mesh(gr, mr); E.add(mc); }
 
     /* ---------- puertas del andén: dos hojas que se abren hacia dentro (nunca hacia la vía) ---------- */
     const hojas = [], luces = [];
