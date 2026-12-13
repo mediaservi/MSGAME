@@ -1,6 +1,6 @@
 /* Comprobación de apoyos del raíl de MADMINE (v52.65).
    Uso: servir el repo (python3 -m http.server 8123 desde la raíz) y `node apoyos.js` (necesita playwright).
-   Lee ORMUNDOS.madmine.apoyos = [[índice, altura sobre el suelo, tipo], …] (una entrada cada 3 m de vía) y falla si:
+   (el escenario se expone solo con ?prueba=1) Lee ORMUNDOS.madmine.apoyos = [[índice, altura sobre el suelo, tipo], …] (una entrada cada 3 m de vía) y falla si:
    - algún punto con vía acaba en 'pozo-no' o 'cab-no' con el raíl a más de 1,5 m del suelo (sin viga ni puntal), o
    - entre dos apoyos reales (balasto, caballete, viga/puntal del pozo, raíl enterrado) hay más de 6 m con vía, salvo el hueco del salto y el ascensor (tramos 'sin-via').
    Salida: «OK» (código 0) o la lista de huecos (código 1). Pasarla siempre tras tocar la vía, el terreno o los soportes, junto con galibo.js. */

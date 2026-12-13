@@ -443,7 +443,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
               const c = top.clone().addScaledVector(ld, -(.78 + (y - 3.2) * .09)), d = top.clone().addScaledVector(ld, .78 + y * .09); c.y -= y - 3.2 + .3; d.y -= y; if (libre(c, d, i)) aV.viga(c, d, .12, .16, 1); } } });
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aLuz', new T.Float32BufferAttribute(lz, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g);
         const bal = new T.Mesh(g, mGrava); bal.frustumCulled = false; bal.userData.via = 1; W.add(bal);
-        const cabs = aV.malla(std('viga', { luz: [.8, .8, .25] })); cabs.frustumCulled = false; geos.push(cabs.geometry); W.add(cabs); W.userData.caballetes = cabs; W.userData.apoyos = AP; try { (window.ORMUNDOS.madmine || {}).apoyos = AP; } catch (e) {} }
+        const cabs = aV.malla(std('viga', { luz: [.8, .8, .25] })); cabs.frustumCulled = false; geos.push(cabs.geometry); W.add(cabs); W.userData.caballetes = cabs; W.userData.apoyos = AP; try { (window.ORMUNDOS.madmine || {}).apoyos = AP; if (/[?&]prueba=1/.test(location.search)) window.ORMUNDOS.madmine.mundo = { R, W }; } catch (e) {} }   /* v52.65 · expuestos para las comprobaciones (galibo.js, apoyos.js) */
 
       /* ---------- las escenas (decorado, personajes, historias) ---------- */
       const ctx = { T, W, C, R, E, P, K, VER, B, q, raiz, props, atrezo: atr, topo: tpo, GEMA, GALIBO, OJO, OX, hazAcum: () => hazAcum(T), ilum, std, tex, luzGeo, lzDe, geos, mats, tira, UL, chispa, lamparas, chispaEn,
