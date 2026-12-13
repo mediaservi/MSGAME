@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.71
+- HOLIDAY WORLD (BETA): la hechicera ya se ve en el hall (aldeana con sombrero de bruja sobre un pedestal de piedra, entre las puertas 2 y 3); en v52.70 no llegaba a verse.
+
 ## v52.70
 - HOLIDAY WORLD (BETA): vitrales de plomo pintados (celdas de colores, plomos oscuros), quitado el rótulo duplicado sobre las puertas y hechicera en una esquina del hall.
 

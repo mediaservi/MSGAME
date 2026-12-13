@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.70', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.71', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: ID, espera: 5, OJO: 1.45, GALIBO: { lado: 1.25, alto: 2.3 } };
@@ -236,7 +236,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     const ATZ = {}, PERS = {}, CLIPS = {};
     /* PERSONAJES: los de MSGAME con el esqueleto común de 22 huesos (ligeros, 15 k triángulos), la familia y las animaciones compartidas (packs/wonderwalk/mixamo-clips.glb
        + las de Mevi). MODS = tipo → [archivo, altura en metros]. Los nombres antiguos (ALIAS) siguen valiendo; los «Skeleton_*» salen como espectros. */
-    const MODS = { hechicera: ['packs/modelos/a3D-hechicera-rig.glb', 1.7], aldeana: ['packs/modelos/a3D-aldeana-lite.glb', 1.62], aldeano: ['packs/modelos/a3D-aldeano-lite.glb', 1.72], bufon: ['packs/modelos/a3D-bufon-lite.glb', 1.6], herrero: ['packs/modelos/a3D-herrero-lite.glb', 1.8], sirvienta: ['packs/modelos/a3D-sirvienta-lite.glb', 1.6],
+    const MODS = { aldeana: ['packs/modelos/a3D-aldeana-lite.glb', 1.62], aldeano: ['packs/modelos/a3D-aldeano-lite.glb', 1.72], bufon: ['packs/modelos/a3D-bufon-lite.glb', 1.6], herrero: ['packs/modelos/a3D-herrero-lite.glb', 1.8], sirvienta: ['packs/modelos/a3D-sirvienta-lite.glb', 1.6],
       papa: ['juegos/diana/fam-1.glb', 1.66], mama: ['juegos/diana/fam-2.glb', 1.58], hijo: ['juegos/diana/fam-3.glb', 1.3], abuelo: ['juegos/diana/fam-4.glb', 1.58], abuela: ['juegos/diana/fam-5.glb', 1.48] }, TIPOS = Object.keys(MODS);
     const ALIAS = { Knight: 'herrero', Barbarian: 'herrero', Mage: 'aldeana', Rogue_Hooded: 'aldeano', Skeleton_Minion: 'bufon', Skeleton_Mage: 'sirvienta', Skeleton_Rogue: 'aldeano', Skeleton_Warrior: 'herrero' };
     const ALC = { Idle: 'Idle_A', Cheer: 'Cheering', Taunt: 'Waving', Taunt_Longer: 'baila', Spellcast_Raise: 'invita', Spellcast_Long: 'invita', Throw: 'Hit_A', Block: 'sorpresa', Spawn_Ground_Skeletons: 'Jump_Full_Short', Lie_Idle: 'Idle_B', Use_Item: 'Interact', Sit_Floor_Idle: 'Sit_Chair_Idle', Walking_D_Skeletons: 'Walking_A' };
