@@ -1,0 +1,727 @@
+{
+ "reglas": [
+  {
+   "id": "HW-01",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "eliminamos CAÑÓN y lo sustituimos por HOLIDAY WORLD",
+   "tipo": "ausente",
+   "nivel": "bloquea",
+   "nota": "CAÑÓN no debe seguir como viaje OnRide (menú, mundos, música, vehículos).",
+   "archivos": [
+    "borradores/onride-mundos.js",
+    "borradores/onride.html",
+    "borradores/onride-musica.js",
+    "borradores/onride-vehiculos.js"
+   ],
+   "patron": "ca(ñ|n)(ó|o)n",
+   "flags": "i",
+   "sinComentarios": true
+  },
+  {
+   "id": "HW-01b",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "quita ya cañon y pon lo que tengas de Holiday world",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "HOLIDAY WORLD debe estar registrado y cargado en onride.html.",
+   "archivos": [
+    "borradores/onride.html"
+   ],
+   "patron": "onride-holidayworld\\.js\\?v=",
+   "min": 1
+  },
+  {
+   "id": "HW-02",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "atracción donde vas sentado en una olla o caldero de halloween",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "El motor monta el vehículo caldero y su modelo existe (se omite si el árbol no trae binarios).",
+   "expr": "const t=leer('borradores/onride-holidayworld.js'); if(!/ORMUNDOS\\.vehiculo\\(T, CFG\\.vehiculo/.test(t)) return 'el motor no monta ORMUNDOS.vehiculo'; if(!/vehiculo: ID/.test(t)) return 'CFG.vehiculo != ID'; const hay=expande(['packs/onride/**/*.m4a','packs/onride/**/*.glb','packs/onride/**/*.webp']).length>0; if(!hay) return true; /* árbol de solo texto: los binarios no están, se omite */  return fs.existsSync(path.join(raiz,'packs/onride/vehiculos/holidayworld/vehiculo.glb'))||'falta packs/onride/vehiculos/holidayworld/vehiculo.glb';"
+  },
+  {
+   "id": "HW-03",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "sin copiar ningún personaje que sea copyright",
+   "tipo": "ausente",
+   "nivel": "bloquea",
+   "nota": "Ni personajes ni atracciones de referencia (ni Disney/Burton) en el código del viaje, README, CHANGELOG ni index.html: solo en créditos.",
+   "archivos": [
+    "borradores/onride-holidayworld.js",
+    "borradores/onride-holidayworld-escenas.js",
+    "borradores/onride-mundos.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js",
+    "README.md",
+    "CHANGELOG.md"
+   ],
+   "patron": "Skellington|Oogie|Madame Leota|Hatbox|Haunted Mansion|Phantom Manor|Efteling|Rise of the Resistance|Ratatouille|Disney|Burton",
+   "flags": "i"
+  },
+  {
+   "id": "HW-04",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "en los creditos si puedes poner que esto se inspiro en la pelicula de Tim Burton Pesadilla antes de navidad",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Crédito visible en la app (opción A) en ES/EN/CA y mapa CRED para que salga al acabar.",
+   "archivos": [
+    "borradores/onride.html"
+   ],
+   "patron": "credHoliday:'",
+   "min": 3
+  },
+  {
+   "id": "HW-04b",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "en los creditos si puedes poner … el desarrollo de la idea se basa en la atracción que presente al concurso de imagineering",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "El mapa CRED ata el crédito a holidayworld; CREDITOS.md existe.",
+   "archivos": [
+    "borradores/onride.html"
+   ],
+   "patron": "CRED=\\{holidayworld:'credHoliday'",
+   "min": 1
+  },
+  {
+   "id": "HW-05",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "revisa temas legales sobre citar una obra de Disney",
+   "tipo": "ausente",
+   "nivel": "bloquea",
+   "nota": "Opción A: la película y el curso solo en los créditos; nunca en título, cartel, README, CHANGELOG, index ni código del viaje.",
+   "archivos": [
+    "index.html",
+    "README.md",
+    "CHANGELOG.md",
+    "borradores/onride-holidayworld.js",
+    "borradores/onride-holidayworld-escenas.js",
+    "borradores/onride-mundos.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-musica.js",
+    "borradores/onride-estacion.js"
+   ],
+   "patron": "Pesadilla antes|Nightmare Before|Malson abans|Imagineering in a Box",
+   "flags": "i"
+  },
+  {
+   "id": "HW-05b",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "revisa temas legales sobre citar una obra de Disney",
+   "tipo": "maximo",
+   "nivel": "bloquea",
+   "nota": "En onride.html la mención solo puede estar en las 3 líneas credHoliday (ES/EN/CA).",
+   "archivos": [
+    "borradores/onride.html"
+   ],
+   "patron": "Pesadilla antes|Nightmare Before|Malson abans",
+   "flags": "i",
+   "max": 3
+  },
+  {
+   "id": "HW-06",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "ya puedes aprovechar y hacemos la carátula y la tarjeta",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "Cartel/tarjeta de HOLIDAY WORLD cableado (CARTEL) y webp presentes (se omite si no hay binarios).",
+   "expr": "const t=leer('borradores/onride.html'); if(!/const CARTEL=\\{[^}]*holidayworld:'holidayworld'/.test(t)) return 'CARTEL no incluye holidayworld'; const hay=expande(['packs/onride/**/*.m4a','packs/onride/**/*.glb','packs/onride/**/*.webp']).length>0; if(!hay) return true; /* árbol de solo texto: los binarios no están, se omite */  const f=['packs/onride/carteles/holidayworld-h.webp','packs/onride/carteles/holidayworld-v.webp','juegos/caratulas/onride-holidayworld.webp'].filter(x=>!fs.existsSync(path.join(raiz,x))); return f.length?'faltan '+f.join(', '):true;"
+  },
+  {
+   "id": "HW-07",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "los railes de las atracciones también deben hacer match de las caratulas",
+   "tipo": "ausente",
+   "nivel": "bloquea",
+   "nota": "HOLIDAY WORLD es TRACKLESS: ningún raíl/riel en el motor ni en las escenas.",
+   "archivos": [
+    "borradores/onride-holidayworld.js",
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "ra[ií]l(es)?\\b|\\brieles?\\b",
+   "flags": "i",
+   "sinComentarios": true
+  },
+  {
+   "id": "HW-08",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "los logos deben aparecer en vez del texto … eso en todos",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "El logo suelto de HOLIDAY WORLD está en el mapa LOGO (y el webp existe si hay binarios).",
+   "expr": "const t=leer('borradores/onride.html'); if(!/const LOGO=\\{\\.\\.\\.CARTEL,holidayworld:'holidayworld'\\}/.test(t)) return 'LOGO no incluye holidayworld'; const hay=expande(['packs/onride/**/*.m4a','packs/onride/**/*.glb','packs/onride/**/*.webp']).length>0; if(!hay) return true; /* árbol de solo texto: los binarios no están, se omite */  return fs.existsSync(path.join(raiz,'packs/onride/logos/holidayworld.webp'))||'falta packs/onride/logos/holidayworld.webp';"
+  },
+  {
+   "id": "HW-10",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "\"TRACKLESS\" y que use el sistema magnético libre con giros para encararse automáticamente … con drops, efectos de ascensor, giros súbitos de escape",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "Tablas GIRO (giros hacia las escenas) y ALZA (ascensores/caídas) presentes y con valores reales.",
+   "expr": "const t=leer('borradores/onride-holidayworld.js'); const g=/const GIRO = \\[([\\s\\S]*?)\\];/.exec(t), a=/const ALZA = \\[([\\s\\S]*?)\\];/.exec(t); if(!g||!a) return 'faltan GIRO o ALZA'; const ng=(g[1].match(/\\[/g)||[]).length, na=(a[1].match(/\\[/g)||[]).length; const mx=Math.max(...[...a[1].matchAll(/,\\s*(-?[\\d.]+)\\]/g)].map(m=>+m[1])); return (ng>=30&&na>=6&&mx>=5)||('GIRO '+ng+' puntos, ALZA '+na+' puntos, máx '+mx+' m');"
+  },
+  {
+   "id": "HW-11",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "holiday world limpio sin nada pegado",
+   "tipo": "ausente",
+   "nivel": "bloquea",
+   "nota": "El vehículo no lleva ruedas, raíles ni chasis modelados.",
+   "archivos": [
+    "fuentes/onride-vehiculos/holidayworld.py"
+   ],
+   "patron": "name='(rueda|riel|rail|chasis)",
+   "flags": "i"
+  },
+  {
+   "id": "HW-12",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "deja solo en la olla la calabaza del frente, en las laterales pon … palito de caramelo de navidad o un paquete de regalo",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "Una sola calabaza, un bastón de caramelo y un regalo en el modelo del caldero.",
+   "expr": "const t=leer('fuentes/onride-vehiculos/holidayworld.py'); const c=(t.match(/^\\s+calabaza\\(/gm)||[]).length, b=(t.match(/^\\s+baston\\(/gm)||[]).length, g=(t.match(/^\\s+regalo\\(/gm)||[]).length; return (c===1&&b===1&&g===1)||('calabazas '+c+', bastones '+b+', regalos '+g);"
+  },
+  {
+   "id": "HW-13",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "en navidad no suena navidad",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "Cada fiesta con su propia música: Navidad no usa la pista de misterio de la mansión y todas las zonas tienen pista distinta.",
+   "expr": "const j=JSON.parse(leer('packs/onride/holidayworld/musica/musica.json')), z=j.zonas||{}; const need=['mansion','hall','tunel','navidad','pascua','valentin','patricio','cosecha','fuegos']; const falta=need.filter(k=>!z[k]); if(falta.length) return 'faltan zonas: '+falta.join(','); if(/Spooky/i.test(z.navidad.t||'')||z.navidad.f===z.mansion.f) return 'Navidad suena con la pista de la mansión'; const fs_=need.map(k=>z[k].f); return new Set(fs_).size===fs_.length||'pistas repetidas entre zonas: '+fs_.join(',');"
+  },
+  {
+   "id": "HW-14",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "Cada zona corta la anterior con fundido y suena la suya",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "El motor avisa al sonido del cambio de zona (música por zonas con fundido).",
+   "archivos": [
+    "borradores/onride-holidayworld.js"
+   ],
+   "patron": "SN\\.zona\\(za\\.id\\)",
+   "min": 1
+  },
+  {
+   "id": "HW-15",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "el burbujeo de la olla solo que suene en las transiciones de mundo a mundo",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "El burbujeo (amb-caldero) solo con ganancia > 0 cuando enPortal; fuera de portal, 0.",
+   "archivos": [
+    "borradores/onride-holidayworld.js"
+   ],
+   "patron": "gc && enPortal \\? \\.3 : 0",
+   "min": 1
+  },
+  {
+   "id": "HW-16",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "suenan los cascabeles una o 2 veces maximo",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "Navidad: cascabeles entre 1 y 2 disparos puntuales y pista navideña propia.",
+   "expr": "const z=JSON.parse(leer('packs/onride/holidayworld/musica/musica.json')).zonas.navidad; const n=(z.una||[]).length; return (n>=1&&n<=2&&z.f==='navidad.m4a')||('cascabeles: '+n+' disparos, pista '+z.f);"
+  },
+  {
+   "id": "HW-19",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "un pergamino explica esa fiesta y sus orígenes, muy resumido para niños, con voz y textos en el idioma seleccionado",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "Cada fiesta lleva título y texto en es/en/ca y el pergamino lanza la voz del idioma.",
+   "expr": "const t=leer('borradores/onride-holidayworld.js'); const m=/const FIESTAS = \\[([\\s\\S]*?)\\];\\s*\\n\\s*const PAR/.exec(t); if(!m) return 'no se encuentra FIESTAS'; let a; try{a=JSON.parse('['+m[1].trim().replace(/,\\s*$/,'')+']');}catch(e){return 'FIESTAS no parsea: '+e.message;} const mal=a.filter(f=>!['es','en','ca'].every(l=>f.tit&&f.tit[l]&&f.txt&&f.txt[l])); if(mal.length) return 'sin es/en/ca: '+mal.map(f=>f.id).join(','); return /SN\\.voz\\(f\\.id, L\\)/.test(t)||'el pergamino no lanza la voz';"
+  },
+  {
+   "id": "HW-20",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "Mas adelante añadiremos fiestas y tracks intermedios",
+   "tipo": "presente",
+   "nivel": "aviso",
+   "nota": "La estructura documenta cómo añadir fiestas (comentario guía en el motor).",
+   "archivos": [
+    "borradores/onride-holidayworld.js"
+   ],
+   "patron": "PARA AÑADIR UNA FIESTA",
+   "min": 1
+  },
+  {
+   "id": "HW-24",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "elimina duplicar el cartel de arriba",
+   "tipo": "ausente",
+   "nivel": "bloquea",
+   "nota": "El nombre va en la puerta tallada; el rótulo dorado encima de cada puerta debe desaparecer.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "br\\.position\\.set\\(0, 9\\.55",
+   "flags": "i"
+  },
+  {
+   "id": "HW-25",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "por que no aprovechamos aqui el fantaasma cocinero que ya tenemos con alguna transparencia",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "El fantasma cocinero (chef.glb de MEVILAND, translúcido) está en la mansión.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "cargar\\('\\.\\./packs/meviland/chef\\.glb'\\)",
+   "min": 1
+  },
+  {
+   "id": "HW-26",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "lo de la sala de baile fuera que es una copia descarada de haunted mansion, busca algo original como danse macabre",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Sustituida por «El baile de las doce»: danza macabra de esqueletos alrededor de un reloj.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "EL BAILE DE LAS DOCE: una danza macabra",
+   "min": 1
+  },
+  {
+   "id": "HW-28",
+   "area": "holidayworld",
+   "fecha": "2026-12-08",
+   "cita": "busca un efecto como en MEVILAND pero con cada portal ambientado a lo que entres en cuanto a colores y efectos del portal",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Portal con shader propio por fiesta (colores uA/uB/uC de FI[k].p y escena pintada).",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "uA: \\{ value: lin\\(f\\.p\\[0\\]\\) \\}",
+   "min": 1
+  },
+  {
+   "id": "HW-29",
+   "area": "holidayworld",
+   "fecha": "2026-12-11",
+   "cita": "empiezas en el centro de un mapa y alrededor dispones de las diferentes puertas, cada una de una festividad",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Hall central con puertas repartidas alrededor (HALL.ang) y fase de espera en el centro.",
+   "archivos": [
+    "borradores/onride-holidayworld.js"
+   ],
+   "patron": "HALL = \\{[^}]*ang: k =>",
+   "min": 1
+  },
+  {
+   "id": "HW-30",
+   "area": "holidayworld",
+   "fecha": "2026-12-11",
+   "cita": "al finalizar el recorrido de una se debe empalmar con un recorrido común que te reconecte y devuelva a ese hall central",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Al volver de un mundo se llega de nuevo al hall (función llegada → aBaja).",
+   "archivos": [
+    "borradores/onride-holidayworld.js"
+   ],
+   "patron": "function llegada\\(v0\\) \\{ HUB\\.elegida = -1; if \\(HUB\\.vistas\\.length < MUNDOS\\.length\\) \\{ aBaja\\(\\)",
+   "min": 1
+  },
+  {
+   "id": "HW-31",
+   "area": "holidayworld",
+   "fecha": "2026-12-11",
+   "cita": "cada zona ha de tener una puerta con el logo o isotipo que haga entendible de que fiesta se trata",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Cada puerta dibuja el emblema de la fiesta (medallón) en la hoja tallada.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "x\\.drawImage\\(em, ex - er",
+   "min": 1
+  },
+  {
+   "id": "HW-32",
+   "area": "holidayworld",
+   "fecha": "2026-12-11",
+   "cita": "al abrirla es cuando a través de un pequeño tunel y efecto portal al final ya entras al mundo",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Túnel por puerta con superficie de portal (ShaderMaterial U1).",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "sm = new T\\.ShaderMaterial\\(\\{ uniforms: U1",
+   "min": 1
+  },
+  {
+   "id": "HW-33",
+   "area": "holidayworld",
+   "fecha": "2026-12-11",
+   "cita": "puedes escoger puerta durante unos segundos y si no tocas nada escoge el sistema una al azar que no sea repetida … ese mismo método servirá en el modo demo",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "Elección por mirada/toque, cuenta atrás, azar solo entre puertas no visitadas y el mismo método en demo.",
+   "expr": "const t=leer('borradores/onride-holidayworld.js'); const ok=[/const azar = \\(\\) => \\{ const l = \\[\\]; MUNDOS\\.forEach\\(\\(m, k\\) => \\{ if \\(HUB\\.vistas\\.indexOf\\(k\\) < 0\\) l\\.push\\(k\\)/, /HUB\\.demo/, /HUB\\.confirma/, /espera: 12/, /mira: 1\\.8/].filter(re=>!re.test(t)); return ok.length===0||('faltan '+ok.length+' patrones del selector');"
+  },
+  {
+   "id": "HW-35",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "aún no le quites la etiqueta de beta",
+   "tipo": "ausente",
+   "nivel": "bloquea",
+   "nota": "HOLIDAY WORLD sigue sin estar en la lista APROBADO (lleva pegatina BETA).",
+   "archivos": [
+    "borradores/onride.html"
+   ],
+   "patron": "APROBADO=\\{[^}]*holidayworld"
+  },
+  {
+   "id": "HW-36",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "onWrite me lo estás mostrando con el cartel antiguo, no con el último",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "Las imágenes de juegos y packs llevan ?v=APP_VERSION (sala.js) y los carteles de OnRide llevan ?v=.",
+   "expr": "const s=leer('lib/sala.js'), o=leer('borradores/onride.html'); if(!/'\\?v=' \\+ APP_VERSION/.test(s)) return 'sala.js img() ya no añade ?v='; return (o.match(/carteles\\/'\\+CARTEL\\[m\\.id\\]\\+'-h\\.webp\\?v=/g)||[]).length>=1&&/-v\\.webp\\?v=/.test(o)||'los carteles de onride.html perdieron el ?v=';"
+  },
+  {
+   "id": "HW-38",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "las hacías tú, las frases, con la voz oficial aprobada de Mevi, en catalán, castellano e inglés",
+   "tipo": "presente",
+   "nivel": "aviso",
+   "nota": "Las 24 locuciones de las 8 puertas catalanas deben estar en main y citadas en CREDITOS.md (hoy solo en beta).",
+   "archivos": [
+    "packs/onride/holidayworld/CREDITOS.md"
+   ],
+   "patron": "Cataluña",
+   "min": 1
+  },
+  {
+   "id": "HW-39",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "Esos arcos dobles quedan mal",
+   "tipo": "ausente",
+   "nivel": "bloquea",
+   "nota": "Quitados los cuatro arcos de oro cruzados del túnel de cada puerta.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "tr\\.push\\(\\[tubo\\(rp",
+   "sinComentarios": true
+  },
+  {
+   "id": "HW-40",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "estos arcos fuera. el propio tuner es la boveda de piedras",
+   "tipo": "ausente",
+   "nivel": "aviso",
+   "nota": "El túnel debe ser una bóveda de piedra continua: hoy se viste con una textura de lienzo por fiesta (paredT), no de piedra.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "const tT = paredT\\(k\\)"
+  },
+  {
+   "id": "HW-41",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "el de San Patricio puede meterse por una caseta bajo un montículo de tierra como en plan el Hobbit",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Recorridos largos y variados: San Patricio con casita-hobbit bajo un montículo.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "hobbit",
+   "flags": "i",
+   "min": 1
+  },
+  {
+   "id": "HW-42",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "de Navidad tenemos que entrar en alguna casa que sea un taller con elfos que están construyendo regalos, ver a Papá Noel, a Mamá Noel, renos",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Navidad con taller de elfos y Papá/Mamá Noel.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "taller de elfos|\\belfos?\\b|Pap(á|a) Noel|Mam(á|a) Noel",
+   "flags": "i",
+   "min": 1
+  },
+  {
+   "id": "HW-44",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "Tienes que hacer un ángulo de cámara más hacia arriba donde se leen los carteles de las puertas cuando estás en el hall",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "En pantalla plana, en el hall (espera) la cámara cabecea hacia arriba (≥ 0,10 rad).",
+   "expr": "const t=leer('borradores/onride-holidayworld.js'); const m=/FASE\\.m === 'espera' \\? ([\\d.]+) \\* ss\\(0, 1\\.5, FASE\\.t\\)/.exec(t); return (m&&+m[1]>=.1)||'no hay cabeceo hacia arriba en el hall (o es < 0,10 rad)';"
+  },
+  {
+   "id": "HW-46",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "sale niebla o humo teñido del color del portal final del túnel",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Niebla aditiva con el color del portal al abrirse la puerta.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "const gN = new T\\.ShapeGeometry\\(sh2\\(A0\\.cont\\(-\\.1, 20, 0\\)\\), 10\\), nb = ",
+   "min": 1
+  },
+  {
+   "id": "HW-47",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "el viaje se detiene un momento ante un póster pegado en la pared con la explicación escrita como manuscrita",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Póster manuscrito pegado en la pared del túnel (hoy solo hay pergamino flotante).",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "manuscrit|p[oó]ster",
+   "flags": "i",
+   "min": 1
+  },
+  {
+   "id": "HW-65",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "La explicación con el pergamino la vamos a dar en el túnel. Y ya cuando entremos a la zona es más sorpresa",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "El pergamino solo se abre en la fase «lee» del túnel (con hall); al entrar al mundo no se explica nada.",
+   "archivos": [
+    "borradores/onride-holidayworld.js"
+   ],
+   "patron": "f = FASE\\.m === 'libre' && FASE\\.tipo === 'lee' \\? FASE\\.fi : null",
+   "min": 1
+  },
+  {
+   "id": "HW-48",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "Depura los textos de explicación de cada fiesta: pueden ser algo más largos pero mejor escritos",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Los textos v2 (textos.md) deben estar en FIESTAS (p. ej. Navidad cita a Papá Noel).",
+   "archivos": [
+    "borradores/onride-holidayworld.js"
+   ],
+   "patron": "De él viene la figura de Papá Noel",
+   "min": 1
+  },
+  {
+   "id": "HW-49",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "en el hall interior no deben sonar pajaritos; solo en exteriores y de campo",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "Ni el salón/túneles ni las pistas de las zonas hall/tunel llevan ambiente de pájaros.",
+   "expr": "const s=leer('borradores/onride-holidayworld-escenas.js'); const a=s.indexOf('ES.puertas = X'), b=s.indexOf('ES.navidad = X'); if(a<0||b<0) return 'no se localizan las escenas del salón'; if(/ambiente-pajaros|pajaro/i.test(s.slice(a,b))) return 'el salón/túneles disparan ambiente de pájaros'; const z=JSON.parse(leer('packs/onride/holidayworld/musica/musica.json')).zonas; return !/paj|bird/i.test(JSON.stringify([z.hall,z.tunel]))||'las zonas hall/tunel llevan ambiente de pájaros';"
+  },
+  {
+   "id": "HW-50",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "Las puertas con arco deben estar CERRADAS y como mucho dar una pista de lo que hay detrás",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Puerta de dos hojas cerrada que se abre al elegirla; solo una rendija de luz del color del portal.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "hojas\\[0\\]\\.rotation\\.y = ang",
+   "min": 1
+  },
+  {
+   "id": "HW-51",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "El nombre de la fiesta y su logotipo van escritos EN la propia puerta, como en madera tallada",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Hoja de la puerta con nombre (es/en/ca) y emblema pintados.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "nom = nomK\\(k\\), em = medallon\\(k\\)\\.image",
+   "min": 1
+  },
+  {
+   "id": "HW-52",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "vitrales de verdad con plomos (emplomado), como un castillo de verdad, no la rejilla actual",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Vidrieras emplomadas de artesano con tema de cada fiesta.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "emplom|vitral",
+   "flags": "i",
+   "min": 1
+  },
+  {
+   "id": "HW-53",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "quita casi todas las calabazas (parece solo Halloween)",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Solo la pareja del arco de entrada conserva calabazas (bucle con «if (j) continue»).",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "if \\(j\\) continue; /\\* v52\\.7",
+   "min": 1
+  },
+  {
+   "id": "HW-55",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "pon en una esquina a la hechicera que ya tenemos de otros videojuegos (esqueleto riggeado común)",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Hechicera/bruja de pie en una esquina del hall.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "hechicera|witch|bruja del caldero",
+   "flags": "i",
+   "min": 1
+  },
+  {
+   "id": "HW-56",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "ORDEN DE REDISEÑO: ARQUITECTURA DE 8 PUERTAS POR HILOS CULTURALES… Máximo de 8 puertas",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Las 8 puertas del hilo de Cataluña en MUNDOS (hoy 6).",
+   "archivos": [
+    "borradores/onride-holidayworld.js"
+   ],
+   "patron": "id: 'castells'",
+   "min": 1
+  },
+  {
+   "id": "HW-57",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "no quiero que sean iconos redondos, lo que quiero es que sean como banderas colgantes que pegan más con el castillo",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Estandartes colgantes de castillo encima de las puertas.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js",
+    "borradores/onride-holidayworld.js"
+   ],
+   "patron": "estandarte|banderola",
+   "flags": "i",
+   "min": 1
+  },
+  {
+   "id": "HW-66",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "Organización por 4 hilos regionales: Cataluña, España, Estados Unidos, Resto de Europa… selector de hilo",
+   "tipo": "presente",
+   "nivel": "bloquea",
+   "nota": "Hilos regionales y selector de hilo en el motor (hoy no existen).",
+   "archivos": [
+    "borradores/onride-holidayworld.js"
+   ],
+   "patron": "hilo|catalunya",
+   "flags": "i",
+   "min": 1
+  },
+  {
+   "id": "HW-59",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "el viaje empieza con un ascensor rudimentario estilo Leonardo da Vinci (cuerdas, poleas, maderas que crujen)",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "El viaje arranca bajando por el ascensor (aBaja) salvo ?estacion=1, y la escena del ascensor existe.",
+   "expr": "const t=leer('borradores/onride-holidayworld.js'), s=leer('borradores/onride-holidayworld-escenas.js'); if(!/else aBaja\\(\\); FASE\\.resto = null/.test(t)) return 'iniViaje ya no arranca con aBaja()'; if(!/SN\\.crujido\\(0/.test(t)) return 'sin crujidos del ascensor'; return (/ES\\.ascensor = X/.test(s)&&/viga de poleas/.test(s))||'falta ES.ascensor con poleas';"
+  },
+  {
+   "id": "HW-60",
+   "area": "holidayworld",
+   "fecha": "2026-12-13",
+   "cita": "cuando baja el ascensor la olla (caldero) atraviesa las maderas",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "La jaula es lo bastante ancha (semilado Q ≥ 2 m) para que quepa el caldero con Mevi.",
+   "expr": "const s=leer('borradores/onride-holidayworld-escenas.js'); const m=/const Q = ([\\d.]+), QL = 2 \\* Q/.exec(s); return (m&&+m[1]>=2)||'jaula estrecha (Q='+(m&&m[1])+')';"
+  },
+  {
+   "id": "HW-61",
+   "area": "holidayworld",
+   "fecha": "2026-12-13",
+   "cita": "no hay las 8 puertas y sique quedando la generica",
+   "tipo": "ausente",
+   "nivel": "bloquea",
+   "nota": "Quitar el arco/sala genérica «LAS FIESTAS» de la entrada del hall.",
+   "archivos": [
+    "borradores/onride-holidayworld-escenas.js"
+   ],
+   "patron": "'LAS FIESTAS'",
+   "sinComentarios": true
+  },
+  {
+   "id": "HW-62",
+   "area": "holidayworld",
+   "fecha": "2026-12-12",
+   "cita": "Josep eligió «una música en cada zona» con sus dos temas (the_mountain y turning_pages)",
+   "tipo": "exprJs",
+   "nivel": "bloquea",
+   "nota": "Hall = Turning Pages (hall2.m4a) y pasillos/túneles = The Mountain (tunel.m4a), con zona tunel activada por el motor.",
+   "expr": "const z=JSON.parse(leer('packs/onride/holidayworld/musica/musica.json')).zonas; if(!z.hall||z.hall.f!=='hall2.m4a') return 'zona hall no usa hall2.m4a (Turning Pages)'; if(!z.tunel||z.tunel.f!=='tunel.m4a') return 'zona tunel no usa tunel.m4a (The Mountain)'; return /'tunel' : 'hall'/.test(leer('borradores/onride-holidayworld.js'))||'el motor no activa la zona tunel';"
+  }
+ ]
+}

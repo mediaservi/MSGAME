@@ -138,3 +138,11 @@ Soltados por Josep en el «Buzón FX OnRide» y montados con `fuentes/onride-mus
 | CYBERTRIP | Fountain | freesound_community | 73903 | `cybertrip/musica/fx-surtidor.m4a` |
 | CYBERTRIP | Cyberpunk Neon Sign Flicker · Electric Buzz 1 | vadim_makes_sound | 546577 · 547828 | `cybertrip/musica/amb-neon.m4a, fx-zumbido.m4a` |
 | CYBERTRIP | Distant Sirens Urban Night | freesound_community | 49901 | `cybertrip/musica/amb-ciudad.m4a` |
+
+## Sonidos de Josep (13-12-2026)
+| Uso | Título | Autor | Id | Archivo |
+|---|---|---|---|---|
+| COMÚN · cuenta atrás de salida | Hybrid Teaser Countdown Ident | alex_besss (Pixabay) | 470135 | `fx/fx-cuenta.m4a` |
+| CYBERTRIP · moto (lecho y pasada) | Jet Engine Powering Down | freesound_community (Pixabay) | 101014 | `cybertrip/fx/jet-bajando.m4a` |
+| CYBERTRIP · moto (empuje) | Nitro Activation | freesound_community (Pixabay) | 48077 | `cybertrip/fx/nitro.m4a` |
+| CYBERTRIP · moto (empuje) | Rizer 4 | soundreality (Pixabay) | 135441 | `cybertrip/fx/rizer.m4a` |

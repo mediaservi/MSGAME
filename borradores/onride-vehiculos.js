@@ -23,7 +23,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.41';
+  const VER = '52.75';
   /* v52.35 · ojo: [dy, dz] = cuánto más ALTO (dy) y más ADELANTADO (dz) van los ojos de quien viaja respecto al punto «ojo» del modelo, en m. Norma de OnRide: por defecto 1.ª fila, pegado al timón o la barra y con la vía despejada delante.
      El vehículo entero (piezas y puntos, salvo «ojo») se mueve −dy en y y +dz en z: el capó o el borde delantero tapan menos y el volante queda más cerca. Mevi y los agarres se mueven con él. Vale igual en 1.ª y 2.ª fila. */
   /* radio de las ruedas (m), separación entre la 1.ª y la 2.ª fila en los vehículos que la tienen (fila2, m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
@@ -113,25 +113,45 @@
           fuera.material.opacity = .4 + .25 * k; halo.scale.setScalar(.34 + .12 * k); mh.opacity = .55 + .35 * k; U.candil.brillo = k; LL.getWorldPosition(U.candil.pos); }; }
       let va = 0; U.acelera = v => { U.acel = v - va; va = v; };
       /* v50.6 · salpicadero vivo de la moto: pantalla de 256×128 que se redibuja a ~12 Hz (velocímetro con aguja y km/h, ecualizador y aviso al acelerar o frenar). U.dash(v, ac, uB, t) */
-      if (id === 'cybertrip') { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const F = cv.getContext('2d'), tx = new T.CanvasTexture(cv); texs.push(tx); tx.minFilter = T.LinearFilter; tx.generateMipmaps = false; if (T.sRGBEncoding) tx.encoding = T.sRGBEncoding;
-        const mp = new T.MeshBasicMaterial({ map: tx, toneMapped: false, fog: false, depthWrite: false, side: T.DoubleSide }); mts.push(mp); const gp = new T.PlaneGeometry(.2, .075); geos.push(gp); const pl = new T.Mesh(gp, mp);
-        pl.position.set(.27, -.3317 - (inf.ojo ? inf.ojo[0] : 0), -.6488 + (inf.ojo ? inf.ojo[1] : 0)); pl.rotation.x = -(Math.PI / 2 - .95); pl.renderOrder = 3; pl.frustumCulled = false; G.add(pl);
-        let ult = -9, vs = 0; const eq = [0, 0, 0, 0, 0, 0, 0, 0];
-        U.dash = (v, ac, uB, tm) => { if (Math.abs(tm - ult) < 1 / 12) return; ult = tm; const kmh = Math.round(v * 3.6); vs += (v - vs) * .5;
-          F.fillStyle = '#02161c'; F.fillRect(0, 0, 256, 128);
-          F.strokeStyle = 'rgba(56,230,255,.15)'; F.lineWidth = 1; for (let y = 0; y < 128; y += 8) { F.beginPath(); F.moveTo(0, y + .5); F.lineTo(256, y + .5); F.stroke(); }
-          /* velocímetro semicircular */
-          const cx0 = 76, cy0 = 92, r = 56, a0 = Math.PI * 1.08, a1 = Math.PI * 1.92, f = Math.max(0, Math.min(1, vs / 31)); F.lineCap = 'round';
-          F.lineWidth = 7; F.strokeStyle = '#0b3a44'; F.beginPath(); F.arc(cx0, cy0, r, a0, a1); F.stroke();
-          F.strokeStyle = f > .8 ? '#ff2d95' : '#38e6ff'; F.beginPath(); F.arc(cx0, cy0, r, a0, a0 + (a1 - a0) * Math.max(.002, f)); F.stroke();
-          F.lineWidth = 2; F.strokeStyle = '#7ff3ff'; for (let i = 0; i <= 10; i++) { const a = a0 + (a1 - a0) * i / 10, q = r - (i % 5 ? 15 : 19); F.beginPath(); F.moveTo(cx0 + Math.cos(a) * (r - 11), cy0 + Math.sin(a) * (r - 11)); F.lineTo(cx0 + Math.cos(a) * q, cy0 + Math.sin(a) * q); F.stroke(); }
-          const aa = a0 + (a1 - a0) * f; F.lineWidth = 3; F.strokeStyle = '#ffffff'; F.beginPath(); F.moveTo(cx0, cy0); F.lineTo(cx0 + Math.cos(aa) * (r - 8), cy0 + Math.sin(aa) * (r - 8)); F.stroke(); F.fillStyle = '#ff2d95'; F.beginPath(); F.arc(cx0, cy0, 4, 0, 6.3); F.fill();
-          F.textAlign = 'center'; F.fillStyle = '#ffffff'; F.font = 'bold 30px monospace'; F.fillText(String(kmh), cx0, cy0 + 28); F.fillStyle = '#38e6ff'; F.font = '12px monospace'; F.fillText('KM/H', cx0, cy0 + 42);
-          /* ecualizador */
-          const bx = 150, base = 100; for (let i = 0; i < 8; i++) { const m = i < 3 ? uB.x : i < 6 ? uB.y : uB.z, al = Math.min(1, m * .9 + .15 + .25 * Math.abs(Math.sin(tm * (5 + i * 1.7) + i * 2.1))); eq[i] += (al - eq[i]) * .6; const h = 8 + eq[i] * 70; F.fillStyle = i % 2 ? '#ff2d95' : '#38e6ff'; F.fillRect(bx + i * 12, base - h, 8, h); F.fillStyle = '#ffffff'; F.fillRect(bx + i * 12, base - h - 3, 8, 2); }
-          F.fillStyle = '#7ff3ff'; F.font = '11px monospace'; F.textAlign = 'left'; F.fillText('ONRIDE FM', bx, 118);
-          /* aviso: parpadea al acelerar (ámbar) y al frenar (rojo) */
-          const on = Math.floor(tm * 6) % 2 === 0; if (ac > 3 && on) { F.fillStyle = '#ffb020'; F.fillRect(150, 8, 98, 18); F.fillStyle = '#000'; F.font = 'bold 13px monospace'; F.fillText('>>> BOOST', 156, 22); } else if (ac < -3 && on) { F.fillStyle = '#ff2030'; F.fillRect(150, 8, 98, 18); F.fillStyle = '#fff'; F.font = 'bold 13px monospace'; F.fillText('!! BRAKE', 158, 22); } else { F.fillStyle = '#7ff3ff'; F.font = '12px monospace'; F.fillText('SYS OK  ' + (Math.floor(tm * 2) % 2 ? '|' : ' '), 152, 22); }
+      if (id === 'cybertrip') { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const F = cv.getContext('2d'), tx = new T.CanvasTexture(cv); texs.push(tx); tx.minFilter = T.LinearFilter; tx.generateMipmaps = false; if (T.sRGBEncoding) tx.encoding = T.sRGBEncoding;
+        const mp = new T.MeshBasicMaterial({ map: tx, toneMapped: false, fog: false, depthWrite: false, side: T.DoubleSide }); mts.push(mp); const gp = new T.PlaneGeometry(.236, .118); geos.push(gp); const pl = new T.Mesh(gp, mp);
+        pl.position.set(.27, -.3317 + .017 * .581 - (inf.ojo ? inf.ojo[0] : 0), -.6488 + .017 * .814 - .002 + (inf.ojo ? inf.ojo[1] : 0));   /* .017 m por encima de la pantalla del modelo: tapa las 5 barritas en relieve */ pl.rotation.x = -(Math.PI / 2 - .95); pl.renderOrder = 3; pl.frustumCulled = false; G.add(pl);
+        let ult = -9, vs = 0; const eq = [0, 0, 0, 0, 0, 0, 0, 0], hist = new Array(44).fill(0); let tH = 0, ener = [.62, .9, .75, 1];
+        /* v52.12 · CUADRO DE MANDOS (Josep 13-12: «el panel no me vale»; ideas: cuadro de moto futurista con pantalla en marco biselado, y HUD con radar, anillos %, gráfica y barras):
+           lienzo 512×256 (relación 2:1 como el plano) que se redibuja a ~15 Hz: marco biselado con luces ámbar y cian, radar con barrido y puntos, arco segmentado de velocidad con km/h grande,
+           3 anillos de porcentaje, gráfica de velocidad en vivo, 4 barras de energía, aviso BOOST/BRAKE y ecualizador. Todo sale de la velocidad real (v), la aceleración (ac) y las bandas de la música (uB). */
+        const RR = (x, a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.lineTo(a + w - r, b); x.lineTo(a + w, b + r); x.lineTo(a + w, b + h - r); x.lineTo(a + w - r, b + h); x.lineTo(a + r, b + h); x.lineTo(a, b + h - r); x.lineTo(a, b + r); x.closePath(); };
+        const anillo = (x, cx, cy, r, f, col, txt, tt) => { x.lineWidth = 5; x.strokeStyle = '#0a3038'; x.beginPath(); x.arc(cx, cy, r, 0, 6.2832); x.stroke(); x.strokeStyle = col; x.beginPath(); x.arc(cx, cy, r, -1.5708, -1.5708 + 6.2832 * f); x.stroke(); x.lineWidth = 1; x.strokeStyle = 'rgba(127,243,255,.5)'; x.beginPath(); x.arc(cx, cy, r - 6, 0, 6.2832); x.stroke(); x.fillStyle = '#ffd23f'; x.font = 'bold 15px monospace'; x.textAlign = 'center'; x.fillText(txt, cx, cy + 5); x.fillStyle = '#7ff3ff'; x.font = '9px monospace'; x.fillText(tt, cx, cy + r + 13); };
+        U.dash = (v, ac, uB, tm) => { if (Math.abs(tm - ult) < 1 / 15) return; const dt = Math.min(.3, Math.abs(tm - ult)); ult = tm; const kmh = Math.round(v * 3.6); vs += (v - vs) * .5; const f = Math.max(0, Math.min(1, vs / 31));
+          if ((tH += dt) > .12) { tH = 0; hist.push(f); hist.shift(); }
+          /* marco: metal oscuro con bisel, filete ámbar y esquinas cortadas */
+          let g = F.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#3a4256'); g.addColorStop(.5, '#141a28'); g.addColorStop(1, '#0a0e18'); F.fillStyle = g; F.fillRect(0, 0, 512, 256);
+          F.strokeStyle = '#5b6685'; F.lineWidth = 2; RR(F, 3, 3, 506, 250, 26); F.stroke(); F.strokeStyle = 'rgba(255,170,40,.85)'; F.lineWidth = 2; RR(F, 10, 10, 492, 236, 22); F.stroke();
+          /* luces laterales del cuadro: ámbar a la izquierda (estado), cian a la derecha */
+          const pa = Math.floor(tm * 3) % 4; for (let i = 0; i < 4; i++) { F.fillStyle = i === pa ? '#ffd27a' : '#c47410'; F.beginPath(); F.arc(24, 70 + i * 34, 6, 0, 6.3); F.fill(); F.fillStyle = i === (pa + 2) % 4 ? '#c8fcff' : '#1d8ea0'; F.beginPath(); F.arc(488, 70 + i * 34, 6, 0, 6.3); F.fill(); }
+          /* pantalla central */
+          F.save(); RR(F, 40, 22, 432, 212, 18); F.clip(); F.fillStyle = '#02141b'; F.fillRect(0, 0, 512, 256); F.strokeStyle = 'rgba(56,230,255,.10)'; F.lineWidth = 1; for (let y = 22; y < 234; y += 6) { F.beginPath(); F.moveTo(40, y + .5); F.lineTo(472, y + .5); F.stroke(); }
+          /* radar con barrido */
+          const rx = 206, ry = 132, R0 = 66, sw = (tm * 1.6) % 6.2832; F.strokeStyle = 'rgba(56,230,255,.55)'; F.lineWidth = 1.5; for (let k = 1; k <= 3; k++) { F.beginPath(); F.arc(rx, ry, R0 * k / 3, 0, 6.3); F.stroke(); } F.beginPath(); F.moveTo(rx - R0, ry); F.lineTo(rx + R0, ry); F.moveTo(rx, ry - R0); F.lineTo(rx, ry + R0); F.stroke();
+          for (let k = 0; k < 14; k++) { const a = sw - k * .05; F.fillStyle = 'rgba(56,255,200,' + (.32 - k * .022) + ')'; F.beginPath(); F.moveTo(rx, ry); F.arc(rx, ry, R0, a - .05, a); F.closePath(); F.fill(); }
+          F.strokeStyle = '#9ffcff'; F.lineWidth = 2; F.beginPath(); F.moveTo(rx, ry); F.lineTo(rx + Math.cos(sw) * R0, ry + Math.sin(sw) * R0); F.stroke();
+          for (let k = 0; k < 5; k++) { const a = k * 2.1 + Math.sin(tm * .4 + k) * .3, d = R0 * (.3 + .6 * ((k * .37 + tm * .05 * (1 + k % 2)) % 1)), da = ((sw - a) % 6.2832 + 6.2832) % 6.2832, br = Math.max(0, 1 - da / 3.2); F.fillStyle = k % 2 ? 'rgba(255,45,149,' + (.25 + br * .75) + ')' : 'rgba(255,210,63,' + (.25 + br * .75) + ')'; F.beginPath(); F.arc(rx + Math.cos(a) * d, ry + Math.sin(a) * d, 3.2, 0, 6.3); F.fill(); }
+          F.fillStyle = '#fff'; F.beginPath(); F.moveTo(rx, ry - 6); F.lineTo(rx + 4, ry + 4); F.lineTo(rx - 4, ry + 4); F.closePath(); F.fill();
+          /* arco segmentado de velocidad alrededor del radar (ámbar → rojo) */
+          for (let i = 0; i < 20; i++) { const a = Math.PI * .72 + (Math.PI * 1.56) * i / 19, on = i / 19 <= f + .001; F.lineWidth = 7; F.strokeStyle = on ? (i > 15 ? '#ff2d4a' : i > 10 ? '#ffb020' : '#ffd23f') : '#16323a'; F.beginPath(); F.arc(rx, ry, R0 + 14, a - .06, a + .06); F.stroke(); }
+          F.textAlign = 'center'; F.fillStyle = '#ffffff'; F.font = 'bold 34px monospace'; F.fillText(String(kmh), rx, 226); F.fillStyle = '#38e6ff'; F.font = '11px monospace'; F.fillText('KM/H', rx + 50, 226);
+          /* anillos de porcentaje (izquierda) */
+          anillo(F, 78, 56, 17, .87 - .1 * f, '#38e6ff', Math.round(87 - 10 * f) + '%', 'ENERG'); anillo(F, 78, 112, 17, .68 + .15 * Math.sin(tm * .5), '#ffd23f', Math.round(68 + 15 * Math.sin(tm * .5)) + '%', 'ESCUDO'); anillo(F, 78, 168, 17, .7 + uB.x * .2, '#ff2d95', Math.round(70 + uB.x * 20) + '%', 'ENLACE');
+          /* gráfica de velocidad en vivo (arriba derecha) */
+          F.strokeStyle = 'rgba(56,230,255,.22)'; F.lineWidth = 1; F.strokeRect(300, 34, 160, 58); for (let k = 1; k < 4; k++) { F.beginPath(); F.moveTo(300, 34 + k * 14.5); F.lineTo(460, 34 + k * 14.5); F.stroke(); }
+          F.strokeStyle = '#9ffcff'; F.lineWidth = 2; F.beginPath(); hist.forEach((q, i) => { const px = 300 + i * 160 / 43, py = 90 - q * 52; i ? F.lineTo(px, py) : F.moveTo(px, py); }); F.stroke(); F.fillStyle = '#ffffff'; F.beginPath(); F.arc(460, 90 - hist[43] * 52, 3, 0, 6.3); F.fill(); F.fillStyle = '#7ff3ff'; F.font = '9px monospace'; F.textAlign = 'left'; F.fillText('VEL', 303, 44);
+          /* barras de energía (ámbar) y ecualizador */
+          for (let i = 0; i < 4; i++) { const tgt = [.55 + .4 * f, .9 - .2 * f, .6 + .3 * uB.y, 1 - .15 * uB.z][i]; ener[i] += (tgt - ener[i]) * .2; F.fillStyle = '#14302f'; F.fillRect(304 + i * 17, 104, 11, 44); F.fillStyle = i === 3 ? '#ffd23f' : '#d98a14'; F.fillRect(304 + i * 17, 148 - 44 * Math.min(1, ener[i]), 11, 44 * Math.min(1, ener[i])); }
+          for (let i = 0; i < 8; i++) { const m = i < 3 ? uB.x : i < 6 ? uB.y : uB.z, al = Math.min(1, m * .9 + .15 + .25 * Math.abs(Math.sin(tm * (5 + i * 1.7) + i * 2.1))); eq[i] += (al - eq[i]) * .6; const h = 4 + eq[i] * 36; F.fillStyle = i % 2 ? '#ff2d95' : '#38e6ff'; F.fillRect(380 + i * 10, 150 - h, 7, h); }
+          F.fillStyle = '#7ff3ff'; F.font = '10px monospace'; F.fillText('ONRIDE FM', 380, 162);
+          /* aviso */
+          const on = Math.floor(tm * 6) % 2 === 0; if (ac > 3 && on) { F.fillStyle = '#ffb020'; F.fillRect(300, 176, 160, 28); F.fillStyle = '#000'; F.font = 'bold 20px monospace'; F.textAlign = 'center'; F.fillText('>>> BOOST', 380, 198); } else if (ac < -3 && on) { F.fillStyle = '#ff2030'; F.fillRect(300, 176, 160, 28); F.fillStyle = '#fff'; F.font = 'bold 20px monospace'; F.textAlign = 'center'; F.fillText('!! BRAKE', 380, 198); } else { F.fillStyle = '#7ff3ff'; F.font = '14px monospace'; F.textAlign = 'center'; F.fillText('SYS OK ' + (Math.floor(tm * 2) % 2 ? '|' : ' '), 380, 198); }
+          F.restore(); F.strokeStyle = 'rgba(56,230,255,.9)'; F.lineWidth = 2; RR(F, 40, 22, 432, 212, 18); F.stroke();
           tx.needsUpdate = true; };
         U.dash(0, 0, { x: 0, y: 0, z: 0 }, 0); }
       U.quita = () => { if (G.parent) G.parent.remove(G); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); mts.forEach(m => m.dispose()); };
