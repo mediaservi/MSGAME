@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.23
+- OnRide VULKAN: diez criaturas de Hawái en calidad repartidas por el recorrido y que solo se dibujan de cerca; cangrejos de malla suave y mariposas repartidas; estación con 24 paneles de celosía cerámica en bambú quemado y cuatro bailarines de luau (hula, falda de hojas, ukelele, percusión) más un grupo de hula en la playa; sonido de tren sobre raíl y de grava al descarrilar, ríos de lava donde tocan, lava-flow en el centro del volcán, explosiones del volcán y 3 golpes de drums en los cambios de tema. Esta versión de main lleva solo lo de VULKAN; el resto de novedades siguen en beta.
+
 ## v52.6
 PUNTERÍA HAUNTED y ZOMBIELAND: los relámpagos tenían destello pero ningún sonido; ahora cada uno lleva un trueno sintetizado (chasquido y rumor grave), con el volumen de los efectos del juego.
 

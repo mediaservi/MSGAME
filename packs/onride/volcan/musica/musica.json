@@ -186,6 +186,17 @@
    "hasta": null,
    "vol": 1.0,
    "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    22.713
+   ],
+   "f": "amb-ukelele.m4a",
+   "dur": 22.713,
+   "desde": 0,
+   "hasta": 20,
+   "vol": 0.3
   }
  ],
  "creditos": "Pixabay (licencia de contenido de Pixabay)",
@@ -233,15 +244,15 @@
    "o": "buzón FX"
   },
   {
-   "f": "fx-explosion.m4a",
-   "dur": 2.913,
+   "f": "fx-expl-a.m4a",
+   "dur": 2.904,
    "en": "explosion",
-   "vol": 0.9,
+   "vol": 0.8,
    "o": "buzón FX"
   },
   {
-   "f": "fx-erupcion.m4a",
-   "dur": 15.073,
+   "f": "fx-expl-b.m4a",
+   "dur": 15.072,
    "en": "lanza+0.4",
    "vol": 0.75,
    "o": "buzón FX"
@@ -280,6 +291,42 @@
    "en": -3,
    "vol": 0.5,
    "o": "buzón FX"
+  },
+  {
+   "f": "fx-expl-c.m4a",
+   "dur": 12.288,
+   "en": "lanza+1.2",
+   "vol": 0.5
+  },
+  {
+   "f": "fx-drum-a.m4a",
+   "dur": 1.75,
+   "en": 29.15,
+   "vol": 0.55
+  },
+  {
+   "f": "fx-drum-b.m4a",
+   "dur": 1.25,
+   "en": 49.85,
+   "vol": 0.55
+  },
+  {
+   "f": "fx-drum-c.m4a",
+   "dur": 1.64,
+   "en": 65.35,
+   "vol": 0.6
+  },
+  {
+   "f": "fx-drum-a.m4a",
+   "dur": 1.75,
+   "en": 146.35,
+   "vol": 0.55
+  },
+  {
+   "f": "fx-drum-b.m4a",
+   "dur": 1.25,
+   "en": 186.85,
+   "vol": 0.55
   }
  ],
  "tramos": [
