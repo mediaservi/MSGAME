@@ -43,7 +43,7 @@
     CACHE.set(k, r); return r; }
   function instala(c) { const q = grupo(); let dest = c.destination;
     const cdc = c.createDynamicsCompressor.bind(c), ent = c.createGain(), h1 = c.createBiquadFilter(), h2 = c.createBiquadFilter(), lim = cdc(), cmp = c.createGain(), an = c.createAnalyser();
-    h1.type = h2.type = 'highpass'; h1.frequency.value = h2.frequency.value = HP; h1.Q.value = .5412; h2.Q.value = 1.3066;   /* Butterworth de 4.º orden */
+    h1.type = h2.type = 'highpass'; h1.frequency.value = h2.frequency.value = HP; h1.Q.value = -5.33; h2.Q.value = 2.32;   /* Butterworth de 4.º orden */
     lim.threshold.value = TECHO; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .12;
     const fijaC = (k, g) => { const r = subida(k.threshold.value, k.knee.value, k.ratio.value); g.gain.value = Math.pow(10, -r.db / 20); if (r.listo) r.listo.then(db => { g.gain.value = Math.pow(10, -db / 20); }); };
     fijaC(lim, cmp); ent.gain.value = FIJO[q.f] != null ? FIJO[q.f] : NIVEL[q.g];
@@ -74,7 +74,8 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
   let VIVO = null;   /* el motor que está sonando (solo uno a la vez) */
 
-  const json = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  const VERM = '52.0';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
+  const json = u => fetch(u + (u.indexOf('?') < 0 ? '?v=' + VERM : '')).then(r => r.ok ? r.json() : null).catch(() => null);
   const BUF = new Map();
   function buffer(u) { if (!BUF.has(u)) BUF.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })
       .then(ab => new Promise((ok, ko) => { const p = ctx().decodeAudioData(ab, ok, ko); if (p && p.then) p.then(ok, ko); }))
