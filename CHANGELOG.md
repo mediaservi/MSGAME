@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.42
+- SHRINK RALLY (el viaje que era MICROCOASTER, mismo id interno `microcoaster`): ya sale con su nombre y su carátula aprobada (cocina, camión nº 7, logo ONRIDE metálico, filo dorado) en el menú de OnRide, la tarjeta y el menú de gafas (`packs/onride/carteles/shrinkrally-h/-v.webp`), y en una balda de la sala (`juegos/caratulas/onride-shrinkrally[-beta].webp`), con pegatina BETA (no está en APROBADO). Al elegirla abre el viaje actual (aún la versión anterior: el camión nuevo sigue en otra rama).
+
 ## v52.40
 - VULKAN: la hoguera de la playa suena con TU audio de fogata (amb-antorchas); ballena con salpicadura y chapuzón; bombas de lava al mar con chapuzón; traqueteo común `ORMUNDOS.traqueteo`; clac al despegar y clan-clon al caer del salto; chirrido al descarrilar y erupción al salir del tubo.
 
