@@ -1,10 +1,35 @@
 # MSGAME · historial de cambios
 
-## v52.7
+## v52.14
 OnRide MADMINE (BETA): la música se oye por encima de los efectos (efectos más bajos y música algo más alta, con un bajón breve de la música solo en la explosión). La explosión de la dinamita ahora se ve y se oye: fogonazo, bola de fuego, humo oscuro que sube, onda de choque, brasas, luz naranja, cámara temblando y un gran BOOM grave con eco y cola. El monstruo acuático de la caverna se rehace con malla suave (caballito de mar de luz: piel azul con puntitos luminosos, cresta y filamentos con la punta encendida, ojos dorados) y asoma por el lado izquierdo mirándote. A la salida de la mina, pistoleros del Oeste (los de WESTERN) disparan desde la izquierda; los topos de la derecha llevan fusil o pistola y nos cubren; de vez en cuando una bala furtiva golpea el metal de la vagoneta con chispas y rebote sonoro.
+
+## v52.13
+- CYBERTRIP: el dragón ahora es un DRAGÓN DE DRONES (≈1.700 puntos de luz en una sola llamada): se ve serpentear desde lejos sobre la plaza, baja hacia ti con la boca abierta y se deshace en luces que se separan, con zumbido de enjambre y soplo al romperse
+
+## v52.12
+- **CYBERTRIP (BETA)**: **cuadro de mandos nuevo** de la moto: marco biselado con luces ámbar y cian, radar con barrido y puntos, arco segmentado de velocidad con km/h grande, tres anillos de porcentaje, gráfica de velocidad en vivo, cuatro barras de energía, aviso BOOST/BRAKE y ecualizador de la música. Lienzo de 512×256 a ~15 Hz sobre las barritas en relieve del modelo (que quedan tapadas), todo ligado a la velocidad real.
+
+## v52.11
+- **CYBERTRIP (BETA)**: la pirotecnia de la costa y de la cima suena con las grabaciones «Cake Firework and Mortars» (tommylynn, Pixabay) que ya usa HOLIDAY WORLD, una por estallido y casi sin retardo, por el bus de sonido de OnRide.
+
+## v52.10
+- **CYBERTRIP (BETA)**: se quitan los arcos rectos de pilonaje, las rayas de pista discontinuas y los carteles de «palos». Los sustituyen **flechas holograma** gruesas (dos chevrones con relleno tenue que corre y contorno de luz), de pie junto a la vía a 4,6-6,3 m del eje, en tandas de unas 5 en el lado izquierdo y luego en el derecho. Una sola llamada de dibujo.
+
+## v52.9
+- **OnRide, todos los viajes**: se quitan los pitidos del semáforo de salida y el pitido inicial. Suena en su lugar una **cuenta atrás** (`fx-cuenta.m4a`, «Hybrid Teaser Countdown Ident», alineada para que su golpe final caiga en el ¡YA! y se apague en 3 s); sigue los reinicios («otra vez») y las pausas.
+- **CYBERTRIP (BETA)**: el «fluosh» de la moto usa los audios de Josep: turbina que baja en bucle (tono según velocidad), pasadas que caen de tono cada 40 m y empuje de nitro + riser al acelerar fuerte. El zumbido del motor pasa a senos suaves (sin dientes de sierra). Créditos en `packs/onride/CREDITOS-MUSICA.md`.
+
+## v52.8
+- **CYBERTRIP (BETA)**: el sonido de la moto por la vía es ahora un **«fluosh» moderno**: rumor de aire que respira con la velocidad y ráfagas suaves que suben y bajan de tono cada pocos metros; desaparecen el ta-tac de juntas, el tintineo y el chirrido metálico. Opción `fluido` en `ORMUNDOS.rodadura` (los demás viajes no cambian).
+
+## v52.7
+- **HOLIDAY WORLD (BETA)**: las seis puertas del salón están **cerradas**, de madera con el nombre y el emblema de la fiesta tallados; se abren hacia dentro al elegirla. En pantalla plana la cámara del salón mira algo hacia arriba para leer los rótulos (en gafas manda la cabeza). Quedan solo las calabazas del arco de entrada.
 
 ## v52.6
 PUNTERÍA HAUNTED y ZOMBIELAND: los relámpagos tenían destello pero ningún sonido; ahora cada uno lleva un trueno sintetizado (chasquido y rumor grave), con el volumen de los efectos del juego.
+
+## v52.5
+- **HOLIDAY WORLD (BETA)**: el viaje ya no sale de una estación: empieza bajando al salón en un **ascensor de madera estilo Leonardo** (jaula, cuerdas, poleas y contrapeso, con crujidos), el caldero avanza al centro y el salón gira despacio una vuelta para ver las seis puertas; si no eliges, decide solo tras la cuenta atrás. Al volver de cada fiesta se baja otra vez por el mismo ascensor. `?estacion=1` recupera el arranque antiguo.
 
 ## v52.4
 Actualización automática: el service worker borra las copias guardadas de versiones anteriores al activarse (caché por versión), para que no se vea contenido antiguo.

@@ -167,7 +167,7 @@
      e (cada fotograma): { v (m/s), s (m recorridos; si baja se rearma), fx, fz (rumbo), pausa, aire (0..1, sin vía), suelo: { grava, madera } (0..1), tunel (0..1) }.
      Lo lleva el reloj del viaje: en pausa calla, al volver atrás («otra vez») se rearma y en estación (v≈0) no suena. */
   const RODT = { metal: { j: 2.4, eje: 1.1, f: 2100, ping: 1180, rum: [420, 1500], chi: 3300, k: 1 }, madera: { j: 1.3, eje: 1.1, f: 1500, ping: 520, rum: [300, 1100], chi: 2600, k: .9 }, piedra: { j: 3.2, eje: 1.1, f: 1100, ping: 400, rum: [260, 900], chi: 2400, k: .8 }, neon: { j: 3.6, eje: 1.1, f: 2900, ping: 1560, rum: [600, 2400], chi: 4200, k: .8 } };
-  function rodadura(A, dest, op) { op = op || {}; const P = RODT[op.tipo] || RODT.metal, NV = op.nivel === undefined ? 1 : op.nivel, JL = op.junta || P.j, EJ = op.eje || P.eje, sr = A.sampleRate, cl = (x, a, b) => Math.max(a, Math.min(b, x)), rnd = (a, b) => a + Math.random() * (b - a);
+  function rodadura(A, dest, op) { op = op || {}; const P = RODT[op.tipo] || RODT.metal, NV = op.nivel === undefined ? 1 : op.nivel, FL = !!op.fluido, JL = op.junta || (FL ? 40 : P.j), EJ = op.eje || P.eje, sr = A.sampleRate, cl = (x, a, b) => Math.max(a, Math.min(b, x)), rnd = (a, b) => a + Math.random() * (b - a);
     const mk = n => { n.__rod = 1; return n; }, src = b => { const s = mk(A.createBufferSource()); s.buffer = b; return s; };
     const out = A.createGain(); out.gain.value = 0; let env = null; if (op.techo != null) { const lm = A.createDynamicsCompressor(); lm.threshold.value = op.techo; lm.knee.value = 3; lm.ratio.value = 14; lm.attack.value = .001; lm.release.value = .08; out.connect(lm); lm.connect(dest); } else out.connect(dest);   /* techo (dB): limitador propio, para los viajes sin limitador detrás */
      if (op.rev) { env = A.createGain(); env.gain.value = 0; out.connect(env); env.connect(op.rev); }
@@ -179,6 +179,21 @@
     /* chirrido: dos tonos de rueda (muy cerca, que baten) sobre el ruido de banda estrecha */
     const ton = [P.chi * .62, P.chi * .645].map(f => { const o = mk(A.createOscillator()); o.type = 'sawtooth'; o.frequency.value = f; const fl = A.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.value = f * 1.5; fl.Q.value = 5; const g = A.createGain(); g.gain.value = 0; o.connect(fl); fl.connect(g); g.connect(out); o.start(); return { o, g }; });
     const zum = mk(A.createOscillator()); zum.type = 'triangle'; zum.frequency.value = 160; const zg = A.createGain(); zg.gain.value = 0; zum.connect(zg); zg.connect(out); zum.start();   /* zumbido de las ruedas (160-300 Hz): lo que da cuerpo al rumor sin pisar el paso alto */
+    if (FL) { zum.type = 'sine'; chi.fl.Q.value = 1.3; chi.fl.frequency.value = 1800; }
+    /* v52.8 · FLUOSH (Josep 13-12: «como un fluosh moderno, no cadena ni metálico»): con op.fluido no hay ta-tac ni chirrido de chapa; el aire se desliza por la vía (rumor suave que respira)
+       y cada cierto trecho pasa una ráfaga «fiuuush» que sube y baja de tono. Nada de tonos agudos con ataque seco. */
+    const fluosh = (a) => { const t = A.currentTime, s = src(bl), f = A.createBiquadFilter(), g = A.createGain(), d = rnd(.32, .46); f.type = 'bandpass'; f.Q.value = .65; f.frequency.setValueAtTime(rnd(380, 520), t); f.frequency.exponentialRampToValueAtTime(rnd(2100, 3000), t + d * .45); f.frequency.exponentialRampToValueAtTime(rnd(450, 700), t + d);
+      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(a * NV * 1.5, t + d * .42); g.gain.exponentialRampToValueAtTime(.0002, t + d); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * 1.5); s.stop(t + d + .05); };
+    /* v52.9 · MUESTRAS de Josep para el fluosh (op.muestras = carpeta con jet-bajando.m4a, nitro.m4a, rizer.m4a): lecho = turbina que baja (tramo estable de 2 s en bucle, tono según velocidad);
+       paso = el mismo audio cayendo de tono como una ráfaga que pasa; empuje = nitro + rizer cuando el viaje acelera fuerte. Si no cargan, queda la síntesis. */
+    const MU = {}; if (FL && op.muestras && typeof fetch === 'function') {
+      const carga = n => fetch(op.muestras + n).then(x => x.arrayBuffer()).then(b => new Promise((ok, mal) => A.decodeAudioData(b, ok, mal)));
+      const trozo = (b, t0, t1, fi, fo) => { const sr0 = b.sampleRate, n0 = Math.floor(t0 * sr0), n1 = Math.min(b.length, Math.floor(t1 * sr0)), o = A.createBuffer(1, n1 - n0, sr0), d = o.getChannelData(0), c = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = c[n0 + i] * Math.min(1, i / (fi * sr0), (d.length - 1 - i) / (fo * sr0)); return o; };
+      const bucle = (b, t0, L, xf) => { const sr0 = b.sampleRate, n0 = Math.floor(t0 * sr0), N = Math.floor(L * sr0), X = Math.floor(xf * sr0), o = A.createBuffer(1, N, sr0), d = o.getChannelData(0), c = b.getChannelData(0); for (let i = 0; i < N; i++) d[i] = i < X ? c[n0 + i] * (i / X) + c[n0 + N + i] * (1 - i / X) : c[n0 + i]; return o; };
+      carga('jet-bajando.m4a').then(b => { MU.paso = trozo(b, 3.1, 4.9, .25, .9); const lb = bucle(b, .5, 1.9, .3), s0 = mk(A.createBufferSource()), lp = A.createBiquadFilter(), g = A.createGain(); s0.buffer = lb; s0.loop = true; lp.type = 'lowpass'; lp.frequency.value = 3200; lp.Q.value = .4; g.gain.value = 0; s0.connect(lp); lp.connect(g); g.connect(out); s0.start(); MU.lecho = { s: s0, g, lp }; }).catch(() => {});
+      carga('nitro.m4a').then(b => { MU.nitro = trozo(b, 0, b.duration, .02, .5); }).catch(() => {}); carga('rizer.m4a').then(b => { MU.riza = trozo(b, 5.5, 9.5, .6, 1.2); }).catch(() => {}); }
+    const suena = (b, a, vel) => { const s0 = src(b), g = A.createGain(), lp = A.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4500; g.gain.value = a; s0.playbackRate.value = vel || 1; s0.connect(lp); lp.connect(g); g.connect(out); s0.start(A.currentTime + .01); };
+    let tEmp = 0;
     const set = (p, v, tc) => p.setTargetAtTime(v, A.currentTime, tc || .09);
     /* un golpe de junta: chasquido de ruido + tintineo de chapa (o «tump» hueco de tablón) */
     const golpe = (t, a, madera) => { const k = P.k * NV; a *= k; const s = src(bl), f = A.createBiquadFilter(), g = A.createGain(); f.type = 'bandpass'; f.frequency.value = P.f * rnd(.85, 1.2) * (madera ? .6 : 1); f.Q.value = .9; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(1.2 * a, t + .003); g.gain.exponentialRampToValueAtTime(.0002, t + (madera ? .09 : .05)); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * 1.5); s.stop(t + .12);
@@ -186,7 +201,7 @@
       if (madera) { const o = mk(A.createOscillator()), gg = A.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(150, t + .07); gg.gain.setValueAtTime(.9 * a, t); gg.gain.exponentialRampToValueAtTime(.0002, t + .09); o.connect(gg); gg.connect(out); o.start(t); o.stop(t + .11); } };
     const piedra = (a) => { const t = A.currentTime, o = mk(A.createOscillator()), g = A.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(rnd(2400, 5200), t); o.frequency.exponentialRampToValueAtTime(rnd(1500, 2400), t + .03); g.gain.setValueAtTime(a * NV, t); g.gain.exponentialRampToValueAtTime(.0002, t + rnd(.025, .05)); o.connect(g); g.connect(out); o.start(t); o.stop(t + .07); };
     let sA = null, yA = null, acc = 0, lat = 0, vS = 0, gS = 0, mS = 0; const R = { out,
-      junta(f, madera) { const t = A.currentTime, v = Math.max(vS, 2), d = cl(EJ / v, .035, .2); golpe(t, .5 * (f || 1), madera); golpe(t + d, .38 * (f || 1), madera); },
+      junta(f, madera) { if (FL) { if (MU.paso && Math.random() < .7) { suena(MU.paso, (.9 + .6 * Math.min(1, Math.max(vS, 2) / 20)) * NV, .9 + Math.random() * .3); return; } fluosh(.2 + .25 * Math.min(1, Math.max(vS, 2) / 20)); return; } const t = A.currentTime, v = Math.max(vS, 2), d = cl(EJ / v, .035, .2); golpe(t, .5 * (f || 1), madera); golpe(t + d, .38 * (f || 1), madera); },
       cola(k) { if (env) set(env.gain, k, .3); },
       tick(dt, e) { const v = Math.max(0, e.v || 0), viva = !e.pausa && v > .3 ? 1 - cl(e.aire || 0, 0, 1) : 0, s = e.s;
         if (sA !== null && s !== undefined && (s < sA - .01 || s > sA + 6)) { sA = null; }   /* «otra vez» o un salto en el reloj: se rearma */
@@ -195,10 +210,12 @@
         if (e.fx !== undefined) { const y = Math.atan2(e.fx, e.fz); if (yA !== null && dt > 0) { let d = y - yA; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; lat += (Math.abs(d / dt) * v - lat) * Math.min(1, dt * 4); } yA = y; }
         acc += dt; if (acc < .05) return; const h = acc; acc = 0;
         const sp = cl(v / 14, 0, 1), cv = cl((lat - 1.6) / 4.5, 0, 1) * viva, su = e.suelo || {}, g = cl(su.grava || 0, 0, 1), m = cl(su.madera || 0, 0, 1); vS = v; gS = g; mS = m;
+        if (FL && MU.lecho) { set(MU.lecho.g.gain, viva * (.1 + .9 * sp) * NV * .8, .15); set(MU.lecho.s.playbackRate, .8 + .55 * sp, .2); set(MU.lecho.lp.frequency, 1200 + 2600 * sp, .2); }
+        if (FL && viva) { tEmp -= h; const dv = v - (R.vA === undefined ? v : R.vA); if (dv / h > 3.2 && tEmp <= 0 && v > 6) { tEmp = 9; if (MU.nitro) suena(MU.nitro, .7 * NV, 1); if (MU.riza) suena(MU.riza, .5 * NV, 1); } } R.vA = v;
         set(out.gain, viva * 18, .08);   /* +25 dB: las capas de arriba se ajustaron en bajo (medido el 13-12: aisladas quedaban 30 dB bajo la música) */
-        set(rum.g.gain, viva * (.02 + .16 * Math.pow(sp, 1.1)) * (1 - .4 * g) * NV, .1); set(rum.fl.frequency, P.rum[0] + sp * (P.rum[1] - P.rum[0]), .15);
+        set(rum.g.gain, viva * (.02 + .16 * Math.pow(sp, 1.1)) * (1 - .4 * g) * NV * (FL ? 1.25 + .3 * Math.sin(performance.now() / 1e3 * 2.6) : 1), .1); set(rum.fl.frequency, P.rum[0] + sp * (P.rum[1] - P.rum[0]), .15);
         set(sil.g.gain, viva * (.015 + .1 * sp * sp) * (1 - .3 * g) * NV, .1); set(zum.frequency, 150 + sp * 150, .15); set(zg.gain, viva * (.012 + .05 * sp) * NV, .1);
-        set(chi.g.gain, cv * (.1 + .14 * sp) * NV, .12); set(chi.fl.frequency, P.chi * (.92 + .22 * sp + .06 * Math.sin(h * 1e3)), .1); ton.forEach((q, i) => set(q.g.gain, cv * (.016 + .016 * sp) * NV, .15));
+        set(chi.g.gain, cv * (FL ? .22 + .3 * sp : .1 + .14 * sp) * NV, .12); set(chi.fl.frequency, P.chi * (.92 + .22 * sp + .06 * Math.sin(h * 1e3)), .1); ton.forEach((q, i) => set(q.g.gain, FL ? 0 : cv * (.016 + .016 * sp) * NV, .15));
         set(gra.g.gain, viva * g * (.04 + .24 * sp) * NV, .12); set(gra2.g.gain, viva * g * (.02 + .12 * sp) * NV, .12); set(gra.fl.frequency, 1800 + sp * 1800, .2);
         if (viva && g > .15 && Math.random() < h * (4 + 16 * sp) * g) piedra((.05 + .1 * sp) * g);
         if (env) set(env.gain, cl(e.tunel || 0, 0, 1) * .8, .3); } ,

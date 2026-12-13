@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.7 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.14 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,12 +12,18 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.7)
+## Cambios de la versión actual (v52.14)
 
 - OnRide MADMINE (BETA): música por encima de los efectos; explosión de la dinamita con fuego, humo, onda y gran BOOM; monstruo marino de malla suave por la izquierda; pistoleros del Oeste a la salida de la mina, topos con arma que nos cubren y balas furtivas que rebotan en la vagoneta con chispas.
-- (v52.6) PUNTERÍA HAUNTED y ZOMBIELAND: relámpagos con trueno.
-
-- PUNTERÍA HAUNTED (y ZOMBIELAND): los relámpagos ahora suenan, con trueno sintetizado que acompaña a cada destello.
+- (v52.13) CYBERTRIP: dragón de drones que serpentea, te embiste y se deshace en luces
+- (v52.12) CYBERTRIP (BETA): cuadro de mandos nuevo con radar, anillos, gráfica y velocímetro en vivo.
+- (v52.11) CYBERTRIP (BETA): la pirotecnia suena con las grabaciones de fuegos artificiales que ya teníamos, sincronizadas con cada estallido.
+- (v52.10) CYBERTRIP (BETA): fuera los arcos rectos, las rayas discontinuas y los recuadros de palos; en su lugar, flechas holograma gruesas y semitransparentes que marcan el sentido del camino, solo en un lateral cada vez.
+- (v52.9) OnRide: la salida ya no pita; el semáforo suena con una **cuenta atrás** (golpe final en el ¡YA!). CYBERTRIP (BETA): la moto suena con audios nuevos (turbina que baja, nitro, riser).
+- (v52.8) CYBERTRIP (BETA): la moto por la vía suena a «fluosh» moderno (aire que se desliza y ráfagas suaves), sin chasquidos ni tintineo metálico.
+- (v52.7) HOLIDAY WORLD (BETA): puertas cerradas con nombre y emblema tallados, cámara del salón más alta y menos calabazas.
+- (v52.6) PUNTERÍA HAUNTED (y ZOMBIELAND): los relámpagos ahora suenan, con trueno sintetizado que acompaña a cada destello.
+- (v52.5) HOLIDAY WORLD (BETA): el viaje empieza bajando al salón en un ascensor de madera estilo Leonardo y se vuelve a él tras cada fiesta.
 - (v52.4) Actualización automática: el modo sin conexión borra las copias de versiones anteriores al actualizarse, para que nadie vea contenido antiguo.
 - (v52.3) OnRide (BETA): MADMINE con gran salto espectacular (rampa, vuelo, lava, aterrizaje), dinamita que pasa de topo en topo con explosión y empujón, ascensor con aspas fijadas, murciélagos y voz propia por topo, logo nuevo y vagoneta de 2 filas; VULKAN, MEVI SKY y CYBERTRIP con 2.ª fila (selector Primera/Segunda fila); jugador y Mevi siempre en la primera por defecto; semáforo común rehecho; brazos y manos del operador bien riggeados; el globo del niño Héctor pasa a Mevi; ruedas sobre raíl, gravilla y chirridos audibles, cadena más baja que la música, FX de tramo cortados y música de estación al llegar; GAFAS VR solo en gafas reales y menú sin cortes en móvil.
 - (v52.1) OnRide MICROCOASTER en 3D (BETA): encoges al tamaño de una hormiga y recorres en carrito de hojalata, con Mevi a tu lado, un circuito cerrado de tres mundos. DESAYUNO: mantel con azucarillos, subida por una espátula hasta la caja de cereales, tostadora que dispara tostadas, charco de leche entre aros de cereal y salto desde el borde de la mesa a un portal. TALLER: banco de carpintero con martillo, tornillos, tuercas, cinta métrica y virutas. ESCRITORIO: teclado con teclas que se hunden, libro que se cierra, grapadora que dispara, hoja de libreta, regla, monedas, clips y flexo con charco de luz. Vuelta por la mesa del desayuno hasta la estación del cielo, donde el niño de la familia le da su globo rojo a Mevi. Tres carriles, música y sonido propios y subtítulos en tres idiomas.

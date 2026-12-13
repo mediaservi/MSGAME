@@ -732,6 +732,20 @@
       /* la superficie del portal */
       const U1 = { uT, uK: { value: 0 }, uM: { value: k }, uDim: { value: 0 }, uA: { value: lin(f.p[0]) }, uB: { value: lin(f.p[1]) }, uC: { value: lin(f.p[2]) }, uS: { value: escena(k) } }, sg = new T.ShapeGeometry(sh2(A0.cont(0, 28, 0)), 24), sm = new T.ShaderMaterial({ uniforms: U1, vertexShader: vsh, fragmentShader: fsh, side: T.DoubleSide, fog: false }), sp = new T.Mesh(sg, sm); sp.position.z = .02; g.add(sp); tira(sg); tira(sm);
       g.add(new T.Mesh(une([[B(6.6, 8.4, .5), 0x08040e, o => o.position.set(0, 4.2, -.3)]]), mat({ vcol: true, rough: 1 })));
+      /* v52.7 · LA PUERTA CERRADA: dos hojas de madera tallada con el nombre y el emblema de la fiesta; se abren hacia dentro al elegirla */
+      { const AW = A0.aw + .06, AP = A0.ap + .04, ZD = ZT + .08, W2 = 768, H2 = 1050, nom = nomK(k), em = medallon(k).image, ra = (sd0 => () => (sd0 = (sd0 * 16807) % 2147483647) / 2147483647)(31 + k * 7);
+        const tD = lienzo(W2, H2, (x, w, h) => { x.fillStyle = '#4a2f1a'; x.fillRect(0, 0, w, h); const nT = 14; for (let i = 0; i < nT; i++) { const bx = i / nT * w, c = 52 + Math.floor(ra() * 26); x.fillStyle = 'rgb(' + (c + 38) + ',' + (c + 12) + ',' + (c - 20) + ')'; x.fillRect(bx, 0, w / nT, h); for (let j = 0; j < 22; j++) { x.strokeStyle = 'rgba(30,14,4,' + (.08 + ra() * .14) + ')'; x.lineWidth = 1 + ra() * 2; const yy = ra() * h; x.beginPath(); x.moveTo(bx + ra() * w / nT, yy); x.bezierCurveTo(bx + ra() * w / nT, yy + 40, bx + ra() * w / nT, yy + 90, bx + ra() * w / nT, yy + 160); x.stroke(); } x.fillStyle = 'rgba(12,6,2,.8)'; x.fillRect(bx - 2, 0, 4, h); }
+          [.1, .72, .92].forEach(fy => { const yy = h * fy; x.fillStyle = '#26211f'; x.fillRect(0, yy - 22, w, 44); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(0, yy - 22, w, 4); for (let i = 0; i < 12; i++) { x.fillStyle = '#6a625a'; x.beginPath(); x.arc(30 + i * 62, yy, 7, 0, TAU); x.fill(); } });
+          x.fillStyle = 'rgba(8,4,1,.9)'; x.fillRect(w / 2 - 3, 0, 6, h);
+          const ex = w / 2, ey = h * .27, er = 138; x.save(); x.beginPath(); x.arc(ex, ey, er, 0, TAU); x.clip(); x.drawImage(em, ex - er, ey - er, er * 2, er * 2); x.restore(); x.lineWidth = 14; x.strokeStyle = '#b8892f'; x.beginPath(); x.arc(ex, ey, er + 6, 0, TAU); x.stroke(); x.lineWidth = 4; x.strokeStyle = '#4a2f0a'; x.beginPath(); x.arc(ex, ey, er + 15, 0, TAU); x.stroke();
+          const pal = nom.split(' '), l2 = pal.length > 2 ? [pal.slice(0, Math.ceil(pal.length / 2)).join(' '), pal.slice(Math.ceil(pal.length / 2)).join(' ')] : pal.length === 2 && nom.length > 11 ? pal : [nom]; x.textAlign = 'center'; x.textBaseline = 'middle'; const fs = l2.length > 1 ? 86 : 100;
+          l2.forEach((t, i) => { const yy = h * .55 + i * (fs * 1.05) - (l2.length - 1) * fs * .5; x.font = '700 ' + fs + 'px Georgia, serif'; x.lineWidth = 7; x.strokeStyle = 'rgba(0,0,0,.55)'; x.strokeText(t, w / 2 + 3, yy + 4, 600); x.fillStyle = '#7a5420'; x.fillText(t, w / 2 + 1, yy + 2, 600); x.fillStyle = '#e2b765'; x.fillText(t, w / 2 - 1, yy - 1, 600); });
+          x.strokeStyle = '#b8892f'; x.lineWidth = 6; x.beginPath(); x.moveTo(w / 2 - 190, h * .43); x.lineTo(w / 2 + 190, h * .43); x.stroke(); }, { });
+        const lado = sg => { const cn = A0.cont(0, 28, 0).filter(q => sg < 0 ? q[0] < -1e-6 : q[0] > 1e-6), pts = sg < 0 ? cn.concat([[0, A0.ap], [0, 0]]) : [[0, 0], [0, A0.ap]].concat(cn); const geo = new T.ShapeGeometry(sh2(pts.map(q => [q[0] * AW / A0.aw, q[1] * AP / A0.ap])), 6), P = geo.attributes.position, UV = geo.attributes.uv; for (let i = 0; i < P.count; i++) { UV.setXY(i, (P.getX(i) + AW) / (2 * AW), P.getY(i) / AP); P.setX(i, P.getX(i) - sg * AW); } return geo; };
+        const mD = new T.MeshStandardMaterial({ map: tD, roughness: .8, side: T.DoubleSide, emissive: 0x2a1608, emissiveIntensity: .5 }); tira(mD);
+        const hojas = [-1, 1].map(sg => { const pv = new T.Group(); pv.position.set(sg * AW, 0, ZD); const m = new T.Mesh(lado(sg), mD); m.position.x = 0; pv.add(m); g.add(pv); return pv; });
+        const rendija = new T.Mesh(new T.PlaneGeometry(.07, AP * .9), new T.MeshBasicMaterial({ color: new T.Color(f.l[0], f.l[1], f.l[2]).multiplyScalar(1.6), transparent: true, opacity: .8, fog: false })); rendija.position.set(0, AP * .45, ZD - .03); g.add(rendija); let ang = 0;
+        z.ani.push((t, dv) => { const ab = X.HUB && X.HUB.elegida === k && X.FASE.m !== 'espera', obj = ab ? 1.75 : 0; ang += (obj - ang) * Math.min(1, dv * (ab ? 1.6 : 3)); hojas[0].rotation.y = ang; hojas[1].rotation.y = -ang; rendija.visible = ang < .4; }); }
       /* el medallón (emblema grande sobre la puerta) y el rótulo */
       const MY = 12.0, mt = new T.MeshBasicMaterial({ map: medallon(k), transparent: true }), me = new T.Mesh(new T.CircleGeometry(2.1, 48), mt); const mg = new T.Group(); mg.position.set(0, MY, ZW + .55); mg.rotation.x = .22; g.add(mg); mg.add(me); tira(mt); tira(me.geometry);
       const dis = new T.Mesh(new T.CylinderGeometry(2.55, 2.65, .5, 48), new T.MeshStandardMaterial({ color: ORO, roughness: .3, metalness: .85 })); dis.rotation.x = PI / 2; dis.position.set(0, 0, -.42); mg.add(dis); tira(dis.geometry); tira(dis.material);
@@ -887,7 +901,7 @@
     { const gS = EF(.5, 18, 12), p = gS.attributes.position; for (let i = 0; i < p.count; i++) { const xx = p.getX(i), zz = p.getZ(i), th = Math.atan2(zz, xx), k = 1 + .07 * Math.cos(th * 12); p.setXYZ(i, xx * k, p.getY(i) * .82, zz * k); } gS.computeVertexNormals();
       const gT = new T.CylinderGeometry(.05, .09, .2, 6); const u = gT.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, .5, .995);
       const gC = U.une([[gS, 0xffffff], [gT, 0xffffff, o => { o.position.set(0, .42, 0); o.rotation.z = .2; }]]), mC = new T.MeshStandardMaterial({ map: calT(false), emissiveMap: calT(true), emissive: 0xffffff, emissiveIntensity: 1.1, roughness: .55 }); tira(gC); tira(mC);
-      const R = [], r = rg(13); for (let j = 0; j < NB; j++) { const a = bayA(j), yaw = Math.atan2(-Math.cos(a), -Math.sin(a)), c = pol(a, 15.7); [[-3.7, 3.7, .8], [-5.4, 4.3, .5], [3.7, 3.7, .6], [5.4, 4.3, .85]].forEach((q, i) => { const w = loc(c, yaw, q[0], 0, q[1]), sz = q[2] * 1.7; R.push([w.x, .42 * sz + .03, w.z, yaw + (r() - .5) * .7, sz]); halo(z, w.x + Math.sin(yaw) * .4 * sz, .5 * sz, w.z + Math.cos(yaw) * .4 * sz, 2.0 * q[2], [1, .55, .12], true); }); }
+      const R = [], r = rg(13); for (let j = 0; j < NB; j++) { if (j) continue; /* v52.7 · solo las del arco de la entrada; las puertas llevan su propia fiesta */ const a = bayA(j), yaw = Math.atan2(-Math.cos(a), -Math.sin(a)), c = pol(a, 15.7); [[-3.7, 3.7, .8], [3.7, 3.7, .6]].forEach((q, i) => { const w = loc(c, yaw, q[0], 0, q[1]), sz = q[2] * 1.7; R.push([w.x, .42 * sz + .03, w.z, yaw + (r() - .5) * .7, sz]); halo(z, w.x + Math.sin(yaw) * .4 * sz, .5 * sz, w.z + Math.cos(yaw) * .4 * sz, 2.0 * q[2], [1, .55, .12], true); }); }
       inst(z, gC, mC, R); }
     /* ---------- fantasmitas translúcidos que flotan por el salón ---------- */
     const gF = (() => { const g = LA([[0, 2.05], [.36, 2.0], [.64, 1.74], [.8, 1.3], [.84, .75], [.8, .25], [.7, 0], [0, 0]], 22), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const xx = p.getX(i), zz = p.getZ(i), y = p.getY(i), a = Math.atan2(zz, xx); if (y < .3 && Math.hypot(xx, zz) > .3) p.setY(i, y - .22 * (.5 + .5 * Math.sin(a * 5)) * (1 - y / .3)); } g.computeVertexNormals();
@@ -1547,6 +1561,37 @@
       /* cohetes de verdad: salen de los morteros, dejan estela de chispas y estallan arriba */
       if (corre) { tRk -= dv; if (tRk <= 0) { tRk = sub ? .5 + rnd() * .5 : 1.1 + rnd() * 1.6; const m = MORT[Math.floor(rnd() * MORT.length)]; RK.push({ p: m.clone(), v: V3((rnd() - .5) * 3, 16 + rnd() * 7, (rnd() - .5) * 3), t: 1.35 + rnd() * .5 }); }
         for (let k = RK.length - 1; k >= 0; k--) { const r = RK[k]; r.t -= dv; r.p.addScaledVector(r.v, dv); r.v.y -= 3 * dv; chispa(2, r.p.x, r.p.y, r.p.z, () => [(rnd() - .5) * .8, -2 - rnd() * 2, (rnd() - .5) * .8], () => [1, .7 + rnd() * .3, .3], .5, .7, .4, 1.5); if (r.t <= 0) { X.fuego(r.p.x, r.p.y, r.p.z, null, .8 + rnd() * .6); RK.splice(k, 1); } } } });
+  };
+  /* ================================================================ EL ASCENSOR DE LEONARDO: jaula de madera con cuerdas, poleas y contrapeso. El viaje empieza (y cada vuelta termina) bajando por él al salón ================================================================ */
+  ES.ascensor = X => { const { T, Z, mat, TAU, cl, ss, HALL, FASE, rnd } = X, z = Z.puertas; if (!z) return;
+    const AX = HALL.x + 11.5, AZ = HALL.z, ALTO = 9, TOP = 14.3;   /* igual que ASC del motor; TOP = viga de las poleas bajo la bóveda */
+    const madera = mat({ tex: 'tablas', color: 0x9a7650, vcol: false, rough: .9 }), vieja = mat({ tex: 'tablas', color: 0x5e4328, vcol: false, rough: .95 }), hierro = mat({ color: 0x2b2622, metal: .55, rough: .55, vcol: false }),
+      cuerda = mat({ color: 0xb59a66, rough: 1, vcol: false }), piedra = mat({ tex: 'piedra', color: 0x8a8480, vcol: false }), luzM = mat({ color: 0xffc070, emis: 0xffa648, emisInt: 1.6, vcol: false, basico: true });
+    const caja = (g, m, w, h, d, x, y, zz, ry, rz) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, zz); if (ry) o.rotation.y = ry; if (rz) o.rotation.z = rz; g.add(o); return o; };
+    /* jaula (el origen es el suelo del caldero) */
+    const jaula = new T.Group(); jaula.position.set(AX, ALTO, AZ); z.g.add(jaula);
+    caja(jaula, madera, 3.1, .16, 3.1, 0, -.08, 0);
+    caja(jaula, vieja, 3.3, .1, .12, 0, -.2, 1.5); caja(jaula, vieja, 3.3, .1, .12, 0, -.2, -1.5); caja(jaula, vieja, .12, .1, 3.3, 1.5, -.2, 0); caja(jaula, vieja, .12, .1, 3.3, -1.5, -.2, 0);
+    [[1.45, 1.45], [1.45, -1.45], [-1.45, 1.45], [-1.45, -1.45]].forEach(p => { caja(jaula, vieja, .14, 2.7, .14, p[0], 1.35, p[1]); caja(jaula, hierro, .2, .08, .2, p[0], 2.72, p[1]); caja(jaula, hierro, .2, .08, .2, p[0], .1, p[1]); });
+    [1.45, -1.45].forEach(c => { caja(jaula, vieja, 3, .1, .1, 0, 2.7, c); caja(jaula, vieja, .1, .1, 3, c, 2.7, 0); caja(jaula, madera, 3, .08, .08, 0, 1.0, c); caja(jaula, madera, .08, .08, 3, c, 1.0, 0); });
+    caja(jaula, vieja, 3.2, .06, .06, 0, 1.35, 1.45, 0, .62); caja(jaula, vieja, 3.2, .06, .06, 0, 1.35, 1.45, 0, -.62); caja(jaula, vieja, .06, .06, 3.2, -1.45, 1.35, 0, 0, .62);   /* tornapuntas */
+    const lamp = new T.Mesh(new T.SphereGeometry(.09, 8, 6), luzM); lamp.position.set(1.45, 2.45, 1.45); jaula.add(lamp);
+    /* viga de poleas, ruedas de madera y engranajes */
+    const viga = new T.Group(); viga.position.set(AX, TOP, AZ); z.g.add(viga);
+    caja(viga, vieja, .5, .5, 7.5, 0, 0, 0); caja(viga, vieja, .4, 1.4, .4, 0, -.9, 3.5); caja(viga, vieja, .4, 1.4, .4, 0, -.9, -3.5);
+    const rueda = (zz, r) => { const g = new T.Group(); g.position.set(0, 0, zz); const aro = new T.Mesh(new T.TorusGeometry(r, .09, 6, 28), vieja); g.add(aro); for (let k = 0; k < 6; k++) { const a = k * TAU / 6, rd = caja(g, madera, r * 2, .1, .12, 0, 0, 0); rd.rotation.z = a; } const cub = new T.Mesh(new T.CylinderGeometry(.16, .16, .3, 10), hierro); cub.rotation.x = Math.PI / 2; g.add(cub);
+      for (let k = 0; k < 14; k++) { const a = k * TAU / 14, d = caja(g, vieja, .16, .22, .16, Math.cos(a) * (r + .14), Math.sin(a) * (r + .14), 0); d.rotation.z = a; } g.rotation.y = Math.PI / 2; viga.add(g); return g; };
+    const r1 = rueda(2.2, 1.1), r2 = rueda(-2.2, .8);
+    /* cuerdas: se estiran cada fotograma entre la jaula (o el contrapeso) y la viga */
+    const gC = new T.CylinderGeometry(.035, .035, 1, 6); gC.translate(0, .5, 0);
+    const cuer = (x, zz) => { const o = new T.Mesh(gC, cuerda); o.position.set(x, 0, zz); z.g.add(o); return o; };
+    const cj = [[1.45, 1.45], [1.45, -1.45], [-1.45, 1.45], [-1.45, -1.45]].map(p => ({ o: cuer(AX + p[0], AZ + p[1]), p })); const cp = cuer(AX + 2.4, AZ - 2.2);
+    const contra = new T.Group(); contra.position.set(AX + 2.4, 2, AZ - 2.2); z.g.add(contra); const bl = new T.Mesh(new T.BoxGeometry(1, 1.5, 1), piedra); bl.position.y = -.75; contra.add(bl); caja(contra, hierro, 1.08, .1, 1.08, 0, -.1, 0);
+    let cy = ALTO, rot = 0, cyPrev = ALTO;
+    z.ani.push((t, dv) => { const baja = FASE.m === 'libre' && FASE.tipo === 'baja'; if (baja) cy = FASE.y; else if (FASE.m === 'libre' && FASE.tipo === 'llega' && cy < 0.01) cy = Math.max(0, cy); else { cy = Math.min(ALTO, cy + dv * 2.2); if (FASE.m === 'espera' && FASE.t < .1) cy = Math.min(cy, 0); }
+      if (!baja && FASE.m === 'espera' && FASE.t > 3) cy = Math.min(ALTO, cy + dv * 2.2);
+      jaula.position.y = cy; contra.position.y = 2 + (ALTO - cy); rot += (cy - cyPrev) * -.9; cyPrev = cy; r1.rotation.z = rot; r2.rotation.z = -rot * 1.35;
+      cj.forEach(c => { c.o.position.y = cy + 2.75; c.o.scale.y = Math.max(.01, TOP - cy - 2.75); }); cp.position.y = contra.position.y; cp.scale.y = Math.max(.01, TOP - contra.position.y); });
   };
   /* al acabar todas las escenas: lo que se junta por instancias */
   ES.fin = X => { if (H && H.cierraCal) H.cierraCal(); };
