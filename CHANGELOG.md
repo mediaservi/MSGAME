@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.20
+- CYBERTRIP · montaje de drones: en la bajada, ~1.300 luces forman en el cielo una esfera, una doble hélice y un cubo (con transformación), se funden en el dragón, que zigzaguea hacia ti; 4,4 s antes del club se separa en drones de colores que suben y se pierden en el cielo. Dragón más grande y puntos más visibles
+
 ## v52.19
 - CYBERTRIP más rápido y más adulto: velocidad de crucero +25% (viaje de 197 s a 167 s, música y efectos reajustados), lluvia de neón, niebla más densa, persecución de tres patrulleros que disparan trazadoras y revientan fachadas por delante (salida de la plaza y mercado→portal)
 
