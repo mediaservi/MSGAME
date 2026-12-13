@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.72
+- Sala 3D (BETA): Mevi ya no repite juego. Las recomendaciones pasan a una baraja de 39 frases, una por juego o viaje, que se mezcla al cargar y se recorre entera antes de repetir (`MEVI_REC0` + baraja; antes 13 frases «estrella» repetían EK CHUAH ×4, WONDERWALK ×4, MEVILAND/RUNAS/TRACA ×3). 20 frases nuevas en es/en/ca (diccionario `D`): VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD, SHRINK RALLY, PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, BURBUJAS, LETRA A LETRA, LA CLAVE, EL GRAN SHOW. EK CHUAH: «¡Te invitamos a la selva maya! Eduardo y Naomi te guían en EK CHUAH.» Las frases nuevas no tienen voz todavía (solo bocadillo) y los juegos sin clip siguen con la carátula en movimiento en el monitor.
+
 ## v52.71
 - HOLIDAY WORLD (BETA): la hechicera ya se ve en el hall (aldeana con sombrero de bruja sobre un pedestal de piedra, entre las puertas 2 y 3); en v52.70 no llegaba a verse.
 
