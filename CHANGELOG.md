@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.20
+- **HOLIDAY WORLD (BETA)**: la jaula del ascensor es más ancha y el caldero ya no atraviesa las maderas; las cuerdas llegan a una viga en cruz.
+
 ## v52.19
 - CYBERTRIP más rápido y más adulto: velocidad de crucero +25% (viaje de 197 s a 167 s, música y efectos reajustados), lluvia de neón, niebla más densa, persecución de tres patrulleros que disparan trazadoras y revientan fachadas por delante (salida de la plaza y mercado→portal)
 
