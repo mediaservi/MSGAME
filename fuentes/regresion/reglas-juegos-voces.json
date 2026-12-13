@@ -298,16 +298,31 @@
       "area": "juegos-voces",
       "fecha": "2026-12-08",
       "flags": "i",
-      "nivel": "aviso",
+      "nivel": "bloquea",
       "id": "JV-30",
       "cita": "fondos para la capa mas atrás en PLOP se cambian cada partida aleatoriamente",
       "tipo": "presente",
       "archivos": [
         "borradores/burbujas.html"
       ],
-      "patron": "(plop[-_/ ]?(background|fondo)|FONDOS[_ ]?PLOP|PLOP[_ ]?BG)",
+      "patron": "fondos/' \\+ n|juegos/plop/fondos",
       "min": 1,
-      "nota": "PLOP! = BURBUJAS (borradores/burbujas.html). Josep adjuntó 6 imágenes plop-background1-6.jpeg: no están en el repo y el fondo sigue dibujado por código. Nivel aviso: ajustar el patrón al nombre real al implementarlo."
+      "nota": "v52.74: fondos aleatorios de PLOP (juegos/plop/fondos/*.webp) y capa dinámica; sin focos de plató."
+    },
+    {
+      "area": "juegos-voces",
+      "fecha": "2026-12-08",
+      "flags": "i",
+      "nivel": "bloquea",
+      "id": "JV-33",
+      "cita": "este tipo de menús son abrumadores y al final no queda claro cual es el \"PLAY\" … simplifique o destaque que has de pulsar para jugar (PLOP piloto)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/burbujas.html"
+      ],
+      "patron": "id=\"bAj\"",
+      "min": 1,
+      "nota": "v52.74: PLOP muestra solo «¡A jugar!» grande y deja los ajustes tras el botón Ajustes. El resto de juegos pendiente de visto bueno."
     }
   ]
 }
