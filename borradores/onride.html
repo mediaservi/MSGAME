@@ -229,6 +229,16 @@ body.en-gafas #bAnt,body.en-gafas #bSig,body.en-gafas #bEdit,body.en-gafas #bInf
   </header>
   <main>
     <p class="intro" data-t="intro">Elige atracción y asiento. Dos toques y a volar.</p>
+    <!-- v52.3 · fila de los viajes 3D con dos filas (VULKAN, MADMINE…): primera (por defecto) o segunda; también ?fila=2 -->
+    <style>.filaSel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 clamp(8px,1.4vh,16px);max-width:100%;min-width:0}.filaSel[hidden]{display:none}.filaSel>span{color:var(--tenue);font-size:clamp(13px,1.1vw,17px)}.filaSel .seg{display:flex;gap:6px;min-width:0;max-width:100%}.filaSel .btn{min-width:0;justify-content:center;white-space:normal;text-align:center}.filaSel .btn[aria-pressed=true]{background:linear-gradient(#1fd3f0,#0aa2c8);border-color:#7ff0ff;color:#00222b;box-shadow:0 0 12px rgba(56,230,255,.55)}@media (max-width:560px){.filaSel{flex-direction:column;align-items:stretch;gap:6px}.filaSel .seg .btn{flex:1 1 0}}</style>
+    <div class="filaSel" id="filaSel" role="group" aria-labelledby="filaTx" hidden><span id="filaTx"></span><div class="seg"><button class="btn" type="button" data-fila="1"></button><button class="btn" type="button" data-fila="2"></button></div></div>
+    <script>document.addEventListener('DOMContentLoaded',function(){var box=document.getElementById('filaSel');if(!box||!window.ORMUNDOS||!(ORMUNDOS.dosFilas||[]).length)return;
+      var TX={es:['Dónde te sientas','Primera fila','Segunda fila'],en:['Where you sit','Front row','Second row'],ca:['On seus','Primera fila','Segona fila']},q=new URLSearchParams(location.search).get('fila'),f=1;
+      try{f=JSON.parse(localStorage.getItem('onride_fila'))==2?2:1;}catch(e){}if(q==='1'||q==='2')f=+q;
+      var pinta=function(){var L=document.documentElement.lang||'es',T=TX[L]||TX.es;ORMUNDOS.fila=f;document.getElementById('filaTx').textContent=T[0];
+        box.querySelectorAll('button').forEach(function(b){var n=+b.dataset.fila;b.textContent=T[n];b.setAttribute('aria-pressed',n===f?'true':'false');});};
+      box.addEventListener('click',function(e){var b=e.target.closest('button[data-fila]');if(!b)return;f=+b.dataset.fila;try{localStorage.setItem('onride_fila',JSON.stringify(f));}catch(x){}pinta();});
+      new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});box.hidden=false;pinta();});</script>
     <div class="rejilla" id="rejilla"></div>
     <div class="mis" id="misCaja" hidden><h2 style="display:flex;align-items:center;gap:.8em;flex-wrap:wrap"><span data-t="misViajes">Mis viajes</span><button class="btn" id="bMisRes" data-t="restablecer" style="font-size:.6em">RESTABLECER</button></h2><div class="rejilla" id="mis"></div></div>
   </main>
