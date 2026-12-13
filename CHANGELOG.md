@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v52.62
+- Sala 3D (Josep 13-12): estanterías TODAS llenas, sin huecos; se repiten juegos y salen variantes con su propia carátula (escenarios de PUNTERÍA, temas de PALOTERAPIA, viajes ONRIDE), sin repetir el mismo juego pegado; los títulos principales siguen en las dos primeras filas.
+- En main (integración 13-12): se mantienen retenidas en beta las voces nuevas de los concursos y de las fiestas de Cataluña de HOLIDAY WORLD, y se vuelven a fijar las versiones `?v` de `onride-mundos.js` y `onride-musica.js` (52.62) para que la caché no sirva copias viejas.
+
+
 ## v52.61
 - Segunda integración beta → main (13-12, 21:07: «todos los avances que ya tengas, pásalos a main»). Entra todo lo de beta hasta la v52.60: MADMINE (monstruo con dos apariciones, topos con arco y hacha, pistoleros variados con textura propia, disparos reales), HOLIDAY WORLD (pergamino y voz en el túnel con parada, niebla del color del portal, túnel sin arcos, arreglos de revisión), CYBERTRIP (montaje de drones y dragón que se deshace), Mevi recomienda (caja de cartón, cartucho que se evapora en píxeles, juegos de estantería) y MEVI SKY sin voces de pasajeros. Sigue retenido en beta lo que Josep aún no ha oído: voces de los concursos (`lib/vozconc.js`, `packs/concursos/voz`) y voces de las 8 fiestas de Cataluña de HOLIDAY WORLD. WILD WATERS (segunda pasada) no se publica: falta auditarla.
 - Las estanterías 5×5 de la v52.53 de main y las de beta (v52.49–52.53) eran la misma idea con dos historias; se conserva el resultado de beta y se comprueba que no pierde nada de main.
