@@ -487,7 +487,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     farolC.position.set(.2, .55, -1.3); grutaC.position.set(0, -.2, -3); C.add(hemiC, solC, solC.target, farolC, grutaC);
 
     /* --- registro de lo que se oculta cuando queda lejos (por celdas de terreno) --- */
-    const VIS = [], HONDO = 46, porCerca = (a, b) => a.dq / (a.r * a.r) - b.dq / (b.r * b.r); let GRU = null;   /* { o, x, z, r, cueva } */
+    const VIS = [], HONDO = 46, ADELANTE = 95, porCerca = (a, b) => a.dq / (a.r * a.r) - b.dq / (b.r * b.r); let GRU = null;   /* { o, x, z, r, cueva } */
     const pon = (o, x, z, r, cueva) => { if (window.ORDEBUG) try { const mm = new Error().stack.match(/escenas\.js[^\n]*?:(\d+):\d+/g); if (mm) o.userData.pon = mm.slice(0, 3).map(q => +/:(\d+):\d+$/.exec(q)[1]).join('/'); } catch (e) { } W.add(o); if (x !== undefined) VIS.push({ o, x, z, r: r || 30, cueva: cueva ? 1 : 0 }); return o; };
     const CELDA = 56; const v1 = V3(0, 0, 0), v2 = V3(0, 0, 0), qq = new T.Quaternion(), eu = new T.Euler(), m4 = new T.Matrix4(), colT = new T.Color();
     /* reparte una lista de [x, y, z, giro, azar] en mallas instanciadas por celda. fn(o) → { e, ey, rx, rz, dy }; color(o) → [r, g, b] */
@@ -722,7 +722,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
           CAD = hazCadena(T, fr, R.ds, mV, mE, geos); CAD.add(W); CAD.s0 = (ca - 2) * R.ds; CAD.s1 = (cb + 2) * R.ds; CAD.sg = ca * R.ds; CAD.sh = cb * R.ds; } }
 
       /* --- el decorado y la vida --- */
-      M.suelo = suelo; M.revela = revelaTodo; M.PAR = PAR; const ctx = { T, W, C, R, K, V3, UG, TX, piezas, mat, objeto, hoja, siembra, pon, alcance: a => { VIS[VIS.length - 1].alc = a; }, luz, LUCES, PAR, CHI, salpica, suelo, sombra, marDe, TG: () => TG, mezcla: (x, z) => { const i = cl(Math.round((x - X0) / PASO), 0, NX), j = cl(Math.round((z - Z0) / PASO), 0, NZ), k = (j * (NX + 1) + i) * 4; return [MX[k] / 255, MX[k + 1] / 255, MX[k + 2] / 255]; }, campo: CAMPO, al, sK, tK, fbm, vn, semilla, rejilla, fusion, bola, lienzo, tira, geos, mats, cl, ss, mz, AG, VIA, ALTO, MES, CAB, RUTA, G_V, G_F, CIELO_F, SOLC, AMB, mMadera, mHierro, mGruta, pCae, AGUAS, raiz, sonido: () => SN, estado: () => est, mevi: () => MV, BLANCO };
+      M.suelo = suelo; M.revela = revelaTodo; M.PAR = PAR; const ctx = { T, W, C, R, K, V3, UG, TX, piezas, mat, objeto, hoja, siembra, pon, alcance: a => { VIS[VIS.length - 1].alc = a; }, luz, LUCES, PAR, CHI, salpica, suelo, sombra, marDe, TG: () => TG, mezcla: (x, z) => { const i = cl(Math.round((x - X0) / PASO), 0, NX), j = cl(Math.round((z - Z0) / PASO), 0, NZ), k = (j * (NX + 1) + i) * 4; return [MX[k] / 255, MX[k + 1] / 255, MX[k + 2] / 255]; }, campo: CAMPO, al, sK, tK, fbm, vn, semilla, rejilla, fusion, bola, lienzo, tira, geos, mats, cl, ss, mz, AG, VIA, ALTO, MES, CAB, RUTA, G_V, G_F, CIELO_F, SOLC, AMB, mMadera, mHierro, mGruta, pCae, AGUAS, raiz, q, sonido: () => SN, estado: () => est, mevi: () => MV, BLANCO };
       ESC = window.ORWILD_ESCENAS(ctx);
       if (window.ORWILD_CUEVA_LISTA) await window.ORWILD_CUEVA_LISTA;   /* v53.0 · esqueletos y capitán cargados antes de salir: nada aparece de golpe */
       if (fin) return;
@@ -832,7 +832,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
           for (let i = 0; i < 6; i++) { const l = cerca[i]; if (l) { UG.uLz.value[i].set(l.p.x, l.p.y, l.p.z, l.r); const k = l.k * (1 + (l.pulso ? Math.sin(tReloj * l.pulso + l.f) * .25 : 0)); UG.uLc.value[i].set(l.c[0] * k, l.c[1] * k, l.c[2] * k); } else { UG.uLz.value[i].set(0, -999, 0, 1); UG.uLc.value[i].set(0, 0, 0); } }
           const l0 = cerca[0]; if (l0) grutaC.color.setRGB(cl(l0.c[0], 0, 1), cl(l0.c[1], 0, 1), cl(l0.c[2], 0, 1)); }
         /* lo que queda lejos no se dibuja; dentro de la gruta, casi nada de fuera */
-        { const alc = mz(40, 330, dia), dn = R.dentro[est.i], dentro = dn > 30, hondo = dn > HONDO; let cono = 0, fx = 0, fz = 0; const cm = op.cam;
+        { const alc = mz(40, 330, dia), dn = Math.min(R.dentro[est.i], R.dentro[Math.min(R.N - 1, est.i + ADELANTE)]), dentro = dn > 30, hondo = dn > HONDO;   /* v53 pasada 3 · se mira ADELANTE m por delante: el exterior se activa con la gruta aún a oscuras y no de golpe al salir (antes aparecían hasta 10 mallas grandes en t≈206,9) */ let cono = 0, fx = 0, fz = 0; const cm = op.cam;
           /* tampoco lo que queda a la espalda de quien mira (con margen de sobra) */
           if (cm && cm.matrixWorld && cuadro > 3) { v3.set(0, 0, -1).transformDirection(cm.matrixWorld).transformDirection(mr); const h = Math.hypot(v3.x, v3.z); if (h > .8) { cono = 1; fx = v3.x / h; fz = v3.z / h; } }
           for (let i = 0; i < VIS.length; i++) { const o = VIS[i], dx = o.x - pos.x, dz = o.z - pos.z, dc = Math.hypot(dx, dz), d = dc - o.r; let v = o.cueva ? (dia < .995 || d < 60) && d < 150 : !hondo && d < (o.lejos ? alc * 2.6 : o.alc ? o.alc * alc / 330 : alc) && !(dentro && d > 20) && !(o.min && d < o.min);
