@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.0', ID = 'wildwaters', TAU = Math.PI * 2;
+  const VER = '52.5', ID = 'wildwaters', TAU = Math.PI * 2;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const AG = .92;      /* altura de los ojos sobre el agua cuando la barca flota */
   const VIA = 1.25;    /* altura de los ojos sobre el raíl (convenio de los vehículos) */
@@ -203,9 +203,20 @@ uniform float uDia;
 #ifdef ONDA
 uniform vec4 uOnda;
 #endif
+#ifdef ANIMA
+uniform vec4 uAn;
+#endif
 void main(){vec4 lp=vec4(position,1.);vec3 ln=normal;vL=position;vNl=normal;
 #ifdef ONDA
 float w=uT*uOnda.y+lp.x*uOnda.z+lp.y*uOnda.w;lp.z+=sin(w)*uOnda.x*smoothstep(0.,1.,abs(lp.x)*.5+.2);
+#endif
+#ifdef ANIMA
+{float ph=0.;
+#ifdef USE_INSTANCING
+ph=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)))*43758.5453)*6.2831;
+#endif
+float zz=(lp.z-uAn.x)/uAn.y,hd=smoothstep(.15,.6,zz),tl=smoothstep(.15,.6,-zz),fy=clamp(lp.y/uAn.z,0.,1.);
+lp.y+=lp.y*.014*sin(uT*1.6+ph);lp.x+=hd*uAn.y*.05*sin(uT*.55+ph)*(.4+fy)+tl*uAn.y*.07*sin(uT*2.1+ph+zz)*fy;lp.y+=hd*uAn.y*.025*sin(uT*.9+ph*1.3)+tl*uAn.y*.02*sin(uT*1.7+ph);}
 #endif
 #ifdef USE_INSTANCING
 lp=instanceMatrix*lp;ln=mat3(instanceMatrix)*ln;
@@ -464,10 +475,10 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
       tCielo: { value: null }, uOff: { value: .595 - Math.atan2(solV.x, solV.z) / TAU }, tOla: { value: null } };
     const mat = (vs, fs, un, ex) => { const m = new T.ShaderMaterial(Object.assign({ vertexShader: vs, fragmentShader: fs, uniforms: Object.assign({}, UG, un || {}) }, ex || {})); mats.push(m); return m; };
     /* material de objeto. o: { tex: [t1, t2] | t1, tinte, rep, tri, local, vcol, cueva, adia, dia, emi, brillo, recorte, lados, onda, moj } */
-    const objeto = (o) => { o = o || {}; const d = {}, tx = o.tex ? (Array.isArray(o.tex) ? o.tex : [o.tex]) : null; if (!tx) d.SINTEX = 1; if (tx && tx[1]) d.T2 = 1; if (o.tri) d.TRI = 1; if (o.local) d.LOCAL = 1; if (o.vcol) d.VCOL = 1; if (o.cueva) d.CUEVA = 1; if (o.adia) d.ADIA = 1; if (o.recorte) d.RECORTE = 1; if (o.onda) d.ONDA = 1; if (o.oro) d.ORO = 1;
+    const objeto = (o) => { o = o || {}; const d = {}, tx = o.tex ? (Array.isArray(o.tex) ? o.tex : [o.tex]) : null; if (!tx) d.SINTEX = 1; if (tx && tx[1]) d.T2 = 1; if (o.tri) d.TRI = 1; if (o.local) d.LOCAL = 1; if (o.vcol) d.VCOL = 1; if (o.cueva) d.CUEVA = 1; if (o.adia) d.ADIA = 1; if (o.recorte) d.RECORTE = 1; if (o.onda) d.ONDA = 1; if (o.anima) d.ANIMA = 1; if (o.oro) d.ORO = 1;
       const rep = o.rep === undefined ? 1 : o.rep;
       return mat(OBJ_V, OBJ_F, { t1: { value: tx ? tx[0] : null }, t2: { value: tx && tx[1] ? tx[1] : null }, uTinte: { value: V3().fromArray(o.tinte || (tx ? [1.5, 1.5, 1.5] : [1, 1, 1])) }, uRep: { value: new T.Vector2(rep, rep) }, uEmi: { value: V3().fromArray(o.emi || [0, 0, 0]) }, uBrillo: { value: o.brillo === undefined ? .6 : o.brillo },
-        uDia: { value: o.dia === undefined ? (o.cueva ? 0 : 1) : o.dia }, uMoj: { value: o.moj || 0 }, uFac: { value: new T.Vector2().fromArray(o.fac || [0, 30]) }, uOnda: { value: new T.Vector4().fromArray(o.onda || [0, 0, 0, 0]) } }, Object.assign({ defines: d, side: o.lados ? T.DoubleSide : T.FrontSide }, o.ex || {})); };
+        uDia: { value: o.dia === undefined ? (o.cueva ? 0 : 1) : o.dia }, uMoj: { value: o.moj || 0 }, uFac: { value: new T.Vector2().fromArray(o.fac || [0, 30]) }, uOnda: { value: new T.Vector4().fromArray(o.onda || [0, 0, 0, 0]) }, uAn: { value: new T.Vector4().fromArray(o.anima ? o.anima.concat([0]) : [0, 1, 1, 0]) } }, Object.assign({ defines: d, side: o.lados ? T.DoubleSide : T.FrontSide }, o.ex || {})); };
     const hoja = (tx, o) => { o = o || {}; const d = {}; if (!tx) d.SINTEX = 1; if (o.recorte) d.RECORTE = 1; if (o.decolor) d.DECOLOR = 1;
       return mat(FOL_V, FOL_F, { t1: { value: tx || null }, uTinte: { value: V3().fromArray(o.tinte || [1.5, 1.5, 1.5]) }, uViento: { value: o.viento === undefined ? .05 : o.viento }, uAlto: { value: o.alto || 1 } }, { side: T.DoubleSide, defines: d }); };
 
@@ -751,6 +762,12 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       W.updateMatrixWorld(true); W.traverse(o => { if (o.frustumCulled || !o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(o.material) || !o.geometry || !o.geometry.attributes.position) return; const m = o.material, df = m.defines || {};
         if (!m.isShaderMaterial || (m.vertexShader !== OBJ_V && m.vertexShader !== FOL_V) || df.ONDA || df.RIO || df.ADITIVA || o.renderOrder > 1) return; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingSphere || g.boundingSphere.radius > 250) return;
         if (!g.userData.recortado) { g.boundingSphere.radius += 4; g.userData.recortado = 1; } o.frustumCulled = true; });
+      /* v52.5 · precarga contra la aparición brusca: se compilan los sombreadores y se suben a la GPU geometrías, instancias y texturas con TODO visible, dibujando una vez en un blanco diminuto; después cada fotograma decide qué se ve */
+      if (op.R && op.cam && !(op.R.xr && op.R.xr.isPresenting)) try { const R0 = op.R, gu = [], di = DIN.map(d => d.im.count); W.visible = C.visible = true;
+        W.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) { gu.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; } }); DIN.forEach(d => { d.im.instanceMatrix.array.set(d.A); if (d.Cc) d.im.instanceColor.array.set(d.Cc); d.im.count = d.n; d.im.instanceMatrix.needsUpdate = true; if (d.im.instanceColor) d.im.instanceColor.needsUpdate = true; });
+        const rt = new T.WebGLRenderTarget(8, 8), rtAnt = R0.getRenderTarget(); R0.setRenderTarget(rt); R0.compile(S, op.cam); R0.render(S, op.cam); R0.setRenderTarget(rtAnt); rt.dispose();
+        gu.forEach(g => { g[0].visible = g[1]; g[0].frustumCulled = g[2]; }); DIN.forEach((d, i) => { d.im.count = di[i]; d.ok = false; });
+      } catch (e) { console.warn('WILD WATERS precarga', e); }
       W.visible = C.visible = true; listo = true; reinicia(); ctrl.dispatchEvent(new Event('canplay')); M.avanza(0, null);
     })().catch(e => { console.error('WILD WATERS', e); ctrl.dispatchEvent(new Event('error')); });
 
