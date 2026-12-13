@@ -596,7 +596,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
           else if (o.isMesh || o.isPoints) { if (o.position.lengthSq() < 1e-6 && o.geometry && o.geometry.attributes.position) { o.geometry.computeBoundingBox(); zmax = o.geometry.boundingBox.max.z; } else zmax = o.position.z; }
           else if (o.isGroup && o.children.length) zmax = o.position.z; else return;
           if (zmax < 30) soloDentro.push(o); }); }
-      if (R.isla) { await cargaLib('borradores/onride-vulkan-fauna.js?v=' + VER).catch(() => {}); await cargaLib('borradores/onride-vulkan-isla.js?v=' + VER); if (fin) return; ISLA = await window.ORVULKAN_ISLA.monta({ T, W, R, UG, B, q, G_V, G_F, ATR_V, ATR_F, mat, glb, par, ktx, atrezo, lavaM, Acum, texs, geos, mats, tRA, tMad, piezas, cam: op.cam, rend: op.R , tRuido, fx: { FGO, sn: () => SN, mevi: () => MV, tiembla: k => { tiembla = Math.min(1.2, tiembla + k); } } }); if (fin) return; }
+      if (R.isla) { await cargaLib('borradores/onride-vulkan-fauna.js?v=' + VER).catch(() => {}); await cargaLib('borradores/onride-vulkan-luau.js?v=' + VER).catch(() => {}); await cargaLib('borradores/onride-vulkan-isla.js?v=' + VER); if (fin) return; ISLA = await window.ORVULKAN_ISLA.monta({ T, W, R, UG, B, q, G_V, G_F, ATR_V, ATR_F, mat, glb, par, ktx, atrezo, lavaM, Acum, texs, geos, mats, tRA, tMad, piezas, cam: op.cam, rend: op.R , tRuido, fx: { FGO, sn: () => SN, mevi: () => MV, tiembla: k => { tiembla = Math.min(1.2, tiembla + k); } } }); if (fin) return; }
       apoya(ISLA && ISLA.altT ? ISLA.altT : null);
       if (SN) montaSonido();
       W.visible = true; W.userData.listo = 1; listo = true; ctrl.dispatchEvent(new Event('canplay'));

@@ -622,9 +622,10 @@ float a=smoothstep(.22,.6,b)*(1.-vL)*(1.-vL)*.9*smoothstep(0.,.05,vL);vec3 col=v
         if (FX.FGO) for (let n = 0; n < bombas.length; n++) { const a = bombas[n], d = sRel(a.s, st.s); if (a.hecho && d > 40 && a.t0 < 0) { a.hecho = 0; a.imp = 0; } if (!a.hecho && !quieto && d < 0 && d > -8) { a.hecho = 1; a.t0 = t; a.imp = 0; a.tf = 0; }
           if (a.t0 < 0) continue; const u = (t - a.t0) / .9; if (u < 1) { if ((a.tf -= dt) <= 0) { a.tf = .04; pA.set(a.p.x + (VC.x - a.p.x) * .09 * (1 - u), a.p.y + 46 * (1 - u) * (1 - u * .35), a.p.z + (VC.z - a.p.z) * .09 * (1 - u)); FX.FGO(pA, 3.0, .22, .05, 0);   /* v52 · bola de fuego redonda con cola corta (antes una cola larga de sprites que crecían y daban un cono de punta aguda) */ } }
           else if (!a.imp) { a.imp = 1; a.t0 = -1; GOTAS(a.p, 3.2); for (let j = 0; j < 3; j++) { pA.copy(a.p); pA.x += rr(-.8, .8); pA.z += rr(-.8, .8); pA.y += .1; SALP(pA, 1.5 + j * .6, .7 + j * .14, .3 + j * .08); }   /* v52 · el impacto levanta gotas y un vaho bajo, no una columna blanca (el «vapor fantasma» de la orilla) */ pA.copy(a.p); pA.y += 1; FX.FGO(pA, 4.5, .5, .4, 0); if (FX.tiembla) FX.tiembla(.3); if (sn) { sn.bum(1.3, [a.p.x, a.p.y, a.p.z], 80); sn.golpe({ p: [a.p.x, a.p.y, a.p.z], vol: 1.3, f: 2600, f2: 500, dur: 1.5, ref: 9, rev: 0 }); } } }
-        [eAve, eMar, ePez, eCan].forEach(e => { if (e.sucio) { e.im.instanceMatrix.needsUpdate = true; e.sucio = 0; } }); if (FAU) FAU.avanza(st, dt, t, quieto); }
+        [eAve, eMar, ePez, eCan].forEach(e => { if (e.sucio) { e.im.instanceMatrix.needsUpdate = true; e.sucio = 0; } }); if (FAU) try { FAU.avanza(st, dt, t, quieto); } catch (e) { console.warn('VULKAN · fauna', e); FAU = null; } if (LUA) try { LUA.avanza(st, dt, t, quieto); } catch (e) { console.warn('VULKAN · luau', e); LUA = null; } }
 
       let FAU = null; if (window.ORVULKAN_FAUNA) try { FAU = await ORVULKAN_FAUNA.monta({ T, W, c, R, UG, cl, rr, rnd, ixs, Lr, sRel, altT: (x, z) => altT(x, z), MAR, SOLC, G_V, G_F, FX }); } catch (e) { console.warn('VULKAN · fauna', e); }   /* v52.16 · fauna de calidad */
+      let LUA = null; if (window.ORVULKAN_LUAU) try { LUA = await ORVULKAN_LUAU.monta({ T, W, c, R, UG, cl, rr, rnd, ixs, Lr, sRel, altT: (x, z) => altT(x, z), MAR, SOLC, G_V, G_F, FX }); } catch (e) { console.warn('VULKAN · luau', e); }   /* v52.17 · paneles tiki y luau de la estación */
       const camP = new T.Vector3(), camF = new T.Vector3(), tamB = new T.Vector2();
       const LT = R.largo, CIE = !!R.ext.cierra, visS = (z, sv) => z.lejos ? (z.b > sv - 70 && z.a < sv + 290) : (z.b > sv - 30 && z.a < sv + 125);
       return {
@@ -634,7 +635,7 @@ float a=smoothstep(.22,.6,b)*(1.-vL)*(1.-vL)*.9*smoothstep(0.,.05,vL);vec3 col=v
           const CONO = xr ? 1.08 : 1.22; sky.visible = fueraV; if (fueraV) { v1.set(0, 0, 0).applyMatrix4(UG.uCueva.value); sky.position.copy(v1); }
           for (let k = 0; k < sectores.length; k++) { const z = sectores[k]; let v = fueraV && (visS(z, st.s) || (CIE && (visS(z, st.s - LT) || visS(z, st.s + LT)))); if (v && conC && z.c) { v1.copy(z.c).sub(camP); const d = v1.length(); if (d > z.r) v = Math.acos(cl(v1.dot(camF) / d, -1, 1)) < CONO + Math.asin(z.r / d); if (v && d - z.r > (z.lejos ? 130 : 45)) v = false; if (v && z.gL) { const g = d - z.r * .5 > 45 ? z.gL : z.gA; if (z.o.geometry !== g) z.o.geometry = g; } } z.o.visible = v; }
           for (let k = 0; k < propios.length; k++) if (!fueraV) propios[k].visible = false; else if (!sectores.some(z => z.o === propios[k])) propios[k].visible = true; },
-        quita() { if (FAU) FAU.quita(); vivos.forEach(o => { if (o.parent) o.parent.remove(o); if (o.isInstancedMesh) o.dispose(); }); propios.forEach(o => { if (o.parent) o.parent.remove(o); if (o.isInstancedMesh) o.dispose(); }); }
+        quita() { if (FAU) FAU.quita(); if (LUA) LUA.quita(); vivos.forEach(o => { if (o.parent) o.parent.remove(o); if (o.isInstancedMesh) o.dispose(); }); propios.forEach(o => { if (o.parent) o.parent.remove(o); if (o.isInstancedMesh) o.dispose(); }); }
       };
     })();
   }

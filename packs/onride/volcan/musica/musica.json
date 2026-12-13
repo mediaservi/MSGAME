@@ -186,6 +186,17 @@
    "hasta": null,
    "vol": 1.0,
    "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    22.713
+   ],
+   "f": "amb-ukelele.m4a",
+   "dur": 22.713,
+   "desde": 0,
+   "hasta": 20,
+   "vol": 0.3
   }
  ],
  "creditos": "Pixabay (licencia de contenido de Pixabay)",
