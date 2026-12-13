@@ -18,7 +18,7 @@
   if (!window.ORMUNDOS) return;
   const VER = '49.5', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
-  const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const semilla = s => { const f = () => (s = (s * 16807) % 2147483647) / 2147483647; f.g = () => s; f.p = v => { s = v; }; return f; };   /* g/p: guardar y devolver el estado, para añadir cosas sin mover el azar del resto */
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
 
   /* ---------- el recorrido: [x, altura de los ojos, z] con etiquetas ---------- */
@@ -230,6 +230,9 @@ void main(){ vec3 n=normalize(vP); float y=n.y; vec3 c=mix(vec3(.34,.08,.40),vec
         if (!tope && h > 58 && rnd() < .55) { const k = .5 + rnd() * .25, h2 = h * (.2 + rnd() * .35); edificio(x, z, w * k, d * k, h2, { y0: h, tipo: 1, neon: e.neon }); if (rnd() < .6) { const h3 = 10 + rnd() * 26; edificio(x, z, .7, .7, h3, { y0: h + h2, tipo: 1, den: .01 }); halo(x, h + h2 + h3 + .6, z, 5, [1, .15, .15], 1 + rnd() * 5); } }
         else if (!tope && h > 30 && rnd() < .3) { const h3 = 6 + rnd() * 14; edificio(x + w * .25, z - d * .2, .5, .5, h3, { y0: h, tipo: 1, den: .01 }); halo(x + w * .25, h + h3 + .5, z - d * .2, 4, [1, .15, .15], 1 + rnd() * 5); } }); }
     mudo = false;
+    /* v50.7 · lotes bajos junto a la vía en el tramo vacío tras el taller (z 108-205, al oeste): azar propio y sin enseres de azotea, así no se mueve nada del resto de la ciudad */
+    { const r3 = semilla(9013); for (let z = 112; z < 200; z += 27) for (let f = 0; f < 3; f++) { const w = 26 + r3() * 12, d = 22 + r3() * 4, h = 15 + r3() * 20, x = -571 - w / 2 - f * (w + 9), zz = z + r3() * 4;
+        if (EDIF.some(e => !e.lejos && !e.y0 && Math.abs(e.x - x) < (e.w + w) / 2 + 2 && Math.abs(e.z - zz) < (e.d + d) / 2 + 2) || libre(x, zz, w, d, 9) !== null) continue; edificio(x, zz, w, d, h, { az: r3, sin: 1, calle: [true, true, true, true] }); } }
     /* horizonte: torres lejanas alrededor (y la otra orilla de la bahía) */
     for (let k = 0; k < 250; k++) { const a = rnd() * TAU, r = 560 + rnd() * 560, x = -280 + Math.cos(a) * r * 1.15, z = -110 + Math.sin(a) * r; if (x > -990 && x < 262 && z > -760 && z < 420) continue; if (z > 150) continue;   /* nada sobre el agua: la bahía queda abierta hasta el horizonte */
       const w = 26 + rnd() * 50, h = 70 + Math.pow(rnd(), 1.6) * 330; edificio(x, z, w, 26 + rnd() * 50, h, { tipo: 1, lejos: 1 }); if (rnd() < .5) halo(x, h + 2, z, 7, [1, .15, .15], 1 + rnd() * 5); }
@@ -259,7 +262,11 @@ void main(){ vec3 c; float sd=floor(vDa.x+.5);
     float fila=h11(id.y*.731+s2), r=h21(id+s2), lit=step(1.-vDa.z*(.2+.8*fila),r), t=h21(id*1.7+s2), e3=fract(vDa.y*.53);
     vec3 wc=t<.55?vec3(1.,.80,.50):(t<.82?vec3(.52,.86,1.):vec3(1.,.42,.80)); wc*=.4+.6*h21(id+3.3);
     float win=smoothstep(.06,.14,f.x)*smoothstep(.94,.86,f.x)*smoothstep(.14,.24,f.y)*smoothstep(.84,.72,f.y); win*=(1.-.55*smoothstep(.05,.02,abs(f.x-.5))*step(.5,h21(id+9.)))*(1.15-.5*f.y)*(1.-.6*step(f.y,.3+.4*h21(id+5.))*step(.7,h21(id+1.)));
-    if(e3>.68){ lit=step(.42,h11(id.y*1.31+s2)); win=smoothstep(.14,.24,f.y)*smoothstep(.84,.72,f.y)*(1.-.6*smoothstep(.07,.02,abs(f.x-.5)-.4)); wc=mix(vec3(1.,.82,.55),vec3(.5,.85,1.),step(.5,h11(sd*7.)))*(.35+.65*h21(vec2(floor(q.x/3.),id.y)+s2)); }
+    float dt=clamp(1.7-max(fwidth(q.x),fwidth(q.y))*2.4,0.,1.);
+    if(e3>.68){ lit=step(.42,h11(id.y*1.31+s2)); win=smoothstep(.14,.24,f.y)*smoothstep(.84,.72,f.y)*(1.-.6*smoothstep(.07,.02,abs(f.x-.5)-.4)); wc=mix(vec3(1.,.82,.55),vec3(.5,.85,1.),step(.5,h11(sd*7.)))*(.35+.65*h21(vec2(floor(q.x/3.),id.y)+s2));
+      /* v50.7 · muro cortina con detalle (antes, rectángulos lisos): paños con montantes, persianas de lamas y brillo distinto en cada paño; solo se nota de cerca */
+      { float px=f.x*3., pn=floor(px), pf=fract(px), pv=.5+.5*h21(vec2(pn+id.x*3.1,id.y*1.3+s2)), lam=.6+.4*smoothstep(.15,.5,abs(fract(f.y*7.+pv*3.)-.5)*2.); win*=mix(1.,lam*(.7+.5*f.y),dt)*(1.-.85*dt*smoothstep(.07,.0,min(pf,1.-pf))); wc*=mix(1.,.55+.7*pv,dt); } }
+    if(e3<=.68){ float pv=h21(id*1.9+s2+5.); win*=1.-dt*.8*(smoothstep(.05,.0,abs(f.x-.5)-.02)*step(.4,pv)+smoothstep(.05,.0,abs(f.y-.66)-.012)*step(.55,fract(pv*7.1))); wc*=mix(1.,.6+.6*f.y+.25*h21(id+1.7),dt); win*=mix(1.,.8+.2*smoothstep(.2,.5,abs(fract(f.y*5.+pv*3.)-.5)*2.),dt*step(.5,fract(pv*3.7))); }   /* v50.7 · ventanas de cerca: montante, travesaño, degradado y cortinas (antes, rectángulos lisos) */
     float det=clamp(1.7-max(fwidth(q.x),fwidth(q.y))*2.4,0.,1.);
     /* v50.6 · ventanas vivas: las de cerca (< 90 m) se encienden y apagan cada pocos segundos; en algunas hay una silueta de persona que se mueve tras el cristal; y plantas nobles (cristalera corrida cálida, balcón con barandilla y macetas) en el 45 % de las torres, cada 50-80 m de altura */
     float vk=h21(id*3.1+s2+11.), cerc=smoothstep(90.,30.,vD), tgl=step(.5,h11(floor(uT*.2+vk*40.)+vk*91.));
@@ -271,7 +278,7 @@ void main(){ vec3 c; float sd=floor(vDa.x+.5);
     vec3 nW=normalize(vNw); float kd=.5+.5*max(dot(nW,vec3(-.52,.25,.52)),0.)+.35*max(dot(nW,vec3(.74,.1,-.62)),0.);
     vec3 bas=vec3(.014,.015,.034); float estr=0.;
     if(mt>3.5){ bas=vec3(.085,.042,.050); estr=(smoothstep(.10,.06,f.y)+smoothstep(.05,.02,abs(fract(q.x*3.)-.5)-.44)*.5)*(1.-win); win*=1.-.5*smoothstep(.03,.0,abs(f.x-.5))-.5*smoothstep(.03,.0,abs(f.y-.5)); }
-    else if(mt>2.5){ bas=vec3(.016,.060,.080); win=smoothstep(.02,.05,f.x)*smoothstep(.98,.95,f.x)*smoothstep(.04,.08,f.y)*smoothstep(.97,.93,f.y); bas+=vec3(.05,.10,.16)*(.3+.7*fres)*win*(.4+.6*smoothstep(0.,vSz.y,v)); estr=.4*(1.-win); lit*=.8; }
+    else if(mt>2.5){ bas=vec3(.016,.060,.080); win=smoothstep(.02,.05,f.x)*smoothstep(.98,.95,f.x)*smoothstep(.04,.08,f.y)*smoothstep(.97,.93,f.y); win*=1.-.85*dt*clamp(smoothstep(.035,.0,abs(f.x-.5)-.012)+smoothstep(.03,.0,abs(f.y-.52)-.01),0.,1.); win*=mix(1.,.8+.2*smoothstep(.2,.5,abs(fract(f.y*6.+h21(id+2.))-.5)*2.),dt*step(.45,h21(id+3.))); wc*=mix(1.,.6+.55*h21(id+floor(f.x*2.)*3.7)+.2*f.y,dt); bas+=vec3(.05,.10,.16)*(.3+.7*fres)*win*(.4+.6*smoothstep(0.,vSz.y,v)); estr=.4*(1.-win); lit*=.8; }
     else if(mt>1.5){ bas=vec3(.115,.062,.030); estr=smoothstep(.30,.24,f.y)*(.8+1.6*fres)+.3*smoothstep(.06,.03,f.x); }
     else if(mt>.5){ bas=vec3(.085,.082,.115); estr=smoothstep(.13,.08,f.x)+smoothstep(.87,.92,f.x)+.6*smoothstep(.12,.07,f.y); estr*=.55; }
     c=bas*kd*(1.+estr*det)+vec3(.10,.035,.16)*fres+mix(vec3(1.,.8,.7)*vDa.z*.24,wc*lit*win,det);
@@ -522,6 +529,11 @@ void main(){ float p=exp(-fract((vS-uT*30.)/46.)*6.); vec3 c=vec3(.06,.72,1.)*(.
       for (let s = R.sK('boca') + 10; s < R.L - 70; s += 24) { if ((s > sH && s < R.sK('cima') + 4) || (s > sP - 30 && s < sSal + 12)) continue; const i = Math.floor(s / R.ds) % R.N, p = R.P[i], h = p.y - 2.2; if (h < 2.2) continue; let pisa = false; for (let j = 0; j < R.N && !pisa; j += 2) { const q = R.P[j]; pisa = q.y < p.y - 3 && (q.x - p.x) ** 2 + (q.z - p.z) ** 2 < 12; } if (pisa) continue;   /* no plantar un pilar sobre la vía que pasa por debajo */
         PIL.push([p.x, p.z, h, R.rumbo(s), i]); }
       const Ip = inst(gp, mSol, PIL.length, W), Ic = inst(gc, mSol, PIL.length, W); PIL.forEach((q, k) => { pone(Ip, k, q[0], 0, q[1], q[3], 1, q[2], 1); mt.makeBasis(R.SD[q[4]], R.UP[q[4]], R.F[q[4]].clone().negate()); mt.setPosition(R.P[q[4]]); Ic.setMatrixAt(k, mt); halo(q[0], q[2] - .2, q[1], 2.6, NV[0], 0); });
+      /* v50.7 · viaducto bajo la vía en el tramo vacío tras el taller (antes las rayas de pista flotaban sobre el suelo oscuro): losa con borde de luz, bajo el canto de los raíles, y sus pilares */
+      { const d0 = Math.floor((R.sK('taller') + 100) / R.ds), d1 = Math.floor((R.sK('portal') - 14) / R.ds), m = new T.Mesh(cinta([[-2.4, -1.37], [-2.4, -1.72], [2.4, -1.72], [2.4, -1.37], [-2.4, -1.37]], 0x1f2132, 0, 2, d0, d1), mSol); m.frustumCulled = false; W.add(m);
+        [-1, 1].forEach(sg => { const l = new T.Mesh(cinta([[sg * 2.3, -1.365], [sg * 2.42, -1.365], [sg * 2.425, -1.5]], 0xffffff, 1, 2, d0, d1), mRail); l.frustumCulled = false; W.add(l); });
+        const PV = []; for (let i = d0 + 6; i < d1 - 4; i += 20) { const p = R.P[i], h = p.y - 1.75; if (h > .4) PV.push([p.x, p.z, h, R.rumbo(i * R.ds)]); }
+        if (PV.length) { const Iv = inst(gp, mSol, PV.length, W); PV.forEach((q, k) => pone(Iv, k, q[0], 0, q[1], q[3], 1.2, q[2], 1.2)); } }
       /* ménsulas de la espiral: de la megatorre a la vía */
       const gm = fusion(T, [[B(1, .5, .7).translate(.5, 0, 0), 0x2c2e40, 0], [B(1, .06, .08).translate(.5, -.2, .36), 0xff2d95, 1], [B(1, .06, .08).translate(.5, -.2, -.36), 0xff2d95, 1]]), MEN = [];
       for (let s = sH + 14; s < R.sK('cima') - 4; s += 17) { const i = Math.floor(s / R.ds) % R.N, p = R.P[i], a = Math.atan2(p.z - TORRE[1], p.x - TORRE[0]); MEN.push([a, p.y - 1.97, Math.hypot(p.x - TORRE[0], p.z - TORRE[1])]); }
@@ -629,6 +641,8 @@ void main(){ vec3 n=normalize(vNw); float fr=pow(1.-abs(dot(normalize(vW-uCam),n
     [-1, 1].forEach(sg => { for (let k = 0; k < 5; k++) robot(sg * (3.4 + rnd() * 4.6), y0E + .23, 30 - k * 12.5 + rnd() * 4, .85 + rnd() * .5, 'fiesta'); robot(sg * 3.3, y0E + .23, -29, 1.7, 'fiesta'); });
     ['saluda', 'feliz', 'emocion', 'emocion', 'saluda'].forEach((c, k) => { const a = .5 + k * TAU / 5; persona(PLAZA[0] + Math.cos(a) * 11.4, 3.5, PLAZA[1] + Math.sin(a) * 11.4, Math.atan2(Math.cos(a), Math.sin(a)), c, (k + 1) % 5, 1.7 - .04 * k, R.sK('plaza') - 120, R.sK('plazaFin') + 60); });
     for (let k = 0; k < 14; k++) { const a = k / 14 * TAU + rnd() * .3, r = 22 + rnd() * 16; robot(PLAZA[0] + Math.cos(a) * r, 0, PLAZA[1] + Math.sin(a) * r, 1 + rnd() * .6, k % 2 ? 'saluda' : 'apoya'); }
+    /* v50.7 · androides a pie de calle bajo el viaducto del tramo vacío tras el taller (se guarda el azar y se devuelve: el resto no se mueve) */
+    { const sv = rnd.g(), v = V3(0, 0, 0); for (let q = R.sK('taller') + 112, k = 0; q < R.sK('portal') - 20; q += 7.5, k++) { R.en(q, (k % 2 ? 1 : -1) * (4.4 + (k % 3) * 1.7), 0, v); robot(v.x, 0, v.z, .95 + (k % 4) * .12, ['saluda', 'apoya', 'saluda', 'baila'][k % 4]); } rnd.p(sv); }
 
     /* ---------- el mercado de farolillos (callejón a ras de suelo) y el taller de robots gigantes ---------- */
     const VAP = [], SOLD = [], GIG = {};
@@ -643,6 +657,8 @@ void main(){ vec3 n=normalize(vNw); float fr=pow(1.-abs(dot(normalize(vW-uCam),n
       const TUB = [], gT = fusion(T, [[CI(.26, .26, 1, 10).rotateZ(Math.PI / 2), 0x3d6f7a, 0], [CI(.3, .3, .03, 10).rotateZ(Math.PI / 2), 0xffa62b, 1, o => o.position.x = .3], [CI(.3, .3, .03, 10).rotateZ(Math.PI / 2), 0xffa62b, 1, o => o.position.x = -.3]]);
       for (let z = -14; z < 128; z += 15.5) { if (z < 24 || z > 92) TUB.push([X, 10.4 + (Math.abs(Math.round(z)) % 3) * .8, z, 0, 15]); if (rnd() < .7) VAP.push([X + (rnd() < .5 ? 3.4 : -3.4), 9.6, z + 3, R.sK('taller')]); } TUB.push([X - 7.1, 7.6, 56, Math.PI / 2, 140]); TUB.push([X - 7.1, 8.5, 56, Math.PI / 2, 140]); TUB.push([X + 7.1, 8, -2, Math.PI / 2, 40]); TUB.push([X + 7.1, 8, 112, Math.PI / 2, 40]);
       const It = inst(gT, mSol, TUB.length); TUB.forEach((t, k) => pone(It, k, t[0], t[1], t[2], t[3], t[4], 1, 1));
+      /* v50.7 · cada respiradero de vapor del taller tiene su boquilla colgada de arriba (antes el chorro salía de la nada y parecía un halo flotante) */
+      { const gN = fusion(T, [[CI(.2, .2, 2.4, 8), 0x3d6f7a, 0, o => o.position.y = 10.6], [CI(.36, .24, .3, 10), 0xffa62b, 1, o => o.position.y = 9.5], [CI(.4, .4, .05, 10), 0xffa62b, 1, o => o.position.y = 9.36]]), nv = VAP.filter(q => q[1] > 5); if (nv.length) { const In = inst(gN, mSol, nv.length); nv.forEach((q, k) => pone(In, k, q[0], 0, q[2], 0)); } }
       /* el gigante en obras (a tu derecha): busto amarillo con reactor en el pecho, cabeza de casco con dos ojos enormes que te siguen y un brazo con pinza que se acerca */
       const G0 = new T.Group(); G0.position.set(X + 20, 0, 58); G0.rotation.y = -Math.PI / 2; CIU.add(G0); const am = 0xf5b81e, gr = 0x4a4f66, os2 = 0x23253a, AM = .42;
       G0.add(new T.Mesh(fusion(T, [[CI(5.2, 4.2, 7.5, 20), am, AM, o => { o.position.y = 5.2; o.scale.z = .72; }], [CI(4.4, 4.9, 2.2, 20), gr, 0, o => { o.position.y = .9; o.scale.z = .75; }], [ES(5.4, 20, 12), am, AM, o => { o.position.y = 8.6; o.scale.set(1.12, .5, .74); }],
@@ -696,15 +712,17 @@ void main(){ vL=position; vQ=aQ; float k=fract(aP.z-uT*aP.w); float an=aP.x+uT*.
 
     /* ---------- tráfico: coches voladores por carriles a varias alturas, siempre lejos de la vía ---------- */
     const COCHES = [], gCo = fusion(T, [[B(1.9, .5, 4.4), 0xd8dce8, 0], [B(1.5, .42, 2.1), 0x23253a, 0, o => o.position.set(0, .44, .2)], [B(1.7, .08, 3.6), 0xffffff, 2, o => o.position.y = -.3], [B(1.5, .16, .1), 0xfff6d8, 1, o => o.position.set(0, .02, -2.22)], [B(1.6, .14, .1), 0xff2222, 1, o => o.position.set(0, .04, 2.22)]]);
-    { const carril = (eje, c, alt, dir) => { let ini = null; const lim = eje === 'x' ? [-700, 150] : [-940, 220], seg = []; for (let u = lim[0]; u <= lim[1] + 6; u += 6) { const x = eje === 'x' ? c : u, z = eje === 'x' ? u : c; let ok = u <= lim[1] && Math.hypot(x - TORRE[0], z - TORRE[1]) > 62 && !(Math.abs(x) < 24 && z > -150 && z < 60 && alt < 70) && !(Math.hypot(x - PLAZA[0], z - PLAZA[1]) < 44 && alt < 78) && !(enCasa(x, z, 6) && alt < 104);
+    { const carril = (eje, c, alt, dir, lm, az) => { let ini = null; const lim = lm || (eje === 'x' ? [-700, 150] : [-940, 220]), seg = [], rz = az || rnd; for (let u = lim[0]; u <= lim[1] + 6; u += 6) { const x = eje === 'x' ? c : u, z = eje === 'x' ? u : c; let ok = u <= lim[1] && Math.hypot(x - TORRE[0], z - TORRE[1]) > 62 && !(Math.abs(x) < 24 && z > -150 && z < 60 && alt < 70) && !(Math.hypot(x - PLAZA[0], z - PLAZA[1]) < 44 && alt < 78) && !(enCasa(x, z, 6) && alt < 104);
           if (ok) for (let i = 0; i < R.N; i += 5) { const p = R.P[i]; if ((p.x - x) ** 2 + (p.z - z) ** 2 + (p.y - alt) ** 2 < 17 * 17) { ok = false; break; } }
           if (ok && ini === null) ini = u; if (!ok && ini !== null) { if (u - 6 - ini > 90) seg.push([ini, u - 6]); ini = null; } }
-        seg.forEach(sg => { const n = Math.max(1, Math.round((sg[1] - sg[0]) / 52)); for (let k = 0; k < n; k++) COCHES.push({ eje, c: c + dir * 2.4, alt: alt + rnd() * 3, dir, a: sg[0], b: sg[1], u: sg[0] + (sg[1] - sg[0]) * (k + rnd() * .7) / n, v: 13 + rnd() * 12 }); }); };
-      for (let i = -3; i <= 11; i += 1) { const x = -560 + 56 * i; carril('x', x, i % 2 ? 30 : 52, 1); carril('x', x, i % 2 ? 78 : 30, -1); } for (let j = -5; j <= 8; j += 1) { const z = -360 + 60 * j; carril('z', z, j % 2 ? 41 : 64, 1); carril('z', z, j % 2 ? 92 : 41, -1); } }
+        seg.forEach(sg => { const n = Math.max(1, Math.round((sg[1] - sg[0]) / 52)); for (let k = 0; k < n; k++) COCHES.push({ eje, c: c + dir * 2.4, alt: alt + rz() * 3, dir, a: sg[0], b: sg[1], u: sg[0] + (sg[1] - sg[0]) * (k + rz() * .7) / n, v: 13 + rz() * 12 }); }); };
+      for (let i = -3; i <= 11; i += 1) { const x = -560 + 56 * i; carril('x', x, i % 2 ? 30 : 52, 1); carril('x', x, i % 2 ? 78 : 30, -1); } for (let j = -5; j <= 8; j += 1) { const z = -360 + 60 * j; carril('z', z, j % 2 ? 41 : 64, 1); carril('z', z, j % 2 ? 92 : 41, -1); }
+      /* v50.7 · tráfico bajo (9-18 m) en las calles del tramo vacío tras el taller, con azar propio */
+      { const r4 = semilla(7717); carril('x', -616, 9, 1, [20, 150], r4); carril('x', -616, 14, -1, [20, 150], r4); carril('x', -504, 10, 1, [20, 150], r4); carril('x', -504, 15, -1, [20, 150], r4); carril('z', 120, 11, 1, [-900, -300], r4); carril('z', 120, 16, -1, [-900, -300], r4); carril('z', 180, 12, 1, [-900, -300], r4); } }
     const ICo = inst(gCo, mSol, COCHES.length), cTmp = new T.Color(); COCHES.forEach((c, k) => ICo.setColorAt(k, cTmp.set(NEON[k % 7])));
     /* los que te acompañan en la bajada y los drones */
     const gDr = fusion(T, [[ES(.24, 10, 8), 0xc9cee0, 0], [B(1.1, .05, .09), 0x8088a0, 0, o => o.rotation.y = .785], [B(1.1, .05, .09), 0x8088a0, 0, o => o.rotation.y = -.785]].concat([[-1, -1], [1, -1], [-1, 1], [1, 1]].map(q => [CI(.2, .2, .03, 12), 0x22e6ff, .7, o => o.position.set(q[0] * .39, .05, q[1] * .39)])).concat([[ES(.1, 8, 6), 0xff3030, 1, o => o.position.set(0, -.04, -.22)]]));
-    const ND1 = 26, IDr = inst(gDr, mSol, ND1 + 5, W), DRON = Array.from({ length: ND1 }, (_, k) => ({ l: (rnd() - .5) * 5, h: -1 + rnd() * 3.6, f: rnd() * 9, k })), ICa = inst(gCo, mSol, 10, W); for (let k = 0; k < 10; k++) ICa.setColorAt(k, cTmp.set(NEON[[1, 0, 3, 2, 0, 1, 3, 6, 7, 2][k]]));   /* 0-3 escolta y cruce de la avenida; 4-9 los eventos de v50.6 */
+    const ND1 = 26, IDr = inst(gDr, mSol, ND1 + 9, W), DRON = Array.from({ length: ND1 }, (_, k) => ({ l: (rnd() - .5) * 5, h: -1 + rnd() * 3.6, f: rnd() * 9, k })), ICa = inst(gCo, mSol, 12, W); for (let k = 0; k < 12; k++) ICa.setColorAt(k, cTmp.set(NEON[[1, 0, 3, 2, 0, 1, 3, 6, 7, 2, 6, 7][k]]));   /* 0-3 escolta y cruce de la avenida; 4-9 los eventos de v50.6 */
     const sDr1 = R.sK('boca') + 6, sDr2 = R.sK('avenida') + 150, tDr2 = R.tDe(sDr2);
 
     /* ---------- modelos: androides articulados, aerocoches, tiburones, peces y gaviotas. Llegan después de montar; hasta entonces (o si fallan) queda lo sencillo ---------- */
@@ -1025,10 +1043,10 @@ void main(){ vec3 n=normalize(vL); vec2 g=vec2(atan(n.z,n.x)*5.5+uT*.6,n.y*9.); 
       /* cima de la primera subida: fuegos al asomarte a la caída */
       una('pica', s, sPica - 24, () => { for (let k = 0; k < 4; k++) { R.en(sPica + 70 + k * 30, (k % 2 ? 1 : -1) * (22 + k * 8), 16 + k * 6, v3); fuego(v3.x, v3.y, v3.z, NV[k % 5]); } });
       /* club: chorros de humo en la puerta, láseres, confeti y destellos; al salir, segundo lanzamiento */
-      una('kin', s, sKin - 18, () => { [-5.7, 5.7].forEach(dz => chispa(46, CLUB.x1 - 3.4, CLB.FL + .3, -360 + dz, () => [(rnd() - .5) * 1.6 - 1, 9 + rnd() * 7, (rnd() - .5) * 1.6], [.8, .85, 1], 9, 1.5, .25, 1.6)); if (SN) { SN.co2(0); SN.paso(0); SN.vitores(0); } });
+      una('kin', s, sKin - 18, () => { [-5.7, 5.7].forEach(dz => chispa(30, CLUB.x1 - 3.4, CLB.FL + .3, -360 + dz, () => [(rnd() - .5) * 1.6 - 1, 9 + rnd() * 7, (rnd() - .5) * 1.6], [.42, .46, .66], 5, 1.5, .25, 1.6)); if (SN) { SN.co2(0); SN.paso(0); SN.vitores(0); } });
       if (s > sKin - 4 && s < sKout + 2) { if ((tLas += dt) > .6) { tLas = 0; if (SN) SN.laser(rnd() * 2 - 1); }
         if ((tCf2 += dt) > 1.4) { tCf2 = 0; const lado = rnd() < .5 ? -1 : 1; R.en(s + 9 + rnd() * 8, lado * (3.4 + rnd() * 2.4), 6.5, v3); chispa(80, v3.x, v3.y, v3.z, () => { const a = rnd() * TAU, q = 2 + rnd() * 5; return [Math.cos(a) * q, 1 + rnd() * 4, Math.sin(a) * q]; }, NV[Math.floor(rnd() * 6)], 1, 3.2, .3, 1.1); if (SN) SN.confeti(lado * .6); }
-        if ((tFl += dt) > 1.96) { tFl = 0; [-21, 21].forEach(dx => chispa(1, CLB.bx + dx, CLB.FL + 11, CLB.z0 + 6, () => [0, 0, 0], [1, 1, 1], 70, .16, 0, 0)); } }
+        if ((tFl += dt) > 1.96) { tFl = 0; [-21, 21].forEach(dx => chispa(1, CLB.bx + dx, CLB.FL + 11, CLB.z0 + 6, () => [0, 0, 0], [.5, .5, .7], 24, .16, 0, 0)); } }
       una('pod1', s, sClub + 4, () => { if (SN) SN.vitores(-.5); }); una('pod2', s, sClub + 38, () => { if (SN) SN.vitores(.5); });
       una('kout', s, sKout - 8, () => { [-5.7, 5.7].forEach(dz => chispa(40, CLUB.x0 + 3.4, CLB.FL + .3, -360 + dz, () => [(rnd() - .5) * 1.6 + 1, 9 + rnd() * 7, (rnd() - .5) * 1.6], [.8, .85, 1], 9, 1.5, .25, 1.6)); if (SN) { SN.co2(0); SN.paso(0); } });
       una('lanza2', s, sClubFin - 1, () => { if (SN) SN.lanza(); chispa(70, posV.x, posV.y - 1.2, posV.z, () => [-fw.x * (4 + rnd() * 9) + (rnd() - .5) * 4, rnd() * 3, -fw.z * (4 + rnd() * 9) + (rnd() - .5) * 4], [.4, .9, 1], .8, .9, .4, 1); });
@@ -1039,7 +1057,7 @@ void main(){ vec3 n=normalize(vL); vec2 g=vec2(atan(n.z,n.x)*5.5+uT*.6,n.y*9.); 
       /* plaza: fuegos sobre el globo mientras lo rodeas */
       if (s > sOrb - 30 && s < sOrbFin && (tPlz += dt) > .75) { tPlz = 0; const a = rnd() * TAU, r = rnd() * 30; fuego(PLAZA[0] + Math.cos(a) * r, 64 + rnd() * 40, PLAZA[1] + Math.sin(a) * r, NV[Math.floor(rnd() * 6)]); }
       /* bahía: surtidores que se disparan a tu paso y gaviotas */
-      for (let k = 0; k < GEI.length; k++) { const g = GEI[k]; una('g' + g.k, s, g.s - 26, () => { chispa(40, g.x, .2, g.z, () => [(rnd() - .5) * 1.6, 13 + rnd() * 8, (rnd() - .5) * 1.6], [.55, .88, 1], 2.2, 1.9, 1, 0); chispa(20, g.x, .2, g.z, () => [(rnd() - .5) * 5, 3 + rnd() * 4, (rnd() - .5) * 5], [.8, .95, 1], 1.4, 1, 1, 0); if (SN) SN.surtidor(pan(g.x)); }); }
+      for (let k = 0; k < GEI.length; k++) { const g = GEI[k]; una('g' + g.k, s, g.s - 26, () => { chispa(70, g.x, .2, g.z, () => [(rnd() - .5) * 2.4, 9 + rnd() * 7, (rnd() - .5) * 2.4], [.55, .88, 1], 1.05, 1.5, 2.2, 0); chispa(40, g.x, .15, g.z, () => { const an = rnd() * TAU, q = 2 + rnd() * 3.6; return [Math.cos(an) * q, 1.5 + rnd() * 2.5, Math.sin(an) * q]; }, [.8, .95, 1], 1.2, .9, 2.5, .8); chispa(8, g.x, .3, g.z, () => { const an = rnd() * TAU, q = 1 + rnd() * 1.6; return [Math.cos(an) * q, .2, Math.sin(an) * q]; }, [.22, .45, .6], 2.6, 1.4, 0, 1.2); if (SN) SN.surtidor(pan(g.x)); }); }
       if (s > sBah + 20 && s < sHel && (tGav += dt) > 2.4) { tGav = 0; if (SN) SN.gaviota(rnd() * 2 - 1); } });
 
     /* ---------- v50.6 · helicópteros en las azoteas con helipuerto (5 como mucho, a ≥ 50 m de la vía): ciclo de 36 s (en tierra con el rotor parado, arranque, despegue, círculo de 16 m y vuelta). 2 llamadas: fuselaje y rotor ---------- */
@@ -1066,9 +1084,9 @@ void main(){ vec3 n=normalize(vL); vec2 g=vec2(atan(n.z,n.x)*5.5+uT*.6,n.y*9.); 
     const mArc = MAT(), IAR = inst(gArc, mArc, NAR); const gHol = fusion(T, [[B(2.6, 1.5, .03), 0x0a0c20, 0, o => o.position.z = -.03], [B(2.6, .06, .05), 0xffffff, 2, o => o.position.y = .75], [B(2.6, .06, .05), 0xffffff, 2, o => o.position.y = -.75], [B(.06, 1.5, .05), 0xffffff, 2, o => o.position.x = -1.3], [B(.06, 1.5, .05), 0xffffff, 2, o => o.position.x = 1.3],
       [B(1.5, .16, .04), 0xffffff, 2, o => o.position.set(-.4, .38, 0)], [B(2.0, .1, .04), 0xffffff, 1.2, o => o.position.set(0, .06, 0)], [B(1.1, .1, .04), 0xffffff, 1.2, o => o.position.set(-.5, -.2, 0)], [CI(.2, .2, .04, 14), 0xffffff, 2, o => { o.rotation.x = Math.PI / 2; o.position.set(.9, -.45, 0); }]]), IHO = inst(gHol, mArc, NHO);
     const cNe = new T.Color(), nvIdx = [0, 1, 2, 3, 4, 1, 0, 2];
-    const EVS = [R.sK('plaza') - 30, R.sK('giro') - 40, R.sK('helice') + 70, R.sK('media2') + 20], evF = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], evOn = [0, 0, 0, 0];
+    const EVS = [R.sK('plaza') - 30, R.sK('giro') - 40, R.sK('helice') + 70, R.sK('media2') + 20], evF = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], evD = [0, 0, 0, 0, 0, 0, 0, 0], evOn = [0, 0, 0, 0];
     const ocu = (I, a, b) => { for (let k = a; k < b; k++) pone(I, k, 0, -9999, 0, 0, 0, 0, 0); I.instanceMatrix.needsUpdate = true; };
-    ocu(ICa, 4, 10); ocu(IDr, ND1 + 1, ND1 + 5); for (let k = 0; k < NAR; k++) { pone(IAR, k, 0, -9999, 0, 0, 0, 0, 0); IAR.setColorAt(k, cNe.set(NEON[0])); } for (let k = 0; k < NHO; k++) { pone(IHO, k, 0, -9999, 0, 0, 0, 0, 0); IHO.setColorAt(k, cNe.set(NEON[1])); }   /* el color por instancia existe desde el principio (si no, el primer programa se compila sin él) */
+    ocu(ICa, 4, 12); ocu(IDr, ND1 + 1, ND1 + 9); for (let k = 0; k < NAR; k++) { pone(IAR, k, 0, -9999, 0, 0, 0, 0, 0); IAR.setColorAt(k, cNe.set(NEON[0])); } for (let k = 0; k < NHO; k++) { pone(IHO, k, 0, -9999, 0, 0, 0, 0, 0); IHO.setColorAt(k, cNe.set(NEON[1])); }   /* el color por instancia existe desde el principio (si no, el primer programa se compila sin él) */
     VIVE.push((dt, t, s, corre) => {
       /* pilonaje y carteles: se reparten por metro absoluto, así pasan quietos por el mundo */
       { const i0 = Math.floor((s - 14) / PER), mostrar = CIU.visible; for (let k = 0; k < NAR; k++) { const i = i0 + k, sk = i * PER; if (!mostrar || !enZon(sk) || sk < 0 || sk > R.L - 8) { pone(IAR, k, 0, -9999, 0, 0, 0, 0, 0); continue; }
@@ -1083,23 +1101,34 @@ void main(){ vec3 n=normalize(vL); vec2 g=vec2(atan(n.z,n.x)*5.5+uT*.6,n.y*9.); 
             R.en(sc, lat, dy + Math.sin(t * 2 + k) * .15, v3); pone(ICa, 4 + k, v3.x, v3.y, v3.z, R.rumbo(sc) - sg * 1.13, 1.3, 1.3, 1.3, k ? .08 : -.1, sg * .14); R.en(sc, lat + sg * 3, dy, v4); luz(v4.x, v4.y, v4.z, 3, 1, .95, .8); R.en(sc, lat - sg * 3, dy, v4); luz(v4.x, v4.y, v4.z, 2.6, 1, .1, .1);
             if (corre && !evF[k] && u > -1.5) { evF[k] = 1; if (SN) SN.cruza(-sg * .6); } else if (u < -2) evF[k] = 0; }
           ICa.instanceMatrix.needsUpdate = true; } else if (evOn[0]) { evOn[0] = 0; ocu(ICa, 4, 6); evF[0] = evF[1] = 0; } }
-      /* 2 · drones rasantes: dos parejas vienen de frente y pasan a 2,5 m del eje (a ~100 km/h de cierre), tras el taller */
-      { const e = EVS[1], tE = R.tDe(e - 50), u = tt - tE, rel0 = 90 - u * 42, on = CIU.visible && rel0 + 8 * 3 > -40 && rel0 < 175 && u > -.2; if (on) { IDr.visible = true; evOn[1] = 1;
-          for (let k = 0; k < 4; k++) { const sg = k % 2 ? 1 : -1, sd = e + 90 + k * 8 - u * 42, rel = sd - s, lat = sg * (2.7 + .3 * (k >> 1)) + Math.sin(t * 3 + k) * .12, dy = -.5 + k * .45 + Math.sin(t * 5 + k * 2) * .08;
-            R.en(sd, lat, dy, v3); pone(IDr, ND1 + 1 + k, v3.x, v3.y, v3.z, R.rumbo(sd) + Math.PI, 1.5, 1.5, 1.5, .1, sg * .35 * Math.sin(t * 4 + k)); luz(v3.x, v3.y, v3.z, 1.4, 1, .15, .15);
-            if (corre && !evF[2 + k] && rel < 45 && rel > -10) { evF[2 + k] = 1; if (SN) SN.zumbido(sg * .6); } else if (rel > 100) evF[2 + k] = 0; }
-          IDr.instanceMatrix.needsUpdate = true; } else if (evOn[1]) { evOn[1] = 0; ocu(IDr, ND1 + 1, ND1 + 5); evF[2] = evF[3] = evF[4] = evF[5] = 0; } }
-      /* 3 · persecución en la bahía: un aerocoche te adelanta por la derecha y dos más lo persiguen con luces azules y rojas */
-      { const e = EVS[2], u = tt - R.tDe(e), on = CIU.visible && u > -.3 && u < 8.5; if (on) { ICa.visible = true; evOn[2] = 1; const dd = R.tDe(e);
-          for (let k = 0; k < 3; k++) { const rel = -40 + u * 24 - (k ? 10 + k * 7 : 0), sc = s + rel, esF = u * 1.7 + k, lat = k ? 5.2 + 1.6 * Math.sin(u * 2.3 + k * 1.7) : 5.8 + 1.3 * Math.sin(esF), dy = (k ? .2 + 1.2 * Math.sin(u * 3 + k) : .8 + ss(2, 6, u) * 10 + Math.sin(u * 3) * .5) + (k && u > 5 ? ss(5, 8, u) * 8 : 0);
-            R.en(sc, lat, dy, v3); const ii = Math.floor(sc / R.ds) % R.N; pone(ICa, 6 + k, v3.x, v3.y, v3.z, R.rumbo(sc) - Math.cos(esF) * .1, 1.3, 1.3, 1.3, Math.asin(cl(R.F[ii].y, -1, 1)) + (k ? 0 : ss(2, 6, u) * .25), -Math.cos(esF) * .3);
-            R.en(sc - 3.2, lat, dy, v4); luz(v4.x, v4.y, v4.z, 2.6, 1, .12, .12); if (k) { const az = Math.sin(t * 16 + k * 3.1) > 0; R.en(sc, lat, dy + 1.4, v4); luz(v4.x, v4.y, v4.z, 4.2, az ? .1 : 1, az ? .3 : .08, az ? 1 : .08); } }
-          if (corre && !evF[6] && u > .3) { evF[6] = 1; if (SN) SN.cruza(.7); } ICa.instanceMatrix.needsUpdate = true; } else { if (evOn[2]) { evOn[2] = 0; ocu(ICa, 6, 9); } if (tt < R.tDe(EVS[2]) - 1) evF[6] = 0; } }
-      /* 4 · picado: un aerocoche baja de frente desde lo alto y te pasa rozando por encima de la cabeza, a ≥ 3,6 m sobre los ojos */
-      { const e = EVS[3], tE = R.tDe(e - 70), u = tt - tE, sc = e + 100 - u * 48, rel = sc - s, on = CIU.visible && rel > -60 && rel < 190 && u > -.2; if (on) { ICa.visible = true; evOn[3] = 1;
-          const f = ss(0, 1, rel / 110), lat = rel > 0 ? -15 * f : 7 * ss(0, 1, -rel / 40), dy = rel > 0 ? 3.6 + 24 * f : 3.6 + (-rel) * .3, pit = rel > 0 ? -.3 * ss(0, 1, rel / 110) : .35 * ss(0, 1, -rel / 40);
-          R.en(sc, lat, dy, v3); pone(ICa, 9, v3.x, v3.y, v3.z, R.rumbo(sc) + Math.PI + (rel > 0 ? .13 * f : 0), 1.3, 1.3, 1.3, pit, -.2 * f); R.en(sc, lat, dy, v4); luz(v4.x, v4.y, v4.z, 3.6, 1, .95, .8);
-          if (corre && !evF[7] && rel < 80) { evF[7] = 1; if (SN) SN.cruza(-.3); } ICa.instanceMatrix.needsUpdate = true; } else { if (evOn[3]) { evOn[3] = 0; ocu(ICa, 9, 10); } if (rel > 190) evF[7] = 0; } }
+      /* 2 · drones rasantes: una escuadrilla de 8 viene de frente (≈ 20 m/s) alternando lados y va pasando a 2,6-3,6 m del eje durante ~2,5 s; cada dron deja un rastro de luz y suena su zumbido */
+      { const e = EVS[1], tE = R.tDe(e - 50), u = tt - tE, on = CIU.visible && u > -.2 && u < 7; if (on) { IDr.visible = true; evOn[1] = 1;
+          for (let k = 0; k < 8; k++) { const sg = k % 2 ? 1 : -1, sd = e + 27 + k * 10 - u * 20, rel = sd - s;
+            if (rel > 170 || rel < -30) { pone(IDr, ND1 + 1 + k, 0, -9999, 0, 0, 0, 0, 0); continue; }
+            const lat = sg * (2.6 + .35 * ((k >> 1) % 3)) + Math.sin(t * 3 + k) * .12, dy = -.3 + (k % 4) * .4 + Math.sin(t * 5 + k * 2) * .08;
+            R.en(sd, lat, dy, v3); pone(IDr, ND1 + 1 + k, v3.x, v3.y, v3.z, R.rumbo(sd) + Math.PI, 2, 2, 2, .1, sg * .35 * Math.sin(t * 4 + k)); luz(v3.x, v3.y, v3.z, 2.4, 1, .15, .15);
+            for (let j = 1; j <= 4; j++) { R.en(sd + j * 2.6, lat, dy, v4); luz(v4.x, v4.y, v4.z, 2 - j * .35, 1, .45 - j * .09, .3 - j * .06); }
+            if (corre && !evD[k] && rel < 45 && rel > -10) { evD[k] = 1; if (SN) SN.zumbido(sg * .6); } else if (rel > 100) evD[k] = 0; }
+          IDr.instanceMatrix.needsUpdate = true; } else if (evOn[1]) { evOn[1] = 0; ocu(IDr, ND1 + 1, ND1 + 9); evD.fill(0); } }
+      /* 3 · persecución sobre la ciudad: un aerocoche te adelanta por la izquierda (el lado abierto) y cuatro más lo persiguen con luces azules y rojas; se quedan por delante, cruzándose en el encuadre, y al final se escapan hacia lo alto (≈ 10 s) */
+      { const e = EVS[2], u = tt - R.tDe(e), on = CIU.visible && u > -.3 && u < 11; if (on) { ICa.visible = true; evOn[2] = 1;
+          for (let k = 0; k < 5; k++) { const slot = k < 3 ? 6 + k : 10 + k - 3, uk = u - k * .6;
+            if (uk < -.3 || uk > 10.5) { pone(ICa, slot, 0, -9999, 0, 0, 0, 0, 0); continue; }
+            const rel = mz(-45, 52, ss(0, 4.5, uk)) + ss(7, 10.5, uk) * 60, lat = -8 + ss(2.5, 6, uk) * (6 + 5 * Math.sin((uk - 3) * .9 + k * .4)) + (k & 1 ? -1.2 : 1.2) * ss(3, 6, uk), dy = 3.8 + 1.6 * Math.sin(uk * 1.7 + k) + ss(7, 10.5, uk) * 16, wob = Math.cos((uk - 3) * .9) * ss(2.5, 6, uk);
+            const qc = (r, o) => { o.copy(posV).addScaledVector(fw, r).addScaledVector(sd, lat); o.y += dy; return o; }; qc(rel, v3);
+            pone(ICa, slot, v3.x, v3.y, v3.z, R.rumbo(s) + wob * .25, 1.7, 1.7, 1.7, -.05 - ss(7, 10.5, uk) * .35, -wob * .35);
+            qc(rel - 3.8, v4); luz(v4.x, v4.y, v4.z, 3.4, 1, .12, .12); for (let j = 1; j <= 3; j++) { qc(rel - 3.8 - j * 3.2, v4); luz(v4.x, v4.y, v4.z, 3 - j * .7, k ? .5 : 1, k ? .15 : .5, k ? .2 : .1); }
+            if (k) { const az = Math.sin(t * 14 + k * 3.1) > 0, ro = [az ? .1 : 1, az ? .3 : .08, az ? 1 : .08]; qc(rel, v4); v4.addScaledVector(sd, -.9); v4.y += 1.5; luz(v4.x, v4.y, v4.z, 6, ro[0], ro[1], ro[2]); qc(rel, v4); v4.addScaledVector(sd, .9); v4.y += 1.5; luz(v4.x, v4.y, v4.z, 6, ro[2] > .5 ? 1 : .1, ro[2] > .5 ? .08 : .3, ro[2] > .5 ? .08 : 1); } }
+          if (corre && !evF[6] && u > .3) { evF[6] = 1; if (SN) SN.cruza(-.7); } if (corre && !evF[9] && u > 1.8) { evF[9] = 1; if (SN) SN.cruza(-.5); } ICa.instanceMatrix.needsUpdate = true; } else { if (evOn[2]) { evOn[2] = 0; ocu(ICa, 6, 9); ocu(ICa, 10, 12); } if (tt < R.tDe(EVS[2]) - 1) evF[6] = evF[9] = 0; } }
+      /* 4 · picado: un aerocoche grande baja en diagonal desde lo alto de la derecha, cruza el centro del encuadre con estela de neón (~3 s a la vista, el último segundo ya enorme) y pasa por encima de la cabeza, a ≥ 3,8 m sobre los ojos, soltando chispas.
+         Va colocado respecto al pasajero (no al trazado: la vía gira y lo sacaría del encuadre): rel metros por delante, lat a la derecha y dy sobre los ojos */
+      { const e = EVS[3], tP = R.tDe(e - 70) + 2.55, rel = (tP - tt) * 32, on = CIU.visible && rel > -40 && rel < 150 && tt > tP - 5 && tt < tP + 2; if (on) { ICa.visible = true; evOn[3] = 1;
+          const pr = r => { const w = ss(14, 150, r); return [r > 0 ? mz(-10, 34, w) : -10 - 8 * ss(0, 1, -r / 40), r > 0 ? 3.8 + .14 * r : 3.8 - r * .25]; }, aqui = (r, o) => { const p = pr(r); o.copy(posV).addScaledVector(fw, r).addScaledVector(sd, p[0]); o.y += p[1]; return o; }, w = ss(14, 150, rel);
+          aqui(rel, v3); pone(ICa, 9, v3.x, v3.y, v3.z, R.rumbo(s) + Math.PI - .3 * Math.sin(Math.PI * w), 3, 3, 3, -.2 + (rel < 0 ? .5 * ss(0, 1, -rel / 40) : 0), -.28 * Math.sin(Math.PI * w)); luz(v3.x, v3.y, v3.z, 4.4, 1, .95, .8);
+          if (rel > -8) for (let j = 1; j <= 9; j++) { aqui(rel + j * 5, v4); const f = j / 9; luz(v4.x, v4.y, v4.z, 4.6 * (1 - f * .7), .15 + f * .85, .95 - f * .7, 1 - f * .3); }
+          if (corre && rel < 95 && rel > -10) { chispa(2, v3.x, v3.y, v3.z, () => [(rnd() - .5) * 7, -2 - rnd() * 4, (rnd() - .5) * 7], [.35, .9, 1], 2.4, .9, .35, .5); if (rel < 35 && rel > 0) luz(v3.x, v3.y, v3.z, 9 * (1 - rel / 35), .8, .95, 1); }
+          if (corre && !evF[8] && rel < 28) { evF[8] = 1; chispa(110, v3.x, v3.y, v3.z, esfera(17), [1, .8, .35], 3.2, 1.3, .3, 1.4); chispa(70, v3.x, v3.y, v3.z, esfera(10), [.3, .95, 1], 2.8, 1, .2, 1.6); }
+          if (corre && !evF[7] && rel < 80) { evF[7] = 1; if (SN) SN.cruza(-.3); } ICa.instanceMatrix.needsUpdate = true; } else { if (evOn[3]) { evOn[3] = 0; ocu(ICa, 9, 10); } if (rel > 150 || tt < tP - 5.1) evF[7] = evF[8] = 0; } }
     });
     /* ---------- luces sueltas: halos fijos (con su reflejo), luces que se mueven y chispas ---------- */
     const uPx = { value: 800 }, VS_H = `attribute float aT; attribute vec3 aCo; attribute float aPp; uniform float uPx; varying vec3 vCo;
@@ -1260,9 +1289,10 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
             pone(IR, k, r.x, y, r.z, r.ry, e); const dos = r.modo === 'baila' || (r.modo === 'fiesta' && fiesta); for (let j = 0; j < 2; j++) { const lx = (j ? .34 : -.34) * e, ang = (j || dos) ? 2.55 + Math.sin(t * (dos ? 7 : 9) + r.f + j * 1.5) * .42 : .18; pone(IB, k * 2 + j, r.x + cy * lx, y + 1.12 * e, r.z - sy * lx, r.ry, e, e, e, 0, j ? ang : -ang); } }
           if (toca) { IR.instanceMatrix.needsUpdate = true; IB.instanceMatrix.needsUpdate = true; } if (SN && corre && (tChir -= dt) < 0) { tChir = 2.2 + Math.random() * 3; if (s < 40 || s > R.L - 30 || (s > R.sK('plazaFin') + 60 && s < R.sK('taller') + 20)) SN.chirrido(Math.random() * 2 - 1); } }
         for (let k = 0; k < VIVE.length; k++) VIVE[k](dv, t, s, corre);
+        ICa.count = evOn[2] || evOn[3] ? 12 : evOn[0] ? 6 : 4; ICo.visible = !(s > sKin + 6 && s < sKout - 6);   /* perf: sólo se dibujan las instancias vivas; sin tráfico dentro del club */
         /* mercado y taller: vapor, soldadura y el gigante */
         if (corre && (tVap += dt) > .09) { tVap = 0; for (let k = 0; k < VAP.length; k++) { const q = VAP[k], dz = q[2] - posV.z; if (Math.abs(q[0] - posV.x) > 30 || dz < 3 || dz > 34) continue; const alto = q[1] > 5, ph = (t * .7 + k * .37) % 1; if (ph > .55) continue;
-              chispa(2, q[0], q[1], q[2], () => [(rnd() - .5) * 1.4 + (q[0] > -560 ? .5 : -.5), alto ? -4 - rnd() * 3 : 4 + rnd() * 3, (rnd() - .5) * 1.4], alto ? [.5, .62, .8] : [.75, .42, .7], 8, 1.5, -.06, 1.6); if (SN && ph < .1 && dz < 20) SN.vapor(q[0] > posV.x ? .7 : -.7); } }
+              chispa(alto ? 4 : 2, q[0], q[1], q[2], () => [(rnd() - .5) * 1.4 + (q[0] > -560 ? .5 : -.5), alto ? -4 - rnd() * 3 : 4 + rnd() * 3, (rnd() - .5) * 1.4], alto ? [.24, .31, .46] : [.75, .42, .7], alto ? 3.8 : 8, 1.5, -.06, 1.6); if (SN && ph < .1 && dz < 20) SN.vapor(q[0] > posV.x ? .7 : -.7); } }
         SOLD.forEach(a => { const th1 = .5 + .22 * Math.sin(t * .9 + a.f), th2 = 1.75 + .3 * Math.sin(t * 1.4 + a.f * 2); a.a1.rotation.x = th1; a.a2.rotation.x = th2; if (!corre || Math.abs(a.z - posV.z) > 70 || Math.abs(a.x - posV.x) > 40) return; if ((a.tChis += dt) > .07 && Math.sin(t * 2.2 + a.f) > -.2) { a.tChis = 0; const y = 1.2 + 3.2 * Math.cos(th1) + 3.5 * Math.cos(th1 + th2), z = a.z + 3.2 * Math.sin(th1) + 3.5 * Math.sin(th1 + th2);
             chispa(4, a.x, y, z, () => [-1.5 - rnd() * 3, 1 + rnd() * 4.5, (rnd() - .5) * 5], [1, .78, .4], .55, .75, 1, 0); luz(a.x, y, z, 5 + rnd() * 4, .7, .85, 1); if (SN && rnd() < .3) SN.chisporroteo(-.7); } });
         { const g = GIG, dx = posV.x - g.G0.position.x, dz = posV.z - g.G0.position.z, cerca = Math.hypot(dx, dz) < 120; if (cerca) { const ob = cl(Math.atan2(-dz, -dx), -1.15, 1.15); g.giro += (ob - g.giro) * Math.min(1, dt * 2.5 + (dt ? 0 : 1)); g.cab.rotation.y = g.giro; g.cab.rotation.x = .2 + Math.sin(t * .8) * .03; g.mOjo.uniforms.uEm.value = 1 + .5 * Math.sin(t * 5) * ss(60, 20, Math.hypot(dx, dz));
