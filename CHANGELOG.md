@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.13
+- CYBERTRIP: el dragón ahora es un DRAGÓN DE DRONES (≈1.700 puntos de luz en una sola llamada): se ve serpentear desde lejos sobre la plaza, baja hacia ti con la boca abierta y se deshace en luces que se separan, con zumbido de enjambre y soplo al romperse
+
 ## v52.12
 - **CYBERTRIP (BETA)**: **cuadro de mandos nuevo** de la moto: marco biselado con luces ámbar y cian, radar con barrido y puntos, arco segmentado de velocidad con km/h grande, tres anillos de porcentaje, gráfica de velocidad en vivo, cuatro barras de energía, aviso BOOST/BRAKE y ecualizador de la música. Lienzo de 512×256 a ~15 Hz sobre las barritas en relieve del modelo (que quedan tapadas), todo ligado a la velocidad real.
 

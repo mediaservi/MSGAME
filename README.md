@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.12 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.13 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.12)
+## Cambios de la versión actual (v52.13)
 
-- CYBERTRIP (BETA): cuadro de mandos nuevo con radar, anillos, gráfica y velocímetro en vivo.
+- CYBERTRIP: dragón de drones que serpentea, te embiste y se deshace en luces
+- (v52.12) CYBERTRIP (BETA): cuadro de mandos nuevo con radar, anillos, gráfica y velocímetro en vivo.
 - (v52.11) CYBERTRIP (BETA): la pirotecnia suena con las grabaciones de fuegos artificiales que ya teníamos, sincronizadas con cada estallido.
 - (v52.10) CYBERTRIP (BETA): fuera los arcos rectos, las rayas discontinuas y los recuadros de palos; en su lugar, flechas holograma gruesas y semitransparentes que marcan el sentido del camino, solo en un lateral cada vez.
 - (v52.9) OnRide: la salida ya no pita; el semáforo suena con una **cuenta atrás** (golpe final en el ¡YA!). CYBERTRIP (BETA): la moto suena con audios nuevos (turbina que baja, nitro, riser).
