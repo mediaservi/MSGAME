@@ -85,18 +85,26 @@
 
     /* ---------- gemas y cristales: racimos de prismas que brillan con su propio color ---------- */
     const geoGema = (() => { const a = ctx.hazAcum(), m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler();
-      [[0, 0, .06, 0, .92, .17], [.17, .02, .5, .2, .58, .115], [-.16, .06, -.46, .9, .64, .125], [.05, -.17, .56, -1.2, .46, .1], [-.08, .17, -.55, 2.4, .42, .09], [.2, .14, .8, 1.9, .3, .075], [-.19, -.1, .72, 3.6, .34, .08]].forEach(([x, z, inc, giro, h, r]) => {
-        e.set(inc, giro, 0, 'YXZ'); q.setFromEuler(e); const c = new T.CylinderGeometry(r * .9, r, h, 6, 1, true), p = new T.ConeGeometry(r * .9, r * 1.5, 6, 1, true);
+      /* base: un terrón de roca cristalina (icosaedro aplastado y abollado) que se clava en la pared; de ella nacen los prismas, gruesos y poco inclinados (volumen, no láminas) */
+      const ico = new T.IcosahedronGeometry(.52, 1), ip = ico.attributes.position; for (let i = 0; i < ip.count; i++) { const x = ip.getX(i), y = ip.getY(i), z = ip.getZ(i), k = 1 + .16 * Math.sin(x * 9 + z * 5) + .1 * Math.sin(y * 11 + x * 3); ip.setXYZ(i, x * k, y * k, z * k); }
+      m.compose(new T.Vector3(0, .02, 0), new T.Quaternion(), new T.Vector3(1.05, .78, 1.05)); a.geo(ico, m); const nBase = ip.count; ico.dispose();
+      [[0, 0, .05, 0, .96, .2], [.14, .02, .36, .2, .62, .14], [-.13, .06, -.34, .9, .68, .15], [.04, -.14, .4, -1.2, .52, .12], [-.07, .14, -.38, 2.4, .46, .115], [.16, .11, .5, 1.9, .36, .1], [-.16, -.09, .46, 3.6, .4, .105]].forEach(([x, z, inc, giro, h, r]) => {
+        e.set(inc, giro, 0, 'YXZ'); q.setFromEuler(e); const c = new T.CylinderGeometry(r * .92, r, h, 6, 1, false), p = new T.ConeGeometry(r * .92, r * 1.5, 6, 1, true);
         m.compose(new T.Vector3(x, 0, z).add(new T.Vector3(0, h / 2, 0).applyQuaternion(q)), q, new T.Vector3(1, 1, 1)); a.geo(c, m); m.compose(new T.Vector3(x, 0, z).add(new T.Vector3(0, h + r * .75, 0).applyQuaternion(q)), q, new T.Vector3(1, 1, 1)); a.geo(p, m); c.dispose(); p.dispose(); });
-      const g = a.malla(null).geometry.toNonIndexed(); g.computeVertexNormals(); g.computeBoundingBox(); const po = g.attributes.position, co = new Float32Array(po.count * 3); for (let i = 0; i < po.count; i++) { const v = .16 + .84 * Math.pow(cl(Math.hypot(po.getY(i), po.getX(i) * .6, po.getZ(i) * .6) / 1.05, 0, 1), 1.3); co[i * 3] = co[i * 3 + 1] = co[i * 3 + 2] = v; } g.setAttribute('color', new T.BufferAttribute(co, 3)); return g; })();
+      const g = a.malla(null).geometry.toNonIndexed(); g.computeVertexNormals(); g.computeBoundingBox(); const po = g.attributes.position, co = new Float32Array(po.count * 3); for (let i = 0; i < po.count; i++) { const v = i < nBase ? .24 : .16 + .84 * Math.pow(cl(Math.hypot(po.getY(i), po.getX(i) * .6, po.getZ(i) * .6) / 1.05, 0, 1), 1.3); co[i * 3] = co[i * 3 + 1] = co[i * 3 + 2] = v; } g.setAttribute('color', new T.BufferAttribute(co, 3)); return g; })();
     /* luz propia suave que late + destello en las aristas que miran de canto: se ven talladas, no planas */
     const matGema = ctx.ilum(new T.MeshStandardMaterial({ roughness: .1, metalness: .3, vertexColors: true }), { emi: 'diffuseColor.rgb*(.78+.28*sin(uT*2.3+vWPm.x*2.1+vWPm.y*3.3+vWPm.z*1.7))*(.8+.2*sin(dot(vWPm,vec3(2.3,3.7,1.9))+2.*sin(vWPm.y*1.3+vWPm.x*.9)))+(diffuseColor.rgb*.6+vec3(.45))*pow(1.-abs(dot(normal,normalize(vViewPosition))),3.)*vColor.r' });
     const COLG = GEMA.map(c => K(c));
+    const geoSombraG = (() => { const g = new T.CircleGeometry(1, 16); g.rotateX(-Math.PI / 2); g.translate(0, .13, 0); ctx.geos.push(g); return g; })();
+    const matSombraG = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 4, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(.45, '#aaa'); gr.addColorStop(1, '#000'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+      const t = new T.CanvasTexture(c); ctx.tira.push(t); const m = new T.MeshBasicMaterial({ color: 0x000000, alphaMap: t, transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); ctx.geos.push(m); return m; })();
     /* Gemas(g).pon(p, normal, escala, color) */
-    const Gemas = g => { const a = []; return { n: 0, pon(p, n, esc, col, giro) { const q = new T.Quaternion().setFromUnitVectors(UP, n).multiply(new T.Quaternion().setFromAxisAngle(UP, giro === undefined ? rnd() * TAU : giro)), m = new T.Matrix4().compose(p, q, new T.Vector3(esc, esc * ra(.8, 1.3), esc));
+    const Gemas = g => { const a = []; return { n: 0, pon(p, n, esc, col, giro) { p = p.clone().addScaledVector(n, -.06 * esc); const q = new T.Quaternion().setFromUnitVectors(UP, n).multiply(new T.Quaternion().setFromAxisAngle(UP, giro === undefined ? rnd() * TAU : giro)), m = new T.Matrix4().compose(p, q, new T.Vector3(esc, esc * ra(.8, 1.3), esc));
           if (choca(geoGema.boundingBox, m, esc > 1.8 ? .8 : .1)) { malos++; return false; } a.push([m, col === undefined ? Math.floor(rnd() * 4) : col]); this.n++; return true; },
         cierra() { if (!a.length) return; const g2 = new T.BufferGeometry(); for (const k in geoGema.attributes) g2.setAttribute(k, geoGema.attributes[k]); const im = new T.InstancedMesh(g2, matGema, a.length), caja = new T.Box3(), b = new T.Box3();
-          a.forEach(([m, c], i) => { im.setMatrixAt(i, m); im.setColorAt(i, COLG[c]); caja.union(b.copy(geoGema.boundingBox).applyMatrix4(m)); }); g2.setAttribute('aLuz', new T.InstancedBufferAttribute(new Float32Array(a.length * 3), 3)); g2.boundingBox = caja; g2.boundingSphere = caja.getBoundingSphere(new T.Sphere()); g.add(im); } }; };
+          a.forEach(([m, c], i) => { im.setMatrixAt(i, m); im.setColorAt(i, COLG[c]); caja.union(b.copy(geoGema.boundingBox).applyMatrix4(m)); }); g2.setAttribute('aLuz', new T.InstancedBufferAttribute(new Float32Array(a.length * 3), 3)); g2.boundingBox = caja; g2.boundingSphere = caja.getBoundingSphere(new T.Sphere()); g.add(im);
+          /* mancha oscura de contacto en la roca alrededor de la base (oclusión): la gema se lee clavada, no pegada */
+          const ds = new T.InstancedMesh(geoSombraG, matSombraG, a.length), sc = new T.Matrix4().makeScale(1.25, 1, 1.25), mm = new T.Matrix4(); a.forEach(([m], i) => ds.setMatrixAt(i, mm.copy(m).multiply(sc))); ds.boundingBox = null; ds.frustumCulled = false; ds.renderOrder = 3; g.add(ds); } }; };
     const LUZG = [[.72, .38, 1], [.25, 1, .48], [1, .26, .3], [.5, .44, 1]];
 
     /* ---------- los topos mineros ---------- */
@@ -275,7 +283,7 @@
     }
     /* ══════════ 2 · EL CAÑÓN: rocas, troncos y matas sobre el terreno; postes de telégrafo; buitres ══════════ */
     {
-      const zonas = [[14, 232, 0], [904, 1128, 1]], TIPOS = [['roca4', 30, .7, 1.8], ['roca2', 10, .5, 1.3], ['roca3', 10, .5, 1.2], ['roca1', 9, .6, 1.5], ['ramas', 14, 1, 2], ['tronco', 7, 1.2, 2.2], ['caido', 8, .8, 1.4], ['arbol', 4, 2.2, 3.6]], TOT = TIPOS.reduce((a, t) => a + t[1], 0);
+      const zonas = [[14, 232, 0], [904, 1128, 1]], TIPOS = [['roca4', 30, .7, 1.8], ['roca2', 10, .5, 1.3], ['roca3', 10, .5, 1.2], ['roca1', 9, .6, 1.5], ['ramas', 14, 1, 2], ['tronco', 0, 1.2, 2.2], ['caido', 8, .8, 1.4], ['arbol', 4, 2.2, 3.6]], TOT = TIPOS.reduce((a, t) => a + t[1], 0);
       zonas.forEach(([a, b, vuelta]) => { for (let s0 = a; s0 < b; s0 += 56) { const s1 = Math.min(b, s0 + 56), g = grupo(vuelta ? (st => st.s > s0 - 260 && st.s < s1 + 30) : (st => st.s > s0 - 230 && st.s < s1 + 30 || (st.s > 1040 && s0 < 120))), L = Lote(g);
           for (let n = 0; n < 30; n++) { const s = ra(s0, s1), k = marco(s), lado = (rnd() < .5 ? -1 : 1) * ra(2.4, 15), p = pt(k, lado, 3, 0), h = rayo(p, v2.set(0, -1, 0), 30); if (!h) continue;
             let r = rnd() * TOT, tp = TIPOS[0]; for (const t of TIPOS) { if ((r -= t[1]) < 0) { tp = t; break; } } const planta = tp[0] === 'arbol' || tp[0] === 'tronco' || tp[0] === 'caido' || tp[0] === 'ramas'; if (planta && h.n.y < .8) continue; if (h.n.y < .35) continue;
@@ -411,10 +419,23 @@
       /* la cascada: una columna de agua que cae por el centre del pozo (se estrecha si la vía pasa cerca) */
       let rc = 0; for (const r of [2.6, 2.0, 1.4, .9]) { let ok = true; for (let y = yb - 4; y < yt + 6 && ok; y += 1.5) for (let a = 0; a < 8; a++) if (R.galibo(v1.set(cx + Math.cos(a * .785) * r, y, cz + Math.sin(a * .785) * r), .5)) { ok = false; break; } if (ok) { rc = r; break; } }
       let texA = null; if (rc) { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#06141c'; x.fillRect(0, 0, 128, 256); for (let i = 0; i < 420; i++) { x.fillStyle = `rgba(${150 + Math.random() * 80},${200 + Math.random() * 40},255,${.05 + Math.random() * .22})`; const w = .6 + Math.random() * 1.8; x.fillRect(Math.random() * 128, Math.random() * 256, w, 20 + Math.random() * 90); x.fillRect(Math.random() * 128, -40, w, 60 + Math.random() * 60); }
-        texA = new T.CanvasTexture(c); texA.wrapS = texA.wrapT = T.RepeatWrapping; texA.repeat.set(4, 3); if (T.sRGBEncoding) texA.encoding = T.sRGBEncoding; ctx.tira.push(texA); const H = yt + 8 - (yb - 6);
+        texA = new T.CanvasTexture(c); texA.wrapS = texA.wrapT = T.RepeatWrapping; texA.repeat.set(4, 3); if (T.sRGBEncoding) texA.encoding = T.sRGBEncoding; ctx.tira.push(texA);
+        /* el origen: el techo REAL de la roca sobre el eje (no una cota fija) y, en él, una tubería de desagüe de hierro oxidado con brida; el agua nace de su boca, no de la roca */
+        const th = rayo(new T.Vector3(cx, yb + 3, cz), UP.clone(), 140), yTe = th ? th.p.y : yt, yBoca = yTe - 1.25, H = yBoca - (yb - 6), rBoca = Math.min(.5, rc * .6);
         const m = ctx.ilum(new T.MeshStandardMaterial({ map: texA, transparent: true, opacity: .55, roughness: .3, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending }), { luz: [0, 0, .4], emi: 'diffuseColor.rgb*.3' });
-        [1, .55].forEach((k, i) => { const w = new T.Mesh(new T.CylinderGeometry(rc * k * .8, rc * k * 1.15, H, 20, 1, true), m); w.position.set(cx, (yt + 8 + yb - 6) / 2, cz); w.rotation.y = i; g.add(w); });
-        humo(ph, new T.Vector3(cx, yb + .5, cz), 26, 4.5, [.62, .72, .8], new T.Vector3(0, 1.3, 0), 4, rc * 1.6, 1.5); ctx.farol(new T.Vector3(cx, (yb + yt) / 2, cz), 5, [.35, .6, .8], (E.pozo.a + E.pozo.b) / 2).fijo = true; }
+        [1, .55].forEach((k, i) => { const w = new T.Mesh(new T.CylinderGeometry(rBoca * (i ? .6 : 1), rc * k * 1.15, H, 20, 1, true), m); w.position.set(cx, (yBoca + yb - 6) / 2, cz); w.rotation.y = i; g.add(w); });
+        const tb = (y0, y1, r) => A.chapa.tubo(new T.Vector3(cx, y0, cz), new T.Vector3(cx, y1, cz), r, 14, 1);
+        tb(yTe + .6, yBoca, rBoca + .1); tb(yTe - .22, yTe - .4, rBoca + .3); tb(yBoca + .5, yBoca + .34, rBoca + .22); tb(yBoca + .08, yBoca - .02, rBoca + .16);
+        for (let a = 0; a < 6; a++) A.hierro.caja(.1, .1, .1, cx + Math.cos(a * 1.047) * (rBoca + .3), yTe - .38, cz + Math.sin(a * 1.047) * (rBoca + .3), 0, a, 0, 1);
+        const fl = suelo(new T.Vector3(cx, yb + 4, cz), 14), yf = fl === null ? yb : fl, yf0 = yf;
+        { const sv = sem; humo(ph, new T.Vector3(cx, yBoca - .3, cz), 12, 1.5, [.7, .8, .88], new T.Vector3(0, -2.4, 0), 1.4, rBoca * 1.4, .8); humo(ph, new T.Vector3(cx, yf0 + .3, cz), 18, 1.1, [.85, .93, 1], new T.Vector3(0, 3.2, 0), 1.1, rc * 1.3, .6); sem = sv; }
+        /* la caída: el chorro nace en la boca; al pie, un remanso con espuma que se abre en anillo y bruma */
+        const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; const xs = cv.getContext('2d'); const gr = xs.createRadialGradient(128, 128, 20, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.35, 'rgba(235,248,255,.95)'); gr.addColorStop(.6, 'rgba(190,225,245,.45)'); gr.addColorStop(1, 'rgba(160,210,240,0)'); xs.fillStyle = gr; xs.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 150; i++) { xs.fillStyle = `rgba(255,255,255,${.2 + Math.random() * .5})`; const a = Math.random() * TAU, r = 50 + Math.random() * 60; xs.beginPath(); xs.arc(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 1 + Math.random() * 3, 0, TAU); xs.fill(); }
+        const tE = new T.CanvasTexture(cv); if (T.sRGBEncoding) tE.encoding = T.sRGBEncoding; ctx.tira.push(tE); const mE = ctx.ilum(new T.MeshStandardMaterial({ map: tE, transparent: true, opacity: .9, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide }), { luz: [0, 0, .5], emi: 'diffuseColor.rgb*.5' });
+        const esp = [0, 1].map(i => { const e = new T.Mesh(new T.PlaneGeometry(rc * 4.2, rc * 4.2), mE); e.rotation.x = -Math.PI / 2; e.position.set(cx, yf + .12 + i * .05, cz); g.add(e); return e; });
+        vive(g, (dt, st, t) => { esp.forEach((e, i) => { const k = 1 + .08 * Math.sin(t * 3 + i * 2); e.scale.set(k, k, 1); e.rotation.z += dt * (i ? -.4 : .3); }); });
+        humo(ph, new T.Vector3(cx, yf + .5, cz), 26, 4.5, [.62, .72, .8], new T.Vector3(0, 1.3, 0), 4, rc * 1.6, 1.5); ctx.farol(new T.Vector3(cx, (yb + yt) / 2, cz), 5, [.35, .6, .8], (E.pozo.a + E.pozo.b) / 2).fijo = true; }
       /* faroles en la pared, con su ménsula, y gemas cada vez más grandes al bajar */
       for (let s = E.pozo.a + 6, n = 0; s < E.pozo.b - 4; s += 13, n++) { const k = marco(s), o = pt(k, 0, 1.6, 0), d = v2.set(o.x - cx, 0, o.z - cz).normalize().clone(), h = rayo(o, d, 14); if (!h || h.d < 2.2) continue; const p = h.p.clone().addScaledVector(h.n, .45); p.y += .3;
         if (L.pon('farol', p, rnd() * 6, 1.3)) { pu.pon(p.clone().setY(p.y + .4), .65, AMBAR, null, 0, .3); ctx.farol(p.clone().setY(p.y + .3), 5, null, s); A.v(h.p.clone().setY(p.y + .75), p.clone().setY(p.y + .75), .07, 'hierro'); } }
@@ -434,7 +455,7 @@
       const tn = ctx.tex('gruta_2'), mAgua = ctx.ilum(new T.MeshStandardMaterial({ color: K(0x0b3144), roughness: .16, metalness: .2, normalMap: tn, normalScale: new T.Vector2(.5, .5), transparent: true, opacity: .84, depthWrite: false }), { pack: 1, luz: [0, 0, .8], emi: 'vec3(.01,.07,.1)*(.7+.3*sin(vWPm.x*.5+uT*.8)*sin(vWPm.z*.43-uT*.6))' });
       const gA = new T.CircleGeometry(Math.max(RH[0], RH[2]) * 1.35, 40); gA.rotateX(-Math.PI / 2); { const u = gA.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 14, u.getY(i) * 14); } const mar = new T.Mesh(gA, mAgua); mar.position.set(C0.x, MAR, C0.z); mar.renderOrder = 2; g.add(mar);
       /* setas: pie curvo y sombrero, con el color y el brillo por pieza */
-      const geoSeta = (() => { const pts = [[.0, 0], [.2, 0], [.13, .12], [.085, .5], [.075, .78], [.14, .8], [.56, .78], [.6, .84], [.5, .98], [.3, 1.1], [.0, 1.16]].map(([x, y]) => new T.Vector2(x, y)), ge = new T.LatheGeometry(pts, 14), p = ge.attributes.position, co = new Float32Array(p.count * 3);
+      const geoSeta = (() => { const pts = [[.0, -.14], [.32, -.14], [.28, 0], [.21, .14], [.15, .5], [.125, .76], [.16, .8], [.56, .78], [.6, .84], [.5, .98], [.3, 1.1], [.0, 1.16]].map(([x, y]) => new T.Vector2(x, y)), ge = new T.LatheGeometry(pts, 14), p = ge.attributes.position, co = new Float32Array(p.count * 3);
         for (let i = 0; i < p.count; i++) { const y = p.getY(i), r = Math.hypot(p.getX(i), p.getZ(i)), cap = y > .79 ? 1 : 0, an = Math.atan2(p.getZ(i), p.getX(i)), lun = cap && Math.sin(an * 5 + y * 9) > .55 && r > .15 ? 1.5 : 1, v = cap ? lun : (y > .77 ? .9 : .33); co[i * 3] = v; co[i * 3 + 1] = v; co[i * 3 + 2] = v; p.setX(i, p.getX(i) + .08 * Math.sin(y * 2.2)); } ge.setAttribute('color', new T.BufferAttribute(co, 3)); ge.computeVertexNormals(); ge.computeBoundingBox(); return ge; })();
       const mSeta = ctx.ilum(new T.MeshStandardMaterial({ vertexColors: true, roughness: .7 }), { emi: 'diffuseColor.rgb*(.42+.2*sin(uT*1.3+vWPm.x*.8+vWPm.z*.6))*smoothstep(.3,.9,vColor.r)' }), setas = Insta(g, geoSeta, mSeta, CAV);
       const COLS = [0x35d6c8, 0x8a5cff, 0xff6fb0, 0x49b6ff, 0xffa53a, 0x7dff9a].map(c => K(c));
@@ -560,6 +581,25 @@
       const g = tramo(900, 1160), A = obra(g, [1, 1, 0]);
       [[972, 1, 0xf2c230, 'saluda'], [1022, 1, 0xd8452e, 'salta'], [1066, 1, 0x3a78c9, 'saluda'], [1104, -1, 0xe8e4da, 'bandera']].forEach(([s, sg, col, modo]) => { const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), lz = [lz0[0], lz0[1], 0], tp = topo({ lz, casco: col, esc: 1.5, modo }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
       A.cierra();
+    }
+    /* ══════════ 10b · VIDA EN LA SUBIDA (cadena) Y EN EL GIRO FINAL: postes de altura, barriles, topos al borde, faroles encendidos y buitres cerca ══════════ */
+    {
+      const semV = sem, alt0 = marco(0).p.y, DECO = ['barril', 'cubo', 'barril', 'caja'];
+      const tramoVida = (a, b, pasos, topos, postes) => { const g = tramo(a - 120, b + 60), A = obra(g, [1, 1, 0]), L = Lote(g), pu = Puntos(g, true);
+        for (let s = a, j = 0; s <= b; s += pasos, j++) { const k = marco(s), sg = j % 2 ? 1 : -1, x = sg * ra(3.4, 4.6), p0 = pt(k, x, 3, ra(-1.5, 1.5)), gy = suelo(p0, 18); if (gy === null) continue; const lz0 = lzS(s), lz = [lz0[0], lz0[1], 0];
+          const base = p0.clone().setY(gy - .1); if (j % 3 !== 2) L.pon(elige(DECO), base, rnd() * TAU, ra(1, 1.35), lz, 0, 0); if (j % 4 === 1) L.pon('barril', pt(k, x - sg * 1.0, 3, ra(-2, 2)).setY(gy - .1), rnd() * TAU, ra(1, 1.2), lz, 0, 0);
+          if (postes && j % 2 === 0) { const q = pt(k, -sg * ra(3.3, 4.2), 3, 0), g2 = suelo(q, 18); if (g2 !== null) { const pie = q.clone().setY(g2 - .3), top = q.clone().setY(g2 + 2.7);
+              if (A.v(pie, top, .16)) { const cartel = postes === 'alt'; if (cartel) { const c = rotulo(1.25, .6, (x, cw, ch) => { madera(x, cw, ch, '#8a5e34'); x.fillStyle = '#f4e3c0'; x.strokeStyle = '#2a1608'; x.lineWidth = ch * .05; x.font = `900 ${Math.round(ch * .5)}px Russo, "Arial Black", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; const t = '+' + Math.round(k.p.y - alt0) + ' m'; x.strokeText(t, cw / 2, ch * .54); x.fillText(t, cw / 2, ch * .54); }, lz);
+                    c.position.copy(top).addScaledVector(UP, -.4).addScaledVector(k.f, -.12).addScaledVector(k.l, sg * .0); c.rotation.y = giroY(k); g.add(c); }
+                  else { const p = top.clone().addScaledVector(k.l, sg * .35).setY(top.y - .32); if (L.pon('farol', p, rnd() * 6, 1.15, [0, 0, 0], 0, 0)) { pu.pon(p.clone().setY(p.y + .34), .7, AMBAR, null, 0, .3); A.v(top, p.clone().setY(p.y + .6), .05, 'hierro'); } } } } } }
+        [[topos[0], 'saluda', 0x3a78c9, 1], [topos[1], 'bandera', 0xf2c230, -1], [topos[2], 'salta', 0xd8452e, 1]].forEach(([s, modo, col, sg]) => { if (!s) return; const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), tp = topo({ lz: [lz0[0], lz0[1], 0], casco: col, esc: 1.5, modo }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
+        A.cierra(); L.cierra(); pu.cierra(); return g; };
+      tramoVida(E.cadena.a + 14, E.cadena.b - 3, 7.5, [E.cadena.a + 18, E.cadena.a + 40, 0], 'alt');
+      tramoVida(1080, 1124, 6.5, [1086, 0, 1116], 'farol');
+      /* buitres que bajan a mirar la subida, por el lado más despejado (a más de 7 m de la vía) */
+      { const k = marco((E.cadena.a + E.cadena.b) / 2), hD = rayo(pt(k, 0, 2, 0), k.l.clone(), 40), hI = rayo(pt(k, 0, 2, 0), k.l.clone().negate(), 40), sg = (hD ? hD.d : 40) > (hI ? hI.d : 40) ? 1 : -1, C = pt(k, sg * 17, 7, 0), g = grupo(st => st.s < E.cadena.b + 60), N = 4, im = volador(g, 'buitre', N, [1, 1, 0]), o = new T.Object3D();
+        vive(g, (dt, st, t) => { for (let i = 0; i < N; i++) { const r = 8 + i * 2.2, a = t * (.28 + (i % 2) * .06) * (i % 2 ? 1 : -1) + i * 1.7; o.position.set(C.x + Math.cos(a) * r, C.y + i * 2.2 + Math.sin(t * .4 + i) * 1.5, C.z + Math.sin(a) * r); o.rotation.set(0, -a + (i % 2 ? Math.PI : 0), (i % 2 ? -.3 : .3) + .06 * Math.sin(t * .7 + i)); o.scale.setScalar(1.5 + (i % 3) * .3); o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.instanceMatrix.needsUpdate = true; }); }
+      sem = semV;
     }
     /* ══════════ 11 · LO QUE SE TE CRUZA: bandadas que vienen de frente y pasan rozando la vagoneta, siempre por fuera del gálibo ══════════ */
     {

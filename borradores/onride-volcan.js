@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '48.7';
+  const VER = '52.0';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -37,6 +37,8 @@ uniform mat4 uCueva;uniform highp sampler3D tLuz;uniform highp sampler3D tLuz2;u
 uniform vec3 uSol;uniform float uLado;uniform vec3 uSal;uniform vec3 uSalN;
 float fuera(vec3 p){return mix(smoothstep(23.,27.,p.z),smoothstep(-1.5,3.,dot(p-uSal,uSalN)),uLado);}
 vec3 luzVol(vec3 p,float arriba){vec3 q=(p-uVLo)*uVInv;vec3 c=mix(texture(tLuz2,q).rgb,texture(tLuz,q).rgb,arriba);c=c*c*6.;return mix(c,mix(vec3(.50,.30,.26),vec3(.50,.36,.80),arriba)*1.05,fuera(p));}
+/* v52 · luz ambiente mínima de la cueva: sin ella las paredes lejos de las lámparas eran negro puro y las setas y cristales parecían colgar en el aire */
+vec3 piso(vec3 p,float e){return vec3(.13,.092,.075)*clamp(1.4/e,.9,3.2)*(1.-fuera(p));}   /* ... y se compensa con la exposición del ojo: donde la cueva es clara (exposición baja) el suelo de luz sube, donde es oscura se queda */
 vec3 solDe(vec3 p,vec3 n){return fuera(p)*vec3(2.7,1.15,.40)*max(dot(n,uSol),0.);}
 vec4 niebla(vec3 p,vec3 cam){vec3 d=p-cam;float l=length(d);float a=1.-exp(-l*uNiebla*(1.+.35*smoothstep(8.,-10.,d.y)));
 vec3 c=(luzVol(cam+d*.3,.5)+luzVol(cam+d*.75,.5))*.5;float f=fuera(cam+d*.6);float hs=max(dot(normalize(d.xz+vec2(1e-4)),normalize(uSol.xz)),0.);return vec4(mix(c*.42+vec3(.002,.0018,.002),mix(vec3(.27,.15,.31),vec3(1.05,.40,.13),hs*hs*(.35+.65*hs)),f),a);}`;
@@ -46,12 +48,16 @@ float at=uFaroK*(cono+.06)/(1.+d2*.045);float nl=max(dot(n,l),0.);vec3 h=normali
 vec3 Lf=uFg.xyz-p;float df=dot(Lf,Lf);vec3 fg=vec3(1.,.42,.10)*uFg.w*(max(dot(n,Lf*inversesqrt(df)),0.)*.85+.15)*alb/(1.+df*.012);
 return vec3(1.,.80,.55)*at*nl*(alb+sp*mix(vec3(.22),alb*3.,metal))+fg;}
 /* v44.7 · grietas de lava: una red de líneas curvas en el espacio (vale 0 en la grieta) */
-float grieta(vec3 p){float a=sin(p.x*1.7+sin(p.z*2.3+p.y*1.1)*1.6)+sin(p.y*2.1+sin(p.x*1.3)*1.4+p.z*1.9);float b=sin(p.z*.9+sin(p.x*.8)*2.)+sin(p.x*.7-p.y*1.3);return min(abs(a),abs(b)+.25)*.5;}
+vec3 hGr(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return fract(sin(p)*43758.5453);}
+/* v52 · grietas como costra de basalto que se enfría: red de celdas (Voronoi), unas juntas se abren y otras se cierran; ya no hay alambres ni estrellas */
+float grieta(vec3 p){vec3 i=floor(p),f=fract(p);float d1=9.,d2=9.;vec3 c1=vec3(0.),c2=vec3(0.);
+for(int z=-1;z<=1;z++)for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec3 g=vec3(float(x),float(y),float(z)),id=i+g,r=g+hGr(id)-f;float d=dot(r,r);if(d<d1){d2=d1;c2=c1;d1=d;c1=id;}else if(d<d2){d2=d;c2=id;}}
+float k=fract(sin(dot(c1+c2,vec3(12.9898,78.233,37.719)))*43758.5453);return (sqrt(d2)-sqrt(d1)+smoothstep(.5,.92,k)*.7)*.75;}
 vec3 cine(vec3 c){c*=uExp;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(.4545));}`;
   const ROCA_V = G_V + `
-attribute vec4 aLuz;attribute vec4 aDir;attribute vec4 aMix;
+uniform float uExp;attribute vec4 aLuz;attribute vec4 aDir;attribute vec4 aMix;
 varying vec3 vP;varying vec3 vN;varying vec3 vE;varying vec3 vD;varying vec4 vMx;varying float vAO;varying vec4 vF;varying vec3 vCam;
-void main(){vP=position;vN=normal;vE=aLuz.rgb*aLuz.rgb*6.;vAO=aLuz.a;vD=aDir.xyz;vMx=vec4(aMix.rgb,aDir.w);
+void main(){vP=position;vN=normal;vE=aLuz.rgb*aLuz.rgb*6.+vec3(.13,.092,.075)*clamp(1.4/uExp,.9,3.2)*(.4+.6*aLuz.a);vAO=aLuz.a;vD=aDir.xyz;vMx=vec4(aMix.rgb,aDir.w);
 vCam=(uCueva*vec4(cameraPosition,1.)).xyz;vF=niebla(position,vCam);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
   const ROCA_F = `uniform sampler2D tA1;uniform sampler2D tA2;uniform sampler2D tB1;uniform sampler2D tB2;
 varying vec3 vP;varying vec3 vN;varying vec3 vE;varying vec3 vD;varying vec4 vMx;varying float vAO;varying vec4 vF;varying vec3 vCam;
@@ -76,7 +82,7 @@ float cal=vMx.a,gr=smoothstep(.46,.16,alt),pul=.78+.22*sin(uT*1.3+vP.x*.23+vP.z*
 col+=(vec3(1.,.24,.03)*gr*cal*cal*5.+vec3(1.,.62,.18)*gr*gr*cal*cal*cal*6.)*pul+vec3(1.,.2,.03)*cal*cal*.05*alb;
 col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
   const ATR_V = G_V + `
-varying vec3 vP;varying vec3 vN;varying vec3 vE;varying vec2 vUv;varying vec4 vF;varying vec3 vCam;uniform vec2 uRep;
+uniform float uExp;varying vec3 vP;varying vec3 vN;varying vec3 vE;varying vec2 vUv;varying vec4 vF;varying vec3 vCam;uniform vec2 uRep;
 #ifdef USE_INSTANCING_COLOR
 varying vec3 vCol;
 #endif
@@ -98,9 +104,9 @@ vec4 wp=modelMatrix*lp;vP=(uCueva*wp).xyz;vN=normalize(mat3(uCueva)*mat3(modelMa
 vUv=vec2(position.y*length(instanceMatrix[1].xyz)*.9,(position.x+position.z)*1.6+instanceMatrix[3].x*.37);
 #endif
 
-vE=luzVol(vP+vN*.7,vN.y*.5+.5)*uLuzK+solDe(vP,vN);
+vE=luzVol(vP+vN*.7,vN.y*.5+.5)*uLuzK+solDe(vP,vN)+piso(vP,uExp)*.7;
 #ifdef AOV
-vE=luzVol(vP+vN*.7,vN.y*.5+.5)*uLuzK*(.3+.7*color.r)+solDe(vP,vN)*smoothstep(.3,.72,color.r);
+vE=luzVol(vP+vN*.7,vN.y*.5+.5)*uLuzK*(.3+.7*color.r)+solDe(vP,vN)*smoothstep(.3,.72,color.r)+piso(vP,uExp)*.7*(.4+.6*color.r);
 #endif
 #ifdef LAVALUZ
 vAO=color.r;
@@ -147,8 +153,9 @@ col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
   /* v43.7 · flora luminiscente (en lugar de los cristales, que quedan para MADMINE): setas de sombrero moteado y laminillas encendidas, zarcillos que cuelgan del techo
      con pulsos de luz que bajan, hongos de repisa y manchas de liquen. Todo late despacio y se aviva cuando pasas cerca. TIPO: 0 sombrero, 1 tallo, 2 zarcillo, 3 liquen. */
   const BIO_V = G_V + `
-uniform float uT;varying vec3 vP;varying vec3 vN;varying vec3 vL;varying vec3 vC;varying vec4 vF;varying vec3 vCam;varying float vFa;
-void main(){vec3 p=position;vec3 o=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;vFa=fract(sin(dot(o,vec3(12.9898,78.233,37.719)))*43758.5453);
+uniform float uT;attribute vec3 aVis;uniform vec3 uVis;varying vec3 vP;varying vec3 vN;varying vec3 vL;varying vec3 vC;varying vec4 vF;varying vec3 vCam;varying float vFa;
+void main(){if(!((aVis.y>uVis.x-75.&&aVis.x<uVis.x+95.)||(aVis.z>.5&&aVis.z<1.5&&uVis.y>.5)||(aVis.z>1.5&&uVis.z>.5))){gl_Position=vec4(2.,2.,2.,1.);return;}   /* v52 · cada seta solo existe mientras se dibuja el trozo de roca en que está pegada */
+vec3 p=position;vec3 o=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;vFa=fract(sin(dot(o,vec3(12.9898,78.233,37.719)))*43758.5453);
 #if TIPO==2
 float k=p.y*p.y;float b=pow(.5+.5*sin(-p.y*16.-uT*1.6+vFa*40.),8.);p.xz*=1.+2.6*b;p.x+=sin(uT*.9+vFa*30.)*.9*k;p.z+=cos(uT*.7+vFa*17.)*.7*k;
 #endif
@@ -262,7 +269,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
     let R = null, listo = false, fin = false, t = 0, pausa = true, yaw = 0, cuenta = 0, MV = null, VEH = null, MS = null, OX = 0, SN = null, volMus = null, expo = 1.6, rProp = null, S0E = 0, S1E = 1e9, ISLA = null, enIsla = false, FGO = null, fgK = 0, tFg = 0, tErup = 0; const UHUMO = { value: .05 }; const fgP = new T.Vector3(), EXPL = [], enLaIsla = s => S0E ? Math.max(cl((S0E - 6 - s) / 16, 0, 1), cl((s - S1E - 2) / 14, 0, 1)) : 0; const soloDentro = [];
     const texs = [], mats = [], geos = [];
     /* uniformes compartidos por todos los materiales */
-    const UG = { uCueva: { value: new T.Matrix4() }, tLuz: { value: null }, uVLo: { value: new T.Vector3() }, uVInv: { value: new T.Vector3(1, 1, 1) }, uNiebla: { value: .011 }, uSol: { value: new T.Vector3(-.45, .74, .5).normalize() }, uLuzK: { value: 1.0 }, uLado: { value: 0 }, uSal: { value: new T.Vector3(0, 0, 1e6) }, uSalN: { value: new T.Vector3(0, 0, 1) }, uFg: { value: new T.Vector4(0, 0, 0, 0) }, tLuz2: { value: null },
+    const UG = { uVis: { value: new T.Vector3() }, uCueva: { value: new T.Matrix4() }, tLuz: { value: null }, uVLo: { value: new T.Vector3() }, uVInv: { value: new T.Vector3(1, 1, 1) }, uNiebla: { value: .011 }, uSol: { value: new T.Vector3(-.45, .74, .5).normalize() }, uLuzK: { value: 1.0 }, uLado: { value: 0 }, uSal: { value: new T.Vector3(0, 0, 1e6) }, uSalN: { value: new T.Vector3(0, 0, 1) }, uFg: { value: new T.Vector4(0, 0, 0, 0) }, tLuz2: { value: null },
       uFaro: { value: new T.Vector3(0, -999, 0) }, uFaroD: { value: new T.Vector3(0, 0, -1) }, uFaroK: { value: 0 }, uExp: { value: expo }, uT: { value: 0 } };
     const mat = (vs, fs, un, ex) => { const m = new T.ShaderMaterial(Object.assign({ uniforms: Object.assign({}, UG, un || {}), vertexShader: vs, fragmentShader: fs }, ex || {})); if (vs === ROCA_V) m.side = T.DoubleSide; m.extensions.derivatives = true; mats.push(m); return m; };
 
@@ -325,12 +332,19 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       const marco = (i, M) => (M || mb).makeBasis(R.L[i], R.U[i], vA.copy(R.F[i]).negate());
       /* v43.1 · `pisa(x, y, z)` da la altura real del suelo de la cueva bajo un punto (rayo contra la malla; null si no hay suelo cerca): barriles, cajas, llantas, picos y postes se apoyan ahí y no en la altura de la vía */
       /* v45.3 · en vez de un rayo contra toda la malla, una rejilla de triángulos (2 m de celda): miles de consultas al montar sin que se note. Se suelta al acabar (`SUE.fin`) */
-      const SUE = (() => { const CE = 2, cel = new Map(); let nt = 0; trozos.forEach(z => { const g = z.o.geometry; nt += (g.index ? g.index.count : g.attributes.position.count) / 3; }); let tri = new Float32Array(nt * 9), k = 0; const v = new T.Vector3();
-        trozos.forEach(z => { const o = z.o, g = o.geometry, A = g.attributes.position, X = g.index, n = X ? X.count : A.count; o.updateMatrix();
+      const SUE = (() => { const CE = 2, cel = new Map(); let nt = 0; trozos.forEach(z => { const g = z.o.geometry; nt += (g.index ? g.index.count : g.attributes.position.count) / 3; }); let tri = new Float32Array(nt * 9), k = 0; const v = new T.Vector3(), triZ = new Uint16Array(nt);
+        trozos.forEach((z, zi) => { const o = z.o, g = o.geometry, A = g.attributes.position, X = g.index, n = X ? X.count : A.count; o.updateMatrix();
           for (let t = 0; t < n; t += 3) { for (let e = 0; e < 3; e++) { v.fromBufferAttribute(A, X ? X.getX(t + e) : t + e).applyMatrix4(o.matrix); tri[k + e * 3] = v.x; tri[k + e * 3 + 1] = v.y; tri[k + e * 3 + 2] = v.z; }
             const x0 = Math.floor(Math.min(tri[k], tri[k + 3], tri[k + 6]) / CE), x1 = Math.floor(Math.max(tri[k], tri[k + 3], tri[k + 6]) / CE), z0 = Math.floor(Math.min(tri[k + 2], tri[k + 5], tri[k + 8]) / CE), z1 = Math.floor(Math.max(tri[k + 2], tri[k + 5], tri[k + 8]) / CE);
-            if ((x1 - x0 + 1) * (z1 - z0 + 1) < 200) for (let a = x0; a <= x1; a++) for (let b = z0; b <= z1; b++) { const key = a * 8192 + b; let L = cel.get(key); if (!L) cel.set(key, L = []); L.push(k); } k += 9; } });
-        return { fin() { tri = null; cel.clear(); }, alt(x, z, yA, yB) { if (!tri) return null; const L = cel.get(Math.floor(x / CE) * 8192 + Math.floor(z / CE)); if (!L) return null; let m = null;
+            if ((x1 - x0 + 1) * (z1 - z0 + 1) < 200) for (let a = x0; a <= x1; a++) for (let b = z0; b <= z1; b++) { const key = a * 8192 + b; let L = cel.get(key); if (!L) cel.set(key, L = []); L.push(k); } triZ[k / 9] = zi; k += 9; } });
+        return { fin() { tri = null; cel.clear(); },
+          /* v52 · rayo general (paredes y techos): primer triángulo que corta el segmento o→o+d·tmax; devuelve [t, nx, ny, nz] con la normal vuelta hacia el origen */
+          ray(ox, oy, oz, dx, dy, dz, tmax) { if (!tri) return null; const x0 = Math.floor(Math.min(ox, ox + dx * tmax) / CE), x1 = Math.floor(Math.max(ox, ox + dx * tmax) / CE), z0 = Math.floor(Math.min(oz, oz + dz * tmax) / CE), z1 = Math.floor(Math.max(oz, oz + dz * tmax) / CE); let bt = 1e9, bn = null;
+            for (let a = x0; a <= x1; a++) for (let b = z0; b <= z1; b++) { const L = cel.get(a * 8192 + b); if (!L) continue; for (let n = 0; n < L.length; n++) { const k = L[n], e1x = tri[k + 3] - tri[k], e1y = tri[k + 4] - tri[k + 1], e1z = tri[k + 5] - tri[k + 2], e2x = tri[k + 6] - tri[k], e2y = tri[k + 7] - tri[k + 1], e2z = tri[k + 8] - tri[k + 2];
+              const px = dy * e2z - dz * e2y, py = dz * e2x - dx * e2z, pz = dx * e2y - dy * e2x, det = e1x * px + e1y * py + e1z * pz; if (Math.abs(det) < 1e-9) continue; const id = 1 / det, sx = ox - tri[k], sy = oy - tri[k + 1], sz = oz - tri[k + 2], u = (sx * px + sy * py + sz * pz) * id; if (u < 0 || u > 1) continue;
+              const qx = sy * e1z - sz * e1y, qy = sz * e1x - sx * e1z, qz = sx * e1y - sy * e1x, w = (dx * qx + dy * qy + dz * qz) * id; if (w < 0 || u + w > 1) continue; const t = (e2x * qx + e2y * qy + e2z * qz) * id; if (t < 0 || t > tmax || t >= bt) continue;
+              let nx = e1y * e2z - e1z * e2y, ny = e1z * e2x - e1x * e2z, nz = e1x * e2y - e1y * e2x; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l; if (nx * dx + ny * dy + nz * dz > 0) { nx = -nx; ny = -ny; nz = -nz; } bt = t; bn = [t, nx, ny, nz, triZ[k / 9]]; } } return bn; },
+          alt(x, z, yA, yB) { if (!tri) return null; const L = cel.get(Math.floor(x / CE) * 8192 + Math.floor(z / CE)); if (!L) return null; let m = null;
           for (let n = 0; n < L.length; n++) { const k = L[n], ax = tri[k], az = tri[k + 2], bx = tri[k + 3], bz = tri[k + 5], cx = tri[k + 6], cz = tri[k + 8], d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(d) < 1e-7) continue;
             const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d, w = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d, t = 1 - u - w; if (u < -1e-4 || w < -1e-4 || t < -1e-4) continue; const y = u * tri[k + 1] + w * tri[k + 4] + t * tri[k + 7]; if (y < yA || y > yB) continue; if (m === null || y > m) m = y; }
           return m; } }; })();
@@ -338,7 +352,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       /* un objeto de radio r solo se posa donde TODA su base toca suelo: se apoya en el punto más bajo de su huella y, si el suelo está muy inclinado, no se pone */
       const asienta = (x, y, z, r, tol) => { let a = pisa(x, y, z), b = a; if (a === null) return null; for (let k = 0; k < 6; k++) { const h = pisa(x + Math.cos(k * 1.047) * r, y, z + Math.sin(k * 1.047) * r); if (h === null) return null; if (h < a) a = h; if (h > b) b = h; } return b - a > (tol || .2) ? null : a; };
       const inst = (geo, m, n) => { const im = new T.InstancedMesh(geo, m, n); im.count = 0; im.frustumCulled = false; W.add(im); return im; };
-      const pone = (im, x, y, z, qt, sx, sy, sz) => { if (im.count >= im.instanceMatrix.count) return; o3.position.set(x, y, z); if (qt) o3.quaternion.copy(qt); else o3.quaternion.identity(); o3.scale.set(sx === undefined ? 1 : sx, sy === undefined ? (sx === undefined ? 1 : sx) : sy, sz === undefined ? (sx === undefined ? 1 : sx) : sz); o3.updateMatrix(); im.setMatrixAt(im.count++, o3.matrix); };
+      const pone = (im, x, y, z, qt, sx, sy, sz) => { if (im.count >= im.instanceMatrix.count) return; if (R.isla && z > 12 && z < 29 && Math.abs(x) < 9) return;   /* v52 · nada de barriles ni cajas dentro de la pared de la boca */ o3.position.set(x, y, z); if (qt) o3.quaternion.copy(qt); else o3.quaternion.identity(); o3.scale.set(sx === undefined ? 1 : sx, sy === undefined ? (sx === undefined ? 1 : sx) : sy, sz === undefined ? (sx === undefined ? 1 : sx) : sz); o3.updateMatrix(); im.setMatrixAt(im.count++, o3.matrix); };
       const qY = a => new T.Quaternion().setFromAxisAngle(up0, a), qM = new T.Quaternion();
       /* una viga entre dos puntos (para riostras y largueros) */
       const viga = (im, a, b, g) => { vC.copy(b).sub(a); const l = vC.length(); qM.setFromUnitVectors(up0, vC.normalize()); pone(im, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, qM, g || 1, l, g || 1); };
@@ -404,7 +418,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
                 if (!antM[l] || !(j % 2)) { const a = c.clone().addScaledVector(R.L[i], sd * .2).addScaledVector(up0, .2), d = fondo(a, zn); viga(postes, a, a.clone().addScaledVector(up0, -d - .2).addScaledVector(lat, sd * Math.min(1.2, d * .05)), .8); }
                 antM[l] = c; } } }
           [postes, riost, larg].forEach(o => { o.instanceMatrix.needsUpdate = true; let zM = -1e9; const mm = new T.Matrix4(); for (let k = 0; k < o.count; k++) { o.getMatrixAt(k, mm); zM = Math.max(zM, mm.elements[14]); } if (R.isla && zM < 30) soloDentro.push(o); }); }
-        SUE.fin(); };
+        };
 
       /* ---------- caballetes de madera donde la vía va en el aire (gran sala y cascada) ---------- */
       { const gp = cajaUV(new T.BoxGeometry(.24, 1, .24, 1, 6, 1), 1); const gpU = gp.attributes.uv; for (let i = 0; i < gpU.count; i++) gpU.setY(i, gpU.getY(i) * 6); geos.push(gp);
@@ -469,31 +483,35 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       { const CC = [[.10, .95, .85], [.70, .25, 1.0], [.45, 1.0, .25]], n = R.cristales.length, rc = semilla(31), col = new T.Color(), nn = new T.Vector3(), eje = new T.Vector3(), t1 = new T.Vector3(), t2 = new T.Vector3(), qZ = new T.Quaternion(), zz = new T.Vector3(0, 0, 1);
         const gCap = new T.LatheGeometry([[.001, .30], [.30, .285], [.62, .22], [.88, .12], [1.0, .0], [.93, -.02], [.55, .10], [.12, .16], [.001, .16]].map(a => new T.Vector2(a[0], a[1] + .02)), 14), gTal = new T.CylinderGeometry(.55, 1, 1, 6, 2, true).translate(0, .5, 0),
           gHil = new T.CylinderGeometry(1, .35, 1, 5, 14, true).translate(0, -.5, 0), gLiq = new T.CircleGeometry(1, 12); geos.push(gCap, gTal, gHil, gLiq);
+        const cv0 = [0, 0, 0], poneV = (im, ...a) => { const k = im.count; pone(im, ...a); if (im.count > k) im.geometry.attributes.aVis.setXYZ(k, cv0[0], cv0[1], cv0[2]); };
+        [[gCap, n * 9], [gTal, n * 7], [gHil, n * 10], [gLiq, n * 3]].forEach(([g, m]) => g.setAttribute('aVis', new T.InstancedBufferAttribute(new Float32Array(m * 3), 3)));
         const mB = k => mat(BIO_V, BIO_F, null, Object.assign({ defines: { TIPO: k } }, k === 3 ? { transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide } : k === 0 ? { side: T.DoubleSide } : {}));
         const cap = inst(gCap, mB(0), n * 9), tal = inst(gTal, mB(1), n * 7), hil = inst(gHil, mB(2), n * 10), liq = inst(gLiq, mB(3), n * 3);
         const tinte = (im, c, k) => { col.setRGB(c[0] * k * (.8 + rc() * .4), c[1] * k * (.8 + rc() * .4), c[2] * k * (.8 + rc() * .4)); im.setColorAt(im.count, col); };
         const I0 = 0, esp = [];
         /* nada dentro del gálibo del buggy: una pieza de radio r en (x, y, z) vale si queda a más de 1,5 m del eje de la vía (o bien por encima o por debajo) */
         const libre = (x, y, z, r) => { for (let i = I0; i < N; i += 2) { const q = P[i], dy = y - q.y; if (dy - r > 2.5 || dy + r < -1.9) continue; const dx = x - q.x, dz = z - q.z; if (dx * dx + dz * dz < (1.5 + r) * (1.5 + r)) return false; } return true; };
-        R.cristales.forEach(c => { nn.fromArray(c.n); const cc2 = CC[c.c], cc3 = CC[(c.c + 1 + (rc() < .5 ? 1 : 0)) % 3], t = c.t; t1.set(nn.y, -nn.x, 0); if (t1.lengthSq() < .01) t1.set(1, 0, 0); t1.normalize(); t2.crossVectors(nn, t1).normalize(); qZ.setFromUnitVectors(zz, nn);
+        /* v52 · cada grupo de setas se pega a la roca REAL: un rayo desde fuera contra la malla de la cueva da el punto y la normal; si no hay roca a mano, el grupo no se pone (antes quedaban colgando en el aire de galerías oscuras) */
+        R.cristales.forEach(c0 => { const o0 = c0.p, n0 = c0.n, h0 = SUE.ray(o0[0] + n0[0] * .9, o0[1] + n0[1] * .9, o0[2] + n0[2] * .9, -n0[0], -n0[1], -n0[2], 2.0); if (!h0) return; const zt = trozos[h0[4]]; cv0[0] = zt.a; cv0[1] = zt.b; cv0[2] = zt.sala ? 1 : zt.casc ? 2 : 0; const c = Object.assign({}, c0, { p: [o0[0] + n0[0] * .9 - n0[0] * h0[0], o0[1] + n0[1] * .9 - n0[1] * h0[0], o0[2] + n0[2] * .9 - n0[2] * h0[0]], n: [h0[1], h0[2], h0[3]] }); nn.fromArray(c.n); const cc2 = CC[c.c], cc3 = CC[(c.c + 1 + (rc() < .5 ? 1 : 0)) % 3], t = c.t; t1.set(nn.y, -nn.x, 0); if (t1.lengthSq() < .01) t1.set(1, 0, 0); t1.normalize(); t2.crossVectors(nn, t1).normalize(); qZ.setFromUnitVectors(zz, nn);
           const X = (a, b, h) => c.p[0] + t1.x * a + t2.x * b + nn.x * h, Y = (a, b, h) => c.p[1] + t1.y * a + t2.y * b + nn.y * h, Z = (a, b, h) => c.p[2] + t1.z * a + t2.z * b + nn.z * h;
           /* liquen pegado a la roca */
-          for (let j = 0, k = 1 + Math.floor(rc() * 2.4); j < k; j++) { const a = (rc() - .5) * t * 1.6, b = (rc() - .5) * t * 1.6, r = t * (.45 + rc() * .55); tinte(liq, j ? cc3 : cc2, .8); qM.copy(qZ).multiply(new T.Quaternion().setFromAxisAngle(zz, rc() * 6.28)); pone(liq, X(a, b, .09), Y(a, b, .09), Z(a, b, .09), qM, r, r * (.7 + rc() * .3), 1); }
+          for (let j = 0, k = 1 + Math.floor(rc() * 2.4); j < k; j++) { const a = (rc() - .5) * t * 1.6, b = (rc() - .5) * t * 1.6, r = t * (.45 + rc() * .55); tinte(liq, j ? cc3 : cc2, .8); qM.copy(qZ).multiply(new T.Quaternion().setFromAxisAngle(zz, rc() * 6.28)); poneV(liq, X(a, b, .09), Y(a, b, .09), Z(a, b, .09), qM, r, r * (.7 + rc() * .3), 1); }
           if (nn.y > .35) {                                                             /* suelo: corro de setas */
             for (let j = 0, k = 4 + Math.floor(rc() * 4); j < k; j++) { const a = j ? (rc() - .5) * t * 1.3 : 0, b = j ? (rc() - .5) * t * 1.3 : 0, alto = t * (j ? .22 + rc() * .5 : .75 + rc() * .25), rad = alto * (.34 + rc() * .22), gro = Math.max(.025, rad * .16);
               eje.set((rc() - .5) * .5, 1, (rc() - .5) * .5).normalize(); qM.setFromUnitVectors(up0, eje); const x = X(a, b, -.08), y = Y(a, b, -.08), z = Z(a, b, -.08), cj = j % 3 === 2 ? cc3 : cc2; if (!libre(x + eje.x * alto, y + eje.y * alto, z + eje.z * alto, rad) || !libre(x, y + alto * .5, z, .1)) continue;
-              tinte(tal, cj, 1); pone(tal, x, y, z, qM, gro, alto, gro); tinte(cap, cj, 1); pone(cap, x + eje.x * alto, y + eje.y * alto - rad * .12, z + eje.z * alto, qM, rad, rad * (.8 + rc() * .5), rad); } }
+              tinte(tal, cj, 1); poneV(tal, x, y, z, qM, gro, alto, gro); tinte(cap, cj, 1); poneV(cap, x + eje.x * alto, y + eje.y * alto - rad * .12, z + eje.z * alto, qM, rad, rad * (.8 + rc() * .5), rad); } }
           else if (nn.y < -.35) {                                                       /* techo: cortina de zarcillos; nunca dentro del gálibo del buggy */
             let dm = 1e9, ym = -1e9; for (let i = I0; i < N; i += 2) { const dx = P[i].x - c.p[0], dz = P[i].z - c.p[2], d2 = dx * dx + dz * dz; if (d2 < dm && Math.abs(P[i].y - c.p[1]) < 14) { dm = d2; ym = P[i].y; } }
             const tope = dm < 9 ? Math.max(0, c.p[1] - (ym + 2.9)) : 99;
             for (let j = 0, k = 5 + Math.floor(rc() * 5); j < k; j++) { const a = (rc() - .5) * t * 1.5, b = (rc() - .5) * t * 1.5; let largo = Math.min(tope, t * (.7 + rc() * 1.5)); const hx = X(a, b, -.1), hy = Y(a, b, -.1) + .1, hz = Z(a, b, -.1); while (largo >= .3 && !(libre(hx, hy - largo, hz, .25) && libre(hx, hy - largo * .5, hz, .25))) largo *= .7; if (largo < .3 || !libre(hx, hy, hz, .1)) continue; const gro = .018 + rc() * .014;
-              tinte(hil, j % 3 === 2 ? cc3 : cc2, 1); pone(hil, X(a, b, -.1), Y(a, b, -.1) + .1, Z(a, b, -.1), null, gro, largo, gro); } }
+              tinte(hil, j % 3 === 2 ? cc3 : cc2, 1); poneV(hil, X(a, b, -.1), Y(a, b, -.1) + .1, Z(a, b, -.1), null, gro, largo, gro); } }
           else {                                                                        /* pared: hongos de repisa escalonados */
             for (let j = 0, k = 3 + Math.floor(rc() * 4); j < k; j++) { const rad = t * (.14 + rc() * .2), a = (rc() - .5) * t * .9, h = (j - k / 2) * t * .26 + (rc() - .5) * .1;
-              if (!libre(c.p[0] + t1.x * a + nn.x * rad * .45, c.p[1] + h, c.p[2] + t1.z * a + nn.z * rad * .45, rad)) continue; tinte(cap, j % 3 === 2 ? cc3 : cc2, 1); pone(cap, c.p[0] + t1.x * a + nn.x * rad * .45, c.p[1] + h, c.p[2] + t1.z * a + nn.z * rad * .45, null, rad, rad * .5, rad); } }
+              if (!libre(c.p[0] + t1.x * a + nn.x * rad * .45, c.p[1] + h, c.p[2] + t1.z * a + nn.z * rad * .45, rad)) continue; tinte(cap, j % 3 === 2 ? cc3 : cc2, 1); poneV(cap, c.p[0] + t1.x * a + nn.x * rad * .45, c.p[1] + h, c.p[2] + t1.z * a + nn.z * rad * .45, null, rad, rad * .5, rad); } }
           for (let j = 0; j < 12; j++) esp.push(c.p[0] + nn.x * t * .8 + (rc() - .5) * t * 3, c.p[1] + nn.y * t * .8 + (rc() - .5) * t * 2.4, c.p[2] + nn.z * t * .8 + (rc() - .5) * t * 3, cc2[0], cc2[1], cc2[2], rc());
           halos.push([c.p[0] + nn.x * c.t * .6, c.p[1] + nn.y * c.t * .6, c.p[2] + nn.z * c.t * .6, 1.7 * c.t, cc2[0] * .24, cc2[1] * .24, cc2[2] * .24, 0]); });
         [cap, tal, hil, liq].forEach(o => { o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; });
+        SUE.fin();
         /* esporas que flotan alrededor */
         { const ne = esp.length / 7, ep = new Float32Array(ne * 3), ec = new Float32Array(ne * 4); for (let i = 0; i < ne; i++) { ep.set(esp.slice(i * 7, i * 7 + 3), i * 3); ec.set(esp.slice(i * 7 + 3, i * 7 + 7), i * 4); }
           const eG = new T.BufferGeometry(); eG.setAttribute('position', new T.BufferAttribute(ep, 3)); eG.setAttribute('aC', new T.BufferAttribute(ec, 4)); geos.push(eG);
@@ -601,11 +619,11 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
     ctrl.play = () => { pausa = false; arranca(); return carga; };
     ctrl.pause = () => { pausa = true; try { SN && SN.A.suspend(); } catch (e) {} };
     pausa = false; arranca();   /* se monta dentro del gesto de elegir: el audio puede arrancar ya */
-    function reinicia() { rocasCae.forEach(r => { r.t = -1; r.sono = 0; r.m.visible = false; }); tablas.forEach(b => { b.m.position.copy(b.p0); b.m.quaternion.copy(b.q0); b.t = undefined; }); EVS.crujido = EVS.polvo = EVS.expl = EVS.fin = 0; EXPL.forEach(e => { e.hecho = 0; }); fgK = 0; if (ISLA && ISLA.reinicia) ISLA.reinicia(); hAnt = 0; vAnt = 0; }
+    function reinicia() { rocasCae.forEach(r => { r.t = -1; r.sono = 0; r.m.visible = false; }); tablas.forEach(b => { b.m.position.copy(b.p0); b.m.quaternion.copy(b.q0); b.t = undefined; }); EVS.crujido = EVS.polvo = EVS.expl = EVS.fin = 0; EXPL.forEach(e => { e.hecho = 0; }); fgK = 0; flash = 0; if (ISLA && ISLA.reinicia) ISLA.reinicia(); hAnt = 0; vAnt = 0; }
 
     /* coreografía: dónde está el viajero en el instante tt (marco del raíl + desvíos del salto, botes y salida de la vía) */
     const mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), pos = new T.Vector3(), fw = new T.Vector3(), up = new T.Vector3(), sd = new T.Vector3(), qx = new T.Quaternion(), qz = new T.Quaternion(), v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3(), m3 = new T.Matrix4();
-    let hAnt = 0, vAnt = 0, sAnt = 0, aire = false, fuera = 0, sacude = 0, tiembla = 0; const EVS = { crujido: 0, polvo: 0, expl: 0, fin: 0 };
+    let hAnt = 0, vAnt = 0, sAnt = 0, aire = false, fuera = 0, sacude = 0, tiembla = 0, flash = 0; const EVS = { crujido: 0, polvo: 0, expl: 0, fin: 0 };
     function donde(tt) { let lo = 0, hi = R.N - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R.tAc[m] <= tt) lo = m; else hi = m; }
       const f = cl((tt - R.tAc[lo]) / Math.max(1e-6, R.tAc[lo + 1] - R.tAc[lo]), 0, 1), j = Math.min(R.N - 1, lo + 1), s = (lo + f) * R.paso;
       pos.copy(R.P[lo]).lerp(R.P[j], f); fw.copy(R.F[lo]).lerp(R.F[j], f).normalize(); up.copy(R.U[lo]).lerp(R.U[j], f).normalize(); sd.crossVectors(fw, up).normalize(); up.crossVectors(sd, fw).normalize();
@@ -634,7 +652,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         const enSala = zona === 1, cercaSala = R.zona[cl(i + 150, 0, R.N - 1)] === 1 || R.zona[cl(i - 60, 0, R.N - 1)] === 1 || enSala, cercaCasc = R.zona[cl(i + 200, 0, R.N - 1)] === 3 || R.zona[cl(i - 50, 0, R.N - 1)] === 3 || zona === 3;
         { const e = st.s < S0E - 130 || st.s > S1E + 150; if (e !== enIsla) { enIsla = e; for (let k = 0; k < soloDentro.length; k++) soloDentro[k].visible = !e; } }
         cerca(st.s);
-        const dentro = st.s > S0E - 130; for (let k = 0; k < trozos.length; k++) { const z = trozos[k]; z.o.visible = dentro && ((z.sala && cercaSala) || (z.casc && cercaCasc) || (z.b > st.s - 75 && z.a < st.s + 95)); }
+        UG.uVis.value.set(st.s, cercaSala ? 1 : 0, cercaCasc ? 1 : 0); const dentro = st.s > S0E - 130; for (let k = 0; k < trozos.length; k++) { const z = trozos[k]; z.o.visible = dentro && ((z.sala && cercaSala) || (z.casc && cercaCasc) || (z.b > st.s - 75 && z.a < st.s + 95)); }
         UG.uLado.value = st.s > S0E + 250 ? 1 : 0;
         /* explosiones: géiseres del lago, el reventón del falso final, el fuego que persigue por el tubo y la erupción al salir */
         if (FGO && !pausa) { for (let k = 0; k < EXPL.length; k++) { const e = EXPL[k]; if (e.hecho || st.s < e.s || st.s > e.s + 30) continue; e.hecho = 1;
@@ -642,7 +660,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
             else { for (let j = 0; j < 4; j++) { v1.copy(e.p); v1.x += rnd(-.8, .8); v1.y += rnd(-.6, .9); v1.z += rnd(-.8, .8); FGO(v1, (3.8 + j * .8) * e.k, .6 + j * .12, .5); } tiembla = Math.min(1.2, tiembla + .3); if (SN) SN.bum(1.2 * e.k, [e.p.x, e.p.y, e.p.z], 95); chispa(10, (Math.random() < .5 ? -1 : 1) * .5, -.6, 1.2); } }
           const ex = R.de('explosion')[0], lan = R.de('lanza')[0];
           if (ex) { if (st.s > ex.a - 34 && st.s < ex.a) { tiembla = Math.max(tiembla, .1 + .55 * ss(ex.a - 34, ex.a, st.s)); if (SN && Math.random() < dt * 2.2) SN.golpe({ p: [pos.x + rnd(-6, 6), pos.y - 2, pos.z + rnd(-6, 6)], vol: .8, f: 130, dur: .9, grave: 1, tipo: 'lowpass', ref: 6 }); }
-            if (st.s >= ex.a && !EVS.expl) { EVS.expl = 1; tiembla = 1.2; if (MV) MV.gesto('sorpresa'); const b = v2.copy(pos).addScaledVector(fw, -11); for (let j = 0; j < 12; j++) { v1.copy(b).addScaledVector(fw, -j * 1.3); v1.x += rnd(-2.4, 2.4); v1.y += rnd(-1.2, 2.2); v1.z += rnd(-2.4, 2.4); FGO(v1, 5 + Math.random() * 4, .9 + Math.random() * .7, .25); }
+            if (st.s >= ex.a && !EVS.expl) { EVS.expl = 1; tiembla = 1.2; flash = 1; if (MV) MV.gesto('sorpresa'); const b = v2.copy(pos).addScaledVector(fw, -11); for (let j = 0; j < 12; j++) { v1.copy(b).addScaledVector(fw, -j * 1.3); v1.x += rnd(-2.4, 2.4); v1.y += rnd(-1.2, 2.2); v1.z += rnd(-2.4, 2.4); FGO(v1, 5 + Math.random() * 4, .9 + Math.random() * .7, .25); }
               if (SN) { [0, .16, .42].forEach((en, j) => setTimeout(() => { if (SN && !fin) SN.bum(1.9 - j * .3, [b.x, b.y, b.z], 90 + j * 30); }, en * 1000)); SN.golpe({ p: [b.x, b.y, b.z], vol: 1.6, f: 1400, f2: 120, dur: 2.2, ref: 9, tipo: 'lowpass' }); } chispa(26, 0, .6, 1.6); } }
           if (lan && st.s > lan.a + 2 && st.s < lan.b + 40) { tFg -= dt; const u = (st.s - lan.a) / (lan.b - lan.a), dis = 26 - 15 * ss(.1, .9, u), afuera = st.s > lan.b;      /* la lengua de fuego sube detrás; al salir, revienta por la boca del tubo */
             if (tFg <= 0) { tFg = .07; const i2 = cl(Math.round((afuera ? lan.b - 3 : st.s - dis) / R.paso), 0, R.N - 1), q = R.P[i2]; v1.set(q.x + rnd(-1.8, 1.8), q.y + 1.4 + rnd(-1.2, 1.6), q.z + rnd(-1.8, 1.8)); if (afuera) v1.addScaledVector(R.F[i2], rnd(0, 9)); FGO(v1, afuera ? 5 + Math.random() * 5 : 4.5 + Math.random() * 3.5, .7 + Math.random() * .5, afuera ? 1.4 : .3, afuera ? 0 : 1); }
@@ -650,10 +668,15 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
           if (S1E < 1e8 && st.s > R.largo - 7 && !EVS.fin) { EVS.fin = 1; tiembla = 1.2; if (MV) MV.gesto('aplaude'); if (SN) { const vc = R.isla.volcan; [0, .25, .6, 1.1].forEach((en, j) => setTimeout(() => { if (SN && !fin) SN.bum(2 - j * .3, [vc[0], vc[1], vc[2]], 50 + j * 20); }, en * 1000)); } }   /* el remate: la gran explosión al llegar */
           /* fuera, el volcán entra en erupción: truenos graves desde el cráter */
           if (st.s > S1E && SN && (tErup -= dt) <= 0) { tErup = (st.s > S1E + 230 ? 4.5 : 1.6) + Math.random() * (st.s > S1E + 230 ? 5 : 2.4); const vc = R.isla.volcan; SN.bum(1.6, [vc[0], vc[1], vc[2]], 90); SN.golpe({ p: [vc[0], vc[1], vc[2]], vol: 1.4, f: 300, dur: 2.4, grave: 1, tipo: 'lowpass', ref: 60, rev: 0 }); tiembla = Math.min(1.2, tiembla + .12); } }
+        /* v52 · luz de evento: el derrumbe y el reventón del falso final se leen (antes quedaban en la oscuridad): un resplandor cálido delante del buggy mientras dura */
+        { const dd = R.de('derrumbe')[0], ex2 = R.de('explosion')[0]; let kk = 0;
+          if (dd && st.s > dd.a - 16 && st.s < dd.b + 8) { kk = 2.6 * ss(dd.a - 16, dd.a - 4, st.s) * (1 - ss(dd.b - 2, dd.b + 8, st.s)) * (.85 + .15 * Math.sin(T0 * 17)); v1.copy(pos).addScaledVector(fw, 9); v1.y += 1.2; }
+          else if (ex2 && st.s > ex2.a - 2 && st.s < ex2.a + 22) { kk = 3.4 * (1 - ss(ex2.a + 2, ex2.a + 22, st.s)) * (.85 + .15 * Math.sin(T0 * 23)); v1.copy(pos).addScaledVector(fw, 5); v1.y += 1.5; }
+          if (kk > fgK) { fgK = kk; fgP.copy(v1); } }
         fgK = Math.max(0, fgK - dt * fgK * 3.2 - dt * .4); UG.uFg.value.set(fgP.x, fgP.y, fgP.z, fgK * (.72 + .16 * Math.sin(T0 * 31) + .12 * Math.sin(T0 * 12.7 + 1.3) * Math.sin(T0 * 5.1)));
         UHUMO.value += ((zona >= 5 ? .30 : .014) - UHUMO.value) * Math.min(1, dt * 2); if (ISLA) ISLA.avanza(st, dt, T0, zona, expo, fgK, pausa);
         /* luz ambiente del tramo: exposición (como el ojo, se adapta), niebla y luces de Mevi */
-        const am = R.amb, ar = am[i * 3], ag = am[i * 3 + 1], ab = am[i * 3 + 2], lum = ar * .3 + ag * .5 + ab * .2, obj = cl(.27 / Math.pow(lum + .012, .55), .42, 2.3); expo += (obj - expo) * Math.min(1, dt * .9); UG.uExp.value = expo;
+        const am = R.amb, ar = am[i * 3], ag = am[i * 3 + 1], ab = am[i * 3 + 2], lum = ar * .3 + ag * .5 + ab * .2, obj = cl(.27 / Math.pow(lum + .012, .55), .42, 2.3); expo += (obj - expo) * Math.min(1, dt * .9); flash = Math.max(0, flash - dt * 1.7); UG.uExp.value = expo * (1 + 1.6 * flash);   /* v52 · destello del evento (reventón, impactos del derrumbe) */
         UG.uNiebla.value = (zona >= 5 ? .0026 : zona === 1 ? .0048 : zona === 3 ? .007 : .010) * (1 + (B ? (B[0] + B[1]) * .08 : 0));
         const km = 2.4 * expo; colA.setRGB(Math.min(2, ar * km + .03), Math.min(2, ag * km + .03), Math.min(2, ab * km + .03)); hemi.color.copy(colA); hemi.groundColor.setRGB(colA.r * .8, colA.g * .5, colA.b * .4); if (ar > 2.5) { hemi.color.setRGB(colA.r * .92, colA.g * .62, colA.b * .7); hemi.groundColor.setRGB(colA.r * .7, colA.g * .33, colA.b * .26); }   /* fuera: la luz del atardecer */ hemi.intensity = 1; luzM.intensity = .5 * Math.min(1.6, expo);
         
@@ -664,7 +687,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         tiembla = Math.max(0, tiembla - dt * .9);
         for (let k = 0; k < rocasCae.length; k++) { const r = rocasCae[k]; if (r.t < 0 && st.s > r.s0 && st.s < r.s0 + 60) { r.t = 0; r.m.visible = true; } if (r.t < 0) continue; if (!pausa) r.t += dt; const tc = Math.sqrt(2 * r.alto / 14), u = r.t / tc;
           if (u < 1) { r.m.position.set(r.fin.x, r.fin.y + r.alto * (1 - u * u), r.fin.z); r.m.rotateOnAxis(r.eje, dt * 5); } else { const tb = r.t - tc, reb = Math.max(0, .5 * Math.sin(Math.min(Math.PI, tb * 5)) * Math.exp(-tb * 3)); r.m.position.set(r.fin.x, r.fin.y + reb, r.fin.z);
-            if (!r.sono) { r.sono = 1; tiembla = Math.min(1.2, tiembla + .55); if (SN) { SN.bum(1.1, [r.fin.x, r.fin.y, r.fin.z], 90); SN.golpe({ p: [r.fin.x, r.fin.y, r.fin.z], vol: .8, f: 700, f2: 200, dur: .9, grave: 1, tipo: 'lowpass', ref: 6 }); } if (MV && k === 0) MV.gesto('sorpresa'); } } }
+            if (!r.sono) { r.sono = 1; flash = Math.max(flash, .5); tiembla = Math.min(1.2, tiembla + .55); if (SN) { SN.bum(1.1, [r.fin.x, r.fin.y, r.fin.z], 90); SN.golpe({ p: [r.fin.x, r.fin.y, r.fin.z], vol: .8, f: 700, f2: 200, dur: .9, grave: 1, tipo: 'lowpass', ref: 6 }); } if (MV && k === 0) MV.gesto('sorpresa'); } } }
         /* impactos: el final de una caída (la altura deja de bajar) */
         const vh = (st.h - hAnt) / Math.max(dt, 1e-3); if (!pausa && vAnt < -1.2 && vh >= -.2 && st.h < .3) { const k = cl(-vAnt / 9, .2, 1); if (SN) SN.bum(k * 1.2, [pos.x, pos.y - 1.3, pos.z]); chispa(Math.round(50 * k), 0, -.4, 1 + k); chispa(Math.round(20 * k), .5, .3, 1); sacude = Math.max(sacude, k); if (MV) MV.gesto('rie'); } vAnt = vh; hAnt = st.h; sacude = Math.max(0, sacude - dt * 1.5);
         /* sonido: el que escucha va en la cabeza (la cámara), en coordenadas de la cueva */

@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '50.2', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.0', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: ID, espera: 5, OJO: 1.45, GALIBO: { lado: 1.25, alto: 2.3 } };
@@ -283,7 +283,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     /* la superficie del portal (como la de MEVILAND: luz que ondula y gira, de los colores de su fiesta); tapa el hueco del todo, así el salto de un sitio a otro no se ve */
     const matSup = (a, b) => new T.ShaderMaterial({ uniforms: { uT: uPor, uA: { value: new T.Color(a).convertSRGBToLinear() }, uB: { value: new T.Color(b).convertSRGBToLinear() } }, side: T.DoubleSide, fog: false, transparent: false,
       vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-      fragmentShader: 'uniform float uT; uniform vec3 uA, uB; varying vec2 vU; void main(){ vec2 p = (vU - .5) * 2.; p.x *= .62; float r = length(p), a = atan(p.y, p.x); float sw = sin(a * 3. + uT * 1.3 - r * 8.) * .5 + .5; float g = sin(r * 13. - uT * 2.4 + sw * 3.2) * .5 + .5; float n = sin(p.x * 9. + uT) * sin(p.y * 7. - uT * .8) * .5 + .5;\n vec3 c = mix(uA, uB, clamp(g * .7 + n * .3, 0., 1.)); c += uB * pow(1. - smoothstep(0., .8, r), 2.) * 1.1; c *= .75 + .25 * sin(r * 20. - uT * 3.); c = mix(c, vec3(1.), smoothstep(.06, 0., r) * .8); gl_FragColor = vec4(c, 1.); }' });
+      fragmentShader: 'uniform float uT; uniform vec3 uA, uB; varying vec2 vU; void main(){ float qx = (vU.x - .5) * 5., qy = (vU.y - .5) * 4.2 + 1.95; if (qy > 1.85) { float e = qx * qx / 6.0 + (qy - 1.85) * (qy - 1.85) / 3.42; if (e > 1.) discard; }\n vec2 p = (vU - .5) * 2.; p.x *= .62; float r = length(p), a = atan(p.y, p.x); float sw = sin(a * 3. + uT * 1.3 - r * 8.) * .5 + .5; float g = sin(r * 13. - uT * 2.4 + sw * 3.2) * .5 + .5; float n = sin(p.x * 9. + uT) * sin(p.y * 7. - uT * .8) * .5 + .5;\n vec3 c = mix(uA, uB, clamp(g * .7 + n * .3, 0., 1.)); c += uB * pow(1. - smoothstep(0., .8, r), 2.) * 1.1; c *= .75 + .25 * sin(r * 20. - uT * 3.); c = mix(c, vec3(1.), smoothstep(.06, 0., r) * .8); gl_FragColor = vec4(c, 1.); }' });
     function portal(s, o) { o = o || {}; return portalXY(R.en(s, 0, 0), R.rumbo(s), o); }
     /* portalXY(punto, rumbo, { largo, tema, marcoA / marcoB, hoja, sup: [color, color] | false }): rumbo = giro Y con −z hacia donde se va (como R.rumbo). Se crea en el centro del túnel una superficie de portal */
     function portalXY(p0, ry, o) { o = o || {}; const L2 = (o.largo || 12) / 2, g = new T.Group(); W.add(g); g.position.copy(p0); g.rotation.y = ry;
@@ -376,7 +376,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
       return X; }
 
     /* ---------- reloj del viaje (se maneja como un vídeo) ---------- */
-    const ctrl = new EventTarget(); Object.defineProperties(ctrl, { paused: { get: () => pausa }, ended: { get: () => acabado }, duration: { get: () => HM ? DURV : DUR }, zona: { get: () => zonaM }, readyState: { get: () => listo ? 4 : 1 }, currentTime: { get: () => HM ? Math.min(tt, DURV - .01) : tt, set: v => { if (HM) { if (v < 1) iniViaje(); return; } tt = cl(v, 0, DUR); acabado = false; reinicia(); } } });
+    const ctrl = new EventTarget(); Object.defineProperties(ctrl, { paused: { get: () => pausa }, ended: { get: () => acabado }, duration: { get: () => HM ? DURV : DUR }, zona: { get: () => zonaM }, readyState: { get: () => listo ? 4 : 1 }, currentTime: { get: () => HM ? (acabado ? DURV - .01 : FASE.est ? DURV - (FASE.m === 'fin' ? .1 : Math.max(.1, FASE.T - FASE.t)) : Math.min(tt, DURV - 17)) : tt,   /* v50.8 · en el último tramo «queda» es lo que falta para parar en la estación */ set: v => { if (HM) { if (v < 1) iniViaje(); return; } tt = cl(v, 0, DUR); acabado = false; reinicia(); } } });
     let zonaM = 'mansion';
     ctrl.play = () => { quiere = true; if (!listo) return Promise.resolve(); pausa = false; if (SN) SN.pausa(false); else { SN = sonido(); if (SN) SN.precargaVoz(PERG.L); if (SN && CTX.alSonar) CTX.alSonar.forEach(f => f(SN)); } return Promise.resolve(); }; ctrl.pause = () => { quiere = false; pausa = true; if (SN) SN.pausa(true); };
     function reinicia() { const tb = HM ? FASE.tb : tt; EV.sort((a, b) => a[0] - b[0]); iEv = EV.findIndex(e => e[0] > tb); if (iEv < 0) iEv = EV.length; const s = R.sDe(tb); PASO.forEach(p => { p.ya = p.s < s; }); PUERTAS.forEach(p => { p.sono = false; }); if (CTX.alReiniciar) CTX.alReiniciar.forEach(f => f(tb, s)); }
@@ -389,7 +389,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     function dondeLibre() { est.s = -1e5; est.i = 0; est.v = FASE.v; est.ban = 0; est.alza = 0; est.giro = 0; pos.set(FASE.x, E, FASE.z); fw.set(Math.cos(FASE.h), 0, Math.sin(FASE.h)); sd.crossVectors(fw, UPW).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); posV.copy(pos).addScaledVector(sd, OX); mt.setPosition(posV); }
     function donde(t) { if (HM && FASE.m !== 'ruta') return dondeLibre(); return dondeRuta(HM ? FASE.tb : t); }
     /* cuánto se cierra la niebla en el portal más cercano (0 lejos, 1 en el centro) */
-    const cierre = () => { let d = 1e9; for (let k = 0; k < PLANOS.length; k++) d = Math.min(d, Math.hypot(PLANOS[k].x - posV.x, PLANOS[k].z - posV.z)); return 1 - ss(2.5, 9, d); };
+    const cierre = () => { let d = 1e9; for (let k = 0; k < PLANOS.length; k++) d = Math.min(d, Math.hypot(PLANOS[k].x - posV.x, PLANOS[k].z - posV.z)); return 1 - ss(HM && FASE.m === 'libre' && FASE.tipo === 'llega' ? 1.5 : 1.8, HM && FASE.m === 'libre' && FASE.tipo === 'llega' ? 4.5 : 6.5, d); };   /* v51.6 · al volver al hall la niebla negra se abre en ~1 s (antes 2,5: paredes y cúpula tardaban en aparecer) */
 
     /* ---------- el pergamino de cada fiesta: un pliego que se desenrolla delante del caldero (se ve igual en pantalla y en gafas) ---------- */
     const PERG = (() => { const idiP = ((/[?&]lang=(\w\w)/.exec(location.search) || [])[1] || document.documentElement.lang || idi).slice(0, 2).toLowerCase(), L = FIESTAS[0].txt[idiP] ? idiP : 'es';
@@ -416,9 +416,9 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     /* ---------- el hall: tramos, elección por mirada, destello del salto y cartel de cuenta atrás ---------- */
     const angd = a => Math.atan2(Math.sin(a), Math.cos(a)), gz = V3(0, 0, 0), gp = V3(0, 0, 0), gw = V3(0, 0, 0);
     const FL = { k: 0 }, flash = new T.Mesh(new T.SphereGeometry(1.25, 16, 12), new T.MeshBasicMaterial({ color: 0xffffff, side: T.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); flash.renderOrder = 998; flash.visible = false; flash.frustumCulled = false; C.add(flash); tira.push(flash.geometry, flash.material);
-    function aRuta(sa, sb) { FASE.m = 'ruta'; FASE.tb = R.tDe(sa); FASE.sFin = sb; reinicia(); }
-    function aLibre(tipo, x0, z0, x1, z1, v0, v1, h0, h1, th) { const d = Math.hypot(x1 - x0, z1 - z0); Object.assign(FASE, { m: 'libre', tipo, x0, z0, x1, z1, d, v0, v1, T: 2 * d / Math.max(.1, v0 + v1), t: 0, h0, h1, th: th || 2, x: x0, z: z0, h: h0, v: v0 }); reinicia(); }
-    function aEspera() { FASE.m = 'espera'; FASE.tipo = 'espera'; FASE.x = HALL.x; FASE.z = HALL.z; FASE.v = 0; FASE.t = 0; HUB.resta = HUB.demo ? 6 : HALL.espera; if (HUB.vistas.length >= MUNDOS.length - 1) HUB.resta = Math.min(HUB.resta, 5); HUB.dwell = 0; HUB.hover = -1; HUB.elegida = -1; HUB.confirma = false; reinicia(); }
+    function aRuta(sa, sb) { FASE.est = false; FASE.m = 'ruta'; FASE.tb = R.tDe(sa); FASE.sFin = sb; reinicia(); }
+    function aLibre(tipo, x0, z0, x1, z1, v0, v1, h0, h1, th) { FASE.est = false; const d = Math.hypot(x1 - x0, z1 - z0); Object.assign(FASE, { m: 'libre', tipo, x0, z0, x1, z1, d, v0, v1, T: 2 * d / Math.max(.1, v0 + v1), t: 0, h0, h1, th: th || 2, x: x0, z: z0, h: h0, v: v0 }); reinicia(); }
+    function aEspera() { FASE.est = false; FASE.m = 'espera'; FASE.tipo = 'espera'; FASE.x = HALL.x; FASE.z = HALL.z; FASE.v = 0; FASE.t = 0; HUB.resta = HUB.demo ? 6 : HALL.espera; if (HUB.vistas.length >= MUNDOS.length - 1) HUB.resta = Math.min(HUB.resta, 5); HUB.dwell = 0; HUB.hover = -1; HUB.elegida = -1; HUB.confirma = false; reinicia(); }
     function iniViaje() { tt = 0; acabado = false; HUB.vistas = []; HUB.dentro = false; HUB.elegida = -1; FL.k = 0; aRuta(0, R.sK('cripta')); FASE.tb = 0; FASE.resto = null; reinicia(); }
     function finViaje() { tt = DURV; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); }
     function elegir(k) { const p = HUB.puertas[k]; if (!p || HUB.vistas.indexOf(k) >= 0) return; HUB.elegida = k; HUB.vistas.push(k); flash.material.color.set(MUNDOS[k].tema); aLibre('sale', HALL.x, HALL.z, p.x, p.z, 0, 5, FASE.h, p.a, 2.6); if (SN) { SN.fx('puerta-madera', 0, .4); SN.fx('portal', 0, .35); } }
@@ -426,15 +426,17 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     /* hacia dónde mira el viajero (cámara o cabeza), en el sistema de coordenadas del mundo */
     function mirada() { const c = op.R && op.R.xr && op.R.xr.isPresenting ? op.R.xr.getCamera() : op.cam; if (!c) return false; c.updateMatrixWorld(true); gz.set(0, 0, -1).transformDirection(c.matrixWorld); c.getWorldPosition(gp); return true; }
     function hover() { if (!mirada()) return -1; gw.copy(gz).transformDirection(mr); const az = Math.atan2(gw.z, gw.x); let b = -1; for (let k = 0; k < MUNDOS.length; k++) if (HUB.vistas.indexOf(k) < 0 && Math.abs(angd(az - HALL.ang(k))) < .2 && gw.y > -.5 && gw.y < .8) b = k; return b; }
+    /* v50.8 · al visitar la última fiesta el caldero no vuelve al hall: llega a la ESTACIÓN (donde empezó el viaje: x = 0, z = 0, mirando a −z) para que el operador ayude a bajar a Mevi */
+    function llegada(v0) { if (HUB.vistas.length >= MUNDOS.length) { aLibre('llega', 0, 10, 0, 0, 3.6, 0, -Math.PI / 2, -Math.PI / 2, 1); FASE.est = true; } else aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, v0, 0, 0, 0, 1); }
     function avanzaHub(dv) { const f = FASE; f.resto = null;
       if (f.m === 'ruta') { f.tb += dv; const sN = R.sDe(f.tb); if (HUB.dentro) f.resto = (f.sFin - sN) / Math.max(.8, est.v || 2);
-        if (sN >= f.sFin - .001) { if (!HUB.dentro) aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, 3.6, 0, 0, 0, 1); else { HUB.dentro = false; flash.material.color.set(HALL.neutro); aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, 4, 0, 0, 0, 1); } } }
+        if (sN >= f.sFin - .001) { if (!HUB.dentro) aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, 3.6, 0, 0, 0, 1); else { HUB.dentro = false; flash.material.color.set(HALL.neutro); llegada(4); } } }
       else if (f.m === 'libre') { f.t += dv; const T2 = f.T, u0 = Math.min(f.t, T2), sg = f.v0 * u0 + (f.v1 - f.v0) * u0 * u0 / (2 * T2), u = f.d ? sg / f.d : 1; f.x = mz(f.x0, f.x1, u); f.z = mz(f.z0, f.z1, u); f.v = f.v0 + (f.v1 - f.v0) * u0 / T2; f.h = f.h0 + angd(f.h1 - f.h0) * ss(0, f.th, f.t);
         if (f.tipo === 'sale') f.resto = Math.max(0, T2 - f.t);
         if (f.t >= T2) { if (f.tipo === 'sale') { HUB.dentro = true; const m = MUNDOS[HUB.elegida]; aRuta(R.sK(m.en), R.sK(m.fin) - .3); } else if (HUB.vistas.length >= MUNDOS.length) { f.m = 'fin'; f.t = 0; } else aEspera(); } }
       else if (f.m === 'espera') { f.t += dv; HUB.resta -= dv; const nv = HUB.demo ? -1 : hover(); if (nv >= 0 && nv === HUB.hover) HUB.dwell += dv; else { HUB.dwell = 0; HUB.hover = nv; }
         const pick = HUB.hover >= 0 && (HUB.dwell >= HALL.mira || HUB.confirma) ? HUB.hover : HUB.resta <= 0 ? azar() : -1; HUB.confirma = false; if (pick >= 0) elegir(pick); }
-      else if (f.m === 'fin') { f.t += dv; if (f.t > 6) finViaje(); } }
+      else if (f.m === 'fin') { f.t += dv; if (f.t > (f.est ? .3 : 6)) finViaje(); } }
     function flashTic(dt) { const r = FASE.resto, kIn = r == null ? 0 : 1 - cl(r / .6, 0, 1); FL.k = Math.max(kIn, FL.k - dt * 1.4); flash.visible = FL.k > .01; flash.material.opacity = ss(0, 1, FL.k); }
     const TXH = { es: ['ELIGE UNA PUERTA', 'Mírala un momento o tócala', 'Sigue mirando…', 'El destino elige en'], en: ['CHOOSE A DOOR', 'Look at it for a moment, or tap it', 'Keep looking…', 'Fate chooses in'], ca: ['TRIA UNA PORTA', 'Mira-la un moment o toca-la', 'Continua mirant…', 'El destí tria en'] };
     const HUD = (() => { const mk = (w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const tx = new T.CanvasTexture(cv); tx.encoding = T.sRGBEncoding; tira.push(tx); const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); m.renderOrder = 997; m.visible = false; m.frustumCulled = false; C.add(m); return { cv, tx, m }; };
@@ -455,15 +457,15 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
 
     const M = { ctrl, dur: HM ? DURV : DUR, cfg: CFG, est, R, Z, CTX, HUB, FASE, get listo() { return listo; }, elige(k) { if (FASE.m === 'espera') elegir(k); },
       /* pruebas: irHall([vistas]) te deja parado en el centro del hall como si ya hubieras visitado esas fiestas; irLlega() te pone a la entrada del hall viniendo del túnel de la mansión */
-      irHall(v) { HUB.vistas = v || []; HUB.dentro = false; FASE.h = 0; aEspera(); donde(tt); }, irLlega(v) { HUB.vistas = v || []; HUB.dentro = false; aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, 3.6, 0, 0, 0, 1); donde(tt); },
+      irHall(v) { HUB.vistas = v || []; HUB.dentro = false; FASE.h = 0; aEspera(); donde(tt); }, irLlega(v) { HUB.vistas = v || []; HUB.dentro = false; llegada(3.6); donde(tt); },
       avanza(dt, Bm) { if (fin) return; if (!listo) return; tReloj += dt; const corre = !pausa && !acabado, dv = corre ? dt : 0; if (corre) { tt += dt; tVivo += dt; if (!HM && tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } if (HM) avanzaHub(dv); }
         flashTic(dt); donde(tt); const s = est.s, t = tReloj; HUD.tic();
         ryM.makeRotationY(-yaw); rzM.makeRotationZ(0); mr.copy(mt).multiply(rzM).multiply(ryM); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
         uCie.uT.value = t; uTh.value = t; uTv.value = tVivo; cielo.position.copy(posV); if (op.R) uPx.value = (op.R.xr && op.R.xr.isPresenting ? 1900 : op.R.domElement.height) * .62;
         if (Bm) bandas.set(Bm[0] || 0, Bm[1] || 0, Bm[2] || 0); else { const p = Math.exp(-((tt * 1.6) % 1) * 4); bandas.set(p * .7, .35 + .3 * Math.sin(tt * 3.1), .3 + .3 * Math.sin(tt * 5.3 + 1)); } uB.lerp(bandas, Math.min(1, dt * 12 + (dt ? 0 : 1)));
         /* mundo actual, niebla, cielo y luces */
-        const zl = HM && FASE.m !== 'ruta' ? ZLH : zonaDe(s), za = zl.z, a = za.amb, ci = cierre(); if (za !== zAct) { zAct = za; if (SN) SN.zona(za.id); } zonaM = za.id === 'cementerio' ? 'mansion' : za.id === 'puertas' ? 'hall' : za.id;
-        ZL.forEach(q => { q.z._v = false; }); if (HM && FASE.m !== 'ruta') Z.puertas._v = true; else { ZL.forEach(q => { if (s > q.s0 - 26 && s < q.s1 + 24) q.z._v = true; }); if (s > R.L - 26) ZL[0].z._v = true; } Object.keys(Z).forEach(k => { const z = Z[k]; if (z.vis !== z._v) { z.vis = z._v; z.g.visible = z._v; } });
+        const zl = HM && FASE.m !== 'ruta' ? (FASE.est ? ZL[0] : ZLH) : zonaDe(s), za = zl.z, a = za.amb, ci = cierre(); if (za !== zAct) { zAct = za; if (SN) SN.zona(za.id); } zonaM = za.id === 'cementerio' ? 'mansion' : za.id === 'puertas' ? 'hall' : za.id;
+        ZL.forEach(q => { q.z._v = false; }); if (HM && FASE.m !== 'ruta') { if (FASE.est) ZL[0].z._v = true; else Z.puertas._v = true; } else { ZL.forEach(q => { if (s > q.s0 - 15 && s < q.s1 + 24) q.z._v = true; }); if (s > R.L - 26) ZL[0].z._v = true; } Object.keys(Z).forEach(k => { const z = Z[k]; if (z.vis !== z._v) { z.vis = z._v; z.g.visible = z._v; } });
         const k = 1 - ci; cA.set(a.nb[0]).lerp(negro, ci * .92); S.fog.color.copy(cA).convertSRGBToLinear(); S.fog.near = mz(1.5, a.nb[1], k); S.fog.far = mz(9, a.nb[2], k); uNb.value.set(S.fog.near, S.fog.far, 0);
         uCie.uTop.value.set(a.cielo[0]).convertSRGBToLinear(); uCie.uHor.value.set(a.cielo[1]).convertSRGBToLinear(); uCie.uEst.value = a.es * k; uCie.uLun.value = a.lu * k; uCie.uOsc.value = k * k;
         HEMI.color.set(a.he[0]); HEMI.groundColor.set(a.he[1]); HEMI.intensity = a.he[2] * mz(.25, 1, k); SOL.color.set(a.so[0]); SOL.intensity = a.so[1] * k; SOL.position.copy(posV).add(v3.set(a.so[2], a.so[3], a.so[4]).multiplyScalar(40)); SOL.target.position.copy(posV); SOL.target.updateMatrixWorld();
@@ -491,7 +493,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
         PERG.tic(dt === 0 ? 1 : dv || 0, s); if (SN) { SN.tic(dv, corre ? est.v : 0, ci > .5, !!PERG.activo); } sAnt = s; },
       recentra(a) { yaw = a; },
       quita() { fin = true; if (elCv) { elCv.removeEventListener('pointerdown', elPd); elCv.removeEventListener('pointerup', elPu); } removeEventListener('keydown', elKd); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (VEH) try { VEH.userData.quita(); } catch (e) {}
-        S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); if (m.map) m.map.dispose(); if (m.normalMap) m.normalMap.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
+        S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); if (m.map) m.map.dispose(); if (m.normalMap) m.normalMap.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
 
     /* ---------- carga: modelos y escenas; mientras llegan no se enseña el mundo ni corre el reloj ---------- */
     cargaTodo().then(() => { if (fin) return; const ES2 = ORMUNDOS.holidayworld.escenas; ['base', 'mansion', 'cementerio', 'puertas', 'navidad', 'pascua', 'valentin', 'patricio', 'cosecha', 'fuegos'].forEach(n => { if (op.solo && n !== 'base' && op.solo.indexOf(n) < 0) return; try { if (ES2[n]) ES2[n](CTX); } catch (e) { console.error('HOLIDAY WORLD · escena ' + n, e); } }); try { if (ES2.fin) ES2.fin(CTX); } catch (e) { console.error('HOLIDAY WORLD · fin', e); }
