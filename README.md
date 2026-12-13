@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.47 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.49 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.47)
+## Cambios de la versión actual (v52.49)
 
-- OnRide MEVI SKY: quitado el audio de rodadura que llevaba personas hablando (era una grabación de cabina de avión); la rodadura vuelve a ser el rumor sintético.
+- Sala 3D: estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una), sin la cabecera con banda negra y logo (el título ya está en el header). Premium = las dos primeras filas de cada lado (10 + 10): viajes de ONRIDE LAB, SHRINK RALLY y títulos principales; debajo, el resto. Las filas de abajo quedan vacías porque la mesa las tapa. Mesa más estrecha (1,46 → 1,18 m) con casete, mando, lata y teléfono más juntos para tapar menos las carátulas; monitor y consola no cambian de tamaño.
+- (v52.47) OnRide MEVI SKY: quitado el audio de rodadura que llevaba personas hablando (era una grabación de cabina de avión); la rodadura vuelve a ser el rumor sintético.
 - MADMINE (v52.46): la carátula de la sala ya lleva el logotipo de acero con la «I» de dinamita (antes el de madera).
 
 - Mevi recomienda (v52.45): cuando recomienda un juego, su carátula aparece apoyada encima del monitor, junto al cubo de Rubik, con un destello mientras habla; al pulsarla se abre el juego. Ya no brilla la caja en la estantería, así que puede recomendar juegos que no estén en ella (puesto comodín). Arreglo: las chispas del destello daban error por un comentario mal cerrado.

@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.49
+- Sala 3D: estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una), sin la cabecera con banda negra y logo (el título ya está en el header). Premium = las dos primeras filas de cada lado (10 + 10): viajes de ONRIDE LAB, SHRINK RALLY y títulos principales; debajo, el resto. Las filas de abajo quedan vacías porque la mesa las tapa. Mesa más estrecha (1,46 → 1,18 m) con casete, mando, lata y teléfono más juntos para tapar menos las carátulas; monitor y consola no cambian de tamaño.
+
 ## v52.47
 - OnRide MEVI SKY: se cuela de menos gente. Se quita packs/onride/mevisky/musica/amb-rodadura.m4a (grabación de cabina de avión con pasajeros hablando, detectada en el espectrograma) y la rodadura usa solo el rumor sintético ya existente.
 
