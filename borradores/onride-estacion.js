@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '50.8', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
+  const VER = '52.0', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   let MEVI = null;   /* v50.7 · la Mevi sentada del viaje (la captura el envoltorio de ORMUNDOS.sientaMevi, abajo) */
   const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -619,10 +619,10 @@
       const L = mkLens(pts); return { pts, L, tW: L[L.length - 1] / V_MV }; }
     function toma(K) { const piv = K.m.piv; E.updateMatrixWorld(true); piv.updateMatrixWorld(true);
       K.H = {}; piv.traverse(b => { if (b.isBone) K.H[b.name.replace(/^mixamorig:?/, '')] = b; }); K.seat = K.rest.map(r => [r[0], r[0].quaternion.clone(), r[0].position.clone()]);
-      E.attach(piv); K.mando = true; AY.mando = K; AY.ges = ''; AY.tg = 0; AY.p0 = piv.position.clone(); AY.pm = { raiz: piv };
+      E.attach(piv); K.mando = true; AY.mando = K; AY.ges = ''; AY.tg = 0; AY.p0 = piv.position.clone(); K.sv = { p: piv.position.clone(), q: piv.quaternion.clone(), s: piv.scale.clone() }; AY.pm = { raiz: piv };
       const f = new T.Vector3(0, 0, 1).applyQuaternion(piv.quaternion); AY.myaw = Math.atan2(f.x, f.z); AY.mp = trayecto();
       if (window.ORDEBUG) console.log('EST Mevi toma', AY.p0.toArray().map(v => +v.toFixed(2)), 'camino', AY.mp.L[AY.mp.L.length - 1].toFixed(2)); }
-    function suelta() { const K = AY.mando; if (K) { K.mando = false; if (K.m.piv.parent === E && K.C.parent) K.C.add(K.m.piv); } AY.mando = null; AY.mp = null; AY.cph = null; AY.ges = ''; }
+    function suelta() { const K = AY.mando; if (K) { K.mando = false; if (K.m.piv.parent === E && K.C.parent) { K.C.add(K.m.piv); if (K.sv) { K.m.piv.position.copy(K.sv.p); K.m.piv.quaternion.copy(K.sv.q); K.m.piv.scale.copy(K.sv.s); } } if (K.seat) K.seat.forEach(r => { r[0].quaternion.copy(r[1]); r[0].position.copy(r[2]); }); } if (AY.bl) { AY.bl.g.visible = false; AY.bl.hilo.visible = false; } AY.mando = null; AY.mp = null; AY.cph = null; AY.ges = ''; }
     const gest = (n, dt) => { const K = AY.mando; if (!K) return; if (AY.ges !== n) { K.m.gesto(n); AY.ges = n; AY.tg = 0; } else { AY.tg += dt; if (n === 'andar' && AY.tg >= 1) { K.m.gesto('andar'); AY.tg = 0; } } };
     const OFR = () => P(a - .05, .95, ZD + .15);
     const tiempos = () => { const mp = AY.mp, uL = U_W0 + (mp ? mp.tW : 4), uG0 = uL + .6, uG1 = uG0 + 1.6; return { uL, uG0, uG1 }; };
@@ -723,13 +723,13 @@
     let W = nuevos.find(o => o.matrixAutoUpdate === false) || null, EST = null, k = 0, pre = true, pausa = false, yaw = 0, fin = false, err = false, pegado = false;
     const ctrl = new EventTarget();
     /* v50.9 · 'ended' espera a que acabe la secuencia de llegada (Mevi baja, el operador le da el globo): el botón «otra vez» y el crédito la tapaban a los 0,3 s */
-    let retiene = false, tRet = 0;
+    let retiene = false, tRet = 0, tmRet = 0;   /* v52.0 · tmRet: temporizador de reserva por si el anfitrión deja de llamar a avanza tras el 'ended' nativo */
     ['error', 'canplay', 'playing', 'play', 'pause', 'timeupdate'].forEach(ev => ic.addEventListener(ev, () => ctrl.dispatchEvent(new Event(ev))));
-    ic.addEventListener('ended', () => { if (EST && !err && !pre) { retiene = true; tRet = 0; } else ctrl.dispatchEvent(new Event('ended')); });
+    ic.addEventListener('ended', () => { if (EST && !err && !pre) { retiene = true; tRet = 0; clearTimeout(tmRet); tmRet = setTimeout(() => { if (retiene && !fin) { retiene = false; ctrl.dispatchEvent(new Event('ended')); } }, 26500); } else ctrl.dispatchEvent(new Event('ended')); });
     const relevo = () => { pre = false; if (EST) EST.fase('sale'); if (!pausa && ic.paused) ic.play(); };
     Object.defineProperties(ctrl, {
       paused: { get: () => pre ? pausa : ic.paused }, ended: { get: () => !pre && ic.ended && !retiene }, duration: { get: () => ic.duration }, readyState: { get: () => ic.readyState },
-      currentTime: { get: () => pre ? 0 : ic.currentTime, set: v => { retiene = false; if (v <= .05) { pre = !err; k = 0; ic.currentTime = 0; if (pre) { ic.pause(); if (EST) EST.fase('pre'); } } else { const eraPre = pre; pre = false; ic.currentTime = v; if (EST) EST.fase('fuera'); if (eraPre && !pausa && ic.paused) ic.play(); } } }   /* v47 · saltar fuera de la pre-estación deja el viaje andando (antes se quedaba en pausa) */
+      currentTime: { get: () => pre ? 0 : ic.currentTime, set: v => { retiene = false; clearTimeout(tmRet); if (v <= .05) { pre = !err; k = 0; ic.currentTime = 0; if (pre) { ic.pause(); if (EST) EST.fase('pre'); } } else { const eraPre = pre; pre = false; ic.currentTime = v; if (EST) EST.fase('fuera'); if (eraPre && !pausa && ic.paused) ic.play(); } } }   /* v47 · saltar fuera de la pre-estación deja el viaje andando (antes se quedaba en pausa) */
     });
     ctrl.play = () => { pausa = false; if (EST) EST.pausa(false); if (!pre || k >= PRE - espera) return ic.play(); return Promise.resolve(); };
     ctrl.pause = () => { pausa = true; if (EST) EST.pausa(true); ic.pause(); };
@@ -760,7 +760,7 @@
         else if (retiene) { retiene = false; ctrl.dispatchEvent(new Event('ended')); }
       } catch (e) { console.warn('OnRide estación', e); err = true; pre = false; try { if (EST) EST.quita(); } catch (e2) {} EST = null; if (!pausa && ic.paused) ic.play(); }
       return r; };
-    O.quita = function () { fin = true; try { if (EST) EST.quita(); } catch (e) {} return M.quita.apply(M, arguments); };
+    O.quita = function () { fin = true; clearTimeout(tmRet); MEVI = null; try { if (EST) EST.quita(); } catch (e) {} return M.quita.apply(M, arguments); };
     return O;
   }
   /* altura del andén cuando el viaje no la da: rayo hacia abajo a xMin+1 m del eje */
@@ -772,7 +772,7 @@
   if (window.ORMUSICA) ORMUSICA.filtro = (id, cfg) => { if (!TEMA[id] || !cfg || !Array.isArray(cfg.fx)) return cfg; cfg.fx = cfg.fx.filter(f => !/fx-(salida|llegada)\./.test(f.f || '')); return cfg; };
 
   const montaAntes = ORMUNDOS.monta;
-  ORMUNDOS.monta = (id, S, op) => { op = op || {}; const antes = new Set(S.children); const M = montaAntes(id, S, op);
+  ORMUNDOS.monta = (id, S, op) => { op = op || {}; MEVI = null; const antes = new Set(S.children); const M = montaAntes(id, S, op);
     if (!M || !TEMA[id] || op.sinEstacion || !M.ctrl) return M;
     try { return envuelve(id, M, S, op, S.children.filter(o => !antes.has(o))); } catch (e) { console.warn('OnRide estación', e); return M; } };
   /* v50.7 · captura de la Mevi sentada de cada viaje: ORMUNDOS.sientaMevi sigue igual, pero guarda su reposo y deja que la estación la tome al parar (K.mando) */

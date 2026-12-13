@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '49.5', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.0', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => { const f = () => (s = (s * 16807) % 2147483647) / 2147483647; f.g = () => s; f.p = v => { s = v; }; return f; };   /* g/p: guardar y devolver el estado, para añadir cosas sin mover el azar del resto */
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -761,7 +761,7 @@ void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 al=texture2D(u
     const texM = f => { const t = new T.TextureLoader().load(MODS + f); t.flipY = false; if (op.R) t.anisotropy = Math.min(4, op.R.capabilities.getMaxAnisotropy()); tira.push(t); return t; };
     const crudo = t => { if (t) { t.encoding = T.LinearEncoding; t.needsUpdate = true; tira.push(t); } return t; };
     const cargaLib = () => T.GLTFLoader ? Promise.resolve() : new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = raiz + 'lib/gltf.js'; sc.onload = ok; sc.onerror = () => ko(new Error('gltf.js')); document.head.appendChild(sc); });
-    const cargaMeshopt = () => window.MeshoptDecoder ? Promise.resolve() : new Promise(ok => { const sc = document.createElement('script'); sc.src = raiz + 'lib/meshopt.js'; sc.onload = sc.onerror = () => ok(); document.head.appendChild(sc); });   /* v50.6 · el robot riggeado y los clips de Mixamo van comprimidos con meshopt */
+    const cargaMeshopt = () => window.MeshoptDecoder ? Promise.resolve() : new Promise(ok => { const sc = document.createElement('script'); sc.src = raiz + 'lib/meshopt.js?v=' + VER; sc.onload = sc.onerror = () => ok(); document.head.appendChild(sc); });   /* v50.6 · el robot riggeado y los clips de Mixamo van comprimidos con meshopt */
     const glb = f => new Promise((ok, ko) => { const Ld = new T.GLTFLoader(); if (window.MeshoptDecoder && Ld.setMeshoptDecoder) Ld.setMeshoptDecoder(window.MeshoptDecoder); Ld.load(MODS + f, ok, undefined, ko); });
     const unaMalla = g => { let m = null; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh && !m) m = o; }); const G = m.geometry; G.applyMatrix4(m.matrixWorld); return m; };
 
@@ -1313,7 +1313,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
         if (SN) { const k = cl(est.v / 29, 0, 1), vivo = corre ? 1 : .3; SN.motor((.02 + .035 * k + Math.max(0, ac) * .004) * vivo, .8 + k * 1.5 + Math.max(0, ac) * .04); SN.viento(k * k * .11 * vivo, 500 + 900 * k); } },
       recentra(a) { yaw = a; },
       quita() { fin = true; try { [COR.mx].concat(GENTE.map(q => q.mx), (MOD.tib || []).map(q => q.mx)).forEach(m => { if (m) { m.stopAllAction(); m.uncacheRoot(m.getRoot()); } }); } catch (e) {} if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (VEH) try { VEH.userData.quita(); } catch (e) {}
-        S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
+        S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     const IR = inst(gRob, mSol, ROB.length, W), IB = inst(gBra, mSol, ROB.length * 2, W), cR = new T.Color(); ROB.forEach((r, k) => { IR.setColorAt(k, cR.set(r.c)); IB.setColorAt(k * 2, cR); IB.setColorAt(k * 2 + 1, cR); });
     reinicia(); M.avanza(0, null); return M; }
 

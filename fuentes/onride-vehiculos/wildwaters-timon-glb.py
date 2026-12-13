@@ -20,8 +20,9 @@ def stretch(pos):
     p[m,1]+=(y[m]+.5)*.4
     return p,m
 
-SRC=sys.argv[2] if len(sys.argv)>2 else '/home/user/msgame/packs/onride/vehiculos/wildwaters/vehiculo.glb'
-OUT=sys.argv[1] if len(sys.argv)>1 else WORK+'/new.glb'
+if len(sys.argv)<3: sys.exit('uso: wildwaters-timon-glb.py SALIDA.glb ENTRADA_vehiculo.glb')
+SRC=sys.argv[2]
+OUT=sys.argv[1]
 # islas del atlas (u0,v0,u1,v1)
 ISL0={'lona':(.4854,.4502,.4854,.4502)}
 ISL={k:(((v[0]+v[2])/2-.0004),((v[1]+v[3])/2-.0004),((v[0]+v[2])/2+.0004),((v[1]+v[3])/2+.0004)) for k,v in {'madera':(.0674,.0298,.0703,.0327),'oscura':(.3799,.0659,.3828,.0688),'laton':(.9678,.1299,.9707,.1328),'hierro':(.8936,.0098,.8960,.0122)}.items()}

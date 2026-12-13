@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '48.2', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.0', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -649,7 +649,7 @@
         if (SN) { SN.viento(enAire * .05 * vivo * cl(est.v / 14, 0, 1) + .004); SN.motor((.012 + .012 * (1 - enAire)) * (vivo ? 1 : .35), .75 + .3 * cl(est.v / 14, 0, 1)); } },
       recentra(a) { yaw = a; },
       quita() { fin = true; LT.quita(); LTB.quita(); if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
-        S.remove(W, C); S.background = fondoAntes || null; S.environment = envAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
+        S.remove(W, C); S.background = fondoAntes || null; S.environment = envAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     reinicia(); M.avanza(0, null); return M; }
 
   const montaAntes = ORMUNDOS.monta;

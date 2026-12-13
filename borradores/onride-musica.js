@@ -74,7 +74,8 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
   let VIVO = null;   /* el motor que está sonando (solo uno a la vez) */
 
-  const json = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  const VERM = '52.0';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
+  const json = u => fetch(u + (u.indexOf('?') < 0 ? '?v=' + VERM : '')).then(r => r.ok ? r.json() : null).catch(() => null);
   const BUF = new Map();
   function buffer(u) { if (!BUF.has(u)) BUF.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })
       .then(ab => new Promise((ok, ko) => { const p = ctx().decodeAudioData(ab, ok, ko); if (p && p.then) p.then(ok, ko); }))

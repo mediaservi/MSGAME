@@ -878,6 +878,6 @@ window.ORWILD_ESCENAS = function (c) {
   return {
     avanza(est, dt, t, tr, B) { for (let i = 0; i < ANI.length; i++) ANI[i](est, dt, t, tr, B); },
     reinicia(t) { REI.forEach(f => f(t)); },
-    quita() {}
+    quita() { window.ORWILD_PZ = window.ORWILD_FAUNA = window.ORWILD_HIL = null; }   /* v52.0 · sin globales colgando tras el viaje */
   };
 };

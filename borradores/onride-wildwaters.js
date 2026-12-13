@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '50.7', ID = 'wildwaters', TAU = Math.PI * 2;
+  const VER = '52.0', ID = 'wildwaters', TAU = Math.PI * 2;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const AG = .92;      /* altura de los ojos sobre el agua cuando la barca flota */
   const VIA = 1.25;    /* altura de los ojos sobre el raíl (convenio de los vehículos) */
@@ -181,7 +181,7 @@ void main(){vec4 wp=modelMatrix*vec4(position,1.);vP=(uInv*wp).xyz;vN=normal;vMx
 varying vec3 vP;varying vec3 vN;varying vec4 vMx;varying vec4 vF;varying vec3 vCam;
 ` + G_F + `
 void main(){vec3 n0=normalize(vN);vec2 uv=vP.xz;vec2 ur=abs(n0.x)>abs(n0.z)?vP.zy:vP.xy;float lejos=smoothstep(40.,160.,length(vP-vCam));
-vec2 uh=n0.y>.8?uv:ur;vec3 tw=pow(abs(n0),vec3(4.));tw/=tw.x+tw.y+tw.z;   /* v50.8 · roca y paredes en triplanar: sin vetas estiradas en los taludes */
+vec2 uh=n0.y>.8?uv:ur;vec3 tw=pow(abs(n0),vec3(4.));tw/=max(tw.x+tw.y+tw.z,1e-5);   /* v50.8 · roca y paredes en triplanar: sin vetas estiradas en los taludes */
 vec4 ar=texture2D(tAr1,uv*.33),ho=n0.y>.8?texture2D(tHo1,uv*.21):texture2D(tHo1,vP.zy*.21)*tw.x+texture2D(tHo1,vP.xz*.21)*tw.y+texture2D(tHo1,vP.xy*.21)*tw.z,mu=texture2D(tMu1,vP.zy*.13)*tw.x+texture2D(tMu1,vP.xz*.13)*tw.y+texture2D(tMu1,vP.xy*.13)*tw.z;
 vec4 ar2=texture2D(tAr2,uv*.33),ho2=texture2D(tHo2,uh*.21),mu2=texture2D(tMu2,ur*.13);float mac=texture2D(tHo2,uv*.013).a;
 float wA=smoothstep(.3,.7,vMx.r+(.5-ho2.a)*.5*(1.-lejos));float wR=max(smoothstep(.32,.68,vMx.g+(mu2.a-.5)*.6),smoothstep(.76,.56,n0.y))*(1.-wA);
@@ -474,11 +474,11 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
 
     /* --- registro de lo que se oculta cuando queda lejos (por celdas de terreno) --- */
     const VIS = [], HONDO = 46, porCerca = (a, b) => a.dq / (a.r * a.r) - b.dq / (b.r * b.r); let GRU = null;   /* { o, x, z, r, cueva } */
-    const pon = (o, x, z, r, cueva) => { try { const mm = new Error().stack.match(/escenas\.js[^\n]*?:(\d+):\d+/g); if (mm) o.userData.pon = mm.slice(0, 3).map(q => +/:(\d+):\d+$/.exec(q)[1]).join('/'); } catch (e) { } W.add(o); if (x !== undefined) VIS.push({ o, x, z, r: r || 30, cueva: cueva ? 1 : 0 }); return o; };
+    const pon = (o, x, z, r, cueva) => { if (window.ORDEBUG) try { const mm = new Error().stack.match(/escenas\.js[^\n]*?:(\d+):\d+/g); if (mm) o.userData.pon = mm.slice(0, 3).map(q => +/:(\d+):\d+$/.exec(q)[1]).join('/'); } catch (e) { } W.add(o); if (x !== undefined) VIS.push({ o, x, z, r: r || 30, cueva: cueva ? 1 : 0 }); return o; };
     const CELDA = 56; const v1 = V3(0, 0, 0), v2 = V3(0, 0, 0), qq = new T.Quaternion(), eu = new T.Euler(), m4 = new T.Matrix4(), colT = new T.Color();
     /* reparte una lista de [x, y, z, giro, azar] en mallas instanciadas por celda. fn(o) → { e, ey, rx, rz, dy }; color(o) → [r, g, b] */
     function siembraFija(lista, geo, mate, fn, color, cueva, alcance, celda, desde) { const por = new Map(), CE = celda || CELDA; lista.forEach(o => { const k = Math.floor(o[0] / CE) + ',' + Math.floor(o[2] / CE); if (!por.has(k)) por.set(k, []); por.get(k).push(o); });
-      por.forEach(ls => { const im = new T.InstancedMesh(geo, mate, ls.length); im.frustumCulled = false; let cx = 0, cz = 0; try { const mm = /escenas\.js[^\n]*?:(\d+):\d+/.exec(new Error().stack); if (mm) im.userData.src = +mm[1]; } catch (e) { }   /* v50.8 · línea de escenas que lo sembró (para suelo_todo.js) */
+      por.forEach(ls => { const im = new T.InstancedMesh(geo, mate, ls.length); im.frustumCulled = false; let cx = 0, cz = 0; if (window.ORDEBUG) try { const mm = /escenas\.js[^\n]*?:(\d+):\d+/.exec(new Error().stack); if (mm) im.userData.src = +mm[1]; } catch (e) { }   /* v50.8 · línea de escenas que lo sembró (para suelo_todo.js) */
         ls.forEach((o, i) => { const r = fn ? fn(o) : { e: 1 }; eu.set(r.rx || 0, o[3], r.rz || 0); qq.setFromEuler(eu); m4.compose(v1.set(o[0], o[1] + (r.dy || 0), o[2]), qq, v2.set(r.e, r.ey || r.e, r.ez || r.e)); im.setMatrixAt(i, m4); if (color) { const cc = color(o); im.setColorAt(i, colT.setRGB(cc[0], cc[1], cc[2])); } cx += o[0]; cz += o[2]; });
         cx /= ls.length; cz /= ls.length; let rad = 0; ls.forEach(o => { rad = Math.max(rad, Math.hypot(o[0] - cx, o[2] - cz)); }); im.instanceMatrix.needsUpdate = true; pon(im, cx, cz, rad + 14, cueva); if (alcance) VIS[VIS.length - 1].alc = alcance; if (desde) VIS[VIS.length - 1].min = desde; }); }
 
@@ -487,7 +487,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     const DIN = []; let DIN_TODO = false;
     function siembra(lista, geo, mate, fn, color, cueva, alcance, celda, desde, fundido) { if (cueva || !lista.length) return siembraFija(lista, geo, mate, fn, color, cueva, alcance, celda, desde);
       const n = lista.length; if (!geo.boundingSphere) geo.computeBoundingSphere(); const rb = geo.boundingSphere.radius + geo.boundingSphere.center.length(), im = new T.InstancedMesh(geo, mate, n), A = new Float32Array(n * 16), Rd = new Float32Array(n), Cc = color ? new Float32Array(n * 3) : null, Dn = new Float32Array(n), Dx = new Float32Array(n), Fu = new Float32Array(n);
-      try { const mm = /escenas\.js[^\n]*?:(\d+):\d+/.exec(new Error().stack); if (mm) im.userData.src = +mm[1]; } catch (e) { }
+      if (window.ORDEBUG) try { const mm = /escenas\.js[^\n]*?:(\d+):\d+/.exec(new Error().stack); if (mm) im.userData.src = +mm[1]; } catch (e) { }
       /* cada instancia puede traer su propio tramo (o.dn = desde, o.dx = hasta, o.fu = fundido) para juntar en una sola malla lo que antes eran varias */
       lista.forEach((o, i) => { const r = fn ? fn(o) : { e: 1 }; if (r.m) r.m.toArray(A, i * 16); else { eu.set(r.rx || 0, o[3], r.rz || 0); qq.setFromEuler(eu); m4.compose(v1.set(o[0], o[1] + (r.dy || 0), o[2]), qq, v2.set(r.e, r.ey || r.e, r.ez || r.e)); m4.toArray(A, i * 16); } Rd[i] = rb * Math.max(r.e, r.ey || r.e, r.ez || r.e);
         Dn[i] = o.dn !== undefined ? o.dn : desde || 0; Dx[i] = o.dx !== undefined ? o.dx : alcance || 330; Fu[i] = o.fu !== undefined ? o.fu : fundido || 0;
@@ -761,7 +761,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
     /* --- reloj del viaje (se maneja como un vídeo) --- */
     const ctrl = new EventTarget(); Object.defineProperties(ctrl, { paused: { get: () => pausa }, ended: { get: () => acabado }, duration: { get: () => DUR }, readyState: { get: () => listo ? 4 : 0 },
       currentTime: { get: () => tt, set: v => { tt = cl(v, 0, DUR); acabado = false; reinicia(); } } });
-    ctrl.play = () => { pausa = false; if (SN) SN.pausa(false); else SN = sonido(raiz + 'packs/onride/wildwaters/musica/amb-rodar.m4a' + q, raiz + 'packs/comun/fx/chapuzon.mp3'); return Promise.resolve(); };
+    ctrl.play = () => { pausa = false; if (SN) SN.pausa(false); else SN = sonido(raiz + 'packs/onride/wildwaters/musica/amb-rodar.m4a' + q, raiz + 'packs/comun/fx/chapuzon.mp3' + q); return Promise.resolve(); };
     ctrl.pause = () => { pausa = true; if (SN) SN.pausa(true); };
     function reinicia() { iEv = EV.findIndex(e => e.t > tt); if (iEv < 0) iEv = EV.length; iHito = HITOS.findIndex(h => h[0] > tt); if (iHito < 0) iHito = HITOS.length; PAR.limpia(); CHI.limpia(); GOT.a = 0; BOTE.t = 9; if (ESC && ESC.reinicia) ESC.reinicia(tt); est.zAnt = -1; }
 
@@ -826,7 +826,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       /* para la música y las pruebas: segundos del viaje en cada momento */
       tiempos() { const o = {}; [['rampa', 2.9], ['rio', 3.2], ['idolo', 6.6], ['cocodrilos', 8.8], ['cadena', 10.0], ['cima', 14.0], ['copas', 14.4], ['rapidos', 17.9], ['borde', 21.0], ['caida', 21.6], ['chapuzon', 23.75], ['laguna', 24.6], ['bahia', 26.6], ['galeon', 27.4], ['boca', 30.5], ['tesoro', 31.6], ['kraken', 32.7], ['salida', 34.7], ['velo', 35.3], ['llegada', 37.6]].forEach(q2 => { o[q2[0]] = Math.round(tK(q2[1]) * 10) / 10; }); o.dur = Math.round(DUR * 10) / 10; return o; },
       quita() { fin = true; if (GOT.m && GOT.m.parent) GOT.m.parent.remove(GOT.m); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (ESC && ESC.quita) try { ESC.quita(); } catch (e) {} if (VEH && VEH.userData.quita) try { VEH.userData.quita(); } catch (e) {}
-        S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); }));
+        S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); VIS.forEach(v => { if (v.ter) [v.ter.f, v.ter.c2, v.ter.c4].forEach(ix => { if (ix) { v.ter.g.setIndex(ix); v.ter.g.dispose(); } }); }); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); }));
         geos.forEach(g => { if (!ya.has(g)) g.dispose(); }); mats.forEach(m => { if (!ya.has(m)) m.dispose(); }); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     ctrl.play();
     return M; }

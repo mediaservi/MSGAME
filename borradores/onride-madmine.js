@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '50.8';
+  const VER = '52.0';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.1, delante: 1.7 };
@@ -438,7 +438,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         if (!st.enAsc) ruedas.forEach(o => { o.rotation.x -= st.v * dt / .2; }); if (vagon && vagon.userData.avanza) { vagon.userData.acelera(st.v); vagon.userData.avanza(dt, st.enAsc ? 0 : st.v); } M.st = st; },
       recentra(a) { yaw = a; },
       quita() { fin = true; if (MV) MV.quita(); if (SN) SN.para(); SN = null; try { if (volMus !== null && typeof menuAud !== 'undefined') menuAud.volume = volMus; } catch (e) {} if (ESC && ESC.quita) try { ESC.quita(); } catch (e) {}
-        if (vagon && vagon.userData.quita) vagon.userData.quita(); S.remove(W, C); S.fog = null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => m.dispose()); })); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); tira.forEach(x => x.dispose()); try { if (KL) KL.dispose(); if (rProp) rProp.dispose(); } catch (e) {} } };
+        if (vagon && vagon.userData.quita) vagon.userData.quita(); S.remove(W, C); S.fog = null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => m.dispose()); })); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); tira.forEach(x => x.dispose()); try { if (KL) KL.dispose(); if (rProp) rProp.dispose(); } catch (e) {} } };
     return M; }
 
   const montaAntes = ORMUNDOS.monta;
