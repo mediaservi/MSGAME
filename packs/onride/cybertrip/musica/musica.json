@@ -28,7 +28,7 @@
   {
    "f": "fx-noticia.m4a",
    "dur": 10.392,
-   "en": 0.3,
+   "en": 4.2,
    "vol": 0.45,
    "nota": "megafonía de la terminal"
   },
@@ -51,7 +51,7 @@
   {
    "f": "fx-ooh.m4a",
    "dur": 1.916,
-   "en": 43.4,
+   "en": 39.0,
    "vol": 0.5,
    "nota": "entras en el club"
   },
@@ -59,14 +59,14 @@
    "f": "fx-laserzap.m4a",
    "dur": 1.51,
    "o": "buzón FX",
-   "en": 45.2,
+   "en": 40.8,
    "vol": 0.3,
    "nota": "láseres del club"
   },
   {
    "f": "fx-pop.m4a",
    "dur": 0.104,
-   "en": 46.6,
+   "en": 42.2,
    "vol": 0.4,
    "nota": "confeti"
   },
@@ -74,19 +74,19 @@
    "f": "fx-laserzap.m4a",
    "dur": 1.51,
    "o": "buzón FX",
-   "en": 48.4,
+   "en": 44.0,
    "vol": 0.3
   },
   {
    "f": "fx-pop.m4a",
    "dur": 0.104,
-   "en": 49.6,
+   "en": 45.2,
    "vol": 0.4
   },
   {
    "f": "fx-carga.m4a",
    "dur": 4.388,
-   "en": 49.2,
+   "en": 44.8,
    "vol": 0.45,
    "o": "buzón FX",
    "nota": "carga del segundo lanzamiento (sale del club en 53,5)"
@@ -94,7 +94,7 @@
   {
    "f": "fx-whoosh.m4a",
    "dur": 1.757,
-   "en": 53.4,
+   "en": 49.0,
    "vol": 0.7,
    "o": "buzón FX",
    "nota": "segundo lanzamiento"
@@ -102,7 +102,7 @@
   {
    "f": "fx-whoosh.m4a",
    "dur": 1.757,
-   "en": 82.3,
+   "en": 72.7,
    "vol": 0.45,
    "o": "buzón FX",
    "nota": "entra en el megabloque"
@@ -110,14 +110,14 @@
   {
    "f": "fx-portal.m4a",
    "dur": 1.97,
-   "en": 119.6,
+   "en": 102.5,
    "vol": 0.6,
    "nota": "entra en el portal"
   },
   {
    "f": "fx-whoosh.m4a",
    "dur": 1.757,
-   "en": 126.5,
+   "en": 108.1,
    "vol": 0.7,
    "o": "buzón FX",
    "nota": "sale del ciberespacio"
@@ -125,35 +125,35 @@
   {
    "f": "fx-chapuzon.m4a",
    "dur": 0.65,
-   "en": 131.8,
+   "en": 112.3,
    "vol": 0.5,
    "nota": "salta un tiburón"
   },
   {
    "f": "fx-chapuzon.m4a",
    "dur": 0.65,
-   "en": 134.4,
+   "en": 114.4,
    "vol": 0.5,
    "nota": "salta un tiburón"
   },
   {
    "f": "fx-chapuzon.m4a",
    "dur": 0.65,
-   "en": 137.4,
+   "en": 116.8,
    "vol": 0.5,
    "nota": "salta un tiburón"
   },
   {
    "f": "fx-chapuzon.m4a",
    "dur": 0.65,
-   "en": 140.0,
+   "en": 118.9,
    "vol": 0.5,
    "nota": "salta un tiburón"
   },
   {
    "f": "../../fx/fx-frenos.m4a",
    "dur": 4.5,
-   "en": 185.5,
+   "en": 156.1,
    "vol": 0.4,
    "o": "buzón FX"
   },
@@ -174,8 +174,8 @@
    ],
    "f": "amb-club.m4a",
    "dur": 28.57,
-   "desde": 42.6,
-   "hasta": 54,
+   "desde": 38.2,
+   "hasta": 49.6,
    "vol": 0.75,
    "o": "buzón FX",
    "nota": "el club (Buzón FX)"
@@ -187,8 +187,8 @@
    ],
    "f": "amb-gentio.m4a",
    "dur": 10.5,
-   "desde": 58,
-   "hasta": 82.7,
+   "desde": 53.2,
+   "hasta": 73.0,
    "vol": 0.26,
    "nota": "plaza"
   },
@@ -199,8 +199,8 @@
    ],
    "f": "amb-recreativo.m4a",
    "dur": 28.0,
-   "desde": 83.5,
-   "hasta": 92,
+   "desde": 73.6,
+   "hasta": 80.4,
    "vol": 0.7,
    "o": "buzón FX",
    "nota": "recreativos del megabloque"
@@ -212,8 +212,8 @@
    ],
    "f": "amb-cocina.m4a",
    "dur": 39.15,
-   "desde": 88,
-   "hasta": 99,
+   "desde": 77.2,
+   "hasta": 86.0,
    "vol": 0.65,
    "o": "buzón FX",
    "nota": "casa de comidas del mercado"
@@ -226,7 +226,7 @@
    "f": "amb-ciudad.m4a",
    "dur": 57.0,
    "desde": 15.6,
-   "hasta": 43,
+   "hasta": 38.6,
    "vol": 0.5,
    "o": "buzón FX",
    "nota": "ciudad de noche"
@@ -238,8 +238,8 @@
    ],
    "f": "amb-ciudad.m4a",
    "dur": 57.0,
-   "desde": 54,
-   "hasta": 119.5,
+   "desde": 49.6,
+   "hasta": 102.5,
    "vol": 0.45,
    "o": "buzón FX"
   },
@@ -250,8 +250,8 @@
    ],
    "f": "amb-ciudad.m4a",
    "dur": 57.0,
-   "desde": 127,
-   "hasta": 186,
+   "desde": 108.5,
+   "hasta": 156.6,
    "vol": 0.5,
    "o": "buzón FX"
   },
@@ -262,8 +262,8 @@
    ],
    "f": "amb-neon.m4a",
    "dur": 7.05,
-   "desde": 22,
-   "hasta": 42.6,
+   "desde": 21.4,
+   "hasta": 38.2,
    "vol": 0.4,
    "o": "buzón FX",
    "nota": "zumbido de neón en la avenida"
@@ -275,8 +275,8 @@
    ],
    "f": "amb-neon.m4a",
    "dur": 7.05,
-   "desde": 55,
-   "hasta": 82.7,
+   "desde": 50.6,
+   "hasta": 73.0,
    "vol": 0.35,
    "o": "buzón FX"
   }
