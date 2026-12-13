@@ -21,11 +21,20 @@
         for (let j = 0; j < perfil.length - 1; j++) {
           let c = COL.bajo; if (j === 1 || j === 5 || j === 2 || j === 4) c = k ? COL.b1 : COL.b2; else if (j === 3) c = pie ? COL.suelo : COL.suelo2;
           quad(a, b, perfil[j], perfil[j + 1], c); }
-        if (Math.floor((a - s0) / 2) % 2 === 0) quad(a, b, [-.1, .012], [.1, .012], COL.punto);                                   /* línea de puntos: 2 m sí, 2 m no */
         if (Math.abs((a - s0) % 6) < PASO * .55) quad(a, a + .12, [-A + .42, .014], [A - .42, .014], COL.junta); }                /* junta entre piezas cada 6 m */
       [s0, s1].forEach((s, e) => { const d = e ? .001 : -.001; quad(s, s + d, [-A, -EP], [-A, H], COL.clip); quad(s, s + d, [A, -EP], [A, H], COL.clip); }); });   /* clips azules en los extremos */
+    G0.add(flechas(T, R, tramos));
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
     const me = new T.Mesh(g, std({ vertexColors: true, roughness: .34, envMapIntensity: .8, side: T.DoubleSide })); me.castShadow = me.receiveShadow = true; me.frustumCulled = false; G0.add(me); G0.userData.malla = me; return G0; }
+
+  /* ---------- señalización holograma: flechas gruesas semitransparentes que marcan el sentido, solo en un lateral cada vez (alternan cada 30 m) ---------- */
+  function flechas(T, R, tramos) { const pos = [], col = [], idx = [], v = new T.Vector3(), PF = [[0, 1.7], [1, .25], [1, -.55], [0, .85], [-1, -.55], [-1, .25]], TRI = [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], br = [1, .55, .3, .8, .3, .55];
+    let k = 0; tramos.forEach(([s0, s1]) => { for (let g = s0 + 14; g + 36 < s1 - 6; g += 70, k++) { const lado = k % 2 ? 1 : -1;
+      for (let c = 0; c < 6; c++) { const sc = g + c * 6, b = pos.length / 3, fa = c < 1 ? .55 : c > 4 ? .55 : 1;
+        PF.forEach((q, i) => { R.en(sc + q[1] * 1.5, lado * 1.05 + q[0] * .88, .07, v, true); pos.push(v.x, v.y, v.z); const m = br[i] * fa * .75; col.push(.1 + .2 * m, .75 + .25 * m, 1); });
+        TRI.forEach(t => idx.push(b + t[0], b + t[1], b + t[2])); } } });
+    const gm = new T.BufferGeometry(); gm.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); gm.setAttribute('color', new T.Float32BufferAttribute(col, 3)); gm.setIndex(idx);
+    const me = new T.Mesh(gm, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .8, depthWrite: false, side: T.DoubleSide })); me.frustumCulled = false; me.renderOrder = 2; return me; }
 
   /* s de un punto de la ruta (por su índice en def.ruta) */
   const sDeIdx = (R, k) => { const q = R.def.ruta[k]; let m = 1e18, b = 0; for (let i = 0; i < R.N; i++) { const d = (R.P[i].x - q[0]) ** 2 + (R.P[i].y - OJO - q[1]) ** 2 + (R.P[i].z - q[2]) ** 2; if (d < m) { m = d; b = i; } } return b * R.ds; };
