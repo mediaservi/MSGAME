@@ -724,7 +724,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       /* --- el decorado y la vida --- */
       M.suelo = suelo; M.revela = revelaTodo; M.PAR = PAR; const ctx = { T, W, C, R, K, V3, UG, TX, piezas, mat, objeto, hoja, siembra, pon, alcance: a => { VIS[VIS.length - 1].alc = a; }, luz, LUCES, PAR, CHI, salpica, suelo, sombra, marDe, TG: () => TG, mezcla: (x, z) => { const i = cl(Math.round((x - X0) / PASO), 0, NX), j = cl(Math.round((z - Z0) / PASO), 0, NZ), k = (j * (NX + 1) + i) * 4; return [MX[k] / 255, MX[k + 1] / 255, MX[k + 2] / 255]; }, campo: CAMPO, al, sK, tK, fbm, vn, semilla, rejilla, fusion, bola, lienzo, tira, geos, mats, cl, ss, mz, AG, VIA, ALTO, MES, CAB, RUTA, G_V, G_F, CIELO_F, SOLC, AMB, mMadera, mHierro, mGruta, pCae, AGUAS, raiz, sonido: () => SN, estado: () => est, mevi: () => MV, BLANCO };
       ESC = window.ORWILD_ESCENAS(ctx);
-      if (window.ORWILD_CUEVA_LISTA) await window.ORWILD_CUEVA_LISTA;   /* v53.0 · esqueletos y capitán cargados antes de salir: nada aparece de golpe */
+      if (window.ORWILD_CUEVA_LISTA) { let to = 0; try { await Promise.race([Promise.resolve(window.ORWILD_CUEVA_LISTA), new Promise(r => { to = setTimeout(() => { console.warn('WILD WATERS · la cueva tarda más de 8 s en cargar (red lenta): el viaje sale sin esperar a los esqueletos'); r(); }, 8000); })]); } catch (e) { console.warn('WILD WATERS · cueva', e); } finally { clearTimeout(to); } }   /* esqueletos y capitán cargados antes de salir (nada aparece de golpe), pero sin colgar el viaje si la red no responde */
       if (fin) return;
 
       /* --- ahora sí, el relieve y el agua de abajo, por trozos (solo se dibujan los que se ven) --- */
@@ -772,17 +772,16 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         if (!m.isShaderMaterial || (m.vertexShader !== OBJ_V && m.vertexShader !== FOL_V) || df.ONDA || df.RIO || df.ADITIVA || o.renderOrder > 1) return; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingSphere || g.boundingSphere.radius > 250) return;
         if (!g.userData.recortado) { g.boundingSphere.radius += 4; g.userData.recortado = 1; } o.frustumCulled = true; });
       if (op.R && op.cam && window.ORWILD_CUEVA_H) try { window.ORWILD_CUEVA_H.compila(op.R, op.cam); } catch (e) { console.warn('WILD WATERS · compila', e); } window.ORWILD_CUEVA_H = null;   /* v53.0 · sombreados de la cueva compilados de antemano */
-      /* v52.31 · PRECALENTADO: antes de la salida se compilan los shaders y se suben a la GPU las mallas y texturas de todo lo que hay en la escena (se pinta una vez en un blanco de 16 × 16 con todo visible), para que el decorado de la estación y del canal no dé tirones ni «aparezca» al pasar */
-      try { const R_ = op.R; if (R_ && R_.compile && R_.setRenderTarget && !(R_.xr && R_.xr.isPresenting)) { const t0 = performance.now(), ocu = []; W.traverse(o => { if (!o.visible) ocu.push(o); o.visible = true; }); const wv = W.visible, cv = C.visible; W.visible = C.visible = true;
-          W.traverse(o => { if (!o.material) return; [].concat(o.material).forEach(m => { if (m.uniforms) for (const k in m.uniforms) { const v = m.uniforms[k].value; if (v && v.isTexture && v.image && R_.initTexture) R_.initTexture(v); } }); });
-          const rt = new T.WebGLRenderTarget(16, 16), rtA = R_.getRenderTarget(); R_.compile(S, op.cam); R_.setRenderTarget(rt); R_.render(S, op.cam); R_.setRenderTarget(rtA); rt.dispose();
-          ocu.forEach(o => { o.visible = false; }); W.visible = wv; C.visible = cv; M.tPrecalienta = Math.round(performance.now() - t0); } } catch (e) { console.warn('WILD WATERS precalentado', e); }
-      /* v52.5 · precarga contra la aparición brusca: se compilan los sombreadores y se suben a la GPU geometrías, instancias y texturas con TODO visible, dibujando una vez en un blanco diminuto; después cada fotograma decide qué se ve */
-      if (op.R && op.cam && !(op.R.xr && op.R.xr.isPresenting)) try { const R0 = op.R, gu = [], di = DIN.map(d => d.im.count); W.visible = C.visible = true;
-        W.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) { gu.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; } }); DIN.forEach(d => { d.im.instanceMatrix.array.set(d.A); if (d.Cc) d.im.instanceColor.array.set(d.Cc); d.im.count = d.n; d.im.instanceMatrix.needsUpdate = true; if (d.im.instanceColor) d.im.instanceColor.needsUpdate = true; });
-        const rt = new T.WebGLRenderTarget(8, 8), rtAnt = R0.getRenderTarget(); R0.setRenderTarget(rt); R0.compile(S, op.cam); R0.render(S, op.cam); R0.setRenderTarget(rtAnt); rt.dispose();
-        gu.forEach(g => { g[0].visible = g[1]; g[0].frustumCulled = g[2]; }); DIN.forEach((d, i) => { d.im.count = di[i]; d.ok = false; });
-      } catch (e) { console.warn('WILD WATERS precarga', e); }
+      /* PRECALENTADO (v52.31 + v52.5 fundidos en un solo pase): antes de la salida se compilan los sombreadores y se suben a la GPU mallas, instancias y texturas con TODO visible (se pinta una vez en un blanco de 8 × 8); después cada fotograma decide qué se ve.
+         Todo lo que se toca (visibilidad, recortes, instancias, blanco de pintura) se restaura en el finally aunque falle la compilación. */
+      { const R0 = op.R; if (R0 && op.cam && R0.compile && R0.setRenderTarget && !(R0.xr && R0.xr.isPresenting)) { const t0 = performance.now(), ocu = [], gu = [], di = DIN.map(d => d.im.count), wv = W.visible, cv = C.visible, rtAnt = R0.getRenderTarget(); let rt = null;
+          try { W.visible = C.visible = true;
+            W.traverse(o => { if (!o.visible) ocu.push(o); o.visible = true; if (o.isMesh || o.isPoints || o.isLine) { gu.push([o, o.frustumCulled]); o.frustumCulled = false; }
+              if (o.material) [].concat(o.material).forEach(m => { if (m.uniforms) for (const k in m.uniforms) { const v = m.uniforms[k].value; if (v && v.isTexture && v.image && R0.initTexture) R0.initTexture(v); } }); });
+            DIN.forEach(d => { d.im.instanceMatrix.array.set(d.A); if (d.Cc) d.im.instanceColor.array.set(d.Cc); d.im.count = d.n; d.im.instanceMatrix.needsUpdate = true; if (d.im.instanceColor) d.im.instanceColor.needsUpdate = true; });
+            rt = new T.WebGLRenderTarget(8, 8); R0.compile(S, op.cam); R0.setRenderTarget(rt); R0.render(S, op.cam); M.tPrecalienta = Math.round(performance.now() - t0);
+          } catch (e) { console.warn('WILD WATERS precalentado', e); }
+          finally { try { R0.setRenderTarget(rtAnt); } catch (e) { } if (rt) rt.dispose(); gu.forEach(g => { g[0].frustumCulled = g[1]; }); ocu.forEach(o => { o.visible = false; }); W.visible = wv; C.visible = cv; DIN.forEach((d, i) => { d.im.count = di[i]; d.ok = false; }); } } }
       W.visible = C.visible = true; listo = true; reinicia(); ctrl.dispatchEvent(new Event('canplay')); M.avanza(0, null);
     })().catch(e => { console.error('WILD WATERS', e); ctrl.dispatchEvent(new Event('error')); });
 
