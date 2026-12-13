@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.7
+- **HOLIDAY WORLD (BETA)**: las seis puertas del salón están **cerradas**, de madera con el nombre y el emblema de la fiesta tallados; se abren hacia dentro al elegirla. En pantalla plana la cámara del salón mira algo hacia arriba para leer los rótulos (en gafas manda la cabeza). Quedan solo las calabazas del arco de entrada.
+
 ## v52.6
 PUNTERÍA HAUNTED y ZOMBIELAND: los relámpagos tenían destello pero ningún sonido; ahora cada uno lleva un trueno sintetizado (chasquido y rumor grave), con el volumen de los efectos del juego.
 
