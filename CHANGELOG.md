@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.56
+- **HOLIDAY WORLD (BETA)**: arreglos de la revisión: la puerta visitada se cierra al volver por el ascensor, la parada del pergamino tiene tope y se corrige la URL de las escenas.
+
 ## v52.55
 - CYBERTRIP · montaje de drones: en la bajada, ~1.300 luces forman en el cielo una esfera, una doble hélice y un cubo (con transformación), se funden en el dragón, que zigzaguea hacia ti; 4,4 s antes del club se separa en drones de colores que suben y se pierden en el cielo. Dragón más grande y puntos más visibles
 
