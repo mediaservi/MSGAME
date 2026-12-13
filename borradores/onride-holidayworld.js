@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.54', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.56', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: ID, espera: 5, OJO: 1.45, GALIBO: { lado: 1.25, alto: 2.3 } };
@@ -246,7 +246,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     function cargaTodo() { return carga(raiz, 'lib/meshopt.js', () => window.MeshoptDecoder).catch(() => {}).then(() => carga(raiz, 'lib/gltf.js', () => T.GLTFLoader && T.SkeletonUtils)).then(() => { const L = new T.GLTFLoader(); if (window.MeshoptDecoder && L.setMeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
       const glb = f => new Promise((ok, ko) => L.load(PK + f + q, ok, undefined, ko));
       const gl2 = u => new Promise(ok => L.load(raiz + u + q, ok, undefined, () => { console.warn('HOLIDAY WORLD · falta', u); ok(null); }));
-      return Promise.all([Promise.all([gl2('packs/wonderwalk/mixamo-clips.glb'), gl2('packs/comun/mevi/mevi.glb')].concat(TIPOS.map(n => gl2(MODS[n][0])))), glb('atrezo-mansion.glb'), glb('atrezo-fiestas.glb'), carga(raiz, 'borradores/' + (op.escenas || 'onride-holidayworld-escenas.js?v=' + VER) + q, () => ORMUNDOS.holidayworld.escenas)]); }).then(r => { if (fin) return;
+      return Promise.all([Promise.all([gl2('packs/wonderwalk/mixamo-clips.glb'), gl2('packs/comun/mevi/mevi.glb')].concat(TIPOS.map(n => gl2(MODS[n][0])))), glb('atrezo-mansion.glb'), glb('atrezo-fiestas.glb'), carga(raiz, 'borradores/' + (op.escenas || 'onride-holidayworld-escenas.js') + q, () => ORMUNDOS.holidayworld.escenas)]); }).then(r => { if (fin) return;
       const P0 = r[0]; [P0[0], P0[1]].forEach(g => { if (g) g.animations.forEach(c => { if (!CLIPS[c.name]) CLIPS[c.name] = c; }); });
       /* un molde por personaje: escala a su altura, pies en el suelo y las animaciones con la cadera a su medida */
       TIPOS.forEach((n, i) => { const gl = P0[2 + i]; if (!gl) return; const sc = gl.scene; sc.updateMatrixWorld(true); const bx = new T.Box3().setFromObject(sc), k = MODS[n][1] / Math.max(.01, bx.max.y - bx.min.y), hue = {}; let hips = null, tri = 0;
@@ -439,7 +439,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     function mirada() { const c = op.R && op.R.xr && op.R.xr.isPresenting ? op.R.xr.getCamera() : op.cam; if (!c) return false; c.updateMatrixWorld(true); gz.set(0, 0, -1).transformDirection(c.matrixWorld); c.getWorldPosition(gp); return true; }
     function hover() { if (!mirada()) return -1; gw.copy(gz).transformDirection(mr); const az = Math.atan2(gw.z, gw.x); let b = -1; for (let k = 0; k < MUNDOS.length; k++) if (HUB.vistas.indexOf(k) < 0 && Math.abs(angd(az - HALL.ang(k))) < .2 && gw.y > -.5 && gw.y < .8) b = k; return b; }
     /* v50.8 · al visitar la última fiesta el caldero no vuelve al hall: llega a la ESTACIÓN (donde empezó el viaje: x = 0, z = 0, mirando a −z) para que el operador ayude a bajar a Mevi */
-    function llegada(v0) { if (HUB.vistas.length < MUNDOS.length) { aBaja(); return; } if (HUB.vistas.length >= MUNDOS.length) { aLibre('llega', 0, 10, 0, 0, 3.6, 0, -Math.PI / 2, -Math.PI / 2, 1); FASE.est = true; } else aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, v0, 0, 0, 0, 1); }
+    function llegada(v0) { HUB.elegida = -1; if (HUB.vistas.length < MUNDOS.length) { aBaja(); return; } if (HUB.vistas.length >= MUNDOS.length) { aLibre('llega', 0, 10, 0, 0, 3.6, 0, -Math.PI / 2, -Math.PI / 2, 1); FASE.est = true; } else aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, v0, 0, 0, 0, 1); }
     function avanzaHub(dv) { const f = FASE; f.resto = null;
       if (f.m === 'ruta') { f.tb += dv; const sN = R.sDe(f.tb); if (HUB.dentro) f.resto = (f.sFin - sN) / Math.max(.8, est.v || 2);
         if (sN >= f.sFin - .001) { if (!HUB.dentro) aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, 3.6, 0, 0, 0, 1); else { HUB.dentro = false; flash.material.color.set(HALL.neutro); llegada(4); } } }
@@ -447,7 +447,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
         if (f.t >= f.T) { f.y = 0; if (SN) SN.golpe(); aLibre('llega', ASC.x, ASC.z, HALL.x, HALL.z, 2.6, 0, Math.PI, Math.PI, 3); } }
       else if (f.m === 'libre') { f.t += dv; const T2 = f.T, u0 = Math.min(f.t, T2), sg = f.v0 * u0 + (f.v1 - f.v0) * u0 * u0 / (2 * T2), u = f.d ? sg / f.d : 1; f.x = mz(f.x0, f.x1, u); f.z = mz(f.z0, f.z1, u); f.v = f.v0 + (f.v1 - f.v0) * u0 / T2; f.h = f.h0 + angd(f.h1 - f.h0) * ss(0, f.th, f.t);
         if (f.tipo === 'sale') f.resto = Math.max(0, T2 - f.t);
-        if (f.t >= T2 && f.tipo === 'camina') { const p = HUB.puertas[HUB.elegida], fi = FIESTAS.filter(q => q.id === MUNDOS[HUB.elegida].id)[0], q = pT(p, 18), Ld = PERG.L, dv0 = SN && fi ? SN.durVoz(fi.id, Ld) : 0; aLibre('lee', q.x, q.z, q.x, q.z, 0, 0, p.a, p.a, 1); FASE.T = Math.max(9, (dv0 || 12) + 1.6); FASE.fi = fi; if (fi) PERG.abre(fi); }
+        if (f.t >= T2 && f.tipo === 'camina') { const p = HUB.puertas[HUB.elegida], fi = FIESTAS.filter(q => q.id === MUNDOS[HUB.elegida].id)[0], q = pT(p, 18), Ld = PERG.L, dv0 = SN && fi ? SN.durVoz(fi.id, Ld) : 0; aLibre('lee', q.x, q.z, q.x, q.z, 0, 0, p.a, p.a, 1); FASE.T = Math.min(40, Math.max(9, (dv0 || 12) + 1.6)); FASE.fi = fi; if (fi) PERG.abre(fi); }
         else if (f.t >= T2 && f.tipo === 'lee') { PERG.cierra(false); const p = HUB.puertas[HUB.elegida], a = pT(p, 18); aLibre('sale', a.x, a.z, p.x, p.z, .3, 5, p.a, p.a, 1); }
         else if (f.t >= T2) { if (f.tipo === 'sale') { HUB.dentro = true; const m = MUNDOS[HUB.elegida]; aRuta(R.sK(m.en), R.sK(m.fin) - .3); } else if (HUB.vistas.length >= MUNDOS.length) { f.m = 'fin'; f.t = 0; } else aEspera(); } }
       else if (f.m === 'espera') { f.t += dv; HUB.resta -= dv; if (HUB.resta > HALL.espera && !HUB.demo) f.h += dv * TAU / 18; const nv = HUB.demo ? -1 : hover(); if (nv >= 0 && nv === HUB.hover) HUB.dwell += dv; else { HUB.dwell = 0; HUB.hover = nv; }
