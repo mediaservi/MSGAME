@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '50.7';
+  const VER = '50.8';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.1, delante: 1.7 };
@@ -165,8 +165,8 @@
   function monta(S, op) { op = op || {}; const T = THREE, raiz = op.raiz || '../', B = raiz + 'packs/onride/madmine/', q = '?v=' + VER;
     const K = h => { const c = new T.Color(h); return T.sRGBEncoding ? c.convertSRGBToLinear() : c; };
     const W = new T.Group(); W.matrixAutoUpdate = false; W.visible = false; S.add(W); const C = new T.Group(); C.visible = false; S.add(C);   /* ocultos mientras carga */
-    const NIEB = { ext: K(0xc9d3dc), mina: K(0x160d15), cav: K(0x0a1630) }, colF = new T.Color();
-    S.background = NIEB.ext.clone(); S.fog = new T.FogExp2(NIEB.ext.clone(), .0035);
+    const NIEB = { ext: K(0xd6c9bd), mina: K(0x160d15), cav: K(0x0a1630) }, colF = new T.Color();
+    S.background = NIEB.ext.clone(); S.fog = new T.FogExp2(NIEB.ext.clone(), .0026);
     const TL = new T.TextureLoader(), texs = [], tira = [], mats = [], geos = [];
     let R = null, PR = null, listo = false, fin = false, t = 0, pausa = true, yaw = 0, MV = null, SN = null, volMus = null, ESC = null;
     let wExt = 1, wCav = 0; const lamparas = [], animas = [], tramos = [], trozos = [];
@@ -213,7 +213,7 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
     /* ---------- la vagoneta (la de VULKAN), con banco, barra para agarrarse y el asiento desplazado: tú a la derecha, Mevi a la izquierda ---------- */
     const foco = new T.SpotLight(K(0xffd2a0), 0, 60, .6, .7, 1.2); foco.position.set(.5 - OX, -.44, -1.1); foco.target.position.set(-OX + .1, -1.2, -14); C.add(foco, foco.target);
     const carro = new T.Group(); carro.position.x = -OX; C.add(carro); let ruedas = [], vagon = null;
-    let CAD = null, dCad = 0; const GAN = hazGancho(T, .06 - OJO, new T.MeshStandardMaterial({ color: K(0x35353a), metalness: .75, roughness: .42 }), geos); carro.add(GAN); mats.push(GAN.material);
+    let CAD = null, dCad = 0; const GAN = hazGancho(T, .06 - OJO, new T.MeshStandardMaterial({ color: K(0x4a3426), metalness: .35, roughness: .75 }), geos); carro.add(GAN); mats.push(GAN.material);
     const mViga = std('banco', { cart: 1, suelta: 1 }), mHierro = ilum(new T.MeshStandardMaterial({ color: K(0x5a5350), roughness: .5, metalness: .85 }), { cart: 1 });
     const Y0 = -.84, BAR = { y: -.43, z: -.36 }, BANCO = { y: Y0 + .13, z0: .08, z1: .42 }, ALZA = .2;
     { const a = hazAcum(T), h = hazAcum(T);
@@ -309,7 +309,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
 
       /* ---------- vía: raíles con perfil, traviesas, balasto, caballetes y la cadena de la subida ---------- */
       const s_ = i => i * R.paso, sinVia = i => R.sinVia(s_(i));
-      const mRail = ilum(new T.MeshStandardMaterial({ vertexColors: true, roughness: .58, metalness: .55 }))   /* hierro oxidado con el canto de rodadura pulido */, mTrav = std('viga'), mGrava = std('grava', { color: K(0xb8a898) });
+      const mRail = ilum(new T.MeshStandardMaterial({ vertexColors: true, roughness: .58, metalness: .55 }))   /* hierro oxidado con el canto de rodadura pulido */, mTrav = std('viga'), mGrava = std('grava', { color: K(0xe6b896) }); mGrava.vertexColors = true;
       const lzDe = i => [R.cielo[i] === undefined ? 1 : R.cielo[i], R.sombra[i] === undefined ? 1 : R.sombra[i], R.zona[i] === 3 ? 1 : 0];
       const railGeo = lado => { const pos = [], uv = [], idx = [], lz = [], col = [], prof = [[-.04, 0], [.04, 0], [.022, .095], [.042, .1], [.036, .14], [-.036, .14], [-.042, .1], [-.022, .095]], OX1 = K(0x6e3a24), OX2 = K(0x4a2a1e), PUL = K(0x86705c); let tramo = 0;
         for (let i = 0; i < N; i++) { if (sinVia(i)) { tramo = 0; continue; } const c = P[i].clone().addScaledVector(R.L[i], lado * .55), base = pos.length / 3, l = lzDe(i);
@@ -325,24 +325,24 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         trav.count = k; g.setAttribute('aLuz', new T.InstancedBufferAttribute(lz, 3)); trav.frustumCulled = false; trav.userData.via = 1; W.add(trav); }
       /* v50.7 · cadena de la subida: viga central con cremallera de trinquete, eslabones que avanzan a la velocidad de la subida (InstancedMesh) y enganche bajo la vagoneta */
       { const a = Math.round(E.cadena.a / R.paso), b = Math.round(E.cadena.b / R.paso), fr = []; for (let i = a - 2; i <= b + 2; i++) { const im = cl(i, 0, N - 1); fr.push({ p: P[im].clone().addScaledVector(R.U[im], .06), f: R.F[im].clone(), u: R.U[im].clone() }); }
-        CAD = hazCadena(T, fr, R.paso, ilum(new T.MeshStandardMaterial({ color: K(0x5c5c66), metalness: .7, roughness: .5 }), { luz: [1, 1, 0] }), ilum(new T.MeshStandardMaterial({ color: K(0x8a8a98), metalness: .8, roughness: .42 }), { luz: [1, 1, 0] }), geos);
+        CAD = hazCadena(T, fr, R.paso, ilum(new T.MeshStandardMaterial({ color: K(0x4a392f), metalness: .4, roughness: .72 }), { luz: [1, 1, 0] }), ilum(new T.MeshStandardMaterial({ color: K(0x7a5640), metalness: .45, roughness: .66 }), { luz: [1, 1, 0] }), geos);
         CAD.add(W); CAD.s0 = (a - 2) * R.paso; CAD.s1 = (b + 2) * R.paso; CAD.sg = a * R.paso; CAD.sh = b * R.paso; }
       /* balasto donde el suelo queda cerca, caballetes donde queda lejos (si no cruzan otro tramo de vía) y ménsulas a la pared en el pozo */
-      { const pos = [], uv = [], idx = [], lz = [], aV = hazAcum(T), POZ = props.pozo, cab = new T.Vector3(), pie = new T.Vector3(), pr = new T.Vector3();
+      { const pos = [], uv = [], idx = [], lz = [], col = [], aV = hazAcum(T), POZ = props.pozo, cab = new T.Vector3(), pie = new T.Vector3(), pr = new T.Vector3();
         const libre = (a, b, i, ex) => { const n = Math.max(4, Math.ceil(a.distanceTo(b) / .3)); ex = ex === undefined ? 30 : ex; for (let k = 0; k <= n; k++) { pr.lerpVectors(a, b, k / n); if (R.galibo(pr, .2, [i - ex, i + ex])) return false; } return true; }; let ult = -9;
         props.suelo.forEach((gy, j) => { const i = j * 6; if (gy === null || i >= N || sinVia(i)) return; const p = P[i], z = R.zona[i], suelo = z === 3 ? Math.max(gy, R.mar - 3) : gy, h = p.y - .2 - suelo, ld = R.L[i].clone().setY(0).normalize(), l = lzDe(i);
           if (z === 2 && POZ) {       /* pozo: una viga hasta la pared y su jabalcón */
             if (j % 2) return; const out = new T.Vector3(p.x - POZ[0], 0, p.z - POZ[1]), r = out.length(); out.normalize(); const baja = .46 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35, pared = p.clone().addScaledVector(out, 17.2 - r).setY(p.y - baja), a0 = p.clone().addScaledVector(out, -1.0).setY(p.y - baja);
             if (libre(a0, pared, i, -1) && libre(p.clone().addScaledVector(out, .4).setY(p.y - baja - .12), pared.clone().setY(p.y - 3.4), i, -1)) { aV.viga(a0, pared, .24, .24, 1); aV.viga(p.clone().addScaledVector(out, .4).setY(p.y - baja - .12), pared.clone().setY(p.y - 3.4), .2, .2, 1); } return; }
           if (h < 1.5) {              /* balasto: un lomo de grava desde las traviesas hasta el suelo */
-            if (z === 3 || h < -.6) return; const hh = Math.max(.12, h + .25), b0 = pos.length / 3; [[-1.05, 0], [1.05, 0], [1.05 + hh * 1.1, -hh], [-1.05 - hh * 1.1, -hh]].forEach(([x, y], k) => { const v = p.clone().addScaledVector(ld, x); v.y += y - .13; pos.push(v.x, v.y, v.z); uv.push(x * .5, i * R.paso * .5 + (k > 1 ? .37 : 0)); lz.push(l[0], l[1], l[2]); });
+            if (z === 3 || h < -.6) return; const hh = Math.max(.12, h + .25), b0 = pos.length / 3; [[-1.05, 0], [1.05, 0], [1.05 + hh * 1.8, -hh - .1], [-1.05 - hh * 1.8, -hh - .1]].forEach(([x, y], k) => { const v = p.clone().addScaledVector(ld, x); v.y += y - .13; pos.push(v.x, v.y, v.z); col.push(1, k > 1 ? .68 : .9, k > 1 ? .52 : .8); uv.push(x * .5, i * R.paso * .5 + (k > 1 ? .37 : 0)); lz.push(l[0], l[1], l[2]); });
             if (ult === j - 1) { const a = b0 - 4; idx.push(a, a + 1, b0, a + 1, b0 + 1, b0, a + 1, a + 2, b0 + 1, a + 2, b0 + 2, b0 + 1, a + 3, a, b0 + 3, a, b0, b0 + 3); } ult = j; return; }
           if (j % 2 || R.sinVia(s_(i) + 9) || R.sinVia(s_(i) - 9)) return;          /* caballetes cada 6 m: dos pies abiertos, riostras en aspa y travesaños */
           const top = p.clone(); top.y -= .46 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35; let hecho = false;
           [-1, 1].forEach(s => { cab.copy(top).addScaledVector(ld, s * .78); pie.copy(top).addScaledVector(ld, s * (.78 + h * .09)); pie.y = suelo - .3; if (!libre(cab, pie, i)) return; aV.viga(cab, pie, .26, .26, 1); hecho = true; });
           if (hecho) { aV.viga(top.clone().addScaledVector(ld, -1.05), top.clone().addScaledVector(ld, 1.05), .22, .26, 1); for (let y = 3.2; y < h - .6; y += 3.6) { const a = top.clone().addScaledVector(ld, -(.78 + y * .09) - .12), b = top.clone().addScaledVector(ld, .78 + y * .09 + .12); a.y -= y; b.y -= y; if (libre(a, b, i)) aV.viga(a, b, .16, .2, 1);
               const c = top.clone().addScaledVector(ld, -(.78 + (y - 3.2) * .09)), d = top.clone().addScaledVector(ld, .78 + y * .09); c.y -= y - 3.2 + .3; d.y -= y; if (libre(c, d, i)) aV.viga(c, d, .12, .16, 1); } } });
-        const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aLuz', new T.Float32BufferAttribute(lz, 3)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g);
+        const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aLuz', new T.Float32BufferAttribute(lz, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g);
         const bal = new T.Mesh(g, mGrava); bal.frustumCulled = false; bal.userData.via = 1; W.add(bal);
         const cabs = aV.malla(std('viga', { luz: [.8, .8, .25] })); cabs.frustumCulled = false; geos.push(cabs.geometry); W.add(cabs); W.userData.caballetes = cabs; }
 
@@ -399,7 +399,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         const ext = st.z === 0 || st.z === 5; wExt += ((ext ? 1 : 0) - wExt) * Math.min(1, dt * 1.6); wCav += ((st.z === 3 ? 1 : 0) - wCav) * Math.min(1, dt * .9); st.wExt = wExt; st.wCav = wCav;
         const lc = lerp(R.cielo[st.lo] === undefined ? wExt : R.cielo[st.lo], R.cielo[st.lo + 1] === undefined ? wExt : R.cielo[st.lo + 1], st.f), ls = lerp(R.sombra[st.lo] === undefined ? wExt : R.sombra[st.lo], R.sombra[st.lo + 1] === undefined ? wExt : R.sombra[st.lo + 1], st.f);
         UL.uLuzC.value.set(lc, ls, wCav); st.cielo = lc; const luzF = cl(Math.max(lc * 1.6, wExt), 0, 1);
-        colF.copy(NIEB.mina).lerp(NIEB.cav, wCav).lerp(NIEB.ext, luzF); S.fog.color.copy(colF); S.background.copy(colF); S.fog.density = .0035 * luzF + (1 - luzF) * (.026 * (1 - wCav) + .009 * wCav);
+        colF.copy(NIEB.mina).lerp(NIEB.cav, wCav).lerp(NIEB.ext, luzF); S.fog.color.copy(colF); S.background.copy(colF); S.fog.density = .0026 * luzF + (1 - luzF) * (.026 * (1 - wCav) + .009 * wCav);
         foco.intensity = 2.4 * (1 - luzF); if (vagon && vagon.userData.luz) vagon.userData.luz.intensity = 1.1 * (1 - luzF);
         if (W.userData.cielo) { W.userData.cielo.position.copy(st.pos); W.userData.cielo.visible = luzF > .01 && (st.s < E.portal.b + 40 || st.s > E.ascensor.b - 40); }
         /* qué se dibuja: trozos del terreno y tramos del decorado cerca de la vagoneta */
