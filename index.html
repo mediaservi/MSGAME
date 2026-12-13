@@ -4046,8 +4046,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       document.querySelector('#hudOverlay main').classList.toggle('nopip', !pipOn);
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
-
-    const APP_VERSION = '52.48';
+    const APP_VERSION = '52.53';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -11059,16 +11058,14 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       const capsule = (r, len) => { const g = new T.CapsuleGeometry(r, len, 6, 14); g.rotateX(-Math.PI / 2); g.translate(0, 0, -len / 2); return g; };   // de la articulación hacia -Z
 
       /* ---------- muebles del videoclub ---------- */
-      const BOX = { w: .21, h: .3, d: .05 }, slots = [], SH = { k: 1.12, x: 1.37, y: .09, z: .05, r: .75 };
+      const BOX = { w: .21, h: .3, d: .05 }, slots = [], SH = { k: .88, x: 1.32, y: .09, z: .05, r: .75 };
       function frame(g, W, H, D) { const wm = M.wood, t = .028;
         inkm(new T.BoxGeometry(t, H, D), wm, -W / 2 + t / 2, H / 2, D / 2, g); inkm(new T.BoxGeometry(t, H, D), wm, W / 2 - t / 2, H / 2, D / 2, g);
-        mesh(new T.BoxGeometry(W, H, .012), M.woodIn, 0, H / 2, .006, g); inkm(new T.BoxGeometry(W + .02, .03, D + .03), wm, 0, H + .015, D / 2 + .005, g);
-        inkm(new T.BoxGeometry(W, .13, .02), wm, 0, H - .065, D + .002, g); }
+        mesh(new T.BoxGeometry(W, H, .012), M.woodIn, 0, H / 2, .006, g); inkm(new T.BoxGeometry(W + .02, .03, D + .03), wm, 0, H + .015, D / 2 + .005, g); }   /* v52.45 · sin cabecera con banda negra y logo: el título ya está en el header, todo es estantería */
       function unitF(W, H, D, side, rows) {   // expositor: baldas con las cajas de frente y la etiqueta de cada juego; el rótulo de arriba lleva el logo
         const g = new T.Group(); frame(g, W, H, D); const t = .028, IW = W - 2 * t;
-        const signT = ctex(decal((x, w, h) => { const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a1250'); gr.addColorStop(1, '#0b0618'); x.fillStyle = gr; x.fillRect(0, 0, w, h); logoMs(x, w / 2, h / 2, h * .82); }, 1024, 112)), sd = toon({ color: 0x1a0d33 });
-        inkm(new T.BoxGeometry(W - .04, .11, .016), [sd, sd, sd, sd, toon({ map: signT, emissive: 0xffffff, emissiveMap: signT, ei: .35, ht: .4, spec: .4 }), sd], 0, H - .065, D + .02, g);
-        rows.forEach((cells, r) => { const y = .06 + (rows.length - 1 - r) * .31; inkm(new T.BoxGeometry(IW, .016, .1), M.wood, 0, y, D - .06, g); inkm(new T.BoxGeometry(IW, .03, .014), M.wood, 0, y + .011, D - .006, g);
+        inkm(new T.BoxGeometry(IW, .15, D - .03), M.wood, 0, .075, (D - .03) / 2 + .02, g);   /* v52.51 · zócalo de la misma madera maciza que la estantería (v52.50: marrón plano) en la base: ninguna carátula a media altura */
+        rows.forEach((cells, r) => { const y = .16 + (rows.length - 1 - r) * .34; inkm(new T.BoxGeometry(IW, .016, .1), M.wood, 0, y, D - .06, g); inkm(new T.BoxGeometry(IW, .03, .014), M.wood, 0, y + .011, D - .006, g);
           const n = cells.length, gap = (IW - n * BOX.w) / (n + 1), X = k => -IW / 2 + gap + BOX.w / 2 + k * (BOX.w + gap);
           const gk = q => q[0] === 'race' || q[0] === 'onride' ? q[0] + q[1] : q[0];   /* v18.53 · CITY RUNNER y DUSTY RUN, cada uno con su etiqueta */
           for (let a = 0; a < n;) { if (cells[a][0] === '-') { a++; continue; } let b = a; while (b + 1 < n && gk(cells[b + 1]) === gk(cells[a])) b++; const tw = Math.min(.3, (b - a + 1) * (BOX.w + gap) - gap - .012);   // v8.5 · una etiqueta por juego dentro de la balda
@@ -11502,7 +11499,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       function mvBaraja(k, n, occ) { let B = MV_BAR[k]; if (!B || B.n !== n) { let rec = []; try { rec = JSON.parse(localStorage.getItem('ms_mevi_' + k) || '[]').filter(i => i >= 0 && i < n); } catch (e) {} const d = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const r = Math.floor(Math.random() * (i + 1)); [d[i], d[r]] = [d[r], d[i]]; } B = MV_BAR[k] = { n, d: d.filter(i => !rec.includes(i)).concat(rec), rec, visto: -1 }; }
         const i = B.d[((occ % n) + n) % n]; if (occ !== B.visto) { B.visto = occ; B.rec = B.rec.filter(x => x !== i).concat(i).slice(-Math.max(1, Math.floor(n * .6))); try { localStorage.setItem('ms_mevi_' + k, JSON.stringify(B.rec)); } catch (e) {} } return i; }
       const TAB = { g: null, key: '' };
-      const MV_TX = .6, MV_TZ = .46, MV_TY = .7645, MV_FZ = 1.38, MV_K = .86, MV_BORDE = .22;   /* v36.1 · en la esquina, algo más pequeña y pegada al borde para no tapar los cartuchos (MV_K: escala base · MV_BORDE: cuánto entra desde el borde) */   // dónde se asoma detrás de la mesa (a los lados de la tele) y el borde de delante del tablero
+      const MV_TX = .47, MV_TZ = .46, MV_TY = .7645, MV_FZ = 1.38, MV_K = .86, MV_BORDE = .22;   /* v36.1 · en la esquina, algo más pequeña y pegada al borde para no tapar los cartuchos (MV_K: escala base · MV_BORDE: cuánto entra desde el borde) */   // dónde se asoma detrás de la mesa (a los lados de la tele) y el borde de delante del tablero
       function mvP(x, y, z, vw, vh) { const v = V3().set(x, y, z).project(CAM); return [v.x * vw / 2, v.y * vh / 2]; }
       function mvSitio(k, vw, vh, s0) { const sbT = (mvP(MV_TX, 1.22, MV_TZ, vw, vh)[1] - mvP(MV_TX, 0, MV_TZ, vw, vh)[1]) / .93, sf = Math.min(s0 * 1.08, Math.max(s0 * .8, sbT * 1.15)) * MV_K;   /* v36.1 · UNA escala base para Mevi delante (entrada, paseo, centro y esquinas): solo cambia de tamaño si cambia de verdad de profundidad (asomada detrás de la mesa) */   /* v18.19 · delante (en las esquinas) siempre más grande que asomada detrás de la mesa: la perspectiva manda */
         if (k === 'trasI' || k === 'trasD') { const sd = k === 'trasI' ? -1 : 1, pie = mvP(sd * MV_TX, 0, MV_TZ, vw, vh), cab = mvP(sd * MV_TX, 1.22, MV_TZ, vw, vh), lin = mvP(sd * MV_TX, MV_TY, MV_FZ, vw, vh)[1], s = Math.min((cab[1] - pie[1]) / .93, sf / 1.15), alto = Math.max(0, (cab[1] - pie[1]) / .93 - s) * .55, y = pie[1] - .06 * s + alto;   /* detrás nunca más grande que delante; si se encoge, sube un poco para seguir asomando por encima del tablero */
@@ -11669,7 +11666,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       const cajaDe = g => CV.find(z => z.g === g && INST.cov[z.i] && cvUnico(z)) || CV.find(z => z.g === g && INST.cov[z.i]);   /* v39.3 · la caja que agrupa el juego (PALOTERAPIA, PUNTERÍA, ENCESTA), no la de un escenario puesta de relleno en la estantería */
       async function build() {
         S = new T.Scene(); S.background = new T.Color(0x120a14); CAM = new T.PerspectiveCamera(46, 1, .09, 40); fxInit(); await logosCarga();
-        M.wood = toon({ map: ctex(wood('#dc9150', '#9a5a2a', '#f6c48a')), spec: .22, shin: 14 }); M.woodIn = toon({ map: ctex(wood('#c27a3c', '#84491f', '#e1a466'), [1, 2]), spec: .1, shin: 10 }); M.woodDk = toon({ color: 0x9a5f2e, spec: .15, shin: 14 });
+        M.wood = toon({ map: ctex(wood('#dc9150', '#9a5a2a', '#f6c48a')), spec: .22, shin: 14 }); M.woodIn = toon({ map: ctex(wood('#a85f2a', '#6a3815', '#c98a4c'), [1, 2]), spec: .1, shin: 10 }); M.woodDk = toon({ color: 0x9a5f2e, spec: .15, shin: 14 });
         M.table = toon({ map: ctex(wood('#6f2f1d', '#38130a', '#9c4b2e', 5)), spec: .6, shin: 26 }); M.tableLeg = toon({ map: ctex(wood('#5a2516', '#2c0e07', '#7e3a23')), spec: .4, shin: 22 });   // v9.1 · caoba oscuro
         M.plastic = toon({ color: 0x4a4e58, spec: .7, shin: 34, rim: .4 }); M.plasticLt = toon({ color: 0x666b78, spec: .7, shin: 34 }); M.plasticDk = toon({ color: 0x1f2027, spec: .7, shin: 40, rim: .3 }); M.black = toon({ color: 0x17161d, spec: .9, shin: 46, rim: .3 });
         M.tvBody = toon({ color: 0x9a9da2, spec: .6, shin: 28, rim: .4 }); M.tvBody2 = toon({ color: 0x8b8e93, spec: .6, shin: 30 }); M.chrome = toon({ color: 0xaab0bd, spec: 1.2, shin: 60, rim: .5 }); M.inkB = new T.MeshBasicMaterial({ color: INK });
@@ -11687,12 +11684,14 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
         for (const c of CV) { const cc = coverCanvas(c, arts[c.i]), tx = ctex(cc); MAT.cover[c.i] = toon({ map: tx, emissive: 0xffffff, emissiveMap: tx, ei: .3, spec: .8, shin: 70, ht: .45 }); ST.thumbs[c.i] = cc; }
         // un solo mueble a cada lado, girado hacia la cámara para ver bien cada carátula
         // v12.31 · 32 huecos y 22 carátulas distintas: cada una va en uno de los 22 huecos que se ven enteros desde la cámara de la sala; las 10 repetidas, solo donde tapan Mevi (en su esquina), el radiocasete, la lámpara, la lata o la mesa
-        const F = (gm, vs) => vs.map(v => [gm, v]), LADO = {   /* v52.44 · REPARTO PREMIUM (Josep 13-12): las dos primeras filas de cada estantería (I1–I8, D1–D8) = los títulos principales y más trabajados; el resto, debajo. Posiciones FAKE (tapadas por la mesa, el teléfono o Mevi): I13, I15, I16, D13, D14; ahí caben repetidos u otra cosa. ['-'] = balda vacía */
-          '-1': [[['onride', 'volcan'], ['onride', 'madmine'], ['onride', 'wildwaters'], ['onride', 'cybertrip']],
-          [['onride', 'mevisky'], ['onride', 'holidayworld'], ['onride', 'microcoaster'], ['onride']], [['burbujas'], ['diana'], ['golf'], ['pared']], [['-'], ['traca'], ['-'], ['-']]],
-          '1': [[['meviland'], ['walk'], ['verdad'], ['ekchuah']], [['shoot', 'hits'], ['hit', 'hits'], ['hoop', 'mix'], ['wheel']],    [['runas'], ['bowl'], ['duck'], ['paint']], [['race', 'dirty'], ['-'], ['osaka'], ['race', 'runner']]] };
+        const F = (gm, vs) => vs.map(v => [gm, v]), LADO = {   /* v52.45 · estanterías de 5 filas × 5 columnas (Josep 13-12). PREMIUM = las dos primeras filas de cada lado (10 + 10); debajo, el resto. ['-'] = balda vacía; las posiciones tapadas por la mesa, el teléfono o Mevi las detecta tapados() */
+          '-1': [[['onride', 'volcan'], ['onride', 'madmine'], ['onride', 'wildwaters'], ['onride', 'cybertrip'], ['onride', 'mevisky']],
+          [['onride', 'holidayworld'], ['onride', 'microcoaster'], ['onride'], ['burbujas'], ['diana']],
+          [['traca'], ['runas'], ['bowl'], ['duck'], ['paint']], [['-'], ['-'], ['-'], ['-'], ['-']], [['-'], ['-'], ['-'], ['-'], ['-']]],
+          '1': [[['meviland'], ['walk'], ['verdad'], ['ekchuah'], ['shoot', 'hits']], [['hit', 'hits'], ['hoop', 'mix'], ['wheel'], ['golf'], ['pared']],
+          [['race', 'runner'], ['race', 'dirty'], ['osaka'], ['-'], ['-']], [['-'], ['-'], ['-'], ['-'], ['-']], [['-'], ['-'], ['-'], ['-'], ['-']]] };
         // v8.5 · girados hacia la cámara y enteros en pantalla, de pie sobre un zócalo
-        [-1, 1].forEach(s2 => { const u = unitF(1.16, 1.47, .42, s2, LADO[s2]); u.scale.setScalar(SH.k); u.position.set(s2 * SH.x, SH.y, SH.z); u.rotation.y = -s2 * SH.r; u.userData.noTap = true; inkm(new T.BoxGeometry(1.08, SH.y / SH.k, .34), toon({ color: 0x2a180f }), 0, -SH.y / SH.k / 2, .2, u); S.add(u); });
+        [-1, 1].forEach(s2 => { const u = unitF(1.4, 1.9, .42, s2, LADO[s2]); u.scale.setScalar(SH.k); u.position.set(s2 * SH.x, SH.y, SH.z); u.rotation.y = -s2 * SH.r; u.userData.noTap = true; inkm(new T.BoxGeometry(1.32, SH.y / SH.k, .34), toon({ color: 0x2a180f }), 0, -SH.y / SH.k / 2, .2, u); S.add(u); });
         // cajas en el expositor: cada una es un punto para elegir (mando de la tele, teclado, ratón y dedo)
         const covG = new T.PlaneGeometry(BOX.w, BOX.h), bodG = smoothN(new T.BoxGeometry(BOX.w, BOX.h, BOX.d)), dummy = new T.Object3D(); S.updateMatrixWorld(true);
         const byC = CV.map(() => []); slots.forEach(q => byC[q.c].push(q));
@@ -11703,10 +11702,10 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
         const hull = new T.InstancedMesh(bodG, FX.inkM, slots.length); hull.instanceMatrix = INST.body.instanceMatrix; hull.frustumCulled = false; hull.raycast = () => {}; hull.userData.noTap = true; S.add(hull);
         ST.hl = glow(0xffd23f, .55, 0, 0, 0, .5); ST.hl.visible = false;
         // mesa de madera con patas torneadas, la consola, el mando y la tele
-        const tz = .95, TY = .7645; inkm(rbox(1.46, .045, .86, .012), M.table, 0, TY - .0225, tz, null);
-        [[0, .385, 1.32, .025], [0, -.385, 1.32, .025]].forEach(([x, z, w, d]) => inkm(new T.BoxGeometry(w, .07, d), M.tableLeg, x, TY - .08, tz + z, null)); [-1, 1].forEach(s => inkm(new T.BoxGeometry(.025, .07, .74), M.tableLeg, s * .67, TY - .08, tz, null));
+        const tz = .95, TY = .7645; inkm(rbox(1.18, .045, .86, .012), M.table, 0, TY - .0225, tz, null);
+        [[0, .385, 1.04, .025], [0, -.385, 1.04, .025]].forEach(([x, z, w, d]) => inkm(new T.BoxGeometry(w, .07, d), M.tableLeg, x, TY - .08, tz + z, null)); [-1, 1].forEach(s => inkm(new T.BoxGeometry(.025, .07, .74), M.tableLeg, s * .53, TY - .08, tz, null));
         const legG = new T.LatheGeometry([[0, 0], [.024, 0], [.027, .014], [.02, .034], [.017, .2], [.023, .36], [.027, .42], [.02, .48], [.018, .6], [.03, .62], [.03, .72], [0, .72]].map(([r, y]) => new T.Vector2(r, y)), 18);
-        [[-.64, -.35], [.64, -.35], [-.64, .35], [.64, .35]].forEach(([x, z]) => inkm(legG, M.tableLeg, x, 0, tz + z, null)); inkm(rbox(1.3, .022, .68, .006), M.tableLeg, 0, .16, tz, null);
+        [[-.51, -.35], [.51, -.35], [-.51, .35], [.51, .35]].forEach(([x, z]) => inkm(legG, M.tableLeg, x, 0, tz + z, null)); inkm(rbox(1.04, .022, .68, .006), M.tableLeg, 0, .16, tz, null);   /* v52.45 · mesa más estrecha (1,46 → 1,18 m) para tapar menos las carátulas; objetos más juntos */
         /* v41.3 · un taburete de madera detrás de cada lado de la mesa: Mevi se sube a él para asomarse, y por el hueco de debajo del tablero se le ven las piernas apoyadas en él (su altura la fija mvTab para que llegue justo a sus pies en cada pantalla) */
         TAB.g = [-1, 1].map(sd => { const g = new T.Group(); g.position.set(sd * MV_TX, 0, MV_TZ); g.rotation.y = sd * .12; S.add(g); const top = inkm(rbox(.25, .03, .2, .01), M.table, 0, .2, 0, g), pat = [], trav = [];
           [[-.1, -.075], [.1, -.075], [-.1, .075], [.1, .075]].forEach(([x, z]) => pat.push(inkm(new T.BoxGeometry(.026, 1, .026), M.tableLeg, x, .1, z, g)));
@@ -11714,16 +11713,16 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
           return { sd, k: sd < 0 ? 'trasI' : 'trasD', g, set(h) { g.visible = h > .03; if (!g.visible) return; const l = h - .03; top.position.y = h - .015; pat.forEach(m => { m.scale.y = l; m.position.y = l / 2; }); trav.forEach(m => { m.position.y = l * .35; }); } }; });
         const bodyM = M.black; [[-.4, 3, 0], [-.18, 16, .4], [.28, 12, -.3]].forEach(([x, c, rz], i) => { const b2 = inkm(bodG, bodyM, x, .196, tz - .04 + i * .06, null); b2.rotation.set(-Math.PI / 2, 0, rz); plane(BOX.w, BOX.h, MAT.cover[c], 0, 0, BOX.d / 2 + .0006, b2); });
         
-        const canT = ctex(canCanvas()), cm = toon({ map: canT, spec: 1, shin: 40, rim: .4 }), lidM = toon({ color: 0xc9cdd6, spec: 1.1, shin: 50 }); const can = new T.Group(); can.position.set(.62, TY, tz - .1); S.add(can);   // v8.6 · lata con su forma: base, cuerpo impreso, hombro, aro y anilla, y la luz de un cilindro
+        const canT = ctex(canCanvas()), cm = toon({ map: canT, spec: 1, shin: 40, rim: .4 }), lidM = toon({ color: 0xc9cdd6, spec: 1.1, shin: 50 }); const can = new T.Group(); can.position.set(.5, TY, tz - .1); S.add(can);   // v8.6 · lata con su forma: base, cuerpo impreso, hombro, aro y anilla, y la luz de un cilindro
         const canB = inkm(new T.CylinderGeometry(.033, .033, .098, 32, 1, true), cm, 0, .057, 0, can); canB.rotation.y = -Math.PI / 2 - .47;
         const canV = toon({ color: 0x0f8f3a, spec: 1, shin: 40, rim: .4 }); inkm(new T.CylinderGeometry(.033, .0285, .008, 32, 1), canV, 0, .004, 0, can); inkm(new T.CylinderGeometry(.0275, .033, .012, 32, 1), canV, 0, .112, 0, can);
         inkm(new T.CylinderGeometry(.0282, .0275, .004, 32, 1), lidM, 0, .12, 0, can); mesh(new T.CylinderGeometry(.0255, .0255, .001, 28), toon({ color: 0xaeb3bd, spec: 1.2, shin: 60 }), 0, .1205, 0, can, false); const tab = mesh(new T.BoxGeometry(.011, .0012, .017), lidM, 0, .1222, .004, can, false); tab.rotation.y = .5;
         const luzT = ctex(canLuz()), canL = mesh(new T.CylinderGeometry(.0342, .0342, .098, 32, 1, true), new T.MeshBasicMaterial({ map: luzT, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }), 0, .057, 0, can, false); canL.rotation.y = Math.PI - .31; canL.renderOrder = 2;
         try { await Promise.race([equipoGlb(), new Promise((ok, ko) => setTimeout(ko, 15000))]); EQ.ok = !!EQ.m.cart; } catch (e) { EQ.ok = false; }   /* v13.1 · el cartucho de Meshy; si no llega a tiempo, el de antes */
         if (EQ.ok) Object.assign(CT, { grip: .0377, top: .0481, ins: .0168, ev: [-.047, .047, -.048, .048, .006] });
-        buildTV(new T.Vector3(0, TY, tz - .17)); buildConsole(new T.Vector3(0, TY, tz + .24)); buildPad(new T.Vector3(-.42, TY, tz + .3), .3); buildTel(new T.Vector3(.56, TY, tz + .3), -.42);
-        buildLava(new T.Vector3(.39, TY, tz - .1), .8); buildWalkman(new T.Vector3(-.54, TY, tz + .13), .42); buildCubo(new T.Vector3(-.2, TY + .587, tz + .01), .5); buildRec(new T.Vector3(.02, TY + .587, tz + .012));
-        const BCP = { x: -.585, z: .31, ia: 0, ry: -.22 };   /* v12.80 · tumbada sobre la mesa con la tapa hacia arriba, delante del walkman: de pie no era natural y, tumbada al fondo, la cámara la veía de canto */
+        buildTV(new T.Vector3(0, TY, tz - .17)); buildConsole(new T.Vector3(0, TY, tz + .24)); buildPad(new T.Vector3(-.37, TY, tz + .3), .3); buildTel(new T.Vector3(.46, TY, tz + .3), -.42);
+        buildLava(new T.Vector3(.39, TY, tz - .1), .8); buildWalkman(new T.Vector3(-.47, TY, tz + .13), .42); buildCubo(new T.Vector3(-.2, TY + .587, tz + .01), .5); buildRec(new T.Vector3(.02, TY + .587, tz + .012));
+        const BCP = { x: -.5, z: .31, ia: 0, ry: -.22 };   /* v12.80 · tumbada sobre la mesa con la tapa hacia arriba, delante del walkman: de pie no era natural y, tumbada al fondo, la cámara la veía de canto */
         try { const bt = ctex(await bitclaudCover()), CW = .112, CH = .0704, CD = .018, ia = BCP.ia, bc = inkm(rbox(CW, CH, CD, .003), M.black, BCP.x, TY + CH / 2 * Math.sin(ia) + CD / 2 * Math.cos(ia), tz + BCP.z, null); bc.rotation.set(-Math.PI / 2 + ia, BCP.ry, 0, 'YXZ'); const ca = plane(CW - .005, CH - .005, toon({ map: bt, emissive: 0xffffff, emissiveMap: bt, ei: .3, spec: .8, shin: 70, ht: .45 }), 0, 0, CD / 2 + .0006, bc); if (ca) { ca.userData = { id: 'bitclaud', w: CW - .005, h: CH - .005 }; CON.bitclaud = ca; } ST.bitclaud = bc; } catch (e) { console.warn('BITCLAUD', e); }   /* v12.46 · del tamaño de una funda de casete (como la cinta del walkman) y con su propia zona para tocarla */   /* v12.44 · BITCLAUD, tumbada con la tapa hacia arriba, detrás y al lado del walkman */   // v8.6 · la lámpara, verde, en el hueco de la mesa entre el monitor y la estantería; el cubo, encima del monitor; el walkman, al otro lado
         // luces: principal cálida con sombras duras, fluorescentes, contraluces de neón y relleno frío
         S.add(new T.HemisphereLight(0xfff1e6, 0x3a2752, .36));

@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.53
+- Sala 3D (aprobado por Josep): estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una) sin la cabecera con banda negra, empezando más arriba y con más aire entre baldas; zócalo y baldas de la misma madera maciza; mesa más estrecha (misma consola y monitor) para tapar menos carátulas. Es el contenido de beta v52.49–v52.52 salvo la caja de cartón con el cartucho de Mevi, que sigue en pruebas.
+
 ## v52.48
 - Integración beta → main (auditoría de pérdidas 13-12). Main se había quedado atrás: lo publicado en beta desde la v52.3 no estaba en la web pública. Ahora main = beta + el workflow de Pages, salvo lo retenido abajo. Entra en main: **MADMINE** (v52.7–52.17: música sobre los FX, explosión con fuego/humo/BOOM, monstruo marino suave, pistoleros del Oeste, topos armados y balas furtivas, cadenas bajas, topos sonoros, raíl apoyado, mecha); **CYBERTRIP** (v52.8–52.19: moto «fluosh» con los audios de Josep, flechas holograma, pirotecnia, cuadro de mandos, dragón de drones, escolta en formación, +25 % de velocidad, lluvia y persecución); **HOLIDAY WORLD** (v52.2–52.20: música del hall y los pasillos, ascensor de Leonardo, puertas cerradas con nombre tallado, cámara más alta, jaula del ascensor más ancha); cuenta atrás del semáforo (`fx-cuenta.m4a`); y el monitor de WONDERWALK con el cartucho recomendado (v52.41–52.46).
 - Retenido en beta hasta que Josep lo oiga: voz de Mevi en LETRA A LETRA, LA CLAVE y EL GRAN SHOW (v52.15, 1.380 audios) y voces provisionales de las 8 fiestas de Cataluña de HOLIDAY WORLD (v52.22). No se pierden: siguen en beta.

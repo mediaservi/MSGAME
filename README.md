@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.48 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.53 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,11 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.48)
-- Integración beta → main (v52.48): MADMINE (pistoleros, topos armados, monstruo suave, explosión y disparos con eco), CYBERTRIP (moto, persecución, dragón de drones), HOLIDAY WORLD (música, ascensor, puertas con nombre) y la cuenta atrás del semáforo vuelven a estar en la web pública. Las voces nuevas de los concursos y de las fiestas de Cataluña esperan en beta a que Josep las oiga.
+## Cambios de la versión actual (v52.53)
+
+- Sala 3D: estanterías de 5×5 sin cabecera, zócalo y baldas de madera maciza y mesa más estrecha (aprobado por Josep).
+
+- (v52.48) Integración beta → main (v52.48): MADMINE (pistoleros, topos armados, monstruo suave, explosión y disparos con eco), CYBERTRIP (moto, persecución, dragón de drones), HOLIDAY WORLD (música, ascensor, puertas con nombre) y la cuenta atrás del semáforo vuelven a estar en la web pública. Las voces nuevas de los concursos y de las fiestas de Cataluña esperan en beta a que Josep las oiga.
 
 - OnRide MEVI SKY: quitado el audio de rodadura que llevaba personas hablando (era una grabación de cabina de avión); la rodadura vuelve a ser el rumor sintético.
 - MADMINE (v52.46): la carátula de la sala ya lleva el logotipo de acero con la «I» de dinamita (antes el de madera).
