@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.72 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.73 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.72)
+## Cambios de la versión actual (v52.73)
+- OnRide MEVI SKY: carros de heno con buey y veleros en el mar de nubes (los pueblos cobran vida) y más fauna: palomas, colibríes, lechuzas, tortugas y gansos.
 - Sala 3D: Mevi recomienda UN juego una sola vez cada ronda (antes las «estrella» repetían: EK CHUAH ×4, WONDERWALK ×4…). Baraja de 39 frases, una por juego/viaje, mezclada al cargar. Frases nuevas (es/en/ca) para los 6 viajes de ONRIDE LAB, SHRINK RALLY, PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, BURBUJAS y LETRA A LETRA/LA CLAVE/EL GRAN SHOW; EK CHUAH invita a la selva maya con sus guías Eduardo y Naomi. Las frases nuevas salen sin voz hasta que se graben (solo bocadillo).
 - HOLIDAY WORLD (BETA): la hechicera (sombrero puntiagudo) ya se ve en el hall, sobre un pedestal entre las puertas de Pascua y San Valentín.
 - HOLIDAY WORLD (BETA): vitrales de plomo pintados, sin rótulo duplicado sobre las puertas, hechicera en una esquina del hall.
