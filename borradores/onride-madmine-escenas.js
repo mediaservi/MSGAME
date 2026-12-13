@@ -134,6 +134,11 @@
       g.scale.setScalar(o.esc || 1.5);
       const d = g.userData; d.cu = cu; d.ca = ca; d.bi = bi; d.bd = bd; d.md = H.manoD; d.mi = H.manoI; d.piel = piel; d.f = rnd() * 10; d.vz = vozDe(TOPOS.length); d.modo = o.modo || 'quieto'; d.mira = o.mira !== false; d.y0 = null; d.u = 0;
       if (o.pico && TP.pico) { const pk = new T.Mesh(TP.pico.geometry, mb); pk.position.set(-.05, -.17, .05); pk.rotation.set(1.25, 0, 0); pk.scale.setScalar(1.15); bd.add(pk); d.pico = pk; }
+      if (o.arma) { const ar = new T.Group(), long = o.arma === 'fusil', Ln = long ? .78 : .3, mM = ctx.ilum(new T.MeshStandardMaterial({ color: K(0x23201e), roughness: .4, metalness: .7 }), { luz: lz }), mW = ctx.ilum(new T.MeshStandardMaterial({ color: K(0x7a4824), roughness: .75 }), { luz: lz });
+        const ca_ = new T.Mesh(new T.CylinderGeometry(.02, .024, Ln, 8), mM); ca_.position.y = -(.16 + Ln / 2); const cu_ = new T.Mesh(new T.BoxGeometry(.06, long ? .3 : .13, .075), mW); cu_.position.set(0, long ? -.12 : -.1, long ? .02 : -.05); cu_.rotation.x = long ? .12 : .45; ar.add(ca_, cu_);
+        if (long) { const am = new T.Mesh(new T.BoxGeometry(.05, .24, .06), mW); am.position.set(0, -.45, -.04); ar.add(am); }
+        const fl = new T.Sprite(new T.SpriteMaterial({ map: texB, color: 0xffd070, blending: T.AdditiveBlending, depthWrite: false, fog: false, transparent: true })); fl.position.y = -(.2 + Ln); fl.scale.setScalar(.55); fl.visible = false; ar.add(fl); ctx.mats.push(fl.material);
+        ar.position.set(0, -.2, .04); bd.add(ar); d.arma = ar; d.flash = fl; d.kick = 0; d.fl = 0; d.tNext = 1 + Math.random() * 2.5; d.ac = 0; d.lar = Ln; }
       TOPOS.push(g); return g; }
     /* v52.3 · VOCES DE LOS TOPOS: cada topo tiene su sonidito (seis timbres × tono, formantes y ritmo propios según su número) y lo suelta al pasar junto a él.
        Se sintetiza en el AudioContext del viaje (sale por ORBUS, grupo «viaje»): fuente en diente de sierra con vibrato → dos formantes en paralelo + un soplo de aire. Todo entre 300 Hz y 6 kHz (el paso alto de 100 Hz no se come nada).
@@ -164,6 +169,9 @@
       if (d.dm === undefined || dw > VR + 3) { d.dm = 99; d.vf = 0; d.tc = 0; if (dw > VR + 3) return; }
       if (d.vf) return; d.tc += dt; if (dw < d.dm) d.dm = dw;
       if ((dw > d.dm + .35 && d.dm < VR) || (d.tc > 2.2 && dw < VR)) { d.vf = 1; vozSuena(S, d.vz, cl(1.2 - d.dm / VR, .2, 1) * .5, cl(p.x / 6, -1, 1)); } }   /* suena cuando la vagoneta lo deja atrás (su punto más cercano) o, si va parada, a los 2 s */
+    /* v52.7 · los topos con arma disparan de vez en cuando (destello, retroceso y estampido); cada uno a su ritmo */
+    function tiraTopo(g, dt, st) { const d = g.userData; if (!d.arma || st.pausa) return; d.ac += dt; d.kick = Math.max(0, d.kick - dt * 6); if (d.fl > 0) { d.fl -= dt; d.flash.visible = d.fl > 0; }
+      if (d.ac >= d.tNext) { const dw = v1.setFromMatrixPosition(g.matrixWorld).length(); d.tNext = d.ac + 1.1 + Math.random() * 2.4; if (dw < 42) { d.kick = 1; d.fl = .07; d.flash.visible = true; d.flash.scale.setScalar(.45 + .3 * Math.random()); const S = SN(); if (S && S.disparo) { const px = v1.x; S.disparo(cl(1.15 - dw / 45, .25, 1) * .7, cl(px / 7, -1, 1), dw); } } } }
     const qh = new T.Quaternion();
     function mueveTopo(g, dt, t) { const d = g.userData, f = d.f, cu = d.cu, bi = d.bi, bd = d.bd; if (!cu) return; if (d.y0 === null) d.y0 = g.position.y; let salto = 0, bx = 0, bz = 0, yLo = -1.35, yHi = 1.35;   /* yLo/yHi: cuánto puede girar la cabeza hacia cada lado sin que el hocico roce el brazo levantado */
       let modo = d.modo; if (modo === 'pica') { const cerca = v1.setFromMatrixPosition(g.matrixWorld).length() < 9; d.vit = (d.vit || 0) + ((cerca ? 1 : 0) - (d.vit || 0)) * Math.min(1, dt * 6); if (d.vit > .5) modo = 'vitorea'; }   /* al pasar la vagoneta dejan de picar y vitorean con el pico en alto */
@@ -173,6 +181,7 @@
         case 'pica': { yLo = -.25; yHi = .25; const u = (t / 1.15 + f * .1) % 1, a = u < .55 ? lerp(-.9, -2.35, ss(0, .55, u)) : u < .68 ? lerp(-2.35, -.75, ss(.55, .68, u)) : lerp(-.75, -.9, ss(.68, 1, u)); bd.rotation.set(a, 0, -.65); bi.rotation.set(a, 0, .65); bx = (a + 1.9) * -.13;
           if (d.u < .68 && u >= .68 && d.golpe) d.golpe(g); d.u = u; break; }
         case 'vitorea': { yLo = -.12; yHi = .12; const u = Math.abs(Math.sin(t * 6 + f)); salto = u * .16; bd.rotation.set(.25, 0, -1.9 - .15 * Math.sin(t * 12 + f)); bi.rotation.set(.25, 0, 1.9 + .15 * Math.sin(t * 11 + f)); bz = .07 * Math.sin(t * 6 + f); break; }
+        case 'dispara': { yLo = -.95; yHi = .95; const k = d.kick || 0; bd.rotation.set(-1.42 - .3 * k, 0, -.3); bi.rotation.set(-1.32 - .2 * k, 0, .4); bx = .07 + .12 * k; break; }
         case 'toca': bi.rotation.set(-1.25, 0, -.5); bd.rotation.set(-.95 + .22 * Math.sin(t * 11 + f), 0, .55); bz = .06 * Math.sin(t * 2.2 + f); break;
         case 'palanca': { const k = d.tira || 0; bd.rotation.set(-1.7 + k * .9, 0, -.25); bi.rotation.set(-1.7 + k * .9, 0, .25); bx = .15 - k * .4; break; }
         case 'bandera': yLo = -.12; yHi = .12; bd.rotation.set(.2, 0, -1.9 - .22 * Math.sin(t * 13 + f)); bi.rotation.set(.2, 0, 1.9 + .22 * Math.sin(t * 13 + f + 1)); salto = .06 * Math.abs(Math.sin(t * 9 + f)); break;
@@ -444,10 +453,26 @@
       for (let i = 0; i < 6; i++) { const e = new T.Sprite(new T.SpriteMaterial({ map: texB, color: 0xff9a40, blending: T.AdditiveBlending, depthWrite: false, fog: false, transparent: true })); e.visible = false; W.add(e); estela.push({ e, p: new T.Vector3(), t: -9 }); ctx.mats.push(e.material); }
       const luzC = ctx.farol(new T.Vector3(), 0, [1, .62, .3], SD), pa = new T.Vector3(), pb2 = new T.Vector3(), pm = new T.Vector3(), cp = new T.Vector3(), cpAnt = new T.Vector3();
       let dAnt = 0, tEst = 0, sonando = false;
+      /* v52.7 · EXPLOSIÓN que se ve: fogonazo blanco, bola de fuego, humo oscuro que sube, onda de choque y brasas */
+      const texAn = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 34, 64, 64, 62); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.7, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t2 = new T.CanvasTexture(c); ctx.tira.push(t2); return t2; })();
+      const mkS = (mez, col, tx) => { const e = new T.Sprite(new T.SpriteMaterial({ map: tx || texB, color: col, blending: mez, depthWrite: false, fog: false, transparent: true })); e.visible = false; e.frustumCulled = false; W.add(e); ctx.mats.push(e.material); return e; };
+      const semE = sem; const exP = pt(BUM_S + 2, sgD * 1.5, .9, 0), ex = { on: false, t: 0, flash: mkS(T.AdditiveBlending, 0xfff4d8), onda: mkS(T.AdditiveBlending, 0xffc880, texAn), bola: [], humo: [], brasa: [] };
+      for (let i = 0; i < 9; i++) { const v = new T.Vector3(ra(-1, 1), ra(-.2, 1), ra(-1, 1)).normalize().multiplyScalar(ra(2, 5.5)); ex.bola.push({ e: mkS(T.AdditiveBlending, 0xff8a28), v, r: ra(1, 2), d: ra(.7, 1.2) }); }
+      for (let i = 0; i < 16; i++) { const v = new T.Vector3(ra(-1, 1), ra(.3, 1.3), ra(-1, 1)).multiplyScalar(ra(.8, 2.4)); ex.humo.push({ e: mkS(T.NormalBlending, 0x2c2825), v, r: ra(1.1, 1.9), d: ra(2.8, 4.8), w: ra(.05, .55) }); }
+      for (let i = 0; i < 14; i++) { const v = new T.Vector3(ra(-1, 1), ra(.4, 1.6), ra(-1, 1)).normalize().multiplyScalar(ra(4, 9)); ex.brasa.push({ e: mkS(T.AdditiveBlending, 0xffb040), v, d: ra(.9, 1.7) }); }
+      sem = semE; const exCol = new T.Color();
+      const exAnim = dt => { if (!ex.on) return; ex.t += dt; const a = ex.t; let vivo = a < 5.4;
+        ex.flash.visible = a < .16; if (ex.flash.visible) { ex.flash.position.copy(exP); ex.flash.scale.setScalar(2.6 + a * 26); ex.flash.material.opacity = .8 * Math.pow(1 - a / .16, 1.5); }
+        ex.onda.visible = a < .75; if (ex.onda.visible) { ex.onda.position.copy(exP); ex.onda.scale.setScalar(1.5 + a * 24); ex.onda.material.opacity = .85 * Math.pow(1 - a / .75, 1.6); }
+        ex.bola.forEach(b => { const u = a / b.d; b.e.visible = u < 1; if (!b.e.visible) return; b.e.position.copy(exP).addScaledVector(b.v, a * (1 - .35 * u)); b.e.position.y += a * .8; b.e.scale.setScalar(b.r * (1 + 2.2 * Math.sqrt(u))); exCol.setRGB(1, .52 - .42 * u, .1 - .09 * u); b.e.material.color.copy(exCol); b.e.material.opacity = Math.pow(1 - u, 1.15) * .9; });
+        ex.humo.forEach(h => { const g = a - h.w, u = g / h.d; h.e.visible = u > 0 && u < 1; if (!h.e.visible) return; h.e.position.copy(exP).addScaledVector(h.v, g * (1 - .45 * u)); h.e.position.y += g * .65; h.e.scale.setScalar(h.r * (.5 + 1.8 * Math.sqrt(u))); h.e.material.opacity = (u < .12 ? u / .12 : 1) * Math.pow(1 - u, 1.1) * .88; });
+        ex.brasa.forEach(b => { const u = a / b.d; b.e.visible = u < 1; if (!b.e.visible) return; b.e.position.copy(exP).addScaledVector(b.v, a); b.e.position.y -= 3.2 * a * a; b.e.scale.setScalar(.16 * (1 - u) + .03); b.e.material.opacity = 1 - u; });
+        if (!vivo) { ex.on = false; exOculta(); } };
+      const exOculta = () => { ex.flash.visible = ex.onda.visible = false; [ex.bola, ex.humo, ex.brasa].forEach(l => l.forEach(o => { o.e.visible = false; })); };
       const lag = (u, A_, M_, B_, o) => { const k0 = (1 - u) * (1 - 2 * u), k1 = 4 * u * (1 - u), k2 = u * (2 * u - 1); return o.set(0, 0, 0).addScaledVector(A_, k0).addScaledVector(M_, k1).addScaledVector(B_, k2); };
-      vive(gT, (dt, st, t) => { const S = SN(), s = st.s; flash = Math.max(0, flash - dt * 1.4);
+      vive(gT, (dt, st, t) => { const S = SN(), s = st.s; flash = Math.max(0, flash - dt * 1.1); if (!st.pausa) exAnim(dt);
         if (S) S.pon(S.derr, s > BOOM_S - 6 && s < S_B + 6 && boom ? .5 : 0);
-        if (s < S_LIT - 4) { boom = false; flash = 0; if (dina) { dina.userData.tira = 0; dina.userData.embolo.position.y = .34; dina.userData.clic = 0; } if (luzBum) luzBum.k = 0; }
+        if (s < S_LIT - 4) { boom = false; flash = 0; if (ex.on) { ex.on = false; exOculta(); } if (dina) { dina.userData.tira = 0; dina.userData.embolo.position.y = .34; dina.userData.clic = 0; } if (luzBum) luzBum.k = 0; }
         nodos.forEach(n => { n.tp.userData.cartucho = 0; });
         const ve = s > S_LIT && s < S_VIS && !boom; let pos = null, rot = 0;
         if (ve && nodos.length) {
@@ -468,9 +493,9 @@
         } else { cart.visible = false; estela.forEach(e => { e.e.visible = false; }); luzC.k = 0; if (S && sonando) { S.mecha(0, 0, 1, 4000); sonando = false; } }
         /* el estallido */
         if (!boom && s >= BOOM_S && s < BOOM_S + 4) { boom = true; flash = 1; if (dina) { dina.userData.tira = 1; dina.userData.embolo.position.y = .14; }
-          if (S && !st.pausa) { S.explosion(1); S.golpe(.6, 300, .9, sgD * .4); } ctx.chispa(90, 0, -3, 1, true); ctx.chispa(40, sgD * 1.5, -4, 2); ctx.chispa(60, 0, -2, 2.4, true); ctx.sacude(2.2); }
+          if (S && !st.pausa) { S.explosion(2.4); S.golpe(.6, 300, .9, sgD * .4); try { window.ORBUS && ORBUS.duck && ORBUS.duck(9, .5, 2.2); } catch (e) {} } ctx.chispa(160, 0, -3, 1.4, true); ctx.chispa(80, sgD * 1.5, -4, 2.4); ctx.chispa(110, 0, -2, 2.8, true); ctx.sacude(3.4); ex.on = true; ex.t = 0; if (luzBum) luzBum.p.copy(exP); }
         if (boom && s < BOOM_S - .5) { boom = false; }
-        if (boom) { if (luzBum) luzBum.k = 90 * flash * flash; if (!st.pausa && s < S_B && Math.random() < dt * 5) ctx.chispa(8, 0, -2, 1, true); }
+        if (boom) { if (luzBum) luzBum.k = 160 * flash * flash; if (!st.pausa && s < S_B && Math.random() < dt * 5) ctx.chispa(8, 0, -2, 1, true); }
         if (dina && s < SD - 13) dina.userData.clic = 0; });
     }
     /* instancias de una geometría cualquiera, con color por pieza y comprobación de gálibo */
@@ -557,28 +582,55 @@
       const barca = new T.Group(); { const ks = marco(E.caverna.a + 105), bp = pt(ks, 9, 0, -6).setY(MAR + .12); if (libre(bp, 3)) { const a = ctx.hazAcum(); a.caja(1.1, .1, 2.6, 0, 0, 0); a.caja(.08, .4, 2.6, -.55, .2, 0, 0, 0, .25); a.caja(.08, .4, 2.6, .55, .2, 0, 0, 0, -.25); a.caja(1.0, .4, .08, 0, .2, 1.3, .3); a.caja(1.0, .4, .08, 0, .2, -1.3, -.3); a.caja(1.0, .06, .3, 0, .28, .3); barca.add(a.malla(mat('tabla', CAV)));
           const tp = topo({ lz: CAV, esc: 1.2, modo: 'saluda', casco: 0xf2c230 }); tp.position.set(0, .3, .3); barca.add(tp); const f = suelto('farol', CAV); f.position.set(0, .1, -1.0); barca.add(f); const ca = new T.Mesh(new T.CylinderGeometry(.012, .012, 2.6, 5), mat('viga', CAV)); ca.position.set(.35, .9, 1.2); ca.rotation.x = .9; barca.add(ca);
           barca.position.copy(bp); barca.rotation.y = giroY(ks, 1.2); g.add(barca); pu.pon(bp.clone().setY(bp.y + .5).addScaledVector(v2.set(Math.sin(barca.rotation.y), 0, Math.cos(barca.rotation.y)), -1.0), .7, AMBAR, null, 0, .3); ctx.farol(bp.clone().setY(bp.y + 1), 6, null, E.caverna.a + 105); } }
-      /* la criatura: una serpiente de luz que nada bajo el agua y asoma el lomo */
-      const NS = 40, NR = 8, RC = 1.25, nv = NS * NR + NS * 2 + 2, pC = new Float32Array(nv * 3), nC = new Float32Array(nv * 3), cC = new Float32Array(nv * 3), iC = [], perf = u => u < .1 ? lerp(.5, 1.12, ss(0, .1, u)) : lerp(1.12, .1, Math.pow((u - .1) / .9, 1.25));
-      { const osc = K(0x0a5f5c), med = K(0x1fb5a6), cla = K(0x8dfff2), pan = K(0x3fe0cf), put = (i, c) => { cC[i * 3] = c.r; cC[i * 3 + 1] = c.g; cC[i * 3 + 2] = c.b; };
-        for (let j = 0; j < NS; j++) { for (let q = 0; q < NR; q++) { const lado = q === 0 || q === NR / 2, bajo = q > NR / 2; put(j * NR + q, lado && j % 3 === 1 && j > 2 ? cla : bajo ? pan : j < 4 ? med : (j + q) % 2 ? osc : med); } put(NS * NR + j * 2, med); put(NS * NR + j * 2 + 1, cla); }
-        put(2 * NR + 1, cla); put(2 * NR + 3, cla); put(nv - 2, med); put(nv - 1, med);      /* dos ojos claros y las tapas */
-        for (let j = 0; j < NS - 1; j++) { for (let q = 0; q < NR; q++) { const a = j * NR + q, b = j * NR + (q + 1) % NR, c = a + NR, d = b + NR; iC.push(a, c, b, b, c, d); } const a = NS * NR + j * 2; iC.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-        for (let q = 0; q < NR; q++) { iC.push(nv - 2, q, (q + 1) % NR); iC.push(nv - 1, (NS - 1) * NR + (q + 1) % NR, (NS - 1) * NR + q); } }
-      const geoS = new T.BufferGeometry(); geoS.setAttribute('position', new T.BufferAttribute(pC, 3)); geoS.setAttribute('normal', new T.BufferAttribute(nC, 3)); geoS.setAttribute('color', new T.BufferAttribute(cC, 3)); geoS.setIndex(iC);
-      const mS = ctx.ilum(new T.MeshStandardMaterial({ vertexColors: true, roughness: .35, side: T.DoubleSide }), { luz: CAV, emi: 'diffuseColor.rgb*(1.7+.6*sin(uT*2.6+vWPm.x*.9+vWPm.z*.7))+vec3(.3,1.,.9)*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2)*.9' });
-      const cri = new T.Mesh(geoS, mS); cri.frustumCulled = false; cri.renderOrder = 1; g.add(cri); const cP = []; for (let j = 0; j < NS; j++) cP.push(new T.Vector3()); const cT = new T.Vector3(), cS = new T.Vector3(), cU = new T.Vector3();
-      const luzC = ctx.farol(C0.clone().setY(MAR + 1), 10, [.3, 1, .9], (E.caverna.a + E.caverna.b) / 2); luzC.fijo = true;
+      /* v52.7 · LA CRIATURA: un dragón marino de luz (caballito de mar abisal) con malla suave (76 anillos × 20 lados), piel con puntitos luminosos y manchas, cresta de filamentos con la punta encendida, ojos y aletas de hilo.
+         Asoma desde el lado IZQUIERDO, de cara a la vagoneta, y se mece mientras pasas. */
+      const semC = sem; const NS = 76, NR = 20, NC = NR + 1, nv = NS * NC, pC = new Float32Array(nv * 3), nC = new Float32Array(nv * 3), uvC = new Float32Array(nv * 2), iC = [], SCc = 1.8;
+      for (let j = 0; j < NS; j++) for (let q = 0; q < NC; q++) { uvC[(j * NC + q) * 2] = j / (NS - 1) * 3; uvC[(j * NC + q) * 2 + 1] = q / NR; }
+      for (let j = 0; j < NS - 1; j++) for (let q = 0; q < NR; q++) { const a = j * NC + q, b = a + 1, c = a + NC, d = c + 1; iC.push(a, c, b, b, c, d); }
+      const geoS = new T.BufferGeometry(); geoS.setAttribute('position', new T.BufferAttribute(pC, 3)); geoS.setAttribute('normal', new T.BufferAttribute(nC, 3)); geoS.setAttribute('uv', new T.BufferAttribute(uvC, 2)); geoS.setIndex(iC);
+      /* piel: azul profundo en el lomo, celeste en el vientre, puntitos luminosos, manchas rosadas y motas naranjas */
+      const pielT = (() => { const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256; const x = cv.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#0c2380'); gr.addColorStop(.25, '#1a52c8'); gr.addColorStop(.5, '#4fa6ee'); gr.addColorStop(.75, '#1a52c8'); gr.addColorStop(1, '#0c2380'); x.fillStyle = gr; x.fillRect(0, 0, 1024, 256);
+        for (let i = 0; i < 18; i++) { const px = rnd() * 1024, py = 70 + rnd() * 120, r = 16 + rnd() * 26, g2 = x.createRadialGradient(px, py, 0, px, py, r); g2.addColorStop(0, 'rgba(255,170,120,.55)'); g2.addColorStop(1, 'rgba(255,170,120,0)'); x.fillStyle = g2; x.fillRect(px - r, py - r, r * 2, r * 2); }
+        for (let i = 0; i < 1500; i++) { const px = rnd() * 1024, py = rnd() * 256, r = .9 + rnd() * 2.4; x.fillStyle = rnd() < .8 ? 'rgba(215,250,255,' + (.5 + rnd() * .5) + ')' : 'rgba(255,150,70,.95)'; x.beginPath(); x.arc(px, py, r, 0, TAU); x.fill(); }
+        for (let i = 0; i < 40; i++) { x.strokeStyle = 'rgba(10,30,90,.18)'; x.lineWidth = 3; const px = i * 25.6; x.beginPath(); x.moveTo(px, 0); x.lineTo(px, 256); x.stroke(); }
+        const tx = new T.CanvasTexture(cv); tx.wrapS = tx.wrapT = T.RepeatWrapping; if (T.sRGBEncoding) tx.encoding = T.sRGBEncoding; tx.anisotropy = 4; ctx.tira.push(tx); return tx; })();
+      const mS = ctx.ilum(new T.MeshStandardMaterial({ map: pielT, roughness: .38, metalness: .05, side: T.DoubleSide }), { luz: CAV, emi: 'diffuseColor.rgb*(.5+.22*sin(uT*2.2+vWPm.y*1.1+vWPm.x*.4))+vec3(.1,.4,1.)*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.5)*.55' });
+      const cri = new T.Mesh(geoS, mS); cri.frustumCulled = false; cri.renderOrder = 1; g.add(cri);
+      /* el eje del cuerpo: curva en S de caballito de mar (a = hacia donde mira, h = altura) */
+      const eje = new T.CatmullRomCurve3([[2.1, 5.25], [1.4, 5.15], [.7, 4.97], [.2, 4.55], [0, 3.9], [-.2, 3.0], [-.3, 2.2], [-.15, 1.4], [.2, .7], [.6, .1], [.95, -.6], [1.05, -1.4], [.8, -2.1], [.4, -2.3], [.15, -2.0]].map(([a, h]) => new T.Vector3(a, h, 0)), false, 'centripetal');
+      const eP = [], rad = u => (u < .06 ? lerp(.07, .12, u / .06) : u < .12 ? lerp(.12, .42, ss(.06, .12, u)) : u < .22 ? lerp(.42, .3, ss(.12, .22, u)) : u < .42 ? lerp(.3, .82, ss(.22, .42, u)) : u < .6 ? lerp(.82, .62, ss(.42, .6, u)) : lerp(.62, .05, Math.pow(ss(.6, 1, u), .8))) * (1 + (u > .2 ? .045 * Math.sin(u * 150) : 0));
+      for (let j = 0; j < NS; j++) eP.push(eje.getPointAt(j / (NS - 1)));
+      const cP = eP.map(() => new T.Vector3()), cT = new T.Vector3(), cS = new T.Vector3(), cU = new T.Vector3(), cS0 = new T.Vector3(), cF = new T.Vector3(), cA = new T.Vector3(), cRam = new T.Vector3();
+      /* filamentos: cintas finas que parten del cuerpo, con la punta brillante (cresta de la cabeza, lomo y cola) */
+      const FIL = []; for (let i = 0; i < 16; i++) FIL.push({ u: .06 + i * .0045, ang: 1.57 + (i % 2 ? 1 : -1) * (.2 + (i >> 1) * .11), len: ra(2.1, 3.6), w: .05, ph: rnd() * 6, col: 1.1 });
+      for (let u = .14; u < .78; u += .02) { const sg = FIL.length % 2 ? 1 : -1; FIL.push({ u, ang: 1.57 + sg * (.2 + rnd() * .5), len: ra(.9, 1.9) * (1 - Math.abs(u - .4) * .5), w: .04, ph: rnd() * 6, col: .85 }); }
+      for (let u = .7; u < .98; u += .05) FIL.push({ u, ang: 1.57 + ra(-.9, .9), len: ra(.6, 1.2), w: .026, ph: rnd() * 6, col: .4 });
+      const NP = 8, NF = FIL.length, fP = new Float32Array(NF * NP * 2 * 3), fC = new Float32Array(NF * NP * 2 * 3), fI = [];
+      FIL.forEach((f, i) => { for (let p2 = 0; p2 < NP; p2++) { const w = p2 / (NP - 1), c = new T.Color().setRGB(.15 + .85 * w * w * f.col, .75 - .25 * w, 1 - .85 * w * f.col); for (let e = 0; e < 2; e++) fC.set([c.r * (1.2 - .5 * w), c.g * (1.2 - .5 * w), c.b * (1.2 - .5 * w)], ((i * NP + p2) * 2 + e) * 3); if (p2 < NP - 1) { const a = (i * NP + p2) * 2; fI.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } } });
+      const geoF = new T.BufferGeometry(); geoF.setAttribute('position', new T.BufferAttribute(fP, 3)); geoF.setAttribute('color', new T.BufferAttribute(fC, 3)); geoF.setIndex(fI);
+      const mF = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, transparent: true, opacity: .85, blending: T.AdditiveBlending, depthWrite: false, fog: false }); ctx.mats.push(mF);
+      const fil = new T.Mesh(geoF, mF); fil.frustumCulled = false; fil.renderOrder = 3; g.add(fil);
+      const brillos = FIL.map(() => { const s2 = new T.Sprite(new T.SpriteMaterial({ map: texB, color: 0xff7a2a, blending: T.AdditiveBlending, depthWrite: false, fog: false, transparent: true, opacity: .95 })); s2.scale.setScalar(.7); s2.frustumCulled = false; g.add(s2); ctx.mats.push(s2.material); return s2; });
+      /* ojos: dorados con pupila */
+      const ojos = [0, 1].map(() => { const o = new T.Group(), m1 = new T.Mesh(new T.SphereGeometry(.15 * SCc, 14, 10), new T.MeshBasicMaterial({ color: 0xffc23a, fog: false })), m2 = new T.Mesh(new T.SphereGeometry(.08 * SCc, 10, 8), new T.MeshBasicMaterial({ color: 0x120a02, fog: false })); m2.position.z = .1 * SCc; o.add(m1, m2); o.frustumCulled = false; g.add(o); return o; });
+      const luzC = ctx.farol(C0.clone().setY(MAR + 1), 10, [.3, .8, 1], (E.caverna.a + E.caverna.b) / 2); luzC.fijo = true; sem = semC;
       setas.cierra(); est.cierra(); gm.cierra(); pu.cierra();
-      vive(g, (dt, st, t) => { if (mAgua.normalMap) mAgua.normalMap.offset.x = t * .01; const sm = cl(st.s + 26, E.caverna.a + 20, E.caverna.b - 30), km = ctx.idx(sm), bx = R.P[km].x + R.L[km].x * 12, bz = R.P[km].z + R.L[km].z * 12;       /* nada por delante y a la derecha de la vagoneta */
-        const rr = 9 + 2 * Math.sin(t * .23); for (let j = 0; j < NS; j++) { const a = t * .6 - j * .105; cP[j].set(bx + Math.cos(a) * rr, MAR - 1.6 + 2.6 * Math.sin(a * 2.3 + .5), bz + Math.sin(a) * rr * .8); }
-        for (let j = 0; j < NS; j++) { const p = cP[j], u = j / (NS - 1); cT.subVectors(cP[Math.max(0, j - 1)], cP[Math.min(NS - 1, j + 1)]).normalize(); cS.set(cT.z, 0, -cT.x).normalize(); cU.crossVectors(cS, cT).normalize(); if (cU.y < 0) { cU.negate(); cS.negate(); }
-          const r = R.galibo(p, 1.4) ? 0 : RC * perf(u) * (1 + .06 * Math.sin(t * 3 - j * .7));
-          for (let q = 0; q < NR; q++) { const f = q / NR * TAU, c = Math.cos(f), sn = Math.sin(f), k = (j * NR + q) * 3, nx = cS.x * c + cU.x * sn, ny = cS.y * c + cU.y * sn, nz = cS.z * c + cU.z * sn; pC[k] = p.x + nx * r; pC[k + 1] = p.y + ny * r * .82; pC[k + 2] = p.z + nz * r; nC[k] = nx; nC[k + 1] = ny; nC[k + 2] = nz; }
-          /* aleta del lomo: una cinta que sube y ondea */
-          const k = (NS * NR + j * 2) * 3, h = r * (u < .08 ? 0 : 1.15 * Math.sin(Math.PI * Math.min(1, (u - .08) / .8)) * (.8 + .2 * Math.sin(j * 1.9))), w = .12 * Math.sin(t * 4 - j * .9) * h; pC[k] = p.x + cU.x * r * .78; pC[k + 1] = p.y + cU.y * r * .64; pC[k + 2] = p.z + cU.z * r * .78; pC[k + 3] = p.x + cU.x * (r * .8 + h) + cS.x * w; pC[k + 4] = p.y + cU.y * (r * .66 + h); pC[k + 5] = p.z + cU.z * (r * .8 + h) + cS.z * w; nC[k] = nC[k + 3] = cS.x; nC[k + 1] = nC[k + 4] = .3; nC[k + 2] = nC[k + 5] = cS.z;
-          if (j === 5) luzC.p.set(p.x, MAR + .8, p.z); }
-        { const a = (nv - 2) * 3, h = cP[0], q = cP[NS - 1]; cT.subVectors(cP[0], cP[1]).normalize(); pC[a] = h.x + cT.x * .55; pC[a + 1] = h.y + cT.y * .55; pC[a + 2] = h.z + cT.z * .55; nC[a] = cT.x; nC[a + 1] = cT.y; nC[a + 2] = cT.z; pC[a + 3] = q.x; pC[a + 4] = q.y; pC[a + 5] = q.z; nC[a + 3] = -cT.x; nC[a + 4] = 0; nC[a + 5] = -cT.z; }
+      vive(g, (dt, st, t) => { if (mAgua.normalMap) mAgua.normalMap.offset.x = t * .01; const sm = cl(st.s + 12, E.caverna.a + 30, E.caverna.b - 40), km = ctx.idx(sm), ax = R.P[km].x - R.L[km].x * 10, az = R.P[km].z - R.L[km].z * 9;       /* en el agua, a la IZQUIERDA de la vía, mirando a la vagoneta */
+        cF.set(st.pos.x - ax, 0, st.pos.z - az).normalize().multiplyScalar(.5).addScaledVector(R.F[km], .85); cF.y = 0; cF.normalize(); cS0.crossVectors(UP, cF); const SC = SCc;
+        for (let j = 0; j < NS; j++) { const e = eP[j], u = j / (NS - 1), mec = Math.sin(t * 1.1 - u * 5), lado = .55 * Math.sin(t * .9 - u * 6.5) * (.25 + u) + .25 * mec * u, ad = (u > .3 ? .12 * mec : 0) + .12 * Math.sin(t * .7);
+          cP[j].set(ax, MAR - .2 * SC + .1 * Math.sin(t * 1.3), az).addScaledVector(cF, (e.x + ad) * SC).addScaledVector(cS0, lado * SC).addScaledVector(UP, e.y * SC); }
+        for (let j = 0; j < NS; j++) { const u = j / (NS - 1), p = cP[j]; cT.subVectors(cP[Math.min(NS - 1, j + 1)], cP[Math.max(0, j - 1)]).normalize(); cU.crossVectors(cT, cS0).normalize(); cS.crossVectors(cU, cT).normalize(); const r = rad(u) * SC;
+          for (let q = 0; q < NC; q++) { const f = q / NR * TAU, c = Math.cos(f), sn = Math.sin(f), k = (j * NC + q) * 3, nx = cS.x * c + cU.x * sn, ny = cS.y * c + cU.y * sn, nz = cS.z * c + cU.z * sn; pC[k] = p.x + nx * r * .88; pC[k + 1] = p.y + ny * r * (sn < 0 ? .95 : 1.02); pC[k + 2] = p.z + nz * r * .88; nC[k] = nx; nC[k + 1] = ny; nC[k + 2] = nz; } }
         geoS.attributes.position.needsUpdate = true; geoS.attributes.normal.needsUpdate = true;
+        /* filamentos y brillos de las puntas */
+        FIL.forEach((f, i) => { const jf = f.u * (NS - 1), j0 = Math.min(NS - 2, Math.floor(jf)), fr = jf - j0, p = cA.lerpVectors(cP[j0], cP[j0 + 1], fr); cT.subVectors(cP[Math.min(NS - 1, j0 + 2)], cP[Math.max(0, j0 - 1)]).normalize(); cU.crossVectors(cT, cS0).normalize(); cS.crossVectors(cU, cT).normalize();
+          const rr = rad(f.u) * SC, nx = cS.x * Math.cos(f.ang) + cU.x * Math.sin(f.ang), ny = cS.y * Math.cos(f.ang) + cU.y * Math.sin(f.ang), nz = cS.z * Math.cos(f.ang) + cU.z * Math.sin(f.ang), bx0 = p.x + nx * rr * .9, by0 = p.y + ny * rr * .9, bz0 = p.z + nz * rr * .9;
+          for (let p2 = 0; p2 < NP; p2++) { const w = p2 / (NP - 1), L2 = f.len * SC, o = L2 * w, ond = Math.sin(t * 3 - w * 5 + f.ph) * L2 * .1 * w, cx = bx0 + (nx + cT.x * .8) * o + cS.x * ond, cy = by0 + (ny + cT.y * .8) * o - .05 * L2 * w * w + cS.y * ond, cz = bz0 + (nz + cT.z * .8) * o + cS.z * ond, wd = f.w * SC * (1 - .7 * w), k = ((i * NP + p2) * 2) * 3;
+            fP[k] = cx - cS0.x * wd; fP[k + 1] = cy; fP[k + 2] = cz - cS0.z * wd; fP[k + 3] = cx + cS0.x * wd; fP[k + 4] = cy; fP[k + 5] = cz + cS0.z * wd; if (p2 === NP - 1) brillos[i].position.set(cx, cy, cz); } });
+        geoF.attributes.position.needsUpdate = true;
+        /* ojos a los lados de la cabeza */
+        { const j = 7, p = cP[j]; cT.subVectors(cP[j + 1], cP[j - 1]).normalize(); cU.crossVectors(cT, cS0).normalize(); cS.crossVectors(cU, cT).normalize(); const r = rad(j / (NS - 1)) * SC;
+          ojos.forEach((o, i) => { const sg = i ? 1 : -1; o.position.set(p.x + cS.x * sg * r * .8 + cU.x * r * .3, p.y + cS.y * sg * r * .8 + cU.y * r * .3, p.z + cS.z * sg * r * .8 + cU.z * r * .3); o.lookAt(cRam.copy(o.position).addScaledVector(cS, sg).addScaledVector(cF, .8)); }); luzC.p.set(cP[NS >> 2].x, MAR + 1.4, cP[NS >> 2].z); }
         luzC.s = st.s; barca.position.y = MAR + .12 + .05 * Math.sin(t * 1.3); barca.rotation.z = .04 * Math.sin(t * 1.1); });
     }
     /* ══════════ 9 · LA SALA DE MÁQUINAS Y EL ASCENSOR DE LA MINA ══════════ */
@@ -651,7 +703,7 @@
     /* ══════════ 10 · LA VUELTA: topos que saludan al paso ══════════ */
     {
       const g = tramo(900, 1160), A = obra(g, [1, 1, 0]);
-      [[972, 1, 0xf2c230, 'saluda'], [1022, 1, 0xd8452e, 'salta'], [1066, 1, 0x3a78c9, 'saluda'], [1104, -1, 0xe8e4da, 'bandera']].forEach(([s, sg, col, modo]) => { const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), lz = [lz0[0], lz0[1], 0], tp = topo({ lz, casco: col, esc: 1.5, modo }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
+      [[972, 1, 0xf2c230, 'dispara', 'fusil'], [1022, 1, 0xd8452e, 'dispara', 'pistola'], [1066, 1, 0x3a78c9, 'dispara', 'fusil'], [1104, -1, 0xe8e4da, 'bandera']].forEach(([s, sg, col, modo, arma]) => { const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), lz = [lz0[0], lz0[1], 0], tp = topo({ lz, casco: col, esc: 1.5, modo, arma }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
       A.cierra();
     }
     /* ══════════ 10b · VIDA EN LA SUBIDA (cadena) Y EN EL GIRO FINAL: postes de altura, barriles, topos al borde, faroles encendidos y buitres cerca ══════════ */
@@ -664,7 +716,7 @@
               if (A.v(pie, top, .16)) { const cartel = postes === 'alt'; if (cartel) { const c = rotulo(1.25, .6, (x, cw, ch) => { madera(x, cw, ch, '#8a5e34'); x.fillStyle = '#f4e3c0'; x.strokeStyle = '#2a1608'; x.lineWidth = ch * .05; x.font = `900 ${Math.round(ch * .5)}px Russo, "Arial Black", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; const t = '+' + Math.round(k.p.y - alt0) + ' m'; x.strokeText(t, cw / 2, ch * .54); x.fillText(t, cw / 2, ch * .54); }, lz);
                     c.position.copy(top).addScaledVector(UP, -.4).addScaledVector(k.f, -.12).addScaledVector(k.l, sg * .0); c.rotation.y = giroY(k); g.add(c); }
                   else { const p = top.clone().addScaledVector(k.l, sg * .35).setY(top.y - .32); if (L.pon('farol', p, rnd() * 6, 1.15, [0, 0, 0], 0, 0)) { pu.pon(p.clone().setY(p.y + .34), .7, AMBAR, null, 0, .3); A.v(top, p.clone().setY(p.y + .6), .05, 'hierro'); } } } } } }
-        [[topos[0], 'saluda', 0x3a78c9, 1], [topos[1], 'bandera', 0xf2c230, -1], [topos[2], 'salta', 0xd8452e, 1]].forEach(([s, modo, col, sg]) => { if (!s) return; const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), tp = topo({ lz: [lz0[0], lz0[1], 0], casco: col, esc: 1.5, modo }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
+        [[topos[0], topos[0] > 1000 ? 'dispara' : 'saluda', 0x3a78c9, 1], [topos[1], 'bandera', 0xf2c230, -1], [topos[2], topos[2] > 1000 ? 'dispara' : 'salta', 0xd8452e, 1]].forEach(([s, modo, col, sg]) => { if (!s) return; const arma = modo === 'dispara' ? (s > 1100 ? 'pistola' : 'fusil') : undefined; const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), tp = topo({ lz: [lz0[0], lz0[1], 0], casco: col, esc: 1.5, modo, arma }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
         A.cierra(); L.cierra(); pu.cierra(); return g; };
       tramoVida(E.cadena.a + 14, E.cadena.b - 3, 7.5, [E.cadena.a + 18, E.cadena.a + 40, 0], 'alt');
       tramoVida(1080, 1124, 6.5, [1086, 0, 1116], 'farol');
@@ -742,6 +794,28 @@
       pu.cierra();   /* v52.6 · faltaba: sin esto ni el resplandor ni las brasas del abismo llegaban a dibujarse */
       g.userData.salto = 1;
     }
+    /* ══════════ 13 · v52.7 EL TIROTEO: a la salida de la mina, pistoleros del Oeste (los de WESTERN) disparan desde la izquierda; los topos de la derecha nos cubren, y alguna bala furtiva rebota en el metal de la vagoneta ══════════ */
+    {
+      const semT = sem, S0 = 912, S1 = 1128, g = tramo(S0 - 25, S1 + 12), L = Lote(g), TL = new T.TextureLoader(), BASE_T = {}, OX_ = ctx.OX, tiros = [], golpes = [];
+      const TIPOS = { bandido: { n: 7, asp: 4480 / 7 / 520, h: 2.7, cel: { espera: [0, 1], apunta: [1, 1], dispara: [2] } }, badguy: { n: 7, asp: 3759 / 7 / 520, h: 2.1, cel: { espera: [0, 1], apunta: [1], dispara: [2] } } };
+      const PUESTOS = []; for (let sp = 916, j = 0; sp <= 1124; sp += 12.5, j++) PUESTOS.push([sp + ra(-2, 2), j % 2 ? 'bandido' : 'badguy', ra(3.9, 5.9)]);
+      PUESTOS.forEach(([sPos, id, x0], j) => { const k = marco(sPos), hI = rayo(pt(k, 0, 1.4, 0), k.l.clone().negate(), 14), x = Math.min(x0, (hI ? hI.d : 14) - .9); if (x < 3.4) return; const p = pt(k, -x, 3, ra(-1.2, 1.2)), gy = suelo(p, 22); if (gy === null) return;
+        const tp = TIPOS[id], t0_ = BASE_T[id] || (BASE_T[id] = TL.load(ctx.raiz + 'packs/western/' + id + '.webp', tx => { tx.needsUpdate = true; })); if (T.sRGBEncoding) t0_.encoding = T.sRGBEncoding; else if (T.SRGBColorSpace) t0_.colorSpace = T.SRGBColorSpace; const t = t0_.clone(); t.needsUpdate = true; if (!BASE_T[id + '_r']) { BASE_T[id + '_r'] = 1; ctx.tira.push(t0_); } ctx.tira.push(t); t.repeat.set(1 / tp.n, 1); t.offset.set(tp.cel.espera[0] / tp.n, 0); t.generateMipmaps = false; t.minFilter = T.LinearFilter;
+        const m = new T.SpriteMaterial({ map: t, color: 0xd8cfc4, fog: false, transparent: true, alphaTest: .25 }), sp = new T.Sprite(m); sp.center.set(.5, 0); sp.scale.set(tp.h * tp.asp, tp.h, 1); sp.position.copy(p).setY(gy - .05); sp.frustumCulled = false; g.add(sp); ctx.mats.push(m);
+        const cover = j % 3 === 0 ? 'barril' : j % 3 === 1 ? 'caja' : 'barril', lz0 = lzS(sPos); L.pon(cover, p.clone().addScaledVector(k.l, 1.1).setY(gy - .05), rnd() * 6, ra(1, 1.3), [lz0[0], lz0[1], 0], 0, 0);
+        tiros.push({ sp, t, tp, p: p.clone().setY(gy + tp.h * .55), ac: rnd() * 2, sig: 1.2 + rnd() * 2.2, fl: 0, id, sx: tp.cel }); });
+      L.cierra(); sem = semT;
+            let reloj = 0, tHit = 3 + Math.random() * 2;
+      vive(g, (dt, st, t) => { if (st.pausa) return; reloj += dt; const S = SN();
+        tiros.forEach(o => { o.ac += dt; const dw = v1.copy(o.p).applyMatrix4(W.matrixWorld).length(), cerca = dw < 46;
+          if (o.fl > 0) { o.fl -= dt; if (o.fl <= 0) { const c = o.tp.cel.apunta[0]; o.t.offset.x = c / o.tp.n; } }
+          if (cerca && o.ac >= o.sig) { o.ac = 0; o.sig = 1.3 + Math.random() * 2.6; o.fl = .13; o.t.offset.x = o.tp.cel.dispara[0] / o.tp.n; const px = v1.x;
+            if (S && S.disparo) S.disparo(cl(1.2 - dw / 52, .2, 1) * .8, cl(px / 8, -1, 1), dw);
+            if (reloj > tHit && dw < 34 && dw > 5) { golpes.push(reloj + .1 + dw / 220); tHit = reloj + 2.4 + Math.random() * 3.2; }
+            else if (S && S.silbido && Math.random() < .45) setTimeout(() => { try { S.silbido(.7, cl(px / 8, -1, 1)); } catch (e) {} }, 60 + dw * 2); }
+          else if (!o.fl && !cerca) o.t.offset.x = o.tp.cel.espera[0] / o.tp.n; });
+        for (let i = golpes.length - 1; i >= 0; i--) if (reloj >= golpes[i]) { golpes.splice(i, 1); const hx = -OX_ - .6 + Math.random() * .8, hz = -1.2 - Math.random() * .15; ctx.chispaEn(26, hx, -.52 + Math.random() * .06, hz, 1.1); ctx.chispaEn(10, hx, -.52, hz, 2); ctx.sacude(.55); if (S && S.rebote) S.rebote(.95, cl(hx * .6, -1, 1)); } });
+    }
     /* ══════════ 11 · LO QUE SE TE CRUZA: bandadas que vienen de frente y pasan rozando la vagoneta, siempre por fuera del gálibo ══════════ */
     {
       const D = E.derrumbe.a, SB = E.salto.a - 3, NEG = [0, 0, 0];
@@ -752,7 +826,7 @@
     let reloj = 0;
     ctx.anima((dt, st) => { reloj += dt; for (let i = 0; i < vis.length; i++) vis[i][0].visible = vis[i][1](st);
       for (let i = 0; i < vivos.length; i++) if (vivos[i][0].visible) vivos[i][1](dt, st, reloj);
-      for (let i = 0; i < TOPOS.length; i++) { const g = TOPOS[i]; let o = g, v = true; while (o && o !== W) { if (!o.visible) { v = false; break; } o = o.parent; } if (v) { mueveTopo(g, dt, reloj); vozProx(g, dt, st); } } });
+      for (let i = 0; i < TOPOS.length; i++) { const g = TOPOS[i]; let o = g, v = true; while (o && o !== W) { if (!o.visible) { v = false; break; } o = o.parent; } if (v) { mueveTopo(g, dt, reloj); vozProx(g, dt, st); tiraTopo(g, dt, st); } } });
     if (malos) console.info('madmine · piezas descartadas por gálibo:', malos);
     return ESC; };
 })();

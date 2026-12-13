@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '52.3';
+  const VER = '52.7';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.5, delante: 1.7 };
@@ -177,10 +177,21 @@
       exR(t, .9, 'bandpass', 420, 160, .6, 1.6 * v, .004, 0);                      /* cuerpo: rumor de 150-800 Hz */
       exR(t + .03, 2.4, 'lowpass', 600, 120, .5, 1.3 * v, .02, 0);                 /* estruendo con cola */
       [[80, 1, .9], [165, .9, .8], [240, .8, .7], [330, .7, .6], [470, .5, .5], [700, .4, .4]].forEach(([f, k, d], j) => exT(t, d, j % 2 ? 'triangle' : 'square', f * 1.2, f * .7, k * .32 * v, .002, j % 2 ? .3 : -.3));
+      exT(t, 3.4, 'sine', 62, 24, 2.2 * v, .004, 0);                              /* v52.7 · BOOM: bajo profundo que se hunde, con cola larga */
+      exT(t + .02, 1.2, 'sine', 110, 40, 1.4 * v, .003, 0);
+      exR(t, 4.2, 'lowpass', 380, 55, .4, 2.2 * v, .01, 0);                       /* estruendo grave que rueda por la mina */
+      exR(t + .35, 2.8, 'lowpass', 900, 150, .3, .7 * v, .25, -.5); exR(t + .55, 2.8, 'lowpass', 900, 150, .3, .7 * v, .25, .5);   /* eco que vuelve de las paredes */
       for (let k = 0; k < 14; k++) exR(t + .2 + Math.random() * 1.6, .05, 'bandpass', 500 + Math.random() * 1500, 400, 1.5, (.35 + Math.random() * .4) * v, .002, Math.random() * 2 - 1); };    /* piedrecitas */
+    /* v52.7 · TIROTEO: disparo (chasquido + cuerpo + retumbo; más apagado cuanto más lejos), rebote metálico de una bala en la vagoneta (campanilla de cuatro parciales + chasquido seco + silbido que se va) y zumbido de bala que pasa */
+    const disparo = (vol, pan, dist) => { const t = A.currentTime + .003, v = vol || 1, lp = cl(5200 - (dist || 0) * 55, 1300, 5200);
+      exR(t, .05, 'highpass', 2200, 2200, .7, 1.0 * v, .0008, pan); exR(t, .24, 'bandpass', lp, 360, .8, 1.5 * v, .001, pan); exR(t + .02, .55, 'lowpass', 520, 110, .5, .8 * v, .004, pan); exT(t, .16, 'triangle', 190, 65, .55 * v, .001, pan); };
+    const rebote = (vol, pan) => { const t = A.currentTime + .003, v = vol || 1; exR(t, .03, 'highpass', 3500, 3500, .7, 1.7 * v, .0006, pan);
+      [[1750, 1, .6], [2630, .7, .45], [3920, .5, .32], [5400, .28, .22]].forEach(([f, k, d]) => exT(t, d, 'sine', f * 1.01, f * .985, .6 * k * v, .0008, pan));
+      exT(t + .1, .5, 'sine', 3400, 1400, .14 * v, .02, pan); exR(t + .08, .35, 'bandpass', 4200, 1300, 3, .28 * v, .03, pan); };
+    const silbido = (vol, pan) => { const t = A.currentTime + .003; exT(t, .24, 'sine', 5600, 2400, .3 * (vol || 1), .03, pan); exR(t, .22, 'bandpass', 4800, 2000, 2.5, .22 * (vol || 1), .04, pan); };
     /* v52.3 · rodadura común (ORMUNDOS.rodadura): ruedas de hierro sobre el raíl, juntas, chirrido en curva, gravilla del cañón y tablones de la mina */
     const rodC = window.ORMUNDOS && ORMUNDOS.rodadura ? ORMUNDOS.rodadura(A, M, { tipo: 'metal', nivel: .2, techo: -10 }) : null;
-    return { A, rodC, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, M, .9) : null, aleteo, chillido, mecha, explosion, saltoRampa, saltoDespegue, saltoVuelo, saltoAterriza, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
+    return { A, rodC, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, M, .9) : null, aleteo, chillido, mecha, explosion, disparo, rebote, silbido, saltoRampa, saltoDespegue, saltoVuelo, saltoAterriza, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
 
   /* ---------- acumulador de piezas: muchas cajas, cilindros o mallas en una sola geometría (una llamada de dibujo) ---------- */
   function hazAcum(T) { const pos = [], nor = [], uv = [], idx = [], m4 = new T.Matrix4(), n3 = new T.Matrix3(), v = new T.Vector3(), e = new T.Euler(), q = new T.Quaternion(), s1 = new T.Vector3(1, 1, 1);
@@ -325,6 +336,9 @@ for(int i=0;i<12;i++){vec3 L=uLamp[i].xyz-p;float d2=dot(L,L);li+=uLampC[i]*(uLa
     const chispa = (n, x, z, fuerza, polvo) => { for (let k = 0; k < n; k++) { const i = chI = (chI + 1) % NCH; chP.set([x + (Math.random() - .5) * (polvo ? 2 : .1), polvo ? Math.random() * 2 - .5 : -1.2, z], i * 3);
       chV.set(polvo ? [(Math.random() - .5) * 2, (Math.random() - .2) * 1.2, 2 + Math.random() * 4] : [(Math.random() - .5) * 2.2 * fuerza, Math.random() * 2.2 * fuerza, 3 + Math.random() * 5 * fuerza], i * 3); chVi[i] = 1; chT[i] = polvo ? 1 : 0; } };
 
+    /* v52.7 · chispas en un punto concreto (impacto de bala en el metal de la vagoneta): salen despedidas hacia arriba y hacia dentro */
+    const chispaEn = (n, x, y, z, fuerza) => { for (let k = 0; k < n; k++) { const i = chI = (chI + 1) % NCH; chP.set([x + (Math.random() - .5) * .08, y + (Math.random() - .5) * .08, z + (Math.random() - .5) * .12], i * 3); chV.set([(Math.random() * 2.2 - .5) * fuerza, (.4 + Math.random() * 1.6) * fuerza, (Math.random() - .35) * 3.2 * fuerza], i * 3); chVi[i] = 1; chT[i] = 0; } };
+
     /* ---------- carga del mundo ---------- */
     const guion = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
     const glb = (u, opc) => new Promise((ok, ko) => new T.GLTFLoader().load(B + u + q, ok, undefined, opc ? () => ok(null) : ko));
@@ -419,7 +433,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         const cabs = aV.malla(std('viga', { luz: [.8, .8, .25] })); cabs.frustumCulled = false; geos.push(cabs.geometry); W.add(cabs); W.userData.caballetes = cabs; }
 
       /* ---------- las escenas (decorado, personajes, historias) ---------- */
-      const ctx = { T, W, C, R, E, P, K, VER, B, q, raiz, props, atrezo: atr, topo: tpo, GEMA, GALIBO, OJO, OX, hazAcum: () => hazAcum(T), ilum, std, tex, luzGeo, lzDe, geos, mats, tira, UL, chispa, lamparas,
+      const ctx = { T, W, C, R, E, P, K, VER, B, q, raiz, props, atrezo: atr, topo: tpo, GEMA, GALIBO, OJO, OX, hazAcum: () => hazAcum(T), ilum, std, tex, luzGeo, lzDe, geos, mats, tira, UL, chispa, lamparas, chispaEn,
         get SN() { return SN; }, get mevi() { return MV; }, terreno: gl.scene,
         /* punto del mundo a partir de la vía: s (m), a la derecha (+) o izquierda (−), por encima del raíl y hacia delante */
         en(s, lado, alto, av) { const i = cl(Math.round(s / R.paso), 0, N - 1); return P[i].clone().addScaledVector(R.L[i], lado || 0).addScaledVector(R.U[i], alto || 0).addScaledVector(R.F[i], av || 0); },
