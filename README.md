@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.21 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.22 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.21)
+## Cambios de la versión actual (v52.22)
 
-- OnRide VULKAN (BETA de pruebas, v52.21): 10 criaturas de Hawái en calidad repartidas por el recorrido (nēnē, foca monje, honu, ʻiʻiwi, humuhumunukunukuāpuaʻa, ballena jorobada que salta, ʻōhiʻa lehua, espada de plata, araña de cara feliz y pueo), paneles de celosía cerámica tiki con bambú quemado y cuerda en la estación, bailarines de hula/luau y ukelele ambiente
+- HOLIDAY WORLD (BETA): narraciones provisionales de las 8 fiestas de Cataluña en es/en/ca.
+- (v52.21) OnRide VULKAN (BETA de pruebas, v52.21): 10 criaturas de Hawái en calidad repartidas por el recorrido (nēnē, foca monje, honu, ʻiʻiwi, humuhumunukunukuāpuaʻa, ballena jorobada que salta, ʻōhiʻa lehua, espada de plata, araña de cara feliz y pueo), paneles de celosía cerámica tiki con bambú quemado y cuerda en la estación, bailarines de hula/luau y ukelele ambiente
 - (v52.20) HOLIDAY WORLD (BETA): la jaula del ascensor es más ancha y el caldero ya no atraviesa las maderas.
 - (v52.19) CYBERTRIP: +25% de velocidad, lluvia, persecución con disparos y explosiones
 - (v52.18) CYBERTRIP (BETA, v52.18): la escolta se va en formación y se pierde por el horizonte

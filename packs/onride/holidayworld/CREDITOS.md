@@ -18,3 +18,6 @@
 ## Música del hall y los pasillos (aportada por Josep, 12-12)
 - «Turning Pages (The Forgotten Relic, Gommage edit)» → hall (`musica/hall2.m4a`). Autor/licencia por confirmar.
 - «The Mountain (Documentary Cinematic)» → pasillos/túneles (`musica/tunel.m4a`). Autor/licencia por confirmar (probable Pixabay).
+
+## Voces de las narraciones (provisionales, 13-12)
+- Hilo Cataluña: grabaciones de Clipchamp (voz «Xiaoyou»); licencia de uso dentro de una app por confirmar (Microsoft). Pendiente de que Josep confirme la voz.

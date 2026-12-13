@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.22
+- **HOLIDAY WORLD (BETA)**: narraciones provisionales de las 8 fiestas del hilo de Cataluña (castanyada, tió, mona, Sant Jordi, Solsona, castells, falles y Patum) en es/en/ca; las voces están en una sola carpeta para poder cambiarlas.
+
 ## v52.21
 - OnRide VULKAN (BETA de pruebas): diez criaturas de Hawái en calidad (malla suave con color por vértice, piezas que se mueven): nēnē que pasea, foca monje en la orilla, honu que nada, ʻiʻiwi que revolotea en las ʻōhiʻa lehua, humuhumunukunukuāpuaʻa que salta, ballena jorobada que sale del mar, espada de plata en las laderas, araña de cara feliz sobre su hoja y pueo que cruza la vía. Solo se dibujan las cercanas. Estación con 24 paneles de celosía cerámica verde-azulada en marcos de bambú quemado atados con cuerda, y cuatro bailarines de luau (hula, falda de hojas, ukelele, percusión) sobre el esqueleto común, con ukelele ambiente; grupo de hula en la playa. Si una animación falla, se desactiva sola sin romper el viaje.
 
