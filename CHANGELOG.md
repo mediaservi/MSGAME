@@ -1,9 +1,12 @@
 # MSGAME · historial de cambios
 
-## v52.47
+## v52.48
 - Integración beta → main (auditoría de pérdidas 13-12). Main se había quedado atrás: lo publicado en beta desde la v52.3 no estaba en la web pública. Ahora main = beta + el workflow de Pages, salvo lo retenido abajo. Entra en main: **MADMINE** (v52.7–52.17: música sobre los FX, explosión con fuego/humo/BOOM, monstruo marino suave, pistoleros del Oeste, topos armados y balas furtivas, cadenas bajas, topos sonoros, raíl apoyado, mecha); **CYBERTRIP** (v52.8–52.19: moto «fluosh» con los audios de Josep, flechas holograma, pirotecnia, cuadro de mandos, dragón de drones, escolta en formación, +25 % de velocidad, lluvia y persecución); **HOLIDAY WORLD** (v52.2–52.20: música del hall y los pasillos, ascensor de Leonardo, puertas cerradas con nombre tallado, cámara más alta, jaula del ascensor más ancha); cuenta atrás del semáforo (`fx-cuenta.m4a`); y el monitor de WONDERWALK con el cartucho recomendado (v52.41–52.46).
 - Retenido en beta hasta que Josep lo oiga: voz de Mevi en LETRA A LETRA, LA CLAVE y EL GRAN SHOW (v52.15, 1.380 audios) y voces provisionales de las 8 fiestas de Cataluña de HOLIDAY WORLD (v52.22). No se pierden: siguen en beta.
-- Sin pérdidas de VULKAN, MEVI SKY, semáforo ni estanterías (ya estaban en ambas ramas).
+- Sin pérdidas de VULKAN, MEVI SKY, semáforo ni estanterías (ya estaban en ambas ramas). Incluye también lo último de beta (v52.47, MEVI SKY sin el audio de voces de pasajeros).
+
+## v52.47
+- OnRide MEVI SKY: se cuela de menos gente. Se quita packs/onride/mevisky/musica/amb-rodadura.m4a (grabación de cabina de avión con pasajeros hablando, detectada en el espectrograma) y la rodadura usa solo el rumor sintético ya existente.
 
 ## v52.46
 - MADMINE: la carátula de la estantería de la sala (`juegos/caratulas/onride-madmine[-beta].webp`) llevaba todavía el logotipo de madera; ahora lleva el autorizado de acero con la «I» de cartucho de dinamita y la placa ONRIDE nueva (la misma arte que los carteles de `packs/onride/carteles/` y el logo de los rótulos, que ya eran los buenos).

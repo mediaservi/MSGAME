@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.33', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.47', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -229,7 +229,7 @@
     /* ambientes en bucle de grabación: el nivel lo lleva el viaje igual que con el ruido */
     const lazoG = (a, k) => { const g = A.createGain(); g.gain.value = 0; const p = conPan(g, 0); p.connect(sal); const L = { g, p, ok: false }; cargaG('_' + a, a).then(b => { if (!b || A.state === 'closed') return; const s = A.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g); s.start(0, Math.random() * b.duration); L.ok = true; }); return L; };
     let tBal = -99;   /* el canto de la ballena dura 20 s: no se pisa */
-    const gViG = lazoG('amb-viento.m4a'), gCaG = lazoG('amb-cascada.m4a'), gRoG = lazoG('amb-rodadura.m4a'), gGrG = lazoG('amb-granja.m4a');
+    const gViG = lazoG('amb-viento.m4a'), gCaG = lazoG('amb-cascada.m4a'), gRoG = { ok: false } /* v52.34: amb-rodadura.m4a (cabina de avión) llevaba pasajeros hablando; se queda el rumor sintético */, gGrG = lazoG('amb-granja.m4a');
     const cRod = capa(110, .7), cCas = capa(1500, .35, 'bandpass'); const gPaj = A.createGain(); gPaj.gain.value = 0; gPaj.connect(sal); carga('paj', 'ambiente-pajaros.mp3').then(b => { if (!b || A.state === 'closed') return; const s = A.createBufferSource(); s.buffer = b; s.loop = true; s.connect(gPaj); s.start(); });
     return { A, sal, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, sal, 1) : null, toca, soplo,
       pajaros(v) { gPaj.gain.setTargetAtTime(v * .55, A.currentTime, .8); }, granja(v) { if (gGrG.ok) gGrG.g.gain.setTargetAtTime(v * .55, A.currentTime, .8); },
