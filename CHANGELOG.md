@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.26
+- OnRide (todos los viajes): la música arranca con un reloj propio desde que existe el motor, sin esperar al primer fotograma con el mundo cargando; y los scripts de música y VULKAN llevan versión nueva en la URL (el service worker servía la copia vieja una vez más: de ahí «me sale 52.6» y «la música no suena al empezar»)
+
 ## v52.25
 - OnRide VULKAN: justo antes del reventón del falso final hay un barril de dinamita con «TNT» estampado como un sello negro antiguo sobre madera vieja; una salpicadura de lava enciende su mecha, la chispa corre por el suelo mientras pasas y la mecha es la que revienta el barril. Los bailarines y músicos de luau conservan el color de su cara (ojos, cejas y boca): antes salían manchados.
 

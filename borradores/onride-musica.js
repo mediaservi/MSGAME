@@ -74,7 +74,7 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
   let VIVO = null;   /* el motor que está sonando (solo uno a la vez) */
 
-  const VERM = '52.3';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
+  const VERM = '52.26';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
   const json = u => fetch(u + (u.indexOf('?') < 0 ? '?v=' + VERM : '')).then(r => r.ok ? r.json() : null).catch(() => null);
   const BUF = new Map();
   function buffer(u) { if (!BUF.has(u)) BUF.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })
@@ -190,7 +190,7 @@
   ORMUNDOS.monta = (id, S, op) => {
     const V = montaAntes(id, S, op); if (!V || CON.indexOf(id) < 0) return V;
     const raiz = (op && op.raiz) || '../', base = raiz + 'packs/onride/' + id + '/musica/';
-    let mot = null, vivo = true;
+    let mot = null, vivo = true, reloj = 0;
     json(base + 'musica.json').then(cfg => { if (!vivo) return null;
       if (cfg && window.ORMUSICA && typeof ORMUSICA.filtro === 'function') try { cfg = ORMUSICA.filtro(id, cfg) || cfg; } catch (e) {}   /* v46.1 · la estación de cada viaje quita los pitidos y aplausos que ya pone ella */
       if (!cfg || cfg.pendiente) { try { if (typeof musicaMenu === 'function') musicaMenu(true); } catch (e) {} return null; }
@@ -198,13 +198,15 @@
       const usaRuta = JSON.stringify(cfg).match(/"(en|desde|hasta)":"/);
       return (usaRuta ? json(raiz + 'packs/onride/' + id + '/ruta.json') : Promise.resolve(null)).then(r => {
         if (!vivo) return; mot = motor(id, cfg, tiemposRuta(r), base, V.ctrl); if (!mot) return;
+        /* v52.26 · la música no espera al primer fotograma del viaje (con el mundo cargando tardaba en llegar): un reloj propio la lleva desde que el motor existe */
+        clearInterval(reloj); const m0 = mot; reloj = setInterval(() => { if (mot === m0) { try { m0.tic(); } catch (e) {} } else clearInterval(reloj); }, 100);
         if (VIVO && VIVO !== mot) VIVO.quita(); VIVO = mot; despierta();
         /* la radio del menú se calla mientras suena la música del viaje (vuelve sola al volver al menú) */
         try { if (typeof menuAud !== 'undefined') menuAud.pause(); if (typeof fmFx !== 'undefined') fmFx.pause(); } catch (e) {} });   /* v42.8 · también la sintonía o la cortinilla de ONRIDE FM */
     });
     const av = V.avanza, qu = V.quita;
     V.avanza = function (dt, B) { const r = av.apply(this, arguments); if (mot) mot.tic(); return r; };
-    V.quita = function () { vivo = false; if (mot) mot.quita(); mot = null; return qu.apply(this, arguments); };
+    V.quita = function () { vivo = false; clearInterval(reloj); if (mot) mot.quita(); mot = null; return qu.apply(this, arguments); };
     return V;
   };
   window.ORMUSICA = { CON, actual: null, alCambiar: null, ctx, agacha(k) { if (VIVO && VIVO.agacha) VIVO.agacha(k); }, get info() { return VIVO ? VIVO.info : null; } };
