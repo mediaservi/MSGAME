@@ -1,5 +1,5 @@
 /* MSGAME · service worker del «modo feria»: guarda la app, las imágenes, las fuentes y las librerías para usarla sin internet */
-const CACHE = 'msgame-feria-v52.52';   /* v14.7 · sin conexión, /bolera/ (y cada dirección directa) abre la sala con ?juego=bolera */
+const CACHE = 'msgame-feria-v52.53';   /* v14.7 · sin conexión, /bolera/ (y cada dirección directa) abre la sala con ?juego=bolera */
 const CDN = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com|cdnjs\.cloudflare\.com)$/;
 self.addEventListener('install', () => self.skipWaiting());
 /* v52.4 · cada versión nueva borra las copias guardadas de las anteriores (antes se quedaban imágenes, sonidos y modelos viejos) */
