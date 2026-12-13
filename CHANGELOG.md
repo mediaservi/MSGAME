@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.58
+- Mevi recomienda: al acabar, el cartucho que estaba sobre el monitor (o en la mano si venía de la caja) se evapora en píxeles —la misma evaporación digital de cuando se expulsa un cartucho— y los píxeles vuelan hacia su hueco de la estantería (donde se recompone la caja) o hacia la caja de cartón. Si lo llevaba en la mano desde la estantería, lo devuelve a su balda. Los juegos sin estantería salen de la caja de cartón: sobre el monitor si Mevi está detrás de la mesa, y en la mano si está delante.
+
 ## v52.57
 - **OnRide MADMINE (BETA)**: el monstruo del agua hace dos apariciones (sube desde el fondo en la primera curva a la izquierda y cruza por debajo de la vía en la curva a la derecha), más grande y visible; los topos de la derecha ya no llevan rifles: tensan el arco o lanzan hachas de verdad contra los pistoleros, a los que miran de frente; el resto de topos se giran hacia la vagoneta; los pistoleros del Oeste son 9 aspectos distintos (3 personajes × 3 colores de ropa) y reaccionan al ser alcanzados; los disparos usan la grabación real del juego WESTERN, con eco y panorama, y los arcos y hachas los sonidos de HACHAS Y ARCO.
 
