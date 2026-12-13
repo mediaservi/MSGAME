@@ -1,5 +1,14 @@
 # MSGAME · historial de cambios
 
+## v52.19
+- CYBERTRIP más rápido y más adulto: velocidad de crucero +25% (viaje de 197 s a 167 s, música y efectos reajustados), lluvia de neón, niebla más densa, persecución de tres patrulleros que disparan trazadoras y revientan fachadas por delante (salida de la plaza y mercado→portal)
+
+## v52.18
+- CYBERTRIP: los aerocoches de escolta ya no se juntan ni desaparecen: van a tu lado y, al final de la bajada, se marchan en formación en V (carriles propios) y suben hasta perderse por el horizonte de la ciudad
+
+## v52.17
+OnRide MADMINE (BETA): cadena del ascensor y su «clac» mucho más bajos (música ~17 dB por encima de los efectos); los topos suenan todos al pasar (radio mayor, voz propia cada uno); caballetes y vigas pegados a las traviesas (el raíl ya no flota); el cartucho encendido pasa en arco por un lado y más alto y lejos de la cara, con sonido de mecha con panorama más abierto; el monstruo marino ya no sigue a la vagoneta: nada desde lejos hacia ti, sin parpadeo; pistoleros del Oeste de tres tipos (bandido, malo y Annie) con tintes, tamaños y giros distintos; nueve topos más armados a la derecha; los disparos suenan más fuertes y con eco en la galería.
+
 ## v52.16
 OnRide VULKAN: cangrejos rehechos con malla suave y color por vértice (caparazón, ojos en pedúnculo, ocho patas y dos pinzas que se abren y cierran), más grandes y junto a la vía; se vuelven de cara a ti y se apartan de lado al pasar. Mariposas repartidas: una cada 16 m a trechos, con huecos (antes 132 en el recorrido). Sonido: el rodar sobre la vía es ahora el de dos trenes reales que se mezclan con la velocidad, la carreta descarrilada suena sobre grava, el río de lava suena donde hay lava (y en el volcán), y las explosiones del volcán usan los FX reales (la de la carreta que sale despedida, la del falso final y erupciones lejanas al verlo).
 
