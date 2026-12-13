@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '52.75';
+  const VER = '52.76';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.5, delante: 1.7 };
@@ -436,8 +436,8 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
           if (h < 1.5) {              /* balasto: un lomo de grava desde las traviesas hasta el suelo */
             if (z === 3 || h < -.6) { AP.push([i, h, z === 3 ? 'agua' : 'enterrado']); return; } AP.push([i, h, 'balasto']); const hh = Math.max(.12, h + .25), b0 = pos.length / 3; [[-1.05, 0], [1.05, 0], [1.05 + hh * 1.8, -hh - .1], [-1.05 - hh * 1.8, -hh - .1]].forEach(([x, y], k) => { const v = p.clone().addScaledVector(ld, x); v.y += y - .13; pos.push(v.x, v.y, v.z); { const fk = E.vuelo && s_(i) > E.vuelo.a - 34 && s_(i) < E.vuelo.a + 1 ? .68 : 1; col.push(fk, (k > 1 ? .68 : .9) * fk, (k > 1 ? .52 : .8) * fk); }   /* v52.6 · el balasto antes del salto, menos chillón (la losa naranja lisa) */ uv.push(x * .5, i * R.paso * .5 + (k > 1 ? .37 : 0)); lz.push(l[0], l[1], l[2]); });
             if (ult === j - 1) { const a = b0 - 4; idx.push(a, a + 1, b0, a + 1, b0 + 1, b0, a + 1, a + 2, b0 + 1, a + 2, b0 + 2, b0 + 1, a + 3, a, b0 + 3, a, b0, b0 + 3); } ult = j; return; }
-          if (j % 2 || R.sinVia(s_(i) + 9) || R.sinVia(s_(i) - 9)) { AP.push([i, h, j % 2 ? 'cab-salta' : 'cab-cerca-sinvia']); return; }          /* caballetes cada 6 m: dos pies abiertos, riostras en aspa y travesaños */
-          const top = p.clone(); top.y -= .29 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35; let hecho = false;
+          if (j % 2) { AP.push([i, h, 'cab-salta']); return; }          /* caballetes cada 6 m: dos pies abiertos, riostras en aspa y travesaños */
+          const top = p.clone(); top.y -= .29 + Math.abs(R.L[i].y) * 1.4 + Math.abs(R.F[i].y) * .35; top.y += R.hRampa ? R.hRampa(s_(i)) : 0; let hecho = false;   /* v52.67 · en la rampa del salto el raíl sube: el caballete sube con él */
           [-1, 1].forEach(s => { cab.copy(top).addScaledVector(ld, s * .78); pie.copy(top).addScaledVector(ld, s * (.78 + h * .09)); pie.y = suelo - .3; if (!libre(cab, pie, i)) return; aV.viga(cab, pie, .26, .26, 1); hecho = true; });
           AP.push([i, h, hecho ? 'cab' : 'cab-no']); if (hecho) { aV.viga(top.clone().addScaledVector(ld, -1.05), top.clone().addScaledVector(ld, 1.05), .22, .26, 1); for (let y = 3.2; y < h - .6; y += 3.6) { const a = top.clone().addScaledVector(ld, -(.78 + y * .09) - .12), b = top.clone().addScaledVector(ld, .78 + y * .09 + .12); a.y -= y; b.y -= y; if (libre(a, b, i)) aV.viga(a, b, .16, .2, 1);
               const c = top.clone().addScaledVector(ld, -(.78 + (y - 3.2) * .09)), d = top.clone().addScaledVector(ld, .78 + y * .09); c.y -= y - 3.2 + .3; d.y -= y; if (libre(c, d, i)) aV.viga(c, d, .12, .16, 1); } } });

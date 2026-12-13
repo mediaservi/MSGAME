@@ -1,7 +1,8 @@
 # MSGAME · historial de cambios
 
-## v52.75
+## v52.76
 - PLOP! (JV-28, JV-29): seis fondos ilustrados (juegos/plop/fondos/*.webp, ~0,85 MB en total) que cambian cada partida al azar, sin repetir el anterior; delante de cada fondo va una capa dinámica propia (motas y brillos en el baño, nieve y estrellas con aurora, mariposas y pétalos en el prado, confeti en la feria, vapor en la fábrica, ondas y libélulas en el estanque) y desaparecen los focos de plató. El menú se simplifica: solo destaca «¡A jugar!» (grande, con latido) y jugadores, modo, cámara, logo y cómo se juega quedan tras «Ajustes ▾». Piloto de PLOP; el resto de juegos pendiente de visto bueno.
+- MADMINE (beta): pendientes del libro de instrucciones. Raíl apoyado también en la rampa del salto y a la salida del ascensor (MM-60); candil de exterior con poste y brazo donde estaba la campana (MM-25); cactus por el cañón, caravana de toldo, carro viejo y cabria (MM-26).
 
 ## v52.74
 - Sala 3D : Mevi ya no repite juego. Las recomendaciones pasan a una baraja de 39 frases, una por juego o viaje, que se mezcla al cargar y se recorre entera antes de repetir (`MEVI_REC0` + baraja; antes 13 frases «estrella» repetían EK CHUAH ×4, WONDERWALK ×4, MEVILAND/RUNAS/TRACA ×3). 20 frases nuevas en es/en/ca (diccionario `D`): VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD, SHRINK RALLY, PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, BURBUJAS, LETRA A LETRA, LA CLAVE, EL GRAN SHOW. EK CHUAH: «¡Te invitamos a la selva maya! Eduardo y Naomi te guían en EK CHUAH.» Las frases nuevas no tienen voz todavía (solo bocadillo) y los juegos sin clip siguen con la carátula en movimiento en el monitor.
