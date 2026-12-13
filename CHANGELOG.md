@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.46
+- MADMINE: la carátula de la estantería de la sala (`juegos/caratulas/onride-madmine[-beta].webp`) llevaba todavía el logotipo de madera; ahora lleva el autorizado de acero con la «I» de cartucho de dinamita y la placa ONRIDE nueva (la misma arte que los carteles de `packs/onride/carteles/` y el logo de los rótulos, que ya eran los buenos).
+
 ## v52.45
 - Home: la recomendación de Mevi ya no hace brillar la caja en la estantería: su carátula (la del propio juego o variante recomendada) aparece apoyada sobre el monitor, centrada junto al cubo de Rubik, con destello mientras habla; clicable, abre el juego. Usa las recomendaciones ya grabadas (MEVI_REC/MEVI_TGT), sin regrabar. Un viaje de ONRIDE recomendado sin caja propia abre ese viaje. Arreglo: las chispas del destello fallaban por un comentario que se comía una línea.
 
