@@ -1,5 +1,23 @@
 # MSGAME · historial de cambios
 
+## v52.68
+- VULKAN (BETA): oleaje de fondo en el mar (de cerca se veía plano); la mecha del barril vuelve a no tener sonido sintético (queda pendiente su FX de Josep).
+
+## v52.67
+- VULKAN (BETA, noche 13-12): cueva con más luz de fondo (la sala del salto y la cueva se veían casi negras), la mecha del barril chisporrotea y silba al arder, los soplos de fuego de las tallas suenan con tu fx-vapor, el humuhumu salpica y chapotea al salir y al entrar.
+
+## v52.66
+- MADMINE (beta): revisión del raíl del pozo (v52.65) pasada: gálibo sin invasiones nuevas, revisión de código y seguridad sin fallos. Nuevo arnés fuentes/onride-madmine/galibo-corre.js; el escenario solo se expone con ?prueba=1.
+
+## v52.65
+- MADMINE (beta): el raíl del pozo ya no flota: viga a la pared cada 3 m (antes cada 6 m y ninguna en los 26 m tras el aterrizaje), con otras direcciones o un puntal si la recta choca. Nueva comprobación automática de apoyos (fuentes/onride-madmine/apoyos.js): sin hueco de más de 6 m sin soporte.
+
+## v52.64
+- MADMINE (beta): el monstruo acuático va dentro del agua (solo asoma la cabeza, con ondas y salpicaduras) y se ve dos veces: curva izquierda y, bajo la vía, curva derecha. Quitada la campana de MADMINE (escena, estación y sonido).
+
+## v52.63
+- **Comparte con tus amigos**: icono y texto en la lista de todos los juegos (uno por fila), en el menú de cada juego (hueco a la derecha del logo MSGAME) y en AJUSTES. Abre las opciones de compartir del móvil u ordenador (Web Share) y, si no las hay, copia el enlace con el aviso «Enlace copiado». El enlace usa las direcciones que ya existían (`?juego=…`) y añade `&lang=es|en|ca` con el idioma en que se juega; el texto sale en ese idioma. Juego e idioma salen de una tabla cerrada y una lista blanca (nada se copia de la dirección).
+
 ## v52.62
 - Sala 3D (Josep 13-12): estanterías TODAS llenas, sin huecos; se repiten juegos y salen variantes con su propia carátula (escenarios de PUNTERÍA, temas de PALOTERAPIA, viajes ONRIDE), sin repetir el mismo juego pegado; los títulos principales siguen en las dos primeras filas.
 
