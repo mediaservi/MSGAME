@@ -19,7 +19,6 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - (v52.60) Carátulas ONRIDE (v52.60): placa de acero en las 7 y logo ONRIDE grande a los dos lados.- CYBERTRIP (BETA, v52.59): montaje de drones reencuadrado (formas más grandes, centradas en pantalla y en el tramo abierto de la bajada; cubo de aristas nítido).
 - (v52.58) Al acabar la recomendación, el cartucho sobre el monitor se evapora en píxeles hacia su hueco de la estantería o la caja de cartón; el que lleva en la mano desde la estantería lo devuelve a su balda (v52.58).
 
-- Comparte con tus amigos: botón con icono y texto en la lista de juegos, en el menú de cada juego y en AJUSTES; abre las opciones de compartir y, si no hay, copia el enlace (con el juego y el idioma).
 - OnRide MADMINE (BETA): monstruo con dos apariciones, topos con arco y hachas contra pistoleros variados y disparos reales del juego WESTERN.
 - HOLIDAY WORLD (BETA): arreglos de la revisión (puerta visitada cerrada al volver, tope de la parada del pergamino).
 - (v52.55) - CYBERTRIP (BETA, v52.55): montaje de drones (esfera, hélice, cubo, dragón) y drones de colores que se pierden en el cielo; antes, +25% de velocidad, lluvia y persecución con disparos
