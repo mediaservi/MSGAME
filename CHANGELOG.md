@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.37
+- OnRide (estación de todos los viajes): se eliminan el «tiqui» (clic del torniquete, 3 notas cuadradas a 2200 Hz cada pocos segundos desde el segundo 2) y el «ding dong» (dos campanas a los 5 s de la pre-estación). La cuenta atrás de Josep y los golpes de llegada no se tocan.
+
 ## v52.36
 - OnRide VULKAN: música (Josep 13-12): se elimina el tema «Hawaii» que sonaba justo antes de entrar en la boca del volcán y el anterior («Happy Hawaii Hip Hop») se alarga hasta la entrada, como único tema del doble tramo (isla hasta la boca); se quita el golpe de tambores de la transición que ya no existe. El archivo isla2.m4a queda sin usar en la carpeta
 
