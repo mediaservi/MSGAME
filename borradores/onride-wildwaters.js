@@ -574,6 +574,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
     const carga = (async () => {
       if (!T.GLTFLoader) await lib('lib/gltf.js'); if (!T.KTX2Loader) await lib('lib/ktx2.js?v=' + VER);
       if (!window.ORWILD_ESCENAS) await lib('borradores/onride-wildwaters-escenas.js' + q);
+      if (!window.ORWILD_CUEVA) await lib('borradores/onride-wildwaters-cueva.js' + q);   /* v53.0 · la cueva pirata y el kraken */
       const rP = op.R ? null : new T.WebGLRenderer(), KL = new T.KTX2Loader().setTranscoderPath(raiz + 'lib/basis/').detectSupport(op.R || rP);
       const ktx = n => new Promise((ok, ko) => KL.load(BV + 'tex/' + n + '.ktx2' + q, tx => { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.anisotropy = 4; tx.encoding = T.LinearEncoding; tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.needsUpdate = true; tira.push(tx); ok(tx); }, undefined, ko));
       const par = n => Promise.all([ktx(n + '_1'), ktx(n + '_2')]);
@@ -723,6 +724,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       /* --- el decorado y la vida --- */
       M.suelo = suelo; M.revela = revelaTodo; M.PAR = PAR; const ctx = { T, W, C, R, K, V3, UG, TX, piezas, mat, objeto, hoja, siembra, pon, alcance: a => { VIS[VIS.length - 1].alc = a; }, luz, LUCES, PAR, CHI, salpica, suelo, sombra, marDe, TG: () => TG, mezcla: (x, z) => { const i = cl(Math.round((x - X0) / PASO), 0, NX), j = cl(Math.round((z - Z0) / PASO), 0, NZ), k = (j * (NX + 1) + i) * 4; return [MX[k] / 255, MX[k + 1] / 255, MX[k + 2] / 255]; }, campo: CAMPO, al, sK, tK, fbm, vn, semilla, rejilla, fusion, bola, lienzo, tira, geos, mats, cl, ss, mz, AG, VIA, ALTO, MES, CAB, RUTA, G_V, G_F, CIELO_F, SOLC, AMB, mMadera, mHierro, mGruta, pCae, AGUAS, raiz, sonido: () => SN, estado: () => est, mevi: () => MV, BLANCO };
       ESC = window.ORWILD_ESCENAS(ctx);
+      if (window.ORWILD_CUEVA_LISTA) await window.ORWILD_CUEVA_LISTA;   /* v53.0 · esqueletos y capitán cargados antes de salir: nada aparece de golpe */
       if (fin) return;
 
       /* --- ahora sí, el relieve y el agua de abajo, por trozos (solo se dibujan los que se ven) --- */
@@ -769,6 +771,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       W.updateMatrixWorld(true); W.traverse(o => { if (o.frustumCulled || !o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(o.material) || !o.geometry || !o.geometry.attributes.position) return; const m = o.material, df = m.defines || {};
         if (!m.isShaderMaterial || (m.vertexShader !== OBJ_V && m.vertexShader !== FOL_V) || df.ONDA || df.RIO || df.ADITIVA || o.renderOrder > 1) return; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingSphere || g.boundingSphere.radius > 250) return;
         if (!g.userData.recortado) { g.boundingSphere.radius += 4; g.userData.recortado = 1; } o.frustumCulled = true; });
+      if (op.R && op.cam && window.ORWILD_CUEVA_H) try { window.ORWILD_CUEVA_H.compila(op.R, op.cam); } catch (e) { console.warn('WILD WATERS · compila', e); } window.ORWILD_CUEVA_H = null;   /* v53.0 · sombreados de la cueva compilados de antemano */
       /* v52.31 · PRECALENTADO: antes de la salida se compilan los shaders y se suben a la GPU las mallas y texturas de todo lo que hay en la escena (se pinta una vez en un blanco de 16 × 16 con todo visible), para que el decorado de la estación y del canal no dé tirones ni «aparezca» al pasar */
       try { const R_ = op.R; if (R_ && R_.compile && R_.setRenderTarget && !(R_.xr && R_.xr.isPresenting)) { const t0 = performance.now(), ocu = []; W.traverse(o => { if (!o.visible) ocu.push(o); o.visible = true; }); const wv = W.visible, cv = C.visible; W.visible = C.visible = true;
           W.traverse(o => { if (!o.material) return; [].concat(o.material).forEach(m => { if (m.uniforms) for (const k in m.uniforms) { const v = m.uniforms[k].value; if (v && v.isTexture && v.image && R_.initTexture) R_.initTexture(v); } }); });

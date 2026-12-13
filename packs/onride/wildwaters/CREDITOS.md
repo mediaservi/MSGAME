@@ -48,3 +48,4 @@ Licencia: https://creativecommons.org/licenses/by/3.0/ . **Texto para los crédi
 | Cocodrilo, tortuga | cocodrilos y tortugas del embarcadero y del río | jeremy | https://poly.pizza/m/fnUp2MrGjmr · /0Sylqo1dCfu | CC-BY 3.0 |
 | Caimán corriendo (clip «gator_runB») | el cocodrilo que se lanza al agua | Google Data Arts Team | https://poly.pizza/m/152velOiyX | CC-BY 3.0 |
 | Cebra, ciervo, alce, lobo, zorro, cobra | laderas y orillas | Quaternius | https://poly.pizza/m/iclPBR6SBZ · /T6Cs7tmMHJ · /tQdzbZ1Cmw · /P1gU3Qkr9r · /Bc97C66HKi · /x9x0viZs8V | CC0 1.0 |
+| Esqueletos «Minion» (cueva pirata: guardia, duelo, público) | personajes.glb del paquete Holiday World, ya incluido en `packs/onride/holidayworld/` | Kay Lousberg (KayKit · Skeletons) | https://kaylousberg.com | CC0 1.0 |
