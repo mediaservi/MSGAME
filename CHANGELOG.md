@@ -1,5 +1,14 @@
 # MSGAME · historial de cambios
 
+## v52.54
+- **HOLIDAY WORLD (BETA)**: la explicación de cada fiesta sale **en el túnel** (el caldero se detiene ante el pergamino mientras suena la voz, y al entrar en el mundo ya no se explica nada); niebla del color del portal al abrirse la puerta; túneles sin los cuatro arcos de oro cruzados; el decorado se carga con versión para no ver copias viejas.
+
+## v52.53
+- Mevi y los juegos de estantería: si el juego recomendado está en una estantería, alterna tres variantes: (1) lo coge de su balda (queda el hueco vacío) y lo pone sobre el monitor; (2) lo coge y lo lleva en la mano a un lado de la consola, con halo y pulsable; (3) lo señala en la estantería con una mano de tres dedos (nunca uno) que toca la caja, con halo, y se puede elegir pulsándola. Si no está en la estantería, lo saca de la caja de cartón (v52.51).
+
+## v52.52
+- Sala 3D: el zócalo y el fondo de las baldas pasan a la misma madera maciza y con veta que el resto de la estantería (antes un marrón plano y un fondo más claro, tono pastel). Solo color/material; la geometría no cambia.
+
 ## v52.51
 - Sala: caja de cartón con cartuchos en el suelo, detrás de la mesa (se ve por el hueco de debajo del tablero). Mevi saca de ella el cartucho que recomienda: variante «monitor» (desde detrás de la mesa lo pasa a su mano y lo deja sobre el monitor junto al cubo, y al acabar lo recoge y lo guarda) y variante «manos» (lo lleva en la mano, a un lado de la consola, con el halo; se puede elegir pulsándolo). Alternan en cada recomendación. El cartucho en la mano se pinta por delante de Mevi.
 
