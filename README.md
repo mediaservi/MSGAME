@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.53 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.60 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,13 +12,25 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.53)
-
-- Sala 3D: estanterías de 5×5 sin cabecera, zócalo y baldas de madera maciza y mesa más estrecha (aprobado por Josep).
-
+## Cambios de la versión actual (v52.60)
+- Segunda integración beta → main (v52.60): MADMINE, HOLIDAY WORLD, CYBERTRIP, Mevi recomienda y MEVI SKY de beta hasta la v52.59, en la web pública. Las voces nuevas de concursos y fiestas de Cataluña siguen en beta hasta que Josep las oiga.
+- CYBERTRIP (BETA, v52.59): montaje de drones reencuadrado (formas más grandes, centradas en pantalla y en el tramo abierto de la bajada; cubo de aristas nítido).
+- (v52.58) Al acabar la recomendación, el cartucho sobre el monitor se evapora en píxeles hacia su hueco de la estantería o la caja de cartón; el que lleva en la mano desde la estantería lo devuelve a su balda (v52.58).
 - (v52.48) Integración beta → main (v52.48): MADMINE (pistoleros, topos armados, monstruo suave, explosión y disparos con eco), CYBERTRIP (moto, persecución, dragón de drones), HOLIDAY WORLD (música, ascensor, puertas con nombre) y la cuenta atrás del semáforo vuelven a estar en la web pública. Las voces nuevas de los concursos y de las fiestas de Cataluña esperan en beta a que Josep las oiga.
 
-- OnRide MEVI SKY: quitado el audio de rodadura que llevaba personas hablando (era una grabación de cabina de avión); la rodadura vuelve a ser el rumor sintético.
+- OnRide MADMINE (BETA): monstruo con dos apariciones, topos con arco y hachas contra pistoleros variados y disparos reales del juego WESTERN.
+- HOLIDAY WORLD (BETA): arreglos de la revisión (puerta visitada cerrada al volver, tope de la parada del pergamino).
+- (v52.55) - CYBERTRIP (BETA, v52.55): montaje de drones (esfera, hélice, cubo, dragón) y drones de colores que se pierden en el cielo; antes, +25% de velocidad, lluvia y persecución con disparos
+- (v52.54) HOLIDAY WORLD (BETA): pergamino y voz en el túnel con parada, niebla del color del portal y túneles sin arcos cruzados.
+- (v52.53) Si el juego que Mevi recomienda está en una estantería, alterna tres variantes: lo coge de la balda y lo pone sobre el monitor, lo lleva en la mano (con halo, pulsable) o lo señala con una mano de tres dedos sin cogerlo (v52.53).
+
+- CYBERTRIP (BETA, v52.55): montaje de drones y dragón que se deshace en drones de colores
+- Sala 3D: zócalo y fondo de las baldas con la misma madera maciza de la estantería (sin el tono pastel).
+- (v52.51) Mevi saca de una caja de cartón (detrás de la mesa) el cartucho que recomienda: lo deja sobre el monitor o lo lleva en las manos, a un lado de la consola, con halo y pulsable (v52.51).
+
+- (v52.50) Sala 3D: las estanterías empiezan más arriba y las baldas tienen más aire (paso 0,34 en vez de 0,31 entre filas, columnas más separadas); 5 filas de juegos y, en la base, un zócalo marrón sin carátulas (ninguna a media altura). Premium = las dos primeras filas de cada lado. Visibles ahora 3 filas por lado.
+- (v52.49) Sala 3D: estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una), sin la cabecera con banda negra y logo (el título ya está en el header). Premium = las dos primeras filas de cada lado (10 + 10): viajes de ONRIDE LAB, SHRINK RALLY y títulos principales; debajo, el resto. Las filas de abajo quedan vacías porque la mesa las tapa. Mesa más estrecha (1,46 → 1,18 m) con casete, mando, lata y teléfono más juntos para tapar menos las carátulas; monitor y consola no cambian de tamaño.
+- (v52.47) OnRide MEVI SKY: quitado el audio de rodadura que llevaba personas hablando (era una grabación de cabina de avión); la rodadura vuelve a ser el rumor sintético.
 - MADMINE (v52.46): la carátula de la sala ya lleva el logotipo de acero con la «I» de dinamita (antes el de madera).
 
 - Mevi recomienda (v52.45): cuando recomienda un juego, su carátula aparece apoyada encima del monitor, junto al cubo de Rubik, con un destello mientras habla; al pulsarla se abre el juego. Ya no brilla la caja en la estantería, así que puede recomendar juegos que no estén en ella (puesto comodín). Arreglo: las chispas del destello daban error por un comentario mal cerrado.

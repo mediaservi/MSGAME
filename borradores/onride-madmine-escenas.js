@@ -110,7 +110,11 @@
     /* ---------- los topos mineros ---------- */
     const CASCOS = [0xf7c21a, 0xe23b22, 0xf2efe6, 0x2f7fe0, 0x3fb950, 0xff8a1e, 0x9b4fd6, 0x19b7b0], PANU = [0xd8452e, 0x3a78c9, 0xf2c230, 0x4caf50, 0x9b4fd6];
     const MT = {}, mTopo = (lz, col, emi) => { const k = lz.join() + '|' + col + '|' + (emi || ''); return MT[k] || (MT[k] = ctx.ilum(new T.MeshStandardMaterial({ vertexColors: true, roughness: .82, color: col === undefined ? 0xffffff : K(col) }), { luz: lz, emi })); };   /* un material por luz y color: los topos iguales lo comparten */
-    const TOPOS = [];
+    const TOPOS = [], OBJ = [];
+    /* v52.52 · armas de los topos (indios contra vaqueros): arco con flecha y hacha arrojadiza; vuelan de verdad hacia los pistoleros */
+    const matAr = {}, mAr = (lz, c, r, m) => { const k = lz.join() + c; return matAr[k] || (matAr[k] = ctx.ilum(new T.MeshStandardMaterial({ color: K(c), roughness: r, metalness: m }), { luz: lz })); };
+    const flechaMalla = lz => { const g = new T.Group(), eje = new T.Mesh(new T.CylinderGeometry(.008, .008, .56, 5), mAr(lz, 0xb98f5a, .8, 0)), pun = new T.Mesh(new T.ConeGeometry(.026, .08, 5), mAr(lz, 0x9aa0a8, .4, .8)), p1 = new T.Mesh(new T.BoxGeometry(.002, .07, .05), mAr(lz, 0xd8452e, .9, 0)), p2 = p1.clone(); eje.position.y = -.28; pun.position.y = -.6; pun.rotation.x = Math.PI; p1.position.y = -.05; p2.position.y = -.05; p2.rotation.y = Math.PI / 2; g.add(eje, pun, p1, p2); return g; };
+    const hachaMalla = lz => { const g = new T.Group(), m = new T.Mesh(new T.CylinderGeometry(.016, .02, .42, 6), mAr(lz, 0x7a4824, .8, 0)), h = new T.Mesh(new T.BoxGeometry(.03, .13, .2), mAr(lz, 0x9aa0a8, .35, .8)); m.position.y = -.21; h.position.set(0, -.4, .08); g.add(m, h); return g; };
     /* topo({ lz, esc, casco, panuelo, pico, sinCasco }) → grupo mirando a +z; modo: 'quieto' | 'saluda' | 'salta' | 'pica' | 'toca' | 'palanca' | 'bandera' | 'bombea' */
     /* el modelo: piel de una pieza con esqueleto (topo.glb) + accesorios rígidos que cuelgan de sus huesos */
     const TP = {}; if (ctx.topo) ctx.topo.scene.traverse(o => { if (o.isSkinnedMesh) TP.piel = o; else if (o.isMesh) TP[o.name] = o; }); const ABRE = 62 * Math.PI / 180;
@@ -134,11 +138,10 @@
       g.scale.setScalar(o.esc || 1.5);
       const d = g.userData; d.cu = cu; d.ca = ca; d.bi = bi; d.bd = bd; d.md = H.manoD; d.mi = H.manoI; d.piel = piel; d.f = rnd() * 10; d.vz = vozDe(TOPOS.length); d.modo = o.modo || 'quieto'; d.mira = o.mira !== false; d.y0 = null; d.u = 0;
       if (o.pico && TP.pico) { const pk = new T.Mesh(TP.pico.geometry, mb); pk.position.set(-.05, -.17, .05); pk.rotation.set(1.25, 0, 0); pk.scale.setScalar(1.15); bd.add(pk); d.pico = pk; }
-      if (o.arma) { const ar = new T.Group(), long = o.arma === 'fusil', Ln = long ? .78 : .3, mM = ctx.ilum(new T.MeshStandardMaterial({ color: K(0x23201e), roughness: .4, metalness: .7 }), { luz: lz }), mW = ctx.ilum(new T.MeshStandardMaterial({ color: K(0x7a4824), roughness: .75 }), { luz: lz });
-        const ca_ = new T.Mesh(new T.CylinderGeometry(.02, .024, Ln, 8), mM); ca_.position.y = -(.16 + Ln / 2); const cu_ = new T.Mesh(new T.BoxGeometry(.06, long ? .3 : .13, .075), mW); cu_.position.set(0, long ? -.12 : -.1, long ? .02 : -.05); cu_.rotation.x = long ? .12 : .45; ar.add(ca_, cu_);
-        if (long) { const am = new T.Mesh(new T.BoxGeometry(.05, .24, .06), mW); am.position.set(0, -.45, -.04); ar.add(am); }
-        const fl = new T.Sprite(new T.SpriteMaterial({ map: texB, color: 0xffd070, blending: T.AdditiveBlending, depthWrite: false, fog: false, transparent: true })); fl.position.y = -(.2 + Ln); fl.scale.setScalar(.55); fl.visible = false; ar.add(fl); ctx.mats.push(fl.material);
-        ar.position.set(0, -.2, .04); bd.add(ar); d.arma = ar; d.flash = fl; d.kick = 0; d.fl = 0; d.tNext = 1 + Math.random() * 2.5; d.ac = 0; d.lar = Ln; }
+      if (o.arma) { d.tipo = o.arma === 'hacha' ? 'hacha' : 'arco'; d.ph = 0; d.sale = 0; d.tNext = .6 + Math.random() * 2.2; d.ac = 0; d.lzp = lz;
+        if (d.tipo === 'arco') { const pts = []; for (let i = 0; i <= 10; i++) { const u = i / 5 - 1; pts.push(new T.Vector3(0, -.13 * (1 - u * u), u * .42)); }
+          const ar = new T.Group(), arc = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 18, .017, 6), mAr(lz, 0x6b4a2c, .8, 0)), cuer = new T.Mesh(new T.CylinderGeometry(.004, .004, .84, 4), mAr(lz, 0xe8e0c8, .9, 0)); cuer.rotation.x = Math.PI / 2; cuer.position.y = .01; const fl = flechaMalla(lz); fl.position.set(0, .03, 0); ar.add(arc, cuer, fl); ar.position.set(0, -.2, .04); bi.add(ar); d.arma = ar; d.flecha = fl; }
+        else { const ar = hachaMalla(lz); ar.position.set(0, -.2, .04); bd.add(ar); d.arma = ar; } }
       TOPOS.push(g); return g; }
     /* v52.3 · VOCES DE LOS TOPOS: cada topo tiene su sonidito (seis timbres × tono, formantes y ritmo propios según su número) y lo suelta al pasar junto a él.
        Se sintetiza en el AudioContext del viaje (sale por ORBUS, grupo «viaje»): fuente en diente de sierra con vibrato → dos formantes en paralelo + un soplo de aire. Todo entre 300 Hz y 6 kHz (el paso alto de 100 Hz no se come nada).
@@ -170,18 +173,38 @@
       if (d.vf) return; d.tc += dt; if (dw < d.dm) d.dm = dw;
       if ((dw > d.dm + .35 && d.dm < VR) || (d.tc > 2.2 && dw < VR)) { d.vf = 1; vozSuena(S, d.vz, cl(1.2 - d.dm / VR, .2, 1) * .5, cl(p.x / 6, -1, 1)); } }   /* suena cuando la vagoneta lo deja atrás (su punto más cercano) o, si va parada, a los 2 s */
     /* v52.7 · los topos con arma disparan de vez en cuando (destello, retroceso y estampido); cada uno a su ritmo */
-    function tiraTopo(g, dt, st) { const d = g.userData; if (!d.arma || st.pausa) return; d.ac += dt; d.kick = Math.max(0, d.kick - dt * 6); if (d.fl > 0) { d.fl -= dt; d.flash.visible = d.fl > 0; }
-      if (d.ac >= d.tNext) { const dw = v1.setFromMatrixPosition(g.matrixWorld).length(); d.tNext = d.ac + 1.1 + Math.random() * 2.4; if (dw < 42) { d.kick = 1; d.fl = .07; d.flash.visible = true; d.flash.scale.setScalar(.45 + .3 * Math.random()); const S = SN(); if (S && S.disparo) { const px = v1.x; S.disparo(cl(1.15 - dw / 45, .25, 1) * .7, cl(px / 7, -1, 1), dw); } } } }
+    const PRY = [], YN = new T.Vector3(0, -1, 0);
+    const panDe = (pW, st) => { const kk = marco(st.s); v3.copy(pW).sub(st.pos); return cl(v3.dot(kk.l) / Math.max(3, v3.length()) * 1.4, -1, 1); };
+    function lanza(g, st) { const d = g.userData, S = SN(); if (!d.obj || !d.arma) return; d.arma.getWorldPosition(v1); W.worldToLocal(v1); let p = PRY.find(q => !q.on && q.tipo === d.tipo);
+      if (!p) { if (PRY.length > 16) return; const o = d.tipo === 'arco' ? flechaMalla(d.lzp) : hachaMalla(d.lzp); o.frustumCulled = false; W.add(o); p = { o, tipo: d.tipo, a: new T.Vector3(), b: new T.Vector3(), on: 0, t: 0, dur: 1, ap: 1 }; PRY.push(p); }
+      p.a.copy(v1); p.b.copy(d.obj); p.b.y += (Math.random() - .5) * .5; const dist = p.a.distanceTo(p.b); p.dur = dist / (d.tipo === 'arco' ? 24 : 13); p.ap = 1.1 + dist * (d.tipo === 'arco' ? .035 : .08); p.t = 0; p.on = 1; p.tg = d.obj.tg; p.o.visible = true;
+      if (S) { const dw = v1.setFromMatrixPosition(g.matrixWorld).length(), vol = cl(1.2 - dw / 55, .25, 1), pn = panDe(p.a, st); if (d.tipo === 'arco') { S.arcoSuelta && S.arcoSuelta(vol * .9, pn); } else S.hachaVuela && S.hachaVuela(vol * .9, pn); } }
+    function pryAnim(dt, st) { const S = SN(); PRY.forEach(p => { if (!p.on) return; p.t += dt; const u = Math.min(1, p.t / p.dur); p.o.position.lerpVectors(p.a, p.b, u); p.o.position.y += p.ap * 4 * u * (1 - u);
+        v3.copy(p.b).sub(p.a); v3.y += p.ap * 4 * (1 - 2 * u); v3.normalize(); p.o.quaternion.setFromUnitVectors(YN, v3); if (p.tipo === 'hacha') p.o.rotateZ(p.t * 17);
+        if (u >= 1) { p.on = 0; p.o.visible = false; if (p.tg) p.tg.hitT = .5; if (S && S.clava) S.clava(p.tipo, .9, panDe(p.b, st)); } }); }
+    /* los topos armados: cada uno a su ritmo tensa el arco o levanta el hacha y lo lanza al pistolero más cercano */
+    function tiraTopo(g, dt, st) { const d = g.userData; if (!d.tipo || st.pausa) return; d.ac += dt;
+      if (d.ph > 0) { d.ph += dt / (d.tipo === 'arco' ? 1.1 : .95); if (!d.sale && d.ph >= .62) { d.sale = 1; lanza(g, st); } if (d.ph >= 1) { d.ph = 0; d.sale = 0; } }
+      const dw = v1.setFromMatrixPosition(g.matrixWorld).length();
+      if (d.ph === 0 && d.ac >= d.tNext && d.obj && dw < 50) { d.tNext = d.ac + 1.5 + Math.random() * 2.6; d.ph = .001; d.sale = 0; }
+      if (d.flecha) d.flecha.visible = d.ph < .62; else if (d.arma) d.arma.visible = !(d.ph > .6 && d.ph < .96); }
     const qh = new T.Quaternion();
     function mueveTopo(g, dt, t) { const d = g.userData, f = d.f, cu = d.cu, bi = d.bi, bd = d.bd; if (!cu) return; if (d.y0 === null) d.y0 = g.position.y; let salto = 0, bx = 0, bz = 0, yLo = -1.35, yHi = 1.35;   /* yLo/yHi: cuánto puede girar la cabeza hacia cada lado sin que el hocico roce el brazo levantado */
       let modo = d.modo; if (modo === 'pica') { const cerca = v1.setFromMatrixPosition(g.matrixWorld).length() < 9; d.vit = (d.vit || 0) + ((cerca ? 1 : 0) - (d.vit || 0)) * Math.min(1, dt * 6); if (d.vit > .5) modo = 'vitorea'; }   /* al pasar la vagoneta dejan de picar y vitorean con el pico en alto */
+      if (modo !== 'pica' && modo !== 'toca' && modo !== 'palanca' && modo !== 'bombea' && g.parent) { if (d.r0 === undefined) d.r0 = g.rotation.y; let tx = 0, tz = 0, ver = 1;
+        if (d.tipo) { if (!d.obj && OBJ.length) { let bb = 1e9; OBJ.forEach(q => { const dd = q.distanceToSquared(g.position); if (dd < bb) { bb = dd; d.obj = q; } }); } if (d.obj) { tx = d.obj.x - g.position.x; tz = d.obj.z - g.position.z; } else ver = 0; }
+        else { g.parent.worldToLocal(v1.copy(CERO)); tx = v1.x - g.position.x; tz = v1.z - g.position.z; ver = Math.hypot(tx, tz) < 40 ? 1 : 0; }
+        if (!ver) { tx = Math.sin(d.r0); tz = Math.cos(d.r0); } const ob = Math.atan2(tx, tz); g.rotation.y += Math.atan2(Math.sin(ob - g.rotation.y), Math.cos(ob - g.rotation.y)) * Math.min(1, dt * 4); }
       switch (modo) {
         case 'saluda': yLo = -.12; bd.rotation.set(.3, 0, -1.85 - .12 * Math.sin(t * 9 + f)); bi.rotation.set(.1 * Math.sin(t * 2 + f), 0, 0); bz = .05 * Math.sin(t * 4.5 + f); break;
         case 'salta': { yLo = -.12; yHi = .12; const u = Math.abs(Math.sin(t * 5.2 + f)); salto = u * .28; bd.rotation.set(.25, 0, -1.9 - .15 * Math.sin(t * 10.4 + f)); bi.rotation.set(.25, 0, 1.9 + .15 * Math.sin(t * 10.4 + f)); bx = -.1 * u; break; }
         case 'pica': { yLo = -.25; yHi = .25; const u = (t / 1.15 + f * .1) % 1, a = u < .55 ? lerp(-.9, -2.35, ss(0, .55, u)) : u < .68 ? lerp(-2.35, -.75, ss(.55, .68, u)) : lerp(-.75, -.9, ss(.68, 1, u)); bd.rotation.set(a, 0, -.65); bi.rotation.set(a, 0, .65); bx = (a + 1.9) * -.13;
           if (d.u < .68 && u >= .68 && d.golpe) d.golpe(g); d.u = u; break; }
         case 'vitorea': { yLo = -.12; yHi = .12; const u = Math.abs(Math.sin(t * 6 + f)); salto = u * .16; bd.rotation.set(.25, 0, -1.9 - .15 * Math.sin(t * 12 + f)); bi.rotation.set(.25, 0, 1.9 + .15 * Math.sin(t * 11 + f)); bz = .07 * Math.sin(t * 6 + f); break; }
-        case 'dispara': { yLo = -.95; yHi = .95; const k = d.kick || 0; bd.rotation.set(-1.42 - .3 * k, 0, -.3); bi.rotation.set(-1.32 - .2 * k, 0, .4); bx = .07 + .12 * k; break; }
+        case 'dispara': { yLo = -.5; yHi = .5; const ph = d.ph || 0;
+          if (d.tipo === 'hacha') { const w = ss(0, .5, ph), tr = ss(.5, .62, ph), rec = ss(.7, 1, ph), a2 = ph === 0 ? -.55 : ph < .5 ? lerp(-.55, -2.75, w) : ph < .62 ? lerp(-2.75, -1.0, tr) : lerp(-1.0, -.55, rec); bd.rotation.set(a2, 0, -.35); bi.rotation.set(-.35, 0, .55); bx = ph === 0 ? 0 : ph < .5 ? -.14 * w : ph < .62 ? lerp(-.14, .16, tr) : lerp(.16, 0, rec); }
+          else { const pull = ph === 0 ? 0 : ph < .62 ? ss(0, .6, ph) : 1 - ss(.62, .85, ph); bi.rotation.set(-1.5, 0, .1); bd.rotation.set(-1.4 + .75 * pull, 0, -.3 - .45 * pull); bx = .05 + .05 * pull; }
+          break; }
         case 'toca': bi.rotation.set(-1.25, 0, -.5); bd.rotation.set(-.95 + .22 * Math.sin(t * 11 + f), 0, .55); bz = .06 * Math.sin(t * 2.2 + f); break;
         case 'palanca': { const k = d.tira || 0; bd.rotation.set(-1.7 + k * .9, 0, -.25); bi.rotation.set(-1.7 + k * .9, 0, .25); bx = .15 - k * .4; break; }
         case 'bandera': yLo = -.12; yHi = .12; bd.rotation.set(.2, 0, -1.9 - .22 * Math.sin(t * 13 + f)); bi.rotation.set(.2, 0, 1.9 + .22 * Math.sin(t * 13 + f + 1)); salto = .06 * Math.abs(Math.sin(t * 9 + f)); break;
@@ -190,7 +213,7 @@
       if (d.md) { const w = d.modo === 'saluda' ? .6 * Math.sin(t * 9 + f + .8) : d.modo === 'salta' || d.modo === 'bandera' ? .3 * Math.sin(t * 10.4 + f) : .08 * Math.sin(t * 2.1 + f); d.md.rotation.set(0, 0, w); d.mi.rotation.set(0, 0, d.modo === 'saluda' ? .05 : -w); }
       cu.rotation.set(bx, 0, bz); cu.scale.y = 1 + .02 * Math.sin(t * 2.6 + f); g.position.y = d.y0 + salto * g.scale.y;
       /* la cabeza sigue a la vagoneta (quien viaja está en el origen de la escena) */
-      if (d.mira) { g.worldToLocal(v1.copy(CERO)); const dist = v1.length(), yaw = cl(Math.atan2(v1.x, v1.z), yLo, yHi), cab = cl(Math.atan2(v1.y - .5, Math.hypot(v1.x, v1.z)), -.5, .6), k = dist < 40 / g.scale.y ? 1 : 0;
+      if (d.mira) { if (d.tipo && d.obj) { v1.copy(d.obj); g.parent.localToWorld(v1); g.worldToLocal(v1); } else g.worldToLocal(v1.copy(CERO)); const dist = v1.length(), yaw = cl(Math.atan2(v1.x, v1.z), yLo, yHi), cab = cl(Math.atan2(v1.y - .5, Math.hypot(v1.x, v1.z)), -.5, .6), k = dist < 40 / g.scale.y ? 1 : 0;
         d.cy = (d.cy || 0) + (yaw * k - (d.cy || 0)) * Math.min(1, dt * 5); d.cx = (d.cx || 0) + (-cab * k * .7 - (d.cx || 0)) * Math.min(1, dt * 5); d.ca.rotation.set(d.cx - bx, d.cy, .06 * Math.sin(t * 3 + f)); } }
 
     /* tarima de madera a la altura del raíl, con sus pies hasta el suelo: devuelve el centro (mundo) o null */
@@ -584,7 +607,7 @@
           barca.position.copy(bp); barca.rotation.y = giroY(ks, 1.2); g.add(barca); pu.pon(bp.clone().setY(bp.y + .5).addScaledVector(v2.set(Math.sin(barca.rotation.y), 0, Math.cos(barca.rotation.y)), -1.0), .7, AMBAR, null, 0, .3); ctx.farol(bp.clone().setY(bp.y + 1), 6, null, E.caverna.a + 105); } }
       /* v52.7 · LA CRIATURA: un dragón marino de luz (caballito de mar abisal) con malla suave (76 anillos × 20 lados), piel con puntitos luminosos y manchas, cresta de filamentos con la punta encendida, ojos y aletas de hilo.
          Asoma desde el lado IZQUIERDO, de cara a la vagoneta, y se mece mientras pasas. */
-      const semC = sem; const NS = 76, NR = 20, NC = NR + 1, nv = NS * NC, pC = new Float32Array(nv * 3), nC = new Float32Array(nv * 3), uvC = new Float32Array(nv * 2), iC = [], SCc = 1.8;
+      const semC = sem; const NS = 76, NR = 20, NC = NR + 1, nv = NS * NC, pC = new Float32Array(nv * 3), nC = new Float32Array(nv * 3), uvC = new Float32Array(nv * 2), iC = [], SCc = 2.5;
       for (let j = 0; j < NS; j++) for (let q = 0; q < NC; q++) { uvC[(j * NC + q) * 2] = j / (NS - 1) * 3; uvC[(j * NC + q) * 2 + 1] = q / NR; }
       for (let j = 0; j < NS - 1; j++) for (let q = 0; q < NR; q++) { const a = j * NC + q, b = a + 1, c = a + NC, d = c + 1; iC.push(a, c, b, b, c, d); }
       const geoS = new T.BufferGeometry(); geoS.setAttribute('position', new T.BufferAttribute(pC, 3)); geoS.setAttribute('normal', new T.BufferAttribute(nC, 3)); geoS.setAttribute('uv', new T.BufferAttribute(uvC, 2)); geoS.setIndex(iC);
@@ -594,7 +617,7 @@
         for (let i = 0; i < 1500; i++) { const px = rnd() * 1024, py = rnd() * 256, r = .9 + rnd() * 2.4; x.fillStyle = rnd() < .8 ? 'rgba(215,250,255,' + (.5 + rnd() * .5) + ')' : 'rgba(255,150,70,.95)'; x.beginPath(); x.arc(px, py, r, 0, TAU); x.fill(); }
         for (let i = 0; i < 40; i++) { x.strokeStyle = 'rgba(10,30,90,.18)'; x.lineWidth = 3; const px = i * 25.6; x.beginPath(); x.moveTo(px, 0); x.lineTo(px, 256); x.stroke(); }
         const tx = new T.CanvasTexture(cv); tx.wrapS = tx.wrapT = T.RepeatWrapping; if (T.sRGBEncoding) tx.encoding = T.sRGBEncoding; tx.anisotropy = 4; ctx.tira.push(tx); return tx; })();
-      const mS = ctx.ilum(new T.MeshStandardMaterial({ map: pielT, roughness: .38, metalness: .05, side: T.DoubleSide }), { luz: CAV, emi: 'diffuseColor.rgb*(.5+.22*sin(uT*2.2+vWPm.y*1.1+vWPm.x*.4))+vec3(.1,.4,1.)*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.5)*.55' });
+      const mS = ctx.ilum(new T.MeshStandardMaterial({ map: pielT, roughness: .38, metalness: .05, side: T.DoubleSide }), { luz: CAV, emi: 'diffuseColor.rgb*(.82+.25*sin(uT*2.2+vWPm.y*1.1+vWPm.x*.4))+vec3(.1,.4,1.)*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.5)*.55' });
       const cri = new T.Mesh(geoS, mS); cri.frustumCulled = false; cri.renderOrder = 1; g.add(cri);
       /* el eje del cuerpo: curva en S de caballito de mar (a = hacia donde mira, h = altura) */
       const eje = new T.CatmullRomCurve3([[2.1, 5.25], [1.4, 5.15], [.7, 4.97], [.2, 4.55], [0, 3.9], [-.2, 3.0], [-.3, 2.2], [-.15, 1.4], [.2, .7], [.6, .1], [.95, -.6], [1.05, -1.4], [.8, -2.1], [.4, -2.3], [.15, -2.0]].map(([a, h]) => new T.Vector3(a, h, 0)), false, 'centripetal');
@@ -615,10 +638,17 @@
       const ojos = [0, 1].map(() => { const o = new T.Group(), m1 = new T.Mesh(new T.SphereGeometry(.15 * SCc, 14, 10), new T.MeshBasicMaterial({ color: 0xffc23a, fog: false })), m2 = new T.Mesh(new T.SphereGeometry(.08 * SCc, 10, 8), new T.MeshBasicMaterial({ color: 0x120a02, fog: false })); m2.position.z = .1 * SCc; o.add(m1, m2); o.frustumCulled = false; g.add(o); return o; });
       const luzC = ctx.farol(C0.clone().setY(MAR + 1), 10, [.3, .8, 1], (E.caverna.a + E.caverna.b) / 2); luzC.fijo = true; sem = semC;
       setas.cierra(); est.cierra(); gm.cierra(); pu.cierra();
-      vive(g, (dt, st, t) => { if (mAgua.normalMap) mAgua.normalMap.offset.x = t * .01; const sc0 = E.caverna.a + 120, ea = ss(0, 1, cl((sc0 - 6 - st.s) / 90, 0, 1)), sm = sc0 + 48 * ea, fi = cl(sm / R.paso, 0, R.P.length - 2), k0 = Math.floor(fi), kf = fi - k0, km = k0, ax = lerp(R.P[k0].x, R.P[k0 + 1].x, kf) - R.L[km].x * (9 + 8 * ea), az = lerp(R.P[k0].z, R.P[k0 + 1].z, kf) - R.L[km].z * (9 + 7 * ea);       /* en el agua, a la IZQUIERDA de la vía, mirando a la vagoneta */
-        cF.set(st.pos.x - ax, 0, st.pos.z - az).normalize().multiplyScalar(.5 + .5 * ea).addScaledVector(R.F[km], .85 * (1 - ea) + .2); cF.y = 0; cF.normalize(); cS0.crossVectors(UP, cF); const SC = SCc;
+      /* v52.52 · el monstruo hace DOS apariciones: en la primera curva a la izquierda sube desde el fondo, asoma la cabeza y avanza hacia ti; en la primera curva a la derecha cruza POR DEBAJO de la vía y sale por el otro lado */
+      let sL = E.caverna.a + 90, sR = E.caverna.a + 200; { let hL = 0, hR = 0; for (let s0 = E.caverna.a + 40; s0 < E.caverna.b - 60; s0 += 5) { const i = ctx.idx(s0), j = ctx.idx(s0 + 30), d_ = R.F[j].dot(R.L[i]); if (!hL && d_ < -.12) { sL = s0 + 24; hL = 1; } else if (hL && !hR && s0 > sL + 90 && d_ > .12) { sR = s0 + 24; hR = 1; } } if (sR < sL + 100) sR = sL + 100; sR = Math.min(sR, E.caverna.b - 45); console.info('madmine · monstruo en s =', sL | 0, sR | 0); }
+      const mons = [cri, fil, ...brillos, ...ojos], FP = (s_, lat) => { const fi = cl(s_ / R.paso, 0, R.P.length - 2), k0 = Math.floor(fi), kf = fi - k0; return { x: lerp(R.P[k0].x, R.P[k0 + 1].x, kf) + R.L[k0].x * lat, z: lerp(R.P[k0].z, R.P[k0 + 1].z, kf) + R.L[k0].z * lat, k0 }; };
+      vive(g, (dt, st, t) => { if (mAgua.normalMap) mAgua.normalMap.offset.x = t * .01; const seg2 = st.s > (sL + sR) / 2, sc0 = seg2 ? sR : sL, pD = sc0 - st.s, ea = ss(0, 1, cl(pD / 100, 0, 1)), sm = sc0 + 52 * ea;
+        const lat = seg2 ? lerp(7.5, -10, ss(0, 1, cl(pD / 70, 0, 1))) : -(7.5 + 7 * ea), fp = FP(sm, lat), km = fp.k0, ax = fp.x, az = fp.z;
+        let em = ss(0, 1, cl(1 - (pD - 34) / 66, 0, 1)) * (1 - ss(0, 1, cl((-pD - 30) / 30, 0, 1))); if (seg2) em *= ss(0, 1, cl(Math.abs(lat) / 4.5, 0, 1));
+        const vis = em > .02; mons.forEach(o => { o.visible = vis; }); if (!vis) { luzC.k = 0; barca.position.y = MAR + .12 + .05 * Math.sin(t * 1.3); barca.rotation.z = .04 * Math.sin(t * 1.1); return; }
+        luzC.k = 10 * em;
+        cF.set(st.pos.x - ax, 0, st.pos.z - az).normalize().multiplyScalar(.5 + .5 * ea).addScaledVector(R.F[km], .85 * (1 - ea) + .2); if (seg2) cF.addScaledVector(R.L[km], .9 * (pD > 30 ? 1 : -.2) * Math.sin(Math.min(1, Math.abs(lat) / 6) * 1.5)); cF.y = 0; cF.normalize(); cS0.crossVectors(UP, cF); const SC = SCc, hund = -(1 - em) * 6.2 * SC;
         for (let j = 0; j < NS; j++) { const e = eP[j], u = j / (NS - 1), mec = Math.sin(t * 1.1 - u * 5), lado = .55 * Math.sin(t * .9 - u * 6.5) * (.25 + u) + .25 * mec * u, ad = (u > .3 ? .12 * mec : 0) + .12 * Math.sin(t * .7);
-          cP[j].set(ax, MAR - .2 * SC + .1 * Math.sin(t * 1.3), az).addScaledVector(cF, (e.x + ad) * SC).addScaledVector(cS0, lado * SC).addScaledVector(UP, e.y * SC); }
+          cP[j].set(ax, MAR - .2 * SC + hund + .1 * Math.sin(t * 1.3), az).addScaledVector(cF, (e.x + ad) * SC).addScaledVector(cS0, lado * SC).addScaledVector(UP, e.y * SC); }
         for (let j = 0; j < NS; j++) { const u = j / (NS - 1), p = cP[j]; cT.subVectors(cP[Math.min(NS - 1, j + 1)], cP[Math.max(0, j - 1)]).normalize(); cU.crossVectors(cT, cS0).normalize(); cS.crossVectors(cU, cT).normalize(); const r = rad(u) * SC;
           for (let q = 0; q < NC; q++) { const f = q / NR * TAU, c = Math.cos(f), sn = Math.sin(f), k = (j * NC + q) * 3, nx = cS.x * c + cU.x * sn, ny = cS.y * c + cU.y * sn, nz = cS.z * c + cU.z * sn; pC[k] = p.x + nx * r * .88; pC[k + 1] = p.y + ny * r * (sn < 0 ? .95 : 1.02); pC[k + 2] = p.z + nz * r * .88; nC[k] = nx; nC[k + 1] = ny; nC[k + 2] = nz; } }
         geoS.attributes.position.needsUpdate = true; geoS.attributes.normal.needsUpdate = true;
@@ -703,7 +733,7 @@
     /* ══════════ 10 · LA VUELTA: topos que saludan al paso ══════════ */
     {
       const g = tramo(900, 1160), A = obra(g, [1, 1, 0]);
-      [[972, 1, 0xf2c230, 'dispara', 'fusil'], [1022, 1, 0xd8452e, 'dispara', 'pistola'], [1066, 1, 0x3a78c9, 'dispara', 'fusil'], [1104, -1, 0xe8e4da, 'bandera'], [930, 1, 0x7a4fb0, 'dispara', 'fusil'], [946, 1, 0x2f9e6a, 'dispara', 'pistola'], [960, 1, 0xd8452e, 'dispara', 'fusil'], [990, 1, 0xe8e4da, 'dispara', 'fusil'], [1006, 1, 0x3a78c9, 'dispara', 'pistola'], [1040, 1, 0xf2c230, 'dispara', 'fusil'], [1052, 1, 0x7a4fb0, 'dispara', 'pistola'], [1090, 1, 0x2f9e6a, 'dispara', 'fusil'], [1116, 1, 0xd8452e, 'dispara', 'pistola']].forEach(([s, sg, col, modo, arma]) => { const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), lz = [lz0[0], lz0[1], 0], tp = topo({ lz, casco: col, esc: 1.5, modo, arma }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
+      [[972, 1, 0xf2c230, 'dispara', 'hacha'], [1022, 1, 0xd8452e, 'dispara', 'arco'], [1066, 1, 0x3a78c9, 'dispara', 'hacha'], [1104, -1, 0xe8e4da, 'bandera'], [930, 1, 0x7a4fb0, 'dispara', 'arco'], [946, 1, 0x2f9e6a, 'dispara', 'hacha'], [960, 1, 0xd8452e, 'dispara', 'arco'], [990, 1, 0xe8e4da, 'dispara', 'hacha'], [1006, 1, 0x3a78c9, 'dispara', 'arco'], [1040, 1, 0xf2c230, 'dispara', 'hacha'], [1052, 1, 0x7a4fb0, 'dispara', 'arco'], [1090, 1, 0x2f9e6a, 'dispara', 'hacha'], [1116, 1, 0xd8452e, 'dispara', 'arco']].forEach(([s, sg, col, modo, arma]) => { const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), lz = [lz0[0], lz0[1], 0], tp = topo({ lz, casco: col, esc: 1.5, modo, arma }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
       A.cierra();
     }
     /* ══════════ 10b · VIDA EN LA SUBIDA (cadena) Y EN EL GIRO FINAL: postes de altura, barriles, topos al borde, faroles encendidos y buitres cerca ══════════ */
@@ -716,7 +746,7 @@
               if (A.v(pie, top, .16)) { const cartel = postes === 'alt'; if (cartel) { const c = rotulo(1.25, .6, (x, cw, ch) => { madera(x, cw, ch, '#8a5e34'); x.fillStyle = '#f4e3c0'; x.strokeStyle = '#2a1608'; x.lineWidth = ch * .05; x.font = `900 ${Math.round(ch * .5)}px Russo, "Arial Black", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; const t = '+' + Math.round(k.p.y - alt0) + ' m'; x.strokeText(t, cw / 2, ch * .54); x.fillText(t, cw / 2, ch * .54); }, lz);
                     c.position.copy(top).addScaledVector(UP, -.4).addScaledVector(k.f, -.12).addScaledVector(k.l, sg * .0); c.rotation.y = giroY(k); g.add(c); }
                   else { const p = top.clone().addScaledVector(k.l, sg * .35).setY(top.y - .32); if (L.pon('farol', p, rnd() * 6, 1.15, [0, 0, 0], 0, 0)) { pu.pon(p.clone().setY(p.y + .34), .7, AMBAR, null, 0, .3); A.v(top, p.clone().setY(p.y + .6), .05, 'hierro'); } } } } } }
-        [[topos[0], topos[0] > 1000 ? 'dispara' : 'saluda', 0x3a78c9, 1], [topos[1], 'bandera', 0xf2c230, -1], [topos[2], topos[2] > 1000 ? 'dispara' : 'salta', 0xd8452e, 1]].forEach(([s, modo, col, sg]) => { if (!s) return; const arma = modo === 'dispara' ? (s > 1100 ? 'pistola' : 'fusil') : undefined; const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), tp = topo({ lz: [lz0[0], lz0[1], 0], casco: col, esc: 1.5, modo, arma }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
+        [[topos[0], topos[0] > 1000 ? 'dispara' : 'saluda', 0x3a78c9, 1], [topos[1], 'bandera', 0xf2c230, -1], [topos[2], topos[2] > 1000 ? 'dispara' : 'salta', 0xd8452e, 1]].forEach(([s, modo, col, sg]) => { if (!s) return; const arma = modo === 'dispara' ? (s > 1100 ? 'hacha' : 'arco') : undefined; const k = marco(s), c = tarima(A, k, sg > 0 ? 1.9 : -3.5, sg > 0 ? 3.5 : -1.9, -.9, .9); if (!c) return; const lz0 = lzS(s), tp = topo({ lz: [lz0[0], lz0[1], 0], casco: col, esc: 1.5, modo, arma }); tp.position.copy(c).setY(c.y + .04); tp.rotation.y = giroY(k, sg * .6); g.add(tp); });
         A.cierra(); L.cierra(); pu.cierra(); return g; };
       tramoVida(E.cadena.a + 14, E.cadena.b - 3, 7.5, [E.cadena.a + 18, E.cadena.a + 40, 0], 'alt');
       tramoVida(1080, 1124, 6.5, [1086, 0, 1116], 'farol');
@@ -797,23 +827,33 @@
     /* ══════════ 13 · v52.7 EL TIROTEO: a la salida de la mina, pistoleros del Oeste (los de WESTERN) disparan desde la izquierda; los topos de la derecha nos cubren, y alguna bala furtiva rebota en el metal de la vagoneta ══════════ */
     {
       const semT = sem, S0 = 912, S1 = 1128, g = tramo(S0 - 25, S1 + 12), L = Lote(g), TL = new T.TextureLoader(), BASE_T = {}, OX_ = ctx.OX, tiros = [], golpes = [];
-      const TIPOS = { bandido: { n: 7, asp: 4480 / 7 / 520, h: 2.7, cel: { espera: [0, 1], apunta: [1, 1], dispara: [2] } }, badguy: { n: 7, asp: 3759 / 7 / 520, h: 2.1, cel: { espera: [0, 1], apunta: [1], dispara: [2] } }, annie: { n: 7, asp: 3297 / 7 / 520, h: 2.2, cel: { espera: [0], apunta: [1], dispara: [4] } } };
+      const TIPOS = { bandido: { n: 7, asp: 4480 / 7 / 520, h: 2.7, cel: { espera: [0, 1], apunta: [1, 1], dispara: [2], hit: [5] } }, badguy: { n: 7, asp: 3759 / 7 / 520, h: 2.1, cel: { espera: [0, 1], apunta: [1], dispara: [2], hit: [3] } }, annie: { n: 7, asp: 3297 / 7 / 520, h: 2.2, cel: { espera: [0], apunta: [1], dispara: [4], hit: [5] } } };
       const TINTES = [0xd8cfc4, 0xb9c6dc, 0xdcb8a4, 0xaed2b0, 0xe2d49a, 0xc4aedc, 0xdca0a0, 0xa0c8d4];
-      const PUESTOS = []; for (let sp = 916, j = 0; sp <= 1124; sp += 12.5, j++) PUESTOS.push([sp + ra(-2, 2), ['bandido', 'badguy', 'annie'][j % 3], ra(3.9, 5.9)]);
-      PUESTOS.forEach(([sPos, id, x0], j) => { const k = marco(sPos), hI = rayo(pt(k, 0, 1.4, 0), k.l.clone().negate(), 14), x = Math.min(x0, (hI ? hI.d : 14) - .9); if (x < 3.4) return; const p = pt(k, -x, 3, ra(-1.2, 1.2)), gy = suelo(p, 22); if (gy === null) return;
-        const tp = TIPOS[id], t0_ = BASE_T[id] || (BASE_T[id] = TL.load(ctx.raiz + 'packs/western/' + id + '.webp', tx => { tx.needsUpdate = true; })); if (T.sRGBEncoding) t0_.encoding = T.sRGBEncoding; else if (T.SRGBColorSpace) t0_.colorSpace = T.SRGBColorSpace; const t = t0_.clone(); t.needsUpdate = true; if (!BASE_T[id + '_r']) { BASE_T[id + '_r'] = 1; ctx.tira.push(t0_); } ctx.tira.push(t); t.repeat.set(1 / tp.n, 1); t.offset.set(tp.cel.espera[0] / tp.n, 0); t.generateMipmaps = false; t.minFilter = T.LinearFilter;
-        const m = new T.SpriteMaterial({ map: t, color: TINTES[(j * 3 + (j >> 1)) % TINTES.length], fog: false, transparent: true, alphaTest: .25 }), sp = new T.Sprite(m), esc_ = .9 + .22 * frac(j * .618), fl_ = (j >> 1) % 2 ? -1 : 1; sp.center.set(.5, 0); sp.scale.set(tp.h * tp.asp * esc_ * fl_, tp.h * esc_, 1); sp.position.copy(p).setY(gy - .05); sp.frustumCulled = false; g.add(sp); ctx.mats.push(m);
+      const PUESTOS = []; const LOOKS = []; ['bandido', 'badguy', 'annie'].forEach(id => [0, 125, 245].forEach(h => LOOKS.push({ id, h })));
+      /* v52.52 · variedad: 9 aspectos (3 personajes × 3 colores de ropa; la piel y el cuero se quedan) y 14 puestos, ordenados para que nunca se repita el vecino */
+      const TXL = {}, TXC = {}, textura = (id, h) => { const k = id + h; if (TXL[k]) return TXL[k]; const tp = TIPOS[id], cw = Math.round(tp.asp * 520 * tp.n / 2), cv = document.createElement('canvas'); cv.width = cw; cv.height = 260; const t = new T.CanvasTexture(cv); if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; else if (T.SRGBColorSpace) t.colorSpace = T.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter; ctx.tira.push(t); TXL[k] = t;
+        const im = new Image(); im.onload = () => { try { const x = cv.getContext('2d'); x.drawImage(im, 0, 0, cv.width, cv.height);
+          if (h) { const dt_ = x.getImageData(0, 0, cv.width, cv.height), a = dt_.data; for (let i = 0; i < a.length; i += 4) { if (a[i + 3] < 20) continue; const r = a[i] / 255, g2 = a[i + 1] / 255, b = a[i + 2] / 255, mx = Math.max(r, g2, b), mn = Math.min(r, g2, b), d2 = mx - mn; if (d2 < .16 || mx < .12) continue;
+              let hh = mx === r ? ((g2 - b) / d2 + 6) % 6 : mx === g2 ? (b - r) / d2 + 2 : (r - g2) / d2 + 4; hh *= 60; if (hh > 8 && hh < 52) continue;   /* naranja/marrón (piel, cuero, madera) intactos */
+              hh = (hh + h) % 360; const l = (mx + mn) / 2, sa = d2 / (1 - Math.abs(2 * l - 1) + 1e-6), c = (1 - Math.abs(2 * l - 1)) * sa, xx = c * (1 - Math.abs((hh / 60) % 2 - 1)), m0 = l - c / 2; let rr = 0, gg = 0, bb = 0; const q = Math.floor(hh / 60);
+              if (q === 0) { rr = c; gg = xx; } else if (q === 1) { rr = xx; gg = c; } else if (q === 2) { gg = c; bb = xx; } else if (q === 3) { gg = xx; bb = c; } else if (q === 4) { rr = xx; bb = c; } else { rr = c; bb = xx; }
+              a[i] = (rr + m0) * 255; a[i + 1] = (gg + m0) * 255; a[i + 2] = (bb + m0) * 255; } x.putImageData(dt_, 0, 0); }
+          } catch (e) { console.warn('madmine · pistoleros', e); } t.needsUpdate = true; (TXC[k] || []).forEach(c => { c.needsUpdate = true; }); }; im.src = ctx.raiz + 'packs/western/' + id + '.webp'; return t; };
+      for (let sp = 916, j = 0; sp <= 1124; sp += 15, j++) PUESTOS.push([sp + ra(-2, 2), LOOKS[(j * 4) % 9], ra(3.9, 5.9)]);
+      PUESTOS.forEach(([sPos, lk, x0], j) => { const k = marco(sPos), hI = rayo(pt(k, 0, 1.4, 0), k.l.clone().negate(), 14), x = Math.min(x0, (hI ? hI.d : 14) - .9); if (x < 3.4) return; const p = pt(k, -x, 3, ra(-1.2, 1.2)), gy = suelo(p, 22); if (gy === null) return;
+        const id = lk.id, tp = TIPOS[id], t = textura(id, lk.h).clone(); t.needsUpdate = true; (TXC[id + lk.h] = TXC[id + lk.h] || []).push(t); ctx.tira.push(t); t.repeat.set(1 / tp.n, 1); t.offset.set(tp.cel.espera[0] / tp.n, 0);
+        const m = new T.SpriteMaterial({ map: t, color: TINTES[(j * 5) % TINTES.length], fog: false, transparent: true, alphaTest: .25 }), sp = new T.Sprite(m), esc_ = .9 + .22 * frac(j * .618), fl_ = (j >> 1) % 2 ? -1 : 1; sp.center.set(.5, 0); sp.scale.set(tp.h * tp.asp * esc_ * fl_, tp.h * esc_, 1); sp.position.copy(p).setY(gy - .05); sp.frustumCulled = false; g.add(sp); ctx.mats.push(m);
         const cover = j % 3 === 0 ? 'barril' : j % 3 === 1 ? 'caja' : 'barril', lz0 = lzS(sPos); L.pon(cover, p.clone().addScaledVector(k.l, 1.1).setY(gy - .05), rnd() * 6, ra(1, 1.3), [lz0[0], lz0[1], 0], 0, 0);
-        tiros.push({ sp, t, tp, p: p.clone().setY(gy + tp.h * .55), ac: rnd() * 2, sig: 1.2 + rnd() * 2.2, fl: 0, id, sx: tp.cel }); });
+        { const en = { sp, t, tp, p: p.clone().setY(gy + tp.h * .55), ac: rnd() * 2, sig: 1.2 + rnd() * 2.2, fl: 0, id, sx: tp.cel, hitT: 0 }; tiros.push(en); const pc = en.p.clone(); pc.tg = en; OBJ.push(pc); } });
       L.cierra(); sem = semT;
             let reloj = 0, tHit = 3 + Math.random() * 2;
       vive(g, (dt, st, t) => { if (st.pausa) return; reloj += dt; const S = SN();
-        tiros.forEach(o => { o.ac += dt; const dw = v1.copy(o.p).applyMatrix4(W.matrixWorld).length(), cerca = dw < 46;
+        tiros.forEach(o => { if (o.hitT > 0) { o.hitT -= dt; o.t.offset.x = (o.hitT > 0 ? o.tp.cel.hit[0] : o.tp.cel.espera[0]) / o.tp.n; if (o.hitT > 0) return; } o.ac += dt; const dw = v1.copy(o.p).applyMatrix4(W.matrixWorld).length(), cerca = dw < 46;
           if (o.fl > 0) { o.fl -= dt; if (o.fl <= 0) { const c = o.tp.cel.apunta[0]; o.t.offset.x = c / o.tp.n; } }
           if (cerca && o.ac >= o.sig) { o.ac = 0; o.sig = 1.3 + Math.random() * 2.6; o.fl = .13; o.t.offset.x = o.tp.cel.dispara[0] / o.tp.n; const px = v1.x;
-            if (S && S.disparo) S.disparo(cl(1.2 - dw / 52, .2, 1) * .8, cl(px / 8, -1, 1), dw);
+            if (S && S.disparo) S.disparo(cl(1.25 - dw / 55, .25, 1), panDe(o.p, st), dw);
             if (reloj > tHit && dw < 34 && dw > 5) { golpes.push(reloj + .1 + dw / 220); tHit = reloj + 2.4 + Math.random() * 3.2; }
-            else if (S && S.silbido && Math.random() < .45) setTimeout(() => { try { S.silbido(.7, cl(px / 8, -1, 1)); } catch (e) {} }, 60 + dw * 2); }
+            else if (S && S.silbido && Math.random() < .45) setTimeout(() => { try { S.silbido(.7, panDe(o.p, st)); } catch (e) {} }, 60 + dw * 2); }
           else if (!o.fl && !cerca) o.t.offset.x = o.tp.cel.espera[0] / o.tp.n; });
         for (let i = golpes.length - 1; i >= 0; i--) if (reloj >= golpes[i]) { golpes.splice(i, 1); const hx = -OX_ - .6 + Math.random() * .8, hz = -1.2 - Math.random() * .15; ctx.chispaEn(26, hx, -.52 + Math.random() * .06, hz, 1.1); ctx.chispaEn(10, hx, -.52, hz, 2); ctx.sacude(.55); if (S && S.rebote) S.rebote(.95, cl(hx * .6, -1, 1)); } });
     }
@@ -825,7 +865,7 @@
         bandada('cuervo', 16, E.vuelta.a + 24, E.vuelta.b - 20, [1, 1, 0], { esc: .6, k: 1.1, largo: 40, arriba: .5, x0: 2.3, x1: 4.6, y0: 1.6, y1: 3.6, y2: 3.8, y3: 5.4 })];
     }
     let reloj = 0;
-    ctx.anima((dt, st) => { reloj += dt; for (let i = 0; i < vis.length; i++) vis[i][0].visible = vis[i][1](st);
+    ctx.anima((dt, st) => { reloj += dt; if (!st.pausa) pryAnim(dt, st); for (let i = 0; i < vis.length; i++) vis[i][0].visible = vis[i][1](st);
       for (let i = 0; i < vivos.length; i++) if (vivos[i][0].visible) vivos[i][1](dt, st, reloj);
       for (let i = 0; i < TOPOS.length; i++) { const g = TOPOS[i]; let o = g, v = true; while (o && o !== W) { if (!o.visible) { v = false; break; } o = o.parent; } if (v) { mueveTopo(g, dt, reloj); vozProx(g, dt, st); tiraTopo(g, dt, st); } } });
     if (malos) console.info('madmine · piezas descartadas por gálibo:', malos);

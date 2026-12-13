@@ -1,6 +1,43 @@
 # MSGAME · historial de cambios
 
+## v52.60
+- Segunda integración beta → main (13-12, 21:07: «todos los avances que ya tengas, pásalos a main»). Entra todo lo de beta hasta la v52.59: MADMINE (monstruo con dos apariciones, topos con arco y hacha, pistoleros variados con textura propia, disparos reales), HOLIDAY WORLD (pergamino y voz en el túnel con parada, niebla del color del portal, túnel sin arcos, arreglos de revisión), CYBERTRIP (montaje de drones y dragón que se deshace), Mevi recomienda (caja de cartón, cartucho que se evapora en píxeles, juegos de estantería) y MEVI SKY sin voces de pasajeros. Sigue retenido en beta lo que Josep aún no ha oído: voces de los concursos (`lib/vozconc.js`, `packs/concursos/voz`) y voces de las 8 fiestas de Cataluña de HOLIDAY WORLD. WILD WATERS (segunda pasada) no se publica: falta auditarla.
+- Las estanterías 5×5 de la v52.53 de main y las de beta (v52.49–52.53) eran la misma idea con dos historias; se conserva el resultado de beta y se comprueba que no pierde nada de main.
+
+## v52.59
+- CYBERTRIP · montaje de drones reencuadrado: formas un 25 % mayores que siguen la bajada y quedan centradas en pantalla, cubo de aristas (sin caras borrosas), cola del dragón sin amontonarse.
+
+## v52.58
+- Mevi recomienda: al acabar, el cartucho que estaba sobre el monitor (o en la mano si venía de la caja) se evapora en píxeles —la misma evaporación digital de cuando se expulsa un cartucho— y los píxeles vuelan hacia su hueco de la estantería (donde se recompone la caja) o hacia la caja de cartón. Si lo llevaba en la mano desde la estantería, lo devuelve a su balda. Los juegos sin estantería salen de la caja de cartón: sobre el monitor si Mevi está detrás de la mesa, y en la mano si está delante.
+
+## v52.57
+- **OnRide MADMINE (BETA)**: el monstruo del agua hace dos apariciones (sube desde el fondo en la primera curva a la izquierda y cruza por debajo de la vía en la curva a la derecha), más grande y visible; los topos de la derecha ya no llevan rifles: tensan el arco o lanzan hachas de verdad contra los pistoleros, a los que miran de frente; el resto de topos se giran hacia la vagoneta; los pistoleros del Oeste son 9 aspectos distintos (3 personajes × 3 colores de ropa) y reaccionan al ser alcanzados; los disparos usan la grabación real del juego WESTERN, con eco y panorama, y los arcos y hachas los sonidos de HACHAS Y ARCO.
+
+## v52.56
+- **HOLIDAY WORLD (BETA)**: arreglos de la revisión: la puerta visitada se cierra al volver por el ascensor, la parada del pergamino tiene tope y se corrige la URL de las escenas.
+
+## v52.55
+- CYBERTRIP · montaje de drones: en la bajada, ~1.300 luces forman en el cielo una esfera, una doble hélice y un cubo (con transformación), se funden en el dragón, que zigzaguea hacia ti; 4,4 s antes del club se separa en drones de colores que suben y se pierden en el cielo. Dragón más grande y puntos más visibles
+
+## v52.54
+- **HOLIDAY WORLD (BETA)**: la explicación de cada fiesta sale **en el túnel** (el caldero se detiene ante el pergamino mientras suena la voz, y al entrar en el mundo ya no se explica nada); niebla del color del portal al abrirse la puerta; túneles sin los cuatro arcos de oro cruzados; el decorado se carga con versión para no ver copias viejas.
+
 ## v52.53
+- Mevi y los juegos de estantería: si el juego recomendado está en una estantería, alterna tres variantes: (1) lo coge de su balda (queda el hueco vacío) y lo pone sobre el monitor; (2) lo coge y lo lleva en la mano a un lado de la consola, con halo y pulsable; (3) lo señala en la estantería con una mano de tres dedos (nunca uno) que toca la caja, con halo, y se puede elegir pulsándola. Si no está en la estantería, lo saca de la caja de cartón (v52.51).
+
+## v52.52
+- Sala 3D: el zócalo y el fondo de las baldas pasan a la misma madera maciza y con veta que el resto de la estantería (antes un marrón plano y un fondo más claro, tono pastel). Solo color/material; la geometría no cambia.
+
+## v52.51
+- Sala: caja de cartón con cartuchos en el suelo, detrás de la mesa (se ve por el hueco de debajo del tablero). Mevi saca de ella el cartucho que recomienda: variante «monitor» (desde detrás de la mesa lo pasa a su mano y lo deja sobre el monitor junto al cubo, y al acabar lo recoge y lo guarda) y variante «manos» (lo lleva en la mano, a un lado de la consola, con el halo; se puede elegir pulsándolo). Alternan en cada recomendación. El cartucho en la mano se pinta por delante de Mevi.
+
+## v52.50
+- Sala 3D: las estanterías empiezan más arriba y las baldas tienen más aire (paso 0,34 en vez de 0,31 entre filas, columnas más separadas); 5 filas de juegos y, en la base, un zócalo marrón sin carátulas (ninguna a media altura). Premium = las dos primeras filas de cada lado. Visibles ahora 3 filas por lado.
+
+## v52.49
+- Sala 3D: estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una), sin la cabecera con banda negra y logo (el título ya está en el header). Premium = las dos primeras filas de cada lado (10 + 10): viajes de ONRIDE LAB, SHRINK RALLY y títulos principales; debajo, el resto. Las filas de abajo quedan vacías porque la mesa las tapa. Mesa más estrecha (1,46 → 1,18 m) con casete, mando, lata y teléfono más juntos para tapar menos las carátulas; monitor y consola no cambian de tamaño.
+
+## v52.53 (estanterías 5×5, publicada en main antes de esta integración)
 - Sala 3D (aprobado por Josep): estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una) sin la cabecera con banda negra, empezando más arriba y con más aire entre baldas; zócalo y baldas de la misma madera maciza; mesa más estrecha (misma consola y monitor) para tapar menos carátulas. Es el contenido de beta v52.49–v52.52 salvo la caja de cartón con el cartucho de Mevi, que sigue en pruebas.
 
 ## v52.48
