@@ -30,6 +30,7 @@ Nada del decorado puede entrar en la caja que barre la vagoneta (`GALIBO` en el 
 
 - Al colocar cada pieza, las escenas llaman a `choca()` o `segLibre()` y la descartan si invade la caja. La consola dice cuántas se han descartado.
 - `galibo.js` es la comprobación final: se evalúa en la página con el viaje cargado (expuesto como `M`) y recorre todos los triángulos del decorado y del terreno, con un punto cada 35 cm. Tiene que devolver `res: {}`. Hay que pasarla cada vez que cambie la vía, el terreno o una escena.
+- `apoyos.js` (v52.65) comprueba que el raíl siempre apoya: el viaje apunta cada 3 m qué lo sostiene (`ORMUNDOS.madmine.apoyos`) y falla si hay un hueco de más de 6 m sin balasto, caballete o viga del pozo (salvo salto y ascensor). Pasarla junto con galibo.js.
 - Lo que se mueve (rocas del derrumbe, murciélagos, la criatura, el contrapeso) se comprueba en su propio código, a lo largo de todo su recorrido.
 
 ## Música
