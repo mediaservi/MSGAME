@@ -541,7 +541,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
           if (SN.fin) SN.fin(t >= R.dur);
           if (SN.rodC) SN.rodC.tick(dt, { v: st.enAsc ? 0 : st.v, s: st.s, fx: R.F[st.lo].x, fz: R.F[st.lo].z, pausa, aire: aire ? 1 : 0, suelo: { grava: st.z === 0 || st.z === 5 ? .9 : st.z === 2 ? .3 : 0, madera: st.z === 1 ? .6 : 0 }, tunel: st.z === 1 || st.z === 4 ? 1 : st.z === 3 ? .8 : st.z === 2 ? .4 : 0 });
           if (!aire && !st.enAsc && Math.floor(st.s / 1.8) !== Math.floor(sAnt / 1.8)) { SN.golpe(.6 + sp * .5, 1700, .06, -.2); setTimeout(() => SN && SN.golpe(.5 + sp * .4, 1500, .06, .2), 1.4 / Math.max(st.v, 1) * 1000); }
-          if (((st.s > E.gemas.a && st.s < E.gemas.b) || wCav > .5) && (tCamp -= dt) < 0) { tCamp = .35 + Math.random() * 1.1; SN.campana(.05 + Math.random() * .05, Math.random() * 2 - 1); }
+          if (((st.s > E.gemas.a && st.s < E.gemas.b) || wCav > .5) && (tCamp -= dt) < 0) { tCamp = .35 + Math.random() * 1.1; }
           if (wExt < .5 && Math.random() < dt * 1.5) SN.gota(.08, Math.random() * 2 - 1); }
         /* frenos: chispas en las ruedas antes del ascensor y al llegar */
         const fr = (st.s > E.freno.a && st.s < E.freno.b - 3) || (st.s > E.llegada.a && st.s < E.llegada.b - 4);
