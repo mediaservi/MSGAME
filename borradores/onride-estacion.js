@@ -21,6 +21,7 @@
   if (!window.ORMUNDOS) return;
   const VER = '52.3', TAU = Math.PI * 2, PRE = 10, GALIBO = 1.45;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  let HIJO = null;   /* v52.3 · Héctor (el niño de la cola) */
   let MEVI = null;   /* v50.7 · la Mevi sentada del viaje (la captura el envoltorio de ORMUNDOS.sientaMevi, abajo) */
   const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -587,7 +588,8 @@
       pon(mama, PL.embarque[0][0], PL.embarque[0][1], haciaVia + s * .35); pon(hijo, PL.embarque[1][0], PL.embarque[1][1], haciaVia - s * .25);
       pon(abuela, PL.cola[0][0], PL.cola[0][1], Math.PI + s * .5); pon(abuelo, PL.cola[1][0], PL.cola[1][1], Math.PI + s * .3); pon(papa, PL.cola[2][0], PL.cola[2][1], Math.PI);
       /* el pequeño lleva un globo del color del viaje */
-      if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.daGlobo ? tm.globo : (tm.guirnalda.find(c => c !== tm.globo && c !== 0xffffff) || 0xffd23a)); const gl = esf(.17, gm, 0, 0, 0, gb, 16);   /* v50.8 · distinto del globo del operador/Mevi: un globo por personaje */ gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); if (tm.daGlobo) G.userData.hijo = hijo; }
+      HIJO = hijo;   /* v52.3 · su globo es el que le da a Mevi en la llegada */
+      if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.daGlobo ? tm.globo : (tm.guirnalda.find(c => c !== tm.globo && c !== 0xffffff) || 0xffd23a)); const gl = esf(.17, gm, 0, 0, 0, gb, 16);   /* v50.8 · distinto del globo del operador/Mevi: un globo por personaje */ gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, f: new T.Vector3(), h: new T.Vector3(), libre: false, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); if (tm.daGlobo) G.userData.hijo = hijo; }
       if (papa && papa.B.RightHand) { papa.raiz.updateMatrixWorld(true); const ws = papa.B.RightHand.getWorldScale(new T.Vector3()); const mov = caja(.075, .14, .012, mm(0x1a1a22), 0, 0, 0, papa.B.RightHand); mov.scale.setScalar(1 / Math.max(1e-4, ws.x)); papa.movil = mov; }
       if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.golf) { OP = persona(R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], haciaVia + s * .55); vistePolo(OP, R0.logo); gorra(OP, R0.iso); preparaOP(R0); if (window.ORDEBUG) window.ESTOP = OP; } }
       Promise.all([logoViaje(raiz, tm.logo), Promise.resolve(R0.logo)]).then(([lv, lo]) => { if (!estado.fin) pintaArco(lv, lo); });
@@ -622,6 +624,7 @@
           if (n === 'hijo' && tm.daGlobo && info.resta < 6.4 && info.resta > 2.4) { o.aplaude = 0; o.senala = 0; o.da = 1; ver = G.userData.mevi || cam; vk = 1; } }   /* MICROCOASTER: Héctor le da el globo a Mevi */
         else if (fase === 'fin') { if (fase2 < 3.4) o.aplaude = 1; else if (fase2 < 4.8) o.vitorea = 1; else o.saluda = 1; if (n === 'papa' && fase2 > 5.5) { o.saluda = 0; o.foto = 1; } ver = cam; vk = 1; }
         else { ver = info.vecino(p); vk = .5; } }
+      if (n === 'hijo' && AY.da) { o.aplaude = o.vitorea = o.saluda = o.senala = o.foto = o.cuenta = o.adios = o.da = 0; o.daI = 1; ver = AY.ver || cam; vk = 1; }   /* v52.3 · le da su globo a Mevi (todos los viajes con bajada) */
       if (p.vuelta > 0) { vk = 0; } pesos(p, o, dt, 7); p.ver = ver; p.vk = (p.vk || 0) + (vk - (p.vk || 0)) * (1 - Math.exp(-4 * dt));
       /* saltitos al vitorear */
       const sal = (p.w.vitorea || 0) * Math.abs(Math.sin(p.t * 7 + sd)) * .09 + (p.w.cuenta || 0) * Math.max(0, Math.sin(p.t * 6.3 + sd)) * .03; p.raiz.position.y = sal; }
@@ -660,22 +663,29 @@
        Todo es función del tiempo u (0 = el vehículo ya está parado: fase «fin»; antes, −segundos que faltan). Mevi se captura con ORMUNDOS.sientaMevi (abajo):
        al parar se levanta (mezcla de su pose sentada con su clip), anda hasta las puertas del andén (que se abren), el operador le da la mano, la recibe en el andén,
        le pasa el globo (una sola cuerda atada a una mano y luego a la otra) y ella salta de alegría y se queda con él. Si no hay Mevi, todo sigue como antes. */
-    const AY = { on: false, act: false, libre: false, ver: null, mando: null, ges: '', tg: 0, home: null, plan: null, mp: null, wk: 0, bl: null, myaw: 0, pm: null, p0: null };
+    const AY = { on: false, act: false, libre: false, ver: null, mando: null, ges: '', tg: 0, home: null, plan: null, mp: null, wk: 0, hg: null, da: false, myaw: 0, pm: null, p0: null };
     if (window.ORDEBUG) window.ESTAY = AY;
     const ZD = .2, V_OP = 1.1, V_MV = .95, U_S = .6, U_W0 = 1.5;
     const yawA = (a0, b0, k) => { let d = b0 - a0; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; return a0 + d * k; };
     const mkLens = pts => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return L; };
     const alo = (pts, L, sd) => { sd = cl(sd, 0, L[L.length - 1]); let i = 1; while (i < L.length - 1 && L[i] < sd) i++; const f = cl((sd - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]), 0, 1), A = pts[i - 1], B = pts[i];
       return { d: A[0] + (B[0] - A[0]) * f, z: A[1] + (B[1] - A[1]) * f, y: (A[2] || 0) + ((B[2] || 0) - (A[2] || 0)) * f, hd: Math.atan2(s * (B[0] - A[0]), B[1] - A[1]) }; };
-    /* cuerda corta: el globo flota sobre la mano y la cuerda nunca pasa de .7 m (sin teletransportes: lo único que cambia de dueño es la mano de la que cuelga) */
-    function creaGlobo(col) { const g = new T.Group(), gl = esf(.17, mm(col), 0, 0, 0, g, 16); gl.scale.set(1, 1.18, 1); g.visible = false;
-      const hilo = new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3(0, 1, 0)])), new T.LineBasicMaterial({ color: 0xffffff })); mats.push(hilo.material); hilo.frustumCulled = false; hilo.visible = false; E.add(g, hilo);
-      return { g, hilo, pos: new T.Vector3(), ini: false }; }
+    /* v52.3 · el globo de Mevi es el de Héctor (el mismo objeto que lleva en la mano desde la salida): sale de su mano, sube en arco y se ata a la mano derecha de Mevi; no hay globo del operador.
+       Cuerda corta: el globo flota sobre la mano y la cuerda nunca pasa de .7 m. Todo se calcula en el espacio de la estación (E) y se pasa a las coordenadas del niño (el globo sigue siendo hijo suyo: mismo tamaño, sin duplicar) */
     const vB = new T.Vector3(), vC = new T.Vector3();
-    function globoSigue(b, h, dt) { const tt = tG; vB.set(h.x + Math.sin(tt * 1.3) * .05, h.y + .6 + Math.sin(tt * 1.9) * .03, h.z + Math.cos(tt * 1.1) * .05);
-      if (!b.ini) { b.pos.copy(vB); b.ini = true; } else b.pos.lerp(vB, 1 - Math.exp(-12 * dt));
-      vC.copy(b.pos).sub(h); const l = vC.length(); if (l > .7) b.pos.copy(h).addScaledVector(vC, .7 / l);
-      b.g.position.copy(b.pos); b.g.visible = b.hilo.visible = true; const pa = b.hilo.geometry.attributes.position; pa.setXYZ(0, h.x, h.y, h.z); pa.setXYZ(1, b.pos.x, b.pos.y - .2, b.pos.z); pa.needsUpdate = true; }
+    function globoHector(u, dt) { const p = HIJO, G0 = p && p.globo; if (!G0) return; const R = p.raiz, H = AY.mando && AY.mando.H;
+      if (!AY.on || u < AY.uG0 - .5 || !H || !H.RightHand) { if (G0.libre) { G0.libre = false; AY.hg = null; } return; }
+      R.updateMatrixWorld(true); E.updateMatrixWorld(true);
+      const aR = v => R.worldToLocal(E.localToWorld(v.clone())), aE = v => E.worldToLocal(R.localToWorld(v.clone())), tt = tG, uR = AY.uG0 - .5, uA = AY.uG0 + .8;
+      const hE = aE(G0.h), fE = aE(G0.f), mE = E.worldToLocal(H.RightHand.getWorldPosition(new T.Vector3()));
+      vB.set(mE.x + Math.sin(tt * 1.3) * .05, mE.y + .6 + Math.sin(tt * 1.9) * .03, mE.z + Math.cos(tt * 1.1) * .05);
+      let b = AY.hg; if (!b) { b = AY.hg = { pos: new T.Vector3(), ini: false }; } G0.libre = true;
+      const k = ss(uR, uA, u);
+      if (k < 1) { b.pos.copy(fE).lerp(vB, k); b.pos.y += Math.sin(k * Math.PI) * .5; b.ini = true; }
+      else { if (!b.ini) { b.pos.copy(vB); b.ini = true; } else b.pos.lerp(vB, 1 - Math.exp(-12 * dt)); vC.copy(b.pos).sub(mE); const l = vC.length(); if (l > .7) b.pos.copy(mE).addScaledVector(vC, .7 / l); }
+      /* la cuerda va de la mano (la de Héctor y luego la de Mevi) al globo */
+      const q0 = aR(hE.lerp(mE, k)), q1 = aR(new T.Vector3(b.pos.x, b.pos.y - .2, b.pos.z)), pa = G0.hilo.geometry.attributes.position;
+      G0.g.position.copy(aR(b.pos)); pa.setXYZ(0, q0.x, q0.y, q0.z); pa.setXYZ(1, q1.x, q1.y, q1.z); pa.needsUpdate = true; G0.g.visible = G0.hilo.visible = true; }
     /* dos huesos hasta un punto (mundo): codo hacia «polo» */
     function ik(A, F, Hn, tgt, polo, w) { if (!A || !F || !Hn || w <= .01) return; const a0 = A.getWorldPosition(new T.Vector3()), f0 = F.getWorldPosition(new T.Vector3()), h0 = Hn.getWorldPosition(new T.Vector3()), l1 = a0.distanceTo(f0), l2 = f0.distanceTo(h0);
       const d0 = tgt.clone().sub(a0), d = cl(d0.length(), .05, (l1 + l2) * .995), dn = d0.normalize(), x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, l1 * l1 - x * x));
@@ -688,8 +698,7 @@
       const pl = polo.clone(); pl.addScaledVector(dn, -pl.dot(dn)).normalize(); const codo = a0.clone().addScaledVector(dn, x).addScaledVector(pl, hh), mano = a0.clone().addScaledVector(dn, d);
       brazoR(p, n, codo.clone().sub(a0), mano.clone().sub(codo), pal, w); }
     function preparaOP(R0) { if (!OP) return; const ca = ((R0.fam[0] && R0.fam[0].animations) || []).find(c => c.name === 'anda');
-      if (ca && OP.mixer) { const c2 = ca.clone(); c2.tracks = c2.tracks.filter(t => !/Hips\.(position|quaternion)/.test(t.name));   /* v50.8 · sin el giro de la cadera del clip: el esqueleto del golfista tiene otra cadera en reposo y lo dejaba tumbado al andar */ OP.ac.anda = OP.mixer.clipAction(c2); OP.ac.anda.play(); OP.ac.anda.setEffectiveWeight(0); }
-      AY.bl = creaGlobo(tm.globo); }
+      if (ca && OP.mixer) { const c2 = ca.clone(); c2.tracks = c2.tracks.filter(t => !/Hips\.(position|quaternion)/.test(t.name));   /* v50.8 · sin el giro de la cadera del clip: el esqueleto del golfista tiene otra cadera en reposo y lo dejaba tumbado al andar */ OP.ac.anda = OP.mixer.clipAction(c2); OP.ac.anda.play(); OP.ac.anda.setEffectiveWeight(0); } }
     function planea() { const H = AY.home, dT = a + .4, zT = ZD + (tm.opZ != null ? tm.opZ : .55), pts = [[H.d, H.z]]; if (H.z < -2.7) pts.push([H.d, -2.7]);
       const q = pts[pts.length - 1]; pts.push([dT, Math.min(zT - .3, q[1] + .5)]); pts.push([dT, zT]);
       const L = mkLens(pts), tW = L[L.length - 1] / V_OP, uArr = -.45, Q = P(a - .1, 0, ZD), Tp = P(dT, 0, zT);
@@ -714,18 +723,19 @@
       E.attach(piv); K.mando = true; AY.mando = K; AY.ges = ''; AY.tg = 0; AY.p0 = piv.position.clone(); K.sv = { p: piv.position.clone(), q: piv.quaternion.clone(), s: piv.scale.clone() }; AY.pm = { raiz: piv };
       const f = new T.Vector3(0, 0, 1).applyQuaternion(piv.quaternion); AY.myaw = Math.atan2(f.x, f.z); AY.mp = trayecto();
       if (window.ORDEBUG) console.log('EST Mevi toma', AY.p0.toArray().map(v => +v.toFixed(2)), 'camino', AY.mp.L[AY.mp.L.length - 1].toFixed(2)); }
-    function suelta() { const K = AY.mando; if (K) { K.mando = false; if (K.m.piv.parent === E && K.C.parent) { K.C.add(K.m.piv); if (K.sv) { K.m.piv.position.copy(K.sv.p); K.m.piv.quaternion.copy(K.sv.q); K.m.piv.scale.copy(K.sv.s); } } if (K.seat) K.seat.forEach(r => { r[0].quaternion.copy(r[1]); r[0].position.copy(r[2]); }); } if (AY.bl) { AY.bl.g.visible = false; AY.bl.hilo.visible = false; } AY.mando = null; AY.mp = null; AY.cph = null; AY.ges = ''; }
+    function suelta() { const K = AY.mando; if (K) { K.mando = false; if (K.m.piv.parent === E && K.C.parent) { K.C.add(K.m.piv); if (K.sv) { K.m.piv.position.copy(K.sv.p); K.m.piv.quaternion.copy(K.sv.q); K.m.piv.scale.copy(K.sv.s); } } if (K.seat) K.seat.forEach(r => { r[0].quaternion.copy(r[1]); r[0].position.copy(r[2]); }); } if (HIJO && HIJO.globo) HIJO.globo.libre = false; AY.hg = null; AY.mando = null;   /* v52.3 · el globo vuelve a la mano de Héctor */
+      AY.mp = null; AY.cph = null; AY.ges = ''; }
     const gest = (n, dt) => { const K = AY.mando; if (!K) return; if (AY.ges !== n) { K.m.gesto(n); AY.ges = n; AY.tg = 0; } else { AY.tg += dt; if (n === 'andar' && AY.tg >= 1) { K.m.gesto('andar'); AY.tg = 0; } } };
     const OFR = () => P(a - .05, .95, ZD + .15);
     const tiempos = () => { const mp = AY.mp, uL = U_W0 + (mp ? mp.tW : 4), uG0 = uL + .6, uG1 = uG0 + 1.6; return { uL, uG0, uG1 }; };
     /* operador: sitio, rumbo y piernas según u (antes de animar a la gente) */
     function ayudaPre(dt, info) { const u = fase === 'fin' ? tFase : fase === 'llega' ? -info.resta : -99;
-      const K = MEVI && MEVI.m.piv.parent && MEVI.C.parent ? MEVI : null; AY.on = !!(OP && AY.bl && K && u > -16 && !tm.daGlobo); AY.u = u;
-      if (!AY.on) { if (AY.act) { suelta(); AY.act = false; AY.plan = null; AY.libre = false; AY.ver = null; AY.wk = 0; if (OP && AY.home) { OP.raiz.position.copy(P(AY.home.d, 0, AY.home.z)); OP.raiz.rotation.y = AY.home.yaw; if (OP.ac.anda) OP.ac.anda.setEffectiveWeight(0); } if (AY.bl) AY.bl.ini = false; }
+      const K = MEVI && MEVI.m.piv.parent && MEVI.C.parent ? MEVI : null; AY.on = !!(OP && HIJO && K && u > -16 && !tm.daGlobo); AY.u = u;
+      if (!AY.on) { if (AY.act) { suelta(); AY.act = false; AY.plan = null; AY.libre = false; AY.ver = null; AY.da = false; AY.wk = 0; if (OP && AY.home) { OP.raiz.position.copy(P(AY.home.d, 0, AY.home.z)); OP.raiz.rotation.y = AY.home.yaw; if (OP.ac.anda) OP.ac.anda.setEffectiveWeight(0); } }
         else if (AY.mando) suelta();
         if (OP && !AY.act) AY.home = { d: s * OP.raiz.position.x, z: OP.raiz.position.z, yaw: OP.raiz.rotation.y }; return; }
       AY.act = true; AY.K = K; if (!AY.plan) AY.plan = planea(); const pl = AY.plan, sd = (u - pl.uOp0) * V_OP, q = alo(pl.pts, pl.L, sd), mov = u > pl.uOp0 && sd < pl.L[pl.L.length - 1] - .02, { uL, uG0, uG1 } = tiempos();
-      AY.libre = u > uG1 + .3; AY.uL = uL; AY.uG0 = uG0; AY.uG1 = uG1;
+      AY.libre = u > uG1 + .3; AY.uL = uL; AY.uG0 = uG0; AY.uG1 = uG1; AY.da = u > uG0 - 1.7 && u < uG0 + 1;   /* Héctor tiende el globo */
       OP.raiz.position.copy(P(q.d, 0, q.z));
       const Tp = P(pl.T[0], 0, pl.T[1]), mv = AY.mando && AY.mp ? OP.raiz.position : null; let yT = mov ? q.hd : pl.yawQ;
       if (!mov && AY.mando) { const mp = K.m.piv.position; if (u > uG0 - .3 && u < uG1 + .6) yT = Math.atan2(mp.x - OP.raiz.position.x, mp.z - OP.raiz.position.z); else if (AY.libre) yT = Math.atan2(-OP.raiz.position.x, -OP.raiz.position.z + .0); }
@@ -736,7 +746,7 @@
     function ayudaPost(dt) { if (!AY.on) return; const u = AY.u, K = AY.K, pl = AY.plan, { uL, uG0, uG1 } = tiempos();
       if (u < U_S) { if (AY.mando) suelta(); } else { if (!AY.mando) toma(K); const mp = AY.mp, piv = K.m.piv, H = K.H, sd = cl((u - U_W0) / mp.tW, 0, 1) * mp.L[mp.L.length - 1], q = alo(mp.pts, mp.L, sd), cam = E.worldToLocal(cam0.clone());
         const Tp = P(pl.T[0], 0, pl.T[1]);
-        let yT; if (u < uL) yT = q.hd; else if (u < uG1 - .2) yT = Math.atan2(Tp.x - piv.position.x, Tp.z - piv.position.z); else yT = Math.atan2(cam.x - piv.position.x, cam.z - piv.position.z);
+        let yT; if (u < uL) yT = q.hd; else if (u < uG1 - .2) { const hp = HIJO ? E.worldToLocal(HIJO.raiz.getWorldPosition(new T.Vector3())) : Tp; yT = Math.atan2(hp.x - piv.position.x, hp.z - piv.position.z); } else yT = Math.atan2(cam.x - piv.position.x, cam.z - piv.position.z);
         AY.myaw = yawA(AY.myaw, yT, 1 - Math.exp(-(u < uL ? 6 : 8) * dt));
         piv.position.copy(P(q.d, q.y, q.z)); piv.rotation.set(0, AY.myaw, 0); piv.updateMatrixWorld(true);
         gest(u < U_W0 ? 'reposo' : u < uL ? 'andar' : u < uG1 ? 'reposo' : u < uG1 + 2.5 ? 'salta' : 'feliz', dt);
@@ -744,14 +754,13 @@
         const ofr = OFR(), seg = ss(a - .6, a - .1, q.d), cpM = P(q.d + .35, q.y + .8, q.z + .15), cph = E.localToWorld(ofr.clone().lerp(cpM, seg)), wH = ss(a - .85, a - .55, q.d) * (1 - ss(uL + .2, uL + .7, u));
         AY.cph = cph; AY.wH = wH;
         ik(H.LeftArm, H.LeftForeArm, H.LeftHand, cph, cuerpo(AY.pm, .55, -1, .1, V3.clone()), wH);
-        const m2 = P((pl.T[0] + piv.position.x * s) / 2, .95, (pl.T[1] + piv.position.z) / 2), w2 = ss(uG0, uG0 + .45, u) * (1 - ss(uG1 - .4, uG1, u)); AY.cp2 = E.localToWorld(m2.clone()); AY.w2 = w2;
+        const hp = HIJO ? E.worldToLocal(HIJO.raiz.getWorldPosition(new T.Vector3())) : P(pl.T[0], 0, pl.T[1]), dx = hp.x - piv.position.x, dz = hp.z - piv.position.z, dl = Math.hypot(dx, dz) || 1,
+          m2 = new T.Vector3(piv.position.x + dx / dl * .4, piv.position.y + .95, piv.position.z + dz / dl * .4), w2 = ss(uG0 - .6, uG0 + .2, u) * (1 - ss(uG1 - .4, uG1, u)); AY.cp2 = E.localToWorld(m2.clone()); AY.w2 = w2;   /* v52.3 · tiende la mano derecha hacia el globo que le llega de Héctor */
         ik(H.RightArm, H.RightForeArm, H.RightHand, AY.cp2, cuerpo(AY.pm, -.55, -1, .1, V3.clone()), w2); }
-      const B = OP.B, wR = ss(pl.uArr - .35, pl.uArr + .25, u) * (1 - ss(uL + .2, uL + .7, u)), w2 = ss(uG0, uG0 + .45, u) * (1 - ss(uG1 - .4, uG1, u));
+      const B = OP.B, wR = ss(pl.uArr - .35, pl.uArr + .25, u) * (1 - ss(uL + .2, uL + .7, u));
       OP.raiz.updateMatrixWorld(true);
       ikO(OP, 'Right', AY.cph || E.localToWorld(OFR()), cuerpo(OP, -.55, -1, .1, V3.clone()), cuerpo(OP, 1, .25, .15, new T.Vector3()), wR);
-      if (AY.mando) ikO(OP, 'Left', AY.cp2, cuerpo(OP, .55, -1, .1, V3.clone()), cuerpo(OP, -1, .35, .3, new T.Vector3()), w2);
-      const hO = E.worldToLocal(B.LeftHand.getWorldPosition(new T.Vector3())), hM = AY.mando && AY.mando.H.RightHand ? E.worldToLocal(AY.mando.H.RightHand.getWorldPosition(new T.Vector3())) : hO, k = AY.mando ? ss(uG0 + .4, uG0 + .9, u) : 0;
-      globoSigue(AY.bl, hO.lerp(hM, k), dt); }
+      globoHector(u, dt); }
     const M = {
       G, E,
       coloca(seat) { G.matrix.copy(seat); G.matrix.decompose(G.position, G.quaternion, G.scale); G.matrixAutoUpdate = true; E.position.set(-tm.ox, tm.suelo, 0); G.visible = true; iniciado = true; colocado = false; },
@@ -799,8 +808,9 @@
           if (p.mixer) { const m = p.ac.mira; if (m) { const va = p.vuelta && p.vuelta > 0; if (va) { m.paused = false; p.vuelta -= dtA; if (p.vuelta <= 0) { m.paused = true; m.time = 0; } } } p.mixer.update(dtA); }
           p.raiz.updateMatrixWorld(true); coreo(p, dtA, tG, inf); brazos(p, dtA); mira(p, p.ver, p.vk);
           if (p.B.Spine1 && !(p.vuelta > 0)) { gira(p.B.Spine1, cuerpo(p, 1, 0, 0, V2), .025 * Math.sin(p.t * 2.1 + p.seed)); gira(p.B.Spine, cuerpo(p, 0, 0, 1, V2), .035 * Math.sin(p.t * .55 + p.seed)); }
-          if (p.globo) { const h = p.B.LeftHand.getWorldPosition(V1); const loc = p.raiz.worldToLocal(h.clone()); p.globo.g.position.set(loc.x + Math.sin(p.t * 1.3) * .06, loc.y + 1.2 + Math.sin(p.t * 1.9) * .03,   /* por encima de las cabezas: desde un asiento bajo tapaba la cara de la familia */ loc.z + Math.cos(p.t * 1.1) * .05);
-            const pa2 = p.globo.hilo.geometry.attributes.position; pa2.setXYZ(0, loc.x, loc.y, loc.z); pa2.setXYZ(1, p.globo.g.position.x, p.globo.g.position.y - .2, p.globo.g.position.z); pa2.needsUpdate = true; }
+          if (p.globo) { const gl = p.globo, h = p.B.LeftHand.getWorldPosition(V1); const loc = p.raiz.worldToLocal(h.clone()); gl.h.copy(loc); gl.f.set(loc.x + Math.sin(p.t * 1.3) * .06, loc.y + 1.2 + Math.sin(p.t * 1.9) * .03,   /* por encima de las cabezas: desde un asiento bajo tapaba la cara de la familia */ loc.z + Math.cos(p.t * 1.1) * .05);
+            if (!gl.libre) { gl.g.position.copy(gl.f);   /* v52.3 · libre: lo lleva la llegada (de su mano a la de Mevi) */
+              const pa2 = gl.hilo.geometry.attributes.position; pa2.setXYZ(0, loc.x, loc.y, loc.z); pa2.setXYZ(1, gl.g.position.x, gl.g.position.y - .2, gl.g.position.z); pa2.needsUpdate = true; } }
           if (p.movil) { p.movil.visible = (p.w.foto || 0) > .3; if ((p.w.foto || 0) > .8 && Math.random() < dtA * (fase === 'sale' && tFase < 2 ? 5 : .5)) flash(E.worldToLocal(p.movil.getWorldPosition(new T.Vector3()))); } });
         ayudaPost(dtA);
       },
