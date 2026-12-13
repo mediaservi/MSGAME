@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.16
+OnRide VULKAN: cangrejos rehechos con malla suave y color por vértice (caparazón, ojos en pedúnculo, ocho patas y dos pinzas que se abren y cierran), más grandes y junto a la vía; se vuelven de cara a ti y se apartan de lado al pasar. Mariposas repartidas: una cada 16 m a trechos, con huecos (antes 132 en el recorrido). Sonido: el rodar sobre la vía es ahora el de dos trenes reales que se mezclan con la velocidad, la carreta descarrilada suena sobre grava, el río de lava suena donde hay lava (y en el volcán), y las explosiones del volcán usan los FX reales (la de la carreta que sale despedida, la del falso final y erupciones lejanas al verlo).
+
 ## v52.15
 TV SHOW: LETRA A LETRA, LA CLAVE y EL GRAN SHOW suenan con la voz oficial de Mevi (1.380 audios en es, en y ca; 240 definiciones, palabras y frases de la clave, presentaciones de bloque). Sin audio de Mevi (preguntas propias, OpenTDB, frases con nombre) no suena nada: ya no entra la voz del navegador. El catalán deja de estar mudo en estos tres concursos. Créditos de voz como en VERDAD O MENTIRA.
 

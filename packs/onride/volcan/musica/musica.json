@@ -233,15 +233,15 @@
    "o": "buzón FX"
   },
   {
-   "f": "fx-explosion.m4a",
-   "dur": 2.913,
+   "f": "fx-expl-a.m4a",
+   "dur": 2.904,
    "en": "explosion",
-   "vol": 0.9,
+   "vol": 0.8,
    "o": "buzón FX"
   },
   {
-   "f": "fx-erupcion.m4a",
-   "dur": 15.073,
+   "f": "fx-expl-b.m4a",
+   "dur": 15.072,
    "en": "lanza+0.4",
    "vol": 0.75,
    "o": "buzón FX"
@@ -280,6 +280,12 @@
    "en": -3,
    "vol": 0.5,
    "o": "buzón FX"
+  },
+  {
+   "f": "fx-expl-c.m4a",
+   "dur": 12.288,
+   "en": "lanza+1.2",
+   "vol": 0.5
   }
  ],
  "tramos": [
