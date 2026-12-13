@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.0', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.8', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => { const f = () => (s = (s * 16807) % 2147483647) / 2147483647; f.g = () => s; f.p = v => { s = v; }; return f; };   /* g/p: guardar y devolver el estado, para añadir cosas sin mover el azar del resto */
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -1194,7 +1194,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
       const gr = (n, vol, p, vel) => { const b = GB[n]; if (!b || A.state !== 'running') return false; const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = vel || 1; g.gain.value = vol; s.connect(g); pan(g, p); s.start(); return true; };
       const vr = () => .94 + Math.random() * .12;
       /* v52.3 · rodadura común (ORMUNDOS.rodadura, tipo neón): neumáticos sobre el asfalto de la calzada elevada, juntas de dilatación y chirrido en las curvas */
-      const rodC = window.ORMUNDOS && ORMUNDOS.rodadura ? ORMUNDOS.rodadura(A, sal, { tipo: 'neon', nivel: .024 }) : null;
+      const rodC = window.ORMUNDOS && ORMUNDOS.rodadura ? ORMUNDOS.rodadura(A, sal, { tipo: 'neon', nivel: .024, fluido: true }) : null;
       return { A, rodC, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, sal, .9) : null, nota, soplo, viento(v, f) { gv.gain.setTargetAtTime(v, A.currentTime, .3); fv.frequency.setTargetAtTime(f, A.currentTime, .3); }, motor(v, rpm) { gm.gain.setTargetAtTime(v, A.currentTime, .25); os.forEach((o, i) => o.frequency.setTargetAtTime([48, 72.4, 144.6][i] * rpm, A.currentTime, .2)); fm.frequency.setTargetAtTime(300 + 500 * rpm, A.currentTime, .3); },
         bip(f, dur) { nota(f, .06, dur, 'square', 0, .3); nota(f * 2, .02, dur, 'sine', 0, .3); }, chirrido(p) { if (gr('robot' + (1 + Math.floor(Math.random() * 3)), .45, p, vr())) return; const f = 700 + Math.random() * 900; nota(f, .028, .09, 'square', f * 1.6, p); nota(f * 1.3, .024, .08, 'square', f * .8, p, .12); nota(f * 1.7, .02, .1, 'sine', f * 2.2, p, .24); },
         lanza() { nota(70, .16, 2.4, 'sawtooth', 620, 0); nota(35, .2, 2.6, 'sine', 90, 0); soplo(2.8, 250, 5200, .2, 0); }, zumbido(p) { if (gr('zumbido', .3, p, vr())) return; nota(190, .035, .7, 'square', 300, p); nota(285, .02, .7, 'sawtooth', 240, p); },

@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.8
+- **CYBERTRIP (BETA)**: el sonido de la moto por la vía es ahora un **«fluosh» moderno**: rumor de aire que respira con la velocidad y ráfagas suaves que suben y bajan de tono cada pocos metros; desaparecen el ta-tac de juntas, el tintineo y el chirrido metálico. Opción `fluido` en `ORMUNDOS.rodadura` (los demás viajes no cambian).
+
 ## v52.7
 - **HOLIDAY WORLD (BETA)**: las seis puertas del salón están **cerradas**, de madera con el nombre y el emblema de la fiesta tallados; se abren hacia dentro al elegirla. En pantalla plana la cámara del salón mira algo hacia arriba para leer los rótulos (en gafas manda la cabeza). Quedan solo las calabazas del arco de entrada.
 
