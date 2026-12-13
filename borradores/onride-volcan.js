@@ -48,7 +48,11 @@ float at=uFaroK*(cono+.06)/(1.+d2*.045);float nl=max(dot(n,l),0.);vec3 h=normali
 vec3 Lf=uFg.xyz-p;float df=dot(Lf,Lf);vec3 fg=vec3(1.,.42,.10)*uFg.w*(max(dot(n,Lf*inversesqrt(df)),0.)*.85+.15)*alb/(1.+df*.012);
 return vec3(1.,.80,.55)*at*nl*(alb+sp*mix(vec3(.22),alb*3.,metal))+fg;}
 /* v44.7 · grietas de lava: una red de líneas curvas en el espacio (vale 0 en la grieta) */
-float grieta(vec3 p){float a=sin(p.x*1.7+sin(p.z*2.3+p.y*1.1)*1.6)+sin(p.y*2.1+sin(p.x*1.3)*1.4+p.z*1.9);float b=sin(p.z*.9+sin(p.x*.8)*2.)+sin(p.x*.7-p.y*1.3);return min(abs(a),abs(b)+.25)*.5;}
+vec3 hGr(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return fract(sin(p)*43758.5453);}
+/* v52 · grietas como costra de basalto que se enfría: red de celdas (Voronoi), unas juntas se abren y otras se cierran; ya no hay alambres ni estrellas */
+float grieta(vec3 p){vec3 i=floor(p),f=fract(p);float d1=9.,d2=9.;vec3 c1=vec3(0.),c2=vec3(0.);
+for(int z=-1;z<=1;z++)for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec3 g=vec3(float(x),float(y),float(z)),id=i+g,r=g+hGr(id)-f;float d=dot(r,r);if(d<d1){d2=d1;c2=c1;d1=d;c1=id;}else if(d<d2){d2=d;c2=id;}}
+float k=fract(sin(dot(c1+c2,vec3(12.9898,78.233,37.719)))*43758.5453);return (sqrt(d2)-sqrt(d1)+smoothstep(.5,.92,k)*.7)*.75;}
 vec3 cine(vec3 c){c*=uExp;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(.4545));}`;
   const ROCA_V = G_V + `
 uniform float uExp;attribute vec4 aLuz;attribute vec4 aDir;attribute vec4 aMix;
@@ -348,7 +352,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       /* un objeto de radio r solo se posa donde TODA su base toca suelo: se apoya en el punto más bajo de su huella y, si el suelo está muy inclinado, no se pone */
       const asienta = (x, y, z, r, tol) => { let a = pisa(x, y, z), b = a; if (a === null) return null; for (let k = 0; k < 6; k++) { const h = pisa(x + Math.cos(k * 1.047) * r, y, z + Math.sin(k * 1.047) * r); if (h === null) return null; if (h < a) a = h; if (h > b) b = h; } return b - a > (tol || .2) ? null : a; };
       const inst = (geo, m, n) => { const im = new T.InstancedMesh(geo, m, n); im.count = 0; im.frustumCulled = false; W.add(im); return im; };
-      const pone = (im, x, y, z, qt, sx, sy, sz) => { if (im.count >= im.instanceMatrix.count) return; o3.position.set(x, y, z); if (qt) o3.quaternion.copy(qt); else o3.quaternion.identity(); o3.scale.set(sx === undefined ? 1 : sx, sy === undefined ? (sx === undefined ? 1 : sx) : sy, sz === undefined ? (sx === undefined ? 1 : sx) : sz); o3.updateMatrix(); im.setMatrixAt(im.count++, o3.matrix); };
+      const pone = (im, x, y, z, qt, sx, sy, sz) => { if (im.count >= im.instanceMatrix.count) return; if (R.isla && z > 12 && z < 29 && Math.abs(x) < 9) return;   /* v52 · nada de barriles ni cajas dentro de la pared de la boca */ o3.position.set(x, y, z); if (qt) o3.quaternion.copy(qt); else o3.quaternion.identity(); o3.scale.set(sx === undefined ? 1 : sx, sy === undefined ? (sx === undefined ? 1 : sx) : sy, sz === undefined ? (sx === undefined ? 1 : sx) : sz); o3.updateMatrix(); im.setMatrixAt(im.count++, o3.matrix); };
       const qY = a => new T.Quaternion().setFromAxisAngle(up0, a), qM = new T.Quaternion();
       /* una viga entre dos puntos (para riostras y largueros) */
       const viga = (im, a, b, g) => { vC.copy(b).sub(a); const l = vC.length(); qM.setFromUnitVectors(up0, vC.normalize()); pone(im, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, qM, g || 1, l, g || 1); };

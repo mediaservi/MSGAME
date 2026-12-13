@@ -62,11 +62,11 @@ void main(){vec3 c=cieloDe(normalize(vD))*(uExp/.42);gl_FragColor=vec4(pow(clamp
       /* ---------- relieve ---------- */
       const TER_V = G_V + `attribute vec4 color;attribute vec4 aMix;varying vec3 vP;varying vec3 vN;varying vec4 vC;varying vec4 vMx;varying vec4 vF;varying vec3 vCam;
 void main(){vec4 wp=modelMatrix*vec4(position,1.);vP=(uCueva*wp).xyz;vN=normal;vC=color;vMx=aMix;vCam=(uCueva*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,vCam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
-      const TER_F = `uniform sampler2D tAr1;uniform sampler2D tAr2;uniform sampler2D tHo1;uniform sampler2D tHo2;uniform sampler2D tMu1;uniform sampler2D tMu2;uniform sampler2D tVo1;uniform float uMar;uniform vec3 uSol;
+      const TER_F = `uniform sampler2D tAr1;uniform sampler2D tAr2;uniform sampler2D tHo1;uniform sampler2D tHo2;uniform sampler2D tMu1;uniform sampler2D tMu2;uniform sampler2D tVo1;uniform float uMar;uniform vec3 uSol;uniform vec3 uTor[4];
 varying vec3 vP;varying vec3 vN;varying vec4 vC;varying vec4 vMx;varying vec4 vF;varying vec3 vCam;
 ` + G_F + `
-void main(){vec3 n0=normalize(vN);vec2 uv=vP.xz;vec2 ur=abs(n0.x)>abs(n0.z)?vP.zy:vP.xy;float lejos=smoothstep(40.,160.,length(vP-vCam));
-vec2 uh=n0.y>.84?uv:ur;vec4 ar=texture2D(tAr1,uv*.33),ho=texture2D(tHo1,uh*.21),mu=texture2D(tMu1,ur*.15);vec3 vo=texture2D(tVo1,ur*.085).rgb;
+void main(){vec3 n0=normalize(vN);vec2 uv=vP.xz;bool bo=vP.z>14.&&vP.z<36.&&abs(vP.x)<13.;vec2 ur=bo?uv:(abs(n0.x)>abs(n0.z)?vP.zy:vP.xy);float lejos=smoothstep(40.,160.,length(vP-vCam));   /* v52 · en los taludes de la boca el UV vertical se estiraba en rayas: ahi se proyecta en planta */
+vec2 uh=(n0.y>.84||bo)?uv:ur;vec4 ar=texture2D(tAr1,uv*.33),ho=texture2D(tHo1,uh*.21),mu=texture2D(tMu1,ur*.15);vec3 vo=texture2D(tVo1,ur*.085).rgb;
 vec4 ar2=texture2D(tAr2,uv*.33),ho2=texture2D(tHo2,uh*.21),mu2=texture2D(tMu2,ur*.15);float mac=texture2D(tHo2,uv*.013).a;
 float wA=smoothstep(.3,.7,vMx.r+(.5-ho2.a)*.5*(1.-lejos));float wR=max(smoothstep(.32,.68,vMx.g+(mu2.a-.5)*.6),smoothstep(.80,.60,n0.y))*(1.-wA);
 vec3 alb=pow(ho.rgb,vec3(2.2))*mix(vec3(.17,.50,.09),vec3(.40,.68,.16),smoothstep(.35,.75,mac))*1.15*mix(.5,1.08,smoothstep(.30,.62,texture2D(tMu2,uv*.0061).a));
@@ -76,8 +76,11 @@ float ao=mix(mix(ho2.b,ar2.b,wA),mu2.b,wR);float moj=smoothstep(uMar+1.0,uMar+.1
 vec3 E=${SOLC}*max(dot(n,uSol),0.)*vC.r+${AMB}n.y*.5+.5)*1.2*vC.g*mix(1.,ao,.8);vec3 v=normalize(vCam-vP);
 vec3 col=alb*E+${SOLC}*pow(max(dot(reflect(-uSol,n),v),0.),70.)*moj*.5*vC.r;
 float gk=smoothstep(.5,.95,vMx.b);if(gk>0.){float gr=mix(grieta(vP*1.9)*.55,grieta(vP*.42),lejos);float fino=mix(.45,1.,lejos);col=col*(.5+.5*smoothstep(0.,.2*fino,gr))+vec3(1.,.25,.035)*smoothstep(.06*fino,0.,gr)*(1.+1.8*smoothstep(.022*fino,0.,gr))*gk*mix(.5*smoothstep(.38,.6,mac),1.5,lejos)*(1.+.3*sin(uT*.8+vP.x*.13+vP.z*.11));}
+/* v52 · luz de las antorchas de la boca: los taludes de la trinchera no recibian sol ni cielo y se veian como planos negros */
+{vec3 fl=vec3(0.);for(int i=0;i<4;i++){vec3 Lv=uTor[i]-vP;float d2=dot(Lv,Lv);fl+=max(dot(n,Lv*inversesqrt(d2+.01))*.6+.4,0.)/(1.+d2*.03);}col+=alb*vec3(1.,.55,.2)*fl*.9;}
 col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
-      const mTer = c.mat(TER_V, TER_F, Object.assign({ tAr1: { value: tAr[0] }, tAr2: { value: tAr[1] }, tHo1: { value: tHo[0] }, tHo2: { value: tHo[1] }, tMu1: { value: tMu[0] }, tMu2: { value: tMu[1] }, tVo1: { value: c.tRA[0] } }, UC));
+      const torBoca = I.antorchas.filter(o => Math.hypot(o[0] - I.boca[0], o[2] - I.boca[2]) < 20).slice(0, 4).map(o => new T.Vector3(o[0], o[1] + o[4] + .5, o[2])); while (torBoca.length < 4) torBoca.push(new T.Vector3(0, -999, 0));
+      const mTer = c.mat(TER_V, TER_F, Object.assign({ uTor: { value: torBoca }, tAr1: { value: tAr[0] }, tAr2: { value: tAr[1] }, tHo1: { value: tHo[0] }, tHo2: { value: tHo[1] }, tMu1: { value: tMu[0] }, tMu2: { value: tMu[1] }, tVo1: { value: c.tRA[0] } }, UC));
       gi.scene.traverse(o => { if (!o.isMesh) return; const g = o.geometry; g.setAttribute('aMix', g.attributes._mix); g.deleteAttribute('_mix'); o.material = mTer; c.geos.push(g); }); add(gi.scene); gi.scene.traverse(o => { o.frustumCulled = true; });
 
       /* ---------- mar, laguna y desagüe ---------- */
@@ -109,7 +112,47 @@ col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
         const CAS_F = `uniform sampler2D tAr2;varying vec2 vUv;varying vec3 vP;varying vec4 vF;` + G_F + `
 void main(){float a=texture2D(tAr2,vec2(vUv.x*1.3,vUv.y*.5-uT*.55)).a,b=texture2D(tAr2,vec2(vUv.x*3.1+.3,vUv.y*1.1-uT*.9)).a;float h=a*b*2.6;float borde=smoothstep(0.,.18,vUv.x)*smoothstep(1.,.82,vUv.x);
 vec3 col=mix(vec3(.25,.55,.60),vec3(1.9,2.0,2.05),smoothstep(.25,.9,h+vUv.y*.25))*1.25;col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),borde*clamp(.5+h*.8+vUv.y*.3,0.,1.)*smoothstep(0.,.04,vUv.y));}`;
-        mCas = c.mat(CAS_V, CAS_F, { tAr2: { value: tAr[1] } }, { transparent: true, side: T.DoubleSide, depthWrite: false }); const m = add(new T.Mesh(g, mCas), [120, 320]); m.renderOrder = 3; }
+        /* v52 · LA CASCADA CON ORIGEN, VOLUMEN Y ESPUMA. El agua nace de un manantial entre bloques justo detrás del filo (los bloques se ponen más abajo, con las rocas de costa),
+           corre hasta el borde, salta en parábola (el agua se despega de la pared y deja ver la roca detrás), cae a la base y baja por la ladera hasta la laguna. Dos láminas
+           desfasadas dan grosor, la espuma crece donde se estrella y hay niebla fina que sube en el pie, en el filo y en la entrada a la laguna. */
+        { const zc = C2.z, XS = -80.6, alto = (x, z) => { let m = null; for (let d = -.5; d <= .51; d += .25) { const y = altT(x + d, z); if (y !== null && (m === null || y > m)) m = y; } return m; };
+          const hwF = x => x < -80 ? 1.5 : x < -77 ? 1.5 + (x + 80) / 3 : x < -72 ? 2.5 + (x + 77) / 5 * .7 : 0, PR = [];
+          for (let x = XS; x <= -77.5; x += .25) { const y = alto(x, zc); if (y !== null) PR.push([x, y + .3, 0]); }
+          { const xL = PR[PR.length - 1][0], yL = PR[PR.length - 1][1]; let xl = xL, yl = yL; for (let t = .05; t < 3; t += .05) { const x = xL + 1.8 * t, y = yL - 4.9 * t * t, g0 = altT(x, zc); if (g0 !== null && y <= g0 + .15) break; PR.push([x, y, 1]); xl = x; yl = y; }
+            for (let x = xl + .3; x <= -51; x += .3) { const y = alto(x, zc); if (y !== null) PR.push([x, Math.min(PR[PR.length - 1][1], y + .3), 0]); }
+            var XLAND = xl, YLAND = yl; }
+          const FX = [-1, -.66, -.33, 0, .33, .66, 1], NC = FX.length, mkLayer = (off, wk, seed, al) => { const pos = [], uv = [], aW = [], idx = []; let d = 0;
+            PR.forEach((p, i) => { const a = PR[Math.max(0, i - 1)], b = PR[Math.min(PR.length - 1, i + 1)], tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.hypot(tx, ty) || 1, nx = -ty / tl, ny = tx / tl; if (i) d += Math.hypot(p[0] - PR[i - 1][0], p[1] - PR[i - 1][1]);
+              const hw = Math.max(hwF(p[0]), Math.hypot(0, 0) + (p[0] > -72 ? 1.1 + (p[0] + 72) / 21 * 4.4 : 0)) * wk * (1 + .1 * Math.sin(i * .37 + seed * 3)), fall = p[2] ? 1 : Math.max(0, 1 - (p[0] - XLAND) / 2.5) * (p[0] > XLAND ? 1 : 0), foam = Math.max(Math.max(0, 1.15 - Math.max(0, p[0] - XLAND) / 3.2) * (p[0] >= XLAND - .1 ? 1 : 0), p[2] ? .35 : 0, Math.max(0, (p[0] + 59) / 7) * .8, p[0] > -79 && p[0] < -77 ? .6 : 0);
+              FX.forEach((fx, j) => { const q = Math.abs(fx) > .9 ? hw * .12 * Math.sin(i * .9 + j * 2.1 + seed * 5) : 0, z = zc + fx * hw + q, gc = alto(p[0], zc), gz = alto(p[0], z), dy = !p[2] && gc !== null && gz !== null ? Math.max(-.7, Math.min(.45, gz - gc)) : 0, o = off * (p[2] ? 1 : .45);
+                pos.push(p[0] + nx * o, p[1] + dy + ny * o, z); uv.push(fx * .5 + .5, d); aW.push((1 - Math.abs(fx)) * Math.max(.12, Math.min(1, (-51.2 - p[0]) / 3.2 + .12)), fall, Math.min(1, foam)); });
+              if (i) for (let j = 0; j < NC - 1; j++) { const a0 = (i - 1) * NC + j, b0 = i * NC + j; idx.push(a0, b0, a0 + 1, a0 + 1, b0, b0 + 1); } });
+            const g2 = new T.BufferGeometry(); g2.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g2.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g2.setAttribute('aW', new T.Float32BufferAttribute(aW, 3)); g2.setIndex(idx); c.geos.push(g2); return g2; };
+          const CS_V = G_V + `attribute vec3 aW;varying vec2 vUv;varying vec3 vW;varying vec3 vP;varying vec4 vF;void main(){vUv=uv;vW=aW;vec4 wp=modelMatrix*vec4(position,1.);vP=(uCueva*wp).xyz;vF=niebla(vP,(uCueva*vec4(cameraPosition,1.)).xyz);gl_Position=projectionMatrix*viewMatrix*wp;}`;
+          const CS_F = `uniform sampler2D tN;uniform float uSeed;uniform float uAl;varying vec2 vUv;varying vec3 vW;varying vec3 vP;varying vec4 vF;
+` + G_F + `
+void main(){float t=uT,fall=vW.y,foam=vW.z,ed=1.-vW.x,sp=.5+1.6*fall;
+float a=texture2D(tN,vec2(vUv.x*2.2+uSeed,vUv.y*.16-t*sp*.55)).r,b=texture2D(tN,vec2(vUv.x*5.1+.3-uSeed,vUv.y*.4-t*sp*.95)).g,c2=texture2D(tN,vec2(vUv.x*11.+uSeed*2.,vUv.y*.9-t*sp*1.5)).b;
+float h=a*b*2.2+c2*.35,nz=texture2D(tN,vec2(vUv.y*.3,uSeed+vUv.x*.4)).a,borde=ed+(nz-.5)*.5,al=1.-smoothstep(.55,.95,borde);
+float spume=clamp(foam*(.45+.8*h)+smoothstep(.5,.95,borde)*.6+fall*.25,0.,1.);
+vec3 agua=mix(vec3(.10,.30,.36),vec3(.30,.52,.55),smoothstep(.2,.9,a));vec3 col=mix(agua,vec3(1.7,1.8,1.85),clamp(spume+h*(.25+.75*fall),0.,1.))*1.2;
+float alfa=al*clamp(.55+.5*spume+.3*fall+h*.4,0.,1.)*uAl;if(alfa<.015)discard;col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),alfa);}`;
+          let mC0 = null; [[.12, 1, 0, 1], [.3, .8, 1.7, .7]].forEach(([off, wk, seed, al], k) => { const mC = c.mat(CS_V, CS_F, { tN: { value: c.tRuido }, uSeed: { value: seed }, uAl: { value: al } }, { transparent: true, side: T.DoubleSide, depthWrite: false }); mCas = mC; if (!k) mC0 = mC; const m = add(new T.Mesh(mkLayer(off, wk, seed, al), mC), [120, 320]); m.renderOrder = 3 + k * .1; });
+          /* remanso de espuma en el pie: una charca blanca que sigue el suelo, para que la caída no acabe en una línea recta */
+          { const NA = 20, NR = 3, cx = XLAND + 1.3, R = 4.6, pos = [], uv = [], aW = [], idx = [], gy = (x, z) => { const y = altT(x, z); return (y !== null ? y : YLAND) + .16; }, y0 = gy(cx, zc);
+            pos.push(cx, y0, zc); uv.push(.5, 0); aW.push(1, 0, 1);
+            for (let r = 1; r <= NR; r++) for (let a = 0; a < NA; a++) { const an = a / NA * 6.2832, rr = R * r / NR * (1 + .18 * Math.sin(an * 3 + 1) + .12 * Math.sin(an * 5)), x = cx + Math.cos(an) * rr * .9, z = zc + Math.sin(an) * rr * 1.25; pos.push(x, Math.min(gy(x, z), y0 + .8), z); uv.push((z - zc) / (R * 2.5) + .5, (cx - x) * .45); aW.push(1 - r / NR, 0, 1); }
+            for (let a = 0; a < NA; a++) { const a1 = (a + 1) % NA; idx.push(0, 1 + a, 1 + a1); for (let r = 1; r < NR; r++) { const p0 = 1 + (r - 1) * NA, p1 = 1 + r * NA; idx.push(p0 + a, p1 + a, p0 + a1, p0 + a1, p1 + a, p1 + a1); } }
+            const g3 = new T.BufferGeometry(); g3.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g3.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g3.setAttribute('aW', new T.Float32BufferAttribute(aW, 3)); g3.setIndex(idx); c.geos.push(g3);
+            const m3 = add(new T.Mesh(g3, mC0), [120, 320]); m3.renderOrder = 3.2; }
+          /* niebla fina: sube en el pie de la caída, en el filo, en el manantial y en la entrada a la laguna */
+          { const pos = [], aP = [], aQ = [], yAt = (x, z, d0) => { const y = altT(x, z); return (y !== null ? y : d0) + .3; }, sp = (x, z, y, n, rx, rz, h, sz) => { for (let k = 0; k < n; k++) { pos.push(x + (rnd() - .5) * rx, y, z + (rnd() - .5) * rz); aP.push(0, 0, 0, rnd()); aQ.push(sz * (.7 + rnd() * .6), h); } };
+            sp(XLAND + 1.2, zc, YLAND + .4, 46, 5, 5.5, 8, 4.2); sp(-77.4, zc, PR.filter(p => p[0] > -78 && p[0] < -77)[0][1], 14, 2, 4, 3, 2.2); sp(-80.6, zc, PR[0][1], 10, 2, 2.6, 2.6, 2); sp(-53, zc, L.y + .2, 24, 6, 9, 4, 4);
+            const gM = new T.BufferGeometry(); gM.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); gM.setAttribute('aP', new T.Float32BufferAttribute(aP, 4)); gM.setAttribute('aQ', new T.Float32BufferAttribute(aQ, 2)); c.geos.push(gM);
+            const mM = c.mat(`attribute vec4 aP;attribute vec2 aQ;uniform float uAlto;uniform float uT;varying float vA;void main(){float ph=fract(aP.w+uT*(.06+.05*fract(aP.w*7.)));vec3 p=position;p.y+=ph*aQ.y;p.x+=sin(aP.w*40.+uT*.4)*(.5+ph*1.2)+ph*1.4;p.z+=cos(aP.w*31.+uT*.3)*(.5+ph);vec4 mv=modelViewMatrix*vec4(p,1.);float d=-mv.z;gl_PointSize=min(uAlto*aQ.x*(.5+ph)/max(d,1.),uAlto*.5);vA=sin(ph*3.1416)*(.35+.65*fract(aP.w*13.));gl_Position=projectionMatrix*mv;}`,
+              `uniform float uExp;varying float vA;void main(){float d=length(gl_PointCoord-.5)*2.;float a=pow(max(0.,1.-d),2.)*vA*.15;gl_FragColor=vec4(vec3(.82,.88,.95)*min(1.4,uExp/.42),a);}`, { uAlto: UALTO }, { transparent: true, depthWrite: false });
+            const o = add(new T.Points(gM, mM), [120, 320]); o.renderOrder = 4; } }
+      }
 
       /* ---------- materiales de fuera ---------- */
       const FOL_V = G_V + `attribute vec3 color;varying vec3 vP;varying vec3 vE;varying vec2 vUv;varying vec4 vF;varying vec3 vCam;varying vec3 vCol;varying float vTr;uniform float uT2;uniform float uViento;uniform float uAlto;
@@ -188,7 +231,10 @@ vec3 col=alb*vE+alb*vec3(2.4,1.3,.3)*vTr*.8;col=mix(col,vF.rgb,vF.a);gl_FragColo
         lr.forEach((ls, k) => siembra(ls, piezas['roca' + (k + 1)], mRo, o => ({ e: .7 + o[4] * 1.5, ey: .6 + ((o[4] * 5) % 1) * .9, dy: -.15, rx: (o[4] - .5) * .5 })));
         /* rocas de costa: al pie de la cascada, en la orilla de la laguna y a los lados de la boca */
         const mCo = c.atrezo(tCos, { tinte: [1.5, 1.45, 1.3] }), Lg = I.laguna, Cs = I.cascada; [[Cs.x + 4, Lg.y - .4, Cs.z, .3, .42, 1.7], [Lg.c[0] + 4, Lg.y - .9, Lg.c[1] + Lg.r[1] + 4, 2.2, .34, 1.2], [-17, 1.2, 33, 1.2, .26, 1.6], [18, 1.6, 34, 4.1, .26, 1.6]].forEach(([x, y, z, ry, e, ey]) => {
-          const m = add(new T.Mesh(piezas.costa, mCo), [0, 1e9]); m.position.set(x, y, z); m.rotation.y = ry; m.scale.set(e, e * ey, e); sectores[sectores.length - 1].a = sDe(x, z) - 60; sectores[sectores.length - 1].b = sDe(x, z) + 60; }); }
+          const m = add(new T.Mesh(piezas.costa, mCo), [0, 1e9]); m.position.set(x, y, z); m.rotation.y = ry; m.scale.set(e, e * ey, e); sectores[sectores.length - 1].a = sDe(x, z) - 60; sectores[sectores.length - 1].b = sDe(x, z) + 60; });
+          /* v52 · el manantial de la cascada: bloques de basalto alrededor del nacimiento del agua y a ambos lados del filo (visibles con la cascada) */
+          const mRoS = c.atrezo(tRoc, { tinte: [.72, .68, .62], metal: 0 });
+          [[-82.4, -1.8, .7, .34], [-82.1, 1.7, 1.1, .3], [-81.2, -2.9, .6, .36], [-80.9, 3.0, .6, .3], [-83.4, .2, .5, .46], [-79.9, -3.5, .9, .4], [-79.6, 3.5, .8, .34], [-78.4, -3.9, 2.2, .26], [-78.2, 3.9, 3.4, .3]].forEach(([x, dz, ry, e], i) => { const z = I.cascada.z + dz, y = altT(x, z); if (y === null) return; const m = add(new T.Mesh(piezas['roca' + (1 + i % 4)], mRoS), [120, 320]); m.position.set(x, y - .25, z); m.rotation.y = ry; m.scale.set(e * 4.6, e * 3.8, e * 4.6); }); }
 
       /* v52 · peana de basalto (fuste + collar) para una talla de escala sc cuya base está en y0; baja hasta gy. Sin padre, va al mundo por sectores; con padre, a su grupo */
       const mPlO = c.atrezo(tRoc, { tinte: [.55, .47, .42], metal: 0, rep: 1 }), mPl = c.atrezo(tRoc, { tinte: [.95, .88, .80], metal: 0, rep: 1 }), gPl = (() => { const g = new T.CylinderGeometry(.40, .50, 1, 8, 3), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), h = Math.sin(i * 12.9898) * 43758.5453, r = 1 + .09 * (h - Math.floor(h) - .5) + .05 * Math.sin(Math.atan2(z, x) * 3 + y * 5); p.setXYZ(i, x * r, y, z * r); uv.setXY(i, uv.getX(i) * 3.2, uv.getY(i) * 1.6); } g.computeVertexNormals(); c.geos.push(g); return g; })(),
@@ -232,7 +278,12 @@ vec3 col=mix(vec3(1.,.20,.02),vec3(1.,.80,.24),smoothstep(.3,.85,n*.65+m*.5));gl
             /* el ojo: brasa naranja pareja, más clara en el centro (como en el cartel), sin el ruido amarillo de las otras tallas */
             const mOj = c.mat(`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, `uniform float uT;uniform float uExp;varying vec2 vUv;void main(){float K=min(1.4,uExp/.42),d=length(vUv);vec3 col=mix(vec3(1.,.52,.10),vec3(.92,.22,.02),smoothstep(.05,1.,d));gl_FragColor=vec4(col*(1.0+.08*sin(uT*2.3))*K,1.);}`, {}, { side: T.DoubleSide });
             TKC.forEach(t => { const m = add(new T.Mesh(gs[t.v], mC), [t.s - 110, t.s + 30], true); m.position.set(t.p[0], t.p[1] + 1.2, t.p[2]); m.rotation.order = 'YXZ'; m.rotation.y = t.ry; m.rotation.x = .13;   /* algo vencidos hacia la vía: desde el asiento la cara se lee de frente */ m.scale.setScalar(t.alto); const f = new T.Mesh(gF, fuegoTiki.mat); f.renderOrder = 4; f.frustumCulled = false; m.add(f); const oj = new T.Mesh(gO, mOj); oj.frustumCulled = false; m.add(oj); }); }).catch(e => console.warn('VULKAN · tikis del cartel', e));
-        const mBo = c.atrezo(tMu, { tinte: [1.5, 1.55, 1.3], rep: 1, ex: { defines: { AOV: 1, FAUCES: 1 }, side: T.DoubleSide } }); add(new T.Mesh(conUV(tk.boca, 'caja', .15), mBo), [I.sBoca - 110, I.sBoca + 60]).frustumCulled = true;
+        /* v52 · la boca: UV de caja POR CARA (todos los vértices de un triángulo proyectan por el mismo eje, el de la normal media): el UV por vértice se estiraba en laberintos y hexágonos */
+        const uvCaja = (g0, k) => { const g = g0.index ? g0.toNonIndexed() : g0, p = g.attributes.position, nn = g.attributes.normal, uv = new Float32Array(p.count * 2);
+          for (let i = 0; i + 2 < p.count; i += 3) { const ax = Math.abs(nn.getX(i) + nn.getX(i + 1) + nn.getX(i + 2)), ay = Math.abs(nn.getY(i) + nn.getY(i + 1) + nn.getY(i + 2)), az = Math.abs(nn.getZ(i) + nn.getZ(i + 1) + nn.getZ(i + 2));
+            for (let j = 0; j < 3; j++) { const x = p.getX(i + j), y = p.getY(i + j), z = p.getZ(i + j), o = (i + j) * 2; if (az >= ax && az >= ay) { uv[o] = x * k; uv[o + 1] = y * k; } else if (ax >= ay) { uv[o] = z * k; uv[o + 1] = y * k; } else { uv[o] = x * k; uv[o + 1] = z * k; } } }
+          g.setAttribute('uv', new T.BufferAttribute(uv, 2)); c.geos.push(g); return g; };
+        const mBo = c.atrezo(tMu, { tinte: [1.5, 1.55, 1.3], rep: 1, ex: { defines: { AOV: 1, FAUCES: 1 }, side: T.DoubleSide } }); add(new T.Mesh(uvCaja(tk.boca, .22), mBo), [I.sBoca - 110, I.sBoca + 60]).frustumCulled = true;
         I.ojos.forEach(o => llamas.push([o[0], o[1] - .9, o[2] + .5, 3.4, 2.6])); }
 
       /* ---------- antorchas, cabañas, andén ---------- */
@@ -292,8 +343,47 @@ vec3 col=mix(vec3(1.,.20,.02),vec3(1.,.80,.24),smoothstep(.3,.85,n*.65+m*.5));gl
          isla.py da los ejes (rios, coladas, manantiales) y allana el terreno; aquí se monta el cauce: la cinta de lava (el mismo material que la de dentro),
          dos caballones de roca negra con grietas encendidas, la poza del final, el montón de roca del manantial y un resplandor que flota encima. */
       if (I.rios && c.lavaM) {
-        const mLv = c.lavaM([0, -.075], 3.0, 1.5), mLv2 = c.lavaM([0, -.1], 2.4, 1.1), mCab = c.atrezo(tRoc, { tinte: [.34, .30, .31], rep: 1, gr: [.85, 1.9], ex: { defines: { GRIETAS: 1 }, side: T.DoubleSide } }), mRoL = c.atrezo(tRoc, { tinte: [.40, .36, .37], metal: 0, gr: [.8, 2.6], ex: { defines: { GRIETAS: 1 } } });
+        const mLv = c.lavaM([0, -.075], 3.0, 1.5), mLv2 = c.lavaM([0, -.1], 2.4, 1.1), mCab = c.atrezo(tRoc, { tinte: [.34, .30, .31], rep: 1, gr: [.85, 1.9], ex: { defines: { GRIETAS: 1 }, side: T.DoubleSide } }), mRoL = c.atrezo(tRoc, { tinte: [.40, .36, .37], metal: 0, gr: [1.6, 2.0], ex: { defines: { GRIETAS: 1 } } });
         mLv.side = mLv2.side = T.DoubleSide; const rocL = [[], []], brillo = [];
+        /* v52 · LAVA QUE FLUYE: cinta ancha pegada al suelo (cada vértice del corte se apoya en el relieve), centro encendido y costra fría rota hacia los bordes (alfa irregular),
+           textura emisiva que corre cauce abajo. Sin chapas, ni alambres en el aire, ni bordes rectos. aE vale 1 en el centro y 0 en el borde. */
+        const FL_V = G_V + `attribute float aE;varying vec3 vP;varying vec2 vUv;varying vec4 vF;varying vec3 vE;varying float vA;
+void main(){vec4 wp=modelMatrix*vec4(position,1.);vP=(uCueva*wp).xyz;vUv=uv;vA=aE;vE=luzVol(vP+vec3(0.,1.5,0.),1.);vec3 cam=(uCueva*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,cam);vF.a*=.55;gl_Position=projectionMatrix*viewMatrix*wp;}`;
+        const FL_F = `uniform sampler2D tC;uniform sampler2D tE;uniform sampler2D tN;uniform vec2 uFlujo;uniform float uK;uniform float uViva;varying vec3 vP;varying vec2 vUv;varying vec4 vF;varying vec3 vE;varying float vA;
+` + G_F + `
+void main(){float t=uT;vec2 u=vUv;float ed=1.-vA;
+float nz=texture2D(tN,u*vec2(.55,.3)+vec2(0.,-t*.004)).r,nb=texture2D(tN,u*vec2(1.7,.9)+vec2(.3,-t*.01)).g;
+float borde=ed+(nz-.5)*.7+(nb-.5)*.25;float al=1.-smoothstep(.66,.98,borde);if(al<.02)discard;
+vec2 w=.05*vec2(sin(u.y*3.+t*.31),cos(u.x*4.-t*.23));
+vec2 f1=u*vec2(1.,.66)+uFlujo*t+w,f2=u*vec2(.62,.4)+uFlujo*t*.55-w*1.7+.37;
+vec3 e1=pow(texture2D(tE,f1).rgb,vec3(2.2)),e2=pow(texture2D(tE,f2).rgb,vec3(2.2)),cr=pow(texture2D(tC,f1).rgb,vec3(2.2));
+float pul=.8+.2*sin(t*.9+u.x*2.+u.y*1.7);vec3 em=e1*6.5+e2*2.4;float cal=max(em.r,max(em.g,em.b));
+float costra=smoothstep(.38,.84,borde);
+vec3 col=cr*vE*.6+(em*vec3(1.,.72,.5)+vec3(1.,.75,.35)*cal*cal*.22)*uK*pul*(1.-.85*costra);
+col+=(vec3(1.,.30,.035)*uViva*(.45+.55*smoothstep(.02,.5,cal))+vec3(1.,.55,.14)*uViva*.35*(1.-smoothstep(0.,.5,ed)))*pul*(1.-costra);
+col=mix(col,cr*vE*.35,costra*.6);
+col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),al);}`;
+        const mFl = c.mat(FL_V, FL_F, { tC: mLv.uniforms.tC, tE: mLv.uniforms.tE, tN: { value: c.tRuido }, uFlujo: { value: new T.Vector2(0, -.1) }, uK: { value: 2.6 }, uViva: { value: 1.3 } }, { transparent: true, side: T.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+        const cr1 = (a, b, c_, d, t) => .5 * (2 * b + (c_ - a) * t + (2 * a - 5 * b + 4 * c_ - d) * t * t + (3 * b - a - 3 * c_ + d) * t * t * t);
+        const geoFl = (pos, uv, aE, idx) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aE', new T.Float32BufferAttribute(aE, 1)); g.setIndex(idx); c.geos.push(g); return g; };
+        const fluye = (pts, anc, ds, n) => {
+          const S = []; for (let k = 0; k < pts.length - 1; k++) { const a = pts[Math.max(0, k - 1)], b = pts[k], c1 = pts[k + 1], d = pts[Math.min(pts.length - 1, k + 2)], m = Math.max(1, Math.ceil(Math.hypot(c1[0] - b[0], c1[2] - b[2]) / ds));
+            for (let i = 0; i < m; i++) { const t = i / m; S.push([cr1(a[0], b[0], c1[0], d[0], t), cr1(a[1], b[1], c1[1], d[1], t), cr1(a[2], b[2], c1[2], d[2], t), anc[k] * (1 - t) + anc[k + 1] * t, k + t]); } }
+          const L = pts[pts.length - 1]; S.push([L[0], L[1], L[2], anc[anc.length - 1], pts.length - 1]);
+          const FX = [-1.5, -1.2, -.8, -.4, 0, .4, .8, 1.2, 1.5], NC = FX.length, pos = [], uv = [], aE = [], idx = []; let d = 0;
+          S.forEach((p, i) => { const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l; if (i) d += Math.hypot(p[0] - S[i - 1][0], p[2] - S[i - 1][2]);
+            const hw = p[3] * (1 + .2 * Math.sin(p[4] * 1.9 + n * 2.7) + .12 * Math.sin(p[4] * 4.3 + n)), y0 = (() => { const y = altT(p[0], p[2]); return y !== null ? y : p[1]; })();
+            /* hasta donde llega la lava a cada lado: se detiene al pie de la ladera (el suelo sube más de 45 cm sobre el cauce), no trepa por la pared */
+            const ext = sd => { let e = 0; for (let m = .15; m <= 1.5 * hw + .001; m += .15) { const y = altT(p[0] + nx * sd * m, p[2] + nz * sd * m); if (y === null || y - y0 > .45) break; e = m; } return Math.max(e, .45); }, el = ext(-1), er = ext(1);
+            FX.forEach((fx, j) => { const q = Math.abs(fx) > 1.1 ? hw * (.2 * Math.sin(p[4] * 3.1 + j * 1.9 + n * 5.3) + .15 * Math.sin(p[4] * 7.7 + j)) : 0, x = fx / 1.5 * (fx > 0 ? er : el) + q * Math.min(1, (fx > 0 ? er : el) / hw), gx = p[0] + nx * x, gz = p[2] + nz * x, ga = altT(gx, gz);
+              pos.push(gx, (ga !== null ? Math.min(ga, y0 + .6) : p[1]) + .1, gz); uv.push(x * .085, d * .085); aE.push(1 - Math.abs(fx) / 1.5); });
+            if (i) for (let j = 0; j < NC - 1; j++) { const a0 = (i - 1) * NC + j, b0 = i * NC + j; idx.push(a0, b0, a0 + 1, a0 + 1, b0, b0 + 1); } });
+          return geoFl(pos, uv, aE, idx); };
+        const charca = (cx, cz, cy, R, n) => { const NA = 18, NR = 3, pos = [cx], uv = [cx * .085, cz * .085], aE = [1], idx = [], gy = (x, z) => { const y = altT(x, z); return (y !== null ? y : cy) + .1; }; pos.push(gy(cx, cz), cz);
+          const y0 = gy(cx, cz) - .1, ex = []; for (let a = 0; a < NA; a++) { const an = a / NA * 6.2832, rm = R * (1 + .16 * Math.sin(an * 3 + n * 2) + .1 * Math.sin(an * 7 + n)); let e = 0; for (let m = .25; m <= rm + .001; m += .25) { const y = altT(cx + Math.cos(an) * m, cz + Math.sin(an) * m); if (y === null || y - y0 > .45) break; e = m; } ex.push(Math.max(e, .7)); }   /* la charca no trepa por la pared */
+          for (let r = 1; r <= NR; r++) for (let a = 0; a < NA; a++) { const an = a / NA * 6.2832, rad = ex[a] * r / NR, x = cx + Math.cos(an) * rad, z = cz + Math.sin(an) * rad; pos.push(x, Math.min(gy(x, z), y0 + .6), z); uv.push(x * .085, z * .085); aE.push(1 - r / NR); }
+          for (let a = 0; a < NA; a++) { const a1 = (a + 1) % NA; idx.push(0, 1 + a, 1 + a1); for (let r = 1; r < NR; r++) { const p0 = 1 + (r - 1) * NA, p1 = 1 + r * NA; idx.push(p0 + a, p1 + a, p0 + a1, p0 + a1, p1 + a, p1 + a1); } }
+          return geoFl(pos, uv, aE, idx); };
         const barre = (pts, anc, perf, ku, ja) => { const pos = [], uv = [], idx = [], np = perf.length; let d = 0; for (let k = 0; k < pts.length; k++) { const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, p = pts[k]; if (k) d += Math.hypot(p[0] - pts[k - 1][0], p[1] - pts[k - 1][1], p[2] - pts[k - 1][2]);
               perf.forEach(([fx, ox, oy], j) => { const q = ja ? ja(k, j) : [0, 0]; const x = fx * anc[k] + ox + q[0], gx = p[0] + nx * x, gz = p[2] + nz * x, ga = altT(gx, gz); pos.push(gx, ga !== null ? ga + .12 + oy + q[1] : p[1] + oy + q[1], gz);   /* v50.5 · cada vértice se apoya en el suelo real: con el meandro la lava ya no flota */ uv.push(x * ku, d * ku); }); if (k) for (let j = 0; j < np - 1; j++) { const a0 = (k - 1) * np + j, b0 = k * np + j; idx.push(a0, b0, a0 + 1, a0 + 1, b0, b0 + 1); } }
             const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); c.geos.push(g); return g; };
@@ -303,12 +393,12 @@ vec3 col=mix(vec3(1.,.20,.02),vec3(1.,.80,.24),smoothstep(.3,.85,n*.65+m*.5));gl
           const ja = (k, j) => { const h = Math.sin(k * 2.31 + j * 1.77 + n * 3.1) * .5 + Math.sin(k * 5.3 + j * 2.9) * .5; return [h * .55, h * .3 + (j === 1 ? .08 * Math.sin(k * 3.7 + n) : 0)]; };
           for (let k = 0; k < pts.length; k++) { const y = altT(pts[k][0], pts[k][2]); if (y !== null && y + .12 > pts[k][1]) pts[k][1] = y + .12; }
           const u = pts[pts.length - 1], sa = Math.min(sDe(pts[0][0], pts[0][2]), sDe(u[0], u[2])), sb = Math.max(sDe(pts[0][0], pts[0][2]), sDe(u[0], u[2])), sec = [sa - 25, sb + 25];
-          const lv = add(new T.Mesh(barre(pts, anc, [[-1, 0, 0], [-.5, 0, 0], [0, 0, 0], [.5, 0, 0], [1, 0, 0]], .085), mLv), sec, true); lv.renderOrder = 1;
-          add(new T.Mesh(barre(pts, anc, [[-1, -1.9, -1.35], [-1, -.62, .22], [-1, .06, -.06]], .3, ja), mCab), sec, true); add(new T.Mesh(barre(pts, anc, [[1, -.06, -.06], [1, .62, .22], [1, 1.9, -1.35]], .3, (k, j) => ja(k + 17, 2 - j)), mCab), sec, true);
+          const hwk = k => (.95 + Math.min(1, k / 5) * .75) * (.85 + .25 * Math.sin(k * 1.3 + n * 2.1)), anc2 = pts.map((p, k) => hwk(k)), lv = add(new T.Mesh(fluye(pts, anc2, .8, n), mFl), sec, true); lv.renderOrder = 1;
+          /* v52 · sin caballones de chapa: la costra fría va en los bordes de la propia cinta */
           /* la poza donde acaba */
-          { const g = new T.CircleGeometry(3.1, 22); g.rotateX(-Math.PI / 2); const up = g.attributes.uv, pp = g.attributes.position; for (let i = 0; i < up.count; i++) up.setXY(i, (pp.getX(i) + u[0]) * .085, (pp.getZ(i) + u[2]) * .085); c.geos.push(g); const m = add(new T.Mesh(g, mLv), sec, true); m.position.set(u[0], u[1] - .03, u[2]); for (let k = 0; k < 9; k++) { const a = k * .698 + n; rocL[k % 2].push([u[0] + Math.cos(a) * 3.3, u[1] - .15, u[2] + Math.sin(a) * 3.3, a * 3.1, .35 + rnd() * .5]); } brillo.push(u[0], u[1] + .8, u[2], 9); }
+          { const m = add(new T.Mesh(charca(u[0], u[2], u[1], 3.8, n), mFl), sec, true); m.renderOrder = 1; for (let k = 0; k < 9; k++) { const a = k * .698 + n, rx = u[0] + Math.cos(a) * 4.5, rz = u[2] + Math.sin(a) * 4.5, ry = altT(rx, rz); rocL[k % 2].push([rx, (ry !== null ? ry : u[1]) - .15, rz, a * 3.1, .35 + rnd() * .5]); } brillo.push(u[0], u[1] + .8, u[2], 9); }
           /* rocas agrietadas en los caballones y resplandor sobre la lava */
-          for (let k = 3; k < pts.length - 1; k++) { const a = pts[k - 1], b = pts[k + 1], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1, p = pts[k]; if (k % 3 === 0) { const sd = (k / 3 + n) % 2 ? 1 : -1, la = sd * (1.9 + rnd() * .9); rocL[k % 2].push([p[0] - dz / l * la, p[1] - .2, p[2] + dx / l * la, rnd() * 6.28, rnd() * .55]); } if (k % 2 === 0) brillo.push(p[0], p[1] + .55, p[2], 6.5); } });
+          for (let k = 3; k < pts.length - 1; k++) { const a = pts[k - 1], b = pts[k + 1], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1, p = pts[k]; if (k % 3 === 0) { const sd = (k / 3 + n) % 2 ? 1 : -1, la = sd * (hwk(k) * 1.55 + .3 + rnd() * .8), rx = p[0] - dz / l * la, rz = p[2] + dx / l * la, ry = altT(rx, rz); rocL[k % 2].push([rx, (ry !== null ? ry : p[1]) - .2, rz, rnd() * 6.28, rnd() * .55]); } if (k % 2 === 0) brillo.push(p[0], p[1] + .55, p[2], 6.5); } });
         TKC.forEach((t, n) => { const u = t.p, g = new T.CircleGeometry(2.3, 20), lat = (x, z) => Math.abs((x - t.P.x) * t.L.x + (z - t.P.z) * t.L.z); g.rotateX(-Math.PI / 2); const up = g.attributes.uv, pp = g.attributes.position; for (let i = 0; i < up.count; i++) up.setXY(i, (pp.getX(i) + u[0]) * .085, (pp.getZ(i) + u[2]) * .085); c.geos.push(g);
           const m = add(new T.Mesh(g, mLv), [t.s - 110, t.s + 30], true); m.position.set(u[0], u[1] + .1, u[2]); m.renderOrder = 1; for (let k = 0; k < 11; k++) { const a = k * .571 + n, r = 2.3 + (k % 3) * .2, x = u[0] + Math.cos(a) * r, z = u[2] + Math.sin(a) * r; if (lat(x, z) > 5.1) rocL[k % 2].push([x, u[1] - .25, z, a * 3.1, .05 + rnd() * .2]); }
           { const sc = [[1.95, 2.35, 1.25, .62], [1.45, 1.85, 1.2, 1.2]];   /* v52 · peana en dos escalones de basalto sin grietas (antes una losa plana y baja con grietas amarillas en zigzag): el tótem se alza sobre un zócalo de verdad */
