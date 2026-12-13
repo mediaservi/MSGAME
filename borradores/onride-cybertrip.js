@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.55', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.56', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => { const f = () => (s = (s * 16807) % 2147483647) / 2147483647; f.g = () => s; f.p = v => { s = v; }; return f; };   /* g/p: guardar y devolver el estado, para añadir cosas sin mover el azar del resto */
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -629,12 +629,12 @@ void main(){ vec3 n=normalize(vNw); float fr=pow(1.-abs(dot(normalize(vW-uCam),n
     let dU0 = 0; { let bd = 1e9; for (let k = 0; k < 600; k++) { const p = dCur.getPointAt(k / 600), q = (p.x + 440) ** 2 + (p.z + 360) ** 2 + (p.y - 17.7) ** 2; if (q < bd) { bd = q; dU0 = k / 600; } } }
     const dT0 = R.tDe(R.sK('plaza') - 76), dCam = (u, o) => dCur.getPointAt(((u % 1) + 1) % 1, o);
     /* ---------- v52.13 · EL DRAGÓN DE DRONES (Josep 13-12: «ese dragón, hecho con drones, de calidad muy realista como la imagen; serpentea marcadamente, viene hacia ti y, al ir a chocar con la boca abierta, se deshace en puntos de luz que se separan»):
-       ~1.100 puntos de luz (una sola llamada, Points aditivos con parpadeo) colgados de 84 articulaciones que siguen la cabeza: contorno del cuerpo en anillos, cresta, cuatro patas con garras, bigotes, cuernos, ojos, dientes y aleta de cola.
+       ~2.000 puntos de luz (una sola llamada, Points aditivos con parpadeo) colgados de 96 articulaciones que siguen la cabeza: contorno del cuerpo en anillos, cresta, cuatro patas con garras, bigotes, cuernos, ojos, dientes y aleta de cola.
        Cabeza(t) es una función pura del reloj: da vueltas al globo de la plaza (fase A) y, en tL, se lanza contra el viajero (fase B, 6,5 s) serpenteando; en tB se deshace: cada dron sale despedido con su velocidad y se apaga. ---------- */
-    const DRN = (() => { const NJ = 96, DU = 1.9, SC = 4.2, rr = semilla(20261213), cW = [1, .9, .58], cR = [1, .16, .2], cM = [1, .22, .72], cB = [.55, .85, 1], cK = [1, 1, 1];
+    const DRN = (() => { const NJ = 96, DU = 2.2, SC = 6, rr = semilla(20261213), cW = [1, .9, .58], cR = [1, .16, .2], cM = [1, .22, .72], cB = [.55, .85, 1], cK = [1, 1, 1];
       const rad = k => k < .22 ? 1.05 + (k / .22) * 1.25 : 2.3 * (1 - Math.pow((k - .22) / .78, 1.35) * .86), P = [];
       const pt = (j, a, b, c, col, sz, rol) => P.push({ j, a, b, c, col, sz, rol: rol || 0, ph: rr() });
-      for (let j = 2; j < NJ; j++) { const k = j / NJ, r = rad(k); for (let i = 0; i < 10; i++) { const an = i * Math.PI / 5 + (j % 2) * Math.PI / 10, sn = Math.sin(an); pt(j, Math.cos(an) * r, sn * r * .85, 0, Math.abs(sn) > .8 ? cR : cW, .5 * (1 - .45 * k)); }
+      for (let j = 2; j < NJ; j++) { const k = j / NJ, r = rad(k); for (let i = 0; i < 16; i++) { const an = i * Math.PI / 8 + (j % 2) * Math.PI / 16, sn = Math.sin(an); pt(j, Math.cos(an) * r, sn * r * .85, 0, Math.abs(sn) > .8 ? cR : cW, .5 * (1 - .45 * k)); }
         pt(j, 0, rad(k) * .85 + .85 + (j % 3 ? 0 : .7), 0, cR, .42 * (1 - .4 * k)); if (j % 2 === 0) pt(j, 0, rad(k) * .85 + .3, 0, cM, .34); }
       [22, 50].forEach(jl => [-1, 1].forEach(sg => { for (let i = 0; i < 14; i++) { const u = i / 13, r = rad(jl / NJ); pt(jl + 1, sg * (r * .9 + 1.5 * u + .5 * Math.sin(u * 3)), -r * .5 - 2.9 * u, -1.4 * u + .4 * Math.sin(u * 4), i > 10 ? cK : cR, i > 10 ? .6 : .46); } }));
       for (let j = NJ - 24; j < NJ - 1; j++) [-1, 1].forEach(sg => pt(j, sg * (.9 + .17 * (j - NJ + 24)), 0, 0, cM, .38));
@@ -656,28 +656,36 @@ void main(){ gl_Position=coloca(vec4(position,1.)); float tw=.72+.28*sin(uT*8.+a
       /* cabeza (función pura del reloj) */
       /* cabeza: el mismo circuito de siempre (dCur: da vueltas al globo de la plaza y baja a la avenida a 23 m/s); en los últimos 4 s se desvía hacia un punto 12 m delante del viajero y rompe en tBr */
       /* v52.20 · MONTAJE (Josep 13-12: «va haciendo varias formas… se ve cómo zigzaguea el dragón y, justo en la curva, se nos viene de frente y se separa en drones que se siguen viendo con bombillas de colores y desaparecen en el infinito»):
-         3 formas en el cielo delante de ti (esfera, doble hélice, cubo; 3,1 s cada una, con 0,9 s de transformación) → los mismos puntos forman el dragón, que zigzaguea hacia ti → rompe 4,4 s antes del club y los drones salen despedidos en colores, alejándose por delante hasta perderse. */
-      const tBr = R.tK('club') - 4.4, tD = tBr - 5.6, tL = tD - 9.3, TB = tBr - tL, DS = 3.1, MOR = .9, vcw = 32, tmp = V3(0, 0, 0), cC = V3(0, 0, 0), fwB = V3(0, 0, 0), sRb = R.sDe(tBr), sm = (a, b, x) => { const u = cl((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+         3 formas en el cielo delante de ti (esfera, doble hélice, cubo de aristas; 1,7 s cada una, con 0,6 s de transformación) → los mismos puntos forman el dragón, que zigzaguea hacia ti → rompe al entrar en la avenida y los drones salen despedidos en colores, alejándose por delante hasta perderse. */
+      const tBr = R.tK('avenida') - 1, tD = tBr - 6.2, tL = tD - 5.1, TB = tBr - tL, DS = 1.7, MOR = .6, vcw = 20, tmp = V3(0, 0, 0), cC = V3(0, 0, 0), fwB = V3(0, 0, 0), sRb = R.sDe(tBr), sm = (a, b, x) => { const u = cl((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
       { const i0 = Math.floor(sRb / R.ds) % R.N; fwB.copy(R.F[i0]); fwB.y *= .3; fwB.normalize(); }
-      const cabeza = (tq, o) => { const w = cl((tq - tD) / (tBr - tD), 0, 1), ww = Math.pow(1 - w, .8), q = Math.min(tq, tBr); R.en(sRb + 12 + vcw * (tBr - q), 46 * ww * Math.sin(3.4 * (q - tD)) + 3 * Math.sin(q * 2), 0, o); R.en(R.sDe(q), 0, 0, tmp); o.y = tmp.y + 2 + 70 * Math.pow(Math.min(1, (1 - w) / .42), 1.6) + 14 * ww * Math.sin(2.5 * (q - tD) + 1); return o; };
+      /* cabeza en el marco del viajero: primero CRUZA el cielo de lado a lado a ~190 m (se ve de perfil, serpenteando) y luego, en la curva, se lanza de frente hacia ti y rompe en tBr */
+      const tc = tD + 3, LB = V3(0, 0, 0), FB = V3(0, 0, 0);
+      const cabeza = (tq, o) => { const q = Math.min(tq, tBr), w1 = sm(tD, tc, q), w2 = cl((q - tc) / (tBr - tc), 0, 1), e2 = sm(0, 1, w2);
+        const sq2 = R.sDe(q), i0 = Math.min(R.N - 1, Math.floor(sq2 / R.ds)), F0 = R.F[i0], hl = Math.hypot(F0.x, F0.z) || 1; R.en(sq2, 0, 0, tmp); FB.set(F0.x, F0.y, F0.z).normalize(); LB.set(-F0.z / hl, 0, F0.x / hl);
+        const lat = (-70 + 140 * w1) * Math.pow(1 - e2, 1.4) + 5 * Math.sin(q * 2), dh = 170 + (12 - 170) * Math.pow(e2, 1.3), alt = 20 * Math.pow(1 - e2, 1.1) + 2 + 9 * (1 - e2) * Math.sin(2.4 * (q - tD) + 1);
+        o.set(tmp.x + FB.x * dh + LB.x * lat, tmp.y + alt, tmp.z + FB.z * dh + LB.z * lat); return o; };
       const FS = [new Float32Array(N * 3), new Float32Array(N * 3), new Float32Array(N * 3)], hh = (i, k) => (Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1;
       for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), ph = i * 2.399963; FS[0].set([Math.cos(ph) * r * 55, y * 55, Math.sin(ph) * r * 55], i * 3);
-        const tt2 = i / N, an = tt2 * 22 + (i % 2) * Math.PI, rung = i % 7 === 0, f = Math.abs(hh(i, 1)), rr3 = rung ? 28 * (1 - 2 * f) : 28, an2 = rung ? tt2 * 22 : an; FS[1].set([Math.cos(an2) * rr3, (tt2 - .5) * 130, Math.sin(an2) * rr3], i * 3);
-        const fc = i % 6, a = (((i * .6180339) % 1) * 2 - 1) * 40, b = (((i * .7548776) % 1) * 2 - 1) * 40, H = 40, q = [[H, a, b], [-H, a, b], [a, H, b], [a, -H, b], [a, b, H], [a, b, -H]][fc], cy = Math.cos(.6), sy = Math.sin(.6); FS[2].set([q[0], q[1] * cy - q[2] * sy, q[1] * sy + q[2] * cy], i * 3); }
-      const J = Array.from({ length: NJ }, () => V3(0, 0, 0)), TG = Array.from({ length: NJ }, () => V3(0, 0, 1)), RT = Array.from({ length: NJ }, () => V3(1, 0, 0)), UPJ = Array.from({ length: NJ }, () => V3(0, 1, 0)), raw = Array.from({ length: 150 }, () => V3(0, 0, 0)), up0 = V3(0, 1, 0), tl = V3(0, 0, 0);
+        const tt2 = i / N, an = tt2 * 22 + (i % 2) * Math.PI, rung = i % 7 === 0, f = Math.abs(hh(i, 1)), rr3 = rung ? 30 * (1 - 2 * f) : 30, an2 = rung ? tt2 * 22 : an; FS[1].set([Math.cos(an2) * rr3, (tt2 - .5) * 130, Math.sin(an2) * rr3], i * 3);
+        /* cubo de ARISTAS (12 líneas de puntos): 4 verticales, 4 arriba y 4 abajo */
+        { const H = 40, ed = i % 12, u2 = (((Math.floor(i / 12) + .5) / Math.ceil(N / 12)) * 2 - 1) * H, e4 = ed % 4, a1 = (e4 & 1 ? 1 : -1) * H, a2 = (e4 & 2 ? 1 : -1) * H; let qx, qy, qz;
+          if (ed < 4) { qx = a1; qy = u2; qz = a2; } else if (ed < 8) { if (e4 < 2) { qx = u2; qy = H; qz = a1; } else { qx = a1; qy = H; qz = u2; } } else { if (e4 < 2) { qx = u2; qy = -H; qz = a1; } else { qx = a1; qy = -H; qz = u2; } }
+          const cy = Math.cos(.6), sy = Math.sin(.6); FS[2].set([qx, qy * cy - qz * sy, qy * sy + qz * cy], i * 3); } }
+      const J = Array.from({ length: NJ }, () => V3(0, 0, 0)), TG = Array.from({ length: NJ }, () => V3(0, 0, 1)), RT = Array.from({ length: NJ }, () => V3(1, 0, 0)), UPJ = Array.from({ length: NJ }, () => V3(0, 1, 0)), raw = Array.from({ length: 340 }, () => V3(0, 0, 0)), up0 = V3(0, 1, 0), tl = V3(0, 0, 0);
       const postura = tq => { for (let i = 0; i < raw.length; i++) cabeza(tq - i * .04, raw[i]);
         let ac = 0, k = 1; J[0].copy(raw[0]); for (let i = 1; i < raw.length && k < NJ; i++) { const d = raw[i].distanceTo(raw[i - 1]); if (d < 1e-4) continue; let f0 = 0; while (k < NJ && ac + d - f0 * 0 >= k * DU) { const f = (k * DU - ac) / d; J[k].copy(raw[i - 1]).lerp(raw[i], f); k++; } ac += d; }
         for (; k < NJ; k++) J[k].copy(J[k - 1]);
         /* ondulación: la sierpe nada (lateral marcada + vertical suave) */
         for (let i = 0; i < NJ; i++) { const a = Math.max(0, i - 1), b = Math.min(NJ - 1, i + 1); tl.copy(J[a]).sub(J[b]); if (tl.lengthSq() < 1e-6) tl.set(0, 0, 1); tl.normalize(); TG[i].copy(tl); RT[i].crossVectors(tl, up0); if (RT[i].lengthSq() < 1e-4) RT[i].set(1, 0, 0); RT[i].normalize(); UPJ[i].crossVectors(RT[i], tl).normalize(); }
-        for (let i = 1; i < NJ; i++) { const env = Math.min(1, i / 8), w = Math.sin(i * .24 - tq * 4.4) * 4.8 * env * (1 - Math.min(1, (tq - tL) / TB) * .45 * (tq > tL ? 1 : 0)), h = Math.sin(i * .19 - tq * 3.1 + 1) * 2.6 * env; J[i].addScaledVector(RT[i], w).addScaledVector(UPJ[i], h); }
+        for (let i = 1; i < NJ; i++) { const env = Math.min(1, i / 8), w = Math.sin(i * .24 - tq * 4.4) * 8.5 * env * (1 - Math.min(1, (tq - tL) / TB) * .5 * (tq > tL ? 1 : 0)), h = Math.sin(i * .19 - tq * 3.1 + 1) * 4.5 * env; J[i].addScaledVector(RT[i], w).addScaledVector(UPJ[i], h); }
         for (let i = 0; i < NJ; i++) { const a = Math.max(0, i - 1), b = Math.min(NJ - 1, i + 1); tl.copy(J[a]).sub(J[b]); if (tl.lengthSq() < 1e-6) tl.copy(TG[i]); tl.normalize(); TG[i].copy(tl); RT[i].crossVectors(tl, up0); if (RT[i].lengthSq() < 1e-4) RT[i].set(1, 0, 0); RT[i].normalize(); UPJ[i].crossVectors(RT[i], tl).normalize(); } };
       let snap = null; const vBr = V3(0, 0, 0), h1 = V3(0, 0, 0), h2 = V3(0, 0, 0);
       return { M, tL, tBr, get tB() { return tBr; },
         pinta(tq, t, vis) { M.visible = !!vis; if (!vis) return cC; uPxD.value = uPx.value; const dis = tq - tBr; uDis.value = dis > 0 ? dis : -1; uApp.value = sm(tL, tL + .9, tq);
           const b = sm(tD - MOR, tD, tq); uCol.value = dis > 0 ? .85 * (1 - b) + sm(tBr, tBr + .5, tq) * (1 - .85 * (1 - b)) : .85 * (1 - b);
           const seg = Math.min(2, Math.max(0, Math.floor((tq - tL) / DS))), u = tq - tL - seg * DS, fm = seg > 0 ? sm(0, MOR, u) : 1, A0 = FS[seg > 0 ? seg - 1 : 0], A1 = FS[seg], ang = .5 * (tq - tL), ca2 = Math.cos(ang), sa2 = Math.sin(ang);
-          { const sq2 = R.sDe(Math.min(tq, tBr)), i0 = Math.floor(sq2 / R.ds) % R.N, F0 = R.F[i0], hl = Math.hypot(F0.x, F0.z) || 1; R.en(sq2, 0, 0, tmp); cC.set(tmp.x + F0.x / hl * 230, tmp.y + 46, tmp.z + F0.z / hl * 230); }
+          { const sq2 = R.sDe(Math.min(tq, tBr)), i0 = Math.min(R.N - 1, Math.floor(sq2 / R.ds)), F0 = R.F[i0], hl = Math.hypot(F0.x, F0.y, F0.z) || 1; R.en(sq2, 0, 0, tmp); cC.set(tmp.x + F0.x / hl * 190, tmp.y + F0.y / hl * 190 + 18, tmp.z + F0.z / hl * 190); }
           if (dis > 0 && !snap) { postura(tBr); snap = J.map(v => v.clone()); cabeza(tBr, h1); cabeza(tBr - .1, h2); vBr.copy(h1).sub(h2).multiplyScalar(10); snap.TG = TG.map(v => v.clone()); snap.RT = RT.map(v => v.clone()); snap.UP = UPJ.map(v => v.clone()); }
           if (dis > 0) { J.forEach((v, i) => v.copy(snap[i])); TG.forEach((v, i) => v.copy(snap.TG[i])); RT.forEach((v, i) => v.copy(snap.RT[i])); UPJ.forEach((v, i) => v.copy(snap.UP[i])); } else if (b > 0) postura(tq);
           const ab = cl((tq - (tBr - 2.2)) / 1.9, 0, 1), cb = Math.cos(ab * .75), sb = Math.sin(ab * .75), dd = dis > 0 ? dis : 0, k3 = dd - (1 - Math.exp(-3 * dd)) / 3;
