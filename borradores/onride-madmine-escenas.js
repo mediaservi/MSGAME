@@ -735,7 +735,7 @@
           vive(g, (dt, st) => { pr.forEach(p => { const tau = st.t - p.ref - p.d0, im = ims[p.m]; if (tau < 0 || tau > p.dur) { sc.setScalar(0); q.identity(); o.compose(p.p0, q, sc); im.setMatrixAt(p.n, o); return; }
               e.set(p.r0[0] + p.w[0] * tau, p.r0[1] + p.w[1] * tau, p.r0[2] + p.w[2] * tau); q.setFromEuler(e); v1.copy(p.p0).addScaledVector(p.v, tau); v1.y -= 4.9 * tau * tau; o.compose(v1, q, sc.setScalar(p.esc * Math.min(1, tau / .15) * (tau > p.dur - .4 ? (p.dur - tau) / .4 : 1))); im.setMatrixAt(p.n, o); }); ims.forEach(im => { im.instanceMatrix.needsUpdate = true; }); }); } }
       /* v52.6 · el fondo del pozo arde: resplandor de lava en lo hondo, brasas que suben de él y una luz naranja que sube por las paredes (el abismo se lee desde el asiento) */
-      if (ctx.props.pozo) { const [cx, cz, yb] = ctx.props.pozo; for (let n = 0; n < 7; n++) pu.pon(v1.set(cx + ra(-4, 4), yb + ra(2, 16), cz + ra(-4, 4)).clone(), ra(26, 44), [.6, .22, .04], null, 0, .2);
+      if (ctx.props.pozo) { const [cx, cz, yb, yt] = ctx.props.pozo; for (let n = 0; n < 7; n++) pu.pon(v1.set(cx + ra(-4, 4), yb + ra(2, 16), cz + ra(-4, 4)).clone(), ra(26, 44), [.6, .22, .04], null, 0, .2);
         for (let n = 0; n < 9; n++) pu.pon(v1.set(cx + ra(-6, 6), ra(yb + 20, yt - 8), cz + ra(-6, 6)).clone(), ra(16, 30), [.42, .15, .03], null, 0, .2);   /* bruma naranja a media altura */
         for (let n = 0; n < 70; n++) pu.pon(v1.set(cx + ra(-7, 7), yb + ra(1, 10), cz + ra(-7, 7)).clone(), ra(.14, .34), rnd() < .6 ? FUEGO : [1, .82, .35], v3.set(ra(-.3, .3), ra(2.5, 5), ra(-.3, .3)).clone(), ra(4, 8), .15);
         ctx.farol(new T.Vector3(cx, yb + 12, cz), 62, [1, .34, .1], b + 12); ctx.farol(new T.Vector3(cx, yb + 30, cz), 46, [1, .36, .12], b + 12); }

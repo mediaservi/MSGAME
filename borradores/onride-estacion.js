@@ -403,6 +403,8 @@
       if (w.cuenta > .01) { const pu = Math.max(0, Math.sin(t * 6.3 + p.seed)); [[1, 'Left'], [-1, 'Right']].forEach(([sg, n]) => br(n, [sg * .4, -.3 + .4 * pu, .7], [sg * .05, .9, .35], [-sg * .25, .1, .95], w.cuenta)); }
       /* señalar: brazo estirado hacia el objetivo, palma hacia abajo-dentro (sin dedos propios, no se puede cerrar el puño con el índice fuera) */
       if (w.senala > .01 && p.objetivo) { const o = p.objetivo, h = B.RightArm.getWorldPosition(new T.Vector3()), dd = o.clone().sub(h).normalize(); brW('Right', dd, dd, [.5, -.8, 0], w.senala, 0, 0); }
+      /* v52.3 · tiende el brazo izquierdo con el globo hacia Mevi, palma arriba */
+      if (w.daI > .01) br('Left', [.45, -.12, .75], [.32, .08, .93], [0, 1, .25], w.daI);
       if (w.foto > .01) { br('Right', [-.28, -.15, .95], [.25, .85, .45], [.15, .3, -.95], w.foto); br('Left', [.28, -.2, .95], [-.3, .8, .5], [-.15, .3, -.95], w.foto * .8); }
       if (w.boton > .01) { const pr = Math.max(0, Math.sin(p.tEst * 5)); br('Right', [-.18, -.62, .78], [-.05, -.55 - .3 * pr, .8], [.15, -1, .15], w.boton); }
       /* dar la mano: antebrazo hacia delante, palma de canto (pulgar arriba) */
