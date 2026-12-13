@@ -1,5 +1,14 @@
 # MSGAME · historial de cambios
 
+## v52.69
+- Sala 3D: ENCESTA «basket» y ENCESTA «calle» con carátula propia (placa BASKET / CALLE; la de calle con el fondo en otro tono), ya no comparten la de ENCESTA.
+
+## v52.68
+- VULKAN (BETA): oleaje de fondo en el mar (de cerca se veía plano); la mecha del barril vuelve a no tener sonido sintético (queda pendiente su FX de Josep).
+
+## v52.67
+- VULKAN (BETA, noche 13-12): cueva con más luz de fondo (la sala del salto y la cueva se veían casi negras), la mecha del barril chisporrotea y silba al arder, los soplos de fuego de las tallas suenan con tu fx-vapor, el humuhumu salpica y chapotea al salir y al entrar.
+
 ## v52.66
 - MADMINE (beta): revisión del raíl del pozo (v52.65) pasada: gálibo sin invasiones nuevas, revisión de código y seguridad sin fallos. Nuevo arnés fuentes/onride-madmine/galibo-corre.js; el escenario solo se expone con ?prueba=1.
 

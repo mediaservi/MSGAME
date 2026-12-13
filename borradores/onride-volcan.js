@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '52.40';
+  const VER = '52.69';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -38,7 +38,7 @@ uniform vec3 uSol;uniform float uLado;uniform vec3 uSal;uniform vec3 uSalN;
 float fuera(vec3 p){return mix(smoothstep(23.,27.,p.z),smoothstep(-1.5,3.,dot(p-uSal,uSalN)),uLado);}
 vec3 luzVol(vec3 p,float arriba){vec3 q=(p-uVLo)*uVInv;vec3 c=mix(texture(tLuz2,q).rgb,texture(tLuz,q).rgb,arriba);c=c*c*6.;return mix(c,mix(vec3(.50,.30,.26),vec3(.50,.36,.80),arriba)*1.05,fuera(p));}
 /* v52 · luz ambiente mínima de la cueva: sin ella las paredes lejos de las lámparas eran negro puro y las setas y cristales parecían colgar en el aire */
-vec3 piso(vec3 p,float e){return vec3(.13,.092,.075)*clamp(1.4/e,.9,3.2)*(1.-fuera(p));}   /* ... y se compensa con la exposición del ojo: donde la cueva es clara (exposición baja) el suelo de luz sube, donde es oscura se queda */
+vec3 piso(vec3 p,float e){return vec3(.2,.142,.115)*clamp(1.4/e,.9,3.2)*(1.-fuera(p));}   /* ... y se compensa con la exposición del ojo: donde la cueva es clara (exposición baja) el suelo de luz sube, donde es oscura se queda */
 vec3 solDe(vec3 p,vec3 n){return fuera(p)*vec3(2.7,1.15,.40)*max(dot(n,uSol),0.);}
 vec4 niebla(vec3 p,vec3 cam){vec3 d=p-cam;float l=length(d);float a=1.-exp(-l*uNiebla*(1.+.35*smoothstep(8.,-10.,d.y)));
 vec3 c=(luzVol(cam+d*.3,.5)+luzVol(cam+d*.75,.5))*.5;float f=fuera(cam+d*.6);float hs=max(dot(normalize(d.xz+vec2(1e-4)),normalize(uSol.xz)),0.);return vec4(mix(c*.42+vec3(.002,.0018,.002),mix(vec3(.27,.15,.31),vec3(1.05,.40,.13),hs*hs*(.35+.65*hs)),f),a);}`;
@@ -57,7 +57,7 @@ vec3 cine(vec3 c){c*=uExp;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(cla
   const ROCA_V = G_V + `
 uniform float uExp;attribute vec4 aLuz;attribute vec4 aDir;attribute vec4 aMix;
 varying vec3 vP;varying vec3 vN;varying vec3 vE;varying vec3 vD;varying vec4 vMx;varying float vAO;varying vec4 vF;varying vec3 vCam;
-void main(){vP=position;vN=normal;vE=aLuz.rgb*aLuz.rgb*6.+vec3(.13,.092,.075)*clamp(1.4/uExp,.9,3.2)*(.4+.6*aLuz.a);vAO=aLuz.a;vD=aDir.xyz;vMx=vec4(aMix.rgb,aDir.w);
+void main(){vP=position;vN=normal;vE=aLuz.rgb*aLuz.rgb*6.+vec3(.2,.142,.115)*clamp(1.4/uExp,.9,3.2)*(.4+.6*aLuz.a);vAO=aLuz.a;vD=aDir.xyz;vMx=vec4(aMix.rgb,aDir.w);
 vCam=(uCueva*vec4(cameraPosition,1.)).xyz;vF=niebla(position,vCam);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
   const ROCA_F = `uniform sampler2D tA1;uniform sampler2D tA2;uniform sampler2D tB1;uniform sampler2D tB2;
 varying vec3 vP;varying vec3 vN;varying vec3 vE;varying vec3 vD;varying vec4 vMx;varying float vAO;varying vec4 vF;varying vec3 vCam;
@@ -508,7 +508,7 @@ void main(){vec4 wp=modelMatrix*vec4(position,1.);vec3 p=(uCueva*wp).xyz;vec3 n=
               if (tSp > 0) { tSp -= dt; if ((tSq -= dt) <= 0 && FGO) { tSq = .09; for (let j = 0; j < 2; j++) { pq.copy(p0); pq.y += .3 + Math.random() * 2.2; pq.x += rnd(-.9, .9); pq.z += rnd(-.9, .9); FGO(pq, 1.4 + Math.random() * 1.8, 1.2 + Math.random() * .8, 2.2, .5); } } }   /* chorro de lava que dura un momento: la salpicadura que enciende la mecha */
               const k0 = Math.floor(u * TS); gM.setDrawRange(k0 * RS * 6, (TS - k0) * RS * 6); cur.getPoint(u, pc); chi.position.copy(pc); chi.visible = true; chi.scale.setScalar(.8 + .5 * Math.random());
               if ((tCh -= dt) <= 0 && FGO) { tCh = .07; pq.copy(pc); pq.y += .08; FGO(pq, .22 + Math.random() * .12, .35, .8, .12); }
-              if (SN && Math.random() < dt * 14) { /* sin sonido propio: el chisporroteo es la capa de chispas */ } },
+              /* sin sonido propio (pendiente de FX de Josep: «fuse burning hiss»); el chisporroteo es la capa de chispas */ },
             explota() { if (volada) return; volada = 1; if (window.ORVULKAN_DEBUG) console.warn('VULKAN · TNT explota'); barril.visible = false; mecha.visible = false; chi.visible = false; if (FGO) { for (let j = 0; j < 9; j++) { pq.copy(barril.position); pq.x += rnd(-.7, .7); pq.y += rnd(-.2, 1.1); pq.z += rnd(-.7, .7); FGO(pq, 3.2 + Math.random() * 3.2, .9 + Math.random() * .6, .5); } } }
           }; } } } catch (e) { console.warn('VULKAN · barril TNT', e); }
       /* ---------- v52.30 · EL CORTE SE VE VENIR (Josep 13-12: «no se ve el corte ni la rampa antes de saltar»): un lago de lava que brilla en el fondo del hueco, cuatro balizas de fuego en sus bordes y llamaradas que lamen la cueva desde 50 m antes ---------- */
@@ -657,7 +657,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
 
     function montaSonido() { if (!SN || !R || AUD.hecho) return; AUD.hecho = 1; const c = AUD.capas, HC = R.hall.c, Lv = R.lava, cs = R.cascada, P = SN.pan, at = (p, x, y, z) => { SN.pon(p, x, y, z); return p; };
       c.retumbo = SN.capa(SN.br, 'lowpass', 340, .7, null, .15);   /* v47.7 · con el paso alto común de 100 Hz los graves de antes no se oían: todos los fondos graves suben una octava */ c.viento = SN.capa(SN.nb, 'bandpass', 650, .45, null, .1); c.volcan = SN.capa(SN.br, 'lowpass', 260, .9, null, .3);
-      c.rod = SN.capaM('rodA', B + 'musica/amb-tren-a.m4a' + q); c.rodB = SN.capaM('rodB', B + 'musica/amb-tren-b.m4a' + q); c.grava = SN.capaM('grava', B + 'musica/amb-grava.m4a' + q); c.lvF = SN.capaM('lvF', B + 'musica/amb-lava-flujo.m4a' + q); c.lv1 = SN.capaM('lv1', B + 'musica/amb-lava-rio1.m4a' + q); c.lv2 = SN.capaM('lv2', B + 'musica/amb-lava-rio2.m4a' + q); SN.carga('antor', B + 'musica/amb-antorchas.m4a' + q); ['a', 'b', 'c'].forEach(x => SN.carga('x' + x, B + 'musica/fx-expl-' + x + '.m4a' + q));   /* v52.16 · rodar = los dos trenes de Josep; lava = sus lazos y su flujo; explosiones = sus tres FX */
+      c.rod = SN.capaM('rodA', B + 'musica/amb-tren-a.m4a' + q); c.rodB = SN.capaM('rodB', B + 'musica/amb-tren-b.m4a' + q); c.grava = SN.capaM('grava', B + 'musica/amb-grava.m4a' + q); c.lvF = SN.capaM('lvF', B + 'musica/amb-lava-flujo.m4a' + q); c.lv1 = SN.capaM('lv1', B + 'musica/amb-lava-rio1.m4a' + q); c.lv2 = SN.capaM('lv2', B + 'musica/amb-lava-rio2.m4a' + q); SN.carga('antor', B + 'musica/amb-antorchas.m4a' + q); SN.carga('vapor', B + 'musica/fx-vapor.m4a' + q); ['a', 'b', 'c'].forEach(x => SN.carga('x' + x, B + 'musica/fx-expl-' + x + '.m4a' + q));   /* v52.16 · rodar = los dos trenes de Josep; lava = sus lazos y su flujo; explosiones = sus tres FX */
       { const LP = []; (R.isla && R.isla.rios || []).forEach(r => r.forEach((q_, k) => { if (k % 2 === 0) LP.push(q_[0], q_[1], q_[2]); })); (R.isla && R.isla.manantiales || []).forEach(q_ => LP.push(q_[0], q_[1], q_[2])); (R.rio || []).forEach(q_ => LP.push(q_[0], q_[1], q_[2])); AUD.lava = LP; }   /* puntos de lava: de aquí sale la distancia que manda el sonido del río */ SN.carga('clac', B + 'musica/fx-clac.m4a' + q); SN.carga('chof', B + 'musica/fx-chapuzon.m4a' + q); SN.carga('loros', B + 'musica/fx-loros.m4a' + q); SN.carga('murc', B + 'musica/fx-murcielagos.m4a' + q);
       c.rI = SN.capa(SN.br, 'lowpass', 420, .8, P(1.2, .6), .25); c.rD = SN.capa(SN.br, 'lowpass', 420, .8, P(1.2, .6), .25); c.chir = SN.capa(SN.nb, 'bandpass', 3200, 11, P(1.2, .6), .5); c.roca = SN.capa(SN.br, 'lowpass', 800, .7, P(1.2, .6), .4);
       c.lago = [[-22, -8], [24, 18], [2, -30], [30, -18]].map(([x, z]) => SN.capa(SN.br, 'lowpass', 340, .8, at(P(16, 1), HC[0] + x, Lv + 1, HC[2] + z), .6));
