@@ -1,0 +1,11 @@
+<!doctype html><html><body style="margin:0;background:#000;overflow:hidden">
+<script>/* captura de audio para el vídeo de prueba: cada contexto también sale a una grabadora */
+window.GRAB=[];(function(){const N=window.AudioContext;function P(o){const c=new N(o);try{const g=c.createGain(),d=c.createMediaStreamDestination();g.connect(c.destination);g.connect(d);Object.defineProperty(c,'destination',{value:g,configurable:true});const r=new MediaRecorder(d.stream,{mimeType:'audio/webm;codecs=opus'}),parts=[];r.ondataavailable=e=>parts.push(e.data);GRAB.push({c,r,parts});if(window.GRABANDO)r.start();}catch(e){console.log('grab',e.message)}return c;}P.prototype=N.prototype;window.AudioContext=P;window.webkitAudioContext=P;})();</script>
+<script src="../lib/three.min.js"></script><script src="../lib/gltf.js"></script><script src="../lib/meshopt.js"></script>
+<script src="onride-xr.js"></script><script src="onride-mundos.js"></script><script src="onride-madmine.js"></script><script src="onride-microcoaster.js"></script><script src="onride-microcoaster-desayuno.js"></script><script src="onride-musica.js"></script>
+<script>
+const T=THREE,R=new T.WebGLRenderer();R.setSize(64,36);document.body.appendChild(R.domElement);const cam=new T.PerspectiveCamera(70,16/9,.05,3000),S=new T.Scene();window.errores=[];addEventListener('error',e=>errores.push(e.message));
+const M=ORMUNDOS.monta('microcoaster',S,{raiz:'../',R,cam,mevi:null,sinSombras:true});window.M=M;M.ctrl.pause();
+window.graba=(seg)=>new Promise(ok=>{M.ctrl.currentTime=0;window.GRABANDO=1;GRAB.forEach(g=>g.r.start());M.ctrl.play();let t0=performance.now(),tp=t0;const tick=()=>{const n=performance.now();M.avanza(Math.min(.1,(n-tp)/1000),null);tp=n;if(n-t0<seg*1000)setTimeout(tick,16);else{M.ctrl.pause();let k=0;if(!GRAB.length)return ok();GRAB.forEach(g=>{g.r.onstop=()=>{if(++k===GRAB.length)ok();};g.r.stop();});}};setTimeout(tick,16);});
+window.bajar=async()=>{const r=[];for(const g of GRAB){const b=new Blob(g.parts,{type:'audio/webm'});const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));r.push(btoa(s));}return r;};
+</script></body></html>

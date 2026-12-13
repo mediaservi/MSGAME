@@ -1,0 +1,17 @@
+{
+ "titulo": "MICROCOASTER",
+ "vol": 0.7,
+ "durante": {
+  "f": "../../../musica/plop-569345/musica.mp3",
+  "lazo": [
+   9.2085,
+   107.1064
+  ],
+  "dur": 121.645,
+  "t": "Happy Happy Music",
+  "a": "gr0za",
+  "inicio": 26.4
+ },
+ "creditos": "Pixabay (licencia de contenido de Pixabay): «Happy Happy Music» de gr0za (569345). Archivo compartido con PLOP!: packs/musica/plop-569345/.",
+ "nota": "inicio 26,4 s: el tramo suave del tema (32-48 s del archivo) cae en la subida de la espátula y vuelve con fuerza justo en la bajada; el borde coincide con el siguiente respiro"
+}

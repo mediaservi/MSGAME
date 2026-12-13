@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.1
+OnRide MICROCOASTER en 3D (BETA): encoges al tamaño de una hormiga y recorres en carrito de hojalata, con Mevi a tu lado, un circuito cerrado de tres mundos. DESAYUNO: mantel con azucarillos, subida por una espátula hasta la caja de cereales, tostadora que dispara tostadas, charco de leche entre aros de cereal y salto desde el borde de la mesa a un portal. TALLER: banco de carpintero con martillo, tornillos, tuercas, cinta métrica y virutas. ESCRITORIO: teclado con teclas que se hunden, libro que se cierra, grapadora que dispara, hoja de libreta, regla, monedas, clips y flexo con charco de luz. Vuelta por la mesa del desayuno hasta la estación del cielo, donde el niño de la familia le da su globo rojo a Mevi. Tres carriles, música y sonido propios y subtítulos en tres idiomas.
+
 ## v52.0
 OnRide, auditoría de los 6 viajes (cada uno jugado entero por revisores independientes, con corrección de lo hallado): VULKAN aprobado (sin BETA); lava que fluye pegada al relieve, cascada con manantial, tikis con peana, tiburón de frente con gotas, pantalán con pilotes, cueva con luz y setas/cristales asentados. WILD WATERS: fauna nueva en las laderas (leones, elefantes, jirafas, cocodrilos, tortugas, serpiente, monos), cadena de subida con «clac», chapuzón y cañonazos con sonido, barca más fiel al cartel, agua continua, gruta y salida sin fallos. MADMINE: cartel metálico nuevo, cadena de subida, gemas y setas con volumen, cascada del pozo con tubería. CYBERTRIP: panel de mandos vivo, robots y City Runner, tiendas y edificios variados, persecución y coche en picado visibles. MEVI SKY: gaviotas sólidas, islas con roca, cascadas con espuma. HOLIDAY WORLD: andén a su altura. Estaciones de los 6: rótulos LED de puntos, semáforo temático, el operador ayuda a bajar a Mevi y le da el globo (el final espera a que acabe). Sonido: rodar de los vehículos, música de VULKAN por tramos, cuenta atrás 3-2-1. Créditos de la fauna dentro del viaje.
 
@@ -8,9 +11,6 @@ TV SHOW: solo suena la voz oficial de Mevi. Se quita la voz del navegador que en
 
 ## v50.7
 Icono de la app (Quest y otros): manifiesto con `id`, `scope`, `start_url` coherente y `display: standalone`, para que no abra dos ventanas; guarda anti doble toque al abrir las gafas (VR HEADSET y GAFAS VR de OnRide). Si persiste, desinstalar y reinstalar el icono.
-
-## v50.6
-OnRide · **MICROCOASTER (BETA, borrador jugable)**: nuevo viaje arcade en un solo archivo (`borradores/microcoaster.html`): vagoneta de dos hormigas por tres zonas cotidianas (desayuno, taller, escritorio) con cambios de escala y de gravedad mediante portales en pleno salto, frenazo al borde de la mesa, rampa que se desmorona, cámara lenta en los saltos, cambio de vía, turbo, freno y barrido de obstáculos (solo o en cooperativo) y teclas 1-4 para el espectador activo (tostadora, viento, encoger pista, turbo de emergencia). Aún sin enlazar desde el menú de OnRide.
 
 ## v50.5
 OnRide VULKAN: la cascada de la laguna ya no nace en el aire (nace de un manantial en la ladera y baja pegada a la roca hasta la laguna); la lava de fuera serpentea con ancho y bordes de costra irregulares y se apoya en el suelo real (sigue habiendo cauce excavado, mejorable); un tiburón salta de frente en diagonal en el pantalán; la música cambia al entrar en el volcán (provisional: pista de cueva de MADMINE hasta tener una propia) y el rodar de la vagoneta se oye más. MADMINE: la mandolina ya no suena dentro de la mina. Estaciones: los aplausos juntan las manos.
