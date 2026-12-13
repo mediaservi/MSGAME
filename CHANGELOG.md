@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.15
+TV SHOW: LETRA A LETRA, LA CLAVE y EL GRAN SHOW suenan con la voz oficial de Mevi (1.380 audios en es, en y ca; 240 definiciones, palabras y frases de la clave, presentaciones de bloque). Sin audio de Mevi (preguntas propias, OpenTDB, frases con nombre) no suena nada: ya no entra la voz del navegador. El catalán deja de estar mudo en estos tres concursos. Créditos de voz como en VERDAD O MENTIRA.
+
 ## v52.6
 PUNTERÍA HAUNTED y ZOMBIELAND: los relámpagos tenían destello pero ningún sonido; ahora cada uno lleva un trueno sintetizado (chasquido y rumor grave), con el volumen de los efectos del juego.
 

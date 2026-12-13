@@ -183,7 +183,7 @@
 <script src="../lib/creditos.js?v=41.6"></script>
 <script src="../lib/podio.js?v=36.0"></script>
 <script src="../lib/msaudio.js?v=30.6"></script>
-<script src="../lib/vozconc.js?v=52.5"></script>
+<script src="../lib/vozconc.js?v=52.15"></script>
 <script src="../lib/focos-plato.js?v=37.7"></script>
 <script src="../lib/mevi2d.js?v=12.22"></script>
 <script src="../packs/clave/palabras.js?v=34.8"></script>
@@ -239,7 +239,7 @@ const jugando = () => ['cuenta', 'juega', 'res'].includes(E.fase);
 let MUDO = false; const mudo = () => MUDO || (EMB && (() => { try { return !!parent.APP_MUTED; } catch (e) { return false; } })());
 /* v36.0 · voz de Mevi con la voz del navegador (el mismo mecanismo de VERDAD o MENTIRA cuando no hay mp3): respeta el silencio, el interruptor de voces de MSGAME y que en catalán el concurso va sin voz */
 const vozOk = () => { if (mudo()) return false; try { if (EMB && parent.MS_VOCES === false) return false; } catch (e) {} try { return localStorage.getItem('MSGAME_VOCES') !== '0'; } catch (e) { return true; } };
-function voz(t, partes) { try { if (!t || !vozOk()) return; try { speechSynthesis.cancel(); } catch (e) {} window.MVOZ && MVOZ.di(LG, partes || t); } catch (e) {} }   /* v52.5 · solo la voz de Mevi (audios por huella); sin audio, silencio */
+function voz(t, partes) { try { if (!t || !vozOk()) return; try { speechSynthesis.cancel(); } catch (e) {} window.MVOZ && MVOZ.di(LG, partes || t); } catch (e) {} }   /* v52.15 · solo la voz de Mevi (audios por huella); sin audio, silencio */
 const vozCalla = () => { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} try { window.MVOZ && MVOZ.calla(); } catch (e) {} };
 let M = null, FX = null; const TEMA = ['clave-148496', '«Thinking Time» · music_for_videos · Pixabay'];   /* v38.4 · música propia del concurso */
 function au() { if (!window.MSAudio) return false; MSAudio.mudo = mudo; MSAudio.despierta(); return true; }
@@ -276,7 +276,7 @@ function locAct() { const L = locales().filter(enJuego); if (!L.length) return n
 function regala() { E.regalo = true; const vivos = J.filter(enJuego); if (!vivos.length) return; const mx = Math.max.apply(null, J.map(oroDe)); let n = 0;
   vivos.forEach(j => { if (J.length > 1 && oroDe(j) >= mx && !J.some(q => q.est === 'ok')) return; const hue = []; for (let i = 1; i < j.w.length; i++) if (!j.fijo[i]) hue.push(i); if (hue.length < 2) return; const i = hue[Math.floor(Math.random() * hue.length)]; j.fijo[i] = j.w[i]; j.let[j.w[i]] = 'o'; n++; aMovil(j); });
   if (n) { dice(T('dRegalo')); fx('sorpresa', { v: .6 }); pintaTodo(); } }
-function resuelve(tiempo) { E.fase = 'res'; E.tRes = 7; J.forEach(j => { if (j.est === 'juega') j.est = 'ko'; }); const ws = [...new Set(J.filter(j => j.w).map(j => j.w))]; dice((tiempo ? T('dTiempo') + ' ' : '') + T(ws.length > 1 ? 'dEran' : 'dEra', { w: ws.join(' · ') }), [tiempo ? T('dTiempo') : '', T(ws.length > 1 ? 'dEran' : 'dEra', { w: '' })].concat(ws));   /* v52.5 · Mevi: «¡Tiempo!» + «La clave era» + cada palabra, encadenados */ fx(J.some(j => j.dr > 0) ? 'victoria' : 'pop-grave', { v: .5 }); pintaTodo(); aMoviles(); }
+function resuelve(tiempo) { E.fase = 'res'; E.tRes = 7; J.forEach(j => { if (j.est === 'juega') j.est = 'ko'; }); const ws = [...new Set(J.filter(j => j.w).map(j => j.w))]; dice((tiempo ? T('dTiempo') + ' ' : '') + T(ws.length > 1 ? 'dEran' : 'dEra', { w: ws.join(' · ') }), [tiempo ? T('dTiempo') : '', T(ws.length > 1 ? 'dEran' : 'dEra', { w: '' })].concat(ws));   /* v52.15 · Mevi: «¡Tiempo!» + «La clave era» + cada palabra, encadenados */ fx(J.some(j => j.dr > 0) ? 'victoria' : 'pop-grave', { v: .5 }); pintaTodo(); aMoviles(); }
 function sigue() { if (E.r >= CFG.ron) podio(); else ronda(); }
 const mejor = () => J.reduce((m, j) => Math.max(m, j.pts), 0);
 function podio() { E.fase = 'podio'; musica('final'); fx('victoria', { v: .7 }); const RS = podioRS(J), R = RS.L; try { $('podio').querySelector('h2').textContent = RS.empate ? txEmpate() : T('fin'); } catch (e) {} $('rank').innerHTML = R.map((j, i) => '<div' + (RS.corona(j) ? ' class="p1"' : '') + ' style="--c:' + j.c + '"><b>' + (j.puesto || i + 1) + '</b><span>' + esc(j.n) + '</span><em>' + j.pts + ' ' + esc(T('pts')) + '</em></div>').join(''); paneles(); aMoviles(); try { $('bOtra').focus(); } catch (e) {}
