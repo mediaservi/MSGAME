@@ -98,13 +98,27 @@ def cierra(R, K=30):
     for e in R['ev']:
         if e['t'] == 'llegada': e['b'] = float(L)
     return R
+def vuelo(R):
+    """v52.2 · el salto: la vía se corta en [lip, aterrizaje] (13 m, sobre el pozo); la vagoneta frena en la rampa (sube 0,9 m), cuelga en lo alto del arco
+    (V mínima 4 m/s, cámara lenta natural) y cae acelerando hasta la vía de abajo; tras el impacto vuelve a su ritmo. Evento `vuelo` {a: despegue, b: aterrizaje,
+    rampa: m de rampa antes del despegue, hr: altura de la rampa, h: altura aprox. del arco}. El motor (onride-madmine.js) deriva de él la trayectoria y la cámara."""
+    s0 = [e for e in R['ev'] if e['t'] == 'salto'][0]; a = round(s0['a'] + 3.0, 1); b = round(s0['b'] - .5, 1); ap = round(a + (b - a) * .48, 1)
+    V = np.array(R['V']); S = np.arange(len(V)) * R['paso']; ss = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+    for i, s in enumerate(S):
+        if a - 12.5 <= s < a: V[i] = 16.5 + (11.5 - 16.5) * ss((s - (a - 12.5)) / 12.5)
+        elif a <= s < ap: V[i] = 4.0 + 7.5 * (1 - ss((s - a) / (ap - a)))
+        elif ap <= s < b: V[i] = 4.0 + 5.5 * ((s - ap) / (b - ap)) ** 1.6
+        elif b <= s < b + 12: V[i] = 9.5 + 7.0 * ss((s - b) / 12)
+    R['V'] = np.round(V, 3).tolist(); R['sinvia'][0] = [a, b]
+    R['ev'] = [e for e in R['ev'] if e['t'] != 'vuelo'] + [dict(t='vuelo', a=a, b=b, rampa=3.5, hr=.9, h=3.5)]
+    return R
 if __name__ == '__main__':
     R = build(); f = os.path.join(SAL, 'ruta.json')
     if os.path.exists(f):                                             # la luz en el asiento la añade cueva.py: se conserva si la vía no ha cambiado de sitio
         A = json.load(open(f))
         n = len(R['V'])
         if 'cielo' in A and len(A['cielo']) >= n and np.abs(np.array(A['P'][:n - 40]) - np.array(R['P'][:n - 40])).max() < .01: R['cielo'] = A['cielo'][:n]; R['sombra'] = A['sombra'][:n]
-    R = cierra(R)
+    R = vuelo(cierra(R))
     json.dump(R, open(f, 'w'), separators=(',', ':'))
     V = np.array(R['V']); t = np.concatenate([[0], np.cumsum(PASO / np.maximum(.08, (V[1:] + V[:-1]) / 2))]); S = np.arange(len(V)) * PASO
     print('L', round(R['L']), 'm · duración', round(t[-1], 1), 's · vmax', V.max().round(1))
