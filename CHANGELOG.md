@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.74
+- MADMINE (beta): pendientes del libro de instrucciones. Raíl apoyado también en la rampa del salto y a la salida del ascensor (MM-60); candil de exterior con poste y brazo donde estaba la campana (MM-25); cactus por el cañón, caravana de toldo, carro viejo y cabria (MM-26).
+
 ## v52.73
 - OnRide MEVI SKY (MS-29, MS-30): módulo nuevo onride-mevisky-extra.js. Carros de heno tirados por un buey que van y vienen por los prados de la granja y la isla de salida (fuera de la vía), 5 veleros que navegan por el mar de nubes junto al recorrido, bandadas de palomas sobre los pueblos y el castillo, y fauna de VULKAN (fauna.glb): colibríes iiwi, lechuzas pueo sobre el castillo, tortugas honu planeando sobre las nubes y gansos nene en la granja. La fauna del GLB llega cuando llega y no retrasa el inicio del viaje.
 
