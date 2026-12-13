@@ -4047,7 +4047,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '52.60';
+    const APP_VERSION = '52.62';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -11741,12 +11741,14 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
         for (const c of CV) { const cc = coverCanvas(c, arts[c.i]), tx = ctex(cc); MAT.cover[c.i] = toon({ map: tx, emissive: 0xffffff, emissiveMap: tx, ei: .3, spec: .8, shin: 70, ht: .45 }); ST.thumbs[c.i] = cc; }
         // un solo mueble a cada lado, girado hacia la cámara para ver bien cada carátula
         // v12.31 · 32 huecos y 22 carátulas distintas: cada una va en uno de los 22 huecos que se ven enteros desde la cámara de la sala; las 10 repetidas, solo donde tapan Mevi (en su esquina), el radiocasete, la lámpara, la lata o la mesa
-        const F = (gm, vs) => vs.map(v => [gm, v]), LADO = {   /* v52.45 · estanterías de 5 filas × 5 columnas (Josep 13-12). PREMIUM = las dos primeras filas de cada lado (10 + 10); debajo, el resto. ['-'] = balda vacía; las posiciones tapadas por la mesa, el teléfono o Mevi las detecta tapados() */
+        const F = (gm, vs) => vs.map(v => [gm, v]), LADO = {   /* v52.45 · estanterías de 5 filas × 5 columnas (Josep 13-12). PREMIUM = las dos primeras filas de cada lado (10 + 10); debajo, el resto. v52.62 · TODO LLENO (Josep 13-12): ya no hay huecos, se repiten juegos y variantes con su propia carátula; ['-'] = balda vacía; las posiciones tapadas por la mesa, el teléfono o Mevi las detecta tapados() */
           '-1': [[['onride', 'volcan'], ['onride', 'madmine'], ['onride', 'wildwaters'], ['onride', 'cybertrip'], ['onride', 'mevisky']],
           [['onride', 'holidayworld'], ['onride', 'microcoaster'], ['onride'], ['burbujas'], ['diana']],
-          [['traca'], ['runas'], ['bowl'], ['duck'], ['paint']], [['-'], ['-'], ['-'], ['-'], ['-']], [['-'], ['-'], ['-'], ['-'], ['-']]],
+          [['traca'], ['runas'], ['bowl'], ['duck'], ['paint']],
+          [['shoot', 'western'], ['hit', 'halloween'], ['onride', 'wildwaters'], ['shoot', 'galaxy'], ['hit', 'aliens']], [['onride', 'cybertrip'], ['shoot', 'zombieland'], ['hit', 'sports'], ['onride', 'volcan'], ['shoot', 'haunted']]],
           '1': [[['meviland'], ['walk'], ['verdad'], ['ekchuah'], ['shoot', 'hits']], [['hit', 'hits'], ['hoop', 'mix'], ['wheel'], ['golf'], ['pared']],
-          [['race', 'runner'], ['race', 'dirty'], ['osaka'], ['-'], ['-']], [['-'], ['-'], ['-'], ['-'], ['-']], [['-'], ['-'], ['-'], ['-'], ['-']]] };
+          [['race', 'runner'], ['race', 'dirty'], ['osaka'], ['hit', 'disco'], ['onride', 'mevisky']],
+          [['shoot', 'alpine'], ['hoop', 'basket'], ['onride', 'holidayworld'], ['shoot', 'warfront'], ['onride', 'microcoaster']], [['hit', 'zombies'], ['onride', 'madmine'], ['hoop', 'calle'], ['hit', 'halloween'], ['shoot', 'western']]] };
         // v8.5 · girados hacia la cámara y enteros en pantalla, de pie sobre un zócalo
         [-1, 1].forEach(s2 => { const u = unitF(1.4, 1.9, .42, s2, LADO[s2]); u.scale.setScalar(SH.k); u.position.set(s2 * SH.x, SH.y, SH.z); u.rotation.y = -s2 * SH.r; u.userData.noTap = true; inkm(new T.BoxGeometry(1.32, SH.y / SH.k, .34), toon({ color: 0x2a180f }), 0, -SH.y / SH.k / 2, .2, u); S.add(u); });
         // cajas en el expositor: cada una es un punto para elegir (mando de la tele, teclado, ratón y dedo)

@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.62
+- Sala 3D (Josep 13-12): estanterías TODAS llenas, sin huecos; se repiten juegos y salen variantes con su propia carátula (escenarios de PUNTERÍA, temas de PALOTERAPIA, viajes ONRIDE), sin repetir el mismo juego pegado; los títulos principales siguen en las dos primeras filas.
+
 ## v52.60
 - Carátulas de ONRIDE LAB de la sala (las 7, con y sin BETA): rehechas desde los carteles vigentes, con la placa de acero ONRIDE (5 llevaban todavía la pastilla vieja) y el logo ONRIDE grande a cada lado, girado hacia dentro (izquierdo y derecho invertidos), sin tapar el arte.
 

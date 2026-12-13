@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.60 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.62 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.60)
+## Cambios de la versión actual (v52.62)
 
-- Carátulas ONRIDE (v52.60): placa de acero en las 7 y logo ONRIDE grande a los dos lados.- CYBERTRIP (BETA, v52.59): montaje de drones reencuadrado (formas más grandes, centradas en pantalla y en el tramo abierto de la bajada; cubo de aristas nítido).
+- Sala 3D: estanterías llenas, con variantes de carátula y repetidos espaciados; los principales, arriba.
+- (v52.60) Carátulas ONRIDE (v52.60): placa de acero en las 7 y logo ONRIDE grande a los dos lados.- CYBERTRIP (BETA, v52.59): montaje de drones reencuadrado (formas más grandes, centradas en pantalla y en el tramo abierto de la bajada; cubo de aristas nítido).
 - (v52.58) Al acabar la recomendación, el cartucho sobre el monitor se evapora en píxeles hacia su hueco de la estantería o la caja de cartón; el que lleva en la mano desde la estantería lo devuelve a su balda (v52.58).
 
 - OnRide MADMINE (BETA): monstruo con dos apariciones, topos con arco y hachas contra pistoleros variados y disparos reales del juego WESTERN.
