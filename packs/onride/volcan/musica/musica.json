@@ -379,5 +379,10 @@
    "t": "Happy Island Music (Rhythms of the Tides)",
    "a": "LP Studio"
   }
- ]
+ ],
+ "fuego": {
+  "vol": 1.1,
+  "hasta": 18,
+  "pan": -0.55
+ }
 }

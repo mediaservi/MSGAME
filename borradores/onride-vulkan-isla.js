@@ -242,7 +242,7 @@ vec3 col=alb*vE+alb*vec3(2.4,1.3,.3)*vTr*.8;col=mix(col,vF.rgb,vF.a);gl_FragColo
       const peana = (x, y0, z, sc, ry, gy, sec, padre) => { const h = y0 + .22 - (gy - .3), f = new T.Mesh(gPl, mPl), a = new T.Mesh(gAn, mPl); f.position.set(x, gy - .3 + h / 2, z); f.scale.set(sc * .62, h, sc * .62); f.rotation.y = ry + .4; a.position.set(x, y0 + .02, z); a.scale.set(sc * .62, .08 + .03 * Math.min(sc, 4), sc * .62); a.rotation.y = ry;
         [f, a].forEach(m => { m.frustumCulled = false; if (padre) padre.add(m); else add(m, sec); }); };
       /* ---------- tallas tiki y la gran cara de la boca ---------- */
-      const llamas = [], tk = {}; let mTk, fuegoTiki = null;
+      let HOG = null, HOGc = null, HOGr = null, HOGp = null, tHog = 0; const llamas = [], tk = {}; let mTk, fuegoTiki = null;
       { gt.scene.traverse(o => { if (o.isMesh) tk[o.name] = o.geometry; });
         const conUV = (g, modo, k) => { const p = g.attributes.position, n = g.attributes.normal, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
               if (modo === 'cil') { uv[i * 2] = Math.atan2(x, z) / (2 * Math.PI) * k * 1.6; uv[i * 2 + 1] = y * k; }
@@ -320,6 +320,19 @@ vec3 col=mix(vec3(1.,.20,.02),vec3(1.,.80,.24),smoothstep(.3,.85,n*.65+m*.5));gl
           [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sd, e], k) => { const m = new T.Mesh(tk['tiki' + (k % 3 + 1)], mTk[k % 3]); const pw = aW(sd * 6.6, 0, e * (LH + 3.2)), gW = altT(pw.x, pw.z), gL = gW === null || Math.abs(gW - EP.y) > 4 ? -.9 : gW - EP.y;   /* v52 · el suelo real bajo cada guardia: la talla se posa sobre una peana que llega a él (antes flotaba o quedaba enterrada) */
             m.position.set(sd * 6.6, gL + .62, e * (LH + 3.2)); m.rotation.y = e > 0 ? -sd * .35 : Math.PI + sd * .35; m.scale.setScalar(4.6); m.frustumCulled = false; m.add(fuegoTiki[k % 3]()); G.add(m); peana(sd * 6.6, gL + .62, e * (LH + 3.2), 4.6, m.rotation.y, gL, null, G);
             const w = aW(sd * 4.2, -.5, e * (LH + 6.5)); I.antorchas.push([w.x, w.y, w.z, 0, 2.7]); const w2 = aW(sd * 8.6, -.6, e * (LH + 1.2)); I.antorchas.push([w2.x, w2.y, w2.z, 0, 3.0]); }); }
+        /* ---------- v52.27 · FIESTA EN LA PLAYA (Josep 13-12): una hoguera con llamas, troncos de asiento, piedras, brasas y cuatro antorchas en la arena a la izquierda de la estación; crepita al llegar ---------- */
+        { const iE = R.N - 1, cp = R.P[iE], Fe = R.F[iE], Le = R.L[iE], HF = (window.ORVULKAN_HOG && window.ORVULKAN_HOG.f) || 7, HL = (window.ORVULKAN_HOG && window.ORVULKAN_HOG.l) || -15, hx = cp.x + Fe.x * HF + Le.x * HL, hz = cp.z + Fe.z * HF + Le.z * HL, gy = altT(hx, hz), hy = (gy === null ? cp.y - .75 : gy) + .02;
+          HOG = { p: [hx, hy + .5, hz], s: sDe(hx, hz) }; if (window.ORVULKAN_DEBUG) console.warn('VULKAN · hoguera', hx.toFixed(1), hy.toFixed(1), hz.toFixed(1), 'cp', cp.x.toFixed(1), cp.z.toFixed(1));
+          [[0, 0, 1.25, 2.1], [.32, .1, .85, 1.5], [-.3, -.18, .95, 1.6], [.05, -.3, .7, 1.2]].forEach(([dx, dz, w, h]) => llamas.push([hx + dx, hy + .22, hz + dz, w, h]));
+          { const gL = new T.CylinderGeometry(.2, .22, 1.9, 9), gF = new T.CylinderGeometry(.09, .11, 1.25, 7), gP = new T.IcosahedronGeometry(.22, 0); c.geos.push(gL, gF, gP);
+            const iL = new T.InstancedMesh(gL, mMadO, 4), iF = new T.InstancedMesh(gF, mMadO, 5), mPi = new T.MeshBasicMaterial({ color: new T.Color(.22, .17, .14) }), iP = new T.InstancedMesh(gP, mPi, 11), mBr = new T.MeshBasicMaterial({ color: new T.Color(2.4, .8, .12) }); mBr.toneMapped = false;   /* una sola llamada de dibujo por tipo */
+            const pz = (im, k, x, y, z, ex, ey, ez, sx, sy, sz) => { qq.setFromEuler(eu.set(ex, ey, ez)); m4.compose(v1.set(x, y, z), qq, v2.set(sx, sy, sz)); im.setMatrixAt(k, m4); };
+            for (let k = 0; k < 4; k++) { const an = k * 1.5708 + .6, ox = hx + Math.cos(an) * 3.1, oz = hz + Math.sin(an) * 3.1, og = altT(ox, oz); pz(iL, k, ox, (og === null ? hy : og) + .22, oz, 0, -an + Math.PI / 2, Math.PI / 2, 1, 1, 1); }
+            for (let k = 0; k < 5; k++) { const an = k * 1.2566 + .2; pz(iF, k, hx + Math.cos(an) * .4, hy + .18 + (k % 2) * .13, hz + Math.sin(an) * .4, 0, -an, Math.PI / 2 - .25, 1, 1, 1); }
+            for (let k = 0; k < 11; k++) { const an = k * .5712, e = .9 + (k % 3) * .18; pz(iP, k, hx + Math.cos(an) * 1.15, hy + .1, hz + Math.sin(an) * 1.15, 0, k, 0, e, .62 * e, e); }
+            [iL, iF, iP].forEach(im => { im.instanceMatrix.needsUpdate = true; add(im); });
+            const br = new T.Mesh(new T.CircleGeometry(.95, 18), mBr); c.geos.push(br.geometry); br.rotation.x = -Math.PI / 2; br.position.set(hx, hy + .03, hz); add(br); }
+          for (let k = 0; k < 4; k++) { const an = k * 1.5708 + .78, ox = hx + Math.cos(an) * 5.4, oz = hz + Math.sin(an) * 5.4, og = altT(ox, oz); I.antorchas.push([ox, og === null ? hy : og, oz, 0, 2.2]); } }
         const palo = new T.CylinderGeometry(.045, .06, 1, 7); palo.translate(0, .5, 0); const up = palo.attributes.uv; for (let i = 0; i < up.count; i++) up.setXY(i, up.getX(i) * .25, up.getY(i) * 1.5); c.geos.push(palo);
         const copa = new T.CylinderGeometry(.16, .06, .22, 8); c.geos.push(copa);
         const imP = new T.InstancedMesh(palo, mBam, I.antorchas.length), imC = new T.InstancedMesh(copa, mMadO, I.antorchas.length);
@@ -590,6 +603,11 @@ float a=smoothstep(.22,.6,b)*(1.-vL)*(1.-vL)*.9*smoothstep(0.,.05,vL);vec3 col=v
       [eAve, ePez, eCan].forEach(e => e.cierra());   /* v47.7 · solo se dibujan los huecos que se usan */
       const reinicia = () => { peces.concat(loros, soplos, bombas).forEach(a => { a.hecho = 0; a.t0 = -1; a.imp = 0; }); murHecho = 0; tMur = -1; if (TIB) TIB.G.visible = false; };
       function vida(st, dt, t, quieto) { const sn = FX.sn && FX.sn(), vel = st.v || 8; GUPD(dt);
+        /* v52.27 · crepitar de la hoguera de la playa: un rumor de brasa y chasquidos sueltos en su sitio; se oye al llegar a la estación (y al salir de ella) */
+        if (HOG && sn && sn.capa && !quieto) { const cp = R.P[ixs(st.s)], dh = Math.hypot(cp.x - HOG.p[0], cp.z - HOG.p[2]), kh = dh < 90 ? Math.max(0, 1 - dh / 90) : 0;
+          if (!HOGc) { HOGp = sn.pan(5, .8); sn.pon(HOGp, HOG.p[0], HOG.p[1], HOG.p[2]); HOGc = sn.capa(sn.nb, 'bandpass', 1100, .5, HOGp, .1); HOGr = sn.capa(sn.br, 'lowpass', 320, .6, HOGp, .1); }
+          sn.vol(HOGc, kh * .16, .25); sn.vol(HOGr, kh * .5, .25);
+          if (kh > .02 && (tHog -= dt) <= 0) { tHog = .035 + Math.random() * .16; sn.golpe({ p: HOG.p, vol: (.14 + Math.random() * .3) * (.35 + kh), f: 1300 + Math.random() * 4200, f2: 700 + Math.random() * 1800, q: 2 + Math.random() * 4, dur: .025 + Math.random() * .07, at: .002, ref: 4, rev: .08 }); } }
         /* peces */
         for (let n = 0; n < peces.length; n++) { const a = peces[n], d = sRel(a.s, st.s); if (a.hecho && (d > 50 || d < -200) && a.t0 < 0) a.hecho = 0;
           if (!a.hecho && !quieto && d < (a.fr ? 14 : a.tam > 3 ? 14 + vel * 1.5 : 5.5 + vel * .8) && d > -3) { a.hecho = 1; if (peces.reduce((c_, o) => c_ + (o.t0 >= 0 ? 1 : 0), 0) < 2) { a.t0 = t + a.ret; a.sal = 0; } }
@@ -605,8 +623,10 @@ float a=smoothstep(.22,.6,b)*(1.-vL)*(1.-vL)*.9*smoothstep(0.,.05,vL);vec3 col=v
           if (!a.hecho && !quieto && d < (a.tp === 1 ? 4 : a.tp === 2 ? 45 : 15 + vel * .55) && d > 0) { a.hecho = 1; a.t0 = t + a.ret; if (sn && !a.ret && sn.toca && sn.toca('loros', { p: a.tp === 2 ? [R.P[ixs(a.s + 18)].x, R.P[ixs(a.s + 18)].y + 16, R.P[ixs(a.s + 18)].z] : [R.P[ixs(a.s + 6)].x + Lr[ixs(a.s + 6)].x * a.sd * 4, R.P[ixs(a.s + 6)].y + 3, R.P[ixs(a.s + 6)].z + Lr[ixs(a.s + 6)].z * a.sd * 4], vol: a.tp === 2 ? 1.2 : 1.0, ref: a.tp === 2 ? 18 : 7, rev: 0 })) { /* v43.1 · guacamayos grabados */ }
             else if (sn && !a.ret && a.tp !== 2) { const p = R.P[ixs(a.s)]; [0, .2, .46].forEach((en, j) => setTimeout(() => { const s2 = FX.sn && FX.sn(); if (s2) s2.tono({ p: [p.x + a.sd * 5, p.y + 4, p.z], f: 1500 + j * 260, f2: 2500 - j * 200, dur: .2, vol: .45, ref: 8, rev: 0 }); }, en * 1000)); } }
           if (a.t0 < 0 || t < a.t0) continue; const u = (t - a.t0) / a.dur; if (u >= 1) { quita1(eAve, a.k); a.t0 = -1; continue; }
-          if (a.tp === 1) { const va = u < .82 ? 0 : (u - .82) / .18, i0 = ixs(st.s - 5 + 12 * Math.min(1, u * 2.4) + a.dl * 1.3 + va * va * 9); pA.copy(R.P[i0]).addScaledVector(Lr[i0], a.sd * (3.3 + a.dl * .7 + va * va * 7)); pA.y += .75 + a.dy * .8 + Math.sin(u * 11 + a.k) * .16 + va * va * 6;
-            pD.copy(R.F[i0]).addScaledVector(Lr[i0], a.sd * va * .8); pD.y += va * .7 + Math.cos(u * 11 + a.k) * .05; pon(eAve, a.k, pA, pD, 1.3, a.sd * (.12 * Math.sin(u * 5) - va * .5)); continue; }
+          if (a.tp === 1) { const va = u < .82 ? 0 : (u - .82) / .18, sf = cl((st.s - 5 + 12 * Math.min(1, u * 2.4) + a.dl * 1.3 + va * va * 9) / paso, 0, R.N - 1.001), i0 = Math.floor(sf), wf = sf - i0, i1 = i0 + 1;
+            /* v52.26 · el guacamayo que te acompaña se colocaba en la muestra de ruta más cercana (saltos de un metro y parpadeo): ahora se interpola entre muestras */
+            pA.copy(R.P[i0]).lerp(R.P[i1], wf); v2.copy(Lr[i0]).lerp(Lr[i1], wf); pA.addScaledVector(v2, a.sd * (3.3 + a.dl * .7 + va * va * 7)); pA.y += .75 + a.dy * .8 + Math.sin(u * 11 + a.k) * .16 + va * va * 6;
+            pD.copy(R.F[i0]).lerp(R.F[i1], wf).addScaledVector(v2, a.sd * va * .8); pD.y += va * .7 + Math.cos(u * 11 + a.k) * .05; pon(eAve, a.k, pA, pD, 1.3, a.sd * (.12 * Math.sin(u * 5) - va * .5)); continue; }
           if (a.tp === 2) { const i0 = ixs(a.s + 30), i1 = ixs(a.s + 5); pA.copy(R.P[i0]).addScaledVector(Lr[i0], a.sd * (38 + a.dl * 2)); pA.y += 15 + a.dy * 1.5; pB.copy(R.P[i1]).addScaledVector(Lr[i1], -a.sd * (34 + a.dl * 2)); pB.y += 19 + a.dy * 1.5; pD.copy(pB).sub(pA); pA.addScaledVector(pD, u); pA.y += Math.sin(u * 9 + a.k) * .4; pon(eAve, a.k, pA, pD, 1.7, 0); continue; }
           const i0 = ixs(a.s + 13), i1 = ixs(a.s - 7); pA.copy(R.P[i0]).addScaledVector(Lr[i0], a.sd * (9 + a.dl)); pA.y += 4.6 + a.dy; pB.copy(R.P[i1]).addScaledVector(Lr[i1], -a.sd * (7.5 + a.dl)); pB.y += 3.1 + a.dy; pD.copy(pB).sub(pA); pA.addScaledVector(pD, u); pA.y -= Math.sin(u * Math.PI) * 1.1 - Math.sin(u * 14 + a.k) * .12; pon(eAve, a.k, pA, pD, 1.45, a.sd * .25 * Math.sin(u * 6)); }
         /* mariposas */

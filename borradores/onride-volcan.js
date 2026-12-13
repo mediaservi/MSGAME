@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '52.26';
+  const VER = '52.30';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -460,7 +460,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
         /* atrezo junto a la vía: sobre todo en los andenes */
         const ba1 = inst(piezas.barril1, mBa1, 40), ba2 = inst(piezas.barril2, mBa2, 40), caj = inst(piezas.caja, mCaj, 60), pic = inst(piezas.pico, mPic, 30), lla = inst(piezas.llanta, mLla, 30);
         const suelo = -.36, pon2 = (i, lat, f) => { const p = P[i].clone().addScaledVector(R.L[i], lat); f(p, Math.atan2(R.F[i].x, R.F[i].z)); };
-        for (let i = 2; i < N - 2; i += 3) { const z = R.zona[i]; if (z !== 4 && !(z === 0 && rc() < .09)) { rc(); continue; } const s = s_(i), des = R.de('descarrila')[0]; if (des && s > des.a - 12 && s < des.b + 10) continue; if (z === 4 && rc() < .35) continue;
+        for (let i = 2; i < N - 2; i += 3) { const z = R.zona[i]; if (z !== 4 && !(z === 0 && rc() < .09)) { rc(); continue; } const s = s_(i), des = R.de('descarrila')[0]; if (des && s > des.a - 12 && s < des.b + 10) continue; { const exT = R.de('explosion')[0]; if (exT && s > exT.a - 32 && s < exT.a - 2) continue; }   /* v52.26 · la mecha del barril de dinamita va libre: nada de barriles ni cajas atravesados */ if (z === 4 && rc() < .35) continue;
           const sd = rc() < .5 ? -1 : 1, lat = sd * (z === 4 ? 2.5 + rc() * 2.6 : 2.25 + rc() * .25), tp = rc();
           /* v45.3 · cada pieza se posa con toda su base en el suelo (`asienta`); la segunda de cada pareja mide su propio sitio; el pico ya no se queda de pie solo: va apoyado en una caja */
           pon2(i, lat, (p, a) => { const y0 = p.y + suelo;
@@ -473,7 +473,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       /* ---------- v52.25 · BARRIL DE DINAMITA justo antes del reventón del falso final (Josep 13-12): TNT estampado como un sello negro antiguo sobre madera vieja,
          y una mecha que va por el suelo hasta el barril; una salpicadura de lava la enciende, la chispa avanza mientras pasas y al final es ella la que revienta el barril ---------- */
       try { const ex0 = R.de('explosion')[0]; if (ex0) {
-        const sB = ex0.a - 7, sI = sB - 15, cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const cx = cv.getContext('2d'), rq = semilla(1062);
+        const sB = ex0.a - 7, sI = sB - 22, cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const cx = cv.getContext('2d'), rq = semilla(1062);
         cx.fillStyle = '#6b4a2a'; cx.fillRect(0, 0, 512, 256);
         for (let k = 0; k < 16; k++) { cx.fillStyle = `rgba(${40 + rq() * 40 | 0},${25 + rq() * 25 | 0},${10 + rq() * 15 | 0},${.25 + rq() * .3})`; cx.fillRect(k * 32, 0, 30, 256); cx.fillStyle = 'rgba(20,10,4,.55)'; cx.fillRect(k * 32 - 1, 0, 3, 256); }
         for (let k = 0; k < 900; k++) { cx.fillStyle = `rgba(${rq() < .5 ? '25,14,6' : '150,110,70'},${rq() * .22})`; cx.fillRect(rq() * 512, rq() * 256, 1 + rq() * 3, 2 + rq() * 18); }
@@ -487,24 +487,25 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
 void main(){vec4 wp=modelMatrix*vec4(position,1.);vec3 p=(uCueva*wp).xyz;vec3 n=normalize(mat3(uCueva)*mat3(modelMatrix)*normal);vec3 cam=(uCueva*vec4(cameraPosition,1.)).xyz;vE=luzVol(p,.5+.4*n.y)*(.8+.2*n.y)*1.45;vUv=uv;vF=niebla(p,cam);gl_Position=projectionMatrix*viewMatrix*wp;}`,
           `uniform sampler2D tB;varying vec3 vE;varying vec2 vUv;varying vec4 vF;` + G_F + `void main(){vec3 col=texture2D(tB,vUv).rgb*vE;col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`, { tB: { value: tx } }, { side: T.DoubleSide });
         mats.push(mT);
-        const sdOk = sd => { const i = ix(sB), q = P[i].clone().addScaledVector(R.L[i], sd * 2.75), y = asienta(q.x, q.y - .36, q.z, .45); return y === null ? null : { q, y }; };
+        const sdOk = sd => { const i = ix(sB), q = P[i].clone().addScaledVector(R.L[i], sd * 2.3), y = asienta(q.x, q.y - .36, q.z, .45); return y === null ? null : { q, y }; };
         const sd0 = sdOk(1) ? 1 : sdOk(-1) ? -1 : 0, e0 = sd0 ? sdOk(sd0) : null;
         if (e0) { const gB = new T.CylinderGeometry(.4, .4, 1.04, 28, 6, false); { const pp = gB.attributes.position; for (let k = 0; k < pp.count; k++) { const yy = pp.getY(k) / .52, f = 1 + .09 * (1 - yy * yy); pp.setX(k, pp.getX(k) * f); pp.setZ(k, pp.getZ(k) * f); } gB.computeVertexNormals(); } geos.push(gB);
           const barril = new T.Mesh(gB, mT); barril.frustumCulled = false; barril.position.set(e0.q.x, e0.y + .52, e0.q.z); { const Lb = R.L[ix(sB)]; barril.rotation.y = Math.atan2(-Lb.z, Lb.x) + sd0 * .5; } barril.rotation.z = (rq() - .5) * .05;   /* el sello mira a la vía */ W.add(barril);
           /* la mecha: cuerda trenzada por el suelo desde donde cae la lava hasta la tapa del barril */
-          const iF = ix(sI), pts = [], NP = 14; for (let k = 0; k <= NP; k++) { const u = k / NP, ss_ = sI + (sB - sI) * u, ii = ix(ss_), lat = sd0 * (3.7 - 1.0 * u + Math.sin(u * 7) * .22), q = P[ii].clone().addScaledVector(R.L[ii], lat), yg = pisa(q.x, q.y - .36, q.z); pts.push(new T.Vector3(q.x, (yg === null ? q.y - .36 : yg) + .045, q.z)); }
+          const iF = ix(sI), pts = [], NP = 14; for (let k = 0; k <= NP; k++) { const u = k / NP, ss_ = sI + (sB - sI) * u, ii = ix(ss_), lat = sd0 * (3.3 - 1.0 * u + Math.sin(u * 7) * .18), q = P[ii].clone().addScaledVector(R.L[ii], lat), yg = pisa(q.x, q.y - .36, q.z); pts.push(new T.Vector3(q.x, (yg === null ? q.y - .36 : yg) + .045, q.z)); }
           pts[NP].set(e0.q.x - R.L[ix(sB)].x * sd0 * .0, e0.y + 1.06, e0.q.z); pts.splice(NP, 0, new T.Vector3((pts[NP - 1].x + e0.q.x) / 2, e0.y + .5, (pts[NP - 1].z + e0.q.z) / 2 + 0));
-          const cur = new T.CatmullRomCurve3(pts), TS = 120, gM = new T.TubeGeometry(cur, TS, .05, 6, false); geos.push(gM);
-          const mM = new T.MeshBasicMaterial({ color: new T.Color(.50, .40, .24) }); mats.push(mM); const mecha = new T.Mesh(gM, mM); mecha.frustumCulled = false; W.add(mecha);
-          const mCh = new T.MeshBasicMaterial({ color: new T.Color(5, 3, 1.1) }); mCh.toneMapped = false; mats.push(mCh); const gCh = new T.SphereGeometry(.06, 8, 6); geos.push(gCh); const chi = new T.Mesh(gCh, mCh); chi.frustumCulled = false; chi.visible = false; W.add(chi);
+          const cur = new T.CatmullRomCurve3(pts), TS = 120, gM = new T.TubeGeometry(cur, TS, .075, 6, false); geos.push(gM);
+          const mM = new T.MeshBasicMaterial({ color: new T.Color(.95, .78, .46) }); mats.push(mM); const mecha = new T.Mesh(gM, mM); mecha.frustumCulled = false; W.add(mecha);
+          const mCh = new T.MeshBasicMaterial({ color: new T.Color(5, 3, 1.1) }); mCh.toneMapped = false; mats.push(mCh); const gCh = new T.SphereGeometry(.11, 8, 6); geos.push(gCh); const chi = new T.Mesh(gCh, mCh); chi.frustumCulled = false; chi.visible = false; W.add(chi);
           if (window.ORVULKAN_DEBUG) console.warn('VULKAN · TNT dbg', sB.toFixed(1), sI.toFixed(1), sd0, barril.position.toArray().map(x => +x.toFixed(1)).join(','), P[ix(sB)].toArray().map(x => +x.toFixed(1)).join(','));
-          const RS = 6; let encendida = 0, volada = 0, tCh = 0; const p0 = cur.getPoint(0), pc = new T.Vector3(), pq = new T.Vector3();
+          const RS = 6; let encendida = 0, volada = 0, tCh = 0, tSp = 0, tSq = 0; const p0 = cur.getPoint(0), pc = new T.Vector3(), pq = new T.Vector3();
           TNT = {
-            avanza(s, dt, t0) { if (volada) return; const u = Math.max(0, Math.min(1, (s - (sI + 1.5)) / (ex0.a - 1.5 - sI - 1.5)));
-              if (!encendida && s > sI - 20) { encendida = 1; if (window.ORVULKAN_DEBUG) console.warn('VULKAN · TNT enciende', s.toFixed(1)); /* la salpicadura de lava que la enciende */
-                if (FGO) { for (let j = 0; j < 5; j++) { pq.copy(p0); pq.y += .2 + j * .35; pq.x += rnd(-.5, .5); pq.z += rnd(-.5, .5); FGO(pq, 1.5 + Math.random() * 1.2, .7 + Math.random() * .4, 1.1, 0.5); } }
-                if (SN) SN.bum(.9, [p0.x, p0.y, p0.z], 45); }
+            avanza(s, dt, t0) { if (volada) return; const sIg = sI - 30, u = Math.max(0, Math.min(1, (s - sIg) / (ex0.a - 1.5 - sIg)));   /* v52.26 · se enciende 30 m ANTES del principio de la mecha y arde mientras pasas, llegando al barril justo al reventar */
+              if (!encendida && s > sIg) { encendida = 1; if (window.ORVULKAN_DEBUG) console.warn('VULKAN · TNT enciende', s.toFixed(1)); /* la salpicadura de lava que la enciende */
+                if (FGO) { for (let j = 0; j < 12; j++) { pq.copy(p0); pq.y += .2 + j * .45; pq.x += rnd(-.8, .8); pq.z += rnd(-.8, .8); FGO(pq, 3 + Math.random() * 3, 1.6 + Math.random() * .8, 1.8, 0.6); } tSp = 1.4; }
+                if (SN) SN.bum(1, [p0.x, p0.y, p0.z], 70); }
               if (!encendida) { chi.visible = false; return; }
+              if (tSp > 0) { tSp -= dt; if ((tSq -= dt) <= 0 && FGO) { tSq = .09; for (let j = 0; j < 2; j++) { pq.copy(p0); pq.y += .3 + Math.random() * 2.2; pq.x += rnd(-.9, .9); pq.z += rnd(-.9, .9); FGO(pq, 1.4 + Math.random() * 1.8, 1.2 + Math.random() * .8, 2.2, .5); } } }   /* chorro de lava que dura un momento: la salpicadura que enciende la mecha */
               const k0 = Math.floor(u * TS); gM.setDrawRange(k0 * RS * 6, (TS - k0) * RS * 6); cur.getPoint(u, pc); chi.position.copy(pc); chi.visible = true; chi.scale.setScalar(.8 + .5 * Math.random());
               if ((tCh -= dt) <= 0 && FGO) { tCh = .07; pq.copy(pc); pq.y += .08; FGO(pq, .22 + Math.random() * .12, .35, .8, .12); }
               if (SN && Math.random() < dt * 14) { /* sin sonido propio: el chisporroteo es la capa de chispas */ } },
@@ -686,7 +687,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
 
     const colA = new T.Color(), colB = new T.Color(); let vVeh = 0, aVeh = 0;
     const M = { ctrl, get dur() { return R ? R.dur : 69; },
-      avanza(dt, B) { if (fin) return; UG.uT.value += dt; C.rotation.y = yaw; const T0 = UG.uT.value;
+      avanza(dt, B) { if (fin) return; if (window.ORVULKAN_DEBUG && window.ORVULKAN_YAW != null) yaw = window.ORVULKAN_YAW; UG.uT.value += dt; C.rotation.y = yaw; const T0 = UG.uT.value;
         if (MV) { MV.avanza(dt); if (MS) MS.posa(dt); else if ((cuenta += dt) > 6) { cuenta = 0; MV.gesto(['emocion', 'feliz', 'rie', 'aplaude', 'senala', 'mira'][Math.floor(Math.random() * 6)]); } }
         if (!listo || !R) return;
         if (!pausa) { t += dt; if (t >= R.dur) { t = R.dur; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
