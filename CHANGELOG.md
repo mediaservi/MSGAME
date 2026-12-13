@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.28
+- OnRide MEVI SKY: pulido de las bases de las islas (sin costura de sombreado vertical, columnas redondas en la isla alargada).
+
 ## v52.27
 - OnRide MEVI SKY: las bases de las islas flotantes se veían como cáscaras huecas (la malla estaba del revés y solo se veía el interior); ahora son roca maciza con costillas verticales, columnas de roca colgando por debajo, raíces y lianas, y las islas grandes tienen una cascada que cae del borde a las nubes.
 
