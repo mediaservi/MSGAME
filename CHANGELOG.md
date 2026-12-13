@@ -1,7 +1,13 @@
 # MSGAME · historial de cambios
 
-## v52.55
+## v52.57
 - **OnRide MADMINE (BETA)**: el monstruo del agua hace dos apariciones (sube desde el fondo en la primera curva a la izquierda y cruza por debajo de la vía en la curva a la derecha), más grande y visible; los topos de la derecha ya no llevan rifles: tensan el arco o lanzan hachas de verdad contra los pistoleros, a los que miran de frente; el resto de topos se giran hacia la vagoneta; los pistoleros del Oeste son 9 aspectos distintos (3 personajes × 3 colores de ropa) y reaccionan al ser alcanzados; los disparos usan la grabación real del juego WESTERN, con eco y panorama, y los arcos y hachas los sonidos de HACHAS Y ARCO.
+
+## v52.56
+- **HOLIDAY WORLD (BETA)**: arreglos de la revisión: la puerta visitada se cierra al volver por el ascensor, la parada del pergamino tiene tope y se corrige la URL de las escenas.
+
+## v52.55
+- CYBERTRIP · montaje de drones: en la bajada, ~1.300 luces forman en el cielo una esfera, una doble hélice y un cubo (con transformación), se funden en el dragón, que zigzaguea hacia ti; 4,4 s antes del club se separa en drones de colores que suben y se pierden en el cielo. Dragón más grande y puntos más visibles
 
 ## v52.54
 - **HOLIDAY WORLD (BETA)**: la explicación de cada fiesta sale **en el túnel** (el caldero se detiene ante el pergamino mientras suena la voz, y al entrar en el mundo ya no se explica nada); niebla del color del portal al abrirse la puerta; túneles sin los cuatro arcos de oro cruzados; el decorado se carga con versión para no ver copias viejas.

@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.55 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.57 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,12 +12,15 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.55)
+## Cambios de la versión actual (v52.57)
 
 - OnRide MADMINE (BETA): monstruo con dos apariciones, topos con arco y hachas contra pistoleros variados y disparos reales del juego WESTERN.
-- HOLIDAY WORLD (BETA): pergamino y voz en el túnel con parada, niebla del color del portal y túneles sin arcos cruzados.
+- HOLIDAY WORLD (BETA): arreglos de la revisión (puerta visitada cerrada al volver, tope de la parada del pergamino).
+- (v52.55) - CYBERTRIP (BETA, v52.55): montaje de drones (esfera, hélice, cubo, dragón) y drones de colores que se pierden en el cielo; antes, +25% de velocidad, lluvia y persecución con disparos
+- (v52.54) HOLIDAY WORLD (BETA): pergamino y voz en el túnel con parada, niebla del color del portal y túneles sin arcos cruzados.
 - (v52.53) Si el juego que Mevi recomienda está en una estantería, alterna tres variantes: lo coge de la balda y lo pone sobre el monitor, lo lleva en la mano (con halo, pulsable) o lo señala con una mano de tres dedos sin cogerlo (v52.53).
 
+- CYBERTRIP (BETA, v52.55): montaje de drones y dragón que se deshace en drones de colores
 - Sala 3D: zócalo y fondo de las baldas con la misma madera maciza de la estantería (sin el tono pastel).
 - (v52.51) Mevi saca de una caja de cartón (detrás de la mesa) el cartucho que recomienda: lo deja sobre el monitor o lo lleva en las manos, a un lado de la consola, con halo y pulsable (v52.51).
 

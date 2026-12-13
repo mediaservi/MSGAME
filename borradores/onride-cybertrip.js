@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.19', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.55', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => { const f = () => (s = (s * 16807) % 2147483647) / 2147483647; f.g = () => s; f.p = v => { s = v; }; return f; };   /* g/p: guardar y devolver el estado, para añadir cosas sin mover el azar del resto */
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -631,7 +631,7 @@ void main(){ vec3 n=normalize(vNw); float fr=pow(1.-abs(dot(normalize(vW-uCam),n
     /* ---------- v52.13 · EL DRAGÓN DE DRONES (Josep 13-12: «ese dragón, hecho con drones, de calidad muy realista como la imagen; serpentea marcadamente, viene hacia ti y, al ir a chocar con la boca abierta, se deshace en puntos de luz que se separan»):
        ~1.100 puntos de luz (una sola llamada, Points aditivos con parpadeo) colgados de 84 articulaciones que siguen la cabeza: contorno del cuerpo en anillos, cresta, cuatro patas con garras, bigotes, cuernos, ojos, dientes y aleta de cola.
        Cabeza(t) es una función pura del reloj: da vueltas al globo de la plaza (fase A) y, en tL, se lanza contra el viajero (fase B, 6,5 s) serpenteando; en tB se deshace: cada dron sale despedido con su velocidad y se apaga. ---------- */
-    const DRN = (() => { const NJ = 96, DU = 1.05, SC = 1.9, rr = semilla(20261213), cW = [1, .9, .58], cR = [1, .16, .2], cM = [1, .22, .72], cB = [.55, .85, 1], cK = [1, 1, 1];
+    const DRN = (() => { const NJ = 96, DU = 1.9, SC = 4.2, rr = semilla(20261213), cW = [1, .9, .58], cR = [1, .16, .2], cM = [1, .22, .72], cB = [.55, .85, 1], cK = [1, 1, 1];
       const rad = k => k < .22 ? 1.05 + (k / .22) * 1.25 : 2.3 * (1 - Math.pow((k - .22) / .78, 1.35) * .86), P = [];
       const pt = (j, a, b, c, col, sz, rol) => P.push({ j, a, b, c, col, sz, rol: rol || 0, ph: rr() });
       for (let j = 2; j < NJ; j++) { const k = j / NJ, r = rad(k); for (let i = 0; i < 10; i++) { const an = i * Math.PI / 5 + (j % 2) * Math.PI / 10, sn = Math.sin(an); pt(j, Math.cos(an) * r, sn * r * .85, 0, Math.abs(sn) > .8 ? cR : cW, .5 * (1 - .45 * k)); }
@@ -649,15 +649,21 @@ void main(){ vec3 n=normalize(vNw); float fr=pow(1.-abs(dot(normalize(vW-uCam),n
       const N = P.length, jA = new Float32Array(N), oA = new Float32Array(N * 3), rolA = new Uint8Array(N), cA = new Float32Array(N * 3), sA = new Float32Array(N), pA = new Float32Array(N), vA = new Float32Array(N * 3), pos = new Float32Array(N * 3);
       P.forEach((q, i) => { jA[i] = q.j; oA.set([q.a, q.b, q.c], i * 3); rolA[i] = q.rol; cA.set(q.col, i * 3); sA[i] = q.sz; pA[i] = q.ph; const a = rr() * TAU, c2 = rr() * 2 - 1, s2 = Math.sqrt(1 - c2 * c2), sp = 5 + rr() * 17; vA.set([Math.cos(a) * s2 * sp, c2 * sp * .8 + 2, Math.sin(a) * s2 * sp], i * 3); });
       const G = new T.BufferGeometry(); G.setAttribute('position', new T.BufferAttribute(pos, 3).setUsage(T.DynamicDrawUsage)); G.setAttribute('aCo', new T.BufferAttribute(cA, 3)); G.setAttribute('aT', new T.BufferAttribute(sA, 1)); G.setAttribute('aPp', new T.BufferAttribute(pA, 1));
-      const uPxD = { value: 800 }, uDis = { value: -1 };
-      const M = new T.Points(G, sombra(`attribute float aT; attribute vec3 aCo; attribute float aPp; uniform float uPx; uniform float uDis; varying vec3 vCo;
-void main(){ gl_Position=coloca(vec4(position,1.)); float tw=.72+.28*sin(uT*8.+aPp*40.); float fd=1.-smoothstep(1.4+aPp*1.2,3.2+aPp*1.2,uDis)*step(0.,uDis); vCo=aCo*tw*fd; gl_PointSize=min(aT*uPx*2.8/max(vD,1.)*(1.+.5*step(0.,uDis)*(1.-fd)),uPx*.03); }`,
-        `varying vec3 vCo; void main(){ float r=length(gl_PointCoord-.5)*2.; float a=smoothstep(1.,.45,r)*.9+.9*pow(max(1.-r*2.,0.),2.); gl_FragColor=vec4(vCo*a*1.15*(1.-nbF(vD)*.35),1.); }`, { suma: true, u: { uPx: uPxD, uDis } })); M.frustumCulled = false; M.renderOrder = 4; M.visible = false; CIU.add(M);
+      const uPxD = { value: 800 }, uDis = { value: -1 }, uCol = { value: .85 }, uApp = { value: 0 };
+      const M = new T.Points(G, sombra(`attribute float aT; attribute vec3 aCo; attribute float aPp; uniform float uPx; uniform float uDis; uniform float uCol; uniform float uApp; varying vec3 vCo;
+void main(){ gl_Position=coloca(vec4(position,1.)); float tw=.72+.28*sin(uT*8.+aPp*40.); vec3 ne=pow(.5+.5*cos(6.2832*(aPp*1.7+vec3(0.,.33,.67)+uT*.04)),vec3(2.4))*1.1+.05; vCo=mix(aCo,ne,uCol)*tw*uApp; gl_PointSize=uApp*min(max(aT*uPx*3.4/max(vD,1.)*(1.+.35*step(0.,uDis)),uCol*(1.-step(0.,uDis))*uPx*.012*(.7+aT)),uPx*.03); }`,
+        `varying vec3 vCo; void main(){ float r=length(gl_PointCoord-.5)*2.; float a=smoothstep(1.,.5,r)*1.1+.9*pow(max(1.-r*2.,0.),2.); gl_FragColor=vec4(vCo*a*1.35*(1.-nbF(vD)*.35),1.); }`, { suma: true, u: { uPx: uPxD, uDis, uCol, uApp } })); M.frustumCulled = false; M.renderOrder = 4; M.visible = false; CIU.add(M);
       /* cabeza (función pura del reloj) */
       /* cabeza: el mismo circuito de siempre (dCur: da vueltas al globo de la plaza y baja a la avenida a 23 m/s); en los últimos 4 s se desvía hacia un punto 12 m delante del viajero y rompe en tBr */
-      const tL = R.tDe(R.sK('pica')), tA = dT0 - 1.6, tBr = dT0 + 2.4, rp = V3(0, 0, 0), tmp = V3(0, 0, 0);
-      const cabeza = (tq, o) => { dCam(dU0 + (Math.min(tq, tBr) - dT0) * 23 / dLen, o); if (tq > tA) { const w = Math.pow(cl((tq - tA) / (tBr - tA), 0, 1), 1.6); R.en(R.sDe(Math.min(tq, tBr)) + 12, 0, 2.2, rp); o.lerp(rp, w); } return o; };
-      const TB = tBr - tL;
+      /* v52.20 · MONTAJE (Josep 13-12: «va haciendo varias formas… se ve cómo zigzaguea el dragón y, justo en la curva, se nos viene de frente y se separa en drones que se siguen viendo con bombillas de colores y desaparecen en el infinito»):
+         3 formas en el cielo delante de ti (esfera, doble hélice, cubo; 3,1 s cada una, con 0,9 s de transformación) → los mismos puntos forman el dragón, que zigzaguea hacia ti → rompe 4,4 s antes del club y los drones salen despedidos en colores, alejándose por delante hasta perderse. */
+      const tBr = R.tK('club') - 4.4, tD = tBr - 5.6, tL = tD - 9.3, TB = tBr - tL, DS = 3.1, MOR = .9, vcw = 32, tmp = V3(0, 0, 0), cC = V3(0, 0, 0), fwB = V3(0, 0, 0), sRb = R.sDe(tBr), sm = (a, b, x) => { const u = cl((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+      { const i0 = Math.floor(sRb / R.ds) % R.N; fwB.copy(R.F[i0]); fwB.y *= .3; fwB.normalize(); }
+      const cabeza = (tq, o) => { const w = cl((tq - tD) / (tBr - tD), 0, 1), ww = Math.pow(1 - w, .8), q = Math.min(tq, tBr); R.en(sRb + 12 + vcw * (tBr - q), 46 * ww * Math.sin(3.4 * (q - tD)) + 3 * Math.sin(q * 2), 0, o); R.en(R.sDe(q), 0, 0, tmp); o.y = tmp.y + 2 + 70 * Math.pow(Math.min(1, (1 - w) / .42), 1.6) + 14 * ww * Math.sin(2.5 * (q - tD) + 1); return o; };
+      const FS = [new Float32Array(N * 3), new Float32Array(N * 3), new Float32Array(N * 3)], hh = (i, k) => (Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1;
+      for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), ph = i * 2.399963; FS[0].set([Math.cos(ph) * r * 55, y * 55, Math.sin(ph) * r * 55], i * 3);
+        const tt2 = i / N, an = tt2 * 22 + (i % 2) * Math.PI, rung = i % 7 === 0, f = Math.abs(hh(i, 1)), rr3 = rung ? 28 * (1 - 2 * f) : 28, an2 = rung ? tt2 * 22 : an; FS[1].set([Math.cos(an2) * rr3, (tt2 - .5) * 130, Math.sin(an2) * rr3], i * 3);
+        const fc = i % 6, a = (((i * .6180339) % 1) * 2 - 1) * 40, b = (((i * .7548776) % 1) * 2 - 1) * 40, H = 40, q = [[H, a, b], [-H, a, b], [a, H, b], [a, -H, b], [a, b, H], [a, b, -H]][fc], cy = Math.cos(.6), sy = Math.sin(.6); FS[2].set([q[0], q[1] * cy - q[2] * sy, q[1] * sy + q[2] * cy], i * 3); }
       const J = Array.from({ length: NJ }, () => V3(0, 0, 0)), TG = Array.from({ length: NJ }, () => V3(0, 0, 1)), RT = Array.from({ length: NJ }, () => V3(1, 0, 0)), UPJ = Array.from({ length: NJ }, () => V3(0, 1, 0)), raw = Array.from({ length: 150 }, () => V3(0, 0, 0)), up0 = V3(0, 1, 0), tl = V3(0, 0, 0);
       const postura = tq => { for (let i = 0; i < raw.length; i++) cabeza(tq - i * .04, raw[i]);
         let ac = 0, k = 1; J[0].copy(raw[0]); for (let i = 1; i < raw.length && k < NJ; i++) { const d = raw[i].distanceTo(raw[i - 1]); if (d < 1e-4) continue; let f0 = 0; while (k < NJ && ac + d - f0 * 0 >= k * DU) { const f = (k * DU - ac) / d; J[k].copy(raw[i - 1]).lerp(raw[i], f); k++; } ac += d; }
@@ -668,14 +674,20 @@ void main(){ gl_Position=coloca(vec4(position,1.)); float tw=.72+.28*sin(uT*8.+a
         for (let i = 0; i < NJ; i++) { const a = Math.max(0, i - 1), b = Math.min(NJ - 1, i + 1); tl.copy(J[a]).sub(J[b]); if (tl.lengthSq() < 1e-6) tl.copy(TG[i]); tl.normalize(); TG[i].copy(tl); RT[i].crossVectors(tl, up0); if (RT[i].lengthSq() < 1e-4) RT[i].set(1, 0, 0); RT[i].normalize(); UPJ[i].crossVectors(RT[i], tl).normalize(); } };
       let snap = null; const vBr = V3(0, 0, 0), h1 = V3(0, 0, 0), h2 = V3(0, 0, 0);
       return { M, tL, tBr, get tB() { return tBr; },
-        pinta(tq, t, vis) { M.visible = !!vis; if (!vis) return; uPxD.value = uPx.value; const dis = tq - tBr; uDis.value = dis > 0 ? dis : -1;
+        pinta(tq, t, vis) { M.visible = !!vis; if (!vis) return cC; uPxD.value = uPx.value; const dis = tq - tBr; uDis.value = dis > 0 ? dis : -1; uApp.value = sm(tL, tL + .9, tq);
+          const b = sm(tD - MOR, tD, tq); uCol.value = dis > 0 ? .85 * (1 - b) + sm(tBr, tBr + .5, tq) * (1 - .85 * (1 - b)) : .85 * (1 - b);
+          const seg = Math.min(2, Math.max(0, Math.floor((tq - tL) / DS))), u = tq - tL - seg * DS, fm = seg > 0 ? sm(0, MOR, u) : 1, A0 = FS[seg > 0 ? seg - 1 : 0], A1 = FS[seg], ang = .5 * (tq - tL), ca2 = Math.cos(ang), sa2 = Math.sin(ang);
+          { const sq2 = R.sDe(Math.min(tq, tBr)), i0 = Math.floor(sq2 / R.ds) % R.N, F0 = R.F[i0], hl = Math.hypot(F0.x, F0.z) || 1; R.en(sq2, 0, 0, tmp); cC.set(tmp.x + F0.x / hl * 230, tmp.y + 46, tmp.z + F0.z / hl * 230); }
           if (dis > 0 && !snap) { postura(tBr); snap = J.map(v => v.clone()); cabeza(tBr, h1); cabeza(tBr - .1, h2); vBr.copy(h1).sub(h2).multiplyScalar(10); snap.TG = TG.map(v => v.clone()); snap.RT = RT.map(v => v.clone()); snap.UP = UPJ.map(v => v.clone()); }
-          if (dis > 0) { J.forEach((v, i) => v.copy(snap[i])); TG.forEach((v, i) => v.copy(snap.TG[i])); RT.forEach((v, i) => v.copy(snap.RT[i])); UPJ.forEach((v, i) => v.copy(snap.UP[i])); } else postura(tq);
-          const ab = cl((tq - (tBr - 2.2)) / 1.9, 0, 1), ca = Math.cos(ab * .75), sa = Math.sin(ab * .75), e = dis > 0 ? (1 - Math.exp(-1.9 * dis)) / 1.9 : 0, fl = dis > 0 ? Math.exp(-.8 * dis) : 0;
-          for (let i = 0; i < N; i++) { const j = jA[i], a0 = oA[i * 3], b0 = oA[i * 3 + 1], c0 = oA[i * 3 + 2]; let a = a0 * SC, b = b0 * SC, c = c0 * SC; if (rolA[i] === 1) { b = (b0 * ca - c0 * sa) * SC; c = (c0 * ca + b0 * sa) * SC; } else if (rolA[i] === 2) a = (a0 + Math.sin(tq * 3.2 + i) * .25 * (Math.abs(a0) / 3)) * SC;
-            const Jv = J[j], Rt = RT[j], Up = UPJ[j], Tg = TG[j]; let x = Jv.x + Rt.x * a + Up.x * b + Tg.x * c, y = Jv.y + Rt.y * a + Up.y * b + Tg.y * c, z = Jv.z + Rt.z * a + Up.z * b + Tg.z * c;
-            if (dis > 0) { x += vA[i * 3] * e + vBr.x * dis * fl; y += vA[i * 3 + 1] * e + vBr.y * dis * fl - 1.2 * dis * dis; z += vA[i * 3 + 2] * e + vBr.z * dis * fl; } pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }
-          G.attributes.position.needsUpdate = true; return J[0]; } }; })();
+          if (dis > 0) { J.forEach((v, i) => v.copy(snap[i])); TG.forEach((v, i) => v.copy(snap.TG[i])); RT.forEach((v, i) => v.copy(snap.RT[i])); UPJ.forEach((v, i) => v.copy(snap.UP[i])); } else if (b > 0) postura(tq);
+          const ab = cl((tq - (tBr - 2.2)) / 1.9, 0, 1), cb = Math.cos(ab * .75), sb = Math.sin(ab * .75), dd = dis > 0 ? dis : 0, k3 = dd - (1 - Math.exp(-3 * dd)) / 3;
+          for (let i = 0; i < N; i++) { let x, y, z;
+            if (b < 1) { const lx = A0[i * 3] + (A1[i * 3] - A0[i * 3]) * fm, ly = A0[i * 3 + 1] + (A1[i * 3 + 1] - A0[i * 3 + 1]) * fm, lz = A0[i * 3 + 2] + (A1[i * 3 + 2] - A0[i * 3 + 2]) * fm; x = cC.x + lx * ca2 + lz * sa2; y = cC.y + ly; z = cC.z - lx * sa2 + lz * ca2; }
+            if (b > 0) { const j = jA[i], a0 = oA[i * 3], b0 = oA[i * 3 + 1], c0 = oA[i * 3 + 2]; let a = a0 * SC, bb = b0 * SC, c = c0 * SC; if (rolA[i] === 1) { bb = (b0 * cb - c0 * sb) * SC; c = (c0 * cb + b0 * sb) * SC; } else if (rolA[i] === 2) a = (a0 + Math.sin(tq * 3.2 + i) * .25 * (Math.abs(a0) / 3)) * SC;
+              const Jv = J[j], Rt = RT[j], Up = UPJ[j], Tg = TG[j], px = Jv.x + Rt.x * a + Up.x * bb + Tg.x * c, py = Jv.y + Rt.y * a + Up.y * bb + Tg.y * c, pz = Jv.z + Rt.z * a + Up.z * bb + Tg.z * c; if (b >= 1) { x = px; y = py; z = pz; } else { x += (px - x) * b; y += (py - y) * b; z += (pz - z) * b; } }
+            if (dis > 0) { const h = pA[i], h3 = (h * 7.3) % 1, ax = vA[i * 3] * .6 + vBr.x * .5, ay = vA[i * 3 + 1] * .6 + vBr.y * .5, az = vA[i * 3 + 2] * .6 + vBr.z * .5, sp = 70 + 50 * h, bx = fwB.x * sp * .55, by = fwB.y * sp * .3 + 30 + h3 * 55, bz = fwB.z * sp * .55; x += ax * dd + (bx - ax) * k3; y += ay * dd + (by - ay) * k3; z += az * dd + (bz - az) * k3; }
+            pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }
+          G.attributes.position.needsUpdate = true; return b > .5 ? J[0] : cC; } }; })();
 
     const AND = [], androide = (x, y, z, ry, pose, o) => { const a = Object.assign({ x, y, z, ry: ry || 0, pose: pose || 'quieto', e: 1, f: rnd() * 9, v: Math.floor(rnd() * 4), c: TINTES[Math.floor(rnd() * TINTES.length)], gira: 0, mira: 1 }, o || {}); a.col = new T.Color(a.c); AND.push(a); return a; };
     /* ---------- robots: cuerpo que flota, cabeza con visera de luz y dos brazos que saludan ---------- */
@@ -1358,7 +1370,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
         /* el dron curioso */
         { const d = tt - tCur, on = d > 0 && d < 15; CUR.visible = on; if (on) { const en = ss(0, 2.2, d), fu = ss(12.2, 15, d); CUR.position.set(mz(7, 1.7, en) + fu * 5 + Math.sin(t * 1.7) * .22, mz(5, .3, en) + fu * 9 + Math.sin(t * 2.3) * .14, mz(-16, -3.4, en) - fu * 14 + Math.sin(t * 1.1) * .3); CUR.lookAt(0, 0, 0); CUR.rotateY(Math.PI); CUR.rotateZ(Math.sin(t * 3) * .12); } }
         /* el dragón */
-        { const on = CIU.visible && s > R.sK('pica') && s < R.sK('mercado') + 60; const dv = on && tt > DRN.tL - .2 && tt < DRN.tB + 5.2, hd = DRN.pinta(tt, t, dv); if (dv) { if (tt < DRN.tB + .6) luz(hd.x, hd.y, hd.z, 14, 1, .6, .3); const dd = hd.distanceTo(posV), kk = cl(1 - dd / 280, 0, 1); if (SN && corre) { SN.dron(tt < DRN.tB + 4 ? kk * kk : 0, cl(v4.copy(hd).sub(posV).dot(sd) / Math.max(30, dd), -1, 1)); if (!drRomp && tt > DRN.tB - .5 && tt < DRN.tB + 2) { drRomp = 1; SN.rompe(); } else if (tt < DRN.tB - 3) drRomp = 0; } } else if (SN) SN.dron(0, 0); GLOBO.position.y = 34 + Math.sin(t * .7) * .8; }
+        { const on = CIU.visible && s > R.sK('boca') && s < R.sK('mercado') + 60; const dv = on && tt > DRN.tL - .2 && tt < DRN.tB + 7.5, hd = DRN.pinta(tt, t, dv); if (dv) { if (tt < DRN.tB + .6 && tt > DRN.tB - 1.5) luz(hd.x, hd.y, hd.z, 14, 1, .6, .3); const dd = hd.distanceTo(posV), kk = cl(1 - dd / 280, 0, 1); if (SN && corre) { SN.dron(tt < DRN.tB + 4 ? kk * kk : 0, cl(v4.copy(hd).sub(posV).dot(sd) / Math.max(30, dd), -1, 1)); if (!drRomp && tt > DRN.tB - .5 && tt < DRN.tB + 2) { drRomp = 1; SN.rompe(); } else if (tt < DRN.tB - 3) drRomp = 0; } } else if (SN) SN.dron(0, 0); GLOBO.position.y = 34 + Math.sin(t * .7) * .8; }
         /* robots: los que tienes cerca te miran y saludan; en la estación, fiesta al salir y al volver */
         { const fiesta = tt < tL + 2 || tt > tFre; let toca = false; for (let k = 0, nR = MOD.and ? 0 : ROB.length; k < nR; k++) { const r = ROB[k], dx = posV.x - r.x, dz = posV.z - r.z; if (dx * dx + dz * dz > 75 * 75 && r.ya) continue; r.ya = 1; toca = true; const e = r.e, bote = r.modo === 'baila' ? Math.abs(Math.sin(t * 4 + r.f)) * .14 : r.modo === 'fiesta' && fiesta ? Math.abs(Math.sin(t * 6 + r.f)) * .2 : Math.sin(t * 2 + r.f) * .05;
             const ob = Math.atan2(dx, dz) + (r.modo === 'baila' ? Math.sin(t * 2 + r.f) * .7 : 0); let da = ob - r.ry; da = Math.atan2(Math.sin(da), Math.cos(da)); r.ry += da * Math.min(1, dt * 4 + (dt ? 0 : 1)); const cy = Math.cos(r.ry), sy = Math.sin(r.ry), y = r.y + bote * e;
