@@ -31,7 +31,7 @@
     wildwaters: { r: .09, env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
     cybertrip: { r: .31, env: [0x08021c, 0x5a1a8a, 0x05000f, 0x38e6ff], env2: 0xff2d95 },
     mevisky: { r: .15, env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] },
-    shrinkrally: { r: .54, env: [0x9fc4e8, 0xfff0d8, 0x6b5a48, 0xfff4e0] },
+    shrinkrally: { r: .54, fila2: .80, env: [0x9fc4e8, 0xfff0d8, 0x6b5a48, 0xfff4e0] },
     holidayworld: { r: .11, env: [0x140a26, 0x4a1f5c, 0x0a0610, 0xff9a3c], env2: 0x7a3cff }
   };
   const lib = (raiz, src, ya) => ya() ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });

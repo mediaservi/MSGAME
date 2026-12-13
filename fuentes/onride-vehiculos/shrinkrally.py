@@ -11,6 +11,7 @@ from lib import *
 from lib import _sel
 
 TAG = 'shrinkrally'
+ANC2 = []
 RZ = -2.1                          # camino (ojos a 2,1 m del suelo)
 R = .54; WW = .70; WX = 1.05       # neumático: radio, ancho, centro en x
 AY = [1.09, -.95]                  # ejes (delante, detrás)
@@ -21,6 +22,7 @@ ZC = -.38                          # línea de cintura (puertas y caja)
 YF = 1.41; YR = -1.42              # morro y compuerta
 MX = .58                           # muelles: x
 LM = .79                           # largo del muelle (lo usa onride-vehiculos.js)
+F2 = .80                           # 2.ª fila: 0,80 m detrás de la 1.ª (INFO.shrinkrally.fila2 en onride-vehiculos.js)
 ZT = AZ + .03 + LM                 # apoyo alto del muelle
 WELL = [(1.09, .53, 1.40, -.60), (-.95, -1.24, -.40, -.56)]   # pasos de rueda: (centro, y0, y1, techo del hueco)
 random.seed(7)
@@ -147,7 +149,7 @@ def carroceria(car, liner, int_):
         md = body.modifiers.new('b', 'BOOLEAN'); md.operation = op_; md.object = o; md.solver = 'EXACT'; md.material_mode = 'TRANSFER'
         _sel([body]); bpy.ops.object.modifier_apply(modifier=md.name)
     boole(cutter(1.36, .98, 1.2, (0, -.07, -.84 + .6), int_, .03, 'hab'), 'DIFFERENCE')      # habitáculo abierto
-    boole(cutter(1.36, .72, 1.2, (0, -1.00, -.80 + .6), int_, .03, 'caja'), 'DIFFERENCE')     # caja abierta
+    boole(cutter(1.36, .86, 1.2, (0, -.93, -.84 + .6), int_, .03, 'caja'), 'DIFFERENCE')     # caja abierta
     for sx in (-1, 1): boole(cutter(.30, .92, .44, (sx * .59, -.82, -.94 + .22), int_, .1, 'tina'), 'UNION')   # bañeras de las ruedas traseras
     for (c, y0, y1, top) in WELL:                                                             # pasos de rueda de x = ±0,48 hacia fuera
         for sx in (-1, 1):
@@ -216,7 +218,7 @@ def rueda(sx, y, nm, goma, llanta, nar, oscu):
         for row in (-1, 1):
             aa = a + (PI / K if row > 0 else 0); rr_ = R * .975 + .006
             eu = (Euler((aa - PI / 2, 0, 0)).to_matrix() @ Euler((0, 0, row * .50)).to_matrix()).to_euler('XYZ')   # chevron en el plano de la banda
-            box(wd * .40, .085, .032, (x + row * wd * .20, y + rr_ * math.cos(aa), AZ + rr_ * math.sin(aa)), tuple(eu), goma, bev=.010, seg=1, name='taco', part=nm, w=.55)
+            box(wd * .40, .085, .032, (x + row * wd * .20, y + rr_ * math.cos(aa), AZ + rr_ * math.sin(aa)), tuple(eu), goma, bev=0, name='taco', part=nm, w=.55)
             rs = R * .90
             box(.04, .11, .045, (x + row * wd * .47, y + rs * math.cos(aa), AZ + rs * math.sin(aa)), (aa - PI / 2, 0, 0), goma, bev=0, name='taco_h', part=nm, w=.5)
     for k in range(26):   # letras del flanco
@@ -234,7 +236,7 @@ def rueda(sx, y, nm, goma, llanta, nar, oscu):
     cyl(.05, .04, (x + sx * wd * .45, y, AZ), (0, PI / 2, 0), nar, n=16, bev=.012, name='tapa', part=nm, w=1.1)
     for k in range(6):
         a = 2 * PI * k / 6
-        cyl(.02, .03, (x + sx * wd * .44, y + .085 * math.cos(a), AZ + .085 * math.sin(a)), (0, PI / 2, 0), nar, n=6, bev=.004, name='tuerca', part=nm, w=1.0)
+        cyl(.02, .03, (x + sx * wd * .44, y + .085 * math.cos(a), AZ + .085 * math.sin(a)), (0, PI / 2, 0), nar, n=6, bev=0, name='tuerca', part=nm, w=1.0)
 
 
 def build():
@@ -324,8 +326,8 @@ def build():
         cyl(.05, .34, (sx * .45, YR - .01, -1.09), (PI / 2, 0, 0), cromo, n=14, bev=.006, name='escape', w=.7)
         cyl(.038, .02, (sx * .45, YR - .18, -1.09), (PI / 2, 0, 0), negro, n=10, bev=0, name='escape_b', w=.6)
     # suelo de la caja: chapa estriada
-    box(1.36, .70, .02, (0, -1.00, -.795), mat=chapa, bev=.004, name='caja_suelo', w=.8)
-    for k in range(7): box(.03, .68, .02, (-.42 + .14 * k, -1.00, -.78), mat=chapa, bev=.008, name='estria', w=.8)
+    box(1.36, .80, .02, (0, -.95, -.835), mat=chapa, bev=.004, name='caja_suelo', w=.8)
+    for k in range(7): box(.03, .78, .02, (-.42 + .14 * k, -.95, -.82), mat=chapa, bev=.008, name='estria', w=.8)
     # ---------------- habitáculo: suelo, salpicadero, asientos, volante (conduce Mevi, a la izquierda) y asidero del viajero
     box(1.36, .98, .02, (0, -.07, -.835), mat=oscu, bev=.004, name='suelo_cab', w=.9)
     box(1.36, .16, .14, (0, .40, -.42), (-.25, 0, 0), asi2, bev=.03, name='salpicadero', w=1.4)
@@ -338,9 +340,20 @@ def build():
         cushion(.44, .44, .10, (sx, -.12, -.74), mat=asi, r=.045, name='asiento', w=1.3)
         cushion(.46, .10, .56, (sx, -.36, -.46), (.12, 0, 0), mat=asi, r=.04, name='respaldo', w=1.3)
         for s2 in (-1, 1): box(.08, .40, .32, (sx + s2 * .22, -.18, -.58), (.05, 0, 0), mat=asi, bev=.03, seg=2, name='oreja', w=1.2)
-        cushion(.28, .09, .18, (sx, -.41, -.10), (.12, 0, 0), mat=asi2, r=.03, name='reposacabezas', w=1.1)
+        cushion(.28, .09, .16, (sx, -.405, -.15), (.12, 0, 0), mat=asi2, r=.03, name='reposacabezas', w=1.1)
         for s2 in (-1, 1): box(.06, .03, .5, (sx + s2 * .1, -.31, -.43), (.12, 0, 0), oscu, bev=.01, name='arnes', w=1.1)
     alza(-.27, -.05, -.69, tur, acero, hoop=False)
+    for sx in (.27, -.27):
+        pipe([(sx - .12, -.42, -.25), (sx - .12, -.48, -.25), (sx + .12, -.48, -.25), (sx + .12, -.42, -.25)], .014, .03, cromo, n=8, fn=5, name='asidero_f2', w=1.2)
+        cushion(.38, .42, .10, (sx, -.12 - F2, -.74), mat=asi, r=.045, name='asiento2', w=1.1)
+        cushion(.40, .10, .52, (sx, -.36 - F2, -.48), (.12, 0, 0), mat=asi, r=.04, name='respaldo2', w=1.1)
+        for s2 in (-1, 1): box(.05, .36, .28, (sx + s2 * .155, -.18 - F2, -.60), (.05, 0, 0), mat=asi, bev=.02, seg=2, name='oreja2', w=1.0)
+        cushion(.26, .09, .16, (sx, -.41 - F2, -.13), (.12, 0, 0), mat=asi2, r=.03, name='reposacabezas2', w=1.0)
+        for s2 in (-1, 1): box(.05, .03, .46, (sx + s2 * .09, -.31 - F2, -.45), (.12, 0, 0), oscu, bev=.01, name='arnes2', w=1.0)
+    a0, a1 = ANC[0], ANC[1]
+    _, G2 = alza(-.27, -.05 - F2, -.69, tur, acero, hoop=True)
+    ANC[0], ANC[1] = a0, a1
+    ANC2.extend([(.27, -.48 + F2, -.25), (G2[0], G2[1] + F2, G2[2])])   # agarre2 / agarre_mevi2, medidos desde el ojo de la 2.ª fila
     VZ, VY, VA = -.52, .15, -1.15
     torus(.13, .016, (-.27, VY, VZ), (VA, 0, 0), negro, n=30, m=8, name='volante', w=1.4)
     for k in range(3):
@@ -363,12 +376,12 @@ def build():
         tb([(xi, -.46, ZTOP), (xo, -.48, ZP)])                                           # arco principal
         tb([(xi * .97, -.34, ZTOP - .02), (xo, -.36, ZP)], tur, r=.028)                  # poste turquesa
         tb([(xi, -.46, ZTOP), (xi * .98, -.85, -.02), (xo, -1.20, ZP)], rad=.4)          # tirante trasero hasta la caja
-        for yy, zz in ((.44, ZP + .045), (-.48, ZC + .012), (-1.20, ZC + .012)): cyl(.06, .03, (xo, yy, zz), (0, 0, 0), acero, n=12, bev=.005, name='jaula_pie', w=.9)
+        for yy, zz in ((.44, ZP + .045), (-.48, ZC + .012), (-1.20, ZC + .012)): cyl(.06, .03, (xo, yy, zz), (0, 0, 0), acero, n=12, bev=0, name='jaula_pie', w=.9)
     tb([(-.67, .20, ZTOP), (.67, .20, ZTOP)])
     tb([(-.67, -.46, ZTOP), (.67, -.46, ZTOP)])
     tb([(-.67, -.08, ZTOP), (.67, -.08, ZTOP)], r=.03)
-    tb([(-.655, -.85, -.02), (.655, -.85, -.02)], r=.03)
-    tb([(-.69, -.47, -.12), (.69, -.47, -.12)], r=.03)
+    tb([(-.715, -1.31, ZC + .03), (.715, -1.31, ZC + .03)], r=.03)          # sobre el borde trasero de la caja, detrás de los respaldos de la 2.ª fila
+    tb([(-.71, -.47, -.35), (.71, -.47, -.35)], r=.03)          # bajo: no tapa la vista desde la 2.ª fila
     # ---------------- bastidor, cubrecárter y transmisión
     for sx in (-1, 1): box(.09, 2.7, .14, (sx * .40, .03, -1.02), mat=oscu, bev=.015, name='larguero', w=.4)
     for y in (1.2, .4, -.5, -1.2): box(.86, .08, .08, (0, y, -1.02), mat=oscu, bev=.01, name='travesano', w=.4)
@@ -398,8 +411,8 @@ def build():
                 t = k / 70; a = t * 2 * PI * turns
                 pts.append(Vector((sx * MX + math.cos(a) * .095, y + math.sin(a) * .095, z0 + t * (z1 - z0))))
             tube(pts, .024, muelle, n=6, name='muelle', part=mu, w=.8)
-            cyl(.048, .04, (sx * MX, y, z1 + .01), (0, 0, 0), cromo, n=12, bev=.006, name='plato', part=mu, w=.7)
-            cyl(.048, .04, (sx * MX, y, z0 - .01), (0, 0, 0), rojoam, n=12, bev=.006, name='plato', part=mu, w=.7)
+            cyl(.048, .04, (sx * MX, y, z1 + .01), (0, 0, 0), cromo, n=12, bev=0, name='plato', part=mu, w=.7)
+            cyl(.048, .04, (sx * MX, y, z0 - .01), (0, 0, 0), rojoam, n=12, bev=0, name='plato', part=mu, w=.7)
             cyl(.038, (z1 - z0) * .55, (sx * MX, y, z1 - (z1 - z0) * .27), (0, 0, 0), cromo, n=14, bev=.004, name='amortiguador', part=mu, w=.8)
             cyl(.02, (z1 - z0) * .5, (sx * MX, y, z0 + (z1 - z0) * .25), (0, 0, 0), cromo, n=10, bev=0, name='vastago', part=mu, w=.7)
             cyl(.03, .12, (sx * (MX - .07), y, z1 - .12), (0, 0, 0), rojoam, n=10, bev=.006, name='botella', part=mu, w=.7)
@@ -423,6 +436,7 @@ VISTAS = {
     'f5_salto': ((-4.4, 4.1, -.55), (0, .1, -1.0), 38),
     'f6_34b': ((-2.7, 5.1, -.15), (0, .2, -1.12), 38),
     'ojo': ((.27, -.02, 0), (.27, 1.5, -.75), 14),
+    'ojo2': ((.27, -.02 - F2, 0), (.27, 1.5 - F2, -.75), 14),
 }
 
 
@@ -450,6 +464,6 @@ if __name__ == '__main__':
         escena_prev(); fotos('prev_', samples=16, res=(640, 540), solo=solo)
     else:
         objs, glass = finalize(TAG, res=int(mode) if mode.isdigit() else 2048, pivots=piv, emis=True)
-        export(TAG, objs + glass, {'ojo': (.27, 0, 0), 'mevi': ANC[0], 'agarre_mevi': ANC[1], 'agarre': (.27, .30, -.26), 'foco_i': (-.49, 1.42, -.62), 'foco_d': (.49, 1.42, -.62)})
+        export(TAG, objs + glass, {'ojo': (.27, 0, 0), 'mevi': ANC[0], 'agarre_mevi': ANC[1], 'agarre': (.27, .30, -.26), 'foco_i': (-.49, 1.42, -.62), 'foco_d': (.49, 1.42, -.62), 'agarre2': ANC2[0], 'agarre_mevi2': ANC2[1]})
         bpy.ops.wm.save_as_mainfile(filepath=OUT + TAG + '.blend')
         escena_prev(); fotos('final_', samples=48, res=(900, 760))
