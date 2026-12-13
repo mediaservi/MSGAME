@@ -88,7 +88,7 @@ col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
       const MAR_F = `uniform sampler2D tAr2;uniform sampler2D tN;uniform vec3 uSol;uniform float uQuieta;varying vec3 vP;varying vec4 vF;varying vec3 vCam;
 ` + G_F + CIELO_F + `
 void main(){vec2 p=vP.xz;float dist=length(vP-vCam);vec2 n1=texture2D(tAr2,p*.045+uT*vec2(.014,.009)).xy,n2=texture2D(tAr2,p*.115-uT*vec2(.011,.017)).xy,n3=texture2D(tAr2,p*.011+uT*vec2(.004,-.003)).xy;
-vec2 g=((n1+n2)-1.)*.52/(1.+dist*.004)+(n3-.5)*.34;g*=mix(1.,.45,uQuieta);vec3 n=normalize(vec3(g.x,1.,g.y));vec3 v=normalize(vCam-vP);float fr=min(.03+.97*pow(1.-max(dot(n,v),0.),5.),.5);
+vec2 g=((n1+n2)-1.)*.52/(1.+dist*.004)+(n3-.5)*.34;g*=mix(1.,.45,uQuieta);g+=vec2(sin(p.x*.33+uT*1.1)+sin(p.y*.27-uT*.9)+sin((p.x+p.y)*.6+uT*1.7)*.5,sin(p.y*.31+uT*1.0)+sin(p.x*.23+uT*.7)+sin((p.x-p.y)*.55-uT*1.5)*.5)*.26/(1.+dist*.008)*(1.-uQuieta);   /* v52.68 · oleaje de fondo: de cerca el mar se veía plano */vec3 n=normalize(vec3(g.x,1.,g.y));vec3 v=normalize(vCam-vP);float fr=min(.03+.97*pow(1.-max(dot(n,v),0.),5.),.5);
 vec3 r=reflect(-v,n);r.y=abs(r.y)+.14;vec3 refl=cieloDe(normalize(r))*.8;
 float qi=length((p-vec2(30.,150.))/vec2(285.,205.));float bajo=mix(smoothstep(1.62,1.03,qi),.9,uQuieta);
 vec3 agua=mix(vec3(.008,.012,.06),vec3(.04,.15,.20),bajo*bajo)*1.4;agua=mix(agua,vec3(.11,.09,.10),pow(bajo,6.)*.5);
