@@ -1,9 +1,10 @@
 # MSGAME · historial de cambios
 
 ## v52.39
-- OnRide: cuenta atrás de Josep a doble velocidad, pre-estación de 7 s (antes 10), fundido del ¡YA! al salir y golpes de llegada recortados del mismo audio.
+- Sala 3D: se acabaron las carátulas repetidas en las estanterías (PALOTERAPIA, PUNTERÍA, CITY RUNNER, LA FORTUNA, MEVILAND y SHATEKI aparecen una sola vez). Los huecos pasan a los seis viajes de ONRIDE LAB (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD) con su carátula (juegos/caratulas/onride-<viaje>.webp) y pegatina BETA en los no aprobados (lista OR_APROB en index.html, la misma que APROBADO de onride.html: al aprobar uno, añadirlo en las dos). Al elegir una, el cartucho entra y el viaje se abre directo (?viaje=<id> en borradores/onride.html). Las baldas sobrantes quedan vacías (['-']).
 
 ## v52.38
+- OnRide: cuenta atrás de Josep a doble velocidad, pre-estación de 7 s (antes 10), fundido del ¡YA! al salir y golpes de llegada recortados del mismo audio.
 - OnRide: cuenta atrás de Josep a doble velocidad (golpes a 1,33 s, ¡YA! a los 4 s, fundido de 3 s a partir de 3 s después del ¡YA!); la pre-estación dura 7 s (antes 10) y las luces 3 · 2 · 1 siguen los golpes; golpes de llegada recortados del mismo audio.
 
 ## v52.37

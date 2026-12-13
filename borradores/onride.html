@@ -743,6 +743,8 @@ $('#selIdioma').onchange=e=>{L=e.target.value;LS.s('lang',L);traduce();lcd();};
 $('#bInfMenu').onclick=()=>{infinito=true;$('#bInf').setAttribute('aria-pressed','true');siguiente();};
 /* --- arranque --- */
 fetch('onride-atracciones.json?v=3').then(r=>r.json()).then(d=>{ATR=d.atracciones||[];traduce();}).catch(()=>{traduce();});
+/* v52.35 · ?viaje=<id>: desde una carátula de la sala de MSGAME se abre directo ese viaje (al salir, queda el menú de OnRide) */
+{const vj=qs.get('viaje');if(vj&&/^[a-z]+$/.test(vj)){let n=0;const abre1=()=>{const m=window.ORMUNDOS&&ORMUNDOS.lista.find(x=>x.id===vj);if(m&&window.ORXR&&ORXR.mundo)abreMundo(m);else if(++n<40)setTimeout(abre1,150);};setTimeout(abre1,60);}}
 if(ESPEJO){ponEspejo(true);}else if(!dispo||dispo==='gafas'||ES_QUEST)abreVer();else pintaVer();   /* v38.7 · ¿con qué lo vas a ver? · solo la primera vez o con gafas (hace falta el toque para entrar); después, con el botón de la cabecera */
 </script>
 </body>
