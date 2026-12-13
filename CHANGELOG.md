@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.63
+- **Comparte con tus amigos**: icono y texto en la lista de todos los juegos (uno por fila), en el menú de cada juego (hueco a la derecha del logo MSGAME) y en AJUSTES. Abre las opciones de compartir del móvil u ordenador (Web Share) y, si no las hay, copia el enlace con el aviso «Enlace copiado». El enlace usa las direcciones que ya existían (`?juego=…`) y añade `&lang=es|en|ca` con el idioma en que se juega; el texto sale en ese idioma. Juego e idioma salen de una tabla cerrada y una lista blanca (nada se copia de la dirección).
+
 ## v52.62
 - Sala 3D (Josep 13-12): estanterías TODAS llenas, sin huecos; se repiten juegos y salen variantes con su propia carátula (escenarios de PUNTERÍA, temas de PALOTERAPIA, viajes ONRIDE), sin repetir el mismo juego pegado; los títulos principales siguen en las dos primeras filas.
 - En main (integración 13-12): se mantienen retenidas en beta las voces nuevas de los concursos y de las fiestas de Cataluña de HOLIDAY WORLD, y se vuelven a fijar las versiones `?v` de `onride-mundos.js` y `onride-musica.js` (52.62) para que la caché no sirva copias viejas.
