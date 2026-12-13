@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.18', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.19', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => { const f = () => (s = (s * 16807) % 2147483647) / 2147483647; f.g = () => s; f.p = v => { s = v; }; return f; };   /* g/p: guardar y devolver el estado, para añadir cosas sin mover el azar del resto */
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -46,8 +46,7 @@
   /* última caída a la terminal */
   pon(0, 61, 112); pon(0, 47.6, 70); pon(0, EST_Y, 42, 'freno');
   /* velocidad deseada (m/s) en cada etiqueta; entre medias, lineal. La salida del tubo y la del club son lanzamientos */
-  const VEL = [['est', 3], ['puerta', 3.1], ['puerta+3', 29], ['boca', 29], ['pica', 12.5], ['avenida', 31], ['media', 26], ['club-26', 22], ['club', 7.6], ['clubFin', 7.6], ['clubFin+3', 26], ['plaza', 25], ['orbita', 17], ['plazaFin', 25],
-    ['bloque', 20], ['mercado', 16], ['taller', 10.5], ['giro', 12], ['portal', 21], ['salida', 21], ['bahia', 22], ['salto', 19], ['helice', 22], ['media2', 18], ['cima', 13], ['freno', 9], ['freno+34', 5], ['fin', .3]];
+  const VEL = [['est',3], ['puerta',3.1], ['puerta+3',36.2], ['boca',36.2], ['pica',15.6], ['avenida',38.8], ['media',32.5], ['club-26',22], ['club',7.6], ['clubFin',7.6], ['clubFin+3',32.5], ['plaza',31.2], ['orbita',21.2], ['plazaFin',31.2], ['bloque',25.0], ['mercado',20.0], ['taller',13.1], ['giro',15.0], ['portal',26.2], ['salida',26.2], ['bahia',27.5], ['salto',23.8], ['helice',27.5], ['media2',22.5], ['cima',16.2], ['freno',9], ['freno+34',5], ['fin',0.3]];
 
   function recorrido(T) { const cur = new T.CatmullRomCurve3(RUTA.map(p => new T.Vector3(p[0], p[1], p[2])), true, 'centripetal'); cur.arcLengthDivisions = 5000; const L = cur.getLength(), N = Math.round(L), ds = L / N, P = [], F = [];
     for (let i = 0; i < N; i++) P.push(cur.getPointAt(i / N));
@@ -770,7 +769,7 @@ void main(){ vL=position; vQ=aQ; float k=fract(aP.z-uT*aP.w); float an=aP.x+uT*.
     const ICo = inst(gCo, mSol, COCHES.length), cTmp = new T.Color(); COCHES.forEach((c, k) => ICo.setColorAt(k, cTmp.set(NEON[k % 7])));
     /* los que te acompañan en la bajada y los drones */
     const gDr = fusion(T, [[ES(.24, 10, 8), 0xc9cee0, 0], [B(1.1, .05, .09), 0x8088a0, 0, o => o.rotation.y = .785], [B(1.1, .05, .09), 0x8088a0, 0, o => o.rotation.y = -.785]].concat([[-1, -1], [1, -1], [-1, 1], [1, 1]].map(q => [CI(.2, .2, .03, 12), 0x22e6ff, .7, o => o.position.set(q[0] * .39, .05, q[1] * .39)])).concat([[ES(.1, 8, 6), 0xff3030, 1, o => o.position.set(0, -.04, -.22)]]));
-    const ND1 = 26, IDr = inst(gDr, mSol, ND1 + 9, W), DRON = Array.from({ length: ND1 }, (_, k) => ({ l: (rnd() - .5) * 5, h: -1 + rnd() * 3.6, f: rnd() * 9, k })), ICa = inst(gCo, mSol, 12, W); for (let k = 0; k < 12; k++) ICa.setColorAt(k, cTmp.set(NEON[[1, 0, 3, 2, 0, 1, 3, 6, 7, 2, 6, 7][k]]));   /* 0-3 escolta y cruce de la avenida; 4-9 los eventos de v50.6 */
+    const ND1 = 26, IDr = inst(gDr, mSol, ND1 + 9, W), DRON = Array.from({ length: ND1 }, (_, k) => ({ l: (rnd() - .5) * 5, h: -1 + rnd() * 3.6, f: rnd() * 9, k })), ICa = inst(gCo, mSol, 16, W); for (let k = 0; k < 12; k++) ICa.setColorAt(k, cTmp.set(NEON[[1, 0, 3, 2, 0, 1, 3, 6, 7, 2, 6, 7][k]]));   /* 0-3 escolta y cruce de la avenida; 4-9 los eventos de v50.6 */
     const sDr1 = R.sK('boca') + 6, sDr2 = R.sK('avenida') + 150, tDr2 = R.tDe(sDr2);
 
     /* ---------- modelos: androides articulados, aerocoches, tiburones, peces y gaviotas. Llegan después de montar; hasta entonces (o si fallan) queda lo sencillo ---------- */
@@ -1305,6 +1304,13 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
     ctrl.play();
 
     const mLk = new T.Matrix4(), mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), rz = new T.Matrix4(), pos = V3(0, 0, 0), posV = V3(0, 0, 0), fw = V3(0, 0, 0), sd = V3(0, 0, 0), up = V3(0, 0, 0), v3 = V3(0, 0, 0), v4 = V3(0, 0, 0), UPW = V3(0, 1, 0), bandas = V3(0, 0, 0);
+    /* ---------- v52.19 · lluvia de neón: 2.400 rayas que caen alrededor del viajero (una sola llamada; el vértice se enrolla en una caja de 70 m que sigue a la cámara) ---------- */
+    const RAIN = (() => { const n = 2400, pa = new Float32Array(n * 6), ae = new Float32Array(n * 2), rr2 = semilla(1213); for (let i = 0; i < n; i++) { const x = rr2() * 70, y = rr2() * 40, z = rr2() * 70; pa.set([x, y, z, x, y, z], i * 6); ae[i * 2] = 0; ae[i * 2 + 1] = 1; }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pa, 3)); g.setAttribute('aE', new T.BufferAttribute(ae, 1)); const uRd = { value: V3(0, -1.6, 0) };
+      const m = new T.LineSegments(g, sombra(`attribute float aE; uniform vec3 uCam; uniform vec3 uRd; varying float vA; void main(){ vec3 p=position; p.x=mod(p.x-uCam.x,70.)-35.+uCam.x; p.z=mod(p.z-uCam.z,70.)-35.+uCam.z; p.y=mod(p.y-uT*30.,40.)-10.+uCam.y; vA=1.-aE*.8; p-=aE*uRd; gl_Position=coloca(vec4(p,1.)); }`,
+        `varying float vA; void main(){ gl_FragColor=vec4(vec3(.5,.7,1.)*.32*vA*(1.-nbF(vD)*.5),1.); }`, { suma: true, u: { uCam, uRd } })); m.frustumCulled = false; m.renderOrder = 5; m.visible = false; W.add(m); return { m, uRd }; })();
+    /* v52.19 · persecución: tres patrulleros te siguen y disparan trazadoras; los disparos revientan fachadas por delante */
+    const POL = { sh: 0, ex: 0, on: false, o: V3(0, 0, 0), tg: V3(0, 0, 0), q: V3(0, 0, 0) };
     let drRomp = 0; const est = { s: 0, v: 0, ban: 0, i: 0 }; let tVap = 0, tFue = 0, tConf = 0, tChir = 3, vAnt = 0;
     function donde(t) { const s = R.sDe(t), f = cl(s / R.ds, 0, R.N - .001), i = Math.floor(f), j = (i + 1) % R.N, k = f - i; est.s = s; est.i = i; est.v = t <= CFG.espera || t >= R.tAc[R.N] ? 0 : mz(R.V[i], R.V[i + 1], k); est.ban = mz(R.ban[i], R.ban[j], k);
       pos.copy(R.P[i]).lerp(R.P[j], k); fw.copy(R.F[i]).lerp(R.F[j], k).normalize(); sd.crossVectors(fw, UPW).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); posV.copy(pos).addScaledVector(sd, OX); mt.setPosition(posV); }
@@ -1319,7 +1325,8 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
         /* la música mueve las luces; si no llegan las bandas, un pulso propio */
         if (Bm) bandas.set(Bm[0] || 0, Bm[1] || 0, Bm[2] || 0); else { const p = Math.exp(-((tt * 2.05) % 1) * 4); bandas.set(p * .8, .35 + .3 * Math.sin(tt * 3.1), .3 + .3 * Math.sin(tt * 5.3 + 1)); } UC.uB.value.lerp(bandas, Math.min(1, dt * 12 + (dt ? 0 : 1)));
         /* qué se ve en cada tramo */
-        const enTunel = s > sP + 16 && s < sSal - 12; CIU.visible = !enTunel; CIB.visible = s > sP - 170 && s < sSal + 120; UC.uNb.value = 1 + .35 * ss(R.sK('plazaFin'), R.sK('mercado'), s) * (1 - ss(R.sK('giro'), sP, s));
+        const enTunel = s > sP + 16 && s < sSal - 12; CIU.visible = !enTunel; CIB.visible = s > sP - 170 && s < sSal + 120; UC.uNb.value = 1.3 + .35 * ss(R.sK('plazaFin'), R.sK('mercado'), s) * (1 - ss(R.sK('giro'), sP, s));
+        { const lluvia = CIU.visible && !(s > sKin - 6 && s < sKout + 6) && !(s > sBin - 6 && s < sBout + 6) && tt > CFG.espera + 8; RAIN.m.visible = lluvia; if (lluvia) { const i0 = Math.floor(s / R.ds) % R.N, f1 = R.F[i0]; RAIN.uRd.value.set(-f1.x * est.v * .035, -1.6, -f1.z * est.v * .035); } }
         const dP = tt - tPin, dS = tt - tPout, dest = d => d < 0 ? Math.exp(d * 6) : Math.exp(-d * 2.4); velo.material.opacity = Math.min(.95, dest(dP) * .9 + dest(dS) * .95); velo.visible = velo.material.opacity > .01; uPor.value = 1 + .5 * Math.sin(t * 9);
         /* estación: cuenta atrás y lanzamiento */
         uLan.value = tt < tL + 7 ? ss(tL - .25, tL + .8, tt) : 0;
@@ -1335,6 +1342,13 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
         /* escolta en la bajada: cuatro coches que te adelantan y, al acabar, se van en formación en V (carriles propios, sin tocarse) y suben hasta perderse por el horizonte de la ciudad (v52.14) */
         { const sA = R.sK('boca') + 20, sB = R.sK('avenida') - 20, on = s > sA - 20 && s < sB + 340; ICa.visible = on; if (on) { const k0 = ss(sA, sA + 120, s), k1 = ss(sB - 70, sB + 40, s), k2 = ss(sB, sB + 330, s); for (let k = 0; k < 4; k++) { const rel = -26 + k0 * (38 + k * 11) + k1 * [0, 14, 28, 42][k] + k2 * (160 + k * 75) + Math.sin(t * .9 + k * 2) * 2.5 * (1 - k1), lat0 = [-5.4, 5.2, -6.3, 6.4][k], lat = lat0 + k1 * ([-8, 8, -16, 16][k] - lat0), dy = [1.2, -.6, 3.4, 2.4][k] + k1 * (8 + k * 5) + k2 * (45 + k * 28) + Math.sin(t * 1.3 + k) * .5, ii = Math.floor((((s + rel) / R.ds) % R.N + R.N) % R.N);
               R.en(s + rel, lat, dy, v3); pone(ICa, k, v3.x, v3.y, v3.z, R.rumbo(s + rel) - lat * k1 * .08, 1.3, 1.3, 1.3, Math.asin(cl(R.F[ii].y, -1, 1)) + k1 * .35, -lat * .03); R.en(s + rel - 3.2, lat, dy, v4); luz(v4.x, v4.y, v4.z, 2.6, 1, .12, .12); } ICa.instanceMatrix.needsUpdate = true; } }
+        /* v52.19 · persecución: tres patrulleros detrás de ti disparan trazadoras que pasan a tu lado y revientan las fachadas de delante (dos tramos: salida de la plaza y mercado→portal) */
+        { const on = CIU.visible && ((s > R.sK('plaza') + 10 && s < R.sK('bloque') - 25) || (s > R.sK('taller') - 30 && s < R.sK('portal') - 50)); if (on || POL.on) { if (on) ICa.visible = true; const i0 = Math.floor(s / R.ds) % R.N, F0 = R.F[i0];
+            for (let k = 0; k < 3; k++) { if (on) { const rel = -20 - k * 11 + Math.sin(t * .8 + k * 2.1) * 3, lat = [-3.2, 3.6, 0][k] + Math.sin(t * 1.1 + k) * 2.2, dy = [1.8, 2.6, 4.4][k] + Math.sin(t * 1.7 + k * 3) * .6, ii = Math.floor((((s + rel) / R.ds) % R.N + R.N) % R.N); R.en(s + rel, lat, dy, v3); pone(ICa, 12 + k, v3.x, v3.y, v3.z, R.rumbo(s + rel), 1.3, 1.3, 1.3, Math.asin(cl(R.F[ii].y, -1, 1)), -lat * .04); luz(v3.x, v3.y + 1, v3.z, 3, ((t * 6 + k) % 1) < .5 ? 1 : .1, .1, ((t * 6 + k) % 1) < .5 ? .1 : 1); } else pone(ICa, 12 + k, 0, -500, 0, 0, 0, 0, 0, 0, 0); }
+            ICa.instanceMatrix.needsUpdate = true; POL.on = on;
+            if (on && corre && (POL.sh += dt) > .17) { POL.sh = 0; const k = Math.floor(rnd() * 3); R.en(s - 18 - k * 11, [-3.2, 3.6, 0][k], [1.8, 2.6, 4.4][k] + 1, POL.o); POL.tg.copy(posV).addScaledVector(F0, 34 + rnd() * 14); POL.tg.x += (rnd() - .5) * 11; POL.tg.y += (rnd() - .3) * 5; POL.q.copy(POL.tg).sub(POL.o).normalize().multiplyScalar(105);
+              chispa(1, POL.o.x, POL.o.y, POL.o.z, () => [POL.q.x, POL.q.y, POL.q.z], rnd() < .6 ? [1, .12, .1] : [.2, .9, 1], 2.6, .85, 0, 0); luz(POL.o.x, POL.o.y, POL.o.z, 4, 1, .7, .3); if (SN && rnd() < .5) SN.laser(rnd() * 2 - 1); }
+            if (on && corre && (POL.ex -= dt) < 0) { POL.ex = 1.6 + rnd() * 1.4; R.en(s + 60 + rnd() * 50, (rnd() < .5 ? -1 : 1) * (11 + rnd() * 5), 4 + rnd() * 9, v4); fuego(v4.x, v4.y, v4.z, [1, .5, .15]); } } }
         /* drones: una bandada sale en estampida de la boca del tubo; otra viene de frente por la avenida y se abre al llegar a ti */
         { const tB = R.tDe(sDr1), a1 = tt > tB - 1.5 && tt < tB + 7, a2 = tt > tDr2 - 8 && tt < tDr2 + 1.2; IDr.visible = a1 || a2;
           if (a1) { const d = Math.max(0, tt - tB + 1.5); DRON.forEach((q, k) => { const an = q.f * 4 + k, r = 4.8 + q.f * .25 + d * (2.4 + (k % 5)) * ss(.6, 3, d) * 2; R.en(sDr1 + 16 + (k % 7) * 4 + d * (5 + k % 4) * 3, Math.cos(an) * r, Math.sin(an) * r * .7 + 1, v3); pone(IDr, k, v3.x, v3.y + Math.sin(t * 7 + k) * .15, v3.z, R.rumbo(sDr1) + an, 1.5, 1.5, 1.5, .2); luz(v3.x, v3.y, v3.z, 1.3, 1, .15, .15); }); }
@@ -1351,7 +1365,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
             pone(IR, k, r.x, y, r.z, r.ry, e); const dos = r.modo === 'baila' || (r.modo === 'fiesta' && fiesta); for (let j = 0; j < 2; j++) { const lx = (j ? .34 : -.34) * e, ang = (j || dos) ? 2.55 + Math.sin(t * (dos ? 7 : 9) + r.f + j * 1.5) * .42 : .18; pone(IB, k * 2 + j, r.x + cy * lx, y + 1.12 * e, r.z - sy * lx, r.ry, e, e, e, 0, j ? ang : -ang); } }
           if (toca) { IR.instanceMatrix.needsUpdate = true; IB.instanceMatrix.needsUpdate = true; } if (SN && corre && (tChir -= dt) < 0) { tChir = 2.2 + Math.random() * 3; if (s < 40 || s > R.L - 30 || (s > R.sK('plazaFin') + 60 && s < R.sK('taller') + 20)) SN.chirrido(Math.random() * 2 - 1); } }
         for (let k = 0; k < VIVE.length; k++) VIVE[k](dv, t, s, corre);
-        ICa.count = evOn[2] || evOn[3] ? 12 : evOn[0] ? 6 : 4; ICo.visible = !(s > sKin + 6 && s < sKout - 6);   /* perf: sólo se dibujan las instancias vivas; sin tráfico dentro del club */
+        ICa.count = POL.on ? 15 : evOn[2] || evOn[3] ? 12 : evOn[0] ? 6 : 4; ICo.visible = !(s > sKin + 6 && s < sKout - 6);   /* perf: sólo se dibujan las instancias vivas; sin tráfico dentro del club */
         /* mercado y taller: vapor, soldadura y el gigante */
         if (corre && (tVap += dt) > .09) { tVap = 0; for (let k = 0; k < VAP.length; k++) { const q = VAP[k], dz = q[2] - posV.z; if (Math.abs(q[0] - posV.x) > 30 || dz < 3 || dz > 34) continue; const alto = q[1] > 5, ph = (t * .7 + k * .37) % 1; if (ph > .55) continue;
               chispa(alto ? 4 : 2, q[0], q[1], q[2], () => [(rnd() - .5) * 1.4 + (q[0] > -560 ? .5 : -.5), alto ? -4 - rnd() * 3 : 4 + rnd() * 3, (rnd() - .5) * 1.4], alto ? [.24, .31, .46] : [.75, .42, .7], alto ? 3.8 : 8, 1.5, -.06, 1.6); if (SN && ph < .1 && dz < 20) SN.vapor(q[0] > posV.x ? .7 : -.7); } }

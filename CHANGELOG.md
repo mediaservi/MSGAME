@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.19
+- CYBERTRIP más rápido y más adulto: velocidad de crucero +25% (viaje de 197 s a 167 s, música y efectos reajustados), lluvia de neón, niebla más densa, persecución de tres patrulleros que disparan trazadoras y revientan fachadas por delante (salida de la plaza y mercado→portal)
+
 ## v52.18
 - CYBERTRIP: los aerocoches de escolta ya no se juntan ni desaparecen: van a tu lado y, al final de la bajada, se marchan en formación en V (carriles propios) y suben hasta perderse por el horizonte de la ciudad
 

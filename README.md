@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.18 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.19 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.18)
+## Cambios de la versión actual (v52.19)
 
-- CYBERTRIP (BETA, v52.18): la escolta se va en formación y se pierde por el horizonte
+- CYBERTRIP: +25% de velocidad, lluvia, persecución con disparos y explosiones
+- (v52.18) CYBERTRIP (BETA, v52.18): la escolta se va en formación y se pierde por el horizonte
 - (v52.17) OnRide MADMINE (BETA, v52.17): cadenas más bajas, todos los topos suenan, raíl apoyado en caballetes, cartucho y mecha mejorados, monstruo que llega desde lejos, más tipos de pistoleros y más topos armados con disparos sonoros.
 - (v52.16) OnRide VULKAN (BETA de pruebas): cangrejos nuevos de malla suave (8 patas, pinzas que se mueven, se apartan de lado), mariposas repartidas (una cada 16 m en vez de 132), sonido real de tren sobre la vía, grava al descarrilar, río de lava donde hay lava y explosiones del volcán.
 
