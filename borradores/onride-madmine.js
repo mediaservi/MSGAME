@@ -127,6 +127,38 @@
       f1.type = 'bandpass'; f1.frequency.value = 900; f1.Q.value = 4; f2.type = 'bandpass'; f2.frequency.value = 2900; f2.Q.value = 5; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol * .5, t + .08); g.gain.setValueAtTime(vol * .5, t + .6); g.gain.exponentialRampToValueAtTime(.001, t + d);
       o.connect(f1); o.connect(f2); f1.connect(g); f2.connect(g); g.connect(p); p.connect(M); o.start(t); vb.start(t); o.stop(t + d + .05); vb.stop(t + d + .05); };
     const pon = (c, v) => c.g.gain.setTargetAtTime(v, A.currentTime, .1);
+    /* v52.4 · FX del GRAN SALTO (SN.salto*): sincronizados con el reloj del viaje y por el bus ORBUS (paso alto 100 Hz): el golpe grave se refuerza con armónicos de 150-800 Hz.
+       Despegue = crujido de la rampa + whoosh que sube + golpe seco del labio + jadeo del carro · Vuelo = silbido agudo que baja de tono + aire · Aterrizaje = impacto metálico + rebote de suspensión + chirrido de chispas (2-6 kHz) + roca y polvo + reverb de túnel */
+    const FS = A.createGain(), rev = A.createConvolver(), rv = A.createGain(), sh = A.createWaveShaper(); FS.gain.value = .95; FS.connect(sh); sh.connect(M);   /* FS: ganancia 2,2 y saturador suave (tanh) con techo propio: el golpe sube de volumen sin pasarse del limitador del bus */
+    { const c = new Float32Array(2049); for (let i = 0; i < 2049; i++) c[i] = 1.5 * Math.tanh(3 * (i / 1024 - 1) / 1.5); sh.curve = c; sh.oversample = '2x'; } rv.gain.value = .6; rev.connect(rv); rv.connect(FS);
+    { const n = Math.round(A.sampleRate * 2.6), ib = A.createBuffer(2, n, A.sampleRate); for (let c = 0; c < 2; c++) { const x = ib.getChannelData(c); let lp = 0; for (let i = 0; i < n; i++) { const tt = i / A.sampleRate; lp += (Math.random() * 2 - 1 - lp) * Math.max(.1, .75 - tt * .35); x[i] = lp * Math.exp(-tt * 2.4) * (i < 300 ? i / 300 : 1); } } rev.buffer = ib; }   /* cola de túnel: ruido que se oscurece y decae en ~2 s */
+    const fxSaltoVia = (nodo, env) => { nodo.connect(FS); if (env) { const s = A.createGain(); s.gain.value = env; nodo.connect(s); s.connect(rev); } };
+    const fxSaltoRuido = (t0, dur, tipo, f0, f1, Q, vol, atk, env, pan) => { const s = A.createBufferSource(), fl = A.createBiquadFilter(), g = A.createGain(), p = A.createStereoPanner(); s.buffer = nb; s.loop = true; fl.type = tipo; fl.frequency.setValueAtTime(f0, t0); if (f1 !== f0) fl.frequency.exponentialRampToValueAtTime(f1, t0 + dur); fl.Q.value = Q; p.pan.value = cl(pan || 0, -1, 1);
+      g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + atk); g.gain.exponentialRampToValueAtTime(.0005, t0 + dur); s.connect(fl); fl.connect(g); g.connect(p); fxSaltoVia(p, env); s.start(t0, Math.random()); s.stop(t0 + dur + .05); };
+    const fxSaltoTono = (t0, dur, tipo, f0, f1, vol, atk, env, pan) => { const o = A.createOscillator(), g = A.createGain(), p = A.createStereoPanner(); o.type = tipo; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur); p.pan.value = cl(pan || 0, -1, 1);
+      g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + atk); g.gain.exponentialRampToValueAtTime(.0005, t0 + dur); o.connect(g); g.connect(p); fxSaltoVia(p, env); o.start(t0); o.stop(t0 + dur + .05); };
+    const fxSaltoCrujido = (t0, d, vol) => { const o = A.createOscillator(), f = A.createBiquadFilter(), g = A.createGain(), p = A.createStereoPanner(); o.type = 'sawtooth'; o.frequency.setValueAtTime(190, t0); for (let k = 1; k < 10; k++) o.frequency.setValueAtTime(95 + Math.random() * 170, t0 + k * d / 10);
+      f.type = 'bandpass'; f.frequency.value = 640 + Math.random() * 160; f.Q.value = 4; g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(vol * 1.5, t0 + .06); g.gain.setValueAtTime(vol * 1.5, t0 + d * .6); g.gain.exponentialRampToValueAtTime(.001, t0 + d); o.connect(f); f.connect(g); g.connect(p); fxSaltoVia(p, .15); o.start(t0); o.stop(t0 + d + .05);
+      for (let k = 0; k < 6; k++) fxSaltoRuido(t0 + .04 + Math.random() * d * .85, .04, 'bandpass', 900 + Math.random() * 1800, 700, 2.2, vol * (.7 + Math.random() * .6), .002, .1, Math.random() - .5); };   /* madera que cruje: sierra de tono errático por un filtro estrecho + chasquidos */
+    const saltoRampa = () => fxSaltoCrujido(A.currentTime + .01, .9, .75);
+    const saltoDespegue = () => { const t = A.currentTime + .01;
+      fxSaltoCrujido(t, .6, 1.1);                                                                         /* la madera de la rampa cede */
+      fxSaltoRuido(t, 1.25, 'bandpass', 450, 3300, 1.1, 2.1, .18, .3);                                  /* whoosh: aire que sube */
+      fxSaltoRuido(t, .07, 'bandpass', 850, 600, .9, 1.5, .002, .2); fxSaltoTono(t, .14, 'square', 430, 190, .5, .002, .15, 0); fxSaltoTono(t, .18, 'triangle', 280, 150, .7, .002, .15, 0);   /* golpe seco del labio: ruido + armónicos de 150-430 Hz */
+      fxSaltoRuido(t + .22, .13, 'bandpass', 950, 700, 1.3, .7, .02, .1, -.2); fxSaltoRuido(t + .42, .17, 'bandpass', 800, 600, 1.3, .55, .02, .1, .2); };   /* el jadeo del carro al soltarse */
+    const saltoAterriza = () => { const t = A.currentTime + .005;
+      fxSaltoRuido(t, .1, 'bandpass', 1000, 500, .8, 1.4, .001, .3); fxSaltoRuido(t, .5, 'bandpass', 380, 200, 1, 1.5, .002, .3);     /* golpe seco */
+      [[160, .9, .5], [240, .8, .45], [330, .7, .42], [470, .55, .36], [700, .4, .3]].forEach(([f, v, d], j) => fxSaltoTono(t, d, j % 2 ? 'triangle' : 'square', f * 1.15, f * .8, v * .38, .002, .25, j % 2 ? .2 : -.2));   /* cuerpo: armónicos 150-800 Hz (el bus quita lo grave) */
+      [[310, .6], [830, .45], [1390, .34], [2210, .25], [3180, .16]].forEach(([f, v], j) => fxSaltoTono(t, 1.2 / (1 + j * .5), 'sine', f * (.97 + Math.random() * .06), f * .96, v * .42, .002, .4, j % 2 ? .4 : -.4));   /* campana metálica del chasis */
+      [[.17, .6, 300], [.36, .34, 340]].forEach(([d, v, f]) => { fxSaltoRuido(t + d, .1, 'bandpass', 700, 450, 1, v * 1.7, .002, .2); fxSaltoTono(t + d, .22, 'triangle', f * 1.3, f * .7, v * .6, .003, .2, 0); fxSaltoTono(t + d, .2, 'square', f * .75, f * .5, v * .35, .003, .15, 0); });   /* rebote de la suspensión */
+      fxSaltoRuido(t + .02, 1.05, 'bandpass', 4300, 2500, .7, 1.8, .01, .1, 0);                                              /* chirrido de las chispas: ráfaga de 2-6 kHz y 70 granos */
+      for (let k = 0; k < 70; k++) { const u = Math.pow(Math.random(), 1.7), tk = t + .03 + u * 1.0; fxSaltoRuido(tk, .015 + Math.random() * .03, 'bandpass', 2000 + Math.random() * 4200, 2000 + Math.random() * 3000, 2, .9 * (1 - u * .8), .001, .12, Math.random() * 2 - 1); }
+      fxSaltoRuido(t + .03, 1.7, 'bandpass', 450, 190, .6, 2.8, .02, .45); fxSaltoRuido(t + .05, .9, 'bandpass', 700, 300, .8, 1.6, .02, .3);                                                 /* roca y polvo: rumor de 150-800 Hz */
+      for (let k = 0; k < 9; k++) fxSaltoRuido(t + .15 + Math.random() * 1.1, .05, 'bandpass', 500 + Math.random() * 1100, 400, 1.5, .5 + Math.random() * .4, .002, .2, Math.random() * 2 - 1); };   /* piedrecitas */
+    const silbo = capa(nb, 'bandpass', 2800, 24);   /* silbido agudo del viento en el vuelo (ruido por filtro muy estrecho) */
+    const saltoVuelo = u => { const t = A.currentTime, e = u < 0 ? 0 : ss(0, .1, u) * (1 - .35 * ss(.75, 1, u)), fin = 1 - ss(.88, .99, u);   /* el viento se corta justo antes del golpe: así el impacto manda */
+      pon(silbo, 8 * e * fin); if (u >= 0) silbo.fl.frequency.setTargetAtTime(3100 - 1750 * ss(0, 1, u) + 60 * Math.sin(u * 40), t, .05);                       /* baja de tono */
+      pon(aire, u >= 0 ? (.38 + .95 * ss(.2, 1, u)) * fin : 0); if (u >= 0) aire.fl.frequency.setTargetAtTime(650 + 3300 * ss(.15, 1, u), t, .06); };                /* el aire que sube al caer */
     /* v52.5 · murciélagos (aleteo y chillido, estéreo), mecha que viaja con la dinamita (crepitar con efecto Doppler: tono y volumen según la velocidad radial y la distancia) y EXPLOSIÓN (golpe grave + armónicos de 150-800 Hz + chasquido + estruendo + piedrecitas) */
     const aleteo = (vol, pan, f) => { const t = A.currentTime, s = A.createBufferSource(), fl = A.createBiquadFilter(), g = A.createGain(), p = A.createStereoPanner(), o = A.createOscillator(), og = A.createGain(); s.buffer = nb; fl.type = 'bandpass'; fl.frequency.setValueAtTime(f, t); fl.frequency.exponentialRampToValueAtTime(f * .55, t + .12); fl.Q.value = 1.1;
       g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol * 1.9, t + .02); g.gain.exponentialRampToValueAtTime(.0005, t + .16); p.pan.value = cl(pan, -1, 1); s.connect(fl); fl.connect(g); g.connect(p); s.start(t, Math.random()); s.stop(t + .2);
@@ -146,7 +178,7 @@
       exR(t + .03, 2.4, 'lowpass', 600, 120, .5, 1.3 * v, .02, 0);                 /* estruendo con cola */
       [[80, 1, .9], [165, .9, .8], [240, .8, .7], [330, .7, .6], [470, .5, .5], [700, .4, .4]].forEach(([f, k, d], j) => exT(t, d, j % 2 ? 'triangle' : 'square', f * 1.2, f * .7, k * .32 * v, .002, j % 2 ? .3 : -.3));
       for (let k = 0; k < 14; k++) exR(t + .2 + Math.random() * 1.6, .05, 'bandpass', 500 + Math.random() * 1500, 400, 1.5, (.35 + Math.random() * .4) * v, .002, Math.random() * 2 - 1); };    /* piedrecitas */
-    return { A, aleteo, chillido, mecha, explosion, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
+    return { A, aleteo, chillido, mecha, explosion, saltoRampa, saltoDespegue, saltoVuelo, saltoAterriza, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
 
   /* ---------- acumulador de piezas: muchas cajas, cilindros o mallas en una sola geometría (una llamada de dibujo) ---------- */
   function hazAcum(T) { const pos = [], nor = [], uv = [], idx = [], m4 = new T.Matrix4(), n3 = new T.Matrix3(), v = new T.Vector3(), e = new T.Euler(), q = new T.Quaternion(), s1 = new T.Vector3(1, 1, 1);
@@ -410,6 +442,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
     pausa = false; arranca();
 
     const mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), pos = new T.Vector3(), fw = new T.Vector3(), up = new T.Vector3(), sd = new T.Vector3(), qx = new T.Quaternion(), qz = new T.Quaternion(), qy = new T.Quaternion();
+    const salF = [false, false, false, false]; let salDuck = false;
     let hAnt = 0, vAnt = 0, tPrev = -1, sAnt = 0, aire = false, sacude = 0, tCad = 0, tCamp = 0, velAnt = 0, acel = 0;
     const railV = new T.Vector3(), fwN = new T.Vector3(), ST = {}, cerca = [], porD = (a, b) => a.d - b.d;   /* se reutilizan: nada de basura por fotograma */
     function donde(tt) { let lo = 0, hi = R.N - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R.tAc[m] <= tt) lo = m; else hi = m; }
@@ -458,11 +491,15 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
           if (eng && !pausa && st.v > .2) { dCad += st.v * dt; if (dCad >= CAD.DIENTE) { dCad %= CAD.DIENTE; if (SN) SN.trinq(st.v, 1); } } if (SN) SN.cadena(eng && !pausa ? .07 + .05 * cl(st.v / 6, 0, 1) : 0); }
         /* aterrizajes */
         const V1 = R.vuelo, vh = (st.h - hAnt) / Math.max(dt, 1e-3), enVu = V1 && st.t > V1.tA - 1 && st.t < V1.tB + 1.7;
-        if (V1 && !pausa && tPrev >= 0 && st.t - tPrev < .5 && st.t > tPrev) { const cruza = x => tPrev < x && st.t >= x;      /* v52.2 · el salto: crujido de la rampa y del despegue, gritito de Mevi, impacto metálico con chispas, polvo y sacudida */
-          if (cruza(V1.tRampa - .05) && SN) SN.crujido(.7, .9, 0);
-          if (cruza(V1.tA)) { if (SN) SN.crujido(1, .55, 0); chispa(40, -OX, -.4, 1.6); sacude = Math.max(sacude, .7); }
-          if (cruza(V1.tA + .42 * V1.TF) && SN) SN.grito(.8, -.7);
-          if (cruza(V1.tB)) { if (SN) SN.impacto(1); chispa(150, -OX, -.4, 3.2); chispa(60, -OX, -.4, 1, true); sacude = Math.max(sacude, 2.4); MP.bote = -.09; MP.inclina = .35; } }
+        /* v52.4 · el gran salto, por ESTADO del reloj (no por cruce entre dos fotogramas): suena aunque se salte con currentTime dentro de la ventana, no se repite al seguir en ella, se rearma al volver atrás («otra vez») y calla en pausa */
+        if (V1 && !pausa) { const K = [[V1.tRampa - .05, .8, 0], [V1.tA, 1.2, 1], [V1.tA + .42 * V1.TF, 1, 2], [V1.tB, 1.6, 3]];
+          for (let k = 0; k < 4; k++) { const x = K[k][0]; if (st.t < x - .02) { salF[k] = false; continue; } if (salF[k]) continue; salF[k] = true; if (st.t > x + K[k][1]) continue;
+            if (k === 0) { if (SN) SN.saltoRampa(); }
+            else if (k === 1) { if (SN) SN.saltoDespegue(); chispa(40, -OX, -.4, 1.6); sacude = Math.max(sacude, .7); }
+            else if (k === 2) { if (SN) SN.grito(.8, -.7); }
+            else { if (SN) SN.saltoAterriza(); chispa(150, -OX, -.4, 3.2); chispa(60, -OX, -.4, 1, true); sacude = Math.max(sacude, 2.4); MP.bote = -.09; MP.inclina = .35; } }
+          const duck = st.t > V1.tRampa - .1 && st.t < V1.tB + 1.5; if (duck !== salDuck) { salDuck = duck; try { if (window.ORMUSICA && ORMUSICA.agacha) ORMUSICA.agacha(duck ? (st.t > V1.tB - .1 ? .25 : .5) : 1); } catch (e) {} } }   /* la música baja 6 dB en el despegue y el vuelo y 10 dB en el aterrizaje (se recupera en ~1 s) */
+        else if (salDuck) { salDuck = false; try { if (window.ORMUSICA && ORMUSICA.agacha) ORMUSICA.agacha(1); } catch (e) {} }
         tPrev = st.t;
         if (!enVu && vAnt < -1.2 && vh >= -.2 && st.h < .25) { const i = cl(-vAnt / 9, .2, 1); if (SN) SN.bum(i); chispa(Math.round(40 * i), -OX, -.4, 1 + i); sacude = Math.max(sacude, i); MP.bote = -.03 * i; } vAnt = vh; hAnt = st.h; sacude = Math.max(0, sacude - dt * 1.2);
         /* Mevi acompaña los frenazos y los acelerones, y bota un poco */
@@ -470,7 +507,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         /* escenas */
         for (let i = 0; i < animas.length; i++) animas[i](dt, st);
         /* sonido */
-        if (SN) { const sp = st.v / 16.5; SN.pon(SN.retumbo, aire || st.enAsc ? .05 : .22 + sp * .45); SN.pon(SN.viento, (.04 + sp * sp * .3) * (.6 + .4 * wExt)); { const V2 = R.vuelo, u = V2 && st.s > V2.s0 - 1.5 && st.t < V2.tB + .25 ? R.tau(st.t) : -1; SN.pon(SN.aire, u >= 0 ? .1 + .55 * ss(.2, 1, u) : 0); if (u >= 0) SN.aire.fl.frequency.setTargetAtTime(650 + 3300 * ss(.15, 1, u), SN.A.currentTime, .06); }   /* silbido del aire: sube al caer */ SN.pon(SN.agua, wCav * .3); SN.pon(SN.eco, (1 - wExt) * (1 - wCav) * .12 + (st.z === 2 ? .2 : 0));
+        if (SN) { const sp = st.v / 16.5; SN.pon(SN.retumbo, aire || st.enAsc ? .05 : .22 + sp * .45); SN.pon(SN.viento, (.04 + sp * sp * .3) * (.6 + .4 * wExt)); { const V2 = R.vuelo, u = V2 && st.s > V2.s0 - 1.5 && st.t < V2.tB + .25 ? R.tau(st.t) : -1; SN.saltoVuelo(u); }   /* silbido y aire del salto */ SN.pon(SN.agua, wCav * .3); SN.pon(SN.eco, (1 - wExt) * (1 - wCav) * .12 + (st.z === 2 ? .2 : 0));
           SN.pon(SN.chirrido, aire || st.enAsc ? 0 : cl((1 - Math.abs(R.U[st.lo].y)) * 2.2, 0, 1) * .12 * sp);
           if (!aire && !st.enAsc && Math.floor(st.s / 1.8) !== Math.floor(sAnt / 1.8)) { SN.golpe(.6 + sp * .5, 1700, .06, -.2); setTimeout(() => SN && SN.golpe(.5 + sp * .4, 1500, .06, .2), 1.4 / Math.max(st.v, 1) * 1000); }
           if (((st.s > E.gemas.a && st.s < E.gemas.b) || wCav > .5) && (tCamp -= dt) < 0) { tCamp = .35 + Math.random() * 1.1; SN.campana(.05 + Math.random() * .05, Math.random() * 2 - 1); }
