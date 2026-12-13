@@ -1,7 +1,10 @@
 # MSGAME · historial de cambios
 
-## v52.33
+## v52.34
 - OnRide VULKAN: el salto del tramo cortado se ve venir: la cámara ya no se levanta hacia el techo (mira al hueco y a la otra orilla), cuatro balizas de fuego marcan los bordes del corte y llamaradas lamen el fondo desde 55 m antes. La elección «Primera / Segunda fila» ya no se guarda entre visitas (solo durante la sesión): al entrar siempre empiezas en la primera fila, pegado al volante, salvo que la cambies en el menú
+
+## v52.33
+- OnRide MEVI SKY: más vida. Fauna de cielo (mantas, delfines y bancos de peces, modelos CC0 con animación) y pueblos vivos: ocho vecinos por pueblo que pasean y aplauden al verte, guirnaldas de bombillas que parpadean y banderines que ondean (archivos nuevos onride-mevisky-fauna.js y onride-mevisky-pueblo.js).
 
 ## v52.32
 - OnRide: semáforo con la cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a), que sustituye al audio provisional fx-cuenta y a los pitidos: tres golpes (3 · 2 · 1) y ¡YA! largo sincronizados con las luces y el panel; golpes de llegada (llegada-golpes.m4a) al entrar en la estación; el bus de sonido deja pasar sus graves en la estación (paso alto a 30 Hz).

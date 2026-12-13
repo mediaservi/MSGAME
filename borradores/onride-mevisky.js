@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.31', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.33', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -414,7 +414,7 @@
     const V3 = (x, y, z) => new T.Vector3(x, y, z), rnd = semilla(20261207), o3 = new T.Object3D(), solV = V3(SOL[0], SOL[1], SOL[2]).normalize();
     const W = new T.Group(); W.matrixAutoUpdate = false; S.add(W);   /* el mundo */
     const C = new T.Group(); S.add(C);                                /* el ultraligero, Mevi y lo que vuela contigo */
-    const REF = {}, CASC = []; let VIDA = null, CIELO = null, AERO = null, listo = false, enNube = 0, enSuelo = 1; let fin = false, pausa = false, tt = 0, acabado = false, yaw = 0, MV = null, SN = null, tReloj = 0, cuenta = 3;
+    const REF = {}, CASC = []; let VIDA = null, CIELO = null, AERO = null, FAUNA = null, PUEBLO = null, listo = false, enNube = 0, enSuelo = 1; let fin = false, pausa = false, tt = 0, acabado = false, yaw = 0, MV = null, SN = null, tReloj = 0, cuenta = 3;
     const fondoAntes = S.background, envAntes = S.environment, nieblaAntes = S.fog; const cN = K(NIEBLA); S.background = cN.clone(); S.fog = new T.Fog(cN.clone(), 380, 1500);
     const env = reflejos(T, op.R, tira); if (env) S.environment = env;
     const R = recorrido(T), TX = texturas(T, tira), sK = R.sK, tK = R.tK;
@@ -588,6 +588,12 @@
         /* v52.30 · zepelín steampunk, ornitóptero y tornillo aéreo: onride-mevisky-aero.js */
         .then(() => fin ? null : (window.ORMEVISKY_AERO ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-aero.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-aero.js')); document.head.appendChild(s); }))
           .then(() => window.ORMEVISKY_AERO(Object.assign({}, ctxV, { sZep: 1480, sOrni: 960, sTorn: 2060 }))).then(v => { if (fin) { if (v) v.quita(); return; } AERO = v; })).catch(e => { try { console.warn('MEVI SKY · ingenios', e); } catch (x) {} })
+        /* v52.32 · mantarrayas, delfines y bancos de peces de colores: onride-mevisky-fauna.js */
+        .then(() => fin ? null : (window.ORMEVISKY_FAUNA ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-fauna.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-fauna.js')); document.head.appendChild(s); }))
+          .then(() => window.ORMEVISKY_FAUNA(Object.assign({}, ctxV, { fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } FAUNA = v; })).catch(e => { try { console.warn('MEVI SKY · fauna', e); } catch (x) {} })
+        /* v52.32 · vecinos que aplauden y guirnaldas en los pueblos: onride-mevisky-pueblo.js */
+        .then(() => fin ? null : (window.ORMEVISKY_PUEBLO ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-pueblo.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-pueblo.js')); document.head.appendChild(s); }))
+          .then(() => window.ORMEVISKY_PUEBLO(Object.assign({}, ctxV, { fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } PUEBLO = v; })).catch(e => { try { console.warn('MEVI SKY · pueblos', e); } catch (x) {} })
         .then(() => { listo = true; if (!fin) W.visible = C.visible = true; }); }
 
     /* --- el ultraligero y Mevi --- */
@@ -647,7 +653,7 @@
     const est = { s: 0, v: 0, ban: 0, y: 0 };
     function donde(t) { const s = R.sDe(t), f = cl(s / R.ds, 0, R.N - .001), i = Math.floor(f), j = (i + 1) % R.N, k = f - i; est.s = s; est.v = t <= CFG.espera || t >= DUR ? 0 : mz(R.V[i], R.V[j], k); est.ban = mz(R.ban[i], R.ban[j], k);
       pos.copy(R.P[i]).lerp(R.P[j], k); fw.copy(R.F[i]).lerp(R.F[j], k); fw.y *= .55; fw.normalize(); sd.crossVectors(fw, UP).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); mt.setPosition(pos); est.y = pos.y; }
-    const M = { ctrl, dur: DUR, cfg: CFG, est, R, vida: () => VIDA, cielo: () => CIELO, aero: () => AERO, ref: REF,
+    const M = { ctrl, dur: DUR, cfg: CFG, est, R, vida: () => VIDA, cielo: () => CIELO, aero: () => AERO, fauna: () => FAUNA, pueblo: () => PUEBLO, ref: REF,
       avanza(dt, B) { if (fin) return; tReloj += dt; const corre = !pausa && !acabado && listo; if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         donde(tt); const enAire = ss(1.5, 4.2, est.y), rueda = (1 - enAire) * cl(est.v / 8, 0, 1), vivo = corre ? 1 : 0;
         /* el mundo se coloca al revés que el asiento; el horizonte solo se inclina una pizca y el ala hace el resto */
@@ -665,7 +671,7 @@
         BAND.forEach((b, i) => { b.rotation.y = .6 + Math.sin(tReloj * 1.7 + i) * .35; b.scale.y = 1 + Math.sin(tReloj * 5 + i) * .08; });
         COM.forEach(c => { c.g.position.set(c.p0.x + Math.sin(tReloj * .5 + c.f) * 4, c.p0.y + Math.sin(tReloj * .8 + c.f * 2) * 2.5, c.p0.z + Math.cos(tReloj * .4 + c.f) * 3); c.g.rotation.set(-.5 + Math.sin(tReloj * .9 + c.f) * .1, c.f + Math.sin(tReloj * .3 + c.f) * .5, Math.sin(tReloj * 1.1 + c.f) * .2); c.cola.forEach((l, k) => { l.position.set(Math.sin(tReloj * 2.2 + c.f + k * .7) * (.4 + k * .22), -5.6 - k * 1.5, .3 + k * .25); l.rotation.z = Math.sin(tReloj * 3 + k) * .5; });
           v3.copy(c.g.position); v3.y -= 1.4; v4.copy(v3).sub(c.anc); const ln = v4.length(); c.cuerda.position.copy(c.anc).addScaledVector(v4, .5); c.cuerda.quaternion.setFromUnitVectors(UP, v4.multiplyScalar(1 / ln)); c.cuerda.scale.set(1, ln, 1); });
-        if (VIDA) VIDA.avanza(dt, tReloj, pos, vivo, tt, est, fw); if (CIELO) CIELO.avanza(dt, tReloj, pos, vivo, est, fw); if (AERO) AERO.avanza(dt, tReloj, pos, est);
+        if (VIDA) VIDA.avanza(dt, tReloj, pos, vivo, tt, est, fw); if (CIELO) CIELO.avanza(dt, tReloj, pos, vivo, est, fw); if (AERO) AERO.avanza(dt, tReloj, pos, est); if (FAUNA) FAUNA.avanza(dt, tReloj, pos, est); if (PUEBLO) PUEBLO.avanza(dt, tReloj, pos, est);
         /* globos */
         GLOBOS.forEach(o => { const g = o.g; g.position.y = o.y0 + Math.sin(tReloj * .5 + o.f) * (o.amarrado ? .4 : 1.6); g.rotation.y += dt * .05; g.userData.llama.scale.set(1, .6 + .5 * Math.abs(Math.sin(tReloj * 9 + o.f)) * (Math.sin(tReloj * .7 + o.f) > .2 ? 1 : .15), 1); });
         RACIMOS.forEach((o, k) => { const e = tt - o.t0; o.g.visible = e > 0 && e < 40; if (o.g.visible) { o.g.position.set(o.p0.x + Math.sin(e * .5 + k) * 1.5, o.p0.y + e * o.v, o.p0.z); o.g.rotation.y = e * .25 + k; o.g.rotation.z = Math.sin(tReloj * .9 + k) * .06; } });
@@ -707,7 +713,7 @@
         /* viento y motor */
         if (SN) { SN.viento(enAire * .05 * vivo * cl(est.v / 14, 0, 1) + .004); SN.motor((.012 + .012 * (1 - enAire)) * (vivo ? 1 : .35), .75 + .3 * cl(est.v / 14, 0, 1)); } },
       recentra(a) { yaw = a; },
-      quita() { fin = true; LT.quita(); LTB.quita(); if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (AERO) AERO.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
+      quita() { fin = true; LT.quita(); LTB.quita(); if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (AERO) AERO.quita(); if (FAUNA) FAUNA.quita(); if (PUEBLO) PUEBLO.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
         S.remove(W, C); S.background = fondoAntes || null; S.environment = envAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     reinicia(); M.avanza(0, null); return M; }
 
