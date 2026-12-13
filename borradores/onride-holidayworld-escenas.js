@@ -726,7 +726,7 @@
       prof.forEach((p, i) => { PP.push(p[0], p[1], 0, p[0], p[1], ZT); UU.push(LN[i] / 2, 0, LN[i] / 2, ZT / 2); if (i) { const b = i * 2, c = b - 2; II.push(c, c + 1, b, b, c + 1, b + 1); } });
       const rg_ = new T.BufferGeometry(); rg_.setAttribute('position', new T.BufferAttribute(new Float32Array(PP), 3)); rg_.setAttribute('uv', new T.BufferAttribute(new Float32Array(UU), 2)); rg_.setIndex(II); rg_.computeVertexNormals();
       const tr = [[B(.07, .07, ZF), lc, o => o.position.set(-2.5, 1.0, ZF / 2)], [B(.07, .07, ZF), lc, o => o.position.set(2.5, 1.0, ZF / 2)], [B(.07, .07, ZF), lc, o => o.position.set(0, A0.ap - .1, ZF / 2)], [B(5.6, .1, ZF + .5), new T.Color(f.l[0] * .3, f.l[1] * .3, f.l[2] * .3), o => o.position.set(0, -.02, ZF / 2 - .2)]];
-      const rp = A0.cont(-.06, 28, 0).map(p => V3(p[0], p[1], 0)); /* v52.54 · sin los cuatro arcos de oro cruzados: el túnel es una bóveda continua */
+      /* v52.54 · sin los cuatro arcos de oro cruzados: el túnel es una bóveda continua */
       const tT = paredT(k); tT.repeat.set(1, 1); g.add(new T.Mesh(une([[rg_, 0xffffff]]), new T.MeshStandardMaterial({ map: tT, roughness: .75, side: T.DoubleSide, vertexColors: true, emissive: lc, emissiveIntensity: .14 }))); g.add(new T.Mesh(une(tr), new T.MeshBasicMaterial({ vertexColors: true })));
       for (let i = 0; i < 4; i++) { const zz = .8 + i * 1.5; halo(z, ...g.localToWorld(V3(-2.3, 2.4, zz)).toArray(), 1.3, f.l.map(v => v * .8), true); halo(z, ...g.localToWorld(V3(2.3, 2.4, zz)).toArray(), 1.3, f.l.map(v => v * .8), true); }
       /* la superficie del portal */
