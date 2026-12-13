@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.9 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.10 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,9 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.9)
+## Cambios de la versión actual (v52.10)
 
-- OnRide: la salida ya no pita; el semáforo suena con una **cuenta atrás** (golpe final en el ¡YA!). CYBERTRIP (BETA): la moto suena con audios nuevos (turbina que baja, nitro, riser).
+- CYBERTRIP (BETA): fuera los arcos rectos, las rayas discontinuas y los recuadros de palos; en su lugar, flechas holograma gruesas y semitransparentes que marcan el sentido del camino, solo en un lateral cada vez.
+- (v52.9) OnRide: la salida ya no pita; el semáforo suena con una **cuenta atrás** (golpe final en el ¡YA!). CYBERTRIP (BETA): la moto suena con audios nuevos (turbina que baja, nitro, riser).
 - (v52.8) CYBERTRIP (BETA): la moto por la vía suena a «fluosh» moderno (aire que se desliza y ráfagas suaves), sin chasquidos ni tintineo metálico.
 - (v52.7) HOLIDAY WORLD (BETA): puertas cerradas con nombre y emblema tallados, cámara del salón más alta y menos calabazas.
 - (v52.6) PUNTERÍA HAUNTED (y ZOMBIELAND): los relámpagos ahora suenan, con trueno sintetizado que acompaña a cada destello.

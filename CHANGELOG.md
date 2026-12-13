@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.10
+- **CYBERTRIP (BETA)**: se quitan los arcos rectos de pilonaje, las rayas de pista discontinuas y los carteles de «palos». Los sustituyen **flechas holograma** gruesas (dos chevrones con relleno tenue que corre y contorno de luz), de pie junto a la vía a 4,6-6,3 m del eje, en tandas de unas 5 en el lado izquierdo y luego en el derecho. Una sola llamada de dibujo.
+
 ## v52.9
 - **OnRide, todos los viajes**: se quitan los pitidos del semáforo de salida y el pitido inicial. Suena en su lugar una **cuenta atrás** (`fx-cuenta.m4a`, «Hybrid Teaser Countdown Ident», alineada para que su golpe final caiga en el ¡YA! y se apague en 3 s); sigue los reinicios («otra vez») y las pausas.
 - **CYBERTRIP (BETA)**: el «fluosh» de la moto usa los audios de Josep: turbina que baja en bucle (tono según velocidad), pasadas que caen de tono cada 40 m y empuje de nitro + riser al acelerar fuerte. El zumbido del motor pasa a senos suaves (sin dientes de sierra). Créditos en `packs/onride/CREDITOS-MUSICA.md`.

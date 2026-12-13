@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.9', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '52.10', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => { const f = () => (s = (s * 16807) % 2147483647) / 2147483647; f.g = () => s; f.p = v => { s = v; }; return f; };   /* g/p: guardar y devolver el estado, para añadir cosas sin mover el azar del resto */
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -1076,25 +1076,30 @@ void main(){ vec3 n=normalize(vL); vec2 g=vec2(atan(n.z,n.x)*5.5+uT*.6,n.y*9.); 
     /* ---------- v50.6 · ritmo y acción: pilonaje de neón y rayas de luz pegados a la vía, carteles holográficos y 4 eventos que saltan al pasajero ----------
        Todo va por instancias (2 llamadas nuevas: pilonaje + carteles; los coches y drones de los eventos usan huecos nuevos de ICa e IDr). Nada entra en el gálibo (±1,2 m, 2,25 m sobre el raíl = hasta +1 sobre los ojos):
        pilonaje a ±3,1 m y viga a +2,9 sobre los ojos; coches siempre a ≥ +3,4 si están a menos de 3 m del eje; drones rasantes a ≥ 2,55 m del eje. Los eventos salen del reloj (tt), no de lo recorrido: se ven igual si el reloj salta. */
-    const PER = 16, NAR = 18, PHO = 48, NHO = 8, ZON = [[R.sK('boca') + 10, sKin - 30], [sKout + 40, sBin - 30], [sBout + 24, sP - 70], [sSal + 40, sSalto - 70], [sSalto + 45, R.sK('freno') - 40]];
+    const PER = 26, NFL = 14, ZON = [[R.sK('boca') + 10, sKin - 30], [sKout + 40, sBin - 30], [sBout + 24, sP - 70], [sSal + 40, sSalto - 70], [sSalto + 45, R.sK('freno') - 40]];
     const enZon = x => { for (let k = 0; k < ZON.length; k++) if (x > ZON[k][0] && x < ZON[k][1]) return true; return false; };
-    const gArc = fusion(T, [[B(.16, 4.4, .16), 0x2a2f45, 0, o => o.position.set(-3.1, .85, 0)], [B(.16, 4.4, .16), 0x2a2f45, 0, o => o.position.set(3.1, .85, 0)], [B(6.5, .14, .22), 0x2a2f45, 0, o => o.position.set(0, 2.9, 0)],
-      [B(6.1, .07, .26), 0xffffff, 2, o => o.position.set(0, 2.78, 0)], [B(.05, 4.2, .2), 0xffffff, 2, o => o.position.set(-3.01, .85, 0)], [B(.05, 4.2, .2), 0xffffff, 2, o => o.position.set(3.01, .85, 0)]]
-      .concat([0, 5.3, 10.6].reduce((a, z) => a.concat([[B(.1, .04, 2.3), 0xffffff, 2, o => o.position.set(-1.55, -1.2, z - 8)], [B(.1, .04, 2.3), 0xffffff, 2, o => o.position.set(1.55, -1.2, z - 8)]]), [])));   /* rayas de pista a los lados del gálibo, tres por tramo */
-    const mArc = MAT(), IAR = inst(gArc, mArc, NAR); const gHol = fusion(T, [[B(2.6, 1.5, .03), 0x0a0c20, 0, o => o.position.z = -.03], [B(2.6, .06, .05), 0xffffff, 2, o => o.position.y = .75], [B(2.6, .06, .05), 0xffffff, 2, o => o.position.y = -.75], [B(.06, 1.5, .05), 0xffffff, 2, o => o.position.x = -1.3], [B(.06, 1.5, .05), 0xffffff, 2, o => o.position.x = 1.3],
-      [B(1.5, .16, .04), 0xffffff, 2, o => o.position.set(-.4, .38, 0)], [B(2.0, .1, .04), 0xffffff, 1.2, o => o.position.set(0, .06, 0)], [B(1.1, .1, .04), 0xffffff, 1.2, o => o.position.set(-.5, -.2, 0)], [CI(.2, .2, .04, 14), 0xffffff, 2, o => { o.rotation.x = Math.PI / 2; o.position.set(.9, -.45, 0); }]]), IHO = inst(gHol, mArc, NHO);
+    /* v52.10 · FLECHAS HOLOGRAMA (Josep 13-12: «nada de líneas discontinuas, arcos rectos ni recuadros de palos; flechas gruesas semitransparentes que indiquen el sentido del camino, solo en un lateral»):
+       dos chevrones gruesos (relleno tenue que corre + contorno de luz), de pie junto a la vía, a 4,6-6,3 m del eje (fuera del gálibo), en tandas de ~5 en el lado izquierdo y luego en el derecho. Una sola llamada (instancias). */
+    const gFle = (() => { const P = [], C = [], E = [], I = []; let n0 = 0; const quad = (a, b, w, e) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = -dy / l * w / 2, ny = dx / l * w / 2; P.push(a[0] + nx, a[1] + ny, .02, a[0] - nx, a[1] - ny, .02, b[0] - nx, b[1] - ny, .02, b[0] + nx, b[1] + ny, .02); for (let q = 0; q < 4; q++) E.push(e); I.push(n0, n0 + 1, n0 + 2, n0, n0 + 2, n0 + 3); n0 += 4; };
+      [[0, 1], [-1.9, .72]].forEach(([dx, sc]) => { const V = [[-1.2, 1.2], [0, 1.2], [1.4, 0], [0, -1.2], [-1.2, -1.2], [.2, 0]].map(v => [v[0] * sc + dx, v[1] * sc]), tri = T.ShapeUtils.triangulateShape(V.map(v => new T.Vector2(v[0], v[1])), []);
+        V.forEach(v => { P.push(v[0], v[1], 0); E.push(0); }); tri.forEach(t => I.push(n0 + t[0], n0 + t[1], n0 + t[2])); n0 += V.length; for (let k = 0; k < V.length; k++) quad(V[k], V[(k + 1) % V.length], .11 * sc + .04, 1); });
+      for (let k = 0; k < P.length / 3; k++) C.push(1, 1, 1); const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('aC', new T.Float32BufferAttribute(C, 3)); G.setAttribute('aE', new T.Float32BufferAttribute(E, 1)); G.setIndex(I); return G; })();
+    const mFle = sombra(`attribute vec3 aC; attribute float aE; varying vec3 vCo; varying float vEd; varying vec3 vL;
+void main(){ vCo=aC;
+#ifdef USE_INSTANCING_COLOR
+  vCo*=instanceColor;
+#endif
+  vEd=aE; vL=position; gl_Position=coloca(vec4(position,1.)); }`, `varying vec3 vCo; varying float vEd; varying vec3 vL;
+void main(){ float ch=pow(.5+.5*sin(vL.x*2.4-uT*4.5+(vW.x+vW.z)*.06),3.); float a=mix(.13+.42*ch,.95+.25*ch,vEd); gl_FragColor=vec4(vCo*a*(1.-nbF(vD)*.85)*(uEsp<0.?.3:1.),1.); }`, { suma: true, lado: T.DoubleSide }), IFL = inst(gFle, mFle, NFL);
     const cNe = new T.Color(), nvIdx = [0, 1, 2, 3, 4, 1, 0, 2];
     const EVS = [R.sK('plaza') - 30, R.sK('giro') - 40, R.sK('helice') + 70, R.sK('media2') + 20], evF = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], evD = [0, 0, 0, 0, 0, 0, 0, 0], evOn = [0, 0, 0, 0];
     const ocu = (I, a, b) => { for (let k = a; k < b; k++) pone(I, k, 0, -9999, 0, 0, 0, 0, 0); I.instanceMatrix.needsUpdate = true; };
-    ocu(ICa, 4, 12); ocu(IDr, ND1 + 1, ND1 + 9); for (let k = 0; k < NAR; k++) { pone(IAR, k, 0, -9999, 0, 0, 0, 0, 0); IAR.setColorAt(k, cNe.set(NEON[0])); } for (let k = 0; k < NHO; k++) { pone(IHO, k, 0, -9999, 0, 0, 0, 0, 0); IHO.setColorAt(k, cNe.set(NEON[1])); }   /* el color por instancia existe desde el principio (si no, el primer programa se compila sin él) */
+    ocu(ICa, 4, 12); ocu(IDr, ND1 + 1, ND1 + 9); for (let k = 0; k < NFL; k++) { pone(IFL, k, 0, -9999, 0, 0, 0, 0, 0); IFL.setColorAt(k, cNe.set(NEON[0])); }   /* el color por instancia existe desde el principio (si no, el primer programa se compila sin él) */
     VIVE.push((dt, t, s, corre) => {
-      /* pilonaje y carteles: se reparten por metro absoluto, así pasan quietos por el mundo */
-      { const i0 = Math.floor((s - 14) / PER), mostrar = CIU.visible; for (let k = 0; k < NAR; k++) { const i = i0 + k, sk = i * PER; if (!mostrar || !enZon(sk) || sk < 0 || sk > R.L - 8) { pone(IAR, k, 0, -9999, 0, 0, 0, 0, 0); continue; }
-          R.en(sk, 0, 0, v3); const ii = Math.floor(sk / R.ds) % R.N; pone(IAR, k, v3.x, v3.y, v3.z, R.rumbo(sk), 1, 1, 1, Math.asin(cl(R.F[ii].y, -1, 1)), 0); IAR.setColorAt(k, cNe.set(NEON[nvIdx[((i % 8) + 8) % 8]])); }
-        IAR.instanceMatrix.needsUpdate = true; if (IAR.instanceColor) IAR.instanceColor.needsUpdate = true;
-        const h0 = Math.floor((s - 20) / PHO); for (let k = 0; k < NHO; k++) { const i = h0 + k, sk = i * PHO + 9, sg = i % 2 ? 1 : -1; if (!mostrar || !enZon(sk) || sk < 0 || sk > R.L - 8) { pone(IHO, k, 0, -9999, 0, 0, 0, 0, 0); continue; }
-          R.en(sk, sg * (5.4 + (i % 3) * .9), .7 + (i % 3) * .8 + Math.sin(t * 1.3 + i) * .08, v3); pone(IHO, k, v3.x, v3.y, v3.z, R.rumbo(sk) - sg * .75, 1, 1, 1, 0, 0); IHO.setColorAt(k, cNe.set(NEON[nvIdx[((i * 3) % 8 + 8) % 8]])); }
-        IHO.instanceMatrix.needsUpdate = true; if (IHO.instanceColor) IHO.instanceColor.needsUpdate = true; }
+      /* flechas holograma: se reparten por metro absoluto, así pasan quietas por el mundo; tandas de ~5 en un lado y luego en el otro */
+      { const i0 = Math.floor((s - 16) / PER), mostrar = CIU.visible; for (let k = 0; k < NFL; k++) { const i = i0 + k, sk = i * PER + 8, sg = Math.floor(sk / 135) % 2 ? 1 : -1; if (!mostrar || !enZon(sk) || sk < 0 || sk > R.L - 8) { pone(IFL, k, 0, -9999, 0, 0, 0, 0, 0); continue; }
+          R.en(sk, sg * (4.6 + (i % 3) * .85), 1.5 + (i % 2) * .55 + Math.sin(t * 1.4 + i) * .1, v3); pone(IFL, k, v3.x, v3.y, v3.z, R.rumbo(sk) + Math.PI / 2 + sg * .5, 1.05, 1.05, 1.05, 0, 0); IFL.setColorAt(k, cNe.set(NEON[nvIdx[((i * 3) % 8 + 8) % 8]])); }
+        IFL.instanceMatrix.needsUpdate = true; if (IFL.instanceColor) IFL.instanceColor.needsUpdate = true; }
       /* 1 · dos aerocoches cruzan en diagonal por delante, bien por encima del gálibo (tras el relanzamiento del club) */
       { const e = EVS[0], tc = R.tDe(e - 30), on = CIU.visible && tt > tc - 2.6 && tt < tc + 2.6; if (on) { ICa.visible = true; evOn[0] = 1;
           for (let k = 0; k < 2; k++) { const sg = k ? -1 : 1, u = tt - tc - k * .5, lat = sg * u * 36, sc = e - 30 + 30 + k * 10 + u * 17, dy = Math.max(3.6, (k ? 4.5 + u * 1.5 : 7.5 - u * 2.4));
