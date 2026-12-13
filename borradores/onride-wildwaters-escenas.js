@@ -741,7 +741,7 @@ window.ORWILD_ESCENAS = function (c) {
         TL.forEach((o, i) => { o3.position.set(o.x, .27, o.z); o3.rotation.set(0, o.ry + ct + Math.sin(tr * .2 + i) * .05, 0); o3.scale.setScalar(gTm ? 1.1 : 1.3); o3.updateMatrix(); IT.setMatrixAt(TS.length + i, o3.matrix); }); IT.instanceMatrix.needsUpdate = true; };
       nada(0); ANI.push((est, dt, t, tr) => nada(tr));
       { const A = acum(); A.cil(.24, .27, 3.4, -4.2, .02, -8.7, Math.PI / 2, 0, 0, .8, 8); A.cil(.1, .13, 1.2, -4.0, .1, -7.0, Math.PI / 2, .6, 0, .7, 6); const m = A.malla(mMadO); c.pon(m, -4.2, -8, 60); } }
-    /* el que se lanza · v53.1: sale en el EJE, a 3,5 m de la barca (en su punto más alto), de cara al pasajero y con la mandíbula abierta de par en par (ejemplar de 6,8 m: de frente se ve la boca); se alza casi vertical (cabeza y patas delanteras a la vista, el resto bajo el agua)
+    /* el que se lanza · v53.1 (WW-46: boca abierta hacia la barca, de cara al pasajero): sale en el EJE, a 3,5 m de la barca (en su punto más alto), de cara al pasajero y con la mandíbula abierta de par en par (ejemplar de 6,8 m: de frente se ve la boca); se alza casi vertical (cabeza y patas delanteras a la vista, el resto bajo el agua)
        y se hunde hacia la izquierda justo cuando la barca llega (nunca ocupa el gálibo a la vez que ella). Antes salía a 5 m a la derecha y lo tapaba el poste del toldo. */
     const kL = 9.0, sJ = sK(kL), tpJ = tK(kL), vJ = (sK(kL + .1) - sK(kL - .1)) / (tK(kL + .1) - tK(kL - .1)), DUR = 1.7, tL = tpJ - 3.2 / vJ - DUR * .5, ESC = 2.0, LH = 1.95 * ESC, PIT = .3, GIR = -.3, vt = V3(0, 0, 0), eg = new T.Euler(0, 0, 0, 'YXZ'), tmp = V3(0, 0, 0);
     const sal = new T.Mesh(crocG(.1, .3), mCr2); sal.scale.setScalar(ESC); sal.frustumCulled = false; sal.visible = false; W.add(sal); const BOCA = [crocG(.1, .3), crocG(.55, -.2), crocG(1.1, -.5)]; let cae = 0;
@@ -755,7 +755,7 @@ window.ORWILD_ESCENAS = function (c) {
       const ix = u < .12 ? 0 : u < .3 ? 1 : 2; if (ix !== sal.userData.ix) { sal.userData.ix = ix; sal.geometry = BOCA[ix]; }
       if (u > .8 && !cae) { cae = 1; v1.set(tmp.x, .05, tmp.z); c.salpica(v1, 1.6, 18); } else if (u < .5) cae = 0; }); }
 
-  /* v53.1 · SERPIENTES que nadan hacia la barca. La de v52.5 medía 5 cm de radio y desde la barca (cámara a un palmo del agua) su ondulación horizontal se veía de canto: una ramita.
+  /* v53.1 · serpientes que NADAN hacia la barca (WW-45). La de v52.5 medía 5 cm de radio y desde la barca (cámara a un palmo del agua) su ondulación horizontal se veía de canto: una ramita.
      Ahora: 2,6 m de largo y 24-28 cm de grosor, cuello que se alza 70 cm sobre el agua con la cabeza triangular de frente al pasajero (ojos amarillos con pupila rasgada, ceño, lengua que asoma),
      ondulación VERTICAL del cuerpo (jorobas que viajan hacia la cola) más la lateral, dibujo de manchas y banda amarilla. Dorada con manchas pardas (contrasta con el agua turquesa). Sale de la orilla izquierda ~6 s antes de pasar la barca, se acerca hasta
      1,75 m del eje (fuera del gálibo, ±1,25 m) y se hunde justo antes de llegar. Tres, en el agua (k 4,9 · 6,7 · 8,3). */
