@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.52
+- Sala 3D: el zócalo y el fondo de las baldas pasan a la misma madera maciza y con veta que el resto de la estantería (antes un marrón plano y un fondo más claro, tono pastel). Solo color/material; la geometría no cambia.
+
 ## v52.51
 - Sala: caja de cartón con cartuchos en el suelo, detrás de la mesa (se ve por el hueco de debajo del tablero). Mevi saca de ella el cartucho que recomienda: variante «monitor» (desde detrás de la mesa lo pasa a su mano y lo deja sobre el monitor junto al cubo, y al acabar lo recoge y lo guarda) y variante «manos» (lo lleva en la mano, a un lado de la consola, con el halo; se puede elegir pulsándolo). Alternan en cada recomendación. El cartucho en la mano se pinta por delante de Mevi.
 

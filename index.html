@@ -4047,7 +4047,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '52.51';
+    const APP_VERSION = '52.52';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -11065,7 +11065,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
         mesh(new T.BoxGeometry(W, H, .012), M.woodIn, 0, H / 2, .006, g); inkm(new T.BoxGeometry(W + .02, .03, D + .03), wm, 0, H + .015, D / 2 + .005, g); }   /* v52.45 · sin cabecera con banda negra y logo: el título ya está en el header, todo es estantería */
       function unitF(W, H, D, side, rows) {   // expositor: baldas con las cajas de frente y la etiqueta de cada juego; el rótulo de arriba lleva el logo
         const g = new T.Group(); frame(g, W, H, D); const t = .028, IW = W - 2 * t;
-        inkm(new T.BoxGeometry(IW, .15, D - .03), M.woodDk, 0, .075, (D - .03) / 2 + .02, g);   /* v52.50 · zócalo marrón en la base: ninguna carátula a media altura */
+        inkm(new T.BoxGeometry(IW, .15, D - .03), M.wood, 0, .075, (D - .03) / 2 + .02, g);   /* v52.51 · zócalo de la misma madera maciza que la estantería (v52.50: marrón plano) en la base: ninguna carátula a media altura */
         rows.forEach((cells, r) => { const y = .16 + (rows.length - 1 - r) * .34; inkm(new T.BoxGeometry(IW, .016, .1), M.wood, 0, y, D - .06, g); inkm(new T.BoxGeometry(IW, .03, .014), M.wood, 0, y + .011, D - .006, g);
           const n = cells.length, gap = (IW - n * BOX.w) / (n + 1), X = k => -IW / 2 + gap + BOX.w / 2 + k * (BOX.w + gap);
           const gk = q => q[0] === 'race' || q[0] === 'onride' ? q[0] + q[1] : q[0];   /* v18.53 · CITY RUNNER y DUSTY RUN, cada uno con su etiqueta */
@@ -11699,7 +11699,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       const cajaDe = g => CV.find(z => z.g === g && INST.cov[z.i] && cvUnico(z)) || CV.find(z => z.g === g && INST.cov[z.i]);   /* v39.3 · la caja que agrupa el juego (PALOTERAPIA, PUNTERÍA, ENCESTA), no la de un escenario puesta de relleno en la estantería */
       async function build() {
         S = new T.Scene(); S.background = new T.Color(0x120a14); CAM = new T.PerspectiveCamera(46, 1, .09, 40); fxInit(); await logosCarga();
-        M.wood = toon({ map: ctex(wood('#dc9150', '#9a5a2a', '#f6c48a')), spec: .22, shin: 14 }); M.woodIn = toon({ map: ctex(wood('#c27a3c', '#84491f', '#e1a466'), [1, 2]), spec: .1, shin: 10 }); M.woodDk = toon({ color: 0x9a5f2e, spec: .15, shin: 14 });
+        M.wood = toon({ map: ctex(wood('#dc9150', '#9a5a2a', '#f6c48a')), spec: .22, shin: 14 }); M.woodIn = toon({ map: ctex(wood('#a85f2a', '#6a3815', '#c98a4c'), [1, 2]), spec: .1, shin: 10 }); M.woodDk = toon({ color: 0x9a5f2e, spec: .15, shin: 14 });
         M.table = toon({ map: ctex(wood('#6f2f1d', '#38130a', '#9c4b2e', 5)), spec: .6, shin: 26 }); M.tableLeg = toon({ map: ctex(wood('#5a2516', '#2c0e07', '#7e3a23')), spec: .4, shin: 22 });   // v9.1 · caoba oscuro
         M.plastic = toon({ color: 0x4a4e58, spec: .7, shin: 34, rim: .4 }); M.plasticLt = toon({ color: 0x666b78, spec: .7, shin: 34 }); M.plasticDk = toon({ color: 0x1f2027, spec: .7, shin: 40, rim: .3 }); M.black = toon({ color: 0x17161d, spec: .9, shin: 46, rim: .3 });
         M.tvBody = toon({ color: 0x9a9da2, spec: .6, shin: 28, rim: .4 }); M.tvBody2 = toon({ color: 0x8b8e93, spec: .6, shin: 30 }); M.chrome = toon({ color: 0xaab0bd, spec: 1.2, shin: 60, rim: .5 }); M.inkB = new T.MeshBasicMaterial({ color: INK });
