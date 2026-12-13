@@ -1,7 +1,11 @@
 # MSGAME · historial de cambios
 
 ## v52.30
+<<<<<<< HEAD
 - OnRide VULKAN: barril TNT con la mecha libre (se quitan barriles y cajas de su tramo): salpicadura de lava a 30 m, la mecha arde mientras pasas y revienta el barril; guacamayo que acompaña sin saltos ni parpadeo (posición interpolada); fiesta en la playa a la izquierda de la estación (hoguera con llamas, troncos, piedras, brasas y cuatro antorchas) con crepitar sintético que suena en la estación de salida y al llegar
+=======
+- OnRide MEVI SKY: tres ingenios voladores de fantasía con toque steampunk (archivo nuevo onride-mevisky-aero.js): un zepelín grande que avanza despacio por el interior del bucle (latón y cobre, remaches, hélices de madera que giran, engranajes, chimeneas con vapor, ojos de buey y faroles con luz), un ornitóptero de madera y lona de alas batientes con piloto y caldera humeante que pasa muy cerca por la derecha, y un tornillo aéreo con piloto que gira despacio. Solo se dibujan de cerca.
+>>>>>>> f8ad03e (MSGAME v52.30 · MEVI SKY: zepelín steampunk, ornitóptero de alas batientes y tornillo aéreo)
 
 ## v52.29
 - OnRide MEVI SKY: el castillo de cuento se sustituye por un palacio de fantasía de colores vivos (alas amarilla y roja, torre del reloj de tejado rojo, torres con cúpulas, almenas, puerta de arco de herradura, ventanas apuntadas) sobre una cima rocosa; las banderas y cometas siguen en lo alto de sus torres.
