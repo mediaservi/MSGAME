@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.88 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.91 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.88)
+## Cambios de la versión actual (v52.91)
+- DUSTY RUN (BETA): rally 3D de 4 etapas con retos, estrellas y récord.
 - KRAZYGOLF: PUTTING con greens de caídas, estadísticas, repetición lenta y KRAZY con palos, potenciadores y eventos de caos.
 - VULKAN: soportes colgantes sobre la lava, mecha TNT fina y FX de explosión de Josep.
 - VULKAN: FX de cascada y jungla de Josep y eco en la puerta de la cueva.

@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.91
+- DUSTY RUN (BETA): juego propio de rally 3D arcade en `borradores/dustyrun.html`, cuatro etapas de ~90 s (BOSQUE, PUEBLO, GRANJA y MONTAÑA) con todoterreno naranja, derrape, turbo, rampas, puertas de tiempo, billetes, vacas, tractor, policía y rocas; tres retos por etapa con estrellas, puntuación y récord; mandos de móvil, teclado, mando y táctil; textos es/en/ca. Rayos de sol, polvo y barro en los derrapes, rayas del coche y dorsal 30 como la carátula; arreglos de auditoría (reintentos de etapa, pausa, fugas de GPU, textos traducidos saneados; el piloto automático solo funciona en localhost).
+
 ## v52.88
 - KRAZYGOLF. SIMULADOR: modo PUTTING con nueve greens de caídas (flechas que apuntan cuesta abajo, más largas y rojas cuanto más pendiente, y velocidad de green propia en cada uno); estadísticas de la ronda (calles, greens en regulación, putts y putts por hoyo, por jugador) con botón en la tarjeta; REPETICIÓN del último golpe a cámara lenta (botón o tecla R, cualquier toque la salta) y cámara lenta automática al embocar; menú de modos sin solapes en el móvil apaisado y textos propios en inglés y catalán (sin consultar traductores externos). KRAZY: un palo ridículo por hoyo (escobilla, baguette, matamoscas, flotador) además de la pelota absurda, cinco potenciadores que flotan sobre el campo y se gastan en el golpe siguiente (imán, fantasma, golpe doble, hoyo gigante y, con varios jugadores, travesura: mando al revés o palo cambiado al siguiente), con rótulo de palo y potenciador en pantalla.
 - KRAZYGOLF · KRAZY: eventos de caos (ráfaga, hipo), polvo por palo, estela de chispas con el potenciador, bola fantasma translúcida y frases al embocar; PUTTING y estadísticas del SIMULATOR ya probados jugando.
