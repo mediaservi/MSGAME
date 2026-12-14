@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.22
+- VULKAN (BETA) · interior con subidas, un descenso al lago de lava y un repecho; cueva regenerada, exterior intacto.
+
 ## v53.21
 - HOLIDAY WORLD (BETA): créditos reales de las músicas del hall (The Forgotten Relic, Turning_Pages, Pixabay 492095) y de los túneles (Documentary Cinematic, The_Mountain, Pixabay 645583); sustituye al «pendiente autor/licencia».
 

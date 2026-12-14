@@ -33,3 +33,6 @@ El exterior se dibuja con `borradores/onride-vulkan-isla.js`, que `onride-volcan
 Para ver un instante del viaje sin gafas: copia `_pv.html` a `borradores/`, sirve el repositorio desde la raíz y llama en la consola a `ir(t, giro, inclinacion)` con los segundos del viaje (la isla va de 0 a 70, el interior de 70 a 147 y la vuelta de 147 a 205; `ir2` avanza segundo y medio antes de la foto, para ver las explosiones), o a `corre(t0, t1, n)`.
 
 Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y ambientCG con los enlaces de los créditos.
+
+## Perfil del interior (v53.21)
+`ruta.py` ahora remuestrea el interior a **1609 muestras fijas** (804,5 m de etiqueta) y escala la velocidad: así nada de lo que va por distancia fuera del interior (isla, pantalán, fauna, luau) se mueve. Para cambiar solo el interior de un `ruta.json` ya unido, sin la isla (que no está en el repositorio): `ruta.py` → `cueva.py` → `python3 une_interior.py <cueva>/ruta.json packs/onride/volcan/ruta.json <salida>` y copiar `cueva.glb`, `luz.png` y el `ruta.json` unido. Si cambia el número de muestras, el script se niega.

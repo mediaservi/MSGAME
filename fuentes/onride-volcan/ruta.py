@@ -5,9 +5,9 @@ import json, math, sys
 import numpy as np
 SAL = sys.argv[1] if len(sys.argv) > 1 else '.'
 
-CTRL = [(0,0,6),(0,0,-8),(0,0,-26),(1,-2,-42),(5,-5,-56),(12,-7,-70),(24,-7.5,-84),(40,-7,-96),(57,-8,-110),(65,-11,-134),(53,-13.5,-159),
-        (28,-13.5,-170),(4,-18.5,-157),(-8,-21,-132),(-11,-24.5,-106),(-24,-30,-85),(-50,-34,-80),(-74,-38,-96),(-84,-42,-124),(-74,-47,-148),
-        (-50,-51,-158),(-30,-55,-174),(-26,-59,-194),(-38,-62.5,-212),(-58,-64.5,-216),(-74,-66,-204),(-80,-66.5,-184),(-80,-66.5,-166),(-80,-66.5,-150),
+CTRL = [(0,0,6),(0,0,-8),(0,0,-26),(1,-2,-42),(5,-5,-56),(12,-7,-70),(24,-7.5,-84),(40,-5,-96),(57,-4,-110),(65,-11,-134),(53,-13.5,-159),
+        (28,-13.5,-170),(4,-22,-157),(-8,-30,-132),(-11,-25.5,-106),(-24,-30,-85),(-50,-34,-80),(-74,-38,-96),(-84,-40,-124),(-74,-48.5,-148),
+        (-50,-51,-158),(-30,-55,-174),(-26,-59,-194),(-38,-65,-212),(-58,-66.5,-216),(-74,-66,-204),(-80,-66.5,-184),(-80,-66.5,-166),(-80,-66.5,-150),
         # el final: la erupción lanza la vagoneta por un tubo de lava que sube hasta la ladera oeste (la malla se corta en SALE_Z y sigue la isla)
         (-84,-63.5,-128),(-92,-52,-104),(-98,-39,-78),(-101,-25,-50),(-102,-11,-22),(-102,1.5,3),(-102.6,7.2,16)]
 SALE_Z = 4.0
@@ -41,7 +41,12 @@ def build():
     S=np.arange(0,L0,0.5); P=np.stack([np.interp(S,s,D[:,k]) for k in range(3)],1)
     # el viaje empieza en el andén (el primer punto de control queda detrás, para que la vía llegue desde el fondo)
     i0=int(np.argmin(np.linalg.norm(P-np.array([0,0,0.]),axis=1))); atras=P[max(0,i0-24):i0].copy(); P=P[i0:]
-    i1=int(np.flatnonzero((P[:,0]<-90)&(P[:,2]>=SALE_Z))[0]); P=P[:i1+1]; S=np.arange(len(P))*0.5; L=float(S[-1])
+    i1=int(np.flatnonzero((P[:,0]<-90)&(P[:,2]>=SALE_Z))[0]); P=P[:i1+1]
+    # v53.21 · perfil con carácter (subidas, un descenso hasta rozar el lago de lava, un mirador alto): el interior sigue teniendo EXACTAMENTE 1609 muestras (804,5 m de etiqueta);
+    # si el trazado real mide otra cosa, se remuestrea por longitud de arco y la velocidad se escala, para que las distancias del exterior y los eventos no se muevan
+    N_FIJO=1609; ds=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; ESC=ds[-1]/((N_FIJO-1)*0.5)
+    t_=np.linspace(0,ds[-1],N_FIJO); P=np.stack([np.interp(t_,ds,P[:,k]) for k in range(3)],1)
+    S=np.arange(len(P))*0.5; L=float(S[-1])
     # el salto: buscar el tramo de la sala que mira hacia el oeste tras la curva sur
     iS=int(np.argmin(np.linalg.norm(P-np.array([30,-13.5,-170.]),axis=1))); sS=S[iS]-4
     ev=[dict(t='salto',a=float(sS),b=float(sS+25),h=3.3),
@@ -58,7 +63,7 @@ def build():
     F=np.gradient(P,axis=0); F/=np.linalg.norm(F,axis=1)[:,None]
     up0=np.array([0,1.,0]); side=np.cross(F,up0); side/=np.linalg.norm(side,axis=1)[:,None]
     dF=np.gradient(F,axis=0)/0.5; k=np.einsum('ij,ij->i',dF,side)
-    V=velocidad(S,P,ev)
+    V=velocidad(S,P,ev)/ESC     # velocidad real → de etiqueta
     ban=np.clip(np.arctan(V**2*k/9.81)*.5,-.5,.5); ban=np.convolve(ban,np.ones(41)/41,mode='same')
     U=[]
     for i in range(len(S)):

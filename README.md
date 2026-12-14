@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.21 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.22 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.21)
+## Cambios de la versión actual (v53.22)
+- VULKAN (BETA) · recorrido interior con carácter: mirador alto antes de la gran sala, descenso hasta rozar el lago de lava (8-10 m sobre él), repecho, bajada hacia la cascada de lava; pendientes de hasta 20°, mismo número de muestras (el exterior no se mueve), 0,7 s menos de viaje.
+
+## (v53.21)
 - HOLIDAY WORLD (BETA): créditos de música verificados (hall: Turning_Pages; túneles: The_Mountain).
 - VULKAN (BETA) · más emoción: suspensión que rebota con baches cada ~5 m (subida y cabeceo), chasis que se inclina en las curvas, peralte que se ladea en el salón y galerías de lava, chirrido de metal (fx-chirrido de Josep) en cada curva y rodadura metálica más presente; salida del volcán sin planta flotante y con luz que se abre en los últimos 40 m y se readapta fuera. Sin cambiar el trazado.
 
