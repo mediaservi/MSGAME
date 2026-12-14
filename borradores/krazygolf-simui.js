@@ -118,9 +118,10 @@
   const lado = n => Math.abs(n) < .5 ? '0' : n > 0 ? f1(n) + ' →' : '← ' + f1(-n);
   /* el panel de datos del golpe */
   KGUI.tilesDe = D => {
-    if (D.putt) return [['VELOCIDAD', f1(D.vb * 3.6), 'km/h', 'ci'], ['DISTANCIA', f1(D.total), 'm', 'gr'], ['DIRECCIÓN', sg(D.hla, 1), '°', 'ci'], ['AL HOYO', D.alHoyo === undefined ? '–' : D.alHoyo < 1 ? Math.round(D.alHoyo * 100) + '' : f1(D.alHoyo), D.alHoyo < 1 ? 'cm' : 'm', 'gr']];
-    return [['VEL. BOLA', f0(D.vb * 3.6), 'km/h', 'ci'], ['VEL. PALO', D.vc ? f0(D.vc * 3.6) : '–', 'km/h', 'ma'], ['SMASH', D.sm ? D.sm.toFixed(2).replace('.', ',') : '–', '', 'ma'], ['SALIDA', f1(D.vla), '°', 'ci'], ['DIRECCIÓN', sg(D.hla, 1), '°', 'ci'], ['SPIN', f0(D.spin), 'rpm', 'ci'],
-      ['EJE SPIN', sg(D.eje, 1), '°', 'ci'], ['VUELO', f0(D.carry), 'm', 'gr'], ['TOTAL', f0(D.total), 'm', 'gr'], ['ALTURA', f0(D.apex), 'm', 'gr'], ['CAÍDA', f1(D.caida), '°', 'gr'], ['DESVÍO', lado(D.desvio), 'm', 'gr']]; };
+    const A = D.ant, dl = (v, w, k) => { if (!A || w === undefined || w !== w) return ''; const m = 10 ** k, d = Math.round(v * m) / m - Math.round(w * m) / m; return Math.abs(d) < .5 / m ? ' =' : ' ' + (d > 0 ? '+' : '−') + Math.abs(d).toFixed(k).replace('.', ','); };   /* v52.88 · diferencia con el golpe anterior */
+    if (D.putt) return [['VELOCIDAD', f1(D.vb * 3.6), 'km/h', 'ci'], ['DISTANCIA', f1(D.total), 'm' + dl(D.total, A && A.total, 1), 'gr'], ['DIRECCIÓN', sg(D.hla, 1), '°', 'ci'], ['AL HOYO', D.alHoyo === undefined ? '–' : D.alHoyo < 1 ? Math.round(D.alHoyo * 100) + '' : f1(D.alHoyo), D.alHoyo < 1 ? 'cm' : 'm', 'gr']];
+    return [['VEL. BOLA', f0(D.vb * 3.6), 'km/h' + (A ? dl(D.vb * 3.6, A.vb * 3.6, 0) : ''), 'ci'], ['VEL. PALO', D.vc ? f0(D.vc * 3.6) : '–', 'km/h', 'ma'], ['SMASH', D.sm ? D.sm.toFixed(2).replace('.', ',') : '–', '', 'ma'], ['SALIDA', f1(D.vla), '°', 'ci'], ['DIRECCIÓN', sg(D.hla, 1), '°', 'ci'], ['SPIN', f0(D.spin), 'rpm', 'ci'],
+      ['EJE SPIN', sg(D.eje, 1), '°', 'ci'], ['VUELO', f0(D.carry), 'm' + dl(D.carry, A && A.carry, 0), 'gr'], ['TOTAL', f0(D.total), 'm' + dl(D.total, A && A.total, 0), 'gr'], ['ALTURA', f0(D.apex), 'm' + dl(D.apex, A && A.apex, 0), 'gr'], ['CAÍDA', f1(D.caida), '°', 'gr'], ['DESVÍO', lado(D.desvio), 'm', 'gr']]; };
   const COL = { ci: '#37e0ff', ma: '#ff5ad9', gr: '#ffd23f' };
   KGUI.pinta = o => {
     if (!K.raiz) KGUI.monta(); const R = K.raiz; R.classList.toggle('port', !!o.port); R.classList.toggle('baj', !o.port && innerHeight < 470);
