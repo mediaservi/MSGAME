@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.23
+- VULKAN (BETA) · lago de lava de la gran sala más luminoso.
+
 ## v53.22
 - VULKAN (BETA) · interior con subidas, un descenso al lago de lava y un repecho; cueva regenerada, exterior intacto.
 

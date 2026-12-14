@@ -270,7 +270,7 @@ em_rio = RIO[::10]+np.array([0, -.15, 0])
 log('luces: faroles', len(FAROLES), 'cristales', len(CRIS), 'lago', len(em_lago), 'charca', len(em_charca), 'río', len(em_rio))
 # lista general: posición, intensidad RGB (a 1 m), alcance, y si emite solo hacia arriba (superficies de lava)
 LUZ = []
-for p in em_lago: LUZ.append((p, LE*9.0*9.0*.30, 150, 1))
+for p in em_lago: LUZ.append((p, LE*9.0*9.0*.55, 150, 1))   # v53.23 · el núcleo de lava del lago ilumina más la gran sala (Josep 15-12: que se vea y emocione); antes .30
 for p in em_charca: LUZ.append((p, LE*6.0*6.0*.55, 70, 1))
 for p in em_casc: LUZ.append((p, LE*22, 60, 0))
 for p in em_rio: LUZ.append((p, LE*5.5, 20, 0))
