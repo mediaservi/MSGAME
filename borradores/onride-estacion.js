@@ -227,7 +227,17 @@
 
     /* ---------- consola del operador ---------- */
     const con = new T.Group(); con.position.copy(P(PL.consola[0], 0, PL.consola[1])); con.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; E.add(con);
-    caja(.9, .95, .5, sty.base, 0, .475, 0, con); { const tapa = caja(.95, .06, .58, sty.metal, 0, .98, .02, con); tapa.rotation.x = -.35; }
+    if (tm.estilo === 'barco') {   /* v53.3 · P5 (WILD WATERS): la consola ya no es un cubo liso: caseta de tablones clavados con listones, tejadillo a dos aguas y tapa de mostrador */
+      const tp = lienzo(256, 256), xq = tp.x; xq.fillStyle = '#6a4426'; xq.fillRect(0, 0, 256, 256); let sd = 91; const rd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+      for (let i = 0; i < 8; i++) { const x0 = i * 32, g = 92 + rd() * 44 | 0; xq.fillStyle = 'rgb(' + g + ',' + (g * .64 | 0) + ',' + (g * .38 | 0) + ')'; xq.fillRect(x0 + 1, 0, 30, 256); for (let k = 0; k < 26; k++) { xq.strokeStyle = 'rgba(30,14,4,' + (.08 + rd() * .18) + ')'; xq.lineWidth = 1; const gx = x0 + 3 + rd() * 26; xq.beginPath(); xq.moveTo(gx, 0); xq.bezierCurveTo(gx + (rd() - .5) * 5, 80, gx + (rd() - .5) * 5, 170, gx + (rd() - .5) * 3, 256); xq.stroke(); }
+        xq.fillStyle = 'rgba(20,8,2,.75)'; xq.fillRect(x0, 0, 2, 256); xq.fillStyle = 'rgba(200,170,120,.35)'; xq.fillRect(x0 + 2, 0, 1, 256); [28, 228].forEach(y => { xq.fillStyle = '#1a0e06'; xq.beginPath(); xq.arc(x0 + 16, y, 2.2, 0, 6.3); xq.fill(); }); }
+      xq.fillStyle = 'rgba(40,20,8,.55)'; xq.fillRect(0, 22, 256, 12); xq.fillRect(0, 222, 256, 12); tp.t.wrapS = tp.t.wrapT = T.RepeatWrapping; tp.t.needsUpdate = true;
+      const mT = mm(0xffffff, { map: tp.t }), mT2 = mm(0x8a5a32, { map: tp.t }), mTj = mm(0xb89a58);
+      caja(.9, .95, .5, mT, 0, .475, 0, con); [-1, 1].forEach(sx => caja(.07, 1.0, .56, mT2, sx * .47, .5, 0, con)); caja(1.0, .06, .6, mT2, 0, .02, 0, con);
+      { const tapa = caja(1.02, .06, .66, mT2, 0, .98, .02, con); tapa.rotation.x = -.18; }
+      [-1, 1].forEach(sx => [-1, 1].forEach(sz => caja(.05, .78, .05, mT2, sx * .46, 1.36, sz * .26, con)));   /* cuatro postes del tejadillo */
+      [-1, 1].forEach(sz => { const r = caja(1.14, .04, .52, mTj, 0, 1.86 + .11, sz * .2, con); r.rotation.x = sz * -.45; r.position.y = 1.78 + .0; r.position.z = sz * .2; caja(1.1, .03, .03, mT2, 0, 1.86, sz * .01, con); });   /* dos tablas de tejado a dos aguas */
+    } else { caja(.9, .95, .5, sty.base, 0, .475, 0, con); { const tapa = caja(.95, .06, .58, sty.metal, 0, .98, .02, con); tapa.rotation.x = -.35; } }
     const botonV = cil(.06, .06, .05, mb(0x2ad05a), .22, 1.02, .02, con, 16), botonR = cil(.05, .05, .07, mb(0xe02a2a), -.25, 1.03, .05, con, 16);
     const pant = lienzo(256, 128), pantM = cartel(.42, .21, pant, con, 0, 1.18, -.18, 0); pantM.rotation.x = -.35; pantM.material.side = T.FrontSide;
     { const mic = tubo(new T.Vector3(-.12, 1.0, -.1), new T.Vector3(-.05, 1.3, .08), .012, sty.metal, con); esf(.03, mm(0x222222), -.05, 1.31, .09, con, 8); }
