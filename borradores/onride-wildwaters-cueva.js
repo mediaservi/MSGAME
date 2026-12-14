@@ -85,7 +85,7 @@ window.ORWILD_CUEVA = function (c, X) {
   /* B · el duelo (a la derecha, entre dos montones de oro): tablado ancho, dos cañones, cofre con oro y la bandera */
   { const U = muelle('duelo', 32.2, 4.7, 4.2, 4.4, { alto: 3.8, farol: [-1.4, 3.1, -2.0] });
     U.Lm.push(...barril(-2.1, 0, -1.6, 1.1), ...barril(-1.75, 0, -1.95, .95), ...barril(2.2, 0, -1.8, 1.1), ...cofre(1.6, 0, -1.3, .3, true));
-    U.Lc.push(...canon(-2.0, 0, 1.4, -.15), ...canon(1.9, 0, -1.2, .5));   /* v53.2 · el cañón de proa sale de la línea de visión del duelista B: al fondo del tablado */
+    U.Lc.push(...canon(-1.9, 0, -.95, -.15), ...canon(1.9, 0, -1.2, .5));   /* v53.2 · el cañón de proa sale de la línea de visión del duelista B: al fondo del tablado */
     cierra(U);
     const oroG = [P(esf(.5, 1, .45, .75, 9), 0xffffff, 1.6, .32, -1.3, 0, .3, 0), P(esf(.34, 1, .5, 1, 8), 0xffffff, 1.9, .2, -1.0), P(esf(.28, 1, .45, 1, 8), 0xffffff, 1.2, .2, -1.1)];
     malla(oroG.map(p => { const f = p[2]; return [p[0], p[1], f]; }), mOroC, U.G); }
@@ -201,14 +201,14 @@ window.ORWILD_CUEVA = function (c, X) {
     { const A = esqueleto('Skeleton_Minion', 1.15, 0); daCabeza(A, sube(panuelo(ROJO), .32).concat(parche()), .42, 1); prepara(A); A.seg = [[0, 'Sit_Chair_Idle', { l: 1 }]]; A.P = 12; A.sin = 1; pon(A, MU.guardia, 1.15, -.9, .12, Math.PI * .9); A.off = rnd() * 3; }
 
     /* duelo: A (sable, pañuelo azul) y B (tricornio, parche); ciclo de 12 s sincronizado con el paso de la barca */
-    const U = MU.duelo, LZ = 1.3, YD = Math.atan2(.9, 1.3);   /* v53.2 · en diagonal: desde la barca no se tapan uno a otro */
+    const U = MU.duelo, LZ = .8, YD = Math.atan2(.7, 1.6);   /* v53.3 · P5: la barca llega por el lado +x y los ve en un ángulo de 30-70° respecto al tablado: la víctima (B) va delante, junto a la vía, y el espadachín (A) 1,6 m más atrás y al otro lado; la línea que los une queda siempre cruzada a la visual */
     const dA = esqueleto('Skeleton_Minion', 1.2, 0), dB = esqueleto('Skeleton_Minion', 1.2, 1);
     daCabeza(dA, sube(panuelo(AZUL), .32).concat(parche()), .42, 1); daCabeza(dB, sube(tricornio(0x14131a), .28).concat([P(esf(.17, 1, 1, .35, 8), 0x0a0a0c, -.16, 0, .35)]), .42, 1);
     daSable(dA); daSable(dB); prepara(dA); prepara(dB);
     dA.P = dB.P = 12;
     dA.seg = [[0, 'Taunt', { l: 1 }], [1.6, 'Idle_B', { l: 1, v: 1.5 }], [2.6, '2H_Melee_Attack_Spin', { v: 2.2, o: .6 }], [4.2, 'Block', { l: 1 }], [5.0, 'Idle', { l: 1 }], [5.85, 'Taunt', { l: 1 }], [6.3, 'Cheer', { l: 1 }], [8.4, 'Idle_B', { l: 1 }]];
     dB.seg = [[0, 'Idle_B', { l: 1 }], [2.4, 'Block', { l: 1 }], [3.6, 'Idle', { l: 1 }], [4.6, '2H_Melee_Attack_Spin', { v: 2.0, o: .5 }], [5.45, 'Hit_A', { v: 1.1 }], [6.1, 'Idle', { l: 1 }], [8.5, 'Spawn_Ground_Skeletons', { v: 1.12 }], [11.9, 'Idle', { l: 1 }]];
-    pon(dA, U, -.45, LZ - .8, 0, YD, 70); pon(dB, U, .45, LZ + .5, 0, YD + Math.PI, 70);   /* frente a frente a lo largo del embarcadero y pegados al borde de la vía (a 3,3 m del eje): de lado desde la barca */
+    pon(dA, U, -.35, 0, 0, YD, 70); pon(dB, U, .35, 1.6, 0, YD + Math.PI, 70);   /* frente a frente a lo largo del embarcadero y pegados al borde de la vía (a 3,3 m del eje): de lado desde la barca */
     /* B queda frente a A; A empuja el sable en [5,2 … 5,75] y B se deshace en 5,75 */
     const tD = MU.duelo.i; dA.duelo = 'A'; dB.duelo = 'B'; DBG.duelo = { A: dA, B: dB };
     const DU = { U, t0: tK(32.2) - 1.55 - 5.75, tKill: 5.75, ult: -1, luz: c.luz(U.mundo(0, 0).x, 1.6, U.mundo(0, 0).z, [0, 0, 0], 12, 0) };
@@ -258,7 +258,7 @@ window.ORWILD_CUEVA = function (c, X) {
       /* B vuelve a su sitio y se retrae un poco al ser atravesado */
       dB.G.position.copy(dB.G.userData.p0 || (dB.G.userData.p0 = dB.G.position.clone())); const kk = ss(5.4, 5.85, u) * (1 - ss(5.9, 6.2, u)); dB.G.position.addScaledVector(v2.set(-Math.sin(dA.G.rotation.y), 0, -Math.cos(dA.G.rotation.y)), -.18 * kk);
       /* B desaparece entre humo y destellos de 5,85 a 8,5 */
-      const vivo = u < 5.85 || u >= 8.5; dB.G.userData.vivo = vivo; const ap = ss(8.5, 8.8, u), es = dB.G.userData.base * Math.max(.001, u < 5.85 ? 1 : u < 8.5 ? .001 : ap); dB.G.scale.setScalar(es * (dB.G.visible ? 1 : 0.001)); }
+      const vivo = u < 5.85 || u >= 8.5; dB.G.userData.vivo = vivo; const ap = ss(8.5, 8.8, u), es = dB.G.userData.base * Math.max(.001, u < 5.85 ? 1 : u < 6.45 ? 1 - ss(5.85, 6.45, u) : u < 8.5 ? .001 : ap);   /* v53.3 · P5: se deshace en 0,6 s (la víctima se ve en el momento de la estocada y al desvanecerse) */ dB.G.scale.setScalar(es * (dB.G.visible ? 1 : 0.001)); }
     /* destellos mágicos al desaparecer y al volver (solo cuando se pasa por el instante, no al saltar en el tiempo) */
     const pB = dB.G.position; const cruza = a => DU.ult >= 0 && DU.ult < a && u >= a && u - DU.ult < .5;
     if (dt > 0 && (cruza(5.85) || cruza(8.5))) { const vuelve = u >= 8.5 && u < 9; for (let n = 0; n < (vuelve ? 40 : 90); n++) { const a = rnd() * TAU, r = rnd(); v1.set(pB.x + Math.cos(a) * .3, pB.y + .4 + rnd() * 1.3, pB.z + Math.sin(a) * .3); v2.set(Math.cos(a) * (.6 + r * 2.4), .4 + rnd() * 2.6, Math.sin(a) * (.6 + r * 2.4)); c.CHI.emite({ p: v1, w: v2, d: .8 + rnd() * .6, g: -.5, r0: .22 + rnd() * .14, r1: .02, c: n % 3 ? [1.6, .5, 3.0] : [.5, 2.4, 3.0], a: 1 }); }

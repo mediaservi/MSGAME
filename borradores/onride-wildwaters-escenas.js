@@ -689,36 +689,68 @@ window.ORWILD_ESCENAS = function (c) {
   const tNrm2 = c.lienzo(T, 512, 512, (x, w, h) => { const d = tEsc2.image.getContext('2d').getImageData(0, 0, w, h).data, o = x.createImageData(w, h), Y = (i, j) => { const k = (((j + h) % h) * w + ((i + w) % w)) * 4; return (d[k] + d[k + 1] + d[k + 2]) / 765; };
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const gx = (Y(i + 1, j) - Y(i - 1, j)) * 3.6, gy = (Y(i, j + 1) - Y(i, j - 1)) * 3.6, l = Math.hypot(gx, gy, 1), k = (j * w + i) * 4; o.data[k] = (-gx / l * .5 + .5) * 255; o.data[k + 1] = (-gy / l * .5 + .5) * 255; o.data[k + 2] = (1 / l * .5 + .5) * 255; o.data[k + 3] = 255; } x.putImageData(o, 0, 0); }, c.tira);
   tNrm2.wrapS = tNrm2.wrapT = T.RepeatWrapping; tNrm2.encoding = T.LinearEncoding;
-  /* v52.31 · COCODRILO por código (mismas piezas que las aves y los monos: tubos por anillos con color por vértice). Mira a +Z, apoyado en y = 0, 3,8 m de largo.
-     Hocico largo con fosas y dientes, mandíbula articulada (abre), ojos saltones con párpado, cresta de escamas en dos filas, patas dobladas con dedos y cola que se afina y ondula.
-     ≈ 1.370 triángulos (el modelo anterior: 1.328). abre = ángulo de la mandíbula (rad), cola = curvatura lateral de la cola (m). */
-  const crocG = (() => { const CACHE = {}, DOR = lin(0x55612d), DOR2 = lin(0x343d1c), VEN = lin(0xcfc690), OJO = lin(0xe0b81c), DIE = lin(0xf4eedb), NEG = lin(0x15180c), BOC = lin(0xc97a72),
-      KF = [[1.70, .04, .025, .02, .05], [1.62, .075, .035, .025, .055], [1.45, .085, .04, .03, .058], [1.25, .105, .045, .032, .06], [1.05, .16, .065, .04, .07], [.88, .22, .09, .06, .085], [.68, .27, .11, .09, .11], [.4, .34, .135, .115, .14], [0, .39, .155, .125, .16], [-.45, .37, .15, .12, .16], [-.85, .30, .125, .105, .145], [-1.2, .20, .095, .085, .12], [-1.55, .13, .07, .065, .095], [-1.85, .08, .05, .045, .07], [-2.1, .03, .03, .03, .05]],
-      kf = z => { for (let i = 0; i < KF.length - 1; i++) { const a = KF[i], b = KF[i + 1]; if (z <= a[0] && z >= b[0]) { const t = (a[0] - z) / (a[0] - b[0]); return a.map((v, k) => mz(v, b[k], t)); } } return KF[KF.length - 1]; };
-    return (abre, cola) => { const key = abre.toFixed(2) + '_' + cola.toFixed(2); if (CACHE[key]) return CACHE[key]; const L = [];
-      const dx = z => z < -.3 ? cola * Math.pow((-.3 - z) / 1.8, 1.6) : 0;
-      const col = (x, y, z, nx, ny) => { const v = ss(-.1, -.55, ny); if (v > 0) return mzc(DOR, VEN, v); const b = z < -.6 ? Math.max(0, Math.sin(z * 11)) * .55 : 0, m = .5 + .5 * Math.sin(x * 37 + z * 29) * Math.sin(z * 17 - x * 11); const c1 = mzc(DOR, DOR2, Math.max(b, m * .35)); return z > .55 ? mzc(c1, DOR2, .15 * m) : c1; };
-      /* cuerpo, cabeza y cola */
-      const A = KF.map(q => [dx(q[0]) + 0, q[4] + (q[2] - q[3]) / 2, q[0], q[1], (q[2] + q[3]) / 2]); L.push([tubo(suave(A, 2), 10), col, null]);
-      /* mandíbula inferior: bisagra en (0, .02, .68); abre hacia abajo (cada pieza lleva la rotación de la bisagra) */
-      { const mM = new T.Matrix4(), mB = new T.Matrix4(), mH = new T.Matrix4().makeTranslation(0, .02, .68).multiply(new T.Matrix4().makeRotationX(abre)), aM = fn => o => { fn(o); o.updateMatrix(); mB.copy(o.matrix); mM.copy(mH).multiply(mB).decompose(o.position, o.quaternion, o.scale); };
-        const J = [[1.66, .03, .018], [1.5, .06, .022], [1.3, .085, .025], [1.05, .13, .03], [.85, .17, .04], [.68, .2, .05]].map(q => [0, .026 - q[2] - .02, q[0] - .68, q[1], q[2]]);
-        L.push([tubo(J, 8), (x, y, z, nx, ny) => ny < -.2 ? VEN : mzc(DOR, VEN, .5), aM(() => { })]);
-        [1.55, 1.38, 1.22, 1.06, .92].forEach(z => [-1, 1].forEach(sx => { const w = kf(z)[1] * .78; L.push([new T.ConeGeometry(.008, .036, 3, 1, true), DIE, aM(o => { o.position.set(sx * w, .026, z - .68); })]); }));
-        L.push([bola(.05, 1.5, .5, 1.5, 6), BOC, aM(en3(0, .0, .12))]); }
-      /* dientes de arriba */
-      [1.62, 1.5, 1.38, 1.26, 1.14, 1.02, .9].forEach(z => [-1, 1].forEach(sx => { const w = kf(z)[1] * .9; L.push([new T.ConeGeometry(.009, .04, 3, 1, true), DIE, o => { o.position.set(sx * w, .036, z); o.rotation.set(Math.PI, 0, 0); }]); }));
-      /* fosas, ojos con párpado y cejas */
-      [-1, 1].forEach(sx => { L.push([bola(.022, 1, .8, 1.1, 5), DOR2, en3(sx * .022, .082, 1.63)], [bola(.009, 1, 1, 1, 4), NEG, en3(sx * .026, .095, 1.65)]);
-        L.push([bola(.036, 1, 1.05, 1, 5), OJO, en3(sx * .12, .192, .95)], [bola(.011, .4, 1.4, .8, 4), NEG, en3(sx * .147, .195, .965)], [bola(.044, 1.05, .6, 1.12, 5), DOR, en3(sx * .12, .212, .945)], [bola(.04, 1.3, .55, 1.6, 5), DOR2, en3(sx * .16, .185, 1.06)]); });
-      /* cresta de escamas: dos filas de osteodermos desde el cuello hasta la cola */
-      for (let z = .62; z > -1.95; z -= .125) { const q = kf(z), top = q[4] + q[2] + .008, s = .5 + .5 * ss(-1.95, .3, z), xo = z < -1.2 ? q[1] * .3 : q[1] * .32; [-1, 1].forEach(sx => L.push([new T.ConeGeometry(.032 * s + .01, .05 * s + .02, 4, 1, true), DOR2, o => { o.position.set(dx(z) + sx * xo, top - .005, z); o.rotation.set(0, Math.PI / 4, sx * -.22); }])); }
-      /* patas dobladas con dedos */
-      const pata = (sx, hx, hy, hz, codo, mano, ant) => { const P = [[sx * hx, hy, hz, ant ? .08 : .095, ant ? .075 : .09], [sx * codo[0], codo[1], codo[2], ant ? .06 : .07, ant ? .055 : .065], [sx * mano[0], mano[1] + .05, mano[2], .045, .04], [sx * mano[0], mano[1], mano[2] + (ant ? .08 : -.02), .042, .02]];
-        L.push([tubo(suave(P, 2), 6), (x, y, z, nx, ny) => y < .05 ? mzc(DOR2, DOR, .3) : col(x, y, z, nx, ny), null]);
-        const fx = sx * mano[0], fz = mano[2] + (ant ? .12 : .03); for (let d = 0; d < 4; d++) { const a = (d - 1.5) * .42 * (ant ? 1 : 1); L.push([new T.ConeGeometry(.017, .1, 3, 1, true), DOR2, o => { o.position.set(fx + sx * Math.sin(a) * .05 + sx * .025, .02, fz + Math.cos(a) * .045); o.rotation.set(Math.PI / 2, 0, 0); o.rotateOnWorldAxis(new T.Vector3(0, 1, 0), sx * a); }]); } };
-      [-1, 1].forEach(sx => { pata(sx, .34, .12, .45, [.55, .075, .5], [.52, .02, .66], true); pata(sx, .32, .13, -.85, [.6, .09, -.82], [.52, .02, -.6], false); });
-      const g = une(L); CACHE[key] = g; return g; }; })();
+  /* v53.3 · P5: piel del cocodrilo, escamas pequeñas de BAJO contraste casi blanca (el color lo pone el vértice) y relieve suave; ya no se lee como rejilla */
+  const tEsc3 = c.lienzo(T, 512, 512, (x, w, h) => { x.fillStyle = '#c9c9c0'; x.fillRect(0, 0, w, h); const r = c.semilla(4242), N = 28, sw = w / N, sh = sw * .9;
+      for (let j = -1; j <= N + 1; j++) for (let i = -1; i <= N; i++) { const cx = (i + (j & 1 ? .5 : 0) + .5) * sw + (r() - .5) * 3, cy = (j + .5) * sh + (r() - .5) * 3, g = 232 + r() * 18 | 0, a = sw * .5, b2 = sh * .5; x.save(); x.translate(cx, cy);
+        const gr = x.createRadialGradient(0, -b2 * .2, 1, 0, 0, a * 1.05); gr.addColorStop(0, 'rgb(' + g + ',' + g + ',' + (g - 10) + ')'); gr.addColorStop(1, 'rgb(' + (g - 22) + ',' + (g - 22) + ',' + (g - 28) + ')'); x.fillStyle = gr;
+        x.beginPath(); x.moveTo(0, -b2); x.quadraticCurveTo(a * 1.05, -b2 * .4, a * .9, b2 * .35); x.quadraticCurveTo(a * .5, b2 * 1.05, 0, b2 * .95); x.quadraticCurveTo(-a * .5, b2 * 1.05, -a * .9, b2 * .35); x.quadraticCurveTo(-a * 1.05, -b2 * .4, 0, -b2); x.fill(); x.restore(); }
+      for (let k = 0; k < 3000; k++) { x.fillStyle = 'rgba(0,0,0,' + (.03 + r() * .05) + ')'; x.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); } }, c.tira);
+  tEsc3.wrapS = tEsc3.wrapT = T.RepeatWrapping;
+  const tNrm3 = c.lienzo(T, 512, 512, (x, w, h) => { const d = tEsc3.image.getContext('2d').getImageData(0, 0, w, h).data, o = x.createImageData(w, h), Y = (i, j) => { const k = (((j + h) % h) * w + ((i + w) % w)) * 4; return (d[k] + d[k + 1] + d[k + 2]) / 765; };
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const gx = (Y(i + 1, j) - Y(i - 1, j)) * 2.4, gy = (Y(i, j + 1) - Y(i, j - 1)) * 2.4, l = Math.hypot(gx, gy, 1), k = (j * w + i) * 4; o.data[k] = (-gx / l * .5 + .5) * 255; o.data[k + 1] = (-gy / l * .5 + .5) * 255; o.data[k + 2] = (1 / l * .5 + .5) * 255; o.data[k + 3] = 255; } x.putImageData(o, 0, 0); }, c.tira);
+  tNrm3.wrapS = tNrm3.wrapT = T.RepeatWrapping; tNrm3.encoding = T.LinearEncoding;
+  /* v53.3 · P5: COCODRILO reconstruido por código. Cuerpo, cabeza y cola en UN solo loft por anillos (sección superelíptica que se afina de forma continua, normales suaves),
+     mandíbula inferior aparte con bisagra en la comisura (se abre con el ángulo), dientes cónicos a lo largo de las dos mandíbulas, paladar y garganta rosados, fosas nasales, ojos con párpado y brillo,
+     cejas, escudos dorsales (dos filas que se juntan en una cresta en la cola), patas con codo/rodilla y cuatro dedos con uña, y cola que ondula (cola = curvatura lateral, m).
+     Mira a +Z, apoya los pies en y = 0, ≈ 3,9 m de largo (escala SC). crocP(cola) → { body, jaw (con el origen en la bisagra), hz, hy }; crocG(abre, cola) → una sola malla con la boca abierta ese ángulo. */
+  const crocP = (() => { const CACHE = {}, SC = .7, HZ = .42, HY = .262,
+      DOR = lin(0x566230), DOR2 = lin(0x2f381a), FLK = lin(0x84824a), VEN = lin(0xd8d0a0), PAL = lin(0xd9786e), PAL2 = lin(0x8e3a3a), DIE = lin(0xf8f2de), OJO = lin(0xe4ca2c), NEG = lin(0x0d0f08), BRI = lin(0xfffcec), UNA = lin(0x2c2a1c);
+    /* [z, semianchura, y de arriba, y de abajo, exponente, (sin uso), y de la línea más ancha] de la boca al extremo de la cola */
+    const KB = [[2.06, .012, .335, .295, 2, 0, .31], [2.02, .082, .395, .28, 2.5, 0, .30], [1.92, .125, .425, .27, 2.6, 0, .295], [1.78, .102, .385, .275, 2.6, 0, .30], [1.55, .115, .37, .277, 2.7, 0, .30], [1.30, .15, .385, .277, 2.7, 0, .30], [1.05, .20, .405, .277, 2.7, 0, .30],
+        [.85, .255, .435, .275, 2.6, 0, .30], [.65, .31, .475, .24, 2.4, 0, .30], [.45, .355, .5, .13, 2.3, 0, .30], [.2, .40, .52, .10, 2.25, 0, .31], [-.2, .43, .525, .085, 2.2, 0, .305], [-.7, .435, .515, .085, 2.2, 0, .30], [-1.2, .385, .475, .10, 2.2, 0, .29],
+        [-1.65, .30, .41, .115, 2.1, 0, .26], [-2.1, .215, .35, .125, 2.0, 0, .24], [-2.6, .15, .30, .13, 2.0, 0, .215], [-3.1, .09, .255, .135, 2.0, 0, .195], [-3.5, .04, .215, .14, 2.0, 0, .178], [-3.68, .006, .19, .15, 2, 0, .17]],
+      KJ = [[1.99, .055, .265, .185, 2.5, 0, .235], [1.9, .095, .265, .16, 2.5, 0, .23], [1.7, .10, .265, .15, 2.5, 0, .228], [1.4, .135, .265, .14, 2.5, 0, .225], [1.0, .185, .265, .12, 2.4, 0, .22], [.7, .245, .265, .09, 2.3, 0, .215], [.48, .31, .27, .06, 2.2, 0, .21], [.36, .27, .26, .08, 2.1, 0, .2], [.3, .08, .24, .12, 2, 0, .19]];
+    const zt = z => z > .45 ? .45 + (z - .45) * .74 : z, MP = k => [zt(k[0])].concat(k.slice(1));   /* hocico más corto y ancho (de caimán del Nilo, no de gavial) */
+    const SB = suave(KB.map(MP), 3), SJ = suave(KJ.map(MP), 3);
+    const at = (S, z) => { for (let i = 0; i < S.length - 1; i++) { const a = S[i], b = S[i + 1]; if (z <= a[0] && z >= b[0]) { const t = (a[0] - z) / ((a[0] - b[0]) || 1); return a.map((v, k) => mz(v, b[k], t)); } } return z > S[0][0] ? S[0] : S[S.length - 1]; };
+    const loft = (S, M, dxf) => { const P = [], I = []; S.forEach((q, j) => { const dx = dxf(q[0]); for (let k = 0; k < M; k++) { const an = k / M * TAU, cc = Math.cos(an), sn = Math.sin(an), p = 2 / q[4], sx = Math.sign(cc) * Math.pow(Math.abs(cc), p), sy = Math.sign(sn) * Math.pow(Math.abs(sn), p);
+          P.push(dx + q[1] * sx, sy >= 0 ? q[6] + (q[2] - q[6]) * sy : q[6] + (q[6] - q[3]) * sy, q[0]); }
+        if (j) { const a0 = (j - 1) * M, b0 = j * M; for (let k = 0; k < M; k++) { const k2 = (k + 1) % M; I.push(a0 + k, b0 + k, a0 + k2, a0 + k2, b0 + k, b0 + k2); } } });
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+    return cola => { const key = cola.toFixed(2); if (CACHE[key]) return CACHE[key];
+      const dxf = z => z < -.5 ? cola * Math.pow(Math.min(1, (-.5 - z) / 2.8), 1.6) : 0, M = 16;
+      /* ---- color del cuerpo: lomo verde oliva con manchas oscuras, flancos más claros, vientre crema; paladar y garganta rosados ---- */
+      const colB = (x, y, z, nx, ny) => { const blot = Math.max(0, Math.sin(x * 33 + z * 17) * Math.sin(z * 23 - x * 9)), band = z < -1.0 ? Math.max(0, Math.sin(z * 12.5)) : 0;
+        let b = mzc(DOR, FLK, ss(.25, -.55, ny)); b = mzc(b, DOR2, Math.min(.7, ss(.25, .75, blot) * .55 * ss(-.2, .4, ny) + band * .6 * ss(-.1, .4, ny)));
+        const ve = ss(-.28, -.62, ny); return mzc(b, z > .58 ? mzc(PAL2, PAL, ss(.55, 1.05, z)) : VEN, ve * (z > .58 ? ss(-.4, -.75, ny) : 1)); };
+      const colJ = (x, y, z, nx, ny) => { const t = ss(.4, .72, ny), ln = ss(.16, .03, Math.abs(x)) * ss(1.45, 1.0, z), b = mzc(mzc(DOR, FLK, .55), VEN, ss(.0, -.5, ny)), den = mzc(mzc(VEN, PAL, .45), PAL2, ss(.8, .45, z) * .5); return mzc(b, mzc(den, mzc(PAL, [.9, .35, .3], .0), ln), t); };
+      const LB = [[loft(SB, M, dxf), colB, null]], LJ = [[loft(SJ, 12, () => 0), colJ, null]];
+      const top = z => at(SB, z)[2], wid = z => at(SB, z)[1], wj = z => at(SJ, z)[1];
+      /* ---- dientes: arriba a lo largo del labio (más grandes en el 4.º y en el hocico), abajo entre ellos ---- */
+      for (let i = 0; i < 14; i++) { const z = zt(1.98 - i * .1), big = (i === 3 || i === 9) ? 1.5 : (i % 2 ? .8 : 1), h = .1 * big, r = .02 * big, w = wid(z) * .94 - (z > 1.9 ? .01 : 0);
+        [-1, 1].forEach(sx => LB.push([new T.ConeGeometry(r, h, 5, 1, true), DIE, o => { o.position.set(sx * w, .3 - h * .5 + .012, z); o.rotation.set(Math.PI, 0, sx * .12); }])); }
+      for (let i = 0; i < 13; i++) { const z = zt(1.93 - i * .1), big = (i === 3) ? 1.6 : (i % 2 ? .75 : .95), h = .085 * big, r = .018 * big, w = wj(z) * .9;
+        [-1, 1].forEach(sx => LJ.push([new T.ConeGeometry(r, h, 5, 1, true), DIE, o => { o.position.set(sx * w, .262 + h * .5 - .01, z); o.rotation.set(0, 0, -sx * .1); }])); }
+      /* ---- fosas nasales con su reborde ---- */
+      [-1, 1].forEach(sx => { LB.push([bola(.034, 1, .6, 1.25, 7), DOR2, en3(sx * .04, .405, zt(1.95))], [bola(.017, 1, .6, 1.2, 6), NEG, en3(sx * .04, .43, zt(1.97))]); });
+      /* ---- ojos: ceja, párpado, globo amarillo con pupila rasgada y brillo ---- */
+      { const ez = .74, ey = top(ez) - .05; [-1, 1].forEach(sx => { const ex = sx * .17;
+          LB.push([bola(.036, .7, .4, 1.9, 7), DOR2, en3(sx * .15, ey + .02, ez - .09, 0, 0, sx * -.2)], [bola(.056, 1, .75, 1, 9), DOR, en3(ex, ey + .02, ez, 0, 0, sx * -.25)],
+            [bola(.047, 1, 1, 1, 10), OJO, en3(ex + sx * .014, ey + .042, ez + .014)], [bola(.012, .5, 1.9, .5, 5), NEG, en3(ex + sx * .042, ey + .05, ez + .045)],
+            [bola(.0095, 1, 1, 1, 4), BRI, en3(ex + sx * .016, ey + .086, ez + .03)], [bola(.058, 1.05, .5, 1.05, 9), DOR2, en3(ex + sx * .004, ey + .088, ez - .012, 0, 0, sx * -.18)]); }); }
+      /* ---- escudos dorsales: dos filas desde la nuca; en la cola se juntan en una cresta ---- */
+      for (let z = .34; z > -3.4; z -= .115) { const t = top(z), w = wid(z), ta = ss(-1.9, -3.2, z), s = (.8 + .35 * ss(.3, -1.3, z)) * (1 - .35 * ta), xo = mz(w * .24, .014, ta), dx = dxf(z); [-1, 1].forEach(sx => LB.push([new T.ConeGeometry(.034 * s + .006, .078 * s + .014, 4, 1, true), mzc(DOR2, DOR, .15), o => { o.position.set(dx + sx * xo, t + .004, z); o.rotation.set(-.45, Math.PI / 4, sx * -.12); }])); }
+      /* ---- patas: hombro → codo → muñeca → pie, con cuatro dedos y uñas ---- */
+      const pata = (sx, P, dedos) => { LB.push([tubo(suave(P.map(q => [sx * q[0], q[1], q[2], q[3]]), 3), 8), (x, y, z, nx, ny) => mzc(mzc(DOR, FLK, .35), DOR2, ss(.08, .02, y) * .7), null]);
+        P.slice(1, 3).forEach(q => LB.push([bola(q[3] * 1.04, 1, 1, 1, 8), DOR, en3(sx * q[0], q[1], q[2])]));
+        const f = P[P.length - 1], fx = sx * f[0]; dedos.forEach(a => { const ex = fx + sx * Math.sin(a) * .16, ez = f[2] + Math.cos(a) * .16; LB.push([hueso([fx, .034, f[2]], [ex, .02, ez], .03, .02, 6), mzc(DOR, DOR2, .4), null], [new T.ConeGeometry(.014, .045, 4, 1, true), UNA, o => { o.position.set(ex + sx * Math.sin(a) * .02, .02, ez + Math.cos(a) * .02); o.rotation.order = 'YXZ'; o.rotation.set(Math.PI / 2, sx * a, 0); }]); }); };
+      [-1, 1].forEach(sx => { pata(sx, [[.38, .2, .3, .115], [.52, .16, .27, .095], [.68, .11, .22, .072], [.72, .075, .36, .055], [.7, .045, .5, .05], [.7, .035, .58, .05]], [-.55, -.18, .18, .55]);
+        pata(sx, [[.38, .21, -.95, .135], [.56, .17, -.99, .115], [.76, .105, -.88, .085], [.72, .07, -.7, .062], [.7, .04, -.6, .055], [.7, .035, -.5, .055]], [-.6, -.2, .2, .6]); });
+      const sc = new T.Matrix4().makeScale(SC, SC, SC), body = une(LB).applyMatrix4(sc), jaw = une(LJ).translate(0, -HY, -HZ).applyMatrix4(sc);
+      const r = { body, jaw, hz: HZ * SC, hy: HY * SC, tip: zt(2.06) * SC, mid: .32 * SC }; CACHE[key] = r; return r; }; })();
+  const crocG = (() => { const CACHE = {}; return (abre, cola) => { const key = abre.toFixed(2) + '_' + cola.toFixed(2); if (CACHE[key]) return CACHE[key]; const p = crocP(cola), j = p.jaw.clone().rotateX(abre).translate(0, p.hy, p.hz), A = p.body.attributes, B = j.attributes, n0 = A.position.count, g = new T.BufferGeometry();
+      ['position', 'normal', 'color'].forEach(nm => { const a = A[nm].array, b = B[nm].array, o = new Float32Array(a.length + b.length); o.set(a); o.set(b, a.length); g.setAttribute(nm, new T.BufferAttribute(o, 3)); });
+      const ia = p.body.index.array, ib = j.index.array, I = new Uint32Array(ia.length + ib.length); I.set(ia); for (let i = 0; i < ib.length; i++) I[ia.length + i] = ib[i] + n0; g.setIndex(new T.BufferAttribute(I, 1)); g.computeBoundingSphere(); geos.push(g); j.dispose(); CACHE[key] = g; return g; }; })();
   /* cocodrilos (k 8,6 – 9,4): al sol en la orilla, flotando, y uno que se lanza */
   { const gCroc = abre => { const cu = c.rejilla(T, 22, 8, (u, v) => { const an = v * TAU, r = u < .2 ? mz(.11, .15, u / .2) : u < .28 ? mz(.15, .22, (u - .2) / .08) : u < .36 ? mz(.22, .2, (u - .28) / .08) : u < .6 ? mz(.2, .36, Math.sin(Math.PI * (u - .36) / .24) * .5 + ss(.36, .5, u) * .5) : .34 * Math.pow(1 - (u - .6) / .4, .9) + .012, sy = Math.sin(an), cresta = u > .34 ? 1 + .14 * Math.abs(Math.sin(u * 46)) : 1; return [Math.cos(an) * r * (u < .28 ? 1.0 : 1.15), sy * r * (sy > 0 ? .78 * cresta : .5), (u - .4) * 4.4]; }, true);
       const piel = (x, y, z, nx, ny) => ny < -.3 ? [.26, .25, .13] : [.04 + .02 * Math.sin(z * 9), .075 + .025 * Math.sin(z * 9 + x * 14), .025], L = [pz(cu, piel)];
@@ -727,8 +759,8 @@ window.ORWILD_ESCENAS = function (c) {
       if (abre) { L.push(pz(new T.BoxGeometry(.22, .06, .85), 0x16240a, 0, .26, -1.35, .5, 0, 0), pz(new T.BoxGeometry(.16, .02, .7), 0xa85a5a, 0, .215, -1.35, .5, 0, 0)); for (let i = 0; i < 6; i++)[-1, 1].forEach(sx => L.push(pz(new T.ConeGeometry(.022, .09, 4), 0xf4f0e0, sx * .11, .02 + i * .062, -1.05 - i * .12, Math.PI + .5, 0, 0), pz(new T.ConeGeometry(.02, .07, 4), 0xf4f0e0, sx * .09, -.0, -1.0 - i * .13))); }
       const g = c.fusion(T, K, L); geos.push(g); return g; };
     /* v50.7 · cocodrilo de modelo libre (jeremy, CC-BY 3.0): mira a +Z y se apoya en y = 0; el de código miraba a −Z (cz = giro que lo compensa) */
-    const gCm = crocG(0, .4), cz = Math.PI, yA = .02, yN = -.3, g0 = gCm, g1 = crocG(0, -.5);   /* v52.31 · el cocodrilo ya no es el modelo de bloques: lo genera crocG (mira a +Z, apoyado en y = 0) */
-    const mCr2 = c.objeto({ tex: [tEsc, tNrm], tri: 1, local: 1, rep: 2.2, tinte: [2.3, 2.3, 2.0], vcol: 1, lados: 1, brillo: .9 });
+    const gCm = crocG(0, .4), cz = Math.PI, yA = .02, yN = -.15, g0 = gCm, g1 = crocG(0, -.5);   /* v52.31 · el cocodrilo ya no es el modelo de bloques: lo genera crocG (mira a +Z, apoyado en y = 0) */
+    const mCr2 = c.objeto({ tex: [tEsc3, tNrm3], tri: 1, local: 1, rep: 3.4, tinte: [1.0, 1.0, .95], vcol: 1, lados: 1, brillo: .9 });   /* v53.3 · P5: la misma piel fina para todos los cocodrilos */
     [[8.62, -10.2, 1.2, 1.9], [8.9, 10.6, -1.4, 1.5], [9.12, -9.6, 2.2, 1.7]].forEach(q => { const m = new T.Mesh(g1, mCr2), e = gCm ? q[3] * .85 : q[3], ry = rumboK(q[0]) + q[2] + cz, sn = Math.sin(ry), cs = Math.cos(ry), L = 1.3 * e, A = .5 * e; let lat = q[1], p, H;
       /* v51.3 · asentado: se aparta de la orilla hasta que cabeza, cola y flancos tienen suelo firme (antes la cabeza asomaba en el aire sobre el borde del montículo) y se inclina a la pendiente */
       for (let n = 0; n < 14; n++) { p = en(q[0], lat); H = [c.suelo(p.x, p.z), c.suelo(p.x + sn * L, p.z + cs * L), c.suelo(p.x - sn * L, p.z - cs * L), c.suelo(p.x + cs * A, p.z - sn * A), c.suelo(p.x - cs * A, p.z + sn * A)]; if (Math.min.apply(null, H) > .25 && Math.max.apply(null, H) - Math.min.apply(null, H) < .9) break; lat += Math.sign(q[1]) * .6; }
@@ -761,16 +793,18 @@ window.ORWILD_ESCENAS = function (c) {
       { const A = acum(); A.cil(.24, .27, 3.4, -4.2, .02, -8.7, Math.PI / 2, 0, 0, .8, 8); A.cil(.1, .13, 1.2, -4.0, .1, -7.0, Math.PI / 2, .6, 0, .7, 6); const m = A.malla(mMadO); c.pon(m, -4.2, -8, 60); } }
     /* el que se lanza · v53.1 (WW-46: boca abierta hacia la barca, de cara al pasajero): sale en el EJE, a 3,5 m de la barca (en su punto más alto), de cara al pasajero y con la mandíbula abierta de par en par (ejemplar de 6,8 m: de frente se ve la boca); se alza casi vertical (cabeza y patas delanteras a la vista, el resto bajo el agua)
        y se hunde hacia la izquierda justo cuando la barca llega (nunca ocupa el gálibo a la vez que ella). Antes salía a 5 m a la derecha y lo tapaba el poste del toldo. */
-    const kL = 9.0, sJ = sK(kL), tpJ = tK(kL), vJ = (sK(kL + .1) - sK(kL - .1)) / (tK(kL + .1) - tK(kL - .1)), DUR = 2.3, tL = tpJ - 2.9 / vJ - DUR * .5, ESC = 2.7, LH = 1.95 * ESC, PIT = .45, GIR = -.3, vt = V3(0, 0, 0), eg = new T.Euler(0, 0, 0, 'YXZ'), tmp = V3(0, 0, 0);
-    const mCrJ = c.objeto({ tex: [tEsc2, tNrm2], tri: 1, local: 1, rep: 4.6, tinte: [1.9, 1.9, 1.65], vcol: 1, lados: 1, brillo: .9 }), sal = new T.Mesh(crocG(.1, .3), mCrJ);   /* v53.2 · material propio: escamas finas */ sal.scale.setScalar(ESC); sal.frustumCulled = false; sal.visible = false; W.add(sal); const BOCA = [crocG(.1, .3), crocG(.55, -.2), crocG(1.1, -.5)]; let cae = 0;
+    const kL = 9.0, sJ = sK(kL), tpJ = tK(kL), vJ = (sK(kL + .1) - sK(kL - .1)) / (tK(kL + .1) - tK(kL - .1)), DUR = 2.3, tL = tpJ - 2.3 / vJ - DUR * .5, ESC = 2.5, PIT = .17, GIR = -.12, vt = V3(0, 0, 0), eg = new T.Euler(0, 0, 0, 'YXZ'), tmp = V3(0, 0, 0);
+    const mCrJ = mCr2, CJ = crocP(.3), sal = new T.Group(), jb = new T.Mesh(CJ.body, mCrJ), jj = new T.Mesh(CJ.jaw, mCrJ);   /* v53.3 · P5: cabeza y mandíbula separadas (la mandíbula gira en la comisura) */
+    jj.position.set(0, CJ.hy, CJ.hz); sal.add(jb, jj); jb.frustumCulled = jj.frustumCulled = false; sal.scale.setScalar(ESC); sal.visible = false; W.add(sal); let cae = 0, wl = 0; window.__CD = { sal, jj, crocG, crocP, mCrJ, T };   /* DEBUG-P5 */
     una(tL, () => { R.en(sJ + .6, 1.1, 0, tmp); v1.set(tmp.x, .05, tmp.z); c.salpica(v1, 2.4, 30); chof(1.4, .6); });
     una(tL + .2, () => { const sn = c.sonido(); if (sn) sn.rugido(.5); });
     REI.push(() => { cae = 0; sal.visible = false; });
     ANI.push((est, dt, t) => { const u = (t - tL) / DUR; sal.visible = u > 0 && u < 1; if (!sal.visible) return; const e = Math.pow(Math.sin(Math.PI * u), .8), pit = PIT * (.6 + .4 * e);
-      R.en(sJ + 1.1 * (1 - u) + .1, .05 - 3.3 * ss(.55, .93, u), 0, tmp); const ya = -.7 + 2.6 * e;   /* v53.2 · P4: por el EJE hasta u = .55 y solo entonces se desplaza a la izquierda (antes se iba al lado desde el principio) */   /* ya = altura de la punta del hocico sobre el agua */
-      const ry = Math.atan2(est.pos.x - tmp.x, est.pos.z - tmp.z) + GIR * e; eg.set(-pit, ry, 0, 'YXZ'); sal.rotation.copy(eg); vt.set(0, 0, LH).applyEuler(eg);
+      R.en(sJ + 1.1 * (1 - u) + .1, .05 - 3.3 * ss(.55, .93, u), 0, tmp); const ya = -.9 + 2.5 * e;   /* v53.2 · P4: por el EJE hasta u = .55 y solo entonces se desplaza a la izquierda (antes se iba al lado desde el principio) */   /* ya = altura de la punta del hocico sobre el agua */
+      const ry = Math.atan2(est.pos.x - tmp.x, est.pos.z - tmp.z) + GIR * e; eg.set(-pit, ry, 0, 'YXZ'); sal.rotation.copy(eg); vt.set(0, CJ.mid * ESC, CJ.tip * ESC).applyEuler(eg);
       sal.position.set(tmp.x - vt.x, ya - vt.y, tmp.z - vt.z);
-      const ix = u < .12 ? 0 : u < .3 ? 1 : 2; if (ix !== sal.userData.ix) { sal.userData.ix = ix; sal.geometry = BOCA[ix]; }
+      jj.rotation.x = u < .55 ? mz(.12, .82, ss(.08, .32, u)) : mz(.82, .04, ss(.55, .63, u));   /* abre de par en par al acercarse la barca y cierra de golpe */
+      if (u > .04 && u < .62) { wl += dt; if (wl > .11) { wl = 0; v1.set(tmp.x - Math.sin(ry) * 1.6, .03, tmp.z - Math.cos(ry) * 1.6); c.salpica(v1, .7, 4); } }
       if (u > .8 && !cae) { cae = 1; v1.set(tmp.x, .05, tmp.z); c.salpica(v1, 1.6, 18); } else if (u < .5) cae = 0; }); }
 
   /* v53.1 · serpientes que NADAN hacia la barca (WW-45). La de v52.5 medía 5 cm de radio y desde la barca (cámara a un palmo del agua) su ondulación horizontal se veía de canto: una ramita.
