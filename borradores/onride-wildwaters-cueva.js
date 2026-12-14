@@ -157,7 +157,8 @@ window.ORWILD_CUEVA = function (c, X) {
     [-1, 1].forEach(s => { const sb = sable(2.2).map(p => { const f = p[2]; return [p[0], p[1], o => { f(o); o.quaternion.premultiply(qy.setFromAxisAngle(V3(0, 0, 1), s * .75)); o.position.applyAxisAngle(V3(0, 0, 1), s * .75); o.position.y += 1.1; o.position.z += -.7; }]; }); L.push(...sb); });
     malla(L, mColC, G); GRUPOS.push(G);
     /* ojos de rubí que alumbran */
-    const mRu = emi(3.4, .25, .2, 1); [-1, 1].forEach(s => { const e = new T.Mesh(esf(.17, 1, 1.2, .6, 6), mRu); geos.push(e.geometry); e.position.set(s * .3, 2.4, .72); G.add(e); }); c.luz(x, 4.5, z, [.9, .2, .15], 13, 2.2); return G; }
+    /* v53.17 · P8 · reajustados a la calavera de ZOMBIELAND (escala 1,5 sobre y = 2,2): sus órbitas están en x = ±.19, y = 0 y fondo z = .22 (en unidades de la malla) → el rubí queda hundido en la cuenca, con la luz por delante */
+    const mRu = emi(.8, 0, .015, 1); [-1, 1].forEach(s => { const e = new T.Mesh(esf(.105, 1, 1.12, .9, 10), mRu); geos.push(e.geometry); e.position.set(s * .285, 2.2 + .01, .5); G.add(e); const hl = new T.Mesh(esf(.028, 1, 1, 1, 6), emi(6, 4.5, 4, 1)); geos.push(hl.geometry); hl.position.set(s * .285 - .035, 2.2 + .05, .6); G.add(hl); }); c.luz(x, 4.5, z, [.9, .2, .15], 13, 2.2); return G; }
 
   /* ============================================================ personajes: esqueletos y capitán ============================================================ */
   const Q = c.q || '';   /* el mismo ?v= que el motor: un solo número de versión */
@@ -172,23 +173,37 @@ window.ORWILD_CUEVA = function (c, X) {
      aquí cortado a cráneo y mandíbula, soldado, decimado con meshoptimizer y con el color del hueso en los vértices: calavera_alta (4,6 k tri, ídolo) y calavera_baja (1,1 k, el resto).
      Si el GLB no llega, se vuelve al cráneo procedural de siempre. Todo lo que la usa se coloca aquí, cuando ya está cargada. */
   const hash3 = (x, y, z) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return v - Math.floor(v); };
-  const colHueso = (b, k) => (x, y, z, nx, ny, nz) => { const m = .86 + .14 * Math.sin(x * 23 + y * 17) * Math.sin(z * 19 - y * 11) + (hash3(Math.round(x * 90), Math.round(y * 90), Math.round(z * 90)) - .5) * .06, su = 1 - (k || .22) * ss(.15, -.7, ny); return [b[0] * m * su, b[1] * m * su, b[2] * m * su * (1 - .05 * (1 - m))]; };
+  /* v53.17 · P8 · hueso de cartón-piedra, no esponja: el color se calcula en el espacio LOCAL de la malla (la variación es de baja frecuencia respecto al cráneo, ya no depende de dónde se coloque ni de su escala),
+     con oclusión de cavidades por vértice (órbitas, nariz, dientes y juntas más oscuras y sucias) y un matiz marfil cálido como el esqueleto cartoon de ZOMBIELAND. El color se sirve por orden de vértice (fusion lo pide uno a uno). */
+  const cavidad = g => { if (g.userData.cav) return g.userData.cav; const p = g.attributes.position, nn = g.attributes.normal, n = p.count, sx = new Float32Array(n * 3), cn = new Float32Array(n), ix = g.index.array;
+    for (let i = 0; i < ix.length; i += 3) for (let k = 0; k < 3; k++) { const a = ix[i + k], b = ix[i + (k + 1) % 3], d = ix[i + (k + 2) % 3]; sx[a * 3] += p.getX(b) + p.getX(d); sx[a * 3 + 1] += p.getY(b) + p.getY(d); sx[a * 3 + 2] += p.getZ(b) + p.getZ(d); cn[a] += 2; }
+    const cv = new Float32Array(n); for (let i = 0; i < n; i++) { const m = cn[i] || 1; cv[i] = (sx[i * 3] / m - p.getX(i)) * nn.getX(i) + (sx[i * 3 + 1] / m - p.getY(i)) * nn.getY(i) + (sx[i * 3 + 2] / m - p.getZ(i)) * nn.getZ(i); }
+    return (g.userData.cav = cv); };
+  const colHueso = (g, b, k) => { const cv = cavidad(g), p = g.attributes.position, nn = g.attributes.normal, n = p.count, col = new Float32Array(n * 3), bb = b || [.86, .79, .64];
+    for (let i = 0; i < n; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ny = nn.getY(i),
+        lf = .5 + .5 * Math.sin(x * 4.1 + y * 2.3 + 1.7) * Math.sin(z * 3.7 - y * 3.1 + .6),   /* manchas grandes y suaves */
+        mf = .5 + .5 * Math.sin(x * 9.3 - z * 7.1) * Math.sin(y * 8.7 + x * 4.9),            /* un poco más fino, muy tenue */
+        ao = ss(.0016, .0105, cv[i]),                                                           /* 0 plano … 1 cavidad profunda */
+        su = ss(.1, -.8, ny) * (k === undefined ? .22 : k),                                      /* mugre en la parte de abajo */
+        m = .93 + .09 * lf + .03 * mf, s = 1 - .52 * ao - su;
+      col[i * 3] = bb[0] * m * s + .07 * ao * (1 - lf); col[i * 3 + 1] = bb[1] * m * s * (1 - .05 * ao) + .045 * ao * (1 - lf); col[i * 3 + 2] = bb[2] * m * s * (1 - .12 * ao - .06 * su); }
+    let c = 0; return () => { const r = [col[c], col[c + 1], col[c + 2]]; c += 3; return r; }; };
   function calaveras(res) {
     if (fin) { if (res) descarta(res.scene); return; }
     let GA = null, GB = null; if (res) res.scene.traverse(o => { if (o.isMesh && o.name === 'calavera_alta') GA = o.geometry; else if (o.isMesh && o.name === 'calavera_baja') GB = o.geometry; });
     if (res) tira.push({ dispose() { descarta(res.scene); } });
     const ok = !!(GA && GB); DBG.calavera = ok ? 'GLB' : 'procedural';
     if (!ok) console.warn('WILD WATERS · cueva: sin calavera-zombie.glb, cráneo procedural');
-    const tono = [.74, .68, .56];
+    const tono = [.82, .75, .6];
     /* piezas de una calavera (alta o baja) con su color; si no hay GLB, la procedural */
-    const cra = (alta, b) => ok ? [[alta ? GA : GB, colHueso(b || tono), () => {}]] : calavera(BLANCO, alta ? 10 : 7);
+    const cra = (alta, b) => ok ? [[alta ? GA : GB, colHueso(alta ? GA : GB, b || tono), () => {}]] : calavera(BLANCO, alta ? 10 : 7);
     const por = {};   /* por muelle: lista de piezas */
     const poner = (nom, L) => { (por[nom] = por[nom] || []).push(...L); };
     SKP.forEach(q => poner(q[0], mueve(cra(!!q[6]), q[1], q[2], q[3], q[4], q[5] * (ok ? 1 : .27 / .3))));
     /* montones de huesos con calaveras sobre los tablados: huesos cruzados y cráneos a distinta altura */
     const monton = (nom, x, z, ry, e, n) => { const L = [], U = MU[nom], r2 = c.semilla(Math.floor(x * 97 + z * 53) + 7), q = () => r2();
       for (let k = 0; k < 7; k++) { const a = q() * TAU, d = q() * .34 * e; L.push(...mueve(hueso(), x + Math.cos(a) * d, .06 + q() * .14 * e, z + Math.sin(a) * d, q() * TAU, .8 * e)); }
-      for (let k = 0; k < n; k++) { const a = k / n * TAU + q(), d = (.12 + q() * .22) * e, alto = k === 0 ? .17 : .09; L.push(...mueve(cra(false, [.7 + q() * .06, .64 + q() * .06, .52]), x + Math.cos(a) * d, alto * e + .1, z + Math.sin(a) * d, ry + a + q(), e * (.26 + q() * .08) * (ok ? 1 : .9))); }
+      for (let k = 0; k < n; k++) { const a = k / n * TAU + q(), d = (.12 + q() * .22) * e, alto = k === 0 ? .17 : .09; L.push(...mueve(cra(false, [.78 + q() * .06, .71 + q() * .06, .56]), x + Math.cos(a) * d, alto * e + .1, z + Math.sin(a) * d, ry + a + q(), e * (.26 + q() * .08) * (ok ? 1 : .9))); }
       poner(nom, L); };
     monton('guardia', -.55, .95, .4, 1.15, 3); monton('guardia', 1.5, 0, 2.2, .8, 2);
     monton('duelo', 1.55, .75, .9, 1.2, 3); monton('duelo', -.2, -1.75, 0, 1.0, 3); monton('duelo', -1.75, 1.1, 2.5, .8, 2);
@@ -197,9 +212,9 @@ window.ORWILD_CUEVA = function (c, X) {
     [['guardia', 1.15, .78, -.9, 1.1], ['duelo', 2.2, .78, -1.8, 2.5], ['duelo', -1.75, .7, -1.95, 1.2], ['capitan', -1.0, .74, 1.5, -.4]].forEach(a => poner(a[0], mueve(cra(false), a[1], a[2] + .14, a[3], a[4], .27)));
     Object.keys(por).forEach(nom => { const m = malla(por[nom], mColC, MU[nom].G); m.name = 'calaveras-' + nom; });
     /* el ídolo: la calavera grande (alta) con la luz de los ojos */
-    SKI.forEach(q => { if (!q.G) return; const m = malla(mueve(cra(true, [.62, .6, .55]), q.x, q.y, q.z, 0, q.s), mColC, q.G); m.name = 'calavera-idolo'; });
+    SKI.forEach(q => { if (!q.G) return; const m = malla(mueve(cra(true, [.76, .7, .58]), q.x, q.y, q.z, 0, q.s), mColC, q.G); m.name = 'calavera-idolo'; });
     /* las calaveritas sueltas de los tablados (instanciadas, las de poco detalle) */
-    if (SKI.LC && SKI.LC.length) { const gC = ok ? c.fusion(T, K, [[GB, colHueso(tono), () => {}]]) : c.fusion(T, K, calavera(BLANCO, 7)); geos.push(gC); c.siembra(SKI.LC, gC, mColC, o => ({ e: (ok ? .26 : .2) + o[4] * .08, dy: 0 }), null, 1); } }
+    if (SKI.LC && SKI.LC.length) { const gC = ok ? c.fusion(T, K, [[GB, colHueso(GB, tono), () => {}]]) : c.fusion(T, K, calavera(BLANCO, 7)); geos.push(gC); c.siembra(SKI.LC, gC, mColC, o => ({ e: (ok ? .26 : .2) + o[4] * .08, dy: 0 }), null, 1); } }
 
   const accion = (A, nom) => { let a = A.acc[nom]; if (!a) { const cp = A.clips[nom]; if (!cp) return null; a = A.acc[nom] = A.mx.clipAction(cp); a.play(); a.paused = true; a.enabled = false; a.weight = 0; } return a; };
   /* pose por horario: seg = [[desde, clip, { l: bucle, v: velocidad, o: desfase }], …] en un ciclo de P s; u = segundos dentro del ciclo */
@@ -234,13 +249,13 @@ window.ORWILD_CUEVA = function (c, X) {
     let mapa = null; PG.scene.traverse(o => { if (o.isSkinnedMesh && o.name === 'Skeleton_Minion_1') mapa = o.material.map; });
     if (mapa) { mapa.encoding = T.LinearEncoding; mapa.needsUpdate = true; tira.push(mapa); }
     /* v53.5 · P7 · los esqueletos ya no son blancos quemados y lisos: hueso viejo con manchas, grietas y mugre (textura propia por triplanar en el espacio local del modelo, así sigue a los huesos) y menos luz */
-    const tHueso = lienzo(256, 256, (x, w, h) => { const r = c.semilla(4411); x.fillStyle = '#cfc3a4'; x.fillRect(0, 0, w, h);
-      for (let i = 0; i < 300; i++) { const px = r() * w, py = r() * h, rad = 5 + r() * 28, osc = r() < .62, g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, osc ? 'rgba(84,62,34,' + (.1 + r() * .2) + ')' : 'rgba(250,242,214,' + (.1 + r() * .16) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g;
+    /* v53.17 · P8 · hueso mate y limpio (el de antes, con 300 manchas, grietas y 900 motas, se leía como cortezas de pan arrugadas): base marfil, manchas muy grandes y suaves de poca opacidad y solo un puñado de pelos de grieta */
+    const tHueso = lienzo(256, 256, (x, w, h) => { const r = c.semilla(4411); x.fillStyle = '#d6ccb0'; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < 26; i++) { const px = r() * w, py = r() * h, rad = 40 + r() * 70, osc = r() < .6, g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, osc ? 'rgba(112,88,52,' + (.05 + r() * .07) + ')' : 'rgba(255,248,226,' + (.07 + r() * .08) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g;
         for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { x.save(); x.translate(dx, dy); x.fillRect(px - rad, py - rad, rad * 2, rad * 2); x.restore(); } }
-      x.lineCap = 'round'; for (let i = 0; i < 46; i++) { let px = r() * w, py = r() * h, an = r() * TAU; x.strokeStyle = 'rgba(58,40,20,' + (.25 + r() * .3) + ')'; x.lineWidth = .8 + r() * 1.2; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 7; k++) { an += (r() - .5) * 1.1; px += Math.cos(an) * (3 + r() * 6); py += Math.sin(an) * (3 + r() * 6); x.lineTo(px, py); } x.stroke(); }
-      for (let i = 0; i < 900; i++) { x.fillStyle = r() < .5 ? 'rgba(60,44,24,.18)' : 'rgba(255,250,230,.14)'; x.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); } });
+      x.lineCap = 'round'; for (let i = 0; i < 5; i++) { let px = r() * w, py = r() * h, an = r() * TAU; x.strokeStyle = 'rgba(80,58,34,' + (.12 + r() * .1) + ')'; x.lineWidth = .8; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 6; k++) { an += (r() - .5) * .7; px += Math.cos(an) * (5 + r() * 8); py += Math.sin(an) * (5 + r() * 8); x.lineTo(px, py); } x.stroke(); } });
     tHueso.wrapS = tHueso.wrapT = T.RepeatWrapping;
-    const mSk = (t) => piel({ tex: tHueso, tri: 1, local: 1, rep: 1.3, tinte: t || [.78, .74, .66], cueva: 1, brillo: .22 }), mSkA = [mSk([.86, .82, .74]), mSk([.78, .8, .84]), mSk([.88, .8, .72])]   /* hueso con un matiz distinto por esqueleto */, mOjo = piel({ emi: [3.0, 2.3, .35], tinte: [0, 0, 0], cueva: 1 });
+    const mSk = (t) => piel({ tex: tHueso, tri: 1, local: 1, rep: .7, tinte: t || [.7, .66, .58], cueva: 1, brillo: .14 }), mSkA = [mSk([.76, .72, .64]), mSk([.7, .71, .74]), mSk([.78, .7, .62])]   /* hueso con un matiz distinto por esqueleto */, mOjo = piel({ emi: [3.0, 2.3, .35], tinte: [0, 0, 0], cueva: 1 });
     const mBase = () => c.objeto({ vcol: 1, cueva: 1, brillo: .6 });
     /* molde de un esqueleto: el grafo con solo sus dos mallas (cuerpo y ojos) */
     const MOL = {}; const molde = n => { if (MOL[n]) return MOL[n]; const b = T.SkeletonUtils.clone(PG.scene), sobra = []; b.traverse(o => { if (o.isSkinnedMesh && o.name.indexOf(n) !== 0) sobra.push(o); }); sobra.forEach(o => o.parent.remove(o)); return (MOL[n] = b); };

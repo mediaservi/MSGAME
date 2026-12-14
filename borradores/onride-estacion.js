@@ -30,7 +30,7 @@
   /* ---------- cada viaje: lado del andén (+1 derecha), ojos del viajero respecto al eje (ox), suelo del andén respecto a los ojos,
      hueco libre (distancia al eje: xMin…xMax; a lo largo: zA delante … zB detrás), segundos de espera propios del viaje y estilo ---------- */
   const TEMA = {
-    volcan: { logo: 'vulkan', estilo: 'tiki', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-herrero-lite.glb'], lado: 1, ox: .27, suelo: -1.62, xMin: 1.75, xMax: 4.05, zA: -8.5, zB: 5, techo: 2.6, espera: 0,
+    volcan: { logo: 'vulkan', opDz: -2.1, opDd: .45, estilo: 'tiki', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-herrero-lite.glb'], lado: 1, ox: .27, suelo: -1.62, xMin: 1.75, xMax: 4.05, zA: -8.5, zB: 5, techo: 2.6, espera: 0,
       luz: [0xffd6a0, 0x7a4a7a], guirnalda: [0xff5a3c, 0xffc23a, 0x2fc4a8, 0xff7ac0, 0x8fe04a], confeti: [0xff5a3c, 0xffc23a, 0x2fc4a8, 0xff7ac0, 0xffffff], globo: 0xff5a3c },
     madmine: { logo: 'madmine', estilo: 'mina', gente: ['packs/modelos/a3D-herrero-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb'], lado: 1, ox: .27, suelo: -1.21, xMin: 1.75, xMax: 5.4, zA: -9, zB: 5.5, techo: 2.45, espera: 0,
       luz: [0xffe2b8, 0x6a4a3a], guirnalda: [0xe63b2e, 0xffc23a, 0x2f8fd8, 0x3fbf5a, 0xffffff], confeti: [0xe63b2e, 0xffc23a, 0x9a5cff, 0x2fd08a, 0xffffff], globo: 0x9a5cff },
@@ -38,9 +38,9 @@
       luz: [0xfff2d8, 0x2a5a4a], guirnalda: [0x1fb5c0, 0xffd23a, 0xff6a3a, 0xffffff, 0x7a4ad8], confeti: [0x1fb5c0, 0xffd23a, 0xff6a3a, 0xffffff, 0x3fdf8a], globo: 0x1fb5c0 },
     cybertrip: { logo: 'cybertrip', estilo: 'neon', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-robot-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/onride/cybertrip/modelos/robot-rig.glb'], lado: 1, ox: .27, suelo: -1.0, xMin: 2.1, xMax: 7.5, zA: -9, zB: 6, techo: 3.2, espera: 4.2,
       luz: [0xd8c8ff, 0x2a1050], guirnalda: [0x38e6ff, 0xff2d95, 0xb02ae0, 0xfff176], confeti: [0x38e6ff, 0xff2d95, 0xfff176, 0xb02ae0, 0xffffff], globo: 0xff2d95 },
-    mevisky: { logo: 'mevisky', estilo: 'cielo', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb'], lado: 1, ox: .27, suelo: -1.35, opZ: -.65, xMin: 5.2, xMax: 9.2, zA: -9, zB: 6, techo: 3.2, espera: 2.5,
+    mevisky: { logo: 'mevisky', opDz: -3.2, opDd: -1.7, estilo: 'cielo', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb'], lado: 1, ox: .27, suelo: -1.35, opZ: -.65, xMin: 5.2, xMax: 9.2, zA: -9, zB: 6, techo: 3.2, espera: 2.5,
       luz: [0xfff0e8, 0xb89ad8], guirnalda: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xc8a8ff], confeti: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xffffff], globo: 0xff8fb1 },
-    holidayworld: { logo: 'holidayworld', estilo: 'fiesta', gente: ['packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb'], lado: 1, ox: .27, suelo: -.95, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
+    holidayworld: { logo: 'holidayworld', opLuz: 2.1, opDz: -1.8, opDd: .3, estilo: 'fiesta', gente: ['packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb'], lado: 1, ox: .27, suelo: -.95, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
       luz: [0xffd8b0, 0x3a2a5a], guirnalda: [0xff7a1a, 0x7a3ad8, 0x3fbf5a, 0xe63b2e, 0xffffff], confeti: [0xff7a1a, 0x7a3ad8, 0x3fdf6a, 0xe63b2e, 0xffffff], globo: 0xff7a1a },
     /* v52.1 · MICROCOASTER: andén en el lado de Mevi (sobre la mesa del desayuno); al volver, el pequeño (Héctor) le da su globo sin que ella baje (el viaje lo recoge en G.userData.hijo; daGlobo salta la bajada con el operador) */
     microcoaster: { logo: 'microcoaster', estilo: 'cielo', lado: -1, ox: .27, xMin: 1.75, xMax: 6, zA: -9, zB: 5, techo: 2.6, espera: 0, daGlobo: true,
@@ -129,7 +129,7 @@
       puertas: [-1.85, -.55, .75],          /* z de los postes de las puertas del andén (dos hojas) */
       embarque: [[a + .95, -1.25], [a + .95, .2]],
       cola: [[dm, .75], [dm, 1.85], [dm, 2.95]], colaZ: [-.6, Math.min(tm.zB - .4, 4.6)],
-      torno: [dm, -.75], consola: [a + .5, -4.7], operador: [a + .7, -3.25],   /* v53.5 · P7 · el operador ya no se esconde tras la caseta: la caseta pasa 1,2 m hacia delante y él se queda de pie en el andén, 1,45 m por detrás de ella (a ~34° de la mirada de frente y a 3,9 m), mirando al viajero */
+      torno: [dm, -.75], consola: [a + .5 + (tm.opDd || 0), -4.7 + (tm.opDz || 0)], operador: [a + .7 + (tm.opDd || 0), -3.25 + (tm.opDz || 0)],   /* v53.17 · P8 · opDd/opDz: desplazan operador y consola (lateral / a lo largo) en los viajes donde se perdía de vista */   /* v53.5 · P7 · el operador ya no se esconde tras la caseta: la caseta pasa 1,2 m hacia delante y él se queda de pie en el andén, 1,45 m por detrás de ella (a ~34° de la mirada de frente y a 3,9 m), mirando al viajero */
       salida: [-5.9, a + .55, Math.min(b - .1, a + 2.3)], semaforo: [a + .15, -7.4], arco: Math.min(tm.zB - .3, 4.4)
     };
 
@@ -695,7 +695,7 @@
       HIJO = hijo;   /* v52.3 · su globo es el que le da a Mevi en la llegada */
       if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.daGlobo ? tm.globo : (tm.guirnalda.find(c => c !== tm.globo && c !== 0xffffff) || 0xffd23a)); const gl = esf(.17, gm, 0, 0, 0, gb, 16);   /* v50.8 · distinto del globo del operador/Mevi: un globo por personaje */ gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, f: new T.Vector3(), h: new T.Vector3(), libre: false, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); if (tm.daGlobo) G.userData.hijo = hijo; }
       if (papa && papa.B.RightHand) { papa.raiz.updateMatrixWorld(true); const ws = papa.B.RightHand.getWorldScale(new T.Vector3()); const mov = caja(.075, .14, .012, mm(0x1a1a22), 0, 0, 0, papa.B.RightHand); mov.scale.setScalar(1 / Math.max(1e-4, ws.x)); papa.movil = mov; }
-      if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.fam[3] || R0.golf) { const enc = !!R0.fam[3]; OP = persona(enc ? R0.fam[3] : R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { if (!enc) OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], miraCam(PL.operador[0], PL.operador[1])); if (enc) visteEncargado(OP, R0.logo, R0.iso); else { vistePolo(OP, R0.logo); gorra(OP, R0.iso); } preparaOP(R0); if (window.ORDEBUG) { window.ESTOP = OP; window.ESTGENTE = GENTE; } } }
+      if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.fam[3] || R0.golf) { const enc = !!R0.fam[3]; OP = persona(enc ? R0.fam[3] : R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { if (!enc) OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], miraCam(PL.operador[0], PL.operador[1])); if (enc) visteEncargado(OP, R0.logo, R0.iso); else { vistePolo(OP, R0.logo); gorra(OP, R0.iso); } preparaOP(R0); if (tm.opLuz) OP.raiz.traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.multiplyScalar(tm.opLuz); });   /* v53.17 · P8 · estación a contraluz (HOLIDAY WORLD): el operador se aclara para que se lea */ if (window.ORDEBUG) { window.ESTOP = OP; window.ESTGENTE = GENTE; } } }
       Promise.all([logoViaje(raiz, tm.logo), Promise.resolve(R0.logo)]).then(([lv, lo]) => { if (!estado.fin) pintaArco(lv, lo); });
       listo = true; }).catch(e => { console.warn('OnRide estación', e); listo = true; });
     setTimeout(() => { listo = true; }, 9000);
@@ -929,13 +929,14 @@
     const T = THREE, tm = TEMA[id], ic = M.ctrl, espera = (ORMUNDOS[id] && ORMUNDOS[id].CFG && ORMUNDOS[id].CFG.espera != null) ? +ORMUNDOS[id].CFG.espera : (tm.espera || 0);
     let W = nuevos.find(o => o.matrixAutoUpdate === false) || null, EST = null, k = 0, pre = true, pausa = false, yaw = 0, fin = false, err = false, pegado = false;
     const ctrl = new EventTarget();
+    let soltar = false; setTimeout(() => { soltar = true; }, 14000);   /* reserva: nunca se retiene la carga más de 14 s */
     /* v50.9 · 'ended' espera a que acabe la secuencia de llegada (Mevi baja, el operador le da el globo): el botón «otra vez» y el crédito la tapaban a los 0,3 s */
     let retiene = false, tRet = 0, tmRet = 0;   /* v52.0 · tmRet: temporizador de reserva por si el anfitrión deja de llamar a avanza tras el 'ended' nativo */
     ['error', 'canplay', 'playing', 'play', 'pause', 'timeupdate'].forEach(ev => ic.addEventListener(ev, () => ctrl.dispatchEvent(new Event(ev))));
     ic.addEventListener('ended', () => { if (EST && !err && !pre) { retiene = true; tRet = 0; clearTimeout(tmRet); tmRet = setTimeout(() => { if (retiene && !fin) { retiene = false; ctrl.dispatchEvent(new Event('ended')); } }, 26500); } else ctrl.dispatchEvent(new Event('ended')); });
     const relevo = () => { pre = false; if (EST) EST.fase('sale'); if (!pausa && ic.paused) ic.play(); };
     Object.defineProperties(ctrl, {
-      paused: { get: () => pre ? pausa : ic.paused }, ended: { get: () => !pre && ic.ended && !retiene }, duration: { get: () => ic.duration }, readyState: { get: () => ic.readyState },
+      paused: { get: () => pre ? pausa : ic.paused }, ended: { get: () => !pre && ic.ended && !retiene }, duration: { get: () => ic.duration }, readyState: { get: () => { const r = ic.readyState; return r >= 4 && pre && !err && !fin && !soltar && (!EST || !EST.listo) ? 3 : r; } },   /* v53.17 · P8 · la cubierta de carga del anfitrión no se quita hasta que la estación (y el operador) existen: CYBERTRIP declara readyState 4 al instante y se veía una estación vacía los primeros segundos */
       currentTime: { get: () => pre ? 0 : ic.currentTime, set: v => { retiene = false; clearTimeout(tmRet); if (v <= .05) { pre = !err; k = 0; ic.currentTime = 0; if (pre) { ic.pause(); if (EST) EST.fase('pre'); } } else { const eraPre = pre; pre = false; ic.currentTime = v; if (EST) EST.fase('fuera'); if (eraPre && !pausa && ic.paused) ic.play(); } } }   /* v47 · saltar fuera de la pre-estación deja el viaje andando (antes se quedaba en pausa) */
     });
     ctrl.play = () => { pausa = false; if (EST) EST.pausa(false); if (!pre || k >= PRE - espera) return ic.play(); return Promise.resolve(); };
