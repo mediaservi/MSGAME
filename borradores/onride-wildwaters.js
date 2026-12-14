@@ -179,9 +179,10 @@
 
   /* ---------- sombreados ---------- */
   const SOLC = 'vec3(3.4,3.05,2.5)', AMB = 'mix(vec3(.34,.30,.22),vec3(.60,.78,1.02),';
+  const FISV = ORMUNDOS.fisica ? ORMUNDOS.fisica.GLSL_V : '', FISF = ORMUNDOS.fisica ? ORMUNDOS.fisica.GLSL_F : '';   /* v53.4 · física entre elementos: ORMUNDOS.fisica (onride-mundos.js) */
   const G_V = `uniform mat4 uInv;uniform vec3 uSol;uniform float uT;uniform float uNb;uniform vec3 uNbC;
 vec4 niebla(vec3 p,vec3 cam){vec3 d=p-cam;float l=length(d);float a=1.-exp(-l*uNb*(1.+.5*smoothstep(10.,-6.,p.y)));float s=pow(max(dot(d/max(l,.001),uSol),0.),6.);return vec4(uNbC*(1.+s*.55),a*.97);}
-`;
+${FISV}`;
   const G_F = `uniform float uExp;uniform vec4 uLz[6];uniform vec3 uLc[6];uniform vec3 uFocoP;uniform vec3 uFocoD;uniform float uFocoI;
 vec3 cine(vec3 c){c*=uExp;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(.4545));}
 vec3 luces(vec3 p,vec3 n){vec3 s=vec3(0.);for(int i=0;i<6;i++){vec3 d=uLz[i].xyz-p;float l=length(d);float at=max(0.,1.-l/uLz[i].w);s+=uLc[i]*at*at*(max(dot(n,d/max(l,.01)),0.)*.8+.2);}
@@ -219,6 +220,9 @@ attribute vec3 color;
 attribute float aDia;
 #endif
 uniform float uDia;
+#ifdef FIS
+uniform vec3 uFisM;
+#endif
 #ifdef ONDA
 uniform vec4 uOnda;
 #endif
@@ -258,7 +262,16 @@ vDia=uDia;
 #ifdef ADIA
 vDia=aDia;
 #endif
-vec4 wp=modelMatrix*lp;vP=(uInv*wp).xyz;vN=normalize(mat3(uInv)*mat3(modelMatrix)*ln);vUv=uv;vCam=(uInv*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,vCam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
+vec4 wp=modelMatrix*lp;
+#ifdef FIS
+{float sy=1.;vec3 ctr=vec3(0.);
+#ifdef USE_INSTANCING
+sy=length(instanceMatrix[1].xyz);ctr=instanceMatrix[3].xyz;
+#endif
+vec4 wq=wp;float hb=max(position.y,0.)*sy;if(uFisM.x>1.5&&uFisM.x<2.5){wq=modelMatrix*vec4(ctr,1.);hb=1.;}
+wp.xyz+=fisMueve(wq,hb,vec3(uFisM.x,uFisM.y,uFisM.z*sy));}
+#endif
+vP=(uInv*wp).xyz;vN=normalize(mat3(uInv)*mat3(modelMatrix)*ln);vUv=uv;vCam=(uInv*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,vCam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
   const OBJ_F = `uniform sampler2D t1;uniform sampler2D t2;uniform float uT;uniform vec2 uFac;uniform vec3 uTinte;uniform vec2 uRep;uniform vec3 uEmi;uniform float uBrillo;uniform vec3 uSol;uniform float uMoj;
 varying vec3 vP;varying vec3 vN;varying vec2 vUv;varying vec4 vF;varying vec3 vCam;varying vec3 vCol;varying float vDia;varying vec3 vL;varying vec3 vNl;
 ` + G_F + `
@@ -318,6 +331,9 @@ cc=1.17-pow(cc/3.,1.4);cc=pow(abs(cc),8.);col+=(alb+.04)*vec3(.3,1.,.9)*cc*kc*.9
 col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
   /* hojas: dos caras, recorte, viento y luz que las atraviesa */
   const FOL_V = G_V + `varying vec3 vE;varying vec2 vUv;varying vec4 vF;varying vec3 vCol;varying float vTr;uniform float uViento;uniform float uAlto;
+#ifdef FIS
+uniform vec3 uFisM;
+#endif
 #ifdef DECOLOR
 attribute vec3 color;
 #endif
@@ -333,7 +349,16 @@ vCol=instanceColor;
 vCol*=color;
 #endif
 float f=uT*1.25+lp.x*.21+lp.z*.17;lp.xz+=vec2(sin(f),cos(f*.83))*h*h*uViento;lp.y+=sin(f*1.7+lp.x)*h*uViento*.25;
-vec4 wp=modelMatrix*lp;vec3 P=(uInv*wp).xyz;vec3 n=normalize(mat3(uInv)*mat3(modelMatrix)*ln);vUv=uv;vec3 cam=(uInv*vec4(cameraPosition,1.)).xyz;
+vec4 wp=modelMatrix*lp;
+#ifdef FIS
+{float sy=1.;vec3 ctr=vec3(0.);
+#ifdef USE_INSTANCING
+sy=length(instanceMatrix[1].xyz);ctr=instanceMatrix[3].xyz;
+#endif
+vec4 wq=wp;float hb=max(position.y,0.)*sy;if(uFisM.x>1.5&&uFisM.x<2.5){wq=modelMatrix*vec4(ctr,1.);hb=1.;}
+wp.xyz+=fisMueve(wq,hb,vec3(uFisM.x,uFisM.y,uAlto*sy));}
+#endif
+vec3 P=(uInv*wp).xyz;vec3 n=normalize(mat3(uInv)*mat3(modelMatrix)*ln);vUv=uv;vec3 cam=(uInv*vec4(cameraPosition,1.)).xyz;
 float nl=dot(n,uSol);float ao=mix(.42,1.,smoothstep(0.,.55,h));vE=${AMB}.5+.3*n.y)*1.2*ao+${SOLC}*(max(nl,0.)*.8+max(-nl,0.)*.42+.06)*mix(.55,1.,ao);
 vTr=pow(max(dot(normalize(P-cam),uSol),0.),3.);vF=niebla(P,cam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
   const FOL_F = `uniform sampler2D t1;uniform vec3 uTinte;varying vec3 vE;varying vec2 vUv;varying vec4 vF;varying vec3 vCol;varying float vTr;
@@ -353,8 +378,9 @@ vec3 col=alb*vE+alb*vec3(1.5,1.9,.5)*vTr*.7;col=mix(col,vF.rgb,vF.a);gl_FragColo
   const AGUA_V = G_V + `attribute vec4 aAgua;varying vec3 vP;varying vec4 vF;varying vec3 vCam;varying vec4 vA;varying vec2 vUv;
 void main(){vec4 wp=modelMatrix*vec4(position,1.);vP=(uInv*wp).xyz;vA=aAgua;vUv=uv;vCam=(uInv*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,vCam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
   const AGUA_F = `uniform sampler2D tOla;uniform vec3 uSol;uniform float uT;varying vec3 vP;varying vec4 vF;varying vec3 vCam;varying vec4 vA;varying vec2 vUv;
-` + G_F + CIELO_F + `
+` + G_F + CIELO_F + FISF + `
 void main(){float dist=length(vP-vCam);
+` + (FISF ? 'vec2 fG;float fE;fisAgua(vP,fG,fE);' : 'vec2 fG=vec2(0.);float fE=0.;') + `
 #ifdef RIO
 vec2 p=vUv;vec2 c1=vec2(0.,-uT*.34),c2=vec2(.02,-uT*.52),c3=vec2(0.,-uT*.11);
 #else
@@ -367,6 +393,7 @@ g*=1.7;
 #else
 g*=mix(.5,1.,vA.y);
 #endif
+g+=fG;
 vec3 n=normalize(vec3(g.x,1.,g.y));vec3 v=normalize(vCam-vP);float fr=min(.03+.97*pow(1.-max(dot(n,v),0.),5.),.6);vec3 r=reflect(-v,n);r.y=abs(r.y)+.1;r=normalize(r);float h=clamp(vA.x/4.,0.,1.);
 #ifdef CUEVA
 float bio=smoothstep(.74,.96,o1.z*.6+o2.w*.6)*.3+smoothstep(.6,1.,o2.z)*smoothstep(8.,1.5,dist)*.7;
@@ -388,6 +415,7 @@ float esp=clamp(es0,0.,1.)*(.55+.3*fin+.25*fin2);esp=min(esp,.18+.82*smoothstep(
 #else
 float esp=clamp(ori*.7+vA.z*smoothstep(.56,1.08,ru*.75+o2.z*.45+vA.z*.2+(o1.w-.5)*.3)*.8,0.,1.);
 #endif
+esp=clamp(esp+fE,0.,1.);
 col=mix(col,vec3(2.3),esp);
 #ifdef RIO
 float alfa=max(mix(.5,.97,h),max(fr,esp));
@@ -527,17 +555,21 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     const fondoAntes = S.background, nieblaAntes = S.fog; S.background = new T.Color(0x000000);
 
     /* --- uniformes comunes --- */
+    /* v53.4 · física entre elementos (Josep 14-12): el casco empuja hierbas, juncos, helechos, nenúfares y ramas que rozan; casco = [z proa, z popa, media manga] de la barca de serie */
+    const FIS = ORMUNDOS.fisica ? ORMUNDOS.fisica.crea(T, { casco: { proa: 1.92, popa: 1.5, semi: .68 }, alcance: 26 }) : null;
     const UG = { uInv: { value: new T.Matrix4() }, uSol: { value: solV }, uT: { value: 0 }, uNb: { value: .0026 }, uNbC: { value: V3(.96, 1.16, 1.42) }, uExp: { value: .42 },
       uLz: { value: [0, 1, 2, 3, 4, 5].map(() => new T.Vector4(0, -999, 0, 1)) }, uLc: { value: [0, 1, 2, 3, 4, 5].map(() => V3(0, 0, 0)) }, uFocoP: { value: V3(0, 0, 0) }, uFocoD: { value: V3(0, 0, -1) }, uFocoI: { value: 0 },
       tCielo: { value: null }, uOff: { value: .595 - Math.atan2(solV.x, solV.z) / TAU }, tOla: { value: null } };
+    if (FIS) Object.assign(UG, FIS.U);
     const mat = (vs, fs, un, ex) => { const m = new T.ShaderMaterial(Object.assign({ vertexShader: vs, fragmentShader: fs, uniforms: Object.assign({}, UG, un || {}) }, ex || {})); mats.push(m); return m; };
     /* material de objeto. o: { tex: [t1, t2] | t1, tinte, rep, tri, local, vcol, cueva, adia, dia, emi, brillo, recorte, lados, onda, moj } */
-    const objeto = (o) => { o = o || {}; const d = {}, tx = o.tex ? (Array.isArray(o.tex) ? o.tex : [o.tex]) : null; if (!tx) d.SINTEX = 1; if (tx && tx[1]) d.T2 = 1; if (o.tri) d.TRI = 1; if (o.local) d.LOCAL = 1; if (o.vcol) d.VCOL = 1; if (o.cueva) d.CUEVA = 1; if (o.adia) d.ADIA = 1; if (o.recorte) d.RECORTE = 1; if (o.onda) d.ONDA = 1; if (o.anima) d.ANIMA = 1; if (o.oro) d.ORO = 1;
+    const objeto = (o) => { o = o || {}; const d = {}, tx = o.tex ? (Array.isArray(o.tex) ? o.tex : [o.tex]) : null; if (!tx) d.SINTEX = 1; if (tx && tx[1]) d.T2 = 1; if (o.tri) d.TRI = 1; if (o.local) d.LOCAL = 1; if (o.vcol) d.VCOL = 1; if (o.cueva) d.CUEVA = 1; if (o.adia) d.ADIA = 1; if (o.recorte) d.RECORTE = 1; if (o.onda) d.ONDA = 1; if (o.anima) d.ANIMA = 1; if (o.oro) d.ORO = 1; if (o.fis && FIS) d.FIS = 1;
       const rep = o.rep === undefined ? 1 : o.rep;
-      return mat(OBJ_V, OBJ_F, { t1: { value: tx ? tx[0] : null }, t2: { value: tx && tx[1] ? tx[1] : null }, uTinte: { value: V3().fromArray(o.tinte || (tx ? [1.5, 1.5, 1.5] : [1, 1, 1])) }, uRep: { value: new T.Vector2(rep, rep) }, uEmi: { value: V3().fromArray(o.emi || [0, 0, 0]) }, uBrillo: { value: o.brillo === undefined ? .6 : o.brillo },
-        uDia: { value: o.dia === undefined ? (o.cueva ? 0 : 1) : o.dia }, uMoj: { value: o.moj || 0 }, uFac: { value: new T.Vector2().fromArray(o.fac || [0, 30]) }, uOnda: { value: new T.Vector4().fromArray(o.onda || [0, 0, 0, 0]) }, uAn: { value: new T.Vector4().fromArray(o.anima ? o.anima.concat([0]) : [0, 1, 1, 0]) } }, Object.assign({ defines: d, side: o.lados ? T.DoubleSide : T.FrontSide }, o.ex || {})); };
+      const mo = mat(OBJ_V, OBJ_F, { uFisM: { value: V3(o.fis || 0, o.fisK === undefined ? 1 : o.fisK, o.fisH || 1.4) }, t1: { value: tx ? tx[0] : null }, t2: { value: tx && tx[1] ? tx[1] : null }, uTinte: { value: V3().fromArray(o.tinte || (tx ? [1.5, 1.5, 1.5] : [1, 1, 1])) }, uRep: { value: new T.Vector2(rep, rep) }, uEmi: { value: V3().fromArray(o.emi || [0, 0, 0]) }, uBrillo: { value: o.brillo === undefined ? .6 : o.brillo },
+        uDia: { value: o.dia === undefined ? (o.cueva ? 0 : 1) : o.dia }, uMoj: { value: o.moj || 0 }, uFac: { value: new T.Vector2().fromArray(o.fac || [0, 30]) }, uOnda: { value: new T.Vector4().fromArray(o.onda || [0, 0, 0, 0]) }, uAn: { value: new T.Vector4().fromArray(o.anima ? o.anima.concat([0]) : [0, 1, 1, 0]) } }, Object.assign({ defines: d, side: o.lados ? T.DoubleSide : T.FrontSide }, o.ex || {})); if (o.fis && FIS && o.fis < 3) mo.userData.fisReg = 'planta'; return mo; };
     const hoja = (tx, o) => { o = o || {}; const d = {}; if (!tx) d.SINTEX = 1; if (o.recorte) d.RECORTE = 1; if (o.decolor) d.DECOLOR = 1;
-      return mat(FOL_V, FOL_F, { t1: { value: tx || null }, uTinte: { value: V3().fromArray(o.tinte || [1.5, 1.5, 1.5]) }, uViento: { value: o.viento === undefined ? .05 : o.viento }, uAlto: { value: o.alto || 1 } }, { side: T.DoubleSide, defines: d }); };
+      const fm = o.fis !== undefined ? o.fis : ((o.alto || 1) <= 3 && o.viento !== 0 ? 1 : 0); if (fm && FIS) d.FIS = 1;   /* v53.4 · la vegetación baja se aparta del casco; copas y palmas piden fis: 3 (hoja colgante) */
+      const mh = mat(FOL_V, FOL_F, { uFisM: { value: V3(fm, o.fisK === undefined ? 1 : o.fisK, 0) }, t1: { value: tx || null }, uTinte: { value: V3().fromArray(o.tinte || [1.5, 1.5, 1.5]) }, uViento: { value: o.viento === undefined ? .05 : o.viento }, uAlto: { value: o.alto || 1 } }, { side: T.DoubleSide, defines: d }); if (fm && FIS && fm < 3) mh.userData.fisReg = 'planta'; return mh; };
 
     /* --- luces para la barca y Mevi (materiales estándar de three.js) --- */
     const hemiC = new T.HemisphereLight(K(0xd6ebff), K(0x4a5a34), .75), solC = new T.DirectionalLight(K(0xfff1d8), 1.0), farolC = new T.PointLight(K(0xffc27a), 0, 6, 1.6), grutaC = new T.PointLight(K(0x38d8e8), 0, 9, 1.4);
@@ -556,7 +588,8 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     /* v50.9 · siembra dinámica: una sola malla instanciada por pieza y, cada dos fotogramas, solo las instancias que caen entre desde (min) y alcance (alc) de quien mira y delante de él;
        a más de la mitad del alcance no hace falta más y, si se pide fundido (m), las últimas instancias encogen hasta 0 antes de desaparecer (sin saltos). Lo de la gruta (cueva) sigue por celdas. */
     const DIN = []; let DIN_TODO = false;
-    function siembra(lista, geo, mate, fn, color, cueva, alcance, celda, desde, fundido) { if (cueva || !lista.length) return siembraFija(lista, geo, mate, fn, color, cueva, alcance, celda, desde);
+    function siembra(lista, geo, mate, fn, color, cueva, alcance, celda, desde, fundido) { if (FIS && mate.userData.fisReg && lista.length) FIS.registra(lista, geo, fn, mate.userData.fisReg);   /* v53.4 · contactos (salpicaduras) */
+      if (cueva || !lista.length) return siembraFija(lista, geo, mate, fn, color, cueva, alcance, celda, desde);
       const n = lista.length; if (!geo.boundingSphere) geo.computeBoundingSphere(); const rb = geo.boundingSphere.radius + geo.boundingSphere.center.length(), im = new T.InstancedMesh(geo, mate, n), A = new Float32Array(n * 16), Rd = new Float32Array(n), Cc = color ? new Float32Array(n * 3) : null, Dn = new Float32Array(n), Dx = new Float32Array(n), Fu = new Float32Array(n);
       if (window.ORDEBUG) try { const mm = /escenas\.js[^\n]*?:(\d+):\d+/.exec(new Error().stack); if (mm) im.userData.src = +mm[1]; } catch (e) { }
       /* cada instancia puede traer su propio tramo (o.dn = desde, o.dx = hasta, o.fu = fundido) para juntar en una sola malla lo que antes eran varias */
@@ -611,6 +644,10 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
       for (let i = 0; i < 140; i++) { v2.copy(pos).addScaledVector(fw, 1 + rn() * 10).addScaledVector(sd, (rn() - .5) * 7).setY(.2); v1.copy(fw).multiplyScalar(vel * .8 + rn() * 3).addScaledVector(sd, (rn() - .5) * 4); v1.y = 11 + rn() * 8; e(2.6 + rn() * 1.2, .12 + rn() * .1, .18, 1.6); }
       for (let i = 0; i < 24; i++) { v2.copy(pos).addScaledVector(fw, rn() * 16).addScaledVector(sd, (rn() - .5) * 10).setY(.5 + rn() * 3); v1.copy(fw).multiplyScalar(vel * .5).addScaledVector(sd, (rn() - .5) * 2); v1.y = 1 + rn() * 2.5; e(2 + rn() * 1.4, 1.5 + rn() * 1.5, 3.5 + rn() * 2, .22, .4, .5); } }
     /* gotas en el visor: resbalan y se secan en unos segundos */
+    /* v53.4 · el casco roza una planta de orilla, una roca o un tronco: sale un abanico de gotas por el costado (p = punto del costado, n = hacia fuera) */
+    if (FIS) FIS.alTocar = (tipo, x, y, z, nx, nz, f) => { if (est.agua < .5) return; const wy = pos.y - AG, dura = tipo === 'dura', rn = Math.random; if (!dura && y > wy + .7) return;
+      const n = dura ? Math.round(9 * f) : Math.round(3 + 3 * f); for (let i = 0; i < n; i++) { const o = .6 + rn() * 1.8; v2.set(x, wy + .05, z); v1.set(nx * o * f + (rn() - .5) * .8, (dura ? 2.4 : 1.4) + rn() * (dura ? 3.4 : 2), nz * o * f + (rn() - .5) * .8); PAR.emite({ p: v2, w: v1, d: .45 + rn() * .45, g: 9.8, r0: dura ? .1 : .06, r1: dura ? .26 : .14, c: BLANCO, a: .8 }); }
+      if (dura) { v2.set(x, wy + .2, z); v1.set(nx * .8, .6, nz * .8); PAR.emite({ p: v2, w: v1, d: 1.1, g: .4, r0: .35, r1: 1.1, c: BLANCO, a: .3, fr: .8 }); } };
     const GOT = { a: 0, t: 0, m: null }, BOTE = { t: 9, a: 0 }, FOV = { b: null, o: 0 };   /* el respingo de Mevi en cada chapuzón: unos botes que se apagan */
     if (op.cam) { const mg = new T.ShaderMaterial({ uniforms: { uA: { value: 0 }, uG: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false,
         vertexShader: 'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -835,7 +872,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       { const pg = R.P[R.g1], bx0 = Math.max(0, Math.floor((pg.x - 46 - X0) / PASO)), bx1 = Math.min(NX, Math.ceil((pg.x + 46 - X0) / PASO)), bz0 = Math.max(0, Math.floor((pg.z - 46 - Z0) / PASO)), bz1 = Math.min(NZ, Math.ceil((pg.z + 46 - Z0) / PASO)), W2 = new Float32Array((bx1 - bx0 + 1) * (bz1 - bz0 + 1));
         for (let j = bz0; j <= bz1; j++) for (let i = bx0; i <= bx1; i++) { const f = CAMPO.de(X0 + i * PASO, Z0 + j * PASO); W2[(j - bz0) * (bx1 - bx0 + 1) + i - bx0] = f.d < 30 && f.i > R.g1 - 24 && f.i <= R.g1 + 18 ? ss(3, 7, f.d) * ss(R.g1 - 24, R.g1 - 18, f.i) * (1 - ss(R.g1 + 10, R.g1 + 18, f.i)) : 0; }
         for (let pass = 0; pass < 4; pass++) { const H0 = Float32Array.from(H); for (let j = Math.max(1, bz0); j <= Math.min(NZ - 1, bz1); j++) for (let i = Math.max(1, bx0); i <= Math.min(NX - 1, bx1); i++) { const w = W2[(j - bz0) * (bx1 - bx0 + 1) + i - bx0]; if (w <= 0) continue; const k = j * (NX + 1) + i; H[k] = mz(H0[k], (H0[k] * 2 + H0[k - 1] + H0[k + 1] + H0[k - NX - 1] + H0[k + NX + 1]) / 6, w); } } }
-      M.suelo = suelo; M.revela = revelaTodo; M.PAR = PAR; const ctx = { T, W, C, R, K, V3, UG, TX, piezas, mat, objeto, hoja, siembra, pon, alcance: a => { VIS[VIS.length - 1].alc = a; }, luz, LUCES, PAR, CHI, particulas, salpica, suelo, sombra, marDe, TG: () => TG, mezcla: (x, z) => { const i = cl(Math.round((x - X0) / PASO), 0, NX), j = cl(Math.round((z - Z0) / PASO), 0, NZ), k = (j * (NX + 1) + i) * 4; return [MX[k] / 255, MX[k + 1] / 255, MX[k + 2] / 255]; }, campo: CAMPO, al, sK, tK, fbm, vn, semilla, rejilla, fusion, bola, lienzo, tira, geos, mats, cl, ss, mz, AG, VIA, ALTO, MES, CAB, RUTA, G_V, G_F, CIELO_F, SOLC, AMB, mMadera, mHierro, mGruta, pCae, AGUAS, raiz, q, sonido: () => SN, estado: () => est, mevi: () => MV, BLANCO, moja };
+      M.suelo = suelo; M.revela = revelaTodo; M.fis = FIS; M.campo = CAMPO; M.PAR = PAR; const ctx = { T, W, C, R, K, V3, UG, fis: FIS, TX, piezas, mat, objeto, hoja, siembra, pon, alcance: a => { VIS[VIS.length - 1].alc = a; }, luz, LUCES, PAR, CHI, particulas, salpica, suelo, sombra, marDe, TG: () => TG, mezcla: (x, z) => { const i = cl(Math.round((x - X0) / PASO), 0, NX), j = cl(Math.round((z - Z0) / PASO), 0, NZ), k = (j * (NX + 1) + i) * 4; return [MX[k] / 255, MX[k + 1] / 255, MX[k + 2] / 255]; }, campo: CAMPO, al, sK, tK, fbm, vn, semilla, rejilla, fusion, bola, lienzo, tira, geos, mats, cl, ss, mz, AG, VIA, ALTO, MES, CAB, RUTA, G_V, G_F, CIELO_F, SOLC, AMB, mMadera, mHierro, mGruta, pCae, AGUAS, raiz, q, sonido: () => SN, estado: () => est, mevi: () => MV, BLANCO, moja };
       ESC = window.ORWILD_ESCENAS(ctx);
       if (window.ORWILD_CUEVA_LISTA) { let to = 0; try { await Promise.race([Promise.resolve(window.ORWILD_CUEVA_LISTA), new Promise(r => { to = setTimeout(() => { console.warn('WILD WATERS · la cueva tarda más de 8 s en cargar (red lenta): el viaje sale sin esperar a los esqueletos'); r(); }, 8000); })]); } catch (e) { console.warn('WILD WATERS · cueva', e); } finally { clearTimeout(to); } }   /* esqueletos y capitán cargados antes de salir (nada aparece de golpe), pero sin colgar el viaje si la red no responde */
       if (fin) return;
@@ -910,7 +947,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       currentTime: { get: () => tt, set: v => { tt = cl(v, 0, DUR); acabado = false; reinicia(); } } });
     ctrl.play = () => { pausa = false; if (SN) SN.pausa(false); else SN = sonido([raiz + 'packs/onride/wildwaters/musica/amb-tren-a.m4a' + q, raiz + 'packs/onride/wildwaters/musica/amb-tren-b.m4a' + q], raiz + 'packs/onride/wildwaters/musica/fx-chapuzon.m4a' + q); return Promise.resolve(); };
     ctrl.pause = () => { pausa = true; if (SN) SN.pausa(true); };
-    function reinicia() { iEv = EV.findIndex(e => e.t > tt); if (iEv < 0) iEv = EV.length; iHito = HITOS.findIndex(h => h[0] > tt); if (iHito < 0) iHito = HITOS.length; PAR.limpia(); CHI.limpia(); GOT.a = 0; BOTE.t = 9; if (ESC && ESC.reinicia) ESC.reinicia(tt); est.zAnt = -1; }
+    function reinicia() { iEv = EV.findIndex(e => e.t > tt); if (iEv < 0) iEv = EV.length; iHito = HITOS.findIndex(h => h[0] > tt); if (iHito < 0) iHito = HITOS.length; PAR.limpia(); CHI.limpia(); GOT.a = 0; BOTE.t = 9; if (FIS) FIS.limpia(); if (ESC && ESC.reinicia) ESC.reinicia(tt); est.zAnt = -1; }
 
     const mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), rz = new T.Matrix4(), pos = V3(0, 0, 0), fw = V3(0, 0, 0), sd = V3(0, 0, 0), up = V3(0, 0, 0), v3 = V3(0, 0, 0), v4 = V3(0, 0, 0), UP = V3(0, 1, 0);
     const est = { s: 0, v: 0, i: 0, zona: 0, k: 0, ban: 0, y: 0, agua: 0, dia: 1, pos, fw, sd, t: 0, zAnt: -1, corre: false };
@@ -929,6 +966,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       avanza(dt, B) { if (fin || !listo) return; tReloj += dt; cuadro++; const corre = !pausa && !acabado; est.corre = corre; if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         est.t = tt; donde(tt);
         ry.makeRotationY(-yaw); rz.makeRotationZ(est.bal); mr.copy(mt).multiply(rz); rz.makeRotationX(est.cab); mr.multiply(rz).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw; UG.uInv.value.copy(mr); UG.uT.value = tReloj;
+        if (FIS) FIS.avanza(dt, tReloj, pos, fw, est.v, est.agua, pos.y - AG, corre);   /* v53.4 · las últimas poses del casco: de ahí sale cómo se aparta la vegetación y la estela */
         /* luz según se esté al sol o dentro de la gruta: exposición, niebla, luces de la barca */
         const dia = est.dia, noche = 1 - dia, kx = Math.min(1, dt * 1.6); UG.uExp.value += (mz(.42, 1.5, noche) - UG.uExp.value) * (cuadro < 3 ? 1 : kx); UG.uNb.value = mz(.0026, .0075, noche * noche); UG.uNbC.value.set(mz(.96, .012, noche), mz(1.16, .03, noche), mz(1.42, .045, noche));
         hemiC.intensity = mz(.75, .1, noche); solC.intensity = dia; v3.copy(solV).transformDirection(W.matrix); C.worldToLocal(v4.copy(v3)); solC.position.copy(v4).multiplyScalar(20); farolC.intensity = noche * 1.5 * (1 + Math.sin(tReloj * 11) * .05); grutaC.intensity = noche * .9;
@@ -967,7 +1005,9 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         { const cm = op.cam; if (cm && cm.isPerspectiveCamera && !(op.R && op.R.xr && op.R.xr.isPresenting)) { if (FOV.b === null || Math.abs(cm.fov - (FOV.b + FOV.o)) > .05) FOV.b = cm.fov - FOV.o;
             const a = CAIDA.aDe(pos.x, pos.z), en_ = Math.abs(CAIDA.bDe(pos.x, pos.z)) < 20 && Math.abs(pos.y - ALTO - AG) < 3, obj = !en_ ? 0 : a > -10 && a < CAIDA.A0 + 2 ? -4 * ss(-10, -2, a) * (1 - ss(CAIDA.A0 - 1, CAIDA.A0 + 2, a)) : est.zona === 3 ? 6 * cl((est.v - 6) / 16, 0, 1) : 0;
             FOV.o += (obj - FOV.o) * Math.min(1, dt * 2.2); if (Math.abs(FOV.o) < .01 && obj === 0) FOV.o = 0; cm.fov = FOV.b + FOV.o; cm.updateProjectionMatrix(); } }
+        if (FIS) FIS.antes();
         if (ESC) ESC.avanza(est, corre ? dt : 0, tt, tReloj, B);
+        if (FIS) FIS.despues(dt, pos, fw);   /* v53.4 · animales que se apartan de la barca */
         PAR.avanza(corre ? dt : 0); CHI.avanza(corre ? dt : 0);
         /* Mevi */
         if (MV) { MV.avanza(dt); if (MS) { MS.inclina = -est.ban * .5; MS.posa(dt); }
