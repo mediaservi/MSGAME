@@ -1,5 +1,83 @@
 # MSGAME · historial de cambios
 
+
+## v53.16
+- VULKAN (BETA) · cascada más corta (19 s → 9 s) y más baja (−14 → −21,5 LUFS).
+
+## v53.14
+- Sala 3D · monitor: regrabados 12 clips con juego real en acción (sin menú, carga ni cuenta atrás «GO!»): PALOTERAPIA ZOMBIES/DISCO/HALLOWEEN/SPORTS, PUNTERÍA ALPINE/GALAXY/WARFRONT/ZOMBIELAND, MEVILAND, WONDERWALK (ya no es la foto del castillo), HOLIDAY WORLD y KRAZYGOLF; 512×384, 20 fps, 7 s, sin audio.
+
+## v53.12
+- Sala 3D · hover: el brillo pasa a ser un contorno fino de las 12 aristas de la caja de plástico (núcleo + halo suave), con el interior transparente: ya no tiñe la carátula (el marco anterior se pintaba hacia dentro). Sigue la matriz de la caja cada fotograma.
+
+## v53.10
+- Sala 3D · hover: el brillo es ahora un marco pegado a la propia carátula (misma matriz que su caja, con su perspectiva y la estantería girada), en lugar de un sprite a profundidad fija; ya no queda desplazado entre dos juegos.
+- Sala 3D · Mevi mueve la boca y los gestos de hablar solo mientras suena de verdad su grabación en el idioma activo (no al escribirse el bocadillo, ni cuando acaba o falla el audio, ni si el bocadillo no tiene audio); si cambias de idioma a media frase se repite en el nuevo.
+
+## v53.8
+- Sala 3D · el monitor enseña un clip real del juego (7 s, 512×384) cuando Mevi lo recomienda: añadidos 23 clips (PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE/WARFRONT, DUSTY RUN, ENCESTA CALLE, DIANA, RUNAS, MEVILAND, TRACA, TV SHOW, LA PARED, BURBUJAS y los 6 viajes OnRide); ya ningún juego recomendado cae a la carátula con zoom.
+
+## v53.6
+- Sala 3D · hover: el resplandor amarillo ya no vela media carátula ni parte de la vecina con un borde recto (era un sprite cuadrado a la altura de la carátula que la estantería girada cortaba en diagonal); ahora va detrás de la caja y la enmarca.
+
+## v53.4
+- Sala 3D · el resplandor que parpadea al pasar el ratón por una carátula sigue ahora al cartucho: se recalcula cada fotograma con la posición actual de su hueco (antes se quedaba en la posición antigua si el cartucho se movía) y se apaga si Mevi lo coge de la balda.
+
+## v53.2
+- MADMINE (BETA): el gran salto, más espectacular: en lo alto del arco la mirada cae al abismo de lava (antes miraba al techo), cristales y motas de oro flotan en ingravidez fuera del gálibo. Logo de metal con la dinamita se mantiene.
+
+## v53.1
+- Sala 3D · voz de Mevi: regrabadas las 7 frases que Josep marcó mal (Al-pine, EK CHUÁ, ZÓMBILAND, «Sity Ràner»); textos catalanes nuevos de MADMINE («Atreveix-te i baixa a la MINA BOJA!») y HOLIDAY WORLD («Endinsa't al Món de les Festivitats i aprèn el seu origen.»). Josep las oyó y dio todas por buenas.
+
+## v53.00
+- Sala 3D · el cartucho que Mevi recomienda se pinta siempre entero por delante de la mesa y el monitor (antes, con Mevi asomada detrás de la mesa, al subir a lo alto del monitor un trozo quedaba delante y otro detrás).
+
+## v52.98
+- Sala 3D · voz de Mevi (la de la sala, Clipchamp «Xiaoyou», tono alto) para las 24 recomendaciones nuevas, en español, inglés y catalán (72 audios, mp3 mono 24 kHz, −16 LUFS). Las frases 2 (RUNAS) y 11 en catalán están pendientes de que Josep las oiga.
+
+## v52.96
+- VULKAN (BETA) · manos de los músicos sobre el instrumento y caras sin manchas.
+
+## v52.95
+- MADMINE (BETA): cristales y setas rehechos al estilo suave del cartel (prismas hexagonales con normales suavizadas y brillo; setas de pie panzudo y sombrero redondo de 28 lados). Cactus recortados para el presupuesto de gafas: ~37 k triángulos y 4 llamadas.
+## v52.94
+- Sala 3D (BETA): eliminada por completo la variante «dedo» de las recomendaciones de Mevi (el brazo cilíndrico con guante que se alargaba hasta una caja de la estantería sin estar unido a ella): borrados `dedoBuild`, `recDedo`, el aura de la caja de la balda y su rama en `recModo` y en la pose de señalar. Quedan solo `mon` (el juego aparece sobre el monitor) y `mano` (aparece junto a Mevi con el efecto de píxeles y vuelve a la estantería).
+
+## v52.93
+- MADMINE (beta): cactus rehechos con la calidad del resto (saguaro de varios brazos, nopal con tunas, biznaga con flores; costillas, espinas, color por vértice); losa de roca que tapa un hueco negro del terreno en la sala del ascensor; la sección del oeste ya no altera la semilla de las demás escenas.
+
+## v52.92
+- VULKAN (BETA) · hoguera de la estación a la izquierda y lejos, traqueteo más audible, ojos limpios y manos sobre el instrumento.
+## v52.91
+- KRAZYGOLF · SIMULATOR: torneo de 18 hoyos (par 72, seis hoyos nuevos y tarjeta por IDA/VUELTA), cada golpe se compara con el anterior del mismo hoyo, y el rough del terreno gana parches secos y manchas de tono.
+
+## v52.90
+- DUSTY RUN (BETA): rayos de sol en bosque y montaña, más polvo en los derrapes con trozos de barro, rayas grises del coche y dorsal 30 como la carátula; arreglos de la auditoría (reintentos de etapa, pausa, fugas de GPU, rocas que no sumaban choques seguidos, textos traducidos saneados, piloto automático solo en localhost).
+
+## v52.89
+- DUSTY RUN (BETA, solo beta): juego propio de rally 3D arcade en `borradores/dustyrun.html` (antes era una variante del corredor de ritmo). Cuatro etapas de ~90 s: BOSQUE (hora dorada), PUEBLO (calles empedradas), GRANJA (vacas, puente y río) y MONTAÑA (barro, nieve y precipicios). Todoterreno naranja con derrape, turbo, rampas, puertas de tiempo, billetes, copa, vacas, tractor, policía y rocas rodantes; tres retos por etapa con estrellas, puntuación y récord. Mandos: móvil (giro), teclado, mando, botones táctiles y ratón; textos es/en/ca; DEMO con piloto automático; sin scroll en TV, escritorio, tablet y móvil. Sonido con los FX existentes. El selector «race · DUSTY RUN» abre el juego nuevo; CITY RUNNER no cambia.
+
+## v52.87
+- KRAZYGOLF · KRAZY: eventos de caos (ráfaga, hipo), polvo por palo, estela de chispas con el potenciador, bola fantasma translúcida y frases al embocar; PUTTING y estadísticas del SIMULATOR ya probados jugando.
+
+## v52.86
+- VULKAN (BETA) · soportes colgantes de hierro sobre la lava, mecha del barril TNT bien encajada y fina, y FX de explosión (fx-expl-a/b/c de Josep) en cada explosión visible.
+
+## v52.84
+- VULKAN (BETA) · los dos FX de Josep: cascada de agua (21–40 s, junto a la cascada de la izquierda) y jungla (34–66,6 s, previo a la cueva, relevando a la selva); al cruzar la puerta de la cueva, un último eco hecho con la propia jungla (66 s) y después nada del exterior. Créditos en CREDITOS.md.
+
+## v52.83
+- KRAZYGOLF (BETA). SIMULADOR: modo PUTTING con nueve greens de caídas (flechas que apuntan cuesta abajo, más largas y rojas cuanto más pendiente, y velocidad de green propia en cada uno); estadísticas de la ronda (calles, greens en regulación, putts y putts por hoyo, por jugador) con botón en la tarjeta; REPETICIÓN del último golpe a cámara lenta (botón o tecla R, cualquier toque la salta) y cámara lenta automática al embocar; menú de modos sin solapes en el móvil apaisado y textos propios en inglés y catalán (sin consultar traductores externos). KRAZY: un palo ridículo por hoyo (escobilla, baguette, matamoscas, flotador) además de la pelota absurda, cinco potenciadores que flotan sobre el campo y se gastan en el golpe siguiente (imán, fantasma, golpe doble, hoyo gigante y, con varios jugadores, travesura: mando al revés o palo cambiado al siguiente), con rótulo de palo y potenciador en pantalla.
+
+## v52.82
+- VULKAN (BETA) · sonido de la isla ordenado (Josep 14-12): los pájaros suenan solo hasta el tramo previo a la cascada (t 24 s); la selva y la erupción de fondo se cortan en la boca de la cueva (66,6 s) para que dentro no suene nada del exterior. Casillas preparadas en musica.json (`pendiente_josep`) para su FX de cascada (a la izquierda, t 22–38 s) y su FX de jungla (36–66,6 s).
+
+## v52.81
+- OnRide (todos los viajes con música) · la música suena desde que entras en la estación, con el viaje aún parado (antes el motor se suspendía mientras el viaje esperaba y no sonaba nada hasta salir). Solo se calla en una pausa de verdad (a partir de 0,5 s de viaje).
+
+## v52.80
+- HOLIDAY WORLD (BETA): jaula del ascensor con el lado hacia el salón libre de barandas y tornapuntas (la olla salía rozando la madera); los dos muñecos del hall pasan a reposo (saltaban); hechicera a 1,45 de escala y tintada de violeta.
+
 ## v52.79
 - MEVILAND (BETA): cueva de cristales pulida (cristales lisos de torno, rocas redondeadas, suelo brillante, estalactitas y cristales menores que respiran, sin facetas); RÍO y GALLETAS con bosque de piruletas, casitas de pan de jengibre y montículos de gominolas; fuegos artificiales sobre la montaña rusa; Mevi viva (aviso a la mitad, a los diez últimos segundos, en las rachas y ánimo tras un fallo, en es/en/ca); álbum de pegatinas (una por sala superada, 12 en total, guardado en el aparato y mostrado en la pantalla final con las nuevas marcadas).
 
