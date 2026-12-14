@@ -71,7 +71,7 @@
   let cuerpo = null, ruedas = [], polvo = null, huellas = null, nieve = null, particulasNieve = null, caminoDe = 0, camY = 0, camHd = 0, shake = 0, fovAct = 62, cuentaT = 0, rojoFreno = 0;
   function cargaEtapa(i) { return cargaEtapa0(i).catch(() => { S.cargando = false; try { menu(); } catch (e) {} }); }
   async function cargaEtapa0(i) {
-    if (S.cargando) return; S.cargando = true; S.agot = false; S.pausa = false; S.fase = 'carga'; def = PS.ETAPAS[i]; $('rayos').className = def.id; panel('carga'); $('cargaNom').textContent = nomE(def); await new Promise(r => setTimeout(r, 40));
+    if (S.cargando) return; S.cargando = true; S.agot = false; S.pausa = false; S.fase = 'carga'; def = PS.ETAPAS[i]; $('rayos').className = def.id; panel('carga'); $('cargaNom').textContent = nomE(def); await recursos; await new Promise(r => setTimeout(r, 40));
     if (esc) { esc.traverse(o => { if (o.isLight && o.shadow) o.shadow.dispose(); if (o.isInstancedMesh) o.dispose(); if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); }); }
     esc = new T.Scene(); cam = new T.PerspectiveCamera(62, innerWidth / innerHeight, .3, 700); tam(); if (!ENV) ENV = entorno(R); esc.environment = null;
     P = PS.construye(def); O = J.coloca(P, def); await new Promise(r => setTimeout(r, 20)); const cal = LITE ? 'baja' : (S.cal || 'alta');
@@ -83,7 +83,7 @@
     ca.traverse(m => { if (m.isMesh) { m.castShadow = true; if (m.material && m.material.envMap !== undefined) { m.material.envMap = ENV; m.material.envMapIntensity = .9; } } });
     const sombraBase = new T.Mesh(new T.PlaneGeometry(2.6, 5.2), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .0, depthWrite: false })); sombraBase.rotation.x = -Math.PI / 2; sombraBase.position.y = .04; coche.add(sombraBase);
     // dorsal y matrícula
-    const dor = cvTex(128, 128, (q, w, h) => { q.fillStyle = '#fff'; q.beginPath(); q.arc(w / 2, h / 2, 56, 0, 6.3); q.fill(); q.fillStyle = '#111'; q.font = '400 76px "Luckiest Guy","Arial Black",sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('30', w / 2, h / 2 + 4); });
+    const dor = cvTex(128, 128, (q, w, h) => { q.fillStyle = '#fff'; q.beginPath(); q.arc(w / 2, h / 2, 56, 0, 6.3); q.fill(); q.fillStyle = '#111'; q.font = '400 76px RS,"Arial Black",sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('30', w / 2, h / 2 + 4); });
     [-1, 1].forEach(sg => { const d = new T.Mesh(new T.PlaneGeometry(.62, .62), new T.MeshBasicMaterial({ map: dor, transparent: true, polygonOffset: true, polygonOffsetFactor: -4 })); d.position.set(sg * .93, 1.03, -.1); d.rotation.y = sg * Math.PI / 2; coche.add(d); });
     { const rm = new T.MeshBasicMaterial({ color: 0x2b2b2e, polygonOffset: true, polygonOffsetFactor: -3 }); [-1, 1].forEach(sg => { const l = new T.Mesh(new T.PlaneGeometry(3.5, .16), rm); l.position.set(sg * .935, .74, .05); l.rotation.y = sg * Math.PI / 2; coche.add(l); const h = new T.Mesh(new T.PlaneGeometry(.15, 1.7), rm); h.rotation.x = -Math.PI / 2; h.position.set(sg * .26, 1.1, 1.35); coche.add(h); }); }
     const pl = cvTex(256, 64, (q, w, h) => { q.fillStyle = '#f4f4f0'; q.fillRect(0, 0, w, h); q.fillStyle = '#1b3f9a'; q.fillRect(0, 0, 26, h); q.fillStyle = '#111'; q.font = '700 30px "Barlow Semi Condensed",Arial,sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(String(S.jug.n || 'JUGADOR 1').toUpperCase().slice(0, 10), w / 2 + 12, h / 2 + 2); });
@@ -187,6 +187,8 @@
   /* ---------- arranque ---------- */
   window.MSBOT = () => { if (!c || S.fase === 'menu' || S.fase === 'resultado') return { x: .5, y: .5, f: 1, cada: 900 }; const i = J.piloto(c, P, O, def, .85); return { x: .5 + i.steer / 2.7, y: .5, d: !!i.nitro, f: i.rafaga ? 1 : 0, cada: 900 }; };
   window.DUSTY = { S, J, PS, get c() { return c; }, get P() { return P; }, get O() { return O; }, get W() { return W; }, empezar, cargaEtapa, menu, get cam() { return cam; }, get coche() { return coche; }, bot: true };
+  window.DR_LOGO = new Image(); window.DR_LOGO.src = '../juegos/dustyrun/titulo.webp?v=19.4';
+  const recursos = Promise.all([document.fonts && document.fonts.load('40px RS').catch(() => 0), new Promise(ok => { const l = window.DR_LOGO; if (l.complete) ok(); else { l.onload = l.onerror = () => ok(); } })]);
   function arranca() { iniciaRender(); document.querySelectorAll('[data-t]').forEach(e => { e.textContent = Tt(e.dataset.t); }); menu(); const e = Q.get('etapa'), qi = PS.ETAPAS.findIndex(x => x.id === e); if (qi >= 0) empezar('etapa', qi); requestAnimationFrame(bucleP);
     $('bPausa').onclick = () => pausa(true); $('bCont').onclick = () => pausa(false); $('bSalir').onclick = () => { manda({ t: 'fin', v: Math.round(S.total + (S.pts || 0)) }); S.pausa = false; if (!EMB) menu(); };
     const hold = (id, k) => { const e = $(id); const on = ev2 => { ev2.preventDefault(); audioInicia(); IN[k] = true; e.classList.add('on'); }, off = () => { IN[k] = false; e.classList.remove('on'); }; e.addEventListener('pointerdown', on); e.addEventListener('pointerup', off); e.addEventListener('pointerleave', off); e.addEventListener('pointercancel', off); }; hold('bNitro', 'btnNitro'); hold('bFreno', 'btnFreno'); }

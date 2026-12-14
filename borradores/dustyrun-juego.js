@@ -40,8 +40,8 @@
   }
 
   /* ---------- el coche ---------- */
-  const FIS = { vmax: 38, acel: 15, frena: 34, g: 22, vmaxN: 1.3, vNitro: 4.6, nitroCons: .26 };
-  function nuevo(P) { const p = P.mundo(6, 0), a = P.at(6); return { x: p.x, z: p.z, y: a.y, hd: a.hd, vx: Math.sin(a.hd) * 4, vz: Math.cos(a.hd) * 4, vy: 0, air: false, airT: 0, s: 6, d: 0, ry: a.y, steer: 0, nit: .5, nitT: 0, nitUsos: 0, padT: 0, spd: 4, slip: 0, drift: false, driftT: 0, driftPts: 0, driftCombo: 1, hits: 0, vacas: 0, saltos: 0, billetes: 0, rayos: 0, trofeo: 0, puertas: 0, t: 0, reloj: 0, tope: 0, fin: false, tFin: 0, choqueT: 0, sup: 'carretera', roll: 0, pitch: 0, ult: -9, topeLim: 0 }; }
+  const FIS = { L: 2.7, ga: 1.25, Iz: 1.9, C: 220, gA: 18, d0: .6, d1: .04, dRate: 12, manoK: .3, trac: .3, contra: .7, amort: .35, scrub: .4, vmax: 38, acel: 15, frena: 34, g: 22, vmaxN: 1.3, vNitro: 4.6, nitroCons: .26 };
+  function nuevo(P) { const p = P.mundo(6, 0), a = P.at(6); return { x: p.x, z: p.z, y: a.y, hd: a.hd, vx: Math.sin(a.hd) * 4, vz: Math.cos(a.hd) * 4, vy: 0, air: false, airT: 0, s: 6, d: 0, ry: a.y, steer: 0, r: 0, dl: 0, nit: .5, nitT: 0, nitUsos: 0, padT: 0, spd: 4, slip: 0, drift: false, driftT: 0, driftPts: 0, driftCombo: 1, hits: 0, vacas: 0, saltos: 0, billetes: 0, rayos: 0, trofeo: 0, puertas: 0, t: 0, reloj: 0, tope: 0, fin: false, tFin: 0, choqueT: 0, sup: 'carretera', roll: 0, pitch: 0, ult: -9, topeLim: 0 }; }
   function sup(P, def, s, d) { const a = Math.abs(d), m = P.mitad; if (a > m + 1.0) return { k: 'hierba', mu: .62, cap: .62 };
     const rs = def.resbala || []; for (const [a0, a1] of rs) if (s > a0 && s < a1) return def.id === 'montana' ? (s < a0 + (a1 - a0) / 2 ? { k: 'nieve', mu: .48, cap: .85 } : { k: 'nieve', mu: .52, cap: .88 }) : { k: 'barro', mu: .7, cap: .9 };
     return a > m ? { k: 'borde', mu: .85, cap: .9 } : { k: 'carretera', mu: 1, cap: 1 }; }
@@ -60,21 +60,30 @@
     const vmax = FIS.vmax * su.cap * (turbo ? FIS.vmaxN : 1);
     let a = 0; if (vf < vmax) a = Math.min(FIS.acel * (turbo ? 1.5 : 1) * gas * (su.k === 'hierba' ? .7 : 1), (vmax - vf) * 1.4 + 3); else a = -(vf - vmax) * 1.3;
     if (brake) a = vf > 1 ? -FIS.frena : (inp.gas === 0 || fin ? 0 : -FIS.frena * .5); if (!cont) a *= .15; if (su.k === 'hierba') a -= vf * .22;
-    // dirección
-    const mano = !!inp.mano || (Math.abs(steer) > .8 && sp > 21 && su.k !== 'hierba'), wDes = steer * 1.7 * Math.min(1, sp / 7) / (1 + sp / 62), mu = su.mu * (mano ? 1.1 : 1), wCap = mu * 24 / Math.max(sp, 7);
-    let w = wDes; if (Math.abs(w) > wCap) { const ex = Math.abs(w) - wCap; w = Math.sign(w) * wCap; if (cont) vf -= ex * sp * .55 * dt; }
-    if (mano && sp > 9) w *= 1.25; if (vf < -.5) w = -w * .8;
-    if (cont) { c.hd -= w * dt; c.yaw = w; } else { c.hd -= w * dt * .25; }
-    // rozamiento lateral (agarre) tras girar
-    const sn2 = Math.sin(c.hd), cs2 = Math.cos(c.hd), rx2 = -cs2, rz2 = sn2; vf = c.vx * sn2 + c.vz * cs2 + a * dt; vr = c.vx * rx2 + c.vz * rz2;
+    // dirección y agarre: modelo de bicicleta (dos ejes) con neumáticos que saturan, ayudas de conducción
+    const mano = !!inp.mano, ga = FIS.ga, gb = FIS.L - FIS.ga, kf = gb / FIS.L, kr = ga / FIS.L;
+    const dmax = FIS.d0 / (1 + Math.pow(sp / 9, 2.2)) + FIS.d1, dT = (vf < -.5 ? -1 : 1) * steer * dmax; c.dl += (dT - c.dl) * Math.min(1, FIS.dRate * dt);
+    let vl = -(c.vr || 0), r = c.r || 0; const fx = Math.max(0, a), mu = su.mu;
+    const Fmf = mu * FIS.gA * kf, Fmr0 = mu * FIS.gA * kr * (mano ? FIS.manoK : 1), Fxr = Math.min(.85 * Fmr0, fx * FIS.trac * (brake ? 0 : 1) * (mano ? 0 : 1)), Fmr = Math.sqrt(Math.max(.02, Fmr0 * Fmr0 - Fxr * Fxr));
+    const sub = 2, h = dt / sub; let vfL = vf;
+    for (let q = 0; q < sub && cont; q++) {
+      const vs = Math.max(vfL, 3.5), asi = cl(Math.atan2(vl, vs) * FIS.contra * (1 - Math.abs(steer) * .9), -.3, .3), dL = -c.dl + asi;
+      const af = Math.atan2(vl + ga * r, vs) - dL, ar = Math.atan2(vl - gb * r, vs);
+      const Cf = FIS.C * kf * .92, Cr = FIS.C * kr * 1.08;
+      const Fyf = -Fmf * Math.tanh(Cf * af / Fmf), Fyr = -Fmr * Math.tanh(Cr * ar / Fmr);
+      vl += ((Fyf * Math.cos(dL) + Fyr) - vfL * r) * h; r += ((ga * Fyf * Math.cos(dL) - gb * Fyr) / FIS.Iz - r * FIS.amort * (mano ? .3 : 1) * (1 + 5 * sm(.45, .85, Math.abs(Math.atan2(vl, vs))) + 5 * (1 - sm(3.5, 9, vs)))) * h;
+      vfL += (vl * r - Fyf * Math.sin(dL) * .6 - Math.abs(vl) * FIS.scrub * Math.sign(vfL || 1)) * h;
+    }
+    if (cont) { vf = vfL + a * dt; vr = -vl; c.r = r; c.hd += r * dt; c.yaw = -r; } else { c.hd += (c.r || 0) * dt * .35; c.yaw = -(c.r || 0) * .35; c.r *= (1 - dt * 1.2); vf += a * dt; }
+    if (vf < -.5) vf = Math.max(vf, -8);
     const slipA = Math.atan2(Math.abs(vr), Math.max(Math.abs(vf), 3)); c.slip = slipA;
-    if (cont) { let grip = 8.2 * su.mu; if (mano) grip *= .36; grip *= mix(1, .58, sm(.28, .75, slipA)); const vr0 = vr; vr *= Math.exp(-grip * dt); vf -= Math.abs(vr0 - vr) * .22 * (turbo ? .5 : 1); }
+    const sn2 = Math.sin(c.hd), cs2 = Math.cos(c.hd), rx2 = -cs2, rz2 = sn2;
     // deriva: cuenta puntos
     const der = cont && slipA > .24 && sp > 12 && su.k !== 'hierba'; if (der) { c.driftT += dt; c.drift = true; const k = Math.min(3, 1 + c.driftT * .35); c.driftPts += slipA * sp * dt * 9 * k; c.driftCombo = k; } else { c.driftT = Math.max(0, c.driftT - dt * 2); if (c.driftT <= 0) c.drift = false; }
     c.vx = sn2 * vf + rx2 * vr; c.vz = cs2 * vf + rz2 * vr; c.spd = Math.hypot(c.vx, c.vz); c.vf = vf; c.vr = vr;
     c.x += c.vx * dt; c.z += c.vz * dt;
     // muros invisibles junto al arcén
-    const wall = P.mitad + (def.muro || 5.4), pr2 = P.proy(c.x, c.z, c.s, 28); if (Math.abs(pr2.d) > wall) { const ex = Math.abs(pr2.d) - wall, sgn = Math.sign(pr2.d), r2 = P.lado(pr2.hd); c.x -= r2[0] * sgn * ex; c.z -= r2[1] * sgn * ex; const so = c.vx * r2[0] * sgn + c.vz * r2[1] * sgn; if (so > 0) { c.vx -= r2[0] * sgn * so * 1.5; c.vz -= r2[1] * sgn * so * 1.5; c.vx *= .86; c.vz *= .86; } if (c.t - c.choqueT > .5) { c.choqueT = c.t; c.hits++; ev.push({ t: 'choque', k: 'muro', f: Math.min(1, so / 14) }); c.driftCombo = 1; } }
+    const wall = P.mitad + (def.muro || 5.4), pr2 = P.proy(c.x, c.z, c.s, 28); if (Math.abs(pr2.d) > wall) { const ex = Math.abs(pr2.d) - wall, sgn = Math.sign(pr2.d), r2 = P.lado(pr2.hd); c.x -= r2[0] * sgn * ex; c.z -= r2[1] * sgn * ex; const so = c.vx * r2[0] * sgn + c.vz * r2[1] * sgn; if (so > 0) { c.vx -= r2[0] * sgn * so * 1.5; c.vz -= r2[1] * sgn * so * 1.5; c.vx *= .86; c.vz *= .86; } if (c.t - c.choqueT > .5) { c.choqueT = c.t; c.hits++; c.r = (c.r || 0) * .4; ev.push({ t: 'choque', k: 'muro', f: Math.min(1, so / 14) }); c.driftCombo = 1; } }
     // vertical
     const ry = pr2.y; c.vy -= FIS.g * dt; let yn = c.y + c.vy * dt;
     if (yn <= ry + .02) { if (c.air) { const f = -c.vy; c.air = false; if (c.airT > .4) { c.saltos++; ev.push({ t: 'aterriza', f, dur: c.airT, salto: true }); } else if (f > 3) ev.push({ t: 'aterriza', f, dur: c.airT, salto: false }); if (f > 8) { c.vx *= .92; c.vz *= .92; } c.airT = 0; } c.y = ry; c.vy = cl((ry - c.ry0) / dt, -14, 16); if (c.ry0 == null) c.vy = 0; }
@@ -86,7 +95,7 @@
     c.ult = c.s;
   }
 
-  function choca(c, o, ev, fuerza) { if (o.vivo === false) return; const v = c.vf || 0; if (c.t - c.choqueT < .25 && !o.dyn) return; c.choqueT = c.t; c.hits++; c.driftCombo = 1; const kS = o.solid ? .35 : o.k === 'vaca' ? .5 : o.k === 'policia' || o.k === 'tractor' ? .55 : .75;
+  function choca(c, o, ev, fuerza) { if (o.vivo === false) return; const v = c.vf || 0; if (c.t - c.choqueT < .25 && !o.dyn) return; c.choqueT = c.t; c.hits++; c.r = (c.r || 0) * .4; c.driftCombo = 1; const kS = o.solid ? .35 : o.k === 'vaca' ? .5 : o.k === 'policia' || o.k === 'tractor' ? .55 : .75;
     const f = Math.min(1, Math.abs(v) / 30); const sn = Math.sin(c.hd), cs = Math.cos(c.hd); const v2 = Math.max(0, (v) * kS); c.vx = sn * v2 + c.vx * 0 + (c.vx - sn * v) * .6; c.vz = cs * v2 + (c.vz - cs * v) * .6;
     if (o.k === 'vaca') c.vacas++; if (o.brk || o.k === 'vaca' || o.dyn) { o.vivo = false; o.vuela = { t: 0, vs: Math.max(4, v * .5), vd: (o.d > c.d ? 1 : -1) * (3 + Math.random() * 5) }; }
     ev.push({ t: 'choque', k: o.k, f, o }); }
@@ -121,13 +130,13 @@
     return { retos: rs, estrellas: est, resto, total: Math.max(0, Math.round(1000 + resto * 40 + c.driftPts + c.billetes * 100 + c.puertas * 150 + c.trofeo * 500 + est * 600 - c.hits * 100)) }; }
 
   /* ---------- piloto automático (DEMO y pruebas) ---------- */
-  function piloto(c, P, O, def, nivel) { nivel = nivel == null ? .9 : nivel; const vf = c.vf || c.spd || 0, Ld = 9 + vf * .5; let kmax = 0; for (let q = 6; q < 95; q += 6) kmax = Math.max(kmax, Math.abs(P.at(c.s + q + vf * .2).k));
+  function piloto(c, P, O, def, nivel) { nivel = nivel == null ? .9 : nivel; const vf = c.vf || c.spd || 0, Ld = 6 + vf * .36; let kmax = 0; for (let q = 6; q < 95; q += 6) kmax = Math.max(kmax, Math.abs(P.at(c.s + q + vf * .2).k));
     const kn = P.at(c.s + 14).k; let dt = -Math.sign(kn) * Math.min(2.4, Math.abs(kn) * 90);
     // esquivar estorbos
-    for (const o of O.obst) { if (o.vivo === false || o.s < c.s + 2 || o.s > c.s + 34 + vf * .5 || o.k === 'valla') continue; if (Math.abs(o.d - c.d) < o.rd + 1.8) { dt = o.d > 0 ? o.d - o.rd - 1.8 : o.d + o.rd + 1.8; if (Math.abs(dt) > P.mitad - 1.1) dt = o.d > 0 ? -P.mitad + 1.1 : P.mitad - 1.1; if (o.d > 0 && o.d - o.rd - 1.5 < -P.mitad) dt = o.d + o.rd + 1.5; } }
-    for (const o of O.dyn) { if (o.vivo === false || o.oculta || o.s < c.s + 2 || o.s > c.s + 40 + vf * .6) continue; if (Math.abs(o.d - c.d) < o.rd + 1.9) dt = o.d > 0 ? -P.mitad + 1.4 : P.mitad - 1.4; }
+    for (const o of O.obst) { if (o.vivo === false || o.s < c.s + 2 || o.s > c.s + 44 + vf * .9 || o.k === 'valla') continue; if (Math.abs(o.d - c.d) < o.rd + 1.8) { dt = o.d > 0 ? o.d - o.rd - 1.8 : o.d + o.rd + 1.8; if (Math.abs(dt) > P.mitad - 1.1) dt = o.d > 0 ? -P.mitad + 1.1 : P.mitad - 1.1; if (o.d > 0 && o.d - o.rd - 1.5 < -P.mitad) dt = o.d + o.rd + 1.5; } }
+    for (const o of O.dyn) { if (o.vivo === false || o.oculta || o.s < c.s + 2 || o.s > c.s + 50 + vf * .9) continue; if (Math.abs(o.d - c.d) < o.rd + 1.9) dt = o.d > 0 ? -P.mitad + 1.4 : P.mitad - 1.4; }
     dt = cl(dt, -P.mitad + 1, P.mitad - 1); const tp = P.mundo(c.s + Ld, dt), ang = Math.atan2(tp.x - c.x, tp.z - c.z), dh = Math.atan2(Math.sin(ang - c.hd), Math.cos(ang - c.hd));
-    let steer = cl(-dh * 2.6 * nivel - (c.yaw || 0) * .0, -1, 1); const aLat = 19 * (c.sup === 'carretera' ? 1 : .6), vSeg = kmax > 1e-4 ? Math.sqrt(aLat / kmax) : 99, brake = vf > vSeg * 1.08 + 2 && kmax > 1 / 120; const rect = kmax < 1 / 260;
+    const spd = Math.max(c.spd || 0, 3), dmx = FIS.d0 / (1 + Math.pow(spd / 9, 2.2)) + FIS.d1, dneed = Math.atan(2 * FIS.L * Math.sin(dh) / Math.hypot(tp.x - c.x, tp.z - c.z)); let steer = cl(-dneed / dmx * (.55 + .45 * nivel) - (c.r || 0) * 0, -1, 1); const aLat = .64 * FIS.gA * (c.sup === 'carretera' ? 1 : c.sup === 'borde' ? .9 : .6), vSeg = kmax > 1e-4 ? Math.sqrt(aLat / kmax) : 99, brake = vf > vSeg * 1.0 + .5 && kmax > 1 / 160; const rect = kmax < 1 / 260;
     return { steer, gas: brake ? 0 : 1, brake, nitro: rect && c.nit > .25 && vf > 24 && !c.air, rafaga: false, mano: false }; }
 
   /* simulación completa (pruebas en Node) */
