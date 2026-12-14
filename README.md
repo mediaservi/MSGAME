@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.10)
+## Cambios de la versión actual (v53.12)
+- Sala 3D · hover: el brillo es un contorno fino de las 12 aristas de la caja de plástico, con el interior transparente (ya no tiñe la carátula).
 - Sala 3D · hover: el brillo es ahora un marco pegado a la propia carátula (misma matriz que su caja, con su perspectiva y la estantería girada), en lugar de un sprite a profundidad fija; ya no queda desplazado entre dos juegos.
 - Sala 3D · Mevi mueve la boca y los gestos de hablar solo mientras suena de verdad su grabación en el idioma activo (no al escribirse el bocadillo, ni cuando acaba o falla el audio, ni si el bocadillo no tiene audio); si cambias de idioma a media frase se repite en el nuevo.
 

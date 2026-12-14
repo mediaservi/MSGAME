@@ -1,6 +1,9 @@
 # MSGAME · historial de cambios
 
 
+## v53.12
+- Sala 3D · hover: el brillo pasa a ser un contorno fino de las 12 aristas de la caja de plástico (núcleo + halo suave), con el interior transparente: ya no tiñe la carátula (el marco anterior se pintaba hacia dentro). Sigue la matriz de la caja cada fotograma.
+
 ## v53.10
 - Sala 3D · hover: el brillo es ahora un marco pegado a la propia carátula (misma matriz que su caja, con su perspectiva y la estantería girada), en lugar de un sprite a profundidad fija; ya no queda desplazado entre dos juegos.
 - Sala 3D · Mevi mueve la boca y los gestos de hablar solo mientras suena de verdad su grabación en el idioma activo (no al escribirse el bocadillo, ni cuando acaba o falla el audio, ni si el bocadillo no tiene audio); si cambias de idioma a media frase se repite en el nuevo.
