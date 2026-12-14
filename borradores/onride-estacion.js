@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.1', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
+  const VER = '53.16', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
   /* v52.30 · cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a): golpes 3 · 2 · 1 a CTA s del primer y ¡YA! largo a DUR s; arranca en T0 */
   const CTA = [0, 1.33, 2.67], DUR = 4.0, T0 = PRE - DUR;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -384,7 +384,7 @@
             for (let i = 0; i < pa.count; i++) { const I = [si.getX(i), si.getY(i), si.getZ(i), si.getW(i)], Wt = [sw.getX(i), sw.getY(i), sw.getZ(i), sw.getW(i)]; let wsum = 0; for (let j = 0; j < 4; j++) if (I[j] === hi) wsum += Wt[j]; if (wsum < .5) continue; const q = new T.Vector3().fromBufferAttribute(pa, i).applyMatrix4(m); pts.push(q); ym = Math.max(ym, q.y); }
             pts.forEach(q => { if (q.y > ym * .55) { acc.add(q); nn++; } }); });
           if (nn) { acc.divideScalar(nn); if (acc.length() > 1e-6) { acc.normalize(); if (acc.y > .8) ax.copy(acc); } } } catch (e) { console.warn('OnRide estación · mano', e); }
-        p.rg[n] = { h, q0, pl, ax }; if (window.ORDEBUG) console.log('EST RIG', p.nombre, n, 'codo', h.toArray(), 'palma', pl.toArray(), 'dedos', ax.toArray().map(v => +v.toFixed(2))); }); }
+        p.rg[n] = { h, q0, pl, ax }; }); }
     /* gira el hueso bo (mundo) con el cuaternión q, sin tocar sus hijos locales */
     function rota(bo, q) { const a = new T.Quaternion(), b = new T.Quaternion(); bo.getWorldQuaternion(a); a.premultiply(q); bo.parent.getWorldQuaternion(b).invert(); bo.quaternion.copy(b.multiply(a)); bo.updateMatrixWorld(true); }
     const palmaW = (p, n) => p.rg[n].pl.clone().applyQuaternion(p.B[n + 'Hand'].getWorldQuaternion(new T.Quaternion()));
@@ -489,7 +489,7 @@
         if (PT.length < 20) return; const yTop = PT.reduce((a, q) => Math.max(a, q.y), -9), yB = yTop - (yTop - yH) * .36;
         const bx = new T.Box3(); PT.forEach(q => { if (q.y > yB - .015) bx.expandByPoint(q); }); const hx = H.getWorldPosition(new T.Vector3()).applyMatrix4(inv).x;
         const c = bx.getCenter(new T.Vector3()); c.x = hx; let rx = Math.max(bx.max.x - hx, hx - bx.min.x, .04), rz = Math.max((bx.max.z - bx.min.z) / 2, .04), ry = Math.max((yTop - yB) * 1.1, .03);
-        if (window.ORDEBUG) console.log('EST gorra', JSON.stringify(bx.min), JSON.stringify(bx.max), yH.toFixed(3), yB.toFixed(3), yTop.toFixed(3));
+        
         const sc = p.alto / 1.8, G = new T.Group(); G.name = 'gorra'; G.position.set(c.x, yB - .01 * sc, c.z); G.rotation.x = -.08; p.raiz.add(G); G.updateMatrix();
         const mN = new T.MeshMatcapMaterial({ color: 0x0d0d0f, matcap: MC }); mats.push(mN);
         /* costuras de los seis gajos y ojetes, pintados en la copa */
@@ -558,12 +558,11 @@
         const B = p.B, inv = new T.Matrix4().copy(p.raiz.matrixWorld).invert(), W0 = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld);
         const loc = i => (m.boneTransform ? m.boneTransform(i, new T.Vector3().fromBufferAttribute(pa, i)) : new T.Vector3().fromBufferAttribute(pa, i)).applyMatrix4(W0), yb = o => o.getWorldPosition(new T.Vector3()).applyMatrix4(inv).y;
         const yCuello = yb(B.Neck), yPecho = yb(B.Spine2), yCint = yb(B.Spine);
-        if (window.ORDEBUG) { const bx = new T.Box3(); for (let i = 0; i < pa.count; i += 7) bx.expandByPoint(loc(i)); console.log('EST polo', yCuello.toFixed(2), yPecho.toFixed(2), yCint.toFixed(2), JSON.stringify(bx.min), JSON.stringify(bx.max)); }
         const calca = (dentro, uv, lz, pol) => { const sel = [], uvA = new Float32Array(pa.count * 2), a0 = new T.Vector3(), b0 = new T.Vector3(), c0 = new T.Vector3(), nn = new T.Vector3();
           for (let f = 0; f < nT; f++) { const i0 = idx ? idx.getX(f * 3) : f * 3, i1 = idx ? idx.getX(f * 3 + 1) : f * 3 + 1, i2 = idx ? idx.getX(f * 3 + 2) : f * 3 + 2; a0.copy(loc(i0)); b0.copy(loc(i1)); c0.copy(loc(i2));
             nn.subVectors(b0, a0).cross(c0.clone().sub(a0)).normalize(); const cen = a0.clone().add(b0).add(c0).multiplyScalar(1 / 3); if (!dentro(cen, nn, i0, i1, i2)) continue; sel.push(i0, i1, i2);
             [[i0, a0], [i1, b0], [i2, c0]].forEach(([i, v]) => { const u = uv(v); uvA[i * 2] = u[0]; uvA[i * 2 + 1] = u[1]; }); }
-          if (window.ORDEBUG) console.log('EST calca', sel.length / 3, 'triángulos'); if (sel.length < 9) return; const g2 = new T.BufferGeometry(); for (const k in gm.attributes) if (k !== 'uv' && k !== 'uv2') g2.setAttribute(k, gm.attributes[k]); g2.setAttribute('uv', new T.BufferAttribute(uvA, 2)); g2.setIndex(sel); geos.push(g2);
+          if (sel.length < 9) return; const g2 = new T.BufferGeometry(); for (const k in gm.attributes) if (k !== 'uv' && k !== 'uv2') g2.setAttribute(k, gm.attributes[k]); g2.setAttribute('uv', new T.BufferAttribute(uvA, 2)); g2.setIndex(sel); geos.push(g2);
           const mt = new T.MeshMatcapMaterial({ map: lz.t, matcap: MC, transparent: true, alphaTest: .35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, side: T.FrontSide }); mats.push(mt);
           const dm2 = new T.SkinnedMesh(g2, mt); dm2.bind(m.skeleton, m.bindMatrix); dm2.position.copy(m.position); dm2.quaternion.copy(m.quaternion); dm2.scale.copy(m.scale); dm2.frustumCulled = false; dm2.renderOrder = 2; m.parent.add(dm2); };
         /* pecho (a su izquierda, que mira hacia +x del modelo; delante = +z) */
@@ -590,7 +589,7 @@
                 if (prev) { const [a0, a1, a2, a3] = prev; ci.push(a0, a1, v0, v0, a1, v1, a2, a3, v2, v2, a3, v3, a1, a2, v1, v1, a2, v2); } prev = [v0, v1, v2, v3]; }
               const gk = new T.BufferGeometry(); gk.setAttribute('position', new T.Float32BufferAttribute(cp2, 3)); gk.setIndex(ci); gk.computeVertexNormals(); geos.push(gk);
               const mK = new T.MeshMatcapMaterial({ color: 0x070708, matcap: MC, side: T.DoubleSide }); mats.push(mK); const K = new T.Mesh(gk, mK); K.position.set(nk.x, 0, nk.z); K.frustumCulled = false; p.raiz.add(K); (B.Spine2 || B.Spine1 || B.Spine).attach(K);
-              if (window.ORDEBUG) console.log('EST cuello', ok, Rin[0].toFixed(3), Rin[NS / 2].toFixed(3), Yin[0].toFixed(3), Yin[NS / 2].toFixed(3)); } } } catch (e) { console.warn('OnRide estación · cuello', e); }
+              } } } catch (e) { console.warn('OnRide estación · cuello', e); }
         /* espalda */
         const lzE = lienzo(1024, 400); { const x = lzE.x; x.clearRect(0, 0, 1024, 400); x.fillStyle = '#f4f1ea'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (logo) { const k = Math.min(1000 / logo.width, 210 / logo.height); x.drawImage(logo, 512 - logo.width * k / 2, 120 - logo.height * k / 2, logo.width * k, logo.height * k); } else { x.font = '700 150px ' + fuente; x.fillText('ONRIDE', 512, 120); } x.font = '700 120px ' + fuente; x.fillText('LAB · STAFF', 512, 290); borda(lzE); lzE.t.needsUpdate = true; }
         const ey = (yCuello + yCint) / 2 + .02, eW = .36 * p.alto / 1.8, eH = eW * .4;
@@ -605,7 +604,7 @@
         let gm = m.geometry; const pa = gm.attributes.position, uv = gm.attributes.uv, idx = gm.index; if (!idx || !uv) return;
         const loc = i => (m.boneTransform ? m.boneTransform(i, new T.Vector3().fromBufferAttribute(pa, i)) : new T.Vector3().fromBufferAttribute(pa, i)).applyMatrix4(W0);
         /* altura real: persona() mide la caja de la malla sin piel y en este modelo sale corta; aquí se mide con los vértices ya posados y se reescala a p.alto */
-        { let y0 = 9, y1 = -9; for (let i = 0; i < pa.count; i += 3) { const v = loc(i); if (v.y < y0) y0 = v.y; if (v.y > y1) y1 = v.y; } const k2 = p.alto / Math.max(.1, y1 - y0); if (window.ORDEBUG) console.log('EST encargado alto', y0.toFixed(3), y1.toFixed(3), 'k2', k2.toFixed(3), 'mdlY', p.mdl.position.y.toFixed(3), 'scale', p.mdl.scale.x.toFixed(3));
+        { let y0 = 9, y1 = -9; for (let i = 0; i < pa.count; i += 3) { const v = loc(i); if (v.y < y0) y0 = v.y; if (v.y > y1) y1 = v.y; } const k2 = p.alto / Math.max(.1, y1 - y0); 
           if (Math.abs(k2 - 1) > .03) { p.mdl.scale.multiplyScalar(k2); p.mdl.position.y = k2 * (p.mdl.position.y - y0); p.raiz.updateMatrixWorld(true); m.updateMatrixWorld(true); inv = new T.Matrix4().copy(p.raiz.matrixWorld).invert(); W0 = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld); } }
         const yb = o => o.getWorldPosition(new T.Vector3()).applyMatrix4(inv).y;
         const yH = yb(B.Head), top = B.HeadTop_End ? yb(B.HeadTop_End) : yH + .2 * sc, yCuello = yb(B.Neck), yPecho = yb(B.Spine2), yCint = yb(B.Spine), hx = B.Head.getWorldPosition(new T.Vector3()).applyMatrix4(inv).x;
@@ -614,7 +613,7 @@
             for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b2 = d[i + 2], l = r * .3 + g * .59 + b2 * .11;
               if (b2 > r * 1.18 && b2 > g * 1.02 && l > 105 && b2 - r > 22) { const k = cl(l / 215, .25, 1.1); d[i] = 24 * k + 6; d[i + 1] = 24 * k + 6; d[i + 2] = 28 * k + 6; nC++; }
               else if (b2 > r * 1.35 && l < 100 && l > 18 && b2 - r > 14) { const k = cl(l / 55, .4, 1.3); d[i] = 58 * k; d[i + 1] = 60 * k; d[i + 2] = 64 * k; nP++; } }
-            if (window.ORDEBUG) console.log('EST encargado recolor', nC, nP);
+            
             x.putImageData(ID, 0, 0); const t = new T.CanvasTexture(cv); t.flipY = mp.flipY; t.wrapS = mp.wrapS; t.wrapT = mp.wrapT; if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; texs.push(t); m.material.map = t; m.material.needsUpdate = true; } } catch (e) { console.warn('OnRide estación · polo del encargado', e); }
         /* 2) logo ONRIDE LAB bordado: pecho (su izquierda) y espalda; calcas que siguen al esqueleto */
         const calca = (dentro, uvf, lz) => { const sel = [], uvA = new Float32Array(pa.count * 2), a0 = new T.Vector3(), b0 = new T.Vector3(), c0 = new T.Vector3(), nn = new T.Vector3();
@@ -639,7 +638,7 @@
     function plantaPies(p) { const m = (() => { let r = null; p.mdl.traverse(o => { if (o.isSkinnedMesh && !o.userData.dec && !r) r = o; }); return r; })(); if (!m || !m.boneTransform) return;
       for (let it = 0; it < 2; it++) { p.raiz.updateMatrixWorld(true); m.updateMatrixWorld(true); m.skeleton.update(); const inv = new T.Matrix4().copy(p.raiz.matrixWorld).invert(), W = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld), pa = m.geometry.attributes.position, v = new T.Vector3(); let y0 = 9;
         for (let i = 0; i < pa.count; i += 3) { v.fromBufferAttribute(pa, i); m.boneTransform(i, v); v.applyMatrix4(W); if (v.y < y0) y0 = v.y; }
-        if (window.ORDEBUG) console.log('EST planta', it, y0.toFixed(3)); if (Math.abs(y0) < .004) break; p.mdl.position.y -= y0; } }
+        if (Math.abs(y0) < .004) break; p.mdl.position.y -= y0; } }
 
     /* ---------- sonido propio de la estación ---------- */
     const SN = (() => { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; let A; try { A = new C(); } catch (e) { return null; }
@@ -748,7 +747,7 @@
       FAM.forEach(p => { if (!p) return; const q = p.raiz.position, d = Math.abs(q.x), z = q.z, enCola = d > d1 - .1; mueve(p, d, z, zs, enCola ? [0] : ds, .22); });
       /* la consola y el operador se mueven juntos a lo largo del andén */
       for (const dz of [0, -.5, .5, -1, 1, -1.5, 1.5, -2]) { if (performance.now() - t0 > 400) break; const zc = PL.consola[1] + dz; if (!ocupado(PL.consola[0], zc, .42) && !ocupado(PL.operador[0], zc + OPDZ, .24) && !ocupado(PL.operador[0] - .3, zc + OPDZ, .24)) { con.position.z = zc; if (OP) pon(OP, PL.operador[0], zc + OPDZ, miraCam(PL.operador[0], zc + OPDZ)); PL.consola[1] = zc; PL.operador[1] = zc + OPDZ; break; } }
-      if (window.ORDEBUG) console.log('EST huecos', objs.length, Math.round(performance.now() - t0) + ' ms'); }
+      }
     /* v47.9 · menos llamadas de dibujo: dentro de cada grupo, las piezas fijas de matcap opaco con el mismo color se funden en una sola malla
        (barandillas, postes, consola, semáforo, arco, hojas de las puertas…). Lo que se mueve sigue moviéndose: se funde dentro de su propio grupo. Mismo aspecto. */
     (function fusiona() { const mueve = new Set([campana, banderin].filter(Boolean)), mI = new T.Matrix4(), nM = new T.Matrix3();
@@ -827,7 +826,7 @@
       K.H = {}; piv.traverse(b => { if (b.isBone) K.H[b.name.replace(/^mixamorig:?/, '')] = b; }); K.seat = K.rest.map(r => [r[0], r[0].quaternion.clone(), r[0].position.clone()]);
       E.attach(piv); K.mando = true; AY.mando = K; AY.ges = ''; AY.tg = 0; AY.p0 = piv.position.clone(); K.sv = { p: piv.position.clone(), q: piv.quaternion.clone(), s: piv.scale.clone() }; AY.pm = { raiz: piv };
       const f = new T.Vector3(0, 0, 1).applyQuaternion(piv.quaternion); AY.myaw = Math.atan2(f.x, f.z); AY.mp = trayecto();
-      if (window.ORDEBUG) console.log('EST Mevi toma', AY.p0.toArray().map(v => +v.toFixed(2)), 'camino', AY.mp.L[AY.mp.L.length - 1].toFixed(2)); }
+      }
     function suelta() { const K = AY.mando; if (K) { K.mando = false; if (K.m.piv.parent === E && K.C.parent) { K.C.add(K.m.piv); if (K.sv) { K.m.piv.position.copy(K.sv.p); K.m.piv.quaternion.copy(K.sv.q); K.m.piv.scale.copy(K.sv.s); } } if (K.seat) K.seat.forEach(r => { r[0].quaternion.copy(r[1]); r[0].position.copy(r[2]); }); } if (HIJO && HIJO.globo) HIJO.globo.libre = false; AY.hg = null; AY.mando = null;   /* v52.3 · el globo vuelve a la mano de Héctor */
       AY.mp = null; AY.cph = null; AY.ges = ''; }
     const gest = (n, dt) => { const K = AY.mando; if (!K) return; if (AY.ges !== n) { K.m.gesto(n); AY.ges = n; AY.tg = 0; } else { AY.tg += dt; if (n === 'andar' && AY.tg >= 1) { K.m.gesto('andar'); AY.tg = 0; } } };
@@ -886,7 +885,7 @@
           const h = k < T0 ? -1 : k < T0 + CTA[1] ? 0 : k < T0 + CTA[2] ? 1 : 2;   /* golpe 3 · 2 · 1 */
           if (h < 0) { ponLuz(-1); pintaPanel(tx.prox, quedan > 0 ? String(quedan) : '', '#ffd23f'); pintaPant('ONRIDE LAB', k < 3.6 ? 'OK' : '» ' + quedan, '#39ff8a'); }
           else { ponLuz(h < 2 ? 0 : 1); pintaPanel(h < 2 ? tx.prep : tx.listos, String(3 - h), h < 2 ? '#ff4a3a' : '#ffb21a'); pintaPant('ONRIDE LAB', String(3 - h), h < 2 ? '#ff4a3a' : '#ffb21a'); }
-          if (h !== ultCuenta) { if (h < 0) fxSal = false; else if (h === 0) { fxSal = SN ? SN.salida() : false; if (window.ORDEBUG) console.log('EST cuenta', fxSal); } if (h >= 0 && SN && !fxSal) SN.pita(h < 2 ? 0 : 1); ultCuenta = h; }
+          if (h !== ultCuenta) { if (h < 0) fxSal = false; else if (h === 0) { fxSal = SN ? SN.salida() : false; } if (h >= 0 && SN && !fxSal) SN.pita(h < 2 ? 0 : 1); ultCuenta = h; }
           /* v52.37 · sin «ding dong» de timbre (Josep 13-12) */
           ponPuertas(false, dtA); ponSalida(false, dtA); }
         else if (fase === 'sale') { if (ent && SN) { if (!fxSal) SN.pita(2); fxSal = false; SN.aplauso(.45, 2.2); } ponLuz(tFase < 2.5 ? 2 : tFase < 5 && Math.floor(tFase * 3) % 2 ? 2 : -1); pintaPanel(tFase < 4 ? tx.ya : tx.viaje, '', tFase < 4 ? '#3aff6a' : '#ffd23f'); pintaPant('ONRIDE LAB', '• • •', '#39ff8a');

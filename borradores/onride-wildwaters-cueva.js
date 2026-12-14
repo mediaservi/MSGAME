@@ -163,7 +163,7 @@ window.ORWILD_CUEVA = function (c, X) {
   const Q = c.q || '';   /* el mismo ?v= que el motor: un solo número de versión */
   let fin = false;       /* se pone al quitar el viaje: lo que llegue tarde se descarta */
   const CARGA = new Promise(ok => { const ini = () => { try { const L = new T.GLTFLoader(); if (window.MeshoptDecoder && L.setMeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); const gl = u => new Promise(r => L.load(c.raiz + u + Q, r, undefined, e => { console.warn('WILD WATERS · cueva: falta', u); r(null); }));
-      Promise.all([gl('packs/onride/holidayworld/personajes.glb'), gl('packs/modelos/a3D-herrero-lite.glb'), gl('packs/wonderwalk/mixamo-clips.glb'), gl('packs/onride/wildwaters/modelos/calavera-zombie.glb?v=p7a')]).then(ok); } catch (e) { console.warn('WILD WATERS · cueva', e); ok(null); } };
+      Promise.all([gl('packs/onride/holidayworld/personajes.glb'), gl('packs/modelos/a3D-herrero-lite.glb'), gl('packs/wonderwalk/mixamo-clips.glb'), gl('packs/onride/wildwaters/modelos/calavera-zombie.glb')]).then(ok); } catch (e) { console.warn('WILD WATERS · cueva', e); ok(null); } };
     if (window.MeshoptDecoder) ini(); else { const s = document.createElement('script'); s.src = c.raiz + 'lib/meshopt.js' + Q; s.onload = ini; s.onerror = () => ok(null); document.head.appendChild(s); } });
 
 

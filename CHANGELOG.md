@@ -1,11 +1,38 @@
 # MSGAME · historial de cambios
 
-## v53.1
-- WILD WATERS: la gran cascada de 48 m (herradura, cortina con volumen, bruma, arcoíris real y chapuzón), con tiempos y música recalculados.
-- WILD WATERS: serpientes rehechas (piel de pitón, cabeza anatómica, nadan y se alzan), primera fila más adelante (ojo [.05,.30]), calavera detallada y banderas nuevas.
-- OnRide: encargado nuevo en la estación (abuelo con polo negro, gorra AVHUB y ONRIDE LAB) y tres personas más por cola; sube también onride-estacion.js para vencer la caché.
-- WILD WATERS: cañonazos y splash con audio propio (estampido, madera, eco de bahía, bala, plof y chapuzón de barca); fuera fx-explosion.
-- WILD WATERS: física de vegetación y agua: el casco aparta hierbas, juncos, helechos, nenúfares y ramas, con V de proa, anillos y salpicaduras, y los animales se apartan.
+## v53.16
+- WILD WATERS (segunda pasada completa): Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris real, borde, caída y chapuzón; tiempos y música recalculados).
+- WILD WATERS: una sola serpiente estelar en lugar de varias; la primera fila va más adelante (ojo [.05,.30]) y ya no se queda detrás del casco.
+- WILD WATERS: calavera detallada de ZOMBIELAND (calavera-zombie.glb), operador nuevo visible en pie sobre el suelo, oro liso y banderas nuevas.
+- WILD WATERS: cañonazos con fogonazo, humo, balanceo del galeón y audio propio (estampido, madera, eco de bahía, bala, plof y chapuzón); columnas de agua y splash al entrar.
+- WILD WATERS: física de vegetación y agua: el casco aparta hierbas, juncos, helechos, nenúfares modelados y ramas, con V de proa, anillos y salpicaduras; los animales se apartan.
+- OnRide: encargado nuevo en la estación (abuelo con polo negro, gorra AVHUB y ONRIDE LAB) y tres personas más en la cola; sube también onride-estacion.js para vencer la caché.
+
+## v53.15
+- Sala 3D: 12 clips de monitor sustituidos por grabaciones del juego real (PALOTERAPIA, PUNTERÍA, MEVILAND, WONDERWALK, HOLIDAY WORLD, KRAZYGOLF).
+
+## v53.13
+- Sala 3D: el hover de la home pasa a un contorno fino de las 12 aristas de la caja y ya no tiñe la carátula.
+
+## v53.11
+- Sala 3D: el brillo del hover pasa de sprite a marco pegado a la propia carátula (proyección exacta con la estantería girada, probado en 5 carátulas).
+- Mevi: la boca y los gestos de hablar solo se mueven mientras suena su audio real en el idioma activo; si el audio acaba, falla o no existe, se queda quieta; al cambiar de idioma a media frase repite en el nuevo.
+
+## v53.9
+- Sala 3D: 23 clips de monitor nuevos (7 s, 512×384) para las recomendaciones de Mevi; ya todas las del repertorio tienen clip en lugar de caer a la carátula (ENCESTA CALLE como calle.mp4).
+
+## v53.7
+- Sala 3D: el resplandor del hover va detrás de la caja y ya no vela la carátula ni la de la vecina (antes un cuadrado cortaba en diagonal con la estantería girada).
+
+## v53.5
+- Sala 3D: el resplandor que parpadea en el hueco del cartucho se recalcula cada fotograma con la posición actual y se apaga cuando Mevi coge el cartucho.
+
+## v53.3
+- MADMINE: salto más espectacular (mirada al abismo, cristales y motas en ingravidez).
+
+## v53.2
+- Sala 3D · voz de Mevi: regrabadas y recuperadas las siete frases que Josep marcó mal (ALPINE es/ca, CITY RUNNER ca, MADMINE ca, HOLIDAY WORLD ca, EK CHUAH es, ZOMBIELAND es), ahora aprobadas; textos catalanes nuevos de MADMINE y HOLIDAY WORLD.
+- Cartucho de las recomendaciones de Mevi entero por delante (ya no se corta contra la mesa ni el monitor).
 
 ## v53.0
 - Sala 3D · retirados de la voz de Mevi los siete audios que Josep marcó como mal (ALPINE es/ca, CITY RUNNER ca, MADMINE ca, HOLIDAY WORLD ca, EK CHUAH es, ZOMBIELAND es): sin audio, Mevi calla en esas frases hasta que se regraben.

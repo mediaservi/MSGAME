@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '53.1';
+  const VER = '53.16';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.5, delante: 1.7 };
@@ -483,7 +483,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
       if (VU) { const V1 = R.vuelo, kx = XRK(), sc = a => .35 * Math.tanh(a / .35);   /* v52.6 · kx: en gafas el bamboleo y los giros del salto valen el 45 %; sc: el cabeceo del salto nunca pasa de ±20° (tope suave) */
         let cj = 0, bj = 0;
         if (s > V1.s0 && s < VU.b) { h += R.hVuelo(s); const pen = (R.hVuelo(Math.min(s + .25, VU.b)) - R.hVuelo(Math.max(s - .25, V1.s0))) / (Math.min(s + .25, VU.b) - Math.max(s - .25, V1.s0)); cj += .55 * Math.atan(pen);   /* cabeceo: arriba al despegar, abajo al caer */
-          if (s > VU.a) { const u = R.tau(tt); bj += .14 * Math.sin(u * TAU) * Math.sin(u * Math.PI); cj -= .42 * Math.sin(u * Math.PI); gir = -.3 * Math.pow(Math.sin(u * Math.PI), 1.4) * kx; aire = true; } }   /* en lo alto, la mirada cae hacia el abismo y la vía de abajo */
+          if (s > VU.a) { const u = R.tau(tt); bj += .14 * Math.sin(u * TAU) * Math.sin(u * Math.PI); cj -= .62 * Math.sin(u * Math.PI); gir = -.3 * Math.pow(Math.sin(u * Math.PI), 1.4) * kx; aire = true; } }   /* en lo alto, la mirada cae hacia el abismo y la vía de abajo */
         if (PR && PR.pozo && tt - V1.tB > .3 && tt - V1.tB < 4.6) { const w = Math.pow(Math.sin(Math.PI * (tt - V1.tB - .3) / 4.3), 2), dx = PR.pozo[0] - pos.x, dz = PR.pozo[1] - pos.z, an = Math.atan2(dx * sd.x + dz * sd.z, dx * fw.x + dz * fw.z); gir -= cl(an * .4, -.3, .3) * w * kx; cj -= .12 * w; }   /* v52.3 · tras aterrizar la mirada se vuelve despacio hacia el pozo y baja un poco: se ve el abismo y su lava, no la pared (ventana suave de 4,3 s; el cabeceo sigue topado a ±20°) */
         const dd = tt - V1.tB; if (dd > 0 && dd < 2.4) { const e = Math.exp(-5 * dd); h -= .07 * e * Math.abs(Math.sin(10 * dd)); cj += V1.cabB * Math.exp(-2.1 * dd) + .03 * e * Math.sin(9 * dd); bj += .035 * Math.exp(-4 * dd) * Math.sin(11 * dd); }   /* el impacto: la suspensión se hunde un palmo (el suelo de la vagoneta no puede bajar del raíl) y la cabeza se recupera despacio (≤ 60°/s) */
         cab += kx * sc(cj); bal += kx * bj; }

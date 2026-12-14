@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.1 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.16 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,12 +12,19 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.1)
-- WILD WATERS · pasada 6: la gran cascada de 48 m (herradura, cortina con volumen, bruma, arcoíris y chapuzón; tiempos y música recalculados)
-- WILD WATERS: serpientes rehechas (piel de pitón, cabeza anatómica, nadan y se alzan), primera fila más adelante, calavera detallada y banderas nuevas
-- OnRide: encargado nuevo en la estación (abuelo con polo negro, gorra AVHUB y ONRIDE LAB) y tres personas más en la cola
-- WILD WATERS: cañonazos con estampido, madera y eco de bahía, bala al agua con splash visual y sonoro y chapuzón de barca con cuerpo (audio propio sintetizado; fuera la explosión de VULKAN)
-- WILD WATERS: física entre elementos: el casco aparta hierbas, juncos, helechos, nenúfares y ramas, con V de proa, anillos y salpicaduras, y los animales se apartan de la barca
+## Cambios de la versión actual (v53.16)
+- WILD WATERS: Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris y chapuzón; tiempos y música recalculados)
+- WILD WATERS: una serpiente estelar, primera fila más adelante, calavera de ZOMBIELAND, operador nuevo visible y oro liso
+- WILD WATERS: cañonazos con fogonazo, humo, splash y audio propio; física de vegetación, nenúfares y V de proa
+- OnRide: encargado nuevo en la estación y tres personas más en la cola
+- Sala 3D: 12 clips de monitor con grabaciones del juego real.
+- Sala 3D: hover con contorno fino de la caja, sin teñir la carátula.
+- Sala 3D: hover con marco pegado a la carátula; Mevi solo mueve la boca mientras suena su audio.
+- Sala 3D: 23 clips de monitor para las recomendaciones de Mevi.
+- Sala 3D: el resplandor del hover ya no vela la carátula.
+- Sala 3D: el resplandor del hueco del cartucho sigue su posición y se apaga cuando Mevi lo coge.
+- MADMINE: salto más espectacular, con mirada al abismo y cristales en ingravidez.
+- Sala 3D: voces de Mevi regrabadas (7 frases) y cartucho entero por delante.
 - Sala 3D: retirados siete audios de la voz de Mevi que no convencían (se regrabarán).
 - Sala 3D: voz de Mevi para las recomendaciones nuevas (es/en/ca; sin los dos clips catalanes de RUNAS y ENCESTA CALLE, pendientes de oír).
 - MADMINE: cactus orgánicos, losa en la sala del ascensor, cristales y setas suaves.
