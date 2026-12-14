@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.82
+- OnRide (común, todos los viajes con música): la música suena desde que entras en la estación, antes de salir. El motor ya no se suspende mientras el viaje espera parado en la estación (`tic()`: la pausa solo cuenta pasado el primer medio segundo); antes no sonaba nada hasta salir. Regla VK-27c.
+
 ## v52.78
 - HOLIDAY WORLD (BETA): vitrales de plomo pintados (celdas de colores entre plomos oscuros), sin rótulo duplicado sobre las puertas (el nombre va tallado) y la hechicera en una esquina del hall, ya visible (entre las puertas 2 y 3).
 
