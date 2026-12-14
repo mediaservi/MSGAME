@@ -172,8 +172,10 @@
    "dur": 28.0,
    "desde": 0,
    "hasta": 9,
-   "vol": 1.0,
-   "o": "buzón FX"
+   "vol": 0.4,
+   "o": "buzón FX",
+   "pan": -0.85,
+   "lp": 1800
   },
   {
    "lazo": [
@@ -184,8 +186,10 @@
    "dur": 28.0,
    "desde": -10,
    "hasta": null,
-   "vol": 1.0,
-   "o": "buzón FX"
+   "vol": 0.4,
+   "o": "buzón FX",
+   "pan": -0.85,
+   "lp": 1800
   },
   {
    "lazo": [

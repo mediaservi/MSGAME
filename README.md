@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.86 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.87 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.86)
+## Cambios de la versión actual (v52.87)
+- VULKAN (BETA) · hoguera de la estación solo por la izquierda, lejana y baja; traqueteo de la vía +6 dB y más agudo; bailarines con la cara limpia (sin manchones) y manos de los músicos sobre el instrumento.
+
+## (v52.86)
 - VULKAN (BETA) · soportes del raíl sobre la lava: cuelgan de las paredes con vigas y tirantes de hierro con placas de anclaje (nada apoyado en lava); mecha del barril TNT fina y pegada al costado, entra por la tapa sin atravesar; todas las explosiones (géiseres, reventón del falso final, barril, reventones al salir por la boca, derrumbes, final) con los FX de explosión de Josep en su posición.
 
 ## (v52.83)

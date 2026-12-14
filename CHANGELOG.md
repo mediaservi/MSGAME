@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.87
+- VULKAN (BETA) · hoguera de la estación a la izquierda y lejos, traqueteo más audible, ojos limpios y manos sobre el instrumento.
+
 ## v52.86
 - VULKAN (BETA) · soportes colgantes de hierro sobre la lava, mecha del barril TNT bien encajada y fina, y FX de explosión (fx-expl-a/b/c de Josep) en cada explosión visible.
 
