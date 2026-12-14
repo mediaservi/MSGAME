@@ -1,5 +1,10 @@
 # MSGAME · historial de cambios
 
+## v52.97
+- MADMINE: cactus orgánicos (saguaro, nopal con tunas, biznaga con flores), losa que tapa un hueco negro del terreno en la sala del ascensor y cristales y setas suaves al estilo del cartel.
+- Sala: fuera el brazo suelto con guante que señalaba cajas de la estantería (variante «dedo»); Mevi recomienda solo con el monitor o con el cartucho en la mano (a petición de Josep).
+- VULKAN: los músicos de la estación agarran el instrumento sin atravesarlo y las caras salen limpias.
+
 ## v52.93
 - KRAZYGOLF · SIMULADOR: torneo de 18 hoyos, comparación de golpes y rough con parches de hierba.
 - VULKAN: hoguera de la estación solo a la izquierda, lejana y baja; traqueteo +6 dB y más agudo; caras de los bailarines sin manchones y muñecas atrasadas para que la palma quede sobre el instrumento.

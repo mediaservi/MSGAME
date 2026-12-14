@@ -1109,6 +1109,19 @@
    "nivel": "bloquea",
    "nota": "agarre",
    "patron": "la palma queda SOBRE el instrumento"
+  },
+  {
+   "id": "VK-58",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "el brazo y la mano del músico atraviesan el instrumento",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-vulkan-luau.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "agarre",
+   "patron": "o\\[2\\] -= \\.08"
   }
  ]
 }

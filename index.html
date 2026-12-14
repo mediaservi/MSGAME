@@ -4083,7 +4083,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '52.93';
+    const APP_VERSION = '52.97';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -11445,7 +11445,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       function recMuestra(n) { const e = (MEVI_TGT[n % MEVI_TGT.length] || [])[0] || [], c = e[0] && CV.find(z => z.g === e[0] && (!e[1] || z.val === e[1]));   /* la carátula del propio juego recomendado (la variante, si la hay), esté o no en la estantería */
         if (!c || !REC.g || !MAT.cover[c.i]) { REC.ci = -1; return; } REC.ci = c.i; REC.cover.material = MAT.cover[c.i];
         REC.nom = (c.g === 'race' ? (c.val === 'dirty' ? 'DUSTY RUN' : 'CITY RUNNER') : c.viaje ? 'ONRIDE · ' + OR_NOM[c.viaje] : (GN[c.g] || c.g.toUpperCase())) + (c.sub && c.g !== 'race' ? ' · ' + c.sub : ''); const bt = document.querySelector('.clubspot[data-key="rec"]'); if (bt) { bt.setAttribute('aria-label', REC.nom); bt.title = REC.nom; }
-        if (!AURA.g[0]) { const a = auraObj(); AURA.g[0] = a; REC.g.add(a); a.scale.setScalar(REC.W / BOX.w); a.position.set(0, REC.H / 2, -.0075); a.traverse(o => o.layers.enable(3)); } AURA.g[0].userData.off = false; if (!AURA.g[1]) { const a2 = auraObj(); AURA.g[1] = a2; S.add(a2); a2.userData.off = true; } }
+        if (!AURA.g[0]) { const a = auraObj(); AURA.g[0] = a; REC.g.add(a); a.scale.setScalar(REC.W / BOX.w); a.position.set(0, REC.H / 2, -.0075); a.traverse(o => o.layers.enable(3)); } AURA.g[0].userData.off = false; }
       const AURA = { g: [], key: '', a: 0, lt: 0, son: '' }, DEMO = { v: {}, cur: null, ruido: [] };
       function auraTex() { if (AURA.tx) return; const [c, x] = canvas(340, 420), w = 150, h = 210, X0 = 170 - w / 2, Y0 = 210 - h / 2, rr = () => { x.beginPath(); x.roundRect ? x.roundRect(X0, Y0, w, h, 12) : x.rect(X0, Y0, w, h); };
         const gr = x.createLinearGradient(0, Y0, 0, Y0 + h); gr.addColorStop(0, '#f4ff6a'); gr.addColorStop(.45, '#56f700'); gr.addColorStop(1, '#22e5ff');   // v12.33 · verde lima a cian: contrasta con las carátulas moradas y con la madera
@@ -11467,13 +11467,13 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
           const hw = BOX.w * .58, hh = BOX.h * .56, per = 2 * (hw + hh);
           g.userData.sp.forEach(p => { p.u = (p.u + dt * p.v) % 1; let d = p.u * 2 * per, X, Y; if (d < 2 * hw) { X = -hw + d; Y = hh; } else if ((d -= 2 * hw) < 2 * hh) { X = hw; Y = hh - d; } else if ((d -= 2 * hh) < 2 * hw) { X = hw - d; Y = -hh; } else { d -= 2 * hw; X = -hw; Y = -hh + d; }
             const tw = Math.pow(Math.max(0, Math.sin(t * 2.7 + p.ph)), 2), up = ((t * .22 + p.sube) % 1); p.s.position.set(X * (1 + up * .12), Y + up * .03, BOX.d / 2 + .012); p.s.material.opacity = a * tw * (1 - up * .6); p.s.scale.setScalar(p.z * (.55 + .9 * tw)); }); });
-        if (REC.g) { const ra = ST.recA, ok = !!ra && ra.k >= .2 && REC.ci >= 0 && !ST.seq && AURA.key === String(ra.n), dedo = ok && ra.modo === 'dedo', vis = ok && !dedo; REC.g.visible = vis; REC.over = ok; if (vis) recPose(ra, t); else { recSoltar(); recEvFin(); REC.evNo = false; } recDedo(ra, dedo, t);
+        if (REC.g) { const ra = ST.recA, ok = !!ra && ra.k >= .2 && REC.ci >= 0 && !ST.seq && AURA.key === String(ra.n), vis = ok; REC.g.visible = vis; REC.over = ok; if (vis) recPose(ra, t); else { recSoltar(); recEvFin(); REC.evNo = false; }
           const sh = vis && AURA.a > .5 && !!on; if (sh !== REC.show) { REC.show = sh; if (!sh && TV.hov && TV.hov === REC.nom.toUpperCase()) unhover(); } } }
       /* v52.51 · dónde está el cartucho recomendado en cada momento (k = segundos desde que Mevi empieza a recomendar).
          Si el juego está en una estantería, Mevi lo coge de su balda (la balda queda vacía mientras tanto); si no, lo saca de la caja de cartón.
-         Variantes: 'mon' (lo pone sobre el monitor), 'mano' (lo lleva en la mano, a un lado de la consola) y 'dedo' (lo señala en la estantería con tres dedos, sin cogerlo). */
+         Variantes: 'mon' (lo pone sobre el monitor), 'mano' (lo lleva en la mano, a un lado de la consola) (v52.94 · fuera la variante «dedo»: un brazo suelto señalaba la caja sin estar unido a Mevi). */
       const RQ = {};
-      function recModo(rk, n, tras) { const sl = recSlotDe(n); return sl ? (rk % 3 === 0 ? (tras ? 'mon' : 'mano') : rk % 3 === 1 ? 'mano' : 'dedo') : (tras ? 'mon' : 'mano'); }
+      function recModo(rk, n, tras) { const sl = recSlotDe(n); return sl ? (tras && rk % 3 === 0 ? 'mon' : 'mano') : (tras ? 'mon' : 'mano'); }
       function recSlotDe(n) { const e = (MEVI_TGT[n % MEVI_TGT.length] || [])[0] || [], c = e[0] && CV.find(z => z.g === e[0] && (!e[1] || z.val === e[1])); if (!c || !INST.cov[c.i]) return null; const q = INST.feat[c.i]; return q && q.im && !q.hidden ? q : null; }
       /* v52.54 · al acabar, el cartucho que estaba sobre el monitor (o en la mano sin balda) se evapora en píxeles (la misma evaporación digital de al expulsar un cartucho) y vuela hacia su hueco de la estantería o hacia la caja de cartón */
       function recEvFin() { if (REC.ev) { try { REC.ev.fin(); } catch (e) {} REC.ev = null; } }
@@ -11499,21 +11499,6 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
         if (ra.slot) { if (k >= .35 && k < fin - .05) { if (!REC.hid) { REC.hid = ra.slot; const z = new T.Matrix4().makeScale(0, 0, 0); ra.slot.im.setMatrixAt(ra.slot.ci, z); ra.slot.im.instanceMatrix.needsUpdate = true; INST.body.setMatrixAt(ra.slot.bi, z); INST.body.instanceMatrix.needsUpdate = true; } } else recSoltar(); }
         const bob = REDUCE || ra.slot && k < 1.5 ? 0 : .004 * Math.sin(t * 2.1);
         if (REC.ev || REC.evNo && ra.k >= 7.7 && (ra.modo === 'mon' || !ra.slot && !ra.tras)) return; g.position.set(R.p.x, R.p.y + bob, R.p.z); g.scale.setScalar(R.s); g.quaternion.copy(R.q); }
-      /* v52.51 · variante «dedo»: Mevi alarga el brazo y toca la caja en la estantería con tres dedos (nunca uno); la caja se ilumina y se puede pulsar */
-      const DD = { g: null };
-      function dedoBuild() { const g = new T.Group(), ag = new T.CylinderGeometry(.026, .021, 1, 14), glove = new T.Group(), gm = toon({ color: 0xa6d43c, spec: .3, shin: 14 }); ag.translate(0, -.5, 0);
-        const arm = inkm(ag, toon({ color: 0x7b3fb4, spec: .2, shin: 10 }), 0, 0, 0, null); g.add(arm); g.add(glove); inkm(new T.SphereGeometry(.036, 16, 12), gm, 0, 0, 0, glove);
-        [-.022, 0, .022].forEach(x => { const fl = .06 - Math.abs(x) * .6; inkm(new T.CylinderGeometry(.0105, .0105, fl, 10), gm, x, .03 + fl / 2, .004, glove); inkm(new T.SphereGeometry(.0105, 10, 8), gm, x, .03 + fl, .004, glove); });
-        inkm(new T.SphereGeometry(.014, 10, 8), gm, -.04, -.01, .012, glove); g.userData.noTap = true; g.traverse(o => { o.layers.enable(3); if (o.isMesh) o.raycast = () => {}; }); g.visible = false; S.add(g); DD.g = g; DD.arm = arm; DD.glove = glove; }
-      function recDedo(ra, on, t) { const A1 = AURA.g[1]; if (on) recSoltar();
-        if (!on) { if (A1) A1.userData.off = true; if (DD.g) DD.g.visible = false; return; } if (!DD.g) dedoBuild(); const sp = recSlotPose(ra), M0 = MEVI.mano, k = ra.k; if (!sp || !M0) { DD.g.visible = false; if (A1) A1.userData.off = true; return; } if (A1) A1.userData.off = false;
-        if (A1) { A1.position.copy(sp.p); A1.quaternion.copy(sp.q); A1.scale.setScalar(1); }
-        if (!RQ.a) { ['a', 'o', 'h', 'm', 'r'].forEach(n => { RQ[n] = { p: new T.Vector3(), s: 1, q: new T.Quaternion() }; }); RQ.v = new T.Vector3(); RQ.e = new T.Euler(); }
-        CAM.updateMatrixWorld(); const dist = CAM.position.distanceTo(sp.p), side = M0.x < 0 ? 1 : -1, v = RQ.v, sh = new T.Vector3(), tip = new T.Vector3(), cam = CAM.position.clone().sub(sp.p).normalize();
-        v.set((M0.x + side * .08 * M0.s) / (M0.vw / 2), (M0.y + .6 * M0.s) / (M0.vh / 2), .5).unproject(CAM).sub(CAM.position).normalize(); sh.copy(CAM.position).addScaledVector(v, dist);
-        const ext = ease(cl((k - .6) / .8)) * (1 - ease(cl((k - 8.2) / .8))), tap = REDUCE ? 0 : .5 + .5 * Math.sin(t * 6.5);
-        tip.copy(sp.p).addScaledVector(cam, .03 + .035 * tap); tip.y -= BOX.h * .12 * sp.sc; const cur = sh.clone().lerp(tip, ext), dir = cur.clone().sub(sh).normalize();
-        DD.g.visible = ext > .01; DD.arm.position.copy(cur).addScaledVector(dir, -.03); DD.arm.scale.set(1, .13, 1); DD.arm.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir); DD.glove.position.copy(cur); DD.glove.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir); DD.glove.rotateY(.3); }
       /* v12.53 · el vídeo de la recomendación se empieza a cargar antes de que Mevi la diga: así no se queda la carátula quieta en la tele */
       window.__recKey = () => { try { const r = ST.rec; if (!r) return ''; const c = recCovs(r.n)[0]; return c ? demoKey(c) : ''; } catch (e) { return ''; } };
       function preDemo(n) { try { const c = recCovs(n)[0], v = c && demoVid(demoKey(c)); if (v && !v.dataset.pre) { v.dataset.pre = '1'; v.load(); } } catch (e) {} }
@@ -11634,7 +11619,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
           }
         if (anda) { MEVI.fase = (MEVI.fase || 0) + dt * 9.5; y += Math.abs(Math.sin(MEVI.fase)) * .035 * s; const pi = Math.floor(MEVI.fase / Math.PI); if (pi !== MEVI.pi) { if (MEVI.pi !== null && MEVI.g.visible && Math.abs(x) < vw / 2 + .1 * s) try { meviPaso(pi % 2); } catch (e) {} MEVI.pi = pi; }   /* v36.1 · cada pisada, su «squeak» (solo si se la ve andar) */ giro = dir < 0 ? -.78 : .78; }
         else if (t > 1 && !REDUCE) sq *= 1 + Math.sin(t * 2.1) * .012;
-        if (!nom) { if (t < 2.8) nom = 'saluda'; else if (!ya && t < T1) nom = 'pulgar'; else if (anda) nom = 'camina'; else if (!ya && esq && quieto >= .3 && quieto < 3.7) nom = 'senala'; else if (pide >= .4 && pide < (ST.recA && ST.recA.modo === 'dedo' ? 8 : 3.8)) nom = 'senala'; else nom = MCICLO[Math.floor(Math.max(0, quieto) / 4.6) % MCICLO.length]; }
+        if (!nom) { if (t < 2.8) nom = 'saluda'; else if (!ya && t < T1) nom = 'pulgar'; else if (anda) nom = 'camina'; else if (!ya && esq && quieto >= .3 && quieto < 3.7) nom = 'senala'; else if (pide >= .4 && pide < 3.8) nom = 'senala'; else nom = MCICLO[Math.floor(Math.max(0, quieto) / 4.6) % MCICLO.length]; }
         else if (anda) nom = 'camina';
         if (P && P.tras && quieto > 12) { MEVI.tras = P; MEVI.trasPie = y >= P.y - .01 * P.s; }   /* v41.3 · de pie detrás de la mesa (no al agacharse ni al asomar): sin recorte, se le ven las piernas y el taburete por el hueco de debajo del tablero */   // detrás de la mesa: el render la recorta por el tablero y vuelve a pintar la mesa delante
         if (C.aspect !== CAM.aspect) { C.aspect = CAM.aspect; C.updateProjectionMatrix(); } g.position.set(x, y, 0); g.scale.set(s / Math.sqrt(sq), s * sq, s / Math.sqrt(sq)); MEVI.mano = { x, y, s, vw, vh };

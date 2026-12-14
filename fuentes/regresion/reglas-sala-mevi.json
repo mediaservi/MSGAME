@@ -1,593 +1,593 @@
 {
- "reglas": [
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-01a",
-   "cita": "salas inmersivas de 3 o más paredes y suelo",
-   "tipo": "existe",
-   "archivos": [
-    "lib/sala.js"
-   ],
-   "nota": "Modelo de sala inmersiva (1-4 paredes + suelo)."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-01b",
-   "cita": "salas inmersivas de 3 o más paredes y suelo",
-   "tipo": "presente",
-   "archivos": [
-    "lib/sala.js"
-   ],
-   "patron": "window\\.SALA = \\{",
-   "nota": "lib/sala.js debe exponer window.SALA."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-01c",
-   "cita": "salas inmersivas de 3 o más paredes y suelo",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "window\\.SALA && SALA\\.pinta\\(md",
-   "nota": "ROOM de index.html debe llamar a SALA.pinta y cargar lib/sala.js."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-01d",
-   "cita": "salas inmersivas de 3 o más paredes y suelo",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "lib/sala\\.js\\?v=",
-   "nota": "index.html carga lib/sala.js."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-02",
-   "cita": "salas inmersivas de 3 o más paredes y suelo",
-   "tipo": "presente",
-   "archivos": [
-    "lib/sala.js"
-   ],
-   "patron": "function quinta\\(",
-   "nota": "4 paredes + suelo = 5.ª salida (ventana propia del suelo)."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-04a",
-   "cita": "unos pasos que quiero que sea el que uses para Maybe cuando está en el menú principal",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "packs/comun/fx/mevi-paso-'",
-   "sinComentarios": true,
-   "nota": "Mevi usa sus dos pisadas reales (mevi-paso-1/-2.mp3), una por pie."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-04b",
-   "cita": "unos pasos que quiero que sea el que uses para Maybe",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Los dos mp3 de pasos existen (solo se comprueba si el árbol lleva binarios).",
-   "expr": "if (!expande(['packs/comun/fx/*.mp3']).length) return true; const f = ['packs/comun/fx/mevi-paso-1.mp3', 'packs/comun/fx/mevi-paso-2.mp3'].filter((x) => !fs.existsSync(path.join(raiz, x))); return f.length ? 'faltan ' + f.join(', ') : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-05a",
-   "cita": "¿no deberían vérsele las piernas a través de la parte que está abierta de la mesa?",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "MEVI\\.trasPie",
-   "min": 3,
-   "sinComentarios": true,
-   "nota": "De pie tras la mesa no se recorta: se le ven piernas y pies bajo el tablero."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-05b",
-   "cita": "¿no deberían vérsele las piernas a través de la parte que está abierta de la mesa?",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "TAB\\.g = \\[-1, 1\\]\\.map",
-   "nota": "Dos taburetes de madera tras la mesa, donde Mevi se sube."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-06a",
-   "cita": "la textura está como muy manchada. Hay que limpiar la textura",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-xr.js"
-   ],
-   "patron": "texLimpia",
-   "min": 2,
-   "nota": "Limpieza de la textura de Mevi en el menú de gafas (el glb ya va limpio desde v39.7; el glb es binario y no se comprueba aquí)."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "id": "SM-06b",
-   "cita": "No has corregido las texturas de Maybe",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "m\\.generateMipmaps = false; m\\.minFilter = T\\.LinearFilter",
-   "nota": "Mevi de la sala: sin mipmaps en el mapa de color para que no se ensucie."
-  },
-  {
-   "id": "SM-06c",
-   "area": "sala-mevi",
-   "fecha": "2026-12-07",
-   "nivel": "bloquea",
-   "cita": "Hay que limpiar la textura / No has corregido las texturas de Maybe",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "El glb de Mevi (packs/comun/mevi/mevi.glb) no debe ser el anterior a la v39.7 (1.124.368 B, textura manchada); el limpio pesa 1.095.320 B. Solo se comprueba con binarios.",
-   "expr": "const f = 'packs/comun/mevi/mevi.glb'; if (!fs.existsSync(path.join(raiz, f))) return true; return fs.statSync(path.join(raiz, f)).size === 1124368 ? 'mevi.glb es el anterior a v39.7 (textura manchada)' : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-07a",
-   "cita": "pon las carátulas que tenemos de experiencias on-ride lab, que si la eliges vaya directamente a esa experiencia",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Los 7 viajes OnRide (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD, SHRINK RALLY) tienen carátula en la estantería.",
-   "expr": "const t = leer('index.html'); const i = t.indexOf('LADO = {'); if (i < 0) return 'no encuentro LADO = { en index.html'; const j = t.indexOf('};', i); let L; try { L = new Function('return ' + t.slice(i + 7, j + 1))(); } catch (e) { return 'no se puede leer LADO: ' + e.message; }const viajes = ['volcan', 'madmine', 'wildwaters', 'cybertrip', 'mevisky', 'holidayworld', 'microcoaster']; const hay = new Set(); [-1, 1].forEach((s) => (L[s] || []).forEach((r) => r.forEach((c) => { if (c[0] === 'onride' && c[1]) hay.add(c[1]); }))); const f = viajes.filter((v) => !hay.has(v)); return f.length ? 'faltan en las estanterías: ' + f.join(', ') : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-07b",
-   "cita": "si la eliges vaya directamente a esa experiencia",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "__orViaje = c\\.g === 'onride' && \\(viajeP \\|\\| c\\.viaje\\)",
-   "nota": "Al elegir la carátula de un viaje, se guarda el viaje que se abrirá."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-07c",
-   "cita": "si la eliges vaya directamente a esa experiencia",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride.html"
-   ],
-   "patron": "qs\\.get\\('viaje'\\)",
-   "nota": "onride.html abre directo el viaje pedido con ?viaje=<id>."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-09",
-   "cita": "si SHRINK RALLY ya tiene carátula, debe entrar en las estanterías de la sala",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "microcoaster: 'SHRINK RALLY'",
-   "nota": "El viaje con id interno microcoaster se llama SHRINK RALLY en la sala (la presencia en estantería la comprueba SM-07a)."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-08",
-   "nivel": "bloquea",
-   "id": "SM-10",
-   "cita": "todo viaje OnRide sin aprobación 100 % de Josep lleva pegatina BETA (carátula incluida)",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "La lista OR_APROB de index.html debe ser idéntica al APROBADO de onride.html (hay que tocar las DOS) y VULKAN debe estar aprobado (Josep 12-12 18:55).",
-   "expr": "const a = /const OR_APROB = \\{([^}]*)\\}/.exec(leer('index.html')), b = /const APROBADO=\\{([^}]*)\\}/.exec(leer('borradores/onride.html')); if (!a) return 'no encuentro OR_APROB en index.html'; if (!b) return 'no encuentro APROBADO en onride.html'; const k = (s) => s.split(',').map((x) => x.trim().split(':')[0].trim()).filter(Boolean).sort().join(','); if (k(a[1]) !== k(b[1])) return 'listas distintas: index OR_APROB=[' + k(a[1]) + '] vs onride APROBADO=[' + k(b[1]) + ']'; if (!/volcan/.test(a[1])) return 'VULKAN no está en APROBADO'; return true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-11",
-   "cita": "las carátulas de OnRide ... llevan el logo ANTIGUO de madera, no el autorizado de metal / pon el logo de OnRide en GRANDE a los dos lados",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Las 14 carátulas juegos/caratulas/onride-<viaje>[-beta].webp no deben ser las de la v52.39 (logo viejo de madera, sin logo grande a los lados). Compara tamaños con los de v52.39; solo se comprueba si el árbol lleva binarios. Mirar a ojo las 14 imágenes.",
-   "expr": "if (!fs.existsSync(path.join(raiz, 'juegos/caratulas'))) return true; const viejo = { volcan: [135054, 136726], madmine: [133932, 135156], wildwaters: [158572, 157422], cybertrip: [133442, 135272], mevisky: [75746, 77256], holidayworld: [108206, 108818] }; const mal = []; for (const v of Object.keys(viejo)) { ['', '-beta'].forEach((s, i) => { const f = 'juegos/caratulas/onride-' + v + s + '.webp'; if (!fs.existsSync(path.join(raiz, f))) { mal.push('falta ' + f); return; } if (fs.statSync(path.join(raiz, f)).size === viejo[v][i]) mal.push(f + ' = versión vieja v52.39'); }); } ['', '-beta'].forEach((s) => { const f = 'juegos/caratulas/onride-shrinkrally' + s + '.webp'; if (!fs.existsSync(path.join(raiz, f))) mal.push('falta ' + f); }); return mal.length ? mal.join(' | ') : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-13",
-   "cita": "los títulos principales y los más trabajados ... van en las posiciones PREMIUM = las dos primeras filas",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Las dos primeras filas de cada estantería llevan los viajes OnRide (VULKAN el primero) y los títulos principales (MEVILAND, WONDERWALK, TV SHOW, EK CHUAH, PUNTERÍA, PALOTERAPIA, ENCESTA).",
-   "expr": "const t = leer('index.html'); const i = t.indexOf('LADO = {'); if (i < 0) return 'no encuentro LADO = { en index.html'; const j = t.indexOf('};', i); let L; try { L = new Function('return ' + t.slice(i + 7, j + 1))(); } catch (e) { return 'no se puede leer LADO: ' + e.message; }const clave = (c) => c.join('/'); const top = new Set(); [-1, 1].forEach((s) => (L[s] || []).slice(0, 2).forEach((r) => r.forEach((c) => top.add(clave(c))))); const debe = ['onride/volcan', 'onride/madmine', 'onride/wildwaters', 'onride/cybertrip', 'onride/mevisky', 'onride/holidayworld', 'onride/microcoaster', 'meviland', 'walk', 'verdad', 'ekchuah', 'shoot/hits', 'hit/hits', 'hoop/mix']; const f = debe.filter((d) => !top.has(d)); if (f.length) return 'fuera de las dos primeras filas: ' + f.join(', '); const p = (L['-1'] || [])[0] && L['-1'][0][0]; if (!p || p.join('/') !== 'onride/volcan') return 'VULKAN (aprobado) debe ser la primera carátula de la izquierda'; return true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-15a",
-   "cita": "rediseñar las estanterías 3D del videoclub para que cada una admita 5 filas × 5 columnas",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Cada estantería (izquierda y derecha) tiene 5 filas × 5 columnas.",
-   "expr": "const t = leer('index.html'); const i = t.indexOf('LADO = {'); if (i < 0) return 'no encuentro LADO = { en index.html'; const j = t.indexOf('};', i); let L; try { L = new Function('return ' + t.slice(i + 7, j + 1))(); } catch (e) { return 'no se puede leer LADO: ' + e.message; }const mal = []; [-1, 1].forEach((s) => { const r = L[s]; if (!r || r.length !== 5) mal.push('lado ' + s + ': ' + (r ? r.length : 0) + ' filas'); else r.forEach((f, k) => { if (f.length !== 5) mal.push('lado ' + s + ' fila ' + (k + 1) + ': ' + f.length + ' columnas'); }); }); return mal.length ? mal.join(' | ') : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-16",
-   "cita": "Quitar la cabecera con la banda negra de «MS Game» (el título ya está en el header) y convertir todo en estantería",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "unitF (la estantería) no dibuja cabecera/rótulo/logo arriba: solo marco, baldas, zócalo y etiquetas de juego.",
-   "expr": "const t = leer('index.html'), i = t.indexOf('function unitF('); if (i < 0) return 'no encuentro unitF'; const j = t.indexOf('return g; }', i); let u = t.slice(i, j); u = u.replace(/\\/\\*[\\s\\S]*?\\*\\//g, '').split('\\n').map((l) => l.replace(/\\/\\/.*$/, '')).join('\\n'); if (/logo|MSGAME|MS GAME|cabecera|banda|header|rótulo/i.test(u)) return 'unitF vuelve a mencionar cabecera/logo: ' + (u.match(/.{0,30}(logo|MSGAME|MS GAME|cabecera|banda|header|rótulo).{0,30}/i) || [''])[0]; const n = (u.match(/\\bplane\\(/g) || []).length; return n === 1 ? true : 'unitF dibuja ' + n + ' planos (solo debe haber 1: la etiqueta de cada juego)';"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-17",
-   "cita": "si no cabe una balda entera con espaciado suficiente, haz una franja marrón de zócalo, sin ningún juego a media altura. Reparte con más aire",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Zócalo de 15 cm en la base (BoxGeometry(IW, .15, ...)) y paso entre filas 0,34 (v52.50; antes 0,31).",
-   "expr": "const t = leer('index.html'), i = t.indexOf('function unitF('), u = t.slice(i, t.indexOf('return g; }', i)); if (!/BoxGeometry\\(IW, \\.15, D - \\.03\\)/.test(u)) return 'falta el zócalo (BoxGeometry(IW, .15, D - .03))'; if (!/\\(rows\\.length - 1 - r\\) \\* \\.34/.test(u)) return 'el paso entre filas ya no es 0,34'; return true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-18",
-   "cita": "el zócalo y las baldas no deben ser de ese color pastel claro, sino de la misma madera maciza que la propia estantería",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "inkm\\(new T\\.BoxGeometry\\(IW, \\.15, D - \\.03\\), M\\.wood",
-   "nota": "Zócalo con el material M.wood (el mismo que la estantería)."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-19a",
-   "cita": "estrechar la mesa de la sala ... SIN reducir monitor ni consola",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "rbox\\(1\\.18, \\.045, \\.86",
-   "nota": "Tablero de 1,18 m (antes 1,46 m)."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-19b",
-   "cita": "estrechar la mesa de la sala",
-   "tipo": "ausente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "rbox\\(1\\.46, \\.045",
-   "sinComentarios": true,
-   "nota": "No debe volver el tablero ancho de 1,46 m."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-19c",
-   "cita": "la lámpara de lava se queda, ya está pegada. Pega más la lata y el teléfono",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Lámpara, teléfono y lata siguen sobre el tablero estrecho (|x| ≤ 0,55).",
-   "expr": "const t = leer('index.html'); const lava = /buildLava\\(new T\\.Vector3\\((-?[\\d.]+),/.exec(t), tel = /buildTel\\(new T\\.Vector3\\((-?[\\d.]+),/.exec(t), lata = /can\\.position\\.set\\((-?[\\d.]+),/.exec(t); if (!lava || !tel || !lata) return 'falta buildLava, buildTel o la lata'; const f = [['lámpara', lava], ['teléfono', tel], ['lata', lata]].filter(([n, m]) => Math.abs(+m[1]) > 0.55); return f.length ? 'fuera del tablero: ' + f.map((x) => x[0] + ' x=' + x[1][1]).join(', ') : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-20",
-   "cita": "debe estar TODO LLENO, aunque repitas juegos o saques variantes de un juego con su propia carátula ... Los principales siempre arriba",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Ningún hueco vacío (celda ['-']) en las dos estanterías y nunca el mismo juego/variante pegado a otro (horizontal o vertical).",
-   "expr": "const t = leer('index.html'); const i = t.indexOf('LADO = {'); if (i < 0) return 'no encuentro LADO = { en index.html'; const j = t.indexOf('};', i); let L; try { L = new Function('return ' + t.slice(i + 7, j + 1))(); } catch (e) { return 'no se puede leer LADO: ' + e.message; }const mal = []; [-1, 1].forEach((s) => { const r = L[s] || []; r.forEach((f, y) => f.forEach((c, x) => { if (c[0] === '-') mal.push('hueco vacío lado ' + s + ' fila ' + (y + 1) + ' col ' + (x + 1)); const k = JSON.stringify(c); if (x > 0 && JSON.stringify(f[x - 1]) === k) mal.push('repetido pegado (horizontal) lado ' + s + ' fila ' + (y + 1) + ' col ' + x + '-' + (x + 1) + ' ' + k); if (y > 0 && r[y - 1][x] && JSON.stringify(r[y - 1][x]) === k) mal.push('repetido pegado (vertical) lado ' + s + ' col ' + (x + 1) + ' filas ' + y + '-' + (y + 1) + ' ' + k); })); }); return mal.length ? mal.slice(0, 5).join(' | ') : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-22a",
-   "cita": "se muestra su carátula/cartucho ENCIMA del monitor, apoyado en el monitor, al lado del cubo de Rubik, centrado, con un destello",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "El cartucho recomendado (buildRec) va centrado sobre el monitor (|x| ≤ 0,08) y a la altura del cubo (TY + .587).",
-   "expr": "const t = leer('index.html'), m = /buildRec\\(new T\\.Vector3\\((-?[\\d.]+), TY \\+ ([\\d.]+),/.exec(t), c = /buildCubo\\(new T\\.Vector3\\((-?[\\d.]+), TY \\+ ([\\d.]+),/.exec(t); if (!m) return 'no encuentro buildRec(new T.Vector3(x, TY + y, ...))'; if (!c) return 'no encuentro buildCubo'; if (Math.abs(+m[1]) > 0.08) return 'el cartucho recomendado ya no está centrado: x=' + m[1]; if (Math.abs(+m[2] - +c[2]) > 0.03) return 'el cartucho no está a la altura del cubo: ' + m[2] + ' vs ' + c[2]; return true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-22b",
-   "cita": "Si se clica esa carátula, lleva al juego. Así Mevi puede recomendar juegos que no estén físicamente en la estantería",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "intersectObject\\(CON\\.rec, false\\)\\.length\\) \\{ key\\('rec'\\)",
-   "nota": "Clic en el cartucho del monitor = key(rec) → pick (abre el juego)."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-23",
-   "cita": "Quita el brillo en la estantería",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "REC\\.g\\.add\\(a\\)",
-   "nota": "El destello (aura AURA.g[0]) se cuelga del cartucho sobre el monitor, no de la caja de la estantería. (La 3.ª variante «señalar» sí usa un halo en la balda: lo pidió Josep después, AURA.g[1].)"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-24a",
-   "cita": "Haz que salga un trocito del castillo, o sea, lo mismo que usamos ya para la promoción",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "juegos/demo/walk.mp4 (clip del monitor al recomendar WONDERWALK) debe ser el paseo por el castillo (115.830 B), no el prado viejo (56.098 B). Solo se comprueba con binarios.",
-   "expr": "if (!fs.existsSync(path.join(raiz, 'juegos/demo'))) return true; const f = 'juegos/demo/walk.mp4'; if (!fs.existsSync(path.join(raiz, f))) return 'falta ' + f; const s = fs.statSync(path.join(raiz, f)).size; return s === 56098 ? 'walk.mp4 es el prado viejo (56098 B), no el castillo' : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-24b",
-   "cita": "Haz que salga un trocito del castillo",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "'golf', 'walk'\\]",
-   "nota": "La lista de clips del monitor (DEMO) incluye walk → juegos/demo/walk.mp4."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-25",
-   "cita": "una caja de CARTÓN (no de madera) ... detrás de la mesa y del monitor, en el suelo, varios cartuchos puestos en vertical",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "buildCaja\\(new T\\.Vector3\\(|color: 0xc99a5e",
-   "min": 2,
-   "nota": "Caja de cartón (color 0xc99a5e) construida tras la mesa."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-28",
-   "cita": "Implementa las dos variantes (sobre el monitor y en las manos) alternándolas / si el juego está en una estantería, Mevi tiene 3 variantes que alterna",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "recModo devuelve las tres variantes: mon (monitor), mano (en las manos) y dedo (señalar sin cogerlo).",
-   "expr": "const t = leer('index.html'), i = t.indexOf('function recModo('); if (i < 0) return 'no encuentro recModo'; const u = t.slice(i, t.indexOf('\\n', i)); const f = ['mon', 'mano', 'dedo'].filter((m) => !new RegExp(\"'\" + m + \"'\").test(u)); return f.length ? 'recModo ya no devuelve: ' + f.join(', ') : true;"
-  },
-  {
-   "id": "SM-26",
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "cita": "coge uno de estos y lo pone encima del monitor, subida al banco ... cuando ha pasado el tiempo, lo coge y lo vuelve a guardar a la caja",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "ra\\.modo === 'mon'",
-   "nota": "Variante «monitor»: Mevi (de pie en su taburete tras la mesa) lleva el cartucho de la caja/balda al monitor y luego lo recoge o evapora."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-27",
-   "cita": "lo lleva en las manos, se coloca a un lado de la parte frontal de la consola (no en el centro, para no tapar el monitor) ... se puede clicar aunque lo tenga en la mano",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "MEVI\\.mano = \\{",
-   "nota": "Posición de la mano de Mevi para el cartucho en las manos (a un lado, pulsable con capa 3)."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-29",
-   "cita": "Si el juego NO está en estantería, usa la caja de cartón (variantes monitor/manos)",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "function recSlotDe\\(n\\)",
-   "nota": "recSlotDe distingue juego en estantería (coger de la balda) de juego sin estantería (caja)."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-30",
-   "cita": "lo SEÑALA sin cogerlo: con 2 o 3 dedos (nunca con 1)",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "La mano de señalar (dedoBuild) tiene 2 o 3 dedos, nunca 1.",
-   "expr": "const t = leer('index.html'), i = t.indexOf('function dedoBuild('); if (i < 0) return 'no encuentro dedoBuild'; const u = t.slice(i, t.indexOf('function recDedo', i)); const m = /\\[((?:-?\\.?\\d+\\.?\\d*\\s*,?\\s*)+)\\]\\.forEach\\(x =>/.exec(u); if (!m) return 'no encuentro la lista de dedos en dedoBuild'; const n = m[1].split(',').filter((s) => s.trim()).length; return n === 2 || n === 3 ? true : 'dedoBuild pinta ' + n + ' dedos (deben ser 2 o 3)';"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-31",
-   "cita": "debe desaparecer con el efecto de píxeles que ya tenemos, volando hacia la caja de cartón o hacia el hueco del juego en la estantería",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Al acabar la recomendación (k ≥ 7,7 s) se llama a recEvap (evaporación en píxeles) y el cartucho cogido de la balda se restaura con recSoltar.",
-   "expr": "const t = leer('index.html'); const f = [['function recEvap(', 'recEvap'], ['recEvap(ra, k - 7.7', 'llamada a recEvap a los 7,7 s'], ['function recSoltar()', 'recSoltar'], ['evapora(', 'evapora (efecto de píxeles)']].filter(([p]) => !t.includes(p)); return f.length ? 'falta: ' + f.map((x) => x[1]).join(', ') : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-32",
-   "cita": "Mevi promociona 2 veces algún juego (p. ej. EK CHUAH): debe promocionar UNO una sola vez, sin repetirse",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Ningún juego aparece como objetivo de más de una frase en MEVI_TGT0 + MEVI_TOPT (una promoción por juego; baraja sin repetir).",
-   "expr": "const t = leer('index.html'); const a = t.indexOf('const MEVI_TGT0 ='), b = t.indexOf('const MEVI_REC = []'); if (a < 0 || b < 0) return /baraja/i.test(t) ? true : 'no encuentro MEVI_TGT0/MEVI_REC (¿se rehízo la estructura? entonces debe haber una baraja)'; const reg = t.slice(a, b); const cuenta = {}; for (const m of reg.matchAll(/\\[\\['([a-z]+)'(?:, '([a-z]+)')?\\]\\]/g)) { const k = m[1] + (m[2] ? '/' + m[2] : ''); cuenta[k] = (cuenta[k] || 0) + 1; } const rep = Object.entries(cuenta).filter(([, n]) => n > 1).map(([k, n]) => k + '×' + n); return rep.length ? 'juegos con más de una frase: ' + rep.join(', ') : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-33",
-   "cita": "piensa más recomendaciones para los juegos nuevos y las experiencias nuevas ... Deben estar TODOS los juegos, cada uno con audio y captura/clip",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "Cada viaje de ONRIDE LAB y cada variante sin frase hoy (PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, PLOP!) tiene una recomendación en MEVI_TGT0/MEVI_TOPT (objetivo del cartucho).",
-   "expr": "const t = leer('index.html'); const a = t.indexOf('const MEVI_REC0 ='), b = t.indexOf('const recCovs'); if (a < 0 || b < 0) return 'no encuentro el bloque MEVI_REC0…recCovs'; const reg = t.slice(a, b); const debe = [[\"'onride', 'volcan'\", 'VULKAN'], [\"'onride', 'madmine'\", 'MADMINE'], [\"'onride', 'wildwaters'\", 'WILD WATERS'], [\"'onride', 'cybertrip'\", 'CYBERTRIP'], [\"'onride', 'mevisky'\", 'MEVI SKY'], [\"'onride', 'holidayworld'\", 'HOLIDAY WORLD'], [\"'onride', 'microcoaster'\", 'SHRINK RALLY'], [\"'hit', 'halloween'\", 'PALOTERAPIA HALLOWEEN'], [\"'hit', 'sports'\", 'PALOTERAPIA SPORTS'], [\"'hit', 'disco'\", 'PALOTERAPIA DISCO'], [\"'shoot', 'galaxy'\", 'PUNTERÍA GALAXY'], [\"'shoot', 'zombieland'\", 'PUNTERÍA ZOMBIELAND'], [\"'shoot', 'alpine'\", 'PUNTERÍA ALPINE'], [\"'race', 'runner'\", 'CITY RUNNER'], [\"'hoop', 'calle'\", 'ENCESTA CALLE'], [\"'pared'\", 'LA PARED'], [\"'burbujas'\", 'PLOP!']]; const f = debe.filter(([p]) => !reg.includes(p)).map((x) => x[1]); return f.length ? 'sin recomendación (' + f.length + '): ' + f.join(', ') : true;"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-34",
-   "cita": "EK CHUAH: rehacer su audio con una invitación tipo «te invitamos a visitar la selva profunda / acompáñanos a la selva maya junto a nuestros guías», nombrando a los 2 guías",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "Te invitamos a la selva maya",
-   "nota": "Texto aprobado: «Te invitamos a la selva maya, con tus guías Eduardo y Naomi. ¡EK CHUAH!» (EN y CA redactados). Falta en el código y el audio."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-36",
-   "cita": "en la lista de todos los juegos que sale cuando tocamos el monitor ... añade un icono de compartir y el texto de compartir con tus amigos",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "sh\\.className = 'ms-share'",
-   "nota": "Cada fila de la lista TODOS LOS JUEGOS (#tvLista) lleva el botón."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-37",
-   "cita": "cuando estoy en el menú primero del juego ... en el recuadro amarillo, a la derecha del logo MSGAME",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "El menú del juego (crt-brand, a la derecha del logo MSGAME) llama a MSSHARE.html() y su CSS .crt-brand .ms-share existe.",
-   "expr": "const t = leer('index.html'); if (!/\\.crt-brand \\.ms-share\\{/.test(t)) return 'falta el CSS .crt-brand .ms-share'; const l = t.split('\\n').find((x) => x.includes(\"cov.className = 'crt-cov'\")) || ''; return /MSSHARE\\.html\\(\\)/.test(l) ? true : 'el menú del juego (crt-brand) ya no pinta MSSHARE.html()';"
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-38",
-   "cita": "y también en settings de un juego",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "<button id=\"msShare\" type=\"button\" class=\"ms-share",
-   "nota": "Botón en AJUSTES (junto a CERRAR). OJO: el hilo lo interpretó como el AJUSTES general; Josep no ha confirmado que «settings de un juego» sea eso."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-39",
-   "cita": "Si estoy jugando en castellano, pues al compartir en castellano. Si estoy jugando en catalán y en inglés en inglés",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "patron": "'juego=' \\+ encodeURIComponent\\(s\\) \\+ '&' : ''\\) \\+ 'lang=' \\+ lang\\(\\)",
-   "nota": "El enlace es ?juego=<juego>&lang=es|en|ca con el idioma en que se juega."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-40a",
-   "cita": "no me carga esa versión, lo he intentado con página en incógnito ... no hay manera",
-   "tipo": "presente",
-   "archivos": [
-    ".github/workflows/pages.yml"
-   ],
-   "patron": "cancel-in-progress: false",
-   "nota": "Pages encola los despliegues en vez de cancelarlos (si no, la web sirve una versión más vieja que main)."
-  },
-  {
-   "area": "sala-mevi",
-   "fecha": "2026-12-13",
-   "nivel": "bloquea",
-   "id": "SM-40b",
-   "cita": "no me carga esa versión",
-   "tipo": "exprJs",
-   "archivos": [],
-   "nota": "La versión de sw.js (caché) = APP_VERSION de index.html: si no coinciden, el navegador puede servir la versión vieja.",
-   "expr": "const s = /msgame-feria-v([\\d.]+)/.exec(leer('sw.js')), a = /const APP_VERSION = '([\\d.]+)'/.exec(leer('index.html')); if (!s || !a) return 'no encuentro la versión en sw.js o index.html'; return s[1] === a[1] ? true : 'sw.js=' + s[1] + ' ≠ APP_VERSION=' + a[1];"
-  }
- ]
+  "reglas": [
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-01a",
+      "cita": "salas inmersivas de 3 o más paredes y suelo",
+      "tipo": "existe",
+      "archivos": [
+        "lib/sala.js"
+      ],
+      "nota": "Modelo de sala inmersiva (1-4 paredes + suelo)."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-01b",
+      "cita": "salas inmersivas de 3 o más paredes y suelo",
+      "tipo": "presente",
+      "archivos": [
+        "lib/sala.js"
+      ],
+      "patron": "window\\.SALA = \\{",
+      "nota": "lib/sala.js debe exponer window.SALA."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-01c",
+      "cita": "salas inmersivas de 3 o más paredes y suelo",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "window\\.SALA && SALA\\.pinta\\(md",
+      "nota": "ROOM de index.html debe llamar a SALA.pinta y cargar lib/sala.js."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-01d",
+      "cita": "salas inmersivas de 3 o más paredes y suelo",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "lib/sala\\.js\\?v=",
+      "nota": "index.html carga lib/sala.js."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-02",
+      "cita": "salas inmersivas de 3 o más paredes y suelo",
+      "tipo": "presente",
+      "archivos": [
+        "lib/sala.js"
+      ],
+      "patron": "function quinta\\(",
+      "nota": "4 paredes + suelo = 5.ª salida (ventana propia del suelo)."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-04a",
+      "cita": "unos pasos que quiero que sea el que uses para Maybe cuando está en el menú principal",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "packs/comun/fx/mevi-paso-'",
+      "sinComentarios": true,
+      "nota": "Mevi usa sus dos pisadas reales (mevi-paso-1/-2.mp3), una por pie."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-04b",
+      "cita": "unos pasos que quiero que sea el que uses para Maybe",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Los dos mp3 de pasos existen (solo se comprueba si el árbol lleva binarios).",
+      "expr": "if (!expande(['packs/comun/fx/*.mp3']).length) return true; const f = ['packs/comun/fx/mevi-paso-1.mp3', 'packs/comun/fx/mevi-paso-2.mp3'].filter((x) => !fs.existsSync(path.join(raiz, x))); return f.length ? 'faltan ' + f.join(', ') : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-05a",
+      "cita": "¿no deberían vérsele las piernas a través de la parte que está abierta de la mesa?",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "MEVI\\.trasPie",
+      "min": 3,
+      "sinComentarios": true,
+      "nota": "De pie tras la mesa no se recorta: se le ven piernas y pies bajo el tablero."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-05b",
+      "cita": "¿no deberían vérsele las piernas a través de la parte que está abierta de la mesa?",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "TAB\\.g = \\[-1, 1\\]\\.map",
+      "nota": "Dos taburetes de madera tras la mesa, donde Mevi se sube."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-06a",
+      "cita": "la textura está como muy manchada. Hay que limpiar la textura",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-xr.js"
+      ],
+      "patron": "texLimpia",
+      "min": 2,
+      "nota": "Limpieza de la textura de Mevi en el menú de gafas (el glb ya va limpio desde v39.7; el glb es binario y no se comprueba aquí)."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "id": "SM-06b",
+      "cita": "No has corregido las texturas de Maybe",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "m\\.generateMipmaps = false; m\\.minFilter = T\\.LinearFilter",
+      "nota": "Mevi de la sala: sin mipmaps en el mapa de color para que no se ensucie."
+    },
+    {
+      "id": "SM-06c",
+      "area": "sala-mevi",
+      "fecha": "2026-12-07",
+      "nivel": "bloquea",
+      "cita": "Hay que limpiar la textura / No has corregido las texturas de Maybe",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "El glb de Mevi (packs/comun/mevi/mevi.glb) no debe ser el anterior a la v39.7 (1.124.368 B, textura manchada); el limpio pesa 1.095.320 B. Solo se comprueba con binarios.",
+      "expr": "const f = 'packs/comun/mevi/mevi.glb'; if (!fs.existsSync(path.join(raiz, f))) return true; return fs.statSync(path.join(raiz, f)).size === 1124368 ? 'mevi.glb es el anterior a v39.7 (textura manchada)' : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-07a",
+      "cita": "pon las carátulas que tenemos de experiencias on-ride lab, que si la eliges vaya directamente a esa experiencia",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Los 7 viajes OnRide (VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD, SHRINK RALLY) tienen carátula en la estantería.",
+      "expr": "const t = leer('index.html'); const i = t.indexOf('LADO = {'); if (i < 0) return 'no encuentro LADO = { en index.html'; const j = t.indexOf('};', i); let L; try { L = new Function('return ' + t.slice(i + 7, j + 1))(); } catch (e) { return 'no se puede leer LADO: ' + e.message; }const viajes = ['volcan', 'madmine', 'wildwaters', 'cybertrip', 'mevisky', 'holidayworld', 'microcoaster']; const hay = new Set(); [-1, 1].forEach((s) => (L[s] || []).forEach((r) => r.forEach((c) => { if (c[0] === 'onride' && c[1]) hay.add(c[1]); }))); const f = viajes.filter((v) => !hay.has(v)); return f.length ? 'faltan en las estanterías: ' + f.join(', ') : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-07b",
+      "cita": "si la eliges vaya directamente a esa experiencia",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "__orViaje = c\\.g === 'onride' && \\(viajeP \\|\\| c\\.viaje\\)",
+      "nota": "Al elegir la carátula de un viaje, se guarda el viaje que se abrirá."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-07c",
+      "cita": "si la eliges vaya directamente a esa experiencia",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "patron": "qs\\.get\\('viaje'\\)",
+      "nota": "onride.html abre directo el viaje pedido con ?viaje=<id>."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-09",
+      "cita": "si SHRINK RALLY ya tiene carátula, debe entrar en las estanterías de la sala",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "microcoaster: 'SHRINK RALLY'",
+      "nota": "El viaje con id interno microcoaster se llama SHRINK RALLY en la sala (la presencia en estantería la comprueba SM-07a)."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-08",
+      "nivel": "bloquea",
+      "id": "SM-10",
+      "cita": "todo viaje OnRide sin aprobación 100 % de Josep lleva pegatina BETA (carátula incluida)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "La lista OR_APROB de index.html debe ser idéntica al APROBADO de onride.html (hay que tocar las DOS) y VULKAN debe estar aprobado (Josep 12-12 18:55).",
+      "expr": "const a = /const OR_APROB = \\{([^}]*)\\}/.exec(leer('index.html')), b = /const APROBADO=\\{([^}]*)\\}/.exec(leer('borradores/onride.html')); if (!a) return 'no encuentro OR_APROB en index.html'; if (!b) return 'no encuentro APROBADO en onride.html'; const k = (s) => s.split(',').map((x) => x.trim().split(':')[0].trim()).filter(Boolean).sort().join(','); if (k(a[1]) !== k(b[1])) return 'listas distintas: index OR_APROB=[' + k(a[1]) + '] vs onride APROBADO=[' + k(b[1]) + ']'; if (!/volcan/.test(a[1])) return 'VULKAN no está en APROBADO'; return true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-11",
+      "cita": "las carátulas de OnRide ... llevan el logo ANTIGUO de madera, no el autorizado de metal / pon el logo de OnRide en GRANDE a los dos lados",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Las 14 carátulas juegos/caratulas/onride-<viaje>[-beta].webp no deben ser las de la v52.39 (logo viejo de madera, sin logo grande a los lados). Compara tamaños con los de v52.39; solo se comprueba si el árbol lleva binarios. Mirar a ojo las 14 imágenes.",
+      "expr": "if (!fs.existsSync(path.join(raiz, 'juegos/caratulas'))) return true; const viejo = { volcan: [135054, 136726], madmine: [133932, 135156], wildwaters: [158572, 157422], cybertrip: [133442, 135272], mevisky: [75746, 77256], holidayworld: [108206, 108818] }; const mal = []; for (const v of Object.keys(viejo)) { ['', '-beta'].forEach((s, i) => { const f = 'juegos/caratulas/onride-' + v + s + '.webp'; if (!fs.existsSync(path.join(raiz, f))) { mal.push('falta ' + f); return; } if (fs.statSync(path.join(raiz, f)).size === viejo[v][i]) mal.push(f + ' = versión vieja v52.39'); }); } ['', '-beta'].forEach((s) => { const f = 'juegos/caratulas/onride-shrinkrally' + s + '.webp'; if (!fs.existsSync(path.join(raiz, f))) mal.push('falta ' + f); }); return mal.length ? mal.join(' | ') : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-13",
+      "cita": "los títulos principales y los más trabajados ... van en las posiciones PREMIUM = las dos primeras filas",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Las dos primeras filas de cada estantería llevan los viajes OnRide (VULKAN el primero) y los títulos principales (MEVILAND, WONDERWALK, TV SHOW, EK CHUAH, PUNTERÍA, PALOTERAPIA, ENCESTA).",
+      "expr": "const t = leer('index.html'); const i = t.indexOf('LADO = {'); if (i < 0) return 'no encuentro LADO = { en index.html'; const j = t.indexOf('};', i); let L; try { L = new Function('return ' + t.slice(i + 7, j + 1))(); } catch (e) { return 'no se puede leer LADO: ' + e.message; }const clave = (c) => c.join('/'); const top = new Set(); [-1, 1].forEach((s) => (L[s] || []).slice(0, 2).forEach((r) => r.forEach((c) => top.add(clave(c))))); const debe = ['onride/volcan', 'onride/madmine', 'onride/wildwaters', 'onride/cybertrip', 'onride/mevisky', 'onride/holidayworld', 'onride/microcoaster', 'meviland', 'walk', 'verdad', 'ekchuah', 'shoot/hits', 'hit/hits', 'hoop/mix']; const f = debe.filter((d) => !top.has(d)); if (f.length) return 'fuera de las dos primeras filas: ' + f.join(', '); const p = (L['-1'] || [])[0] && L['-1'][0][0]; if (!p || p.join('/') !== 'onride/volcan') return 'VULKAN (aprobado) debe ser la primera carátula de la izquierda'; return true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-15a",
+      "cita": "rediseñar las estanterías 3D del videoclub para que cada una admita 5 filas × 5 columnas",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Cada estantería (izquierda y derecha) tiene 5 filas × 5 columnas.",
+      "expr": "const t = leer('index.html'); const i = t.indexOf('LADO = {'); if (i < 0) return 'no encuentro LADO = { en index.html'; const j = t.indexOf('};', i); let L; try { L = new Function('return ' + t.slice(i + 7, j + 1))(); } catch (e) { return 'no se puede leer LADO: ' + e.message; }const mal = []; [-1, 1].forEach((s) => { const r = L[s]; if (!r || r.length !== 5) mal.push('lado ' + s + ': ' + (r ? r.length : 0) + ' filas'); else r.forEach((f, k) => { if (f.length !== 5) mal.push('lado ' + s + ' fila ' + (k + 1) + ': ' + f.length + ' columnas'); }); }); return mal.length ? mal.join(' | ') : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-16",
+      "cita": "Quitar la cabecera con la banda negra de «MS Game» (el título ya está en el header) y convertir todo en estantería",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "unitF (la estantería) no dibuja cabecera/rótulo/logo arriba: solo marco, baldas, zócalo y etiquetas de juego.",
+      "expr": "const t = leer('index.html'), i = t.indexOf('function unitF('); if (i < 0) return 'no encuentro unitF'; const j = t.indexOf('return g; }', i); let u = t.slice(i, j); u = u.replace(/\\/\\*[\\s\\S]*?\\*\\//g, '').split('\\n').map((l) => l.replace(/\\/\\/.*$/, '')).join('\\n'); if (/logo|MSGAME|MS GAME|cabecera|banda|header|rótulo/i.test(u)) return 'unitF vuelve a mencionar cabecera/logo: ' + (u.match(/.{0,30}(logo|MSGAME|MS GAME|cabecera|banda|header|rótulo).{0,30}/i) || [''])[0]; const n = (u.match(/\\bplane\\(/g) || []).length; return n === 1 ? true : 'unitF dibuja ' + n + ' planos (solo debe haber 1: la etiqueta de cada juego)';"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-17",
+      "cita": "si no cabe una balda entera con espaciado suficiente, haz una franja marrón de zócalo, sin ningún juego a media altura. Reparte con más aire",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Zócalo de 15 cm en la base (BoxGeometry(IW, .15, ...)) y paso entre filas 0,34 (v52.50; antes 0,31).",
+      "expr": "const t = leer('index.html'), i = t.indexOf('function unitF('), u = t.slice(i, t.indexOf('return g; }', i)); if (!/BoxGeometry\\(IW, \\.15, D - \\.03\\)/.test(u)) return 'falta el zócalo (BoxGeometry(IW, .15, D - .03))'; if (!/\\(rows\\.length - 1 - r\\) \\* \\.34/.test(u)) return 'el paso entre filas ya no es 0,34'; return true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-18",
+      "cita": "el zócalo y las baldas no deben ser de ese color pastel claro, sino de la misma madera maciza que la propia estantería",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "inkm\\(new T\\.BoxGeometry\\(IW, \\.15, D - \\.03\\), M\\.wood",
+      "nota": "Zócalo con el material M.wood (el mismo que la estantería)."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-19a",
+      "cita": "estrechar la mesa de la sala ... SIN reducir monitor ni consola",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "rbox\\(1\\.18, \\.045, \\.86",
+      "nota": "Tablero de 1,18 m (antes 1,46 m)."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-19b",
+      "cita": "estrechar la mesa de la sala",
+      "tipo": "ausente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "rbox\\(1\\.46, \\.045",
+      "sinComentarios": true,
+      "nota": "No debe volver el tablero ancho de 1,46 m."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-19c",
+      "cita": "la lámpara de lava se queda, ya está pegada. Pega más la lata y el teléfono",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Lámpara, teléfono y lata siguen sobre el tablero estrecho (|x| ≤ 0,55).",
+      "expr": "const t = leer('index.html'); const lava = /buildLava\\(new T\\.Vector3\\((-?[\\d.]+),/.exec(t), tel = /buildTel\\(new T\\.Vector3\\((-?[\\d.]+),/.exec(t), lata = /can\\.position\\.set\\((-?[\\d.]+),/.exec(t); if (!lava || !tel || !lata) return 'falta buildLava, buildTel o la lata'; const f = [['lámpara', lava], ['teléfono', tel], ['lata', lata]].filter(([n, m]) => Math.abs(+m[1]) > 0.55); return f.length ? 'fuera del tablero: ' + f.map((x) => x[0] + ' x=' + x[1][1]).join(', ') : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-20",
+      "cita": "debe estar TODO LLENO, aunque repitas juegos o saques variantes de un juego con su propia carátula ... Los principales siempre arriba",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Ningún hueco vacío (celda ['-']) en las dos estanterías y nunca el mismo juego/variante pegado a otro (horizontal o vertical).",
+      "expr": "const t = leer('index.html'); const i = t.indexOf('LADO = {'); if (i < 0) return 'no encuentro LADO = { en index.html'; const j = t.indexOf('};', i); let L; try { L = new Function('return ' + t.slice(i + 7, j + 1))(); } catch (e) { return 'no se puede leer LADO: ' + e.message; }const mal = []; [-1, 1].forEach((s) => { const r = L[s] || []; r.forEach((f, y) => f.forEach((c, x) => { if (c[0] === '-') mal.push('hueco vacío lado ' + s + ' fila ' + (y + 1) + ' col ' + (x + 1)); const k = JSON.stringify(c); if (x > 0 && JSON.stringify(f[x - 1]) === k) mal.push('repetido pegado (horizontal) lado ' + s + ' fila ' + (y + 1) + ' col ' + x + '-' + (x + 1) + ' ' + k); if (y > 0 && r[y - 1][x] && JSON.stringify(r[y - 1][x]) === k) mal.push('repetido pegado (vertical) lado ' + s + ' col ' + (x + 1) + ' filas ' + y + '-' + (y + 1) + ' ' + k); })); }); return mal.length ? mal.slice(0, 5).join(' | ') : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-22a",
+      "cita": "se muestra su carátula/cartucho ENCIMA del monitor, apoyado en el monitor, al lado del cubo de Rubik, centrado, con un destello",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "El cartucho recomendado (buildRec) va centrado sobre el monitor (|x| ≤ 0,08) y a la altura del cubo (TY + .587).",
+      "expr": "const t = leer('index.html'), m = /buildRec\\(new T\\.Vector3\\((-?[\\d.]+), TY \\+ ([\\d.]+),/.exec(t), c = /buildCubo\\(new T\\.Vector3\\((-?[\\d.]+), TY \\+ ([\\d.]+),/.exec(t); if (!m) return 'no encuentro buildRec(new T.Vector3(x, TY + y, ...))'; if (!c) return 'no encuentro buildCubo'; if (Math.abs(+m[1]) > 0.08) return 'el cartucho recomendado ya no está centrado: x=' + m[1]; if (Math.abs(+m[2] - +c[2]) > 0.03) return 'el cartucho no está a la altura del cubo: ' + m[2] + ' vs ' + c[2]; return true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-22b",
+      "cita": "Si se clica esa carátula, lleva al juego. Así Mevi puede recomendar juegos que no estén físicamente en la estantería",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "intersectObject\\(CON\\.rec, false\\)\\.length\\) \\{ key\\('rec'\\)",
+      "nota": "Clic en el cartucho del monitor = key(rec) → pick (abre el juego)."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-23",
+      "cita": "Quita el brillo en la estantería",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "REC\\.g\\.add\\(a\\)",
+      "nota": "El destello (aura AURA.g[0]) se cuelga del cartucho sobre el monitor, no de la caja de la estantería. (La 3.ª variante «señalar» sí usa un halo en la balda: lo pidió Josep después, AURA.g[1].)"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-24a",
+      "cita": "Haz que salga un trocito del castillo, o sea, lo mismo que usamos ya para la promoción",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "juegos/demo/walk.mp4 (clip del monitor al recomendar WONDERWALK) debe ser el paseo por el castillo (115.830 B), no el prado viejo (56.098 B). Solo se comprueba con binarios.",
+      "expr": "if (!fs.existsSync(path.join(raiz, 'juegos/demo'))) return true; const f = 'juegos/demo/walk.mp4'; if (!fs.existsSync(path.join(raiz, f))) return 'falta ' + f; const s = fs.statSync(path.join(raiz, f)).size; return s === 56098 ? 'walk.mp4 es el prado viejo (56098 B), no el castillo' : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-24b",
+      "cita": "Haz que salga un trocito del castillo",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "'golf', 'walk'\\]",
+      "nota": "La lista de clips del monitor (DEMO) incluye walk → juegos/demo/walk.mp4."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-25",
+      "cita": "una caja de CARTÓN (no de madera) ... detrás de la mesa y del monitor, en el suelo, varios cartuchos puestos en vertical",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "buildCaja\\(new T\\.Vector3\\(|color: 0xc99a5e",
+      "min": 2,
+      "nota": "Caja de cartón (color 0xc99a5e) construida tras la mesa."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-14",
+      "nivel": "bloquea",
+      "id": "SM-28",
+      "cita": "«A ver, de la home, las partes donde aparece un brazo cortado señalando un juego al otro lado donde está Maybe, eso elimínalo… aplica solo la magia esa que hace que le aparezca donde está ella el juego y luego regresa a la estantería» (Josep, 14-12 09:55; deroga la petición del 13-12 20:42)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "recModo devuelve solo mon (monitor) y mano (junto a Mevi); la variante «dedo» (brazo suelto) está eliminada por orden de Josep.",
+      "expr": "const t = leer('index.html'), i = t.indexOf('function recModo('); if (i < 0) return 'no encuentro recModo'; const u = t.slice(i, t.indexOf('\\n', i)); const f = ['mon', 'mano'].filter((m) => !new RegExp(\"'\" + m + \"'\").test(u)); if (f.length) return 'recModo ya no devuelve: ' + f.join(', '); return /'dedo'/.test(u) ? \"recModo vuelve a devolver 'dedo' (Josep ordenó quitarlo)\" : true;"
+    },
+    {
+      "id": "SM-26",
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "cita": "coge uno de estos y lo pone encima del monitor, subida al banco ... cuando ha pasado el tiempo, lo coge y lo vuelve a guardar a la caja",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "ra\\.modo === 'mon'",
+      "nota": "Variante «monitor»: Mevi (de pie en su taburete tras la mesa) lleva el cartucho de la caja/balda al monitor y luego lo recoge o evapora."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-27",
+      "cita": "lo lleva en las manos, se coloca a un lado de la parte frontal de la consola (no en el centro, para no tapar el monitor) ... se puede clicar aunque lo tenga en la mano",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "MEVI\\.mano = \\{",
+      "nota": "Posición de la mano de Mevi para el cartucho en las manos (a un lado, pulsable con capa 3)."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-29",
+      "cita": "Si el juego NO está en estantería, usa la caja de cartón (variantes monitor/manos)",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "function recSlotDe\\(n\\)",
+      "nota": "recSlotDe distingue juego en estantería (coger de la balda) de juego sin estantería (caja)."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-14",
+      "nivel": "bloquea",
+      "id": "SM-30",
+      "cita": "«A ver, de la home, las partes donde aparece un brazo cortado señalando un juego al otro lado donde está Maybe, eso elimínalo… aplica solo la magia esa que hace que le aparezca donde está ella el juego y luego regresa a la estantería» (Josep, 14-12 09:55; deroga la petición del 13-12 20:42)",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Derogada la variante «señalar con dedos»: no debe existir ningún brazo/guante suelto en las recomendaciones (dedoBuild, recDedo, DD).",
+      "expr": "const t = leer('index.html'); const rest = ['function dedoBuild', 'function recDedo', 'recDedo(', 'dedoBuild(', 'const DD = '].filter((x) => t.includes(x)); return rest.length ? 'quedan restos del brazo suelto: ' + rest.join(', ') : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-31",
+      "cita": "debe desaparecer con el efecto de píxeles que ya tenemos, volando hacia la caja de cartón o hacia el hueco del juego en la estantería",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Al acabar la recomendación (k ≥ 7,7 s) se llama a recEvap (evaporación en píxeles) y el cartucho cogido de la balda se restaura con recSoltar.",
+      "expr": "const t = leer('index.html'); const f = [['function recEvap(', 'recEvap'], ['recEvap(ra, k - 7.7', 'llamada a recEvap a los 7,7 s'], ['function recSoltar()', 'recSoltar'], ['evapora(', 'evapora (efecto de píxeles)']].filter(([p]) => !t.includes(p)); return f.length ? 'falta: ' + f.map((x) => x[1]).join(', ') : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-32",
+      "cita": "Mevi promociona 2 veces algún juego (p. ej. EK CHUAH): debe promocionar UNO una sola vez, sin repetirse",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Ningún juego aparece como objetivo de más de una frase en MEVI_TGT0 + MEVI_TOPT (una promoción por juego; baraja sin repetir).",
+      "expr": "const t = leer('index.html'); const a = t.indexOf('const MEVI_TGT0 ='), b = t.indexOf('const MEVI_REC = []'); if (a < 0 || b < 0) return /baraja/i.test(t) ? true : 'no encuentro MEVI_TGT0/MEVI_REC (¿se rehízo la estructura? entonces debe haber una baraja)'; const reg = t.slice(a, b); const cuenta = {}; for (const m of reg.matchAll(/\\[\\['([a-z]+)'(?:, '([a-z]+)')?\\]\\]/g)) { const k = m[1] + (m[2] ? '/' + m[2] : ''); cuenta[k] = (cuenta[k] || 0) + 1; } const rep = Object.entries(cuenta).filter(([, n]) => n > 1).map(([k, n]) => k + '×' + n); return rep.length ? 'juegos con más de una frase: ' + rep.join(', ') : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-33",
+      "cita": "piensa más recomendaciones para los juegos nuevos y las experiencias nuevas ... Deben estar TODOS los juegos, cada uno con audio y captura/clip",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "Cada viaje de ONRIDE LAB y cada variante sin frase hoy (PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, PLOP!) tiene una recomendación en MEVI_TGT0/MEVI_TOPT (objetivo del cartucho).",
+      "expr": "const t = leer('index.html'); const a = t.indexOf('const MEVI_REC0 ='), b = t.indexOf('const recCovs'); if (a < 0 || b < 0) return 'no encuentro el bloque MEVI_REC0…recCovs'; const reg = t.slice(a, b); const debe = [[\"'onride', 'volcan'\", 'VULKAN'], [\"'onride', 'madmine'\", 'MADMINE'], [\"'onride', 'wildwaters'\", 'WILD WATERS'], [\"'onride', 'cybertrip'\", 'CYBERTRIP'], [\"'onride', 'mevisky'\", 'MEVI SKY'], [\"'onride', 'holidayworld'\", 'HOLIDAY WORLD'], [\"'onride', 'microcoaster'\", 'SHRINK RALLY'], [\"'hit', 'halloween'\", 'PALOTERAPIA HALLOWEEN'], [\"'hit', 'sports'\", 'PALOTERAPIA SPORTS'], [\"'hit', 'disco'\", 'PALOTERAPIA DISCO'], [\"'shoot', 'galaxy'\", 'PUNTERÍA GALAXY'], [\"'shoot', 'zombieland'\", 'PUNTERÍA ZOMBIELAND'], [\"'shoot', 'alpine'\", 'PUNTERÍA ALPINE'], [\"'race', 'runner'\", 'CITY RUNNER'], [\"'hoop', 'calle'\", 'ENCESTA CALLE'], [\"'pared'\", 'LA PARED'], [\"'burbujas'\", 'PLOP!']]; const f = debe.filter(([p]) => !reg.includes(p)).map((x) => x[1]); return f.length ? 'sin recomendación (' + f.length + '): ' + f.join(', ') : true;"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-34",
+      "cita": "EK CHUAH: rehacer su audio con una invitación tipo «te invitamos a visitar la selva profunda / acompáñanos a la selva maya junto a nuestros guías», nombrando a los 2 guías",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "Te invitamos a la selva maya",
+      "nota": "Texto aprobado: «Te invitamos a la selva maya, con tus guías Eduardo y Naomi. ¡EK CHUAH!» (EN y CA redactados). Falta en el código y el audio."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-36",
+      "cita": "en la lista de todos los juegos que sale cuando tocamos el monitor ... añade un icono de compartir y el texto de compartir con tus amigos",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "sh\\.className = 'ms-share'",
+      "nota": "Cada fila de la lista TODOS LOS JUEGOS (#tvLista) lleva el botón."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-37",
+      "cita": "cuando estoy en el menú primero del juego ... en el recuadro amarillo, a la derecha del logo MSGAME",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "El menú del juego (crt-brand, a la derecha del logo MSGAME) llama a MSSHARE.html() y su CSS .crt-brand .ms-share existe.",
+      "expr": "const t = leer('index.html'); if (!/\\.crt-brand \\.ms-share\\{/.test(t)) return 'falta el CSS .crt-brand .ms-share'; const l = t.split('\\n').find((x) => x.includes(\"cov.className = 'crt-cov'\")) || ''; return /MSSHARE\\.html\\(\\)/.test(l) ? true : 'el menú del juego (crt-brand) ya no pinta MSSHARE.html()';"
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-38",
+      "cita": "y también en settings de un juego",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "<button id=\"msShare\" type=\"button\" class=\"ms-share",
+      "nota": "Botón en AJUSTES (junto a CERRAR). OJO: el hilo lo interpretó como el AJUSTES general; Josep no ha confirmado que «settings de un juego» sea eso."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-39",
+      "cita": "Si estoy jugando en castellano, pues al compartir en castellano. Si estoy jugando en catalán y en inglés en inglés",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "'juego=' \\+ encodeURIComponent\\(s\\) \\+ '&' : ''\\) \\+ 'lang=' \\+ lang\\(\\)",
+      "nota": "El enlace es ?juego=<juego>&lang=es|en|ca con el idioma en que se juega."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-40a",
+      "cita": "no me carga esa versión, lo he intentado con página en incógnito ... no hay manera",
+      "tipo": "presente",
+      "archivos": [
+        ".github/workflows/pages.yml"
+      ],
+      "patron": "cancel-in-progress: false",
+      "nota": "Pages encola los despliegues en vez de cancelarlos (si no, la web sirve una versión más vieja que main)."
+    },
+    {
+      "area": "sala-mevi",
+      "fecha": "2026-12-13",
+      "nivel": "bloquea",
+      "id": "SM-40b",
+      "cita": "no me carga esa versión",
+      "tipo": "exprJs",
+      "archivos": [],
+      "nota": "La versión de sw.js (caché) = APP_VERSION de index.html: si no coinciden, el navegador puede servir la versión vieja.",
+      "expr": "const s = /msgame-feria-v([\\d.]+)/.exec(leer('sw.js')), a = /const APP_VERSION = '([\\d.]+)'/.exec(leer('index.html')); if (!s || !a) return 'no encuentro la versión en sw.js o index.html'; return s[1] === a[1] ? true : 'sw.js=' + s[1] + ' ≠ APP_VERSION=' + a[1];"
+    }
+  ]
 }
