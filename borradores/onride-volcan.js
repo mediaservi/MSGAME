@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '53.25';
+  const VER = '53.26';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -694,7 +694,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
 
     /* coreografía: dónde está el viajero en el instante tt (marco del raíl + desvíos del salto, botes y salida de la vía) */
     const mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), pos = new T.Vector3(), fw = new T.Vector3(), up = new T.Vector3(), sd = new T.Vector3(), qx = new T.Quaternion(), qz = new T.Quaternion(), v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3(), m3 = new T.Matrix4();
-    /* constantes de la suspensión (v53.24): amp/w = baches (VR: amplitud reducida y frecuencia baja, <2 Hz), kChir = umbral de aceleración lateral (m/s²) del chirrido; la ruta llega a 1,2 m/s² */ const SUSP = { amp: (navigator.xr ? .5 : .8), w: 1.5, kChir: .45 }; let kurv = 0, tCh2 = 0, tBm = 0, hAnt = 0, vAnt = 0, sAnt = 0, aire = false, fuera = 0, sacude = 0, tiembla = 0, flash = 0; const EVS = { crujido: 0, polvo: 0, expl: 0, fin: 0 };
+    /* constantes de la suspensión (v53.24): amp/w = rad/m de los baches (.7 → 1,9 Hz a 17 m/s; entrada suave en 1,5 m), kChir = umbral de aceleración lateral (m/s²) del chirrido; la ruta llega a 2,0 m/s² */ const SUSP = { amp: (navigator.xr ? .5 : .8), w: .7, kChir: .45 }; let kurv = 0, tCh2 = 0, tBm = 0, hAnt = 0, vAnt = 0, sAnt = 0, aire = false, fuera = 0, sacude = 0, tiembla = 0, flash = 0; const EVS = { crujido: 0, polvo: 0, expl: 0, fin: 0 };
     function donde(tt) { let lo = 0, hi = R.N - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R.tAc[m] <= tt) lo = m; else hi = m; }
       const f = cl((tt - R.tAc[lo]) / Math.max(1e-6, R.tAc[lo + 1] - R.tAc[lo]), 0, 1), j = Math.min(R.N - 1, lo + 1), s = (lo + f) * R.paso;
       pos.copy(R.P[lo]).lerp(R.P[j], f); fw.copy(R.F[lo]).lerp(R.F[j], f).normalize(); up.copy(R.U[lo]).lerp(R.U[j], f).normalize(); sd.crossVectors(fw, up).normalize(); up.crossVectors(sd, fw).normalize();
@@ -706,9 +706,9 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         else if (e.t === 'freno') { sacude = Math.max(sacude, .5 * (1 - u)); }
         else if (e.t === 'lanza') { sacude = Math.max(sacude, 1.5 * ss(0, .02, u) * (1 - ss(.8, 1, u))); cab += .09 * ss(0, .015, u) * (1 - ss(.02, .1, u)); } }
       const v = R.V[lo] + (R.V[j] - R.V[lo]) * f;
-      /* v53.17 · AMORTIGUACIÓN (Josep 15-12: «el vehículo apenas vibra»): baches en las juntas cada 5 m aprox.; cada uno excita la suspensión, que rebota y se apaga (h = subida, cab = cabeceo), y en las curvas el chasis se inclina hacia fuera (bal) con la aceleración lateral. Todo función de s: sirve al saltar en el tiempo */
+      /* v53.25 · AMORTIGUACIÓN (Josep 15-12: «el vehículo apenas vibra»): baches en las juntas cada 5 m aprox.; cada uno excita la suspensión, que rebota y se apaga (h = subida, cab = cabeceo), y en las curvas el chasis se inclina hacia fuera (bal) con la aceleración lateral. Todo función de s: sirve al saltar en el tiempo */
       { const vk = cl(v / 7, 0, 1) * (1 - .6 * ss(.1, .3, fuera)), k0 = Math.floor(s / 5.3); let sh = 0, sc = 0;
-        for (let k = k0 - 1; k <= k0; k++) { const r1 = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, r2 = Math.abs(Math.sin(k * 78.233) * 43758.5453) % 1, d = s - (k * 5.3 + r1 * 2.2); if (d < 0 || d > 9) continue; const a_ = SUSP.amp * (.035 + .07 * r2) * (r2 > .8 ? 1.4 : 1), en = Math.exp(-d * .5) * ss(0, .35, d); sh += a_ * en * Math.sin(d * SUSP.w); sc += a_ * .3 * en * Math.sin(d * SUSP.w + 1.1); }
+        for (let k = k0 - 1; k <= k0; k++) { const r1 = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, r2 = Math.abs(Math.sin(k * 78.233) * 43758.5453) % 1, d = s - (k * 5.3 + r1 * 2.2); if (d < 0 || d > 9) continue; const a_ = SUSP.amp * (.035 + .07 * r2) * (r2 > .8 ? 1.4 : 1), en = Math.exp(-d * .5) * ss(0, 1.5, d); sh += a_ * en * Math.sin(d * SUSP.w); sc += a_ * .3 * en * Math.sin(d * SUSP.w + 1.1); }
         h += sh * vk; cab += sc * vk;
         const j4 = Math.min(R.N - 1, lo + 4), yr = (R.F[lo].x * R.F[j4].z - R.F[lo].z * R.F[j4].x) / ((j4 - lo) * R.paso + 1e-6); kurv = yr * v;   /* aceleración lateral (m/s²) con signo */
         bal += cl(kurv * .045, -.07, .07) * (1 - ss(.1, .3, fuera));
@@ -776,7 +776,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
           if (cam && cam.matrixWorld) { cam.updateMatrixWorld && 0; e = cam.matrixWorld.elements; v1.set(e[12], e[13], e[14]).applyMatrix4(mr); v2.set(-e[8], -e[9], -e[10]).transformDirection(mr); v3.set(e[4], e[5], e[6]).transformDirection(mr); } else { v1.copy(pos); v2.copy(fw); v3.copy(up); }
           SN.oye(v1.x, v1.y, v1.z, v2.x, v2.y, v2.z, v3.x, v3.y, v3.z);
           if (SN.fin) SN.fin(t >= R.dur);
-          /* v53.17 · roce del metal: en cada curva el chirrido de las ruedas contra el raíl (fx-chirrido de Josep) con más fuerza cuanto más cerrada y rápida; a la altura de las ruedas */
+          /* v53.25 · roce del metal: en cada curva el chirrido de las ruedas contra el raíl (fx-chirrido de Josep) con más fuerza cuanto más cerrada y rápida; a la altura de las ruedas */
           if (SN && !pausa && !aire && fuera < .2 && (tCh2 -= dt) <= 0 && Math.abs(kurv) > SUSP.kChir && st.v > 5) { tCh2 = 1.1 + Math.random() * .8; const kk = cl((Math.abs(kurv) - SUSP.kChir) / .8, 0, 1); window.ORVULKAN_CHIR = (window.ORVULKAN_CHIR || 0) + 1; m3.copy(mt); v1.set(kurv > 0 ? .55 : -.55, -1.15, -.3).applyMatrix4(m3); SN.toca('chir', { p: [v1.x, v1.y, v1.z], vol: .25 + .55 * kk, ref: 3, rev: .15, rate: .9 + .25 * kk + Math.random() * .1 }); }
           if (!SN.trq && window.ORMUNDOS && ORMUNDOS.traqueteo && SN.buf('rodB') && SN.buf('grava') && SN.buf('clac')) SN.trq = ORMUNDOS.traqueteo(SN.A, SN.M, { bufs: [SN.buf('rodB'), SN.buf('grava')], clac: SN.buf('clac'), f: 2400, q: .7, pico: 13, hp: 500, nivel: 12, junta: 4, vmax: 22 }); /*  v52.86 · el traqueteo apenas se oía: +6 dB, más agudo (pico a 2,4 kHz, sin graves) y un clac cada 4 m, para el altavoz de las gafas */ if (SN.trq) SN.trq.tick(dt, { v: st.v, pausa, aire: aire ? 1 : fuera > .2 ? 1 : 0, k: 1 - fuera }); if (SN.rod) { const sl = R.de('salto')[0], ig = enLaIsla(st.s); SN.rod.tick(dt, { v: st.v, s: st.s, fx: R.F[i].x, fz: R.F[i].z, pausa, aire: aire ? 1 : fuera > .2 ? 1 : 0, suelo: { grava: ig * .85 + (zona === 4 ? .25 : 0), madera: sl && st.s > sl.a - 30 && st.s < sl.b + 14 ? 1 : 0 }, tunel: zona === 1 ? 1 : zona === 3 ? .8 : zona === 2 ? .45 : 0 }); } SN.sala(zona === 1 ? 1 : zona === 3 ? .8 : zona === 2 ? .45 : 0); const isl = enLaIsla(st.s); SN.libre(isl);
           if (c.mar) { const pl = st.s > S1E ? .3 + .7 * cl((st.s - S1E - 60) / 100, 0, 1) : .28 + .72 * cl(1 - (st.s - 60) / 120, 0, 1), ola = Math.pow(.5 + .5 * Math.sin(T0 * .62), 2.2), ola2 = Math.pow(.5 + .5 * Math.sin(T0 * .41 + 1.7), 2);

@@ -36,3 +36,8 @@ Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y amb
 
 ## Perfil del interior (v53.21)
 `ruta.py` ahora remuestrea el interior a **1609 muestras fijas** (804,5 m de etiqueta) y escala la velocidad: así nada de lo que va por distancia fuera del interior (isla, pantalán, fauna, luau) se mueve. Para cambiar solo el interior de un `ruta.json` ya unido, sin la isla (que no está en el repositorio): `ruta.py` → `cueva.py` → `python3 une_interior.py <cueva>/ruta.json packs/onride/volcan/ruta.json <salida>` y copiar `cueva.glb`, `luz.png` y el `ruta.json` unido. Si cambia el número de muestras, el script se niega.
+
+## Tubo final, rejilla y luces (v53.25)
+- `ruta.py`: el tubo final da una vuelta hacia el oeste (x hasta -148) para subir a ≤~20° (antes 27°). `cueva.py`: rejilla `LO=[-158,-82,-248]` (si el tubo sale de la rejilla, la cueva queda vacía) y grietas de lava a pie de pared en galerías/gruta (`LE*7`).
+- `une_interior.py` toma `vol` (lo/n del volumen de luz) de la cueva nueva: si se conserva el viejo, `luz.png` se lee desalineada (error de v53.25 detectado por QA).
+- Comprobación rápida tras regenerar: `ruta.json['vol']['lo'][0]` debe ser -158 y `n[0]` = 108; el tubo (zona 7) debe quedar dentro del volumen.

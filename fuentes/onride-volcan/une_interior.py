@@ -24,7 +24,7 @@ R['ev'] = ev
 R['faroles'] = [dict(f, s=f['s'] + s0) for f in N['faroles']]
 cab = O['caballetes']
 R['caballetes'] = [c for c in cab if c[0] < n0] + [[c[0] + n0] + c[1:] for c in N['caballetes']] + [c for c in cab if c[0] >= n1]
-for k in ('ext', 'isla', 'vol', 'L', 'atras', 'paso'):
+for k in ('ext', 'isla', 'L', 'atras', 'paso'):   # 'vol' (rejilla del volumen de luz: lo/n) viene SIEMPRE de la cueva nueva: luz.png y cueva.glb van con ella (error v53.25: se conservaba el viejo y la luz salía desalineada)
     if k in O: R[k] = O[k]
 json.dump(R, open(OUT, 'w'), separators=(',', ':'))
 t = sum(R['paso'] / v for v in R['V']); ti = sum(R['paso'] / v for v in Vi)
