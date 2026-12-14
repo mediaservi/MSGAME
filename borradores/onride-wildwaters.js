@@ -313,7 +313,8 @@ vec3 col=alb*E+${SOLC}*sp*vDia+uEmi*vCol;
 vec3 hf=normalize(v-uFocoD);col+=vec3(1.,.86,.62)*uFocoI*pow(max(dot(n,hf),0.),40.)*(1.-rug)*uBrillo*smoothstep(.8,.95,dot(normalize(vP-uFocoP),uFocoD))*.5;
 #endif
 #ifdef ORO
-{vec3 f0=uTinte*vCol;vec3 cq=floor(vP*uFac.y);vec3 hh=fract(sin(vec3(dot(cq,vec3(127.1,311.7,74.7)),dot(cq,vec3(269.5,183.3,246.1)),dot(cq,vec3(113.5,271.9,124.6))))*43758.5453)-.5;
+{vec3 f0=uTinte*vCol;vec3 pq=vP*uFac.y*.34;/* v53.5 · P7 · oro sin «píxeles» cuadrados: el normal se agita con dos octavas de ondas suaves (grumos de monedas), no con una rejilla de celdas al azar */
+vec3 hh=vec3(sin(pq.x*2.3+pq.y*3.1)*cos(pq.z*2.7-pq.x*1.7)+.5*sin(pq.z*5.9+pq.y*4.3-pq.x*2.1),sin(pq.y*2.9+pq.z*2.2)*cos(pq.x*3.3+pq.z*1.3)+.5*sin(pq.x*5.1-pq.y*6.1+pq.z*1.9),sin(pq.z*2.5-pq.y*2.6)*cos(pq.x*2.1+pq.y*1.9)+.5*sin(pq.y*5.7+pq.x*4.7-pq.z*3.3))*.33;
 vec3 n2=normalize(n+hh*uFac.x);vec3 r=reflect(-v,n2);
 vec3 env=mix(vec3(.03,.1,.11),vec3(.22,.14,.06),r.y*.5+.5)*(1.-vDia)+mix(vec3(.25,.3,.2),vec3(.7,.9,1.2),smoothstep(-.2,.6,r.y))*vDia;vec3 lz=vec3(0.);
 #ifdef CUEVA
@@ -321,7 +322,7 @@ for(int i=0;i<6;i++){vec3 d=uLz[i].xyz-vP;float l=length(d);float at=max(0.,1.-l
 {vec3 d=normalize(uFocoP-vP);float rl=max(dot(r,d),0.);lz+=vec3(1.,.86,.62)*uFocoI*(pow(rl,30.)*3.+pow(rl,5.)*.5)*smoothstep(.7,.95,dot(-d,uFocoD));}
 #endif
 lz+=${SOLC}*(pow(max(dot(r,uSol),0.),40.)*4.+max(dot(n2,uSol),0.)*.4)*vDia;
-float fr=pow(1.-max(dot(n2,v),0.),4.);float ch=step(.992,fract(sin(dot(floor(vP*uFac.y*1.7)+floor(uT*2.5+hh.x*3.),vec3(12.9898,78.233,37.719)))*43758.5453))*uFac.x;
+float fr=pow(1.-max(dot(n2,v),0.),4.);float ch=smoothstep(.93,1.,sin(pq.x*9.1+uT*2.3+hh.x*5.)*sin(pq.y*11.3-uT*1.7+hh.y*4.)*sin(pq.z*8.7+hh.z*5.))*uFac.x;
 col=mix(f0,vec3(1.),fr*.6)*(env+lz)*uBrillo+vec3(3.,2.5,1.4)*ch*(.3+length(lz));alb=f0;}
 #endif
 #ifdef CUEVA
