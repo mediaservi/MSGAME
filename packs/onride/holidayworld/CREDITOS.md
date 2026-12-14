@@ -14,3 +14,10 @@
 - **Voces del pergamino** (`voz/`): síntesis con Kokoro-82M (Apache 2.0) y, en catalán, Piper (voz ca_ES upc_ona).
 - **Sonidos**: biblioteca común de MSGAME (`packs/comun/fx`, ver su fx.json) y síntesis propia.
 - Todo lo demás (edificios, árboles, animales, calabazas, huevos, portales, partículas) está modelado por código.
+
+## Música del hall y los pasillos (aportada por Josep, 12-12)
+- «Turning Pages (The Forgotten Relic, Gommage edit)» → hall (`musica/hall2.m4a`). Autor/licencia por confirmar.
+- «The Mountain (Documentary Cinematic)» → pasillos/túneles (`musica/tunel.m4a`). Autor/licencia por confirmar (probable Pixabay).
+
+## Voces de las narraciones (provisionales, 13-12)
+- Hilo Cataluña: grabaciones de Clipchamp (voz «Xiaoyou»); licencia de uso dentro de una app por confirmar (Microsoft). Pendiente de que Josep confirme la voz.

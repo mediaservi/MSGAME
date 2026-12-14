@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.79
+- MEVILAND (BETA): cueva de cristales pulida (cristales lisos de torno, rocas redondeadas, suelo brillante, estalactitas y cristales menores que respiran, sin facetas); RÍO y GALLETAS con bosque de piruletas, casitas de pan de jengibre y montículos de gominolas; fuegos artificiales sobre la montaña rusa; Mevi viva (aviso a la mitad, a los diez últimos segundos, en las rachas y ánimo tras un fallo, en es/en/ca); álbum de pegatinas (una por sala superada, 12 en total, guardado en el aparato y mostrado en la pantalla final con las nuevas marcadas).
+
 ## v52.78
 - HOLIDAY WORLD (BETA): vitrales de plomo pintados (celdas de colores entre plomos oscuros), sin rótulo duplicado sobre las puertas (el nombre va tallado) y la hechicera en una esquina del hall, ya visible (entre las puertas 2 y 3).
 
