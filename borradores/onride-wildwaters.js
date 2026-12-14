@@ -818,6 +818,8 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
     const carga = (async () => {
       if (!T.GLTFLoader) await lib('lib/gltf.js'); if (!T.KTX2Loader) await lib('lib/ktx2.js?v=' + VER);
       if (!window.ORWILD_ESCENAS) await lib('borradores/onride-wildwaters-escenas.js' + q);
+      /* v53.19 · P10 · modo confort (movimiento reducido): ?confort=1 o prefers-reduced-motion (?confort=0 lo apaga). Luces quietas y con tope, destellos y cabeceo atenuados; el contenido es el mismo */
+      window.ORWILD_CONFORT = (() => { const m = /[?&]confort=([01])/.exec(location.search); if (m) return m[1] === '1'; try { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
       if (!window.ORWILD_CUEVA) await lib('borradores/onride-wildwaters-cueva.js' + q);   /* v53.0 · la cueva pirata y el kraken */
       const rP = op.R ? null : new T.WebGLRenderer(), KL = new T.KTX2Loader().setTranscoderPath(raiz + 'lib/basis/').detectSupport(op.R || rP);
       const ktx = n => new Promise((ok, ko) => KL.load(BV + 'tex/' + n + '.ktx2' + q, tx => { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.anisotropy = 4; tx.encoding = T.LinearEncoding; tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.needsUpdate = true; tira.push(tx); ok(tx); }, undefined, ko));
@@ -1145,6 +1147,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         /* v53.5 · pasada 7 · en la gran caída el cabeceo se promedia en el TIEMPO (±0,6 s): la salida a la poza endereza la vista en ~1,3 s (antes 20° en 0,5 s, el tirón) y al chocar la proa se hunde un poco y rebota */
         if (i >= CAIDA.iC0 && i < CAIDA.iC1) { let sw = 0, sq = 0; for (let n = -4; n <= 4; n++) { const w = Math.exp(-n * n / 8), s2 = R.sDe(t + n * .15), i2 = cl(Math.round(s2 / R.ds), 0, R.N - 1); sq += w * -cabC(Math.max(0, -Math.asin(cl(R.FC[i2].y * .9, -1, 1))), .384); sw += w; } q = sq / sw;
           const u = t - CAIDA.tPie; if (u > -.1 && u < 1.6) q -= .085 * Math.sin(Math.PI * cl((u + .1) / 1.7, 0, 1)) * (1 - .4 * cl(u, 0, 1)); q = Math.min(q, -asomo(t)); }
+        if (window.ORWILD_CONFORT) q *= .6;   /* confort: 40 % menos de cabeceo */
         if (Math.abs(q) > .001) { const h = Math.hypot(fw.x, fw.z) || 1; fw.set(fw.x / h * Math.cos(q), Math.sin(q), fw.z / h * Math.cos(q)); } } sd.crossVectors(fw, UP).normalize(); up.crossVectors(sd, fw).normalize();
       if (t > CAIDA.tPie && t < CAIDA.tPie + 1.4) { const u = t - CAIDA.tPie; pos.y += .07 * Math.exp(-u * 3.2) * Math.sin(u * 38) + .05 * Math.exp(-u * 2) * Math.sin(u * 23 + 1); }   /* el golpe del agua: una sacudida corta que se apaga */
       /* el agua mece la barca: un poco siempre, más en los rápidos */
@@ -1171,7 +1174,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         UG.uFocoI.value = noche * 3.4; UG.uFocoP.value.copy(pos).addScaledVector(fw, 1.6).setY(pos.y - .25); UG.uFocoD.value.copy(fw).addScaledVector(UP, -.06).normalize();
         /* luces de gruta: las seis más cercanas */
         if (noche > .01 || cuadro < 3) { cerca.length = 0; for (let i = 0; i < LUCES.length; i++) { const l = LUCES[i]; l.dq = l.p.distanceToSquared(pos); if (l.dq < 80 * 80) cerca.push(l); } cerca.sort(porCerca);
-          for (let i = 0; i < 6; i++) { const l = cerca[i]; if (l) { UG.uLz.value[i].set(l.p.x, l.p.y, l.p.z, l.r); const k = l.k * (1 + (l.pulso ? Math.sin(tReloj * l.pulso + l.f) * .25 : 0)); UG.uLc.value[i].set(l.c[0] * k, l.c[1] * k, l.c[2] * k); } else { UG.uLz.value[i].set(0, -999, 0, 1); UG.uLc.value[i].set(0, 0, 0); } }
+          for (let i = 0; i < 6; i++) { const l = cerca[i]; if (l) { UG.uLz.value[i].set(l.p.x, l.p.y, l.p.z, l.r); let k = l.k * (1 + (l.pulso && !window.ORWILD_CONFORT ? Math.sin(tReloj * l.pulso + l.f) * .25 : 0)); if (window.ORWILD_CONFORT) k *= Math.min(1, 1.8 / Math.max(.001, l.c[0], l.c[1], l.c[2]));   /* confort: sin parpadeo y con tope de brillo por luz */ UG.uLc.value[i].set(l.c[0] * k, l.c[1] * k, l.c[2] * k); } else { UG.uLz.value[i].set(0, -999, 0, 1); UG.uLc.value[i].set(0, 0, 0); } }
           const l0 = cerca[0]; if (l0) grutaC.color.setRGB(cl(l0.c[0], 0, 1), cl(l0.c[1], 0, 1), cl(l0.c[2], 0, 1)); }
         /* lo que queda lejos no se dibuja; dentro de la gruta, casi nada de fuera */
         { const alc = mz(40, 330, dia), dn = Math.min(R.dentro[est.i], R.dentro[Math.min(R.N - 1, est.i + ADELANTE)]), dentro = dn > 30, hondo = dn > HONDO;   /* v53 pasada 3 · se mira ADELANTE m por delante: el exterior se activa con la gruta aún a oscuras y no de golpe al salir (antes aparecían hasta 10 mallas grandes en t≈206,9) */ let cono = 0, fx = 0, fz = 0; const cm = op.cam;
@@ -1181,7 +1184,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
             if (v && cono && d > 6 && dx * fx + dz * fz + o.r * 1.15 < dc * .38) v = false; o.o.visible = v; if (v && o.ter) { const n = d > 420 ? 2 : d > 240 ? 1 : 0; if (n !== o.ter.n) { o.ter.n = n; o.ter.g.setIndex(n === 2 ? o.ter.c4 : n === 1 ? o.ter.c2 : o.ter.f); } } }
           if (!DIN_TODO) actualizaDin(pos.x, pos.y, pos.z, alc, hondo, dentro, cono, fx, fz);
           if (GRU) GRU.visible = dn >= 0 || Math.min(pos.distanceTo(R.P[R.g0]), pos.distanceTo(R.P[R.g1])) < 170; }
-        if (MS) { if (dt > 0) BOTE.t += dt; MS.bote = BOTE.t < 3 ? BOTE.a * Math.abs(Math.sin(BOTE.t * 8)) * Math.exp(-BOTE.t * 3.2) : 0; }
+        if (MS) { if (dt > 0) BOTE.t += dt; MS.bote = BOTE.t < 3 ? (window.ORWILD_CONFORT ? .4 : 1) * BOTE.a * Math.abs(Math.sin(BOTE.t * 8)) * Math.exp(-BOTE.t * 3.2) : 0; }
         if (GOT.m) { if (GOT.a > 0 && dt > 0) { GOT.t += dt; GOT.a = Math.max(0, GOT.a - dt * (GOT.t < .8 ? 0 : .22)); } GOT.m.visible = GOT.a > .01; GOT.m.material.uniforms.uA.value = Math.min(1, GOT.a * 1.3) * Math.min(1, GOT.t * 5); GOT.m.material.uniforms.uG.value = GOT.t; if (dt > 0) GOT.r = Math.max(0, (GOT.r || 0) - dt * .4); GOT.m.material.uniforms.uR.value = Math.min(1, (GOT.r || 0) * 1.4); }
         /* chapuzones y rocío de la propia barca */
         if (corre) { const z = est.zona, za = est.zAnt; if (za >= 0 && z !== za) { if ((z === 1 || z === 2) && (za === 0 || za === 5)) { if (SN) SN.chapa(.9, 1.05);   /* v53.18 · P8 · sin las tres nubes de rocío de salpica() (radio de hasta 6 m delante del visor: el velo blanco que volvía fantasma la barca); la salpicadura la dibuja entrada() en las escenas */   /* p7 · menos bruma (la salpicadura de verdad la dibuja entrada() en las escenas: abanicos, cortinas y anillos) */ if (SN) SN.chof(1.5, 0); BOTE.t = 0; BOTE.a = .09; moja(.3); }
