@@ -1,5 +1,12 @@
 # MSGAME · historial de cambios
 
+## v52.98
+- WILD WATERS: la gran cascada de 48 m (herradura, cortina con volumen, bruma, arcoíris real y chapuzón), con tiempos y música recalculados.
+- WILD WATERS: serpientes rehechas (piel de pitón, cabeza anatómica, nadan y se alzan), primera fila más adelante (ojo [.05,.30]), calavera detallada y banderas nuevas.
+- OnRide: encargado nuevo en la estación (abuelo con polo negro, gorra AVHUB y ONRIDE LAB) y tres personas más por cola; sube también onride-estacion.js para vencer la caché.
+- WILD WATERS: cañonazos y splash con audio propio (estampido, madera, eco de bahía, bala, plof y chapuzón de barca); fuera fx-explosion.
+- WILD WATERS: física de vegetación y agua: el casco aparta hierbas, juncos, helechos, nenúfares y ramas, con V de proa, anillos y salpicaduras, y los animales se apartan.
+
 ## v52.97
 - MADMINE: cactus orgánicos (saguaro, nopal con tunas, biznaga con flores), losa que tapa un hueco negro del terreno en la sala del ascensor y cristales y setas suaves al estilo del cartel.
 - Sala: fuera el brazo suelto con guante que señalaba cajas de la estantería (variante «dedo»); Mevi recomienda solo con el monitor o con el cartucho en la mano (a petición de Josep).

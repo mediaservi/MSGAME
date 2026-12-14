@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.97 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.98 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,12 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.97)
+## Cambios de la versión actual (v52.98)
+- WILD WATERS · pasada 6: la gran cascada de 48 m (herradura, cortina con volumen, bruma, arcoíris y chapuzón; tiempos y música recalculados)
+- WILD WATERS: serpientes rehechas (piel de pitón, cabeza anatómica, nadan y se alzan), primera fila más adelante, calavera detallada y banderas nuevas
+- OnRide: encargado nuevo en la estación (abuelo con polo negro, gorra AVHUB y ONRIDE LAB) y tres personas más en la cola
+- WILD WATERS: cañonazos con estampido, madera y eco de bahía, bala al agua con splash visual y sonoro y chapuzón de barca con cuerpo (audio propio sintetizado; fuera la explosión de VULKAN)
+- WILD WATERS: física entre elementos: el casco aparta hierbas, juncos, helechos, nenúfares y ramas, con V de proa, anillos y salpicaduras, y los animales se apartan de la barca
 - MADMINE: cactus orgánicos, losa en la sala del ascensor, cristales y setas suaves.
 - Sala: Mevi sin la variante del brazo suelto (dedo).
 - VULKAN: músicos que agarran el instrumento sin atravesarlo y caras limpias.
