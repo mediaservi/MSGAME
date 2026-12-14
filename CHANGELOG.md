@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.89
+- DUSTY RUN (BETA, solo beta): juego propio de rally 3D arcade en `borradores/dustyrun.html` (antes era una variante del corredor de ritmo). Cuatro etapas de ~90 s: BOSQUE (hora dorada), PUEBLO (calles empedradas), GRANJA (vacas, puente y río) y MONTAÑA (barro, nieve y precipicios). Todoterreno naranja con derrape, turbo, rampas, puertas de tiempo, billetes, copa, vacas, tractor, policía y rocas rodantes; tres retos por etapa con estrellas, puntuación y récord. Mandos: móvil (giro), teclado, mando, botones táctiles y ratón; textos es/en/ca; DEMO con piloto automático; sin scroll en TV, escritorio, tablet y móvil. Sonido con los FX existentes. El selector «race · DUSTY RUN» abre el juego nuevo; CITY RUNNER no cambia.
+
 ## v52.87
 - KRAZYGOLF · KRAZY: eventos de caos (ráfaga, hipo), polvo por palo, estela de chispas con el potenciador, bola fantasma translúcida y frases al embocar; PUTTING y estadísticas del SIMULATOR ya probados jugando.
 
