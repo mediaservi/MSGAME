@@ -1,6 +1,16 @@
 # MSGAME · historial de cambios
 
 
+## v53.19
+- WILD WATERS (segunda pasada completa): Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris real, borde, caída y chapuzón; tiempos y música recalculados).
+- WILD WATERS: una sola serpiente estelar en lugar de varias; la primera fila va más adelante (ojo [.05,.30]) y ya no se queda detrás del casco.
+- WILD WATERS: calavera detallada de ZOMBIELAND (calavera-zombie.glb), operador nuevo visible en pie sobre el suelo, oro liso y banderas nuevas.
+- WILD WATERS: cañonazos con fogonazo, humo, balanceo del galeón y audio propio (estampido, madera, eco de bahía, bala, plof y chapuzón); columnas de agua y splash al entrar.
+- WILD WATERS: física de vegetación y agua: el casco aparta hierbas, juncos, helechos, nenúfares modelados y ramas, con V de proa, anillos y salpicaduras; los animales se apartan.
+- OnRide: encargado nuevo en la estación (abuelo con polo negro, gorra AVHUB y ONRIDE LAB) y tres personas más en la cola; sube también onride-estacion.js para vencer la caché.
+- WILD WATERS (pasadas 8 y 9): cascada con muros de agua con volumen, labio lobulado y zambullida con corona, alas y ola radial; calavera de hueso mate, serpiente sin cubo en el cuello que se hunde con splash, sin astilla amarilla en la salida, entrada al agua con ola de proa y operario nuevo visible en los seis viajes.
+- WILD WATERS (pasada 10): cascada con vista al abismo desde la cresta, dársena y cauce con agua en la estación, barca de primera fila sin timón (barra de agarre del cartel), duelo de esqueletos legible con desaparición mágica, kraken centrado, puestos piratas en la cueva, modo confort de movimiento, serpiente que nada en horizontal, cocodrilo fuera de la proa, humo de cañón suave, menos llamadas de dibujo.
+
 ## v53.18
 - MEVILAND (BETA), correcciones tras la auditoría de ocho jueces: fuga de texturas al cambiar de sala reducida (de +42 a +11 por vuelta; las texturas de lienzo ya se liberan), fuegos de la montaña sin acumular animadores, la pegatina se guarda en el momento de superar la sala (aviso «¡Pegatina nueva!») y el álbum se consulta desde el menú y la pausa, con pegatinas ilustradas, pista de la tierra en las que faltan y datos del almacenamiento validados; el modo DEMO y ?ver= ya no escriben álbum ni récords; pausar durante el desfile ya no congela el juego y salir desde la pausa cierra el pergamino; textos de Mevi traducidos; paneles con rol de diálogo y foco, botón de pausa con nombre, objetivos táctiles de 48 px, movimiento reducido y subtítulo que no tapa los paneles; cristales de torno en lugar de octaedros facetados, luna menos deslumbrante, nevera y biblioteca decoradas y lavadora con acabado metálico; comprobación de origen en el mensaje de voces y escape de los datos de la pantalla final.
 

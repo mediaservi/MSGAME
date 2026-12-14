@@ -4083,7 +4083,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '53.18';
+    const APP_VERSION = '53.19';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -11910,7 +11910,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
          (lámpara de lava, teléfono, casete, mando, cubo, lata). La tele y la consola se quitan de la foto porque van dibujadas delante. */
       /* v11.7 · CONTINUIDAD DEL EQUIPO: foto de la sala con SU tele, SU consola y el cartucho metido, de frente a la pantalla (objetivo descentrado: la pantalla sale rectangular
          y la consola asoma por debajo). Devuelve el rectángulo que ocupa el cristal en la ventana, para colocar encima el menú; null si no hay sala 3D. */
-      /* v13.1 · la versión ligera enseña el MISMO equipo que la sala 3D: una foto suya ya hecha (juegos/lite/equipo.webp, 2400×1000: el cristal en 758.83,153.15 y 1740.33 px por unidad) colocada con las mismas cuentas, y encima el cartucho del juego (juegos/lite/cart-<juego>.webp) */
+      /* v13.1 · la versión ligera enseña el MISMO equipo que la sala 3D: una foto suya ya hecha (juegos/lite/equipo.webp, 2400×1000: el cristal en 758.83,153.16 y 1740.33 px por unidad) colocada con las mismas cuentas, y encima el cartucho del juego (juegos/lite/cart-<juego>.webp) */
       const LF = { W: 2400, H: 1000, s0: 1740.3315, l0: 758.826, t0: 153.149, cb: [1030, 765, 285, 160] };
       /* v39.0 · el cartucho de la versión ligera se pinta aquí, con la MISMA etiqueta que el de la sala 3D (cartEtq) y al doble de resolución: ya no falta ninguno
          (antes ENCESTA, PUNTERÍA, PALOTERAPIA, EK CHUAH, DIANA, RUNAS, MEVILAND, TRACA, TV SHOW, LA PARED y PLOP! dejaban la ranura vacía) ni salen logos viejos o pixelados.
