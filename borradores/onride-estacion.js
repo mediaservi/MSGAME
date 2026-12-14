@@ -734,6 +734,13 @@
       const sal = (p.w.vitorea || 0) * Math.abs(Math.sin(p.t * 7 + sd)) * .09 + (p.w.cuenta || 0) * Math.max(0, Math.sin(p.t * 6.3 + sd)) * .03; p.raiz.position.y = sal; }
 
     /* fotograma: tt = tiempo global, info = fase y puntos de interés */
+    /* v53.19 · rendimiento: las mallas de la gente van con frustumCulled = false (se animan a mano), así que se pintaban aunque quedaran a la espalda del visor (hasta 15 000 triángulos cada una).
+       Aquí se ocultan (solo el dibujo; la animación sigue) las que están fuera del cono de visión (en pantalla) o, dentro de las gafas, tras el plano de los ojos (no se conoce el campo de cada ojo: ese plano nunca falla). */
+    const frG = new T.Frustum(), pmG = new T.Matrix4(), spG = new T.Sphere(), fwG = new T.Vector3(), eyG = new T.Vector3(), ppG = new T.Vector3(); let cuG = 0;
+    function recortaGente() { const cm = op.cam; if (!cm || !cm.matrixWorld || !cm.projectionMatrix || ++cuG < 4) return; const xr = !!(op.R && op.R.xr && op.R.xr.isPresenting);
+      if (xr) { fwG.set(0, 0, -1).transformDirection(cm.matrixWorld); eyG.setFromMatrixPosition(cm.matrixWorld); } else { pmG.multiplyMatrices(cm.projectionMatrix, cm.matrixWorldInverse); frG.setFromProjectionMatrix(pmG); }
+      for (let i = 0; i < GENTE.length; i++) { const p = GENTE[i]; if (!p) continue; p.raiz.getWorldPosition(ppG); ppG.y += p.alto * .5; const r = p.alto * .75 + .3;
+        p.mdl.visible = xr ? ppG.sub(eyG).dot(fwG) > -r : frG.intersectsSphere(spG.set(ppG, r)); } }
     const cam0 = new T.Vector3(), mInv = new T.Matrix4(), semW = new T.Vector3(), conW = new T.Vector3(), viaW = new T.Vector3();
     let iniciado = false, colocado = false;
     /* lo que ya hay en el andén de cada viaje (topos, barriles, loros…): la gente y la consola buscan un hueco libre cerca de su sitio */
@@ -917,7 +924,7 @@
             if (!gl.libre) { gl.g.position.copy(gl.f);   /* v52.3 · libre: lo lleva la llegada (de su mano a la de Mevi) */
               const pa2 = gl.hilo.geometry.attributes.position; pa2.setXYZ(0, loc.x, loc.y, loc.z); pa2.setXYZ(1, gl.g.position.x, gl.g.position.y - .2, gl.g.position.z); pa2.needsUpdate = true; } }
           if (p.movil) { p.movil.visible = (p.w.foto || 0) > .3; if ((p.w.foto || 0) > .8 && Math.random() < dtA * (fase === 'sale' && tFase < 2 ? 5 : .5)) flash(E.worldToLocal(p.movil.getWorldPosition(new T.Vector3()))); } });
-        ayudaPost(dtA);
+        ayudaPost(dtA); recortaGente();
       },
       quita() { estado.fin = true; try { suelta(); } catch (e) {} if (SN) SN.para(); ['pointerdown', 'keydown', 'touchend'].forEach(e => removeEventListener(e, despierta, { capture: true })); W.remove(G); geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(t => { try { t.dispose(); } catch (e) {} }); }
     };

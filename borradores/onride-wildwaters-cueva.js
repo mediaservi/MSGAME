@@ -6,7 +6,7 @@
      (el herrero de a3D-herrero-lite.glb repintado, con sombrero de tres picos, parche y sable);
    · el duelo: uno atraviesa al otro con el sable y el atravesado se deshace en humo y destellos mágicos; vuelve a levantarse y se repite;
    · el kraken: ojos ámbar de pupila rasgada, ceño, pico, tentáculos largos con ondulación en el sombreado, que sale hacia la barca y ruge.
-   Todo se coloca y se carga antes de empezar (window.ORWILD_CUEVA_LISTA, que espera el motor) y los sombreados se compilan en compila().
+   Todo se coloca y se carga antes de empezar (H.espera, que el motor recibe por ESC.cueva y espera como máximo 8 s; si tarda más, los esqueletos se unen al llegar) y los sombreados se compilan en compila().
    Regla de siempre: nada entra en el gálibo de la barca. */
 window.ORWILD_CUEVA = function (c, X) {
   'use strict';
@@ -14,7 +14,7 @@ window.ORWILD_CUEVA = function (c, X) {
   const ANI = X.ANI, REI = X.REI, enI = X.enI, fuego = X.fuego, emi = X.emi, mMadC = X.mMadC, mColC = X.mColC, mOroC = X.mOroC, mira2 = X.mira2, grupo = X.grupo;
   const rnd = c.semilla(53090), rr = (a, b) => a + (b - a) * rnd();
   const v1 = V3(0, 0, 0), v2 = V3(0, 0, 0), q1 = new T.Quaternion(), q2 = new T.Quaternion(), q3 = new T.Quaternion(), eu = new T.Euler();
-  const SKP = [], SKI = [], RES = [], GRUPOS = [], DBG = { muelles: {} }; if (window.ORDEBUG || /[?&]cdbg/.test(location.search)) window.ORWILD_CUEVA_DBG = DBG;   /* RES = reservas [x, z, radio] donde no crecen estalagmitas; GRUPOS = lo que se compila de antemano */
+  const SKP = [], SKI = [], RES = [], GRUPOS = [], DBG = { muelles: {} }; if (window.ORDEBUG) window.ORWILD_CUEVA_DBG = DBG;   /* RES = reservas [x, z, radio] donde no crecen estalagmitas; GRUPOS = lo que se compila de antemano */
   const P = (g, col, x, y, z, rx, ry, rz, e, ey, ez) => [g, Array.isArray(col) ? new T.Color(col[0], col[1], col[2]) : col, o => { o.position.set(x || 0, y || 0, z || 0); o.rotation.set(rx || 0, ry || 0, rz || 0); o.scale.set(e || 1, ey || e || 1, ez || e || 1); }];
   const malla = (L, mate, G, uv) => { const g = c.fusion(T, K, L, uv); geos.push(g); const m = new T.Mesh(g, mate); m.frustumCulled = false; if (G) G.add(m); return m; };
   const cil = (r1, r2, h, s) => new T.CylinderGeometry(r1, r2, h, s || 8), caja = (w, h, d) => new T.BoxGeometry(w, h, d), esf = (r, sx, sy, sz, s) => { const g = new T.SphereGeometry(r, s || 8, Math.max(4, Math.round((s || 8) * .7))); g.scale(sx || 1, sy || sx || 1, sz || sx || 1); return g; };
@@ -163,7 +163,7 @@ window.ORWILD_CUEVA = function (c, X) {
   /* ============================================================ personajes: esqueletos y capitán ============================================================ */
   const Q = c.q || '';   /* el mismo ?v= que el motor: un solo número de versión */
   let fin = false;       /* se pone al quitar el viaje: lo que llegue tarde se descarta */
-  const CARGA = new Promise(ok => { const ini = () => { try { const L = new T.GLTFLoader(); if (window.MeshoptDecoder && L.setMeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); const gl = u => new Promise(r => L.load(c.raiz + u + Q, r, undefined, e => { console.warn('WILD WATERS · cueva: falta', u); r(null); }));
+  const CARGA = new Promise(ok => { const ini = () => { try { const L = new T.GLTFLoader(); if (window.MeshoptDecoder && L.setMeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); const gl = (u, n) => new Promise(r => L.load(c.raiz + u + Q, r, undefined, e => { if ((n || 0) < 2 && !fin) { setTimeout(() => gl(u, (n || 0) + 1).then(r), 700 * ((n || 0) + 1)); return; } console.warn('WILD WATERS · cueva: falta', u); r(null); }));   /* v53.19 · red floja: hasta 3 intentos antes de rendirse (los esqueletos pueden llegar tarde; no hay que salir sin ellos) */
       Promise.all([gl('packs/onride/holidayworld/personajes.glb'), gl('packs/modelos/a3D-herrero-lite.glb'), gl('packs/wonderwalk/mixamo-clips.glb'), gl('packs/onride/wildwaters/modelos/calavera-zombie.glb')]).then(ok); } catch (e) { console.warn('WILD WATERS · cueva', e); ok(null); } };
     if (window.MeshoptDecoder) ini(); else { const s = document.createElement('script'); s.src = c.raiz + 'lib/meshopt.js' + Q; s.onload = ini; s.onerror = () => ok(null); document.head.appendChild(s); } });
 
@@ -433,6 +433,5 @@ window.ORWILD_CUEVA = function (c, X) {
     /* compila los sombreados de lo nuestro antes de entrar (así nada se atasca al aparecer) */
     compila(Rn, cam) { GRUPOS.forEach(g => { try { Rn.compile(g, cam); } catch (e) { console.warn('WILD WATERS · compila', e); } }); },
     espera: CARGA.then(r => { try { calaveras(r && r[3]); } catch (e) { console.warn('WILD WATERS · cueva · calaveras', e); } return personajes(r); }).catch(e => { console.warn('WILD WATERS · cueva', e); }), muelles: MU, act: ACT };
-  window.ORWILD_CUEVA_LISTA = H.espera; window.ORWILD_CUEVA_H = H;
-  return H;
+  return H;   /* v53.19 · el motor lo recibe por ESC.cueva (sin globales colgando tras el viaje) */
 };
