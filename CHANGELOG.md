@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.5
+- Sala 3D: el resplandor que parpadea en el hueco del cartucho se recalcula cada fotograma con la posición actual y se apaga cuando Mevi coge el cartucho.
+
 ## v53.3
 - MADMINE: salto más espectacular (mirada al abismo, cristales y motas en ingravidez).
 
