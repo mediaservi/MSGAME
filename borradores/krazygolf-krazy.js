@@ -63,7 +63,8 @@ const KRZ = (() => {
   /* la física: recoger potenciadores, imán, golpe doble y efecto del flotador */
   K.paso = dt => { const h = HOYOS[E.h], b = E.bola, v = Math.hypot(b.vx, b.vy);
     for (const p of K.picks) if (p.on && Math.hypot(b.x - p.x, b.y - p.y) < 34 + BOLAS[E.tipo].r) { p.on = false; if (p.m) p.m.visible = false; suena('puntos', { v: .55 }); confeti(p.x, p.y, 14);
-      if (p.t === 'trav') { const j = (E.tj + 1) % J.length, k = Math.random() < .5 ? 'reves' : 'palo'; K.trav = { j, k }; dice(tf(k === 'reves' ? 'Travesura para {j}: ¡tendrá el mando al revés!' : 'Travesura para {j}: ¡le cambias el palo por un flotador!', { j: nomJ(J[j], j) })); }
+      if (p.t === 'trav' && E.tj >= J.length - 1) { E.pot = 'iman'; dice(tf('¡Potenciador! {p}: se gasta en tu próximo golpe.', { p: TL(POTS.iman.k) })); }
+      else if (p.t === 'trav') { const j = (E.tj + 1) % J.length, k = Math.random() < .5 ? 'reves' : 'palo'; K.trav = { j, k }; dice(tf(k === 'reves' ? 'Travesura para {j}: ¡tendrá el mando al revés!' : 'Travesura para {j}: ¡le cambias el palo por un flotador!', { j: nomJ(J[j], j) })); }
       else { E.pot = p.t; dice(tf('¡Potenciador! {p}: se gasta en tu próximo golpe.', { p: TL(POTS[p.t].k) })); } }
     if (E.palo === 'flotador' && v > 30) { const c = E.curva * 1.15 * dt, co = Math.cos(c), si = Math.sin(c), nx = b.vx * co - b.vy * si; b.vy = b.vx * si + b.vy * co; b.vx = nx; }
     if (E.act === 'iman') { const dh = Math.hypot(h.hoyo[0] - b.x, h.hoyo[1] - b.y); if (dh > 6 && dh < 330) { const kk = 1 - dh / 330; b.vx += (h.hoyo[0] - b.x) / dh * 900 * kk * dt; b.vy += (h.hoyo[1] - b.y) / dh * 900 * kk * dt; } }
