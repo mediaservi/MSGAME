@@ -180,42 +180,6 @@
    "o": "buzón FX"
   },
   {
-   "f": "fx-explosion.m4a",
-   "dur": 2.9,
-   "en": 144.0,
-   "vol": 1.0
-  },
-  {
-   "f": "fx-explosion.m4a",
-   "dur": 2.9,
-   "en": 145.7,
-   "vol": 1.0
-  },
-  {
-   "f": "fx-explosion.m4a",
-   "dur": 2.9,
-   "en": 147.3,
-   "vol": 1.0
-  },
-  {
-   "f": "fx-explosion.m4a",
-   "dur": 2.9,
-   "en": 148.9,
-   "vol": 1.0
-  },
-  {
-   "f": "fx-explosion.m4a",
-   "dur": 2.9,
-   "en": 150.5,
-   "vol": 1.0
-  },
-  {
-   "f": "fx-explosion.m4a",
-   "dur": 2.9,
-   "en": 152.4,
-   "vol": 1.0
-  },
-  {
    "f": "../../fx/fx-frenos.m4a",
    "dur": 4.5,
    "en": -5.5,
