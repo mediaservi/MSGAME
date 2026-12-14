@@ -763,7 +763,7 @@
       const ps = g.localToWorld(V3(0, 3, 0)), pr = { k, f, g, mg, br, mt, bt, bI, gl, vm, sp, U1, ph: 0, vs: 0, ps, dir: V3(Math.cos(a + PI), 0, Math.sin(a + PI)), tp: rnd(), lz: luz(z, p0.x - Math.cos(a) * 8, 3.5, p0.z - Math.sin(a) * 8, lc.getHex(), .8, 16) }; PU.push(pr); };
     if (X.HM) FI.forEach((f, k) => puerta(k));
     /* v52.57 · la hechicera espera en una esquina del salón (entre las puertas 2 y 3), mirando al centro, con una vela y su calabaza */
-    if (X.HM && X.actor) { const ah = HALL.ang(1) + (HALL.ang(2) - HALL.ang(1)) * .72, ph = pol(ah, 11.6), pl = new T.Mesh(new T.CylinderGeometry(.9, 1.1, 1.5, 14), mat({ color: 0x3a3340, vcol: false, rough: .8 })); pl.position.set(ph.x, .75, ph.z); z.g.add(pl); const mh = X.actor(z, 'aldeana', ph.x, 1.5, ph.z, Math.atan2(CX - ph.x, CZ - ph.z), 1.15, 'Idle', { alcance: 40 }); X.hechicera = mh; if (mh) { try { H.gorro(mh, 'punta', 0x5a2a8a, 0xf0c640); } catch (e) { } } }   /* en el modo lineal (pruebas) no hay puertas: la ruta de entonces pasaría por una de ellas */
+    if (X.HM && X.actor) { const ah = HALL.ang(1) + (HALL.ang(2) - HALL.ang(1)) * .72, ph = pol(ah, 11.6), pl = new T.Mesh(new T.CylinderGeometry(.9, 1.1, 1.5, 14), mat({ color: 0x3a3340, vcol: false, rough: .8 })); pl.position.set(ph.x, .75, ph.z); z.g.add(pl); const mh = X.actor(z, 'aldeana', ph.x, 1.5, ph.z, Math.atan2(CX - ph.x, CZ - ph.z), 1.45, 'Idle', { alcance: 40, tinte: 0x8a6aa8 }); X.hechicera = mh; if (mh) { try { H.gorro(mh, 'punta', 0x5a2a8a, 0xf0c640); } catch (e) { } } }   /* en el modo lineal (pruebas) no hay puertas: la ruta de entonces pasaría por una de ellas */
     /* ---- la entrada por el oeste: el túnel que viene de la mansión sale por un arco ojival con vidriera y el rótulo del salón ---- */
     { const cri = H.portal.cripta; if (X.HM && cri) { cri.updateMatrixWorld(true); const viejo = [0, 1, 2, 3, 4, 5, 6, 7].map(i => cri.children[i]).filter(q => q); X.viejoCripta = viejo;
         const g = new T.Group(); g.position.copy(cri.localToWorld(V3(0, 0, -5.9))); g.rotation.y = cri.rotation.y + PI; z.g.add(g); g.updateMatrixWorld(true); const zw = Math.hypot(g.position.x - CX, g.position.z - CZ) - 15.7, pz = [], og = [], vi = [], wld = G => G.applyMatrix4(g.matrixWorld);
@@ -796,7 +796,7 @@
     { const pn = H.portal.pNavidad; if (X.HM && pn) { if (!X.viejoCripta) X.viejoCripta = []; const sen = new T.Mesh(new T.PlaneGeometry(.01, .01), new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); sen.frustumCulled = false; const ocu = () => { const ru = FASE.m === 'ruta'; pn.visible = ru; (X.viejoCripta || []).forEach(q => { q.visible = ru; }); }; sen.onBeforeRender = ocu; z.ani.push(ocu); W.add(sen); tira(sen.geometry); tira(sen.material); } }
     if (X.HM) ES.gotico(X, { FI, PU, HS, cat, pol, tira, ZW, YB, ORO });
     /* ---- dos acomodadores que te saludan desde el borde de la plaza (nunca delante de una puerta) ---- */
-    const ACT = []; [[PI + .45, 'bufon', 'Waving', 'punta', 0xd83a8a, 0xf0c640], [PI - .45, 'aldeana', 'Cheering', 'fiesta', 0x3aa0e0, 0xf0c640]].forEach(q => { const p = pol(q[0], 12.2), A = X.actor(z, q[1], p.x, 0, p.z, 0, 1.15, q[2], { alcance: 40 }); if (A) { try { H.gorro(A, q[3], q[4], q[5]); } catch (e) { } ACT.push(A); } });
+    const ACT = []; [[PI + .45, 'bufon', 'Idle', 'punta', 0xd83a8a, 0xf0c640], [PI - .45, 'aldeana', 'Idle', 'fiesta', 0x3aa0e0, 0xf0c640]].forEach(q => { const p = pol(q[0], 12.2), A = X.actor(z, q[1], p.x, 0, p.z, 0, 1.15, q[2], { alcance: 40 }); if (A) { try { H.gorro(A, q[3], q[4], q[5]); } catch (e) { } ACT.push(A); } });
     /* ---- animación: portales vivos, partículas y respuesta a la mirada ---- */
     let tp = 0, hv0 = -1; const col = new T.Color(), tmp = V3(0, 0, 0);
     z.ani.push((t, dv, s, corre) => { uT.value = t; { const l = LG(); if (l !== LGv) { LGv = l; ROT.forEach(q => { const cv = q[0].image; dibRot(cv.getContext('2d'), cv.width, cv.height, q[2], nomK(q[1])); q[0].needsUpdate = true; }); } } ACT.forEach(A => { if (A.mira) A.mira(X.posV.x, X.posV.z, dv, 1.6); }); const dt = Math.min(.1, Math.max(0, t - tp)); tp = t; const hv = FASE.m === 'espera' ? HUB.hover : -1, dw = hv >= 0 ? cl(HUB.dwell / HALL.mira, 0, 1) : 0, Pv = X.posV;
@@ -1578,10 +1578,10 @@
     /* jaula (el origen es el suelo del caldero); v52.8: más ancha para que el caldero y Mevi quepan sin tocar la madera */
     const Q = 2.3, QL = 2 * Q + .3, jaula = new T.Group(); jaula.position.set(AX, ALTO, AZ); z.g.add(jaula);
     caja(jaula, madera, QL, .16, QL, 0, -.08, 0);
-    caja(jaula, vieja, QL + .2, .1, .12, 0, -.2, Q), caja(jaula, vieja, QL + .2, .1, .12, 0, -.2, -Q); caja(jaula, vieja, .12, .1, QL + .2, Q, -.2, 0); caja(jaula, vieja, .12, .1, QL + .2, -Q, -.2, 0);
+    caja(jaula, vieja, QL + .2, .1, .12, 0, -.2, Q), caja(jaula, vieja, QL + .2, .1, .12, 0, -.2, -Q); caja(jaula, vieja, .12, .1, QL + .2, Q, -.2, 0); 
     [[Q, Q], [Q, -Q], [-Q, Q], [-Q, -Q]].forEach(p => { caja(jaula, vieja, .14, 3.1, .14, p[0], 1.55, p[1]); caja(jaula, hierro, .2, .08, .2, p[0], 3.12, p[1]); caja(jaula, hierro, .2, .08, .2, p[0], .1, p[1]); });
-    [Q, -Q].forEach(c => { caja(jaula, vieja, 2 * Q, .1, .1, 0, 3.1, c); caja(jaula, vieja, .1, .1, 2 * Q, c, 3.1, 0); caja(jaula, madera, 2 * Q, .08, .08, 0, 1.0, c); caja(jaula, madera, .08, .08, 2 * Q, c, 1.0, 0); });
-    caja(jaula, vieja, 2 * Q, .06, .06, 0, 1.6, Q, 0, .5); caja(jaula, vieja, 2 * Q, .06, .06, 0, 1.6, Q, 0, -.5); caja(jaula, vieja, .06, .06, 2 * Q, -Q, 1.6, 0, 0, .5);   /* tornapuntas */
+    [Q, -Q].forEach(c => { caja(jaula, vieja, 2 * Q, .1, .1, 0, 3.1, c); caja(jaula, vieja, .1, .1, 2 * Q, c, 3.1, 0); caja(jaula, madera, 2 * Q, .08, .08, 0, 1.0, c); if (c > 0) caja(jaula, madera, .08, .08, 2 * Q, c, 1.0, 0); });   /* el lado hacia el salón (−x) queda libre: por ahí sale la olla */
+    caja(jaula, vieja, 2 * Q, .06, .06, 0, 1.6, Q, 0, .5); caja(jaula, vieja, 2 * Q, .06, .06, 0, 1.6, Q, 0, -.5);   /* tornapuntas */
     const lamp = new T.Mesh(new T.SphereGeometry(.09, 8, 6), luzM); lamp.position.set(Q, 2.85, Q); jaula.add(lamp);
     /* viga de poleas, ruedas de madera y engranajes */
     const viga = new T.Group(); viga.position.set(AX, TOP, AZ); z.g.add(viga);
