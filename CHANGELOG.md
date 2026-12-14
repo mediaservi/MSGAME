@@ -1,6 +1,9 @@
 # MSGAME · historial de cambios
 
 
+## v52.98
+- Sala 3D · voz de Mevi (la de la sala, Clipchamp «Xiaoyou», tono alto) para las 24 recomendaciones nuevas, en español, inglés y catalán (72 audios, mp3 mono 24 kHz, −16 LUFS). Las frases 2 (RUNAS) y 11 en catalán están pendientes de que Josep las oiga.
+
 ## v52.96
 - VULKAN (BETA) · manos de los músicos sobre el instrumento y caras sin manchas.
 

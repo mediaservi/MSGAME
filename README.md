@@ -12,7 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.96)
+## Cambios de la versión actual (v52.98)
+- Sala 3D · voz de Mevi (la de la sala, Clipchamp «Xiaoyou», tono alto) para las 24 recomendaciones nuevas, en español, inglés y catalán (72 audios, mp3 mono 24 kHz, −16 LUFS). Las frases 2 (RUNAS) y 11 en catalán están pendientes de que Josep las oiga.
+
+## (v52.96)
 - VULKAN (BETA) · los músicos de la estación (ukelele e ipu) agarran el instrumento por encima, sin que brazo ni mano lo atraviesen; caras de bailarines y músicos sin manchas pálidas.
 
 ## (v52.95)
