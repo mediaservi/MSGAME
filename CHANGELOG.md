@@ -1,6 +1,9 @@
 # MSGAME · historial de cambios
 
 
+## v53.2
+- MADMINE (BETA): el gran salto, más espectacular: en lo alto del arco la mirada cae al abismo de lava (antes miraba al techo), cristales y motas de oro flotan en ingravidez fuera del gálibo. Logo de metal con la dinamita se mantiene.
+
 ## v53.1
 - Sala 3D · voz de Mevi: regrabadas las 7 frases que Josep marcó mal (Al-pine, EK CHUÁ, ZÓMBILAND, «Sity Ràner»); textos catalanes nuevos de MADMINE («Atreveix-te i baixa a la MINA BOJA!») y HOLIDAY WORLD («Endinsa't al Món de les Festivitats i aprèn el seu origen.»). Josep las oyó y dio todas por buenas.
 
