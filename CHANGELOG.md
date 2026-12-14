@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.91
+- KRAZYGOLF · SIMULATOR: torneo de 18 hoyos (par 72, seis hoyos nuevos y tarjeta por IDA/VUELTA), cada golpe se compara con el anterior del mismo hoyo, y el rough del terreno gana parches secos y manchas de tono.
+
 ## v52.90
 - DUSTY RUN (BETA): rayos de sol en bosque y montaña, más polvo en los derrapes con trozos de barro, rayas grises del coche y dorsal 30 como la carátula; arreglos de la auditoría (reintentos de etapa, pausa, fugas de GPU, rocas que no sumaban choques seguidos, textos traducidos saneados, piloto automático solo en localhost).
 
