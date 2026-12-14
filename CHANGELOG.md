@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.0
+- Sala 3D · retirados de la voz de Mevi los siete audios que Josep marcó como mal (ALPINE es/ca, CITY RUNNER ca, MADMINE ca, HOLIDAY WORLD ca, EK CHUAH es, ZOMBIELAND es): sin audio, Mevi calla en esas frases hasta que se regraben.
+
 ## v52.99
 - Sala 3D · voz de Mevi (Clipchamp «Xiaoyou», tono alto) para las recomendaciones nuevas, en español, inglés y catalán (70 audios). Los de RUNAS y ENCESTA CALLE en catalán quedan pendientes de que Josep los oiga.
 
