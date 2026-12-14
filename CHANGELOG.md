@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.93
+- MADMINE (beta): cactus rehechos con la calidad del resto (saguaro de varios brazos, nopal con tunas, biznaga con flores; costillas, espinas, color por vértice); losa de roca que tapa un hueco negro del terreno en la sala del ascensor; la sección del oeste ya no altera la semilla de las demás escenas.
+
 ## v52.92
 - VULKAN (BETA) · hoguera de la estación a la izquierda y lejos, traqueteo más audible, ojos limpios y manos sobre el instrumento.
 ## v52.91
