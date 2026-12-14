@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.9
+- Sala 3D: 23 clips de monitor nuevos (7 s, 512×384) para las recomendaciones de Mevi; ya todas las del repertorio tienen clip en lugar de caer a la carátula (ENCESTA CALLE como calle.mp4).
+
 ## v53.7
 - Sala 3D: el resplandor del hover va detrás de la caja y ya no vela la carátula ni la de la vecina (antes un cuadrado cortaba en diagonal con la estantería girada).
 
