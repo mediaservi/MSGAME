@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.7
+- Sala 3D: el resplandor del hover va detrás de la caja y ya no vela la carátula ni la de la vecina (antes un cuadrado cortaba en diagonal con la estantería girada).
+
 ## v53.5
 - Sala 3D: el resplandor que parpadea en el hueco del cartucho se recalcula cada fotograma con la posición actual y se apaga cuando Mevi coge el cartucho.
 
