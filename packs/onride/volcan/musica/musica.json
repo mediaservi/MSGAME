@@ -20,7 +20,7 @@
    "f": "amb-selva.m4a",
    "dur": 47.5246,
    "desde": 0,
-   "hasta": 72,
+   "hasta": 66.6,
    "vol": 1.1
   },
   {
@@ -87,7 +87,7 @@
    "f": "amb-pajaros.m4a",
    "dur": 67.173,
    "desde": 2,
-   "hasta": 70,
+   "hasta": 24,
    "vol": 0.85,
    "o": "buzón FX"
   },
@@ -99,7 +99,7 @@
    "f": "amb-erupcion.m4a",
    "dur": 7.5,
    "desde": 58,
-   "hasta": 71,
+   "hasta": 66.6,
    "vol": 0.55,
    "o": "buzón FX"
   },
@@ -402,6 +402,24 @@
    "inicio": 0,
    "t": "Happy Island Music (Rhythms of the Tides)",
    "a": "LP Studio"
+  }
+ ],
+ "pendiente_josep": [
+  {
+   "casilla": "cascada",
+   "f": "amb-cascada.m4a",
+   "desde": 22,
+   "hasta": 38,
+   "vol": 1.0,
+   "nota": "sonido de cascada de agua, a la IZQUIERDA (cascada cerca de t 25–36 s, s 140–200 m); sustituye a nada: no hay cascada de agua en la biblioteca (amb-lava-cascada es de lava)"
+  },
+  {
+   "casilla": "jungla",
+   "f": "amb-jungla.m4a",
+   "desde": 36,
+   "hasta": 66.6,
+   "vol": 1.0,
+   "nota": "FX tipo jungla previo a la entrada de la cueva; sustituye a amb-selva en ese tramo"
   }
  ]
 }
