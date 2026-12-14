@@ -13,6 +13,7 @@ window.ORWILD_ESCENAS = function (c) {
   window.ORWILD_PZ = PZ;   /* v50.8 · nombres de las piezas para la comprobación de suelo (fuentes/onride-wildwaters/suelo_todo.js) */
   const rnd = c.semilla(20261208), rr = (a, b) => a + (b - a) * rnd(), geos = c.geos;
   const ANI = [];            /* lo que se mueve: fn(est, dt, t, reloj) */
+  let CUEVAH = null;         /* v53.19 · la cueva (espera, compila…) para el motor: se entrega en ESC.cueva, sin globales */
   const REI = [];            /* lo que hay que devolver a su sitio al saltar en el tiempo */
   const v1 = V3(0, 0, 0), v2 = V3(0, 0, 0), v3 = V3(0, 0, 0), o3 = new T.Object3D(), m4 = new T.Matrix4(), q1 = new T.Quaternion(), eu = new T.Euler();
   const en = (k, lat, dy, sal) => R.en(sK(k), lat || 0, dy || 0, sal), rumboK = k => R.rumbo(sK(k));
@@ -1239,7 +1240,7 @@ window.ORWILD_ESCENAS = function (c) {
   /* ---------------------------------------------- la gruta ---------------------------------------------- */
   { const techo = (i, lat) => 1.3 + R.RH[i] * Math.sqrt(Math.max(0, 1 - Math.pow(lat / R.RW[i], 2))) * .86;
     /* v53.0 · la cueva pirata (muelles, esqueletos, capitán, duelo) y el kraken amenazante: borradores/onride-wildwaters-cueva.js */
-    const CUEVA = window.ORWILD_CUEVA ? window.ORWILD_CUEVA(c, { ANI, REI, enI, fuego, emi, mMadC, mColC, mOroC, mira2, grupo }) : null;
+    const CUEVA = window.ORWILD_CUEVA ? window.ORWILD_CUEVA(c, { ANI, REI, enI, fuego, emi, mMadC, mColC, mOroC, mira2, grupo }) : null; CUEVAH = CUEVA;
     /* estalactitas y estalagmitas */
     const gA = new T.ConeGeometry(.5, 1, 7); gA.rotateX(Math.PI); gA.translate(0, -.5, 0); const gB = new T.ConeGeometry(.5, 1, 7); gB.translate(0, .5, 0); geos.push(gA, gB); const LA = [], LB = [];
     for (let n = 0; n < 420 && LA.length < 170; n++) { const i = Math.floor(rr(iBoca + 6, R.g1 - 10)); if (R.zona[i] !== 4) continue; const rw = R.RW[i], lat = rr(-.82, .82) * rw, yT = techo(i, lat), l = rr(1.6, 5.2); if (yT - l < (Math.abs(lat) < 3.2 ? 4.4 : 2.2)) continue; const q = enI(i, lat, yT + 1.2); if (CUEVA && CUEVA.res(q.x, q.z)) continue; LA.push([q.x, q.y, q.z, rnd() * TAU, l + 1.2]); }
@@ -1432,6 +1433,7 @@ window.ORWILD_ESCENAS = function (c) {
   return {
     avanza(est, dt, t, tr, B) { for (let i = 0; i < ANI.length; i++) ANI[i](est, dt, t, tr, B); },
     reinicia(t) { REI.forEach(f => f(t)); },
-    quita() { window.ORWILD_PZ = window.ORWILD_FAUNA = window.ORWILD_HIL = null; }   /* v52.0 · sin globales colgando tras el viaje */
+    cueva: CUEVAH,   /* v53.19 · { espera, compila… } para el motor: sin globales */
+    quita() { window.ORWILD_PZ = window.ORWILD_FAUNA = window.ORWILD_HIL = window.ORWILD_CUEVA_DBG = window.SERP = window.ORWILD_BRU = null; }   /* v52.0 · sin globales colgando tras el viaje */
   };
 };
