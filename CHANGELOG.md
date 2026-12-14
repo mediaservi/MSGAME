@@ -1,6 +1,9 @@
 # MSGAME · historial de cambios
 
 
+## v53.18
+- MEVILAND (BETA), correcciones tras la auditoría de ocho jueces: fuga de texturas al cambiar de sala reducida (de +42 a +11 por vuelta; las texturas de lienzo ya se liberan), fuegos de la montaña sin acumular animadores, la pegatina se guarda en el momento de superar la sala (aviso «¡Pegatina nueva!») y el álbum se consulta desde el menú y la pausa, con pegatinas ilustradas, pista de la tierra en las que faltan y datos del almacenamiento validados; el modo DEMO y ?ver= ya no escriben álbum ni récords; pausar durante el desfile ya no congela el juego y salir desde la pausa cierra el pergamino; textos de Mevi traducidos; paneles con rol de diálogo y foco, botón de pausa con nombre, objetivos táctiles de 48 px, movimiento reducido y subtítulo que no tapa los paneles; cristales de torno en lugar de octaedros facetados, luna menos deslumbrante, nevera y biblioteca decoradas y lavadora con acabado metálico; comprobación de origen en el mensaje de voces y escape de los datos de la pantalla final.
+
 ## v53.16
 - VULKAN (BETA) · cascada más corta (19 s → 9 s) y más baja (−14 → −21,5 LUFS).
 

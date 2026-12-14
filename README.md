@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.16 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.18 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.16)
+## Cambios de la versión actual (v53.18)
+- MEVILAND (BETA): correcciones de la auditoría (fuga de texturas, álbum de pegatinas consultable desde menú y pausa, pausa y pergamino, accesibilidad y salas más pulidas).
 - VULKAN (BETA) · la cascada suena solo al pasar junto a ella (25–34 s, con fundidos) y 6,5 dB más baja (de −14 a −21,5 LUFS).
 
 ## (v53.14)
