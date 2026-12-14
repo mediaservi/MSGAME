@@ -992,6 +992,71 @@
     "packs/onride/volcan/musica/fx-eco-puerta.m4a"
    ],
    "nivel": "bloquea"
+  },
+  {
+   "id": "VK-51",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "los soportes del raíl no se apoyan en la lava: cuelgan de las paredes con tirantes de hierro",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-volcan.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "cuelga() en onride-volcan.js",
+   "patron": "const cuelga = \\(top, lat\\)"
+  },
+  {
+   "id": "VK-51b",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "idem: caballetes sobre lava usan cuelga",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-volcan.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "hook en caballetes",
+   "patron": "enLava\\(top\\.x[\\s\\S]{0,120}cuelga\\(top, lat\\)"
+  },
+  {
+   "id": "VK-52",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "la mecha del barril no atraviesa el barril ni es enorme",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-volcan.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "mecha fina",
+   "patron": "TubeGeometry\\(cur, TS, \\.03, 5, false\\)"
+  },
+  {
+   "id": "VK-53",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "cada explosión suena a explosión (FX de Josep)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-volcan.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "SN.boom",
+   "patron": "const boom = \\(vol_, p, ref, rate\\)"
+  },
+  {
+   "id": "VK-53b",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "explosiones del volcán y de la salida usan boom",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-volcan.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "sitios",
+   "patron": "SN\\.boom\\(1\\.5 \\* e\\.k[\\s\\S]*SN\\.boom\\(1\\.1 \\* e\\.k[\\s\\S]*SN\\.boom\\(1\\.1, \\[v1\\.x"
   }
  ]
 }
