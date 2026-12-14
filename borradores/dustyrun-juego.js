@@ -61,7 +61,7 @@
     let a = 0; if (vf < vmax) a = Math.min(FIS.acel * (turbo ? 1.5 : 1) * gas * (su.k === 'hierba' ? .7 : 1), (vmax - vf) * 1.4 + 3); else a = -(vf - vmax) * 1.3;
     if (brake) a = vf > 1 ? -FIS.frena : (inp.gas === 0 || fin ? 0 : -FIS.frena * .5); if (!cont) a *= .15; if (su.k === 'hierba') a -= vf * .22;
     // dirección y agarre: modelo de bicicleta (dos ejes) con neumáticos que saturan, ayudas de conducción
-    const mano = !!inp.mano, ga = FIS.ga, gb = FIS.L - FIS.ga, kf = gb / FIS.L, kr = ga / FIS.L;
+    const mano = !!inp.mano || (brake && Math.abs(steer) > .4 && sp > 13 && !fin), ga = FIS.ga, gb = FIS.L - FIS.ga, kf = gb / FIS.L, kr = ga / FIS.L;
     const dmax = FIS.d0 / (1 + Math.pow(sp / 9, 2.2)) + FIS.d1, dT = (vf < -.5 ? -1 : 1) * steer * dmax; c.dl += (dT - c.dl) * Math.min(1, FIS.dRate * dt);
     let vl = -(c.vr || 0), r = c.r || 0; const fx = Math.max(0, a), mu = su.mu;
     const Fmf = mu * FIS.gA * kf, Fmr0 = mu * FIS.gA * kr * (mano ? FIS.manoK : 1), Fxr = Math.min(.85 * Fmr0, fx * FIS.trac * (brake ? 0 : 1) * (mano ? 0 : 1)), Fmr = Math.sqrt(Math.max(.02, Fmr0 * Fmr0 - Fxr * Fxr));

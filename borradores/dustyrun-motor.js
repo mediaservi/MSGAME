@@ -24,7 +24,7 @@
   /* ---------- estado general ---------- */
   const S = { fase: 'carga', ei: 0, modo: 'rally', total: 0, resultados: [], pausa: false, jug: { n: 'JUGADOR 1', c: '#ffd23f' }, rec: {} };
   try { S.rec = JSON.parse(localStorage.getItem('MSGAME_DUSTYRUN') || '{}'); for (const k in S.rec) { const r = S.rec[k] || {}; S.rec[k] = Object.assign({}, r, { est: Math.min(3, Math.max(0, +r.est | 0)), pts: Math.round(+r.pts) || 0, p: Math.round(+r.p) || 0 }); } } catch (e) { S.rec = {}; }
-  let R = null, esc = null, cam = null, W = null, OB = null, coche = null, P = null, def = null, O = null, c = null, ev = [], CO = null, ENV = null, tReloj = 0;
+  let fovBase = 62, R = null, esc = null, cam = null, W = null, OB = null, coche = null, P = null, def = null, O = null, c = null, ev = [], CO = null, ENV = null, tReloj = 0;
   const cv = $('cv');
 
   /* ---------- renderizador ---------- */
@@ -32,7 +32,7 @@
     R = new T.WebGLRenderer({ canvas: cv, antialias: !LITE, powerPreference: 'high-performance' }); R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = !LITE; R.shadowMap.type = T.PCFSoftShadowMap;
     S.dpr = Math.min(LITE ? 1 : 1.75, devicePixelRatio || 1); tam(); addEventListener('resize', tam);
   }
-  function tam() { const w = innerWidth, h = innerHeight; R.setPixelRatio(S.dpr); R.setSize(w, h, false); if (cam) { cam.aspect = w / h; cam.fov = cam.aspect >= 1.7 ? 62 : Math.min(96, 2 * Math.atan(Math.tan(43.4 * Math.PI / 180) / cam.aspect) * 180 / Math.PI); cam.updateProjectionMatrix(); } }
+  function tam() { const w = innerWidth, h = innerHeight; R.setPixelRatio(S.dpr); R.setSize(w, h, false); if (cam) { cam.aspect = w / h; fovBase = cam.aspect >= 1.7 ? 62 : Math.min(96, 2 * Math.atan(Math.tan(43.4 * Math.PI / 180) / cam.aspect) * 180 / Math.PI); cam.updateProjectionMatrix(); } }
   function entorno(r) { const es = new T.Scene(), geo = new T.SphereGeometry(50, 32, 16), mat = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec3 vP; void main(){ float y = vP.y; vec3 c = mix(vec3(1., .66, .38), vec3(.3, .4, .72), smoothstep(0., .6, y)); c = mix(c, vec3(.2, .15, .1), smoothstep(0., -.3, y)); float s = pow(max(0., dot(vP, normalize(vec3(-.4, .25, .85)))), 20.); c += vec3(3.5, 2.4, 1.3) * s; gl_FragColor = vec4(c, 1.); }' }); es.add(new T.Mesh(geo, mat)); const pm = new T.PMREMGenerator(r); const t = pm.fromScene(es, .02).texture; pm.dispose(); return t; }
 
   /* ---------- partículas (polvo, barro, chispas, llamas, nieve) ---------- */
@@ -153,7 +153,7 @@
   function angd(a, b) { return Math.atan2(Math.sin(a - b), Math.cos(a - b)); }
   function camara(dt) { const v = c.spd, f = [Math.sin(c.hd), Math.cos(c.hd)], vang = v > 3 ? Math.atan2(c.vx, c.vz) : c.hd; camHd += angd(c.hd + angd(vang, c.hd) * .4, camHd) * Math.min(1, dt * 5.5);
     const atras = 7.4 + cl(v / 38, 0, 1) * 1.6 + (c.turbo ? .9 : 0), alto = 2.85 + cl(v / 38, 0, 1) * .4, tx = c.x - Math.sin(camHd) * atras, tz = c.z - Math.cos(camHd) * atras; camY += (c.y + alto - camY) * Math.min(1, dt * (c.air ? 2.2 : 6)); const sh = shake > .01 ? shake : 0; cam.position.set(tx + (Math.random() - .5) * sh, camY + (Math.random() - .5) * sh * .7, tz + (Math.random() - .5) * sh);
-    cam.lookAt(c.x + Math.sin(camHd) * 11, Math.max(camY - 1.7, c.y + 1.0), c.z + Math.cos(camHd) * 11); cam.rotation.z += -(c.yaw || 0) * .045 * cl(v / 30, 0, 1); shake *= Math.pow(.02, dt); const tf = 62 + cl(v / 38, 0, 1.3) * 9 + (c.turbo ? 9 : 0); fovAct += (tf - fovAct) * Math.min(1, dt * 4); if (Math.abs(cam.fov - fovAct) > .05) { cam.fov = fovAct; cam.updateProjectionMatrix(); } }
+    cam.lookAt(c.x + Math.sin(camHd) * 11, Math.max(camY - 1.7, c.y + 1.0), c.z + Math.cos(camHd) * 11); cam.rotation.z += -(c.yaw || 0) * .045 * cl(v / 30, 0, 1); shake *= Math.pow(.02, dt); const tf = fovBase + cl(v / 38, 0, 1.3) * 9 + (c.turbo ? 9 : 0); fovAct += (tf - fovAct) * Math.min(1, dt * 4); if (Math.abs(cam.fov - fovAct) > .05) { cam.fov = fovAct; cam.updateProjectionMatrix(); } }
 
   function procesaEventos() { for (const e of ev) { if (e.t === 'choque') { shake = Math.max(shake, .25 + e.f * .8); una('choque', .5 + e.f * .6, .85 + Math.random() * .3); chispas(e); if (e.k === 'vaca') msg(Tt('vaca'), 'mal'); else msg(Tt('choque'), 'mal'); IN.vib = 1; try { navigator.vibrate && navigator.vibrate(60); } catch (x) {} if (e.k === 'policia') una('cristal', .35); }
       else if (e.t === 'aterriza') { shake = Math.max(shake, Math.min(1, e.f / 12)); if (e.salto) { msg(Tt('salto'), 'bien'); polvoSalto(); } una('frena', Math.min(.7, e.f / 14), 1.6); }
