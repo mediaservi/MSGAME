@@ -12,7 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.6)
+## Cambios de la versión actual (v53.8)
+- Sala 3D · el monitor enseña un clip real del juego (7 s, 512×384) cuando Mevi lo recomienda: añadidos 23 clips (PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE/WARFRONT, DUSTY RUN, ENCESTA CALLE, DIANA, RUNAS, MEVILAND, TRACA, TV SHOW, LA PARED, BURBUJAS y los 6 viajes OnRide); ya ningún juego recomendado cae a la carátula con zoom.
+
+## (v53.6)
 - Sala 3D · hover: el resplandor amarillo ya no vela media carátula ni parte de la vecina con un borde recto (era un sprite cuadrado a la altura de la carátula que la estantería girada cortaba en diagonal); ahora va detrás de la caja y la enmarca.
 
 ## (v53.4)
