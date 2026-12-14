@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.87
+- KRAZYGOLF · KRAZY: eventos de caos (ráfaga, hipo), polvo por palo, estela de chispas con el potenciador, bola fantasma translúcida y frases al embocar; PUTTING y estadísticas del SIMULATOR ya probados jugando.
+
 ## v52.86
 - VULKAN (BETA) · soportes colgantes de hierro sobre la lava, mecha del barril TNT bien encajada y fina, y FX de explosión (fx-expl-a/b/c de Josep) en cada explosión visible.
 
