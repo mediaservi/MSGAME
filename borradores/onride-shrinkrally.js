@@ -76,5 +76,5 @@
   /* ---------- la lista del viaje: mientras no estén todas las zonas, solo la pista ---------- */
   /* fase 1: el modo rally solo se activa con ?rally=1 (la v52.1 de MICROCOASTER sigue como estaba hasta que estén cocina, salón y jardín) */
   MC.rallyDefs = { defs: [MC.rutas.pista], vehiculo: 'shrinkrally', camino, ojo: OJO };
-  if (!/[?&]rally=viejo/.test(location.search)) MC.rally = MC.rallyDefs;   /* el viaje nuevo es el único; ?rally=viejo solo para comparar con el MICROCOASTER antiguo */
+  MC.rally = MC.rallyDefs;   /* el viaje nuevo es el único */
 })();
