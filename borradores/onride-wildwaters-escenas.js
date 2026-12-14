@@ -175,12 +175,13 @@ window.ORWILD_ESCENAS = function (c) {
     tipos.forEach((tp, k) => c.siembra(listas[k], PZ[tp[0]], matsP[k], o => ({ e: tp[2] * (.7 + ((o[4] * 13) % 1) * .9), dy: -.04 }), o => { const v = .75 + ((o[4] * 31) % 1) * .4; return [v, v, v * .95]; }, 0, 42, 56, 0, 16));   /* v50.9 · plantas solo hasta 42 m (las últimas encogen) */
     c.siembra(pt, PZ.pachira_tronco, c.hoja(TX.pachira_tronco, { tinte: [1.6, 1.5, 1.3], viento: 0, alto: 9 }), o => ({ e: 1.9 * (.7 + ((o[4] * 13) % 1) * .9), dy: -.04 }), null, 0, 42, 56, 0, 16); }
 
+  const POZA = [];   /* v53.5 · rocas de la poza de la gran cascada (se siembran en su bloque) */
   /* rocas: en las orillas, en los rápidos (asomando del agua) y al pie de la cascada */
   { const L = [[], [], [], []], ok = (x, z, h, d, zn, i) => { if (!libre(x, z, 2)) return 0; const m = margen(zn, i, 3.4, .2); if (d < m || d > 34) return 0; /* ni al borde de un talud: debajo no quedaría suelo */ if (Math.min(c.suelo(x + 3.6, z), c.suelo(x - 3.6, z), c.suelo(x, z + 3.6), c.suelo(x, z - 3.6), c.suelo(x + 2.6, z + 2.6), c.suelo(x - 2.6, z + 2.6), c.suelo(x + 2.6, z - 2.6), c.suelo(x - 2.6, z - 2.6)) < h - .7) return 0;   /* v50.8 · radio mayor y menos desnivel: sin rocas colgando del borde de un acantilado */ return zn === 2 || zn === 3 ? .9 : d < m + 5 ? .5 : .08; };
     reparte(260, ok, 90000).forEach((o, i) => L[i % 4].push(o));
     /* piedras que asoman en los rápidos: fuera del paso de la barca */
     for (let k = 18.2; k < 21.1; k += .16) { [-1, 1].forEach(sd => { if (rnd() < .3) return; const p = en(k, sd * rr(3.6, 8.5)), hs = c.suelo(p.x, p.z); let y = ALTO - .35 - rnd() * .3; const li = Math.floor(rnd() * 4), an = rnd() * TAU, tm = rnd() * .6; if (hs < y - 2.8) return; /* si el suelo cae lejos (ladera o borde), no hay roca en el aire */ if (hs > y) y = hs - .15; L[li].push([p.x, y, p.z, an, tm]); }); }
-    for (let k = 24.1; k < 25.4; k += .12) { [-1, 1].forEach(sd => { const p = en(k, sd * rr(9, 26)); L[Math.floor(rnd() * 4)].push([p.x, -.02 + rnd() * .14, p.z, rnd() * TAU, .35 + rnd() * .65]);   /* v50.8 · asoman con volumen (antes casi sumergidas = discos negros planos) */ }); }
+    for (let k = 24.1; k < 25.4; k += .12) { [-1, 1].forEach(sd => { const p = en(k, sd * rr(9, 26)); rnd(); const o = [p.x, -.02 + rnd() * .14, p.z, rnd() * TAU, .35 + rnd() * .65]; if (c.suelo(p.x, p.z) < -1) POZA.push(o);   /* v53.5 · las de la poza ya no son «patatas»: bloques de basalto mojados con espuma (bloque de la gran cascada) */ }); }
     /* de cerca el modelo; de lejos, un canto ligero del mismo tamaño en su sitio */
     const gL = new T.IcosahedronGeometry(1, 3), pL = gL.attributes.position; for (let i = 0; i < pL.count; i++) { const x = pL.getX(i), y = pL.getY(i), z = pL.getZ(i), k = .86 + .3 * c.vn(x * 1.7 + 5, z * 1.7 + y * 1.3, 77); pL.setXYZ(i, x * k, Math.max(-.25, y * k * .8), z * k); } { const uvL = gL.attributes.uv, uvR = PZ.roca1.attributes.uv; for (let i = 0; i < pL.count; i++) { const hh = Math.abs(Math.sin(Math.round(pL.getX(i) * 300) * 12.9898 + Math.round(pL.getY(i) * 300) * 78.233 + Math.round(pL.getZ(i) * 300) * 37.719) * 43758.5453) % 1, q = Math.floor(hh * uvR.count); uvL.setXY(i, uvR.getX(q), uvR.getY(q)); } }   /* v53.1 · icosfera de 320 caras (antes 80) con el color de la roca por VÉRTICE (antes por cara: facetas naranjas) */   /* v50.9 · el mapa de roca es un atlas con huecos negros: cada cara toma el color de un punto válido del modelo (antes los cantos de lejos salían negros) */ gL.computeVertexNormals(); suaviza(gL); geos.push(gL);
     /* en ladera la roca se entierra más (la cara de abajo no queda en el aire) */ const fR = o => { const e = .7 + o[4] * 1.7, pe = pend(o[0], o[2]); return { e, ey: .6 + ((o[4] * 5) % 1) * .9, dy: -.15 - (pe > .3 ? .3 * e * Math.min(pe, 1.3) : 0), rx: (o[4] - .5) * .5 }; };
@@ -920,8 +921,8 @@ window.ORWILD_ESCENAS = function (c) {
      ARCOÍRIS: de verdad, a 42° del punto antisolar (y el secundario a 51°, con los colores al revés) y solo donde hay bruma: con el sol alto queda por debajo del horizonte, en el vapor de la poza.
      MARCO: dos peñas a los lados de la lengua (la puerta de la caída), rocas en los islotes que parten la cortina y el verde de la meseta. */
   const CAE = [];   /* pies de las cascadas laterales: bruma */
-  { const CA = R.CA, wP = CA.wP, pc = c.pCae, BRU = c.particulas(420, false, { cerca: 1 }), MIST = [1.85, 1.95, 2.05], q0 = V3(0, 0, 0), q1 = V3(0, 0, 0);
-    const sale = (b, dd, y, o) => { const dA = 2 * CA.BK * b, nl = Math.hypot(1, dA); return wP(CA.lab(Math.abs(b)) + dd / nl, b - dA * dd / nl, y, o); };   /* punto a dd m del labio, por su normal (hacia la poza) */
+  { const CA = R.CA, wP = CA.wP, pc = c.pCae, BRU = c.particulas(640, false, { cerca: 1 }), MIST = [1.85, 1.95, 2.05], q0 = V3(0, 0, 0), q1 = V3(0, 0, 0);
+    const sale = (b, dd, y, o) => { const dA = CA.dlab(b), nl = Math.hypot(1, dA); dd += CA.LD; return wP(CA.lab(Math.abs(b)) + dd / nl, b - dA * dd / nl, y, o); };   /* v53.5 · labio con espolones (dlab) y canto LD m por delante */   /* punto a dd m del labio, por su normal (hacia la poza) */
     const bLado = () => (Math.random() < .5 ? -1 : 1) * mz(CA.WB + 1.5, CA.BMAX, Math.random()), enIsla = ab => CA.ISL.some(q => Math.abs(Math.abs(q) - ab) < 2.2);
     let e1 = 0, e2 = 0, e3 = 0, e4 = 0; if (window.ORDEBUG) window.ORWILD_BRU = BRU;
     const emite = (dt, d2) => { if (d2 > 320 * 320) return; const k = d2 > 200 * 200 ? .45 : 1;
@@ -952,7 +953,40 @@ window.ORWILD_ESCENAS = function (c) {
       const gR = c.bola(T, 2, (x, y, z) => { const k = .78 + .42 * c.fbm(x * 1.3 + 4, z * 1.3 + y * .9, 917, 3); return [x * k * 1.1, Math.max(-.35, y * k * .82), z * k]; }); geos.push(gR);
       const mR = c.objeto({ tex: TX.rocaA, tri: 1, rep: .3, tinte: [1.75, 1.72, 1.62], brillo: .9 }), todas = [].concat(...L);
       c.siembra(todas, gR, mR, o => ({ e: o[4] * 1.15, ey: o[4] * .95, dy: .1 * o[4] }), null, 0, 300, 56); }
-    /* v53.4 · el arcoíris de anillo plano (en el cielo, sin bruma) se quita: era el de antes */ }
+    /* v53.4 · el arcoíris de anillo plano (en el cielo, sin bruma) se quita: era el de antes */
+    /* v53.5 · pasada 7 · LA POZA: bloques de basalto (facetas de fractura, cara de arriba plana, mojados y oscuros) en vez de cantos redondos, cada uno con su anillo de espuma
+       que late, y remolinos de espuma en espiral al pie de las cortinas y donde rompe la barca. 1 + 1 llamadas */
+    const rq = c.semilla(20261214);   /* v53.5 · azar propio: no mueve la serie del resto del decorado */
+    { const gB = c.bola(T, 3, (x, y, z) => { const k = .7 + .55 * c.fbm(x * 1.2 + 9, z * 1.2 + y * 1.3, 931, 4) + .08 * c.vn(x * 5, z * 5 + y * 4, 937); let p = [x * k * 1.2, Math.max(-.5, y * k * (.8 + .25 * x)), z * k * .95];
+        [[.8, .5, .5, .86], [-.6, .45, .7, .82], [.15, .6, -1, .9]].forEach(q => { const l = Math.hypot(q[0], q[1], q[2]), d = (p[0] * q[0] + p[1] * q[1] + p[2] * q[2]) / l - q[3]; if (d > 0) { const e = d * .75; p = [p[0] - q[0] / l * e, p[1] - q[1] / l * e, p[2] - q[2] / l * e]; } }); return p; }); geos.push(gB);   /* canto de río grande: abollado, con dos o tres caras de fractura suavizadas */
+      const mB = c.objeto({ tex: TX.rocaA, tri: 1, rep: .36, tinte: [2.1, 2.0, 1.85], brillo: 1.7 });
+      POZA.forEach(o => { o[1] = -.35 - rq() * .3; });
+      c.siembra(POZA, gB, mB, o => ({ e: (1.1 + o[4] * 1.9), ey: (1.0 + o[4] * 1.8), rx: (o[4] - .5) * .4 }), null, 0, 260, 56, 0, 40);
+      /* espuma: anillos (uno por bloque) y remolinos; tipo y fase por instancia (instanceColor) */
+      const remo = []; for (let n = 0; n < 6; n++) { const b = (n % 2 ? 1 : -1) * mz(CA.WB + 4, 30, rq()), a = CA.lab(Math.abs(b)) + CA.LD + 5 + rq() * 6; const p = wP(a, b, 0); if (c.suelo(p.x, p.z) < -1.5) remo.push([p.x, p.z, 7 + rq() * 7]); }
+      [[58, -6], [62, 7], [70, -2]].forEach(q => { const p = wP(q[0], q[1], 0); remo.push([p.x, p.z, 9 + rq() * 4]); });
+      const NI = POZA.length + remo.length, gE = new T.PlaneGeometry(1, 1); gE.rotateX(-Math.PI / 2); geos.push(gE);
+      const mE = c.mat('varying vec2 vU;varying vec3 vI;varying vec4 vF;varying vec3 vP;' + c.G_V + 'void main(){vU=uv;vI=instanceColor;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vP=(uInv*w).xyz;vec3 cam=(uInv*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,cam);gl_Position=projectionMatrix*viewMatrix*w;}',
+        'uniform sampler2D tOla;uniform float uT;varying vec2 vU;varying vec3 vI;varying vec4 vF;varying vec3 vP;' + c.G_F + 'void main(){vec2 q=vU-.5;float r=length(q)*2.,an=atan(q.y,q.x);float a;'
+        + 'if(vI.r<.5){float n=texture2D(tOla,vec2(an*.5+vI.g,r*.6-uT*.12)).z,n2=texture2D(tOla,vP.xz*.35+uT*.03).w;float pul=.5+.5*sin(uT*1.7+vI.g*20.);a=smoothstep(.28,.42,r)*smoothstep(.95,.5+.15*pul,r)*smoothstep(.35,.75,n*.7+n2*.5);}'
+        + 'else{float sp=an+log(max(r,.02))*3.2+uT*1.3*(vI.b>.5?1.:-1.);float n=texture2D(tOla,vec2(sp*.35,r*1.5-uT*.05)).z;float n2=texture2D(tOla,vP.xz*.21+uT*.02).w;a=smoothstep(.55,.95,.5+.35*sin(sp*2.)+n*.7+n2*.4-.45)*smoothstep(1.,.35,r)*smoothstep(.05,.3,r)*.22;}'
+        + 'if(a<.01)discard;vec3 col=mix(vec3(2.1,2.2,2.25),vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a*.85);}', {}, { transparent: true, depthWrite: false });
+      const IE = new T.InstancedMesh(gE, mE, NI); IE.frustumCulled = false; IE.renderOrder = 3; const cc = new T.Color(); let ni = 0;
+      POZA.forEach(o => { const e = (1.1 + o[4] * 1.9) * 3.4; m4.makeScale(e, 1, e).setPosition(o[0], .04, o[2]); IE.setMatrixAt(ni, m4); IE.setColorAt(ni++, cc.setRGB(0, rq(), 0)); });
+      remo.forEach(q => { m4.makeScale(q[2] * 2, 1, q[2] * 2).setPosition(q[0], .05, q[1]); IE.setMatrixAt(ni, m4); IE.setColorAt(ni++, cc.setRGB(1, rq(), rq())); });
+      c.pon(IE, pc.x, pc.z, 90); }
+    /* v53.5 · CONTRALUZ: rayos de sol que atraviesan la bruma de la garganta (planos aditivos a lo largo del sol, que se encienden con la bruma y se apagan lejos) */
+    { const gr = new T.PlaneGeometry(1, 1); geos.push(gr); const sol = V3(.38, .74, -.55).normalize();
+      const mr = c.mat('varying vec2 vU;varying float vK;uniform float uKr;void main(){vU=uv;vK=uKr;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}', 'varying vec2 vU;varying float vK;uniform float uT;void main(){float a=sin(3.14159*vU.x);a*=a*smoothstep(0.,.3,vU.y)*smoothstep(1.,.45,vU.y)*(.75+.25*sin(uT*.7+vU.x*9.));gl_FragColor=vec4(vec3(1.,.9,.66)*a*.04*vK,1.);}', { uKr: { value: 0 } }, { transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide });
+      const NR = 16, I = new T.InstancedMesh(gr, mr, NR * 2), ex = V3(0, 0, 0), ez = V3(0, 0, 0); I.frustumCulled = false; I.renderOrder = 9;
+      for (let n = 0; n < NR; n++) { const b = (n % 2 ? 1 : -1) * mz(2, 22, rq()), a = mz(14, 60, rq()), q = wP(a, b, mz(-2, 8, rq())), Lr = mz(26, 44, rq()), w = mz(2.5, 6, rq());
+        for (let j = 0; j < 2; j++) { ex.set(j ? sol.z : 1, 0, j ? -sol.x : .3).normalize(); ez.crossVectors(ex, sol).normalize(); m4.makeBasis(ex.clone().multiplyScalar(w), sol.clone().multiplyScalar(Lr), ez); m4.setPosition(q.x + sol.x * Lr * .45, q.y + sol.y * Lr * .45, q.z + sol.z * Lr * .45); I.setMatrixAt(n * 2 + j, m4); } }
+      W.add(I); ANI.push(est => { const d = est.pos.distanceTo(pc), k = (1 - ss(120, 220, d)) * ss(.6, .95, est.dia); mr.uniforms.uKr.value = k; I.visible = k > .01; }); }
+    /* v53.5 · tras el chapuzón la bruma se cierra delante de la barca y tapa la salida unos segundos (se abre poco a poco a la laguna) */
+    { let eM = 0; const fwd = V3(CA.f.x, 0, CA.f.z), EM = (est, dt) => { const u = est.t - CA.tPie; if (!(dt > 0) || u < -.3 || u > 4.5) return; eM += dt * (u < 1.5 ? 110 : 110 * (1 - (u - 1.5) / 3)); while (eM > 1) { eM -= 1; const d = 7 + Math.random() * 30 * Math.min(1, .4 + u * .3); q0.copy(est.pos).addScaledVector(fwd, d).addScaledVector(V3(CA.s.x, 0, CA.s.z), (Math.random() - .5) * 34).setY(.5 + Math.random() * 7);
+          q1.set((Math.random() - .5) * 2, .6 + Math.random() * 1.6, (Math.random() - .5) * 2).addScaledVector(fwd, 1.5 + Math.random() * 2); BRU.emite({ p: q0, w: q1, d: 4 + Math.random() * 3, g: -.05, r0: 3 + Math.random() * 2, r1: 9 + Math.random() * 5, c: MIST, a: .55, fr: .25 }); } };
+      ANI.push(EM); REI.push(t => { const u = t - CA.tPie; if (u < 0 || u > 4.5) return; eM = 0; const E = { t: 0, pos: V3(0, 0, 0) }; for (let q = 0; q < u; q += .1) { E.t = CA.tPie + q; R.en(R.sDe(E.t), 0, 0, E.pos); EM(E, .1); BRU.avanza(.1); } }); }   /* al saltar en el tiempo, la bruma ya está */
+  }
 
   /* ---------------------------------------------- laguna: delfines ---------------------------------------------- */
   { const cu = c.rejilla(T, 14, 8, (u, v) => { const an = v * TAU, r = Math.pow(Math.sin(Math.PI * Math.pow(u, .62)), .8) * (1 - u * .25) + (u < .12 ? .0 : 0); return [Math.cos(an) * r * .27, Math.sin(an) * r * .3, (u - .42) * 2.5]; }, true);
