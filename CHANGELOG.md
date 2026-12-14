@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.86
+- VULKAN (BETA) · soportes colgantes de hierro sobre la lava, mecha del barril TNT bien encajada y fina, y FX de explosión (fx-expl-a/b/c de Josep) en cada explosión visible.
+
 ## v52.84
 - VULKAN (BETA) · los dos FX de Josep: cascada de agua (21–40 s, junto a la cascada de la izquierda) y jungla (34–66,6 s, previo a la cueva, relevando a la selva); al cruzar la puerta de la cueva, un último eco hecho con la propia jungla (66 s) y después nada del exterior. Créditos en CREDITOS.md.
 
