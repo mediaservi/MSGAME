@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.94
+- Sala 3D (BETA): eliminada por completo la variante «dedo» de las recomendaciones de Mevi (el brazo cilíndrico con guante que se alargaba hasta una caja de la estantería sin estar unido a ella): borrados `dedoBuild`, `recDedo`, el aura de la caja de la balda y su rama en `recModo` y en la pose de señalar. Quedan solo `mon` (el juego aparece sobre el monitor) y `mano` (aparece junto a Mevi con el efecto de píxeles y vuelve a la estantería).
+
 ## v52.93
 - MADMINE (beta): cactus rehechos con la calidad del resto (saguaro de varios brazos, nopal con tunas, biznaga con flores; costillas, espinas, color por vértice); losa de roca que tapa un hueco negro del terreno en la sala del ascensor; la sección del oeste ya no altera la semilla de las demás escenas.
 
