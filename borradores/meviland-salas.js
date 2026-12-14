@@ -850,11 +850,11 @@ Object.assign(TX.es, { mv_mitad: '¡Vamos por la mitad!', mv_prisa: '¡Diez segu
 Object.assign(TX.en, { mv_mitad: 'Halfway there!', mv_prisa: 'Ten seconds!', mv_fallo: ['Come on, again!', 'So close!', 'You can do it!'], mv_racha: 'What a streak!' });
 Object.assign(TX.ca, { mv_mitad: 'Ja anem per la meitat!', mv_prisa: 'Deu segons!', mv_fallo: ['Ànim, un altre cop!', 'Quasi!', 'Tu pots!'], mv_racha: 'Quina ratxa!' });
 let MV_CD = 0;
-function mevivaDi(clave, gest) { if (BOT || DEMO || MV_CD > performance.now()) return; MV_CD = performance.now() + 2600; const v = tA(clave); grito(trd(Array.isArray(v) ? v[ri(v.length)] : v), 1100); if (gest) meviGesto(gest); }
+function mevivaDi(clave, gest) { if (BOT || DEMO || MV_CD > performance.now()) return false; MV_CD = performance.now() + 2600; const v = tA(clave); grito(trd(Array.isArray(v) ? v[ri(v.length)] : v), 1100); if (gest) meviGesto(gest); return true; }
 function mevivaPaso(S, left) {
   if (BOT || DEMO) return; const f = S.ctx.prog / S.ctx.meta;
-  if (!S.mv_m && f >= .5 && f < 1) { S.mv_m = true; mevivaDi('mv_mitad', 'saluda'); }
-  if (!S.mv_p && left <= 10 && left > 0 && f < 1) { S.mv_p = true; MV_CD = 0; mevivaDi('mv_prisa', 'invita'); }
+  if (!S.mv_m && f >= .5 && f < 1) { S.mv_m = mevivaDi('mv_mitad', 'saluda'); }
+  if (!S.mv_p && left <= 10 && left > 0 && f < 1) { MV_CD = 0; S.mv_p = mevivaDi('mv_prisa', 'invita'); }
 }
 function decoraSala(g, id) {
   if (id === 'rio' || id === 'galletas') {
