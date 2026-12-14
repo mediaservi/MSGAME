@@ -966,6 +966,32 @@
    "tipo": "exprJs",
    "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const A=j.amb||[]; const pj=A.find(a=>/pajaros/.test(a.f)&&a.desde<10); const ext=A.filter(a=>/selva|erupcion/.test(a.f)&&a.desde<100); const mal=[]; if(!pj||pj.hasta>30) mal.push('pájaros hasta '+(pj&&pj.hasta)); ext.forEach(a=>{ if(a.hasta>68) mal.push(a.f+' hasta '+a.hasta); }); return mal.length?mal.join(' | '):true;",
    "nivel": "bloquea"
+  },
+  {
+   "id": "VK-50c",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "en la cascada un sonido de cascada; FX de jungla previo a la cueva",
+   "tipo": "presente",
+   "archivos": [
+    "packs/onride/volcan/musica/musica.json"
+   ],
+   "patron": "amb-cascada\\.m4a[\\s\\S]*amb-jungla\\.m4a|amb-jungla\\.m4a[\\s\\S]*amb-cascada\\.m4a",
+   "min": 1,
+   "nivel": "bloquea"
+  },
+  {
+   "id": "VK-50d",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "los FX de cascada y jungla existen",
+   "tipo": "existe",
+   "archivos": [
+    "packs/onride/volcan/musica/amb-cascada.m4a",
+    "packs/onride/volcan/musica/amb-jungla.m4a",
+    "packs/onride/volcan/musica/fx-eco-puerta.m4a"
+   ],
+   "nivel": "bloquea"
   }
  ]
 }

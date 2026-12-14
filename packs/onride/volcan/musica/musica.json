@@ -20,7 +20,7 @@
    "f": "amb-selva.m4a",
    "dur": 47.5246,
    "desde": 0,
-   "hasta": 66.6,
+   "hasta": 38,
    "vol": 1.1
   },
   {
@@ -186,6 +186,30 @@
    "hasta": null,
    "vol": 1.0,
    "o": "buzón FX"
+  },
+  {
+   "lazo": [
+    0,
+    23.5
+   ],
+   "f": "amb-cascada.m4a",
+   "dur": 23.5,
+   "desde": 21,
+   "hasta": 40,
+   "vol": 1.0,
+   "o": "Josep 14-12 (nickype · waterfall-in-the-mountains)"
+  },
+  {
+   "lazo": [
+    0,
+    42.0
+   ],
+   "f": "amb-jungla.m4a",
+   "dur": 42.0,
+   "desde": 34,
+   "hasta": 66.6,
+   "vol": 0.55,
+   "o": "Josep 14-12 (freesound_community · jungle-mystic-ambient)"
   }
  ],
  "creditos": "Pixabay (licencia de contenido de Pixabay)",
@@ -352,6 +376,13 @@
    "dur": 15.073,
    "en": "lanza.b",
    "vol": 0.6
+  },
+  {
+   "f": "fx-eco-puerta.m4a",
+   "dur": 3.6,
+   "en": 66.0,
+   "vol": 1.0,
+   "o": "derivado del FX de jungla de Josep: último eco al cruzar la puerta de la cueva"
   }
  ],
  "tramos": [
@@ -402,24 +433,6 @@
    "inicio": 0,
    "t": "Happy Island Music (Rhythms of the Tides)",
    "a": "LP Studio"
-  }
- ],
- "pendiente_josep": [
-  {
-   "casilla": "cascada",
-   "f": "amb-cascada.m4a",
-   "desde": 22,
-   "hasta": 38,
-   "vol": 1.0,
-   "nota": "sonido de cascada de agua, a la IZQUIERDA (cascada cerca de t 25–36 s, s 140–200 m); sustituye a nada: no hay cascada de agua en la biblioteca (amb-lava-cascada es de lava)"
-  },
-  {
-   "casilla": "jungla",
-   "f": "amb-jungla.m4a",
-   "desde": 36,
-   "hasta": 66.6,
-   "vol": 1.0,
-   "nota": "FX tipo jungla previo a la entrada de la cueva; sustituye a amb-selva en ese tramo"
   }
  ]
 }

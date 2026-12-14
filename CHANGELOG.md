@@ -1,6 +1,7 @@
 # MSGAME · historial de cambios
 
-## v52.83
+## v52.85
+- VULKAN · los dos FX de Josep: cascada de agua (21–40 s, junto a la cascada de la izquierda) y jungla (34–66,6 s, previo a la cueva, relevando a la selva); al cruzar la puerta de la cueva, un último eco hecho con la propia jungla (66 s) y después nada del exterior. Créditos en CREDITOS.md.
 - VULKAN · sonido de la isla ordenado (Josep 14-12): los pájaros suenan solo hasta el tramo previo a la cascada (t 24 s); la selva y la erupción de fondo se cortan en la boca de la cueva (66,6 s) para que dentro no suene nada del exterior. Casillas preparadas en musica.json (`pendiente_josep`, el motor las ignora) para su FX de cascada (a la izquierda, t 22–38 s) y su FX de jungla (36–66,6 s). Regla VK-50b.
 
 ## v52.82
