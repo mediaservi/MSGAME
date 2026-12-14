@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.79 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.80 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.79)
+## Cambios de la versión actual (v52.80)
+- KRAZYGOLF (BETA). SIMULADOR: modo PUTTING con nueve greens de caídas (flechas que apuntan cuesta abajo, más largas y rojas cuanto más pendiente, y velocidad de green propia en cada uno); estadísticas de la ronda (calles, greens en regulación, putts y putts por hoyo, por jugador) con botón en la tarjeta; REPETICIÓN del último golpe a cámara lenta (botón o tecla R, cualquier toque la salta) y cámara lenta automática al embocar; menú de modos sin solapes en el móvil apaisado y textos propios en inglés y catalán (sin consultar traductores externos). KRAZY: un palo ridículo por hoyo (escobilla, baguette, matamoscas, flotador) además de la pelota absurda, cinco potenciadores que flotan sobre el campo y se gastan en el golpe siguiente (imán, fantasma, golpe doble, hoyo gigante y, con varios jugadores, travesura: mando al revés o palo cambiado al siguiente), con rótulo de palo y potenciador en pantalla.
 - MEVILAND (BETA): salas pulidas (cristales, río, galletas, montaña con fuegos), Mevi que reacciona a la partida y álbum de pegatinas guardado en el aparato.
 - HOLIDAY WORLD (BETA): vitrales pintados, sin rótulo duplicado en las puertas y la hechicera en el hall.
 - OnRide WILD WATERS (integración 13-12 de las pasadas de estación, barca, fauna, cueva y sonido, sobre main v52.76): fauna con menos animales, más lejanos y con idle perceptible, serpientes que nadan hacia la barca con cuerpo por loft (sin facetas), cocodrilos nuevos modelados por loft (~4-5k triángulos por instancia) y el del salto de cara, caseta de madera en la estación, orilla de rampa y montículos de salida, árboles apoyados en el suelo; barca con interior de tablones y cuadernas, panel de proa nítido y timón rediseñado con consola (GLB regenerado con `wildwaters-p3-glb.py` y después `wildwaters-quita-postes.py`); estación con cuerdas trenzadas (también en VULKAN y MADMINE), canal a nivel de agua, rampa de varada y precalentado; mapa del tesoro en tablón con la ruta de la atracción y la X en el tesoro; cueva pirata con esqueletos y capitán que se baten en duelo, kraken amenazante (sin el pulpo amable), sin pop-in en la salida (con plantas y rocas apoyadas en la vaguada de la boca) y sin los postes delanteros del toldo que tapaban el encuadre; sonido: raíles de VULKAN, cadena de MADMINE, chapuzón y cañonazos con la explosión de VULKAN; primera fila por defecto en todos los viajes (ojos más altos y adelantados por vehículo, `INFO[id].ojo`) y segunda fila opcional con selector en WILD WATERS (0,85 m) y MEVI SKY (0,76 m); CYBERTRIP y HOLIDAY WORLD sin segunda fila a propósito.

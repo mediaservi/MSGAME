@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.80
+- KRAZYGOLF (BETA). SIMULADOR: modo PUTTING con nueve greens de caídas (flechas que apuntan cuesta abajo, más largas y rojas cuanto más pendiente, y velocidad de green propia en cada uno); estadísticas de la ronda (calles, greens en regulación, putts y putts por hoyo, por jugador) con botón en la tarjeta; REPETICIÓN del último golpe a cámara lenta (botón o tecla R, cualquier toque la salta) y cámara lenta automática al embocar; menú de modos sin solapes en el móvil apaisado y textos propios en inglés y catalán (sin consultar traductores externos). KRAZY: un palo ridículo por hoyo (escobilla, baguette, matamoscas, flotador) además de la pelota absurda, cinco potenciadores que flotan sobre el campo y se gastan en el golpe siguiente (imán, fantasma, golpe doble, hoyo gigante y, con varios jugadores, travesura: mando al revés o palo cambiado al siguiente), con rótulo de palo y potenciador en pantalla.
+
 ## v52.79
 - MEVILAND (BETA): cueva de cristales pulida (cristales lisos de torno, rocas redondeadas, suelo brillante, estalactitas y cristales menores que respiran, sin facetas); RÍO y GALLETAS con bosque de piruletas, casitas de pan de jengibre y montículos de gominolas; fuegos artificiales sobre la montaña rusa; Mevi viva (aviso a la mitad, a los diez últimos segundos, en las rachas y ánimo tras un fallo, en es/en/ca); álbum de pegatinas (una por sala superada, 12 en total, guardado en el aparato y mostrado en la pantalla final con las nuevas marcadas).
 
