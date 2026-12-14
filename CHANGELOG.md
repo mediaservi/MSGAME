@@ -1,6 +1,9 @@
 # MSGAME · historial de cambios
 
 
+## v53.16
+- VULKAN (BETA) · cascada más corta (19 s → 9 s) y más baja (−14 → −21,5 LUFS).
+
 ## v53.14
 - Sala 3D · monitor: regrabados 12 clips con juego real en acción (sin menú, carga ni cuenta atrás «GO!»): PALOTERAPIA ZOMBIES/DISCO/HALLOWEEN/SPORTS, PUNTERÍA ALPINE/GALAXY/WARFRONT/ZOMBIELAND, MEVILAND, WONDERWALK (ya no es la foto del castillo), HOLIDAY WORLD y KRAZYGOLF; 512×384, 20 fps, 7 s, sin audio.
 
