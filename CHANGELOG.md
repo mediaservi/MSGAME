@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.83
+- VULKAN · sonido de la isla ordenado (Josep 14-12): los pájaros suenan solo hasta el tramo previo a la cascada (t 24 s); la selva y la erupción de fondo se cortan en la boca de la cueva (66,6 s) para que dentro no suene nada del exterior. Casillas preparadas en musica.json (`pendiente_josep`, el motor las ignora) para su FX de cascada (a la izquierda, t 22–38 s) y su FX de jungla (36–66,6 s). Regla VK-50b.
+
 ## v52.82
 - OnRide (común, todos los viajes con música): la música suena desde que entras en la estación, antes de salir. El motor ya no se suspende mientras el viaje espera parado en la estación (`tic()`: la pausa solo cuenta pasado el primer medio segundo); antes no sonaba nada hasta salir. Regla VK-27c.
 
