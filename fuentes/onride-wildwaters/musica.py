@@ -5,9 +5,9 @@ Los tiempos salen del propio viaje: en la consola de borradores/_pv.html (o de o
 Si cambia RUTA en borradores/onride-wildwaters.js, copiar aquí los nuevos y volver a ejecutar:  python3 fuentes/onride-wildwaters/musica.py
 Los audios los monta fuentes/onride-musica/monta.py (temas y ambientes) y salen de la biblioteca común (barca, loros, explosión: ver CREDITOS-MUSICA.md)."""
 import json, os
-T = {"rampa": 19.2, "rio": 20.4, "idolo": 40.9, "cocodrilos": 55.3, "cadena": 61.7, "cima": 87.4, "copas": 89.8, "rapidos": 103.3, "borde": 119.6, "caida": 122.5,
-     "chapuzon": 128.3, "laguna": 130.7, "bahia": 142.5, "galeon": 147.9, "boca": 172.9, "tesoro": 183.0, "kraken": 194.8, "salida": 212.0, "velo": 215.1, "llegada": 224.9, "dur": 232.3}
-CANON = [round(145.4 + d, 1) for d in (-1.0, .7, 2.3, 3.9, 5.5, 7.4)]   # tK(27,05) + los seis disparos del galeón (onride-wildwaters-escenas.js)
+T = {"rampa": 19.2, "rio": 20.4, "idolo": 40.9, "cocodrilos": 55.3, "cadena": 61.7, "cima": 88.3, "copas": 90.6, "rapidos": 104.2, "borde": 120.6, "caida": 123.6,
+     "chapuzon": 127.6, "laguna": 129.6, "bahia": 142.0, "galeon": 147.4, "boca": 172.5, "tesoro": 182.6, "kraken": 194.4, "salida": 211.6, "velo": 214.7, "llegada": 224.5, "dur": 231.8}   # v53.4 · pasada 6: la gran cascada de 48 m (M.tiempos())
+CANON = [round(145.0 + d, 1) for d in (-1.0, .7, 2.3, 3.9, 5.5, 7.4)]   # tK(27,05) + los seis disparos del galeón (onride-wildwaters-escenas.js)
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../packs/onride/wildwaters/musica')
 amb = lambda f, dur, desde, hasta, vol, lazo=None: {"lazo": lazo or [0, dur], "f": f, "dur": dur, "desde": desde, "hasta": hasta, "vol": vol}
 j = {
