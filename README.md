@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.95 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.96 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,19 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.95)
+## Cambios de la versión actual (v53.1)
+- Sala 3D · voz de Mevi: regrabadas las 7 frases que Josep marcó mal (Al-pine, EK CHUÁ, ZÓMBILAND, «Sity Ràner»); textos catalanes nuevos de MADMINE («Atreveix-te i baixa a la MINA BOJA!») y HOLIDAY WORLD («Endinsa't al Món de les Festivitats i aprèn el seu origen.»). Josep las oyó y dio todas por buenas.
+
+## (v53.00)
+- Sala 3D · el cartucho que Mevi recomienda se pinta siempre entero por delante de la mesa y el monitor (antes, con Mevi asomada detrás de la mesa, al subir a lo alto del monitor un trozo quedaba delante y otro detrás).
+
+## (v52.98)
+- Sala 3D · voz de Mevi (la de la sala, Clipchamp «Xiaoyou», tono alto) para las 24 recomendaciones nuevas, en español, inglés y catalán (72 audios, mp3 mono 24 kHz, −16 LUFS). Las frases 2 (RUNAS) y 11 en catalán están pendientes de que Josep las oiga.
+
+## (v52.96)
+- VULKAN (BETA) · los músicos de la estación (ukelele e ipu) agarran el instrumento por encima, sin que brazo ni mano lo atraviesen; caras de bailarines y músicos sin manchas pálidas.
+
+## (v52.95)
 - Sala 3D: fuera el brazo suelto que señalaba una caja de la estantería al otro lado de Mevi (mal hecho y sin unir a ella). Cuando Mevi recomienda, el juego aparece junto a ella con el efecto de píxeles y, al terminar, vuelve a su sitio en la estantería.
 
 ## (v52.86)

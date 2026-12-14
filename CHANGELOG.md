@@ -1,6 +1,18 @@
 # MSGAME · historial de cambios
 
 
+## v53.1
+- Sala 3D · voz de Mevi: regrabadas las 7 frases que Josep marcó mal (Al-pine, EK CHUÁ, ZÓMBILAND, «Sity Ràner»); textos catalanes nuevos de MADMINE («Atreveix-te i baixa a la MINA BOJA!») y HOLIDAY WORLD («Endinsa't al Món de les Festivitats i aprèn el seu origen.»). Josep las oyó y dio todas por buenas.
+
+## v53.00
+- Sala 3D · el cartucho que Mevi recomienda se pinta siempre entero por delante de la mesa y el monitor (antes, con Mevi asomada detrás de la mesa, al subir a lo alto del monitor un trozo quedaba delante y otro detrás).
+
+## v52.98
+- Sala 3D · voz de Mevi (la de la sala, Clipchamp «Xiaoyou», tono alto) para las 24 recomendaciones nuevas, en español, inglés y catalán (72 audios, mp3 mono 24 kHz, −16 LUFS). Las frases 2 (RUNAS) y 11 en catalán están pendientes de que Josep las oiga.
+
+## v52.96
+- VULKAN (BETA) · manos de los músicos sobre el instrumento y caras sin manchas.
+
 ## v52.95
 - MADMINE (BETA): cristales y setas rehechos al estilo suave del cartel (prismas hexagonales con normales suavizadas y brillo; setas de pie panzudo y sombrero redondo de 28 lados). Cactus recortados para el presupuesto de gafas: ~37 k triángulos y 4 llamadas.
 ## v52.94
