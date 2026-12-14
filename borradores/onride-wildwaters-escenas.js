@@ -827,14 +827,14 @@ window.ORWILD_ESCENAS = function (c) {
      Coreografía 1 (susto): sale de la orilla derecha con la cabeza al ras del agua, nada ondulando hacia la proa con estela en V y espuma, y a ~2 s de cruzarse se ALZA en S (cuello vertical de ~1 m, cabeza inclinada hacia el pasajero),
      abre la boca con siseo, la lengua a ráfagas, hace una finta de ataque hacia la barca sin entrar nunca en el gálibo (la cabeza queda a ≥ 1,7 m del eje) y se hunde tras pasar la barca.
      Coreografía 2: más tranquila; nada en paralelo a 2,2 m, se alza a medias, mira al pasajero y se sumerge. */
-  { const S = 20, LL = 4.4, SG = 1, UVL = 1.07, ESC = 1.25, tmp = V3(0, 0, 0), tmp2 = V3(0, 0, 0), qt = new T.Quaternion(), mb = new T.Matrix4(), ax = V3(0, 0, 0), ay = V3(0, 0, 0), az = V3(0, 0, 0);
+  { const S = 20, LL = 4.4, SG = 1, UVL = 1.07, ESC = 1.6, tmp = V3(0, 0, 0), tmp2 = V3(0, 0, 0), qt = new T.Quaternion(), mb = new T.Matrix4(), ax = V3(0, 0, 0), ay = V3(0, 0, 0), az = V3(0, 0, 0);
     /* ---- piel ---- (u = vuelta al cuerpo: lomo en .25, vientre en .75; v = a lo largo, 1,07 m por vuelta de textura) */
     const tPiel = c.lienzo(T, 512, 512, (x, w, h) => { const r = c.semilla(7771);
       for (let i = 0; i < w; i++) { const an = i / w * TAU, sy = Math.sin(an), f = ss(.1, 1, Math.max(0, sy)), ven = ss(-.2, -.6, sy), A0 = [138, 104, 36], B0 = [200, 158, 66], V0 = [238, 222, 172];
         const col = [0, 1, 2].map(k => mz(mz(B0[k], A0[k], f), V0[k], ven)); x.fillStyle = 'rgb(' + col.map(Math.round) + ')'; x.fillRect(i, 0, 1, h); }
       const el = (cx, cy, rw, rh, f, s, lw) => { for (const dx of [-512, 0, 512]) for (const dy of [-512, 0, 512]) { x.beginPath(); x.ellipse(cx + dx, cy + dy, rw, rh, 0, 0, TAU); if (f) { x.fillStyle = f; x.fill(); } if (s) { x.strokeStyle = s; x.lineWidth = lw; x.stroke(); } } };
       for (let k = 0; k < 2; k++) { const y = k * 256 + 70;   /* sillas del lomo con filete amarillo y las manchas altas de los flancos, desfasadas */
-        el(128, y, 50, 74, '#4a2a12', '#e6c25a', 3.5); el(128, y, 33, 52, '#6b3d18'); el(128, y, 14, 24, '#8a5524');
+        el(128, y, 50, 74, '#8a5a26', '#e6c25a', 3.5); el(128, y, 33, 52, '#a8742e'); el(128, y, 14, 24, '#c48f3c');
         for (const cx of [30, 226]) { el(cx, y + 128, 20, 38, '#563016', '#d9b04c', 2.5); el(cx, y + 128, 8, 16, '#caa04a'); }
         for (const cx of [4, 252, 380, 444]) el(cx, y + 64, 9, 18, 'rgba(70,40,16,.55)'); }
       x.strokeStyle = 'rgba(120,90,40,.28)'; x.lineWidth = 1; for (let y = 4; y < h; y += 8) { x.beginPath(); x.moveTo(300, y); x.lineTo(470, y); x.stroke(); }   /* placas del vientre */
@@ -866,12 +866,13 @@ window.ORWILD_ESCENAS = function (c) {
       [new T.ConeGeometry(.005, .035, 5), CRE, en3(-.05, -.026, .24, Math.PI, 0, 0)], [new T.ConeGeometry(.005, .035, 5), CRE, en3(.05, -.026, .24, Math.PI, 0, 0)]]);
     const gLen = une([[new T.CylinderGeometry(.0042, .0034, .3, 5), LENG, en3(0, 0, .15, Math.PI / 2)], [new T.CylinderGeometry(.0028, .0016, .075, 4), LENG, en3(-.016, 0, .335, Math.PI / 2, -.38)], [new T.CylinderGeometry(.0028, .0016, .075, 4), LENG, en3(.016, 0, .335, Math.PI / 2, .38)]]);
     const mDet = c.objeto({ vcol: 1, lados: 1, brillo: 1.5 });
-    const SP = [{ kc: 5.2, rear: .92, lunge: .34, boca: 1, latEnd: 1.85, ph: 0, dur: 8.2 }, { kc: 7.4, rear: .55, lunge: 0, boca: .45, latEnd: 2.1, ph: 2.3, dur: 8.2 }];
+    /* v53.5 · P7 · UN solo encuentro, el estelar (Josep: «demasiadas serpientes y mal hechas»): la segunda, pequeña y lejana, se retira. Más grande, más cerca de la proa. */
+    const SP = [{ kc: 5.2, rear: 1, lunge: .5, boca: 1, latEnd: 1.55, ph: 0, dur: 8.6 }];
     SP.forEach((cf, qi) => { const sc = sK(cf.kc), tp = tK(cf.kc), vB = (sK(cf.kc + .15) - sK(cf.kc - .15)) / (tK(cf.kc + .15) - tK(cf.kc - .15)), lat0 = SG * Math.min(R.ancho[R.iDe(sc)] * .92, 6.2), ts = tp - cf.dur, te = tp + 1.05, ph = cf.ph;
       const P = new Float32Array(base.P0.length), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('color', new T.BufferAttribute(base.C0, 3)); g.setAttribute('uv', new T.BufferAttribute(base.U0, 2)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(base.ix);
       const e0 = R.en(sc, 0, 0, tmp); g.boundingSphere = new T.Sphere(new T.Vector3(e0.x, 0, e0.z), 60); geos.push(g);
       const m = new T.Mesh(g, mPiel), hd = new T.Group(), dt0 = new T.Mesh(gCab, mDet), jaw = new T.Group(), jm = new T.Mesh(gMand, mDet), fg = new T.Mesh(gColm, mDet), tg = new T.Mesh(gLen, mDet);
-      hd.scale.setScalar(ESC); jaw.position.set(0, -.03, .02); jm.position.set(0, 0, 0); jaw.add(jm); fg.position.set(0, 0, 0); tg.position.set(0, -.026, .3); hd.add(dt0, jaw, fg, tg);
+      hd.scale.set(ESC * .94, ESC * .88, ESC * 1.32);   /* cabeza más larga y baja: hocico de víbora */ jaw.position.set(0, -.03, .02); jm.position.set(0, 0, 0); jaw.add(jm); fg.position.set(0, 0, 0); tg.position.set(0, -.026, .3); hd.add(dt0, jaw, fg, tg);
       [m, dt0, jm, fg, tg].forEach(o => { o.frustumCulled = false; }); if (window.ORDEBUG) (window.SERP = window.SERP || [])[qi] = hd; m.visible = hd.visible = false; W.add(m, hd);
       const bs = new Float32Array(NR), bl = new Float32Array(NR), by = new Float32Array(NR), ph0 = new Float32Array(NR), cs = new Float32Array(NR), yc = new Float32Array(NR);
       let emerg = 0, hund = 0, wk = 0, sw = 0;
@@ -883,7 +884,7 @@ window.ORWILD_ESCENAS = function (c) {
         if (!emerg && t > ts + .3) { emerg = 1; R.en(sc + sH, lH, 0, tmp); v1.set(tmp.x, .03, tmp.z); c.salpica(v1, .5, 8); } if (!hund && t > tp + .1) { hund = 1; R.en(sc + sH, lH, 0, tmp); v1.set(tmp.x, .03, tmp.z); c.salpica(v1, .9, 14); }
         /* hacia dónde mira: hacia donde nada y, al acercarse, hacia el pasajero */
         let vs = dsH, vl = dlH, hn = Math.hypot(vs, vl) || 1; vs /= hn; vl /= hn; let ts2 = bo - sH, tl2 = -lH; hn = Math.hypot(ts2, tl2) || 1; ts2 /= hn; tl2 /= hn; const wt = ss(tp - 4.2, tp - 2.2, t); let hs = mz(vs, ts2, wt), hl = mz(vl, tl2, wt); hn = Math.hypot(hs, hl) || 1; hs /= hn; hl /= hn;
-        const B1s = .36, B1l = .93 * SG; let ps = sH, pl = lH;
+        const B1s = .36, B1l = .93 * SG; let ps = sH, pl = lH, psx = 1, psz = 0;
         for (let a = 0; a < NR; a++) { const A = Aa[a], dA = a ? A - Aa[a - 1] : 0, f = ss(.15, 1.6, A);
           const phi = rear * (-.14 * (1 - ss(0, .4, A)) + 1.5 * ss(.46, 1.05, A) * (1 - ss(1.6, 3.0, A)));   /* ángulo de elevación del tramo (cuello en S al alzarse) */
           ph0[a] = phi; let ds = mz(-hs, B1s, f), dl = mz(-hl, B1l, f); const dn = Math.hypot(ds, dl) || 1; ds /= dn; dl /= dn; if (a) { const k = Math.cos(phi) * dA; ps += ds * k; pl += dl * k; }
@@ -891,7 +892,7 @@ window.ORWILD_ESCENAS = function (c) {
         yc[NR - 1] = 0; for (let a = NR - 2; a >= 0; a--) yc[a] = yc[a + 1] + Math.sin(.5 * (ph0[a] + ph0[a + 1])) * (Aa[a + 1] - Aa[a]);
         for (let a = 0; a < NR; a++) { const A = Aa[a]; by[a] = .02 + .09 * (1 - ss(0, 1, A)) * (1 - rear) + yc[a] + .035 * Math.sin(3.8 * A - 3.4 * tr + ph) * ss(.35, 1.2, A) * (1 - rear) - (1 - up) * .5 - ss(LL - 1.5, LL, A) * .14 - dive * (.95 + .4 * A / LL); }
         for (let a = 0; a < NR; a++) { const a0 = Math.max(0, a - 1), a1 = Math.min(NR - 1, a + 1); let tx = bs[a1] - bs[a0], ty = by[a1] - by[a0], tz = bl[a1] - bl[a0]; const tn = Math.hypot(tx, ty, tz) || 1; tx /= tn; ty /= tn; tz /= tn;
-          let sx = tz, sz = -tx; const sn = Math.hypot(sx, sz); if (sn < .02) { sx = 1; sz = 0; } else { sx /= sn; sz /= sn; }
+          let sx = tz, sz = -tx; const sn = Math.hypot(sx, sz); if (sn < .12) { if (a) { sx = psx; sz = psz; } else { sx = 1; sz = 0; } } else { sx /= sn; sz /= sn; } psx = sx; psz = sz;   /* v53.5 · P7 · el marco no salta al ponerse vertical el cuello (era el «agujero oscuro» del lomo) */
           const ux = ty * sz, uy = tz * sx - tx * sz, uz = -ty * sx, pr = prof(Aa[a]);
           for (let b = 0; b < NV; b++) { const an = b / S * TAU, cx2 = Math.cos(an) * pr[0], sy2 = Math.sin(an) * pr[1] * (Math.sin(an) < 0 ? .86 : 1 + .05 * Math.pow(Math.sin(an), 6)), o = (a * NV + b) * 3; P[o] = bs[a] + sx * cx2 + ux * sy2; P[o + 1] = by[a] + uy * sy2; P[o + 2] = bl[a] + sz * cx2 + uz * sy2; }
           if (a === IH) { ax.set(-sx, 0, -sz); ay.set(ux, uy, uz); az.set(-tx, -ty, -tz); } }
@@ -900,9 +901,9 @@ window.ORWILD_ESCENAS = function (c) {
         mb.makeBasis(ax, ay, az); hd.quaternion.setFromRotationMatrix(mb); hd.position.set(bs[IH], by[IH], bl[IH]);
         const mo = cf.boca * ss(tp - 2.0, tp - 1.4, t) * (1 - ss(tp - .15, tp + .45, t)) * (.85 + .15 * Math.sin(tr * 11 + ph)), fl = (tr * 2.3 + ph * .17) % 1, ex = fl < .3 ? Math.sin(fl / .3 * Math.PI) : (mo > .1 && fl > .5 && fl < .75 ? Math.sin((fl - .5) / .25 * Math.PI) : 0);
         jaw.rotation.x = .42 * mo; fg.visible = mo > .12; fg.scale.y = Math.min(1, mo * 2.2); tg.visible = ex > .04; tg.scale.set(1, 1, .05 + .95 * ex); tg.rotation.y = Math.sin(tr * 38) * .2 * ex; tg.rotation.x = -.08 * mo;
-        if (dt > 0 && !dive) { wk += dt; if (wk > .06) { wk = 0; for (let a = 0; a < NR; a += 12) { if (by[a] > .5) continue; v1.set(bs[a] + (Math.random() - .5) * .12, .03, bl[a] + (Math.random() - .5) * .12); v2.set((Math.random() - .5) * .25, 0, (Math.random() - .5) * .25); c.PAR.emite({ p: v1, w: v2, d: 1.4, g: 0, r0: .08 + a * .0007, r1: .36 + a * .002, c: c.BLANCO, a: .3, fr: .25 }); }
+        if (dt > 0 && !dive) { wk += dt; if (wk > .06) { wk = 0; for (let a = 0; a < NR; a += 7) { if (by[a] > .5) continue; v1.set(bs[a] + (Math.random() - .5) * .12, .03, bl[a] + (Math.random() - .5) * .12); v2.set((Math.random() - .5) * .25, 0, (Math.random() - .5) * .25); c.PAR.emite({ p: v1, w: v2, d: 1.4, g: 0, r0: .08 + a * .0007, r1: .36 + a * .002, c: c.BLANCO, a: .3, fr: .25 }); }
             /* ola de proa: dos penachos a los lados de la cabeza que se abren en V */
-            for (const sg of [-1, 1]) { v1.set(bs[3] + ax.x * sg * .16, .03, bl[3] + ax.z * sg * .16); v2.set(ax.x * sg * .5 + az.x * .3, 0, ax.z * sg * .5 + az.z * .3); c.PAR.emite({ p: v1, w: v2, d: 1.1, g: 0, r0: .06, r1: .3, c: c.BLANCO, a: .34, fr: .3 }); } } } }); }); }
+            for (const sg of [-1, 1]) { v1.set(bs[3] + ax.x * sg * .16, .03, bl[3] + ax.z * sg * .16); v2.set(ax.x * sg * .5 + az.x * .3, 0, ax.z * sg * .5 + az.z * .3); c.PAR.emite({ p: v1, w: v2, d: 1.1, g: 0, r0: .08, r1: .5, c: c.BLANCO, a: .5, fr: .3 }); } } } }); }); }
 
   /* ---------------------------------------------- ruinas y cadena ---------------------------------------------- */
   { /* la puerta: dos pilares y un dintel con cara */

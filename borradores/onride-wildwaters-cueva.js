@@ -14,7 +14,7 @@ window.ORWILD_CUEVA = function (c, X) {
   const ANI = X.ANI, REI = X.REI, enI = X.enI, fuego = X.fuego, emi = X.emi, mMadC = X.mMadC, mColC = X.mColC, mOroC = X.mOroC, mira2 = X.mira2, grupo = X.grupo;
   const rnd = c.semilla(53090), rr = (a, b) => a + (b - a) * rnd();
   const v1 = V3(0, 0, 0), v2 = V3(0, 0, 0), q1 = new T.Quaternion(), q2 = new T.Quaternion(), q3 = new T.Quaternion(), eu = new T.Euler();
-  const RES = [], GRUPOS = [], DBG = { muelles: {} }; if (window.ORDEBUG || /[?&]cdbg/.test(location.search)) window.ORWILD_CUEVA_DBG = DBG;   /* RES = reservas [x, z, radio] donde no crecen estalagmitas; GRUPOS = lo que se compila de antemano */
+  const SKP = [], SKI = [], RES = [], GRUPOS = [], DBG = { muelles: {} }; if (window.ORDEBUG || /[?&]cdbg/.test(location.search)) window.ORWILD_CUEVA_DBG = DBG;   /* RES = reservas [x, z, radio] donde no crecen estalagmitas; GRUPOS = lo que se compila de antemano */
   const P = (g, col, x, y, z, rx, ry, rz, e, ey, ez) => [g, Array.isArray(col) ? new T.Color(col[0], col[1], col[2]) : col, o => { o.position.set(x || 0, y || 0, z || 0); o.rotation.set(rx || 0, ry || 0, rz || 0); o.scale.set(e || 1, ey || e || 1, ez || e || 1); }];
   const malla = (L, mate, G, uv) => { const g = c.fusion(T, K, L, uv); geos.push(g); const m = new T.Mesh(g, mate); m.frustumCulled = false; if (G) G.add(m); return m; };
   const cil = (r1, r2, h, s) => new T.CylinderGeometry(r1, r2, h, s || 8), caja = (w, h, d) => new T.BoxGeometry(w, h, d), esf = (r, sx, sy, sz, s) => { const g = new T.SphereGeometry(r, s || 8, Math.max(4, Math.round((s || 8) * .7))); g.scale(sx || 1, sy || sx || 1, sz || sx || 1); return g; };
@@ -91,7 +91,8 @@ window.ORWILD_CUEVA = function (c, X) {
   /* A · la guardia (antes del pecio, a la derecha): barriles, un esqueleto de guardia sentado y un cañón apuntando a la vía */
   { const U = muelle('guardia', 31.05, 5.6, 4.0, 3.6, { alto: 3.4 });
     U.Lm.push(...barril(1.15, .0, -.9, 1.1), ...barril(.72, .0, -1.3, .95), ...barril(-1.3, .0, -1.1, 1.1), ...cofre(1.2, 0, .9, -.7, false));
-    U.Lc.push(...canon(-1.1, 0, .5, .25), ...mueve(hueso(), .9, .06, .9, .6), ...mueve(calavera(), .6, .17, 1.3, 2.6, .27));
+    U.Lc.push(...canon(-1.1, 0, .5, .25), ...mueve(hueso(), .9, .06, .9, .6));
+    SKP.push(['guardia', .6, .15, 1.3, 2.6, .3, 0]);   /* v53.5 · P7 · las calaveras vienen de calavera-zombie.glb (la de ZOMBIELAND) y se colocan en calaveras() */
     cierra(U); }
 
   /* B · el duelo (a la derecha, entre dos montones de oro): tablado ancho, dos cañones, cofre con oro y la bandera */
@@ -106,7 +107,8 @@ window.ORWILD_CUEVA = function (c, X) {
   { const U = muelle('capitan', 31.95, -6.2, 4.4, 4.0, { alto: 3.6, farol: [1.5, 3.0, -1.6] });
     U.Lm.push(...cofre(-1.7, 0, -.9, .4, true), ...cofre(1.5, 0, -.9, -.3, false), ...barril(-1.0, 0, 1.5, 1.0));
     U.Lm.push(P(caja(1.5, .5, .9), MAD, 0, .25, -.8), P(caja(1.5, .9, .12), MAD2, 0, .95, -1.28), P(caja(.14, .5, .14), MAD2, -.7, .75, -1.25), P(caja(.14, .5, .14), MAD2, .7, .75, -1.25));
-    U.Lc.push(P(caja(1.6, .06, .98), HIERRO, 0, .5, -.8), ...mueve(calavera(), 1.5, .66, -.7, 2.8, .27));
+    U.Lc.push(P(caja(1.6, .06, .98), HIERRO, 0, .5, -.8));
+    SKP.push(['capitan', 1.5, .69, -.7, 2.8, .3, 0]);
     cierra(U);
     malla([P(esf(.55, 1, .4, .8, 9), 0xffffff, -1.7, .28, -.9), P(esf(.45, 1, .4, 1, 8), 0xffffff, 0, .55, .6), P(esf(.3, 1, .4, 1, 8), 0xffffff, .4, .5, .7)], mOroC, U.G);
     /* velas sobre las calaveras y el cofre */
@@ -133,7 +135,7 @@ window.ORWILD_CUEVA = function (c, X) {
   const mWeb = c.objeto({ tex: tWeb, recorte: 1, tinte: [1.5, 1.55, 1.6], lados: 1, cueva: 1, brillo: .1 });
   { const LF = [], LB = [];
     /* mástil con bandera en el poste de cada muelle; el paño sale hacia un lado */
-    [['guardia', -1, 3.4], ['duelo', 1, 3.8], ['capitan', 1, 3.6]].forEach(a => { const U = MU[a[0]], x = a[1] * (U.w / 2 - .12), z = -U.d / 2 + .2; U.Lm.push(P(cil(.05, .06, 1.5, 6), MAD2, x, a[2] + .7, z)); const g = new T.PlaneGeometry(1.5, .95, 6, 3); g.translate(.75, -.475, 0); const p = U.mundo(x, z); LF.push(P(g, [1, 1, 1], p.x, .55 + a[2] + 1.35, p.z, 0, U.ry - a[1] * Math.PI / 2, 0)); });
+    [['guardia', -1, 3.4], ['duelo', 1, 3.8], ['capitan', 1, 3.6]].forEach(a => { const U = MU[a[0]], x = a[1] * (U.w / 2 - .12), z = -U.d / 2 + .2; U.Lm.push(P(cil(.05, .06, 1.5, 6), MAD2, x, a[2] + .7, z)); SKP.push([a[0], x, a[2] + 1.62, z, (a[1] > 0 ? -.5 : .5), .34, 0]); const g = new T.PlaneGeometry(1.5, .95, 6, 3); g.translate(.75, -.475, 0); const p = U.mundo(x, z); LF.push(P(g, [1, 1, 1], p.x, .55 + a[2] + 1.35, p.z, 0, U.ry - a[1] * Math.PI / 2, 0)); });
     /* banderolas verticales colgadas del techo: entrada, tesoro y salida del tesoro */
     [[30.9, 4.6, 0], [32.0, -3.8, .3], [33.6, 4.2, 0]].forEach(a => { const i = R.iDe(sK(a[0])), o = enI(i, a[1], 0), g = new T.PlaneGeometry(1.4, 3.0, 4, 8); g.translate(.7, -1.5, 0); const yT = 1.3 + R.RH[i] * Math.sqrt(Math.max(0, 1 - Math.pow(a[1] / R.RW[i], 2))) * .86; LF.push(P(g, [1, 1, 1], o.x, yT - .2, o.z, 0, mira2(o, R.P[i]) + Math.PI / 2 + a[2], 0)); });
     const i0 = R.iDe(sK(32)), mF = new T.Mesh(c.fusion(T, K, LF, true), mFla); geos.push(mF.geometry); mF.frustumCulled = false; c.pon(mF, R.P[i0].x, R.P[i0].z, 90, 1); GRUPOS.push(mF);
@@ -143,14 +145,15 @@ window.ORWILD_CUEVA = function (c, X) {
     const mw = new T.Mesh(c.fusion(T, K, LB, true), mWeb); geos.push(mw.geometry); mw.frustumCulled = false; c.pon(mw, R.P[i0].x, R.P[i0].z, 90, 1); GRUPOS.push(mw); }
 
   /* huesos y calaveras por los muelles y a los pies del ídolo (una malla instanciada de cada) */
-  const gCal = c.fusion(T, K, calavera(BLANCO, 7)), gHue = c.fusion(T, K, hueso()); geos.push(gCal, gHue);
+  const gHue = c.fusion(T, K, hueso()); geos.push(gHue);
   { const LC = [], LH = [], enM = (U, lx, lz, y) => { const p = U.mundo(lx, lz); return [p.x, .55 + y, p.z, rnd() * TAU, rnd()]; };
     [['guardia', 5], ['duelo', 7], ['capitan', 5]].forEach(a => { const U = MU[a[0]]; for (let j = 0; j < a[1]; j++) { const lx = rr(-U.w / 2 + .3, U.w / 2 - .3), lz = rr(-U.d / 2 + .6, U.d / 2 - .5); if (j < 2) LC.push(enM(U, lx, lz, .05 + .12)); LH.push(enM(U, lx, lz, .08)); LH.push(enM(U, rr(-U.w / 2, U.w / 2), rr(-U.d / 2, U.d / 2 - .5), .08)); } });
-    c.siembra(LC, gCal, mColC, o => ({ e: .2 + o[4] * .08, dy: 0 }), null, 1); c.siembra(LH, gHue, mColC, o => ({ e: .9 + o[4] * .5, rz: 0 }), null, 1); }
+    SKI.LC = LC; c.siembra(LH, gHue, mColC, o => ({ e: .9 + o[4] * .5, rz: 0 }), null, 1); }
 
   /* ============================================================ el ídolo: una calavera de roca con sombrero de capitán y sables cruzados (donde estaba el mono de oro) ============================================================ */
   function idolo(x, z, ry) { const G = grupo(x, .9, z, ry, 10, 1), L = [P(caja(3.2, .9, 2.8), 0x59564e, 0, -.35, 0), P(caja(2.6, .7, 2.3), 0x6a665c, 0, .35, 0)];
-    L.push(...mueve(calavera(0xcfc8b2, 10), 0, 2.2, 0, 0, 1.5), ...mueve(tricornio(0x1a1a22), 0, 3.55, 0, 0, 2.1));
+    SKI.push({ G, x: 0, y: 2.2, z: 0, s: 1.5 });   /* el cráneo (GLB) llega en calaveras() */
+    L.push(...mueve(tricornio(0x1a1a22), 0, 3.55, 0, 0, 2.1));
     [-1, 1].forEach(s => { const sb = sable(2.2).map(p => { const f = p[2]; return [p[0], p[1], o => { f(o); o.quaternion.premultiply(qy.setFromAxisAngle(V3(0, 0, 1), s * .75)); o.position.applyAxisAngle(V3(0, 0, 1), s * .75); o.position.y += 1.1; o.position.z += -.7; }]; }); L.push(...sb); });
     malla(L, mColC, G); GRUPOS.push(G);
     /* ojos de rubí que alumbran */
@@ -160,8 +163,43 @@ window.ORWILD_CUEVA = function (c, X) {
   const Q = c.q || '';   /* el mismo ?v= que el motor: un solo número de versión */
   let fin = false;       /* se pone al quitar el viaje: lo que llegue tarde se descarta */
   const CARGA = new Promise(ok => { const ini = () => { try { const L = new T.GLTFLoader(); if (window.MeshoptDecoder && L.setMeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); const gl = u => new Promise(r => L.load(c.raiz + u + Q, r, undefined, e => { console.warn('WILD WATERS · cueva: falta', u); r(null); }));
-      Promise.all([gl('packs/onride/holidayworld/personajes.glb'), gl('packs/modelos/a3D-herrero-lite.glb'), gl('packs/wonderwalk/mixamo-clips.glb')]).then(ok); } catch (e) { console.warn('WILD WATERS · cueva', e); ok(null); } };
+      Promise.all([gl('packs/onride/holidayworld/personajes.glb'), gl('packs/modelos/a3D-herrero-lite.glb'), gl('packs/wonderwalk/mixamo-clips.glb'), gl('packs/onride/wildwaters/modelos/calavera-zombie.glb?v=p7a')]).then(ok); } catch (e) { console.warn('WILD WATERS · cueva', e); ok(null); } };
     if (window.MeshoptDecoder) ini(); else { const s = document.createElement('script'); s.src = c.raiz + 'lib/meshopt.js' + Q; s.onload = ini; s.onerror = () => ok(null); document.head.appendChild(s); } });
+
+
+  /* ============================================================ v53.5 · P7 · LA CALAVERA DE LOS ZOMBIES ============================================================
+     Josep: «la que tenemos para los zombies, no la simple». Es el cráneo de packs/modelos/a3D-esqueleto.glb (el 💀 de ZOMBIELAND/PALOTERAPIA, Meshy): 50.000 triángulos con textura de 1024²,
+     aquí cortado a cráneo y mandíbula, soldado, decimado con meshoptimizer y con el color del hueso en los vértices: calavera_alta (4,6 k tri, ídolo) y calavera_baja (1,1 k, el resto).
+     Si el GLB no llega, se vuelve al cráneo procedural de siempre. Todo lo que la usa se coloca aquí, cuando ya está cargada. */
+  const hash3 = (x, y, z) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const colHueso = (b, k) => (x, y, z, nx, ny, nz) => { const m = .86 + .14 * Math.sin(x * 23 + y * 17) * Math.sin(z * 19 - y * 11) + (hash3(Math.round(x * 90), Math.round(y * 90), Math.round(z * 90)) - .5) * .06, su = 1 - (k || .22) * ss(.15, -.7, ny); return [b[0] * m * su, b[1] * m * su, b[2] * m * su * (1 - .05 * (1 - m))]; };
+  function calaveras(res) {
+    if (fin) { if (res) descarta(res.scene); return; }
+    let GA = null, GB = null; if (res) res.scene.traverse(o => { if (o.isMesh && o.name === 'calavera_alta') GA = o.geometry; else if (o.isMesh && o.name === 'calavera_baja') GB = o.geometry; });
+    if (res) tira.push({ dispose() { descarta(res.scene); } });
+    const ok = !!(GA && GB); DBG.calavera = ok ? 'GLB' : 'procedural';
+    if (!ok) console.warn('WILD WATERS · cueva: sin calavera-zombie.glb, cráneo procedural');
+    const tono = [.74, .68, .56];
+    /* piezas de una calavera (alta o baja) con su color; si no hay GLB, la procedural */
+    const cra = (alta, b) => ok ? [[alta ? GA : GB, colHueso(b || tono), () => {}]] : calavera(BLANCO, alta ? 10 : 7);
+    const por = {};   /* por muelle: lista de piezas */
+    const poner = (nom, L) => { (por[nom] = por[nom] || []).push(...L); };
+    SKP.forEach(q => poner(q[0], mueve(cra(!!q[6]), q[1], q[2], q[3], q[4], q[5] * (ok ? 1 : .27 / .3))));
+    /* montones de huesos con calaveras sobre los tablados: huesos cruzados y cráneos a distinta altura */
+    const monton = (nom, x, z, ry, e, n) => { const L = [], U = MU[nom], r2 = c.semilla(Math.floor(x * 97 + z * 53) + 7), q = () => r2();
+      for (let k = 0; k < 7; k++) { const a = q() * TAU, d = q() * .34 * e; L.push(...mueve(hueso(), x + Math.cos(a) * d, .06 + q() * .14 * e, z + Math.sin(a) * d, q() * TAU, .8 * e)); }
+      for (let k = 0; k < n; k++) { const a = k / n * TAU + q(), d = (.12 + q() * .22) * e, alto = k === 0 ? .17 : .09; L.push(...mueve(cra(false, [.7 + q() * .06, .64 + q() * .06, .52]), x + Math.cos(a) * d, alto * e + .1, z + Math.sin(a) * d, ry + a + q(), e * (.26 + q() * .08) * (ok ? 1 : .9))); }
+      poner(nom, L); };
+    monton('guardia', -.55, .95, .4, 1.15, 3); monton('guardia', 1.5, 0, 2.2, .8, 2);
+    monton('duelo', 1.55, .75, .9, 1.2, 3); monton('duelo', -.2, -1.75, 0, 1.0, 3); monton('duelo', -1.75, 1.1, 2.5, .8, 2);
+    monton('capitan', 1.15, 1.1, .3, 1.15, 3); monton('capitan', -1.95, .5, 1.2, .9, 2);
+    /* una calavera sobre cada barril, con vela en el del duelo */
+    [['guardia', 1.15, .78, -.9, 1.1], ['duelo', 2.2, .78, -1.8, 2.5], ['duelo', -1.75, .7, -1.95, 1.2], ['capitan', -1.0, .74, 1.5, -.4]].forEach(a => poner(a[0], mueve(cra(false), a[1], a[2] + .14, a[3], a[4], .27)));
+    Object.keys(por).forEach(nom => { const m = malla(por[nom], mColC, MU[nom].G); m.name = 'calaveras-' + nom; });
+    /* el ídolo: la calavera grande (alta) con la luz de los ojos */
+    SKI.forEach(q => { if (!q.G) return; const m = malla(mueve(cra(true, [.62, .6, .55]), q.x, q.y, q.z, 0, q.s), mColC, q.G); m.name = 'calavera-idolo'; });
+    /* las calaveritas sueltas de los tablados (instanciadas, las de poco detalle) */
+    if (SKI.LC && SKI.LC.length) { const gC = ok ? c.fusion(T, K, [[GB, colHueso(tono), () => {}]]) : c.fusion(T, K, calavera(BLANCO, 7)); geos.push(gC); c.siembra(SKI.LC, gC, mColC, o => ({ e: (ok ? .26 : .2) + o[4] * .08, dy: 0 }), null, 1); } }
 
   const accion = (A, nom) => { let a = A.acc[nom]; if (!a) { const cp = A.clips[nom]; if (!cp) return null; a = A.acc[nom] = A.mx.clipAction(cp); a.play(); a.paused = true; a.enabled = false; a.weight = 0; } return a; };
   /* pose por horario: seg = [[desde, clip, { l: bucle, v: velocidad, o: desfase }], …] en un ciclo de P s; u = segundos dentro del ciclo */
@@ -195,7 +233,14 @@ window.ORWILD_CUEVA = function (c, X) {
     /* material de los esqueletos: textura de paleta de KayKit, con el sombreado de la gruta */
     let mapa = null; PG.scene.traverse(o => { if (o.isSkinnedMesh && o.name === 'Skeleton_Minion_1') mapa = o.material.map; });
     if (mapa) { mapa.encoding = T.LinearEncoding; mapa.needsUpdate = true; tira.push(mapa); }
-    const mSk = (t) => piel({ tex: mapa, tinte: t || [1.1, 1.08, 1.05], cueva: 1, brillo: .35 }), mSkA = [mSk([1.3, 1.28, 1.2]), mSk([1.2, 1.26, 1.36]), mSk([1.36, 1.24, 1.14])]   /* blanco hueso, con un matiz distinto por esqueleto (antes crema/azul/rojo) */, mOjo = piel({ emi: [3.0, 2.3, .35], tinte: [0, 0, 0], cueva: 1 });
+    /* v53.5 · P7 · los esqueletos ya no son blancos quemados y lisos: hueso viejo con manchas, grietas y mugre (textura propia por triplanar en el espacio local del modelo, así sigue a los huesos) y menos luz */
+    const tHueso = lienzo(256, 256, (x, w, h) => { const r = c.semilla(4411); x.fillStyle = '#cfc3a4'; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < 300; i++) { const px = r() * w, py = r() * h, rad = 5 + r() * 28, osc = r() < .62, g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, osc ? 'rgba(84,62,34,' + (.1 + r() * .2) + ')' : 'rgba(250,242,214,' + (.1 + r() * .16) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g;
+        for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { x.save(); x.translate(dx, dy); x.fillRect(px - rad, py - rad, rad * 2, rad * 2); x.restore(); } }
+      x.lineCap = 'round'; for (let i = 0; i < 46; i++) { let px = r() * w, py = r() * h, an = r() * TAU; x.strokeStyle = 'rgba(58,40,20,' + (.25 + r() * .3) + ')'; x.lineWidth = .8 + r() * 1.2; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 7; k++) { an += (r() - .5) * 1.1; px += Math.cos(an) * (3 + r() * 6); py += Math.sin(an) * (3 + r() * 6); x.lineTo(px, py); } x.stroke(); }
+      for (let i = 0; i < 900; i++) { x.fillStyle = r() < .5 ? 'rgba(60,44,24,.18)' : 'rgba(255,250,230,.14)'; x.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); } });
+    tHueso.wrapS = tHueso.wrapT = T.RepeatWrapping;
+    const mSk = (t) => piel({ tex: tHueso, tri: 1, local: 1, rep: 1.3, tinte: t || [.78, .74, .66], cueva: 1, brillo: .22 }), mSkA = [mSk([.86, .82, .74]), mSk([.78, .8, .84]), mSk([.88, .8, .72])]   /* hueso con un matiz distinto por esqueleto */, mOjo = piel({ emi: [3.0, 2.3, .35], tinte: [0, 0, 0], cueva: 1 });
     const mBase = () => c.objeto({ vcol: 1, cueva: 1, brillo: .6 });
     /* molde de un esqueleto: el grafo con solo sus dos mallas (cuerpo y ojos) */
     const MOL = {}; const molde = n => { if (MOL[n]) return MOL[n]; const b = T.SkeletonUtils.clone(PG.scene), sobra = []; b.traverse(o => { if (o.isSkinnedMesh && o.name.indexOf(n) !== 0) sobra.push(o); }); sobra.forEach(o => o.parent.remove(o)); return (MOL[n] = b); };
@@ -231,7 +276,7 @@ window.ORWILD_CUEVA = function (c, X) {
     const tD = MU.duelo.i; dA.duelo = 'A'; dB.duelo = 'B'; DBG.duelo = { A: dA, B: dB };
     const DU = { U, t0: tK(32.2) - 1.55 - 5.75, tKill: 5.75, ult: -1, luz: c.luz(U.mundo(0, 0).x, 1.6, U.mundo(0, 0).z, [0, 0, 0], 12, 0) };
     DU.luz.c[0] = DU.luz.c[1] = DU.luz.c[2] = 0;
-    { const w = U.mundo(0, LZ + 1.6); c.luz(w.x, .55 + 2.7, w.z, [3.1, 2.9, 2.5], 13, 0); }   /* un foco blanco cálido sobre los duelistas: el hueso se lee blanco y no crema entre sombras */
+    { const w = U.mundo(0, LZ + 1.6); c.luz(w.x, .55 + 2.7, w.z, [1.9, 1.7, 1.4], 13, 0); }   /* un foco blanco cálido sobre los duelistas: el hueso se lee blanco y no crema entre sombras */
     /* un tercer esqueleto mira desde el barril y vitorea */
     { const A = esqueleto('Skeleton_Minion', 1.1, 2); daCabeza(A, panuelo(0x2a6a3a), .74, 1); prepara(A); A.seg = [[0, 'Cheer', { l: 1, v: .9 }]]; A.P = 12; pon(A, U, -2.0, -1.3, .0, Math.PI * .25 + .2); A.off = 1.3; A.sin = 1; }
     DBG.DU = DU;
@@ -372,7 +417,7 @@ window.ORWILD_CUEVA = function (c, X) {
   const H = { res: (x, z) => { for (let i = 0; i < RES.length; i++) if (Math.hypot(x - RES[i][0], z - RES[i][1]) < RES[i][2]) return true; return false; }, idolo, kraken,
     /* compila los sombreados de lo nuestro antes de entrar (así nada se atasca al aparecer) */
     compila(Rn, cam) { GRUPOS.forEach(g => { try { Rn.compile(g, cam); } catch (e) { console.warn('WILD WATERS · compila', e); } }); },
-    espera: CARGA.then(personajes).catch(e => { console.warn('WILD WATERS · cueva', e); }), muelles: MU, act: ACT };
+    espera: CARGA.then(r => { try { calaveras(r && r[3]); } catch (e) { console.warn('WILD WATERS · cueva · calaveras', e); } return personajes(r); }).catch(e => { console.warn('WILD WATERS · cueva', e); }), muelles: MU, act: ACT };
   window.ORWILD_CUEVA_LISTA = H.espera; window.ORWILD_CUEVA_H = H;
   return H;
 };
