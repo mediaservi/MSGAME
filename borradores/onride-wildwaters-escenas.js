@@ -955,12 +955,20 @@ window.ORWILD_ESCENAS = function (c) {
       ex.crossVectors(V3(0, 1, 0), anti).normalize(); ey.crossVectors(anti, ex).normalize();
       ANI.push(est => { const d = est.pos.distanceTo(cB), k = (1 - ss(220, 300, d)) * ss(.6, .95, est.dia); m.uniforms.uK.value = k; arco.visible = k > .01; if (!arco.visible) return; const D = cl(d, 30, 150);
         mb.makeBasis(ex.clone().multiplyScalar(D), ey.clone().multiplyScalar(D), anti.clone().multiplyScalar(D)); mb.setPosition(est.pos.x, est.pos.y, est.pos.z); arco.matrix.copy(mb); arco.matrixWorldNeedsUpdate = true; }); }
+    /* v53.17 · pasada 8 · color por vértice de las rocas de la cascada (coordenadas de la pieza, y ≈ -0,35…0,8): estratos de arenisca tostada que alternan tono, musgo y helechillo
+       en lo que mira arriba, líquenes claros y la franja mojada y oscura que lame el agua. tipo 0 = marco (arenisca), 1 = poza (caliza clara pulida por el agua) */
+    function pintaRoca(g, tipo) { const p = g.attributes.position, nn = g.attributes.normal, C = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ny = nn.getY(i), n1 = c.vn(x * 3 + 7, z * 3 + y * 2, 941), n2 = c.vn(x * 9, z * 9 + y * 7, 947), est = .5 + .5 * Math.sin(y * 13 + n1 * 2.4);
+        let r, gg, b; if (tipo) { const k = .9 + .14 * n2; r = 1.04 * k; gg = .99 * k; b = .9 * k; const moj = ss(.32, .02, y); r = mz(r, .5, moj); gg = mz(gg, .56, moj); b = mz(b, .5, moj); const alg = moj * ss(.4, .7, n1) * .6; r = mz(r, .22, alg); gg = mz(gg, .36, alg); b = mz(b, .2, alg); }
+        else { const k = .86 + .2 * n2; r = mz(.98, .82, est) * k; gg = mz(.8, .66, est) * k; b = mz(.6, .52, est) * k; const mus = ss(.45, .8, ny) * ss(.35, .65, n1 + .15 * n2); r = mz(r, .3, mus); gg = mz(gg, .45, mus); b = mz(b, .15, mus); const liq = ss(.72, .9, n2) * (1 - mus) * .5; r = mz(r, 1.1, liq); gg = mz(gg, 1.08, liq); b = mz(b, .95, liq); const moj = ss(.05, -.3, y); r *= 1 - .45 * moj; gg *= 1 - .42 * moj; b *= 1 - .38 * moj; }
+        C[i * 3] = r; C[i * 3 + 1] = gg; C[i * 3 + 2] = b; }
+      g.setAttribute('color', new T.BufferAttribute(C, 3)); return g; }
     /* el marco de roca: la puerta de la caída (dos peñas a los lados de la lengua) y rocas en los islotes que parten la cortina */
     { const L = [[], [], [], []]; [-1, 1].forEach(sg => { [[CA.WC + 2.4, -1.5, 3.4], [CA.WC + 3.6, 2.6, 2.6], [CA.WC + 2.2, -6, 2.2]].forEach((q, n) => { const p = wP(q[1], sg * q[0], 0); L[(n + (sg > 0 ? 1 : 0)) % 4].push([p.x, c.suelo(p.x, p.z) - .5, p.z, rnd() * TAU, q[2]]); }); });
       CA.ISL.forEach(b => { const ab = Math.abs(b); [[0, -2.2, 2.6], [1.6, -.6, 1.8], [-1.8, -.9, 1.6], [.4, -4.8, 2.2]].forEach((o, n) => { const p = wP(CA.lab(ab) + o[1], b + o[0], 0); L[n].push([p.x, c.suelo(p.x, p.z) - .45, p.z, rnd() * TAU, o[2]]); }); });
       /* una sola malla (1 llamada): canto de icosfera abollado (320 caras) con la roca de la meseta en triplanar; mojado (oscuro y brillante) */
-      const gR = c.bola(T, 2, (x, y, z) => { const k = .78 + .42 * c.fbm(x * 1.3 + 4, z * 1.3 + y * .9, 917, 3); return [x * k * 1.1, Math.max(-.35, y * k * .82), z * k]; }); geos.push(gR);
-      const mR = c.objeto({ tex: TX.rocaA, tri: 1, rep: .3, tinte: [1.75, 1.72, 1.62], brillo: .9 }), todas = [].concat(...L);
+      const gR = c.bola(T, 3, (x, y, z) => { const k = .78 + .42 * c.fbm(x * 1.3 + 4, z * 1.3 + y * .9, 917, 3), e = .06 * Math.sin(y * 11 + c.vn(x * 2, z * 2, 919) * 3); return [x * (k + e) * 1.1, Math.max(-.35, y * k * .82), z * (k + e)]; }); geos.push(gR);   /* v53.17 · con resaltes de estrato */
+      pintaRoca(gR, 0); const mR = c.objeto({ tex: TX.rocaA, tri: 1, rep: .3, tinte: [4.3, 3.8, 3.2], brillo: 1.1, vcol: 1 }), todas = [].concat(...L);   /* v53.17 · pasada 8 · arenisca tostada con estratos, musgo arriba y la base mojada (antes domos casi negros) */
       c.siembra(todas, gR, mR, o => ({ e: o[4] * 1.15, ey: o[4] * .95, dy: .1 * o[4] }), null, 0, 300, 56); }
     /* v53.4 · el arcoíris de anillo plano (en el cielo, sin bruma) se quita: era el de antes */
     /* v53.5 · pasada 7 · LA POZA: bloques de basalto (facetas de fractura, cara de arriba plana, mojados y oscuros) en vez de cantos redondos, cada uno con su anillo de espuma
@@ -968,7 +976,7 @@ window.ORWILD_ESCENAS = function (c) {
     const rq = c.semilla(20261214);   /* v53.5 · azar propio: no mueve la serie del resto del decorado */
     { const gB = c.bola(T, 3, (x, y, z) => { const k = .7 + .55 * c.fbm(x * 1.2 + 9, z * 1.2 + y * 1.3, 931, 4) + .08 * c.vn(x * 5, z * 5 + y * 4, 937); let p = [x * k * 1.2, Math.max(-.5, y * k * (.8 + .25 * x)), z * k * .95];
         [[.8, .5, .5, .86], [-.6, .45, .7, .82], [.15, .6, -1, .9]].forEach(q => { const l = Math.hypot(q[0], q[1], q[2]), d = (p[0] * q[0] + p[1] * q[1] + p[2] * q[2]) / l - q[3]; if (d > 0) { const e = d * .75; p = [p[0] - q[0] / l * e, p[1] - q[1] / l * e, p[2] - q[2] / l * e]; } }); return p; }); geos.push(gB);   /* canto de río grande: abollado, con dos o tres caras de fractura suavizadas */
-      const mB = c.objeto({ tex: TX.rocaA, tri: 1, rep: .36, tinte: [2.1, 2.0, 1.85], brillo: 1.7 });
+      pintaRoca(gB, 1); const mB = c.objeto({ tex: TX.rocaA, tri: 1, rep: .36, tinte: [3.9, 3.75, 3.45], brillo: 1.9, vcol: 1 });   /* v53.17 · pasada 8 · caliza clara pulida y mojada al pie (auditoría p7: «domos oscuros casi negros frente al agua turquesa») */
       POZA.forEach(o => { o[1] = -.35 - rq() * .3; });
       c.siembra(POZA, gB, mB, o => ({ e: (1.1 + o[4] * 1.9), ey: (1.0 + o[4] * 1.8), rx: (o[4] - .5) * .4 }), null, 0, 260, 56, 0, 40);
       /* espuma: anillos (uno por bloque) y remolinos; tipo y fase por instancia (instanceColor) */
@@ -986,8 +994,8 @@ window.ORWILD_ESCENAS = function (c) {
       c.pon(IE, pc.x, pc.z, 90); }
     /* v53.5 · CONTRALUZ: rayos de sol que atraviesan la bruma de la garganta (planos aditivos a lo largo del sol, que se encienden con la bruma y se apagan lejos) */
     { const gr = new T.PlaneGeometry(1, 1); geos.push(gr); const sol = V3(.38, .74, -.55).normalize();
-      const mr = c.mat('varying vec2 vU;varying float vK;uniform float uKr;void main(){vU=uv;vK=uKr;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}', 'varying vec2 vU;varying float vK;uniform float uT;void main(){float a=sin(3.14159*vU.x);a*=a*smoothstep(0.,.3,vU.y)*smoothstep(1.,.45,vU.y)*(.75+.25*sin(uT*.7+vU.x*9.));gl_FragColor=vec4(vec3(1.,.9,.66)*a*.04*vK,1.);}', { uKr: { value: 0 } }, { transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide });
-      const NR = 16, I = new T.InstancedMesh(gr, mr, NR * 2), ex = V3(0, 0, 0), ez = V3(0, 0, 0); I.frustumCulled = false; I.renderOrder = 9;
+      const mr = c.mat('varying vec2 vU;varying float vK;uniform float uKr;void main(){vU=uv;vK=uKr;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}', 'varying vec2 vU;varying float vK;uniform float uT;void main(){float a=sin(3.14159*vU.x);a*=a*smoothstep(0.,.3,vU.y)*smoothstep(1.,.45,vU.y)*(.75+.25*sin(uT*.7+vU.x*9.));gl_FragColor=vec4(vec3(1.,.9,.66)*a*.075*vK,1.);}', { uKr: { value: 0 } }, { transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide });
+      const NR = 22, I = new T.InstancedMesh(gr, mr, NR * 2), ex = V3(0, 0, 0), ez = V3(0, 0, 0); I.frustumCulled = false; I.renderOrder = 9;
       for (let n = 0; n < NR; n++) { const b = (n % 2 ? 1 : -1) * mz(2, 22, rq()), a = mz(14, 60, rq()), q = wP(a, b, mz(-2, 8, rq())), Lr = mz(26, 44, rq()), w = mz(2.5, 6, rq());
         for (let j = 0; j < 2; j++) { ex.set(j ? sol.z : 1, 0, j ? -sol.x : .3).normalize(); ez.crossVectors(ex, sol).normalize(); m4.makeBasis(ex.clone().multiplyScalar(w), sol.clone().multiplyScalar(Lr), ez); m4.setPosition(q.x + sol.x * Lr * .45, q.y + sol.y * Lr * .45, q.z + sol.z * Lr * .45); I.setMatrixAt(n * 2 + j, m4); } }
       W.add(I); ANI.push(est => { const d = est.pos.distanceTo(pc), k = (1 - ss(120, 220, d)) * ss(.6, .95, est.dia); mr.uniforms.uKr.value = k; I.visible = k > .01; }); }
