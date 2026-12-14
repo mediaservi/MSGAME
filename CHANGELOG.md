@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.78
+- HOLIDAY WORLD (BETA): vitrales de plomo pintados (celdas de colores entre plomos oscuros), sin rótulo duplicado sobre las puertas (el nombre va tallado) y la hechicera en una esquina del hall, ya visible (entre las puertas 2 y 3).
+
 ## v52.77
 - OnRide WILD WATERS (integración 13-12 de las pasadas de estación, barca, fauna, cueva y sonido, sobre main v52.76): fauna con menos animales, más lejanos y con idle perceptible, serpientes que nadan hacia la barca con cuerpo por loft (sin facetas), cocodrilos nuevos modelados por loft (~4-5k triángulos por instancia) y el del salto de cara, caseta de madera en la estación, orilla de rampa y montículos de salida, árboles apoyados en el suelo; barca con interior de tablones y cuadernas, panel de proa nítido y timón rediseñado con consola (GLB regenerado con `wildwaters-p3-glb.py` y después `wildwaters-quita-postes.py`); estación con cuerdas trenzadas (también en VULKAN y MADMINE), canal a nivel de agua, rampa de varada y precalentado; mapa del tesoro en tablón con la ruta de la atracción y la X en el tesoro; cueva pirata con esqueletos y capitán que se baten en duelo, kraken amenazante (sin el pulpo amable), sin pop-in en la salida (con plantas y rocas apoyadas en la vaguada de la boca) y sin los postes delanteros del toldo que tapaban el encuadre; sonido: raíles de VULKAN, cadena de MADMINE, chapuzón y cañonazos con la explosión de VULKAN; primera fila por defecto en todos los viajes (ojos más altos y adelantados por vehículo, `INFO[id].ojo`) y segunda fila opcional con selector en WILD WATERS (0,85 m) y MEVI SKY (0,76 m); CYBERTRIP y HOLIDAY WORLD sin segunda fila a propósito.
 
