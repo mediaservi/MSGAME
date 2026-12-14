@@ -8,6 +8,7 @@
 - WILD WATERS: física de vegetación y agua: el casco aparta hierbas, juncos, helechos, nenúfares modelados y ramas, con V de proa, anillos y salpicaduras; los animales se apartan.
 - OnRide: encargado nuevo en la estación (abuelo con polo negro, gorra AVHUB y ONRIDE LAB) y tres personas más en la cola; sube también onride-estacion.js para vencer la caché.
 - WILD WATERS (pasadas 8 y 9): cascada con muros de agua con volumen, labio lobulado y zambullida con corona, alas y ola radial; calavera de hueso mate, serpiente sin cubo en el cuello que se hunde con splash, sin astilla amarilla en la salida, entrada al agua con ola de proa y operario nuevo visible en los seis viajes.
+- WILD WATERS (pasada 10): cascada con vista al abismo desde la cresta, dársena y cauce con agua en la estación, barca de primera fila sin timón (barra de agarre del cartel), duelo de esqueletos legible con desaparición mágica, kraken centrado, puestos piratas en la cueva, modo confort de movimiento, serpiente que nada en horizontal, cocodrilo fuera de la proa, humo de cañón suave, menos llamadas de dibujo.
 
 ## v53.17
 - VULKAN: la cascada suena más corta y más baja (25–34 s, volumen .42).
