@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.84
+- VULKAN (BETA) · los dos FX de Josep: cascada de agua (21–40 s, junto a la cascada de la izquierda) y jungla (34–66,6 s, previo a la cueva, relevando a la selva); al cruzar la puerta de la cueva, un último eco hecho con la propia jungla (66 s) y después nada del exterior. Créditos en CREDITOS.md.
+
 ## v52.83
 - KRAZYGOLF (BETA). SIMULADOR: modo PUTTING con nueve greens de caídas (flechas que apuntan cuesta abajo, más largas y rojas cuanto más pendiente, y velocidad de green propia en cada uno); estadísticas de la ronda (calles, greens en regulación, putts y putts por hoyo, por jugador) con botón en la tarjeta; REPETICIÓN del último golpe a cámara lenta (botón o tecla R, cualquier toque la salta) y cámara lenta automática al embocar; menú de modos sin solapes en el móvil apaisado y textos propios en inglés y catalán (sin consultar traductores externos). KRAZY: un palo ridículo por hoyo (escobilla, baguette, matamoscas, flotador) además de la pelota absurda, cinco potenciadores que flotan sobre el campo y se gastan en el golpe siguiente (imán, fantasma, golpe doble, hoyo gigante y, con varios jugadores, travesura: mando al revés o palo cambiado al siguiente), con rótulo de palo y potenciador en pantalla.
 
