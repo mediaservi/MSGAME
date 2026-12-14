@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.1
+- HOLIDAY WORLD (BETA): créditos reales de las músicas del hall (The Forgotten Relic, Turning_Pages, Pixabay 492095) y de los túneles (Documentary Cinematic, The_Mountain, Pixabay 645583); sustituye al «pendiente autor/licencia».
+
 
 ## v53.20
 - VULKAN (BETA) · amortiguación, peralte, chirrido de metal en curvas, salida del volcán con transición de luz y sin planta flotante.
