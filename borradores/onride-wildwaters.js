@@ -452,73 +452,35 @@ void main(){float a=texture2D(tOla,vec2(vUv.x*2.6,vUv.y*.11-uT*.55*uVel)).z,b=te
 float h=a*b*2.2+c*.35*smoothstep(30.,6.,vD);float u=abs(vUv.x*2.-1.),rag=texture2D(tOla,vec2(vUv.y*.21+.1,vUv.x*.4)).z,rag2=texture2D(tOla,vec2(vUv.y*.6,vUv.x*1.3+.4)).w;float borde=(1.-smoothstep(.32+.25*rag,.97,u+.1*rag2))*vE.x;
 float st=smoothstep(.6,.92,c*.55+b*.45+(a-.5)*.35);   /* v53.19 · pasada 10 · la lengua es una PELÍCULA de agua sobre la roca: vidrio turquesa por el que se ve la piedra y hebras blancas finas (antes manchas blancas opacas de canto recto que tapaban el abismo) */
 float esp=max(st*.85,max(smoothstep(.42,.92,u+.28*(rag-.5))*.4,vE.y*.7));vec3 col=mix(uTono*(.7+h*.55),vec3(1.5,1.62,1.66),esp)*1.2*uDia;col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),borde*mix(.4,.93,esp)*(1.-smoothstep(.15,1.,vE.y)));}`;
-  /* v53.4 · LA CORTINA de la gran cascada: tres capas (lámina, piel y velo de rocío) que caen en parábola desde el labio. uv = (metros a lo ancho, segundos de vuelo):
-     el dibujo avanza con el agua a su propio ritmo (se estira al caer), se rompe en hebras abajo y se funde en la bruma; a contraluz (el sol está detrás) la lámina fina brilla. aC = (capa, fracción de caída, borde, entrada) */
-  /* v53.18 · pasada 9 (auditoría p8: «casi fiel, no sorprende»; de cerca los muros eran «plástico blanco» y el labio una caja). Lo que hace creíble una gran caída
-     (Iguazú, Victoria, Niágara; y las cascadas de roca de los parques de agua): 1) el agua se ABOMBA en el labio como vidrio y entre rocas que la rompen, con lóbulos;
-     2) la caída NO es lisa: cuerpo que hierve (bultos que bajan con el agua), cometas blancos que se adelantan y se desprenden, bolsas de aire por las que se ve el agua verde,
-     bordes que se deshilachan y una lámina que se ensancha abajo; 3) abajo una nube de rocío que sube y, con el sol a la espalda, el arcoíris.
-     COR_V: los bultos son sumas de senos (en metros de labio y segundos de vuelo, así bajan con el agua) que empujan la lámina por su normal, más hondos cuanto más cae;
-     su pendiente va al fragmento (vB) para que la luz los modele. aR = cercanía a una roca del labio (allí el agua se rompe en blanco) */
-  const COR_V = G_V + `attribute vec4 aC;attribute vec2 aR;varying vec2 vUv;varying vec4 vC;varying vec4 vF;varying vec3 vN;varying vec3 vV;varying float vD;varying vec2 vR;varying vec2 vB;
-void main(){vUv=uv;vC=aC;vR=aR;float t=uv.y,x=uv.x-aC.x*13.7,s=t-uT,f=aC.y;
-float u1=.11*x-1.3*s,w1=.29*x+3.1*s+1.2*sin(u1),w2=.71*x-4.3*s+.8,w3=.13*x+1.9*s+2.+.6*sin(.05*x+.4*s);
-float B=sin(w1)*.55+sin(w2)*.28+sin(w3)*.45;
-float A=(.08+.55*f+1.1*f*f)*step(0.,t)*(1.+.35*aC.x);
-vec3 p=position+normal*B*A;
-float dBx=cos(w1)*.55*(.29+.132*cos(u1))+cos(w2)*.2+cos(w3)*.06,dBs=cos(w1)*.55*(3.1-1.56*cos(u1))-cos(w2)*1.2+cos(w3)*.86;
-vB=vec2(dBx*A,dBs*A/max(9.81*t,3.));
-vec4 wp=modelMatrix*vec4(p,1.);vec3 P=(uInv*wp).xyz;vec3 cam=(uInv*vec4(cameraPosition,1.)).xyz;vN=normal;vV=normalize(P-cam);vD=length(P-cam);vF=niebla(P,cam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
-  /* v53.18 · pasada 8 · AGUA BLANCA DE VERDAD (auditoría p7: «muros planos con textura gris-negra estirada, leen agua sucia»): vidrio turquesa en el labio, cuerdas blancas que corren
-     a la velocidad del agua, velo traslúcido azulado entre cuerdas, chorros y polvo de agua abajo; luz difusa suave, contraluz cálido y destellos.
-     v53.18 · pasada 9 · y además: sombra azulada en los surcos (antes todo era blanco saturado = plástico), los bultos de COR_V modelados por la luz, BOLSAS DE AIRE (ventanas
-     alargadas que bajan con el agua: por ellas se ve el agua verde, con el canto blanco), COMETAS (cabezas blancas que caen más deprisa que la lámina con su cola), bordes que se
-     comen y se rehacen, y espuma blanca donde las rocas rompen el labio */
-  const COR_F = `uniform sampler2D tOla;uniform float uT;uniform vec3 uSol;uniform float uDia;varying vec2 vUv;varying vec4 vC;varying vec4 vF;varying vec3 vN;varying vec3 vV;varying float vD;varying vec2 vR;varying vec2 vB;
-` + G_F + CIELO_F + `
-float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-/* v53.19 · pasada 10 · SIN TEXTURA ESTIRADA (auditoría AAA: «paneles blancos con bandas grises diagonales»): antes el dibujo se pegaba a cada gota (uv.y = segundos de vuelo)
-   y, como la gota cae cada vez más deprisa, a media caída un detalle de 1 m de ancho medía 40-70 m de largo. Ahora el ruido se muestrea en METROS caídos (casi isótropo: hebras
-   de 4-6:1, como en las fotos de Iguazú) y baja a la velocidad local del agua con un flujo de dos fases (dos lecturas desfasadas medio ciclo que se funden): el agua corre, hierve y no se estira */
-float FY,FV,FP1,FP2,FW;
-float flz(float u,float fy,float o){return texture2D(tOla,vec2(u,(FY-FV*FP1)*fy+o)).z*FW+texture2D(tOla,vec2(u+.37,(FY-FV*FP2)*fy+o+.5)).z*(1.-FW);}
-float flw(float u,float fy,float o){return texture2D(tOla,vec2(u,(FY-FV*FP1)*fy+o)).w*FW+texture2D(tOla,vec2(u+.37,(FY-FV*FP2)*fy+o+.5)).w*(1.-FW);}
-vec2 flxy(float u,float fy,float o){return texture2D(tOla,vec2(u,(FY-FV*FP1)*fy+o)).xy*FW+texture2D(tOla,vec2(u+.37,(FY-FV*FP2)*fy+o+.5)).xy*(1.-FW);}
-void main(){float L=vC.x,f=vC.y,t=vUv.y,x=vUv.x,xb=x-L*13.7,s=t-uT,cerca=smoothstep(60.,8.,vD);
-{float tv=max(t,0.);FY=t<0.?t*2.6:2.6*tv+4.905*tv*tv;FV=2.6+9.81*tv;float ph=texture2D(tOla,vec2(x*.031+L*.2,.71)).w*2.;FP1=fract(uT*.7+ph);FP2=fract(FP1+.5);FW=1.-abs(2.*FP1-1.);FW=FW*FW*(3.-2.*FW);FP1/=.7;FP2/=.7;}
-float k1=flz(x*.37+L*.37,.065,0.),k2=flw(x*1.13+L*.71,.2,.2),k3=flz(x*3.7+L*.13,.75,.4),k4=flw(x*.83+.3,.26,.6),k5=flw(x*7.9+.6,1.4,.8);
-float cu=k1*.5+k2*.38+(k3-.5)*.3*(.4+.6*cerca);
-float fil=smoothstep(.6,.78,k3)*smoothstep(.15,.4,f)+smoothstep(.62,.8,k5)*cerca*.7*smoothstep(.1,.3,f);
-float gru=smoothstep(.58,.82,k4)*smoothstep(.2,.55,f);
-float rk=vR.x,vid=(1.-smoothstep(.02,.16,f))*(1.-.85*rk);
-/* bolsas de aire: ventanas alargadas que bajan con el agua (las mismas en las tres capas, para que se vea a través) */
-float pq=flw(xb*.17+.17,.055,.15)*.62+flz(xb*.43,.13,.35)*.38,pk=smoothstep(.57,.66,pq)*smoothstep(.1,.3,f)*(1.-smoothstep(.72,.95,f)),pr=smoothstep(.5,.57,pq)*(1.-smoothstep(.6,.68,pq))*smoothstep(.1,.3,f);
-/* cometas: en cada franja de 1,7 m una cabeza blanca que baja más deprisa que la lámina, con su cola; nacen en el labio y se deshacen abajo */
-float cx=floor(xb/1.7),r1=hs(vec2(cx,3.1)),r2=hs(vec2(cx,7.7)),th=fract(uT*(.24+.2*r2)+r1)*3.6,dx=abs(fract(xb/1.7)-.25-.5*r2)*1.7,dt=th-t,my=9.81*max(t,.25);
-float com=(smoothstep(.95,.15,length(vec2(dx,min(dt,0.)*my*.7)))*smoothstep(-.12,0.,dt)+smoothstep(.42,.06,dx+dt*.25)*smoothstep(0.,.04,dt)*(1.-smoothstep(.1,.7,dt)))*step(.3,r1)*smoothstep(.06,.25,th/3.6)*(1.-smoothstep(.8,1.,f));
-float a;
-if(L<.5)a=max(mix(.8,.3,smoothstep(.6,1.,f)),smoothstep(.26+.18*f,.52+.18*f,cu+.2*vid))*.97;
-else if(L<1.5)a=smoothstep(.4+.15*f,.75+.1*f,cu+.25*gru)*.6+fil*.25;
-else a=smoothstep(.25,.85,k1*.7+k2*.4)*.3*smoothstep(.1,.5,f)+gru*.2;
-a=max(a,fil*.75*(L<1.5?1.:.4));a=max(a,gru*.85*(L<.5?1.:.5));
-a=mix(a,L<.5?.42:a*.12,pk);a=max(a,pr*(L<.5?.9:.5));a=max(a,com*(L<.5?1.:.6));a=max(a,rk*(L<.5?.95:.5)*smoothstep(.0,.15,f+.1));
-/* bordes que se comen y se rehacen: el canto de cada tramo de cortina baja deshilachado y cambia con el agua */
-float er=flz(xb*.11+L*.3,.04,.45)*.7+flw(xb*.5,.15,.55)*.3,bo=vC.z;bo=smoothstep(.2,.62,bo+(er-.56)*(1.-bo)*2.4*(.4+f));
-a*=bo*(1.-smoothstep(.8,1.,f))*vC.w*(1.-vR.y*(1.-smoothstep(.04,.42,f+(er-.5)*.25)));   /* tras la roca del labio no cae agua, pero las dos lenguas de los lados se cierran al bajar */if(a<.01)discard;
-vec3 n=normalize(vN);if(dot(n,vV)>0.)n=-n;
-vec3 tg=normalize(cross(n,vec3(0.,1.,0.))+vec3(1e-4,0.,0.)),bt=cross(tg,n);
-vec2 gN=(flxy(x*.5+L*.3,.2,.1)-.5)*2.2+(flxy(x*1.6+L*.6,.6,.3)-.5)*1.3*(.4+.6*cerca);n=normalize(n+tg*(gN.x*(1.-.7*vid)-vB.x*1.6)+bt*(gN.y*.4-vB.y*1.6));
-float fo=clamp(.62+.38*smoothstep(.3,.75,cu)+fil*.4+gru*.4-vid*.85+f*.25+(L>1.5?.5:0.)+com+rk,0.,1.)*(1.-pk*(L<.5?.85:0.));
-float dif=.42+.58*max(dot(n,uSol),0.)+.12*n.y;float tras=pow(max(dot(vV,uSol),0.),3.);
-float fr=.04+.96*pow(1.-max(dot(n,-vV),0.),5.);vec3 rf=reflect(vV,n);rf.y=abs(rf.y)+.08;vec3 cie=cieloDe(normalize(rf));
-vec3 vidrio=vec3(.08,.36,.34)*(.55+.45*dif)+vec3(.35,.8,.62)*tras*.6;vidrio=mix(vidrio,cie*1.15,min(fr*1.4,.7))+${SOLC}*pow(max(dot(rf,uSol),0.),180.)*3.;
-float sur=smoothstep(.12,.78,cu+fil*.25+gru*.2+com*.5);   /* surco (0) o cresta (1) de las cuerdas */
-vec3 blanco=mix(vec3(.50,.62,.74),vec3(1.0,.99,.97),.25+.75*sur)*2.45*dif+vec3(.55,.5,.38)*tras*(1.-a)*.9;   /* surcos en sombra azulada, crestas blancas y cálidas al sol */
-blanco=mix(blanco,vec3(2.6,2.6,2.55)*(.75+.25*dif),max(com,pr)*.8);
-vec3 col=mix(vidrio,blanco,fo)*uDia;col+=${SOLC}*pow(max(dot(rf,uSol),0.),70.)*smoothstep(.55,.85,k5)*.9*fo*uDia;
-col+=vec3(1.5,1.45,1.3)*vid*smoothstep(.55,.95,k3)*(L<.5?.5:0.)*uDia;
-col=mix(col,vec3(.05,.24,.25)*(.7+.5*tras)*uDia+cie*.08,pk*(L<.5?.8:0.));   /* el agua verde que se ve por la bolsa */
-col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);}`;
+  /* v53.20 · pasada 11 · LAS HEBRAS de la gran cascada (auditoría AAA, jueces 5-7/10: «paredes blancas lisas, hielo, paneles»). Las cascadas de verdad (Iguazú, Niágara, Victoria)
+     y las de los juegos AAA no son una superficie: son miles de haces verticales que caen cada uno a su ritmo, con huecos por los que se ve el agua de detrás, cabezas blancas que
+     se adelantan, gotas con estela y copos de espuma que se desprenden y se abren. Aquí: una malla instanciada (1 llamada) de cintas que siguen la parábola del agua desde el labio;
+     cada instancia es (a) un HAZ (k 0: ancho 0,4-1,5 m, 0,3-0,9 s de largo, se ensancha y se deshilacha al caer), (b) una GOTA con estela (k 1) o (c) un COPO de espuma (k 2) que sale
+     hacia fuera, frena y se abre. La cinta mira a la cámara girando sobre su propia trayectoria (no es un panel). Debajo queda la lámina, ahora fina y traslúcida.
+     aA = (punto del labio, fase) · aB = (velocidad horizontal x z, ritmo, ancho) · aC = (largo en s, tipo, semilla, tiempo de vuelo) */
+  const HEB_V = G_V + `attribute vec4 aA;attribute vec4 aB;attribute vec4 aC;varying vec2 vQ;varying vec4 vF;varying float vK;varying float vS;varying float vFr;varying float vL;varying float vD;varying float vTr;varying float vY;
+void main(){float len=aC.x,k=aC.y,sd=aC.z,tF=aC.w,cyc=tF+len,th=mod(uT*aB.z+aA.w*cyc,cyc),al=position.y,tau=k>2.5?al*tF:th-len*al,tc=clamp(tau,0.,tF),gk=(k>1.5&&k<2.5)?.72:1.;
+vL=step(-.001,tau)*step(tau,tF+.001);vec3 vh=vec3(aB.x,0.,aB.y),sH=normalize(vec3(-aB.y,0.,aB.x)+vec3(1e-5,0.,0.));
+float ex=(k>1.5&&k<2.5)?1.+1.6*tc-.25*tc*tc:1.;vec3 p=aA.xyz+vh*tc*ex;p.y=aA.y-4.905*tc*tc*gk;
+p+=sH*(sin(tc*1.9+sd*41.)*.28*tc*(k>2.5?.4:1.)+((k>1.5&&k<2.5)?(sd-.5)*2.6*tc:(sd-.5)*.5*tc*tc));
+vec3 tg=normalize(vh*((k>1.5&&k<2.5)?1.+3.2*tc-.75*tc*tc:1.)+vec3(0.,-9.81*tc*gk-.4,0.));
+vec3 cam=(uInv*vec4(cameraPosition,1.)).xyz,toC=normalize(cam-p),sd2=normalize(cross(tg,toC)+vec3(0.,1e-5,0.));
+float fr=tc/tF,w=aB.w*(k<.5?(.6+1.1*fr)*(.35+.65*smoothstep(0.,.14,al)):k<1.5?1.:k<2.5?(.45+1.6*fr):(1.+.9*fr));
+p+=sd2*position.x*w*.5;vQ=vec2(position.x,al);vY=4.905*tc*tc+2.5*tc;vK=k;vS=sd;vFr=fr;vD=length(p-cam);vTr=pow(max(dot(-toC,uSol),0.),3.);
+vF=niebla(p,cam);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(p,1.);}`;
+  const HEB_F = `uniform sampler2D tOla;uniform float uDia;uniform float uT;varying float vY;varying vec2 vQ;varying vec4 vF;varying float vK;varying float vS;varying float vFr;varying float vL;varying float vD;varying float vTr;
+` + G_F + `
+void main(){if(vL<.5)discard;float u=abs(vQ.x),al=vQ.y,fr=vFr;
+float n1=texture2D(tOla,vec2(vS*7.3+vQ.x*.11,al*.55+vS*3.1)).z,n2=texture2D(tOla,vec2(vS*13.1+vQ.x*.31,al*1.9-fr*1.7+vS)).w;
+float ed=1.-smoothstep(.25+.4*n1,1.,u+.45*(n2-.5)*(.4+fr)),a,core=1.-smoothstep(0.,.55,u),w2=0.;
+if(vK<.5){a=ed*(1.-smoothstep(.5,1.,al+.25*(n1-.5)))*(.6+.4*smoothstep(.0,.25,fr));a*=.5+.5*smoothstep(.3,.6,n1+.4*core);w2=smoothstep(.12,0.,al)*core;}
+else if(vK<1.5){float r=length(vec2(u,(al-.06)*7.));a=max(smoothstep(.75,.25,r),(1.-smoothstep(.15,.6,u))*(1.-al)*.55)*.9;w2=smoothstep(.5,0.,r);}
+else if(vK<2.5){a=ed*smoothstep(0.,.25,al)*(1.-smoothstep(.45,1.,al))*.7*(1.-smoothstep(.55,1.,fr));}
+else{float q1=texture2D(tOla,vec2(vS*3.7+vQ.x*.21,vY*.035-uT*.55)).z,q2=texture2D(tOla,vec2(vS*5.3+vQ.x*.5,vY*.09-uT*1.3)).w;a=(1.-smoothstep(.45,1.,u+.3*(q2-.5)))*(.13+.3*smoothstep(.45,.85,q1*.6+q2*.5))*(.6+.4*smoothstep(0.,.15,fr));core=smoothstep(.5,.9,q1*.5+q2*.6);}   /* tipo 3: la lámina fina de fondo, traslúcida, con el dibujo que baja */
+a*=(1.-smoothstep(.86,1.,fr))*smoothstep(.6,2.2,vD);if(a<.012)discard;
+vec3 sh=vec3(.34,.46,.58),lu=vec3(1.,.985,.95);vec3 col=mix(sh,lu,clamp(.12+.45*n1+.55*core+.5*w2,0.,1.))*2.3+vec3(.6,.52,.36)*vTr*(1.-a)*1.2;
+col=mix(vec3(.12,.46,.44)*1.7+vec3(.5,.9,.7)*vTr*.6,col,vK<.5?smoothstep(.0,.13,fr):vK>2.5?.12+.42*smoothstep(.02,.35,fr):1.);
+col*=uDia;col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);}`;
   /* partículas: cuadros que miran siempre a quien viaja (rocío, niebla de la cascada, humo, destellos) */
   /* v53.18 · pasada 8 · LA ZAMBULLIDA (auditoría p7: «el impacto en la poza es agua tranquila al instante, sin volumen»). Láminas de agua que se calculan en el sombreador a partir
      del segundo desde que la proa toca la poza (uU): cada punto de la lámina es una gota lanzada hace «a» segundos (a = h · u) desde el costado, con la fuerza que tenía el golpe
@@ -967,37 +929,32 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         /* el remanso: una lámina de río en abanico, del cauce (10 m) a la herradura entera (96 m); el agua corre hacia el labio */
         { const pos = [], uv = [], ag = [], idx = [], NB = 96, NA = 18, v = V3(0, 0, 0); let nr = 0;
           for (let j = 0; j <= NB; j++) { const b = (j / NB * 2 - 1) * (CA.BMAX + 3), ab = Math.abs(b), aF = ab < CA.WC + 1.5 ? -3 : CA.lab(ab) + CA.LD * .9, a0 = -36;
-            for (let i = 0; i <= NA; i++) { const a = mz(a0, aF, i / NA); wP(a, b, ALTO - .05, v); pos.push(v.x, v.y, v.z); uv.push(b, a + 400); ag.push(2.6, .72, .08 + .55 * ss(aF - 12, aF, a)); }
+            for (let i = 0; i <= NA; i++) { const a = mz(a0, aF, i / NA); wP(a, b, ALTO - .05, v); pos.push(v.x, v.y, v.z); uv.push(b, a + 400); ag.push(2.6, .72, .04 + .2 * ss(aF - 12, aF, a)); }
             if (j) { const a0_ = (j - 1) * (NA + 1), b0 = j * (NA + 1); for (let i = 0; i < NA; i++) idx.push(a0_ + i, b0 + i, a0_ + i + 1, a0_ + i + 1, b0 + i, b0 + i + 1); } }
           const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aAgua', new T.Float32BufferAttribute(ag, 3)); g.setIndex(idx); geos.push(g);
           const m = new T.Mesh(g, mRio); m.frustumCulled = false; m.renderOrder = 2; W.add(m); AGUAS.remanso = m; }
-        /* la cortina: columnas cada 1,15 m de labio, de |b| = WB + 1,5 a BMAX, por los dos lados; cada capa sale del canto (LD m por delante de lab) con su velocidad y cae en parábola hasta la poza.
-           v53.5 · el labio sigue a los espolones: en sus caras interiores (que miran a la lengua) el agua sale de lado, despacio (×0,3) y arrastrada hacia la poza por el río que corre encima (+1,8 m/s): dos muros de agua a los lados de la barca */
-        /* v53.18 · pasada 9 · EL LABIO deja de ser una caja: cada columna sale un poco más adelante o más atrás (lóbulos de 0 a 0,75 m), el agua se ABOMBA antes de caer
-           (una loma de vidrio de 0,1-0,45 m que se redondea en el canto) y las rocas del labio (CA.ROC) la rompen: allí no hay lámina y el agua de los lados baja blanca (aR).
-           Más filas en la lámina (los bultos de COR_V necesitan resolución) y menos en la piel y el velo: los triángulos totales no suben */
-        { const pos = [], uv = [], nor = [], ac = [], ar = [], idx = [], v = V3(0, 0, 0), n = V3(0, 0, 0), g9 = 9.81, CAPAS = [[2.5, 0, 1, 32], [3.3, -.35, 1, 16], [4.4, -.7, 1, 10]], b0 = CA.WB + 1.5, b1 = CA.BMAX + 1;
-          [-1, 1].forEach(sg => CAPAS.forEach((cp, L) => { const BS = [b0]; while (BS[BS.length - 1] < b1) { const q = BS[BS.length - 1]; BS.push(Math.min(b1, q + 1.15 / Math.hypot(1, CA.dlab(q)))); } const NC = BS.length - 1, base = pos.length / 3, NR = cp[3]; let nf = 0;   /* columnas cada 1,15 m a lo largo del labio */
-            for (let c2 = 0; c2 <= NC; c2++) { const ab = BS[c2], b = sg * ab, dA = CA.dlab(b), nl = Math.hypot(1, dA); const na = 1 / nl, nb = -dA / nl, lat = nb * nb * sg * sg, uK = 1 - .7 * lat, dr = 1.8 * lat;   /* normal del labio en (a, b); lat: cara de la garganta que mira a la lengua */
-              const ro = CA.ROC.reduce((m, q) => Math.sign(q[0]) === sg ? Math.min(m, Math.hypot(ab - Math.abs(q[0]), CA.lab(ab) - CA.lab(Math.abs(q[0]))) / q[1]) : m, 9), rk = 1 - ss(.55, 2.2, ro);   /* distancia (por el labio, en planta) a la roca más cercana, en radios */
-              const lobF = .75 * ss(.3, .7, vn(ab * .27 + (sg > 0 ? 0 : 60), 7.7, 671)), hump = .1 + .3 * ss(.25, .75, vn(ab * .41 + (sg > 0 ? 0 : 60), 3.3, 673)) + .2 * rk, aL = CA.lab(ab) + na * (CA.LD + lobF), bL = b + nb * (CA.LD + lobF);
-              const hueco = ss(.3, .2, vn(ab * .21 + (sg > 0 ? 0 : 40), 2.5, 653)) * ss(CA.PI + 4, CA.PI + 8, ab), borde = ss(b0 - .5, b0 + 1.2, ab) * (1 - ss(b1 - 4, b1, ab)) * (1 - hueco) * CA.ISL.reduce((m, q) => Math.sign(q) === sg ? m * ss(1.5, 3.2, Math.abs(ab - Math.abs(q))) : m, 1), yF = -3.2, tF = Math.sqrt(2 * (ALTO - yF) / g9), filas = [];
-              if (L === 0) [-2.4, -1.8, -1.3, -.9, -.6, -.38, -.2, -.08, .05, .12, .2].forEach(q => filas.push(q));   /* el agua que se acelera hacia el labio, se abomba y se redondea en el canto */
-              for (let q = 1; q <= NR; q++) filas.push(tF * Math.pow(q / NR, .62)); filas.push(0); filas.sort((p, q) => p - q);
-              const vr = .8 + .4 * vn(ab * .31 + (sg > 0 ? 0 : 50), L * 2.3, 661), ser = .45 * (vn(ab * .9 + (sg > 0 ? 0 : 50), L * 3.1, 667) - .5);   /* v53.18 · pasada 8 · cada columna sale a su velocidad (la lámina ondula en cuerdas y no es un plano) */
-              filas.forEach((tt, q) => { const tv = Math.max(0, tt), u0 = cp[0] * uK * vr, dd = tt < 0 ? tt * Math.max(u0, 1.25) : u0 * tv, y = tt < 0 ? ALTO - .02 + hump * ss(-2.2, -.3, tt) * (1 - .85 * ss(-.3, 0, tt)) : ALTO - .02 + hump * .15 * (1 - ss(0, .3, tv)) - .5 * g9 * tv * tv, aa = aL + na * dd + cp[1] * .2 + dr * tv + ser * tv * tv * na, bb = bL + nb * dd + ser * tv * tv * nb;
-                wP(aa, bb, y, v); pos.push(v.x, v.y, v.z); uv.push(ab * sg + L * 13.7, tt); const vy = -g9 * tv, sp = Math.hypot(u0, vy); n.set(CA.f.x * na + CA.s.x * nb, 0, CA.f.z * na + CA.s.z * nb).multiplyScalar(-vy / sp).setY(u0 / sp).normalize(); nor.push(n.x, n.y, n.z);
-                ac.push(L, tt < 0 ? 0 : tv / tF, borde, tt < 0 ? ss(-2.4, -1.2, tt) : 1); ar.push(rk, 1 - ss(.45, .8, ro)); });
-              nf = filas.length; }
-            for (let c2 = 0; c2 < NC; c2++) for (let q = 0; q < nf - 1; q++) { const a_ = base + c2 * nf + q, b_ = a_ + 1, c_ = a_ + nf, d_ = c_ + 1; idx.push(a_, c_, b_, b_, c_, d_); } }));
-          const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aC', new T.Float32BufferAttribute(ac, 4)); g.setAttribute('aR', new T.Float32BufferAttribute(ar, 2)); g.setIndex(idx); geos.push(g);
-          const mC = mat(COR_V, COR_F, { uDia: { value: 1 } }, { transparent: true, side: T.DoubleSide, depthWrite: false }); const m = new T.Mesh(g, mC); m.frustumCulled = false; m.renderOrder = 5; W.add(m); AGUAS.cortina = m; }
+        /* v53.20 · pasada 11 · la CORTINA de mallas (lámina, piel y velo que caían en parábola desde el labio, con el dibujo en el sombreador) se sustituye por LAS HEBRAS:
+           los jueces la leían como «paredes de hielo / paneles blancos lisos» desde la barca. La lámina de fondo es ahora el tipo 3 de las hebras: cintas anchas y traslúcidas */
+        /* v53.20 · pasada 11 · LAS HEBRAS (ver HEB_V): se reparten por el labio cada 0,42 m de canto, 3 haces por punto con su fase, velocidad de salida (±25 %: unos vuelan
+           por delante de otros, la caída tiene grosor) y ancho; gotas con estela por todo el labio y copos de espuma sobre todo junto a las rocas que lo rompen. 1 llamada */
+        { const aA = [], aB = [], aC = [], rh = semilla(53201), g9 = 9.81, b0 = CA.WB + 1.2, b1 = CA.BMAX + .6, yF = .25;
+          const pon = (ab, sg, k, ex) => { const b = sg * ab, dA = CA.dlab(b), nl = Math.hypot(1, dA), na = 1 / nl, nb = -dA / nl, lat = nb * nb, uK = 1 - .7 * lat, dr = 1.8 * lat, dd = CA.LD + .15 + .45 * rh();
+            const p = wP(CA.lab(ab) + na * dd, b + nb * dd, ALTO + .05 + .12 * rh()), u0 = 2.5 * uK * (.75 + .5 * rh()) * (k === 2 ? .7 : 1), va = na * u0 + dr, vb = nb * u0, vx = CA.f.x * va + CA.s.x * vb, vz = CA.f.z * va + CA.s.z * vb;
+            const tF = Math.sqrt(2 * (ALTO - yF) / (g9 * (k === 2 ? .72 : 1))) * (k === 2 ? .6 + .25 * rh() : 1), len = k === 0 ? .3 + .6 * rh() : k === 1 ? .1 + .1 * rh() : .5 + .4 * rh(), w = k === 0 ? (.22 + .7 * rh() * rh()) * (ex || 1) : k === 1 ? .1 + .1 * rh() : k === 2 ? .5 + .5 * rh() : 2.6 + 1.2 * rh();
+            aA.push(p.x, p.y, p.z, rh()); aB.push(vx, vz, (k === 1 ? 1.1 : .92) + .16 * rh(), w); aC.push(len, k, rh(), tF); };
+          [-1, 1].forEach(sg => { let ab = b0, sh = 0; while (ab < b1) { const isl = CA.ISL.some(q => Math.sign(q) === sg && Math.abs(Math.abs(q) - ab) < 1.6), ro = CA.ROC.reduce((m, q) => Math.sign(q[0]) === sg ? Math.min(m, Math.abs(Math.abs(q[0]) - ab) / q[1]) : m, 9);
+              if (!isl && (sh += .42) > 1.25) { sh = 0; pon(ab, sg, 3); }
+              if (!isl) { if (ro > .7) { for (let n = 0; n < 3; n++) pon(ab + (rh() - .5) * .4, sg, 0, ro < 1.3 ? 1.5 : 1); if (rh() < .75) pon(ab, sg, 1); if (rh() < .07) pon(ab, sg, 2); } else { pon(ab, sg, 2); pon(ab, sg, 2); pon(ab, sg, 1); } }   /* junto a la roca del labio el agua se rompe en espuma */
+              ab += (ab < CA.PI + 6 ? .32 : .42) / Math.hypot(1, CA.dlab(ab)); } });   /* más tupido en los dos muros de la garganta, los que pasan junto a la barca */
+          const n = aA.length / 4, NS = 5, bp = [], bi = []; for (let j = 0; j <= NS; j++) { bp.push(-1, j / NS, 0, 1, j / NS, 0); if (j) { const q = (j - 1) * 2; bi.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); } }
+          const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(bp, 3)); g.setIndex(bi); g.setAttribute('aA', new T.InstancedBufferAttribute(new Float32Array(aA), 4)); g.setAttribute('aB', new T.InstancedBufferAttribute(new Float32Array(aB), 4)); g.setAttribute('aC', new T.InstancedBufferAttribute(new Float32Array(aC), 4)); g.instanceCount = n; geos.push(g);
+          const m = new T.Mesh(g, mat(HEB_V, HEB_F, { uDia: { value: 1 } }, { transparent: true, side: T.DoubleSide, depthWrite: false })); m.frustumCulled = false; m.renderOrder = 6; W.add(m); AGUAS.hebras = m; }
         /* v53.5 · pasada 7 · LA PARED MODELADA: un solo paño de roca que sigue la herradura y los espolones, del remanso (tapa bajo el agua) al fondo de la poza, con estratos
            (bancos de 3-6 m que vuelan y se retranquean), repisas con musgo, grietas verticales, el pie socavado por el agua y la roca mojada y oscura tras la cortina.
            Color por vértice sobre la roca de la meseta en triplanar. Sustituye al reborde del labio y tapa la rejilla del relieve (que ahora se retira 4 m). 1 llamada */
         { const pos = [], col = [], idx = [], v = V3(0, 0, 0), b0 = CA.WB - .6, b1 = CA.BMAX + 5, LD = CA.LD, h1 = (a, b) => h2(Math.floor(a), Math.floor(b), 6203);
           const TAPA = [[-5.5, -.5], [-3.6, -.36], [-1.4, -.3], [LD - .7, -.27], [LD - .05, -.42], [LD + .18, -.95], [LD + .1, -1.9]];
-          const NY = 58, Y0 = ALTO - 2.6, Y1 = -5, roc = [[.98, .82, .62], [.8, .66, .52], [1.02, .86, .64], [.74, .6, .48]], musgo = [.30, .46, .14], liquen = [.2, .3, .16];   /* v53.18 · pasada 8 · arenisca tostada (antes grises fríos que, mojados, leían negros) */
+          const NY = 44, Y0 = ALTO - 2.6, Y1 = -5, roc = [[.98, .82, .62], [.8, .66, .52], [1.02, .86, .64], [.74, .6, .48]], musgo = [.30, .46, .14], liquen = [.2, .3, .16];   /* v53.18 · pasada 8 · arenisca tostada (antes grises fríos que, mojados, leían negros) */
           [-1, 1].forEach(sg => { const base = pos.length / 3, BS = [b0]; while (BS[BS.length - 1] < b1) { const q = BS[BS.length - 1]; BS.push(Math.min(b1, q + .95 / Math.hypot(1, CA.dlab(q)))); }
             let arc = 0; const NP = TAPA.length + NY + 1;
             BS.forEach((ab, c2) => { if (c2) arc += Math.hypot(ab - BS[c2 - 1], CA.lab(ab) - CA.lab(BS[c2 - 1])); const b = ab * sg, dA = CA.dlab(b), nl = Math.hypot(1, dA), na = 1 / nl, nb = -dA / nl, aL = CA.lab(ab), ru = .35 * (vn(arc * .45, sg * 3, 611) - .5);
@@ -1012,6 +969,14 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
                 let c = [tono[0] * k, tono[1] * k, tono[2] * k]; c = c.map((x, j) => mz(x, musgo[j] * (1 + hs * .4), mus)); c = c.map((x, j) => mz(x, liquen[j], baja * .55)); if (grieta) c = c.map(x => x * (1 - .55 * grieta * (f < .8 ? 1 : .4)));
                 pon(dd, y, c.map(x => x * moj)); } });
             for (let c2 = 0; c2 < BS.length - 1; c2++) for (let q = 0; q < NP - 1; q++) { const a_ = base + c2 * NP + q, b_ = a_ + 1, c_ = a_ + NP, d_ = c_ + 1; if (sg > 0) idx.push(a_, b_, c_, b_, d_, c_); else idx.push(a_, c_, b_, b_, c_, d_); } });
+          /* v53.20 · pasada 11 · LA SIERRA DEL FONDO (jueces: «el agua cae del borde del mundo: horizonte de mar detrás del labio»). Como en el cartel y en Iguazú, al otro lado del valle
+             se levantan cerros de selva: un arco de 170° a 440-700 m del labio, con crestas de 60-160 m (desde los ojos, en el labio, asoman 3-10° sobre el horizonte) y farallones de
+             arenisca en lo empinado; la calima los azula con la distancia. Queda sobre el mar abierto, fuera del relieve del viaje. Va en esta misma malla: 0 llamadas más, ≈ 2,9 k triángulos */
+          { const NA = 160, NR = 9, o = wP(40, 0, 0), az0 = Math.atan2(CA.f.x, CA.f.z), base = pos.length / 3;
+            for (let i = 0; i <= NA; i++) { const an = (i / NA - .5) * 2.97, dx = Math.sin(az0 + an), dz = Math.cos(az0 + an), H = (62 + 74 * fbm(an * 3.1 + 5, 1.7, 7311, 4) + 34 * Math.pow(vn(an * 9.5, 4.1, 7313), 2)) * (.55 + .45 * ss(1.48, .9, Math.abs(an))), Rr = 560 + 140 * fbm(an * 2.3 + 9, 2.9, 7317, 3);
+              for (let j = 0; j <= NR; j++) { const w = j / NR, rr = Rr - 120 + 220 * w, pr = Math.sin(Math.PI * Math.min(1, w * 1.15)), hh = -8 + (H + 8) * Math.pow(pr, .7) + 9 * (vn(an * 40, w * 6, 7321) - .5) * pr;
+                pos.push(o.x + dx * rr, hh, o.z + dz * rr); const roca = ss(.55, .75, vn(an * 55, w * 9, 7323)) * (w < .5 ? 1 : .3) * ss(.2, .45, w), k = .55 + .3 * vn(an * 21, w * 4, 7327); col.push(mz(.16, .62, roca) * k, mz(.30, .52, roca) * k, mz(.10, .38, roca) * k); }
+              if (i) for (let j = 0; j < NR; j++) { const a_ = base + (i - 1) * (NR + 1) + j, b_ = a_ + NR + 1; idx.push(a_, a_ + 1, b_, a_ + 1, b_ + 1, b_); } } }
           const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); g.setIndex(idx); g.computeVertexNormals(); geos.push(g);
           const m = new T.Mesh(g, objeto({ tex: TX.rocaA[0], tri: 1, vcol: 1, rep: .19, tinte: [1.7, 1.64, 1.55], brillo: 2.4, lados: 1, emi: [.05, .05, .05] })); m.frustumCulled = false; W.add(m); AGUAS.labio = m; }
         CA.wP = wP; }
@@ -1088,7 +1053,8 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
                 VIS[VIS.length - 1].ter = { g, f: g.index, c2: lv(2), c4: lv(4), n: 0 }; } }
             if (hayAgua) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(apos, 3)); g.setAttribute('aAgua', new T.Float32BufferAttribute(aag, 4)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(apos.length / 3 * 2), 2)); g.setIndex(aidx); g.boundingSphere = new T.Sphere(V3(cx, 0, cz), rad); geos.push(g); const m = new T.Mesh(g, mAgua); m.renderOrder = 2; pon(m, cx, cz, rad + 60); VIS[VIS.length - 1].lejos = 1; } }
         /* el mar abierto, más allá de la rejilla */
-        const XA = X0 + NX * PASO, ZA = Z0 + NZ * PASO; [[XA, Z0, XA + 2400, ZA + 2400], [X0 - 600, ZA, XA, ZA + 2400]].forEach(q4 => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([q4[0], 0, q4[1], q4[2], 0, q4[1], q4[0], 0, q4[3], q4[2], 0, q4[3]], 3)); g.setAttribute('aAgua', new T.Float32BufferAttribute([7, 1, 0, 7, 1, 0, 7, 1, 0, 7, 1, 0], 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(8), 2)); g.setIndex([0, 2, 1, 1, 2, 3]); geos.push(g); const m = new T.Mesh(g, mAgua); m.frustumCulled = false; m.renderOrder = 2; W.add(m); }); }
+        const XA = X0 + NX * PASO, ZA = Z0 + NZ * PASO; { const mp = [], mi = []; [[XA, Z0, XA + 2400, ZA + 2400], [X0 - 600, ZA, XA, ZA + 2400]].forEach((q4, n) => { mp.push(q4[0], 0, q4[1], q4[2], 0, q4[1], q4[0], 0, q4[3], q4[2], 0, q4[3]); mi.push(n * 4, n * 4 + 2, n * 4 + 1, n * 4 + 1, n * 4 + 2, n * 4 + 3); });   /* v53.20 · pasada 11 · los dos paños del mar abierto en una sola malla (1 llamada menos) */
+          const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(mp, 3)); g.setAttribute('aAgua', new T.Float32BufferAttribute(new Array(8).fill([7, 1, 0]).flat(), 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(16), 2)); g.setIndex(mi); geos.push(g); const m = new T.Mesh(g, mAgua); m.frustumCulled = false; m.renderOrder = 2; W.add(m); } }
 
       /* --- la barca --- */
       try { if (CFG.vehiculo && ORMUNDOS.vehiculo) { const G = await ORMUNDOS.vehiculo(T, CFG.vehiculo, { raiz, R: op.R }); if (fin) { G.userData.quita(); return; } VEH = G; OX = G.userData.ojo.x; G.position.x = -OX; C.add(G); tapaCasco(G); GAN = hazGancho(T, .015 - VIA, new T.MeshStandardMaterial({ color: K(0xc7ccd4), metalness: .75, roughness: .36 }), geos); G.add(GAN); mats.push(GAN.material); } } catch (e) { console.warn('WILD WATERS · barca', e); }
@@ -1153,6 +1119,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         if (i >= CAIDA.iC0 && i < CAIDA.iC1) { let sw = 0, sq = 0; for (let n = -4; n <= 4; n++) { const w = Math.exp(-n * n / 8), s2 = R.sDe(t + n * .15), i2 = cl(Math.round(s2 / R.ds), 0, R.N - 1); sq += w * -cabC(Math.max(0, -Math.asin(cl(R.FC[i2].y * .9, -1, 1))), .384); sw += w; } q = sq / sw;
           const u = t - CAIDA.tPie; if (u > -.1 && u < 1.6) q -= .085 * Math.sin(Math.PI * cl((u + .1) / 1.7, 0, 1)) * (1 - .4 * cl(u, 0, 1)); q = Math.min(q, -asomo(t)); }
         if (window.ORWILD_CONFORT) q *= .6;   /* confort: 40 % menos de cabeceo */
+        if (i >= CAIDA.iC0 && i < CAIDA.iC1) pos.y += 3.2 * Math.sin(asomo(t) * (window.ORWILD_CONFORT ? .6 : 1));   /* v53.20 · pasada 11 · al asomarse la barca bascula sobre el canto del labio (la proa baja, la popa y los ojos suben): antes giraba sobre los ojos y la proa se hundía en el agua del labio, que tapaba la vista con una lámina a rayas */
         if (Math.abs(q) > .001) { const h = Math.hypot(fw.x, fw.z) || 1; fw.set(fw.x / h * Math.cos(q), Math.sin(q), fw.z / h * Math.cos(q)); } } sd.crossVectors(fw, UP).normalize(); up.crossVectors(sd, fw).normalize();
       if (t > CAIDA.tPie && t < CAIDA.tPie + 1.4) { const u = t - CAIDA.tPie; pos.y += .07 * Math.exp(-u * 3.2) * Math.sin(u * 38) + .05 * Math.exp(-u * 2) * Math.sin(u * 23 + 1); }   /* el golpe del agua: una sacudida corta que se apaga */
       /* el agua mece la barca: un poco siempre, más en los rápidos */
