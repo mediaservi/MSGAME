@@ -23,15 +23,19 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.3';
+  const VER = '52.78';
+  /* v52.35 · ojo: [dy, dz] = cuánto más ALTO (dy) y más ADELANTADO (dz) van los ojos de quien viaja respecto al punto «ojo» del modelo, en m. Norma de OnRide: por defecto 1.ª fila, pegado al timón o la barra y con la vía despejada delante.
+     El vehículo entero (piezas y puntos, salvo «ojo») se mueve −dy en y y +dz en z: el capó o el borde delantero tapan menos y el volante queda más cerca. Mevi y los agarres se mueven con él. Vale igual en 1.ª y 2.ª fila. */
   /* radio de las ruedas (m), separación entre la 1.ª y la 2.ª fila en los vehículos que la tienen (fila2, m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
   const INFO = {
-    madmine: { r: .19, fila2: .66, env: [0x7a6a58, 0xc9a37a, 0x2a1d14, 0xffd9a0] },
-    volcan: { r: .33, fila2: .62, env: [0x6aa6d8, 0xf2d6a8, 0x3a2a1a, 0xfff0d0] },
-    wildwaters: { r: .09, env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
-    cybertrip: { r: .31, env: [0x08021c, 0x5a1a8a, 0x05000f, 0x38e6ff], env2: 0xff2d95 },
-    mevisky: { r: .15, env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] },
-    holidayworld: { r: .11, env: [0x140a26, 0x4a1f5c, 0x0a0610, 0xff9a3c], env2: 0x7a3cff }
+    madmine: { r: .19, fila2: .66, ojo: [.09, .08], env: [0x7a6a58, 0xc9a37a, 0x2a1d14, 0xffd9a0] },
+    volcan: { r: .33, fila2: .62, ojo: [.10, .06], env: [0x6aa6d8, 0xf2d6a8, 0x3a2a1a, 0xfff0d0] },
+    /* v52.42 · fila2: wildwaters .85 (banco trasero a 0,85 m de la fila delantera) y mevisky .76 (segunda fila del ultraligero); agarre2 / agarreMevi2 = [x, y, z] de las manos en el respaldo de la 1.ª fila, medidas desde el ojo de la 2.ª (los GLB no traen agarre2).
+       Sin fila2, a propósito: cybertrip (la moto es de una plaza: tras el asiento a 0,55 m ya está la rueda trasera; la 2.ª butaca del sidecar queda de adorno, y sentar al jugador en ella lo sacaría del eje y de la moto) y holidayworld (el caldero tiene 0,86 m de radio: tras los respaldos quedan 0,28 m hasta la pared). */
+    wildwaters: { r: .09, fila2: .85, agarre2: [0, -.24, -.38], agarreMevi2: [-.27, -.30, -.38], ojo: [.05, 0], env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
+    cybertrip: { r: .31, ojo: [.06, .08], env: [0x08021c, 0x5a1a8a, 0x05000f, 0x38e6ff], env2: 0xff2d95 },
+    mevisky: { r: .15, fila2: .76, agarre2: [0, -.14, -.30], agarreMevi2: [-.27, -.22, -.30], env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] },
+    holidayworld: { r: .11, ojo: [.08, .06], env: [0x140a26, 0x4a1f5c, 0x0a0610, 0xff9a3c], env2: 0x7a3cff }
   };
   const lib = (raiz, src, ya) => ya() ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
 
@@ -69,7 +73,9 @@
          ojo y mevi quedan donde estaban (son relativos al asiento) y el agarre pasa a ser el del respaldo de la 1.ª fila (agarre2 / agarre_mevi2) si el modelo lo trae. U.fila = 1 | 2 */
       const fl = (op.fila || ORMUNDOS.fila) == 2 && inf.fila2 ? inf.fila2 : 0;
       if (fl) { Object.keys(pts).forEach(n => { if (!/^(ojo|mevi|agarre\w*)$/.test(n)) pts[n].z -= fl; }); G.children.forEach(o => { o.position.z -= fl; });
+        if (!pts.agarre2 && inf.agarre2) pts.agarre2 = new T.Vector3(...inf.agarre2); if (!pts.agarre_mevi2 && inf.agarreMevi2) pts.agarre_mevi2 = new T.Vector3(...inf.agarreMevi2);
         if (pts.agarre2) pts.agarre = pts.agarre2; if (pts.agarre_mevi2) pts.agarre_mevi = pts.agarre_mevi2; }
+      const oj = inf.ojo; if (oj) { Object.keys(pts).forEach(n => { if (n !== 'ojo') { pts[n].y -= oj[0]; pts[n].z += oj[1]; } }); G.children.forEach(o => { o.position.y -= oj[0]; o.position.z += oj[1]; }); }
       U.id = id; U.fila = fl ? 2 : 1; U.mat = mat; U.cristal = cri; U.piezas = pz; U.ojo = pts.ojo || new T.Vector3(.27, 0, 0); U.mevi = pts.mevi || new T.Vector3(-.27, -.69, .165); U.agarre = pts.agarre || new T.Vector3(0, -.43, -.36); U.agarreMevi = pts.agarre_mevi || U.agarre;
       U.focos = ['foco_i', 'foco_d'].map(n => pts[n]).filter(Boolean); U.ruedas = Object.keys(pz).filter(n => /^rueda\d/.test(n)).sort().map(n => pz[n]);
       U.helice = pz.helice || null; U.ala = pz.ala || null; U.escMevi = .62;
@@ -109,7 +115,7 @@
       /* v50.6 · salpicadero vivo de la moto: pantalla de 256×128 que se redibuja a ~12 Hz (velocímetro con aguja y km/h, ecualizador y aviso al acelerar o frenar). U.dash(v, ac, uB, t) */
       if (id === 'cybertrip') { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const F = cv.getContext('2d'), tx = new T.CanvasTexture(cv); texs.push(tx); tx.minFilter = T.LinearFilter; tx.generateMipmaps = false; if (T.sRGBEncoding) tx.encoding = T.sRGBEncoding;
         const mp = new T.MeshBasicMaterial({ map: tx, toneMapped: false, fog: false, depthWrite: false, side: T.DoubleSide }); mts.push(mp); const gp = new T.PlaneGeometry(.236, .118); geos.push(gp); const pl = new T.Mesh(gp, mp);
-        pl.position.set(.27, -.3317 + .017 * .581, -.6488 + .017 * .814 - .002);   /* .017 m por encima de la pantalla del modelo: tapa las 5 barritas en relieve */ pl.rotation.x = -(Math.PI / 2 - .95); pl.renderOrder = 3; pl.frustumCulled = false; G.add(pl);
+        pl.position.set(.27, -.3317 + .017 * .581 - (inf.ojo ? inf.ojo[0] : 0), -.6488 + .017 * .814 - .002 + (inf.ojo ? inf.ojo[1] : 0));   /* .017 m por encima de la pantalla del modelo: tapa las 5 barritas en relieve */ pl.rotation.x = -(Math.PI / 2 - .95); pl.renderOrder = 3; pl.frustumCulled = false; G.add(pl);
         let ult = -9, vs = 0; const eq = [0, 0, 0, 0, 0, 0, 0, 0], hist = new Array(44).fill(0); let tH = 0, ener = [.62, .9, .75, 1];
         /* v52.12 · CUADRO DE MANDOS (Josep 13-12: «el panel no me vale»; ideas: cuadro de moto futurista con pantalla en marco biselado, y HUD con radar, anillos %, gráfica y barras):
            lienzo 512×256 (relación 2:1 como el plano) que se redibuja a ~15 Hz: marco biselado con luces ámbar y cian, radar con barrido y puntos, arco segmentado de velocidad con km/h grande,

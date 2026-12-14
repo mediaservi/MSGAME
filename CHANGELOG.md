@@ -1,19 +1,20 @@
 # MSGAME · historial de cambios
 
-## v52.74
+## v52.78
+- HOLIDAY WORLD (BETA): vitrales de plomo pintados (celdas de colores entre plomos oscuros), sin rótulo duplicado sobre las puertas (el nombre va tallado) y la hechicera en una esquina del hall, ya visible (entre las puertas 2 y 3).
+
+## v52.77
+- OnRide WILD WATERS (integración 13-12 de las pasadas de estación, barca, fauna, cueva y sonido, sobre main v52.76): fauna con menos animales, más lejanos y con idle perceptible, serpientes que nadan hacia la barca con cuerpo por loft (sin facetas), cocodrilos nuevos modelados por loft (~4-5k triángulos por instancia) y el del salto de cara, caseta de madera en la estación, orilla de rampa y montículos de salida, árboles apoyados en el suelo; barca con interior de tablones y cuadernas, panel de proa nítido y timón rediseñado con consola (GLB regenerado con `wildwaters-p3-glb.py` y después `wildwaters-quita-postes.py`); estación con cuerdas trenzadas (también en VULKAN y MADMINE), canal a nivel de agua, rampa de varada y precalentado; mapa del tesoro en tablón con la ruta de la atracción y la X en el tesoro; cueva pirata con esqueletos y capitán que se baten en duelo, kraken amenazante (sin el pulpo amable), sin pop-in en la salida (con plantas y rocas apoyadas en la vaguada de la boca) y sin los postes delanteros del toldo que tapaban el encuadre; sonido: raíles de VULKAN, cadena de MADMINE, chapuzón y cañonazos con la explosión de VULKAN; primera fila por defecto en todos los viajes (ojos más altos y adelantados por vehículo, `INFO[id].ojo`) y segunda fila opcional con selector en WILD WATERS (0,85 m) y MEVI SKY (0,76 m); CYBERTRIP y HOLIDAY WORLD sin segunda fila a propósito.
+
+## v52.76
+- PLOP! (JV-28, JV-29): seis fondos ilustrados (juegos/plop/fondos/*.webp, ~0,85 MB en total) que cambian cada partida al azar, sin repetir el anterior; delante de cada fondo va una capa dinámica propia (motas y brillos en el baño, nieve y estrellas con aurora, mariposas y pétalos en el prado, confeti en la feria, vapor en la fábrica, ondas y libélulas en el estanque) y desaparecen los focos de plató. El menú se simplifica: solo destaca «¡A jugar!» (grande, con latido) y jugadores, modo, cámara, logo y cómo se juega quedan tras «Ajustes ▾». Piloto de PLOP; el resto de juegos pendiente de visto bueno.
 - MADMINE (beta): pendientes del libro de instrucciones. Raíl apoyado también en la rampa del salto y a la salida del ascensor (MM-60); candil de exterior con poste y brazo donde estaba la campana (MM-25); cactus por el cañón, caravana de toldo, carro viejo y cabria (MM-26).
 
-## v52.73
+## v52.74
+- Sala 3D : Mevi ya no repite juego. Las recomendaciones pasan a una baraja de 39 frases, una por juego o viaje, que se mezcla al cargar y se recorre entera antes de repetir (`MEVI_REC0` + baraja; antes 13 frases «estrella» repetían EK CHUAH ×4, WONDERWALK ×4, MEVILAND/RUNAS/TRACA ×3). 20 frases nuevas en es/en/ca (diccionario `D`): VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD, SHRINK RALLY, PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, BURBUJAS, LETRA A LETRA, LA CLAVE, EL GRAN SHOW. EK CHUAH: «¡Te invitamos a la selva maya! Eduardo y Naomi te guían en EK CHUAH.» Las frases nuevas no tienen voz todavía (solo bocadillo) y los juegos sin clip siguen con la carátula en movimiento en el monitor.
+- Gafas de realidad virtual: guarda anti doble toque; un segundo toque al icono mientras se abre la sesión ya no pide otra, y por eso no se abren dos pantallas a la vez (`MSXR.pide`, `ORXR.pidiendo`).
+- Control de publicación: `fuentes/regresion/` (motor, reglas con las peticiones de Josep, libros y `antes-de-publicar.sh`). Nada va a main si hay una regresión nueva o si `?v=`, `VER`/`VERM`, `sw.js` y `APP_VERSION` no coinciden.
 - OnRide MEVI SKY (MS-29, MS-30): módulo nuevo onride-mevisky-extra.js. Carros de heno tirados por un buey que van y vienen por los prados de la granja y la isla de salida (fuera de la vía), 5 veleros que navegan por el mar de nubes junto al recorrido, bandadas de palomas sobre los pueblos y el castillo, y fauna de VULKAN (fauna.glb): colibríes iiwi, lechuzas pueo sobre el castillo, tortugas honu planeando sobre las nubes y gansos nene en la granja. La fauna del GLB llega cuando llega y no retrasa el inicio del viaje.
-
-## v52.72
-- Sala 3D (BETA): Mevi ya no repite juego. Las recomendaciones pasan a una baraja de 39 frases, una por juego o viaje, que se mezcla al cargar y se recorre entera antes de repetir (`MEVI_REC0` + baraja; antes 13 frases «estrella» repetían EK CHUAH ×4, WONDERWALK ×4, MEVILAND/RUNAS/TRACA ×3). 20 frases nuevas en es/en/ca (diccionario `D`): VULKAN, MADMINE, WILD WATERS, CYBERTRIP, MEVI SKY, HOLIDAY WORLD, SHRINK RALLY, PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, BURBUJAS, LETRA A LETRA, LA CLAVE, EL GRAN SHOW. EK CHUAH: «¡Te invitamos a la selva maya! Eduardo y Naomi te guían en EK CHUAH.» Las frases nuevas no tienen voz todavía (solo bocadillo) y los juegos sin clip siguen con la carátula en movimiento en el monitor.
-
-## v52.71
-- HOLIDAY WORLD (BETA): la hechicera ya se ve en el hall (aldeana con sombrero de bruja sobre un pedestal de piedra, entre las puertas 2 y 3); en v52.70 no llegaba a verse.
-
-## v52.70
-- HOLIDAY WORLD (BETA): vitrales de plomo pintados (celdas de colores, plomos oscuros), quitado el rótulo duplicado sobre las puertas y hechicera en una esquina del hall.
 
 ## v52.69
 - Sala 3D: ENCESTA «basket» y ENCESTA «calle» con carátula propia (placa BASKET / CALLE; la de calle con el fondo en otro tono), ya no comparten la de ENCESTA.
@@ -38,6 +39,13 @@
 
 ## v52.62
 - Sala 3D (Josep 13-12): estanterías TODAS llenas, sin huecos; se repiten juegos y salen variantes con su propia carátula (escenarios de PUNTERÍA, temas de PALOTERAPIA, viajes ONRIDE), sin repetir el mismo juego pegado; los títulos principales siguen en las dos primeras filas.
+- En main (integración 13-12): se mantienen retenidas en beta las voces nuevas de los concursos y de las fiestas de Cataluña de HOLIDAY WORLD, y se vuelven a fijar las versiones `?v` de `onride-mundos.js` y `onride-musica.js` (52.62) para que la caché no sirva copias viejas.
+
+
+## v52.61
+- Segunda integración beta → main (13-12, 21:07: «todos los avances que ya tengas, pásalos a main»). Entra todo lo de beta hasta la v52.60: MADMINE (monstruo con dos apariciones, topos con arco y hacha, pistoleros variados con textura propia, disparos reales), HOLIDAY WORLD (pergamino y voz en el túnel con parada, niebla del color del portal, túnel sin arcos, arreglos de revisión), CYBERTRIP (montaje de drones y dragón que se deshace), Mevi recomienda (caja de cartón, cartucho que se evapora en píxeles, juegos de estantería) y MEVI SKY sin voces de pasajeros. Sigue retenido en beta lo que Josep aún no ha oído: voces de los concursos (`lib/vozconc.js`, `packs/concursos/voz`) y voces de las 8 fiestas de Cataluña de HOLIDAY WORLD. WILD WATERS (segunda pasada) no se publica: falta auditarla.
+- Las estanterías 5×5 de la v52.53 de main y las de beta (v52.49–52.53) eran la misma idea con dos historias; se conserva el resultado de beta y se comprueba que no pierde nada de main.
+- Incluye las carátulas ONRIDE de la sala rehechas (v52.60 de beta): placa de acero en las 7 y logo grande a cada lado. Se sube la versión a v52.61 para no repetir el número de beta.
 
 ## v52.60
 - Carátulas de ONRIDE LAB de la sala (las 7, con y sin BETA): rehechas desde los carteles vigentes, con la placa de acero ONRIDE (5 llevaban todavía la pastilla vieja) y el logo ONRIDE grande a cada lado, girado hacia dentro (izquierdo y derecho invertidos), sin tapar el arte.
@@ -74,6 +82,14 @@
 
 ## v52.49
 - Sala 3D: estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una), sin la cabecera con banda negra y logo (el título ya está en el header). Premium = las dos primeras filas de cada lado (10 + 10): viajes de ONRIDE LAB, SHRINK RALLY y títulos principales; debajo, el resto. Las filas de abajo quedan vacías porque la mesa las tapa. Mesa más estrecha (1,46 → 1,18 m) con casete, mando, lata y teléfono más juntos para tapar menos las carátulas; monitor y consola no cambian de tamaño.
+
+## v52.53 (estanterías 5×5, publicada en main antes de esta integración)
+- Sala 3D (aprobado por Josep): estanterías rediseñadas de 5 filas × 5 columnas (25 huecos cada una) sin la cabecera con banda negra, empezando más arriba y con más aire entre baldas; zócalo y baldas de la misma madera maciza; mesa más estrecha (misma consola y monitor) para tapar menos carátulas. Es el contenido de beta v52.49–v52.52 salvo la caja de cartón con el cartucho de Mevi, que sigue en pruebas.
+
+## v52.48
+- Integración beta → main (auditoría de pérdidas 13-12). Main se había quedado atrás: lo publicado en beta desde la v52.3 no estaba en la web pública. Ahora main = beta + el workflow de Pages, salvo lo retenido abajo. Entra en main: **MADMINE** (v52.7–52.17: música sobre los FX, explosión con fuego/humo/BOOM, monstruo marino suave, pistoleros del Oeste, topos armados y balas furtivas, cadenas bajas, topos sonoros, raíl apoyado, mecha); **CYBERTRIP** (v52.8–52.19: moto «fluosh» con los audios de Josep, flechas holograma, pirotecnia, cuadro de mandos, dragón de drones, escolta en formación, +25 % de velocidad, lluvia y persecución); **HOLIDAY WORLD** (v52.2–52.20: música del hall y los pasillos, ascensor de Leonardo, puertas cerradas con nombre tallado, cámara más alta, jaula del ascensor más ancha); cuenta atrás del semáforo (`fx-cuenta.m4a`); y el monitor de WONDERWALK con el cartucho recomendado (v52.41–52.46).
+- Retenido en beta hasta que Josep lo oiga: voz de Mevi en LETRA A LETRA, LA CLAVE y EL GRAN SHOW (v52.15, 1.380 audios) y voces provisionales de las 8 fiestas de Cataluña de HOLIDAY WORLD (v52.22). No se pierden: siguen en beta.
+- Sin pérdidas de VULKAN, MEVI SKY, semáforo ni estanterías (ya estaban en ambas ramas). Incluye también lo último de beta (v52.47, MEVI SKY sin el audio de voces de pasajeros). Se sube la versión de `onride-mundos.js` y de `onride-musica.js` (y `VERM`) para que ningún navegador sirva la copia vieja.
 
 ## v52.47
 - OnRide MEVI SKY: se cuela de menos gente. Se quita packs/onride/mevisky/musica/amb-rodadura.m4a (grabación de cabina de avión con pasajeros hablando, detectada en el espectrograma) y la rodadura usa solo el rumor sintético ya existente.

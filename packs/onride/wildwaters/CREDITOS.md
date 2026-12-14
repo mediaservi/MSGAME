@@ -24,6 +24,9 @@ El viaje se genera por código (relieve, agua, gruta, construcciones, galeón y 
 | Wooden Barrels 01 | barriles | James Ray Cock | Poly Haven · https://polyhaven.com/a/wooden_barrels_01 |
 | Wooden Crate 01 | cajas | James Ray Cock | Poly Haven · https://polyhaven.com/a/wooden_crate_01 |
 | Delfín, peces tropicales (loro, mariposa, payaso, cirujano amarillo), manta, ballena, tiburón y cangrejo | fauna: saltos de delfines y peces, mantas, ballena, tiburones de la bahía y cangrejos del campamento (horneados en `packs/onride/wildwaters/modelos/fauna.glb`; script en `fuentes/onride-wildwaters/hornea.py`) | Quaternius | Poly Pizza · https://poly.pizza (CC0 1.0; ficha de cada modelo en `_cc0/LICENCIAS.md`) |
+| Esqueletos «Minion» y sus animaciones (Idle, Taunt, Block, Cheer, Sit_Chair_Idle, 2H_Melee_Attack_Spin, Hit_A, Spawn_Ground_Skeletons) | cueva pirata: guardia, duelo y público (`packs/onride/holidayworld/personajes.glb`, que ya lleva el paquete Holiday World) | Kay Lousberg (KayKit · Skeletons) | https://kaylousberg.com · CC0 1.0 |
+| `a3D-herrero-lite.glb` (versión ligera del herrero, esqueleto `mixamorig`) | el capitán pirata de la cueva, repintado por código (casaca roja, rayas, barba negra) con sombrero de tres picos, parche y sable | mediaservi: modelo generado con Meshy (plan de pago, uso comercial) a partir de una ilustración propia de mediaservi.com; riggeado en MSGAME (ver `packs/modelos/CREDITOS.md`) | propio · uso dentro de la app |
+| `mixamo-clips.glb` (12 animaciones sin malla: Sit_Chair_Idle…) | animaciones del capitán | sacadas de Mevi, cuyo esqueleto y movimientos se hicieron con Mixamo (Adobe) | Condiciones de Mixamo: uso libre en proyectos propios, también comerciales; **no se permite redistribuir el contenido de Mixamo suelto**. Aquí solo viaja dentro de la app. Pendiente de confirmar en https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html (no se ha podido consultar desde la nube) |
 
 La barca: `packs/onride/vehiculos/CREDITOS.md`. Música y sonidos: `packs/onride/CREDITOS-MUSICA.md`.
 
@@ -48,3 +51,4 @@ Licencia: https://creativecommons.org/licenses/by/3.0/ . **Texto para los crédi
 | Cocodrilo, tortuga | cocodrilos y tortugas del embarcadero y del río | jeremy | https://poly.pizza/m/fnUp2MrGjmr · /0Sylqo1dCfu | CC-BY 3.0 |
 | Caimán corriendo (clip «gator_runB») | el cocodrilo que se lanza al agua | Google Data Arts Team | https://poly.pizza/m/152velOiyX | CC-BY 3.0 |
 | Cebra, ciervo, alce, lobo, zorro, cobra | laderas y orillas | Quaternius | https://poly.pizza/m/iclPBR6SBZ · /T6Cs7tmMHJ · /tQdzbZ1Cmw · /P1gU3Qkr9r · /Bc97C66HKi · /x9x0viZs8V | CC0 1.0 |
+| Esqueletos «Minion» (cueva pirata: guardia, duelo, público) | personajes.glb del paquete Holiday World, ya incluido en `packs/onride/holidayworld/` | Kay Lousberg (KayKit · Skeletons) | https://kaylousberg.com | CC0 1.0 |

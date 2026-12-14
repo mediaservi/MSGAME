@@ -6,6 +6,7 @@ Todo el viaje se genera por código al abrirlo (≈ 2–5 s); no hay paso de «h
 |---|---|
 | `borradores/onride-wildwaters.js` | El motor: tabla `RUTA` (39 puntos: x, altura de los ojos, z, zona, anchura del agua, velocidad), relieve, agua, gruta, raíles, barca, luces, partículas, sonido y reloj. |
 | `borradores/onride-wildwaters-escenas.js` | El decorado y la vida, por orden de viaje. Lo carga el motor y recibe su contexto (`ctx`). |
+| `borradores/onride-wildwaters-cueva.js` | La cueva pirata: tres embarcaderos (guardia, capitán, duelo), calaveras, cofres, cañones, banderas, telarañas y velas; el ídolo de roca; los personajes riggeados (esqueletos KayKit y el herrero repintado como capitán) con el duelo en bucle; y el kraken amenazador. Lo carga el motor tras las escenas; `escenas` solo le pasa sus ayudantes. |
 | `packs/onride/wildwaters/musica/` | Temas, ambientes, efectos y `musica.json` (lo escribe `musica.py`). |
 | `musica.py` | Tiempos de la música. Si cambia `RUTA`, copiar los de `M.tiempos()` y ejecutarlo. |
 | `_pv.html`, `foto.js`, `galibo.js` | Banco de pruebas (ver abajo). |

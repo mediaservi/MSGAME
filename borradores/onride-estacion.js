@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.39', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
+  const VER = '52.78', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
   /* v52.30 · cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a): golpes 3 · 2 · 1 a CTA s del primer y ¡YA! largo a DUR s; arranca en T0 */
   const CTA = [0, 1.33, 2.67], DUR = 4.0, T0 = PRE - DUR;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -131,11 +131,46 @@
       salida: [-5.9, a + .55, Math.min(b - .1, a + 2.3)], semaforo: [a + .15, -7.4], arco: Math.min(tm.zB - .3, 4.4)
     };
 
+  /* CUERDA TRENZADA (WILD WATERS pasada 3): tres cordones bien marcados. Un tubo de sección trilobulada (suave, 3 crestas) cuyo giro sigue el paso de torsión, con UV (U = vuelta, V = longitud / 3 pasos) y una textura de cáñamo
+     (cordones diagonales con hendiduras oscuras y fibras; el relieve va en el canal azul del segundo mapa) cuya diagonal coincide con las crestas: se lee trenzada a 2 m. Normales radiales (sin costura), muestreo ≥ 5 anillos por paso de torsión.
+     cuerdaAnade(acc, pts, r, nr, paso, giro, claro, oscuro) suma una cuerda siguiendo la poligonal pts; cuerdaVueltas ata un cabo alrededor de un poste (vueltas + cabo suelto + nudo); cuerdaNudo hace un nudo grueso;
+     cuerdaMalla(T, acc) la vuelve geometría; cuerdaTexDib(x, N, alto) pinta la textura (alto = true: mapa de relieve/oclusión). */
+  function cuerdaTexDib(x, N, alto) { const L = 16, G = []; let s = 7331; for (let i = 0; i < L * L; i++) { s = (s * 16807) % 2147483647; G.push(s / 2147483647); }
+    const vnt = (u, v, P) => { const px = u * P, py = v * P, i = Math.floor(px), j = Math.floor(py), fx = px - i, fy = py - j, a = (p, q) => G[(((p % P) + P) % P) % L + ((((q % P) + P) % P) % L) * L], sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy); return (a(i, j) * (1 - sx) + a(i + 1, j) * sx) * (1 - sy) + (a(i, j + 1) * (1 - sx) + a(i + 1, j + 1) * sx) * sy; };
+    const im = x.createImageData(N, N), d = im.data;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = i / N, v = j / N, f = ((3 * (u - v) + .5) % 1 + 1) % 1, body = Math.pow(Math.sin(Math.PI * f), .5), fib = .5 + .5 * Math.sin(f * 62.8 + vnt(u, v, 8) * 9 + vnt(u, v, 16) * 4), n = vnt(u, v, 16),
+        h = Math.max(0, Math.min(1, body * (.7 + .3 * fib) * (.88 + .24 * n))), k = (j * N + i) * 4;
+      if (alto) { d[k] = 128; d[k + 1] = 128; d[k + 2] = 255 * (.28 + .72 * h) | 0; d[k + 3] = 255; }
+      else { const lum = .26 + .74 * h; d[k] = 255 * lum | 0; d[k + 1] = 255 * lum * .97 | 0; d[k + 2] = 255 * lum * .92 | 0; d[k + 3] = 255; } }
+    x.putImageData(im, 0, 0); }
+  function cuerdaAnade(acc, pts, r, nr, paso, giro, cA, cB) { const n0 = pts.length, S = [0]; for (let i = 1; i < n0; i++) S.push(S[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2])); const Lg = S[n0 - 1]; if (Lg < 1e-3) return;
+    nr = Math.max(7, nr); acc.N = acc.N || []; acc.U = acc.U || [];
+    const n = Math.max(3, Math.round(Lg / Math.min(paso, giro / 5)) + 1), at = s => { let i = 1; while (i < n0 - 1 && S[i] < s) i++; const t = Math.min(1, Math.max(0, (s - S[i - 1]) / Math.max(1e-6, S[i] - S[i - 1]))); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t, pts[i - 1][2] + (pts[i][2] - pts[i - 1][2]) * t]; };
+    const base = acc.P.length / 3, NR = nr + 1; let u = [0, 0, 0], dt = Math.min(paso, giro / 5);
+    for (let j = 0; j < n; j++) { const s = j / (n - 1) * Lg, p = at(s), a = at(Math.max(0, s - dt * .6)), b = at(Math.min(Lg, s + dt * .6)); let t = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; const lt = Math.hypot(t[0], t[1], t[2]) || 1; t = [t[0] / lt, t[1] / lt, t[2] / lt];
+      if (j === 0) { const ref = Math.abs(t[1]) < .9 ? [0, 1, 0] : [1, 0, 0]; u = [t[1] * ref[2] - t[2] * ref[1], t[2] * ref[0] - t[0] * ref[2], t[0] * ref[1] - t[1] * ref[0]]; } else { const d = u[0] * t[0] + u[1] * t[1] + u[2] * t[2]; u = [u[0] - t[0] * d, u[1] - t[1] * d, u[2] - t[2] * d]; }
+      const lu = Math.hypot(u[0], u[1], u[2]) || 1; u = [u[0] / lu, u[1] / lu, u[2] / lu]; const v = [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]], tp = j === 0 || j === n - 1 ? .5 : 1, tw = 6.2832 * s / giro;
+      for (let k = 0; k <= nr; k++) { const kk = k % nr, an = k / nr * 6.2832, lo = Math.cos(3 * an - tw), rho = r * (1 + .17 * lo) * tp, cs_ = Math.cos(an), sn_ = Math.sin(an), ca = cs_ * rho, sa = sn_ * rho, sh = .82 + .18 * (lo * .5 + .5), fb = .94 + .06 * Math.sin(s * 70 + kk * 5.1);
+        acc.P.push(p[0] + u[0] * ca + v[0] * sa, p[1] + u[1] * ca + v[1] * sa, p[2] + u[2] * ca + v[2] * sa); acc.N.push(u[0] * cs_ + v[0] * sn_, u[1] * cs_ + v[1] * sn_, u[2] * cs_ + v[2] * sn_); acc.U.push(k / nr, s / (3 * giro));
+        acc.C.push((cB[0] + (cA[0] - cB[0]) * sh) * fb, (cB[1] + (cA[1] - cB[1]) * sh) * fb, (cB[2] + (cA[2] - cB[2]) * sh) * fb); }
+      if (j) { const a0 = base + (j - 1) * NR, b0 = base + j * NR; for (let k = 0; k < nr; k++) { const k2 = k + 1; acc.I.push(a0 + k, b0 + k, a0 + k2, a0 + k2, b0 + k, b0 + k2); } } } }
+  function cuerdaNudo(acc, cx, cy, cz, r, cA, cB) { acc.N = acc.N || []; acc.U = acc.U || []; const LO = 10, LA = 6, base = acc.P.length / 3;
+    for (let q = 0; q <= LA; q++) for (let k = 0; k <= LO; k++) { const la = q / LA * Math.PI, lo = k / LO * 6.2832, bu = 1 + .2 * Math.sin(3 * lo + la * 2) + .12 * Math.cos(2 * la * 2), nx = Math.sin(la) * Math.cos(lo), ny = Math.cos(la), nz = Math.sin(la) * Math.sin(lo);
+      acc.P.push(cx + nx * r * 1.55 * bu, cy + ny * r * 1.05 * bu, cz + nz * r * 1.55 * bu); acc.N.push(nx, ny, nz); acc.U.push(k / LO, q / LA * 1.2); const sh = .7 + .3 * (ny * .5 + .5); acc.C.push(cB[0] + (cA[0] - cB[0]) * sh, cB[1] + (cA[1] - cB[1]) * sh, cB[2] + (cA[2] - cB[2]) * sh); }
+    for (let q = 0; q < LA; q++) for (let k = 0; k < LO; k++) { const a0 = base + q * (LO + 1) + k, b0 = a0 + LO + 1; acc.I.push(a0, a0 + 1, b0, a0 + 1, b0 + 1, b0); } }
+  function cuerdaVueltas(acc, cx, cy, cz, R, r, vueltas, nr, paso, giro, cA, cB) { const pts = [], m = 12; for (let q = 0; q <= vueltas * m; q++) { const an = q / m * 6.2832 + .5; pts.push([cx + Math.cos(an) * (R + r * .9), cy + q / m * r * 2.1, cz + Math.sin(an) * (R + r * .9)]); }
+    const l = pts[pts.length - 1]; pts.push([l[0] + (l[0] - cx) * .35, l[1] - r * 1.5, l[2] + (l[2] - cz) * .35], [l[0] + (l[0] - cx) * .6, l[1] - r * 5.5, l[2] + (l[2] - cz) * .6], [l[0] + (l[0] - cx) * .75, l[1] - r * 9, l[2] + (l[2] - cz) * .75]); cuerdaAnade(acc, pts, r * .85, nr, paso, giro, cA, cB);
+    cuerdaNudo(acc, l[0] + (l[0] - cx) * .08, l[1] + r * .6, l[2] + (l[2] - cz) * .08, r * 1.15, cA, cB); }
+  function cuerdaMalla(T, acc) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(acc.P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(acc.N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(acc.U, 2)); g.setAttribute('color', new T.Float32BufferAttribute(acc.C, 3)); g.setIndex(acc.I); return g; }
+    const ROPE = { P: [], C: [], I: [] };   /* v52.31 · todas las cuerdas de las barreras, en una sola malla */
     /* ---------- barandillas de la cola y del andén ---------- */
     const barandilla = (pts, h) => { for (let i = 0; i < pts.length; i++) { const p = pts[i]; cil(sty.r * 1.5, sty.r * 1.8, h, sty.poste, p.x, h / 2, p.z, null, 8);
         if (tm.estilo === 'tiki' || tm.estilo === 'mina' || tm.estilo === 'barco') esf(sty.r * 2.2, sty.poste, p.x, h + .02, p.z, null, 8);
         if (tm.estilo === 'neon') cil(sty.r * 1.6, sty.r * 1.6, .06, sty.neon || (sty.neon = mb(0xff2d95)), p.x, h - .02, p.z, null, 8);
-        if (i) { const q = pts[i - 1]; [h * .52, h * .95].forEach((yy, k) => { if (sty.cuerda && k === 0) return; tubo(new T.Vector3(q.x, yy, q.z), new T.Vector3(p.x, yy, p.z), sty.cuerda ? sty.r * .7 : sty.r * .55, sty.tubo); }); } } };
+        if (sty.cuerda) { const hc = K({ tiki: 0xc8a060, mina: 0xb8985f, barco: 0xc4a468 }[tm.estilo] || 0xc4a468), cA = [hc.r, hc.g, hc.b], cB = cA.map(v => v * .5), rp = sty.r * .78, Rp = sty.r * 1.7, yy = h * .95;
+          cuerdaVueltas(ROPE, p.x, yy - rp * 1.2, p.z, Rp, rp, 2, 8, .035, .13, cA, cB);   /* tres cordones; dos vueltas de cabo atadas a cada poste */
+          if (i) { const q = pts[i - 1], L = Math.hypot(p.x - q.x, p.z - q.z), sag = Math.min(.16, L * .09), ln = []; for (let j = 0; j <= 16; j++) { const t = j / 16; ln.push([q.x + (p.x - q.x) * t, yy - sag * (1 - (2 * t - 1) * (2 * t - 1)), q.z + (p.z - q.z) * t]); } cuerdaAnade(ROPE, ln, rp, 8, .035, .13, cA, cB); } }   /* cuerda con caída (catenaria) entre postes */
+        else if (i) { const q = pts[i - 1]; [h * .52, h * .95].forEach(yy => tubo(new T.Vector3(q.x, yy, q.z), new T.Vector3(p.x, yy, p.z), sty.r * .55, sty.tubo)); } } };
     /* v50.6 · PANELES DE TEXTO LED DE PUNTOS: se dibuja el texto/logo en una rejilla pequeña (cols × filas, sin suavizado) y cada celda pasa a ser un LED redondo
        encendido (con su color y un halo) o apagado (gris oscuro), sobre fondo negro. paso = lado de cada LED en píxeles del lienzo. */
     const ledMats = [];
@@ -159,6 +194,8 @@
     /* al final de la cola, la barandilla dobla hacia fuera (la gente llega por detrás, bajo el arco) */
     barandilla([P(d1, 0, PL.colaZ[0] + .35), P(a + .35, 0, PL.colaZ[0] + .35)], 1.0);
     barandilla([P(a + .35, 0, -2.25), P(a + .35, 0, -4.6)], 1.0);
+    if (ROPE.P.length) { const gr = geo(cuerdaMalla(T, ROPE)), tC = lienzo(256, 256), tR = lienzo(256, 256); cuerdaTexDib(tC.x, 256, false); cuerdaTexDib(tR.x, 256, true); [tC.t, tR.t].forEach(t => { t.wrapS = t.wrapT = T.RepeatWrapping; t.needsUpdate = true; }); tR.t.encoding = T.LinearEncoding;
+      const mr = mm(0xffffff, { vertexColors: true, map: tC.t, bumpMap: tR.t, bumpScale: 3 }); const mc = new T.Mesh(gr, mr); E.add(mc); }   /* pasada 3 · cuerda con textura de cáñamo trenzado y relieve */
 
     /* ---------- puertas del andén: dos hojas que se abren hacia dentro (nunca hacia la vía) ---------- */
     const hojas = [], luces = [];
@@ -190,7 +227,17 @@
 
     /* ---------- consola del operador ---------- */
     const con = new T.Group(); con.position.copy(P(PL.consola[0], 0, PL.consola[1])); con.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; E.add(con);
-    caja(.9, .95, .5, sty.base, 0, .475, 0, con); { const tapa = caja(.95, .06, .58, sty.metal, 0, .98, .02, con); tapa.rotation.x = -.35; }
+    if (tm.estilo === 'barco') {   /* v53.3 · P5 (WILD WATERS): la consola ya no es un cubo liso: caseta de tablones clavados con listones, tejadillo a dos aguas y tapa de mostrador */
+      const tp = lienzo(256, 256), xq = tp.x; xq.fillStyle = '#6a4426'; xq.fillRect(0, 0, 256, 256); let sd = 91; const rd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+      for (let i = 0; i < 8; i++) { const x0 = i * 32, g = 92 + rd() * 44 | 0; xq.fillStyle = 'rgb(' + g + ',' + (g * .64 | 0) + ',' + (g * .38 | 0) + ')'; xq.fillRect(x0 + 1, 0, 30, 256); for (let k = 0; k < 26; k++) { xq.strokeStyle = 'rgba(30,14,4,' + (.08 + rd() * .18) + ')'; xq.lineWidth = 1; const gx = x0 + 3 + rd() * 26; xq.beginPath(); xq.moveTo(gx, 0); xq.bezierCurveTo(gx + (rd() - .5) * 5, 80, gx + (rd() - .5) * 5, 170, gx + (rd() - .5) * 3, 256); xq.stroke(); }
+        xq.fillStyle = 'rgba(20,8,2,.75)'; xq.fillRect(x0, 0, 2, 256); xq.fillStyle = 'rgba(200,170,120,.35)'; xq.fillRect(x0 + 2, 0, 1, 256); [28, 228].forEach(y => { xq.fillStyle = '#1a0e06'; xq.beginPath(); xq.arc(x0 + 16, y, 2.2, 0, 6.3); xq.fill(); }); }
+      xq.fillStyle = 'rgba(40,20,8,.55)'; xq.fillRect(0, 22, 256, 12); xq.fillRect(0, 222, 256, 12); tp.t.wrapS = tp.t.wrapT = T.RepeatWrapping; tp.t.needsUpdate = true;
+      const mT = mm(0xffffff, { map: tp.t }), mT2 = mm(0x8a5a32, { map: tp.t }), mTj = mm(0xb89a58);
+      caja(.9, .95, .5, mT, 0, .475, 0, con); [-1, 1].forEach(sx => caja(.07, 1.0, .56, mT2, sx * .47, .5, 0, con)); caja(1.0, .06, .6, mT2, 0, .02, 0, con);
+      { const tapa = caja(1.02, .06, .66, mT2, 0, .98, .02, con); tapa.rotation.x = -.18; }
+      [-1, 1].forEach(sx => [-1, 1].forEach(sz => caja(.05, .78, .05, mT2, sx * .46, 1.36, sz * .26, con)));   /* cuatro postes del tejadillo */
+      [-1, 1].forEach(sz => { const r = caja(1.14, .04, .52, mTj, 0, 1.86 + .11, sz * .2, con); r.rotation.x = sz * -.45; r.position.y = 1.78 + .0; r.position.z = sz * .2; caja(1.1, .03, .03, mT2, 0, 1.86, sz * .01, con); });   /* dos tablas de tejado a dos aguas */
+    } else { caja(.9, .95, .5, sty.base, 0, .475, 0, con); { const tapa = caja(.95, .06, .58, sty.metal, 0, .98, .02, con); tapa.rotation.x = -.35; } }
     const botonV = cil(.06, .06, .05, mb(0x2ad05a), .22, 1.02, .02, con, 16), botonR = cil(.05, .05, .07, mb(0xe02a2a), -.25, 1.03, .05, con, 16);
     const pant = lienzo(256, 128), pantM = cartel(.42, .21, pant, con, 0, 1.18, -.18, 0); pantM.rotation.x = -.35; pantM.material.side = T.FrontSide;
     { const mic = tubo(new T.Vector3(-.12, 1.0, -.1), new T.Vector3(-.05, 1.3, .08), .012, sty.metal, con); esf(.03, mm(0x222222), -.05, 1.31, .09, con, 8); }

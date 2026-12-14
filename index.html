@@ -15,7 +15,7 @@
     if (r.ok && suya && mia && suya - mia > 5000 && sessionStorage.getItem(k) !== String(suya)) { sessionStorage.setItem(k, String(suya)); var q = L.search.replace(/([?&])_v=\d+&?/, '$1').replace(/[?&]$/, ''); L.replace(L.pathname + q + (q ? '&' : '?') + '_v=' + suya + L.hash); } }).catch(function () {});
 } catch (e) {} })();
 </script>
-<script src="lib/msxr.js?v=52.3"></script>   <!-- v40.3 · todos los juegos en gafas VR (WebXR): va lo primero para que los juegos sigan moviéndose dentro de las gafas -->
+<script src="lib/msxr.js?v=52.78"></script>   <!-- v40.3 · todos los juegos en gafas VR (WebXR): va lo primero para que los juegos sigan moviéndose dentro de las gafas -->
 <script>/* v52.58 · COMPARTIR CON TUS AMIGOS: icono + texto en la lista de todos los juegos, en el menú de cada juego y en AJUSTES. Abre las opciones de compartir del móvil o del ordenador (Web Share) y, si no las hay, copia el enlace. El enlace usa las direcciones que ya existen (?juego=<juego>) y lleva el idioma de quien comparte (?lang=es|en|ca); el juego sale de una tabla cerrada y el idioma de una lista blanca, nunca de la dirección ni de lo escrito por nadie. */
 window.MSSHARE = (function () {
   var FIJO = { walk: 'wonderwalk', golf: 'krazygolf', osaka: 'shateki', wheel: 'fortuna', bowl: 'bolera', duck: 'luckyduck', paint: 'graffer', ekchuah: 'ekchuah', diana: 'diana', runas: 'runas', meviland: 'meviland', traca: 'traca', verdad: 'verdad', pared: 'pared', burbujas: 'plop', onride: 'onride' };
@@ -4083,7 +4083,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '52.74';
+    const APP_VERSION = '52.78';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;

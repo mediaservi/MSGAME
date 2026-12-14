@@ -1,0 +1,1067 @@
+{
+  "reglas": [
+    {
+      "id": "CT-01",
+      "area": "cybertrip",
+      "fecha": "2026-12-07",
+      "cita": "todo viaje es un circuito cerrado con estación (inicio = fin, nunca vía muerta)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "RUTA\\.map\\(p => new T\\.Vector3\\(p\\[0\\], p\\[1\\], p\\[2\\]\\)\\), true, 'centripetal'",
+      "nivel": "bloquea",
+      "nota": "La curva de la ruta se cierra (parámetro true de CatmullRomCurve3)."
+    },
+    {
+      "id": "CT-02",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "Mevi mal puesta en el sidecar: sentada en el asiento marcado, sin atravesar nada",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "const BUT = \\{ y:",
+      "nivel": "bloquea",
+      "nota": "Butaca del sidecar (BUT) y quita el cojín alto de la malla (quitaAlza). Mevi debe ir sentada, no sobre el cojín."
+    },
+    {
+      "id": "CT-02b",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "Mevi sentada con su arnés / barra de seguridad a la altura de las manos",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "barra de seguridad",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-04",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "atravesar edificios como en la vida real… un bar de fiesta cyber",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "(const CLUB = \\{ x0|BLOQ = \\{ x0)",
+      "min": 2,
+      "nivel": "bloquea",
+      "nota": "Club de fiesta (CLUB) y megabloque (BLOQ) que se atraviesan por dentro."
+    },
+    {
+      "id": "CT-05",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "le falta acción, es un recorrido muy plano casi un paseo",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "arco\\(-110, -250, 110, 0, -90, 4, 86, 10, 'avenida'\\)",
+      "nivel": "aviso",
+      "nota": "Cresta de 86 m y caída a la avenida (la bajada principal). Si se cambia la ruta a propósito, actualizar la regla."
+    },
+    {
+      "id": "CT-06",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "robots, personajes, aves, peces han de ser más realistas (modelos riggeados)",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/cybertrip/modelos/androide.glb",
+        "packs/onride/cybertrip/modelos/androide_lod.glb",
+        "packs/onride/cybertrip/modelos/aerocoche.glb",
+        "packs/onride/cybertrip/modelos/tiburon.glb",
+        "packs/onride/cybertrip/modelos/pez.glb",
+        "packs/onride/cybertrip/modelos/gaviota.glb",
+        "packs/onride/cybertrip/modelos/gente-1.glb",
+        "packs/onride/cybertrip/modelos/gente-5.glb",
+        "packs/onride/cybertrip/modelos/gente-clips.glb"
+      ],
+      "expr": "const L = [\"packs/onride/cybertrip/modelos/androide.glb\",\"packs/onride/cybertrip/modelos/androide_lod.glb\",\"packs/onride/cybertrip/modelos/aerocoche.glb\",\"packs/onride/cybertrip/modelos/tiburon.glb\",\"packs/onride/cybertrip/modelos/pez.glb\",\"packs/onride/cybertrip/modelos/gaviota.glb\",\"packs/onride/cybertrip/modelos/gente-1.glb\",\"packs/onride/cybertrip/modelos/gente-5.glb\",\"packs/onride/cybertrip/modelos/gente-clips.glb\"]; if (expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length === 0) return true; const f = L.filter(x => !fs.existsSync(path.join(raiz, x))); return f.length ? 'falta: ' + f.join(', ') : true;",
+      "nivel": "bloquea",
+      "nota": "Si el árbol no trae binarios (extracción solo texto) la regla pasa sin comprobar: en ese caso usar git ls-tree."
+    },
+    {
+      "id": "CT-08",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "faltan fx por un tubo",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/cybertrip/musica/musica.json"
+      ],
+      "expr": "const j = JSON.parse(leer('packs/onride/cybertrip/musica/musica.json')); const nf = (j.fx || []).length, na = (j.amb || []).length; return (nf >= 15 && na >= 8) ? true : 'musica.json con ' + nf + ' fx y ' + na + ' ambientes (se esperaban >= 15 y >= 8)';",
+      "nivel": "aviso",
+      "nota": "Efectos y ambientes sueltos del viaje (club, gentío, recreativos, cocina, ciudad, portal, tiburón…)."
+    },
+    {
+      "id": "CT-09a",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "los raíles de cybertrip no eran una vía de tren, eran futuristas (dos raíles con luces de neón)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "sg \\* \\.55 - \\.13, -1\\.5\\], \\[sg \\* \\.55 - \\.13, -1\\.25\\]",
+      "nivel": "bloquea",
+      "nota": "Dos vigas-raíl a x = ±0,55, de 0,26 de ancho (convenio con el hilo de vehículos), con tira de neón cian en el canto exterior."
+    },
+    {
+      "id": "CT-09b",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "no la típica vía de tren de mina (sin traviesas)",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "traviesa",
+      "flags": "i",
+      "sinComentarios": true,
+      "nivel": "bloquea",
+      "nota": "No debe volver geometría de traviesas ni viga única (monorraíl tradicional)."
+    },
+    {
+      "id": "CT-09c",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "dos raíles con luces neón / viga oscura con tira cian",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "sg \\* \\.58",
+      "nivel": "bloquea",
+      "nota": "La tira de luz cian del canto exterior de cada viga."
+    },
+    {
+      "id": "CT-11a",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "podemos aprovechar los assets riggeados que ya tenemos como en este caso el robot",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "'robot-rig\\.glb', '\\.\\./\\.\\./\\.\\./wonderwalk/mixamo-clips\\.glb'",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-11b",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "aprovechar los assets riggeados (robot)",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/cybertrip/modelos/robot-rig.glb",
+        "packs/wonderwalk/mixamo-clips.glb"
+      ],
+      "expr": "const L = [\"packs/onride/cybertrip/modelos/robot-rig.glb\",\"packs/wonderwalk/mixamo-clips.glb\"]; if (expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length === 0) return true; const f = L.filter(x => !fs.existsSync(path.join(raiz, x))); return f.length ? 'falta: ' + f.join(', ') : true;",
+      "nivel": "bloquea",
+      "nota": "Si el árbol no trae binarios (extracción solo texto) la regla pasa sin comprobar: en ese caso usar git ls-tree."
+    },
+    {
+      "id": "CT-12a",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "los peces que saltan… solo en momentos puntuales, como mucho 2 a la vez",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "if \\(q\\.s - sU < 45\\) return",
+      "nivel": "bloquea",
+      "nota": "Separación mínima de 45 m entre saltos del banco; con un tiburón cerca solo uno."
+    },
+    {
+      "id": "CT-12b",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "saltan del revés: que miren en el sentido del salto (de cabeza)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "Math\\.atan2\\(dx, dz\\), q\\.e, q\\.e, q\\.e, -Math\\.atan2\\(4 \\* \\(1 - 2 \\* u\\) \\* q\\.h, hz\\)",
+      "nivel": "bloquea",
+      "nota": "Orientación del pez por la velocidad del arco (ry y cabeceo)."
+    },
+    {
+      "id": "CT-12c",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "cada uno con su trayectoria y con un tamaño distinto según la distancia",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "e: 3 \\+ rnd\\(\\) \\* 2\\.6",
+      "nivel": "aviso",
+      "nota": "Tamaño propio (q.e) y arco propio por pez."
+    },
+    {
+      "id": "CT-13",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "descripciones cortas y en mayúsculas (LA CIUDAD DE NEÓN)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "patron": "cybertrip:\\{es:'LA CIUDAD DE NEÓN'",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-14",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "si le doy escape o pulso X se me sale al cartucho y debería regresar al menú del juego",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "patron": "window\\.ORATRAS=",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-14b",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "Escape o X vuelven al menú de OnRide (el marco de MSGAME pregunta a ORATRAS)",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "patron": "w\\.ORATRAS\\(\\)",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-15",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "la música del juego y del menú de OnRide sigue sonando al salir",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "patron": "document\\.addEventListener\\('visibilitychange',\\(\\)=>\\{if\\(document\\.hidden\\)calla\\(\\)",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-16a",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "edificios demasiado iguales, demasiadas cosas lowpoly",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "rn2 = semilla\\(4711\\)",
+      "nivel": "bloquea",
+      "nota": "Azar aparte para las formas (torres redondas, escalonadas, cajas) sin mover el resto de la ciudad."
+    },
+    {
+      "id": "CT-16b",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "edificios demasiado iguales: 5 materiales de fachada y relieve por tramos",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "(const TRAMOS|porTramo)",
+      "min": 2,
+      "nivel": "aviso"
+    },
+    {
+      "id": "CT-17a",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "te doy nombres de comercios que puedes poner en vez de repetir «TRONIK» tanto",
+      "tipo": "exprJs",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "expr": "const t = leer('borradores/onride-cybertrip.js').toUpperCase(); const n = ['Chrome & Sinew','Neurolink Exchange','Second Skin Biotech','Ghost in the Limb','Apex Cybernetics','Pulse & Wire','Neon Noodle','Synth-Meat & Buns','Liquid Voltage','Byte-Sized Ramen','Kuro-Coffee & Stim','Hydro-Grow Greens','Black Ice Softwares','Circuit Breaker Pawn','Data Haven','Scrap & Solder','Analog Ghosts','Deck & Rig','Kinetic & Plasma','Aegis Tactical','Zero-Trace Gear','Lead & Laser','Acid Rain Apparel','Holo-Dream Arcade','Static & Ink','Oxy-Bar Oasis','Capsule Rest','Memory Lane VR','Lazarus Pet Clinic','Sub-Zero Cryo']; const f = n.filter(x => !t.includes(\"'\" + x.toUpperCase() + \"'\")); return f.length ? 'faltan comercios de Josep: ' + f.join(', ') : true;",
+      "nivel": "bloquea",
+      "nota": "Los 30 comercios de la lista de Josep (08-12 12:48) deben estar en TIENDAS."
+    },
+    {
+      "id": "CT-17b",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "en vez de repetir «TRONIK» tanto",
+      "tipo": "maximo",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "TRONIK",
+      "max": 3,
+      "nivel": "aviso"
+    },
+    {
+      "id": "CT-17c",
+      "area": "cybertrip",
+      "fecha": "2026-12-12",
+      "cita": "tiendas copy-paste: mismos frentes y puertas «OPEN» (persianas, rejas, rótulos rotos o apagados)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "\\b(persiana|reja)\\b",
+      "flags": "i",
+      "min": 2,
+      "nivel": "aviso",
+      "nota": "Variación por instancia de rótulos y escaparates (v50.6)."
+    },
+    {
+      "id": "CT-18a",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "pon a nuestra runner corriendo por las cibercalles del juego",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "racer/corredora\\.glb', '\\.\\./\\.\\./\\.\\./racer/anim\\.glb|\\.\\./\\.\\./\\.\\./racer/corredora\\.glb",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-18b",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "que se vea un trozo la runner corriendo por una calle (visible)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "const COR = \\{ G: null",
+      "nivel": "bloquea",
+      "nota": "La corredora (Sprint_Loop) por la acera de la calle del taller; ver también hoja v50.6 despues-99s-corredora.jpg."
+    },
+    {
+      "id": "CT-18c",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "la runner (City Runner) corriendo",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/racer/corredora.glb",
+        "packs/racer/anim.glb"
+      ],
+      "expr": "const L = [\"packs/racer/corredora.glb\",\"packs/racer/anim.glb\"]; if (expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length === 0) return true; const f = L.filter(x => !fs.existsSync(path.join(raiz, x))); return f.length ? 'falta: ' + f.join(', ') : true;",
+      "nivel": "bloquea",
+      "nota": "Si el árbol no trae binarios (extracción solo texto) la regla pasa sin comprobar: en ese caso usar git ls-tree."
+    },
+    {
+      "id": "CT-19",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "a los que aún no te haya dado la aprobación 100 % les pones una pegatina de beta",
+      "tipo": "exprJs",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "expr": "const t = leer('borradores/onride.html'); const m = t.match(/const APROBADO=\\{([^}]*)\\}/); if (!m) return 'no encuentro la lista APROBADO en onride.html'; return /cybertrip/.test(m[1]) ? 'CYBERTRIP figura en APROBADO: ¿lo ha aprobado Josep al 100 %? Si sí, actualizar esta regla.' : true;",
+      "nivel": "aviso",
+      "nota": "CYBERTRIP lleva BETA mientras Josep no lo apruebe. Cuando lo apruebe, borrar esta regla."
+    },
+    {
+      "id": "CT-19b",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "pegatina de beta en la carátula",
+      "tipo": "exprJs",
+      "archivos": [
+        "juegos/caratulas/onride-cybertrip-beta.webp"
+      ],
+      "expr": "const L = [\"juegos/caratulas/onride-cybertrip-beta.webp\"]; if (expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length === 0) return true; const f = L.filter(x => !fs.existsSync(path.join(raiz, x))); return f.length ? 'falta: ' + f.join(', ') : true;",
+      "nivel": "bloquea",
+      "nota": "Si el árbol no trae binarios (extracción solo texto) la regla pasa sin comprobar: en ese caso usar git ls-tree."
+    },
+    {
+      "id": "CT-20a",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "los logos deben aparecer en vez del texto y sin pisar el botón de exit",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/logos/cybertrip.webp",
+        "packs/onride/logos/hd/cybertrip.webp"
+      ],
+      "expr": "const L = [\"packs/onride/logos/cybertrip.webp\",\"packs/onride/logos/hd/cybertrip.webp\"]; if (expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length === 0) return true; const f = L.filter(x => !fs.existsSync(path.join(raiz, x))); return f.length ? 'falta: ' + f.join(', ') : true;",
+      "nivel": "bloquea",
+      "nota": "Si el árbol no trae binarios (extracción solo texto) la regla pasa sin comprobar: en ese caso usar git ls-tree."
+    },
+    {
+      "id": "CT-20b",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "los logos deben aparecer en vez del texto, eso en todos",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "patron": "LOGO\\[m\\.id\\]",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-22",
+      "area": "cybertrip",
+      "fecha": "2026-12-12",
+      "cita": "robots dando saltitos: que hagan tareas reales",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "androide\\([^\\n]*'(suelda|juega|carga)'",
+      "min": 3,
+      "nivel": "aviso",
+      "nota": "Parejas que llevan caja, soldadores agachados y operarios en consola (v50.6)."
+    },
+    {
+      "id": "CT-23a",
+      "area": "cybertrip",
+      "fecha": "2026-12-12",
+      "cita": "que les cambies el gesto y que no aplaudan (gente de CYBERTRIP con el clip de Mevi)",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "persona\\([^\\n]*'aplaude'",
+      "nivel": "bloquea",
+      "nota": "La gente animada (persona) ya no usa el clip aplaude, cuyas manos no se tocan."
+    },
+    {
+      "id": "CT-23b",
+      "area": "cybertrip",
+      "fecha": "2026-12-12",
+      "cita": "aplauden a una pelota: las palmas no se tocan (androides)",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "androide\\([^\\n]*'aplaude'",
+      "nivel": "aviso",
+      "nota": "Los androides siguen con la pose aplaude (JS fórmula J[3][2]=-.42+c sin cambiar desde la auditoría 12-12). Arreglar con IK o cambiar el gesto."
+    },
+    {
+      "id": "CT-24a",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "el sonido de la moto con sidecar por las vías tiene que ser como un fluosh moderno, no sonido de cadena o metálico",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "tipo: 'neon', nivel: \\.024, fluido: true",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-24b",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "fluosh moderno (sin ta-tac, tintineo ni chirrido metálico)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-mundos.js"
+      ],
+      "patron": "FL = !!op\\.fluido",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-25a",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "te paso un par de audios para que juegues con ellos (jet, nitro, rizer)",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/cybertrip/fx/jet-bajando.m4a",
+        "packs/onride/cybertrip/fx/nitro.m4a",
+        "packs/onride/cybertrip/fx/rizer.m4a"
+      ],
+      "expr": "const L = [\"packs/onride/cybertrip/fx/jet-bajando.m4a\",\"packs/onride/cybertrip/fx/nitro.m4a\",\"packs/onride/cybertrip/fx/rizer.m4a\"]; if (expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length === 0) return true; const f = L.filter(x => !fs.existsSync(path.join(raiz, x))); return f.length ? 'falta: ' + f.join(', ') : true;",
+      "nivel": "bloquea",
+      "nota": "Si el árbol no trae binarios (extracción solo texto) la regla pasa sin comprobar: en ese caso usar git ls-tree."
+    },
+    {
+      "id": "CT-25b",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "audios de Josep en el fluosh de la moto",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "muestras: raiz \\+ 'packs/onride/cybertrip/fx/'",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-27a",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "en el semáforo quita los pitidos y pon la cuenta atrás (audio de Josep)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "packs/onride/fx/cuenta-atras\\.m4a",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-27b",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "cuenta atrás de Josep (cuenta-atras.m4a y llegada-golpes.m4a)",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/fx/cuenta-atras.m4a",
+        "packs/onride/fx/llegada-golpes.m4a"
+      ],
+      "expr": "const L = [\"packs/onride/fx/cuenta-atras.m4a\",\"packs/onride/fx/llegada-golpes.m4a\"]; if (expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length === 0) return true; const f = L.filter(x => !fs.existsSync(path.join(raiz, x))); return f.length ? 'falta: ' + f.join(', ') : true;",
+      "nivel": "bloquea",
+      "nota": "Si el árbol no trae binarios (extracción solo texto) la regla pasa sin comprobar: en ese caso usar git ls-tree."
+    },
+    {
+      "id": "CT-27c",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "quitar los pitidos y el pitido inicial del semáforo (hybrid countdown provisional ya no se usa)",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-*.js"
+      ],
+      "patron": "fx-cuenta\\.m4a",
+      "sinComentarios": true,
+      "nivel": "aviso"
+    },
+    {
+      "id": "CT-28",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "dragón de drones de calidad muy realista… miles de puntos de luz que forman el dragón",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "const DRN = \\(\\(\\) =>",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-29",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "que vaya haciendo VARIAS FORMAS (montaje de drones) y se vea cómo zigzaguea; en la curva se nos viene de frente y se separa en drones sueltos con bombillas de colores",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "const tBr = R\\.tK\\(\\x27avenida\\x27\\) - 1, tD = tBr - 6\\.2",
+      "nivel": "bloquea",
+      "nota": "Secuencia esfera → hélice → cubo → dragón (tD..tBr) y rotura en la curva de la avenida."
+    },
+    {
+      "id": "CT-30a",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "quita los arcos rectos, las líneas discontinuas y los recuadros hechos con palos",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "\\b(gArc|mArc|IAR|gHol|IHO)\\b",
+      "nivel": "bloquea",
+      "nota": "Identificadores del pilonaje, rayas y carteles de palos retirados en v52.10."
+    },
+    {
+      "id": "CT-30b",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "flechas gruesas semitransparentes tipo holograma que indiquen el sentido, solo en un lateral",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "IFL = inst\\(gFle, mFle, NFL\\)",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-31a",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "el panel de instrumentos de la moto no me vale (rehazlo: radar, anillos, gráfica, barras, velocímetro)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vehiculos.js"
+      ],
+      "patron": "U\\.dash = \\(v, ac, uB, tm\\) =>",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-31b",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "panel nuevo ligado a la velocidad real (km/h)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vehiculos.js"
+      ],
+      "patron": "'KM/H'",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-31c",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "el panel de la moto se actualiza cada fotograma con la velocidad",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "u\\.dash\\(est\\.v, ac, UC\\.uB\\.value, t\\)",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-32",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "en la escena junto al agua con pirotecnia, usa los sonidos de pirotecnia FX que ya tenemos, por ORBUS",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "fx-cohete-' \\+ k \\+ '\\.m4a",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-32b",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "sonidos de fuegos artificiales de HOLIDAY WORLD reutilizados",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/holidayworld/musica/fx-cohete-1.m4a",
+        "packs/onride/holidayworld/musica/fx-cohete-4.m4a"
+      ],
+      "expr": "const L = [\"packs/onride/holidayworld/musica/fx-cohete-1.m4a\",\"packs/onride/holidayworld/musica/fx-cohete-4.m4a\"]; if (expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length === 0) return true; const f = L.filter(x => !fs.existsSync(path.join(raiz, x))); return f.length ? 'falta: ' + f.join(', ') : true;",
+      "nivel": "bloquea",
+      "nota": "Si el árbol no trae binarios (extracción solo texto) la regla pasa sin comprobar: en ese caso usar git ls-tree."
+    },
+    {
+      "id": "CT-33",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "añade más tipos de robot a la ciudad (3-4 tipos propios: oruga con cuello de periscopio, flotante ovoide, retro de cúpula con engranajes, coloso remachado)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "oruga|periscopi|ovoide|coloso|remachad|engranaj",
+      "flags": "i",
+      "min": 3,
+      "nivel": "aviso",
+      "nota": "PENDIENTE: nada de esto está en el código de main ni de beta (v52.59)."
+    },
+    {
+      "id": "CT-34",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "los policías voladores se juntan y desaparecen: que escolten a tu lado y se vayan en formación",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "lat = lat0 \\+ k1 \\*",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-35",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "CYBERTRIP necesita más velocidad y más acción (elegido: velocidad +25 % y regrabar música)",
+      "tipo": "exprJs",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "expr": "const m = leer('borradores/onride-cybertrip.js').match(/const VEL = (\\[.*\\]);/); if (!m) return 'no encuentro la tabla VEL'; const v = Function('return ' + m[1])(); const mx = Math.max(...v.map(x => x[1])); return mx >= 36 ? true : 'velocidad máxima de la tabla VEL = ' + mx + ' m/s (con +25 % debe ser >= 36; antes 31)';",
+      "nivel": "bloquea",
+      "nota": "Con +25 % el viaje pasa de 197 s a 167 s; musica.json y eventos se reajustan con musica.py."
+    },
+    {
+      "id": "CT-36a",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "tono más adulto y agresivo (neón oscuro, lluvia, humo, menos colorines)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "const RAIN = \\(\\(\\) =>",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-36b",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "más persecuciones y eventos: policías disparando, explosiones",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "const POL = \\{",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-37",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "más acción: FOV dinámico (efecto de velocidad), túneles estrechos, saltos y adelantamientos al límite",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "\\bfov\\b|FOV|fieldOfView",
+      "min": 1,
+      "nivel": "aviso",
+      "nota": "PENDIENTE: el viaje no mueve el FOV (el visor no lo permite desde el viaje) ni tiene túneles estrechos ni adelantamientos nuevos."
+    },
+    {
+      "id": "CT-39",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "todos los vehículos deben tener 2 filas (selector Primera/Segunda fila también en CYBERTRIP)",
+      "tipo": "exprJs",
+      "archivos": [
+        "borradores/onride-vehiculos.js"
+      ],
+      "expr": "const t = leer('borradores/onride-vehiculos.js'); const m = t.match(/cybertrip: \\{[^}]*\\}/); if (!m) return 'no encuentro INFO.cybertrip'; return /fila2/.test(m[0]) ? true : 'INFO.cybertrip no tiene fila2: el selector de fila no actúa en CYBERTRIP';",
+      "nivel": "aviso",
+      "nota": "El modelo tiene segunda fila en el sidecar (cybertrip-dosfilas.py) pero INFO.cybertrip no declara fila2."
+    },
+    {
+      "id": "CT-40",
+      "area": "cybertrip",
+      "fecha": "2026-12-13",
+      "cita": "jugador y Mevi siempre en la primera fila por defecto",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "patron": "get\\('fila'\\),f=1;",
+      "nivel": "bloquea"
+    },
+    {
+      "id": "CT-41",
+      "area": "cybertrip",
+      "fecha": "2026-12-08",
+      "cita": "semáforo / luces de preparado listo go ambientado en cada experiencia (neón en CYBERTRIP)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "cybertrip: \\{ logo: 'cybertrip', estilo: 'neon'",
+      "nivel": "bloquea"
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-43",
+      "fecha": "2026-12-12",
+      "cita": "cybertrip va extremadamente lento y le falta acción",
+      "tipo": "exprJs",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "expr": "const m = leer('borradores/onride-cybertrip.js').match(/const VEL = (\\[.*\\]);/); if (!m) return 'no encuentro la tabla VEL'; const v = Function('return ' + m[1])(); const mx = Math.max(...v.map(x => x[1])); return mx >= 36 ? true : 'velocidad máxima de la tabla VEL = ' + mx + ' m/s (debe ser >= 36)';",
+      "nota": "Mismo control que CT-35 (la queja se repite el 13-12 17:17); vale la última orden: más velocidad."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-44a",
+      "fecha": "2026-12-12",
+      "cita": "ventanas con las luces que se apagan y se encienden conforme pasas",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "tgl=step\\(\\.5,h11\\(floor\\(uT\\*\\.2",
+      "min": 1,
+      "nota": "Ventanas vivas (v50.6): las de cerca (<90 m) conmutan cada pocos segundos."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-44b",
+      "fecha": "2026-12-12",
+      "cita": "detrás se ve una silueta de una sombra de gente como si estuvieran viviendo",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "sil=max\\(smoothstep\\(\\.11,\\.07",
+      "min": 1,
+      "nota": "Silueta de persona que se mueve tras el cristal en ~20 % de las ventanas encendidas cercanas."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-44c",
+      "fecha": "2026-12-12",
+      "cita": "algún helicóptero que esté moviéndose en la parte de arriba",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "const NHE = 5, IHe = inst\\(gHe",
+      "min": 1,
+      "nota": "Hasta 5 helicópteros en azoteas con helipuerto (ciclo de 36 s)."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-44d",
+      "fecha": "2026-12-12",
+      "cita": "hay edificios que tienen en una planta como una salida noble, una planta noble",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "inN=nobB\\*step\\(vvN",
+      "min": 1,
+      "nota": "Plantas nobles (cristalera cálida, balcón con macetas) en el 45 % de las torres."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-45a",
+      "fecha": "2026-12-12",
+      "cita": "uno medio roto… el otro con un tipo de letras, el otro diferente (carteles no todos iguales)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "else if\\(v==7\\.\\)\\{ float d=",
+      "min": 1,
+      "nota": "Variantes de rótulo por instancia: 1 apagado a trozos, 4 parpadeante, 7 roto (grieta), 9 viejo."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-45b",
+      "fecha": "2026-12-12",
+      "cita": "uno que tenga la puerta de metal, la puerta corredera… unas tiendas más viejas, otras más nuevas",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "patron": "else if\\(v==2\\.\\)\\{ float in1",
+      "min": 1,
+      "nota": "Variantes de escaparate: 0 persiana, 1 reja, 2 puerta corredera de metal, 3 viejo, 5 nuevo y brillante."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-46",
+      "fecha": "2026-12-12",
+      "cita": "uno de los robots mezclado entre los robots que tú generaste… Ponlo de diferentes colores, mézclalo",
+      "tipo": "exprJs",
+      "archivos": [
+        "borradores/onride-cybertrip.js"
+      ],
+      "expr": "const t = leer('borradores/onride-cybertrip.js'); const m = t.match(/RRD = (\\[\\[[\\s\\S]*?\\]\\]);/); if (!m) return 'no encuentro RRD'; const v = Function('return ' + m[1].replace(/Math\\.PI/g, '3.14'))(); const tintes = new Set(v.map(d => d[4])).size; if (v.length < 6) return 'solo ' + v.length + ' robots riggeados'; return tintes >= 5 ? true : 'solo ' + tintes + ' tintes distintos entre los robots riggeados (debe haber >= 5)';",
+      "nota": "8 robots robot-rig.glb con 6 tintes distintos mezclados entre los androides propios."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-47a",
+      "fecha": "2026-12-12",
+      "cita": "los letreros de todas las estaciones dijimos que parecieran paneles de texto led por puntos",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "const led = \\(lz, paso, dibuja, fondo\\)",
+      "min": 1,
+      "nota": "Rejilla de LEDs redondos (cols × filas) para el panel, el arco y los carteles de la estación."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-47b",
+      "fecha": "2026-12-12",
+      "cita": "Los semáforos parecen de la calle, no están «tuneados» con el ambiente de cada juego",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "else if \\(e === 'neon'\\)",
+      "min": 2,
+      "nota": "Semáforo y sonido de estilo neón (caja negra con filos y aros) propio de CYBERTRIP."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-48",
+      "fecha": "2026-12-13",
+      "cita": "el semáforo está mal construido",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "BW = \\.36, BH = 1\\.04, BD = \\.2",
+      "min": 1,
+      "nota": "Cuerpo común v52.3: caja con tres focos alineados con visera y abrazaderas al poste."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-49",
+      "fecha": "2026-12-13",
+      "cita": "la mano y gestos del operador están mal riggeados (no llega a juntar bien las palmas)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "rollPalma",
+      "min": 2,
+      "nota": "Brazos y palmas del operador resueltos por huesos (rollPalma/palmaW/muneca), v52.3."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-50a",
+      "fecha": "2026-12-13",
+      "cita": "Héctor, el globo que lleva él, se lo dé a Mevi. Esto para todos los juegos",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "o\\.daI = 1",
+      "min": 1,
+      "nota": "Héctor tiende el brazo con su globo a Mevi (AY.da) en todos los viajes con bajada."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-50b",
+      "fecha": "2026-12-13",
+      "cita": "no que el operador le dé un globo nuevo… Esto para todos los juegos (CYBERTRIP no debe saltarse la bajada)",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "cybertrip: \\{[^}]*daGlobo",
+      "nota": "daGlobo (salta la bajada) solo es de MICROCOASTER; si CYBERTRIP lo lleva, Mevi se queda sin la entrega del globo."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "aviso",
+      "id": "CT-51a",
+      "fecha": "2026-12-13",
+      "cita": "quiero poner otro encargado que no sea el del golf",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "gl\\(raiz \\+ 'packs/modelos/krazygolf-golfista\\.glb",
+      "nota": "PENDIENTE: el operador de las estaciones sigue siendo el golfista. Josep eligió el concepto B (Mixamo gratis); no ha entrado en main. Fallará en main hasta que entre. Al integrarlo, ajustar el patrón."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "aviso",
+      "id": "CT-51b",
+      "fecha": "2026-12-13",
+      "cita": "en todas las colas y estaciones quiero añadir más gente",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "\\[1, 2, 3, 4, 5\\]\\.map\\(i => gl\\(raiz \\+ 'juegos/diana/fam-",
+      "nota": "PENDIENTE: la estación sigue con la familia de 5 (fam-1…5). Fallará en main hasta que se añadan más personajes."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-52",
+      "fecha": "2026-12-13",
+      "cita": "la cuenta atrás dura demasiado… ponla por 2 de velocidad",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "const CTA = \\[0, 1\\.33, 2\\.67\\], DUR = 4\\.0",
+      "min": 1,
+      "nota": "Cuenta atrás a doble velocidad: golpes a 1,33 s, ¡YA! a los 4 s (v52.38/39). El fundido al salir va en el m4a (binario, no verificable aquí)."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-53a",
+      "fecha": "2026-12-08",
+      "cita": "el operador para todas las rides, polo negro liso no de lana y logo bordado… una gorra negra con el logo isotipo en colores de AVHUB",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "function gorra\\(p, iso\\)",
+      "min": 1,
+      "nota": "Gorra negra con isotipo AVHUB colgada del hueso de la cabeza del operador."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-53b",
+      "fecha": "2026-12-08",
+      "cita": "polo negro liso no de lana y logo bordado dentro del recuadro verde",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "function vistePolo\\(p, logo\\)",
+      "min": 1,
+      "nota": "El jersey de punto pasa a polo negro liso con logo ONRIDE LAB bordado."
+    },
+    {
+      "area": "cybertrip",
+      "flags": "",
+      "nivel": "bloquea",
+      "id": "CT-53c",
+      "fecha": "2026-12-08",
+      "cita": "miembros de familia haciendo cola y aplaudiendo a la llegada… barreras lógicas de entrada y salida",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "patron": "fase === 'llega'",
+      "min": 1,
+      "nota": "Familia (fam-1…5) en cola, aplaude a la llegada, vitorea a la salida; barreras con torniquete y puerta de salida."
+    }
+  ]
+}

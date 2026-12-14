@@ -50,3 +50,14 @@ Mismo método que MADMINE (numpy y scipy sobre el GLB, sin Blender; atlas y UV r
 - **CYBERTRIP** (`cybertrip-dosfilas.py`): el sidecar se alarga 0,66 m detrás de la butaca de Mevi (casco y neones) y lleva una segunda butaca con su arco, copia de la primera (sin el alza ni el asidero, que busca `onride-cybertrip.js`). La moto no se toca: no admite asiento de paquete (la rueda trasera con su carenado empieza a 0,55 m del respaldo).
 - **WILD WATERS**: sin cambio. Fila delantera (viajero x = +0,27 y Mevi x = −0,27, ojos en la fila) y banco trasero.
 - **HOLIDAY WORLD**: sin cambio. El caldero tiene suelo circular de 0,86 m de radio y tras los respaldos quedan solo 0,28 m hasta la pared; una segunda fila exigiría ovalarlo o agrandarlo (rompe la silueta, el aro de runas y el gálibo `lado: 1.25`).
+
+## v52.6 · WILD WATERS: interior del casco, panel de proa y timón (Josep, 13-12)
+
+Captura de Josep: interior del casco liso, rombos del panel pixelados y borde del panel flotando, timón pegado a la borda. **`wildwaters-casco.py`** (numpy, Pillow y scipy; sin Blender) parte del `vehiculo.glb` de la v50.7 y de sus tres atlas decodificados (`python3 wildwaters-casco.py <glb> <color.png> <orm.png> <normal.png> <salida>`; luego `ktx2.mjs` sobre `wildwaters_{color,normal,orm}.png`):
+
+- El interior del casco (921 triángulos) se vuelve a desplegar anillo a anillo (u = largo, v = arco desde la borda; la parte bajo la cubierta, que no se ve, va comprimida) a 400 px/m (antes ~180) y se pinta en 2D: tablones de 10,8 cm con juntas a tope escalonadas, clavos, vetas y pintura turquesa descascarillada, con relieve en la normal y oclusión en el ORM.
+- Seis cuadernas de madera por banda (z = -0,84 … 1,26) de la borda a la cubierta.
+- El panel de proa se rehace: misma losa inclinada 12°, pero entra 2,5 cm en el casco por ambos lados (el borde ya no flota), con larguero de remate, zócalo y dos jambas de madera; la cara va en una isla nueva a 720 px/m con los rombos dibujados con antialiasing (4×).
+- Timón y `timon_base`: x de -0,27 a -0,12 (el aro ya no roza la borda izquierda).
+- Como el atlas estaba lleno, crece de 2048×2048 a **2048×2624** (todos los UV de las demás mallas se reescalan en v; `emis` es negro y no cambia). KTX2: 6,46 → 7,34 MB (+14 %).
+- Sin tocar: `ojo`, `mevi`, `agarre`, `agarre_mevi`, alza, asientos, gálibo, `tapa_agua` (la crea el código) ni el aspecto del cartel.
