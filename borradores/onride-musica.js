@@ -78,7 +78,7 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
   let VIVO = null;   /* el motor que está sonando (solo uno a la vez) */
 
-  const VERM = '52.91';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
+  const VERM = '52.93';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
   const json = u => fetch(u + (u.indexOf('?') < 0 ? '?v=' + VERM : '')).then(r => r.ok ? r.json() : null).catch(() => null);
   const BUF = new Map();
   function buffer(u) { if (!BUF.has(u)) BUF.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })
@@ -121,7 +121,8 @@
         if (off >= s.loopEnd) off = s.loopStart + (off - s.loopStart) % Math.max(.05, s.loopEnd - s.loopStart); }
       if (!loop && off >= b.duration) return null;
       g.gain.value = fundeEn ? 0 : vol; if (fundeEn) { g.gain.setValueAtTime(0, cuando); g.gain.linearRampToValueAtTime(vol, cuando + fundeEn); }
-      s.connect(g); g.connect(mus ? salM : sal); s.start(cuando, Math.max(0, off)); const v = { s, g, f: p.f }; voces.add(v); s.onended = () => voces.delete(v); return v; }
+      let nd = g; if (p.pan != null || p.lp) { try { if (p.lp) { const lf = A.createBiquadFilter(); lf.type = 'lowpass'; lf.frequency.value = p.lp; nd.connect(lf); nd = lf; } if (p.pan != null) { const pn = A.createStereoPanner(); pn.pan.value = p.pan; nd.connect(pn); nd = pn; } } catch (e) { nd = g; } }   /* v52.86 · «pan» (−1 izquierda … 1 derecha) y «lp» (paso bajo, Hz): un ambiente lejano y a un lado (la hoguera de la playa) */
+      s.connect(g); nd.connect(mus ? salM : sal); s.start(cuando, Math.max(0, off)); const v = { s, g, f: p.f }; voces.add(v); s.onended = () => voces.delete(v); return v; }
     function calla(v, f) { if (!v) return; const n = A.currentTime; try { v.g.gain.cancelScheduledValues(n); v.g.gain.setValueAtTime(v.g.gain.value, n); v.g.gain.linearRampToValueAtTime(0, n + f); v.s.stop(n + f + .05); } catch (e) {} }
     function callaTodo(f) { voces.forEach(v => calla(v, f)); tema = null; temaPieza = null; capas = new Map(); llV = null; }
 

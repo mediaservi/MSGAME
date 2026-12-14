@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v52.93
+- KRAZYGOLF · SIMULADOR: torneo de 18 hoyos, comparación de golpes y rough con parches de hierba.
+- VULKAN: hoguera de la estación solo a la izquierda, lejana y baja; traqueteo +6 dB y más agudo; caras de los bailarines sin manchones y muñecas atrasadas para que la palma quede sobre el instrumento.
+
 ## v52.91
 - DUSTY RUN (BETA): juego propio de rally 3D arcade en `borradores/dustyrun.html`, cuatro etapas de ~90 s (BOSQUE, PUEBLO, GRANJA y MONTAÑA) con todoterreno naranja, derrape, turbo, rampas, puertas de tiempo, billetes, vacas, tractor, policía y rocas; tres retos por etapa con estrellas, puntuación y récord; mandos de móvil, teclado, mando y táctil; textos es/en/ca. Rayos de sol, polvo y barro en los derrapes, rayas del coche y dorsal 30 como la carátula; arreglos de auditoría (reintentos de etapa, pausa, fugas de GPU, textos traducidos saneados; el piloto automático solo funciona en localhost).
 

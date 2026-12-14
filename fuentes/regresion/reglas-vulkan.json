@@ -1057,6 +1057,58 @@
    "nivel": "bloquea",
    "nota": "sitios",
    "patron": "SN\\.boom\\(1\\.5 \\* e\\.k[\\s\\S]*SN\\.boom\\(1\\.1 \\* e\\.k[\\s\\S]*SN\\.boom\\(1\\.1, \\[v1\\.x"
+  },
+  {
+   "id": "VK-54",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "hoguera de la estación: solo a la izquierda, lejana y baja",
+   "tipo": "presente",
+   "archivos": [
+    "packs/onride/volcan/musica/musica.json"
+   ],
+   "nivel": "bloquea",
+   "nota": "pan izq",
+   "patron": "amb-antorchas[\\s\\S]{0,160}\"pan\": -0\\.85"
+  },
+  {
+   "id": "VK-55",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "el traqueteo de la vía se oye (más nivel y agudos)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-volcan.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "traqueteo",
+   "patron": "pico: 13, hp: 500, nivel: 12, junta: 4"
+  },
+  {
+   "id": "VK-56",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "ojos limpios: sin manchones blancos en la cara de los bailarines",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-vulkan-luau.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "cara",
+   "patron": "ojos limpios"
+  },
+  {
+   "id": "VK-57",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "manos de los músicos sobre el instrumento, no fundidas",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-vulkan-luau.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "agarre",
+   "patron": "la palma queda SOBRE el instrumento"
   }
  ]
 }
