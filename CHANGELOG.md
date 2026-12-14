@@ -1,6 +1,9 @@
 # MSGAME · historial de cambios
 
 
+## v52.96
+- VULKAN (BETA) · manos de los músicos sobre el instrumento y caras sin manchas.
+
 ## v52.95
 - MADMINE (BETA): cristales y setas rehechos al estilo suave del cartel (prismas hexagonales con normales suavizadas y brillo; setas de pie panzudo y sombrero redondo de 28 lados). Cactus recortados para el presupuesto de gafas: ~37 k triángulos y 4 llamadas.
 ## v52.94
