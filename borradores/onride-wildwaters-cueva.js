@@ -85,7 +85,7 @@ window.ORWILD_CUEVA = function (c, X) {
   /* B · el duelo (a la derecha, entre dos montones de oro): tablado ancho, dos cañones, cofre con oro y la bandera */
   { const U = muelle('duelo', 32.2, 4.7, 4.2, 4.4, { alto: 3.8, farol: [-1.4, 3.1, -2.0] });
     U.Lm.push(...barril(-2.1, 0, -1.6, 1.1), ...barril(-1.75, 0, -1.95, .95), ...barril(2.2, 0, -1.8, 1.1), ...cofre(1.6, 0, -1.3, .3, true));
-    U.Lc.push(...canon(-2.0, 0, 1.4, -.15), ...canon(2.0, 0, 1.2, .2));
+    U.Lc.push(...canon(-2.0, 0, 1.4, -.15), ...canon(1.9, 0, -1.2, .5));   /* v53.2 · el cañón de proa sale de la línea de visión del duelista B: al fondo del tablado */
     cierra(U);
     const oroG = [P(esf(.5, 1, .45, .75, 9), 0xffffff, 1.6, .32, -1.3, 0, .3, 0), P(esf(.34, 1, .5, 1, 8), 0xffffff, 1.9, .2, -1.0), P(esf(.28, 1, .45, 1, 8), 0xffffff, 1.2, .2, -1.1)];
     malla(oroG.map(p => { const f = p[2]; return [p[0], p[1], f]; }), mOroC, U.G); }
@@ -198,17 +198,17 @@ window.ORWILD_CUEVA = function (c, X) {
     DBG.act = ACT; DBG.grupos = GRUPOS;
 
     /* guardia: un esqueleto sentado en el barril con pañuelo rojo y parche */
-    { const A = esqueleto('Skeleton_Minion', 1.15, 0); daCabeza(A, sube(panuelo(ROJO), .32).concat(parche()), .42, 1); prepara(A); A.seg = [[0, 'Sit_Chair_Idle', { l: 1 }]]; A.P = 12; A.sin = 1; pon(A, MU.guardia, 1.15, -.9, .36, Math.PI * .9); A.off = rnd() * 3; }
+    { const A = esqueleto('Skeleton_Minion', 1.15, 0); daCabeza(A, sube(panuelo(ROJO), .32).concat(parche()), .42, 1); prepara(A); A.seg = [[0, 'Sit_Chair_Idle', { l: 1 }]]; A.P = 12; A.sin = 1; pon(A, MU.guardia, 1.15, -.9, .12, Math.PI * .9); A.off = rnd() * 3; }
 
     /* duelo: A (sable, pañuelo azul) y B (tricornio, parche); ciclo de 12 s sincronizado con el paso de la barca */
-    const U = MU.duelo, dist = 1.0, LZ = 1.3;
+    const U = MU.duelo, LZ = 1.3, YD = Math.atan2(.9, 1.3);   /* v53.2 · en diagonal: desde la barca no se tapan uno a otro */
     const dA = esqueleto('Skeleton_Minion', 1.2, 0), dB = esqueleto('Skeleton_Minion', 1.2, 1);
     daCabeza(dA, sube(panuelo(AZUL), .32).concat(parche()), .42, 1); daCabeza(dB, sube(tricornio(0x14131a), .28).concat([P(esf(.17, 1, 1, .35, 8), 0x0a0a0c, -.16, 0, .35)]), .42, 1);
     daSable(dA); daSable(dB); prepara(dA); prepara(dB);
     dA.P = dB.P = 12;
     dA.seg = [[0, 'Taunt', { l: 1 }], [1.6, 'Idle_B', { l: 1, v: 1.5 }], [2.6, '2H_Melee_Attack_Spin', { v: 2.2, o: .6 }], [4.2, 'Block', { l: 1 }], [5.0, 'Idle', { l: 1 }], [5.85, 'Taunt', { l: 1 }], [6.3, 'Cheer', { l: 1 }], [8.4, 'Idle_B', { l: 1 }]];
     dB.seg = [[0, 'Idle_B', { l: 1 }], [2.4, 'Block', { l: 1 }], [3.6, 'Idle', { l: 1 }], [4.6, '2H_Melee_Attack_Spin', { v: 2.0, o: .5 }], [5.45, 'Hit_A', { v: 1.1 }], [6.1, 'Idle', { l: 1 }], [8.5, 'Spawn_Ground_Skeletons', { v: 1.12 }], [11.9, 'Idle', { l: 1 }]];
-    pon(dA, U, -dist / 2, LZ, 0, Math.PI * .5, 70); pon(dB, U, dist / 2, LZ, 0, -Math.PI * .5, 70);   /* frente a frente a lo largo del embarcadero y pegados al borde de la vía (a 3,3 m del eje): de lado desde la barca */
+    pon(dA, U, -.45, LZ - .8, 0, YD, 70); pon(dB, U, .45, LZ + .5, 0, YD + Math.PI, 70);   /* frente a frente a lo largo del embarcadero y pegados al borde de la vía (a 3,3 m del eje): de lado desde la barca */
     /* B queda frente a A; A empuja el sable en [5,2 … 5,75] y B se deshace en 5,75 */
     const tD = MU.duelo.i; dA.duelo = 'A'; dB.duelo = 'B'; DBG.duelo = { A: dA, B: dB };
     const DU = { U, t0: tK(32.2) - 1.55 - 5.75, tKill: 5.75, ult: -1, luz: c.luz(U.mundo(0, 0).x, 1.6, U.mundo(0, 0).z, [0, 0, 0], 12, 0) };
@@ -235,7 +235,7 @@ window.ORWILD_CUEVA = function (c, X) {
       H.updateMatrixWorld(true); { const bx = new T.Box3().setFromObject(H), k = 1.5 / Math.max(.01, bx.max.y - bx.min.y); H.scale.setScalar(k); H.position.y = -bx.min.y * k; DBG.capK = [bx.min.y, bx.max.y, k, fH]; }
       DBG.cap = A; if (A.cab) { daCabeza(A, tricornio(0x1c1218).concat(parche().map(p => { const f = p[2]; return [p[0], p[1], o => { f(o); o.position.y -= .22; }]; })), .22, 1.0); }
       if (A.mano) { const g = new T.Group(), m = malla(sable(.8), mColC, g); g.rotation.set(0, 0, -Math.PI / 2); A.mano.add(g); }
-      A.seg = [[0, 'Sit_Chair_Idle', { l: 1 }]]; A.esc = 1; A.sin = 1; pon(A, MU.capitan, 0, -.8, .14, 0, 40); A.off = 0; }
+      A.seg = [[0, 'Sit_Chair_Idle', { l: 1 }]]; A.esc = 1; A.sin = 1; pon(A, MU.capitan, 0, -.8, -.36, 0, 40); A.off = 0; }
 
     ACT.forEach(A => { if (A.seg) posa(A, 0); A.G.updateMatrixWorld(true); });
     tira.push({ dispose() {
