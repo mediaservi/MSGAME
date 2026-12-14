@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v53.11
+- Sala 3D: el brillo del hover pasa de sprite a marco pegado a la propia carátula (proyección exacta con la estantería girada, probado en 5 carátulas).
+- Mevi: la boca y los gestos de hablar solo se mueven mientras suena su audio real en el idioma activo; si el audio acaba, falla o no existe, se queda quieta; al cambiar de idioma a media frase repite en el nuevo.
+
 ## v53.9
 - Sala 3D: 23 clips de monitor nuevos (7 s, 512×384) para las recomendaciones de Mevi; ya todas las del repertorio tienen clip en lugar de caer a la carátula (ENCESTA CALLE como calle.mp4).
 
