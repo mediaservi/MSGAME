@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.24
+- VULKAN (BETA) · ronda 1 de jueces (≈69/100) corregida: el chirrido de las ruedas ahora SÍ se dispara en las curvas (umbral 0,45 m/s²; antes 2,2 era inalcanzable), baches más suaves y de baja frecuencia (menos mareo en gafas), entradas suaves sin escalones, balanceo en curva visible, interior más luminoso (luz ×1,35, exposición hasta 2,9) y gancho de depuración de las manos protegido.
+
 ## v53.23
 - VULKAN (BETA) · lago de lava de la gran sala más luminoso.
 

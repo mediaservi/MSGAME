@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '53.23';
+  const VER = '53.24';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -274,7 +274,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
     const texs = [], mats = [], geos = [];
     let TNT = null, GAP = null; const pq2 = { x: 0, y: 0, z: 0, copy(v) { this.x = v.x; this.y = v.y; this.z = v.z; return this; }, addScaledVector(v, k) { this.x += v.x * k; this.y += v.y * k; this.z += v.z * k; return this; } };   /* v52.25 · el barril de dinamita antes del reventón: { avanza(s, dt, t), explota() } */
     /* uniformes compartidos por todos los materiales */
-    const UG = { uVis: { value: new T.Vector3() }, uCueva: { value: new T.Matrix4() }, tLuz: { value: null }, uVLo: { value: new T.Vector3() }, uVInv: { value: new T.Vector3(1, 1, 1) }, uNiebla: { value: .011 }, uSol: { value: new T.Vector3(-.45, .74, .5).normalize() }, uLuzK: { value: 1.0 }, uLado: { value: 0 }, uSal: { value: new T.Vector3(0, 0, 1e6) }, uSalN: { value: new T.Vector3(0, 0, 1) }, uFg: { value: new T.Vector4(0, 0, 0, 0) }, tLuz2: { value: null },
+    const UG = { uVis: { value: new T.Vector3() }, uCueva: { value: new T.Matrix4() }, tLuz: { value: null }, uVLo: { value: new T.Vector3() }, uVInv: { value: new T.Vector3(1, 1, 1) }, uNiebla: { value: .011 }, uSol: { value: new T.Vector3(-.45, .74, .5).normalize() }, uLuzK: { value: 1.35 }, uLado: { value: 0 }, uSal: { value: new T.Vector3(0, 0, 1e6) }, uSalN: { value: new T.Vector3(0, 0, 1) }, uFg: { value: new T.Vector4(0, 0, 0, 0) }, tLuz2: { value: null },
       uFaro: { value: new T.Vector3(0, -999, 0) }, uFaroD: { value: new T.Vector3(0, 0, -1) }, uFaroK: { value: 0 }, uExp: { value: expo }, uT: { value: 0 } };
     const mat = (vs, fs, un, ex) => { const m = new T.ShaderMaterial(Object.assign({ uniforms: Object.assign({}, UG, un || {}), vertexShader: vs, fragmentShader: fs }, ex || {})); if (vs === ROCA_V) m.side = T.DoubleSide; m.extensions.derivatives = true; mats.push(m); return m; };
 
@@ -694,7 +694,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
 
     /* coreografía: dónde está el viajero en el instante tt (marco del raíl + desvíos del salto, botes y salida de la vía) */
     const mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), pos = new T.Vector3(), fw = new T.Vector3(), up = new T.Vector3(), sd = new T.Vector3(), qx = new T.Quaternion(), qz = new T.Quaternion(), v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3(), m3 = new T.Matrix4();
-    let kurv = 0, tCh2 = 0, tBm = 0, hAnt = 0, vAnt = 0, sAnt = 0, aire = false, fuera = 0, sacude = 0, tiembla = 0, flash = 0; const EVS = { crujido: 0, polvo: 0, expl: 0, fin: 0 };
+    /* constantes de la suspensión (v53.24): amp/w = baches (VR: amplitud reducida y frecuencia baja, <2 Hz), kChir = umbral de aceleración lateral (m/s²) del chirrido; la ruta llega a 1,2 m/s² */ const SUSP = { amp: (navigator.xr ? .5 : .8), w: 1.5, kChir: .45 }; let kurv = 0, tCh2 = 0, tBm = 0, hAnt = 0, vAnt = 0, sAnt = 0, aire = false, fuera = 0, sacude = 0, tiembla = 0, flash = 0; const EVS = { crujido: 0, polvo: 0, expl: 0, fin: 0 };
     function donde(tt) { let lo = 0, hi = R.N - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R.tAc[m] <= tt) lo = m; else hi = m; }
       const f = cl((tt - R.tAc[lo]) / Math.max(1e-6, R.tAc[lo + 1] - R.tAc[lo]), 0, 1), j = Math.min(R.N - 1, lo + 1), s = (lo + f) * R.paso;
       pos.copy(R.P[lo]).lerp(R.P[j], f); fw.copy(R.F[lo]).lerp(R.F[j], f).normalize(); up.copy(R.U[lo]).lerp(R.U[j], f).normalize(); sd.crossVectors(fw, up).normalize(); up.crossVectors(sd, fw).normalize();
@@ -707,11 +707,11 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         else if (e.t === 'lanza') { sacude = Math.max(sacude, 1.5 * ss(0, .02, u) * (1 - ss(.8, 1, u))); cab += .09 * ss(0, .015, u) * (1 - ss(.02, .1, u)); } }
       const v = R.V[lo] + (R.V[j] - R.V[lo]) * f;
       /* v53.17 · AMORTIGUACIÓN (Josep 15-12: «el vehículo apenas vibra»): baches en las juntas cada 5 m aprox.; cada uno excita la suspensión, que rebota y se apaga (h = subida, cab = cabeceo), y en las curvas el chasis se inclina hacia fuera (bal) con la aceleración lateral. Todo función de s: sirve al saltar en el tiempo */
-      { const vk = cl(v / 7, 0, 1) * (fuera > .2 ? .4 : 1), k0 = Math.floor(s / 5.3); let sh = 0, sc = 0;
-        for (let k = k0 - 1; k <= k0; k++) { const r1 = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, r2 = Math.abs(Math.sin(k * 78.233) * 43758.5453) % 1, d = s - (k * 5.3 + r1 * 2.2); if (d < 0 || d > 9) continue; const a_ = (.035 + .07 * r2) * (r2 > .8 ? 1.9 : 1), en = Math.exp(-d * .5); sh += a_ * en * Math.sin(d * 2.3); sc += a_ * .3 * en * Math.cos(d * 2.3); }
+      { const vk = cl(v / 7, 0, 1) * (1 - .6 * ss(.1, .3, fuera)), k0 = Math.floor(s / 5.3); let sh = 0, sc = 0;
+        for (let k = k0 - 1; k <= k0; k++) { const r1 = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, r2 = Math.abs(Math.sin(k * 78.233) * 43758.5453) % 1, d = s - (k * 5.3 + r1 * 2.2); if (d < 0 || d > 9) continue; const a_ = SUSP.amp * (.035 + .07 * r2) * (r2 > .8 ? 1.4 : 1), en = Math.exp(-d * .5) * ss(0, .35, d); sh += a_ * en * Math.sin(d * SUSP.w); sc += a_ * .3 * en * Math.sin(d * SUSP.w + 1.1); }
         h += sh * vk; cab += sc * vk;
         const j4 = Math.min(R.N - 1, lo + 4), yr = (R.F[lo].x * R.F[j4].z - R.F[lo].z * R.F[j4].x) / ((j4 - lo) * R.paso + 1e-6); kurv = yr * v;   /* aceleración lateral (m/s²) con signo */
-        bal += cl(kurv * .014, -.14, .14) * (fuera > .2 ? 0 : 1);
+        bal += cl(kurv * .045, -.07, .07) * (1 - ss(.1, .3, fuera));
         { const zn = R.zona[lo]; if (zn === 1 || zn === 3) bal += .075 * Math.sin(s * .052); if (zn === 1 || zn === 3) cab += .035 * Math.sin(s * .031 + 1.3); }   /* en el salón de lava y las galerías: peralte que se ladea a un lado y a otro y deja ver el núcleo de lava */ }
       h += .007 * Math.sin(s * 11) * v / 12 + (sacude * .012 + tiembla * .02) * Math.sin(tt * 61); x += tiembla * .012 * Math.sin(tt * 47);
       pos.addScaledVector(up, 1.25 + h).addScaledVector(sd, x + OX);
@@ -757,7 +757,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         fgK = Math.max(0, fgK - dt * fgK * 3.2 - dt * .4); UG.uFg.value.set(fgP.x, fgP.y, fgP.z, fgK * (.72 + .16 * Math.sin(T0 * 31) + .12 * Math.sin(T0 * 12.7 + 1.3) * Math.sin(T0 * 5.1)));
         UHUMO.value += ((zona >= 5 ? .30 : .014) - UHUMO.value) * Math.min(1, dt * 2); if (ISLA) ISLA.avanza(st, dt, T0, zona, expo, fgK, pausa);
         /* luz ambiente del tramo: exposición (como el ojo, se adapta), niebla y luces de Mevi */
-        const am = R.amb, ar = am[i * 3], ag = am[i * 3 + 1], ab = am[i * 3 + 2], lum = ar * .3 + ag * .5 + ab * .2, obj = cl(.27 / Math.pow(lum + .012, .55), .42, 2.3); expo += (obj - expo) * Math.min(1, dt * .9); flash = Math.max(0, flash - dt * 1.7); { const gl = S1E < 1e8 ? (st.s < S1E ? ss(S1E - 40, S1E, st.s) : 1 - ss(S1E, S1E + 32, st.s)) : 0; UG.uExp.value = expo * (1 + 1.6 * flash) * (1 + 1.15 * gl * gl); }   /* v53.17 · del túnel negro al cielo lila sin salto: los últimos 40 m se va abriendo la luz hasta casi deslumbrar y, ya fuera, el ojo se readapta en unos 3 s */    /* v52 · destello del evento (reventón, impactos del derrumbe) */
+        const am = R.amb, ar = am[i * 3], ag = am[i * 3 + 1], ab = am[i * 3 + 2], lum = ar * .3 + ag * .5 + ab * .2, obj = cl(.27 / Math.pow(lum + .012, .55), .42, 2.9); expo += (obj - expo) * Math.min(1, dt * .9); flash = Math.max(0, flash - dt * 1.7); { const gl = S1E < 1e8 ? (st.s < S1E ? ss(S1E - 40, S1E, st.s) : 1 - ss(S1E, S1E + 32, st.s)) : 0; UG.uExp.value = expo * (1 + 1.6 * flash) * (1 + 1.15 * gl * gl); }   /* v53.17 · del túnel negro al cielo lila sin salto: los últimos 40 m se va abriendo la luz hasta casi deslumbrar y, ya fuera, el ojo se readapta en unos 3 s */    /* v52 · destello del evento (reventón, impactos del derrumbe) */
         UG.uNiebla.value = (zona >= 5 ? .0026 : zona === 1 ? .0048 : zona === 3 ? .007 : .010) * (1 + (B ? (B[0] + B[1]) * .08 : 0));
         const km = 2.4 * expo; colA.setRGB(Math.min(2, ar * km + .03), Math.min(2, ag * km + .03), Math.min(2, ab * km + .03)); hemi.color.copy(colA); hemi.groundColor.setRGB(colA.r * .8, colA.g * .5, colA.b * .4); if (ar > 2.5) { hemi.color.setRGB(colA.r * .92, colA.g * .62, colA.b * .7); hemi.groundColor.setRGB(colA.r * .7, colA.g * .33, colA.b * .26); }   /* fuera: la luz del atardecer */ hemi.intensity = 1; luzM.intensity = .5 * Math.min(1.6, expo);
         
@@ -777,7 +777,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
           SN.oye(v1.x, v1.y, v1.z, v2.x, v2.y, v2.z, v3.x, v3.y, v3.z);
           if (SN.fin) SN.fin(t >= R.dur);
           /* v53.17 · roce del metal: en cada curva el chirrido de las ruedas contra el raíl (fx-chirrido de Josep) con más fuerza cuanto más cerrada y rápida; a la altura de las ruedas */
-          if (SN && !pausa && !aire && fuera < .2 && (tCh2 -= dt) <= 0 && Math.abs(kurv) > 2.2 && st.v > 5) { tCh2 = 1.1 + Math.random() * .8; const kk = cl((Math.abs(kurv) - 2.2) / 6, 0, 1); m3.copy(mt); v1.set(kurv > 0 ? .55 : -.55, -1.15, -.3).applyMatrix4(m3); SN.toca('chir', { p: [v1.x, v1.y, v1.z], vol: .25 + .55 * kk, ref: 3, rev: .15, rate: .9 + .25 * kk + Math.random() * .1 }); }
+          if (SN && !pausa && !aire && fuera < .2 && (tCh2 -= dt) <= 0 && Math.abs(kurv) > SUSP.kChir && st.v > 5) { tCh2 = 1.1 + Math.random() * .8; const kk = cl((Math.abs(kurv) - SUSP.kChir) / .8, 0, 1); window.ORVULKAN_CHIR = (window.ORVULKAN_CHIR || 0) + 1; m3.copy(mt); v1.set(kurv > 0 ? .55 : -.55, -1.15, -.3).applyMatrix4(m3); SN.toca('chir', { p: [v1.x, v1.y, v1.z], vol: .25 + .55 * kk, ref: 3, rev: .15, rate: .9 + .25 * kk + Math.random() * .1 }); }
           if (!SN.trq && window.ORMUNDOS && ORMUNDOS.traqueteo && SN.buf('rodB') && SN.buf('grava') && SN.buf('clac')) SN.trq = ORMUNDOS.traqueteo(SN.A, SN.M, { bufs: [SN.buf('rodB'), SN.buf('grava')], clac: SN.buf('clac'), f: 2400, q: .7, pico: 13, hp: 500, nivel: 12, junta: 4, vmax: 22 }); /*  v52.86 · el traqueteo apenas se oía: +6 dB, más agudo (pico a 2,4 kHz, sin graves) y un clac cada 4 m, para el altavoz de las gafas */ if (SN.trq) SN.trq.tick(dt, { v: st.v, pausa, aire: aire ? 1 : fuera > .2 ? 1 : 0, k: 1 - fuera }); if (SN.rod) { const sl = R.de('salto')[0], ig = enLaIsla(st.s); SN.rod.tick(dt, { v: st.v, s: st.s, fx: R.F[i].x, fz: R.F[i].z, pausa, aire: aire ? 1 : fuera > .2 ? 1 : 0, suelo: { grava: ig * .85 + (zona === 4 ? .25 : 0), madera: sl && st.s > sl.a - 30 && st.s < sl.b + 14 ? 1 : 0 }, tunel: zona === 1 ? 1 : zona === 3 ? .8 : zona === 2 ? .45 : 0 }); } SN.sala(zona === 1 ? 1 : zona === 3 ? .8 : zona === 2 ? .45 : 0); const isl = enLaIsla(st.s); SN.libre(isl);
           if (c.mar) { const pl = st.s > S1E ? .3 + .7 * cl((st.s - S1E - 60) / 100, 0, 1) : .28 + .72 * cl(1 - (st.s - 60) / 120, 0, 1), ola = Math.pow(.5 + .5 * Math.sin(T0 * .62), 2.2), ola2 = Math.pow(.5 + .5 * Math.sin(T0 * .41 + 1.7), 2);
             SN.vol(c.mar, isl * pl * (.05 + .16 * ola + .08 * ola2), .3); SN.vol(c.mar2, isl * pl * (.25 + .5 * ola), .3); SN.vol(c.brisa, isl * (.012 + .012 * Math.sin(T0 * .23) + .01 * Math.sin(T0 * 1.1)), .5);
