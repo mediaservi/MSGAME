@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.15
+- Sala 3D: 12 clips de monitor sustituidos por grabaciones del juego real (PALOTERAPIA, PUNTERÍA, MEVILAND, WONDERWALK, HOLIDAY WORLD, KRAZYGOLF).
+
 ## v53.13
 - Sala 3D: el hover de la home pasa a un contorno fino de las 12 aristas de la caja y ya no tiñe la carátula.
 
