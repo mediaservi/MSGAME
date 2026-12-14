@@ -1,12 +1,16 @@
 # MSGAME · historial de cambios
 
-## v53.16
+## v53.18
 - WILD WATERS (segunda pasada completa): Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris real, borde, caída y chapuzón; tiempos y música recalculados).
 - WILD WATERS: una sola serpiente estelar en lugar de varias; la primera fila va más adelante (ojo [.05,.30]) y ya no se queda detrás del casco.
 - WILD WATERS: calavera detallada de ZOMBIELAND (calavera-zombie.glb), operador nuevo visible en pie sobre el suelo, oro liso y banderas nuevas.
 - WILD WATERS: cañonazos con fogonazo, humo, balanceo del galeón y audio propio (estampido, madera, eco de bahía, bala, plof y chapuzón); columnas de agua y splash al entrar.
 - WILD WATERS: física de vegetación y agua: el casco aparta hierbas, juncos, helechos, nenúfares modelados y ramas, con V de proa, anillos y salpicaduras; los animales se apartan.
 - OnRide: encargado nuevo en la estación (abuelo con polo negro, gorra AVHUB y ONRIDE LAB) y tres personas más en la cola; sube también onride-estacion.js para vencer la caché.
+- WILD WATERS (pasadas 8 y 9): cascada con muros de agua con volumen, labio lobulado y zambullida con corona, alas y ola radial; calavera de hueso mate, serpiente sin cubo en el cuello que se hunde con splash, sin astilla amarilla en la salida, entrada al agua con ola de proa y operario nuevo visible en los seis viajes.
+
+## v53.17
+- VULKAN: la cascada suena más corta y más baja (25–34 s, volumen .42).
 
 ## v53.15
 - Sala 3D: 12 clips de monitor sustituidos por grabaciones del juego real (PALOTERAPIA, PUNTERÍA, MEVILAND, WONDERWALK, HOLIDAY WORLD, KRAZYGOLF).

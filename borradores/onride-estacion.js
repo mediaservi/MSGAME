@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.16', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
+  const VER = '53.18', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
   /* v52.30 · cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a): golpes 3 · 2 · 1 a CTA s del primer y ¡YA! largo a DUR s; arranca en T0 */
   const CTA = [0, 1.33, 2.67], DUR = 4.0, T0 = PRE - DUR;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -129,7 +129,7 @@
       puertas: [-1.85, -.55, .75],          /* z de los postes de las puertas del andén (dos hojas) */
       embarque: [[a + .95, -1.25], [a + .95, .2]],
       cola: [[dm, .75], [dm, 1.85], [dm, 2.95]], colaZ: [-.6, Math.min(tm.zB - .4, 4.6)],
-      torno: [dm, -.75], consola: [a + .5 + (tm.opDd || 0), -4.7 + (tm.opDz || 0)], operador: [a + .7 + (tm.opDd || 0), -3.25 + (tm.opDz || 0)],   /* v53.17 · P8 · opDd/opDz: desplazan operador y consola (lateral / a lo largo) en los viajes donde se perdía de vista */   /* v53.5 · P7 · el operador ya no se esconde tras la caseta: la caseta pasa 1,2 m hacia delante y él se queda de pie en el andén, 1,45 m por detrás de ella (a ~34° de la mirada de frente y a 3,9 m), mirando al viajero */
+      torno: [dm, -.75], consola: [a + .5 + (tm.opDd || 0), -4.7 + (tm.opDz || 0)], operador: [a + .7 + (tm.opDd || 0), -3.25 + (tm.opDz || 0)],   /* v53.18 · P8 · opDd/opDz: desplazan operador y consola (lateral / a lo largo) en los viajes donde se perdía de vista */   /* v53.5 · P7 · el operador ya no se esconde tras la caseta: la caseta pasa 1,2 m hacia delante y él se queda de pie en el andén, 1,45 m por detrás de ella (a ~34° de la mirada de frente y a 3,9 m), mirando al viajero */
       salida: [-5.9, a + .55, Math.min(b - .1, a + 2.3)], semaforo: [a + .15, -7.4], arco: Math.min(tm.zB - .3, 4.4)
     };
 
@@ -695,7 +695,7 @@
       HIJO = hijo;   /* v52.3 · su globo es el que le da a Mevi en la llegada */
       if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.daGlobo ? tm.globo : (tm.guirnalda.find(c => c !== tm.globo && c !== 0xffffff) || 0xffd23a)); const gl = esf(.17, gm, 0, 0, 0, gb, 16);   /* v50.8 · distinto del globo del operador/Mevi: un globo por personaje */ gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, f: new T.Vector3(), h: new T.Vector3(), libre: false, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); if (tm.daGlobo) G.userData.hijo = hijo; }
       if (papa && papa.B.RightHand) { papa.raiz.updateMatrixWorld(true); const ws = papa.B.RightHand.getWorldScale(new T.Vector3()); const mov = caja(.075, .14, .012, mm(0x1a1a22), 0, 0, 0, papa.B.RightHand); mov.scale.setScalar(1 / Math.max(1e-4, ws.x)); papa.movil = mov; }
-      if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.fam[3] || R0.golf) { const enc = !!R0.fam[3]; OP = persona(enc ? R0.fam[3] : R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { if (!enc) OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], miraCam(PL.operador[0], PL.operador[1])); if (enc) visteEncargado(OP, R0.logo, R0.iso); else { vistePolo(OP, R0.logo); gorra(OP, R0.iso); } preparaOP(R0); if (tm.opLuz) OP.raiz.traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.multiplyScalar(tm.opLuz); });   /* v53.17 · P8 · estación a contraluz (HOLIDAY WORLD): el operador se aclara para que se lea */ if (window.ORDEBUG) { window.ESTOP = OP; window.ESTGENTE = GENTE; } } }
+      if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.fam[3] || R0.golf) { const enc = !!R0.fam[3]; OP = persona(enc ? R0.fam[3] : R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { if (!enc) OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], miraCam(PL.operador[0], PL.operador[1])); if (enc) visteEncargado(OP, R0.logo, R0.iso); else { vistePolo(OP, R0.logo); gorra(OP, R0.iso); } preparaOP(R0); if (tm.opLuz) OP.raiz.traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.multiplyScalar(tm.opLuz); });   /* v53.18 · P8 · estación a contraluz (HOLIDAY WORLD): el operador se aclara para que se lea */ if (window.ORDEBUG) { window.ESTOP = OP; window.ESTGENTE = GENTE; } } }
       Promise.all([logoViaje(raiz, tm.logo), Promise.resolve(R0.logo)]).then(([lv, lo]) => { if (!estado.fin) pintaArco(lv, lo); });
       listo = true; }).catch(e => { console.warn('OnRide estación', e); listo = true; });
     setTimeout(() => { listo = true; }, 9000);
@@ -936,7 +936,7 @@
     ic.addEventListener('ended', () => { if (EST && !err && !pre) { retiene = true; tRet = 0; clearTimeout(tmRet); tmRet = setTimeout(() => { if (retiene && !fin) { retiene = false; ctrl.dispatchEvent(new Event('ended')); } }, 26500); } else ctrl.dispatchEvent(new Event('ended')); });
     const relevo = () => { pre = false; if (EST) EST.fase('sale'); if (!pausa && ic.paused) ic.play(); };
     Object.defineProperties(ctrl, {
-      paused: { get: () => pre ? pausa : ic.paused }, ended: { get: () => !pre && ic.ended && !retiene }, duration: { get: () => ic.duration }, readyState: { get: () => { const r = ic.readyState; return r >= 4 && pre && !err && !fin && !soltar && (!EST || !EST.listo) ? 3 : r; } },   /* v53.17 · P8 · la cubierta de carga del anfitrión no se quita hasta que la estación (y el operador) existen: CYBERTRIP declara readyState 4 al instante y se veía una estación vacía los primeros segundos */
+      paused: { get: () => pre ? pausa : ic.paused }, ended: { get: () => !pre && ic.ended && !retiene }, duration: { get: () => ic.duration }, readyState: { get: () => { const r = ic.readyState; return r >= 4 && pre && !err && !fin && !soltar && (!EST || !EST.listo) ? 3 : r; } },   /* v53.18 · P8 · la cubierta de carga del anfitrión no se quita hasta que la estación (y el operador) existen: CYBERTRIP declara readyState 4 al instante y se veía una estación vacía los primeros segundos */
       currentTime: { get: () => pre ? 0 : ic.currentTime, set: v => { retiene = false; clearTimeout(tmRet); if (v <= .05) { pre = !err; k = 0; ic.currentTime = 0; if (pre) { ic.pause(); if (EST) EST.fase('pre'); } } else { const eraPre = pre; pre = false; ic.currentTime = v; if (EST) EST.fase('fuera'); if (eraPre && !pausa && ic.paused) ic.play(); } } }   /* v47 · saltar fuera de la pre-estación deja el viaje andando (antes se quedaba en pausa) */
     });
     ctrl.play = () => { pausa = false; if (EST) EST.pausa(false); if (!pre || k >= PRE - espera) return ic.play(); return Promise.resolve(); };

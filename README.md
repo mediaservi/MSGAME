@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.16 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.18 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,11 +12,12 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.16)
+## Cambios de la versión actual (v53.18)
 - WILD WATERS: Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris y chapuzón; tiempos y música recalculados)
 - WILD WATERS: una serpiente estelar, primera fila más adelante, calavera de ZOMBIELAND, operador nuevo visible y oro liso
 - WILD WATERS: cañonazos con fogonazo, humo, splash y audio propio; física de vegetación, nenúfares y V de proa
 - OnRide: encargado nuevo en la estación y tres personas más en la cola
+- WILD WATERS: cascada con más volumen, calavera mate, serpiente que se hunde y operario nuevo en los seis viajes
 - Sala 3D: 12 clips de monitor con grabaciones del juego real.
 - Sala 3D: hover con contorno fino de la caja, sin teñir la carátula.
 - Sala 3D: hover con marco pegado a la carátula; Mevi solo mueve la boca mientras suena su audio.
