@@ -1122,6 +1122,19 @@
    "nivel": "bloquea",
    "nota": "agarre",
    "patron": "o\\[2\\] -= \\.08"
+  },
+  {
+   "id": "VK-59",
+   "area": "vulkan",
+   "fecha": "2026-12-14",
+   "cita": "el sonido de la cascada dura demasiado y está demasiado alto",
+   "tipo": "presente",
+   "archivos": [
+    "packs/onride/volcan/musica/musica.json"
+   ],
+   "nivel": "bloquea",
+   "nota": "cascada 25-34 vol .42",
+   "patron": "\"desde\": 25,\\s*\"hasta\": 34,\\s*\"vol\": 0\\.42[\\s\\S]{0,120}Josep 14-12 \\(nickype"
   }
  ]
 }

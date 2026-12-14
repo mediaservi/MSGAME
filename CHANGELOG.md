@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.17
+- VULKAN: la cascada suena más corta y más baja (25–34 s, volumen .42).
+
 ## v53.15
 - Sala 3D: 12 clips de monitor sustituidos por grabaciones del juego real (PALOTERAPIA, PUNTERÍA, MEVILAND, WONDERWALK, HOLIDAY WORLD, KRAZYGOLF).
 
