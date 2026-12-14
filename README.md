@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.11 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.13 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.11)
+## Cambios de la versión actual (v53.13)
+- Sala 3D: hover con contorno fino de la caja, sin teñir la carátula.
 - Sala 3D: hover con marco pegado a la carátula; Mevi solo mueve la boca mientras suena su audio.
 - Sala 3D: 23 clips de monitor para las recomendaciones de Mevi.
 - Sala 3D: el resplandor del hover ya no vela la carátula.
