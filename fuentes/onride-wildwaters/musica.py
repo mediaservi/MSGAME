@@ -5,8 +5,8 @@ Los tiempos salen del propio viaje: en la consola de borradores/_pv.html (o de o
 Si cambia RUTA en borradores/onride-wildwaters.js, copiar aquí los nuevos y volver a ejecutar:  python3 fuentes/onride-wildwaters/musica.py
 Los audios los monta fuentes/onride-musica/monta.py (temas y ambientes) y salen de la biblioteca común (barca, loros, explosión: ver CREDITOS-MUSICA.md)."""
 import json, os
-T = {"rampa": 19.2, "rio": 20.4, "idolo": 40.9, "cocodrilos": 55.3, "cadena": 61.7, "cima": 88.3, "copas": 90.6, "rapidos": 104.2, "borde": 120.6, "caida": 123.6,
-     "chapuzon": 127.6, "laguna": 129.6, "bahia": 142.0, "galeon": 147.4, "boca": 172.5, "tesoro": 182.6, "kraken": 194.4, "salida": 211.6, "velo": 214.7, "llegada": 224.5, "dur": 231.8}   # v53.4 · pasada 6: la gran cascada de 48 m (M.tiempos())
+T = {"rampa": 19.2, "rio": 20.4, "idolo": 40.9, "cocodrilos": 55.3, "cadena": 61.7, "cima": 88.3, "copas": 90.6, "rapidos": 104.2, "borde": 121.3, "caida": 125.7,
+     "chapuzon": 128.6, "laguna": 130.2, "bahia": 142.5, "galeon": 147.9, "boca": 173, "tesoro": 183.1, "kraken": 194.9, "salida": 212.1, "velo": 215.2, "llegada": 225, "dur": 232.3}   # pasada 7 · cascada: la barca se asoma ~3 s al labio antes de caer (M.tiempos())
 # p6 · los seis cañonazos ya NO van en la línea de tiempo: los dispara el decorado a la vez que el fogonazo (SN.canon / SN.bala / SN.plof, fx-canon-*, fx-bala, fx-plof-*; fuentes/onride-wildwaters/sonido_fx.py)
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../packs/onride/wildwaters/musica')
 amb = lambda f, dur, desde, hasta, vol, lazo=None: {"lazo": lazo or [0, dur], "f": f, "dur": dur, "desde": desde, "hasta": hasta, "vol": vol}
