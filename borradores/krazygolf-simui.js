@@ -53,6 +53,7 @@
   #kgs .ses .res{display:flex;justify-content:space-between;gap:6px;margin-bottom:4px}#kgs .ses .res>div{display:flex;flex-direction:column}#kgs .ses .res b{font-size:calc(var(--u)*1.2);font-weight:900}
   #kgs .marc{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:52vw}
   #kgs .marc span{font-size:max(11px,calc(var(--u)*.72));font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(9,11,17,.74);border:2px solid var(--c);white-space:nowrap}#kgs .marc span.on{background:var(--c);color:#111}
+  #kgs .rep{position:absolute;padding:0 12px;width:auto;font-size:max(11px,calc(var(--u)*.72));letter-spacing:.06em}
   #kgs .salir{position:absolute;right:10px;bottom:10px;padding:0 12px;width:auto;font-size:max(11px,calc(var(--u)*.72));letter-spacing:.06em}
   #kgs .reto{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,640px);padding:calc(var(--u)*1)}
   #kgs .reto h2{margin:0 0 8px;font:400 clamp(24px,calc(var(--u)*2.2),56px)/1 "Lilita One",system-ui;color:var(--am);text-align:center}
@@ -104,11 +105,12 @@
       <div class="datos p oc"></div>
       <div class="reto p oc"><h2></h2><ol></ol><p></p></div>
       <div class="guia oc"><div class="gh"><span class="lb gt"></span><div class="bt gx" data-id="guia"></div></div><ul></ul></div>
+      <div class="bt rep" data-id="rep">↺ REPETICIÓN</div>
       <div class="bt salir" data-id="salir">MENÚ</div>`;
     document.body.appendChild(d); K.raiz = d; K.plano = $('.plano canvas', d); KGUI.plano = K.plano;
     const tiles = []; for (let i = 0; i < 12; i++) tiles.push('<div class="tile"><div class="lb"></div><div class="v"></div></div>'); $('.datos', d).innerHTML = tiles.join(''); K.tiles = [...d.querySelectorAll('.datos .tile')];
     ['hl', 'num', 'par', 'lon', 'nom', 'l1', 'l2', 'l3', 'v1', 'v2', 'v3', 'vv', 'fv', 'sen', 'pl', 'res', 'sb', 'sp', 'su', 's1', 's2', 's3', 'x1', 'x2', 'x3', 'w1', 'w2', 'w3', 'm1', 'm2', 'ay', 'ap', 'cod', 'nm', 'al', 'll', 'ne', 'zv', 'h0', 'h1', 'h2', 'h3', 'h4', 'vil'].forEach(k => K[k] = $('.' + k, d));
-    ['hoyo', 'plano', 'ses', 'marc', 'vivo', 'msg', 'sobre', 'med', 'apunta', 'bolsa', 'datos', 'reto', 'salir', 'guia'].forEach(k => K['_' + k] = $('.' + k, d)); K.tbody = $('.ses tbody', d); };
+    ['hoyo', 'plano', 'ses', 'marc', 'vivo', 'msg', 'sobre', 'med', 'apunta', 'bolsa', 'datos', 'reto', 'salir', 'rep', 'guia'].forEach(k => K['_' + k] = $('.' + k, d)); K.tbody = $('.ses tbody', d); };
   KGUI.ve = on => { if (!K.raiz) { if (!on) return; KGUI.monta(); } if (KGUI.on !== on) { KGUI.on = on; K.raiz.classList.toggle('on', on); } };
   /* botones: su rectángulo va a BOT para que la pulsación del lienzo (o del cursor del móvil) los encuentre */
   KGUI.botones = BOT => { if (!KGUI.on) return; K.raiz.querySelectorAll('[data-id]').forEach(b => { if (b.closest('.oc')) return; const r = b.getBoundingClientRect(); if (r.width > 0) BOT.push([r.left, r.top, r.width, r.height, b.dataset.id]); }); };
@@ -156,7 +158,8 @@
     /* v38.6 · tira de controles según el mando con el que se juega */
     ve(K._guia, !!o.guia); if (o.guia) { const G = o.guia, m = !G.on; K._guia.classList.toggle('min', m); pon($('.gt', K._guia), T_('CONTROLES') + ' · ' + T_(G.ent)); pon($('.gx', K._guia), m ? '?' : '✕');
       ponH($('ul', K._guia), G.filas.map(f => '<li><kbd>' + T_(f[0]) + '</kbd><span class="tx">' + T_(f[1]) + '</span></li>').join('')); }
-    ve(K._salir, !!o.salir); if (o.salir) { pon(K._salir, T_('MENÚ')); if (o.port) { const r = K._plano.getBoundingClientRect(); K._salir.style.top = (r.bottom + 8) + 'px'; K._salir.style.bottom = 'auto'; } else { K._salir.style.top = ''; K._salir.style.bottom = ''; } }
+    ve(K._rep, !!o.rep); ve(K._salir, !!o.salir); if (o.salir) { pon(K._salir, T_('MENÚ')); if (o.port) { const r = K._plano.getBoundingClientRect(); K._salir.style.top = (r.bottom + 8) + 'px'; K._salir.style.bottom = 'auto'; } else { K._salir.style.top = ''; K._salir.style.bottom = ''; } }
+    if (o.rep) { pon(K._rep, '↺ ' + T_('REPETICIÓN')); const r = K._salir.getBoundingClientRect(); K._rep.style.top = r.top + 'px'; K._rep.style.right = (innerWidth - r.left + 8) + 'px'; K._rep.style.height = r.height + 'px'; K._rep.style.display = 'grid'; K._rep.style.placeItems = 'center'; }
   };
   KGUI.medidas = () => K.raiz ? { hoyo: K._hoyo.getBoundingClientRect(), plano: K._plano.getBoundingClientRect() } : null;
 })();

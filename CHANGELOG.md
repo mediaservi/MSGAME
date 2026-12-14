@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v52.88
+- KRAZYGOLF. SIMULADOR: modo PUTTING con nueve greens de caídas (flechas que apuntan cuesta abajo, más largas y rojas cuanto más pendiente, y velocidad de green propia en cada uno); estadísticas de la ronda (calles, greens en regulación, putts y putts por hoyo, por jugador) con botón en la tarjeta; REPETICIÓN del último golpe a cámara lenta (botón o tecla R, cualquier toque la salta) y cámara lenta automática al embocar; menú de modos sin solapes en el móvil apaisado y textos propios en inglés y catalán (sin consultar traductores externos). KRAZY: un palo ridículo por hoyo (escobilla, baguette, matamoscas, flotador) además de la pelota absurda, cinco potenciadores que flotan sobre el campo y se gastan en el golpe siguiente (imán, fantasma, golpe doble, hoyo gigante y, con varios jugadores, travesura: mando al revés o palo cambiado al siguiente), con rótulo de palo y potenciador en pantalla.
+- KRAZYGOLF · KRAZY: eventos de caos (ráfaga, hipo), polvo por palo, estela de chispas con el potenciador, bola fantasma translúcida y frases al embocar; PUTTING y estadísticas del SIMULATOR ya probados jugando.
+
 ## v52.87
 - VULKAN · soportes del raíl sobre la lava colgados de las paredes (vigas y tirantes de hierro con placas de anclaje; nada apoyado en lava), mecha del barril TNT fina y pegada al costado, y FX de explosión de Josep (fx-expl-a/b/c) en cada explosión visible. Reglas VK-51 a VK-53b.
 
