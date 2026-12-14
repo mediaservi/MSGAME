@@ -837,15 +837,45 @@ function mkCtx(g) {
     quita(o) { const i = ctx.objs.indexOf(o); if (i >= 0) ctx.objs.splice(i, 1); },
     bien(pos, n, pr) { J.combo++; ctx.aciertos++; const v = Math.round((n || 50) * (1 + Math.min(J.combo, 10) * .1)); suma(v); ctx.prog = Math.min(ctx.meta, ctx.prog + (pr === undefined ? 1 : pr)); ctx.barra();
       if (pos) { const [x, y] = aPantalla(pos); flota('+' + v, x, y); chispas(pos, 18, [TIERRAS[J.tierra].col, '#ffffff', '#ffd23f'], { vel: 3.5, tam: .3 }); }
-      marimba(72 + [0, 2, 4, 7, 9, 12][Math.min(5, J.combo % 6)], .16); if (J.combo % 5 === 0) { grito(trd(tA('bien')[ri(tA('bien').length)]), 900); meviGesto('feliz'); } },
-    mal(pos) { J.combo = 0; ctx.fallos++; const v = 20 + J.modo * 15; suma(-v); fx('error', .7); if (pos) { const [x, y] = aPantalla(pos); flota('-' + v, x, y, true); } },
+      marimba(72 + [0, 2, 4, 7, 9, 12][Math.min(5, J.combo % 6)], .16); if (J.combo % 5 === 0) { grito(trd(tA('bien')[ri(tA('bien').length)]), 900); meviGesto('feliz'); } if (J.combo === 8 || J.combo === 15) mevivaDi('mv_racha', 'salta'); },
+    mal(pos) { if (J.combo >= 4) mevivaDi('mv_fallo', null); J.combo = 0; ctx.fallos++; const v = 20 + J.modo * 15; suma(-v); fx('error', .7); if (pos) { const [x, y] = aPantalla(pos); flota('-' + v, x, y, true); } },
     barra() { barra(t('b_' + ctx.id) + '  ' + Math.min(ctx.prog, ctx.meta) + ' / ' + ctx.meta, ctx.prog / ctx.meta); } };
   return ctx;
+}
+/* v52.79 · decorado extra de las salas que quedaban casi vacías: bosque de piruletas, casitas de pan de jengibre y montículos de gominolas (RÍO y GALLETAS); fuegos artificiales sobre la MONTAÑA */
+/* v52.79 · Mevi viva: reacciona a la mitad de la prueba, a los últimos segundos, a las rachas y a los fallos (solo texto en pantalla y gesto, sin voz nueva) */
+Object.assign(TX.es, { mv_mitad: '¡Vamos por la mitad!', mv_prisa: '¡Diez segundos!', mv_fallo: ['¡Ánimo, otra vez!', '¡Casi!', '¡Tú puedes!'], mv_racha: '¡Qué racha!' });
+Object.assign(TX.en, { mv_mitad: 'Halfway there!', mv_prisa: 'Ten seconds!', mv_fallo: ['Come on, again!', 'So close!', 'You can do it!'], mv_racha: 'What a streak!' });
+Object.assign(TX.ca, { mv_mitad: 'Ja anem per la meitat!', mv_prisa: 'Deu segons!', mv_fallo: ['Ànim, un altre cop!', 'Quasi!', 'Tu pots!'], mv_racha: 'Quina ratxa!' });
+let MV_CD = 0;
+function mevivaDi(clave, gest) { if (MV_CD > performance.now()) return; MV_CD = performance.now() + 2600; const v = tA(clave); grito(Array.isArray(v) ? v[ri(v.length)] : v, 1100); if (gest) meviGesto(gest); }
+function mevivaPaso(S, left) {
+  if (BOT || DEMO) return; const f = S.ctx.prog / S.ctx.meta;
+  if (!S.mv_m && f >= .5 && f < 1) { S.mv_m = true; mevivaDi('mv_mitad', 'saluda'); }
+  if (!S.mv_p && left <= 10 && left > 0 && f < 1) { S.mv_p = true; MV_CD = 0; mevivaDi('mv_prisa', 'invita'); }
+}
+function decoraSala(g, id) {
+  if (id === 'rio' || id === 'galletas') {
+    const cols = [['#ff4f9a', '#fff'], ['#ffd23f', '#ff7a3c'], ['#5fd6ff', '#fff'], ['#9b6bff', '#ffd9f0']], n = LITE ? 6 : 12;
+    for (let i = 0; i < n; i++) { const c = cols[i % 4], lado = i % 2 ? 1 : -1; piruleta(g, lado * rnd(11, 22), -rnd(8, 20), rnd(3, 6.5), c[0], c[1]); }
+    const gom = ['#ff5f7a', '#ffb43a', '#7dff9a', '#6fb8ff', '#d28bff'];
+    for (let i = 0; i < (LITE ? 5 : 10); i++) { const r = rnd(1.2, 2.6), m = new T.Mesh(new T.SphereGeometry(r, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(gom[i % 5], { roughness: .25, emissive: gom[i % 5], emissiveIntensity: .08 })); m.position.set((i % 2 ? 1 : -1) * rnd(9, 26), 0, -rnd(10, 26)); g.add(m); }
+    [[-17, -15], [18, -17]].forEach(([x, z], i) => { const c = new T.Group(), pared = new T.Mesh(new T.BoxGeometry(3.4, 2.2, 3), mat('#b5733c', { roughness: .8 })), tej = new T.Mesh(new T.ConeGeometry(2.7, 1.8, 4), mat('#fff3f6', { roughness: .5 })); pared.position.y = 1.1; tej.position.y = 3.1; tej.rotation.y = Math.PI / 4;
+      const puerta = new T.Mesh(new T.BoxGeometry(.8, 1.3, .1), mat('#ff5f7a', { roughness: .4 })); puerta.position.set(0, .65, 1.52); c.add(pared, tej, puerta);
+      for (let k = 0; k < 4; k++) { const b = new T.Mesh(new T.SphereGeometry(.16, 10, 8), mat(gom[k], { emissive: gom[k], emissiveIntensity: .3 })); b.position.set(-1.2 + k * .8, 2.15, 1.55); c.add(b); }
+      c.position.set(x, 0, z); c.rotation.y = i ? -.5 : .5; g.add(c); const b = brillo('#ffe0a0', 2.2, .7); b.position.set(x, 1.3, z + (i ? -.4 : .4) + 1.6); g.add(b); });
+    chispasAmbiente(g, LITE ? 30 : 90, '#ffd0f0', 14);
+  }
+  if (id === 'montana') {
+    let t0 = .8; const cols = [['#ffd23f', '#fff6c8'], ['#ff4fb4', '#ffd0f0'], ['#5fd6ff', '#d8f6ff'], ['#7dff9a', '#e0ffe8']];
+    anim(dt => { t0 -= dt; if (t0 > 0) return; t0 = rnd(1.1, 2.2); const c = cols[ri(4)], pos = new T.Vector3(rnd(-26, 26), rnd(20, 30), -rnd(34, 48)); chispas(pos, LITE ? 22 : 46, c, { vel: 9, tam: .7 }); const b = brillo(c[0], 9, .9); b.position.copy(pos); g.add(b); let k = 1; const f = anim(d => { k -= d * 1.4; b.material.opacity = Math.max(0, k) * .9; if (k <= 0) { g.remove(b); } }); });
+  }
 }
 function sala(id) {
   const def = SALAS[id], k = J.tierra; J.fase = 'sala';
   transicion(() => nuevaEscena(g => {
     ambiente(g, k); if (!def.sinFondo) fondoTierra(g, k, -18);
+    try { decoraSala(g, id); } catch (e) { console.warn('decoraSala', e); }
     const ctx = mkCtx(g); ctx.id = id; MU.cam.p.set(0, 1.75, 6); MU.cam.m.set(0, 1.8, -6); MU.mira = .07;
     const r = def.crea(ctx); MU.cp.copy(MU.cam.p); MU.cm.copy(MU.cam.m);
     const dur = def.dur ? def.dur[J.modo] : [60, 55, 48][J.modo];
@@ -866,6 +896,7 @@ function pasoSala(dt) {
     r.paso(dt, S.t);
     if (S.pato) { const pt = S.patoT[0]; if (pt && !S.patoObj && (S.t > pt[0] || ctx.prog / ctx.meta >= pt[1])) { S.patoT.shift(); sueltaPato(S); } if (S.patoObj) muevePato(S, dt); }
     if (J.modo === 2 && !S.mut && S.t > S.dur * .5 && !r.sinMuta) { S.mut = true; ctx.vel *= 1.35; grito(t('mutacion'), 1200); di(t('mutacionD')); fx('sorpresa'); r.muta && r.muta(); }
+    mevivaPaso(S, left);
     if (ctx.prog >= ctx.meta) return finSala(true);
     if (left <= 0) return finSala(false);
     return;
@@ -874,7 +905,7 @@ function pasoSala(dt) {
 }
 function finSala(ok) {
   const S = J.sala, resto = Math.max(0, S.dur - S.t); S.fase = 'fin'; S.t = 0; retiAnillo(0); J.salasN++; S.r.fin && S.r.fin(ok); if (S.patoObj) { MU.g.remove(S.patoObj); S.patoObj = null; }
-  if (ok) { J.salasOk++; const extra = Math.round(resto * 10); grito(t('superado'), 1500); fx('victoria'); confeti(new T.Vector3(0, 3, -3), LITE ? 40 : 90); meviGesto('salta'); suma(300 + J.modo * 100 + extra); di(t('salaOk')); }
+  if (ok) { J.salasOk++; (J.okIds = J.okIds || []).push(S.ctx.id); const extra = Math.round(resto * 10); grito(t('superado'), 1500); fx('victoria'); confeti(new T.Vector3(0, 3, -3), LITE ? 40 : 90); meviGesto('salta'); suma(300 + J.modo * 100 + extra); di(t('salaOk')); }
   else { grito(t('tiempo'), 1300); fx('fallo'); meviGesto('invita'); suma(Math.round(S.ctx.prog / S.ctx.meta * 200)); di(t('salaCasi')); }
   crono(null);
 }
@@ -911,12 +942,21 @@ SALAS.biblioteca = { dur: [50, 45, 40], crea(ctx) {
 /* ---------- FANTASÍA · La Cueva de los Cristales ---------- */
 SALAS.cristales = { dur: [50, 45, 42], crea(ctx) {
   const g = ctx.g; ctx.meta = [8, 15, 18][ctx.modo]; MU.cam.m.set(0, 1.6, -6);   /* v18.79 · FÁCIL de verdad: menos cristales que acertar, se encienden de uno en uno cada dos pulsos, duran más del doble y tocar uno apagado no resta */
-  const roca = mat('#3a2460', { roughness: .95, flatShading: true }); for (let i = 0; i < 12; i++) { const r = new T.Mesh(new T.DodecahedronGeometry(rnd(1.5, 3)), roca); const a = -1.4 + i / 11 * 2.8; r.position.set(Math.sin(a) * 14, rnd(-1, 3), -8 - Math.cos(a) * 9); r.scale.y = rnd(1, 2.4); g.add(r); }
+  /* v52.79 · cueva pulida: rocas lisas, suelo brillante, estalactitas, cristales menores que respiran y niebla de motas (sin facetas) */
+  const roca = mat('#3a2460', { roughness: .8, metalness: .08 }); for (let i = 0; i < 14; i++) { const r = new T.Mesh(new T.IcosahedronGeometry(rnd(1.5, 3), 2), roca); const a = -1.5 + i / 13 * 3; r.position.set(Math.sin(a) * 14, rnd(-1, 3), -8 - Math.cos(a) * 9); r.scale.set(rnd(.9, 1.3), rnd(1, 2.4), rnd(.9, 1.3)); g.add(r); }
+  const suelo = new T.Mesh(new T.CircleGeometry(15, 48), mat('#1c1038', { roughness: .22, metalness: .35 })); suelo.rotation.x = -Math.PI / 2; suelo.position.set(0, .02, -4); g.add(suelo);
+  const estal = mat('#4a2c80', { roughness: .7 }); for (let i = 0; i < 16; i++) { const h = rnd(2, 5), e = new T.Mesh(new T.ConeGeometry(rnd(.25, .6), h, 14), estal); e.rotation.x = Math.PI; e.position.set(rnd(-12, 12), 9.5 - h / 2 + rnd(0, 1.2), rnd(-14, -4)); g.add(e); }
+  const perfil = [[0, 0], [.3, .04], [.38, .5], [.36, 1.1], [.2, 1.55], [.07, 1.82], [0, 1.9]].map(q => new T.Vector2(q[0], q[1])), cuerpo = new T.LatheGeometry(perfil, 16);
+  const peq = []; ['#ff5fc8', '#b07bff', '#5fa8ff', '#5ff2e6', '#7dff9a', '#ffd23f', '#ff8a3c'].forEach((c, i) => { const m = new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .5, roughness: .15, transparent: true, opacity: .85 }); peq.push(m);
+    for (let k = 0; k < 6; k++) { const x = rnd(-11, 11), z = rnd(-13, -6), c1 = new T.Mesh(cuerpo, m); c1.scale.set(rnd(.35, .7), rnd(.35, .8), rnd(.35, .7)); c1.position.set(x, 0, z); c1.rotation.set(rnd(-.35, .35), rnd(0, 6), rnd(-.35, .35)); g.add(c1); } });
+  anim((dt, tt) => peq.forEach((m, i) => { m.emissiveIntensity = .45 + Math.sin(tt * 1.3 + i) * .25; }));
+  if (typeof chispasAmbiente === 'function') chispasAmbiente(g, LITE ? 40 : 110, '#b9d8ff', 13);
   const escala = [62, 64, 67, 69, 71, 74, 76], cols = ['#ff5fc8', '#b07bff', '#5fa8ff', '#5ff2e6', '#7dff9a', '#ffd23f', '#ff8a3c'];
   const C = escala.map((n, i) => { const a = (i / 6 - .5) * 2.3, gr = new T.Group(); gr.position.set(Math.sin(a) * 4.6, 0, -2.6 - Math.cos(a) * 1.8); gr.scale.setScalar(1.35); g.add(gr);
-    const m = new T.MeshStandardMaterial({ color: cols[i], emissive: cols[i], emissiveIntensity: .15, roughness: .12, metalness: .1, transparent: true, opacity: .88, flatShading: true });
-    [[0, 1.3, 0, 1], [-.35, .8, .1, .6], [.32, .7, -.1, .55]].forEach(([x, y, z, s]) => { const c = new T.Mesh(new T.OctahedronGeometry(.5 * s), m); c.scale.y = 2.4; c.position.set(x, y * s + .2, z); c.rotation.z = x * .6; gr.add(c); });
-    const b = brillo(cols[i], 3.2, 0); b.position.y = 1.3; gr.add(b); gr.userData.cr = i; ctx.diana(gr, 'cr'); return { gr, m, b, n, lit: 0, ok: 0 }; });
+    const m = new T.MeshStandardMaterial({ color: cols[i], emissive: cols[i], emissiveIntensity: .15, roughness: .1, metalness: .15, transparent: true, opacity: .9 });
+    [[0, 0, 0, 1.15], [-.4, .05, .1, .62], [.36, .05, -.1, .55]].forEach(([x, y, z, s]) => { const c = new T.Mesh(cuerpo, m); c.scale.setScalar(s); c.position.set(x, y, z); c.rotation.z = x * .55; gr.add(c); });
+    const base = new T.Mesh(new T.CylinderGeometry(.75, .9, .14, 24), mat('#2a1750', { roughness: .4, metalness: .3 })); base.position.y = .05; gr.add(base);
+    const b = brillo(cols[i], 3.2, 0); b.position.y = 1.2; gr.add(b); gr.userData.cr = i; ctx.diana(gr, 'cr'); return { gr, m, b, n, lit: 0, ok: 0 }; });
   let beat = 0, prox = 1.2;
   return {
     paso(dt) { const bp = 60 / (92 * ctx.vel); prox -= dt;
@@ -1248,12 +1288,25 @@ function final() {
     setTimeout(() => { if (J.fase !== 'final') return; panelFin(tipo); }, BOT ? 1500 : tipo === 'bola' ? 15000 : 11500);
   }, '#ffe9a8');
 }
+/* v52.79 · álbum de pegatinas: cada prueba superada da la pegatina de su sala; se guardan en este aparato y se ven en la pantalla final (las nuevas, marcadas) */
+Object.assign(TX.es, { alb: 'ÁLBUM DE MEVI', albNueva: 'NUEVA' });
+Object.assign(TX.en, { alb: "MEVI'S ALBUM", albNueva: 'NEW' });
+Object.assign(TX.ca, { alb: 'ÀLBUM DE MEVI', albNueva: 'NOVA' });
+function albumPegatinas() {
+  const KA = 'MSGAME_MEVILAND_ALBUM'; let A = []; try { A = JSON.parse(localStorage.getItem(KA) || '[]') || []; } catch (e) {} if (!Array.isArray(A)) A = [];
+  const nuevas = []; if (!BOT) (J.okIds || []).forEach(id => { if (A.indexOf(id) < 0) { A.push(id); nuevas.push(id); } }); try { if (!BOT) localStorage.setItem(KA, JSON.stringify(A)); } catch (e) {}
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let h = '<div id="album" style="margin:.6em auto 0;box-sizing:border-box;width:min(94%,36em);max-width:100%;overflow:hidden;font-size:clamp(8px,1.9vmin,14px)"><div style="font:700 1.05em/1 Barlow Condensed,sans-serif;letter-spacing:.12em;color:#ffd76a;margin-bottom:.4em">' + esc(t('alb')) + ' · ' + A.length + ' / 12</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.35em">';
+  ORDEN_T.forEach(k => TIERRAS[k].salas.forEach(id => { const tiene = A.indexOf(id) >= 0, nu = nuevas.indexOf(id) >= 0, col = TIERRAS[k].col;
+    h += '<div style="position:relative;padding:.35em .25em;border-radius:.5em;text-align:center;font:600 .95em/1.15 Barlow Condensed,sans-serif;min-height:2.3em;display:flex;align-items:center;justify-content:center;' + (tiene ? 'background:' + col + ';color:#1a0d33;box-shadow:0 0 .6em ' + col + '88;transform:rotate(' + ((id.length % 5) - 2) + 'deg)' : 'background:#ffffff14;color:#ffffff55;border:1px dashed #ffffff33') + '">' + (tiene ? esc(t('s_' + id)) : '?') + (nu ? '<span style="position:absolute;top:-.55em;right:-.2em;background:#ff4fb4;color:#fff;border-radius:.6em;padding:0 .4em;font-size:.85em">' + esc(t('albNueva')) + '</span>' : '') + '</div>'; }));
+  h += '</div></div>'; const o = $('album'); if (o) o.remove(); $('fDl').insertAdjacentHTML('afterend', h);
+}
 function panelFin(tipo) {
   suena('mus', 'menu', { bucle: true, vol: .42, entra: 1.5 }); J.fase = 'fin'; $('fTit').textContent = t('f_' + tipo); $('fTxt').textContent = t('fd_' + tipo);
   const seg = Math.round((performance.now() - J.t0) / 1000), filas = [[t('dPuntos'), J.pts], [t('dLlaves'), J.llaves.length + ' / ' + necesarias()], [t('dSalas'), J.salasOk + ' / ' + J.salasN]];
   if (J.modo === 2) filas.push([t('dPatos'), J.patos + ' / 4']); filas.push([t('dTiempo'), Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0')]);
   /* v36.0 · contrarreloj: el mejor tiempo de visita de cada nivel se guarda en este aparato */ if (!BOT) { const KR = 'MSGAME_MEVILAND_REC', mm = v => Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'); let R0 = {}; try { R0 = JSON.parse(localStorage.getItem(KR) || '{}') || {}; } catch (e) {} const ant = R0[J.modo], nuevo = seg > 0 && (!ant || seg < ant); if (nuevo) { R0[J.modo] = seg; try { localStorage.setItem(KR, JSON.stringify(R0)); } catch (e) {} } if (R0[J.modo]) filas.push([t('dRec'), mm(R0[J.modo]) + (nuevo ? ' · ' + t('dNuevo') : '')]); }
-  $('fDl').innerHTML = filas.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); abre('pFin'); try { MSCRED.ficha(LG, { titulo: 'MEVILAND', puntos: J.pts, color: '#ffd76a', color2: '#f4ecff', ancho: 20, con: { es: ['Mevi', 'El Señor Brócoli · El Profesor Búho', 'El Maestro de Ceremonias', 'El Gusano de Gominola · El Chef Fantasma'], en: ['Mevi', 'Mr Broccoli · Professor Owl', 'The Master of Ceremonies', 'The Gummy Worm · The Ghost Chef'], ca: ['Mevi', 'El Senyor Bròquil · El Professor Mussol', 'El Mestre de Cerimònies', 'El Cuc de Llaminadura · El Xef Fantasma'] }, refs: { es: ['El Castell de Montsoriu (Montseny)', 'Las ferias y los desfiles de pueblo'], en: ['Montsoriu Castle (Montseny)', 'Village fairs and parades'], ca: ['El Castell de Montsoriu (Montseny)', 'Les fires i les cercaviles de poble'] }, modelos: ['Personajes y objetos · mediaservi', 'Árboles · Quaternius (CC0)'], musica: ['«Echoes of Brass 1» · surprising_media · Pixabay', '«Circus Comes to Town» · moonpub · Pixabay'], fx: ['floraphonic · freesound_community · Pixabay', 'Chispas · Kenney (CC0)'], fuentes: ['Bowlby One · Vernon Adams (OFL)', 'Berkshire Swash · Astigmatic (OFL)', 'Dancing Script · Impallari Type (OFL)', 'UnifrakturMaguntia · j. «mach» wust (OFL)'] }); } catch (e) {}   /* v23.6 · títulos de crédito finales */ manda({ t: 'pts', v: J.pts });
+  $('fDl').innerHTML = filas.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); try { albumPegatinas(); } catch (e) {} abre('pFin'); try { MSCRED.ficha(LG, { titulo: 'MEVILAND', puntos: J.pts, color: '#ffd76a', color2: '#f4ecff', ancho: 20, con: { es: ['Mevi', 'El Señor Brócoli · El Profesor Búho', 'El Maestro de Ceremonias', 'El Gusano de Gominola · El Chef Fantasma'], en: ['Mevi', 'Mr Broccoli · Professor Owl', 'The Master of Ceremonies', 'The Gummy Worm · The Ghost Chef'], ca: ['Mevi', 'El Senyor Bròquil · El Professor Mussol', 'El Mestre de Cerimònies', 'El Cuc de Llaminadura · El Xef Fantasma'] }, refs: { es: ['El Castell de Montsoriu (Montseny)', 'Las ferias y los desfiles de pueblo'], en: ['Montsoriu Castle (Montseny)', 'Village fairs and parades'], ca: ['El Castell de Montsoriu (Montseny)', 'Les fires i les cercaviles de poble'] }, modelos: ['Personajes y objetos · mediaservi', 'Árboles · Quaternius (CC0)'], musica: ['«Echoes of Brass 1» · surprising_media · Pixabay', '«Circus Comes to Town» · moonpub · Pixabay'], fx: ['floraphonic · freesound_community · Pixabay', 'Chispas · Kenney (CC0)'], fuentes: ['Bowlby One · Vernon Adams (OFL)', 'Berkshire Swash · Astigmatic (OFL)', 'Dancing Script · Impallari Type (OFL)', 'UnifrakturMaguntia · j. «mach» wust (OFL)'] }); } catch (e) {}   /* v23.6 · títulos de crédito finales */ manda({ t: 'pts', v: J.pts });
   if (BOT) window.__MEVILAND_FIN = { tipo, pts: J.pts, llaves: J.llaves.slice(), salas: J.salasOk + '/' + J.salasN, patos: J.patos };
 }
 
@@ -1280,7 +1333,7 @@ function menu() {
   if (BOT && !/[?&]ver=/.test(location.search)) setTimeout(() => empieza(+((location.search.match(/[?&]bm=(\d)/) || [])[1] || J.modo)), 300);
 }
 function empieza(m) {
-  au(); J.modo = m; J.llaves = []; J.pts = 0; J.combo = 0; J.patos = 0; J.salasOk = 0; J.salasN = 0; J.patoEn = {}; J.t0 = performance.now(); J.sala = null;
+  au(); J.modo = m; J.llaves = []; J.pts = 0; J.combo = 0; J.patos = 0; J.salasOk = 0; J.salasN = 0; J.okIds = []; J.patoEn = {}; J.t0 = performance.now(); J.sala = null;
   manda({ t: 'modo', v: ['facil', 'normal', 'dificil'][m] }); manda({ t: 'pts', v: 0 }); fx('listo'); abre(null); $('pie').classList.add('off'); $('bIdioma').style.display = 'none'; J.fase = 'perga'; pergamino(() => { MU.libre = false; enPlaza('inicio'); });   /* primero, el pergamino de bienvenida */
 }
 const JUEGO = window.JUEGO = {
