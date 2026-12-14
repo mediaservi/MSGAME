@@ -789,6 +789,36 @@
    "nota": "geoGema = prismas hexagonales con normales suavizadas; geoSeta = pie panzudo y sombrero redondo de 28 lados.",
    "area": "madmine",
    "nivel": "bloquea"
+  },
+  {
+   "id": "MM-R57",
+   "cita": "MADMINE salto espectacular: ingravidez en lo alto del arco, mirada al abismo (Josep aprobó 14-12)",
+   "fecha": "2026-12-14",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-madmine-escenas.js"
+   ],
+   "patron": "INGRAVIDEZ",
+   "flags": "",
+   "min": 1,
+   "nota": "Cristales y motas flotando fuera del gálibo durante el vuelo; cabeceo de mirada hacia el pozo (cj -= .62).",
+   "area": "madmine",
+   "nivel": "bloquea"
+  },
+  {
+   "id": "MM-R58",
+   "cita": "MADMINE: la mirada cae al abismo en el arco del salto",
+   "fecha": "2026-12-14",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-madmine.js"
+   ],
+   "patron": "cj -= \\.62 \\* Math\\.sin",
+   "flags": "",
+   "min": 1,
+   "nota": "Tope suave ±20° se mantiene (sc).",
+   "area": "madmine",
+   "nivel": "bloquea"
   }
  ]
 }

@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.3
+- MADMINE: salto más espectacular (mirada al abismo, cristales y motas en ingravidez).
+
 ## v53.2
 - Sala 3D · voz de Mevi: regrabadas y recuperadas las siete frases que Josep marcó mal (ALPINE es/ca, CITY RUNNER ca, MADMINE ca, HOLIDAY WORLD ca, EK CHUAH es, ZOMBIELAND es), ahora aprobadas; textos catalanes nuevos de MADMINE y HOLIDAY WORLD.
 - Cartucho de las recomendaciones de Mevi entero por delante (ya no se corta contra la mesa ni el monitor).
