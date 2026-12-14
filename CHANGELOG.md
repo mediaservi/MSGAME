@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.27
+- VULKAN (BETA) · confort en gafas: viñeta dinámica (se cierra con las curvas, el salto y las sacudidas), modo confort (`?confort=1` o movimiento reducido: baches, cabeceo y balanceo a ~50 %), cabeceo con tope y el salto despega con rampa (sin velocidad vertical brusca). Prueba ejecutable de la ruta: `fuentes/onride-volcan/prueba_ruta.py`.
+
 ## v53.26
 - VULKAN (BETA) · ronda 2 de jueces: corregida la luz del volumen (`vol` de ruta.json se conservaba viejo y la luz de la cueva salía desalineada; ahora sale de la cueva nueva), baches con entrada suave de 1,5 m y 1,9 Hz a 17 m/s, comentarios y reglas al día.
 

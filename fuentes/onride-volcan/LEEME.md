@@ -41,3 +41,6 @@ Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y amb
 - `ruta.py`: el tubo final da una vuelta hacia el oeste (x hasta -148) para subir a ≤~20° (antes 27°). `cueva.py`: rejilla `LO=[-158,-82,-248]` (si el tubo sale de la rejilla, la cueva queda vacía) y grietas de lava a pie de pared en galerías/gruta (`LE*7`).
 - `une_interior.py` toma `vol` (lo/n del volumen de luz) de la cueva nueva: si se conserva el viejo, `luz.png` se lee desalineada (error de v53.25 detectado por QA).
 - Comprobación rápida tras regenerar: `ruta.json['vol']['lo'][0]` debe ser -158 y `n[0]` = 108; el tubo (zona 7) debe quedar dentro del volumen.
+
+## Prueba ejecutable (v53.27)
+`python3 fuentes/onride-volcan/prueba_ruta.py .` comprueba sobre ruta.json: volumen de luz que cubre el interior, pendientes ≤21°, que el chirrido se dispara y la frecuencia de los baches. Correrla tras regenerar la cueva.
