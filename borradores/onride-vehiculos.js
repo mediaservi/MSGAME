@@ -32,7 +32,7 @@
     volcan: { r: .33, fila2: .62, ojo: [.10, .06], env: [0x6aa6d8, 0xf2d6a8, 0x3a2a1a, 0xfff0d0] },
     /* v52.42 · fila2: wildwaters .85 (banco trasero a 0,85 m de la fila delantera) y mevisky .76 (segunda fila del ultraligero); agarre2 / agarreMevi2 = [x, y, z] de las manos en el respaldo de la 1.ª fila, medidas desde el ojo de la 2.ª (los GLB no traen agarre2).
        Sin fila2, a propósito: cybertrip (la moto es de una plaza: tras el asiento a 0,55 m ya está la rueda trasera; la 2.ª butaca del sidecar queda de adorno, y sentar al jugador en ella lo sacaría del eje y de la moto) y holidayworld (el caldero tiene 0,86 m de radio: tras los respaldos quedan 0,28 m hasta la pared). */
-    wildwaters: { r: .09, fila2: .85, agarre2: [0, -.24, -.38], agarreMevi2: [-.27, -.30, -.38], ojo: [.05, 0], env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
+    wildwaters: { r: .09, fila2: .85, agarre2: [0, -.24, -.38], agarreMevi2: [-.27, -.30, -.38], ojo: [.05, .30], env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
     cybertrip: { r: .31, ojo: [.06, .08], env: [0x08021c, 0x5a1a8a, 0x05000f, 0x38e6ff], env2: 0xff2d95 },
     mevisky: { r: .15, fila2: .76, agarre2: [0, -.14, -.30], agarreMevi2: [-.27, -.22, -.30], env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] },
     holidayworld: { r: .11, ojo: [.08, .06], env: [0x140a26, 0x4a1f5c, 0x0a0610, 0xff9a3c], env2: 0x7a3cff }

@@ -808,45 +808,89 @@ window.ORWILD_ESCENAS = function (c) {
       if (u > .04 && u < .62) { wl += dt; if (wl > .11) { wl = 0; v1.set(tmp.x - Math.sin(ry) * 1.6, .03, tmp.z - Math.cos(ry) * 1.6); c.salpica(v1, .7, 4); } }
       if (u > .8 && !cae) { cae = 1; v1.set(tmp.x, .05, tmp.z); c.salpica(v1, 1.6, 18); } else if (u < .5) cae = 0; }); }
 
-  /* v53.1 · serpientes que NADAN hacia la barca (WW-45). La de v52.5 medía 5 cm de radio y desde la barca (cámara a un palmo del agua) su ondulación horizontal se veía de canto: una ramita.
-     Ahora: 2,6 m de largo y 24-28 cm de grosor, cuello que se alza 70 cm sobre el agua con la cabeza triangular de frente al pasajero (ojos amarillos con pupila rasgada, ceño, lengua que asoma),
-     ondulación VERTICAL del cuerpo (jorobas que viajan hacia la cola) más la lateral, dibujo de manchas y banda amarilla. Dorada con manchas pardas (contrasta con el agua turquesa). Sale de la orilla izquierda ~6 s antes de pasar la barca, se acerca hasta
-     1,75 m del eje (fuera del gálibo, ±1,25 m) y se hunde justo antes de llegar. Tres, en el agua (k 4,9 · 6,7 · 8,3). */
-  { const NS = 3, N = 80, S6 = 14, DS = .068, LL = (N - 1) * DS, SG = 1, RS = 1.7,   /* v53.2 · P4: dos serpientes por la DERECHA (el timón tapaba la izquierda), 5,4 m de largo, 32 cm de grosor y a la vista ~8 s */ VER = lin(0xc98a24), VER2 = lin(0x4a2410), AMA = lin(0xf0c040), CRE = lin(0xf4e8b8), ROJ = lin(0xd2282a), NEG = lin(0x0c0e08), OJO = lin(0xf6cc18), tmp = V3(0, 0, 0);
-    /* v53.3 · P5: cabeza de cobra hecha con un loft (hocico alargado y triangular visto desde arriba, no la «seta» de bolas de antes), mandíbula crema, ojos a los lados con ceja, capucha plana detrás, lengua negra bífida y colmillos */
-    const gCab = une([[tubo(suave([[0, .02, -.15, .06, .05], [0, .03, -.06, .1, .062], [0, .03, .06, .108, .066], [0, .026, .17, .088, .056], [0, .02, .27, .058, .043], [0, .016, .345, .032, .03], [0, .013, .39, .012, .014]], 2), 12), (x, y, z, nx, ny) => { const v = ss(.05, -.45, ny); const m = Math.max(0, Math.sin(z * 40) * .5 + .3) * ss(.1, .5, ny) * ss(.25, -.1, z); return mzc(mzc(VER, VER2, m * .55 + .12 * ss(.02, .3, Math.abs(x)) * ss(.1, .5, ny)), CRE, v); }, null],
-      [tubo(suave([[0, -.028, -.02, .07, .032], [0, -.035, .1, .078, .034], [0, -.03, .24, .05, .026], [0, -.024, .34, .024, .016], [0, -.022, .385, .008, .008]], 2), 10), CRE, null],
-      [bola(.1, 1.15, 1.25, .14, 12), (x, y, z, nx, ny) => mzc(VER, VER2, .3 + .3 * ss(.0, .7, Math.abs(y) * 8)), en3(0, -.03, -.1, .12)],
-      [bola(.012, 1, .8, 1, 5), NEG, en3(-.02, .036, .385)], [bola(.012, 1, .8, 1, 5), NEG, en3(.02, .036, .385)],
-      [new T.CylinderGeometry(.006, .006, .18, 5), lin(0x9a1424), en3(0, -.022, .4, Math.PI / 2)], [new T.ConeGeometry(.007, .07, 4), lin(0x9a1424), en3(-.014, -.022, .52, Math.PI / 2, .3)], [new T.ConeGeometry(.007, .07, 4), lin(0x9a1424), en3(.014, -.022, .52, Math.PI / 2, -.3)]]
-      .concat([-1, 1].flatMap(sx => [[bola(.026, 1, 1.05, 1, 8), OJO, en3(sx * .1, .05, .13)], [bola(.0085, .3, 1.8, .6, 6), NEG, en3(sx * .123, .052, .136)], [bola(.028, 1.2, .22, 1.7, 6), VER2, en3(sx * .088, .082, .13, 0, 0, sx * -.4)],
-        [new T.ConeGeometry(.0085, .06, 5), CRE, en3(sx * .03, -.032, .27, Math.PI)]])));
-    geos.push(gCab);
-    for (let qi = 0; qi < NS; qi++) { const kc = [5.2, 7.4, 9.5][qi], sc = sK(kc), tp = tK(kc), vB = (sK(kc + .15) - sK(kc - .15)) / (tK(kc + .15) - tK(kc - .15)), lat0 = SG * Math.min(R.ancho[R.iDe(sc)] * .92, 6.2), ph = qi * 1.9, ts = tp - [8.2, 8.2, 5.4][qi];   /* v53.3 · P5: tercera serpiente en la orilla de la rampa (k 9,5, t ≈ 58) */
-      const P = new Float32Array(N * S6 * 3), Cn = new Float32Array(N * S6 * 3), ix = [], rad = new Float32Array(N), bs = new Float32Array(N), bl = new Float32Array(N), by = new Float32Array(N);
-      for (let a = 0; a < N; a++) { const A = a * DS; rad[a] = RS * (A < .3 ? mz(.09, .13, A / .3) : A < .9 ? mz(.13, .19, (A - .3) / .6) : A < 2.6 ? .19 : .19 * Math.pow(1 - (A - 2.6) / (LL - 2.6 + .02), 1.1) + .012);
-        for (let b = 0; b < S6; b++) { const an = b / S6 * TAU, sy = Math.sin(an), cx = Math.cos(an), dor = sy > .15 && Math.abs(cx) < .8, sela = dor && Math.sin(A * 15 + ph) > .25, banda = Math.abs(sy) < .35 && Math.abs(cx) > .8, ven = sy < -.45;
-          const v = ven ? CRE : banda ? AMA : sela ? VER2 : VER, o = (a * S6 + b) * 3; Cn[o] = v[0]; Cn[o + 1] = v[1]; Cn[o + 2] = v[2];
-          if (a < N - 1) { const b2 = (b + 1) % S6, A0 = a * S6 + b, A1 = a * S6 + b2, B0 = (a + 1) * S6 + b, B1 = (a + 1) * S6 + b2; ix.push(A0, B0, A1, A1, B0, B1); } } }
-      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('color', new T.BufferAttribute(Cn, 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(N * S6 * 3), 3)); g.setIndex(ix);
-      const e0 = R.en(sc, 0, 0, tmp); g.boundingSphere = new T.Sphere(new T.Vector3(e0.x, 0, e0.z), 60); geos.push(g);   /* esfera fija (la malla cambia cada cuadro, pero no se sale de ahí) */
-      const m = new T.Mesh(g, mCol2), hd = new T.Mesh(gCab, mCol2); m.frustumCulled = hd.frustumCulled = false; m.visible = hd.visible = false; hd.scale.setScalar(2.9); W.add(m, hd); let emerg = 0, hund = 0, wk = 0;
+  /* v53.4 · P6 · serpientes que NADAN hacia la barca (WW-45), rehechas. Josep 14-12: «demasiadas serpientes y mal hechas» → solo DOS encuentros (k 5,2 · t ≈ 31 y k 7,4 · t ≈ 46) y de verdad serpientes.
+     Un solo cuerpo continuo, de sección elíptica variable (4,4 m, 31 cm de grosor máximo): cabeza triangular y aplanada de hocico largo, cuello fino y tronco grueso que afina en la cola. La piel es una textura de pitón reticulado
+     (escamas romboidales con volumen, sillas pardas con filete amarillo en el lomo, manchas en los flancos y vientre crema) y no colores de vértice. Cabeza con ojos laterales pequeños de pupila rasgada y ceja, narinas, mandíbula inferior que se abre
+     (paladar rosa y colmillos que se despliegan) y lengua negra bífida que se lanza a ráfagas. Nada de bultos amarillos de «orejas».
+     Coreografía 1 (susto): sale de la orilla derecha con la cabeza al ras del agua, nada ondulando hacia la proa con estela en V y espuma, y a ~2 s de cruzarse se ALZA en S (cuello vertical de ~1 m, cabeza inclinada hacia el pasajero),
+     abre la boca con siseo, la lengua a ráfagas, hace una finta de ataque hacia la barca sin entrar nunca en el gálibo (la cabeza queda a ≥ 1,7 m del eje) y se hunde tras pasar la barca.
+     Coreografía 2: más tranquila; nada en paralelo a 2,2 m, se alza a medias, mira al pasajero y se sumerge. */
+  { const S = 20, LL = 4.4, SG = 1, UVL = 1.07, ESC = 1.25, tmp = V3(0, 0, 0), tmp2 = V3(0, 0, 0), qt = new T.Quaternion(), mb = new T.Matrix4(), ax = V3(0, 0, 0), ay = V3(0, 0, 0), az = V3(0, 0, 0);
+    /* ---- piel ---- (u = vuelta al cuerpo: lomo en .25, vientre en .75; v = a lo largo, 1,07 m por vuelta de textura) */
+    const tPiel = c.lienzo(T, 512, 512, (x, w, h) => { const r = c.semilla(7771);
+      for (let i = 0; i < w; i++) { const an = i / w * TAU, sy = Math.sin(an), f = ss(.1, 1, Math.max(0, sy)), ven = ss(-.2, -.6, sy), A0 = [138, 104, 36], B0 = [200, 158, 66], V0 = [238, 222, 172];
+        const col = [0, 1, 2].map(k => mz(mz(B0[k], A0[k], f), V0[k], ven)); x.fillStyle = 'rgb(' + col.map(Math.round) + ')'; x.fillRect(i, 0, 1, h); }
+      const el = (cx, cy, rw, rh, f, s, lw) => { for (const dx of [-512, 0, 512]) for (const dy of [-512, 0, 512]) { x.beginPath(); x.ellipse(cx + dx, cy + dy, rw, rh, 0, 0, TAU); if (f) { x.fillStyle = f; x.fill(); } if (s) { x.strokeStyle = s; x.lineWidth = lw; x.stroke(); } } };
+      for (let k = 0; k < 2; k++) { const y = k * 256 + 70;   /* sillas del lomo con filete amarillo y las manchas altas de los flancos, desfasadas */
+        el(128, y, 50, 74, '#4a2a12', '#e6c25a', 3.5); el(128, y, 33, 52, '#6b3d18'); el(128, y, 14, 24, '#8a5524');
+        for (const cx of [30, 226]) { el(cx, y + 128, 20, 38, '#563016', '#d9b04c', 2.5); el(cx, y + 128, 8, 16, '#caa04a'); }
+        for (const cx of [4, 252, 380, 444]) el(cx, y + 64, 9, 18, 'rgba(70,40,16,.55)'); }
+      x.strokeStyle = 'rgba(120,90,40,.28)'; x.lineWidth = 1; for (let y = 4; y < h; y += 8) { x.beginPath(); x.moveTo(300, y); x.lineTo(470, y); x.stroke(); }   /* placas del vientre */
+      for (let j = 0; j < 128; j++) for (let i = 0; i < 33; i++) { const px = (i + (j & 1) * .5) * 16, py = j * 4;   /* escamas romboidales (cada una con su tono) */
+        x.beginPath(); x.moveTo(px - 8, py); x.lineTo(px, py - 4); x.lineTo(px + 8, py); x.lineTo(px, py + 4); x.closePath();
+        x.fillStyle = r() < .5 ? 'rgba(0,0,0,' + (.03 + .1 * r()) + ')' : 'rgba(255,238,170,' + (.03 + .08 * r()) + ')'; x.fill();
+        x.strokeStyle = 'rgba(22,12,2,.34)'; x.lineWidth = 1; x.stroke();
+        x.beginPath(); x.moveTo(px - 5, py - .5); x.lineTo(px, py - 2.6); x.lineTo(px + 5, py - .5); x.strokeStyle = 'rgba(255,240,190,.16)'; x.stroke(); } }, c.tira);
+    tPiel.wrapS = tPiel.wrapT = T.RepeatWrapping;
+    const mPiel = c.objeto({ tex: tPiel, rep: 1, tinte: [1.5, 1.5, 1.5], vcol: 1, lados: 1, brillo: 1.3 });
+    /* ---- anillos: más juntos en la cabeza ---- */
+    const Aa = []; for (let A = 0; A < LL; A += (A < .7 ? .025 : .05)) Aa.push(A); Aa.push(LL); const NR = Aa.length, NV = S + 1, IH = Aa.findIndex(A => A >= .46);
+    const PROF = [[0, .02, .016], [.05, .05, .034], [.14, .085, .048], [.26, .125, .066], [.36, .15, .082], [.46, .135, .086], [.6, .1, .088], [.8, .088, .088], [1.2, .12, .12], [1.8, .15, .15], [2.6, .155, .155], [3.4, .148, .148], [LL - 1.2, .105, .105], [LL - .4, .055, .055], [LL, .012, .012]];
+    const prof = A => { let i = 1; while (i < PROF.length - 1 && PROF[i][0] < A) i++; const a = PROF[i - 1], b = PROF[i], k = ss(a[0], b[0], A); return [mz(a[1], b[1], k) * ESC, mz(a[2], b[2], k) * ESC]; };
+    const PINK = lin(0xd0606e), CR = lin(0xf0e2b4), PK2 = [1.25, .55, .6], CR2 = [1.1, 1.05, .9];
+    const base = (() => { const P0 = new Float32Array(NR * NV * 3), C0 = new Float32Array(NR * NV * 3).fill(1), U0 = new Float32Array(NR * NV * 2), ix = [];
+      for (let a = 0; a < NR; a++) for (let b = 0; b < NV; b++) { const o = a * NV + b, an = b / S * TAU, sy = Math.sin(an); U0[o * 2] = b / S; U0[o * 2 + 1] = Aa[a] / UVL;
+        if (Aa[a] < .52) { const pk = ss(-.62, -.95, sy) * ss(.5, .34, Aa[a]), lb = ss(-.15, -.5, sy) * (1 - pk); const k = [mz(mz(1, CR2[0], lb), PK2[0], pk), mz(mz(1, CR2[1], lb), PK2[1], pk), mz(mz(1, CR2[2], lb), PK2[2], pk)]; C0[o * 3] = k[0]; C0[o * 3 + 1] = k[1]; C0[o * 3 + 2] = k[2]; }
+        if (a < NR - 1 && b < S) { const A0 = o, A1 = o + 1, B0 = o + NV, B1 = o + NV + 1; ix.push(A0, B0, A1, A1, B0, B1); } }
+      return { P0, C0, U0, ix }; })();
+    /* ---- cabeza: piezas fijas (ojos, ceja, narinas, línea de la boca), mandíbula, colmillos y lengua. Sistema local: origen en la articulación de la mandíbula (anillo A = 0,46), +z hacia el hocico ---- */
+    const OJO = lin(0xf2c01a), NEG = lin(0x0a0a08), CRE = lin(0xeee2bc), BROW = lin(0x4a2a12), LENG = lin(0xa81a2c);
+    const gCab = une([[bola(.0175, 1, 1, 1, 10), OJO, en3(-.107, .026, .24)], [bola(.0175, 1, 1, 1, 10), OJO, en3(.107, .026, .24)],
+      [bola(.009, .38, 1.75, .9, 8), NEG, en3(-.122, .027, .242)], [bola(.009, .38, 1.75, .9, 8), NEG, en3(.122, .027, .242)],
+      [bola(.022, 1.0, .36, 1.5, 8), BROW, en3(-.092, .046, .24, 0, .15, .35)], [bola(.022, 1.0, .36, 1.5, 8), BROW, en3(.092, .046, .24, 0, -.15, -.35)],
+      [bola(.006, 1, .7, 1.4, 5), NEG, en3(-.014, .02, .435)], [bola(.006, 1, .7, 1.4, 5), NEG, en3(.014, .02, .435)]]);
+    const gMand = une([[bola(1, .052, .02, .17, 16), (x, y, z, nx, ny) => ny > .6 ? PINK : CR, en3(0, 0, .19)]]);
+    const gColm = une([[new T.ConeGeometry(.0085, .06, 6), CRE, en3(-.034, -.03, .3, Math.PI, 0, 0)], [new T.ConeGeometry(.0085, .06, 6), CRE, en3(.034, -.03, .3, Math.PI, 0, 0)],
+      [new T.ConeGeometry(.005, .035, 5), CRE, en3(-.05, -.026, .24, Math.PI, 0, 0)], [new T.ConeGeometry(.005, .035, 5), CRE, en3(.05, -.026, .24, Math.PI, 0, 0)]]);
+    const gLen = une([[new T.CylinderGeometry(.0042, .0034, .3, 5), LENG, en3(0, 0, .15, Math.PI / 2)], [new T.CylinderGeometry(.0028, .0016, .075, 4), LENG, en3(-.016, 0, .335, Math.PI / 2, -.38)], [new T.CylinderGeometry(.0028, .0016, .075, 4), LENG, en3(.016, 0, .335, Math.PI / 2, .38)]]);
+    const mDet = c.objeto({ vcol: 1, lados: 1, brillo: 1.5 });
+    const SP = [{ kc: 5.2, rear: .92, lunge: .34, boca: 1, latEnd: 1.85, ph: 0, dur: 8.2 }, { kc: 7.4, rear: .55, lunge: 0, boca: .45, latEnd: 2.1, ph: 2.3, dur: 8.2 }];
+    SP.forEach((cf, qi) => { const sc = sK(cf.kc), tp = tK(cf.kc), vB = (sK(cf.kc + .15) - sK(cf.kc - .15)) / (tK(cf.kc + .15) - tK(cf.kc - .15)), lat0 = SG * Math.min(R.ancho[R.iDe(sc)] * .92, 6.2), ts = tp - cf.dur, te = tp + 1.05, ph = cf.ph;
+      const P = new Float32Array(base.P0.length), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('color', new T.BufferAttribute(base.C0, 3)); g.setAttribute('uv', new T.BufferAttribute(base.U0, 2)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(P.length), 3)); g.setIndex(base.ix);
+      const e0 = R.en(sc, 0, 0, tmp); g.boundingSphere = new T.Sphere(new T.Vector3(e0.x, 0, e0.z), 60); geos.push(g);
+      const m = new T.Mesh(g, mPiel), hd = new T.Group(), dt0 = new T.Mesh(gCab, mDet), jaw = new T.Group(), jm = new T.Mesh(gMand, mDet), fg = new T.Mesh(gColm, mDet), tg = new T.Mesh(gLen, mDet);
+      hd.scale.setScalar(ESC); jaw.position.set(0, -.03, .02); jm.position.set(0, 0, 0); jaw.add(jm); fg.position.set(0, 0, 0); tg.position.set(0, -.026, .3); hd.add(dt0, jaw, fg, tg);
+      [m, dt0, jm, fg, tg].forEach(o => { o.frustumCulled = false; }); if (window.ORDEBUG) (window.SERP = window.SERP || [])[qi] = hd; m.visible = hd.visible = false; W.add(m, hd);
+      const bs = new Float32Array(NR), bl = new Float32Array(NR), by = new Float32Array(NR), ph0 = new Float32Array(NR), cs = new Float32Array(NR), yc = new Float32Array(NR);
+      let emerg = 0, hund = 0, wk = 0, sw = 0;
       REI.push(() => { emerg = hund = 0; m.visible = hd.visible = false; });
-      ANI.push((est, dt, t, tr) => { if (t < ts || t > tp + .06) { m.visible = hd.visible = false; return; } m.visible = hd.visible = true;
-        const bo = vB * (t - tp), dive = ss(tp - .55, tp - .05, t), up = ss(ts + .3, ts + 1.9, t), hH = 1.25 * up * (1 - dive * .9), sH = .3 + 1.7 * Math.max(0, tp - .5 - t), lH = mz(lat0, SG * 1.75, ss(ts, tp - 2.0, t));   /* v53.3 · P5: llega hasta ~2,5-3 m de la proa antes de hundirse (antes 5 m) */
-        if (!emerg && t > ts + .3) { emerg = 1; R.en(sc + sH, lH, 0, tmp); v1.set(tmp.x, .03, tmp.z); c.salpica(v1, .5, 8); } if (!hund && t > tp - .35) { hund = 1; R.en(sc + sH + .5, lH, 0, tmp); v1.set(tmp.x, .03, tmp.z); c.salpica(v1, .8, 12); }
-        let hs = bo - sH, hl = -lH; const hn = Math.hypot(hs, hl) || 1; hs /= hn; hl /= hn; const B1s = .36, B1l = .93 * SG;   /* de la cabeza hacia la barca; el cuerpo sale por detrás y se curva hacia la orilla */
-        let ps = sH, pl = lH, os = -hs, ol = -hl, ox = 0, oz = 0;
-        for (let a = 0; a < N; a++) { const A = a * DS, f = ss(.15, 1.5, A); let ds = mz(-hs, B1s, f), dl = mz(-hl, B1l, f); const dn = Math.hypot(ds, dl) || 1; ds /= dn; dl /= dn; if (a) { ps += ds * DS; pl += dl * DS; }
-          const env = ss(.12, .8, A) * (1 - dive * .5) * (.55 + .8 * A / LL), w = .5 * env * Math.sin(3.4 * A - 3.1 * tr + ph); R.en(sc + ps - dl * w, pl + ds * w, 0, tmp);
-          bs[a] = tmp.x; bl[a] = tmp.z; by[a] = .17 * RS + hH * 1.25 * Math.pow(1 - ss(0, 1.8, A), 1.5) + .2 * Math.sin(3.8 * A - 3.4 * tr + ph) * ss(.35, 1.2, A) * (1 - dive) - ss(LL - 1.4, LL, A) * .3 - dive * (.95 + .4 * A / LL); }
-        for (let a = 0; a < N; a++) { const a0 = Math.max(0, a - 1), a1 = Math.min(N - 1, a + 1); let tx = bs[a1] - bs[a0], ty = by[a1] - by[a0], tz = bl[a1] - bl[a0]; const tn = Math.hypot(tx, ty, tz) || 1; tx /= tn; ty /= tn; tz /= tn;
-          let sx = tz, sz = -tx; const sn = Math.hypot(sx, sz); if (sn < .02) { sx = 1; sz = 0; } else { sx /= sn; sz /= sn; }   /* lado = horizontal perpendicular a la tangente; arriba = tangente x lado */
-          const ux = ty * sz, uy = tz * sx - tx * sz, uz = -ty * sx, r = rad[a];
-          for (let b = 0; b < S6; b++) { const an = b / S6 * TAU, cs = Math.cos(an) * r * 1.08, sy2 = Math.sin(an) * r * .92, o = (a * S6 + b) * 3; P[o] = bs[a] + sx * cs + ux * sy2; P[o + 1] = by[a] + uy * sy2; P[o + 2] = bl[a] + sz * cs + uz * sy2; } }
-        g.attributes.position.needsUpdate = true; g.computeVertexNormals();
-        if (dt > 0 && !dive) { wk += dt; if (wk > .07) { wk = 0; for (let a = 0; a < 18; a += 4 + (a > 4 ? 2 : 0)) { v1.set(bs[a] + (Math.random() - .5) * .15, .03, bl[a] + (Math.random() - .5) * .15); v2.set((Math.random() - .5) * .25, 0, (Math.random() - .5) * .25); c.PAR.emite({ p: v1, w: v2, d: 1.5, g: 0, r0: .1 + a * .004, r1: .42 + a * .012, c: c.BLANCO, a: .34, fr: .25 }); } } }   /* v53.3 · estela de espuma a lo largo del cuerpo */
-                hd.position.set(bs[0], by[0] + .02, bl[0]); hd.rotation.set(.12, Math.atan2(est.pos.x - bs[0], est.pos.z - bl[0]), 0, 'YXZ'); }); } }
+      ANI.push((est, dt, t, tr) => { if (t < ts || t > te) { m.visible = hd.visible = false; return; } m.visible = hd.visible = true;
+        const dive = ss(tp - .1, tp + .85, t), up = ss(ts + .3, ts + 1.6, t), rear = cf.rear * ss(tp - 2.7, tp - 1.5, t) * (1 - dive), bo = vB * (t - tp);
+        const sHf = u => u < tp - .5 ? .3 + 1.7 * (tp - .5 - u) : .3 - .5 * (u - tp + .5), lat = u => mz(lat0, cf.latEnd, ss(ts, tp - 2.4, u)) - cf.lunge * ss(tp - 1.15, tp - .6, u) * (1 - ss(tp - .45, tp + .25, u));
+        const sH = sHf(t), lH = lat(t), dsH = (sHf(t + .05) - sH) / .05, dlH = (lat(t + .05) - lH) / .05;
+        if (!emerg && t > ts + .3) { emerg = 1; R.en(sc + sH, lH, 0, tmp); v1.set(tmp.x, .03, tmp.z); c.salpica(v1, .5, 8); } if (!hund && t > tp + .1) { hund = 1; R.en(sc + sH, lH, 0, tmp); v1.set(tmp.x, .03, tmp.z); c.salpica(v1, .9, 14); }
+        /* hacia dónde mira: hacia donde nada y, al acercarse, hacia el pasajero */
+        let vs = dsH, vl = dlH, hn = Math.hypot(vs, vl) || 1; vs /= hn; vl /= hn; let ts2 = bo - sH, tl2 = -lH; hn = Math.hypot(ts2, tl2) || 1; ts2 /= hn; tl2 /= hn; const wt = ss(tp - 4.2, tp - 2.2, t); let hs = mz(vs, ts2, wt), hl = mz(vl, tl2, wt); hn = Math.hypot(hs, hl) || 1; hs /= hn; hl /= hn;
+        const B1s = .36, B1l = .93 * SG; let ps = sH, pl = lH;
+        for (let a = 0; a < NR; a++) { const A = Aa[a], dA = a ? A - Aa[a - 1] : 0, f = ss(.15, 1.6, A);
+          const phi = rear * (-.14 * (1 - ss(0, .4, A)) + 1.5 * ss(.46, 1.05, A) * (1 - ss(1.6, 3.0, A)));   /* ángulo de elevación del tramo (cuello en S al alzarse) */
+          ph0[a] = phi; let ds = mz(-hs, B1s, f), dl = mz(-hl, B1l, f); const dn = Math.hypot(ds, dl) || 1; ds /= dn; dl /= dn; if (a) { const k = Math.cos(phi) * dA; ps += ds * k; pl += dl * k; }
+          const env = ss(.1, .75, A) * (1 - dive * .4) * (1 - .55 * rear) * (.5 + .75 * A / LL), w = .55 * env * Math.sin(3.5 * A - 3.2 * tr + ph); R.en(sc + ps - dl * w, pl + ds * w, 0, tmp); bs[a] = tmp.x; bl[a] = tmp.z; cs[a] = A; }
+        yc[NR - 1] = 0; for (let a = NR - 2; a >= 0; a--) yc[a] = yc[a + 1] + Math.sin(.5 * (ph0[a] + ph0[a + 1])) * (Aa[a + 1] - Aa[a]);
+        for (let a = 0; a < NR; a++) { const A = Aa[a]; by[a] = .02 + .09 * (1 - ss(0, 1, A)) * (1 - rear) + yc[a] + .035 * Math.sin(3.8 * A - 3.4 * tr + ph) * ss(.35, 1.2, A) * (1 - rear) - (1 - up) * .5 - ss(LL - 1.5, LL, A) * .14 - dive * (.95 + .4 * A / LL); }
+        for (let a = 0; a < NR; a++) { const a0 = Math.max(0, a - 1), a1 = Math.min(NR - 1, a + 1); let tx = bs[a1] - bs[a0], ty = by[a1] - by[a0], tz = bl[a1] - bl[a0]; const tn = Math.hypot(tx, ty, tz) || 1; tx /= tn; ty /= tn; tz /= tn;
+          let sx = tz, sz = -tx; const sn = Math.hypot(sx, sz); if (sn < .02) { sx = 1; sz = 0; } else { sx /= sn; sz /= sn; }
+          const ux = ty * sz, uy = tz * sx - tx * sz, uz = -ty * sx, pr = prof(Aa[a]);
+          for (let b = 0; b < NV; b++) { const an = b / S * TAU, cx2 = Math.cos(an) * pr[0], sy2 = Math.sin(an) * pr[1] * (Math.sin(an) < 0 ? .86 : 1 + .05 * Math.pow(Math.sin(an), 6)), o = (a * NV + b) * 3; P[o] = bs[a] + sx * cx2 + ux * sy2; P[o + 1] = by[a] + uy * sy2; P[o + 2] = bl[a] + sz * cx2 + uz * sy2; }
+          if (a === IH) { ax.set(-sx, 0, -sz); ay.set(ux, uy, uz); az.set(-tx, -ty, -tz); } }
+        g.attributes.position.needsUpdate = true; g.computeVertexNormals(); { const N = g.attributes.normal.array; for (let a = 0; a < NR; a++) { const o = a * NV * 3, q = o + S * 3; for (let k = 0; k < 3; k++) { const v = N[o + k] + N[q + k]; N[o + k] = N[q + k] = v; } } }
+        /* cabeza: marco local (x = lado, y = arriba, z = hacia el hocico) en el anillo de la articulación */
+        mb.makeBasis(ax, ay, az); hd.quaternion.setFromRotationMatrix(mb); hd.position.set(bs[IH], by[IH], bl[IH]);
+        const mo = cf.boca * ss(tp - 2.0, tp - 1.4, t) * (1 - ss(tp - .15, tp + .45, t)) * (.85 + .15 * Math.sin(tr * 11 + ph)), fl = (tr * 2.3 + ph * .17) % 1, ex = fl < .3 ? Math.sin(fl / .3 * Math.PI) : (mo > .1 && fl > .5 && fl < .75 ? Math.sin((fl - .5) / .25 * Math.PI) : 0);
+        jaw.rotation.x = .42 * mo; fg.visible = mo > .12; fg.scale.y = Math.min(1, mo * 2.2); tg.visible = ex > .04; tg.scale.set(1, 1, .05 + .95 * ex); tg.rotation.y = Math.sin(tr * 38) * .2 * ex; tg.rotation.x = -.08 * mo;
+        if (dt > 0 && !dive) { wk += dt; if (wk > .06) { wk = 0; for (let a = 0; a < NR; a += 12) { if (by[a] > .5) continue; v1.set(bs[a] + (Math.random() - .5) * .12, .03, bl[a] + (Math.random() - .5) * .12); v2.set((Math.random() - .5) * .25, 0, (Math.random() - .5) * .25); c.PAR.emite({ p: v1, w: v2, d: 1.4, g: 0, r0: .08 + a * .0007, r1: .36 + a * .002, c: c.BLANCO, a: .3, fr: .25 }); }
+            /* ola de proa: dos penachos a los lados de la cabeza que se abren en V */
+            for (const sg of [-1, 1]) { v1.set(bs[3] + ax.x * sg * .16, .03, bl[3] + ax.z * sg * .16); v2.set(ax.x * sg * .5 + az.x * .3, 0, ax.z * sg * .5 + az.z * .3); c.PAR.emite({ p: v1, w: v2, d: 1.1, g: 0, r0: .06, r1: .3, c: c.BLANCO, a: .34, fr: .3 }); } } } }); }); }
 
   /* ---------------------------------------------- ruinas y cadena ---------------------------------------------- */
   { /* la puerta: dos pilares y un dintel con cara */
@@ -943,7 +987,15 @@ window.ORWILD_ESCENAS = function (c) {
     const CAN = [-8, -4, 0, 4, 8]; CAN.forEach(z => { cil(.2, .26, 1.9, 4.3, 3.0, z, [.05, .05, .055], 0, 0, -Math.PI / 2 + .08); caja(.1, .8, .8, 3.75, 3.0, z, [.2, .12, .07]); });
     G.add(pieza(L, mMadD)); G.add(pieza(LV, c.objeto({ vcol: 1, lados: 1, emi: [.55, .55, .5], brillo: .1 })));
     /* bandera negra con calavera, ondeando */
-    const ban = c.lienzo(T, 256, 160, (x, w, h) => { x.fillStyle = '#0c0c0e'; x.fillRect(0, 0, w, h); x.strokeStyle = '#f2eee2'; x.lineWidth = 13; x.lineCap = 'round'; x.beginPath(); x.moveTo(70, 118); x.lineTo(186, 62); x.moveTo(70, 62); x.lineTo(186, 118); x.stroke(); x.fillStyle = '#f2eee2'; x.beginPath(); x.arc(128, 72, 34, 0, TAU); x.fill(); x.fillRect(108, 92, 40, 24); x.fillStyle = '#0c0c0e'; x.beginPath(); x.arc(114, 72, 9, 0, TAU); x.arc(142, 72, 9, 0, TAU); x.fill(); x.fillRect(118, 100, 4, 16); x.fillRect(127, 100, 4, 16); x.fillRect(136, 100, 4, 16); }, c.tira); ban.encoding = T.LinearEncoding;
+    const jolly = (x, w, h, fondo, fil) => { x.fillStyle = fondo; x.fillRect(0, 0, w, h); if (fil) { x.strokeStyle = fil; x.lineWidth = Math.max(3, w / 40); x.strokeRect(w * .02, h * .03, w * .96, h * .94); }
+      const cx = w / 2, cy = h * .44, u = h / 160, hueso = (x0, y0, x1, y1) => { x.lineCap = 'round'; x.strokeStyle = '#4a4438'; x.lineWidth = 15 * u; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke(); x.strokeStyle = '#efe6cc'; x.lineWidth = 11 * u; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke();
+        [[x0, y0], [x1, y1]].forEach(q => { const d = (q[0] - cx) * .12, e = (q[1] - cy) * .12; [[-1, 1], [1, -1]].forEach(s => { x.fillStyle = '#efe6cc'; x.strokeStyle = '#4a4438'; x.lineWidth = 2 * u; x.beginPath(); x.arc(q[0] + s[0] * 7 * u - e * s[0] * .3, q[1] + s[1] * 5 * u * (q[1] > cy ? 1 : -1) + d * 0, 7.5 * u, 0, TAU); x.fill(); x.stroke(); }); }); };
+      hueso(cx - 58 * u, cy + 56 * u, cx + 58 * u, cy - 36 * u); hueso(cx + 58 * u, cy + 56 * u, cx - 58 * u, cy - 36 * u);
+      const g = x.createRadialGradient(cx - 10 * u, cy - 14 * u, 4 * u, cx, cy, 44 * u); g.addColorStop(0, '#fffaf0'); g.addColorStop(.7, '#e9dfc4'); g.addColorStop(1, '#b8aa88');
+      x.fillStyle = g; x.strokeStyle = '#4a4438'; x.lineWidth = 3 * u; x.beginPath(); x.moveTo(cx - 36 * u, cy + 6 * u); x.bezierCurveTo(cx - 44 * u, cy - 40 * u, cx + 44 * u, cy - 40 * u, cx + 36 * u, cy + 6 * u); x.lineTo(cx + 24 * u, cy + 18 * u); x.lineTo(cx + 25 * u, cy + 34 * u); x.lineTo(cx - 25 * u, cy + 34 * u); x.lineTo(cx - 24 * u, cy + 18 * u); x.closePath(); x.fill(); x.stroke();
+      x.fillStyle = '#110c10'; [-1, 1].forEach(s => { x.beginPath(); x.ellipse(cx + s * 15 * u, cy - 1 * u, 10 * u, 11.5 * u, s * .12, 0, TAU); x.fill(); }); x.beginPath(); x.moveTo(cx, cy + 6 * u); x.lineTo(cx - 5 * u, cy + 18 * u); x.lineTo(cx + 5 * u, cy + 18 * u); x.fill();
+      x.fillStyle = '#fffdf2'; for (let k = 0; k < 6; k++) { x.fillRect(cx - 21 * u + k * 7.2 * u, cy + 21 * u, 5.4 * u, 12 * u); } x.strokeStyle = '#4a4438'; x.lineWidth = 1.5 * u; for (let k = 0; k <= 6; k++) { x.beginPath(); x.moveTo(cx - 21.6 * u + k * 7.2 * u, cy + 21 * u); x.lineTo(cx - 21.6 * u + k * 7.2 * u, cy + 33 * u); x.stroke(); } x.beginPath(); x.moveTo(cx - 22 * u, cy + 27 * u); x.lineTo(cx + 22 * u, cy + 27 * u); x.stroke(); };
+    const ban = c.lienzo(T, 512, 320, (x, w, h) => jolly(x, w, h, '#0c0c0e', '#8a7a48'), c.tira); ban.encoding = T.LinearEncoding;
     { const g = new T.PlaneGeometry(3.4, 2.1, 10, 4); g.translate(1.7, 0, 0); geos.push(g); const m = new T.Mesh(g, c.objeto({ tex: ban, tinte: [1.5, 1.5, 1.5], lados: 1, onda: [.3, 5, 2.4, .6], brillo: .1 })); m.position.set(0, 3.6 + 29 + .2, 1.5); m.rotation.y = Math.PI / 2; m.frustumCulled = false; G.add(m); }
     /* la tripulación: monos piratas que saltan en la borda */
     [[3.2, -6], [3.3, -2], [3.3, 2.2], [3.2, 6.2], [0, 11.5]].forEach((q, i) => mono('p', q[0], i === 4 ? 8.15 : dY((q[1] + LH) / (2 * LH)) - .28, q[1], 1.5, .4, G));
