@@ -1,6 +1,9 @@
 # MSGAME · historial de cambios
 
 
+## v53.4
+- Sala 3D · el resplandor que parpadea al pasar el ratón por una carátula sigue ahora al cartucho: se recalcula cada fotograma con la posición actual de su hueco (antes se quedaba en la posición antigua si el cartucho se movía) y se apaga si Mevi lo coge de la balda.
+
 ## v53.2
 - MADMINE (BETA): el gran salto, más espectacular: en lo alto del arco la mirada cae al abismo de lava (antes miraba al techo), cristales y motas de oro flotan en ingravidez fuera del gálibo. Logo de metal con la dinamita se mantiene.
 

@@ -4083,7 +4083,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '53.2';
+    const APP_VERSION = '53.4';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -11472,7 +11472,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       /* v52.51 · dónde está el cartucho recomendado en cada momento (k = segundos desde que Mevi empieza a recomendar).
          Si el juego está en una estantería, Mevi lo coge de su balda (la balda queda vacía mientras tanto); si no, lo saca de la caja de cartón.
          Variantes: 'mon' (lo pone sobre el monitor), 'mano' (lo lleva en la mano, a un lado de la consola) (v52.94 · fuera la variante «dedo»: un brazo suelto señalaba la caja sin estar unido a Mevi). */
-      const RQ = {};
+      const RQ = {}; let HLV = null;
       function recModo(rk, n, tras) { const sl = recSlotDe(n); return sl ? (tras && rk % 3 === 0 ? 'mon' : 'mano') : (tras ? 'mon' : 'mano'); }
       function recSlotDe(n) { const e = (MEVI_TGT[n % MEVI_TGT.length] || [])[0] || [], c = e[0] && CV.find(z => z.g === e[0] && (!e[1] || z.val === e[1])); if (!c || !INST.cov[c.i]) return null; const q = INST.feat[c.i]; return q && q.im && !q.hidden ? q : null; }
       /* v52.54 · al acabar, el cartucho que estaba sobre el monitor (o en la mano sin balda) se evapora en píxeles (la misma evaporación digital de al expulsar un cartucho) y vuela hacia su hueco de la estantería o hacia la caja de cartón */
@@ -12050,6 +12050,8 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
         else { const p = ST.par || [0, 0], sw = REDUCE ? null : new T.Vector3(Math.sin(t * .23) * .025 + p[0] * .1, Math.sin(t * .31) * .012 - p[1] * .05, 0); applyPose(ST.home, sw); }
         if (TV.mode === 'menu' && frameN % (ST.rec ? 2 : 4) === 0) tvScreen('menu'); TV.light.intensity = .45 + Math.sin(t * 13) * .04; lavaTick(t);
         if (ST.hl.visible) ST.hl.material.opacity = .42 + Math.sin(t * 6) * .12;
+        /* v53.2 · el resplandor del hover sigue al cartucho: se recalcula cada fotograma con la posición ACTUAL de su hueco (antes quedaba donde estaba al entrar el ratón aunque el cartucho se moviera, lo cogiera Mevi o cambiara la carátula) */
+        if (ST.hl.visible) { const hq = slots[ST.hover]; if (!hq || hq.hidden || REC.hid === hq) ST.hl.visible = false; else { const hm = INST.place(hq, .06, 1), hp = HLV || (HLV = new T.Vector3()); hp.setFromMatrixPosition(hm); if (hp.distanceToSquared(ST.hl.position) > 1e-8) { ST.hl.position.copy(hp); setSlot(hq, .06, 1); } } }
         meviTick(now); try { auraTick(now); } catch (e) { try { recSoltar(); recEvFin(); } catch (e2) {} } R.render(S, CAM); if (FG.on && FG.S) { R.autoClear = false; R.clearDepth(); R.render(FG.S, CAM); R.autoClear = true; } if (MEVI.t0 && MEVI.g.visible) { R.autoClear = false; R.clearDepth(); const mt = MEVI.tras; if (mt && !MEVI.trasPie) { const Hc = R.domElement.clientHeight || innerHeight, Wc = R.domElement.clientWidth || innerWidth, vhm = 2 * MEVI.C.position.z * Math.tan(MEVI.C.fov * Math.PI / 360), yl = Math.max(0, Math.min(Hc, Math.round((mt.lin / vhm + .5) * Hc))); R.setScissorTest(true); R.setScissor(0, yl, Wc, Hc - yl); } R.render(MEVI.S, MEVI.C); if (mt) { R.setScissorTest(false); if (!MEVI.capaT || now - MEVI.capaT > 3000) { MEVI.capaT = now; meviCapa(); } R.clearDepth(); const bg = S.background; S.background = null; CAM.layers.set(2); R.render(S, CAM); CAM.layers.set(0); S.background = bg; }
           if (REC.over) { if (!REC.l3) { REC.l3 = true; S.traverse(o => { if (o.isLight) o.layers.enable(3); }); } R.clearDepth(); const bg3 = S.background; S.background = null; CAM.layers.set(3); R.render(S, CAM); CAM.layers.set(0); S.background = bg3; }   /* v52.48 · el cartucho en las manos de Mevi se pinta por delante de ella · v53.00 · y siempre ENTERO por delante de la mesa: con Mevi asomada detrás de la mesa conservaba la profundidad de la mesa y el monitor, y al subir a lo alto del monitor un trozo quedaba delante y otro detrás */
           /* sin fondo: un fondo de color obliga a borrar la pantalla entera */ R.autoClear = true; }   /* v18.6 · asomada detrás de la mesa: se recorta por el tablero y la mesa con lo que hay encima se vuelve a pintar delante */ if (!ST.seq) { const tk = R.domElement.clientWidth + 'x' + R.domElement.clientHeight + '/' + CAM.aspect.toFixed(4); if (!ST.crt && ST.tapK !== tk) { ST.tapK = tk; tapados(); } placeSpots(); } }
