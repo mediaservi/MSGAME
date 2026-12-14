@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v53.2
+- Sala 3D · voz de Mevi: regrabadas y recuperadas las siete frases que Josep marcó mal (ALPINE es/ca, CITY RUNNER ca, MADMINE ca, HOLIDAY WORLD ca, EK CHUAH es, ZOMBIELAND es), ahora aprobadas; textos catalanes nuevos de MADMINE y HOLIDAY WORLD.
+- Cartucho de las recomendaciones de Mevi entero por delante (ya no se corta contra la mesa ni el monitor).
+
 ## v53.0
 - Sala 3D · retirados de la voz de Mevi los siete audios que Josep marcó como mal (ALPINE es/ca, CITY RUNNER ca, MADMINE ca, HOLIDAY WORLD ca, EK CHUAH es, ZOMBIELAND es): sin audio, Mevi calla en esas frases hasta que se regraben.
 
