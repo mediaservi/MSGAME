@@ -97,3 +97,6 @@ Entregados por Josep para WILD WATERS y CYBERTRIP, que aún no tienen viaje prop
 | `canonazo.mp3` | cañón, disparo, explosión, piratas | OnRide WILD WATERS (piratas); PUNTERÍA Western | Pixabay · universfield · cannon-shot · 352459 |
 | `laser-carga.mp3` | láser, carga, ciencia ficción, arranque | OnRide CYBERTRIP (arranque); PUNTERÍA Galaxy | Pixabay · freesound_community · laser-charging · 81968 |
 | `whoosh-scifi.mp3` | whoosh, portal, ciencia ficción, transición | OnRide CYBERTRIP (portal o túnel); menús y cambios de escena | Pixabay · floraphonic · scifi-anime-whoosh-8 · 205007 |
+
+## DUSTY RUN (rally 3D, v52.86)
+Todoterreno, pista y decorado generados por código. Policía, conos y vallas: Car Kit de Kenney (CC0), vía `packs/racer/coches.glb`. FX: los ya listados arriba para DUSTY RUN.
