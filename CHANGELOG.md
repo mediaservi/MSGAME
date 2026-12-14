@@ -1,5 +1,22 @@
 # MSGAME · historial de cambios
 
+## v52.92
+- VULKAN (BETA) · hoguera de la estación a la izquierda y lejos, traqueteo más audible, ojos limpios y manos sobre el instrumento.
+## v52.91
+- KRAZYGOLF · SIMULATOR: torneo de 18 hoyos (par 72, seis hoyos nuevos y tarjeta por IDA/VUELTA), cada golpe se compara con el anterior del mismo hoyo, y el rough del terreno gana parches secos y manchas de tono.
+
+## v52.90
+- DUSTY RUN (BETA): rayos de sol en bosque y montaña, más polvo en los derrapes con trozos de barro, rayas grises del coche y dorsal 30 como la carátula; arreglos de la auditoría (reintentos de etapa, pausa, fugas de GPU, rocas que no sumaban choques seguidos, textos traducidos saneados, piloto automático solo en localhost).
+
+## v52.89
+- DUSTY RUN (BETA, solo beta): juego propio de rally 3D arcade en `borradores/dustyrun.html` (antes era una variante del corredor de ritmo). Cuatro etapas de ~90 s: BOSQUE (hora dorada), PUEBLO (calles empedradas), GRANJA (vacas, puente y río) y MONTAÑA (barro, nieve y precipicios). Todoterreno naranja con derrape, turbo, rampas, puertas de tiempo, billetes, copa, vacas, tractor, policía y rocas rodantes; tres retos por etapa con estrellas, puntuación y récord. Mandos: móvil (giro), teclado, mando, botones táctiles y ratón; textos es/en/ca; DEMO con piloto automático; sin scroll en TV, escritorio, tablet y móvil. Sonido con los FX existentes. El selector «race · DUSTY RUN» abre el juego nuevo; CITY RUNNER no cambia.
+
+## v52.87
+- KRAZYGOLF · KRAZY: eventos de caos (ráfaga, hipo), polvo por palo, estela de chispas con el potenciador, bola fantasma translúcida y frases al embocar; PUTTING y estadísticas del SIMULATOR ya probados jugando.
+
+## v52.86
+- VULKAN (BETA) · soportes colgantes de hierro sobre la lava, mecha del barril TNT bien encajada y fina, y FX de explosión (fx-expl-a/b/c de Josep) en cada explosión visible.
+
 ## v52.84
 - VULKAN (BETA) · los dos FX de Josep: cascada de agua (21–40 s, junto a la cascada de la izquierda) y jungla (34–66,6 s, previo a la cueva, relevando a la selva); al cruzar la puerta de la cueva, un último eco hecho con la propia jungla (66 s) y después nada del exterior. Créditos en CREDITOS.md.
 

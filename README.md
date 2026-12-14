@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.84 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.92 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,13 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.83)
+## Cambios de la versión actual (v52.92)
+- VULKAN (BETA) · hoguera de la estación solo por la izquierda, lejana y baja; traqueteo de la vía +6 dB y más agudo; bailarines con la cara limpia (sin manchones) y manos de los músicos sobre el instrumento.
+
+## (v52.86)
+- VULKAN (BETA) · soportes del raíl sobre la lava: cuelgan de las paredes con vigas y tirantes de hierro con placas de anclaje (nada apoyado en lava); mecha del barril TNT fina y pegada al costado, entra por la tapa sin atravesar; todas las explosiones (géiseres, reventón del falso final, barril, reventones al salir por la boca, derrumbes, final) con los FX de explosión de Josep en su posición.
+
+## (v52.83)
 - KRAZYGOLF (BETA). SIMULADOR: modo PUTTING con nueve greens de caídas (flechas que apuntan cuesta abajo, más largas y rojas cuanto más pendiente, y velocidad de green propia en cada uno); estadísticas de la ronda (calles, greens en regulación, putts y putts por hoyo, por jugador) con botón en la tarjeta; REPETICIÓN del último golpe a cámara lenta (botón o tecla R, cualquier toque la salta) y cámara lenta automática al embocar; menú de modos sin solapes en el móvil apaisado y textos propios en inglés y catalán (sin consultar traductores externos). KRAZY: un palo ridículo por hoyo (escobilla, baguette, matamoscas, flotador) además de la pelota absurda, cinco potenciadores que flotan sobre el campo y se gastan en el golpe siguiente (imán, fantasma, golpe doble, hoyo gigante y, con varios jugadores, travesura: mando al revés o palo cambiado al siguiente), con rótulo de palo y potenciador en pantalla.
 - HOLIDAY WORLD (BETA): ascensor con el lado del salón abierto (la olla ya no roza la madera al salir), los dos muñecos del hall ya no saltan (en reposo) y la hechicera es más grande y violeta.
 - MEVILAND (BETA): salas pulidas (cristales, río, galletas, montaña con fuegos), Mevi que reacciona a la partida y álbum de pegatinas guardado en el aparato.
