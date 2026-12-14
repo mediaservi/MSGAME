@@ -729,6 +729,66 @@
    "nota": "Sin ORMUNDOS.fila el desplazamiento es 0 = primera fila. Si alguien cambia el valor por defecto a 2, esto falla.",
    "area": "madmine",
    "nivel": "bloquea"
+  },
+  {
+   "id": "MM-R53",
+   "cita": "los cactus quedan como un pegote, sin la calidad del resto (14-12 09:39): rehechos orgánicos con costillas, espinas, flores y 4 especies",
+   "fecha": "2026-12-14",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-madmine-escenas.js"
+   ],
+   "patron": "const saguaro = .*\\n?[\\s\\S]*const nopal[\\s\\S]*const barrilC",
+   "flags": "",
+   "min": 1,
+   "nota": "Si falla, los cactus volvieron a ser cilindros con esferas. Hoja: /mnt/project-files/onride-madmine/hoja-v5286-cactus-coherencia.jpg",
+   "area": "madmine",
+   "nivel": "bloquea"
+  },
+  {
+   "id": "MM-R54",
+   "cita": "un trozo del suelo [de la sala del ascensor] se ve en negro (agujero del terreno a la derecha de la vía, 5-8 m por delante)",
+   "fecha": "2026-12-14",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-madmine-escenas.js"
+   ],
+   "patron": "una losa de roca de 5 × 4 m justo bajo el suelo",
+   "flags": "",
+   "min": 1,
+   "nota": "Parche: el terreno de la mina tiene un hueco en s≈807+5..8 m a la derecha; sin la losa se ve el fondo negro. Comprobar con captura t≈100.",
+   "area": "madmine",
+   "nivel": "bloquea"
+  },
+  {
+   "id": "MM-R55",
+   "cita": "los cambios de la sección 2b no deben alterar la semilla de las demás escenas (el gálibo daba un instanciado nuevo en el eje de la vía)",
+   "fecha": "2026-12-14",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-madmine-escenas.js"
+   ],
+   "patron": "sem = semW;",
+   "flags": "",
+   "min": 1,
+   "nota": "Cada bloque que use rnd() debe guardar y restaurar `sem`, si no cambia la disposición de todo lo posterior.",
+   "area": "madmine",
+   "nivel": "bloquea"
+  },
+  {
+   "id": "MM-R56",
+   "cita": "cristales y setas facetados: rehacerlos al estilo suave del cartel (ambición máxima)",
+   "fecha": "2026-12-14",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-madmine-escenas.js"
+   ],
+   "patron": "seta suave como el cartel",
+   "flags": "",
+   "min": 1,
+   "nota": "geoGema = prismas hexagonales con normales suavizadas; geoSeta = pie panzudo y sombrero redondo de 28 lados.",
+   "area": "madmine",
+   "nivel": "bloquea"
   }
  ]
 }

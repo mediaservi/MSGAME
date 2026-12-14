@@ -16,3 +16,8 @@ Para que **ninguna instrucción de Josep se pierda**: cada cosa que pide (o mand
 5. **Los hilos no dan por hecho:** «hecho» = regla en verde en main + captura o medida de lo visual/sonoro.
 6. **Si Josep corrige o contradice una instrucción**, la antigua pasa a SUPERADO (con la fecha) y su regla se cambia, no se borra en silencio.
 7. Binarios (`.glb`, `.webp`, `.m4a`, `.ktx2`): las reglas de existencia necesitan el repo completo, no un volcado solo de texto.
+
+## Norma de ramas (14-12)
+- **Nunca fusionar beta→main.** El árbol de beta puede ser antiguo y una fusión devolvería cosas ya quitadas o borraría trabajo nuevo de main. Main se actualiza **por parche del publicador**: `git diff --binary <último-enlace-de-beta> <beta-nuevo> | git apply --3way` sobre un worktree de origin/main, resolver README/CHANGELOG/`onride.html`, subir la versión (> máximo de main y beta), pasar `bash fuentes/regresion/antes-de-publicar.sh` y empujar a main.
+- Después, beta se enlaza a main (`merge -s ours`) y su árbol debe quedar siendo el de main más lo retenido a propósito (hoy, las voces pendientes de oír). Si no, el publicador lo rehace antes de seguir.
+- Los hilos trabajan en beta o en su rama; solo el publicador empuja a main.

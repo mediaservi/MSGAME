@@ -1,5 +1,34 @@
 # MSGAME · historial de cambios
 
+## v52.97
+- MADMINE: cactus orgánicos (saguaro, nopal con tunas, biznaga con flores), losa que tapa un hueco negro del terreno en la sala del ascensor y cristales y setas suaves al estilo del cartel.
+- Sala: fuera el brazo suelto con guante que señalaba cajas de la estantería (variante «dedo»); Mevi recomienda solo con el monitor o con el cartucho en la mano (a petición de Josep).
+- VULKAN: los músicos de la estación agarran el instrumento sin atravesarlo y las caras salen limpias.
+
+## v52.93
+- KRAZYGOLF · SIMULADOR: torneo de 18 hoyos, comparación de golpes y rough con parches de hierba.
+- VULKAN: hoguera de la estación solo a la izquierda, lejana y baja; traqueteo +6 dB y más agudo; caras de los bailarines sin manchones y muñecas atrasadas para que la palma quede sobre el instrumento.
+
+## v52.91
+- DUSTY RUN (BETA): juego propio de rally 3D arcade en `borradores/dustyrun.html`, cuatro etapas de ~90 s (BOSQUE, PUEBLO, GRANJA y MONTAÑA) con todoterreno naranja, derrape, turbo, rampas, puertas de tiempo, billetes, vacas, tractor, policía y rocas; tres retos por etapa con estrellas, puntuación y récord; mandos de móvil, teclado, mando y táctil; textos es/en/ca. Rayos de sol, polvo y barro en los derrapes, rayas del coche y dorsal 30 como la carátula; arreglos de auditoría (reintentos de etapa, pausa, fugas de GPU, textos traducidos saneados; el piloto automático solo funciona en localhost).
+
+## v52.88
+- KRAZYGOLF. SIMULADOR: modo PUTTING con nueve greens de caídas (flechas que apuntan cuesta abajo, más largas y rojas cuanto más pendiente, y velocidad de green propia en cada uno); estadísticas de la ronda (calles, greens en regulación, putts y putts por hoyo, por jugador) con botón en la tarjeta; REPETICIÓN del último golpe a cámara lenta (botón o tecla R, cualquier toque la salta) y cámara lenta automática al embocar; menú de modos sin solapes en el móvil apaisado y textos propios en inglés y catalán (sin consultar traductores externos). KRAZY: un palo ridículo por hoyo (escobilla, baguette, matamoscas, flotador) además de la pelota absurda, cinco potenciadores que flotan sobre el campo y se gastan en el golpe siguiente (imán, fantasma, golpe doble, hoyo gigante y, con varios jugadores, travesura: mando al revés o palo cambiado al siguiente), con rótulo de palo y potenciador en pantalla.
+- KRAZYGOLF · KRAZY: eventos de caos (ráfaga, hipo), polvo por palo, estela de chispas con el potenciador, bola fantasma translúcida y frases al embocar; PUTTING y estadísticas del SIMULATOR ya probados jugando.
+
+## v52.87
+- VULKAN · soportes del raíl sobre la lava colgados de las paredes (vigas y tirantes de hierro con placas de anclaje; nada apoyado en lava), mecha del barril TNT fina y pegada al costado, y FX de explosión de Josep (fx-expl-a/b/c) en cada explosión visible. Reglas VK-51 a VK-53b.
+
+## v52.85
+- VULKAN · los dos FX de Josep: cascada de agua (21–40 s, junto a la cascada de la izquierda) y jungla (34–66,6 s, previo a la cueva, relevando a la selva); al cruzar la puerta de la cueva, un último eco hecho con la propia jungla (66 s) y después nada del exterior. Créditos en CREDITOS.md.
+- VULKAN · sonido de la isla ordenado (Josep 14-12): los pájaros suenan solo hasta el tramo previo a la cascada (t 24 s); la selva y la erupción de fondo se cortan en la boca de la cueva (66,6 s) para que dentro no suene nada del exterior. Casillas preparadas en musica.json (`pendiente_josep`, el motor las ignora) para su FX de cascada (a la izquierda, t 22–38 s) y su FX de jungla (36–66,6 s). Regla VK-50b.
+
+## v52.82
+- OnRide (común, todos los viajes con música): la música suena desde que entras en la estación, antes de salir. El motor ya no se suspende mientras el viaje espera parado en la estación (`tic()`: la pausa solo cuenta pasado el primer medio segundo); antes no sonaba nada hasta salir. Regla VK-27c.
+
+## v52.78
+- HOLIDAY WORLD (BETA): vitrales de plomo pintados (celdas de colores entre plomos oscuros), sin rótulo duplicado sobre las puertas (el nombre va tallado) y la hechicera en una esquina del hall, ya visible (entre las puertas 2 y 3).
+
 ## v52.77
 - OnRide WILD WATERS (integración 13-12 de las pasadas de estación, barca, fauna, cueva y sonido, sobre main v52.76): fauna con menos animales, más lejanos y con idle perceptible, serpientes que nadan hacia la barca con cuerpo por loft (sin facetas), cocodrilos nuevos modelados por loft (~4-5k triángulos por instancia) y el del salto de cara, caseta de madera en la estación, orilla de rampa y montículos de salida, árboles apoyados en el suelo; barca con interior de tablones y cuadernas, panel de proa nítido y timón rediseñado con consola (GLB regenerado con `wildwaters-p3-glb.py` y después `wildwaters-quita-postes.py`); estación con cuerdas trenzadas (también en VULKAN y MADMINE), canal a nivel de agua, rampa de varada y precalentado; mapa del tesoro en tablón con la ruta de la atracción y la X en el tesoro; cueva pirata con esqueletos y capitán que se baten en duelo, kraken amenazante (sin el pulpo amable), sin pop-in en la salida (con plantas y rocas apoyadas en la vaguada de la boca) y sin los postes delanteros del toldo que tapaban el encuadre; sonido: raíles de VULKAN, cadena de MADMINE, chapuzón y cañonazos con la explosión de VULKAN; primera fila por defecto en todos los viajes (ojos más altos y adelantados por vehículo, `INFO[id].ojo`) y segunda fila opcional con selector en WILD WATERS (0,85 m) y MEVI SKY (0,76 m); CYBERTRIP y HOLIDAY WORLD sin segunda fila a propósito.
 
