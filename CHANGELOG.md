@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.99
+- Sala 3D · voz de Mevi (Clipchamp «Xiaoyou», tono alto) para las recomendaciones nuevas, en español, inglés y catalán (70 audios). Los de RUNAS y ENCESTA CALLE en catalán quedan pendientes de que Josep los oiga.
+
 ## v52.97
 - MADMINE: cactus orgánicos (saguaro, nopal con tunas, biznaga con flores), losa que tapa un hueco negro del terreno en la sala del ascensor y cristales y setas suaves al estilo del cartel.
 - Sala: fuera el brazo suelto con guante que señalaba cajas de la estantería (variante «dedo»); Mevi recomienda solo con el monitor o con el cartucho en la mano (a petición de Josep).
