@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v52.81
+- OnRide (todos los viajes con música) · la música suena desde que entras en la estación, con el viaje aún parado (antes el motor se suspendía mientras el viaje esperaba y no sonaba nada hasta salir). Solo se calla en una pausa de verdad (a partir de 0,5 s de viaje).
+
 ## v52.80
 - HOLIDAY WORLD (BETA): jaula del ascensor con el lado hacia el salón libre de barandas y tornapuntas (la olla salía rozando la madera); los dos muñecos del hall pasan a reposo (saltaban); hechicera a 1,45 de escala y tintada de violeta.
 
