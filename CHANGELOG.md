@@ -1,6 +1,9 @@
 # MSGAME · historial de cambios
 
 
+## v53.20
+- VULKAN (BETA) · amortiguación, peralte, chirrido de metal en curvas, salida del volcán con transición de luz y sin planta flotante.
+
 ## v53.19
 - WILD WATERS (segunda pasada completa): Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris real, borde, caída y chapuzón; tiempos y música recalculados).
 - WILD WATERS: una sola serpiente estelar en lugar de varias; la primera fila va más adelante (ojo [.05,.30]) y ya no se queda detrás del casco.
