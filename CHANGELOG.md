@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.64
+- DUSTY RUN (BETA) · botón «Foto del podio» en la pantalla final: guarda un PNG con el podio y tu dorsal 30
+
 ## v53.63
 - DUSTY RUN (BETA) · garaje con billetes (motor, neumáticos, nitro, 3 niveles, guardado local) y reto de habilidad «racha» de puertas seguidas en el bosque
 

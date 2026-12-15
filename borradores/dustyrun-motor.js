@@ -85,6 +85,7 @@
       gMax: "MÁX",
       gFalta: "Te faltan {v} billetes",
       t_racha: "Cruza {v} puertas seguidas",
+      foto: "Foto del podio",
       t_turbos: "Usa el turbo {v} veces",
       freno: "FRENO",
       pos: "POS",
@@ -167,6 +168,7 @@
       gMax: "MAX",
       gFalta: "You need {v} more bills",
       t_racha: "Clear {v} gates in a row",
+      foto: "Podium photo",
       t_turbos: "Use nitro {v} times",
       freno: "BRAKE",
       pos: "POS",
@@ -249,6 +251,7 @@
       gMax: "MÀX",
       gFalta: "Et falten {v} bitllets",
       t_racha: "Creua {v} portes seguides",
+      foto: "Foto del podi",
       t_turbos: "Fes servir el turbo {v} cops",
       freno: "FRE",
       pos: "POS",
@@ -1746,6 +1749,48 @@
       '<div class="pd p' + r + (orden[r].yo ? " yo" : "") + '"><i style="background:' + col(orden[r].k) + '">' + (orden[r].yo ? "30" : "") + "</i><b>" + ord(r) + "</b></div>";
     return '<div class="podio" aria-hidden="true">' + paso(2) + paso(1) + paso(3) + "</div>";
   }
+  /* foto de podio: tarjeta PNG 1200x675 dibujada en canvas 2D (sin red, sin datos personales) */
+  function fotoPodio() {
+    const W = 1200, H = 675, cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const g = cv.getContext("2d");
+    const f = g.createLinearGradient(0, 0, 0, H);
+    f.addColorStop(0, "#2a1740"); f.addColorStop(1, "#d98a3a");
+    g.fillStyle = f; g.fillRect(0, 0, W, H);
+    g.textAlign = "center"; g.fillStyle = "#fff";
+    g.font = "900 64px system-ui,sans-serif"; g.fillText("DUSTY RUN", W / 2, 90);
+    g.font = "700 30px system-ui,sans-serif"; g.fillStyle = "#ffd36a";
+    g.fillText(Tt("total2") + ": " + Math.round(S.total) + " " + Tt("pts"), W / 2, 140);
+    const ult = S.resultados[S.resultados.length - 1],
+      mia = Math.min(3, Math.max(1, (ult && ult.pos) || 1)),
+      otros = [0, 1, 2, 3].filter((k) => k !== S.skin).slice(0, 2),
+      ord3 = [], hs = { 1: 230, 2: 170, 3: 120 }, xs = { 2: 330, 1: 600, 3: 870 };
+    let j = 0;
+    for (let r = 1; r <= 3; r++) ord3[r] = r === mia ? { k: S.skin, yo: true } : { k: otros[j++] };
+    for (let r = 1; r <= 3; r++) {
+      const h = hs[r], x = xs[r], y = 600 - h, o = ord3[r];
+      g.fillStyle = "rgba(20,10,30,.85)"; g.fillRect(x - 110, y, 220, h);
+      g.fillStyle = "rgb(" + SKINS[o.k].c.join(",") + ")";
+      g.fillRect(x - 70, y - 90, 140, 80);
+      g.fillStyle = "#111"; g.fillRect(x - 55, y - 80, 110, 28);
+      g.fillStyle = "#fff"; g.font = "900 54px system-ui,sans-serif"; g.fillText(ord(r), x, y + 70);
+      if (o.yo) { g.font = "800 28px system-ui,sans-serif"; g.fillStyle = "#ffd36a"; g.fillText("30", x, y - 58); g.lineWidth = 6; g.strokeStyle = "#ffd36a"; g.strokeRect(x - 110, y, 220, h); }
+    }
+    g.fillStyle = "rgba(255,255,255,.8)"; g.font = "600 22px system-ui,sans-serif";
+    g.fillText("msgame · " + new Date().toISOString().slice(0, 10), W / 2, 650);
+    return cv;
+  }
+  function guardaFoto() {
+    try {
+      fotoPodio().toBlob((b) => {
+        if (!b) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(b); a.download = "dustyrun-podio.png";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }, "image/png");
+    } catch (e) { logErr("foto", e); }
+  }
   function finalRally() {
     S.fase = "final";
     {
@@ -1780,6 +1825,8 @@
       (S.rec.rally && S.rec.rally.pts ? '<p class="rn">' + Tt("mejorR") + ": " + S.rec.rally.pts + "</p>" : "") +
       '<div class="rbts"><button id="btnOtra" type="button" class="boton tv-focusable">' +
       Tt("otra") +
+      '</button><button id="btnFoto" type="button" class="boton sec tv-focusable">📷 ' +
+      Tt("foto") +
       '</button><button id="btnMenu" type="button" class="boton sec tv-focusable">' +
       Tt("volver") +
       "</button></div></div>";
@@ -1787,6 +1834,7 @@
     $("btnOtra").onclick = () => {
       empezar("rally", 0);
     };
+    $("btnFoto").onclick = guardaFoto;
     $("btnMenu").onclick = () => {
       if (EMB) manda({ t: "fin", v: Math.round(S.total) });
       menu();
