@@ -154,7 +154,7 @@
     const TR = []; let tAcum = 0;
     DEFS.forEach((def, k) => { const R = recorrido(T, def), de = def.de != null ? TR[def.de] : null, Wz = de ? de.Wz : new T.Group(); if (!de) { if (def.pos) Wz.position.fromArray(def.pos); W.add(Wz); }
       const VIA = new T.Group(); Wz.add(VIA); VIA.traverse(q => { if (q.isMesh) { q.castShadow = true; q.receiveShadow = true; } }); if (VIA.userData.espina) VIA.userData.espina.castShadow = false;
-      const ctx = { T, K, W: Wz, C, S, R, env, std, tira, raiz, lienzo, normales, fbm, vn, semilla, ss, cl, mz, CFG, op, via: VIA, sombras, util: { funde, portal }, tramo: k, def, glb };
+      const ctx = { T, K, W: Wz, C, S, R, ren: op.R, env, std, tira, raiz, lienzo, normales, fbm, vn, semilla, ss, cl, mz, CFG, op, via: VIA, sombras, util: { funde, portal }, tramo: k, def, glb };
       let Z = null; try { Z = de ? (de.Z.vuelta ? de.Z.vuelta(ctx) : null) : (MC.zonas[def.zona] || (() => null))(ctx); } catch (e) { console.warn('MICROCOASTER · zona', def.zona, e); }
       Z = Z || { avanza() {}, quita() {}, obstaculos: [] }; if (!Z.avanza) Z.avanza = () => {};
       const fondo = de ? de.fondo : S.background, niebla = de ? de.niebla : S.fog;

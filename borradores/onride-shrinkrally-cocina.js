@@ -22,6 +22,7 @@
     if (X.sombras) { sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); const c = sol.shadow.camera; c.left = c.bottom = -90; c.right = c.top = 90; c.near = 1; c.far = 600; sol.shadow.bias = -.0006; sol.shadow.normalBias = .06; sol.shadow.radius = 3; }
     const mat = (c, r, e) => std({ color: K(c), roughness: r == null ? .5 : r, envMapIntensity: e == null ? .5 : e });
     const caja = (w, h, d, x, y, z, m, ry) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry || 0; o.castShadow = o.receiveShadow = true; W.add(o); return o; };
+    const FB = [], MIG = [];                                                                                               /* primitivas de reserva: se quitan en cuanto cargan los modelos de Blender */
     const sDeX = x => { for (let i = 0; i < R.N; i++) if (R.P[i].x >= x && i > R.N * .6) return i * R.ds; return R.N * R.ds; };
     /* encimera de granito */
     const gt = lienzo(T, 1024, 1024, (x, w, h) => { x.fillStyle = '#b9b2a6'; x.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { const v = 120 + rnd() * 110 | 0; x.fillStyle = `rgba(${v},${v - 6},${v - 14},${.25 + rnd() * .4})`; x.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1 + rnd() * 3); } }, tira, true);
@@ -38,8 +39,8 @@
     caja(1500, 160, 6, 380, -80, 322, mat(0xcdb48a, .6), 0);                                                              /* frente del mueble bajo la encimera */
     /* cañón de tenedores: dos muros de acero con ranuras entre púas, inclinados hacia la vía */
     const ace = std({ color: K(0xc9ced4), metalness: .9, roughness: .22, envMapIntensity: .9 });
-    [-1, 1].forEach(l => { for (let x = TENEDOR.x0; x < TENEDOR.x1; x += 9) { const o = new T.Mesh(new T.BoxGeometry(7, TENEDOR.alto, 1.8), ace); o.position.set(x + 3.5, TENEDOR.alto / 2, l * (TENEDOR.hueco / 2 + 3)); o.rotation.x = -l * .12; o.castShadow = o.receiveShadow = true; W.add(o); } });
-    caja(90, 3, 12, TENEDOR.x0 - 40, 1.5, -28, ace, .1); caja(90, 3, 12, TENEDOR.x1 + 40, 1.5, 28, ace, -.1);
+    [-1, 1].forEach(l => { for (let x = TENEDOR.x0; x < TENEDOR.x1; x += 9) { const o = new T.Mesh(new T.BoxGeometry(7, TENEDOR.alto, 1.8), ace); o.position.set(x + 3.5, TENEDOR.alto / 2, l * (TENEDOR.hueco / 2 + 3)); o.rotation.x = -l * .12; o.castShadow = o.receiveShadow = true; W.add(o); FB.push(o); } });
+    FB.push(caja(90, 3, 12, TENEDOR.x0 - 40, 1.5, -28, ace, .1), caja(90, 3, 12, TENEDOR.x1 + 40, 1.5, 28, ace, -.1));
     /* tazón: pared de loza con borde plano de 3 m sobre el que corre el camino, leche y cereales */
     const per = [[30, 0], [40, 3], [46.5, 12], [47, 17], [44, 17], [43.6, 12], [36, 3.4], [30, 3]].map(p => new T.Vector2(p[0], p[1]));
     const loza = new T.Mesh(new T.LatheGeometry(per, 48), new T.MeshStandardMaterial({ color: K(0xf4f1ea), roughness: .22, metalness: 0, side: T.DoubleSide, envMapIntensity: .8 })); loza.position.set(BOL.x, 0, BOL.z); loza.castShadow = loza.receiveShadow = true; W.add(loza);
@@ -47,8 +48,8 @@
     const aro = new T.TorusGeometry(2.6, 1.1, 10, 22), ma = [mat(0xe8b25a, .6), mat(0xd9923a, .6), mat(0xf0c97a, .6)];
     const aros = []; for (let i = 0; i < 46; i++) { const a = rnd() * TAU, r = Math.sqrt(rnd()) * 36, o = new T.Mesh(aro, ma[i % 3]); o.position.set(BOL.x + Math.cos(a) * r, 11.8, BOL.z + Math.sin(a) * r); o.rotation.set(-Math.PI / 2 + (rnd() - .5) * .5, 0, rnd() * TAU); o.castShadow = true; W.add(o); aros.push([o, o.position.y, rnd() * TAU]); }
     /* tostada con mordisco y mantequilla */
-    const tx = BOL.x + 150, tos = caja(70, 6, 56, tx, 3, 0, mat(0xd29a52, .85), .15); tos.scale.set(1, 1, 1);
-    caja(60, .6, 46, tx, 6.1, 0, mat(0xe9c36a, .35), .15); caja(30, 1, 20, tx - 6, 6.6, 4, mat(0xf3dc78, .3), .4);
+    const tx = BOL.x + 150, tos = caja(70, 6, 56, tx, 3, 0, mat(0xd29a52, .85), .15); tos.scale.set(1, 1, 1); FB.push(tos);
+    FB.push(caja(60, .6, 46, tx, 6.1, 0, mat(0xe9c36a, .35), .15), caja(30, 1, 20, tx - 6, 6.6, 4, mat(0xf3dc78, .3), .4));
     /* cinta métrica: cinta amarilla con números (el camión rueda sobre ella) y su carcasa */
     const cn = lienzo(T, 1024, 128, (x, w, h) => { x.fillStyle = '#f1c40f'; x.fillRect(0, 0, w, h); x.fillStyle = '#222'; x.font = 'bold 40px sans-serif'; x.textAlign = 'center';
       for (let i = 0; i < 20; i++) { x.fillRect(i * w / 20, 0, 3, i % 5 ? 22 : 40); if (i % 5 === 0) x.fillText(String(i / 5 * 10), i * w / 20 + 26, 88); } }, tira, true);
@@ -57,8 +58,8 @@
       for (let i = 0; i <= n; i++) { const s = sc0 + (sc1 - sc0) * i / n; [-2.3, 2.3].forEach((l, k) => { R.en(s, l, 0, v, true); pos.push(v.x, v.y, v.z); uv.push((s - sc0) / 20, k); }); if (i) { const b = i * 2; idx.push(b - 2, b - 1, b + 1, b - 2, b + 1, b); } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
       const cm = new T.Mesh(g, std({ map: cn, roughness: .35, side: T.DoubleSide, envMapIntensity: .6 })); cm.castShadow = cm.receiveShadow = true; cm.frustumCulled = false; W.add(cm); }
-    caja(52, 30, 36, CINTA.x0 - 30, 15, 0, mat(0xe0c200, .35, .8));                                                         /* carcasa */
-    caja(52, 30, 36, CINTA.x1 + 30, 15, 0, mat(0x2a2a2a, .5));
+    FB.push(caja(52, 30, 36, CINTA.x0 - 30, 15, 0, mat(0xe0c200, .35, .8)));                                                         /* carcasa */
+    FB.push(caja(52, 30, 36, CINTA.x1 + 30, 15, 0, mat(0x2a2a2a, .5)));
     /* el camino de plástico en todo lo que no es cinta */
     W.add(MC.rallyDefs.camino(X, R, [[0, sc0 - 1], [sc1 + 1, R.N * R.ds]], { ancho: 2.3 }));
     /* puerta oscura al final */
@@ -88,21 +89,53 @@
     const cola = new T.Group(); cola.position.set(40, 14, -20); gato.add(cola); const cl = parte(new T.CylinderGeometry(7, 10, 120, 12), pel, 22, 52, 0, 1, 1, 1, cola); cl.rotation.z = -.55; parte(sp, pel, 58, 112, 0, 8, 8, 8, cola);
     gato.position.set(BOL.x + 270, 0, -170); gato.scale.setScalar(1.15); gato.traverse(o => { o.castShadow = true; }); W.add(gato);
     /* cacharros de cocina de tamaño gigante, lejos del camino */
-    const loza2 = mat(0xf4f1ea, .25, .7), taza = new T.Group(); taza.add(new T.Mesh(new T.CylinderGeometry(24, 20, 36, 28, 1, true), new T.MeshStandardMaterial({ color: K(0x2e86c1), roughness: .25, side: T.DoubleSide }))); const asa = new T.Mesh(new T.TorusGeometry(13, 3.2, 10, 20, Math.PI * 1.2), new T.MeshStandardMaterial({ color: K(0x2e86c1), roughness: .25 })); asa.position.x = 24; asa.rotation.z = -Math.PI * .6; taza.add(asa); taza.position.set(470, 18, 150); taza.traverse(o => { o.castShadow = true; }); W.add(taza);
-    const sal = new T.Group(); sal.add(new T.Mesh(new T.CylinderGeometry(16, 18, 46, 20), loza2), new T.Mesh(new T.SphereGeometry(16, 20, 10, 0, TAU, 0, Math.PI / 2), mat(0xc9ced4, .25, .9))); sal.children[1].position.y = 23; sal.position.set(120, 23, 130); sal.traverse(o => { o.castShadow = true; }); W.add(sal);
-    for (let i = 0; i < 6; i++) caja(14, 14, 14, 300 + (i % 3) * 15 + (i > 2 ? 7 : 0), 7 + (i > 2 ? 14 : 0), 120 - (i > 2 ? 0 : 0) + (i % 2) * 4, mat(0xfaf6ec, .8), .1 * i);                  /* terrones de azúcar */
-    caja(70, 60, 30, 20, 30, 160, mat(0xe0c200, .5), .2);                                                                                              /* mantequilla */
+    const loza2 = mat(0xf4f1ea, .25, .7), taza = new T.Group(); taza.add(new T.Mesh(new T.CylinderGeometry(24, 20, 36, 28, 1, true), new T.MeshStandardMaterial({ color: K(0x2e86c1), roughness: .25, side: T.DoubleSide }))); const asa = new T.Mesh(new T.TorusGeometry(13, 3.2, 10, 20, Math.PI * 1.2), new T.MeshStandardMaterial({ color: K(0x2e86c1), roughness: .25 })); asa.position.x = 24; asa.rotation.z = -Math.PI * .6; taza.add(asa); taza.position.set(470, 18, 150); taza.traverse(o => { o.castShadow = true; }); W.add(taza); FB.push(taza);
+    const sal = new T.Group(); sal.add(new T.Mesh(new T.CylinderGeometry(16, 18, 46, 20), loza2), new T.Mesh(new T.SphereGeometry(16, 20, 10, 0, TAU, 0, Math.PI / 2), mat(0xc9ced4, .25, .9))); sal.children[1].position.y = 23; sal.position.set(120, 23, 130); sal.traverse(o => { o.castShadow = true; }); W.add(sal); FB.push(sal);
+    for (let i = 0; i < 6; i++) FB.push(caja(14, 14, 14, 300 + (i % 3) * 15 + (i > 2 ? 7 : 0), 7 + (i > 2 ? 14 : 0), 120 - (i > 2 ? 0 : 0) + (i % 2) * 4, mat(0xfaf6ec, .8), .1 * i));                  /* terrones de azúcar */
+    FB.push(caja(70, 60, 30, 20, 30, 160, mat(0xe0c200, .5), .2));                                                                                              /* mantequilla */
     caja(90, 130, 44, 250, 65, -230, new T.MeshStandardMaterial({ map: lienzo(T, 256, 256, (x, w, h) => { x.fillStyle = '#e63946'; x.fillRect(0, 0, w, h); x.fillStyle = '#ffd166'; x.beginPath(); x.arc(w / 2, 120, 70, 0, TAU); x.fill(); x.fillStyle = '#1d3557'; x.font = 'bold 44px sans-serif'; x.textAlign = 'center'; x.fillText('CEREAL', w / 2, 140); x.fillStyle = '#fff'; x.fillRect(20, 210, w - 40, 22); }, tira, true), roughness: .6 }), -.25);   /* caja de cereales */
     const mosca = new T.Group(); mosca.add(new T.Mesh(new T.SphereGeometry(1.1, 8, 6), mat(0x111111, .4)));
     [-1, 1].forEach(l => { const a = new T.Mesh(new T.PlaneGeometry(2.2, 1), new T.MeshBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: .55, side: T.DoubleSide })); a.position.set(0, .8, l * 1.1); a.rotation.x = l * 1.0; mosca.add(a); }); W.add(mosca);
     const cuch = new T.Group(); const cb = new T.Mesh(new T.SphereGeometry(10, 16, 10), ace); cb.scale.set(1.6, .35, 1); cuch.add(cb); const cm2 = new T.Mesh(new T.BoxGeometry(46, 2.4, 5), ace); cm2.position.x = 30; cuch.add(cm2); cuch.position.set(130, 90, 30); W.add(cuch);
     const gota = new T.Mesh(new T.SphereGeometry(4, 12, 10), std({ color: K(0xfff9ee), roughness: .1 })); gota.scale.y = 1.4; W.add(gota);
-    for (let i = 0; i < 70; i++) { const x = -60 + rnd() * 1000, z = -220 + rnd() * 440; if (R.cerca(x, z) < 6) continue; const o = new T.Mesh(aro, ma[i % 3]); o.scale.setScalar(.35 + rnd() * .4); o.position.set(x, .6, z); o.rotation.set(-Math.PI / 2 + (rnd() - .5) * .7, 0, rnd() * TAU); o.castShadow = true; W.add(o); }
+    for (let i = 0; i < 70; i++) { const x = -60 + rnd() * 1000, z = -220 + rnd() * 440; if (R.cerca(x, z) < 6) continue; const o = new T.Mesh(aro, ma[i % 3]); o.scale.setScalar(.35 + rnd() * .4); o.position.set(x, .6, z); o.rotation.set(-Math.PI / 2 + (rnd() - .5) * .7, 0, rnd() * TAU); o.castShadow = true; W.add(o); FB.push(o); MIG.push(o); }
     /* ---------- animación: todo función de la posición del camión ---------- */
     const sCuch = sDeX(110), sTos = sDeX(BOL.x + 150), sCin0 = sDeX(CINTA.x0), sCin1 = sDeX(CINTA.x1);
     Z.superficie = s => s > sCin0 + 1 && s < sCin1 - 1 ? 'cinta' : 'plastico';
     Z.zumbido = { v: 0, p: mosca.position };
     Z.pasa = (a, b, SN) => { const pasa = x => a < x && b >= x; if (pasa(sCuch)) SN.fx('metal', .3, 1.2); if (pasa(sTos - 6)) SN.fx('boing', 0, .8); if (pasa(sCin0)) SN.fx('tecla', 0); };
+    /* ---------- los objetos modelados en Blender (un atlas, packs/onride/shrinkrally/cocina/): sustituyen a los de primitivas en cuanto cargan; si falla algo, se quedan los de primitivas ---------- */
+    let propsG = null, cuchaG, cabG, colaG, pataG, moscaG, bob = null;
+    MC.rallyProps(X, 'cocina').then(P => {
+      propsG = P; const { clon, pz } = P, RAD = Math.PI;
+      const pon = (m, x, y, z, s, ry) => { m.position.set(x, y, z); m.scale.setScalar(s || 100); if (ry) m.rotation.y = ry; W.add(m); return m; };
+      [cuerpo, gato, mosca, cuch, loza].concat(FB).forEach(o => { if (o.parent) o.parent.remove(o); });
+      pon(clon('cuenco'), BOL.x, 0, BOL.z);
+      /* aros de cereal: instanciados (3 variantes) y con el vaivén de antes */
+      const dm = new T.Object3D(), arI = [0, 1, 2].map(v => { const n = aros.filter((_, i) => i % 3 === v).length, im = new T.InstancedMesh(pz['aro' + v].geometry, pz['aro' + v].material, n); im.castShadow = true; im.frustumCulled = false; W.add(im); return im; });
+      const arP = aros.map((a, i) => ({ im: arI[i % 3], k: Math.floor(i / 3), x: a[0].position.x, z: a[0].position.z, y0: a[1], ph: a[2], rx: a[0].rotation.x + RAD / 2, rz: a[0].rotation.z }));
+      bob = t => { arP.forEach(a => { dm.position.set(a.x, a.y0 - 1.15 + Math.sin(t * 1.2 + a.ph) * .22, a.z); dm.rotation.set(a.rx, a.rz, 0); dm.scale.setScalar(100); dm.updateMatrix(); a.im.setMatrixAt(a.k, dm.matrix); }); arI.forEach(im => { im.instanceMatrix.needsUpdate = true; }); }; bob(0);
+      { const im = new T.InstancedMesh(pz.aro1.geometry, pz.aro1.material, MIG.length); im.castShadow = true; im.frustumCulled = false;
+        MIG.forEach((o, i) => { dm.position.set(o.position.x, o.position.y - 1.15 * o.scale.x, o.position.z); dm.rotation.set(o.rotation.x + RAD / 2, o.rotation.z, 0); dm.scale.setScalar(100 * o.scale.x); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); }); W.add(im); }
+      /* cañón de tenedores y mangos */
+      [-1, 1].forEach(l => { for (let x = TENEDOR.x0; x < TENEDOR.x1; x += 9) { const m = pon(clon('pua'), x + 3.5, 0, l * (TENEDOR.hueco / 2 + 3)); m.rotation.x = -l * .12; } });
+      pon(clon('mango'), TENEDOR.x0 - 40, 0, -28, 100, .1); pon(clon('mango'), TENEDOR.x1 + 40, 0, 28, 100, -.1);
+      cuchaG = pon(clon('cuchara'), 130, 90, 30, 80);
+      { const m = pon(clon('tostada'), tx, 0, 0, 100, .15); m.scale.set(100, 86, 100); }
+      pon(clon('taza'), 470, 0, 150); pon(clon('salero'), 120, 0, 130); pon(clon('mantequilla'), 20, 0, 160, 100, .2);
+      for (let i = 0; i < 6; i++) pon(clon('terron'), 300 + (i % 3) * 15 + (i > 2 ? 7 : 0), i > 2 ? 14 : 0, 120 + (i % 2) * 4, 100, .1 * i);
+      pon(clon('carcasa_a'), CINTA.x0 - 30, 0, 0); pon(clon('carcasa_b'), CINTA.x1 + 30, 0, 0, 100, RAD);
+      /* hormiga que saluda (la pata delantera es una pieza aparte con su pivote en el hombro) */
+      { const ah = new T.Group(), ab = clon('hormiga'), ap = clon('hormiga_pata'); ap.position.sub(ab.position); ab.position.set(0, 0, 0); ah.add(ab, ap); pataG = ap; ah.position.copy(cuerpo.position); ah.rotation.y = RAD; ah.scale.setScalar(100); W.add(ah); }
+      /* gato sentado: cuerpo, cabeza que sigue al camión y cola que se mece */
+      { const gb = clon('gato'), gc = clon('gato_cabeza'), gt = clon('gato_cola'); gc.position.sub(gb.position); gt.position.sub(gb.position); gb.position.set(0, 0, 0);
+        cabG = new T.Group(); cabG.position.copy(gc.position); gc.position.set(0, 0, 0); gc.rotation.y = RAD; cabG.add(gc); colaG = gt;
+        const G = new T.Group(); G.add(gb, cabG, gt); G.position.copy(gato.position); G.rotation.y = RAD; G.scale.setScalar(115); W.add(G); }
+      /* mosca: cuerpo con alas translúcidas que baten */
+      { const mg = new T.Group(), mb = clon('mosca'), o0 = mb.position.clone(); mb.position.set(0, 0, 0); mg.add(mb); mg.userData.alas = [];
+        ['cristal_ala-1', 'cristal_ala1'].forEach(n => { const w = pz[n]; if (!w) return; w.geometry.translate(-o0.x, -o0.y, -o0.z); const c = new T.Mesh(w.geometry, w.material); c.renderOrder = 2; mg.add(c); mg.userData.alas.push(c); });
+        mg.scale.setScalar(60); moscaG = mg; W.add(mg); }
+    }).catch(e => console.warn('SHRINK RALLY · cocina · modelos de Blender', e));
     let t = 0;
     Z.avanza = (dt, tR, tl, est, o, corre, q0) => { t += dt || 0; const x = q0.x;
       if (X.sombras && sol.castShadow) { sol.position.set(x - 120, 200, q0.z + 120); sol.target.position.set(x, 0, q0.z); sol.target.updateMatrixWorld(); }
@@ -111,8 +144,14 @@
       gota.position.set(BOL.x + 4, 11.5 + 60 - ((t * 22) % 60), BOL.z + 6);
       aros.forEach(a => { a[0].position.y = a[1] + Math.sin(t * 1.2 + a[2]) * .22; });
       ca.lookAt(q0.x, 30, q0.z); cola.rotation.x = Math.sin(t * 1.6) * .35; cola.rotation.z = Math.sin(t * 1.1) * .15;
-      mosca.position.set(BOL.x + 120 + Math.sin(t * 1.3) * 22, 14 + Math.sin(t * 2.1) * 4, 20 + Math.cos(t * 1.7) * 18); mosca.rotation.y = t * 2.2; Z.zumbido.v = Math.max(0, 1 - Math.hypot(q0.x - mosca.position.x, q0.z - mosca.position.z) / 60); };
-    Z.quita = () => {};
+      mosca.position.set(BOL.x + 120 + Math.sin(t * 1.3) * 22, 14 + Math.sin(t * 2.1) * 4, 20 + Math.cos(t * 1.7) * 18); mosca.rotation.y = t * 2.2; Z.zumbido.v = Math.max(0, 1 - Math.hypot(q0.x - mosca.position.x, q0.z - mosca.position.z) / 60);
+      if (cuchaG) { cuchaG.position.copy(cuch.position); cuchaG.rotation.copy(cuch.rotation); cuchaG.visible = cuch.visible; }       /* los modelos de Blender copian a los guiones de primitivas */
+      if (cabG) cabG.lookAt(q0.x, 30, q0.z);
+      if (colaG) { colaG.rotation.x = cola.rotation.x; colaG.rotation.z = cola.rotation.z; }
+      if (pataG) pataG.rotation.y = Math.sin(t * 6) * .55 - .2;
+      if (moscaG) { moscaG.position.copy(mosca.position); moscaG.rotation.y = mosca.rotation.y + Math.PI; moscaG.userData.alas.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * Math.sin(t * 75) * .45; }); }
+      if (bob) bob(t); };
+    Z.quita = () => { if (propsG) propsG.quita(); };
     /* la vuelta a la estación: el embudo te escupe a la encimera y el camión rueda despacio hasta el andén (mismo mundo, mismo suelo) */
     Z.vuelta = X2 => { const R2 = X2.R, P2 = X2.util.portal(X2, [1, .5, .1], [1, .9, .4]); P2.position.copy(R2.en(0, 0, X2.CFG.ojo)).addScaledVector(R2.F[0], -6); P2.lookAt(P2.position.clone().add(R2.F[0])); W.add(P2);
       W.add(MC.rallyDefs.camino(X2, R2, [[0, R2.N * R2.ds]], { ancho: 2.3 }));

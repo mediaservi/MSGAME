@@ -75,6 +75,29 @@
 
   /* ---------- la lista del viaje: mientras no estén todas las zonas, solo la pista ---------- */
   /* fase 1: el modo rally solo se activa con ?rally=1 (la v52.1 de MICROCOASTER sigue como estaba hasta que estén cocina, salón y jardín) */
+  /* ---------- props modelados en Blender: packs/onride/shrinkrally/<id>/props.glb + color/normal/orm.ktx2 (un atlas, una malla por pieza con su pivote en la base).
+     Devuelve { pz: {nombre: malla}, cri: material translúcido, mat, quita() }. Las piezas se clonan (el GLB trae una sola de cada). ---------- */
+  MC.rallyProps = function (X, id) {
+    const T = X.T, raiz = X.raiz, B = raiz + 'packs/onride/shrinkrally/' + id + '/', geos = [], texs = [], mts = [];
+    const lib = (src, ya) => ya() ? Promise.resolve() : new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = raiz + src; sc.onload = ok; sc.onerror = () => ko(new Error(src)); document.head.appendChild(sc); });
+    return (async () => {
+      await lib('lib/gltf.js', () => T.GLTFLoader); await lib('lib/ktx2.js', () => T.KTX2Loader);
+      const rP = X.ren ? null : new T.WebGLRenderer(), KL = new T.KTX2Loader().setTranscoderPath(raiz + 'lib/basis/').detectSupport(X.ren || rP);
+      const ktx = (n, srgb) => new Promise((ok, ko) => KL.load(B + n + '.ktx2', tx => { tx.encoding = srgb ? T.sRGBEncoding : T.LinearEncoding; tx.anisotropy = 8; tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.needsUpdate = true; texs.push(tx); ok(tx); }, undefined, ko));
+      let gl, tC, tN, tO;
+      try { [gl, tC, tN, tO] = await Promise.all([new Promise((ok, ko) => new T.GLTFLoader().load(B + 'props.glb', ok, undefined, ko)), ktx('color', true), ktx('normal', false), ktx('orm', false)]); }
+      finally { KL.dispose(); if (rP) { rP.dispose(); if (rP.forceContextLoss) rP.forceContextLoss(); } }
+      const mat = new T.MeshStandardMaterial({ map: tC, normalMap: tN, roughnessMap: tO, metalnessMap: tO, aoMap: tO, aoMapIntensity: .6, roughness: 1, metalness: 1 }); mts.push(mat);
+      const cri = new T.MeshStandardMaterial({ color: 0xcfe6ff, transparent: true, opacity: .45, roughness: .1, metalness: 0, side: T.DoubleSide, depthWrite: false }); mts.push(cri);
+      if (X.env) mat.envMap = cri.envMap = X.env; mat.envMapIntensity = .55;
+      const pz = {}; gl.scene.updateMatrixWorld(true);
+      gl.scene.children.slice().forEach(o => { if (!o.isMesh) return; geos.push(o.geometry); if (o.geometry.attributes.uv) o.geometry.setAttribute('uv2', o.geometry.attributes.uv);
+        const esC = /^cristal/.test(o.name); o.material = esC ? cri : mat; if (esC) o.renderOrder = 2; o.castShadow = !esC; o.receiveShadow = true; pz[o.name] = o; });
+      /* clon(nombre) → malla nueva con la misma geometría y material */
+      const clon = n => { const o = pz[n]; if (!o) return null; const c = new T.Mesh(o.geometry, o.material); c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); c.castShadow = o.castShadow; c.receiveShadow = true; return c; };
+      return { pz, clon, mat, cri, quita() { geos.forEach(g => g.dispose()); texs.forEach(t => t.dispose()); mts.forEach(m => m.dispose()); } };
+    })();
+  };
   MC.rallyDefs = { defs: [MC.rutas.pista], vehiculo: 'shrinkrally', camino, ojo: OJO };
   MC.rally = MC.rallyDefs;   /* el viaje nuevo es el único */
 })();
