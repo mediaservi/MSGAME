@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.37
+- HOLIDAY WORLD (BETA) · dragón, lote 3: Torre de Tokio y Cristo por delante del rumbo, Banco de China alejado, haces de luz en Hong Kong, Estatua de la Libertad, torres venecianas con pilastras y guirnalda, ventanas en Correos y el Parlamento, solo se dibuja la ciudad cercana (menos llamadas y sin cameos de otras ciudades), subtítulo del rótulo ajustado al panel y más opaco.
+
 ## v53.36
 - VULKAN (BETA) · pase completo hacia el 90: domo de magma NU (centro 17,−120; radio real 13 m; a 13 m del borde de la vía) con costra y bloques en una geometría fundida; la cámara gira hacia el núcleo en la bajada (`SOFTK.gira` .5; .2 con suave); `SOFTK.botes` .45; `kurv` → `DON.kurv`; `prueba_ruta.py` mide el radio real (ext); reglas VK-F8/F9/F10/F11.
 
