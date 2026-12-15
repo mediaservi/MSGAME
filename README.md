@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.36 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.38 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.36)
+## Cambios de la versión actual (v53.38)
+- HOLIDAY WORLD (BETA) · dragón, lote 4: Cristo, Big Ben, torre del reloj de Madrid y Estatua de la Libertad mayores, pinchos del Parlamento más discretos y rótulo de ciudad un 30 % mayor.
+- HOLIDAY WORLD (BETA) · dragón, lote 3: Torre de Tokio y Cristo por delante del rumbo, Banco de China alejado, haces de luz en Hong Kong, Estatua de la Libertad, torres venecianas con pilastras y guirnalda, ventanas en Correos y el Parlamento, solo se dibuja la ciudad cercana (menos llamadas y sin cameos de otras ciudades), subtítulo del rótulo ajustado al panel y más opaco.
 - VULKAN (BETA): el núcleo de lava es un domo de magma de perfil irregular (radio real 13 m, a 13 m del borde de la vía, comprobado en `prueba_ruta.py`) con costra y bloques oscuros fundidos en una malla (2 llamadas de dibujo); en la bajada la cámara gira hacia él (en gafas/confort mucho menos, 0,2 frente a 0,5). Botes y pulso del descarrila sin cúspides (picos de 1,0–2,2 g medidos a 0,1 s con el modo suave; 0,7–1,3 g a 0,2 s; sin medir con gafas). `kurv` pasa a `DON.kurv`.
 
 ## (v53.35)
