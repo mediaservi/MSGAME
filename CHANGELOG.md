@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.63
+- VULKAN (BETA) · `DON.kurv` no cruza el empalme n1 (pico falso de viñeta/chirrido/balanceo).
+
 ## v53.62
 - VULKAN (BETA) · brazos de ukelelista y percusionista fuera del instrumento (pose nueva + `fuentes/onride-volcan/prueba_luau.js`, resultado «sin penetraciones»: ukelele antebrazo .104 m, ipu .132 m).
 

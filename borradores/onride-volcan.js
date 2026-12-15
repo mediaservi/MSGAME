@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '53.62';
+  const VER = '53.63';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -732,7 +732,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
       { const vk = cl(v / 7, 0, 1) * (1 - .6 * ss(.1, .3, fuera)), k0 = Math.floor(s / 5.3); let sh = 0, sc = 0;
         for (let k = k0 - 1; k <= k0; k++) { const r1 = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, r2 = Math.abs(Math.sin(k * 78.233) * 43758.5453) % 1, d = s - (k * 5.3 + r1 * 2.2); if (d < 0 || d > 9) continue; const a_ = SUSP.amp * (.035 + .07 * r2) * (r2 > .8 ? 1.4 : 1), en = Math.exp(-d * .5) * ss(0, 1.5, d); sh += a_ * en * Math.sin(d * SUSP.w); sc += a_ * .3 * en * Math.sin(d * SUSP.w + 1.1); }
         h += sh * vk; cab += sc * vk;
-        const j4 = Math.min(R.N - 1, lo + 4), yr = (R.F[lo].x * R.F[j4].z - R.F[lo].z * R.F[j4].x) / ((j4 - lo) * R.paso + 1e-6); DON.kurv = yr * v;   /* aceleración lateral (m/s²) con signo */
+        const jn4 = R.ext && R.ext.n1 > 1 ? R.ext.n1 : R.N, j0 = lo < jn4 && lo + 4 >= jn4 ? Math.max(0, jn4 - 5) : lo, j4 = Math.min(R.N - 1, j0 + 4, lo >= jn4 ? R.N : jn4 - 1), yr = j4 > j0 ? (R.F[j0].x * R.F[j4].z - R.F[j0].z * R.F[j4].x) / ((j4 - j0) * R.paso + 1e-6) : 0; DON.kurv = yr * v;   /* v53.62 · giro de rumbo yaw·V (rad/s) con signo; no cruza el empalme n1 (daba un pico falso) */
         bal += cl(DON.kurv * .045, -.07, .07) * (1 - ss(.1, .3, fuera));
         { const zn = R.zona[lo]; if (zn === 1 || zn === 3) bal += .075 * Math.sin(s * .052); if (zn === 1 || zn === 3) cab += .035 * Math.sin(s * .031 + 1.3); }   /* en el salón de lava y las galerías: peralte que se ladea a un lado y a otro y deja ver el núcleo de lava */ }
       h += (CONF ? .2 : XRON ? .45 : 1) * .007 * Math.sin(s * 11) * v / 12 + (sacude * .012 + tiembla * .02) * Math.sin(tt * 61); x += tiembla * .012 * Math.sin(tt * 47);
