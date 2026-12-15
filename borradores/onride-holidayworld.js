@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.61', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '53.66', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: ID, espera: 5, OJO: 1.45, GALIBO: { lado: 1.25, alto: 2.3 } };
@@ -250,7 +250,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     /* v53.58 · modelos de Blender del dragón y las 9 ciudades (packs/onride/holidayworld/dragon y ciudades): se cargan tras el motor de glTF; si faltan, las escenas usan el dibujo antiguo */
     const GLX = {}, GLX_LISTA = ["dragon/dragon-segmento.glb", "dragon/dragon-cabeza.glb", "dragon/dragon-cresta.glb", "ciudades/bc-fuente.glb", "ciudades/bc-noria.glb", "ciudades/bc-palau.glb", "ciudades/bc-sagrada.glb", "ciudades/bc-torre-veneciana.glb", "ciudades/db-burj-al-arab.glb", "ciudades/db-burj.glb", "ciudades/db-torres.glb", "ciudades/hk-bancochina.glb", "ciudades/hk-centralplaza.glb", "ciudades/hk-ifc.glb", "ciudades/hk-junco.glb", "ciudades/hk-pico.glb", "ciudades/ld-bigben.glb", "ciudades/ld-ojo.glb", "ciudades/ld-shard.glb", "ciudades/ld-towerbridge.glb", "ciudades/md-cibeles.glb", "ciudades/md-cuatro-torres.glb", "ciudades/md-metropolis.glb", "ciudades/md-puerta-alcala.glb", "ciudades/ny-brooklyn.glb", "ciudades/ny-chrysler.glb", "ciudades/ny-empire.glb", "ciudades/ny-libertad.glb", "ciudades/rj-corcovado.glb", "ciudades/rj-cristo.glb", "ciudades/rj-panazucar.glb", "ciudades/sy-opera.glb", "ciudades/sy-puente.glb", "ciudades/tk-fuji.glb", "ciudades/tk-pagoda.glb", "ciudades/tk-shibuya.glb", "ciudades/tk-torre.glb", "ciudades/gen-bajo.glb", "ciudades/gen-bloque.glb", "ciudades/gen-torre1.glb", "ciudades/gen-torre2.glb"];
     function cargaExtra() { const L = new T.GLTFLoader(); return Promise.all(GLX_LISTA.map(f => new Promise(ok => L.load(raiz + 'packs/onride/holidayworld/' + f + q, g => { GLX[f] = g; ok(); }, undefined, () => { console.warn('HOLIDAY WORLD · falta', f); ok(); })))); }
-    function cargaTodo() { return cargaTodo0().then(() => cargaExtra()); }
+    function cargaTodo() { return cargaTodo0(); }
     function cargaTodo0() { return carga(raiz, 'lib/meshopt.js', () => window.MeshoptDecoder).catch(() => {}).then(() => carga(raiz, 'lib/gltf.js', () => T.GLTFLoader && T.SkeletonUtils)).then(() => { const L = new T.GLTFLoader(); if (window.MeshoptDecoder && L.setMeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
       const glb = f => new Promise((ok, ko) => L.load(PK + f + q, ok, undefined, ko));
       const gl2 = u => new Promise(ok => L.load(raiz + u + q, ok, undefined, () => { console.warn('HOLIDAY WORLD · falta', u); ok(null); }));
@@ -485,7 +485,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
 
     const M = { ctrl, dur: HM ? DURV : DUR, cfg: CFG, est, R, Z, CTX, HUB, FASE, get listo() { return listo; }, elige(k) { if (FASE.m === 'espera') elegir(k); },
       /* pruebas: irHall([vistas]) te deja parado en el centro del hall como si ya hubieras visitado esas fiestas; irLlega() te pone a la entrada del hall viniendo del túnel de la mansión */
-      irHall(v) { HUB.vistas = v || []; HUB.dentro = false; FASE.h = 0; aEspera(); donde(tt); }, irDragon(v) { HUB.vistas = v || [0, 1, 2, 3, 4]; HUB.dentro = false; HUB.elegida = MUNDOS.length - 1; aDragon(); donde(tt); }, irLlega(v) { HUB.vistas = v || []; HUB.dentro = false; llegada(3.6); donde(tt); },
+      irHall(v) { HUB.vistas = v || []; HUB.dentro = false; FASE.h = 0; aEspera(); donde(tt); }, dragonListo() { return !!Z.dragon.ruta; }, irDragon(v) { HUB.vistas = v || [0, 1, 2, 3, 4]; HUB.dentro = false; HUB.elegida = MUNDOS.length - 1; aDragon(); donde(tt); }, irLlega(v) { HUB.vistas = v || []; HUB.dentro = false; llegada(3.6); donde(tt); },
       avanza(dt, Bm) { if (fin) return; if (!listo) return; tReloj += dt; const corre = !pausa && !acabado, dv = corre ? dt : 0; if (corre) { tt += dt; tVivo += dt; if (!HM && tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } if (HM) avanzaHub(dv); }
         flashTic(dt); donde(tt); const s = est.s, t = tReloj; HUD.tic();
         ryM.makeRotationY(-yaw); rzM.makeRotationZ(0); mr.copy(mt).multiply(rzM).multiply(ryM); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
@@ -524,8 +524,10 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
         S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); if (m.map) m.map.dispose(); if (m.normalMap) m.normalMap.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
 
     /* ---------- carga: modelos y escenas; mientras llegan no se enseña el mundo ni corre el reloj ---------- */
-    cargaTodo().then(() => { if (fin) return; const ES2 = ORMUNDOS.holidayworld.escenas; ['base', 'mansion', 'cementerio', 'puertas', 'ascensor', 'navidad', 'pascua', 'valentin', 'patricio', 'cosecha', 'fuegos', 'dragon'].forEach(n => { if (op.solo && n !== 'base' && op.solo.indexOf(n) < 0) return; try { if (ES2[n]) ES2[n](CTX); } catch (e) { console.error('HOLIDAY WORLD · escena ' + n, e); } }); try { if (ES2.fin) ES2.fin(CTX); } catch (e) { console.error('HOLIDAY WORLD · fin', e); }
-      CTX.alReiniciar.push(() => PERG.cierra(true)); Object.keys(Z).forEach(k => cierraHalos(Z[k])); W.visible = true; C.visible = true; listo = true; if (HM) iniViaje(); else reinicia(); if (quiere) ctrl.play(); M.avanza(0, null); ctrl.dispatchEvent(new Event('canplay')); ctrl.dispatchEvent(new Event('durationchange')); }).catch(e => { console.error('HOLIDAY WORLD · carga', e); });
+    cargaTodo().then(() => { if (fin) return; const ES2 = ORMUNDOS.holidayworld.escenas; ['base', 'mansion', 'cementerio', 'puertas', 'ascensor', 'navidad', 'pascua', 'valentin', 'patricio', 'cosecha', 'fuegos'].forEach(n => { if (op.solo && n !== 'base' && op.solo.indexOf(n) < 0) return; try { if (ES2[n]) ES2[n](CTX); } catch (e) { console.error('HOLIDAY WORLD · escena ' + n, e); } }); try { if (ES2.fin) ES2.fin(CTX); } catch (e) { console.error('HOLIDAY WORLD · fin', e); }
+      CTX.alReiniciar.push(() => PERG.cierra(true)); Object.keys(Z).forEach(k => cierraHalos(Z[k])); W.visible = true; C.visible = true; listo = true; if (HM) iniViaje(); else reinicia(); if (quiere) ctrl.play(); M.avanza(0, null); ctrl.dispatchEvent(new Event('canplay')); ctrl.dispatchEvent(new Event('durationchange'));
+      /* GLB de Blender (dragón y ciudades): se cargan tras empezar; el dragón no se necesita hasta el final del viaje */
+      cargaExtra().catch(e => { console.warn('HOLIDAY WORLD · GLB', e); }).then(() => { if (fin) return; try { if (ES2.dragon && (!op.solo || op.solo.indexOf('dragon') >= 0)) ES2.dragon(CTX); } catch (e) { console.error('HOLIDAY WORLD · escena dragon', e); } if (Z.dragon) cierraHalos(Z.dragon); }); }).catch(e => { console.error('HOLIDAY WORLD · carga', e); });
     return M; }
 
   /* se cuelga de ORMUNDOS; ocupa en el menú el sitio del antiguo viaje del desierto, que desaparece */

@@ -88,31 +88,11 @@ def centralplaza(g):
 
 
 def pico(g):
-    R, H = 170, 100
+    import montes
+    montes.pico(g, peak_tower)
 
-    def hf(x, z, t):
-        r = math.hypot(x, z)
-        base = H * max(0.0, 1 - max(0.0, (r - 18) / (R - 18))) ** 1.35
-        rg = (1 - abs(mnoise.noise(Vector((x * .022, z * .022, 3))))) ** 2.2 * 22 - 9; n = rg + mnoise.noise(Vector((x * .09, z * .09, 7))) * 4 + math.sin(math.atan2(z, x) * 11 + mnoise.noise(Vector((x * .02, z * .02, 2))) * 4) * 4
-        return max(0.0, base + n * min(1, t * 2.2) * (1 - t) * 1.5 - (0 if t > .02 else 0))
 
-    def tn(p):
-        y = p.y if hasattr(p, 'y') else p[1]; y = p.z if False else y
-        return None
-    def tint(p):                                                         # p en coordenadas de la escena (three)
-        yv = p.y; r = math.hypot(p.x, p.z); n = mnoise.noise(Vector((p.x * .06, p.z * .06, 1)))
-        if r > 140: return (.20, .24, .30)
-        g_ = .8 + n * .22
-        return ((.22 + .1 * (yv / H)) * g_, (.34 + .12 * (yv / H)) * g_, (.2 + .08 * (yv / H)) * g_)
-    g.terrain(hf, R, nr=26, ns=60, tint=tint, tile='rock')
-    # edificios iluminados en la ladera
-    r = random.Random(5)
-    for i in range(70):
-        a = r.uniform(0, 2 * PI); d = r.uniform(30, 150); x, z = d * math.cos(a), d * math.sin(a); y = hf(x, z, d / R)
-        if y < 3: continue
-        w = r.uniform(2.6, 4.5)
-        g.box(x, y - .6, z, w, 2.4, w * r.uniform(.8, 1.3), ry=r.uniform(0, 3), fam='e_warm' if r.random() < .6 else 'e_white', tint=(1,) * 3)
-        g.box(x, y + 1.8, z, w * 1.05, .5, w * 1.1, fam='dark', tint=(.5,) * 3)
+def peak_tower(g, H):
     # Peak Tower: cuenco ("wok") con terraza
     y0 = H
     g.push((0, y0, 0), sc=1.5); y0 = 0

@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.66
+- HOLIDAY WORLD (BETA): montes de Hong Kong, Río y Tokio rehechos en Blender (terreno suave con relieve); los 41 GLB se cargan tras empezar el viaje (arranque más rápido) y, si falta alguno, se usa el dibujo antiguo completo; correas doradas atan la olla al dragón; `M.dragonListo()`.
+
 ## v53.65
 - VULKAN (BETA) · JOIN.L 15 m.
 

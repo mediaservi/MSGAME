@@ -1577,7 +1577,7 @@
      ===================================================================================================== */
   ES.dragon = X => { const { T, Z, U, rnd, V3, mat, lienzo, luz, chispa, esfera, fuego, TAU, cl, ss, mz, FASE, C, tira } = X, { B, CI, ES: EF, CO, TO, une } = U, z = Z.dragon, PI = Math.PI;
     if (!z) return;
-    const GLX = X.GLX || {}, NUEVO = !!(GLX['dragon/dragon-segmento.glb'] && GLX['dragon/dragon-cabeza.glb'] && GLX['dragon/dragon-cresta.glb'] && GLX['ciudades/hk-ifc.glb'] && GLX['ciudades/gen-torre1.glb']);   /* v53.58 · modelos de Blender; sin ellos se usa el dibujo antiguo */
+    let GLX = X.GLX || {}, NUEVO = !!(GLX['dragon/dragon-segmento.glb'] && GLX['dragon/dragon-cabeza.glb'] && GLX['dragon/dragon-cresta.glb'] && GLX['ciudades/hk-ifc.glb'] && GLX['ciudades/gen-torre1.glb']);   /* v53.58 · modelos de Blender; sin ellos se usa el dibujo antiguo */
     const nodo = (g, n) => { let r = null; g.scene.traverse(o => { if (o.name === n) r = o; }); return r; };
     const IDI = () => (X.PERG && X.PERG.L) || 'es', SN = () => X.SN;
     const semilla = n => { let s = n * 7919 % 2147483647 + 11; return (a, b) => { s = s * 16807 % 2147483647;
@@ -1705,6 +1705,8 @@
     const MON = [["bc-fuente.glb", "bc", 110, 54, 0, 89.6], ["bc-noria.glb", "bc", 60, 140, 0, 67.6], ["bc-palau.glb", "bc", 262, 56, -1.5708, 133.5], ["bc-sagrada.glb", "bc", 150, -40, 0, 80.9], ["bc-torre-veneciana.glb", "bc", 70, 22, 0, 16.6], ["bc-torre-veneciana.glb", "bc", 70, 86, 0, 16.6], ["db-burj-al-arab.glb", "db", 120, -30, 0, 120.4], ["db-burj.glb", "db", 0, 0, 0, 36.4], ["db-torres.glb", "db", -90, 14, 0, 104.0], ["hk-bancochina.glb", "hk", -80, -96, 0, 26.0], ["hk-centralplaza.glb", "hk", 46, -10, 0, 34.0], ["hk-ifc.glb", "hk", 0, 0, 0, 46.9], ["hk-junco.glb", "hk", 30, 110, 0.6, 26.5], ["hk-junco.glb", "hk", -50, 150, 2.5, 26.5], ["hk-pico.glb", "hk", -30, -150, 0, 340.0], ["ld-bigben.glb", "ld", -40, -45, 0, 194.1], ["ld-ojo.glb", "ld", -90, 60, 0, 129.2], ["ld-shard.glb", "ld", -10, -20, 0, 44.9], ["ld-towerbridge.glb", "ld", 80, 40, 0, 238.6], ["md-cibeles.glb", "md", 150, -20, 0, 116.0], ["md-cuatro-torres.glb", "md", 70, -60, 0, 133.0], ["md-metropolis.glb", "md", 195, 80, 0, 62.3], ["md-puerta-alcala.glb", "md", 80, 30, 0, 38.1], ["ny-brooklyn.glb", "ny", 0, -130, 0, 445.6], ["ny-chrysler.glb", "ny", 60, -52, 0, 32.9], ["ny-empire.glb", "ny", -120, -170, 0, 43.0], ["ny-libertad.glb", "ny", 120, 110, 0, 87.5], ["rj-corcovado.glb", "rj", 210, -10, 0, 380.4], ["rj-cristo.glb", "rj", 210, -10, 0, 49.9], ["rj-panazucar.glb", "rj", 150, 60, 0, 460.0], ["sy-opera.glb", "sy", 0, 18, 0, 157.5], ["sy-puente.glb", "sy", 0, -60, 0, 392.0], ["tk-fuji.glb", "tk", -210, -235, 0, 660.0], ["tk-pagoda.glb", "tk", 80, 20, 0, 60.5], ["tk-shibuya.glb", "tk", -10, 25, 0, 120.0], ["tk-torre.glb", "tk", 130, -5, 0, 45.2]];   /* [archivo, ciudad, x, z, giro, huella] en coordenadas locales de la ciudad */
     const AJU = { 'rj-panazucar.glb': { dx: 90, dz: 100, s: .55, tinte: 0x8fb08a }, 'rj-corcovado.glb': { tinte: 0x9ab896 }, 'rj-cristo.glb': { s: 1.6 } };   /* retoques de encuadre: el Pan de Azúcar no debe taparse la vía; el Cristo se lee mejor más grande */
     const GENS = ['gen-torre1.glb', 'gen-torre2.glb', 'gen-bloque.glb', 'gen-bajo.glb'], RUEDAS = [];
+    /* v53.62 · si falta cualquier monumento o edificio genérico se usa el dibujo antiguo entero (nunca una ciudad a medias) */
+    if (NUEVO && !(MON.every(m => GLX['ciudades/' + m[0]]) && GENS.every(f => GLX['ciudades/' + f]))) { NUEVO = false; console.warn('HOLIDAY WORLD · faltan GLB de ciudades: dibujo antiguo'); }
     const matCiudad = m => { m.envMapIntensity = 0; m.metalness = 0; m.roughness = .85; m.emissiveIntensity = 1.15; return m; };
     const nuevaCiudad = (k, c) => { const gm = new T.Group(); const r = semilla(c.x + 5), zonas = [];
       MON.forEach(q => { if (q[1] !== c.id) return; const g = GLX['ciudades/' + q[0]]; if (!g) return; const o = g.scene.clone(true); o.position.set(c.x + q[2], 0, c.z + q[3]); o.rotation.y = q[4]; if (AJU[q[0]]) { const a = AJU[q[0]]; o.position.x += a.dx || 0; o.position.z += a.dz || 0; o.scale.setScalar(a.s || 1); if (a.tinte) o.traverse(n => { if (n.isMesh) n.material.color.setHex(a.tinte); }); } o.traverse(n => { if (n.isMesh) { n.frustumCulled = false; matCiudad(n.material); } if (n.name === 'rueda') RUEDAS.push(n); }); gm.add(o); zonas.push([q[2], q[3], q[5] / 2 + 12]); });
@@ -1966,10 +1968,13 @@
         x.fillRect(0, 0, w, h); }), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false }));
       aura.scale.setScalar(9); z.g.add(aura);
     /* montura: cojín de terciopelo con ribete dorado entre el lomo y las patas del caldero (solo con los modelos de Blender) */
-    const silla = new T.Group(); if (NUEVO) { const perfil = [[0, -.32], [1.35, -.32], [1.62, -.22], [1.7, -.02], [1.62, .12], [1.2, .2], [0, .2]].map(q => new T.Vector2(q[0], q[1]));
+    const silla = new T.Group(), correas = []; if (NUEVO) { const perfil = [[0, -.32], [1.35, -.32], [1.62, -.22], [1.7, -.02], [1.62, .12], [1.2, .2], [0, .2]].map(q => new T.Vector2(q[0], q[1]));
       const cojin = new T.Mesh(new T.LatheGeometry(perfil, 72), mat({ vcol: false, color: 0x8a0c18, rough: .85, emis: 0x2a0306, emisInt: 1 })), aro = new T.Mesh(new T.TorusGeometry(1.66, .08, 14, 96), mat({ vcol: false, color: 0xf2b53a, metal: .6, rough: .35, emis: 0x6a4200, emisInt: 1 }));
       aro.rotation.x = PI / 2; aro.position.y = -.02; silla.add(cojin, aro); for (let i = 0; i < 12; i++) { const a = i * TAU / 12, bo = new T.Mesh(new T.SphereGeometry(.1, 10, 8), mat({ vcol: false, color: 0xf2b53a, metal: .6, rough: .35, emis: 0x6a4200, emisInt: 1 })); bo.position.set(Math.cos(a) * 1.5, .15, Math.sin(a) * 1.5); silla.add(bo); }
-      silla.visible = false; z.g.add(silla); tira.push(cojin.geometry, aro.geometry); }
+      silla.visible = false; z.g.add(silla); tira.push(cojin.geometry, aro.geometry);
+      /* v53.62 · dos correas doradas rodean el cuerpo del dragón bajo el caldero y lo atan al lomo */
+      var matCor = mat({ vcol: false, color: 0xd9a02e, metal: .55, rough: .4, emis: 0x5a3600, emisInt: 1 });
+      for (let i = 0; i < 2; i++) { const c = new T.Mesh(new T.TorusGeometry(1.9, .14, 12, 64), matCor); c.name = 'correa' + i; c.visible = false; correas.push(c); z.g.add(c); tira.push(c.geometry); } }
     const lFon = luz(z, CIU[8].x + 110, 8, CIU[8].z + 54, 0x6090ff, 2.6, 70), lHead = luz(z, 0, 0, 0, 0xffa050, 1.4, 24), lBody = luz(z, 0, 0, 0, 0xff5030, 1.0, 16);
     const ps = Array.from({ length: NS }, () => V3(0, 0, 0)), hist = [], M4 = new T.Matrix4(), Vf = V3(0, 0, 0), Vs = V3(0, 0, 0), Vu = V3(0, 0, 0), UP = V3(0,
         1, 0), Q = new T.Quaternion(), Sc = V3(1, 1, 1), Pq = V3(0, 0, 0), hd = V3(0, 0, 0), swoop = [], SWC = new T.CatmullRomCurve3([V3(0, 0, 0), V3(1, 0, 0),
@@ -2022,7 +2027,8 @@
       perla.position.copy(cabeza.position).addScaledVector(Vf, 9 + Math.sin(t * 1.7) * .6).addScaledVector(Vu, 2.2);
         aura.position.copy(perla.position); lHead.p.copy(perla.position);
         lBody.p.set(FASE.x, FASE.y + 1.45 - 2, FASE.z);
-      if (NUEVO) { const ks = ss(TA - 1.6, TA + 2.2, t); silla.visible = ks > .02; silla.scale.setScalar(Math.max(.01, ks)); silla.position.set(FASE.x, FASE.y - 1.38 - .15, FASE.z); } };
+      if (NUEVO) { const ks = ss(TA - 1.6, TA + 2.2, t); silla.visible = ks > .02; silla.scale.setScalar(Math.max(.01, ks)); silla.position.set(FASE.x, FASE.y - 1.38 - .15, FASE.z);
+        correas.forEach((c, i) => { c.visible = ks > .02; c.scale.setScalar(Math.max(.01, ks)); const off = (i ? 1 : -1) * .95; c.rotation.set(0, Math.PI / 2 - FASE.h, 0); c.position.set(FASE.x + Math.sin(FASE.h) * off, FASE.y - DY, FASE.z + Math.cos(FASE.h) * off); }); } };
     /* ====================================== EVENTOS, LUCES Y SONIDO POR CIUDAD ====================================== */
     const PAL = [[1, .3, .25], [1, .75, .2], [.35, 1, .45], [.35, .7, 1], [1, .4, .85], [1, 1, .9], [.7, .45, 1]], PALCIU = { hk: [[1, .2, .15], [1, .8, .2]],
         sy: [[1, 1, 1], [1, .85, .4]], tk: [[1, .3, .6], [.4, .9, 1], [1, .9, .4]], db: [[.6, .85, 1], [1, 1, 1], [1, .8, .4]], md: [[1, .8, .3], [1, .35, .25]],
