@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.53
+- MEVILAND (BETA) · pase de arte: lavandería cósmica (espuma, pompas, botes de detergente, luz del tambor), nevera con carámbanos, rayo de luz y niebla fría, montaña con planeta anillado, noria iluminada y guirnaldas, y Mevi un 20 % más grande.
+
 ## v53.52
 - MEVILAND (BETA) · el récord de tiempo ya no se guarda en pruebas ni demo y se valida (sin NaN), y solo se guardan pegatinas de salas reales.
 

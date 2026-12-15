@@ -903,6 +903,30 @@ function decoraSala(g, id) {
     [1.4, 5.2].forEach(y => { const b = new T.Mesh(new T.BoxGeometry(30, .18, 4), mat('#bfe6ff', { roughness: .1, transparent: true, opacity: .55 })); b.position.set(0, y, -13.6); g.add(b); });
     const l = new T.PointLight('#bfe6ff', 1.3, 30); l.position.set(0, 8, -2); g.add(l); chispasAmbiente(g, LITE ? 40 : 120, '#ffffff', 12);
   }
+  if (id === 'lavadora') {   /* v53.53 · lavandería cósmica: espuma, pompas grandes que flotan, botes de detergente y luz azulada del tambor */
+    const esp = mat('#ffffff', { roughness: .35, emissive: '#cfe8ff', emissiveIntensity: .12 });
+    for (let i = 0; i < (LITE ? 8 : 18); i++) { const r = rnd(.5, 1.5), m = new T.Mesh(new T.SphereGeometry(r, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), esp); m.position.set((i % 2 ? 1 : -1) * rnd(5.5, 17), 0, -rnd(1, 12)); m.scale.y = rnd(.5, .9); g.add(m); }
+    [[-6.4, '#ff4fb4'], [6.6, '#3b8cff'], [-8.2, '#35d46a']].forEach(([x, c], i) => { const b = new T.Group(), cu = new T.Mesh(new T.CylinderGeometry(.55, .6, 1.5, 20), mat(c, { roughness: .25 })), ta = new T.Mesh(new T.CylinderGeometry(.22, .3, .35, 14), mat('#ffffff', { roughness: .4 })), et = new T.Mesh(new T.CylinderGeometry(.56, .61, .6, 20), mat('#fff6c8', { roughness: .5 })); cu.position.y = .75; ta.position.y = 1.65; et.position.y = .75; b.add(cu, et, ta); b.position.set(x, 0, -5.2 - i * .6); b.rotation.y = rnd(-.6, .6); g.add(b); });
+    const pomp = [], pm = new T.MeshPhysicalMaterial({ color: '#cfeaff', transparent: true, opacity: .22, roughness: .02, metalness: .1, clearcoat: 1, depthWrite: false });
+    for (let i = 0; i < (LITE ? 6 : 14); i++) { const m = new T.Mesh(new T.SphereGeometry(rnd(.35, .9), 16, 12), pm); m.position.set(rnd(-9, 9), rnd(1, 9), -rnd(2, 9)); g.add(m); pomp.push({ m, f: rnd(0, 6), y0: m.position.y, v: rnd(.3, .8) }); }
+    anim((dt, tt) => pomp.forEach(P => { P.m.position.y = P.y0 + Math.sin(tt * P.v + P.f) * .8; P.m.position.x += Math.cos(tt * .4 + P.f) * dt * .25; }));
+    const lt = new T.PointLight('#7fd0ff', 1.6, 16); lt.position.set(0, 4.1, -4.6); g.add(lt); const hl = brillo('#9fdcff', 9, .35); hl.position.set(0, 4.1, -5.2); g.add(hl);
+  }
+  if (id === 'nevera') {   /* v53.53 · carámbanos, niebla de frío y rayo de luz de la puerta */
+    const ic = new T.MeshPhysicalMaterial({ color: '#d8f4ff', transparent: true, opacity: .8, roughness: .08, metalness: .05, clearcoat: 1 });
+    for (let i = 0; i < (LITE ? 14 : 30); i++) { const h = rnd(.5, 1.7), c = new T.Mesh(new T.ConeGeometry(rnd(.08, .2), h, 8), ic); c.rotation.x = Math.PI; c.position.set(-12 + i * (24 / (LITE ? 14 : 30)) + rnd(-.2, .2), 7.3 - h / 2, -4.2 + rnd(-.4, .4)); g.add(c); }
+    const luz = new T.Mesh(new T.CylinderGeometry(1.2, 7, 12, 24, 1, true), new T.MeshBasicMaterial({ color: '#dff6ff', transparent: true, opacity: .07, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending })); luz.position.set(0, 3.4, -4); g.add(luz);
+    for (let i = 0; i < 4; i++) { const nb = brillo('#cdeeff', rnd(7, 11), .22); nb.position.set(-8 + i * 5.4, .4, -3 - rnd(0, 2)); g.add(nb); }
+    const l2 = new T.AmbientLight('#9fd4ff', .55); g.add(l2);
+  }
+  if (id === 'montana') {   /* v53.53 · feria nocturna: planeta con anillo, noria iluminada y guirnaldas de bombillas */
+    const pl = new T.Group(), es = new T.Mesh(new T.SphereGeometry(7, 32, 20), mat('#ff9ad0', { roughness: .5, emissive: '#ff4fb4', emissiveIntensity: .25 })), an = new T.Mesh(new T.TorusGeometry(11, .5, 8, 64), mat('#ffe27a', { emissive: '#ffd23f', emissiveIntensity: .5, roughness: .4 })); an.rotation.x = 1.25; an.scale.z = .25; pl.add(es, an); pl.position.set(-34, 26, -62); pl.rotation.z = .35; g.add(pl);
+    const no = new T.Group(), rueda = new T.Mesh(new T.TorusGeometry(9, .25, 8, 48), mat('#ffffff', { emissive: '#8fd0ff', emissiveIntensity: .8 })); no.add(rueda); const BC = ['#ffd23f', '#ff4fb4', '#5fd6ff', '#7dff9a'];
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, r = new T.Mesh(new T.BoxGeometry(.12, 9, .12), mat('#cfe0ff', { emissive: '#8fd0ff', emissiveIntensity: .5 })); r.rotation.z = a; no.add(r); const bz = new T.Mesh(new T.SphereGeometry(.5, 10, 8), new T.MeshBasicMaterial({ color: BC[i % 4] })); bz.position.set(Math.cos(a) * 9, Math.sin(a) * 9, 0); no.add(bz); }
+    [-5, 5].forEach(x => { const pa = new T.Mesh(new T.BoxGeometry(.4, 13, .4), mat('#6a7aa8', { roughness: .6 })); pa.position.set(x, -6, 0); pa.rotation.z = x > 0 ? .25 : -.25; no.add(pa); });
+    no.position.set(32, 15, -58); g.add(no); anim(dt => { no.rotation.z -= dt * .12; });
+    for (let k = 0; k < 2; k++) for (let i = 0; i < (LITE ? 10 : 22); i++) { const x = -26 + i * (52 / (LITE ? 10 : 22)), y = 9 + Math.sin(i * .9 + k) * 1.1 + k * 3, b = new T.Mesh(new T.SphereGeometry(.22, 8, 6), new T.MeshBasicMaterial({ color: BC[(i + k) % 4] })); b.position.set(x, y, -22 - k * 2); g.add(b); }
+  }
   if (id === 'biblioteca') {
     const al = new T.Mesh(new T.CircleGeometry(7, 48), mat('#7a2a4a', { roughness: .85 })); al.rotation.x = -Math.PI / 2; al.position.set(0, .03, -1); g.add(al);
     const bo = new T.Mesh(new T.RingGeometry(6.3, 7, 48), mat('#e2a92e', { metalness: .6, roughness: .35 })); bo.rotation.x = -Math.PI / 2; bo.position.set(0, .04, -1); g.add(bo);
