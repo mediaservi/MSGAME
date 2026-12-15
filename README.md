@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.64 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.65 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.64)
+## Cambios de la versión actual (v53.65)
+- VULKAN (BETA) · v53.65 · empalme interior→exterior repartido en 15 m (antes 8 m): menos giro de cámara en el corte de ruta.
 - VULKAN (BETA) · v53.64 · traviesas de la cueva un 45 % más claras (se veían como losas negras planas en primer plano; ahora se lee la veta de la madera).
 - VULKAN (BETA) · v53.63 · `DON.kurv` (yaw·V, rad/s) ya no cruza el empalme interior→exterior (daba un pico falso que disparaba viñeta, chirrido y balanceo).
 - VULKAN (BETA) · v53.62 · el ukelelista y el percusionista de la estación y la playa ya NO atraviesan el instrumento con el brazo: instrumento más bajo y a la izquierda, mano y codo recolocados; prueba automática `fuentes/onride-volcan/prueba_luau.js` (distancia antebrazo/brazo/mano a la superficie del instrumento en 24 instantes del ciclo, exige ≥ 7 cm de antebrazo).

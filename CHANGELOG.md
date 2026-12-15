@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.65
+- VULKAN (BETA) · JOIN.L 15 m.
+
 ## v53.64
 - VULKAN (BETA) · traviesas de la cueva más claras (tinte .34/.235/.17).
 
