@@ -212,7 +212,7 @@ function suena(canal, n, o) {
 /* ---------- voz de Mevi (narración, también para quien no ve bien la pantalla) ---------- */
 /* v18.64 · el interruptor «Voces» de los ajustes de la consola manda sobre el del juego */
 const vocesOk = () => { try { return localStorage.getItem('MSGAME_VOCES') !== '0'; } catch (e) { return true; } };
-addEventListener('message', e => { const m = e.data; if (m && m.t === 'voces' && !m.v) { try { if (VOZ.el) VOZ.el.pause(); } catch (x) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (x) {} } });
+addEventListener('message', e => { if (e.source !== parent || e.origin !== location.origin) return; const m = e.data; if (m && m.t === 'voces' && !m.v) { try { if (VOZ.el) VOZ.el.pause(); } catch (x) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (x) {} } });
 /* La voz de Mevi va grabada (packs/meviland/voz/<idioma>/<huella>.mp3, una por frase; <idioma>.json guarda lo que dura cada una).
    Si una frase no tiene grabación (por ejemplo, el saludo con los nombres de los jugadores) se usa la que se indique en VOZ.alt y,
    en último caso, la voz del navegador. */

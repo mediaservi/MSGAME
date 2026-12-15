@@ -103,7 +103,7 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
       const esPiel = (r, g_, b) => Math.hypot(r - sr, g_ - sg, b - sb) < .26 && r > g_ && g_ > b * .9;
       for (let i = 0; i < n; i++) { const nm = dom(i), z = zona(nm), r = co.getX(i), g_ = co.getY(i), b = co.getZ(i), l = lum(r, g_, b), y = pa.getY(i); let o = [r, g_, b], sk = esPiel(r, g_, b);
         const mod = (c0, k) => { const f = Math.max(.55, Math.min(1.25, (l + .04) / (pl + .04))) * (k === undefined ? 1 : k); return [c0[0] * f, c0[1] * f, c0[2] * f]; };
-        if (z === 'cab') { if (sk) o = [r * tono[0], g_ * tono[1], b * tono[2]]; else if (pa.getZ(i) > .1 && y < .72) o = [r, g_, b];   /* v52.25 · la cara (ojos, boca, cejas) conserva su color: antes todo lo que no era piel se volvía negro y los ojos salían manchados */
+        if (z === 'cab') { if (sk) o = [r * tono[0], g_ * tono[1], b * tono[2]]; else if (pa.getZ(i) > .1 && y < .72) { o = [r, g_, b]; if (l > .42 && Math.max(r, g_, b) - Math.min(r, g_, b) < .4) o = [piel[0] * 1.02, piel[1] * 1.02, piel[2] * 1.02]; }   /* v52.86 · los manchones blancos/grises de la cara (blanco del ojo, sombra pálida) pasan a tono de piel: ojos limpios */   /* v52.25 · la cara (ojos, boca, cejas) conserva su color: antes todo lo que no era piel se volvía negro y los ojos salían manchados */
           else if (l < .12 || (r > g_ * 1.8 && r > b * 2)) { o = d.tipo === 'hula' ? [.03, .022, .026] : [.045, .03, .025]; if (d.tipo === 'falda') o = [r, g_, b]; } else if (d.base === 'herrero') o = [r, g_, b]; else o = d.tipo === 'hula' ? [.035, .025, .028] : [.05, .033, .026]; }
         else if (z === 'mano') o = [r * tono[0], g_ * tono[1], b * tono[2]];
         else if (z === 'pie') o = mod(piel, .92);
@@ -191,7 +191,7 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
       if (ch.an) { wm.copy(ch.cc.matrixWorld).invert().multiply(H.Spine2.matrixWorld).multiply(ch.anRel); ch.anM.copy(wm); if (ch.prop) { ch.prop.matrix.copy(wm); ch.prop.matrixWorldNeedsUpdate = true; } }
       /* manos */
       [['Left', 0], ['Right', 1]].forEach(([s, i]) => { let m = T_.mano[i]; const k = ch.len[s + 'Arm'];
-        if (ch.an && typeof m === 'string') { const o = i === 0 ? ch.an.izq(T_.strum) : ch.an.der(T_.strum); wp3.set(o[0], o[1], o[2]).applyMatrix4(ch.anM).applyMatrix4(ch.cc.matrixWorld); }
+        if (ch.an && typeof m === 'string') { const o = (i === 0 ? ch.an.izq(T_.strum) : ch.an.der(T_.strum)).slice(), of = window.ORVULKAN_DEBUG && window.ORVULKAN_OFF && window.ORVULKAN_OFF[ch.tipo + i]; o[2] -= .08; if (of) { o[0] += of[0]; o[1] += of[1]; o[2] += of[2]; }   /* v52.93 · el agarre se apoya 8 cm hacia el jugador: la mano queda sobre el instrumento, no dentro */ wp3.set(o[0], o[1], o[2]).applyMatrix4(ch.anM).applyMatrix4(ch.cc.matrixWorld); H[s + 'Arm'].getWorldPosition(wp1); wv1.subVectors(wp3, wp1).normalize(); wp3.addScaledVector(wv1, -.055 * ch.cc.scale.x); }   /* v52.86 · la muñeca se queda un poco antes del punto de agarre: la palma queda SOBRE el instrumento, no dentro */
         else ptoW(ch, m[0], m[1], m[2], wp3);
         const pl = T_.polM[i]; const polo = ptoW(ch, pl[0], pl[1], pl[2], new T.Vector3()); ik2(H[s + 'Arm'], H[s + 'ForeArm'], H[s + 'Hand'], k[0] * ch.cc.scale.x, k[1] * ch.cc.scale.x, wp3, polo); });
       ch.cc.updateMatrixWorld(true);

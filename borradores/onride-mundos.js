@@ -242,11 +242,99 @@
   /* v52.37 · TRAQUETEO COMÚN (Josep 13-12: «sigo sin oír el traqueteo de la vagoneta por las pistas»). ORMUNDOS.traqueteo(A, destino, { bufs:[AudioBuffer…], clac:AudioBuffer, f, q, nivel, junta, vmax }) → { tick(dt, { v, pausa, aire, k }), para() }
      Pasa los audios de rodar del propio viaje (los lazos de Josep) por un filtro de banda de 300 Hz a 3 kHz, que es lo que se oye en un altavoz pequeño, y les suma un «clac» de junta cada `junta` metros recorridos; todo sube con la velocidad y calla en el aire. Pensado para VULKAN y WILD WATERS. */
   function traqueteo(A, dest, op) { op = op || {}; const NV = op.nivel === undefined ? 1 : op.nivel, JL = op.junta || 6, VM = op.vmax || 22, cl = (x, a, b) => Math.max(a, Math.min(b, x)), cap = [], out = A.createGain(); out.gain.value = 0; out.connect(dest);
-    (op.bufs || []).forEach((b, i) => { if (!b) return; const s = A.createBufferSource(), hp = A.createBiquadFilter(), bp = A.createBiquadFilter(), g = A.createGain(); s.buffer = b; s.loop = true; hp.type = 'highpass'; hp.frequency.value = 300; hp.Q.value = .6; bp.type = 'peaking'; bp.frequency.value = op.f || 1400; bp.Q.value = op.q || .8; bp.gain.value = 9; g.gain.value = 0; s.connect(hp); hp.connect(bp); bp.connect(g); g.connect(out); s.start(0, Math.random() * 2); cap.push({ s, g, i }); });
+    (op.bufs || []).forEach((b, i) => { if (!b) return; const s = A.createBufferSource(), hp = A.createBiquadFilter(), bp = A.createBiquadFilter(), g = A.createGain(); s.buffer = b; s.loop = true; hp.type = 'highpass'; hp.frequency.value = op.hp || 300; hp.Q.value = .6; bp.type = 'peaking'; bp.frequency.value = op.f || 1400; bp.Q.value = op.q || .8; bp.gain.value = op.pico || 9; g.gain.value = 0; s.connect(hp); hp.connect(bp); bp.connect(g); g.connect(out); s.start(0, Math.random() * 2); cap.push({ s, g, i }); });
     let rec = 0, bn = 0; return { tick(dt, e) { const k = cl(e.k === undefined ? 1 : e.k, 0, 1) * (e.pausa || e.aire ? 0 : 1), sp = cl((e.v || 0) / VM, 0, 1), t = A.currentTime;
         out.gain.setTargetAtTime(k * NV, t, .15); cap.forEach(c => { c.g.gain.setTargetAtTime(c.i ? .25 + 1.1 * sp * sp : 1.2 - .7 * sp, t, .2); c.s.playbackRate.setTargetAtTime(.85 + sp * .4, t, .2); });
         if (k > .05 && op.clac) { rec += (e.v || 0) * dt; if (rec >= JL) { rec -= JL * (1 + Math.random() * .3); const s = A.createBufferSource(), g = A.createGain(); s.buffer = op.clac; s.playbackRate.value = .85 + Math.random() * .3; g.gain.value = (.35 + .65 * sp) * NV * .5 * k; s.connect(g); g.connect(dest); s.start(); } } },
       para() { try { out.gain.setTargetAtTime(0, A.currentTime, .05); cap.forEach(c => { try { c.s.stop(A.currentTime + .3); } catch (e) {} }); } catch (e) {} } }; }
 
-  window.ORMUNDOS = { lista: Object.keys(DEF).filter(id => !DEF[id].oculto).map(id => ({ id, titulo: DEF[id].titulo, sub: DEF[id].sub, poster: poster(id) })), monta, DEF, recorrido, logo, rotuloLogo, rodadura, traqueteo, finSonido, fondo };
+
+  /* v53.4 · FÍSICA ENTRE ELEMENTOS (Josep 14-12: «ahora cuando pasas por las hierbas las atraviesas cual fantasma, y se deberían apartar cuando chocan con el casco de la barca»).
+     MOTOR COMÚN de interacción vehículo ↔ decorado, pensado para todos los viajes; WILD WATERS es el primero que lo usa (ver fuentes/onride-wildwaters/LEEME.md, «Física entre elementos»).
+     Todo el coste va en el sombreador: no hay colisiones por planta en la CPU.
+       const F = ORMUNDOS.fisica.crea(T, { casco: { proa, popa, semi }, alcance })      ← una vez por viaje
+       Object.assign(UG, F.U)                                                           ← uniformes comunes (los comparten todos los materiales)
+       sombreador de vértice: G_V = ORMUNDOS.fisica.GLSL_V + …; sombreador de agua: GLSL_F; y en cada material con `#define FIS` + `uniform vec3 uFisM` (modo, ganancia, altura):
+           wp.xyz += fisMueve(wp, alturaSobreLaBase, uFisM);                             ← modo 1 = mata/junco/helecho (se dobla desde la base) · 2 = flotante (nenúfar: se desliza y ondula) · 3 = rama/liana/hoja colgante
+       cada fotograma: F.avanza(dt, tReloj, pos, fw, v, agua, nivelAgua, corre)           ← guarda las últimas 12 poses del casco (cada 0,115 s) y los contactos
+       F.registra(lista, geo, fn, tipo) y F.alTocar = (tipo, x, y, z, nx, nz, fuerza) => …    ← salpicaduras al rozar plantas, rocas y troncos
+       F.huye(instancedMesh, { radio, dist, sumerge }) con F.antes() / F.despues(dt) alrededor de la animación de la escena ← los animales se apartan al acercarse la barca
+     Cómo se mueve la planta: de cada pose guardada (edad a) sale un empuje (alejándose del eje del casco, más fuerte hacia la proa) con caída suave desde 0,75 m del costado y la recuperación
+     exp(-1,7·a)·cos(4,6·a): vuelve a su sitio con un rebote y se agita al volver. Se queda con la pose más influyente (no se suman: no se dispara con la barca parada). */
+  const fisica = (() => {
+    const N = 12, DT = .115, TAU2 = Math.PI * 2;
+    const GLSL_V = `#define FIS_N 12
+uniform vec4 uFisA[FIS_N];uniform vec4 uFisB[FIS_N];uniform vec4 uFisC;uniform vec4 uFisD;uniform vec4 uFisE;
+vec3 fisEmpuja(vec3 P,float hb0,float H,float modo,float k){float hb=hb0;
+vec3 D=vec3(0.);vec2 qd=P.xz-uFisD.xz;
+if(uFisC.w<.5||dot(qd,qd)>uFisD.w*uFisD.w||(modo<1.5&&hb<.02))return D;
+float best=0.,mf=0.,bd=9.;vec2 bu=vec2(0.);float Hm=modo<1.5?min(H,1.8):(modo<2.5?2.7:.25);
+for(int i=0;i<FIS_N;i++){vec4 a=uFisA[i];float age=uT-a.w;if(age<0.||age>1.7)continue;
+vec4 b=uFisB[i];vec2 f=b.xy;vec2 q=P.xz-a.xz;float al=dot(q,f);vec2 dd=q-f*clamp(al,-uFisC.y,uFisC.x);float dh=length(dd);
+float vy=max(max(P.y-(a.y+1.25),(a.y-1.15)-P.y),0.);float dist=length(vec2(dh,vy));
+float R1=uFisC.z+.75+.5*Hm+.03*min(b.z,10.);float fall=smoothstep(R1,uFisC.z*.85,dist);if(fall<=0.)continue;
+vec2 u=dd/max(dh,.001);if(dh<.03){vec2 sd=vec2(f.y,-f.x);u=sd*(dot(q,sd)>=0.?1.:-1.);}
+float pr=smoothstep(-.4*uFisC.y,uFisC.x+.4,al);
+float s=fall*(.62+.55*pr)*exp(-1.7*age)*cos(4.6*age);mf=max(mf,fall*exp(-2.*age));
+if(abs(s)>abs(best)){best=s;bu=u;bd=dh;}}
+if(mf<=0.)return D;
+float sh=sin(uT*19.+P.x*3.1+P.z*2.7)*.05*mf;
+if(modo<1.5){float hn=clamp(hb/max(H,.05),0.,1.);float pis=smoothstep(uFisC.z*.95,uFisC.z*.45,bd)*smoothstep(.1,.5,mf);hb*=1.-.85*pis;   /* bajo el casco se pisa (se aplasta contra el suelo) en vez de atravesarlo */
+float ang=clamp(best*k*.95,-.6,1.3)*(.4+.6*hn)+sh*1.8*hn;   /* se inclina como una vara (conserva el largo): más cuanto más arriba; sh = temblor al volver */
+D.xz=bu*(hb*sin(ang))+vec2(-bu.y,bu.x)*hb*sh*1.6*hn;D.y=hb*(cos(ang)-1.)+(hb-hb0);}
+else if(modo<2.5){D.xz=bu*best*k*1.1;D.y=sin(uT*9.+P.x*5.+P.z*4.)*.014*mf+abs(best)*.02;}
+else{D.xz=bu*best*k*.75+vec2(-bu.y,bu.x)*sh*k;D.y=-abs(best)*k*.12;}
+return D;}
+vec3 fisMueve(vec4 wp,float hb,vec3 M){return fisEmpuja((uInv*wp).xyz,hb,M.z,M.x,M.y)*mat3(uInv);}
+`;
+    /* agua: V de proa (ola de Kelvin ≈ 19°) y anillos que salen de las últimas poses; devuelve la inclinación del agua (g) y la espuma de las crestas (es) */
+    const GLSL_F = `#define FIS_N 12
+uniform vec4 uFisA[FIS_N];uniform vec4 uFisB[FIS_N];uniform vec4 uFisC;uniform vec4 uFisD;uniform vec4 uFisE;
+void fisAgua(vec3 P,out vec2 g,out float es){g=vec2(0.);es=0.;if(uFisC.w<.5)return;vec2 q=P.xz-uFisD.xz;if(dot(q,q)>uFisD.w*uFisD.w)return;
+float sp=clamp(uFisE.z/7.,0.,1.4)*uFisE.w;
+if(sp>.02){vec2 f=uFisE.xy,s=vec2(f.y,-f.x);float z=dot(q,f)-uFisC.x,x=dot(q,s),back=max(-z,0.);float da=abs(x)-(uFisC.z*.35+back*.36);
+float vm=sp*exp(-back*.1)*smoothstep(.4,-.5,z)*smoothstep(0.,.8,back+.4);float pf=exp(-da*da*.9),cw=cos(da*5.);
+float dh=(-1.8*da*cw-5.*sin(da*5.))*pf*vm;g+=s*(x>=0.?1.:-1.)*dh*.17;es+=smoothstep(.55,.95,pf*cw)*vm*.5*smoothstep(10.,2.,back);}
+for(int i=0;i<FIS_N;i+=2){vec4 a=uFisA[i];float age=uT-a.w;if(age<.02||age>2.5)continue;vec2 dq=P.xz-a.xz;float l=length(dq);float d=l-(.8+age*1.9);
+float e=exp(-d*d*2.2)*exp(-age*1.25)*(.3+.7*clamp(uFisB[i].z/6.,0.,1.2))*uFisB[i].w;float c7=cos(d*7.);
+g+=dq/max(l,.01)*e*(-7.*sin(d*7.)-4.4*d*c7)*.045;es+=max(0.,e*c7-.78)*.4;}}
+`;
+    const crea = (T, op) => { op = op || {}; const cs = op.casco || {}, A = [], B = [];
+      for (let i = 0; i < N; i++) { A.push(new T.Vector4(0, -999, 0, -999)); B.push(new T.Vector4(0, 1, 0, 0)); }
+      const U = { uFisA: { value: A }, uFisB: { value: B }, uFisC: { value: new T.Vector4(cs.proa || 1.9, cs.popa || 1.5, cs.semi || .68, 0) }, uFisD: { value: new T.Vector4(0, 0, 0, op.alcance || 26) }, uFisE: { value: new T.Vector4(0, 1, 0, 0) } };
+      const cl = (x, a, b) => Math.max(a, Math.min(b, x));
+      const F = { U, N, casco: U.uFisC.value, alTocar: null, activo: true }; let cur = 0, t0 = -999, ini = false;
+      /* --- poses del casco --- */
+      F.limpia = () => { A.forEach(a => a.set(0, -999, 0, -999)); ini = false; t0 = -999; };
+      F.avanza = (dt, t, pos, fw, v, agua, nivel, corre) => { const hx = fw.x, hz = fw.z, hl = Math.hypot(hx, hz) || 1, fx = hx / hl, fz = hz / hl; U.uFisC.value.w = F.activo ? 1 : 0; U.uFisD.value.set(pos.x, pos.y, pos.z, op.alcance || 26); U.uFisE.value.set(fx, fz, v, agua);
+        if (!ini) { for (let i = 0; i < N; i++) A[i].set(pos.x, pos.y, pos.z, -999); ini = true; t0 = t; cur = 0; }
+        if (dt > 0 && t - t0 >= DT) { cur = (cur + 1) % N; t0 = t; }
+        A[cur].set(pos.x, pos.y, pos.z, t); B[cur].set(fx, fz, v, agua);
+        if (corre && dt > 0 && F.alTocar && v > .8) F.contactos(t, pos, fx, fz, v, nivel); F.nivel = nivel; F.agua = agua; };
+      /* --- contactos: salpicaduras al rozar plantas, rocas y troncos (sin colisiones por planta: una rejilla de 4 m) --- */
+      const REG = [], CEL = 4, HASH = new Map(); let nReg = 0;
+      F.registra = (lista, geo, fn, tipo) => { if (!lista || !lista.length) return; if (geo && !geo.boundingSphere) geo.computeBoundingSphere(); const rb = geo && geo.boundingSphere ? geo.boundingSphere.radius : .3;
+        lista.forEach(o => { let e = 1; if (fn) { const r = fn(o); e = Math.max(r.e || 1, r.ey || 0, r.ez || 0) || 1; } const x = o[0], z = o[2], k = Math.floor(x / CEL) * 8192 + Math.floor(z / CEL), r = tipo === 'dura' ? Math.min(2.5, rb * e) : Math.min(.5, rb * e * .35);
+          let c = HASH.get(k); if (!c) HASH.set(k, c = []); c.push(REG.length); REG.push({ x, y: o[1], z, r, d: tipo === 'dura', t: -9 }); nReg++; }); };
+      F.contactos = (t, pos, fx, fz, v, nivel) => { const cs0 = U.uFisC.value, ix0 = Math.floor((pos.x - 8) / CEL), ix1 = Math.floor((pos.x + 8) / CEL), iz0 = Math.floor((pos.z - 8) / CEL), iz1 = Math.floor((pos.z + 8) / CEL), fu = cl(v / 6, .35, 1.3);
+        for (let ix = ix0; ix <= ix1; ix++) for (let iz = iz0; iz <= iz1; iz++) { const c = HASH.get(ix * 8192 + iz); if (!c) continue;
+          for (let j = 0; j < c.length; j++) { const o = REG[c[j]]; if (t - o.t < 1.3) continue; const qx = o.x - pos.x, qz = o.z - pos.z, al = cl(qx * fx + qz * fz, -cs0.y, cs0.x), dx = qx - fx * al, dz = qz - fz * al, dh = Math.hypot(dx, dz);
+            if (dh - o.r > cs0.z + (o.d ? 1.3 : .9)) continue; if (Math.abs(o.y - nivel) > 2.2) continue;
+            o.t = t; const nx = dh > .01 ? dx / dh : -fz, nz = dh > .01 ? dz / dh : fx; F.alTocar(o.d ? 'dura' : 'planta', pos.x + fx * al + nx * cs0.z, o.y, pos.z + fz * al + nz * cs0.z, nx, nz, fu); } } };
+      /* --- animales que se apartan: instancias de una malla cuyas matrices escribe la escena; antes() quita el desvío del fotograma anterior y despues() pone el nuevo --- */
+      const HU = []; let hullP = null;
+      F.huye = (im, o) => { o = o || {}; HU.push({ im, n: im.count, off: new Float32Array(im.count * 3), r: o.radio || 7, d: o.dist || 1.8, s: o.sumerge === undefined ? .12 : o.sumerge, no: o.no || null }); };
+      F.antes = () => { for (let q = 0; q < HU.length; q++) { const h = HU[q], a = h.im.instanceMatrix.array; let sucio = false; for (let i = 0; i < h.n; i++) { const o = i * 3; if (h.off[o] || h.off[o + 1] || h.off[o + 2]) { a[i * 16 + 12] -= h.off[o]; a[i * 16 + 13] -= h.off[o + 1]; a[i * 16 + 14] -= h.off[o + 2]; sucio = true; } } if (sucio) h.im.instanceMatrix.needsUpdate = true; } };
+      F.despues = (dt, pos, fw) => { const hl = Math.hypot(fw.x, fw.z) || 1, fx = fw.x / hl, fz = fw.z / hl, cs0 = U.uFisC.value, v = U.uFisE.value.z;
+        for (let q = 0; q < HU.length; q++) { const h = HU[q], a = h.im.instanceMatrix.array; let sucio = false;
+          for (let i = 0; i < h.n; i++) { const m = i * 16, o = i * 3, x = a[m + 12], y = a[m + 13], z = a[m + 14], qx = x - pos.x, qz = z - pos.z, al = cl(qx * fx + qz * fz, -cs0.y, cs0.x), dx = qx - fx * al, dz = qz - fz * al, dh = Math.hypot(dx, dz);
+            let tx = 0, ty = 0, tz = 0; if (F.activo && dh < h.r + cs0.z && Math.abs(y - pos.y) < 6) { const k = cl((h.r + cs0.z - dh) / (h.r * .65), 0, 1), kk = k * k * (3 - 2 * k) * (.55 + .45 * cl(v / 5, 0, 1)), nx = dh > .01 ? dx / dh : -fz, nz = dh > .01 ? dz / dh : fx; tx = nx * h.d * kk; tz = nz * h.d * kk; ty = -h.s * kk; }
+            const r = tx || tz ? 1 - Math.exp(-dt * 4.5) : 1 - Math.exp(-dt * 1.1); let ax = h.off[o], ay = h.off[o + 1], az = h.off[o + 2]; if (dt > 0) { ax += (tx - ax) * r; ay += (ty - ay) * r; az += (tz - az) * r; if (!tx && !tz && Math.abs(ax) + Math.abs(az) < .004) ax = ay = az = 0; }
+            h.off[o] = ax; h.off[o + 1] = ay; h.off[o + 2] = az; if (ax || ay || az) { a[m + 12] += ax; a[m + 13] += ay; a[m + 14] += az; sucio = true; } }
+          if (sucio) h.im.instanceMatrix.needsUpdate = true; } };
+      F.registrados = () => nReg; F.registro = REG; F.huidos = HU;
+      return F; };
+    return { N, GLSL_V, GLSL_F, crea }; })();
+
+  window.ORMUNDOS = { lista: Object.keys(DEF).filter(id => !DEF[id].oculto).map(id => ({ id, titulo: DEF[id].titulo, sub: DEF[id].sub, poster: poster(id) })), monta, DEF, recorrido, logo, rotuloLogo, rodadura, traqueteo, finSonido, fondo, fisica };
 })();

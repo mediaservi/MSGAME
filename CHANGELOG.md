@@ -1,5 +1,163 @@
 # MSGAME · historial de cambios
 
+## v53.50
+- HOLIDAY WORLD (BETA) · dragón, lote 12: líneas largas partidas (ninguna >200 caracteres), la prueba de vuelo exige 12 campanadas en Madrid y Londres y rango en Tokio, nota de estéreo y cuenta simbólica de Tokio en el doc. Solo beta.
+
+## v53.49
+- VULKAN (BETA) · v53.49: docs y comentarios al día con los valores reales (giro real ≈28°/≈14°, g con dos cálculos, entradas anteriores marcadas «histórico»), unidades de `DON.kurv` (yaw·V, rad/s) aclaradas, lava del domo menos saturada (1,45 → 1,2) y costra más oscura.
+
+## v53.48
+- HOLIDAY WORLD (BETA) · dragón, lote 11: Fuente Mágica de Barcelona con chorros más altos y visibles, llaves redundantes de FXC fuera, líneas largas partidas, la prueba de vuelo comprueba campanadas (Tokio, Madrid, Londres) y cifras de rendimiento corregidas en el doc. Solo beta.
+
+## v53.47
+- HOLIDAY WORLD (BETA) · dragón, lote 10 (calidad de código y pruebas): efectos por ciudad en una tabla `FXC`, textos unificados en `TXT` (es/en/ca), líneas largas partidas, empalme del bundle por script (`empalma-dragon.py`), verificador ampliado y nueva prueba de vuelo completo en navegador (`prueba-dragon.cjs`: 9 ciudades en orden, ≤150 llamadas de dibujo, sin errores), Fuente Mágica de Barcelona más visible. Sin cambios de aspecto. Solo beta.
+
+## v53.46
+- HOLIDAY WORLD (BETA) · dragón, lote 9: rótulo de 3 líneas (título 64 px, subtítulo 46 px, línea dorada 60 px con campanadas ♪ n/N y «→ ciudad siguiente»), despedida en Barcelona («Gracias por volar con nosotros» es/en/ca), velas de los juncos de Hong Kong más oscuras con farol, carteles de Shibuya más pequeños, taxis con cabina y luz, textos en tabla (NCAMP/TCAMP) y `ocultaLejanas`/`lineaExtra` fuera de z.ani, verificador ampliado. Solo beta.
+
+## v53.45
+- VULKAN (BETA) · el núcleo de lava pasa a estar DELANTE de la vía (domo radio base 8 m, máx. 10,2 m con costra, en (3, −89), ~30° del rumbo, a 8,5 m del eje) tras comprobar sobre ruta.json que el anterior quedaba a 60–136° del rumbo y el tope de giro saturaba; la cámara gira hacia él en s 676–728 con rampa de 24 m (pantalla hasta 60°, gafas/confort hasta 23°). Sin solape con salto, botes ni derrumbe. Aceleraciones verticales de los botes solo con modo suave (gafas o confort). Sin cambios de audio.
+
+
+## v53.44
+- HOLIDAY WORLD (BETA) · dragón, lote 8: rótulo un 16 % mayor con la ciudad siguiente en todas, velas de los juncos como conos, menos carteles rojos y taxis más grandes en Nueva York, rótulo reescrito en funciones legibles y verificador que también comprueba las 9 ciudades y sus textos es/en/ca.
+
+## v53.43
+- MEVILAND (BETA) · segunda ronda de jueces: fuga de texturas corregida (sombras y esqueletos liberados; 72 texturas estables tras 4 ciclos de salas), pegatinas ilustradas (12 dibujos) con pistas en el álbum, trampa de foco y botones de la esquina inertes bajo los paneles, pausa que oculta el pergamino, pantalla final sin desbordes en 844×390, tipografías mínimas de 11-12 px, fusión de mallas estáticas por firma de material y `?v=` de los scripts al día.
+
+## v53.42
+- HOLIDAY WORLD (BETA) · dragón, lote 7: rótulo en tres líneas (el subtítulo de campanadas y el aviso de la ciudad siguiente van en su línea y más grandes), balizas pequeñas en lugar de bloques rojos planos, taxis en Nueva York, Burj Al Arab en Dubái y verificador de que el bundle coincide con la fuente (fuentes/onride-holidayworld/verifica-dragon.js).
+
+## v53.41
+- HOLIDAY WORLD (BETA) · dragón, lote 6: ventanas propias por ciudad (frías en HK/Sídney/Tokio, cálidas y grandes en Dubái/Madrid/Barcelona), subtítulo de campanadas (♪ n/N) y aviso de la ciudad siguiente en el rótulo, fuegos a la mitad y fuente sin parpadeo rápido con movimiento reducido, torres venecianas flanqueando la fuente, rastro del dragón sin asignaciones por fotograma.
+
+## v53.40
+- VULKAN (BETA) · pase hacia el 90: domo NU (perfil con ruido ×1,23, ext 14, a 12,3 m del eje de la vía) con halo ancho y bloques marrón oscuro; la cámara gira hacia él en s 676–722 (MIRA, fuera del salto y los botes; SOFTK.gira .8 / giraS .35, tope .8 / .4 rad); `SOFTK.botes` .35; `prueba_ruta.py` mide el radio real. Cifras de g en el README (solo h y x, sin gafas).
+
+## v53.39
+- HOLIDAY WORLD (BETA) · dragón, lote 5 (revisión de código): el horizonte de Madrid ya respeta la ruta, rastro del dragón sin desplazamientos costosos, el rótulo se desvanece al alejarse, cabeza del dragón un 40 % mayor, haces de Hong Kong más anchos y menos ondulación con movimiento reducido.
+
+## v53.38
+- HOLIDAY WORLD (BETA) · dragón, lote 4: Cristo, Big Ben, torre del reloj de Madrid y Estatua de la Libertad mayores, pinchos del Parlamento más discretos y rótulo de ciudad un 30 % mayor.
+
+## v53.37
+- HOLIDAY WORLD (BETA) · dragón, lote 3: Torre de Tokio y Cristo por delante del rumbo, Banco de China alejado, haces de luz en Hong Kong, Estatua de la Libertad, torres venecianas con pilastras y guirnalda, ventanas en Correos y el Parlamento, solo se dibuja la ciudad cercana (menos llamadas y sin cameos de otras ciudades), subtítulo del rótulo ajustado al panel y más opaco.
+
+## v53.36
+- VULKAN (BETA) · pase completo hacia el 90: domo de magma NU (centro 17,−120; radio real 13 m; a 13 m del borde de la vía) con costra y bloques en una geometría fundida; la cámara gira hacia el núcleo en la bajada (`SOFTK.gira` .5; .2 con suave); `SOFTK.botes` .45; `kurv` → `DON.kurv`; `prueba_ruta.py` mide el radio real (ext); reglas VK-F8/F9/F10/F11.
+
+## v53.35
+- HOLIDAY WORLD (BETA) · dragón de fin de año (v53.31–53.35 reunidas): 9 ciudades (Hong Kong a Barcelona), capa de color propia por ciudad, Cristo, torre del reloj de Madrid, puente y Ópera de Sídney, dragón más detallado, rótulo es/en/ca más alto y grande; el dragón se oculta al salir, la campana ya no se duplica y suena la música de fuegos.
+
+## v53.34
+- MEVILAND (BETA): las piezas fijas de la plaza y del patio del desfile que comparten material se funden en una sola malla (menos llamadas de dibujo, imagen idéntica), niebla más cercana en las salas del Absurdo para que el damero deje de repetirse hasta el horizonte y aviso de la mitad de Mevi que no se pierde.
+
+## v53.33
+- VULKAN (BETA) · último parche hacia el 90: domo de magma r14 irregular con costra y fragmentos; `botes` con sin² (sin cúspides) y suavizado; pulso final del descarrila ×.5 en suave y ancho; descarrila a 1,1 rad/m y componente de alta frecuencia ×.15 en suave; `MIRA` agrupa el tramo de la mirada. Medición (jueces R5, diferencias a 0,1–0,2 s): salto con suave ≈1,0–1,25 g, lateral del descarrila 0,7–0,9 g; picos residuales sin medir con gafas.
+
+## v53.32
+- HOLIDAY WORLD (BETA) · dragón, ronda 1 de jueces: el dragón se oculta al salir (antes seguía dibujándose en el hall: ~45 llamadas de más), la campana del dragón ya no la pisa la antigua (sonaba ~10 veces más fuerte), el dragón suena con la música de fuegos y el rótulo de ciudad sube y gana tamaño.
+
+## v53.31
+- HOLIDAY WORLD (BETA) · DRAGÓN DE FIN DE AÑO: tras la Nochevieja aparece el dragón chino, gira y se pone bajo el caldero; vuelo de 345 s sobre 9 ciudades (Hong Kong, Sídney, Tokio, Dubái, Madrid, Londres, Río, Nueva York, Barcelona la última) con rótulo es/en/ca, fuegos, campanadas y el reloj de cada una. Medido en un ojo: 33–54 llamadas y 110–135k triángulos. Sin probar aún en gafas ni oído el sonido.
+
+## v53.30
+- VULKAN (BETA) · camino al 90: domo de magma (núcleo de lava) con halo en el lago de la gran sala, visible de frente en la bajada (t≈98–104 s); `soft()` depende de gafas reales (XRON), no de `navigator.xr`; descarrila sin `abs(sin)` (sin cúspides), rampa .32 y salto ×.5 en suave; constantes `SOFTK`; `prueba_ruta.py` y reglas VK-F9/F10.
+
+## v53.29
+- VULKAN (BETA) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa el centro del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
+
+## v53.28
+- VULKAN (BETA) · ronda 3 de jueces: la vibración fina de 30 Hz se atenúa en gafas (×.45) y en confort (×.2), y la viñeta se libera al salir. Modo confort: `?confort=1` (o movimiento reducido) baja baches al 50 %, cabeceo y balanceo al 60 % y la viñeta base a .4; `?confort=0` lo apaga.
+
+## v53.27
+- VULKAN (BETA) · confort en gafas: viñeta dinámica (se cierra con las curvas, el salto y las sacudidas), modo confort (`?confort=1` o movimiento reducido: baches, cabeceo y balanceo a ~50 %), cabeceo con tope y el salto despega con rampa (sin velocidad vertical brusca). Prueba ejecutable de la ruta: `fuentes/onride-volcan/prueba_ruta.py`.
+
+## v53.26
+- VULKAN (BETA) · ronda 2 de jueces: corregida la luz del volumen (`vol` de ruta.json se conservaba viejo y la luz de la cueva salía desalineada; ahora sale de la cueva nueva), baches con entrada suave de 1,5 m y 1,9 Hz a 17 m/s, comentarios y reglas al día.
+
+## v53.25
+- VULKAN (BETA) · tubo final con recorrido sinuoso y pendiente máx. ~20° (antes 27°, marea en gafas), rejilla de la cueva ampliada hacia el oeste, grietas de lava a pie de pared en galerías y gruta (más brillo naranja por delante), interior +2,8 s (206,9 s en total; los eventos del salto, derrumbe y explosión conservan su tiempo ±0,5 s).
+
+## v53.24
+- VULKAN (BETA) · ronda 1 de jueces (≈69/100) corregida: el chirrido de las ruedas ahora SÍ se dispara en las curvas (umbral 0,45 m/s²; antes 2,2 era inalcanzable), baches más suaves y de baja frecuencia (menos mareo en gafas), entradas suaves sin escalones, balanceo en curva visible, interior más luminoso (luz ×1,35, exposición hasta 2,9) y gancho de depuración de las manos protegido.
+
+## v53.23
+- VULKAN (BETA) · lago de lava de la gran sala más luminoso.
+
+## v53.22
+- VULKAN (BETA) · interior con subidas, un descenso al lago de lava y un repecho; cueva regenerada, exterior intacto.
+
+## v53.21
+- HOLIDAY WORLD (BETA): créditos reales de las músicas del hall (The Forgotten Relic, Turning_Pages, Pixabay 492095) y de los túneles (Documentary Cinematic, The_Mountain, Pixabay 645583); sustituye al «pendiente autor/licencia».
+
+
+## v53.20
+- VULKAN (BETA) · amortiguación, peralte, chirrido de metal en curvas, salida del volcán con transición de luz y sin planta flotante.
+
+## v53.19
+- WILD WATERS (segunda pasada completa): Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris real, borde, caída y chapuzón; tiempos y música recalculados).
+- WILD WATERS: una sola serpiente estelar en lugar de varias; la primera fila va más adelante (ojo [.05,.30]) y ya no se queda detrás del casco.
+- WILD WATERS: calavera detallada de ZOMBIELAND (calavera-zombie.glb), operador nuevo visible en pie sobre el suelo, oro liso y banderas nuevas.
+- WILD WATERS: cañonazos con fogonazo, humo, balanceo del galeón y audio propio (estampido, madera, eco de bahía, bala, plof y chapuzón); columnas de agua y splash al entrar.
+- WILD WATERS: física de vegetación y agua: el casco aparta hierbas, juncos, helechos, nenúfares modelados y ramas, con V de proa, anillos y salpicaduras; los animales se apartan.
+- OnRide: encargado nuevo en la estación (abuelo con polo negro, gorra AVHUB y ONRIDE LAB) y tres personas más en la cola; sube también onride-estacion.js para vencer la caché.
+- WILD WATERS (pasadas 8 y 9): cascada con muros de agua con volumen, labio lobulado y zambullida con corona, alas y ola radial; calavera de hueso mate, serpiente sin cubo en el cuello que se hunde con splash, sin astilla amarilla en la salida, entrada al agua con ola de proa y operario nuevo visible en los seis viajes.
+- WILD WATERS (pasada 10): cascada con vista al abismo desde la cresta, dársena y cauce con agua en la estación, barca de primera fila sin timón (barra de agarre del cartel), duelo de esqueletos legible con desaparición mágica, kraken centrado, puestos piratas en la cueva, modo confort de movimiento, serpiente que nada en horizontal, cocodrilo fuera de la proa, humo de cañón suave, menos llamadas de dibujo.
+
+## v53.18
+- MEVILAND (BETA), correcciones tras la auditoría de ocho jueces: fuga de texturas al cambiar de sala reducida (de +42 a +11 por vuelta; las texturas de lienzo ya se liberan), fuegos de la montaña sin acumular animadores, la pegatina se guarda en el momento de superar la sala (aviso «¡Pegatina nueva!») y el álbum se consulta desde el menú y la pausa, con pegatinas ilustradas, pista de la tierra en las que faltan y datos del almacenamiento validados; el modo DEMO y ?ver= ya no escriben álbum ni récords; pausar durante el desfile ya no congela el juego y salir desde la pausa cierra el pergamino; textos de Mevi traducidos; paneles con rol de diálogo y foco, botón de pausa con nombre, objetivos táctiles de 48 px, movimiento reducido y subtítulo que no tapa los paneles; cristales de torno en lugar de octaedros facetados, luna menos deslumbrante, nevera y biblioteca decoradas y lavadora con acabado metálico; comprobación de origen en el mensaje de voces y escape de los datos de la pantalla final.
+
+## v53.16
+- VULKAN (BETA) · cascada más corta (19 s → 9 s) y más baja (−14 → −21,5 LUFS).
+
+## v53.14
+- Sala 3D · monitor: regrabados 12 clips con juego real en acción (sin menú, carga ni cuenta atrás «GO!»): PALOTERAPIA ZOMBIES/DISCO/HALLOWEEN/SPORTS, PUNTERÍA ALPINE/GALAXY/WARFRONT/ZOMBIELAND, MEVILAND, WONDERWALK (ya no es la foto del castillo), HOLIDAY WORLD y KRAZYGOLF; 512×384, 20 fps, 7 s, sin audio.
+
+## v53.12
+- Sala 3D · hover: el brillo pasa a ser un contorno fino de las 12 aristas de la caja de plástico (núcleo + halo suave), con el interior transparente: ya no tiñe la carátula (el marco anterior se pintaba hacia dentro). Sigue la matriz de la caja cada fotograma.
+
+## v53.10
+- Sala 3D · hover: el brillo es ahora un marco pegado a la propia carátula (misma matriz que su caja, con su perspectiva y la estantería girada), en lugar de un sprite a profundidad fija; ya no queda desplazado entre dos juegos.
+- Sala 3D · Mevi mueve la boca y los gestos de hablar solo mientras suena de verdad su grabación en el idioma activo (no al escribirse el bocadillo, ni cuando acaba o falla el audio, ni si el bocadillo no tiene audio); si cambias de idioma a media frase se repite en el nuevo.
+
+## v53.8
+- Sala 3D · el monitor enseña un clip real del juego (7 s, 512×384) cuando Mevi lo recomienda: añadidos 23 clips (PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE/WARFRONT, DUSTY RUN, ENCESTA CALLE, DIANA, RUNAS, MEVILAND, TRACA, TV SHOW, LA PARED, BURBUJAS y los 6 viajes OnRide); ya ningún juego recomendado cae a la carátula con zoom.
+
+## v53.6
+- Sala 3D · hover: el resplandor amarillo ya no vela media carátula ni parte de la vecina con un borde recto (era un sprite cuadrado a la altura de la carátula que la estantería girada cortaba en diagonal); ahora va detrás de la caja y la enmarca.
+
+## v53.4
+- Sala 3D · el resplandor que parpadea al pasar el ratón por una carátula sigue ahora al cartucho: se recalcula cada fotograma con la posición actual de su hueco (antes se quedaba en la posición antigua si el cartucho se movía) y se apaga si Mevi lo coge de la balda.
+
+## v53.2
+- MADMINE (BETA): el gran salto, más espectacular: en lo alto del arco la mirada cae al abismo de lava (antes miraba al techo), cristales y motas de oro flotan en ingravidez fuera del gálibo. Logo de metal con la dinamita se mantiene.
+
+## v53.1
+- Sala 3D · voz de Mevi: regrabadas las 7 frases que Josep marcó mal (Al-pine, EK CHUÁ, ZÓMBILAND, «Sity Ràner»); textos catalanes nuevos de MADMINE («Atreveix-te i baixa a la MINA BOJA!») y HOLIDAY WORLD («Endinsa't al Món de les Festivitats i aprèn el seu origen.»). Josep las oyó y dio todas por buenas.
+
+## v53.00
+- Sala 3D · el cartucho que Mevi recomienda se pinta siempre entero por delante de la mesa y el monitor (antes, con Mevi asomada detrás de la mesa, al subir a lo alto del monitor un trozo quedaba delante y otro detrás).
+
+## v52.98
+- Sala 3D · voz de Mevi (la de la sala, Clipchamp «Xiaoyou», tono alto) para las 24 recomendaciones nuevas, en español, inglés y catalán (72 audios, mp3 mono 24 kHz, −16 LUFS). Las frases 2 (RUNAS) y 11 en catalán están pendientes de que Josep las oiga.
+
+## v52.96
+- VULKAN (BETA) · manos de los músicos sobre el instrumento y caras sin manchas.
+
+## v52.95
+- MADMINE (BETA): cristales y setas rehechos al estilo suave del cartel (prismas hexagonales con normales suavizadas y brillo; setas de pie panzudo y sombrero redondo de 28 lados). Cactus recortados para el presupuesto de gafas: ~37 k triángulos y 4 llamadas.
+## v52.94
+- Sala 3D (BETA): eliminada por completo la variante «dedo» de las recomendaciones de Mevi (el brazo cilíndrico con guante que se alargaba hasta una caja de la estantería sin estar unido a ella): borrados `dedoBuild`, `recDedo`, el aura de la caja de la balda y su rama en `recModo` y en la pose de señalar. Quedan solo `mon` (el juego aparece sobre el monitor) y `mano` (aparece junto a Mevi con el efecto de píxeles y vuelve a la estantería).
+
+## v52.93
+- MADMINE (beta): cactus rehechos con la calidad del resto (saguaro de varios brazos, nopal con tunas, biznaga con flores; costillas, espinas, color por vértice); losa de roca que tapa un hueco negro del terreno en la sala del ascensor; la sección del oeste ya no altera la semilla de las demás escenas.
+
+## v52.92
+- VULKAN (BETA) · hoguera de la estación a la izquierda y lejos, traqueteo más audible, ojos limpios y manos sobre el instrumento.
+## v52.91
+- KRAZYGOLF · SIMULATOR: torneo de 18 hoyos (par 72, seis hoyos nuevos y tarjeta por IDA/VUELTA), cada golpe se compara con el anterior del mismo hoyo, y el rough del terreno gana parches secos y manchas de tono.
+
 ## v52.90
 - DUSTY RUN (BETA): rayos de sol en bosque y montaña, más polvo en los derrapes con trozos de barro, rayas grises del coche y dorsal 30 como la carátula; arreglos de la auditoría (reintentos de etapa, pausa, fugas de GPU, rocas que no sumaban choques seguidos, textos traducidos saneados, piloto automático solo en localhost).
 
@@ -257,7 +415,7 @@ Actualización automática: el service worker borra las copias guardadas de vers
 ## v52.3
 OnRide (BETA): MADMINE con gran salto espectacular (rampa, vuelo, lava, aterrizaje), dinamita que pasa de topo en topo con explosión y empujón, ascensor con aspas fijadas, murciélagos y voz propia por topo, logo nuevo y vagoneta de 2 filas; VULKAN, MEVI SKY y CYBERTRIP con 2.ª fila (selector Primera/Segunda fila); jugador y Mevi siempre en la primera por defecto; semáforo común rehecho; brazos y manos del operador bien riggeados; el globo del niño Héctor pasa a Mevi; ruedas sobre raíl, gravilla y chirridos audibles, cadena más baja que la música, FX de tramo cortados y música de estación al llegar; GAFAS VR solo en gafas reales y menú sin cortes en móvil.
 
-## v52.1
+## v53.21
 OnRide MICROCOASTER en 3D (BETA): encoges al tamaño de una hormiga y recorres en carrito de hojalata, con Mevi a tu lado, un circuito cerrado de tres mundos. DESAYUNO: mantel con azucarillos, subida por una espátula hasta la caja de cereales, tostadora que dispara tostadas, charco de leche entre aros de cereal y salto desde el borde de la mesa a un portal. TALLER: banco de carpintero con martillo, tornillos, tuercas, cinta métrica y virutas. ESCRITORIO: teclado con teclas que se hunden, libro que se cierra, grapadora que dispara, hoja de libreta, regla, monedas, clips y flexo con charco de luz. Vuelta por la mesa del desayuno hasta la estación del cielo, donde el niño de la familia le da su globo rojo a Mevi. Tres carriles, música y sonido propios y subtítulos en tres idiomas.
 
 ## v52.0

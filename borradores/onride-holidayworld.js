@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.90', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '53.50', ID = 'holidayworld', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const CFG = { vehiculo: ID, espera: 5, OJO: 1.45, GALIBO: { lado: 1.25, alto: 2.3 } };
@@ -88,7 +88,8 @@
     valentin: { cielo: [0x3a1a5c, 0xff8fb0], nb: [0xc8689a, 20, 150], he: [0xffb0d0, 0x5a2a5a, .8], so: [0xffc0a0, .7, -.6, .5, -.3], es: .5, lu: 0, far: [0xff9ac0, .9] },
     patricio: { cielo: [0x3f93d8, 0xc8f2d0], nb: [0xbfe8c8, 36, 220], he: [0xf0ffe8, 0x4f9040, .95], so: [0xfff6c8, 1.0, -.4, 1, -.3], es: 0, lu: 0, far: [0xffe070, .5] },
     cosecha: { cielo: [0x8a4a2a, 0xffc070], nb: [0xe8a060, 24, 160], he: [0xffd9a0, 0x6a4020, .85], so: [0xffb060, 1.0, .7, .45, .2], es: 0, lu: 0, far: [0xffb050, .8] },
-    fuegos: { cielo: [0x02030f, 0x101a3c], nb: [0x0c1230, 26, 190], he: [0x7080c8, 0x241c30, .6], so: [0x9fb0ff, .45, .3, 1, .5], es: 1, lu: .4, far: [0xffb060, 1.0] }
+    fuegos: { cielo: [0x02030f, 0x101a3c], nb: [0x0c1230, 26, 190], he: [0x7080c8, 0x241c30, .6], so: [0x9fb0ff, .45, .3, 1, .5], es: 1, lu: .4, far: [0xffb060, 1.0] },
+    dragon: { cielo: [0x01020c, 0x1a2458], nb: [0x0b1236, 90, 560], he: [0x8090d8, 0x20182c, .75], so: [0xb4c4ff, .55, .3, 1, .5], es: 1, lu: .55, far: [0xffb060, .8] }
   };
 
   function recorrido(T) { const cur = new T.CatmullRomCurve3(RUTA.map(p => new T.Vector3(p[0], p[1], p[2])), true, 'centripetal'); cur.arcLengthDivisions = 6000; const L = cur.getLength(), N = Math.round(L * 2), ds = L / N, P = [], F = [];
@@ -160,6 +161,9 @@
     const PORT = ZL.slice(1).map(t => t.s0);   /* metros de cada portal */
     const zonaDe = s => { for (let k = ZL.length - 1; k >= 0; k--) if (s >= ZL[k].s0) return ZL[k]; return ZL[0]; };
     const ZLH = ZL.filter(q => q.z.id === 'puertas')[0];
+    /* v53.22 · el dragón de Fin de Año vuela por su propio mundo (sin ruta): zona aparte, solo visible durante el vuelo */
+    { const g = new T.Group(); g.name = 'dragon'; g.visible = false; W.add(g); Z.dragon = { id: 'dragon', g, tramos: [], ani: [], luces: [], halos: [], act: [], amb: AMB.dragon, vis: false }; }
+    const ZLD = { z: Z.dragon, s0: 0, s1: 0 };
     /* centros de todos los portales (el niebla se cierra en negro al acercarse): los de la ruta y los del hall */
     const PLANOS = PORT.map(s => R.en(s, 0, 0).clone());
     const HM = !op.lineal;   /* con hall (viaje de verdad) o lineal (pruebas de un mundo suelto) */
@@ -371,6 +375,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
           if (mus && conMusica && (tMus -= dt) <= 0) { tMus += mus.c; const n = mus.e[iMus % mus.e.length], f = mus.b * Math.pow(2, n / 12), ac = iMus % 4 === 0; nota(f, mus.v * (ac ? 1.25 : .8) * (enPortal ? .3 : 1), mus.c * 2.6, mus.t, Math.sin(iMus * .7) * .4, .008); if (ac) nota(mus.b / 2 * Math.pow(2, mus.e[(iMus >> 2) * 4 % mus.e.length] > 6 ? 5 / 12 : 0), mus.v * .9, mus.c * 4, 'sine', 0, .02); if (mus.camp && iMus % 8 === 4) nota(f * 2, mus.v * .6, 1.2, 'sine', .5, .004); iMus++; } },
         petardo(x, y, z) { const d = Math.hypot(x - posV.x, y - posV.y, z - posV.z), v = cl(26 / (d + 12), .04, .5); const dx = x - posV.x, dz = z - posV.z; const p = cl((dx * sd.x + dz * sd.z) / (d + 1), -1, 1); setTimeout(() => { if (!fin && A.state === 'running' && gr('fx-cohete-' + (1 + Math.floor(Math.random() * 4)), Math.min(.4, v * .9), p, .92 + Math.random() * .16)) return; if (!fin && A.state === 'running') { soplo(v, 1200, 160, .7, p, .6, 'bandpass'); nota(150, v * .6, .3, 'sine', p, .004, 105); soplo(v * .35, 5000, 1800, 1.1, p, 1.2); } }, Math.min(900, d * 2.9)); },
         crujido(p, v) { const w = v === undefined ? .5 : v; nota(70 + Math.random() * 40, .05 * w, .5, 'sawtooth', p, .05, 48 + Math.random() * 20); soplo(.04 * w, 220 + Math.random() * 200, 90, .45, p, 6); if (Math.random() < .5) nota(310 + Math.random() * 120, .012 * w, .22, 'square', p, .02, 190); },
+        campanaD(f, v, p) { const g = v === undefined ? .5 : v; [[1, 1], [2.01, .5], [2.76, .35], [5.4, .18]].forEach(q => nota(f * q[0], .06 * g * q[1], 3.4 / Math.pow(q[0], .4), 'sine', p || 0, .005)); },
         golpe() { nota(60, .16, .5, 'sine', 0, .01, 38); soplo(.08, 400, 70, .5, 0, 1.2, 'lowpass'); setTimeout(() => { if (!fin) this.crujido(0, .4); }, 260); },
         silbido(p) { nota(700, .05, .9, 'sine', p, .05, 2400); },
         campana(f, v, p) { [1, 2.76, 5.4, 8.9].forEach((h, k) => nota(f * h, (v || .1) / (k + 1), 2.2 / (k + 1) + .4, 'sine', p, .003)); },
@@ -392,7 +397,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     function dondeRuta(t) { const s = R.sDe(t), f = cl(s / R.ds, 0, R.N - .001), i = Math.floor(f), j = (i + 1) % R.N, k = f - i; est.s = s; est.i = i; est.v = t <= CFG.espera || t >= R.tAc[R.N] ? 0 : mz(R.V[i], R.V[i + 1], k); est.ban = mz(R.ban[i], R.ban[j], k);
       pos.copy(R.P[i]).lerp(R.P[j], k); est.alza = R.alza(s); pos.y += est.alza; fw.copy(R.F[i]).lerp(R.F[j], k); fw.y *= .35; fw.normalize(); est.giro = R.giro(s) * RAD; fw.applyAxisAngle(UPW, -est.giro); sd.crossVectors(fw, UPW).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); posV.copy(pos).addScaledVector(sd, OX); mt.setPosition(posV); }
     /* en el hall la posición es libre: (x, z) y rumbo h (radianes; fw = (cos h, 0, sin h)) */
-    function dondeLibre() { est.s = -1e5; est.i = 0; est.v = FASE.v; est.ban = 0; est.alza = 0; est.giro = 0; pos.set(FASE.x, E + (FASE.y || 0), FASE.z); { const xr = op.R && op.R.xr && op.R.xr.isPresenting, pi = xr ? 0 : FASE.m === 'espera' ? .12 * ss(0, 1.5, FASE.t) : FASE.m === 'libre' && FASE.tipo === 'llega' ? .12 * ss(0, 3, FASE.t) : 0, cp = Math.cos(pi); fw.set(Math.cos(FASE.h) * cp, Math.sin(pi), Math.sin(FASE.h) * cp); }   /* v52.7 · en pantalla plana el salón se mira algo hacia arriba para leer los rótulos de las puertas (en gafas manda la cabeza) */
+    function dondeLibre() { est.s = -1e5; est.i = 0; est.v = FASE.v; est.ban = 0; est.alza = 0; est.giro = 0; pos.set(FASE.x, E + (FASE.y || 0), FASE.z); { const xr = op.R && op.R.xr && op.R.xr.isPresenting, pi = xr ? 0 : FASE.m === 'espera' ? .12 * ss(0, 1.5, FASE.t) : FASE.m === 'libre' && FASE.tipo === 'llega' ? .12 * ss(0, 3, FASE.t) : FASE.m === 'libre' && FASE.tipo === 'dragon' ? (FASE.p || 0) : 0, cp = Math.cos(pi); fw.set(Math.cos(FASE.h) * cp, Math.sin(pi), Math.sin(FASE.h) * cp); }   /* v52.7 · en pantalla plana el salón se mira algo hacia arriba para leer los rótulos de las puertas (en gafas manda la cabeza) */
  sd.crossVectors(fw, UPW).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); posV.copy(pos).addScaledVector(sd, OX); mt.setPosition(posV); }
     function donde(t) { if (HM && FASE.m !== 'ruta') return dondeLibre(); return dondeRuta(HM ? FASE.tb : t); }
     /* cuánto se cierra la niebla en el portal más cercano (0 lejos, 1 en el centro) */
@@ -428,6 +433,8 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     /* v52.5 · ASCENSOR DE LEONARDO: el viaje empieza (y cada vuelta termina) bajando por un hueco del fondo del salón; luego el caldero avanza al centro */
     const ASC = { x: HALL.x + 11.5, z: HALL.z, alto: 9, T: 8 };
     function aBaja() { aLibre('baja', ASC.x, ASC.z, ASC.x, ASC.z, 0, 0, Math.PI, Math.PI, 1); FASE.T = ASC.T; FASE.y = ASC.alto; FASE.crujT = 0; }
+    /* v53.22 · el vuelo del dragón: Z.dragon.ruta.pon(FASE, t) pone x, y, z, rumbo y cabeceo en cada instante */
+    function aDragon() { const d = Z.dragon.ruta; if (!d) { llegada(4); return; } FASE.est = false; Object.assign(FASE, { m: 'libre', tipo: 'dragon', t: 0, T: d.T, x0: 0, z0: 0, x1: 0, z1: 0, d: 0, v0: 0, v1: 0, th: 1, h0: 0, h1: 0, x: 0, z: 0, y: 40, h: 0, p: 0, v: 0, u: 0, ciu: 0 }); flash.material.color.set(0xfff2d0); d.pon(FASE, 0); reinicia(); }
     function aEspera() { FASE.est = false; FASE.m = 'espera'; FASE.tipo = 'espera'; FASE.x = HALL.x; FASE.z = HALL.z; FASE.v = 0; FASE.t = 0; HUB.resta = HUB.demo ? 6 : HALL.espera; if (HUB.vistas.length >= MUNDOS.length - 1) HUB.resta = Math.min(HUB.resta, 5); HUB.vuelta = HUB.demo || HUB.vistas.length >= MUNDOS.length - 1 ? 0 : 18; HUB.resta += HUB.vuelta;   /* una vuelta lenta para ver las puertas, y luego la cuenta atrás */ HUB.dwell = 0; HUB.hover = -1; HUB.elegida = -1; HUB.confirma = false; reinicia(); }
     function iniViaje() { tt = 0; acabado = false; HUB.vistas = []; HUB.dentro = false; HUB.elegida = -1; FL.k = 0; if (op.estacion || /[?&]estacion=1/.test(location.search)) { aRuta(0, R.sK('cripta')); FASE.tb = 0; } else aBaja(); FASE.resto = null; reinicia(); }
     function finViaje() { tt = DURV; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); }
@@ -442,7 +449,8 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
     function llegada(v0) { HUB.elegida = -1; if (HUB.vistas.length < MUNDOS.length) { aBaja(); return; } if (HUB.vistas.length >= MUNDOS.length) { aLibre('llega', 0, 10, 0, 0, 3.6, 0, -Math.PI / 2, -Math.PI / 2, 1); FASE.est = true; } else aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, v0, 0, 0, 0, 1); }
     function avanzaHub(dv) { const f = FASE; f.resto = null;
       if (f.m === 'ruta') { f.tb += dv; const sN = R.sDe(f.tb); if (HUB.dentro) f.resto = (f.sFin - sN) / Math.max(.8, est.v || 2);
-        if (sN >= f.sFin - .001) { if (!HUB.dentro) aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, 3.6, 0, 0, 0, 1); else { HUB.dentro = false; flash.material.color.set(HALL.neutro); llegada(4); } } }
+        if (sN >= f.sFin - .001) { if (!HUB.dentro) aLibre('llega', HUB.cripta.x, HUB.cripta.z, HALL.x, HALL.z, 3.6, 0, 0, 0, 1); else if (HUB.elegida >= 0 && MUNDOS[HUB.elegida] && MUNDOS[HUB.elegida].id === 'fuegos' && Z.dragon.ruta && !op.sinDragon) { HUB.dentro = false; aDragon(); } else { HUB.dentro = false; flash.material.color.set(HALL.neutro); llegada(4); } } }
+      else if (f.m === 'libre' && f.tipo === 'dragon') { f.t += dv; Z.dragon.ruta.pon(f, f.t); if (f.t >= f.T) { flash.material.color.set(HALL.neutro); llegada(4); } }
       else if (f.m === 'libre' && f.tipo === 'baja') { f.t += dv; const u = ss(0, f.T, f.t); f.y = ASC.alto * (1 - u); f.h = Math.PI + Math.sin(f.t * .9) * .05 * (1 - u); f.v = ASC.alto / f.T * (u > 0 && u < 1 ? 1 : 0); if (SN && (f.crujT -= dv) <= 0 && f.t < f.T) { f.crujT = .55 + rnd() * .5; SN.crujido(0, .5 + .4 * Math.sin(u * 3.14)); }
         if (f.t >= f.T) { f.y = 0; if (SN) SN.golpe(); aLibre('llega', ASC.x, ASC.z, HALL.x, HALL.z, 2.6, 0, Math.PI, Math.PI, 3); } }
       else if (f.m === 'libre') { f.t += dv; const T2 = f.T, u0 = Math.min(f.t, T2), sg = f.v0 * u0 + (f.v1 - f.v0) * u0 * u0 / (2 * T2), u = f.d ? sg / f.d : 1; f.x = mz(f.x0, f.x1, u); f.z = mz(f.z0, f.z1, u); f.v = f.v0 + (f.v1 - f.v0) * u0 / T2; f.h = f.h0 + angd(f.h1 - f.h0) * ss(0, f.th, f.t);
@@ -473,15 +481,15 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
 
     const M = { ctrl, dur: HM ? DURV : DUR, cfg: CFG, est, R, Z, CTX, HUB, FASE, get listo() { return listo; }, elige(k) { if (FASE.m === 'espera') elegir(k); },
       /* pruebas: irHall([vistas]) te deja parado en el centro del hall como si ya hubieras visitado esas fiestas; irLlega() te pone a la entrada del hall viniendo del túnel de la mansión */
-      irHall(v) { HUB.vistas = v || []; HUB.dentro = false; FASE.h = 0; aEspera(); donde(tt); }, irLlega(v) { HUB.vistas = v || []; HUB.dentro = false; llegada(3.6); donde(tt); },
+      irHall(v) { HUB.vistas = v || []; HUB.dentro = false; FASE.h = 0; aEspera(); donde(tt); }, irDragon(v) { HUB.vistas = v || [0, 1, 2, 3, 4]; HUB.dentro = false; HUB.elegida = MUNDOS.length - 1; aDragon(); donde(tt); }, irLlega(v) { HUB.vistas = v || []; HUB.dentro = false; llegada(3.6); donde(tt); },
       avanza(dt, Bm) { if (fin) return; if (!listo) return; tReloj += dt; const corre = !pausa && !acabado, dv = corre ? dt : 0; if (corre) { tt += dt; tVivo += dt; if (!HM && tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } if (HM) avanzaHub(dv); }
         flashTic(dt); donde(tt); const s = est.s, t = tReloj; HUD.tic();
         ryM.makeRotationY(-yaw); rzM.makeRotationZ(0); mr.copy(mt).multiply(rzM).multiply(ryM); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
         uCie.uT.value = t; uTh.value = t; uTv.value = tVivo; cielo.position.copy(posV); if (op.R) uPx.value = (op.R.xr && op.R.xr.isPresenting ? 1900 : op.R.domElement.height) * .62;
         if (Bm) bandas.set(Bm[0] || 0, Bm[1] || 0, Bm[2] || 0); else { const p = Math.exp(-((tt * 1.6) % 1) * 4); bandas.set(p * .7, .35 + .3 * Math.sin(tt * 3.1), .3 + .3 * Math.sin(tt * 5.3 + 1)); } uB.lerp(bandas, Math.min(1, dt * 12 + (dt ? 0 : 1)));
         /* mundo actual, niebla, cielo y luces */
-        const zl = HM && FASE.m !== 'ruta' ? (FASE.est ? ZL[0] : ZLH) : zonaDe(s), za = zl.z, a = za.amb, ci = cierre(); if (za !== zAct) { zAct = za; if (SN) SN.zona(za.id); } zonaM = za.id === 'cementerio' ? 'mansion' : za.id === 'puertas' ? (HM && FASE.m === 'libre' && (FASE.tipo === 'sale' || FASE.tipo === 'camina' || FASE.tipo === 'lee') ? 'tunel' : 'hall') : za.id;
-        ZL.forEach(q => { q.z._v = false; }); if (HM && FASE.m !== 'ruta') { if (FASE.est) ZL[0].z._v = true; else Z.puertas._v = true; } else { ZL.forEach(q => { if (s > q.s0 - 15 && s < q.s1 + 24) q.z._v = true; }); if (s > R.L - 26) ZL[0].z._v = true; } Object.keys(Z).forEach(k => { const z = Z[k]; if (z.vis !== z._v) { z.vis = z._v; z.g.visible = z._v; } });
+        const zl = HM && FASE.m === 'libre' && FASE.tipo === 'dragon' ? ZLD : HM && FASE.m !== 'ruta' ? (FASE.est ? ZL[0] : ZLH) : zonaDe(s), za = zl.z, a = za.amb, ci = cierre(); if (za !== zAct) { zAct = za; if (SN) SN.zona(za.id === 'dragon' ? 'fuegos' : za.id); } zonaM = za.id === 'dragon' ? 'fuegos' : za.id === 'cementerio' ? 'mansion' : za.id === 'puertas' ? (HM && FASE.m === 'libre' && (FASE.tipo === 'sale' || FASE.tipo === 'camina' || FASE.tipo === 'lee') ? 'tunel' : 'hall') : za.id;
+        ZL.forEach(q => { q.z._v = false; }); Z.dragon._v = false; if (HM && FASE.m !== 'ruta') { if (FASE.est) ZL[0].z._v = true; else if (FASE.tipo === 'dragon') Z.dragon._v = true; else Z.puertas._v = true; } else { ZL.forEach(q => { if (s > q.s0 - 15 && s < q.s1 + 24) q.z._v = true; }); if (s > R.L - 26) ZL[0].z._v = true; } Object.keys(Z).forEach(k => { const z = Z[k]; if (z.vis !== z._v) { z.vis = z._v; z.g.visible = z._v; if (!z._v && z.oculta) z.oculta(); } });
         const k = 1 - ci; cA.set(a.nb[0]).lerp(negro, ci * .92); S.fog.color.copy(cA).convertSRGBToLinear(); S.fog.near = mz(1.5, a.nb[1], k); S.fog.far = mz(9, a.nb[2], k); uNb.value.set(S.fog.near, S.fog.far, 0);
         uCie.uTop.value.set(a.cielo[0]).convertSRGBToLinear(); uCie.uHor.value.set(a.cielo[1]).convertSRGBToLinear(); uCie.uEst.value = a.es * k; uCie.uLun.value = a.lu * k; uCie.uOsc.value = k * k;
         HEMI.color.set(a.he[0]); HEMI.groundColor.set(a.he[1]); HEMI.intensity = a.he[2] * mz(.25, 1, k); SOL.color.set(a.so[0]); SOL.intensity = a.so[1] * k; SOL.position.copy(posV).add(v3.set(a.so[2], a.so[3], a.so[4]).multiplyScalar(40)); SOL.target.position.copy(posV); SOL.target.updateMatrixWorld();
@@ -512,7 +520,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
         S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); if (m.map) m.map.dispose(); if (m.normalMap) m.normalMap.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
 
     /* ---------- carga: modelos y escenas; mientras llegan no se enseña el mundo ni corre el reloj ---------- */
-    cargaTodo().then(() => { if (fin) return; const ES2 = ORMUNDOS.holidayworld.escenas; ['base', 'mansion', 'cementerio', 'puertas', 'ascensor', 'navidad', 'pascua', 'valentin', 'patricio', 'cosecha', 'fuegos'].forEach(n => { if (op.solo && n !== 'base' && op.solo.indexOf(n) < 0) return; try { if (ES2[n]) ES2[n](CTX); } catch (e) { console.error('HOLIDAY WORLD · escena ' + n, e); } }); try { if (ES2.fin) ES2.fin(CTX); } catch (e) { console.error('HOLIDAY WORLD · fin', e); }
+    cargaTodo().then(() => { if (fin) return; const ES2 = ORMUNDOS.holidayworld.escenas; ['base', 'mansion', 'cementerio', 'puertas', 'ascensor', 'navidad', 'pascua', 'valentin', 'patricio', 'cosecha', 'fuegos', 'dragon'].forEach(n => { if (op.solo && n !== 'base' && op.solo.indexOf(n) < 0) return; try { if (ES2[n]) ES2[n](CTX); } catch (e) { console.error('HOLIDAY WORLD · escena ' + n, e); } }); try { if (ES2.fin) ES2.fin(CTX); } catch (e) { console.error('HOLIDAY WORLD · fin', e); }
       CTX.alReiniciar.push(() => PERG.cierra(true)); Object.keys(Z).forEach(k => cierraHalos(Z[k])); W.visible = true; C.visible = true; listo = true; if (HM) iniViaje(); else reinicia(); if (quiere) ctrl.play(); M.avanza(0, null); ctrl.dispatchEvent(new Event('canplay')); ctrl.dispatchEvent(new Event('durationchange')); }).catch(e => { console.error('HOLIDAY WORLD · carga', e); });
     return M; }
 

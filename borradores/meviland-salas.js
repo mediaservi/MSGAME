@@ -172,8 +172,10 @@ const salasPorTierra = () => J.modo === 0 ? 2 : 3;   /* tres salas encadenadas e
 
 /* ======================= ESCENA ======================= */
 const MU = { g: null, tt: 0, cam: { p: new T.Vector3(0, 1.7, 9), m: new T.Vector3(0, 2, -6) }, cp: new T.Vector3(0, 1.7, 9), cm: new T.Vector3(0, 2, -6), mira: .16, libre: false, upd: null, anim: [], mx: [], luz: [], sel: null, viaje: null };
+/* v52.79 · cristal de torno (liso) para sustituir a los octaedros facetados: misma altura (±r por escala y 2) y anchura que OctahedronGeometry(r) */
+function crGeo(r) { const pf = [[0, 0], [.3, .04], [.38, .5], [.36, 1.1], [.2, 1.55], [.07, 1.82], [0, 1.9]].map(q => new T.Vector2(q[0], q[1])), g = new T.LatheGeometry(pf, 14); g.translate(0, -.95, 0); g.scale(r * .8 / .38, r * 2 / 1.9, r * .8 / .38); return g; }
 function lz(w, h, f, rep) { const tx = lienzo(w, h, f, rep); tx.userData.tmp = true; return tx; }
-function tira(g) { g.traverse(o => { if (o.geometry && !o.geometry.userData.mod) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { ['map', 'emissiveMap', 'alphaMap'].forEach(k => { if (m[k] && m[k].userData && m[k].userData.tmp) m[k].dispose(); }); m.dispose(); }); }); }
+function tira(g) { const COMUN = new Set(Object.values(TEX || {})); g.traverse(o => { if (o.isLight && o.shadow) o.shadow.dispose(); if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose(); if (o.geometry && !o.geometry.userData.mod) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { for (const k in m) { const x = m[k]; if (x && x.isTexture && !COMUN.has(x) && ((x.userData && x.userData.tmp) || (x.image && x.image.tagName === 'CANVAS'))) x.dispose(); } m.dispose(); }); }); }   /* v52.79 · también las texturas de lienzo sin marcar (antes se acumulaban unas 40 por sala) */
 function nuevaEscena(f) {
   if (MU.g) { ESC.remove(MU.g); tira(MU.g); }
   if (MU.limpia) MU.limpia.forEach(f => { try { f(); } catch (e) {} }); MU.limpia = [];   /* v18.63 · lo que una sala deja sonando se apaga al salir */
@@ -411,7 +413,7 @@ function noria(g, x, y, z, r) {
   const pata = cil(.12, .2, y + .4, mm, 8); pata.position.set(-r * .45, -(y) / 2, -.6); pata.rotation.z = -.42; p.add(pata); const pata2 = pata.clone(); pata2.position.x = r * .45; pata2.rotation.z = .42; p.add(pata2);
   p.position.set(x, y, z); g.add(p); anim(dt => { rueda.rotation.z += dt * .12; cab.forEach(c => { c.rotation.z = -rueda.rotation.z; }); }); return p;
 }
-function flotantes(g, n, cols, zona) { for (let i = 0; i < n; i++) { const tipo = ri(4), m = mat(cols[ri(cols.length)], { roughness: .35 }); const o = tipo === 0 ? caja(.6, .6, .6, m) : tipo === 1 ? new T.Mesh(new T.ConeGeometry(.4, .8, 5), m) : tipo === 2 ? new T.Mesh(new T.TorusGeometry(.35, .13, 8, 20), m) : new T.Mesh(new T.OctahedronGeometry(.45), m);
+function flotantes(g, n, cols, zona) { for (let i = 0; i < n; i++) { const tipo = ri(4), m = mat(cols[ri(cols.length)], { roughness: .35 }); const o = tipo === 0 ? new T.Mesh(new T.SphereGeometry(.4, 24, 16), m) : tipo === 1 ? new T.Mesh(new T.ConeGeometry(.4, .8, 28), m) : tipo === 2 ? new T.Mesh(new T.TorusGeometry(.35, .13, 16, 32), m) : new T.Mesh(new T.CapsuleGeometry(.25, .5, 8, 20), m);
   o.position.set(rnd(-zona, zona), rnd(4, 11), rnd(-zona - 10, -6)); g.add(o); const v = new T.Vector3(rnd(-.6, .6), rnd(-.6, .6), rnd(-.6, .6)), y0 = o.position.y, f = rnd(0, 6); anim((dt, tt) => { o.rotation.x += v.x * dt; o.rotation.y += v.y * dt; o.position.y = y0 + Math.sin(tt * .6 + f) * .5; }); } }
 function chispasAmbiente(g, n, col, zona) { const pos = new Float32Array(n * 3), v = []; for (let i = 0; i < n; i++) { pos[i * 3] = rnd(-zona, zona); pos[i * 3 + 1] = rnd(.3, 7); pos[i * 3 + 2] = rnd(-zona - 6, 6); v.push(rnd(.1, .4)); }
   const ge = new T.BufferGeometry(); ge.setAttribute('position', new T.BufferAttribute(pos, 3)); const pm = new T.PointsMaterial({ map: TEX.chispa, size: .32, color: col, transparent: true, depthWrite: false, blending: T.AdditiveBlending }); g.add(new T.Points(ge, pm));
@@ -443,7 +445,7 @@ function ambiente(g, tierra, o) {
     cielo(g, [[0, H3(['#27408f', '#141a52', '#070620'])], [.2, H3(['#5a5fb4', '#3a2a7c', '#160d44'])], [.36, H3(['#c0759c', '#8f3f8a', '#3c1a68'])], [.45, H3(['#f2955a', '#e96b4e', '#92386c'])], [.5, H3(['#ffc56b', '#ffa856', '#e07a4c'])], [.56, H3(['#d98a5a', '#a85a5a', '#5a2a5a'])], [1, H3(['#7a4a4a', '#4a2a4a', '#1a0d2a'])]], h > .3 ? 700 : 0, clamp((h - .3) * 1.6, 0, 1));
     luces(g, { cielo: H3(['#a6a2e6', '#7a6ad0', '#5a4ab0']), suelo: H3(['#8a5f48', '#6a4050', '#3a2440']), sol: H3(['#ffb070', '#ff8f5c', '#9aa6ff']), si: [2.0, 1.45, .8][Math.round(h * 2)], hi: [1.0, .9, .8][Math.round(h * 2)], amb: H3(['#ffd0a8', '#e0a0c0', '#8a7ad8']), ai: .34, env: 'tarde' + ck, dx: tierra === 'castillo' ? -11 : 11, dy: [6.5, 5.5, 12][Math.round(h * 2)], dz: 5 });
     if (h < .9) solBajo(g, tierra === 'castillo' ? -70 : 62, 9 - h * 9, -150, H3(['#ffb060', '#ff7a4a', '#c0486a']), 9);
-    else { const luna = brillo('#fff4d6', 26, .8); luna.material.fog = false; luna.position.set(-58, 62, -140); g.add(luna); const l2 = bola(5.4, matB('#fff8e8', { fog: false }), 32); l2.position.copy(luna.position); g.add(l2); }
+    else { const luna = brillo('#e9dcb8', 26, .5); luna.material.fog = false; luna.position.set(-58, 62, -140); g.add(luna); const l2 = bola(5.4, matB('#e6d9b4', { fog: false }), 32); l2.position.copy(luna.position); g.add(l2); }
     if (tierra === 'plaza') {
       if (!o.radio) suelo(g, txSuelo('adoquin'), 90, '#d8cec8');
       const pl = new T.Mesh(new T.CircleGeometry(o.radio || 17.5, 96), mat('#e2d6d2', { map: txSuelo('plaza'), roughness: .8 })); pl.rotation.x = -Math.PI / 2; pl.position.y = .02; pl.receiveShadow = true; g.add(pl);
@@ -456,12 +458,12 @@ function ambiente(g, tierra, o) {
     luces(g, { cielo: '#9db4ff', suelo: '#3a1a5c', sol: '#c9d6ff', si: 1.3, hi: 1.0, env: 'fantasia', amb: '#7a5cff', ai: .25 });
     suelo(g, txSuelo('fantasia')); ESC.fog = new T.Fog('#2a1258', 18, 80); MU.yaLuz = true;
     chispasAmbiente(g, LITE ? 60 : 160, '#d8c2ff', 14);
-    const luna = brillo('#fff4d6', 16, .9); luna.position.set(18, 26, -70); g.add(luna); const l2 = bola(3.4, matB('#fff8e8', { fog: false }), 32); l2.position.copy(luna.position); g.add(l2);
+    const luna = brillo('#e9dcb8', 16, .55); luna.position.set(18, 26, -70); g.add(luna); const l2 = bola(3.4, matB('#e6d9b4', { fog: false }), 32); l2.position.copy(luna.position); g.add(l2);
   } else if (tierra === 'absurdo') {   /* atardecer imposible: turquesa arriba, mostaza y coral abajo */
     cielo(g, [[0, '#10306e'], [.22, '#16639a'], [.38, '#27a59a'], [.46, '#e8b043'], [.5, '#ff8455'], [.56, '#b8457a'], [1, '#5a2060']]);
     luces(g, { cielo: '#7ad0d8', suelo: '#8a3a78', sol: '#ffb86a', si: 1.85, hi: .95, amb: '#ffd0a0', ai: .2, env: 'absurdo2', dx: -9, dy: 7, dz: -3 });
     solBajo(g, -46, 7, -150, '#ff9a4a', 8);
-    suelo(g, txSuelo('absurdo'), 70, '#c4bab6'); ESC.fog = new T.Fog('#d98562', 38, 125);
+    suelo(g, txSuelo('absurdo'), 70, '#c4bab6'); ESC.fog = new T.Fog('#d98562', 24, 80);
     flotantes(g, LITE ? 8 : 18, ['#e0409f', '#e8b22a', '#2f78e0', '#2fb85a', '#f07a2c'], 18);
   } else if (tierra === 'golosinas') {   /* atardecer de fresa y naranja */
     cielo(g, [[0, '#5a2f8f'], [.2, '#a8479c'], [.36, '#e85f8f'], [.45, '#ff8f6f'], [.5, '#ffc070'], [.56, '#d0707a'], [1, '#7a3a5a']]);
@@ -478,8 +480,8 @@ function ambiente(g, tierra, o) {
 /* decorado de fondo propio de cada tierra (lejos, para no tapar las pruebas) */
 function fondoTierra(g, tierra, z0) {
   z0 = z0 || -16;
-  if (tierra === 'fantasia') { for (let i = 0; i < 6; i++) { const isla = new T.Group(); const roca = new T.Mesh(new T.ConeGeometry(rnd(1.4, 2.6), rnd(2.5, 4), 7), mat('#5a3a8a', { roughness: .9, flatShading: true })); roca.rotation.x = Math.PI; isla.add(roca); const top = cil(1.6, 1.6, .3, mat('#8f6bd6', { roughness: .8 }), 7); top.position.y = 1.3; isla.add(top);
-    const cr = new T.Mesh(new T.OctahedronGeometry(.5), mat('#d9b3ff', { emissive: '#b07bff', emissiveIntensity: .8, roughness: .1 })); cr.scale.y = 2; cr.position.y = 2.2; isla.add(cr); isla.position.set((i % 2 ? 1 : -1) * rnd(9, 20), rnd(5, 12), z0 - rnd(4, 26)); g.add(isla); const y0 = isla.position.y, f = rnd(0, 6); anim((dt, tt) => { isla.position.y = y0 + Math.sin(tt * .5 + f) * .6; cr.rotation.y += dt; }); } }
+  if (tierra === 'fantasia') { for (let i = 0; i < 6; i++) { const isla = new T.Group(); const roca = new T.Mesh(new T.ConeGeometry(rnd(1.4, 2.6), rnd(2.5, 4), 7), mat('#5a3a8a', { roughness: .9 })); roca.rotation.x = Math.PI; isla.add(roca); const top = cil(1.6, 1.6, .3, mat('#8f6bd6', { roughness: .8 }), 7); top.position.y = 1.3; isla.add(top);
+    const cr = new T.Mesh(crGeo(.5), mat('#d9b3ff', { emissive: '#b07bff', emissiveIntensity: .8, roughness: .1 })); cr.scale.y = 2; cr.position.y = 2.2; isla.add(cr); isla.position.set((i % 2 ? 1 : -1) * rnd(9, 20), rnd(5, 12), z0 - rnd(4, 26)); g.add(isla); const y0 = isla.position.y, f = rnd(0, 6); anim((dt, tt) => { isla.position.y = y0 + Math.sin(tt * .5 + f) * .6; cr.rotation.y += dt; }); } }
   if (tierra === 'golosinas') { const cs = [['#ff4f9a', '#ffffff'], ['#ffd23f', '#ff5f3c'], ['#5fb8ff', '#ffffff'], ['#b07bff', '#ffe6ff']]; for (let i = 0; i < 9; i++) { const x = (i % 2 ? 1 : -1) * rnd(8, 22), z = z0 - rnd(0, 18); if (i % 3 === 2) arbolAlgodon(g, x, z, rnd(1.2, 2), ['#ffb3dc', '#c9b3ff', '#b3f0ff'][ri(3)]); else if (i % 3 === 1) baston(g, x, z, rnd(3, 5), rnd(0, 6)); else { const c = cs[ri(4)]; piruleta(g, x, z, rnd(3, 5.5), c[0], c[1]); } } }
   if (tierra === 'feria') { noria(g, -16, 9, z0 - 14, 7.5); if (MOD.portal) { const cj = pon(g, 'portal', 10, 6, 0, z0 - 11, { ry: -.2, tinte: '#d9c9bc' }); const hz = brillo('#ffd27a', 9, .3); hz.position.set(0, 3, 1.5); cj.add(hz); }   /* el castillo de juguete de la feria (la primera puerta del parque) */ carpa(g, 15, z0 - 6, 1.6, '#ff3b4f'); carpa(g, 22, z0 - 16, 1.3, '#3b8cff'); carpa(g, -24, z0 - 4, 1.2, '#a65cff');
     guirnalda(g, new T.Vector3(-14, 6, z0 + 2), new T.Vector3(14, 6, z0 + 2), 26, ['#ffd23f', '#ff4fb4', '#56d7ff', '#ffffff'], 1.2); for (let i = 0; i < 5; i++) { const fa = new T.SpotLight(['#ff4fb4', '#56d7ff', '#ffd23f'][i % 3], 3, 60, .18, .6); fa.position.set(-20 + i * 10, 0, z0 - 20); fa.target.position.set(-20 + i * 10 + rnd(-6, 6), 40, z0 - 30); g.add(fa); g.add(fa.target); const f = rnd(0, 6), tg = fa.target; anim((dt, tt) => { tg.position.x = -20 + i * 10 + Math.sin(tt * .5 + f) * 12; }); } }
@@ -637,7 +639,7 @@ function bandada(g, n, y, z) {
 /* la ardilla roja de WONDERWALK: corretea por el suelo a saltitos, se sienta un momento y sigue */
 function ardilla(g, zona) {
   if (!TEX.ardilla) { TEX.ardilla = new T.TextureLoader().load('../juegos/diana/ardilla-anim.webp?v=18.33'); TEX.ardilla.encoding = T.sRGBEncoding; }
-  const tx = TEX.ardilla.clone(); tx.needsUpdate = true; tx.repeat.set(.1, 1); const al = .62, m = new T.Mesh(new T.PlaneGeometry(al * 262 / 220, al), new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .35, side: T.DoubleSide })); g.add(m);
+  const tx = TEX.ardilla.clone(); tx.userData.tmp = true; tx.needsUpdate = true; tx.repeat.set(.1, 1); const al = .62, m = new T.Mesh(new T.PlaneGeometry(al * 262 / 220, al), new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .35, side: T.DoubleSide })); g.add(m);
   const som = new T.Mesh(new T.CircleGeometry(.28, 16), new T.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: .3, depthWrite: false })); som.rotation.x = -Math.PI / 2; g.add(som);
   const P0 = new T.Vector3(), P1 = new T.Vector3(); let k = 1, espera = rnd(1, 3), dur = 1, sent = true; const yo = cuerpo(() => m.position, .25), nuevoDestino = () => { P0.copy(m.position); P0.y = 0; for (let n = 0; n < 14; n++) { P1.set(rnd(zona[0], zona[1]), 0, rnd(zona[2], zona[3])); if (libre(P0, P1, .3, yo)) { dur = Math.max(.6, P0.distanceTo(P1) / 3.4); k = 0; sent = false; return; } } espera = rnd(.8, 1.6); };   /* v18.51 · salta solo por caminos despejados */
   m.position.set(rnd(zona[0], zona[1]), al / 2, rnd(zona[2], zona[3])); apartado(m.position, .3, yo); P1.copy(m.position);
@@ -683,7 +685,7 @@ function puertaMundo(k, an, al) {
     const geo = new T.ExtrudeGeometry(sh, { depth: .14, bevelEnabled: false, curveSegments: 10 }), uv = geo.attributes.uv, pp = geo.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, sg > 0 ? 1 + pp.getX(i) / (an / 2) : -pp.getX(i) / (an / 2), pp.getY(i) / al);   /* la bisagra, en u = 0 */
     const h = new T.Mesh(geo, mat('#e6dcd4', { map: txHoja(k, false), roughness: .7 })); if (sg > 0) { h.material.map = txHoja(k, false).clone(); h.material.map.needsUpdate = true; } h.castShadow = true; piv.add(h); return piv; });
   /* clave del arco con una gema del color del mundo */
-  const gema = new T.Mesh(new T.OctahedronGeometry(.22), new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0, roughness: .15, metalness: .2 })); gema.scale.y = 1.4; gema.position.set(0, al + .32, .56); G.add(gema); prende(kk => { gema.material.emissiveIntensity = kk * 1.6; }, 1.2);
+  const gema = new T.Mesh(crGeo(.22), new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0, roughness: .15, metalness: .2 })); gema.scale.y = 1.4; gema.position.set(0, al + .32, .56); G.add(gema); prende(kk => { gema.material.emissiveIntensity = kk * 1.6; }, 1.2);
   G.userData.hojas = hojas; G.userData.an = an; G.userData.al = al; G.userData.abre = 0; anim(dt => { const a = G.userData.abre, h0 = hojas[0].rotation.y, dst = a * 1.25; if (Math.abs(-h0 - dst) > .001) { const v = lerp(-h0, dst, Math.min(1, dt * 4)); hojas[0].rotation.y = -v; hojas[1].rotation.y = v; } });
   return G;
 }
@@ -728,6 +730,30 @@ function puertaGrande() {
   G.userData.abre = 0; anim(dt => { const v = lerp(-hojas[0].rotation.y, G.userData.abre * 1.3, Math.min(1, dt * 1.6)); hojas[0].rotation.y = -v; hojas[1].rotation.y = v; }); G.userData.al = al; G.userData.an = an; return G;
 }
 
+/* v53.19 · rendimiento: las piezas fijas de la escena que comparten material se funden en una sola malla (la plaza pasa de unas 650 llamadas de dibujo a muchas menos).
+   Solo se funde lo que no se mueve entre dos fotogramas separados, no es seleccionable (sin userData en sí ni en sus padres), no es piel ni sprite. */
+/* v53.35 · firma del material: dos mallas con el mismo aspecto (aunque sean materiales distintos) se funden juntas; si la firma cambia entre las dos fotos (animación), no se toca */
+function firmaMat(m) { return [m.type, m.color && m.color.getHex(), m.emissive && m.emissive.getHex(), m.emissiveIntensity, m.map && m.map.uuid, m.roughness, m.metalness, m.opacity, m.transparent ? 1 : 0, m.side, m.flatShading ? 1 : 0, m.vertexColors ? 1 : 0, m.alphaTest, m.fog === false ? 0 : 1, m.depthWrite ? 1 : 0, m.envMapIntensity, m.userData && m.userData.tmp ? 1 : 0].join('/'); }
+function fusionaEstatico(g) {
+  const cand = () => { const L = []; g.updateMatrixWorld(true); g.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || !o.visible || Array.isArray(o.material) || !o.geometry || !o.geometry.attributes.position || !o.geometry.attributes.normal) return; if (o.material.transparent && o.material.depthWrite === false) return; let a = o; while (a && a !== g) { if (a.userData && Object.keys(a.userData).filter(k => k !== 'mod' && k !== 'x' && k !== 'name').length) return; if (!a.visible) return; a = a.parent; } L.push(o); }); return L; };
+  setTimeout(() => {
+    if (MU.g !== g) return; const A = cand(), snap = new Map(A.map(o => [o, o.matrixWorld.elements.slice()])), sig0 = new Map(A.map(o => [o, firmaMat(o.material)]));
+    setTimeout(() => {
+      if (MU.g !== g) return; g.updateMatrixWorld(true); const grupos = new Map(); let n0 = 0;
+      A.forEach(o => { if (!o.parent) return; const e = o.matrixWorld.elements, s0 = snap.get(o); for (let i = 0; i < 16; i++) if (Math.abs(e[i] - s0[i]) > 1e-5) return; const fm = firmaMat(o.material); if (fm !== sig0.get(o)) return; const k = fm + '|' + (o.geometry.attributes.uv ? 1 : 0) + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + '|' + o.renderOrder; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(o); });
+      const inv = new T.Matrix4().copy(g.matrixWorld).invert(), M = new T.Matrix4(), NM = new T.Matrix3(), v = new T.Vector3();
+      grupos.forEach(L => { if (L.length < 3) return; let nv = 0, ni = 0; L.forEach(o => { nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count; }); if (nv > 4000000) return;
+        const uv = !!L[0].geometry.attributes.uv, P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), U = uv ? new Float32Array(nv * 2) : null, I = new Uint32Array(ni); let vo = 0, io = 0;
+        L.forEach(o => { const ge = o.geometry, pa = ge.attributes.position, na = ge.attributes.normal, ua = ge.attributes.uv; M.multiplyMatrices(inv, o.matrixWorld); NM.getNormalMatrix(M);
+          for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(M); P[(vo + i) * 3] = v.x; P[(vo + i) * 3 + 1] = v.y; P[(vo + i) * 3 + 2] = v.z; v.fromBufferAttribute(na, i).applyMatrix3(NM).normalize(); N[(vo + i) * 3] = v.x; N[(vo + i) * 3 + 1] = v.y; N[(vo + i) * 3 + 2] = v.z; if (U) { U[(vo + i) * 2] = ua ? ua.getX(i) : 0; U[(vo + i) * 2 + 1] = ua ? ua.getY(i) : 0; } }
+          if (ge.index) for (let i = 0; i < ge.index.count; i++) I[io++] = ge.index.getX(i) + vo; else for (let i = 0; i < pa.count; i++) I[io++] = vo + i; vo += pa.count; });
+        const G = new T.BufferGeometry(); G.setAttribute('position', new T.BufferAttribute(P, 3)); G.setAttribute('normal', new T.BufferAttribute(N, 3)); if (U) G.setAttribute('uv', new T.BufferAttribute(U, 2)); G.setIndex(new T.BufferAttribute(I, 1)); G.computeBoundingSphere();
+        const m = new T.Mesh(G, L[0].material); m.castShadow = L[0].castShadow; m.receiveShadow = L[0].receiveShadow; m.renderOrder = L[0].renderOrder; g.add(m); n0 += L.length;
+        L.forEach(o => { o.parent.remove(o); if (o.geometry && !o.geometry.userData.mod) o.geometry.dispose(); }); });
+      MU.fusion = n0;
+    }, 900);
+  }, 1600);
+}
 function plaza(op) {
   op = op || {};
   nuevaEscena(g => {
@@ -771,6 +797,7 @@ function plaza(op) {
     if (MU.hora < .9) { bandada(g, 7, 30, -90); bandada(g, 5, 38, -120); }
     ardilla(g, [-9, 9, -8, 3.5]); if (window.paseantes && !op.sinGente) { paseantes(g); guardia(g, PZ); }
     if (window.montsoriu) montsoriu(g, { x: 0, y: -5, z: PZ - 100, s: 1.9, fz: .6, arboles: LITE ? 60 : 150 });   /* tras el portón, el Castillo de las Estrellas en su cerro */
+    fusionaEstatico(g);
   });
 }
 function llenaSlot(i, ya) {
@@ -848,11 +875,11 @@ Object.assign(TX.es, { mv_mitad: '¡Vamos por la mitad!', mv_prisa: '¡Diez segu
 Object.assign(TX.en, { mv_mitad: 'Halfway there!', mv_prisa: 'Ten seconds!', mv_fallo: ['Come on, again!', 'So close!', 'You can do it!'], mv_racha: 'What a streak!' });
 Object.assign(TX.ca, { mv_mitad: 'Ja anem per la meitat!', mv_prisa: 'Deu segons!', mv_fallo: ['Ànim, un altre cop!', 'Quasi!', 'Tu pots!'], mv_racha: 'Quina ratxa!' });
 let MV_CD = 0;
-function mevivaDi(clave, gest) { if (MV_CD > performance.now()) return; MV_CD = performance.now() + 2600; const v = tA(clave); grito(Array.isArray(v) ? v[ri(v.length)] : v, 1100); if (gest) meviGesto(gest); }
+function mevivaDi(clave, gest) { if (BOT || DEMO || MV_CD > performance.now()) return false; MV_CD = performance.now() + 2600; const v = tA(clave); grito(trd(Array.isArray(v) ? v[ri(v.length)] : v), 1100); if (gest) meviGesto(gest); return true; }
 function mevivaPaso(S, left) {
   if (BOT || DEMO) return; const f = S.ctx.prog / S.ctx.meta;
-  if (!S.mv_m && f >= .5 && f < 1) { S.mv_m = true; mevivaDi('mv_mitad', 'saluda'); }
-  if (!S.mv_p && left <= 10 && left > 0 && f < 1) { S.mv_p = true; MV_CD = 0; mevivaDi('mv_prisa', 'invita'); }
+  if (!S.mv_m && f >= .5 && f < 1) { S.mv_m = mevivaDi('mv_mitad', 'saluda'); }
+  if (!S.mv_p && left <= 10 && left > 0 && f < 1) { MV_CD = 0; S.mv_p = mevivaDi('mv_prisa', 'invita'); }
 }
 function decoraSala(g, id) {
   if (id === 'rio' || id === 'galletas') {
@@ -866,9 +893,27 @@ function decoraSala(g, id) {
       c.position.set(x, 0, z); c.rotation.y = i ? -.5 : .5; g.add(c); const b = brillo('#ffe0a0', 2.2, .7); b.position.set(x, 1.3, z + (i ? -.4 : .4) + 1.6); g.add(b); });
     chispasAmbiente(g, LITE ? 30 : 90, '#ffd0f0', 14);
   }
+  if (id === 'lavadora' || id === 'sopa' || id === 'nevera' && false) {
+    const vig = new T.Mesh(new T.RingGeometry(13, 70, 64), new T.MeshBasicMaterial({ color: '#3a0f34', transparent: true, opacity: .42, depthWrite: false })); vig.rotation.x = -Math.PI / 2; vig.position.y = .03; g.add(vig);   /* el damero deja de repetirse hasta el horizonte */
+    const lc = new T.PointLight('#ffe2b8', 1.1, 26); lc.position.set(0, 7, 4); g.add(lc); chispasAmbiente(g, LITE ? 30 : 70, '#fff2c8', 12);
+  }
+  if (id === 'nevera') {
+    const fr = ['#e8412f', '#ff9a1f', '#7cd13b', '#f5d84a', '#b4306e'];
+    for (let i = 0; i < 16; i++) { const x = -12 + (i % 8) * 3.4 + rnd(-.4, .4), y = i < 8 ? 1.4 : 5.2, c = fr[i % 5], esfera = i % 3 !== 0, o = esfera ? new T.Mesh(new T.SphereGeometry(rnd(.7, 1.1), 24, 16), mat(c, { roughness: .35 })) : new T.Mesh(new T.CylinderGeometry(.6, .6, rnd(1.4, 2.2), 28), mat('#dfeeff', { roughness: .12, metalness: .1, transparent: true, opacity: .8 })); o.position.set(x, y + (esfera ? .8 : 1), -13 - rnd(0, 1.5)); g.add(o); }
+    [1.4, 5.2].forEach(y => { const b = new T.Mesh(new T.BoxGeometry(30, .18, 4), mat('#bfe6ff', { roughness: .1, transparent: true, opacity: .55 })); b.position.set(0, y, -13.6); g.add(b); });
+    const l = new T.PointLight('#bfe6ff', 1.3, 30); l.position.set(0, 8, -2); g.add(l); chispasAmbiente(g, LITE ? 40 : 120, '#ffffff', 12);
+  }
+  if (id === 'biblioteca') {
+    const al = new T.Mesh(new T.CircleGeometry(7, 48), mat('#7a2a4a', { roughness: .85 })); al.rotation.x = -Math.PI / 2; al.position.set(0, .03, -1); g.add(al);
+    const bo = new T.Mesh(new T.RingGeometry(6.3, 7, 48), mat('#e2a92e', { metalness: .6, roughness: .35 })); bo.rotation.x = -Math.PI / 2; bo.position.set(0, .04, -1); g.add(bo);
+    chispasAmbiente(g, LITE ? 30 : 80, '#ffe6a8', 10);
+  }
   if (id === 'montana') {
-    let t0 = .8; const cols = [['#ffd23f', '#fff6c8'], ['#ff4fb4', '#ffd0f0'], ['#5fd6ff', '#d8f6ff'], ['#7dff9a', '#e0ffe8']];
-    anim(dt => { t0 -= dt; if (t0 > 0) return; t0 = rnd(1.1, 2.2); const c = cols[ri(4)], pos = new T.Vector3(rnd(-26, 26), rnd(20, 30), -rnd(34, 48)); chispas(pos, LITE ? 22 : 46, c, { vel: 9, tam: .7 }); const b = brillo(c[0], 9, .9); b.position.copy(pos); g.add(b); let k = 1; const f = anim(d => { k -= d * 1.4; b.material.opacity = Math.max(0, k) * .9; if (k <= 0) { g.remove(b); } }); });
+    let t0 = .8; const cols = [['#ffd23f', '#fff6c8'], ['#ff4fb4', '#ffd0f0'], ['#5fd6ff', '#d8f6ff'], ['#7dff9a', '#e0ffe8']], act = [];
+    const mat1 = new T.SpriteMaterial({ map: TEX.chispa, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false });   /* un solo material y un solo animador para todos los fuegos */
+    anim(dt => { for (let k = act.length - 1; k >= 0; k--) { const f = act[k]; f.v -= dt * 1.4; f.s.material.opacity = Math.max(0, f.v) * .9; if (f.v <= 0) { g.remove(f.s); f.s.material.dispose(); act.splice(k, 1); } }
+      t0 -= dt; if (t0 > 0) return; t0 = rnd(1.1, 2.2); const c = cols[ri(4)], pos = new T.Vector3(rnd(-26, 26), rnd(20, 30), -rnd(34, 48)); chispas(pos, LITE ? 22 : 46, c, { vel: 9, tam: .7 });
+      const m = mat1.clone(); m.color.set(c[0]); const b = new T.Sprite(m); b.scale.set(9, 9, 1); b.position.copy(pos); g.add(b); act.push({ s: b, v: 1 }); });
   }
 }
 function sala(id) {
@@ -905,7 +950,7 @@ function pasoSala(dt) {
 }
 function finSala(ok) {
   const S = J.sala, resto = Math.max(0, S.dur - S.t); S.fase = 'fin'; S.t = 0; retiAnillo(0); J.salasN++; S.r.fin && S.r.fin(ok); if (S.patoObj) { MU.g.remove(S.patoObj); S.patoObj = null; }
-  if (ok) { J.salasOk++; (J.okIds = J.okIds || []).push(S.ctx.id); const extra = Math.round(resto * 10); grito(t('superado'), 1500); fx('victoria'); confeti(new T.Vector3(0, 3, -3), LITE ? 40 : 90); meviGesto('salta'); suma(300 + J.modo * 100 + extra); di(t('salaOk')); }
+  if (ok) { J.salasOk++; (J.okIds = J.okIds || []).push(S.ctx.id); if (guardaPegatina(S.ctx.id)) setTimeout(() => { if (J.fase === 'sala' || J.fase === 'plaza') grito(t('albGana'), 1500); }, 1700); const extra = Math.round(resto * 10); grito(t('superado'), 1500); fx('victoria'); confeti(new T.Vector3(0, 3, -3), LITE ? 40 : 90); meviGesto('salta'); suma(300 + J.modo * 100 + extra); di(t('salaOk')); }
   else { grito(t('tiempo'), 1300); fx('fallo'); meviGesto('invita'); suma(Math.round(S.ctx.prog / S.ctx.meta * 200)); di(t('salaCasi')); }
   crono(null);
 }
@@ -1039,7 +1084,7 @@ SALAS.nevera = { dur: [55, 50, 45], sinFondo: true, crea(ctx) {
 /* ---------- ABSURDO · La Lavadora Cósmica ---------- */
 SALAS.lavadora = { dur: [50, 45, 42], crea(ctx) {
   const g = ctx.g; ctx.meta = [10, 12, 14][ctx.modo]; MU.cam.p.set(0, 3.9, 5.6); MU.cam.m.set(0, 4.1, -6); MEVI.ax = -.66; const FAC = ctx.modo === 0;   /* v18.59 · Mevi a la izquierda: a la derecha tapaba al Señor Brócoli */
-  const cuerpo = caja(8.4, 9.2, 2.4, mat('#f6f9ff', { roughness: .3, metalness: .05 })); cuerpo.position.set(0, 4.75, -7.4);   /* v18.59 · apoyada en sus patas, con la puerta a media altura (antes la puerta se clavaba en el suelo) */
+  const cuerpo = caja(8.4, 9.2, 2.4, mat('#eef4ff', { roughness: .16, metalness: .4 })); cuerpo.position.set(0, 4.75, -7.4);   /* v18.59 · apoyada en sus patas, con la puerta a media altura (antes la puerta se clavaba en el suelo) */
   [-3.6, 3.6].forEach(x => { const pata = cil(.32, .4, .15, mat('#3a3f4a', { roughness: .6 }), 16); pata.position.set(x, .075, -6.6); g.add(pata); }); sombra(cuerpo); g.add(cuerpo);
   const panel = caja(8.4, 1.1, .3, mat('#c9d6ff', { roughness: .4 })); panel.position.set(0, 8.55, -6.1); g.add(panel); for (let i = 0; i < 5; i++) { const bt = cil(.22, .22, .2, mat(['#ff5fc8', '#ffd23f', '#3b8cff', '#35d46a', '#ff8a3c'][i], { emissive: ['#ff5fc8', '#ffd23f', '#3b8cff', '#35d46a', '#ff8a3c'][i], emissiveIntensity: .4 }), 16); bt.rotation.x = Math.PI / 2; bt.position.set(-2.8 + i * 1.4, 8.55, -5.9); g.add(bt); }
   const C0 = new T.Vector3(0, 4.05, -6); const aro = new T.Mesh(new T.TorusGeometry(2.9, .38, 16, 64), mat('#d8e0ea', { metalness: .85, roughness: .2 })); aro.position.copy(C0); aro.position.z += .1; g.add(aro);
@@ -1288,52 +1333,88 @@ function final() {
     setTimeout(() => { if (J.fase !== 'final') return; panelFin(tipo); }, BOT ? 1500 : tipo === 'bola' ? 15000 : 11500);
   }, '#ffe9a8');
 }
-/* v52.79 · álbum de pegatinas: cada prueba superada da la pegatina de su sala; se guardan en este aparato y se ven en la pantalla final (las nuevas, marcadas) */
-Object.assign(TX.es, { alb: 'ÁLBUM DE MEVI', albNueva: 'NUEVA' });
-Object.assign(TX.en, { alb: "MEVI'S ALBUM", albNueva: 'NEW' });
-Object.assign(TX.ca, { alb: 'ÀLBUM DE MEVI', albNueva: 'NOVA' });
-function albumPegatinas() {
-  const KA = 'MSGAME_MEVILAND_ALBUM'; let A = []; try { A = JSON.parse(localStorage.getItem(KA) || '[]') || []; } catch (e) {} if (!Array.isArray(A)) A = [];
-  const nuevas = []; if (!BOT) (J.okIds || []).forEach(id => { if (A.indexOf(id) < 0) { A.push(id); nuevas.push(id); } }); try { if (!BOT) localStorage.setItem(KA, JSON.stringify(A)); } catch (e) {}
-  const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let h = '<div id="album" style="margin:.6em auto 0;box-sizing:border-box;width:min(94%,36em);max-width:100%;overflow:hidden;font-size:clamp(8px,1.9vmin,14px)"><div style="font:700 1.05em/1 Barlow Condensed,sans-serif;letter-spacing:.12em;color:#ffd76a;margin-bottom:.4em">' + esc(t('alb')) + ' · ' + A.length + ' / 12</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.35em">';
-  ORDEN_T.forEach(k => TIERRAS[k].salas.forEach(id => { const tiene = A.indexOf(id) >= 0, nu = nuevas.indexOf(id) >= 0, col = TIERRAS[k].col;
-    h += '<div style="position:relative;padding:.35em .25em;border-radius:.5em;text-align:center;font:600 .95em/1.15 Barlow Condensed,sans-serif;min-height:2.3em;display:flex;align-items:center;justify-content:center;' + (tiene ? 'background:' + col + ';color:#1a0d33;box-shadow:0 0 .6em ' + col + '88;transform:rotate(' + ((id.length % 5) - 2) + 'deg)' : 'background:#ffffff14;color:#ffffff55;border:1px dashed #ffffff33') + '">' + (tiene ? esc(t('s_' + id)) : '?') + (nu ? '<span style="position:absolute;top:-.55em;right:-.2em;background:#ff4fb4;color:#fff;border-radius:.6em;padding:0 .4em;font-size:.85em">' + esc(t('albNueva')) + '</span>' : '') + '</div>'; }));
-  h += '</div></div>'; const o = $('album'); if (o) o.remove(); $('fDl').insertAdjacentHTML('afterend', h);
+/* v52.79 · álbum de pegatinas: cada prueba superada da la pegatina de su sala EN ESE MOMENTO (se guarda en este aparato), se ve en la pantalla final y desde el menú y la pausa */
+Object.assign(TX.es, { alb: 'ÁLBUM DE MEVI', albNueva: 'NUEVA', albGana: '¡Pegatina nueva!', albBtn: 'Álbum', albDe: 'Álbum', albFalta: 'Te falta' });
+Object.assign(TX.en, { alb: "MEVI'S ALBUM", albNueva: 'NEW', albGana: 'New sticker!', albBtn: 'Album', albDe: 'Album', albFalta: 'Missing' });
+Object.assign(TX.ca, { alb: 'ÀLBUM DE MEVI', albNueva: 'NOVA', albGana: 'Enganxina nova!', albBtn: 'Àlbum', albDe: 'Àlbum', albFalta: 'Et falta' });
+const SALAS_ALB = () => ORDEN_T.reduce((a, k) => a.concat(TIERRAS[k].salas), []);
+const SIN_GUARDAR = () => BOT || DEMO || /[?&]ver=/.test(location.search);
+function leeAlbum() { let A = []; try { A = JSON.parse(localStorage.getItem('MSGAME_MEVILAND_ALBUM') || '[]'); } catch (e) {} if (!Array.isArray(A)) A = []; const ok = SALAS_ALB(); return A.filter((id, i) => typeof id === 'string' && ok.indexOf(id) >= 0 && A.indexOf(id) === i); }
+function guardaPegatina(id) { if (SIN_GUARDAR()) return false; const A = leeAlbum(); if (A.indexOf(id) >= 0) return false; A.push(id); try { localStorage.setItem('MSGAME_MEVILAND_ALBUM', JSON.stringify(A)); } catch (e) {} (J.nuevasPeg = J.nuevasPeg || []).push(id); return true; }
+const escH = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ESTRELLA = '20,2 25,14 38,15 28,24 31,37 20,30 9,37 12,24 2,15 15,14';
+/* v53.35 · una pegatina ilustrada por sala (insignia redonda del color de la tierra + dibujo en blanco/oro) */
+const PEG_ICO = {
+  biblioteca: '<path d="M9 12h9c2 0 3 1 3 3v14c0-2-1-3-3-3H9z M31 12h-9c-2 0-3 1-3 3v14c0-2 1-3 3-3h9z" fill="#fff" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 15v14" stroke="#3a2a00" stroke-width="1.4"/><path d="M26 7l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L23 9.3l2-.3z" fill="#ffd76a"/>',
+  cristales: '<path d="M20 5l9 11-9 19-9-19z" fill="#bff3ff" stroke="#0b3a5a" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 16h18M20 5l-4 11 4 19 4-19z" fill="none" stroke="#0b3a5a" stroke-width="1.2" stroke-linejoin="round"/><path d="M31 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#ffd76a"/>',
+  espejos: '<ellipse cx="20" cy="17" rx="9" ry="11" fill="#e6f7ff" stroke="#ffd76a" stroke-width="3"/><path d="M15 12q2-3 6-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 28v7M15 35h10" stroke="#ffd76a" stroke-width="3" stroke-linecap="round"/>',
+  nevera: '<rect x="11" y="6" width="18" height="29" rx="3" fill="#e9fbff" stroke="#0b3a5a" stroke-width="1.6"/><path d="M11 17h18" stroke="#0b3a5a" stroke-width="1.4"/><path d="M14 11v3M14 22v6" stroke="#0b3a5a" stroke-width="2" stroke-linecap="round"/><path d="M33 9l-1.5 3M35 14l-3 .5M30 6l2 2" stroke="#bff3ff" stroke-width="1.6" stroke-linecap="round"/>',
+  lavadora: '<rect x="8" y="6" width="24" height="29" rx="3" fill="#f2f6ff" stroke="#27407a" stroke-width="1.6"/><circle cx="20" cy="23" r="8" fill="#9fd4ff" stroke="#27407a" stroke-width="1.8"/><path d="M15 23q2.5-3 5 0t5 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="13" cy="11" r="1.5" fill="#ff4fb4"/><circle cx="18" cy="11" r="1.5" fill="#27407a"/>',
+  sopa: '<path d="M7 18h26a13 13 0 0 1-26 0z" fill="#ffb347" stroke="#7a3b00" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 14q-2-3 0-6M20 14q-2-3 0-6M26 14q-2-3 0-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><text x="20" y="28" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="sans-serif">AB</text>',
+  caramelos: '<circle cx="20" cy="20" r="8" fill="#ff7ac6" stroke="#7a1850" stroke-width="1.6"/><path d="M14 17q6-5 12 0M14 23q6 5 12 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 20L5 14v12zM28 20l7-6v12z" fill="#ffd76a" stroke="#7a1850" stroke-width="1.4" stroke-linejoin="round"/>',
+  rio: '<path d="M4 15q4-4 8 0t8 0 8 0 8 0M4 22q4-4 8 0t8 0 8 0 8 0M4 29q4-4 8 0t8 0 8 0 8 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="9" r="3" fill="#ffd76a"/>',
+  galletas: '<circle cx="20" cy="20" r="14" fill="#e6a860" stroke="#7a4310" stroke-width="1.8"/><circle cx="14" cy="15" r="2.3" fill="#4b2808"/><circle cx="25" cy="14" r="2.3" fill="#4b2808"/><circle cx="16" cy="25" r="2.3" fill="#4b2808"/><circle cx="26" cy="24" r="2.3" fill="#4b2808"/><circle cx="21" cy="20" r="1.6" fill="#4b2808"/>',
+  montana: '<path d="M4 33l9-17 5 8 4-6 14 15z" fill="#fff" stroke="#6a1a1a" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 33h32" stroke="#6a1a1a" stroke-width="1.6"/><path d="M9 11l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#ffd76a"/><path d="M30 6l.8 2.4 2.4.8-2.4.8L30 12.4l-.8-2.4-2.4-.8 2.4-.8z" fill="#ff4fb4"/>',
+  carrusel: '<path d="M6 15L20 5l14 10z" fill="#ff4fb4" stroke="#6a1a4a" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 15v17M20 15v17M28 15v17" stroke="#ffd76a" stroke-width="2.4" stroke-linecap="round"/><path d="M5 33h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  tiro: '<circle cx="20" cy="20" r="14" fill="#fff" stroke="#6a1a1a" stroke-width="1.6"/><circle cx="20" cy="20" r="9.5" fill="#ff4f4f"/><circle cx="20" cy="20" r="5" fill="#fff"/><circle cx="20" cy="20" r="2" fill="#ff4f4f"/><path d="M20 20L33 7M30 5l5 0 0 5" stroke="#3a2a00" stroke-width="2" stroke-linecap="round" fill="none"/>'
+};
+function icoPeg(id, col) { return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="' + col + '" stroke="#fff" stroke-width="2"/>' + (PEG_ICO[id] ? '<g transform="translate(5 5) scale(.75)">' + PEG_ICO[id] + '</g>' : '<polygon points="' + ESTRELLA + '" fill="#fff"/>') + '</svg>'; }
+function pintaAlbum(cont, nuevas) {
+  const A = leeAlbum(), todas = SALAS_ALB(); nuevas = nuevas || [];
+  let h = '<div class="albT">' + escH(t('alb')) + ' · ' + A.length + ' / ' + todas.length + '</div><ul class="albG" aria-label="' + escH(t('alb') + ' ' + A.length + ' / ' + todas.length) + '">';
+  ORDEN_T.forEach(k => TIERRAS[k].salas.forEach(id => { const tiene = A.indexOf(id) >= 0, nu = nuevas.indexOf(id) >= 0, col = TIERRAS[k].col, rot = (id.length % 5) - 2;
+    h += '<li class="' + (tiene ? 'si' : 'no') + (nu ? ' nu' : '') + '" style="--c:' + col + ';--r:' + rot + 'deg" aria-label="' + escH(tiene ? t('s_' + id) : t('albFalta') + ': ' + t('s_' + id)) + '">'
+      + (tiene ? icoPeg(id, col) + '<span>' + escH(t('s_' + id)) + '</span>' + (nu ? '<b>' + escH(t('albNueva')) + '</b>' : '')
+        : '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><text x="20" y="26" text-anchor="middle" font-size="16" fill="#fff" fill-opacity=".8">?</text></svg><span>' + escH(t('s_' + id)) + '</span>') + '</li>'; }));
+  cont.innerHTML = h + '</ul>';
 }
+function albumPegatinas() { const o = $('album'); if (o) o.remove(); $('fDl').insertAdjacentHTML('afterend', '<div id="album" class="albBox"></div>'); pintaAlbum($('album'), J.nuevasPeg || []); }
+function abreAlbum(desde) { J.albumDesde = desde; pintaAlbum($('albPan'), []); abre('pAlbum'); try { $('bAlbVuelve').focus(); } catch (e) {} }
 function panelFin(tipo) {
+  if (PAUSA) { PAUSA = false; try { AU.ac && AU.ac.resume(); } catch (e) {} }   /* una pausa durante el desfile ya no deja el juego congelado */
   suena('mus', 'menu', { bucle: true, vol: .42, entra: 1.5 }); J.fase = 'fin'; $('fTit').textContent = t('f_' + tipo); $('fTxt').textContent = t('fd_' + tipo);
   const seg = Math.round((performance.now() - J.t0) / 1000), filas = [[t('dPuntos'), J.pts], [t('dLlaves'), J.llaves.length + ' / ' + necesarias()], [t('dSalas'), J.salasOk + ' / ' + J.salasN]];
   if (J.modo === 2) filas.push([t('dPatos'), J.patos + ' / 4']); filas.push([t('dTiempo'), Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0')]);
   /* v36.0 · contrarreloj: el mejor tiempo de visita de cada nivel se guarda en este aparato */ if (!BOT) { const KR = 'MSGAME_MEVILAND_REC', mm = v => Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'); let R0 = {}; try { R0 = JSON.parse(localStorage.getItem(KR) || '{}') || {}; } catch (e) {} const ant = R0[J.modo], nuevo = seg > 0 && (!ant || seg < ant); if (nuevo) { R0[J.modo] = seg; try { localStorage.setItem(KR, JSON.stringify(R0)); } catch (e) {} } if (R0[J.modo]) filas.push([t('dRec'), mm(R0[J.modo]) + (nuevo ? ' · ' + t('dNuevo') : '')]); }
-  $('fDl').innerHTML = filas.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); try { albumPegatinas(); } catch (e) {} abre('pFin'); try { MSCRED.ficha(LG, { titulo: 'MEVILAND', puntos: J.pts, color: '#ffd76a', color2: '#f4ecff', ancho: 20, con: { es: ['Mevi', 'El Señor Brócoli · El Profesor Búho', 'El Maestro de Ceremonias', 'El Gusano de Gominola · El Chef Fantasma'], en: ['Mevi', 'Mr Broccoli · Professor Owl', 'The Master of Ceremonies', 'The Gummy Worm · The Ghost Chef'], ca: ['Mevi', 'El Senyor Bròquil · El Professor Mussol', 'El Mestre de Cerimònies', 'El Cuc de Llaminadura · El Xef Fantasma'] }, refs: { es: ['El Castell de Montsoriu (Montseny)', 'Las ferias y los desfiles de pueblo'], en: ['Montsoriu Castle (Montseny)', 'Village fairs and parades'], ca: ['El Castell de Montsoriu (Montseny)', 'Les fires i les cercaviles de poble'] }, modelos: ['Personajes y objetos · mediaservi', 'Árboles · Quaternius (CC0)'], musica: ['«Echoes of Brass 1» · surprising_media · Pixabay', '«Circus Comes to Town» · moonpub · Pixabay'], fx: ['floraphonic · freesound_community · Pixabay', 'Chispas · Kenney (CC0)'], fuentes: ['Bowlby One · Vernon Adams (OFL)', 'Berkshire Swash · Astigmatic (OFL)', 'Dancing Script · Impallari Type (OFL)', 'UnifrakturMaguntia · j. «mach» wust (OFL)'] }); } catch (e) {}   /* v23.6 · títulos de crédito finales */ manda({ t: 'pts', v: J.pts });
+  $('fDl').innerHTML = filas.map(([a, b]) => `<dt>${escH(a)}</dt><dd>${escH(b)}</dd>`).join(''); try { albumPegatinas(); } catch (e) {} abre('pFin'); try { MSCRED.ficha(LG, { titulo: 'MEVILAND', puntos: J.pts, color: '#ffd76a', color2: '#f4ecff', ancho: 20, con: { es: ['Mevi', 'El Señor Brócoli · El Profesor Búho', 'El Maestro de Ceremonias', 'El Gusano de Gominola · El Chef Fantasma'], en: ['Mevi', 'Mr Broccoli · Professor Owl', 'The Master of Ceremonies', 'The Gummy Worm · The Ghost Chef'], ca: ['Mevi', 'El Senyor Bròquil · El Professor Mussol', 'El Mestre de Cerimònies', 'El Cuc de Llaminadura · El Xef Fantasma'] }, refs: { es: ['El Castell de Montsoriu (Montseny)', 'Las ferias y los desfiles de pueblo'], en: ['Montsoriu Castle (Montseny)', 'Village fairs and parades'], ca: ['El Castell de Montsoriu (Montseny)', 'Les fires i les cercaviles de poble'] }, modelos: ['Personajes y objetos · mediaservi', 'Árboles · Quaternius (CC0)'], musica: ['«Echoes of Brass 1» · surprising_media · Pixabay', '«Circus Comes to Town» · moonpub · Pixabay'], fx: ['floraphonic · freesound_community · Pixabay', 'Chispas · Kenney (CC0)'], fuentes: ['Bowlby One · Vernon Adams (OFL)', 'Berkshire Swash · Astigmatic (OFL)', 'Dancing Script · Impallari Type (OFL)', 'UnifrakturMaguntia · j. «mach» wust (OFL)'] }); } catch (e) {}   /* v23.6 · títulos de crédito finales */ manda({ t: 'pts', v: J.pts });
   if (BOT) window.__MEVILAND_FIN = { tipo, pts: J.pts, llaves: J.llaves.slice(), salas: J.salasOk + '/' + J.salasN, patos: J.patos };
 }
 
 /* ======================= MENÚ, PAUSA Y BUCLE ======================= */
 /* el nombre de la tierra con su «de» en cada idioma (del Absurdo, de l'Absurd) */
 function nomLlave(k) { if (LG === 'en') return t0('t_' + k); if (k === 'absurdo') return LG === 'ca' ? "de l'Absurd" : 'del Absurdo'; return 'de ' + t0('t_' + k); }   /* va dentro de otra frase: en el idioma de las voces */
-function abre(id) { document.querySelectorAll('.pan').forEach(p => p.classList.toggle('on', p.id === id)); $('pie').classList.toggle('off', id !== 'pIni'); }
+function abre(id) {
+  document.querySelectorAll('.pan').forEach(p => p.classList.toggle('on', p.id === id)); $('pie').classList.toggle('off', id !== 'pIni');
+  const sub = $('sub'); if (sub) sub.style.visibility = (id === 'pFin' || id === 'pAlbum' || id === 'pPausa') ? 'hidden' : '';   /* el subtítulo de Mevi ya no tapa los paneles */
+  try { $('esq').inert = (id === 'pFin' || id === 'pAlbum'); const pe = $('perga'); if (pe) pe.style.visibility = (id === 'pPausa' || id === 'pFin' || id === 'pAlbum') ? 'hidden' : ''; } catch (e) {}   /* v53.35 · los paneles tapan los botones de la esquina para el teclado y al pergamino */
+  if (id && id !== 'pIni') setTimeout(() => { try { const pn = $(id), b = pn && pn.querySelector('button'); if (b && pn.classList.contains('on')) b.focus({ preventScroll: true }); } catch (e) {} }, 60);   /* foco al primer botón del panel abierto */
+}
+/* v53.35 · trampa de foco: con un panel abierto, Tab y Mayús+Tab dan la vuelta dentro de él (y de los botones de la esquina en la pausa) */
+addEventListener('keydown', e => { if (e.key !== 'Tab') return; const pn = document.querySelector('.pan.on'); if (!pn || !/^(pFin|pAlbum|pPausa|pIdioma)$/.test(pn.id)) return;
+  const L = Array.from(pn.querySelectorAll('button,[tabindex="0"]')).concat(pn.id === 'pPausa' ? Array.from($('esq').querySelectorAll('button')) : []).filter(x => x.offsetParent !== null && !x.disabled);
+  if (!L.length) return; const i = L.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); L[L.length - 1].focus(); } else if (!e.shiftKey && (i < 0 || i === L.length - 1)) { e.preventDefault(); L[0].focus(); } });
 /* v36.0 · pie: el texto del PANEL servidor que ya guardó la consola (localStorage['avhub-pie'], es/en/ca) o el de fábrica; la versión llega en ?v= (APP_VERSION) */
 function pieMS() { const V = (location.search.match(/[?&]v=([0-9.]+)/) || [])[1], ver = V ? 'v' + V : '', an = String(new Date().getFullYear()), FAB = { es: '{APP} {VERSION} {AÑO} es un proyecto hecho con * by [mediaservi.com](https://mediaservi.com/)', en: '{APP} {VERSION} {YEAR} is a project made with * by [mediaservi.com](https://mediaservi.com/)', ca: '{APP} {VERSION} {ANY} és un projecte fet amb * by [mediaservi.com](https://mediaservi.com/)' };
   let tx = FAB[LG] || FAB.es; try { const g = JSON.parse(localStorage.getItem('avhub-pie') || 'null'), q = g && g[LG]; if (typeof q === 'string' && q.trim() && q.length <= 300 && !/[<>]/.test(q)) tx = q.replace(/[\r\n]+/g, ' ').trim(); } catch (e) {}
   tx = tx.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1').replace(/\{APP\}/g, 'MEVILAND · MSGAME').replace(/\{VERSION\}/g, ver).replace(/\{A(Ñ|N)O\}|\{YEAR\}|\{ANY\}/g, an).replace(/\*|\{ICONO\}/g, '𑣲').replace(/\s{2,}/g, ' ').trim();
   return UL !== LG ? trd(tx) : tx; }   /* se pinta con textContent: no hace falta escapar */
 function textosUI() {
-  document.documentElement.lang = UL; cargaVoz(LG); pideTextos(); $('tLema').textContent = t('lema'); $('tPausa').textContent = t('pausa'); $('bSigue').textContent = '▶  ' + t('sigue'); $('bSalir').textContent = '🏠 ' + t('salir'); $('tSeguro').textContent = t('seguro'); $('tGira').textContent = t('gira'); $('bOtra').textContent = t('otra'); $('bMenu').textContent = t('terminar'); $('bVoz').title = t('voz');
-  const niv = $('niv'); niv.innerHTML = ''; [0, 1, 2].forEach(m => { const d = document.createElement('div'); d.className = 'modo m' + m + (m === J.modo ? ' sel' : ''); d.tabIndex = 0; d.dataset.m = m; d.innerHTML = `<b>${t('m' + m)}</b><em>${t('m' + m + 'e')}</em><span>${t('m' + m + 'd')}</span><div class="ll">${'<i></i>'.repeat(m + 2)}</div>`; d.querySelectorAll('.ll i').forEach(i => { i.style.backgroundImage = `url(${TEX.llave})`; }); d.onclick = () => empieza(m); d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); empieza(m); } }; niv.appendChild(d); });
+  document.documentElement.lang = UL; cargaVoz(LG); pideTextos(); $('tLema').textContent = t('lema'); $('tPausa').textContent = t('pausa'); $('bSigue').textContent = '▶  ' + t('sigue'); $('bSalir').textContent = '🏠 ' + t('salir'); $('tSeguro').textContent = t('seguro'); $('tGira').textContent = t('gira'); $('bOtra').textContent = t('otra'); $('bMenu').textContent = t('terminar'); $('bVoz').title = t('voz'); $('bPausa').setAttribute('aria-label', t('pausa')); $('bVoz').setAttribute('aria-label', t('voz')); $('bVoz').setAttribute('aria-pressed', VOZ.on ? 'true' : 'false'); $('bSalSi').setAttribute('aria-label', ({ es: 'Sí', en: 'Yes', ca: 'Sí' }[UL] || 'Yes')); $('bSalNo').setAttribute('aria-label', 'No'); $('bAlbum').textContent = t('albBtn'); $('bAlbumP').textContent = t('albBtn'); $('bAlbVuelve').textContent = t('volver');
+  const niv = $('niv'); niv.innerHTML = ''; [0, 1, 2].forEach(m => { const d = document.createElement('div'); d.className = 'modo m' + m + (m === J.modo ? ' sel' : ''); d.tabIndex = 0; d.setAttribute('role', 'button'); d.dataset.m = m; d.innerHTML = `<b>${t('m' + m)}</b><em>${t('m' + m + 'e')}</em><span>${t('m' + m + 'd')}</span><div class="ll">${'<i></i>'.repeat(m + 2)}</div>`; d.querySelectorAll('.ll i').forEach(i => { i.style.backgroundImage = `url(${TEX.llave})`; }); d.onclick = () => empieza(m); d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); empieza(m); } }; niv.appendChild(d); });
   document.querySelectorAll('#lenguas button').forEach(b => b.classList.toggle('sel', b.dataset.lang === LG));
   $('pie').textContent = pieMS();   /* v36.0 · versión desde la de MSGAME (?v=) y texto del PANEL servidor, como el pie de la consola (antes «v18.64» fijo) */
   $('bVoz').innerHTML = VOZ.on ? ICO.on : ICO.off; $('bIdioma').innerHTML = ICO.mundo + ' ' + UL.toUpperCase(); $('bIdioma').title = t('idioma'); $('tIdioma').innerHTML = ICO.mundo + ' ' + t('idioma'); $('bIdiVuelve').textContent = t('volver');
 }
 function menu() {
+  PAUSA = false; if (typeof PG !== 'undefined' && PG.on) { PG.on = false; PG.f = null; const pe = $('perga'); if (pe) { pe.classList.remove('on'); pe.style.display = ''; } ST.classList.remove('enPerga'); }
   J.fase = 'menu'; hud(false); barra(null); meta(null); musica(null); suena('amb', null); suena('mus', 'menu', { bucle: true, vol: .42 }); textosUI();   /* en los menús, el tema de metales */ $('cargaBox').style.display = 'none'; $('niv').style.display = 'flex'; $('lenguas').style.display = 'none'; $('bIdioma').style.display = ''; abre('pIni');
   plaza({}); MU.libre = true; let a = 0; MU.upd = dt => { a += dt * .06; CAM.position.set(Math.sin(a) * 15, 4.5 + Math.sin(a * 2) * .6, -6 + Math.cos(a) * 17); CAM.lookAt(0, 3, -10); };
   MEVI.visible = true; MEVI.modo = 'fija'; MEVI.fijo.set(3.4, 0, 2.2); MEVI.salto = true; meviAnim('saluda', true);
   if (BOT && !/[?&]ver=/.test(location.search)) setTimeout(() => empieza(+((location.search.match(/[?&]bm=(\d)/) || [])[1] || J.modo)), 300);
 }
 function empieza(m) {
-  au(); J.modo = m; J.llaves = []; J.pts = 0; J.combo = 0; J.patos = 0; J.salasOk = 0; J.salasN = 0; J.okIds = []; J.patoEn = {}; J.t0 = performance.now(); J.sala = null;
+  au(); J.modo = m; J.llaves = []; J.pts = 0; J.combo = 0; J.patos = 0; J.salasOk = 0; J.salasN = 0; J.okIds = []; J.nuevasPeg = []; J.patoEn = {}; J.t0 = performance.now(); J.sala = null;
   manda({ t: 'modo', v: ['facil', 'normal', 'dificil'][m] }); manda({ t: 'pts', v: 0 }); fx('listo'); abre(null); $('pie').classList.add('off'); $('bIdioma').style.display = 'none'; J.fase = 'perga'; pergamino(() => { MU.libre = false; enPlaza('inicio'); });   /* primero, el pergamino de bienvenida */
 }
 const JUEGO = window.JUEGO = {
@@ -1350,6 +1431,7 @@ addEventListener('resize', revisaGira); addEventListener('orientationchange', ()
 $('bPausa').onclick = () => JUEGO.pausa(); $('bSigue').onclick = () => JUEGO.pausa();
 const seguroSalir = v => { $('salirSeg').classList.toggle('on', v); $('bSalir').style.display = v ? 'none' : ''; if (v) $('bSalNo').focus(); };   /* v18.59 · Salir pregunta antes de perder la partida */
 $('bSalir').onclick = () => seguroSalir(true); $('bSalNo').onclick = () => seguroSalir(false);
+$('bAlbum').onclick = () => abreAlbum('menu'); $('bAlbumP').onclick = () => abreAlbum('pausa'); $('bAlbVuelve').onclick = () => { abre(J.albumDesde === 'pausa' ? 'pPausa' : 'pIni'); };
 $('bSalSi').onclick = () => { seguroSalir(false); PAUSA = false; AU.ac && AU.ac.resume(); if (EMB) manda(J.pts > 0 ? { t: 'fin', v: J.pts } : { t: 'sal' }); else menu(); };
 $('bOtra').onclick = () => { try { MSCRED.quita(); } catch (e) {} abre('pIni'); textosUI(); empieza(J.modo); };
 $('bMenu').onclick = () => { try { MSCRED.quita(); } catch (e) {} if (EMB) manda({ t: 'fin', v: J.pts }); else menu(); };
