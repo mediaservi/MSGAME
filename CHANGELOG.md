@@ -1,7 +1,10 @@
 # MSGAME · historial de cambios
 
+## v53.34
+- HOLIDAY WORLD (BETA) · dragón de fin de año (v53.31–53.34 reunidas): 9 ciudades (Hong Kong a Barcelona), capa de color propia por ciudad, Cristo, torre del reloj de Madrid, puente y Ópera de Sídney, dragón más detallado, rótulo es/en/ca más alto y grande; el dragón se oculta al salir, la campana ya no se duplica y suena la música de fuegos.
+
 ## v53.33
-- HOLIDAY WORLD (BETA) · dragón, ronda 2: capa de color propia por ciudad, Cristo grande con brazos, torre del reloj de Madrid mayor y cúpula Metrópolis, puente de Sídney oscuro con farolas y velas de la Ópera más redondas, carteles de Tokio más sobrios, dragón con degradado a oro, cejas, fosas y aletas, y más separación de los edificios.
+- VULKAN (BETA) · último parche hacia el 90: domo de magma r14 irregular con costra y fragmentos; `botes` con sin² (sin cúspides) y suavizado; pulso final del descarrila ×.5 en suave y ancho; descarrila a 1,1 rad/m y componente de alta frecuencia ×.15 en suave; `MIRA` agrupa el tramo de la mirada. Medición (jueces R5, diferencias a 0,1–0,2 s): salto con suave ≈1,0–1,25 g, lateral del descarrila 0,7–0,9 g; picos residuales sin medir con gafas.
 
 ## v53.32
 - HOLIDAY WORLD (BETA) · dragón, ronda 1 de jueces: el dragón se oculta al salir (antes seguía dibujándose en el hall: ~45 llamadas de más), la campana del dragón ya no la pisa la antigua (sonaba ~10 veces más fuerte), el dragón suena con la música de fuegos y el rótulo de ciudad sube y gana tamaño.
