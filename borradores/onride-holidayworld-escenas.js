@@ -1577,6 +1577,8 @@
      ===================================================================================================== */
   ES.dragon = X => { const { T, Z, U, rnd, V3, mat, lienzo, luz, chispa, esfera, fuego, TAU, cl, ss, mz, FASE, C, tira } = X, { B, CI, ES: EF, CO, TO, une } = U, z = Z.dragon, PI = Math.PI;
     if (!z) return;
+    let GLX = X.GLX || {}, NUEVO = !!(GLX['dragon/dragon-segmento.glb'] && GLX['dragon/dragon-cabeza.glb'] && GLX['dragon/dragon-cresta.glb'] && GLX['ciudades/hk-ifc.glb'] && GLX['ciudades/gen-torre1.glb']);   /* v53.58 · modelos de Blender; sin ellos se usa el dibujo antiguo */
+    const nodo = (g, n) => { let r = null; g.scene.traverse(o => { if (o.name === n) r = o; }); return r; };
     const IDI = () => (X.PERG && X.PERG.L) || 'es', SN = () => X.SN;
     const semilla = n => { let s = n * 7919 % 2147483647 + 11; return (a, b) => { s = s * 16807 % 2147483647;
       const r = s / 2147483647; return a === undefined ? r : a + r * (b - a);
@@ -1699,10 +1701,26 @@
       else k.nc(x, h, zz, 1.6, 1.6, 1.6, 0xff3a44); } };
     const luzCol = (cx, cz, y, col, f, alc) => luz(z, cx, y, cz, col, f, alc);
     const MESHES = [], CUR = { gen: 0 };
+    /* ---------- v53.58 · ciudades con modelos de Blender: monumentos reales + horizonte con 4 tipos de edificio instanciados ---------- */
+    const MON = [["bc-fuente.glb", "bc", 110, 54, 0, 89.6], ["bc-noria.glb", "bc", 60, 140, 0, 67.6], ["bc-palau.glb", "bc", 262, 56, -1.5708, 133.5], ["bc-sagrada.glb", "bc", 150, -40, 0, 80.9], ["bc-torre-veneciana.glb", "bc", 70, 22, 0, 16.6], ["bc-torre-veneciana.glb", "bc", 70, 86, 0, 16.6], ["db-burj-al-arab.glb", "db", 120, -30, 0, 120.4], ["db-burj.glb", "db", 0, 0, 0, 36.4], ["db-torres.glb", "db", -90, 14, 0, 104.0], ["hk-bancochina.glb", "hk", -80, -96, 0, 26.0], ["hk-centralplaza.glb", "hk", 46, -10, 0, 34.0], ["hk-ifc.glb", "hk", 0, 0, 0, 46.9], ["hk-junco.glb", "hk", 30, 110, 0.6, 26.5], ["hk-junco.glb", "hk", -50, 150, 2.5, 26.5], ["hk-pico.glb", "hk", -30, -150, 0, 340.0], ["ld-bigben.glb", "ld", -40, -45, 0, 194.1], ["ld-ojo.glb", "ld", -90, 60, 0, 129.2], ["ld-shard.glb", "ld", -10, -20, 0, 44.9], ["ld-towerbridge.glb", "ld", 80, 40, 0, 238.6], ["md-cibeles.glb", "md", 150, -20, 0, 116.0], ["md-cuatro-torres.glb", "md", 70, -60, 0, 133.0], ["md-metropolis.glb", "md", 195, 80, 0, 62.3], ["md-puerta-alcala.glb", "md", 80, 30, 0, 38.1], ["ny-brooklyn.glb", "ny", 0, -130, 0, 445.6], ["ny-chrysler.glb", "ny", 60, -52, 0, 32.9], ["ny-empire.glb", "ny", -120, -170, 0, 43.0], ["ny-libertad.glb", "ny", 120, 110, 0, 87.5], ["rj-corcovado.glb", "rj", 210, -10, 0, 380.4], ["rj-cristo.glb", "rj", 210, -10, 0, 49.9], ["rj-panazucar.glb", "rj", 150, 60, 0, 460.0], ["sy-opera.glb", "sy", 0, 18, 0, 157.5], ["sy-puente.glb", "sy", 0, -60, 0, 392.0], ["tk-fuji.glb", "tk", -210, -235, 0, 660.0], ["tk-pagoda.glb", "tk", 80, 20, 0, 60.5], ["tk-shibuya.glb", "tk", -10, 25, 0, 120.0], ["tk-torre.glb", "tk", 130, -5, 0, 45.2]];   /* [archivo, ciudad, x, z, giro, huella] en coordenadas locales de la ciudad */
+    const AJU = { 'rj-panazucar.glb': { dx: 90, dz: 100, s: .55, tinte: 0x8fb08a }, 'rj-corcovado.glb': { tinte: 0x9ab896 }, 'rj-cristo.glb': { s: 1.6 } };   /* retoques de encuadre: el Pan de Azúcar no debe taparse la vía; el Cristo se lee mejor más grande */
+    const GENS = ['gen-torre1.glb', 'gen-torre2.glb', 'gen-bloque.glb', 'gen-bajo.glb'], RUEDAS = [];
+    /* v53.62 · si falta cualquier monumento o edificio genérico se usa el dibujo antiguo entero (nunca una ciudad a medias) */
+    if (NUEVO && !(MON.every(m => GLX['ciudades/' + m[0]]) && GENS.every(f => GLX['ciudades/' + f]))) { NUEVO = false; console.warn('HOLIDAY WORLD · faltan GLB de ciudades: dibujo antiguo'); }
+    const matCiudad = m => { m.envMapIntensity = 0; m.metalness = 0; m.roughness = .85; m.emissiveIntensity = 1.15; return m; };
+    const nuevaCiudad = (k, c) => { const gm = new T.Group(); const r = semilla(c.x + 5), zonas = [];
+      MON.forEach(q => { if (q[1] !== c.id) return; const g = GLX['ciudades/' + q[0]]; if (!g) return; const o = g.scene.clone(true); o.position.set(c.x + q[2], 0, c.z + q[3]); o.rotation.y = q[4]; if (AJU[q[0]]) { const a = AJU[q[0]]; o.position.x += a.dx || 0; o.position.z += a.dz || 0; o.scale.setScalar(a.s || 1); if (a.tinte) o.traverse(n => { if (n.isMesh) n.material.color.setHex(a.tinte); }); } o.traverse(n => { if (n.isMesh) { n.frustumCulled = false; matCiudad(n.material); } if (n.name === 'rueda') RUEDAS.push(n); }); gm.add(o); zonas.push([q[2], q[3], q[5] / 2 + 12]); });
+      const lista = GENS.map(() => []); const alcance = Math.min(170, 230);
+      for (let i = 0, n = 0; i < 260 && n < 46; i++) { const a = r(0, TAU), d = r(55, alcance), x = Math.cos(a) * d, zz = Math.sin(a) * d, ti = Math.floor(r(0, 4)), sx = r(.75, 1.25), sy = ti > 1 ? r(.6, 1.2) : r(.3, 1) * (1.1 - d / (alcance * 1.6));
+        if (zonas.some(q => Math.hypot(q[0] - x, q[1] - zz) < q[2])) continue; if (!libre(c.x + x, c.z + zz, 18 * sx, 110 * sy)) continue; lista[ti].push([x, zz, sx, sy, r(0, TAU)]); n++; }
+      GENS.forEach((f, ti) => { const g = GLX['ciudades/' + f]; if (!g || !lista[ti].length) return; let me = null; g.scene.traverse(o => { if (o.isMesh && !me) me = o; }); if (!me) return; const I = new T.InstancedMesh(me.geometry, matCiudad(me.material), lista[ti].length), m4 = new T.Matrix4(), qq = new T.Quaternion(), e = new T.Vector3(), pp = new T.Vector3();
+        lista[ti].forEach((q, i) => { qq.setFromAxisAngle(UP0, q[4]); m4.compose(pp.set(c.x + q[0], 0, c.z + q[1]), qq, e.set(q[2], q[3], q[2])); I.setMatrixAt(i, m4); }); I.frustumCulled = false; gm.add(I); });
+      return { grupo: gm }; };
+    const UP0 = V3(0, 1, 0);
     const ciudad = (c, sem, R, agua, extra, hacer) => { PALC = PALED[c.id] || PALED.hk;
       const A = [], N = [], k = kit(c.x, c.z, A, N); suelo(c.x, c.z, sem, R, agua, extra);
-      const dat = hacer(k, c) || {}; const g = new T.Group(); g.position.set(0, 0, 0);
-      z.g.add(g);
+      const dat = (NUEVO ? nuevaCiudad(k, c) : hacer(k, c)) || {}; const g = new T.Group(); g.position.set(0, 0, 0);
+      z.g.add(g); if (dat.grupo) g.add(dat.grupo);
       if (A.length) { const m = new T.Mesh(une(A), MAV[c.id] || MA);
         g.add(m); tira.push(m.geometry); } if (N.length) { const m = new T.Mesh(une(N), MN);
         g.add(m); tira.push(m.geometry); } MESHES.push({ c, g, dat });
@@ -1891,16 +1909,28 @@
       const m = new T.Mesh(une(N), MN); NORIA.add(m); tira.push(m.geometry); z.g.add(NORIA); }
     /* ====================================== EL DRAGÓN ====================================== */
     const NS = 72, SP = 1.5, KR = 9, ADV = 14;
-    const radio = k => { const q = k / (NS - 1); return q < .07 ? mz(1, 1.6, q / .07) : q < .5 ? mz(1.6, 2.2, (q - .07) / .43) : mz(2.2, .2, ss(.5, 1, q)); };
-    const matD = mat({ vcol: false, rough: .42, metal: .22, emis: 0x1c0204, emisInt: 1 });
-    const cuerpo = new T.InstancedMesh(new T.SphereGeometry(1, 12, 9), matD, NS), puas = new T.InstancedMesh(new T.ConeGeometry(.5, 1, 5), mat({ vcol: false,
+    const radio = k => { const q = k / (NS - 1); return q < .07 ? mz(NUEVO ? 1.25 : 1, NUEVO ? 1.7 : 1.6, q / .07) : q < .5 ? mz(NUEVO ? 1.7 : 1.6, 2.2, (q - .07) / .43) : mz(2.2, .2, ss(.5, 1, q)); };
+    const matViejo = mat({ vcol: false, rough: .42, metal: .22, emis: 0x1c0204, emisInt: 1 });
+    const matD = NUEVO ? (() => { const m = nodo(GLX['dragon/dragon-segmento.glb'], 'segmento').material; m.envMapIntensity = 0; m.roughness = .5; m.metalness = .15; m.emissive = new T.Color(0x240306); m.emissiveIntensity = 1;
+      m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', 'varying float vBelly;\nvarying vec3 vBase;\n#include <common>').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_COLOR\n vBase = color.rgb; vBelly = smoothstep(.12, .3, max(color.r, max(color.g, color.b)) - min(color.r, min(color.g, color.b)));\n#else\n vBase = vec3(1.0); vBelly = 0.0;\n#endif');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', 'varying float vBelly;\nvarying vec3 vBase;\n#include <common>').replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, vBase, vBelly);'); }; return m; })() : matViejo;
+    const matCre = NUEVO ? (() => { const m = nodo(GLX['dragon/dragon-cresta.glb'], 'cresta').material; m.envMapIntensity = 0; m.emissive = new T.Color(0x6a4200); m.emissiveIntensity = 1; return m; })() : null;
+    const cuerpo = new T.InstancedMesh(NUEVO ? nodo(GLX['dragon/dragon-segmento.glb'], 'segmento').geometry : new T.SphereGeometry(1, 12, 9), matD, NS), puas = new T.InstancedMesh(NUEVO ? nodo(GLX['dragon/dragon-cresta.glb'], 'cresta').geometry : new T.ConeGeometry(.5, 1, 5), NUEVO ? matCre : mat({ vcol: false,
         rough: .4, metal: .5, emis: 0x6a4200, emisInt: 1, color: 0xf2b53a }), NS), vientre = new T.InstancedMesh(new T.SphereGeometry(1, 10, 6), mat({ vcol: false,
         rough: .5, emis: 0x5a3a00, emisInt: 1, color: 0xf0c050 }), NS);
-    [cuerpo, puas, vientre].forEach(m => { m.frustumCulled = false; z.g.add(m); tira.push(m.geometry); });
+    vientre.visible = !NUEVO;
+    [cuerpo, puas, vientre].forEach(m => { m.frustumCulled = false; z.g.add(m); if (!NUEVO) tira.push(m.geometry); });
       const CG = new T.Color(), cR = new T.Color(), cO = new T.Color(0xf2b53a);
     for (let k = 0; k < NS; k++) { cR.set(k % 6 < 2 ? 0x9a0c14 : k % 6 < 4 ? 0x7e0a12 : 0xb01a14);
       cR.lerp(CG.set(0xd8861a), Math.pow(k / NS, 2.2) * .7); cuerpo.setColorAt(k, cR.convertSRGBToLinear());
       }
+    let cabeza, ojos = [], bigote, mandi = null;
+    if (NUEVO) { const CG0 = GLX['dragon/dragon-cabeza.glb']; cabeza = CG0.scene; const ojoMat = new T.MeshBasicMaterial({ vertexColors: true, fog: false });
+      cabeza.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; if (o.name === 'ojo_i' || o.name === 'ojo_d') { o.material = ojoMat; ojos.push(o); } else { const m = o.material; m.envMapIntensity = 0; m.roughness = .5; m.metalness = .15; m.emissive = new T.Color(0x2a0508); m.emissiveIntensity = 1; } if (o.name === 'mandibula') mandi = o; });
+      z.g.add(cabeza);
+      bigote = ['bigote_i', 'bigote_d'].map(n => { const e = nodo(CG0, n), sg = e && e.position.x < 0 ? -1 : 1, g = new T.Group(); if (e) g.position.copy(e.position); g.scale.setScalar(1.25);
+        const tb = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V3(0, 0, 0), V3(sg * 1.6, .2, 1.8), V3(sg * 3.4, -.9, 2.6), V3(sg * 5.2, -2.4, 2.2)]), 24, .07, 7), mat({ vcol: false, color: 0xf2b53a, basico: true })); g.add(tb); cabeza.add(g); tira.push(tb.geometry); return g; }); }
+    else {
     const cab = (() => { const P = [], c = 0xc8161c, o = 0xf2b53a;   /* cabeza: +z delante, +y arriba */
       P.push([B(2.5, 1.7, 3.6), c, ob => ob.position.set(0, .1, 1.6)]);
         P.push([B(2.2, .9, 2.6), c, ob => ob.position.set(0, -.1, 3.4)]);
@@ -1920,22 +1950,31 @@
         ob.rotation.set(1.2, 0, -s * 1.1); }]); P.push([CO(.22, 1.8, 5), o, ob => { ob.position.set(s * 1.5, .3, 1.5);
         ob.rotation.set(1.3, 0, -s * 1.3); }]); });
       return une(P); })();
-    const cabeza = new T.Mesh(cab, mat({ vcol: true, rough: .4, metal: .2, emis: 0x2a0508, emisInt: 1 }));
+    cabeza = new T.Mesh(cab, mat({ vcol: true, rough: .4, metal: .2, emis: 0x2a0508, emisInt: 1 }));
       cabeza.frustumCulled = false; z.g.add(cabeza); tira.push(cabeza.geometry);
-    const ojoM = mat({ basico: true, vcol: false, color: 0xfff6c0 }), ojos = [-1, 1].map(s => { const m = new T.Mesh(new T.SphereGeometry(.42, 10, 8), ojoM);
+    const ojoM = mat({ basico: true, vcol: false, color: 0xfff6c0 }); ojos = [-1, 1].map(s => { const m = new T.Mesh(new T.SphereGeometry(.42, 10, 8), ojoM);
       m.position.set(s * 1.05, .62, 2.3); cabeza.add(m); return m;
       });
-    const bigote = [-1, 1].map(s => { const g = new T.Group();
+    bigote = [-1, 1].map(s => { const g = new T.Group();
       g.position.set(s * .9, -.05, 3.9); const tb = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V3(0, 0, 0), V3(s * 1.6, .2, 1.8), V3(s * 3.4, -.9,
           2.6), V3(s * 5.2, -2.4, 2.2)]), 14, .07, 5), mat({ vcol: false, color: 0xf2b53a, basico: true }));
       g.add(tb); cabeza.add(g); tira.push(tb.geometry); return g;
       });
+    }
     const perla = new T.Mesh(new T.SphereGeometry(1.1, 12, 10), mat({ basico: true, vcol: false, color: 0xffe9a0 }));
       z.g.add(perla); const aura = new T.Sprite(new T.SpriteMaterial({ map: lienzo(128, 128, (x, w, h) => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
         g.addColorStop(0, 'rgba(255,230,150,1)'); g.addColorStop(.35, 'rgba(255,190,80,.45)');
         g.addColorStop(1, 'rgba(255,150,40,0)'); x.fillStyle = g;
         x.fillRect(0, 0, w, h); }), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false }));
       aura.scale.setScalar(9); z.g.add(aura);
+    /* montura: cojín de terciopelo con ribete dorado entre el lomo y las patas del caldero (solo con los modelos de Blender) */
+    const silla = new T.Group(), correas = []; if (NUEVO) { const perfil = [[0, -.32], [1.35, -.32], [1.62, -.22], [1.7, -.02], [1.62, .12], [1.2, .2], [0, .2]].map(q => new T.Vector2(q[0], q[1]));
+      const cojin = new T.Mesh(new T.LatheGeometry(perfil, 72), mat({ vcol: false, color: 0x8a0c18, rough: .85, emis: 0x2a0306, emisInt: 1 })), aro = new T.Mesh(new T.TorusGeometry(1.66, .08, 14, 96), mat({ vcol: false, color: 0xf2b53a, metal: .6, rough: .35, emis: 0x6a4200, emisInt: 1 }));
+      aro.rotation.x = PI / 2; aro.position.y = -.02; silla.add(cojin, aro); for (let i = 0; i < 12; i++) { const a = i * TAU / 12, bo = new T.Mesh(new T.SphereGeometry(.1, 10, 8), mat({ vcol: false, color: 0xf2b53a, metal: .6, rough: .35, emis: 0x6a4200, emisInt: 1 })); bo.position.set(Math.cos(a) * 1.5, .15, Math.sin(a) * 1.5); silla.add(bo); }
+      silla.visible = false; z.g.add(silla); tira.push(cojin.geometry, aro.geometry);
+      /* v53.62 · dos correas doradas rodean el cuerpo del dragón bajo el caldero y lo atan al lomo */
+      var matCor = mat({ vcol: false, color: 0xd9a02e, metal: .55, rough: .4, emis: 0x5a3600, emisInt: 1 });
+      for (let i = 0; i < 2; i++) { const c = new T.Mesh(new T.TorusGeometry(1.9, .14, 12, 64), matCor); c.name = 'correa' + i; c.visible = false; correas.push(c); z.g.add(c); tira.push(c.geometry); } }
     const lFon = luz(z, CIU[8].x + 110, 8, CIU[8].z + 54, 0x6090ff, 2.6, 70), lHead = luz(z, 0, 0, 0, 0xffa050, 1.4, 24), lBody = luz(z, 0, 0, 0, 0xff5030, 1.0, 16);
     const ps = Array.from({ length: NS }, () => V3(0, 0, 0)), hist = [], M4 = new T.Matrix4(), Vf = V3(0, 0, 0), Vs = V3(0, 0, 0), Vu = V3(0, 0, 0), UP = V3(0,
         1, 0), Q = new T.Quaternion(), Sc = V3(1, 1, 1), Pq = V3(0, 0, 0), hd = V3(0, 0, 0), swoop = [], SWC = new T.CatmullRomCurve3([V3(0, 0, 0), V3(1, 0, 0),
@@ -1947,12 +1986,13 @@
     const arranca = () => { ini = true; hist.length = 0;
       const pA = ruta.punto(uDe(TA), V3()), tA = ruta.tangente(uDe(TA), V3()), fd = V3(tA.x, 0, tA.z).normalize(), dr = V3(-fd.z, 0, fd.x), kk = (v, a, b, c) => pA.clone().addScaledVector(fd,
           a).addScaledVector(dr, b).add(V3(0, c, 0));
-      const K = [kk(0, 320, 90, 28), kk(0, 120, 46, 15), kk(0, 4, -30, 2), kk(0, -80, -62, 8), kk(0, -120, -10, 1), kk(0, -62, 0, -3.3), kk(0, ADV, 0, -3.3)];
+      const K = [kk(0, 320, 90, 28), kk(0, 120, 46, 15), kk(0, 4, -30, 2), kk(0, -80, -62, 8), kk(0, -120, -10, 1), kk(0, -62, 0, -(DY - .05)), kk(0, ADV, 0, -(DY - .05))];
         K.forEach((p, i) => SWC.points[i].copy(p)); SWC.updateArcLengths();
       for (let d = 110; d >= 0; d -= .6) hist.push(K[0].clone().addScaledVector(fd, d)); };   /* el cuerpo ya viene detrás de la cabeza */
+    const DY = NUEVO ? 2.95 : 3.35;   /* el lomo del dragón queda justo bajo la base del caldero (−1,38 m): la olla se asienta en la montura */
     const cabezaEn = (t, o) => { const wS = 1 - Math.pow(1 - cl(t / TA, 0, 1), 3);
       SWC.getPointAt(wS, Pq); const u = uDe(t); ruta.punto(u + ADV / LONG, o);
-      o.y -= 3.35; const k = ss(TA - 1.6, TA + 2.2, t); return o.lerpVectors(Pq, o, k);
+      o.y -= DY; const k = ss(TA - 1.6, TA + 2.2, t); return o.lerpVectors(Pq, o, k);
       };
     const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
       /* movimiento reducido: el cuerpo ondula menos */
@@ -1968,10 +2008,11 @@
         const am = (RM ? 1.1 : 3.6) * ss(0, 6, Math.abs(k - KR)) * (k < KR ? .6 : 1), lat = Math.sin(w0 - k * .42) * am, alt = Math.sin(w0 * .8 - k * .33 + 1) * am * .45;
         Pq.copy(ps[k]).addScaledVector(Vs, lat).addScaledVector(Vu, alt);
         if (k === 0) { hd.copy(Pq); }
-        const r = radio(k); M4.makeBasis(A1.copy(Vs).multiplyScalar(r), A2.copy(Vu).multiplyScalar(r * .94), A3.copy(Vf).multiplyScalar(SP * 1.3));
+        const r = radio(k); M4.makeBasis(A1.copy(Vs).multiplyScalar(r), A2.copy(Vu).multiplyScalar(NUEVO ? r : r * .94), A3.copy(Vf).multiplyScalar(NUEVO ? SP * 1.25 : SP * 1.3));
           M4.setPosition(Pq); cuerpo.setMatrixAt(k, M4);
-        M4.makeBasis(A1.copy(Vs).multiplyScalar(r * .32), A2.copy(Vu).multiplyScalar(r * (k % 2 ? .7 : .55)), A3.copy(Vf).multiplyScalar(r * .32));
-          M4.setPosition(A4.set(Pq.x + Vu.x * r * .98, Pq.y + Vu.y * r * .98, Pq.z + Vu.z * r * .98));
+        if (NUEVO) { M4.makeBasis(A1.copy(Vs).multiplyScalar(r * .45), A2.copy(Vu).multiplyScalar(r * (k % 2 ? .85 : .65)), A3.copy(Vf).multiplyScalar(SP * 1.05)); M4.setPosition(A4.set(Pq.x + Vu.x * r * .88, Pq.y + Vu.y * r * .88, Pq.z + Vu.z * r * .88)); }
+          else { M4.makeBasis(A1.copy(Vs).multiplyScalar(r * .32), A2.copy(Vu).multiplyScalar(r * (k % 2 ? .7 : .55)), A3.copy(Vf).multiplyScalar(r * .32));
+          M4.setPosition(A4.set(Pq.x + Vu.x * r * .98, Pq.y + Vu.y * r * .98, Pq.z + Vu.z * r * .98)); }
           puas.setMatrixAt(k, M4);
         M4.makeBasis(A1.copy(Vs).multiplyScalar(r * .7), A2.copy(Vu).multiplyScalar(r * .5), A3.copy(Vf).multiplyScalar(SP * .95));
           M4.setPosition(A4.set(Pq.x - Vu.x * r * .62, Pq.y - Vu.y * r * .62, Pq.z - Vu.z * r * .62));
@@ -1981,11 +2022,13 @@
       /* cabeza: delante, mirando a donde vuela */
       Vf.subVectors(ps[0], ps[3]).normalize(); Vs.crossVectors(UP, Vf).normalize();
         Vu.crossVectors(Vf, Vs); M4.makeBasis(Vs, Vu, Vf); cabeza.quaternion.setFromRotationMatrix(M4);
-        cabeza.scale.setScalar(1.4); cabeza.position.copy(ps[0]).addScaledVector(Vf, 1.3);
+        cabeza.scale.setScalar(NUEVO ? 1.15 : 1.4); if (mandi) mandi.rotation.x = .1 + .09 * Math.sin(t * 2.1); cabeza.position.copy(ps[0]).addScaledVector(Vf, 1.3);
         const bb = Math.sin(t * 2.4); bigote.forEach((g, i) => { g.rotation.y = bb * .2 * (i ? 1 : -1); g.rotation.z = Math.sin(t * 3 + i) * .12; });
       perla.position.copy(cabeza.position).addScaledVector(Vf, 9 + Math.sin(t * 1.7) * .6).addScaledVector(Vu, 2.2);
         aura.position.copy(perla.position); lHead.p.copy(perla.position);
-        lBody.p.set(FASE.x, FASE.y + 1.45 - 2, FASE.z); };
+        lBody.p.set(FASE.x, FASE.y + 1.45 - 2, FASE.z);
+      if (NUEVO) { const ks = ss(TA - 1.6, TA + 2.2, t); silla.visible = ks > .02; silla.scale.setScalar(Math.max(.01, ks)); silla.position.set(FASE.x, FASE.y - 1.38 - .15, FASE.z);
+        correas.forEach((c, i) => { c.visible = ks > .02; c.scale.setScalar(Math.max(.01, ks)); const off = (i ? 1 : -1) * .95; c.rotation.set(0, Math.PI / 2 - FASE.h, 0); c.position.set(FASE.x + Math.sin(FASE.h) * off, FASE.y - DY, FASE.z + Math.cos(FASE.h) * off); }); } };
     /* ====================================== EVENTOS, LUCES Y SONIDO POR CIUDAD ====================================== */
     const PAL = [[1, .3, .25], [1, .75, .2], [.35, 1, .45], [.35, .7, 1], [1, .4, .85], [1, 1, .9], [.7, .45, 1]], PALCIU = { hk: [[1, .2, .15], [1, .8, .2]],
         sy: [[1, 1, 1], [1, .85, .4]], tk: [[1, .3, .6], [.4, .9, 1], [1, .9, .4]], db: [[.6, .85, 1], [1, 1, 1], [1, .8, .4]], md: [[1, .8, .3], [1, .35, .25]],
@@ -2026,7 +2069,7 @@
     /* solo se dibuja la ciudad cercana (y sus norias): menos llamadas y sin monumentos de otras ciudades */
     const ocultaLejanas = () => { for (let i = 0; i < MESHES.length; i++) { const m = MESHES[i], v = FASE.x > m.c.x - 310 && FASE.x < m.c.x + 270;
       if (m.g.visible !== v) m.g.visible = v; } const vv = (i, a2, b2) => FASE.x > CIU[i].x - a2 && FASE.x < CIU[i].x + b2;
-      if (OJO.g) OJO.g.visible = vv(5, 310, 270); NORIA.visible = vv(8, 310, 270);
+      if (OJO.g) OJO.g.visible = !NUEVO && vv(5, 310, 270); NORIA.visible = !NUEVO && vv(8, 310, 270);
       };
     /* tercera línea del rótulo: campanadas, ciudad siguiente o despedida (en Barcelona) */
     const NCAMP = { tk: 108, md: 12, ld: 12 };
@@ -2076,7 +2119,7 @@
       const u = FASE.u === undefined ? 0 : FASE.u, ci = FASE.ciu || 0, c = CIU[ci], dC = Math.abs(u - uc[ci]) * LONG;
       if (ci !== ciA) { ciA = ci; tCamp = 0; nCamp = 0; tBola = 0; if (SN()) { SN().fx('gentio', 0, .35); SN().fx('ooh', 0, .3); } }
       pintaRot(c, (1 - ss(200, 260, dC)) * (f < 3 ? ss(1, 3, f) : 1), lineaExtra(c, ci));
-      if (OJO.g) OJO.g.rotation.z = t * .05; NORIA.rotation.z = -t * .06;
+      if (OJO.g) OJO.g.rotation.z = t * .05; NORIA.rotation.z = -t * .06; RUEDAS.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * t * .05; });
       if (!corre) return;
       const fin = ss(DUR - 22, DUR - 4, f), aprox = f < TA ? .25 : 1;
       /* cohetes: de fondo, siempre; más cuando se pasa junto a la ciudad (medianoche) y en el final */

@@ -1,5 +1,33 @@
 # MSGAME · historial de cambios
 
+## v53.69
+- VULKAN (BETA) · ronda 12: rocas de lava y cimientos suavizados (SphereGeometry indexada), culling del domo/costra, SOFTK.sala, viñeta bal*3, cifras ≈26 k tri.
+
+## v53.68
+- Monitor del Home · clips al día (BETA): regrabados con el juego actual los clips que habían quedado obsoletos: CITY RUNNER (corredora riggada y ciudad 3D, antes la versión primera low poly), DUSTY RUN (rally 3D actual), BALLHOP y BASKET (recreativas nuevas), LUCKY DUCK (antes PATOPESCA), VULKAN y WILD WATERS (vehículo actual, a mitad de recorrido, con la barra y la pegatina BETA). 512×384, 20 fps, 7 s, sin audio. Pendientes de regrabar (el aviso los lista): MEVILAND y HOLIDAY WORLD.
+- AVISO de clips desfasados: `tools/clips/clips.json` guarda, por clip, sus fuentes visuales, su rev y el sello (versión + huella) con que se grabó; `node tools/clips/clips.mjs comprobar` lista los desfasados (huella cambiada, rev subida con `subir`, sin sello o muy antiguo) y la puerta `antes-de-publicar.sh` lo muestra en el paso 1c sin bloquear. Grabadores con reloj virtual a 20 fps: `tools/clips/grabar.mjs` (juegos) y `tools/clips/viaje.mjs` (viajes OnRide); hoja lado a lado con `tools/clips/hoja.sh`. Norma en fuentes/regresion/LEEME.md.
+
+## v53.67
+- VULKAN (BETA) · ronda 11: domo/costra suavizados (≈26 k tri), fragmento flotante de la cueva quitado, postes de antorcha hundidos, confort VR (zf, DON.bal/cab en la viñeta), g como estimaciones, prueba_luau segura, reglas VK-F14–F18.
+
+## v53.66
+- HOLIDAY WORLD (BETA): montes de Hong Kong, Río y Tokio rehechos en Blender (terreno suave con relieve); los 41 GLB se cargan tras empezar el viaje (arranque más rápido) y, si falta alguno, se usa el dibujo antiguo completo; correas doradas atan la olla al dragón; `M.dragonListo()`.
+
+## v53.65
+- VULKAN (BETA) · JOIN.L 15 m.
+
+## v53.64
+- VULKAN (BETA) · traviesas de la cueva más claras (tinte .34/.235/.17).
+
+## v53.63
+- VULKAN (BETA) · `DON.kurv` no cruza el empalme n1 (pico falso de viñeta/chirrido/balanceo).
+
+## v53.62
+- VULKAN (BETA) · brazos de ukelelista y percusionista fuera del instrumento (pose nueva + `fuentes/onride-volcan/prueba_luau.js`, resultado «sin penetraciones»: ukelele antebrazo .104 m, ipu .132 m).
+
+## v53.61
+- HOLIDAY WORLD (BETA) · dragón y ciudades REHECHOS con modelos de Blender (nada de prismas): dragón chino con escamas en relieve, cabeza con colmillos, cuernos, melena y ojos, cresta de llamas; 36 monumentos de las 9 ciudades (IFC, Banco de China, Ópera y puente de Sídney, Tokyo Tower, Fuji, Burj Khalifa, Big Ben, Tower Bridge, London Eye, Shard, Cristo, Libertad, Empire State, Brooklyn, Sagrada Família, Font Màgica…) y 4 edificios genéricos instanciados; el caldero se asienta sobre una montura en el lomo del dragón; el encargado de la estación pisa un andén de tablones (antes colgaba en el aire). Carga ~14 MB de GLB (packs/onride/holidayworld/dragon y ciudades); si faltan, vuelve el dibujo antiguo. Medido (un ojo, pantalla plana): 37-98 llamadas, 252k triángulos. Solo beta.
+
 ## v53.60
 - VULKAN (BETA) · v53.60 · norma de calidad Blender: el domo de lava pasa de 40×16 a 96×40 con tres octavas de ruido y UV equidistantes (sin vetas estiradas), la costra y los 7 bloques ganan relieve (icosaedros subdivididos, anillo 16×64), normales suaves y color por vértice (roca oscura, grietas incandescentes y resplandor hacia el domo). ≈13 k triángulos en 2 mallas (antes ≈2 k). Sin medir fps en gafas.
 
