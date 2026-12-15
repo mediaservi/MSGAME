@@ -175,7 +175,7 @@ const MU = { g: null, tt: 0, cam: { p: new T.Vector3(0, 1.7, 9), m: new T.Vector
 /* v52.79 · cristal de torno (liso) para sustituir a los octaedros facetados: misma altura (±r por escala y 2) y anchura que OctahedronGeometry(r) */
 function crGeo(r) { const pf = [[0, 0], [.3, .04], [.38, .5], [.36, 1.1], [.2, 1.55], [.07, 1.82], [0, 1.9]].map(q => new T.Vector2(q[0], q[1])), g = new T.LatheGeometry(pf, 14); g.translate(0, -.95, 0); g.scale(r * .8 / .38, r * 2 / 1.9, r * .8 / .38); return g; }
 function lz(w, h, f, rep) { const tx = lienzo(w, h, f, rep); tx.userData.tmp = true; return tx; }
-function tira(g) { const COMUN = new Set(Object.values(TEX || {})); g.traverse(o => { if (o.geometry && !o.geometry.userData.mod) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { for (const k in m) { const x = m[k]; if (x && x.isTexture && !COMUN.has(x) && ((x.userData && x.userData.tmp) || (x.image && x.image.tagName === 'CANVAS'))) x.dispose(); } m.dispose(); }); }); }   /* v52.79 · también las texturas de lienzo sin marcar (antes se acumulaban unas 40 por sala) */
+function tira(g) { const COMUN = new Set(Object.values(TEX || {})); g.traverse(o => { if (o.isLight && o.shadow) o.shadow.dispose(); if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose(); if (o.geometry && !o.geometry.userData.mod) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { for (const k in m) { const x = m[k]; if (x && x.isTexture && !COMUN.has(x) && ((x.userData && x.userData.tmp) || (x.image && x.image.tagName === 'CANVAS'))) x.dispose(); } m.dispose(); }); }); }   /* v52.79 · también las texturas de lienzo sin marcar (antes se acumulaban unas 40 por sala) */
 function nuevaEscena(f) {
   if (MU.g) { ESC.remove(MU.g); tira(MU.g); }
   if (MU.limpia) MU.limpia.forEach(f => { try { f(); } catch (e) {} }); MU.limpia = [];   /* v18.63 · lo que una sala deja sonando se apaga al salir */
@@ -639,7 +639,7 @@ function bandada(g, n, y, z) {
 /* la ardilla roja de WONDERWALK: corretea por el suelo a saltitos, se sienta un momento y sigue */
 function ardilla(g, zona) {
   if (!TEX.ardilla) { TEX.ardilla = new T.TextureLoader().load('../juegos/diana/ardilla-anim.webp?v=18.33'); TEX.ardilla.encoding = T.sRGBEncoding; }
-  const tx = TEX.ardilla.clone(); tx.needsUpdate = true; tx.repeat.set(.1, 1); const al = .62, m = new T.Mesh(new T.PlaneGeometry(al * 262 / 220, al), new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .35, side: T.DoubleSide })); g.add(m);
+  const tx = TEX.ardilla.clone(); tx.userData.tmp = true; tx.needsUpdate = true; tx.repeat.set(.1, 1); const al = .62, m = new T.Mesh(new T.PlaneGeometry(al * 262 / 220, al), new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .35, side: T.DoubleSide })); g.add(m);
   const som = new T.Mesh(new T.CircleGeometry(.28, 16), new T.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: .3, depthWrite: false })); som.rotation.x = -Math.PI / 2; g.add(som);
   const P0 = new T.Vector3(), P1 = new T.Vector3(); let k = 1, espera = rnd(1, 3), dur = 1, sent = true; const yo = cuerpo(() => m.position, .25), nuevoDestino = () => { P0.copy(m.position); P0.y = 0; for (let n = 0; n < 14; n++) { P1.set(rnd(zona[0], zona[1]), 0, rnd(zona[2], zona[3])); if (libre(P0, P1, .3, yo)) { dur = Math.max(.6, P0.distanceTo(P1) / 3.4); k = 0; sent = false; return; } } espera = rnd(.8, 1.6); };   /* v18.51 · salta solo por caminos despejados */
   m.position.set(rnd(zona[0], zona[1]), al / 2, rnd(zona[2], zona[3])); apartado(m.position, .3, yo); P1.copy(m.position);
@@ -732,13 +732,15 @@ function puertaGrande() {
 
 /* v53.19 · rendimiento: las piezas fijas de la escena que comparten material se funden en una sola malla (la plaza pasa de unas 650 llamadas de dibujo a muchas menos).
    Solo se funde lo que no se mueve entre dos fotogramas separados, no es seleccionable (sin userData en sí ni en sus padres), no es piel ni sprite. */
+/* v53.35 · firma del material: dos mallas con el mismo aspecto (aunque sean materiales distintos) se funden juntas; si la firma cambia entre las dos fotos (animación), no se toca */
+function firmaMat(m) { return [m.type, m.color && m.color.getHex(), m.emissive && m.emissive.getHex(), m.emissiveIntensity, m.map && m.map.uuid, m.roughness, m.metalness, m.opacity, m.transparent ? 1 : 0, m.side, m.flatShading ? 1 : 0, m.vertexColors ? 1 : 0, m.alphaTest, m.fog === false ? 0 : 1, m.depthWrite ? 1 : 0, m.envMapIntensity, m.userData && m.userData.tmp ? 1 : 0].join('/'); }
 function fusionaEstatico(g) {
   const cand = () => { const L = []; g.updateMatrixWorld(true); g.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || !o.visible || Array.isArray(o.material) || !o.geometry || !o.geometry.attributes.position || !o.geometry.attributes.normal) return; if (o.material.transparent && o.material.depthWrite === false) return; let a = o; while (a && a !== g) { if (a.userData && Object.keys(a.userData).filter(k => k !== 'mod' && k !== 'x' && k !== 'name').length) return; if (!a.visible) return; a = a.parent; } L.push(o); }); return L; };
   setTimeout(() => {
-    if (MU.g !== g) return; const A = cand(), snap = new Map(A.map(o => [o, o.matrixWorld.elements.slice()]));
+    if (MU.g !== g) return; const A = cand(), snap = new Map(A.map(o => [o, o.matrixWorld.elements.slice()])), sig0 = new Map(A.map(o => [o, firmaMat(o.material)]));
     setTimeout(() => {
       if (MU.g !== g) return; g.updateMatrixWorld(true); const grupos = new Map(); let n0 = 0;
-      A.forEach(o => { if (!o.parent) return; const e = o.matrixWorld.elements, s0 = snap.get(o); for (let i = 0; i < 16; i++) if (Math.abs(e[i] - s0[i]) > 1e-5) return; const k = o.material.uuid + '|' + (o.geometry.attributes.uv ? 1 : 0) + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + '|' + o.renderOrder; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(o); });
+      A.forEach(o => { if (!o.parent) return; const e = o.matrixWorld.elements, s0 = snap.get(o); for (let i = 0; i < 16; i++) if (Math.abs(e[i] - s0[i]) > 1e-5) return; const fm = firmaMat(o.material); if (fm !== sig0.get(o)) return; const k = fm + '|' + (o.geometry.attributes.uv ? 1 : 0) + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + '|' + o.renderOrder; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(o); });
       const inv = new T.Matrix4().copy(g.matrixWorld).invert(), M = new T.Matrix4(), NM = new T.Matrix3(), v = new T.Vector3();
       grupos.forEach(L => { if (L.length < 3) return; let nv = 0, ni = 0; L.forEach(o => { nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count; }); if (nv > 4000000) return;
         const uv = !!L[0].geometry.attributes.uv, P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), U = uv ? new Float32Array(nv * 2) : null, I = new Uint32Array(ni); let vo = 0, io = 0;
@@ -1341,13 +1343,29 @@ function leeAlbum() { let A = []; try { A = JSON.parse(localStorage.getItem('MSG
 function guardaPegatina(id) { if (SIN_GUARDAR()) return false; const A = leeAlbum(); if (A.indexOf(id) >= 0) return false; A.push(id); try { localStorage.setItem('MSGAME_MEVILAND_ALBUM', JSON.stringify(A)); } catch (e) {} (J.nuevasPeg = J.nuevasPeg || []).push(id); return true; }
 const escH = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ESTRELLA = '20,2 25,14 38,15 28,24 31,37 20,30 9,37 12,24 2,15 15,14';
+/* v53.35 · una pegatina ilustrada por sala (insignia redonda del color de la tierra + dibujo en blanco/oro) */
+const PEG_ICO = {
+  biblioteca: '<path d="M9 12h9c2 0 3 1 3 3v14c0-2-1-3-3-3H9z M31 12h-9c-2 0-3 1-3 3v14c0-2 1-3 3-3h9z" fill="#fff" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 15v14" stroke="#3a2a00" stroke-width="1.4"/><path d="M26 7l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L23 9.3l2-.3z" fill="#ffd76a"/>',
+  cristales: '<path d="M20 5l9 11-9 19-9-19z" fill="#bff3ff" stroke="#0b3a5a" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 16h18M20 5l-4 11 4 19 4-19z" fill="none" stroke="#0b3a5a" stroke-width="1.2" stroke-linejoin="round"/><path d="M31 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#ffd76a"/>',
+  espejos: '<ellipse cx="20" cy="17" rx="9" ry="11" fill="#e6f7ff" stroke="#ffd76a" stroke-width="3"/><path d="M15 12q2-3 6-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 28v7M15 35h10" stroke="#ffd76a" stroke-width="3" stroke-linecap="round"/>',
+  nevera: '<rect x="11" y="6" width="18" height="29" rx="3" fill="#e9fbff" stroke="#0b3a5a" stroke-width="1.6"/><path d="M11 17h18" stroke="#0b3a5a" stroke-width="1.4"/><path d="M14 11v3M14 22v6" stroke="#0b3a5a" stroke-width="2" stroke-linecap="round"/><path d="M33 9l-1.5 3M35 14l-3 .5M30 6l2 2" stroke="#bff3ff" stroke-width="1.6" stroke-linecap="round"/>',
+  lavadora: '<rect x="8" y="6" width="24" height="29" rx="3" fill="#f2f6ff" stroke="#27407a" stroke-width="1.6"/><circle cx="20" cy="23" r="8" fill="#9fd4ff" stroke="#27407a" stroke-width="1.8"/><path d="M15 23q2.5-3 5 0t5 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="13" cy="11" r="1.5" fill="#ff4fb4"/><circle cx="18" cy="11" r="1.5" fill="#27407a"/>',
+  sopa: '<path d="M7 18h26a13 13 0 0 1-26 0z" fill="#ffb347" stroke="#7a3b00" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 14q-2-3 0-6M20 14q-2-3 0-6M26 14q-2-3 0-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><text x="20" y="28" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="sans-serif">AB</text>',
+  caramelos: '<circle cx="20" cy="20" r="8" fill="#ff7ac6" stroke="#7a1850" stroke-width="1.6"/><path d="M14 17q6-5 12 0M14 23q6 5 12 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 20L5 14v12zM28 20l7-6v12z" fill="#ffd76a" stroke="#7a1850" stroke-width="1.4" stroke-linejoin="round"/>',
+  rio: '<path d="M4 15q4-4 8 0t8 0 8 0 8 0M4 22q4-4 8 0t8 0 8 0 8 0M4 29q4-4 8 0t8 0 8 0 8 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="9" r="3" fill="#ffd76a"/>',
+  galletas: '<circle cx="20" cy="20" r="14" fill="#e6a860" stroke="#7a4310" stroke-width="1.8"/><circle cx="14" cy="15" r="2.3" fill="#4b2808"/><circle cx="25" cy="14" r="2.3" fill="#4b2808"/><circle cx="16" cy="25" r="2.3" fill="#4b2808"/><circle cx="26" cy="24" r="2.3" fill="#4b2808"/><circle cx="21" cy="20" r="1.6" fill="#4b2808"/>',
+  montana: '<path d="M4 33l9-17 5 8 4-6 14 15z" fill="#fff" stroke="#6a1a1a" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 33h32" stroke="#6a1a1a" stroke-width="1.6"/><path d="M9 11l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#ffd76a"/><path d="M30 6l.8 2.4 2.4.8-2.4.8L30 12.4l-.8-2.4-2.4-.8 2.4-.8z" fill="#ff4fb4"/>',
+  carrusel: '<path d="M6 15L20 5l14 10z" fill="#ff4fb4" stroke="#6a1a4a" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 15v17M20 15v17M28 15v17" stroke="#ffd76a" stroke-width="2.4" stroke-linecap="round"/><path d="M5 33h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  tiro: '<circle cx="20" cy="20" r="14" fill="#fff" stroke="#6a1a1a" stroke-width="1.6"/><circle cx="20" cy="20" r="9.5" fill="#ff4f4f"/><circle cx="20" cy="20" r="5" fill="#fff"/><circle cx="20" cy="20" r="2" fill="#ff4f4f"/><path d="M20 20L33 7M30 5l5 0 0 5" stroke="#3a2a00" stroke-width="2" stroke-linecap="round" fill="none"/>'
+};
+function icoPeg(id, col) { return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="' + col + '" stroke="#fff" stroke-width="2"/>' + (PEG_ICO[id] ? '<g transform="translate(5 5) scale(.75)">' + PEG_ICO[id] + '</g>' : '<polygon points="' + ESTRELLA + '" fill="#fff"/>') + '</svg>'; }
 function pintaAlbum(cont, nuevas) {
   const A = leeAlbum(), todas = SALAS_ALB(); nuevas = nuevas || [];
   let h = '<div class="albT">' + escH(t('alb')) + ' · ' + A.length + ' / ' + todas.length + '</div><ul class="albG" aria-label="' + escH(t('alb') + ' ' + A.length + ' / ' + todas.length) + '">';
   ORDEN_T.forEach(k => TIERRAS[k].salas.forEach(id => { const tiene = A.indexOf(id) >= 0, nu = nuevas.indexOf(id) >= 0, col = TIERRAS[k].col, rot = (id.length % 5) - 2;
-    h += '<li class="' + (tiene ? 'si' : 'no') + (nu ? ' nu' : '') + '" style="--c:' + col + ';--r:' + rot + 'deg" aria-label="' + escH(tiene ? t('s_' + id) : t('albFalta') + ': ' + t('t_' + k)) + '">'
-      + (tiene ? '<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="' + ESTRELLA + '" fill="' + col + '" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span>' + escH(t('s_' + id)) + '</span>' + (nu ? '<b>' + escH(t('albNueva')) + '</b>' : '')
-        : '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><text x="20" y="26" text-anchor="middle" font-size="16" fill="#fff" fill-opacity=".8">?</text></svg><span>' + escH(t('t_' + k)) + '</span>') + '</li>'; }));
+    h += '<li class="' + (tiene ? 'si' : 'no') + (nu ? ' nu' : '') + '" style="--c:' + col + ';--r:' + rot + 'deg" aria-label="' + escH(tiene ? t('s_' + id) : t('albFalta') + ': ' + t('s_' + id)) + '">'
+      + (tiene ? icoPeg(id, col) + '<span>' + escH(t('s_' + id)) + '</span>' + (nu ? '<b>' + escH(t('albNueva')) + '</b>' : '')
+        : '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><text x="20" y="26" text-anchor="middle" font-size="16" fill="#fff" fill-opacity=".8">?</text></svg><span>' + escH(t('s_' + id)) + '</span>') + '</li>'; }));
   cont.innerHTML = h + '</ul>';
 }
 function albumPegatinas() { const o = $('album'); if (o) o.remove(); $('fDl').insertAdjacentHTML('afterend', '<div id="album" class="albBox"></div>'); pintaAlbum($('album'), J.nuevasPeg || []); }
@@ -1368,8 +1386,14 @@ function nomLlave(k) { if (LG === 'en') return t0('t_' + k); if (k === 'absurdo'
 function abre(id) {
   document.querySelectorAll('.pan').forEach(p => p.classList.toggle('on', p.id === id)); $('pie').classList.toggle('off', id !== 'pIni');
   const sub = $('sub'); if (sub) sub.style.visibility = (id === 'pFin' || id === 'pAlbum' || id === 'pPausa') ? 'hidden' : '';   /* el subtítulo de Mevi ya no tapa los paneles */
+  try { $('esq').inert = (id === 'pFin' || id === 'pAlbum'); const pe = $('perga'); if (pe) pe.style.visibility = (id === 'pPausa' || id === 'pFin' || id === 'pAlbum') ? 'hidden' : ''; } catch (e) {}   /* v53.35 · los paneles tapan los botones de la esquina para el teclado y al pergamino */
   if (id && id !== 'pIni') setTimeout(() => { try { const pn = $(id), b = pn && pn.querySelector('button'); if (b && pn.classList.contains('on')) b.focus({ preventScroll: true }); } catch (e) {} }, 60);   /* foco al primer botón del panel abierto */
 }
+/* v53.35 · trampa de foco: con un panel abierto, Tab y Mayús+Tab dan la vuelta dentro de él (y de los botones de la esquina en la pausa) */
+addEventListener('keydown', e => { if (e.key !== 'Tab') return; const pn = document.querySelector('.pan.on'); if (!pn || !/^(pFin|pAlbum|pPausa|pIdioma)$/.test(pn.id)) return;
+  const L = Array.from(pn.querySelectorAll('button,[tabindex="0"]')).concat(pn.id === 'pPausa' ? Array.from($('esq').querySelectorAll('button')) : []).filter(x => x.offsetParent !== null && !x.disabled);
+  if (!L.length) return; const i = L.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); L[L.length - 1].focus(); } else if (!e.shiftKey && (i < 0 || i === L.length - 1)) { e.preventDefault(); L[0].focus(); } });
 /* v36.0 · pie: el texto del PANEL servidor que ya guardó la consola (localStorage['avhub-pie'], es/en/ca) o el de fábrica; la versión llega en ?v= (APP_VERSION) */
 function pieMS() { const V = (location.search.match(/[?&]v=([0-9.]+)/) || [])[1], ver = V ? 'v' + V : '', an = String(new Date().getFullYear()), FAB = { es: '{APP} {VERSION} {AÑO} es un proyecto hecho con * by [mediaservi.com](https://mediaservi.com/)', en: '{APP} {VERSION} {YEAR} is a project made with * by [mediaservi.com](https://mediaservi.com/)', ca: '{APP} {VERSION} {ANY} és un projecte fet amb * by [mediaservi.com](https://mediaservi.com/)' };
   let tx = FAB[LG] || FAB.es; try { const g = JSON.parse(localStorage.getItem('avhub-pie') || 'null'), q = g && g[LG]; if (typeof q === 'string' && q.trim() && q.length <= 300 && !/[<>]/.test(q)) tx = q.replace(/[\r\n]+/g, ' ').trim(); } catch (e) {}
