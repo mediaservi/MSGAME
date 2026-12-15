@@ -918,8 +918,6 @@ function decoraSala(g, id) {
   }
   if (id === 'nevera') {   /* v53.53 · carámbanos, niebla de frío y rayo de luz de la puerta */
     const ic = new T.MeshPhysicalMaterial({ color: '#d8f4ff', transparent: true, opacity: .8, roughness: .08, metalness: .05, clearcoat: 1 });
-    for (let i = 0; i < (LITE ? 14 : 30); i++) { const h = rnd(.5, 1.7), c = new T.Mesh(new T.ConeGeometry(rnd(.08, .2), h, 8), ic); c.rotation.x = Math.PI; c.position.set(-12 + i * (24 / (LITE ? 14 : 30)) + rnd(-.2, .2), 7.3 - h / 2, -4.2 + rnd(-.4, .4)); g.add(c); }
-    const luz = new T.Mesh(new T.CylinderGeometry(1.2, 7, 12, 24, 1, true), new T.MeshBasicMaterial({ color: '#dff6ff', transparent: true, opacity: .07, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending })); luz.position.set(0, 3.4, -4); g.add(luz);
     for (let i = 0; i < 4; i++) { const nb = brillo('#cdeeff', rnd(7, 11), .22); nb.position.set(-8 + i * 5.4, .4, -3 - rnd(0, 2)); g.add(nb); }
     const l2 = new T.AmbientLight('#9fd4ff', .55); g.add(l2);
   }
@@ -1080,10 +1078,12 @@ SALAS.espejos = { dur: [55, 50, 45], crea(ctx) {
 /* ---------- ABSURDO · La Nevera Gigante ---------- */
 SALAS.nevera = { dur: [55, 50, 45], sinFondo: true, crea(ctx) {
   const g = ctx.g; ctx.meta = [8, 10, 12][ctx.modo]; MU.cam.p.set(0, 2.2, 2.4); MU.cam.m.set(0, 2.1, -6); ESC.fog = new T.Fog('#3f7fb4', 12, 40);
-  const pared = mat('#2f6fa6', { roughness: .5 }); const fondo = caja(12, 7, .3, mat('#1d4a80', { roughness: .55 })); const piso = caja(12, .2, 10, mat('#3f84b4', { roughness: .3 })); piso.position.set(0, .01, -1.5); piso.receiveShadow = true; g.add(piso); g.children.forEach(o => { if (o.isLight) o.intensity *= .45; }); ESC.environment = null; fondo.position.set(0, 3.5, -6.2); g.add(fondo); [-6, 6].forEach(x => { const p = caja(.3, 7, 10, pared); p.position.set(x, 3.5, -1.5); g.add(p); }); const techo = caja(12, .3, 10, pared); techo.position.set(0, 7, -1.5); g.add(techo);
-  const lz2 = new T.PointLight('#e8f8ff', .7, 14); lz2.position.set(0, 6.4, -2); g.add(lz2); const tubo = caja(3, .1, .3, new T.MeshBasicMaterial({ color: '#ffffff' })); tubo.position.set(0, 6.8, -3); g.add(tubo);
-  const vidrio = new T.MeshStandardMaterial({ color: '#bfe8ff', transparent: true, opacity: .35, roughness: .05, metalness: .2 });
-  [.4, 1.7, 3.0, 4.3].forEach(y => { const s = caja(11.2, .08, 2.6, vidrio); s.position.set(0, y, -4.8); g.add(s); });
+  /* v53.56 · interior de la nevera modelado en Blender (forro nervado, baldas de cristal con marcos cromados, cajones, bandejas con botellas, luz LED, ventilador, termostato y carámbanos): `fuentes/meviland-modelos/nevera.py` */
+  g.children.forEach(o => { if (o.isLight) o.intensity *= .45; }); ESC.environment = null;
+  const nv = pieza('nevera', 7.8, {}); nv.position.set(0, 0, -4.21); g.add(nv); sombra(nv, false, true);
+  nv.traverse(o => { if (o.isMesh && o.material) { const nm = o.material.name || ''; if (/vidrio|hielo|azulcajon/.test(nm)) { o.material = o.material.clone(); o.material.transparent = true; o.material.depthWrite = false; o.material.opacity = /vidrio/.test(nm) ? .32 : /hielo/.test(nm) ? .85 : .75; } if (/led/.test(nm)) o.material.emissiveIntensity = 3; } });
+  MU.cam.p.set(0, 3.0, 5.8);
+  const lz2 = new T.PointLight('#e8f8ff', 1.1, 18); lz2.position.set(0, 6.6, -3); g.add(lz2);
   const leches = []; [[-4.9, 1.74], [4.9, 3.04], [-4.9, 4.34], [4.8, .44]].forEach(([x, y], i) => { const l = pon(g, 'leche', .9, x, y, -4.6, { ry: rnd(-.6, .6) }); leches.push({ l, y, f: i * 1.3 }); });
   anim((dt, tt) => leches.forEach(L => { const s = Math.max(0, Math.sin(tt * 3 + L.f)); L.l.position.y = L.y + s * .35; L.l.rotation.z = Math.sin(tt * 3 + L.f) * .12; }));
   const br = pon(g, 'brocoli', 1.6, -3.3, 0, -1.4, { ry: .45 }); anima(br, 'Idle'); const tiembla = { v: 1 }; anim((dt, tt) => { br.position.x = -3.3 + Math.sin(tt * 40) * .015 * tiembla.v; });
@@ -1091,16 +1091,16 @@ SALAS.nevera = { dur: [55, 50, 45], sinFondo: true, crea(ctx) {
   const premios = ['caramelo', 'calcetin', 'llave', 'libro', 'pato'];
   const B = [];
   const nuevo = () => { const libres = huecos.filter(h => !h.b); if (!libres.length) return; const h = libres[ri(libres.length)]; const gr = new T.Group(); gr.position.set(h.x, h.y, -4.6); g.add(gr); h.b = gr;
-    const pk = premios[ri(premios.length - (J.modo === 2 ? 1 : 0))]; const pr = pieza(pk, .7, pk === 'caramelo' ? { tinte: PAL[ri(6)], gris: true } : {}); pr.position.y = .14; gr.add(pr);
-    const hielo = new T.Mesh(new T.BoxGeometry(1.05, 1.05, 1.05), new T.MeshStandardMaterial({ color: '#cfefff', transparent: true, opacity: .4, roughness: .05, metalness: .05, emissive: '#3aa8ff', emissiveIntensity: .22, depthWrite: false })); hielo.position.y = .52; gr.add(hielo); const filo = new T.LineSegments(new T.EdgesGeometry(hielo.geometry), new T.LineBasicMaterial({ color: '#eaffff', transparent: true, opacity: .9 })); hielo.add(filo);   /* hielo más transparente y con las aristas marcadas: se ve lo que hay dentro */
-    const aristas = new T.LineSegments(new T.EdgesGeometry(hielo.geometry), new T.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: .8 })); aristas.position.y = .52; gr.add(aristas);
+    const pk = premios[ri(premios.length - (J.modo === 2 ? 1 : 0))]; const pr = pieza(pk, .85, pk === 'caramelo' ? { tinte: PAL[ri(6)], gris: true } : {}); pr.position.y = .2; gr.add(pr);
+    const hielo = new T.Mesh(new T.BoxGeometry(1.25, 1.25, 1.25), new T.MeshStandardMaterial({ color: '#8fdcff', transparent: true, opacity: .5, roughness: .05, metalness: .05, emissive: '#2a9cff', emissiveIntensity: .55, depthWrite: false })); hielo.position.y = .63; gr.add(hielo); const filo = new T.LineSegments(new T.EdgesGeometry(hielo.geometry), new T.LineBasicMaterial({ color: '#eaffff', transparent: true, opacity: .9 })); hielo.add(filo);   /* hielo más transparente y con las aristas marcadas: se ve lo que hay dentro */
+    const aristas = new T.LineSegments(new T.EdgesGeometry(hielo.geometry), new T.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: .8 })); aristas.position.y = .63; gr.add(aristas);
     gr.userData.bl = true; ctx.diana(gr, 'bl'); const o = { gr, h, hielo, aristas, pr, k: 0, e: 0, fuera: false }; B.push(o); gr.scale.setScalar(.01); };
   for (let i = 0; i < 4 + ctx.modo; i++) nuevo();
   let ap = null;
   return { mantener: true,
     paso(dt, tt) { const o = ctx.h && deQuien(ctx.h.object, 'bl'); ap = o ? B.find(b => b.gr === o) : null;
       B.forEach(b => { if (b.fuera) return; b.e = Math.min(1, b.e + dt * 3); if (b === ap) { b.k += dt * (PTR.down ? 1.7 : 1) * ctx.vel / 1.5; if (Math.random() < .5) chispas(b.gr.position.clone().add(new T.Vector3(rnd(-.4, .4), .5, .55)), 1, ['#ffffff', '#bfefff'], { vel: 1, g: -1, vida: .6, tam: .22 }); if (Math.random() < dt * 6) sint(nota(90 + ri(8)), .05, 'sine', .03); }
-        else b.k = Math.max(0, b.k - dt * .25); const s = 1 - b.k * .45; b.hielo.scale.setScalar(s); b.aristas.scale.setScalar(s); b.hielo.material.opacity = .62 - b.k * .3; b.gr.scale.setScalar(b.e); b.pr.rotation.y += dt * (.5 + b.k * 6);
+        else b.k = Math.max(0, b.k - dt * .25); const s = 1 - b.k * .45; b.hielo.scale.setScalar(s); b.aristas.scale.setScalar(s); b.hielo.material.opacity = .7 - b.k * .35; b.gr.scale.setScalar(b.e); b.pr.rotation.y += dt * (.5 + b.k * 6);
         if (b.k >= 1) { b.fuera = true; ctx.quita(b.gr); fx('splat', .6); fx('moneda'); ctx.bien(b.gr.position.clone().add(new T.Vector3(0, .6, 0)), 60); tiembla.v = Math.max(0, 1 - ctx.prog / ctx.meta); anima(br, ctx.prog % 3 ? 'Happy_Sway' : 'Wave', true);
           b.gr.remove(b.hielo); b.gr.remove(b.aristas); let k = 0; const p0 = b.gr.position.clone(); anim(dt2 => { if (k >= 1) return; k = Math.min(1, k + dt2 * 1.6); b.gr.position.lerpVectors(p0, MU.cp, k * .7); b.gr.scale.setScalar(1 - k); if (k >= 1) { g.remove(b.gr); b.h.b = null; } }); setTimeout(() => { if (J.sala && J.sala.ctx === ctx) nuevo(); }, 900); } });
       retiAnillo(ap ? ap.k : 0); for (let i = B.length - 1; i >= 0; i--) if (B[i].fuera) B.splice(i, 1); },
@@ -1112,15 +1112,18 @@ SALAS.nevera = { dur: [55, 50, 45], sinFondo: true, crea(ctx) {
 /* ---------- ABSURDO · La Lavadora Cósmica ---------- */
 SALAS.lavadora = { dur: [50, 45, 42], crea(ctx) {
   const g = ctx.g; ctx.meta = [10, 12, 14][ctx.modo]; MU.cam.p.set(0, 3.9, 5.6); MU.cam.m.set(0, 4.1, -6); MEVI.ax = -.66; const FAC = ctx.modo === 0;   /* v18.59 · Mevi a la izquierda: a la derecha tapaba al Señor Brócoli */
-  const cuerpo = caja(8.4, 9.2, 2.4, mat('#eef4ff', { roughness: .16, metalness: .4 })); cuerpo.position.set(0, 4.75, -7.4);   /* v18.59 · apoyada en sus patas, con la puerta a media altura (antes la puerta se clavaba en el suelo) */
-  [-3.6, 3.6].forEach(x => { const pata = cil(.32, .4, .15, mat('#3a3f4a', { roughness: .6 }), 16); pata.position.set(x, .075, -6.6); g.add(pata); }); sombra(cuerpo); g.add(cuerpo);
-  const panel = caja(8.4, 1.1, .3, mat('#c9d6ff', { roughness: .4 })); panel.position.set(0, 8.55, -6.1); g.add(panel); for (let i = 0; i < 5; i++) { const bt = cil(.22, .22, .2, mat(['#ff5fc8', '#ffd23f', '#3b8cff', '#35d46a', '#ff8a3c'][i], { emissive: ['#ff5fc8', '#ffd23f', '#3b8cff', '#35d46a', '#ff8a3c'][i], emissiveIntensity: .4 }), 16); bt.rotation.x = Math.PI / 2; bt.position.set(-2.8 + i * 1.4, 8.55, -5.9); g.add(bt); }
-  const C0 = new T.Vector3(0, 4.05, -6); const aro = new T.Mesh(new T.TorusGeometry(2.9, .38, 16, 64), mat('#d8e0ea', { metalness: .85, roughness: .2 })); aro.position.copy(C0); aro.position.z += .1; g.add(aro);
-  const fondoT = new T.Mesh(new T.CircleGeometry(2.9, 48), new T.MeshStandardMaterial({ color: '#1a1446', roughness: .6, metalness: .3, map: TEX.remolino })); fondoT.position.copy(C0); fondoT.position.z -= .9; g.add(fondoT);
-  const cristal = new T.Mesh(new T.CircleGeometry(2.75, 48), new T.MeshStandardMaterial({ color: '#bfe8ff', transparent: true, opacity: .16, roughness: .02, metalness: .6, depthWrite: false })); cristal.position.copy(C0); cristal.position.z += .25; g.add(cristal);
+  /* v53.56 · lavadora modelada en Blender (carcasa esmaltada, ojo de buey con junta y cristal, tambor perforado con nervaduras, mandos y cajetín): `fuentes/meviland-modelos/lavadora.py` */
+  const lv = pieza('lavadora', 10.2, {}); lv.position.set(0, 0, -9.4); g.add(lv); lv.updateMatrixWorld(true); sombra(lv);
+  const mk3 = n => { const o = lv.getObjectByName(n); return o ? o.getWorldPosition(new T.Vector3()) : new T.Vector3(0, 5, -6); };
+  const Pc = mk3('centro'), Pf = mk3('fondo'), Pb = mk3('borde'), RD = Math.max(1.5, Math.abs(Pb.x - Pc.x) * .93);
+  MU.cam.p.set(0, Pc.y - .3, 5.6); MU.cam.m.set(0, Pc.y - 1.1, -6);
+  const C0 = new T.Vector3(0, Pc.y, Pc.z + (Pf.z - Pc.z) * .3);   /* los calcetines giran dentro del tambor, cerca de la boca */
+  const fondoT = new T.Mesh(new T.CircleGeometry(RD, 48), new T.MeshStandardMaterial({ color: '#1a1446', roughness: .6, metalness: .3, map: TEX.remolino, emissive: '#2a2a9a', emissiveIntensity: .25 })); fondoT.position.set(0, Pc.y, Pf.z + .05); g.add(fondoT);
+  const cristal = new T.Mesh(new T.CircleGeometry(RD * .98, 48), new T.MeshStandardMaterial({ color: '#bfe8ff', transparent: true, opacity: .10, roughness: .02, metalness: .6, depthWrite: false })); cristal.position.set(0, Pc.y, Pc.z + .12); g.add(cristal);
+  const lzT = new T.PointLight('#9fd0ff', 1.4, 14); lzT.position.set(0, Pc.y, Pc.z - 1.2); g.add(lzT);
   const br = pon(g, 'brocoli', 1.5, 4.7, 0, -3.6, { ry: -.5 }); anima(br, 'Joyful');
   const nC = [3, 4, 4][ctx.modo]; let obj = ri(nC), aciertosColor = 0, giro = 1, ang = 0;
-  const S = []; for (let i = 0; i < 9 + ctx.modo * 2; i++) { const c = i % nC; const s = pieza('calcetin', FAC ? 1.28 : .8, { tinte: PAL[c], gris: true }); s.userData.c = c; s.userData.so = true; if (FAC) { const zt = new T.Mesh(new T.SphereGeometry(.72, 10, 8), new T.MeshBasicMaterial({ visible: false })); s.add(zt); }   /* v18.59 · en FÁCIL: calcetines un 60 % mayores y zona de toque más ancha que el dibujo */ g.add(s); ctx.diana(s, 'so'); S.push({ s, a: rnd(0, 6.28), r: FAC ? rnd(.9, 1.9) : rnd(.8, 2.1), w: rnd(.7, 1.3), z: rnd(-.6, .1), sp: new T.Vector3(rnd(-3, 3), rnd(-3, 3), rnd(-3, 3)), f: rnd(0, 6) }); }
+  const S = []; for (let i = 0; i < 9 + ctx.modo * 2; i++) { const c = i % nC; const s = pieza('calcetin', FAC ? 1.8 : 1.2, { tinte: PAL[c], gris: true }); s.userData.c = c; s.userData.so = true; if (FAC) { const zt = new T.Mesh(new T.SphereGeometry(.72, 10, 8), new T.MeshBasicMaterial({ visible: false })); s.add(zt); }   /* v18.59 · en FÁCIL: calcetines un 60 % mayores y zona de toque más ancha que el dibujo */ g.add(s); ctx.diana(s, 'so'); S.push({ s, a: rnd(0, 6.28), r: FAC ? rnd(.9, 1.9) : rnd(.8, 2.1), w: rnd(.7, 1.3), z: rnd(-.6, .1), sp: new T.Vector3(rnd(-3, 3), rnd(-3, 3), rnd(-3, 3)), f: rnd(0, 6) }); }
   const burbujas = []; for (let i = 0; i < 14; i++) { const b = brillo('#dff6ff', rnd(.2, .5), .5); g.add(b); burbujas.push({ b, a: rnd(0, 6.28), r: rnd(0, 2.5), v: rnd(.5, 1.2) }); }
   const muestra = () => { meta([{ col: PAL[obj] }]); barra(t('ahora', tA('cols')[obj]) + '  ·  ' + Math.min(ctx.prog, ctx.meta) + ' / ' + ctx.meta, ctx.prog / ctx.meta); };
   ctx.barra = muestra;
@@ -1268,7 +1271,7 @@ SALAS.montana = { dur: [48, 44, 40], crea(ctx) {
   const emM = new T.Mesh(new T.PlaneGeometry(.3, .3), new T.MeshBasicMaterial({ map: TEX.estrella, color: '#ffd23f', transparent: true, depthWrite: false })); emM.position.set(0, -.98, -1.94); morro.add(emM);
   const luzM = []; for (let i = 0; i < 11; i++) { const mm = new T.MeshStandardMaterial({ color: '#6a5a3a', emissive: ['#ffd27a', '#ff8fd0', '#8fd8ff'][i % 3], emissiveIntensity: 2 }), bo = bola(.045, mm, 8); bo.position.set(-2 + i * .4, -.72, -2.02); morro.add(bo); luzM.push(mm); }
   anim((dt, tt) => { morro.position.copy(CAM.position); morro.quaternion.copy(CAM.quaternion); luzM.forEach((mm, i) => { mm.emissiveIntensity = (i + Math.floor(tt * 5)) % 3 ? .7 : 2.6; }); });
-  const E = []; const nE = 34; for (let i = 0; i < nE; i++) { const u = (i + .5) / nE, s = rnd(-2.2, 2.2), p = lado(u, s); p.y += rnd(1.6, 3); const m = new T.Mesh(new T.PlaneGeometry(1.3, 1.3), new T.MeshBasicMaterial({ map: TEX.estrella, color: '#ffd23f', transparent: true, depthWrite: false })); m.position.copy(p); g.add(m); const hl = brillo('#fff2a0', 2.8, .7); m.add(hl); m.userData.est = true; ctx.diana(m, 'est'); E.push({ m, u, vis: true }); }
+  const E = []; const nE = 34; for (let i = 0; i < nE; i++) { const u = (i + .5) / nE, s = (i % 2 ? 1 : -1) * rnd(1.4, 3.2), p = lado(u, s); p.y += rnd(1.8, 3.2); const m = pieza('estrella3d', 1.5, {}); m.position.copy(p); g.add(m);   /* v53.56 · estrella modelada en Blender (cinco puntas hinchadas, oro con borde rosa); siempre a un lado de la vía, nunca delante de la cámara */ const hl = brillo('#fff2a0', 2.8, .7); m.add(hl); m.userData.est = true; ctx.diana(m, 'est'); E.push({ m, u, vis: true }); }
   let u = 0, vu = 0, vueltas = 0;
   const camP = new T.Vector3(), camM = new T.Vector3(), LV = cv.getLength(), dF = 2.7 / LV, SR = sonidoRusa();   /* v18.63 · vamos en el asiento de atrás: delante, en la vía, el primer coche del tren */
   const coloca = dt => { const tg = cv.getTangentAt(u), p = cv.getPointAt(u); const obj = .045 * ctx.vel * (1 + clamp(-tg.y, -.5, .8) * .9); vu = lerp(vu, obj, .05); const u0 = u; u = (u + vu * dt) % 1; if (u < u0) { vueltas++; E.forEach(e => { e.vis = true; e.m.visible = true; if (!ctx.objs.includes(e.m)) ctx.objs.push(e.m); }); }

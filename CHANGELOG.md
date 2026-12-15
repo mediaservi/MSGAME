@@ -1,15 +1,16 @@
 # MSGAME · historial de cambios
 
-## v53.58
-- DUSTY RUN (BETA) · pase 4 tras la ronda 4: HUD sin solapes en 360 px; la cruceta no saca el foco de la pausa; Start pausa también en la cuenta atrás; las etapas bloqueadas dicen cuántas estrellas faltan y `?etapa=` respeta el bloqueo; tutorial en la primera partida; rivales con banda elástica y sin sombra en táctil; las sombras vuelven si hay fps de sobra; polvo más denso; cuenta atrás más baja (no tapa el rótulo del arco); prueba de flujo en navegador (`flujo.test.js`).
+## v53.60
+- DUSTY RUN (BETA) · rehecho con calidad Blender (sin low poly): control del coche con modelo de bicicleta, mando completo en menú/pausa, tutorial, bloqueo por estrellas, rivales con banda elástica y podio final; pinos con ramas de agujas, rocas, enebros, robles, granero, silo y molino modelados en Blender con LOD; casas del pueblo con ventanas, postigos, puertas, tejas y chimeneas, farolas y muretes de piedra; cajas, barriles, troncos, vacas con patas, tractor y espectadores (6 modelos); atmósferas cálidas
 
-## v53.57
-- DUSTY RUN (BETA) · pase 3 tras la ronda 3: el mando funciona también en menú, resultados y pausa (A, B, Start, cruceta) y la cruceta dirige en carrera; Espacio activa el botón enfocado; se puede pausar en la cuenta atrás; posición en el HUD sin solapes y con ordinales por idioma (1st, 1r); cuenta atrás más discreta; rivales fusionados (de 169 a 21 mallas por coche, ~640 → ~310 draw calls) y apartados al cruzarse con el jugador o la cámara; parrilla más ancha; el récord conserva el máximo de estrellas; botón de freno táctil de 44 px; cada choque resta 40 puntos (antes 100).
+## v53.59
+- MEVILAND (BETA) · norma de calidad Blender: lavadora (ojo de buey abierto, tambor perforado, mandos), interior de la nevera (baldas de cristal, cajones, botellas, carámbanos) y estrellas 3D de la montaña, modelados con bpy (`fuentes/meviland-modelos/`); calcetines mayores y bloques de hielo con más contraste.
+
+## v53.58
+- Voz de Mevi (BETA): 7 frases regrabadas y elegidas por Josep — es 03 EK CHUAH, 08 ZOMBIELAND, 09 ALPINE; ca 09 ALPINE, 10 CITY RUNNER, 15 MADMINE («Endinsa't a la mina, amb compte!», con subtítulo catalán nuevo) y 19 HOLIDAY WORLD. Sustituidos 7 mp3 y sus duraciones; las otras 44 frases no se tocan.
 
 ## v53.56
-- DUSTY RUN (BETA) · pase 2 tras la ronda 2 de 8 jueces: rivales y posición, 4 skins, mando navegable, pausa con foco, seguridad (CSP, validación de récords), rendimiento (calidad automática, liberación de memoria), menú sin recortes en catalán, puertas por carril.
-
-- DUSTY RUN (BETA) · v53.52 rehecho tras la ronda 1 de 8 jueces: física (muro, giro, freno de mano, turbo), tiempos y retos ajustados con datos, fantasma, desbloqueo por estrellas, repetir etapa e intentos, resultados responsivos con etiquetas propias, mandos y teclado, pausa sin foco, movimiento reducido y avisos accesibles, CSP, texturas liberadas, calidad media en táctil, escenario con semilla, pruebas en `borradores/dustyrun-tests/`.
+- HOLIDAY WORLD (BETA) · la zona del dragón se llama siempre `SN.zona(za.id)` (regla HW-14); el mapeo dragón→música de fuegos vive dentro de `SN.zona`. Sin cambios audibles.
 
 ## v53.55
 - MEVILAND (BETA) · estrellas de la montaña un 40 % mayores con halo, Mevi más hacia dentro de la pantalla y cueva de cristales con charcos de luz de colores.
