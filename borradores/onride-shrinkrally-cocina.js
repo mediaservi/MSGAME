@@ -12,7 +12,7 @@
   for (let a = 180; a >= 0; a -= 20) RUTA.push([BOL.x + BOL.r * Math.cos(a * TAU / 360), BOL.h, BOL.z + BOL.r * Math.sin(a * TAU / 360)]);
   RUTA.push([BOL.x + BOL.r + 24, 10, 0], [BOL.x + BOL.r + 50, 3, 0], [BOL.x + BOL.r + 80, 0, 0], [BOL.x + 134, 0, 0], [BOL.x + 150, 7, 0], [BOL.x + 166, 0, 0], [BOL.x + 200, 0, 0],
     [CINTA.x0 - 20, 0, 0], [CINTA.x0, 0, 0], [(CINTA.x0 + CINTA.x1) / 2, -3.5, 0], [CINTA.x1, 0, 0], [CINTA.x1 + 40, 0, 0], [CINTA.x1 + 80, 0, 0]);
-  MC.rutas.cocina = { zona: 'cocina', ruta: RUTA, salto: [], pos: [0, 0, 0], op: { energia: true, v0: 9, vmin: 9, vmax: 17, roz: .008, espera: 1.2, final: true, cola: 1.5, velo: true } };
+  MC.rutas.cocina = { zona: 'cocina', ruta: RUTA, salto: [], pos: [0, 0, 0], op: { energia: true, v0: 9, vmin: 9, vmax: 17, roz: .008, espera: 1.2, final: false, velo: true } };
 
   MC.zonas.cocina = function (X) {
     const { T, K, W, R, std, tira, lienzo, semilla, S, ss } = X, rnd = semilla(91), Z = { obstaculos: [], escala: 100 };
