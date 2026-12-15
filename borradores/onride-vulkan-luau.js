@@ -87,7 +87,7 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
     /* un grupo pequeño en la playa, junto a la vía, poco después de salir de la estación: s = metros de recorrido, lat = distancia al eje, en = metros por delante (+) o por detrás (−) */
     const ISL = [{ s: 52, ys: [{ id: 'hula', base: 'aldeana', tipo: 'hula', lat: 3.4, en: 0 }, { id: 'uke', base: 'aldeano', tipo: 'uke', lat: 3.9, en: -3.4 }] }];
     /* instrumentos: se cuelgan del marco de Spine2 (ancla en el espacio del personaje en reposo); las manos van a puntos del instrumento */
-    const ANC = { uke: { p: [-.05, -.12, .29], e: 0.42, esc: 1.5, prop: 'ukelele@-', izq: () => [.27, 0, .03], der: s => [-.01, s * .075, .095] }, ipu: { p: [0, -.43, .33], e: 0, esc: 1, prop: 'ipu@-', izq: s => [.07, .72 - .15 * s, 0], der: () => [-.19, .21, 0] } };
+    const ANC = { uke: { p: [.084, -.269, .318], e: 0.369, esc: 1.374, prop: 'ukelele@-', izq: () => [.27, 0, .03], der: s => [.06, s * .075 - .074, .101] }   /* v53.61 · más bajo y hacia la izquierda y un 8 % más pequeño: el antebrazo derecho ya no cruza el cuerpo del ukelele (prueba_luau: separación ≥ .07 m) */, ipu: { p: [-.028, -.393, .387], e: .003, esc: .99, prop: 'ipu@-', izq: s => [.052, .734 - .15 * s, -.015], der: () => [-.148, .244, -.049] }   /* v53.61 · brazos del percusionista fuera del ipu (antebrazos a ≥ .13 m de la superficie) */ };
     const KESC = .88, grupoL = new T.Group(); raiz.add(grupoL); grupoL.visible = false;
     const wq = new T.Quaternion(), wq2 = new T.Quaternion(), wp1 = new T.Vector3(), wp2 = new T.Vector3(), wp3 = new T.Vector3(), wv1 = new T.Vector3(), wv2 = new T.Vector3(), wm = new T.Matrix4(), wm2 = new T.Matrix4(), wm3 = new T.Matrix4();
     const crea = (d, padre) => {
@@ -123,7 +123,7 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
       const ch = { d, g, cc, sm, acc, H, props: [], fase: rnd() * 6.28, tipo: d.tipo, anM: new T.Matrix4() }; iniciaRig(ch);
       const an = ANC[d.tipo]; if (an) { const gp = prop(an.prop); if (gp) { const m = new T.Mesh(gp, mProp); m.frustumCulled = false; m.matrixAutoUpdate = false; cc.add(m); ch.prop = m; }
         /* ancla en reposo respecto a Spine2 */
-        wm.copy(cc.matrixWorld).invert().multiply(H.Spine2.matrixWorld).invert(); wm2.compose(wp1.set(an.p[0], an.p[1], an.p[2]), wq.setFromEuler(new T.Euler(0, 0, an.e)), wp2.set(an.esc, an.esc, an.esc)); ch.anRel = wm.clone().multiply(wm2); ch.an = an; }
+        wm.copy(cc.matrixWorld).invert().multiply(H.Spine2.matrixWorld).invert(); wm2.compose(wp1.set(an.p[0], an.p[1], an.p[2]), wq.setFromEuler(new T.Euler(0, 0, an.e)), wp2.set(an.esc, an.esc, an.esc)); ch.anBase = wm.clone(); ch.anRel = wm.clone().multiply(wm2); ch.an = an; }
       return ch; };
 
     /* ---------- esqueleto: reposo, huesos y cinemática inversa ---------- */
@@ -172,12 +172,12 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
         hx = .0; hy = -.50 + .008 * Math.abs(a); hz = .02; inc = .15; spR = .04 * Math.sin((t + ch.fase) * ww * .5); cabR = .12 * Math.sin((t + ch.fase) * ww * .5 + .5); cabY = -.12;
         T_.pie = [[.10, P0.LeftFoot.y - .13, .27], [-.10, P0.RightFoot.y - .13, .27]]; T_.polP = [[1.2, .6, .2], [-1.2, .6, .2]];
         const strum = Math.sin((t + ch.fase) * ww * 2) * .5 + .5 * Math.sin((t + ch.fase) * ww * 4), hl = P0.LeftArm, hr = P0.RightArm;
-        T_.mano[0] = 'uke-izq'; T_.mano[1] = 'uke-der'; T_.strum = strum; T_.polM = [[hl.x + .5, hl.y - .5, hl.z - .2], [hr.x - .3, hr.y - .6, hr.z - .3]];
+        T_.mano[0] = 'uke-izq'; T_.mano[1] = 'uke-der'; T_.strum = strum; T_.polM = [[hl.x + .5, hl.y - .5, hl.z - .2], [hr.x - .247, hr.y - .849, hr.z + .949]];
       } else {
         const ww = 2 * Math.PI / .9, a = Math.sin((t + ch.fase) * ww), ab = Math.abs(a);
         hx = .03 * Math.sin((t + ch.fase) * ww * .5); hy = -.045 - .05 * ab; roll = .06 * a; yaw = .15 * Math.sin((t + ch.fase) * ww * .5); inc = .1; spR = -.06 * a; cabR = .10 * Math.sin((t + ch.fase) * ww * .5); cabY = .1 * Math.sin((t + ch.fase) * ww * .25);
         T_.pie = [[fp(1).x + .05, fp(1).y + Math.max(0, a) * .04, fp(1).z + .02], [fp(-1).x - .05, fp(-1).y + Math.max(0, -a) * .04, fp(-1).z + .02]];
-        T_.mano[0] = 'ipu-izq'; T_.mano[1] = 'ipu-der'; T_.strum = Math.max(0, Math.sin((t + ch.fase) * ww)); T_.polM = [[.6, -.5, -.2], [-.6, -.5, -.2]];
+        T_.mano[0] = 'ipu-izq'; T_.mano[1] = 'ipu-der'; T_.strum = Math.max(0, Math.sin((t + ch.fase) * ww)); T_.polM = [[.728, -.107, .335], [-.287, -.82, -1.129]];
       }
       /* cadera y columna */
       H.Hips.position.x += hx; H.Hips.position.y += hy; H.Hips.position.z += hz; H.Hips.updateMatrixWorld(true);
@@ -188,12 +188,13 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
       [['Left', 0], ['Right', 1]].forEach(([s, i]) => { const f = T_.pie[i], pl = T_.polP[i], kn = P0[s + 'Leg'], k = ch.len[s + 'UpLeg']; ptoW(ch, f[0], f[1], f[2], wp3); const polo = ptoW(ch, kn.x + pl[0] * 1.5, kn.y + pl[1] * 1.5, kn.z + pl[2] * 1.5, new T.Vector3());
         ik2(H[s + 'UpLeg'], H[s + 'Leg'], H[s + 'Foot'], k[0] * ch.cc.scale.x, k[1] * ch.cc.scale.x, wp3, polo); fijaQ(H[s + 'Foot'], ch.bwq[s + 'Foot']); });
       /* instrumento: ancla en c-local a partir de la columna ya movida */
-      if (ch.an) { wm.copy(ch.cc.matrixWorld).invert().multiply(H.Spine2.matrixWorld).multiply(ch.anRel); ch.anM.copy(wm); if (ch.prop) { ch.prop.matrix.copy(wm); ch.prop.matrixWorldNeedsUpdate = true; } }
+      if (ch.an) { const ao = window.ORVULKAN_DEBUG && window.ORVULKAN_ANCOFF && window.ORVULKAN_ANCOFF[ch.tipo]; if (ao) ch.anRel = ch.anBase.clone().multiply(wm2.compose(wp1.set(ch.an.p[0] + ao[0], ch.an.p[1] + ao[1], ch.an.p[2] + ao[2]), wq.setFromEuler(new T.Euler(0, 0, ch.an.e + (ao[3] || 0))), wp2.setScalar(ch.an.esc * (ao[4] || 1))));
+        wm.copy(ch.cc.matrixWorld).invert().multiply(H.Spine2.matrixWorld).multiply(ch.anRel); ch.anM.copy(wm); if (ch.prop) { ch.prop.matrix.copy(wm); ch.prop.matrixWorldNeedsUpdate = true; } }
       /* manos */
       [['Left', 0], ['Right', 1]].forEach(([s, i]) => { let m = T_.mano[i]; const k = ch.len[s + 'Arm'];
         if (ch.an && typeof m === 'string') { const o = (i === 0 ? ch.an.izq(T_.strum) : ch.an.der(T_.strum)).slice(), of = window.ORVULKAN_DEBUG && window.ORVULKAN_OFF && window.ORVULKAN_OFF[ch.tipo + i]; o[2] -= .08; if (of) { o[0] += of[0]; o[1] += of[1]; o[2] += of[2]; }   /* v52.93 · el agarre se apoya 8 cm hacia el jugador: la mano queda sobre el instrumento, no dentro */ wp3.set(o[0], o[1], o[2]).applyMatrix4(ch.anM).applyMatrix4(ch.cc.matrixWorld); H[s + 'Arm'].getWorldPosition(wp1); wv1.subVectors(wp3, wp1).normalize(); wp3.addScaledVector(wv1, -.055 * ch.cc.scale.x); }   /* v52.86 · la muñeca se queda un poco antes del punto de agarre: la palma queda SOBRE el instrumento, no dentro */
         else ptoW(ch, m[0], m[1], m[2], wp3);
-        const pl = T_.polM[i]; const polo = ptoW(ch, pl[0], pl[1], pl[2], new T.Vector3()); ik2(H[s + 'Arm'], H[s + 'ForeArm'], H[s + 'Hand'], k[0] * ch.cc.scale.x, k[1] * ch.cc.scale.x, wp3, polo); });
+        const pl = T_.polM[i].slice(), pd = window.ORVULKAN_DEBUG && window.ORVULKAN_POLO && window.ORVULKAN_POLO[ch.tipo + i]; if (pd) { pl[0] += pd[0]; pl[1] += pd[1]; pl[2] += pd[2]; } const polo = ptoW(ch, pl[0], pl[1], pl[2], new T.Vector3()); ik2(H[s + 'Arm'], H[s + 'ForeArm'], H[s + 'Hand'], k[0] * ch.cc.scale.x, k[1] * ch.cc.scale.x, wp3, polo); });
       ch.cc.updateMatrixWorld(true);
     }
     const chars = DEF.map(d => crea(d)), grupos = [{ g: grupoL, s: S_EST, a: -26, b: 75, chars }];
@@ -205,6 +206,7 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
       grupos.push({ g, s: gi.s, a: -20, b: 85, chars: cs }); });
     function avanza(st, dt, t, quieto) { const d = sRel(S_EST, st.s); raiz.visible = d > -40 && d < 120; uTs.value = t;
       grupos.forEach(gr => { const dd = sRel(gr.s, st.s), on = dd > gr.a && dd < gr.b; gr.g.visible = on; if (on) gr.chars.forEach(ch => posa(ch, t, dt)); }); }
+    if (window.ORVULKAN_DEBUG) { window.ORVULKAN_LUAU.dbgGrupos = grupos; window.ORVULKAN_LUAU.dbgPosa = posa; }   /* v53.61 · para la prueba de penetraciones brazo/instrumento (prueba_luau.js) */
     return { avanza, quita() { if (raiz.parent) raiz.parent.remove(raiz); grupos.forEach(gr => { if (gr.g.parent) gr.g.parent.remove(gr.g); }); geos.forEach(g => g.dispose()); } };
   }
   window.ORVULKAN_LUAU = { monta };
