@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.51
+- VULKAN (BETA) · v53.51: la cámara ya no se teletransporta en el empalme interior→exterior (s≈1243,5: salto de 1,86 m y 15° absorbido en 8 m, `JOIN`) y los botes en gafas/confort bajan (`SOFTK.botes` .35 → .2). Sin medir con gafas.
+
 ## v53.50
 - HOLIDAY WORLD (BETA) · dragón, lote 12: líneas largas partidas (ninguna >200 caracteres), la prueba de vuelo exige 12 campanadas en Madrid y Londres y rango en Tokio, nota de estéreo y cuenta simbólica de Tokio en el doc. Solo beta.
 
