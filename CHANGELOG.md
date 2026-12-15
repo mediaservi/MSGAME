@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.58
+- Voz de Mevi (BETA): 7 frases regrabadas y elegidas por Josep — es 03 EK CHUAH, 08 ZOMBIELAND, 09 ALPINE; ca 09 ALPINE, 10 CITY RUNNER, 15 MADMINE («Endinsa't a la mina, amb compte!», con subtítulo catalán nuevo) y 19 HOLIDAY WORLD. Sustituidos 7 mp3 y sus duraciones; las otras 44 frases no se tocan.
+
 ## v53.56
 - HOLIDAY WORLD (BETA) · la zona del dragón se llama siempre `SN.zona(za.id)` (regla HW-14); el mapeo dragón→música de fuegos vive dentro de `SN.zona`. Sin cambios audibles.
 
