@@ -240,7 +240,7 @@
       nombres.forEach(nm => { const a = ga[nm], sz = a.itemSize, d = A[nm] = new Float32Array(n * sz);
         if (nm === 'position') for (let i = 0; i < n; i++) { v.fromBufferAttribute(a, i).applyMatrix4(mI); d[i * 3] = v.x; d[i * 3 + 1] = v.y; d[i * 3 + 2] = v.z; }
         else if (nm === 'normal') for (let i = 0; i < n; i++) { v.fromBufferAttribute(a, i).applyMatrix3(nM).normalize(); d[i * 3] = v.x; d[i * 3 + 1] = v.y; d[i * 3 + 2] = v.z; }
-        else for (let i = 0; i < n; i++) for (let c = 0; c < sz; c++) d[i * sz + c] = a.getComponent ? a.getComponent(i, c) : a.array[i * sz + c]; });
+        else { const gx = ['getX', 'getY', 'getZ', 'getW']; for (let i = 0; i < n; i++) for (let c = 0; c < sz; c++) d[i * sz + c] = a[gx[c]](i); } });   /* fase 3: con getX…getW (ya normalizado): los atributos de 8/16 bits normalizados (aMix del relieve de VULKAN) se copiaban en crudo (0–255) y el suelo salía blanco */
       if (conCol) { const d = A.color = new Float32Array(n * 3); colL.copy(o.material.color); for (let i = 0; i < n; i++) { d[i * 3] = colL.r; d[i * 3 + 1] = colL.g; d[i * 3 + 2] = colL.b; } }
       const ix = o.geometry.index, I = new Uint32Array(ix ? ix.count : n); if (ix) for (let i = 0; i < ix.count; i++) I[i] = ix.getX(i); else for (let i = 0; i < n; i++) I[i] = i; return { A, I, n }; };
     const arma = r => { const vivas = r.f.filter(x => !x.fuera); if (r.mf.geometry && r.mf.geometry.attributes.position) r.mf.geometry.dispose();
@@ -260,7 +260,7 @@
         if (n.isMesh && n !== U) return; for (let i = 0; i < n.children.length; i++) recorre(n.children[i]); };
       recorre(U);
       por.forEach(({ conCol, L }) => { if (L.length < min) return; if (op.maxTri && L.reduce((t, o) => t + (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3, 0) > op.maxTri) return;   /* fase 2: op.maxTri, no juntar lo que dejaría de recortarse siendo pesado */ const g0 = L[0].geometry, nombres = Object.keys(g0.attributes), tam = {}, nor = {};
-        nombres.forEach(nm => { tam[nm] = g0.attributes[nm].itemSize; nor[nm] = g0.attributes[nm].normalized; }); if (conCol) { tam.color = 3; nor.color = false; }
+        nombres.forEach(nm => { tam[nm] = g0.attributes[nm].itemSize; nor[nm] = false; }); if (conCol) { tam.color = 3; nor.color = false; }
         const f = L.map(o => { const ch = []; for (let p = o; p && p !== U; p = p.parent) ch.push({ o: p, pa: p.parent, p: p.position.clone(), q: p.quaternion.clone(), s: p.scale.clone(), vis: p.visible });
           return { o, m: o.material, c: o.material.color ? o.material.color.getHex() : 0, ch, h: hornea(o, inv, nombres, conCol), fuera: false }; });
         const mf = new T.Mesh(new T.BufferGeometry(), conCol ? matColor(L[0].material) : L[0].material); mf.name = 'fusQ'; mf.frustumCulled = L[0].frustumCulled; mf.renderOrder = L[0].renderOrder; mf.userData.fusQ = 1;
