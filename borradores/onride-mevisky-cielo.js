@@ -248,6 +248,7 @@
       const L = new T.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
       await Promise.all(LN.map(N => new Promise((ok, ko) => L.load(raiz + 'packs/meviland/' + N.quien + '.glb?v=' + c.VER, ok, undefined, ko)).then(gl => { if (c.fin()) return; const g = gl.scene, G = new T.Group();
         g.traverse(o => { if (o.isMesh) { o.frustumCulled = false; basura.push(o.geometry); [].concat(o.material).forEach(m => { basura.push(m); if (m.map) tira.push(m.map); m.envMap = env || null; m.envMapIntensity = .25; }); } });
+        if (window.ORQ && ORQ.gafas) ORQ.unePiel(g);   /* gafas (fase 2): el amigo en una llamada si sus piezas son de color liso */
         /* su altura de verdad, medida sobre la malla ya colocada por sus huesos */
         g.updateMatrixWorld(true); let y0 = 1e9, y1 = -1e9; const tmp = V3(0, 0, 0); g.traverse(o => { if (!o.isMesh) return; const pa = o.geometry.attributes.position, paso = Math.max(1, Math.floor(pa.count / 900)); for (let i = 0; i < pa.count; i += paso) { tmp.fromBufferAttribute(pa, i); if (o.isSkinnedMesh) { if (o.boneTransform) o.boneTransform(i, tmp); else if (o.applyBoneTransform) o.applyBoneTransform(i, tmp); } tmp.applyMatrix4(o.matrixWorld); y0 = Math.min(y0, tmp.y); y1 = Math.max(y1, tmp.y); } });
         const h = Math.max(.01, y1 - y0), e = N.alto / h; g.scale.multiplyScalar(e); g.position.y -= y0 * e; G.add(g);

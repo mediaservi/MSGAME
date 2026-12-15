@@ -301,7 +301,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
     const MVm = [];   /* v43.1 · materiales de Mevi: al sol se atenúan para que la piel y la ropa no se quemen a blanco */
     const sienta = () => { if (!MV || !VEH || MS || fin || !ORMUNDOS.sientaMevi) return; const u = VEH.userData;      /* v42.7 · en el buggy, Mevi va sentada a tu izquierda, mirando al frente, sobre su alza y agarrada a su asidero */
       try { MS = ORMUNDOS.sientaMevi(T, C, MV, { x: u.mevi.x - OX, esc: .7, asiento: u.mevi.y, z: u.mevi.z, barra: { y: u.agarreMevi.y, z: u.agarreMevi.z } }); if (!MS.ok) { MS = null; MV.piv.position.set(u.mevi.x - OX, u.mevi.y - .12, u.mevi.z); MV.piv.scale.setScalar(.7); MV.piv.rotation.y = Math.PI; } } catch (e) { MS = null; } };
-    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) m.quita(); else { m.piv.traverse(o => { if (o.isMesh && o.material && o.material.color) MVm.push(o.material); }); m.piv.position.set(-.33, -.80, -.80); m.piv.scale.set(-.40, .40, .40); m.gira(.25); m.gesto('emocion'); sienta(); } }).catch(() => {});
+    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) m.quita(); else { if (window.ORQ && ORQ.gafas) ORQ.aligeraPiel(m.piv, .5, .008, raiz).catch(() => {});   /* gafas (fase 2): Mevi a la mitad de triángulos (error ≤ 0,8 %) */ m.piv.traverse(o => { if (o.isMesh && o.material && o.material.color) MVm.push(o.material); }); m.piv.position.set(-.33, -.80, -.80); m.piv.scale.set(-.40, .40, .40); m.gira(.25); m.gesto('emocion'); sienta(); } }).catch(() => {});
 
     const NU = { x: 3, z: -89, rx: 8, h: 15, ext: 10.2 };   /* v53.41 · núcleo de lava: centro, radio base, alto y radio máximo (perfil con ruido ×1,23 y costra: vértices 9,8 m, ext 10,2 de margen); delante de la vía en s 676–728 (a ~30° del rumbo) y a ≥8 m de su eje contando ext (prueba_ruta.py) */ const lamparas = [], halos = [], rocasCae = [], tablas = [], ruedas = []; let cerca = () => {}, haloG = null, haloMat = null, criMat = null, lavaMats = [], trozos = [], polvo = null, rayos = null, foco = new T.Vector3(.5, -.58, -1.02);
     const AUD = { capas: {}, pts: [] };
@@ -675,7 +675,11 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
           if (zmax < 30) soloDentro.push(o); }); }
       if (R.isla) { await cargaLib('borradores/onride-vulkan-fauna.js?v=' + VER).catch(() => {}); await cargaLib('borradores/onride-vulkan-luau.js?v=' + VER).catch(() => {}); await cargaLib('borradores/onride-vulkan-isla.js?v=' + VER); if (fin) return; ISLA = await window.ORVULKAN_ISLA.monta({ T, W, R, UG, B, q, G_V, G_F, ATR_V, ATR_F, mat, glb, par, ktx, atrezo, lavaM, Acum, texs, geos, mats, tRA, tMad, piezas, cam: op.cam, rend: op.R , tRuido, fx: { FGO, sn: () => SN, mevi: () => MV, tiembla: k => { tiembla = Math.min(1.2, tiembla + k); } } }); if (fin) return; }
       apoya(ISLA && ISLA.altT ? ISLA.altT : null);
+      /* gafas (fase 2): las piezas pesadas con menos triángulos (tallas, fauna, plantas, rocas; error ≤ 6 cm) y el buggy al 30 % (error ≤ 4,5 cm, mismas costuras de textura); en pantalla nada cambia */
+      if (window.ORQ && ORQ.gafas) try { const a = await ORQ.aligera(W, { raiz, todos: 1, excluye: o => o === gl.scene }),   /* la roca de la cueva no: su luz va horneada por vértice */ b = VEH ? await ORQ.aligera(VEH, { raiz, minM: 3000, ratioM: .3, errM: .02, errAbs: .045 }) : [0, 0, 0]; if (fin) return; W.userData.fq = ORQ.fundeGrupos(W, { excluye: o => o === gl.scene });   /* y las piezas fijas de cada grupo (estación tiki, luau, criaturas…) juntas por material */
+        if (window.ORDEBUG) console.log('VULKAN · gafas · simplificadas', a, b, 'fundidas', W.userData.fq ? W.userData.fq.n() : 0); } catch (e) { console.warn('VULKAN · gafas', e); }
       if (SN) montaSonido();
+      if (window.ORQ && ORQ.gafas) W.userData.rq = ORQ.recorta(W, { aligera: { raiz, excluye: o => o === gl.scene } });   /* lo que nace tarde, con la lista de atributos corta: la luz horneada de la cueva (aLuz…) nunca se toca */   /* gafas (fase 2): lo que no se recortaba se recorta contra la vista con su esfera real; en pantalla nada cambia */
       W.visible = true; W.userData.listo = 1; listo = true; ctrl.dispatchEvent(new Event('canplay'));
     })().catch(e => { console.warn('volcán', e); ctrl.dispatchEvent(new Event('error')); });
 
@@ -736,7 +740,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
 
     const colA = new T.Color(), colB = new T.Color(); let vVeh = 0, aVeh = 0;
     const M = { ctrl, get dur() { return R ? R.dur : 69; },
-      avanza(dt, B) { if (fin) return; if (window.ORVULKAN_DEBUG && window.ORVULKAN_YAW != null) yaw = window.ORVULKAN_YAW; UG.uT.value += dt; C.rotation.y = yaw; const T0 = UG.uT.value;
+      avanza(dt, B) { if (fin) return; if (W.userData.rq) W.userData.rq.tic(); if (window.ORVULKAN_DEBUG && window.ORVULKAN_YAW != null) yaw = window.ORVULKAN_YAW; UG.uT.value += dt; C.rotation.y = yaw; const T0 = UG.uT.value;
         if (MV) { MV.avanza(dt); if (MS) MS.posa(dt); else if ((cuenta += dt) > 6) { cuenta = 0; MV.gesto(['emocion', 'feliz', 'rie', 'aplaude', 'senala', 'mira'][Math.floor(Math.random() * 6)]); } }
         if (!listo || !R) return;
         /* viñeta de confort (gafas): una esfera negra alrededor de la cabeza cuyo borde se cierra con la aceleración lateral, el salto y las sacudidas; en pantalla plana solo en modo confort */
@@ -749,9 +753,10 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         v1.copy(foco).applyMatrix4(mt); UG.uFaro.value.copy(v1); v2.set(-.06, -.2, -1).normalize().transformDirection(mt); UG.uFaroD.value.copy(v2); UG.uFaroK.value = 4.2 * (.94 + .06 * Math.sin(T0 * 17) * Math.sin(T0 * 9.1));
         /* solo se dibuja lo que puede verse desde este tramo */
         const enSala = zona === 1, cercaSala = R.zona[cl(i + 150, 0, R.N - 1)] === 1 || R.zona[cl(i - 60, 0, R.N - 1)] === 1 || enSala, cercaCasc = R.zona[cl(i + 200, 0, R.N - 1)] === 3 || R.zona[cl(i - 50, 0, R.N - 1)] === 3 || zona === 3;
-        { const e = st.s < S0E - 130 || st.s > S1E + 150; if (e !== enIsla) { enIsla = e; for (let k = 0; k < soloDentro.length; k++) soloDentro[k].visible = !e; } }
+        const MQ = window.ORQ && ORQ.gafas ? .5 : 1;   /* gafas (fase 2): lo de dentro del volcán se enciende a 65 m de la boca (en pantalla, a 130 m como siempre) */
+        { const e = st.s < S0E - 130 * MQ || st.s > S1E + 150 * MQ; if (e !== enIsla) { enIsla = e; for (let k = 0; k < soloDentro.length; k++) soloDentro[k].visible = !e; } }
         cerca(st.s);
-        UG.uVis.value.set(st.s, cercaSala ? 1 : 0, cercaCasc ? 1 : 0); const dentro = st.s > S0E - 130; for (let k = 0; k < trozos.length; k++) { const z = trozos[k]; z.o.visible = dentro && ((z.sala && cercaSala) || (z.casc && cercaCasc) || (z.b > st.s - 75 && z.a < st.s + 95)); }
+        UG.uVis.value.set(st.s, cercaSala ? 1 : 0, cercaCasc ? 1 : 0); const dentro = st.s > S0E - 130 * MQ; for (let k = 0; k < trozos.length; k++) { const z = trozos[k]; z.o.visible = dentro && ((z.sala && cercaSala) || (z.casc && cercaCasc) || (z.b > st.s - 75 && z.a < st.s + 95)); }
         UG.uLado.value = st.s > S0E + 250 ? 1 : 0;
         /* explosiones: géiseres del lago, el reventón del falso final, el fuego que persigue por el tubo y la erupción al salir */
         if (FGO && !pausa) { for (let k = 0; k < EXPL.length; k++) { const e = EXPL[k]; if (e.hecho || st.s < e.s || st.s > e.s + 30) continue; e.hecho = 1;
@@ -834,7 +839,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         if (VEH) { const u = VEH.userData; u.avanza(pausa ? 0 : dt, aire ? 0 : st.v); u.mat.envMapIntensity = Math.min(.8, .08 + (colA.r + colA.g + colA.b) * .22); if (MS) { MS.bote = Math.max(0, st.h) * .12; aVeh += (cl(-(st.v - vVeh) / Math.max(dt, 1e-3) * .03, -.5, .7) - aVeh) * Math.min(1, dt * 1.6); MS.inclina = aVeh; }   /* v43.1 · suavizada: la velocidad de la ruta va a escalones y Mevi daba tirones */
           vVeh = st.v; } },
       recentra(a) { yaw = a; },
-      quita() { fin = true; if (MV) MV.quita(); if (VEH) VEH.userData.quita(); if (SN) SN.para(); SN = null; try { if (volMus !== null && typeof menuAud !== 'undefined') menuAud.volume = volMus; } catch (e) {}
+      quita() { fin = true; try { if (W.userData.fq) W.userData.fq.deshaz(); if (W.userData.rq) W.userData.rq.deshaz(); } catch (e) {}   /* gafas (fase 2) */ if (MV) MV.quita(); if (VEH) VEH.userData.quita(); if (SN) SN.para(); SN = null; try { if (volMus !== null && typeof menuAud !== 'undefined') menuAud.volume = volMus; } catch (e) {}
         if (viñ) { S.remove(viñ); try { viñ.geometry.dispose(); viñ.material.dispose(); } catch (e) {} viñ = null; }
         S.remove(W, C); S.fog = null; geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(x => { try { x.dispose(); } catch (e) {} });
         try { if (KL) KL.dispose(); } catch (e) {} try { if (rProp) rProp.dispose(); } catch (e) {} } };

@@ -549,8 +549,11 @@
 
     /* --- racimos de globos de fiesta: suben al pasar el arcoíris y al aterrizar --- */
     const gGl = new T.SphereGeometry(1, 18, 13); gGl.scale(1, 1.18, 1); const RACIMOS = [];
+    const GAFQ = !!(window.ORQ && ORQ.gafas);   /* gafas (fase 2): los 7 globos de cada racimo en una malla instanciada (un material blanco, color por copia) y sus 7 hilos en otra: 2 llamadas en vez de 14 */
     for (let r = 0; r < 8; r++) { const G = new T.Group(); for (let i = 0; i < 7; i++) { const a = i * TAU / 6, c = i === 6, b = new T.Mesh(gGl, new T.MeshStandardMaterial({ color: K(PALETA[(i + r * 3) % 8]), roughness: .16, metalness: 0, envMap: env, envMapIntensity: 1.2, transparent: true, opacity: .93 }));
         b.position.set(c ? 0 : Math.cos(a) * 1.5, c ? 1.5 : Math.sin(i * 2.3) * .5, c ? 0 : Math.sin(a) * 1.5); b.scale.setScalar(1.05); G.add(b); const hilo = new T.Mesh(comun.gCuerda, comun.cuero); const p1 = V3(0, -4.2, 0), p0 = b.position.clone().add(V3(0, -1.2, 0)); hilo.position.copy(p0).add(p1).multiplyScalar(.5); hilo.scale.set(.5, p0.distanceTo(p1), .5); hilo.quaternion.setFromUnitVectors(V3(0, 1, 0), p1.clone().sub(p0).normalize()); G.add(hilo); }
+      if (GAFQ) { const bs = G.children.filter(o => o.geometry === gGl), hs = G.children.filter(o => o.geometry !== gGl), mB = bs[0].material.clone(); mB.color.setRGB(1, 1, 1); const IB = new T.InstancedMesh(gGl, mB, bs.length), IH = new T.InstancedMesh(hs[0].geometry, hs[0].material, hs.length);
+        bs.forEach((b, i) => { b.updateMatrix(); IB.setMatrixAt(i, b.matrix); IB.setColorAt(i, b.material.color); b.material.dispose(); G.remove(b); }); hs.forEach((h, i) => { h.updateMatrix(); IH.setMatrixAt(i, h.matrix); G.remove(h); }); IB.frustumCulled = IH.frustumCulled = false; G.add(IB, IH); }
       G.visible = false; W.add(G); RACIMOS.push({ g: G, p0: r < 4 ? R.en(sK(14.75) + r * 26, (r % 2 ? 1 : -1) * (12 + r * 4), -30) : V3([-13, 13, -16, 15][r - 4], 2, 58 - (r - 4) * 9), t0: r < 4 ? tK(14.2) + r * .6 : DUR - 5.5 + (r - 4) * .5, v: 3.4 + (r % 3) * .5 }); }
 
     /* --- arcoíris: un arco enorme con los pies en las nubes; pasas por debajo --- */
@@ -597,7 +600,7 @@
         /* carros con buey, veleros, palomas y fauna de VULKAN (MS-29, MS-30): onride-mevisky-extra.js */
         .then(() => fin ? null : (window.ORMEVISKY_EXTRA ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-extra.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-extra.js')); document.head.appendChild(s); }))
           .then(() => window.ORMEVISKY_EXTRA(Object.assign({}, ctxV, { fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } EXTRA = v; })).catch(e => { try { console.warn('MEVI SKY · extras', e); } catch (x) {} })
-        .then(() => { listo = true; if (!fin) W.visible = C.visible = true; }); }
+        .then(() => { listo = true; if (!fin) W.visible = C.visible = true; if (!fin && window.ORQ && ORQ.gafas) { W.userData.fq = ORQ.fundeGrupos(W); W.userData.rq = ORQ.recorta(W, { aligera: { raiz } }); ORQ.aligera(W, { raiz }).then(r => { if (window.ORDEBUG) console.log('MEVI SKY · gafas · simplificadas', r); }).catch(e => console.warn('MEVI SKY · gafas', e)); } }); }   /* gafas (fase 2): recorte por vista con la esfera real; en pantalla nada cambia */
 
     /* --- el ultraligero y Mevi --- */
     let POD = trike(T, K, tira, env); C.add(POD);
@@ -624,7 +627,7 @@
         const hb = new T.Mesh(new T.CylinderGeometry(.036, .036, .014, 18), mCromo); hb.rotation.x = Math.PI / 2; hb.position.copy(heb); const hb2 = new T.Mesh(new T.CylinderGeometry(.019, .019, .018, 14), mRojo); hb2.rotation.x = Math.PI / 2; hb2.position.copy(heb); G.add(hb, hb2); }
       SILLA = G; C.add(G); };
     if (CFG.vehiculo && typeof ORMUNDOS.vehiculo === 'function') { try { Promise.resolve(ORMUNDOS.vehiculo(T, CFG.vehiculo, { raiz, R: op.R })).then(g => { if (!g || !g.isObject3D) return; if (fin) { if (g.userData && g.userData.quita) g.userData.quita(); return; } C.remove(POD); POD.traverse(o => { if (o.geometry) o.geometry.dispose(); }); POD = g; if (g.userData.ojo) POD.position.x = -g.userData.ojo.x; C.add(POD); sientaM(); }).catch(() => {}); } catch (e) {} }
-    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) { m.quita(); return; } /* v45.4 · con la luz clara del amanecer su color se quemaba (manos y pies en amarillo chillón): se atenúa y se le quita el reflejo del cielo */ m.piv.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setScalar(.66); if ('envMapIntensity' in o.material) o.material.envMapIntensity = .25; } }); m.gira(Math.PI); sientaM(); }).catch(() => {});
+    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) { m.quita(); return; } if (window.ORQ && ORQ.gafas) ORQ.aligeraPiel(m.piv, .5, .008, raiz).catch(() => {});   /* gafas (fase 2): Mevi a la mitad de triángulos (error ≤ 0,8 %) */ /* v45.4 · con la luz clara del amanecer su color se quemaba (manos y pies en amarillo chillón): se atenúa y se le quita el reflejo del cielo */ m.piv.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setScalar(.66); if ('envMapIntensity' in o.material) o.material.envMapIntensity = .25; } }); m.gira(Math.PI); sientaM(); }).catch(() => {});
 
     /* --- pájaros: una bandada que se pone a tu izquierda y vuela contigo un rato --- */
     const pz = piezasPajaro(T, K, env), BANDA = new T.Group(); C.add(BANDA); const PAJ = [];
@@ -657,7 +660,7 @@
     function donde(t) { const s = R.sDe(t), f = cl(s / R.ds, 0, R.N - .001), i = Math.floor(f), j = (i + 1) % R.N, k = f - i; est.s = s; est.v = t <= CFG.espera || t >= DUR ? 0 : mz(R.V[i], R.V[j], k); est.ban = mz(R.ban[i], R.ban[j], k);
       pos.copy(R.P[i]).lerp(R.P[j], k); fw.copy(R.F[i]).lerp(R.F[j], k); fw.y *= .55; fw.normalize(); sd.crossVectors(fw, UP).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); mt.setPosition(pos); est.y = pos.y; }
     const M = { ctrl, dur: DUR, cfg: CFG, est, R, vida: () => VIDA, cielo: () => CIELO, aero: () => AERO, fauna: () => FAUNA, pueblo: () => PUEBLO, extra: () => EXTRA, ref: REF,
-      avanza(dt, B) { if (fin) return; tReloj += dt; const corre = !pausa && !acabado && listo; if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
+      avanza(dt, B) { if (fin) return; if (W.userData.rq) W.userData.rq.tic(); tReloj += dt; const corre = !pausa && !acabado && listo; if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         donde(tt); const enAire = ss(1.5, 4.2, est.y), rueda = (1 - enAire) * cl(est.v / 8, 0, 1), vivo = corre ? 1 : 0;
         /* el mundo se coloca al revés que el asiento; el horizonte solo se inclina una pizca y el ala hace el resto */
         ry.makeRotationY(-yaw); rz.makeRotationZ(-est.ban * .2); mr.copy(mt).multiply(rz).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
@@ -716,7 +719,7 @@
         /* viento y motor */
         if (SN) { SN.viento(enAire * .05 * vivo * cl(est.v / 14, 0, 1) + .004); SN.motor((.012 + .012 * (1 - enAire)) * (vivo ? 1 : .35), .75 + .3 * cl(est.v / 14, 0, 1)); } },
       recentra(a) { yaw = a; },
-      quita() { fin = true; LT.quita(); LTB.quita(); if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (AERO) AERO.quita(); if (FAUNA) FAUNA.quita(); if (PUEBLO) PUEBLO.quita(); if (EXTRA) EXTRA.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
+      quita() { fin = true; try { if (W.userData.fq) W.userData.fq.deshaz(); if (W.userData.rq) W.userData.rq.deshaz(); } catch (e) {}   /* gafas (fase 2) */ LT.quita(); LTB.quita(); if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (AERO) AERO.quita(); if (FAUNA) FAUNA.quita(); if (PUEBLO) PUEBLO.quita(); if (EXTRA) EXTRA.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
         S.remove(W, C); S.background = fondoAntes || null; S.environment = envAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     reinicia(); M.avanza(0, null); return M; }
 

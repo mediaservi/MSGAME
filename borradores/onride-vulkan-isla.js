@@ -21,7 +21,7 @@ void main(){vec3 c=cieloDe(normalize(vD))*(uExp/.42);gl_FragColor=vec4(pow(clamp
     const add = (o, sec, lejos) => { W.add(o); o.frustumCulled = false; if (sec !== undefined) sectores.push({ o, a: sec[0], b: sec[1], lejos: !!lejos }); propios.push(o); return o; };
     /* el tramo de vía más cercano a un punto (en metros de recorrido), para ocultar lo que queda lejos */
     const sDe = (x, z) => { let m = 1e9, k = 0; for (let i = 0; i < R.N; i += 6) { if (i >= N0 && i < N1) { i = N1 - 6; continue; } const p = R.P[i], d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z); if (d < m) { m = d; k = i; } } return k * paso; };
-    const SEC = 60, secDe = (x, z) => Math.floor(sDe(x, z) / SEC);
+    const SEC = window.ORQ && ORQ.gafas ? 120 : 60, secDe = (x, z) => Math.floor(sDe(x, z) / SEC);   /* gafas (fase 2): sectores de siembra de 120 m (la mitad de llamadas; en pantalla, 60 m como siempre) */
 
     return (async () => {
       const [gi, gt, ga, cielo, tAr, tHo, tMu, tPal, tBam, tPaj, tRoc, tCos, tAtr, tAra, tHel, tCal, tAnt, tPaH, tPaT, tArH] = await Promise.all([c.glb('isla.glb'), c.glb('tikis.glb'), c.glb('isla-atrezo.glb'),
@@ -84,6 +84,8 @@ col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
       const torBoca = I.antorchas.filter(o => Math.hypot(o[0] - I.boca[0], o[2] - I.boca[2]) < 20).slice(0, 4).map(o => new T.Vector3(o[0], o[1] + o[4] + .5, o[2])); while (torBoca.length < 4) torBoca.push(new T.Vector3(0, -999, 0));
       const mTer = c.mat(TER_V, TER_F, Object.assign({ uTor: { value: torBoca }, tAr1: { value: tAr[0] }, tAr2: { value: tAr[1] }, tHo1: { value: tHo[0] }, tHo2: { value: tHo[1] }, tMu1: { value: tMu[0] }, tMu2: { value: tMu[1] }, tVo1: { value: c.tRA[0] } }, UC));
       gi.scene.traverse(o => { if (!o.isMesh) return; const g = o.geometry; g.setAttribute('aMix', g.attributes._mix); g.deleteAttribute('_mix'); o.material = mTer; c.geos.push(g); }); add(gi.scene); gi.scene.traverse(o => { o.frustumCulled = true; });
+      if (window.ORQ && ORQ.gafas) try { gi.scene.traverse(o => { if (!o.isMesh) return; const g = o.geometry; for (const k in g.attributes) { const A = g.attributes[k]; if (!A.isInterleavedBufferAttribute) continue; const B = new Float32Array(A.count * A.itemSize), F = [A.getX, A.getY, A.getZ, A.getW]; for (let i = 0; i < A.count; i++) for (let j = 0; j < A.itemSize; j++) B[i * A.itemSize + j] = F[j].call(A, i); g.setAttribute(k, new T.BufferAttribute(B, A.itemSize)); } });   /* (las normales vienen entrelazadas del glb: se copian sueltas para poder fundir) */
+        gi.scene.userData.fusQ = ORQ.funde([gi.scene], { min: 2 }); } catch (e) { console.warn('VULKAN · relieve gafas', e); }   /* gafas (fase 2): los trozos del relieve, fijos y de un solo material, en una malla (una llamada en vez de ~15) */
 
       /* ---------- mar, laguna y desagüe ---------- */
       const MAR_V = G_V + `varying vec3 vP;varying vec4 vF;varying vec3 vCam;void main(){vec4 wp=modelMatrix*vec4(position,1.);vP=(uCueva*wp).xyz;vCam=(uCueva*vec4(cameraPosition,1.)).xyz;vF=niebla(vP,vCam);gl_Position=projectionMatrix*viewMatrix*wp;}`;
@@ -650,13 +652,14 @@ float a=smoothstep(.22,.6,b)*(1.-vL)*(1.-vL)*.9*smoothstep(0.,.05,vL);vec3 col=v
       let FAU = null; if (window.ORVULKAN_FAUNA) try { FAU = await ORVULKAN_FAUNA.monta({ T, W, c, R, UG, cl, rr, rnd, ixs, Lr, sRel, altT: (x, z) => altT(x, z), MAR, SOLC, G_V, G_F, FX }); } catch (e) { console.warn('VULKAN · fauna', e); }   /* v52.16 · fauna de calidad */
       let LUA = null; if (window.ORVULKAN_LUAU) try { LUA = await ORVULKAN_LUAU.monta({ T, W, c, R, UG, cl, rr, rnd, ixs, Lr, sRel, altT: (x, z) => altT(x, z), MAR, SOLC, G_V, G_F, FX }); } catch (e) { console.warn('VULKAN · luau', e); }   /* v52.17 · paneles tiki y luau de la estación */
       const camP = new T.Vector3(), camF = new T.Vector3(), tamB = new T.Vector2();
-      const LT = R.largo, CIE = !!R.ext.cierra, visS = (z, sv) => z.lejos ? (z.b > sv - 70 && z.a < sv + 290) : (z.b > sv - 30 && z.a < sv + 125);
+      const KA = window.ORQ && ORQ.gafas ? ORQ.K.alcance : 1;   /* gafas (fase 2): el alcance de la siembra por sectores ×0,65 (como WILD WATERS); en pantalla ×1, igual que siempre */
+      const LT = R.largo, CIE = !!R.ext.cierra, visS = (z, sv) => z.lejos ? (z.b > sv - 70 && z.a < sv + 290 * KA) : (z.b > sv - 30 && z.a < sv + 125 * KA);
       return {
         altT: (x, z) => altT(x, z),
         reinicia,
         avanza(st, dt, t, zona, expo, fgK, quieto) { vida(st, dt, t, quieto);  const fueraV = st.s < SF + 30 || st.s > S1 - 45; UE.value += ((st.s > S1 - 190 ? 1 : .5) - UE.value) * Math.min(1, dt * .8);   /* v44.7 · el volcán está en erupción todo el viaje; al final, a lo grande */ const xr = c.rend && c.rend.xr && c.rend.xr.isPresenting, cm = xr ? c.rend.xr.getCamera() : c.cam; let conC = false; if (cm && fueraV) { cm.updateMatrixWorld(); camP.setFromMatrixPosition(cm.matrixWorld).applyMatrix4(UG.uCueva.value); camF.set(0, 0, -1).transformDirection(cm.matrixWorld).transformDirection(UG.uCueva.value); conC = true; UCAM.value.copy(camP); if (c.rend) { c.rend.getDrawingBufferSize(tamB); UALTO.value = tamB.y; } }
           const CONO = xr ? 1.08 : 1.22; sky.visible = fueraV; if (fueraV) { v1.set(0, 0, 0).applyMatrix4(UG.uCueva.value); sky.position.copy(v1); }
-          for (let k = 0; k < sectores.length; k++) { const z = sectores[k]; let v = fueraV && (visS(z, st.s) || (CIE && (visS(z, st.s - LT) || visS(z, st.s + LT)))); if (v && conC && z.c) { v1.copy(z.c).sub(camP); const d = v1.length(); if (d > z.r) v = Math.acos(cl(v1.dot(camF) / d, -1, 1)) < CONO + Math.asin(z.r / d); if (v && d - z.r > (z.lejos ? 130 : 45)) v = false; if (v && z.gL) { const g = d - z.r * .5 > 45 ? z.gL : z.gA; if (z.o.geometry !== g) z.o.geometry = g; } } z.o.visible = v; }
+          for (let k = 0; k < sectores.length; k++) { const z = sectores[k]; let v = fueraV && (visS(z, st.s) || (CIE && (visS(z, st.s - LT) || visS(z, st.s + LT)))); if (v && conC && z.c) { v1.copy(z.c).sub(camP); const d = v1.length(); if (d > z.r) v = Math.acos(cl(v1.dot(camF) / d, -1, 1)) < CONO + Math.asin(z.r / d); if (v && d - z.r > (z.lejos ? 130 : 45) * KA) v = false; if (v && z.gL) { const g = d - z.r * .5 > 45 ? z.gL : z.gA; if (z.o.geometry !== g) z.o.geometry = g; } } z.o.visible = v; }
           for (let k = 0; k < propios.length; k++) if (!fueraV) propios[k].visible = false; else if (!sectores.some(z => z.o === propios[k])) propios[k].visible = true; },
         quita() { delete window.ORVULKAN_SPLASH; delete window.ORVULKAN_CHOF; try { if (HOGc && HOGc.s) HOGc.s.stop(); } catch (e) {} HOGc = null; if (FAU) FAU.quita(); if (LUA) LUA.quita(); vivos.forEach(o => { if (o.parent) o.parent.remove(o); if (o.isInstancedMesh) o.dispose(); }); propios.forEach(o => { if (o.parent) o.parent.remove(o); if (o.isInstancedMesh) o.dispose(); }); }
       };

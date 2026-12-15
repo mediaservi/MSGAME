@@ -49,7 +49,8 @@ col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
     const LD = new T.GLTFLoader(); if (window.MeshoptDecoder && LD.setMeshoptDecoder) LD.setMeshoptDecoder(window.MeshoptDecoder);
     const gl = u => new Promise((ok, ko) => LD.load(RAIZ + u + Q, ok, undefined, ko));
     const BASES = { aldeana: 'packs/modelos/a3D-aldeana-lite.glb', aldeano: 'packs/modelos/a3D-aldeano-lite.glb', herrero: 'packs/modelos/a3D-herrero-lite.glb' };
-    const [gLu, gAna, gAno, gHer] = await Promise.all([c.glb('luau.glb'), gl(BASES.aldeana), gl(BASES.aldeano), gl(BASES.herrero)]), GB = { aldeana: gAna, aldeano: gAno, herrero: gHer };
+    const lig = u => window.ORQ && ORQ.gafas ? ORQ.modelo(u).replace(/\?v=.*$/, '') : u;   /* gafas (fase 2): la versión ligera de cada base (mismo esqueleto, ≤ 4 500 tri) */
+    const [gLu, gAna, gAno, gHer] = await Promise.all([c.glb('luau.glb'), gl(lig(BASES.aldeana)), gl(lig(BASES.aldeano)), gl(lig(BASES.herrero))]), GB = { aldeana: gAna, aldeano: gAno, herrero: gHer };
     const uTs = { value: 0 };
     /* sombreado de los personajes: piel y ropa por vértice con luz de volumen, sol bajo del atardecer y niebla; con esqueleto (cuerpo y piezas vestidas) y meneo de las hojas y el pelo (alfa del color) */
     const CH_V = (sway) => G_V + `attribute vec4 color;uniform float uTs;varying vec3 vCol;varying vec3 vN;varying vec3 vV;varying vec4 vF;varying vec3 vL;varying float vFu;varying float vG;

@@ -23,6 +23,7 @@
       await lib('lib/gltf.js', () => T.GLTFLoader); if (c.fin && c.fin()) return; L = new T.GLTFLoader();
       for (const g of GR) { try { const E = ESP[g.e], gl = await carga(E.f); if (c.fin && c.fin()) return; g.A = []; g.t0 = R.tDe(g.s);
         for (let i = 0; i < g.n; i++) { const m = T.SkeletonUtils.clone(gl.scene), G = new T.Group(); m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; if (!o.userData.mc) { o.userData.mc = 1; const mats = [].concat(o.material).map(mm => { const k = mm.clone(); k.color.multiplyScalar(E.luz); k.envMap = env || null; k.envMapIntensity = .3; basura.push(k); return k; }); o.material = Array.isArray(o.material) ? mats : mats[0]; } } });
+          if (window.ORQ && ORQ.gafas) ORQ.unePiel(m);   /* gafas (fase 2): cada animal en una llamada */
           m.scale.setScalar(E.f === 'delfin' ? E.len / 9.3 : E.f === 'manta' ? E.len / 11.73 : E.len / (E.f === 'pez-payaso' ? 5.27 : 4.8)); G.add(m); G.visible = false; W.add(G);
           const mix = new T.AnimationMixer(m), clip = gl.animations.find(a => E.clip.test(a.name)) || gl.animations[0]; const ac = mix.clipAction(clip); ac.play(); ac.time = rnd() * clip.duration; mix.update(0); const k = .85 + rnd() * .3;
           g.A.push({ G, mix, ph: i / g.n * TAU + rnd() * .5, k, r: g.r ? g.r * (.75 + rnd() * .6) : 0, w: (rnd() - .5) * 6, y: (rnd() - .5) * 5, sp: .9 + rnd() * .25 }); } vivos.push(g); } catch (e) { try { console.warn('MEVI SKY · fauna', g.e, e); } catch (x) {} } } };
