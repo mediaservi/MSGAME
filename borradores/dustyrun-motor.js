@@ -72,6 +72,19 @@
       t_sinchoque: "Como mucho {v} choques",
       t_billetes: "Recoge {v} billetes",
       t_vacas: "No choques con las vacas",
+      gTit: "GARAJE",
+      gMotor: "MOTOR",
+      gNeum: "NEUMÁTICOS",
+      gNitro: "NITRO",
+      gMotorD: "Más aceleración y velocidad punta",
+      gNeumD: "Más agarre en las curvas",
+      gNitroD: "El turbo dura más",
+      gVolver: "VOLVER",
+      gBanco: "Billetes",
+      gMejora: "Mejorar",
+      gMax: "MÁX",
+      gFalta: "Te faltan {v} billetes",
+      t_racha: "Cruza {v} puertas seguidas",
       t_turbos: "Usa el turbo {v} veces",
       freno: "FRENO",
       pos: "POS",
@@ -141,6 +154,19 @@
       t_sinchoque: "At most {v} crashes",
       t_billetes: "Collect {v} bills",
       t_vacas: "Do not hit the cows",
+      gTit: "GARAGE",
+      gMotor: "ENGINE",
+      gNeum: "TYRES",
+      gNitro: "NITRO",
+      gMotorD: "More acceleration and top speed",
+      gNeumD: "More grip in the corners",
+      gNitroD: "Nitro lasts longer",
+      gVolver: "BACK",
+      gBanco: "Bills",
+      gMejora: "Upgrade",
+      gMax: "MAX",
+      gFalta: "You need {v} more bills",
+      t_racha: "Clear {v} gates in a row",
       t_turbos: "Use nitro {v} times",
       freno: "BRAKE",
       pos: "POS",
@@ -210,6 +236,19 @@
       t_sinchoque: "Com a molt {v} xocs",
       t_billetes: "Recull {v} bitllets",
       t_vacas: "No xoquis amb les vaques",
+      gTit: "GARATGE",
+      gMotor: "MOTOR",
+      gNeum: "PNEUMÀTICS",
+      gNitro: "NITRO",
+      gMotorD: "Més acceleració i velocitat punta",
+      gNeumD: "Més adherència a les corbes",
+      gNitroD: "El turbo dura més",
+      gVolver: "TORNAR",
+      gBanco: "Bitllets",
+      gMejora: "Millorar",
+      gMax: "MÀX",
+      gFalta: "Et falten {v} bitllets",
+      t_racha: "Creua {v} portes seguides",
       t_turbos: "Fes servir el turbo {v} cops",
       freno: "FRE",
       pos: "POS",
@@ -942,6 +981,7 @@
     nieve = def.id === "montana" ? Particulas(280) : null;
     if (nieve) esc.add(nieve.pts);
     c = J.nuevo(P);
+    c.mj = S.upg.slice();
     c.reloj = 0;
     ev = [];
     S.posAnt = 0;
@@ -977,7 +1017,7 @@
   }
 
   /* ---------- panel / HUD ---------- */
-  const panelesIds = ["carga", "hud", "menu", "resultado", "pausa", "final"];
+  const panelesIds = ["carga", "hud", "menu", "garaje", "resultado", "pausa", "final"];
   function panel(k) {
     panelesIds.forEach((p) => {
       const e = $(p);
@@ -1112,6 +1152,15 @@
   } catch (e) {
     S.gh = {};
   }
+  S.banco = 0;
+  S.upg = [0, 0, 0];
+  try {
+    const gq = JSON.parse(localStorage.getItem("MSGAME_DUSTYRUN_B") || "{}");
+    S.banco = Math.min(1e5, Math.max(0, gq.b | 0));
+    if (Array.isArray(gq.u)) S.upg = [0, 1, 2].map((i) => Math.min(3, Math.max(0, gq.u[i] | 0)));
+  } catch (e) {
+    logErr("garaje", e);
+  }
   S.skin = 0;
   try {
     S.skin = Math.min(3, Math.max(0, +localStorage.getItem("MSGAME_DUSTYRUN_K") | 0));
@@ -1172,6 +1221,7 @@
     else if (["Shift", "x", "X", "z", "Z"].includes(k)) IN.teclas.mano = v;
     else if ((k === "p" || k === "P" || k === "Escape") && v) {
       if (S.fase === "carrera" || S.fase === "cuenta" || S.pausa) pausa(!S.pausa);
+      else if (S.fase === "garaje" && k === "Escape") menu();
     } else return;
     const enBtn = e.target && e.target.closest && e.target.closest("button");
     if (enBtn && k === " " && (S.fase !== "carrera" || S.pausa)) return; // Espacio activa el botón enfocado
@@ -1286,6 +1336,7 @@
           if (dir && dir !== IN.gpDir) moverFoco(dx, dy);
           IN.gpDir = dir;
           if (b(1) && !IN.gpB && S.pausa) pausa(false);
+          else if (b(1) && !IN.gpB && S.fase === "garaje") menu();
           IN.gpB = b(1);
         }
         IN.gpA = bA;
@@ -1381,6 +1432,68 @@
     S.vidas = 2;
     cargaEtapa(S.ei);
   }
+  /* garaje: los billetes de cada carrera se acumulan y compran mejoras (motor, neumáticos, nitro), 3 niveles cada una */
+  const COSTE = [100, 200, 350];
+  function guardaBanco() {
+    try {
+      localStorage.setItem("MSGAME_DUSTYRUN_B", JSON.stringify({ b: S.banco, u: S.upg }));
+    } catch (e) {
+      logErr("garaje", e);
+    }
+  }
+  function garajeUI() {
+    S.fase = "garaje";
+    panel("garaje");
+    $("gBanco").textContent = "💸 " + Tt("gBanco") + ": " + S.banco;
+    const f = $("gFilas");
+    f.innerHTML = "";
+    [
+      ["gMotor", "gMotorD"],
+      ["gNeum", "gNeumD"],
+      ["gNitro", "gNitroD"],
+    ].forEach(([n, d], i) => {
+      const lv = S.upg[i],
+        b = document.createElement("button");
+      b.type = "button";
+      b.className = "g tv-focusable";
+      const coste = COSTE[lv];
+      b.setAttribute("aria-disabled", lv >= 3 || S.banco < coste ? "true" : "false");
+      const e1 = document.createElement("span"),
+        e2 = document.createElement("span");
+      e1.append(Tt(n) + " " + "●".repeat(lv) + "○".repeat(3 - lv));
+      const sm = document.createElement("small");
+      sm.textContent = Tt(d);
+      e1.appendChild(sm);
+      e2.className = "n";
+      e2.textContent = lv >= 3 ? Tt("gMax") : Tt("gMejora") + " · " + coste + " 💸";
+      b.append(e1, e2);
+      b.onclick = () => {
+        if (lv >= 3) return;
+        if (S.banco < coste) {
+          $("gAviso").textContent = Tt("gFalta", { v: coste - S.banco });
+          return;
+        }
+        S.banco -= coste;
+        S.upg[i] = lv + 1;
+        guardaBanco();
+        garajeUI();
+        const n2 = $("gFilas").children[i];
+        if (n2) n2.focus();
+        una("moneda", 0.5, 1.1);
+      };
+      f.appendChild(b);
+    });
+    $("gAviso").textContent = "";
+    $("gVolver").onclick = () => menu();
+    setTimeout(() => {
+      try {
+        const p = $("gFilas").querySelector('[aria-disabled="false"]') || $("gVolver");
+        p.focus();
+      } catch (e) {
+        logErr("foco", e);
+      }
+    }, 60);
+  }
   function menu() {
     S.fase = "menu";
     panel("menu");
@@ -1425,6 +1538,11 @@
       empezar("rally", 0);
     };
     skinUI();
+    $("btnGaraje").textContent = "🔧 " + Tt("gTit") + " · 💸 " + S.banco;
+    $("btnGaraje").onclick = () => {
+      audioInicia();
+      garajeUI();
+    };
     setTimeout(() => {
       try {
         $("btnRally").focus();
@@ -1476,6 +1594,10 @@
     }
     S.resultados.push(r);
     S.total += r.total;
+    if (c.billetes > 0) {
+      S.banco = Math.min(1e5, S.banco + c.billetes * 10);
+      guardaBanco();
+    }
     const rec = S.rec[def.id];
     if (ok && (!rec || r.total > rec.pts || r.estrellas > (rec.est || 0))) {
       const mejor = !rec || r.total > rec.pts;

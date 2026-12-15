@@ -77,7 +77,7 @@
       retos: [
         { k: "tiempo", v: 108 },
         { k: "derrape", v: 1800 },
-        { k: "saltos", v: 3 },
+        { k: "racha", v: 3 },
       ],
     },
     {

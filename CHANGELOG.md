@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.63
+- DUSTY RUN (BETA) · garaje con billetes (motor, neumáticos, nitro, 3 niveles, guardado local) y reto de habilidad «racha» de puertas seguidas en el bosque
+
 ## v53.62
 - DUSTY RUN (BETA) · contacto con rivales: los coches se empujan y se separan (golpe suave, sin perder puntos) y el rival solo se oculta si se solapa del todo; cámara del pueblo centrada en la calle
 

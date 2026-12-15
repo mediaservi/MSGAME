@@ -311,6 +311,8 @@
       rayos: 0,
       trofeo: 0,
       puertas: 0,
+      racha: 0,
+      rachaMax: 0,
       t: 0,
       reloj: 0,
       tope: 0,
@@ -369,7 +371,7 @@
         c.nitUsos++;
         ev.push({ t: "turbo" });
       }
-      c.nit = Math.max(0, c.nit - FIS.nitroCons * dt);
+      c.nit = Math.max(0, c.nit - (FIS.nitroCons * dt) / (1 + 0.12 * ((c.mj || [0, 0, 0])[2])));
     } else if (c.nitOn) c.nitOn = false;
     if (inp.rafaga && !fin && c.nit > 0.05 && c.nitT <= 0) {
       c.nitT = 0.7;
@@ -380,10 +382,11 @@
     const turbo = c.nitOn || c.nitT > 0 || c.padT > 0;
     c.turbo = turbo;
     // longitudinal
-    const vmax = FIS.vmax * su.cap * (turbo ? FIS.vmaxN : 1);
+    const mj = c.mj || [0, 0, 0],
+      vmax = FIS.vmax * (1 + 0.015 * mj[0]) * su.cap * (turbo ? FIS.vmaxN : 1);
     let a = 0;
     if (vf < vmax)
-      a = Math.min(FIS.acel * (turbo ? 1.5 : 1) * gas * (su.k === "hierba" ? 0.7 : 1), (vmax - vf) * 1.4 + 3);
+      a = Math.min(FIS.acel * (1 + 0.06 * mj[0]) * (turbo ? 1.5 : 1) * gas * (su.k === "hierba" ? 0.7 : 1), (vmax - vf) * 1.4 + 3);
     else a = -(vf - vmax) * 1.3;
     if (brake) a = vf > 1 ? -FIS.frena : inp.gas === 0 || fin ? 0 : -FIS.frena * 0.5;
     if (!cont) a *= 0.15;
@@ -418,8 +421,8 @@
         dL = -c.dl + asi;
       const af = Math.atan2(vl + ga * r, vs) - dL,
         ar = Math.atan2(vl - gb * r, vs);
-      const Cf = FIS.C * kf * 0.92,
-        Cr = FIS.C * kr * 1.08;
+      const Cf = FIS.C * (1 + 0.05 * mj[1]) * kf * 0.92,
+        Cr = FIS.C * (1 + 0.05 * mj[1]) * kr * 1.08;
       const Fyf = -Fmf * Math.tanh((Cf * af) / Fmf),
         Fyr = -Fmr * Math.tanh((Cr * ar) / Fmr);
       vl += (Fyf * Math.cos(dL) + Fyr - vfL * r) * h;
@@ -629,9 +632,14 @@
         g.hecha = true;
         if (Math.abs(c.d) <= P.mitad + 2.4) {
           c.puertas++;
+          c.racha++;
+          c.rachaMax = Math.max(c.rachaMax, c.racha);
           c.reloj += def.bonus;
           ev.push({ t: "puerta", bonus: def.bonus, n: c.puertas });
-        } else ev.push({ t: "puertaFalla" });
+        } else {
+          c.racha = 0;
+          ev.push({ t: "puertaFalla" });
+        }
       }
     // turbos
     for (const p of O.pads)
@@ -708,7 +716,9 @@
                   ? c.billetes
                   : r.k === "vacas"
                     ? c.vacas
-                    : c.nitUsos;
+                    : r.k === "racha"
+                      ? c.rachaMax
+                      : c.nitUsos;
       const ok = r.k === "tiempo" ? v <= r.v : r.k === "sinchoque" || r.k === "vacas" ? v <= r.v : v >= r.v;
       return { k: r.k, meta: r.v, valor: v, ok };
     });
