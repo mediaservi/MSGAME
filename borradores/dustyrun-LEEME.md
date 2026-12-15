@@ -48,3 +48,15 @@ CSP en la página, `postMessage` solo del padre y del mismo origen, nada de `eva
 - Convenio: Blender Z arriba, la pieza apoya en z=0; color de vértice (sRGB→lineal con `**2.2`) con la luz de contacto horneada; sin materiales: el motor usa `MeshStandardMaterial({vertexColors:true})` (copas y hojas con alfa y normales suaves calculadas en JS; casas con `DoubleSide`).
 - LOD: cerca/lejos con `Dispersa(..., {win})` y `{ex}` (mismo rango en el par); presupuesto medido (swiftshader, no fps reales): 160–460 k triángulos y ~130–160 llamadas por etapa (coche del jugador fusionado).
 - `cargaDeco()` (motor) carga `decorado`, `granja`, `objetos`, `casas` y las texturas; si algo falla, el mundo vuelve a la geometría procedural antigua.
+
+## Estado v53.64 (15-12) · PAUSADO, sin publicar
+Hecho: contacto con rivales, cámara del pueblo centrada, garaje con billetes (3 mejoras × 3 niveles, localStorage `MSGAME_DUSTYRUN_B`), reto «racha» en el bosque, botón «Foto del podio» (PNG 2D). Ronda 8 de 8 jueces ≈87/100 (no aprobada; informes en /mnt/project-files/dustyrun/informes-ronda8/).
+
+Bloqueos para el 90, por prioridad:
+1. Coche con la identidad del cartel (Duster naranja, rayas, dorsal 30 en capó, techo claro, barro) — pasar por Blender.
+2. Efectos del garaje visibles (+8–10 % por nivel) e indicador en pantalla.
+3. Más retos de habilidad en pueblo/granja/montaña y racha con puertas más estrechas.
+4. Foto de podio con captura real WebGL (coche + dorsal 30).
+5. Recapturar pueblo, granja y montaña (cámara, muretes/farola, nieve y acantilado planos).
+6. Tutorial práctico (derrape y nitro); rivales con variantes y errores.
+7. No medible aquí: fps en GPU real, MSAA, audio, mando, jugadores humanos.
