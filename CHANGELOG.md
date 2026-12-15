@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.43
+- VULKAN (BETA) · el núcleo de lava pasa a estar DELANTE de la vía (domo radio base 8 m, máx. 10,2 m con costra, en (3, −89), ~30° del rumbo, a 8,5 m del eje) tras comprobar sobre ruta.json que el anterior quedaba a 60–136° del rumbo y el tope de giro saturaba; la cámara gira hacia él en s 676–728 con rampa de 24 m (pantalla hasta 60°, gafas/confort hasta 23°). Sin solape con salto, botes ni derrumbe. Aceleraciones verticales de los botes solo con modo suave (gafas o confort). Sin cambios de audio.
+
 ## v53.42
 - HOLIDAY WORLD (BETA) · dragón, lote 7: rótulo en tres líneas (el subtítulo de campanadas y el aviso de la ciudad siguiente van en su línea y más grandes), balizas pequeñas en lugar de bloques rojos planos, taxis en Nueva York, Burj Al Arab en Dubái y verificador de que el bundle coincide con la fuente (fuentes/onride-holidayworld/verifica-dragon.js).
 
@@ -7,7 +10,7 @@
 - HOLIDAY WORLD (BETA) · dragón, lote 6: ventanas propias por ciudad (frías en HK/Sídney/Tokio, cálidas y grandes en Dubái/Madrid/Barcelona), subtítulo de campanadas (♪ n/N) y aviso de la ciudad siguiente en el rótulo, fuegos a la mitad y fuente sin parpadeo rápido con movimiento reducido, torres venecianas flanqueando la fuente, rastro del dragón sin asignaciones por fotograma.
 
 ## v53.40
-- VULKAN (BETA) · pase hacia el 90: domo NU (perfil con ruido ×1,23, ext 14, a 12,3 m del eje de la vía) con halo ancho y bloques marrón oscuro; la cámara gira hacia él en s 676–722 (MIRA, fuera del salto y los botes; SOFTK.gira .8 / giraS .35, tope .8 / .4 rad); `SOFTK.botes` .35; `prueba_ruta.py` mide el radio real. Cifras de g en el README (solo h y x, sin gafas).
+- VULKAN (BETA · histórico, sustituido por v53.43) · pase hacia el 90: domo NU (perfil con ruido ×1,23, ext 14, a 12,3 m del eje de la vía) con halo ancho y bloques marrón oscuro; la cámara gira hacia él en s 676–722 (MIRA, fuera del salto y los botes; SOFTK.gira .8 / giraS .35, tope .8 / .4 rad); `SOFTK.botes` .35; `prueba_ruta.py` mide el radio real. Cifras de g en el README (solo h y x, sin gafas).
 
 ## v53.39
 - HOLIDAY WORLD (BETA) · dragón, lote 5 (revisión de código): el horizonte de Madrid ya respeta la ruta, rastro del dragón sin desplazamientos costosos, el rótulo se desvanece al alejarse, cabeza del dragón un 40 % mayor, haces de Hong Kong más anchos y menos ondulación con movimiento reducido.

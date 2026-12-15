@@ -49,11 +49,11 @@ Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y amb
 `?confort=1` (o prefers-reduced-motion) activa el modo confort; `?confort=0` lo apaga. Constantes: `SUSP` (baches), `CONF` (×.5 baches, ×.6 cabeceo/balanceo, viñeta base .4), viñeta base .12 en gafas + curvas/salto/sacudidas. La viñeta es una esfera negra que sigue la cabeza (op.cam) y se libera en quita().
 
 ## v53.29
-`SOFT` (gafas o confort) suaviza el descarrilamiento (rampa 26 % del evento) y el salto (×.55). Mirada al núcleo de lava: `cab -= …` en s 645–715 de donde(). `VIN` agrupa las constantes de la viñeta.
+`SOFT` (gafas o confort) suaviza el descarrilamiento (rampa 26 % del evento) y el salto (×.55). Mirada al núcleo de lava: `cab -= …` en s 676–728 (desde v53.43; antes 645–715) de donde(). `VIN` agrupa las constantes de la viñeta.
 
-## Núcleo de lava y confort (vigente desde v53.39)
-- `NU = { x: 17, z: -120, rx: 10.5, h: 19, ext: 14 }` (onride-volcan.js, junto a `lamparas`): `ext` = radio máximo real (perfil con ruido ×1,23 = 12,9; costra 12,6). `prueba_ruta.py` lo lee y exige ≥8 m desde `ext` hasta el eje de la vía (hoy 12,3 m). Rodea las columnas horneadas de la cueva (van de la lava al techo).
-- La cámara gira hacia el núcleo en s 676–722 (`MIRA`, fuera de salto s 636–661 y botes 661–674): `SOFTK.gira` .8, tope .8 rad en pantalla; `giraS` .35, `topeS` .4 en gafas o confort. Costra y 7 bloques = una sola malla (`mc`, 0x2a0e04); halos x3.
+## Núcleo de lava y confort (vigente desde v53.43)
+- `NU = { x: 3, z: -89, rx: 8, h: 15, ext: 10.2 }` (onride-volcan.js, junto a `lamparas`): `ext` = radio máximo (perfil con ruido ×1,23 = 9,8 m; costra 10,2 m). `prueba_ruta.py` lo lee y exige ≥8 m desde `ext` hasta el eje de la vía en TODO el recorrido (hoy 8,5 m). Queda delante de la vía en s 676–728 (a ~30° del rumbo, comprobado sobre ruta.json). Rodea la columna horneada más próxima (las columnas van de la lava al techo).
+- La cámara gira hacia el núcleo en s 676–728 (`MIRA`, rampa de 24 m; fuera de salto s 636–661, botes 661–674 y derrumbe 730,5): `SOFTK.gira` 1, tope 1,05 rad (60°) en pantalla; `giraS` .5, `topeS` .4 rad (23°) en gafas o confort. Costra y 7 bloques = una sola malla (`mc`, 0x2a0e04); halos x3.
 - `soft()` = `CONF || XRON` (`xr.isPresenting`); `SOFTK` agrupa el modo suave (salto .5, rampa descarrila .32, botes .35, pulso .5, mirada .06). `DON.kurv`: aceleración lateral con signo que `donde()` deja para la viñeta y el chirrido.
-- Cifras de g (jueces, solo h y x, sin cabeceo/balanceo ni gafas): salto 1,0 g (0,2 s) / 1,25 g (0,1 s) con suave (2,0–2,5 sin él); descarrila lateral 0,65–0,9 g; botes ≈0,5 g (0,2 s) / ≈1,3 g (0,1 s) (escaladas desde la medición con .45); pico de 3,8 g a 0,05 s en un bote.
-- Reglas VK-F1..F11 y regresion.mjs viven en /mnt/project-files/instrucciones-josep/regresion/ (fuera del repo).
+- Cifras de g (solo h y x, sin cabeceo/balanceo ni gafas, MODO SUAVE salvo que se diga): salto 1,0 g (0,2 s) / 1,25 g (0,1 s) (en pantalla 2,1–2,9 g); descarrila lateral 0,7–0,9 g; botes 0,5–0,7 g (0,2 s) / 1,3–1,6 g (0,1 s) (en pantalla ≈4,5 g a 0,1 s); pico de 3,8 g en ventanas de 0,025 s.
+- Reglas VK-F1..F11 y regresion.mjs viven fuera de este repositorio (carpeta de instrucciones de Josep del proyecto).
