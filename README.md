@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.66 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.67 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.65)
+## Cambios de la versión actual (v53.67)
+- VULKAN (BETA) · v53.67 · arreglos de la ronda 11: costra y bloques del domo con esferas indexadas (normales suaves), detalle fino y sombreado horneado (≈19 k triángulos, 2 llamadas); fragmento triangular suelto de la malla de la cueva (s10012) eliminado; palos de antorcha hundidos 0,8 m; confort VR: peralte de las salas y sacudida a la mitad con gafas/confort y la viñeta cuenta balanceo y cabeceo; cifras de g del LEEME marcadas como estimaciones; `prueba_luau.js` solo escucha en 127.0.0.1 y exige ≥ 8 cm; reglas VK-F14…F18 y VK-F12 fija `JOIN.L` 15.
 - VULKAN (BETA) · v53.65 · empalme interior→exterior repartido en 15 m (antes 8 m): menos giro de cámara en el corte de ruta.
 - VULKAN (BETA) · v53.64 · traviesas de la cueva un 45 % más claras (se veían como losas negras planas en primer plano; ahora se lee la veta de la madera).
 - VULKAN (BETA) · v53.63 · `DON.kurv` (yaw·V, rad/s) ya no cruza el empalme interior→exterior (daba un pico falso que disparaba viñeta, chirrido y balanceo).
