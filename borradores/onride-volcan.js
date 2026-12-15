@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '53.72';
+  const VER = '53.73';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -554,6 +554,7 @@ void main(){vec4 wp=modelMatrix*vec4(position,1.);vec3 p=(uCueva*wp).xyz;vec3 n=
         halos.push([CS.x, CS.y0 + 1.5, CS.z, 9, 1.0, .34, .07, 0]); halos.push([CS.x, CS.y0 + 14, CS.z, 6, .5, .16, .03, 0]); }
       /* ---------- v53.41 · EL NÚCLEO DE LAVA (jueces 15-12: «lava de frente, con foco dominante»; ya delante de la vía): domo de magma de perfil irregular que asoma del lago de la gran sala, con costra y bloques oscuros en UNA malla fundida (2 llamadas de dibujo en total) y la cámara girando hacia él (MIRA); NU.ext = radio máximo real, comprobado sobre ruta.json ---------- */
       /* v53.52 · norma Blender de Josep: domo 96×40 con tres octavas de ruido, UV equidistantes (sin vetas estiradas), costra y bloques con relieve, normales suaves y color por vértice (roca oscura + grietas incandescentes + resplandor hacia el domo); ≈26 k triángulos en 2 mallas (domo 96×40 ≈7,6 k; anillo 24×96 ≈4,6 k; 7 bloques 40×26 ≈14 k; la costra va sin índice y con MeshBasic: lo que se ve es el color horneado) */
+      const FONDO_T = false;
       { const rid = (x, y, z) => { const q = Math.abs(Math.sin(x * .9 + Math.sin(z * .7) * 1.5) * Math.sin(z * 1.1 + y * .8)); return Math.pow(1 - q, 10); };
         const g = new T.SphereGeometry(1, 96, 40, 0, Math.PI * 2, 0, Math.PI / 2); { const p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + .15 * Math.sin(x * 7 + z * 3) * Math.sin(z * 6 - y * 4) + .08 * Math.sin(x * 15 + y * 9 + z * 11) + .035 * Math.sin(x * 31 + z * 27 - y * 13) * Math.sin(z * 23 + y * 17);
             const th = Math.acos(Math.min(1, y)), az = Math.atan2(z, x); u.setXY(i, th * Math.cos(az) * NU.rx * .09, th * Math.sin(az) * NU.rx * .09); p.setXYZ(i, x * n, y * (.92 + .08 * n), z * n); } } g.scale(NU.rx, NU.h, NU.rx); g.computeVertexNormals(); geos.push(g);
@@ -566,6 +567,9 @@ void main(){vec4 wp=modelMatrix*vec4(position,1.);vec3 p=(uCueva*wp).xyz;vec3 n=
         for (let k = 0; k < 7; k++) { const a = k * 2.4 + .6, rr = NU.rx * (.35 + .08 * (k % 3)), gl = new T.SphereGeometry(1.3 + (k % 3) * .6, 40, 26); gl.scale(1.25, .85, 1.05); gl.rotateX(k); gl.rotateY(k * 2); const cx = NU.x + Math.cos(a) * rr, cy = Lv - 1.5 + NU.h * Math.sqrt(Math.max(0, 1 - (rr / NU.rx) ** 2)) * .74, cz = NU.z + Math.sin(a) * rr; trozos_.push(rock(gl, cx, cy, cz, .15, 2.3, k).applyMatrix4(new T.Matrix4().makeTranslation(cx, cy, cz))); }
         const nV = trozos_.reduce((q, z) => q + z.attributes.position.count, 0), pp = new Float32Array(nV * 3), cc = new Float32Array(nV * 3); let off = 0; trozos_.forEach(z => { pp.set(z.attributes.position.array, off); cc.set(z.attributes.color.array, off); off += z.attributes.position.array.length; z.dispose(); });
         const gc = new T.BufferGeometry(); gc.setAttribute('position', new T.BufferAttribute(pp, 3)); gc.setAttribute('color', new T.BufferAttribute(cc, 3)); gc.computeBoundingSphere(); geos.push(gc); const mc = new T.MeshBasicMaterial({ vertexColors: true }); mats.push(mc); const oc = new T.Mesh(gc, mc); W.add(oc);
+        /* v53.73 · jueces R15–R16: la malla horneada de la cueva tiene un HUECO sin caras a la izquierda del núcleo (los rayos no impactan; con la cueva anulada se ve la forma del agujero): se veía el negro del fondo. Cúpula de roca oscura y cálida (más caliente abajo, por la lava) que solo se dibuja con la cámara a menos de 85 m de ella (t≈85–115, en la sala del núcleo) */
+        { const gF = new T.SphereGeometry(100, 24, 16), pF = gF.attributes.position, cF = new Float32Array(pF.count * 3); for (let i = 0; i < pF.count; i++) { const t = Math.max(0, Math.min(1, (pF.getY(i) / 100 + 1) / 2)), w = Math.pow(1 - t, 2); cF[i * 3] = FONDO_T ? 1 : .018 + .1 * w; cF[i * 3 + 1] = FONDO_T ? 0 : .009 + .034 * w; cF[i * 3 + 2] = FONDO_T ? 1 : .006 + .012 * w; } gF.setAttribute('color', new T.BufferAttribute(cF, 3)); geos.push(gF);
+          const mF = new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide, depthWrite: false }); mats.push(mF); const oF = new T.Mesh(gF, mF); oF.position.set(NU.x, Lv + 10, NU.z); oF.renderOrder = -5; oF.frustumCulled = false; const vA = new T.Vector3(), vB = new T.Vector3(); oF.onBeforeRender = (rr, sc, cam) => { mF.colorWrite = cam.getWorldPosition(vA).distanceTo(oF.getWorldPosition(vB)) < 85; }; W.add(oF); }
         halos.push([NU.x, Lv + 9, NU.z, 46, 1.1, .34, .06, 0]); halos.push([NU.x, Lv + 14, NU.z, 16, 1.0, .5, .15, 0]); halos.push([NU.x, Lv + 2, NU.z, 26, .8, .22, .04, 0]); }
 
       /* ---------- v43.7 · flora luminiscente donde antes había cristales (su luz de color sigue horneada en la roca) ---------- */
