@@ -47,6 +47,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self' blob: data: https://translate.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>DUSTY RUN · MSGAME</title>
 <!-- DUSTY RUN · rally arcade 3D de 4 etapas (BOSQUE, PUEBLO, GRANJA, MONTAÑA) con derrapes, saltos, turbo, puertas de tiempo y retos. Un jugador por partida; la consola reparte los turnos. -->
@@ -65,7 +66,7 @@ html,body{margin:0;height:100%;background:#0a0710;overflow:hidden;touch-action:n
 .barra{width:calc(var(--u)*30);height:calc(var(--u)*1.2);border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.barra span{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--oro),var(--nar));animation:bar 1.1s ease-in-out infinite}
 @keyframes bar{0%{margin-left:-40%}100%{margin-left:100%}}
 /* menú */
-#rayos{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity 1s;background:repeating-conic-gradient(from 168deg at 24% -8%,rgba(255,214,140,.30) 0 2.2deg,transparent 2.2deg 6.5deg);-webkit-mask-image:radial-gradient(120% 110% at 24% -8%,#000 0,transparent 70%);mask-image:radial-gradient(120% 110% at 24% -8%,#000 0,transparent 70%)}#rayos.bosque{opacity:.55}#rayos.montana{opacity:.3}
+#vina{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 46%,transparent 52%,rgba(8,4,16,.5) 100%)}#rayos{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity 1s;background:repeating-conic-gradient(from 168deg at 24% -8%,rgba(255,214,140,.30) 0 2.2deg,transparent 2.2deg 6.5deg);-webkit-mask-image:radial-gradient(120% 110% at 24% -8%,#000 0,transparent 70%);mask-image:radial-gradient(120% 110% at 24% -8%,#000 0,transparent 70%)}#rayos.bosque{opacity:.55}#rayos.montana{opacity:.3}
 #menu{flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*2);box-sizing:border-box;background:radial-gradient(100% 80% at 50% 0,rgba(255,138,31,.35),transparent 60%),linear-gradient(#1a0c36,#07040f)}
 #menu h1{margin:0;font:400 calc(var(--u)*8.4)/.9 RS,"Arial Black",sans-serif;color:var(--oro);text-align:center;text-shadow:0 .05em 0 #8a3b00,0 .1em 0 #4a1d00,0 0 .6em rgba(255,138,31,.55);transform:rotate(-2deg)}
 #menu h1 img{display:block;height:calc(var(--u)*17);width:auto;filter:drop-shadow(0 .5em .6em rgba(0,0,0,.5)) drop-shadow(0 0 1.4em rgba(255,138,31,.45))}#menu h1 em{display:block;font-style:normal;color:#fff;text-shadow:0 .05em 0 #7b3fe4,0 .1em 0 #3a1a80}
@@ -110,7 +111,7 @@ html,body{margin:0;height:100%;background:#0a0710;overflow:hidden;touch-action:n
 #msgs{position:absolute;left:0;right:0;top:20%;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6)}
 .msg{font:400 calc(var(--u)*4.4)/1 RS,"Arial Black",sans-serif;color:#fff;text-shadow:0 .07em 0 #000,0 0 .6em rgba(0,0,0,.5);animation:pop 1.6s ease-out forwards;white-space:nowrap}.msg.bien{color:#8dff9d}.msg.mal{color:#ff7a6a}.msg.gran{font-size:calc(var(--u)*8);color:var(--oro)}
 @keyframes pop{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.15)}22%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-14%)}}
-#cuenta{position:absolute;left:0;right:0;top:32%;text-align:center;font:400 calc(var(--u)*22)/1 RS,"Arial Black",sans-serif;color:#fff;text-shadow:0 .06em 0 #000,0 0 .5em var(--nar);opacity:0}#cuenta.on{opacity:1;animation:cu .9s ease-out}#cuenta.go{color:#3cff8a}
+#cuenta{position:absolute;left:0;right:0;top:24%;text-align:center;font:400 calc(var(--u)*13)/1 RS,"Arial Black",sans-serif;color:#fff;text-shadow:0 .06em 0 #000,0 0 .5em var(--nar);opacity:0}#cuenta.on{opacity:1;animation:cu .9s ease-out}#cuenta.go{color:#3cff8a}
 @keyframes cu{0%{transform:scale(2);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:.9}}
 .tbtn{position:absolute;bottom:calc(var(--u)*2.4);pointer-events:auto!important;display:none;align-items:center;justify-content:center;width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;border:calc(var(--u)*.35) solid #1a1400;background:rgba(255,138,31,.9);color:#1a1400;font:400 calc(var(--u)*2)/1 RS,"Arial Black",sans-serif;touch-action:none}
 .tbtn.on{filter:brightness(1.3)}#bNitro{right:calc(var(--u)*2)}#bFreno{right:calc(var(--u)*14.5);background:rgba(255,255,255,.85);width:calc(var(--u)*8);height:calc(var(--u)*8)}
@@ -130,28 +131,44 @@ html,body{margin:0;height:100%;background:#0a0710;overflow:hidden;touch-action:n
 .rr{list-style:none;margin:0;padding:0;display:flex;gap:calc(var(--u)*1);flex-wrap:wrap;justify-content:center}.rr li{font:700 calc(var(--u)*1.4)/1.1 BSC,Arial;background:rgba(255,255,255,.08);padding:calc(var(--u)*.5) calc(var(--u)*1.1);border-radius:calc(var(--u)*.8);color:#b9a8e6}.rr li.ok{background:rgba(40,120,50,.6);color:#fff}
 #pausa .rcaja h2{font-size:calc(var(--u)*8)}
 @media (max-aspect-ratio:3/4){.nit{left:calc(var(--u)*2);transform:none;bottom:calc(var(--u)*13.5);width:calc(var(--u)*34)}#menuEtapas{grid-template-columns:repeat(2,calc(var(--u)*30))}.card{height:calc(var(--u)*14)}#menu h1{font-size:calc(var(--u)*7.4)}#mapa{width:calc(var(--u)*10);height:calc(var(--u)*13)}}
+/* v52.91 · legibilidad, resultados que caben, mandos y movimiento reducido */
+.rcaja{overflow:auto;padding:calc(var(--u)*1.6) calc(var(--u)*4);gap:calc(var(--u)*.6)}
+.rcaja h2{font-size:calc(var(--u)*5)}.rst{font-size:calc(var(--u)*4)}.rtot{font-size:calc(var(--u)*6)}
+.rl.dos{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*3);row-gap:calc(var(--u)*.2)}
+.rl.dos li{font-size:max(12px,calc(var(--u)*1.7))}
+.rr li{font-size:max(11px,calc(var(--u)*1.4));padding:calc(var(--u)*.35) calc(var(--u)*.9)}
+.rbts{display:flex;gap:calc(var(--u)*2);flex-wrap:wrap;justify-content:center}
+.rbts .boton{font-size:calc(var(--u)*2.6);padding:calc(var(--u)*1) calc(var(--u)*3.2)}
+.boton.sec{background:#fff;box-shadow:0 calc(var(--u)*.4) 0 #8a8a99}
+.boton:focus-visible,.card:focus-visible,#bPausa:focus-visible{outline:calc(var(--u)*.45) solid #fff;outline-offset:calc(var(--u)*.3)}
+.card.bloq{filter:grayscale(.85) brightness(.6);cursor:not-allowed}
+.reto{font-size:max(11px,calc(var(--u)*1.45))}.card i,.card .est{font-size:max(11px,calc(var(--u)*1.4))}
+#menu .ayuda{font-size:max(11px,calc(var(--u)*1.7))}#menu .ctl{font-size:max(11px,calc(var(--u)*1.6))}
+@media (pointer:coarse){#bPausa{min-width:44px;min-height:44px}}
+@media (max-aspect-ratio:3/4){#hRetos{top:calc(var(--u)*13)}.rl.dos{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#rayos,#vina{display:none}}
 </style>
 </head>
 <body>
 <div id="st">
-<canvas id="cv"></canvas><div id="rayos"></div>
+<canvas id="cv" role="img" aria-label="DUSTY RUN"></canvas><div id="rayos"></div><div id="vina"></div>
 <div id="carga" class="pan"><b id="cargaNom">DUSTY RUN</b><i data-t="cargando">Preparando la etapa…</i><div class="barra"><span></span></div></div>
-<div id="menu" class="pan"><h1><img src="../juegos/dustyrun/titulo.webp?v=19.4" alt="DUSTY RUN"></h1><div class="ayuda"><span data-t="c1">Cruza las PUERTAS para ganar tiempo</span><span data-t="c2">Rayos y cintas amarillas dan turbo</span><span data-t="c3">Derrapa y salta rampas para sumar</span></div><div id="menuEtapas"></div><button id="btnRally" type="button" class="boton tv-focusable" data-t="jugar">EMPEZAR RALLY</button><div class="ctl"><span data-t="ayuda1">Gira con el móvil (o ← →). El acelerador es automático.</span><br><span data-t="ayuda2">Turbo: toca o pulsa espacio · Freno: ↓ · Derrape: Mayús</span></div></div>
+<div id="menu" class="pan"><h1><img src="../juegos/dustyrun/titulo.webp?v=19.4" alt="DUSTY RUN"></h1><div class="ayuda"><span data-t="c1">Cruza las PUERTAS para ganar tiempo</span><span data-t="c2">Rayos y cintas amarillas dan turbo</span><span data-t="c3">Derrapa y salta rampas para sumar</span></div><p id="menuAviso" role="alert" style="margin:0;color:#ff9a8a;font:700 max(12px,calc(var(--u)*1.7)) BSC,Arial"></p><div id="menuEtapas"></div><button id="btnRally" type="button" class="boton tv-focusable" data-t="jugar">EMPEZAR RALLY</button><div class="ctl"><span data-t="ayuda1">Gira con el móvil (o ← →). El acelerador es automático.</span><br><span data-t="ayuda2">Turbo: toca o pulsa espacio · Freno: ↓ · Derrape: Mayús</span></div></div>
 <div id="hud" class="pan">
  <div class="tit caja"><b id="hEtapa">BOSQUE</b><small data-t="retos">RETOS</small></div>
  <div class="arriba"><div class="caja"><div id="hReloj">60.0</div></div></div>
  <div class="ptsb caja"><small data-t="pts">puntos</small><div id="hPts">0</div></div>
- <button id="bPausa" type="button">II</button>
+ <button id="bPausa" type="button" aria-label="Pausa">II</button>
  <canvas id="mapa" width="260" height="340"></canvas>
  <div id="hRetos"></div>
- <div id="hDer"></div><div id="msgs"></div><div id="cuenta"></div>
+ <div id="hDer"></div><div id="msgs" role="status" aria-live="polite"></div><div id="cuenta" role="status" aria-live="assertive"></div>
  <div class="vel caja"><b id="hKmh">0</b><small data-t="km">km/h</small></div>
  <div class="nit caja"><small data-t="turbo">TURBO</small><div><span id="hNitro"></span></div></div>
  <div class="prog"><span id="hProg"></span></div>
- <button id="bNitro" class="tbtn" type="button" data-t="turbo">TURBO</button><button id="bFreno" class="tbtn" type="button">II</button>
+ <button id="bNitro" class="tbtn" type="button" data-t="turbo">TURBO</button><button id="bFreno" class="tbtn" type="button" data-t="freno" aria-label="Freno">FRENO</button>
 </div>
 <div id="resultado" class="pan"></div><div id="final" class="pan"></div>
-<div id="pausa" class="pan"><div class="rcaja"><h2 data-t="pausa">PAUSA</h2><button id="bCont" type="button" class="boton tv-focusable" data-t="cont">Seguir</button><button id="bSalir" type="button" class="boton tv-focusable" style="background:#fff;font-size:calc(var(--u)*2.4)" data-t="salir">Salir</button></div></div>
+<div id="pausa" class="pan" role="dialog" aria-modal="true" aria-labelledby="tPausa"><div class="rcaja"><h2 id="tPausa" data-t="pausa">PAUSA</h2><button id="bCont" type="button" class="boton tv-focusable" data-t="cont">Seguir</button><button id="bSalir" type="button" class="boton tv-focusable" style="background:#fff;font-size:calc(var(--u)*2.4)" data-t="salir">Salir</button></div></div>
 </div>
 <script src="../lib/three.min.js?v=52.90"></script><script src="../lib/gltf.js?v=52.90"></script><script src="../lib/idioma.js?v=52.90"></script>
 <script src="dustyrun-piezas.js?v=52.90"></script><script src="dustyrun-pista.js?v=52.90"></script><script src="dustyrun-juego.js?v=52.90"></script><script src="dustyrun-mundo.js?v=52.90"></script><script src="dustyrun-objetos.js?v=52.90"></script><script src="dustyrun-motor.js?v=52.90"></script>
