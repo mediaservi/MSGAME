@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.59
+- MEVILAND (BETA) · norma de calidad Blender: lavadora (ojo de buey abierto, tambor perforado, mandos), interior de la nevera (baldas de cristal, cajones, botellas, carámbanos) y estrellas 3D de la montaña, modelados con bpy (`fuentes/meviland-modelos/`); calcetines mayores y bloques de hielo con más contraste.
+
 ## v53.58
 - Voz de Mevi (BETA): 7 frases regrabadas y elegidas por Josep — es 03 EK CHUAH, 08 ZOMBIELAND, 09 ALPINE; ca 09 ALPINE, 10 CITY RUNNER, 15 MADMINE («Endinsa't a la mina, amb compte!», con subtítulo catalán nuevo) y 19 HOLIDAY WORLD. Sustituidos 7 mp3 y sus duraciones; las otras 44 frases no se tocan.
 
