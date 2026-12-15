@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.62
+- VULKAN (BETA) · brazos de ukelelista y percusionista fuera del instrumento (pose nueva + `fuentes/onride-volcan/prueba_luau.js`, resultado «sin penetraciones»: ukelele antebrazo .104 m, ipu .132 m).
+
 ## v53.61
 - HOLIDAY WORLD (BETA) · dragón y ciudades REHECHOS con modelos de Blender (nada de prismas): dragón chino con escamas en relieve, cabeza con colmillos, cuernos, melena y ojos, cresta de llamas; 36 monumentos de las 9 ciudades (IFC, Banco de China, Ópera y puente de Sídney, Tokyo Tower, Fuji, Burj Khalifa, Big Ben, Tower Bridge, London Eye, Shard, Cristo, Libertad, Empire State, Brooklyn, Sagrada Família, Font Màgica…) y 4 edificios genéricos instanciados; el caldero se asienta sobre una montura en el lomo del dragón; el encargado de la estación pisa un andén de tablones (antes colgaba en el aire). Carga ~14 MB de GLB (packs/onride/holidayworld/dragon y ciudades); si faltan, vuelve el dibujo antiguo. Medido (un ojo, pantalla plana): 37-98 llamadas, 252k triángulos. Solo beta.
 
