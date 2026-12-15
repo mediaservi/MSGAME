@@ -55,28 +55,8 @@ def torre(g):
 
 
 def fuji(g):
-    R, H = 330.0, 150.0
-
-    def hf(x, z, t):
-        r = math.hypot(x, z); a = math.atan2(z, x)
-        crater = 14
-        if r < crater: return H - 4 * (1 - r / crater) ** 1.0 * 0 - 3 + 3 * (r / crater) ** 2
-        base = H * max(0.0, 1 - (r - crater) / (R - crater)) ** 1.85 + 3
-        gul = mnoise.noise(Vector((math.cos(a) * 3, math.sin(a) * 3, r * .01))) * 5 * min(1, t * 2)
-        return max(0.0, base + gul + mnoise.noise(Vector((x * .03, z * .03, 9))) * 3 * t)
-
-    def tint(p):
-        r = math.hypot(p.x, p.z); a = math.atan2(p.z, p.x); y = p.y
-        line = 78 + 22 * mnoise.noise(Vector((math.cos(a) * 3.2, math.sin(a) * 3.2, 4))) + 14 * mnoise.noise(Vector((math.cos(a) * 11, math.sin(a) * 11, 2)))
-        if y > line: s = clamp((y - line) / 8, 0, 1); return (lerp(.48, .93, s), lerp(.5, .95, s), lerp(.58, 1.0, s))
-        if y > 30: return (.34, .32, .42)
-        return (.16 + .06 * mnoise.noise(Vector((p.x * .05, p.z * .05, 0))), .24, .2)
-    g.terrain(hf, R, nr=24, ns=64, tint=tint, tile='rock')
-    # luces de refugios en la falda y lago de Kawaguchi apagado
-    r = random.Random(3)
-    for i in range(40):
-        a = r.uniform(0, 2 * PI); d = r.uniform(150, 300); x, z = d * math.cos(a), d * math.sin(a); y = hf(x, z, d / R)
-        g.box(x, y - .5, z, 2.4, 2, 2.4, fam='e_warm' if r.random() < .7 else 'e_white', tint=(1,) * 3)
+    import montes
+    montes.fuji(g)
 
 
 def hiproof(g, ex, ez, y, rise, rl, rd, lift=1.6, tint=(.28, .3, .36), tile='roof', thick=.6, fascia=(.55, .12, .08)):

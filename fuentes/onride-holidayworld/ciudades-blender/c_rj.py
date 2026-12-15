@@ -43,68 +43,30 @@ def cristo(g): cristo_fig(g, 1.5)
 
 
 def corcovado(g):
-    R, H = 170.0, 95.0
-
-    def hf(x, z, t):
-        r = math.hypot(x, z)
-        if r < 12: return H
-        a = math.atan2(z, x)
-        b = H * max(0.0, 1 - ((r - 12) / (R - 12)) ** 2.3) ** .62
-        n = (1 - abs(mnoise.noise(Vector((x * .03, z * .03, 2))))) ** 2 * 16 - 5 + (1 - abs(mnoise.noise(Vector((x * .09, z * .09, 5))))) ** 2 * 5
-        gr = math.sin(a * 13 + mnoise.noise(Vector((x * .02, z * .02, 8))) * 5) * 4.5 * min(1, t * 2.5) * (1 - t)
-        h = b + (n + gr) * min(1, t * 3) * (1 - t)
-        return max(0.0, h + 2.2 * math.sin(h * .5) * (h > 20))
-
-    def tint(p):
-        r = math.hypot(p.x, p.z); y = p.y; a = math.atan2(p.z, p.x)
-        streak = mnoise.noise(Vector((math.cos(a) * 9, math.sin(a) * 9, y * .05)))
-        if y > 70 and streak > .05: return (.48, .5, .56)
-        n = mnoise.noise(Vector((p.x * .05, p.z * .05, 1)))
-        return (.14 + .06 * n, .3 + .08 * n, .17)
-    g.terrain(hf, R, nr=28, ns=72, tint=tint, tile='rock')
-    r = random.Random(11)
-    for i in range(60):
-        a = r.uniform(0, 2 * PI); d = r.uniform(100, 200); x, z = d * math.cos(a), d * math.sin(a); y = hf(x, z, d / R)
-        g.box(x, y - .5, z, 3, 2.2, 3, ry=r.uniform(0, 3), fam='e_warm' if r.random() < .7 else 'e_white', tint=(1,) * 3)
-    g.push((0, H, 0)); cristo_fig(g, 1.3); g.pop()
+    import montes
+    montes.corcovado(g, cristo_fig, dict(xmin=-178.80181884765625, xmax=201.64022827148438, zmin=-195.693115234375, zmax=183.9859619140625))
+    import terreno
+    terreno.pin_bounds(g, dict(xmin=-178.80181884765625, xmax=201.64022827148438, zmin=-195.693115234375, zmax=183.9859619140625))
 
 
 def panazucar(g):
-    cx0 = -50.0; R = 230.0
-    def h1(x, z): return 95 * max(0.0, 1 - (math.hypot(x, z) / 78) ** 2.6) ** .42
-    def h2(x, z): return 50 * max(0.0, 1 - (math.hypot(x + 105, z - 12) / 62) ** 2.4) ** .45
+    import montes, terreno
 
-    def hf(lx, lz, t):
-        x, z = lx + cx0, lz
-        a = math.atan2(z, x + 50); n = (1 - abs(mnoise.noise(Vector((x * .035, z * .035, 4))))) * 5 + mnoise.noise(Vector((x * .12, z * .12, 1))) * 1.5 + math.sin(a * 17 + mnoise.noise(Vector((x * .03, z * .03, 6))) * 4) * 1.8
-        base = max(h1(x, z), h2(x, z))
-        isl = max(0.0, 1 - max(0.0, (math.hypot(lx, lz) / R - .72) / .28))
-        return max(0.0, (base + n * (base > 2) * min(1, base / 25)) * 1 + 0 * isl)
-
-    def tint(p):
-        y = p.y; x = p.x; a = math.atan2(p.z, p.x - (0 if abs(p.x) < 80 else -105))
-        st = mnoise.noise(Vector((p.x * .08, p.z * .08, y * .02)))
-        if y < 6: return (.18, .3, .2)
-        if y < 28 and st > -.1: return (.2 + .05 * st, .34, .22)
-        return (.5 + .15 * st, .52 + .15 * st, .58 + .12 * st)
-    g.terrain(hf, R, nr=30, ns=72, tint=tint, tile='rock', cx=cx0)
-    # teleférico: estación de Botafogo, Urca y cumbre
-    def hh(x, z): return max(h1(x, z), h2(x, z))
-    A = (-205, 4, 30); U = (-105, hh(-105, 12) + 3, 12); T = (0, 95 + 2, 0)
-    for (x, y, z), nm in ((A, 'a'), (U, 'u'), (T, 't')):
-        g.box(x, y - 3, z, 12, 5, 7, fam='glass', tint=(.9, .95, 1.0), cw=3, ch=2.5); g.lamp(x, y + 2, z, 12.4, .5, 7.4, 'e_warm')
-    for dz in (-.9, .9):
-        g.tube([(A[0] + 6, A[1] + 1, A[2] + dz), (U[0] - 6, U[1] + 1, U[2] + dz)], .12, 3, 'metal', (.3,) * 3, rs=[.15, .15]) if False else None
-        g.tube([(A[0] + 6, A[1] + 3, A[2] + dz), (-150, 36, 22 + dz), (U[0] - 6, U[1] + 1, U[2] + dz)], .14, 3, 'metal', (.4,) * 3)
-        g.tube([(U[0] + 6, U[1] + 1, U[2] + dz), (-52, 78, 6 + dz), (T[0] - 6, T[1] + 1, T[2] + dz)], .14, 3, 'metal', (.4,) * 3)
-    for (x, y, z, c) in ((-150, 36, 22, 'e_orange'), (-52, 78, 6, 'e_gold')):
-        g.box(x, y - 4.2, z, 3.2, 3, 2.4, fam=c, tint=(1,) * 3); g.beam((x, y - 1.2, z), (x, y, z), .2, 'metal', (.5,) * 3)
-    for (x, y, z) in ((-165, 14, 26), (-60, 62, 8)):
-        g.beam((x, y - 14, z), (x, y + 2, z), 1.0, 'metal', (.55, .58, .62)); g.beam((x - 3, y + 2, z), (x + 3, y + 2, z), .6, 'metal', (.55, .58, .62))
-    r = random.Random(4)
-    for i in range(40):
-        a = r.uniform(0, 2 * PI); d = r.uniform(120, 220); x, z = cx0 + d * math.cos(a), d * math.sin(a); y = hf(x - cx0, z, 0)
-        if y > 1: g.box(x, y - .4, z, 2.6, 2, 2.6, fam='e_warm', tint=(1,) * 3)
+    def estaciones(g, C, h):
+        gh = lambda x, z: C.at(x, z)
+        A = (-205, 4, 30); U = (-105, gh(-105, 12) + 3, 12); T = (0, gh(0, 0) + 2, 0)
+        for (x, y, z), nm in ((A, 'a'), (U, 'u'), (T, 't')):
+            g.box(x, y - 3, z, 12, 5, 7, fam='glass', tint=(.9, .95, 1.0), cw=3, ch=2.5); g.lamp(x, y + 2, z, 12.4, .5, 7.4, 'e_warm')
+        m1 = (-150, max(36, gh(-150, 22) + 14), 22); m2 = (-52, max(78, gh(-52, 6) + 14), 6)
+        for dz in (-.9, .9):
+            g.tube([(A[0] + 6, A[1] + 3, A[2] + dz), (m1[0], m1[1], m1[2] + dz), (U[0] - 6, U[1] + 1, U[2] + dz)], .14, 3, 'metal', (.4, .4, .4))
+            g.tube([(U[0] + 6, U[1] + 1, U[2] + dz), (m2[0], m2[1], m2[2] + dz), (T[0] - 6, T[1] + 1, T[2] + dz)], .14, 3, 'metal', (.4, .4, .4))
+        for (x, y, z, c) in ((m1[0], m1[1], m1[2], 'e_orange'), (m2[0], m2[1], m2[2], 'e_gold')):
+            g.box(x, y - 4.2, z, 3.2, 3, 2.4, fam=c, tint=(1,) * 3); g.beam((x, y - 1.2, z), (x, y, z), .2, 'metal', (.5,) * 3)
+        for (x, z) in ((-165, 26), (-60, 8)):
+            y = gh(x, z)
+            g.beam((x, y - 2, z), (x, y + 16, z), 1.0, 'metal', (.55, .58, .62)); g.beam((x - 3, y + 16, z), (x + 3, y + 16, z), .6, 'metal', (.55, .58, .62))
+    montes.panazucar(g, estaciones)
 
 
 MON = [

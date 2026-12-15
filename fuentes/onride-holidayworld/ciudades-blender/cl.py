@@ -264,7 +264,7 @@ class G:
         bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5)
         bmesh.ops.triangulate(bm, faces=bm.faces[:], quad_method='BEAUTY', ngon_method='EAR_CLIP')
         for f in bm.faces: f.smooth = True
-        lim = math.radians(34)
+        lim = math.radians(getattr(s, 'smooth_lim', 34))
         for e in bm.edges:
             if len(e.link_faces) == 2:
                 e.smooth = e.calc_face_angle(0) < lim
