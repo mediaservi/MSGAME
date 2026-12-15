@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.44
+- HOLIDAY WORLD (BETA) · dragón, lote 8: rótulo un 16 % mayor con la ciudad siguiente en todas, velas de los juncos como conos, menos carteles rojos y taxis más grandes en Nueva York, rótulo reescrito en funciones legibles y verificador que también comprueba las 9 ciudades y sus textos es/en/ca.
+
 ## v53.43
 - MEVILAND (BETA) · segunda ronda de jueces: fuga de texturas corregida (sombras y esqueletos liberados; 72 texturas estables tras 4 ciclos de salas), pegatinas ilustradas (12 dibujos) con pistas en el álbum, trampa de foco y botones de la esquina inertes bajo los paneles, pausa que oculta el pergamino, pantalla final sin desbordes en 844×390, tipografías mínimas de 11-12 px, fusión de mallas estáticas por firma de material y `?v=` de los scripts al día.
 
