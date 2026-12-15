@@ -64,13 +64,33 @@
     /* puerta oscura al final */
     caja(160, 150, 6, CINTA.x1 + 130, 75, 0, new T.MeshBasicMaterial({ color: K(0x0a0710), fog: false }));
     /* la hormiga que saluda, el gato que mira, la mosca, la cuchara que cae, la gota de leche y migas por la encimera */
-    const hor = mat(0x2a1208, .5), cuerpo = new T.Group(); [[0, 3.2, 0, 3.4], [-5, 3, 0, 2.6], [4.5, 3.4, 0, 2]].forEach(p => { const e = new T.Mesh(new T.SphereGeometry(p[3], 14, 10), hor); e.position.set(p[0], p[1], p[2]); e.castShadow = true; cuerpo.add(e); });
-    const brazo = new T.Mesh(new T.CylinderGeometry(.35, .35, 5, 6), hor); brazo.position.set(5.5, 6.5, 0); cuerpo.add(brazo); cuerpo.position.set(60, 0, -14); cuerpo.scale.setScalar(2.2); W.add(cuerpo);
-    const gato = new T.Group(), pel = mat(0xd9a05a, .9, .2); const cu = new T.Mesh(new T.SphereGeometry(70, 20, 14), pel); cu.scale.set(2, .78, .95); cu.position.y = 62; gato.add(cu);
-    const ca = new T.Group(); ca.position.set(-118, 92, 0); const cab = new T.Mesh(new T.SphereGeometry(36, 20, 14), pel); cab.scale.set(1.05, .9, 1.15); ca.add(cab);
-    [-1, 1].forEach(l => { const o = new T.Mesh(new T.ConeGeometry(14, 28, 4), pel); o.position.set(-6, 40, l * 24); ca.add(o); const oj = new T.Mesh(new T.SphereGeometry(7, 10, 8), new T.MeshBasicMaterial({ color: K(0xc8ff3a), fog: false })); oj.position.set(-34, 8, l * 17); ca.add(oj); const pu = new T.Mesh(new T.SphereGeometry(3.4, 8, 6), new T.MeshBasicMaterial({ color: 0x050505, fog: false })); pu.position.set(-39, 8, l * 17); ca.add(pu); });
-    gato.add(ca); const cola = new T.Group(); cola.position.set(100, 50, 0); const cl = new T.Mesh(new T.CylinderGeometry(9, 12, 150, 10), pel); cl.position.y = 75; cola.add(cl); gato.add(cola);
-    gato.position.set(BOL.x + 270, 0, -170); gato.rotation.y = .4; gato.traverse(o => { o.castShadow = true; }); W.add(gato);
+    /* la hormiga que saluda: abdomen, tórax y cabeza, seis patas articuladas, antenas y ojos; mira al camino y levanta una pata delantera */
+    const hor = mat(0x2a1208, .45, .5), cuerpo = new T.Group(), esf = (r, x, y, z, sx, sy, sz) => { const e = new T.Mesh(new T.SphereGeometry(r, 18, 12), hor); e.position.set(x, y, z); e.scale.set(sx || 1, sy || 1, sz || 1); e.castShadow = true; cuerpo.add(e); return e; };
+    esf(3.4, 0, 3.6, -6.2, 1, .95, 1.5); esf(2.1, 0, 3.7, -1.2, 1, .9, 1.2); esf(2.5, 0, 4.2, 2.6, 1, .95, 1);
+    [-1, 1].forEach(l => { const oj = new T.Mesh(new T.SphereGeometry(.7, 10, 8), new T.MeshBasicMaterial({ color: 0xf5f0e8 })); oj.position.set(l * 1.5, 4.9, 4.4); cuerpo.add(oj);
+      for (let k = 0; k < 3; k++) { const pa = new T.Group(), a = new T.Mesh(new T.CylinderGeometry(.22, .18, 4, 6), hor), b = new T.Mesh(new T.CylinderGeometry(.18, .12, 4.6, 6), hor); a.position.y = 2; b.position.y = 2.3; const cod = new T.Group(); cod.position.y = 4; cod.add(b); pa.add(a, cod); pa.position.set(l * 1.4, 3.2, -1.6 + k * 2.2); pa.rotation.z = -l * 2.55; cod.rotation.z = -l * .55; cuerpo.add(pa); if (k === 2 && l === 1) cuerpo.userData.pata = pa; }
+      const an = new T.Mesh(new T.CylinderGeometry(.1, .1, 5, 5), hor); an.position.set(l * 1.3, 7.2, 5.6); an.rotation.set(.9, 0, -l * .5); cuerpo.add(an); });
+    cuerpo.position.set(60, 0, -14); cuerpo.scale.setScalar(2.2); W.add(cuerpo);
+    const brazo = { rotation: { set() {}, get z() { return 0; }, set z(v) { const pa = cuerpo.userData.pata; if (pa) pa.rotation.x = -1.2 + v * .8; } } };
+    /* el gato sentado: cuerpo, pecho blanco, cabeza con hocico, orejas, ojos con pupila rasgada, bigotes, patas y cola */
+    const gato = new T.Group(), pel = mat(0xd9a05a, .9, .2), blanco = mat(0xf5ede0, .9, .2), rosa = mat(0xe58aa0, .6);
+    const parte = (g, m, x, y, z, sx, sy, sz, pad) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.scale.set(sx || 1, sy || 1, sz || 1); o.castShadow = true; (pad || gato).add(o); return o; };
+    const sp = new T.SphereGeometry(1, 20, 14);
+    parte(sp, pel, 0, 62, 0, 52, 66, 50); parte(sp, blanco, 0, 56, 30, 34, 44, 22);
+    [-1, 1].forEach(l => { parte(new T.CylinderGeometry(9, 11, 54, 12), pel, l * 22, 27, 36, 1, 1, 1); parte(sp, blanco, l * 22, 3, 44, 13, 8, 16); });
+    const ca = new T.Group(); ca.position.set(0, 128, 8); gato.add(ca);
+    parte(sp, pel, 0, 0, 0, 40, 36, 36, ca); parte(sp, blanco, 0, -9, 26, 21, 15, 13, ca); parte(sp, rosa, 0, -3, 36, 4.5, 3.4, 3, ca);
+    [-1, 1].forEach(l => { const o = parte(new T.ConeGeometry(14, 28, 4), pel, l * 24, 34, -2, 1, 1, .5, ca); o.rotation.z = -l * .28; parte(new T.ConeGeometry(8, 20, 4), rosa, l * 24, 32, 0, 1, 1, .4, ca).rotation.z = -l * .28;
+      parte(sp, new T.MeshBasicMaterial({ color: K(0xc8ff3a), fog: false }), l * 15, 6, 29, 8.5, 9.5, 4, ca); parte(sp, new T.MeshBasicMaterial({ color: 0x050505, fog: false }), l * 15, 6, 33, 2.4, 8.5, 2, ca);
+      for (let k = 0; k < 3; k++) { const b = parte(new T.CylinderGeometry(.35, .2, 34, 4), blanco, l * 24, -7 - k * 3, 30, 1, 1, 1, ca); b.rotation.z = l * (1.28 + k * .12); b.position.x = l * 32; } });
+    const cola = new T.Group(); cola.position.set(40, 14, -20); gato.add(cola); const cl = parte(new T.CylinderGeometry(7, 10, 120, 12), pel, 22, 52, 0, 1, 1, 1, cola); cl.rotation.z = -.55; parte(sp, pel, 58, 112, 0, 8, 8, 8, cola);
+    gato.position.set(BOL.x + 270, 0, -170); gato.scale.setScalar(1.15); gato.traverse(o => { o.castShadow = true; }); W.add(gato);
+    /* cacharros de cocina de tamaño gigante, lejos del camino */
+    const loza2 = mat(0xf4f1ea, .25, .7), taza = new T.Group(); taza.add(new T.Mesh(new T.CylinderGeometry(24, 20, 36, 28, 1, true), new T.MeshStandardMaterial({ color: K(0x2e86c1), roughness: .25, side: T.DoubleSide }))); const asa = new T.Mesh(new T.TorusGeometry(13, 3.2, 10, 20, Math.PI * 1.2), new T.MeshStandardMaterial({ color: K(0x2e86c1), roughness: .25 })); asa.position.x = 24; asa.rotation.z = -Math.PI * .6; taza.add(asa); taza.position.set(470, 18, 150); taza.traverse(o => { o.castShadow = true; }); W.add(taza);
+    const sal = new T.Group(); sal.add(new T.Mesh(new T.CylinderGeometry(16, 18, 46, 20), loza2), new T.Mesh(new T.SphereGeometry(16, 20, 10, 0, TAU, 0, Math.PI / 2), mat(0xc9ced4, .25, .9))); sal.children[1].position.y = 23; sal.position.set(120, 23, 130); sal.traverse(o => { o.castShadow = true; }); W.add(sal);
+    for (let i = 0; i < 6; i++) caja(14, 14, 14, 300 + (i % 3) * 15 + (i > 2 ? 7 : 0), 7 + (i > 2 ? 14 : 0), 120 - (i > 2 ? 0 : 0) + (i % 2) * 4, mat(0xfaf6ec, .8), .1 * i);                  /* terrones de azúcar */
+    caja(70, 60, 30, 20, 30, 160, mat(0xe0c200, .5), .2);                                                                                              /* mantequilla */
+    caja(90, 130, 44, 250, 65, -230, new T.MeshStandardMaterial({ map: lienzo(T, 256, 256, (x, w, h) => { x.fillStyle = '#e63946'; x.fillRect(0, 0, w, h); x.fillStyle = '#ffd166'; x.beginPath(); x.arc(w / 2, 120, 70, 0, TAU); x.fill(); x.fillStyle = '#1d3557'; x.font = 'bold 44px sans-serif'; x.textAlign = 'center'; x.fillText('CEREAL', w / 2, 140); x.fillStyle = '#fff'; x.fillRect(20, 210, w - 40, 22); }, tira, true), roughness: .6 }), -.25);   /* caja de cereales */
     const mosca = new T.Group(); mosca.add(new T.Mesh(new T.SphereGeometry(1.1, 8, 6), mat(0x111111, .4)));
     [-1, 1].forEach(l => { const a = new T.Mesh(new T.PlaneGeometry(2.2, 1), new T.MeshBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: .55, side: T.DoubleSide })); a.position.set(0, .8, l * 1.1); a.rotation.x = l * 1.0; mosca.add(a); }); W.add(mosca);
     const cuch = new T.Group(); const cb = new T.Mesh(new T.SphereGeometry(10, 16, 10), ace); cb.scale.set(1.6, .35, 1); cuch.add(cb); const cm2 = new T.Mesh(new T.BoxGeometry(46, 2.4, 5), ace); cm2.position.x = 30; cuch.add(cm2); cuch.position.set(130, 90, 30); W.add(cuch);
@@ -88,7 +108,7 @@
       cuch.position.y = 90 - 88 * ss(60, 110, x); cuch.rotation.z = (1 - ss(60, 110, x)) * .5; cuch.visible = x < 220;   /* la cuchara cae al paso del camión */
       gota.position.set(BOL.x + 4, 11.5 + 60 - ((t * 22) % 60), BOL.z + 6);
       aros.forEach(a => { a[0].position.y = a[1] + Math.sin(t * 1.2 + a[2]) * .22; });
-      ca.lookAt(q0.x, 40, q0.z); ca.rotateY(Math.PI); cola.rotation.x = Math.sin(t * 1.6) * .35; cola.rotation.z = Math.sin(t * 1.1) * .15;
+      ca.lookAt(q0.x, 30, q0.z); cola.rotation.x = Math.sin(t * 1.6) * .35; cola.rotation.z = Math.sin(t * 1.1) * .15;
       mosca.position.set(BOL.x + 120 + Math.sin(t * 1.3) * 22, 14 + Math.sin(t * 2.1) * 4, 20 + Math.cos(t * 1.7) * 18); mosca.rotation.y = t * 2.2; Z.zumbido.v = Math.max(0, 1 - Math.hypot(q0.x - mosca.position.x, q0.z - mosca.position.z) / 60); };
     Z.quita = () => {};
     /* la vuelta a la estación: el embudo te escupe a la encimera y el camión rueda despacio hasta el andén (mismo mundo, mismo suelo) */
