@@ -51,16 +51,9 @@ Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y amb
 ## v53.29
 `SOFT` (gafas o confort) suaviza el descarrilamiento (rampa 26 % del evento) y el salto (×.55). Mirada al núcleo de lava: `cab -= …` en s 645–715 de donde(). `VIN` agrupa las constantes de la viñeta.
 
-## v53.30 · núcleo de lava y confort
-- `NU` (onride-volcan.js, bloque «EL NÚCLEO DE LAVA»): domo de magma en (14, Lv, -122) con halo; comprobar con `prueba_ruta.py` que queda ≥8 m del borde de la vía.
-- `soft()` = `CONF || XRON` (XRON se actualiza cada fotograma con `xr.isPresenting`); las constantes del modo suave están en `SOFTK` (salto .5, rampa descarrila .32, mirada .06).
-
-## v53.33
-- (v53.33, sustituido en v53.36) domo r14.
-- Cifras de g (jueces R5, diferencias centrales a 0,1–0,2 s, sin cabeceo/balanceo): salto 1,0–1,25 g con suave (2,0–2,5 sin él); descarrila lateral 0,7–0,9 g con suave; los picos verticales residuales del final del descarrila se han reducido pero no se han vuelto a medir con gafas.
-
-## v53.36 · núcleo de lava (definitivo)
-- `NU = { x: 17, z: -120, rx: 10.5, h: 19, ext: 13 }` (onride-volcan.js, junto a `lamparas`): `ext` es el radio máximo real (perfil con ruido ×1,14 = 12,0 y costra 12,6). `prueba_ruta.py` lo lee y exige ≥8 m entre `ext` y el borde de la vía (hoy 13,3 m). Rodea una o dos columnas horneadas de la cueva (van de la lava al techo): se ve como magma alrededor de la columna.
-- La cámara gira hacia el núcleo entre s 645 y 715 (`MIRA`, `SOFTK.gira` .5 / `giraS` .2) y la costra y los 7 bloques son una sola malla (`mc`, 0x070302).
-- `DON.kurv` (antes `kurv` global): aceleración lateral con signo que `donde()` deja para la viñeta y el chirrido.
-- Cifras de g (jueces R6, solo h y x, sin cabeceo/balanceo): salto 1,0 g (0,2 s) / 1,25 g (0,1 s) con suave; descarrila lateral 0,7–0,9 g; botes con suave 0,8–2,2 g según la ventana. Ningún dato con gafas.
+## Núcleo de lava y confort (vigente desde v53.39)
+- `NU = { x: 17, z: -120, rx: 10.5, h: 19, ext: 14 }` (onride-volcan.js, junto a `lamparas`): `ext` = radio máximo real (perfil con ruido ×1,23 = 12,9; costra 12,6). `prueba_ruta.py` lo lee y exige ≥8 m desde `ext` hasta el eje de la vía (hoy 12,3 m). Rodea las columnas horneadas de la cueva (van de la lava al techo).
+- La cámara gira hacia el núcleo en s 676–722 (`MIRA`, fuera de salto s 636–661 y botes 661–674): `SOFTK.gira` .8, tope .8 rad en pantalla; `giraS` .35, `topeS` .4 en gafas o confort. Costra y 7 bloques = una sola malla (`mc`, 0x2a0e04); halos x3.
+- `soft()` = `CONF || XRON` (`xr.isPresenting`); `SOFTK` agrupa el modo suave (salto .5, rampa descarrila .32, botes .35, pulso .5, mirada .06). `DON.kurv`: aceleración lateral con signo que `donde()` deja para la viñeta y el chirrido.
+- Cifras de g (jueces, solo h y x, sin cabeceo/balanceo ni gafas): salto 1,0 g (0,2 s) / 1,25 g (0,1 s) con suave (2,0–2,5 sin él); descarrila lateral 0,65–0,9 g; botes ≈0,5 g (0,2 s) / ≈1,3 g (0,1 s) (escaladas desde la medición con .45); pico de 3,8 g a 0,05 s en un bote.
+- Reglas VK-F1..F11 y regresion.mjs viven en /mnt/project-files/instrucciones-josep/regresion/ (fuera del repo).
