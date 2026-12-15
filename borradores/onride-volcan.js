@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '53.63';
+  const VER = '53.64';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -330,7 +330,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
       const piezas = {}; at.scene.traverse(o => { if (o.isMesh) { piezas[o.name] = o.geometry; geos.push(o.geometry); } });
 
       /* ---------- materiales del atrezo ---------- */
-      const mMad = atrezo(tMad, { tinte: [.62, .52, .44], rep: 1 }), mMadL = atrezo(tMad, { tinte: [.6, .5, .42], largo: 1 }), mMadV = atrezo(tMad, { tinte: [.235, .16, .115], rep: 1 }), mHie = atrezo(tHie, { tinte: [.44, .40, .38], metal: -1, rep: 1 }), mRail = atrezo(tHie, { tinte: [.27, .255, .25], metal: .9, rug: .42, rep: 1 }),
+      const mMad = atrezo(tMad, { tinte: [.62, .52, .44], rep: 1 }), mMadL = atrezo(tMad, { tinte: [.6, .5, .42], largo: 1 }), mMadV = atrezo(tMad, { tinte: [.34, .235, .17], rep: 1 }), mHie = atrezo(tHie, { tinte: [.44, .40, .38], metal: -1, rep: 1 }), mRail = atrezo(tHie, { tinte: [.27, .255, .25], metal: .9, rug: .42, rep: 1 }),
         mGra = atrezo(tGra, { tinte: [.135, .12, .115], rep: 1, gr: [1, 2.4], ex: { defines: { ASCUAS: 1 } } })   /* v44.7 · balasto de grava volcánica negra con ascuas */, mFar = atrezo(tFar, { metal: -1, tinte: [1.2, 1.2, 1.2] }), mBa1 = atrezo(tBa1, { metal: -1, tinte: [1, 1, 1] }), mBa2 = atrezo(tBa2, { metal: -1, tinte: [1, 1, 1] }), mCaj = atrezo(tCaj, { metal: -1, tinte: [.9, .9, .9] }), mPic = atrezo(tPic, { metal: -1, tinte: [1, 1, 1] }), mLla = atrezo(tLla, { metal: -1, tinte: [1.1, 1.05, 1] }),
         mPied = atrezo(tRA, { tinte: [1.5, 1.45, 1.4], rep: 1.4 });
       const o3 = new T.Object3D(), mb = new T.Matrix4(), up0 = new T.Vector3(0, 1, 0), vA = new T.Vector3(), vB = new T.Vector3(), vC = new T.Vector3();

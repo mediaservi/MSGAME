@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.64
+- VULKAN (BETA) · traviesas de la cueva más claras (tinte .34/.235/.17).
+
 ## v53.63
 - VULKAN (BETA) · `DON.kurv` no cruza el empalme n1 (pico falso de viñeta/chirrido/balanceo).
 
