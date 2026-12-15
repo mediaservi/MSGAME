@@ -35,10 +35,13 @@ ev = [e['a'] for e in R['ev']]
 ok(all(0 <= e <= R['L'] for e in ev), 'eventos dentro del recorrido')
 # 6) confort y núcleo de lava (estático sobre el código): suavizado solo con gafas reales y domo lejos de la vía
 ok('const soft = () => CONF || XRON' in js and 'navigator.xr' not in js[js.index('const soft'):js.index('const soft') + 400], 'soft() usa XRON (gafas reales), no navigator.xr')
-m = re.search(r'const NU = \{ x: (-?[0-9.]+), z: (-?[0-9.]+), rx: ([0-9.]+)', js)
+m = re.search(r'const NU = \{ x: (-?[0-9.]+), z: (-?[0-9.]+), rx: ([0-9.]+), h: ([0-9.]+), ext: ([0-9.]+) \}', js)
 if m:
-    nx, nz, nr = float(m.group(1)), float(m.group(2)), float(m.group(3))
-    dm = min(math.hypot(P[i][0] - nx, P[i][2] - nz) for i in range(n0, n1)) - nr
-    ok(dm >= 8, 'el domo del núcleo de lava queda a %.1f m del borde de la vía (≥8 m)' % dm)
+    nx, nz, nrx, nh, ext = [float(m.group(i)) for i in range(1, 6)]
+    ok(nrx * 1.14 <= ext and nrx * .97 + 2.4 <= ext, 'ext=%.1f cubre el perfil con ruido (×1,14 = %.1f) y la costra (%.1f)' % (ext, nrx * 1.14, nrx * .97 + 2.4))
+    dm = min(math.hypot(P[i][0] - nx, P[i][2] - nz) for i in range(n0, n1)) - ext
+    ok(dm >= 8, 'el domo (radio real %.1f m) queda a %.1f m del borde de la vía (≥8 m)' % (ext, dm))
+    cm = min(math.hypot(c[0] - nx, c[1] - nz) - c[2] - ext for c in R['columnas'] if c[1] > -125)
+    print('  (info) separación a la columna horneada más próxima: %.1f m (negativa = el domo la rodea; las columnas van de la lava al techo)' % cm)
 else: ok(False, 'no se encuentra el domo NU')
 print('RESULTADO:', 'TODO OK' if not fallos else '%d FALLOS' % len(fallos)); sys.exit(1 if fallos else 0)
