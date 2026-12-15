@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.69 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.71 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.69)
+## Cambios de la versión actual (v53.71)
+- VULKAN (BETA) · v53.71 · último pase de la ronda 14: quitado un pilar horneado que parecía una hoja flotando sobre la lava; arreglado el anillo de costra del domo (se deformaba desde el origen del mundo y salía una falda de pinchos grises); piedras de las antorchas con volumen y sombreado; bloques de lava con relieve suave y más hundidos; LEEME con `botes .2` y reglas hasta VK-F20.
+- VULKAN (BETA) · v53.70 (anterior) · micro-pase de la ronda 13: cada antorcha de la isla lleva piedras y tierra en la base (el palo ya no parece suelto contra el talud), cabeceo del salto atenuado en gafas (`SOFTK.salto`), piedras `gP` de la isla suaves, `prueba_luau.js` rechaza `%00` y usa 127.0.0.1, `console.log` del decorado solo con `ORVULKAN_DEBUG`.
 - VULKAN (BETA) · v53.69 · pase de la ronda 12: rocas de lava de la isla y cimientos pasan de icosaedros sin índice (caras planas) a esferas indexadas con normales suaves; domo y costra con culling; confort VR en `SOFTK.sala` y viñeta con balanceo más proporcionada (`bal*3`); cifras de triángulos corregidas (≈26 k); el «sin BETA» del v52.0 queda como histórico.
 - Monitor del Home · clips al día (BETA): regrabados con el juego actual los clips que habían quedado obsoletos: CITY RUNNER (corredora riggada y ciudad 3D, antes la versión primera low poly), DUSTY RUN (rally 3D actual), BALLHOP y BASKET (recreativas nuevas), LUCKY DUCK (antes PATOPESCA), VULKAN y WILD WATERS (vehículo actual, a mitad de recorrido, con la barra y la pegatina BETA). 512×384, 20 fps, 7 s, sin audio. Pendientes de regrabar (el aviso los lista): MEVILAND y HOLIDAY WORLD.
 - AVISO de clips desfasados: `tools/clips/clips.json` guarda, por clip, sus fuentes visuales, su rev y el sello (versión + huella) con que se grabó; `node tools/clips/clips.mjs comprobar` lista los desfasados (huella cambiada, rev subida con `subir`, sin sello o muy antiguo) y la puerta `antes-de-publicar.sh` lo muestra en el paso 1c sin bloquear. Grabadores con reloj virtual a 20 fps: `tools/clips/grabar.mjs` (juegos) y `tools/clips/viaje.mjs` (viajes OnRide); hoja lado a lado con `tools/clips/hoja.sh`. Norma en fuentes/regresion/LEEME.md.
@@ -21,7 +23,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - VULKAN (BETA) · v53.64 · traviesas de la cueva un 45 % más claras (se veían como losas negras planas en primer plano; ahora se lee la veta de la madera).
 - VULKAN (BETA) · v53.63 · `DON.kurv` (yaw·V, rad/s) ya no cruza el empalme interior→exterior (daba un pico falso que disparaba viñeta, chirrido y balanceo).
 - VULKAN (BETA) · v53.62 · el ukelelista y el percusionista de la estación y la playa ya NO atraviesan el instrumento con el brazo: instrumento más bajo y a la izquierda, mano y codo recolocados; prueba automática `fuentes/onride-volcan/prueba_luau.js` (distancia antebrazo/brazo/mano a la superficie del instrumento en 24 instantes del ciclo, exige ≥ 8 cm de antebrazo).
-- VULKAN (BETA) · v53.60 · norma de calidad Blender: el domo de lava pasa de 40×16 a 96×40 con tres octavas de ruido y UV equidistantes (sin vetas estiradas), la costra y los 7 bloques ganan relieve (icosaedros subdivididos, anillo 16×64), normales suaves y color por vértice (roca oscura, grietas incandescentes y resplandor hacia el domo). ≈13 k triángulos en 2 mallas (antes ≈2 k). Sin medir fps en gafas.
+- VULKAN (BETA · histórico, la cifra de triángulos quedó superada por ≈26 k en v53.66) · v53.60 · norma de calidad Blender: el domo de lava pasa de 40×16 a 96×40 con tres octavas de ruido y UV equidistantes (sin vetas estiradas), la costra y los 7 bloques ganan relieve (icosaedros subdivididos, anillo 16×64), normales suaves y color por vértice (roca oscura, grietas incandescentes y resplandor hacia el domo). ≈13 k triángulos en 2 mallas (antes ≈2 k). Sin medir fps en gafas.
 - MEVILAND (BETA) · estrellas de la montaña un 40 % mayores con halo, Mevi más hacia dentro de la pantalla y cueva de cristales con charcos de luz de colores.
 
 ## (v53.54)
