@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.36
+- VULKAN (BETA) · pase completo hacia el 90: domo de magma NU (centro 17,−120; radio real 13 m; a 13 m del borde de la vía) con costra y bloques en una geometría fundida; la cámara gira hacia el núcleo en la bajada (`SOFTK.gira` .5; .2 con suave); `SOFTK.botes` .45; `kurv` → `DON.kurv`; `prueba_ruta.py` mide el radio real (ext); reglas VK-F8/F9/F10/F11.
+
 ## v53.35
 - HOLIDAY WORLD (BETA) · dragón de fin de año (v53.31–53.35 reunidas): 9 ciudades (Hong Kong a Barcelona), capa de color propia por ciudad, Cristo, torre del reloj de Madrid, puente y Ópera de Sídney, dragón más detallado, rótulo es/en/ca más alto y grande; el dragón se oculta al salir, la campana ya no se duplica y suena la música de fuegos.
 
