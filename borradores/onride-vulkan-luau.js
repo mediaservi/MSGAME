@@ -87,7 +87,7 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
     /* un grupo pequeño en la playa, junto a la vía, poco después de salir de la estación: s = metros de recorrido, lat = distancia al eje, en = metros por delante (+) o por detrás (−) */
     const ISL = [{ s: 52, ys: [{ id: 'hula', base: 'aldeana', tipo: 'hula', lat: 3.4, en: 0 }, { id: 'uke', base: 'aldeano', tipo: 'uke', lat: 3.9, en: -3.4 }] }];
     /* instrumentos: se cuelgan del marco de Spine2 (ancla en el espacio del personaje en reposo); las manos van a puntos del instrumento */
-    const ANC = { uke: { p: [.084, -.269, .318], e: 0.369, esc: 1.374, prop: 'ukelele@-', izq: () => [.27, 0, .03], der: s => [.06, s * .075 - .074, .101] }   /* v53.61 · más bajo y hacia la izquierda y un 8 % más pequeño: el antebrazo derecho ya no cruza el cuerpo del ukelele (prueba_luau: separación ≥ .07 m) */, ipu: { p: [-.028, -.393, .387], e: .003, esc: .99, prop: 'ipu@-', izq: s => [.052, .734 - .15 * s, -.015], der: () => [-.148, .244, -.049] }   /* v53.61 · brazos del percusionista fuera del ipu (antebrazos a ≥ .13 m de la superficie) */ };
+    const ANC = { uke: { p: [.084, -.269, .318], e: 0.369, esc: 1.374, prop: 'ukelele@-', izq: () => [.27, 0, .03], der: s => [.06, s * .075 - .074, .101] }   /* v53.62 · más bajo y hacia la izquierda y un 8 % más pequeño: el antebrazo derecho ya no cruza el cuerpo del ukelele (prueba_luau: separación ≥ .07 m) */, ipu: { p: [-.028, -.393, .387], e: .003, esc: .99, prop: 'ipu@-', izq: s => [.052, .734 - .15 * s, -.015], der: () => [-.148, .244, -.049] }   /* v53.61 · brazos del percusionista fuera del ipu (antebrazos a ≥ .13 m de la superficie) */ };
     const KESC = .88, grupoL = new T.Group(); raiz.add(grupoL); grupoL.visible = false;
     const wq = new T.Quaternion(), wq2 = new T.Quaternion(), wp1 = new T.Vector3(), wp2 = new T.Vector3(), wp3 = new T.Vector3(), wv1 = new T.Vector3(), wv2 = new T.Vector3(), wm = new T.Matrix4(), wm2 = new T.Matrix4(), wm3 = new T.Matrix4();
     const crea = (d, padre) => {
@@ -206,7 +206,7 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
       grupos.push({ g, s: gi.s, a: -20, b: 85, chars: cs }); });
     function avanza(st, dt, t, quieto) { const d = sRel(S_EST, st.s); raiz.visible = d > -40 && d < 120; uTs.value = t;
       grupos.forEach(gr => { const dd = sRel(gr.s, st.s), on = dd > gr.a && dd < gr.b; gr.g.visible = on; if (on) gr.chars.forEach(ch => posa(ch, t, dt)); }); }
-    if (window.ORVULKAN_DEBUG) { window.ORVULKAN_LUAU.dbgGrupos = grupos; window.ORVULKAN_LUAU.dbgPosa = posa; }   /* v53.61 · para la prueba de penetraciones brazo/instrumento (prueba_luau.js) */
+    if (window.ORVULKAN_DEBUG) { window.ORVULKAN_LUAU.dbgGrupos = grupos; window.ORVULKAN_LUAU.dbgPosa = posa; }   /* v53.62 · para la prueba de penetraciones brazo/instrumento (prueba_luau.js) */
     return { avanza, quita() { if (raiz.parent) raiz.parent.remove(raiz); grupos.forEach(gr => { if (gr.g.parent) gr.g.parent.remove(gr.g); }); geos.forEach(g => g.dispose()); } };
   }
   window.ORVULKAN_LUAU = { monta };

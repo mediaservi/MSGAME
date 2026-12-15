@@ -4,9 +4,9 @@
 // superficie del instrumento (vértices del modelo): el brazo del personaje tiene ≈ .07 m de radio, así que
 // por debajo de .07 el brazo atraviesa el instrumento. La mano debe quedar entre .01 y .12 m (apoyada, no dentro).
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
-const root = path.resolve(__dirname, '../..'), MIN = .07, MANO = [.01, .12];
+const root = path.resolve(__dirname, '../..'), MIN = .08, MANO = [.01, .12];
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.m4a': 'audio/mp4', '.ktx2': 'application/octet-stream', '.css': 'text/css' };
-const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': mime[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); }).listen(0, async () => {
+const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(root + path.sep)) { r.writeHead(403); r.end(); return; } fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': mime[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); }).listen(0, "127.0.0.1", async () => {
   const port = srv.address().port, b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
   const pg = await b.newPage({ viewport: { width: 640, height: 360 } }); pg.on('pageerror', e => console.log('ERR', e.message));
   await pg.goto(`http://localhost:${port}/borradores/onride.html?emb=1`); await pg.waitForTimeout(1500);
