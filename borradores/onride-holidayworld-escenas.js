@@ -1672,7 +1672,7 @@
     /* ======================= 5 · MADRID: Puerta del Sol, el reloj de Gobernación y las uvas ======================= */
     ciudad(CIU[4], 25, 250, null, (x, w, h, r) => { x.fillStyle = 'rgba(255,230,170,.9)'; for (let i = 0; i < 900; i++) { const a = r(0, TAU), d = r(0, 120); x.fillRect(w / 2 + Math.cos(a) * d * 1.3, h / 2 + 20 + Math.sin(a) * d, 2, 2); } }, k => {
       horizonte(k, 60, 70, 220, 60, 7); k.cx += 150; k.cz += 50; k.caja(0, 0, -70, 100, 28, 36, 0x7a3a2a); k.nc(0, 0, -52, 100, 26, 2, 0xe8b878);   /* Real Casa de Correos, fachada iluminada */
-      k.caja(0, 28, -70, 14, 40, 14, 0x8a4a38); k.nc(0, 48, -62.6, 11, 11, 1, 0xfff0c8); k.nc(0, 48, -77.4, 11, 11, 1, 0xfff0c8); k.nc(-7.6, 48, -70, 1, 11, 11, 0xfff0c8); k.nc(7.6, 48, -70, 1, 11, 11, 0xfff0c8); k.ncono(0, 68, -70, 10, 18, 0x3a3a46, 8); k.caja(-70, 0, -20, 24, 36, 24, 0xd8d0c0); k.ncono(-70, 36, -20, 13, 14, 0x2a8a7a, 10); k.nesf(-70, 52, -20, 2, 0xffd060); k.nesf(0, 50, -70, 2, 0xffd060);   /* torre del reloj con las uvas */
+      k.caja(0, 28, -70, 18, 52, 18, 0x8a4a38); k.nc(0, 58, -60.6, 14, 14, 1, 0xfff0c8); k.nc(0, 58, -79.4, 14, 14, 1, 0xfff0c8); k.nc(-9.6, 58, -70, 1, 14, 14, 0xfff0c8); k.nc(9.6, 58, -70, 1, 14, 14, 0xfff0c8); k.ncono(0, 80, -70, 13, 26, 0x3a3a46, 8); k.caja(-70, 0, -20, 24, 36, 24, 0xd8d0c0); k.ncono(-70, 36, -20, 13, 14, 0x2a8a7a, 10); k.nesf(-70, 52, -20, 2, 0xffd060); k.nesf(0, 50, -70, 2, 0xffd060);   /* torre del reloj con las uvas */
       for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) k.nc(-46 + i * 8.4, 4 + j * 11, -51.7, 4.4, 7, .6, 0x6a4020);   /* ventanas de la Casa de Correos */
       [-40, 40].forEach(x => { k.caja(x, 0, 30, 30, 34, 22, 0x4a3a34); k.nc(x, 0, 18.5, 30, 30, 1.5, 0xd8a86a); });
       return { reloj: [0, 62, -70] }; });
@@ -1680,8 +1680,8 @@
     const OJO = { g: null }; 
     ciudad(CIU[5], 26, 250, (x, w, h, r) => { x.strokeStyle = '#06173a'; x.lineWidth = 56; x.beginPath(); x.moveTo(0, h * .62); x.bezierCurveTo(w * .3, h * .4, w * .6, h * .8, w, h * .55); x.stroke(); }, null, k => {
       horizonte(k, 50, 60, 220, 70, 8, (x, zz) => Math.abs(zz - 20) < 18 && Math.abs(x) < 190);
-      k.caja(-40, 0, -45, 14, 90, 14, 0x6a5a3a); k.nc(-40, 66, -52.5, 10, 10, 1, 0xfff0c0); k.nc(-40, 66, -37.5, 10, 10, 1, 0xfff0c0); k.nc(-47.5, 66, -45, 1, 10, 10, 0xfff0c0); k.nc(-32.5, 66, -45, 1, 10, 10, 0xfff0c0); k.caja(-40, 90, -45, 16, 14, 16, 0x7a6840); k.ncono(-40, 104, -45, 10, 24, 0x3a4a50, 4);   /* Elizabeth Tower */
-      k.nc(10, 0, -48, 100, 30, 24, 0xcaa660); for (let i = 0; i < 16; i++) { [-12.2, 12.2].forEach(s => { k.nc(-34 + i * 6, 6, -48 + s, 3, 11, .6, 0x5a4420); k.nc(-34 + i * 6, 19, -48 + s, 3, 8, .6, 0x5a4420); k.ncono(-34 + i * 6, 30, -48 + s * .9, 1.7, 9, 0xe0c488, 4); }); } k.nc(-8, 30, -48, 6, 16, 6, 0xd8b878); k.nc(60, 30, -48, 6, 22, 6, 0xd8b878);   /* Parlamento */
+      k.caja(-40, 0, -45, 20, 120, 20, 0x6a5a3a); k.nc(-40, 92, -55.4, 14, 14, 1, 0xfff0c0); k.nc(-40, 92, -34.6, 14, 14, 1, 0xfff0c0); k.nc(-50.4, 92, -45, 1, 14, 14, 0xfff0c0); k.nc(-29.6, 92, -45, 1, 14, 14, 0xfff0c0); k.caja(-40, 120, -45, 23, 18, 23, 0x7a6840); k.ncono(-40, 138, -45, 15, 34, 0x3a4a50, 4);   /* Elizabeth Tower */
+      k.nc(10, 0, -48, 100, 30, 24, 0xcaa660); for (let i = 0; i < 16; i++) { [-12.2, 12.2].forEach(s => { k.nc(-34 + i * 6, 6, -48 + s, 3, 11, .6, 0x5a4420); k.nc(-34 + i * 6, 19, -48 + s, 3, 8, .6, 0x5a4420); k.ncono(-34 + i * 6, 30, -48 + s * .9, 1.1, 5, 0xe0c488, 4); }); } k.nc(-8, 30, -48, 6, 16, 6, 0xd8b878); k.nc(60, 30, -48, 6, 22, 6, 0xd8b878);   /* Parlamento */
       [-35, 35].forEach(x => { k.caja(80 + x, 0, 40, 12, 52, 12, 0x6a7a96); k.ncono(80 + x, 52, 40, 8, 10, 0x4a5a76, 4); k.nc(80 + x, 44, 40, 14, 3, 14, 0xc8d6ee); }); k.nc(80, 28, 40, 58, 4, 10, 0x3a4a8a); k.nc(80, 4, 40, 58, 3, 10, 0x2a3a6a); k.nc(80, 46, 40, 58, 3, 5, 0x8ab6ff);   /* Tower Bridge, pasarela azul */
       return {}; });
     /* la noria de Londres: gira aparte (una llamada más) */
@@ -1690,7 +1690,7 @@
     /* ======================= 7 · RÍO DE JANEIRO: Copacabana, el Cristo y el Pan de Azúcar ======================= */
     ciudad(CIU[6], 27, 250, (x, w, h, r) => { mar2(x, w, h, r, h * .62); x.fillStyle = 'rgba(255,255,255,.95)'; for (let i = 0; i < 700; i++) { const a = r(.15, .85) * PI, d = r(.0, 1); x.fillRect(w * (.2 + .6 * (i / 700)) + r(-6, 6), h * .6 - 6 - Math.sin((i / 700) * PI) * 20 + r(-12, 0), 2, 2); } }, null, k => {
       horizonte(k, 46, 50, 200, 90, 9, (x, zz) => zz > 30);
-      k.ncono(210, 0, -10, 90, 70, 0x1a3a28, 14); k.nc(210, 70, -10, 9, 4, 9, 0xdcdfea); k.ncono(210, 74, -10, 5, 22, 0xffffff, 8); k.nc(210, 90, -10, 38, 3, 3, 0xffffff); k.nesf(210, 98, -10, 2.8, 0xffffff);   /* el Cristo con focos blancos */
+      k.ncono(210, 0, -10, 90, 70, 0x1a3a28, 14); k.nc(210, 70, -10, 16, 7, 16, 0xdcdfea); k.ncono(210, 77, -10, 8.5, 40, 0xffffff, 8); k.nc(210, 105, -10, 64, 5, 5, 0xffffff); k.nesf(210, 120, -10, 5, 0xffffff);   /* el Cristo con focos blancos */
       k.nesf(150, 0, 60, 50, 0x1e3a2a, 1, 1.5, 1); k.nc(150, 70, 60, 3, 3, 3, 0xffd8a0);   /* Pan de Azúcar */
       return {}; });
     /* ======================= 8 · NUEVA YORK: Times Square, la bola de cristal y el Empire State ======================= */
@@ -1700,7 +1700,7 @@
       for (let i = 0; i < 7; i++) { const x0 = -90 + i * 30; [-1, 1].forEach(sg => { const h = r(50, 92); k.caja(x0, 0, sg * 52, 24, h, 36, 0x2a2e48); for (let j = 0; j < 3; j++) k.nc(x0 + r(-3, 3), 8 + j * r(14, 24), sg * 33.2, r(9, 13), r(6, 9), 1.2, COL[Math.floor(r(0, 6))]); }); }
       k.caja(60, 0, -52, 26, 118, 30, 0x2a2e48); k.ncil(60, 118, -52, .5, .5, 36, 0xcccccc, 6);   /* edificio de la bola, con su mástil */
       for (let i = 0; i < 6; i++) k.caja(-120, i * 40, -170, 30 - i * 4, 40, 30 - i * 4, 0x30344e); k.ncil(-120, 240, -170, .4, 1.6, 40, 0xffffff, 6);   /* Empire State */
-      k.ncil(150, 0, -120, 11, 9, 26, 0x8a8a92, 6); k.ncono(150, 26, -120, 7, 38, 0x3aa08c, 8); k.nc(158, 56, -120, 3, 22, 3, 0x3aa08c, 0, -.35); k.nesf(163, 80, -120, 2.6, 0xffd860); k.nc(150, 62, -120, 9, 1.6, 9, 0x3aa08c);   /* Estatua de la Libertad */
+      k.ncil(120, 0, 110, 20, 16, 48, 0x8a8a92, 6); k.ncono(120, 48, 110, 13, 70, 0x3aa08c, 8); k.nc(120, 112, 110, 17, 3, 17, 0x3aa08c); k.nc(138, 112, 110, 5, 40, 5, 0x3aa08c, 0, -.35); k.nesf(147, 156, 110, 5, 0xffd860);   /* Estatua de la Libertad */
       return {}; });
     /* la bola de cristal (baja por el mástil mientras pasas) */
     const BOLA = new T.Mesh(new T.IcosahedronGeometry(4.2, 1), mat({ basico: true, vcol: false, color: 0xfff2c8 })); z.g.add(BOLA); tira.push(BOLA.geometry); BOLA.position.set(CIU[7].x + 60, 155, CIU[7].z - 52);
@@ -1761,7 +1761,7 @@
     let tFu = 1, ciA = -1, gen = 0, tCamp = 0, nCamp = 0, tChu = 0, tFx = 0, tBola = 0; const vTipo = V3(0, 0, 0);
     const rafaga = (id, cx, cz, n, rmax, hmin, hmax, tam) => { const pal = PALCIU[id] || PAL; for (let i = 0; i < n; i++) { const a = rnd() * TAU, d = 40 + rnd() * rmax; fuego(cx + Math.cos(a) * d, hmin + rnd() * (hmax - hmin), cz + Math.sin(a) * d, pal[Math.floor(rnd() * pal.length)], tam || 1.1); } };
     /* rótulo con el nombre de la ciudad, pegado a la cabeza del viajero */
-    const rot = (() => { const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 192; const tx = new T.CanvasTexture(cv); tx.encoding = T.sRGBEncoding; tira.push(tx); const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); m.renderOrder = 998; m.visible = false; m.frustumCulled = false; m.scale.set(1.9, .356, 1); m.position.set(0, 1.0, -2.2); C.add(m); return { cv, tx, m, k: '' }; })();
+    const rot = (() => { const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 192; const tx = new T.CanvasTexture(cv); tx.encoding = T.sRGBEncoding; tira.push(tx); const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); m.renderOrder = 998; m.visible = false; m.frustumCulled = false; m.scale.set(2.5, .47, 1); m.position.set(0, 1.0, -2.2); C.add(m); return { cv, tx, m, k: '' }; })();
     const pintaRot = (c, a) => { const L = IDI(), k = c.id + L; if (rot.k !== k) { rot.k = k; const x = rot.cv.getContext('2d'); x.clearRect(0, 0, 1024, 192); x.fillStyle = 'rgba(14,8,30,.84)'; x.beginPath(); x.roundRect ? x.roundRect(40, 14, 944, 164, 40) : x.rect(40, 14, 944, 164); x.fill(); x.strokeStyle = '#e8c060'; x.lineWidth = 5; x.stroke(); x.textAlign = 'center'; x.fillStyle = '#ffe9a8'; x.font = 'bold 72px Georgia,serif'; x.fillText(c.n[L] || c.n.es, 512, 84); x.fillStyle = '#ffffff'; const st = (c.id === 'bc' ? SUB[L][1] : SUB[L][0] + ' · 00:00') + '   ·   ' + c.s; let fs = 56; do { x.font = 'italic ' + fs + 'px Georgia,serif'; fs -= 2; } while (x.measureText(st).width > 880 && fs > 30); x.fillText(st, 512, 156); rot.tx.needsUpdate = true; } rot.m.material.opacity = a; };
     let nL = 0;
     z.oculta = () => { rot.m.visible = false; };
