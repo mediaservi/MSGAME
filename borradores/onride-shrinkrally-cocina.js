@@ -114,16 +114,19 @@
       /* aros de cereal: instanciados (3 variantes) y con el vaivén de antes */
       const dm = new T.Object3D(), arI = [0, 1, 2].map(v => { const n = aros.filter((_, i) => i % 3 === v).length, im = new T.InstancedMesh(pz['aro' + v].geometry, pz['aro' + v].material, n); im.castShadow = true; im.frustumCulled = false; W.add(im); return im; });
       const arP = aros.map((a, i) => ({ im: arI[i % 3], k: Math.floor(i / 3), x: a[0].position.x, z: a[0].position.z, y0: a[1], ph: a[2], rx: a[0].rotation.x + RAD / 2, rz: a[0].rotation.z }));
+      aros.forEach(a => { if (a[0].parent) a[0].parent.remove(a[0]); });   /* los aros de reserva sobraban bajo los instanciados */
       bob = t => { arP.forEach(a => { dm.position.set(a.x, a.y0 - 1.15 + Math.sin(t * 1.2 + a.ph) * .22, a.z); dm.rotation.set(a.rx, a.rz, 0); dm.scale.setScalar(100); dm.updateMatrix(); a.im.setMatrixAt(a.k, dm.matrix); }); arI.forEach(im => { im.instanceMatrix.needsUpdate = true; }); }; bob(0);
       { const im = new T.InstancedMesh(pz.aro1.geometry, pz.aro1.material, MIG.length); im.castShadow = true; im.frustumCulled = false;
         MIG.forEach((o, i) => { dm.position.set(o.position.x, o.position.y - 1.15 * o.scale.x, o.position.z); dm.rotation.set(o.rotation.x + RAD / 2, o.rotation.z, 0); dm.scale.setScalar(100 * o.scale.x); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); }); W.add(im); }
       /* cañón de tenedores y mangos */
-      [-1, 1].forEach(l => { for (let x = TENEDOR.x0; x < TENEDOR.x1; x += 9) { const m = pon(clon('pua'), x + 3.5, 0, l * (TENEDOR.hueco / 2 + 3)); m.rotation.x = -l * .12; } });
+      /* menos llamadas: las púas y los terrones (piezas fijas iguales) van en una sola malla instanciada */
+      const inst = ms => { if (!ms.length) return; const im = new T.InstancedMesh(ms[0].geometry, ms[0].material, ms.length); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; ms.forEach((m, i) => { m.updateMatrix(); im.setMatrixAt(i, m.matrix); if (m.parent) m.parent.remove(m); }); W.add(im); };
+      const puas = []; [-1, 1].forEach(l => { for (let x = TENEDOR.x0; x < TENEDOR.x1; x += 9) { const m = pon(clon('pua'), x + 3.5, 0, l * (TENEDOR.hueco / 2 + 3)); m.rotation.x = -l * .12; puas.push(m); } }); inst(puas);
       pon(clon('mango'), TENEDOR.x0 - 40, 0, -28, 100, .1); pon(clon('mango'), TENEDOR.x1 + 40, 0, 28, 100, -.1);
       cuchaG = pon(clon('cuchara'), 130, 90, 30, 80);
       { const m = pon(clon('tostada'), tx, 0, 0, 100, .15); m.scale.set(100, 86, 100); }
       pon(clon('taza'), 470, 0, 150); pon(clon('salero'), 120, 0, 130); pon(clon('mantequilla'), 20, 0, 160, 100, .2);
-      for (let i = 0; i < 6; i++) pon(clon('terron'), 300 + (i % 3) * 15 + (i > 2 ? 7 : 0), i > 2 ? 14 : 0, 120 + (i % 2) * 4, 100, .1 * i);
+      { const te = []; for (let i = 0; i < 6; i++) te.push(pon(clon('terron'), 300 + (i % 3) * 15 + (i > 2 ? 7 : 0), i > 2 ? 14 : 0, 120 + (i % 2) * 4, 100, .1 * i)); inst(te); }
       pon(clon('carcasa_a'), CINTA.x0 - 30, 0, 0); pon(clon('carcasa_b'), CINTA.x1 + 30, 0, 0, 100, RAD);
       /* hormiga que saluda (la pata delantera es una pieza aparte con su pivote en el hombro) */
       { const ah = new T.Group(), ab = clon('hormiga'), ap = clon('hormiga_pata'); ap.position.sub(ab.position); ab.position.set(0, 0, 0); ah.add(ab, ap); pataG = ap; ah.position.copy(cuerpo.position); ah.rotation.y = RAD; ah.scale.setScalar(100); W.add(ah); }
