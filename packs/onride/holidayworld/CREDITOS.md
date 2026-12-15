@@ -14,3 +14,7 @@
 - **Voces del pergamino** (`voz/`): síntesis con Kokoro-82M (Apache 2.0) y, en catalán, Piper (voz ca_ES upc_ona).
 - **Sonidos**: biblioteca común de MSGAME (`packs/comun/fx`, ver su fx.json) y síntesis propia.
 - Todo lo demás (edificios, árboles, animales, calabazas, huevos, portales, partículas) está modelado por código.
+
+## Música del hall y los pasillos (aportada por Josep, 12-12)
+- «The Forgotten Relic (Gommage Edit)» de Turning_Pages (Pixabay, id 492095, 2:52, Pixabay Content License) → hall (`musica/hall2.m4a`). Verificado 14-12 por coincidencia de título, artista y duración.
+- «Documentary Cinematic» de The_Mountain (Pixabay, id 645583, 1:50, Pixabay Content License) → pasillos/túneles (`musica/tunel.m4a`). Verificado 14-12 por título, artista y duración.
