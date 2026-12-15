@@ -1,6 +1,6 @@
 # MSGAME · historial de cambios
 
-## v53.56
+## v53.57
 - HOLIDAY WORLD (BETA): dragón chino de Fin de Año tras el mundo de Nochevieja. Vuelo de 345 s sobre nueve ciudades (Hong Kong, Sídney, Tokio, Dubái, Madrid, Londres, Río, Nueva York y Barcelona) con rótulo es/en/ca, fuegos propios, campanadas y su monumento; con «movimiento reducido» los fuegos y la ondulación bajan. Créditos de la música del hall y los túneles. Rendimiento medido con un ojo en pantalla plana (máx. 90 llamadas); en gafas sin medir.
 
 ## v53.18
