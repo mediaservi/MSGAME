@@ -1,7 +1,7 @@
 # MSGAME · historial de cambios
 
 ## v53.45
-- VULKAN (BETA) · el núcleo de lava pasa a estar DELANTE de la vía (domo radio base 8 m, máx. 10,2 m con costra, en (3, −89), ~30° del rumbo, a 8,5 m del eje) tras comprobar sobre ruta.json que el anterior quedaba a 60–136° del rumbo y el tope de giro saturaba; la cámara gira hacia él en s 676–728 con rampa de 24 m (pantalla hasta 60°, gafas/confort hasta 23°). Sin solape con salto, botes ni derrumbe. Aceleraciones verticales de los botes solo con modo suave (gafas o confort). Sin cambios de audio.
+- VULKAN (BETA) · el núcleo de lava pasa a estar DELANTE de la vía (domo radio base 8 m, máx. 10,2 m con costra, en (3, −89), ~30° del rumbo, con mínimo global de 8,5 m al eje (s≈515)) tras comprobar sobre ruta.json que el anterior quedaba a 60–136° del rumbo y el tope de giro saturaba; la cámara gira hacia él en s 676–728 con rampa de 24 m (topes de giro 60°/23° (giro real ≈28°/≈14°)). Sin solape con salto, botes ni derrumbe. Aceleraciones verticales de los botes solo con modo suave (gafas o confort). Sin cambios de audio.
 
 
 ## v53.44
@@ -17,7 +17,7 @@
 - HOLIDAY WORLD (BETA) · dragón, lote 6: ventanas propias por ciudad (frías en HK/Sídney/Tokio, cálidas y grandes en Dubái/Madrid/Barcelona), subtítulo de campanadas (♪ n/N) y aviso de la ciudad siguiente en el rótulo, fuegos a la mitad y fuente sin parpadeo rápido con movimiento reducido, torres venecianas flanqueando la fuente, rastro del dragón sin asignaciones por fotograma.
 
 ## v53.40
-- VULKAN (BETA) · pase hacia el 90: domo NU (perfil con ruido ×1,23, ext 14, a 12,3 m del eje de la vía) con halo ancho y bloques marrón oscuro; la cámara gira hacia él en s 676–722 (MIRA, fuera del salto y los botes; SOFTK.gira .8 / giraS .35, tope .8 / .4 rad); `SOFTK.botes` .35; `prueba_ruta.py` mide el radio real. Cifras de g en el README (solo h y x, sin gafas).
+- VULKAN (BETA · histórico, superado en v53.45: ver la entrada de arriba) · pase hacia el 90: domo NU (perfil con ruido ×1,23, ext 14, a 12,3 m del eje de la vía) con halo ancho y bloques marrón oscuro; la cámara gira hacia él en s 676–722 (MIRA, fuera del salto y los botes; SOFTK.gira .8 / giraS .35, tope .8 / .4 rad); `SOFTK.botes` .35; `prueba_ruta.py` mide el radio real. Cifras de g en el README (solo h y x, sin gafas).
 
 ## v53.39
 - HOLIDAY WORLD (BETA) · dragón, lote 5 (revisión de código): el horizonte de Madrid ya respeta la ruta, rastro del dragón sin desplazamientos costosos, el rótulo se desvanece al alejarse, cabeza del dragón un 40 % mayor, haces de Hong Kong más anchos y menos ondulación con movimiento reducido.
@@ -29,7 +29,7 @@
 - HOLIDAY WORLD (BETA) · dragón, lote 3: Torre de Tokio y Cristo por delante del rumbo, Banco de China alejado, haces de luz en Hong Kong, Estatua de la Libertad, torres venecianas con pilastras y guirnalda, ventanas en Correos y el Parlamento, solo se dibuja la ciudad cercana (menos llamadas y sin cameos de otras ciudades), subtítulo del rótulo ajustado al panel y más opaco.
 
 ## v53.36
-- VULKAN (BETA) · pase completo hacia el 90: domo de magma NU (centro 17,−120; radio real 13 m; a 13 m del borde de la vía) con costra y bloques en una geometría fundida; la cámara gira hacia el núcleo en la bajada (`SOFTK.gira` .5; .2 con suave); `SOFTK.botes` .45; `kurv` → `DON.kurv`; `prueba_ruta.py` mide el radio real (ext); reglas VK-F8/F9/F10/F11.
+- VULKAN (BETA · histórico, superado en v53.45: ver la entrada de arriba) · pase completo hacia el 90: domo de magma NU (centro 17,−120; radio real 13 m; a 13 m del borde de la vía) con costra y bloques en una geometría fundida; la cámara gira hacia el núcleo en la bajada (`SOFTK.gira` .5; .2 con suave); `SOFTK.botes` .45; `kurv` → `DON.kurv`; `prueba_ruta.py` mide el radio real (ext); reglas VK-F8/F9/F10/F11.
 
 ## v53.35
 - HOLIDAY WORLD (BETA) · dragón de fin de año (v53.31–53.35 reunidas): 9 ciudades (Hong Kong a Barcelona), capa de color propia por ciudad, Cristo, torre del reloj de Madrid, puente y Ópera de Sídney, dragón más detallado, rótulo es/en/ca más alto y grande; el dragón se oculta al salir, la campana ya no se duplica y suena la música de fuegos.
@@ -38,7 +38,7 @@
 - MEVILAND (BETA): las piezas fijas de la plaza y del patio del desfile que comparten material se funden en una sola malla (menos llamadas de dibujo, imagen idéntica), niebla más cercana en las salas del Absurdo para que el damero deje de repetirse hasta el horizonte y aviso de la mitad de Mevi que no se pierde.
 
 ## v53.33
-- VULKAN (BETA) · último parche hacia el 90: domo de magma r14 irregular con costra y fragmentos; `botes` con sin² (sin cúspides) y suavizado; pulso final del descarrila ×.5 en suave y ancho; descarrila a 1,1 rad/m y componente de alta frecuencia ×.15 en suave; `MIRA` agrupa el tramo de la mirada. Medición (jueces R5, diferencias a 0,1–0,2 s): salto con suave ≈1,0–1,25 g, lateral del descarrila 0,7–0,9 g; picos residuales sin medir con gafas.
+- VULKAN (BETA · histórico, superado en v53.45: ver la entrada de arriba) · último parche hacia el 90: domo de magma r14 irregular con costra y fragmentos; `botes` con sin² (sin cúspides) y suavizado; pulso final del descarrila ×.5 en suave y ancho; descarrila a 1,1 rad/m y componente de alta frecuencia ×.15 en suave; `MIRA` agrupa el tramo de la mirada. Medición (jueces R5, diferencias a 0,1–0,2 s): salto con suave ≈1,0–1,25 g, lateral del descarrila 0,7–0,9 g; picos residuales sin medir con gafas.
 
 ## v53.32
 - HOLIDAY WORLD (BETA) · dragón, ronda 1 de jueces: el dragón se oculta al salir (antes seguía dibujándose en el hall: ~45 llamadas de más), la campana del dragón ya no la pisa la antigua (sonaba ~10 veces más fuerte), el dragón suena con la música de fuegos y el rótulo de ciudad sube y gana tamaño.
@@ -47,10 +47,10 @@
 - HOLIDAY WORLD (BETA) · DRAGÓN DE FIN DE AÑO: tras la Nochevieja aparece el dragón chino, gira y se pone bajo el caldero; vuelo de 345 s sobre 9 ciudades (Hong Kong, Sídney, Tokio, Dubái, Madrid, Londres, Río, Nueva York, Barcelona la última) con rótulo es/en/ca, fuegos, campanadas y el reloj de cada una. Medido en un ojo: 33–54 llamadas y 110–135k triángulos. Sin probar aún en gafas ni oído el sonido.
 
 ## v53.30
-- VULKAN (BETA) · camino al 90: domo de magma (núcleo de lava) con halo en el lago de la gran sala, visible de frente en la bajada (t≈98–104 s); `soft()` depende de gafas reales (XRON), no de `navigator.xr`; descarrila sin `abs(sin)` (sin cúspides), rampa .32 y salto ×.5 en suave; constantes `SOFTK`; `prueba_ruta.py` y reglas VK-F9/F10.
+- VULKAN (BETA · histórico, superado en v53.45: ver la entrada de arriba) · camino al 90: domo de magma (núcleo de lava) con halo en el lago de la gran sala, visible de frente en la bajada (t≈98–104 s); `soft()` depende de gafas reales (XRON), no de `navigator.xr`; descarrila sin `abs(sin)` (sin cúspides), rampa .32 y salto ×.5 en suave; constantes `SOFTK`; `prueba_ruta.py` y reglas VK-F9/F10.
 
 ## v53.29
-- VULKAN (BETA) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa el centro del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
+- VULKAN (BETA · histórico, superado en v53.45: ver la entrada de arriba) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa el centro del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
 
 ## v53.28
 - VULKAN (BETA) · ronda 3 de jueces: la vibración fina de 30 Hz se atenúa en gafas (×.45) y en confort (×.2), y la viñeta se libera al salir. Modo confort: `?confort=1` (o movimiento reducido) baja baches al 50 %, cabeceo y balanceo al 60 % y la viñeta base a .4; `?confort=0` lo apaga.
