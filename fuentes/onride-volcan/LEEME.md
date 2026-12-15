@@ -55,6 +55,6 @@ Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y amb
 - `NU` (onride-volcan.js, bloque «EL NÚCLEO DE LAVA»): domo de magma en (14, Lv, -122) con halo; comprobar con `prueba_ruta.py` que queda ≥8 m del borde de la vía.
 - `soft()` = `CONF || XRON` (XRON se actualiza cada fotograma con `xr.isPresenting`); las constantes del modo suave están en `SOFTK` (salto .5, rampa descarrila .32, mirada .06).
 
-## v53.31
+## v53.33
 - Domo `NU` r14/h20 con ruido en el perfil, anillo de costra y 7 fragmentos oscuros; `prueba_ruta.py` exige ≥8 m del borde de la vía (hoy 9,3 m).
 - Cifras de g (jueces R5, diferencias centrales a 0,1–0,2 s, sin cabeceo/balanceo): salto 1,0–1,25 g con suave (2,0–2,5 sin él); descarrila lateral 0,7–0,9 g con suave; los picos verticales residuales del final del descarrila se han reducido pero no se han vuelto a medir con gafas.
