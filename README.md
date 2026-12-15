@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.67 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.68 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.67)
+## Cambios de la versión actual (v53.68)
+- Monitor del Home · clips al día (BETA): regrabados con el juego actual los clips que habían quedado obsoletos: CITY RUNNER (corredora riggada y ciudad 3D, antes la versión primera low poly), DUSTY RUN (rally 3D actual), BALLHOP y BASKET (recreativas nuevas), LUCKY DUCK (antes PATOPESCA), VULKAN y WILD WATERS (vehículo actual, a mitad de recorrido, con la barra y la pegatina BETA). 512×384, 20 fps, 7 s, sin audio. Pendientes de regrabar (el aviso los lista): MEVILAND y HOLIDAY WORLD.
+- AVISO de clips desfasados: `tools/clips/clips.json` guarda, por clip, sus fuentes visuales, su rev y el sello (versión + huella) con que se grabó; `node tools/clips/clips.mjs comprobar` lista los desfasados (huella cambiada, rev subida con `subir`, sin sello o muy antiguo) y la puerta `antes-de-publicar.sh` lo muestra en el paso 1c sin bloquear. Grabadores con reloj virtual a 20 fps: `tools/clips/grabar.mjs` (juegos) y `tools/clips/viaje.mjs` (viajes OnRide); hoja lado a lado con `tools/clips/hoja.sh`. Norma en fuentes/regresion/LEEME.md.
 - VULKAN (BETA) · v53.67 · arreglos de la ronda 11: costra y bloques del domo con esferas indexadas (normales suaves), detalle fino y sombreado horneado (≈19 k triángulos, 2 llamadas); fragmento triangular suelto de la malla de la cueva (s10012) eliminado; palos de antorcha hundidos 0,8 m; confort VR: peralte de las salas y sacudida a la mitad con gafas/confort y la viñeta cuenta balanceo y cabeceo; cifras de g del LEEME marcadas como estimaciones; `prueba_luau.js` solo escucha en 127.0.0.1 y exige ≥ 8 cm; reglas VK-F14…F18 y VK-F12 fija `JOIN.L` 15.
 - VULKAN (BETA) · v53.65 · empalme interior→exterior repartido en 15 m (antes 8 m): menos giro de cámara en el corte de ruta.
 - VULKAN (BETA) · v53.64 · traviesas de la cueva un 45 % más claras (se veían como losas negras planas en primer plano; ahora se lee la veta de la madera).

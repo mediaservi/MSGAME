@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v53.68
+- Monitor del Home · clips al día (BETA): regrabados con el juego actual los clips que habían quedado obsoletos: CITY RUNNER (corredora riggada y ciudad 3D, antes la versión primera low poly), DUSTY RUN (rally 3D actual), BALLHOP y BASKET (recreativas nuevas), LUCKY DUCK (antes PATOPESCA), VULKAN y WILD WATERS (vehículo actual, a mitad de recorrido, con la barra y la pegatina BETA). 512×384, 20 fps, 7 s, sin audio. Pendientes de regrabar (el aviso los lista): MEVILAND y HOLIDAY WORLD.
+- AVISO de clips desfasados: `tools/clips/clips.json` guarda, por clip, sus fuentes visuales, su rev y el sello (versión + huella) con que se grabó; `node tools/clips/clips.mjs comprobar` lista los desfasados (huella cambiada, rev subida con `subir`, sin sello o muy antiguo) y la puerta `antes-de-publicar.sh` lo muestra en el paso 1c sin bloquear. Grabadores con reloj virtual a 20 fps: `tools/clips/grabar.mjs` (juegos) y `tools/clips/viaje.mjs` (viajes OnRide); hoja lado a lado con `tools/clips/hoja.sh`. Norma en fuentes/regresion/LEEME.md.
+
 ## v53.67
 - VULKAN (BETA) · ronda 11: domo/costra suavizados (≈19 k tri), fragmento flotante de la cueva quitado, postes de antorcha hundidos, confort VR (zf, DON.bal/cab en la viñeta), g como estimaciones, prueba_luau segura, reglas VK-F14–F18.
 
