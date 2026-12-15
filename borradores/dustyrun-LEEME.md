@@ -26,3 +26,10 @@ Contrato de globales: `DR_PISTA`, `DR_JUEGO`, `DR_PIEZAS`, `DR_MUNDO`, `DR_OBJET
 
 ## Seguridad
 CSP en la página, `postMessage` solo del padre y del mismo origen, nada de `eval`, textos traducidos solo en contenido de elementos.
+
+## Pase 2 (v53.5x)
+- Puertas: bonus solo si se cruzan dentro del carril (`P.mitad + 2.4`); si no, evento `puertaFalla`.
+- Rivales: 2 coches IA (`J.piloto`, niveles .8/.62), sin colisión entre coches; posición en HUD y bonus +500/+250.
+- Skins: 4 colores desbloqueables por estrellas totales (0/3/6/9).
+- Mando: navegación D-pad/stick por el menú, Start pausa, pausa si se pierde el mando.
+- Límite conocido del test de física: el teclado de 3 estados no se simula (proxy cuantizado a 0.5).

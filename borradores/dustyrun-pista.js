@@ -36,8 +36,8 @@
       nom: { es: "BOSQUE", en: "FOREST", ca: "BOSC" },
       sub: { es: "Hora dorada entre pinos", en: "Golden hour among the pines", ca: "Hora daurada entre pins" },
       ancho: 9.4,
-      limite: 80,
-      objetivo: 104,
+      limite: 90,
+      objetivo: 108,
       bonus: 11,
       tramos: [
         [150, 0],
@@ -75,7 +75,7 @@
       puertas: [610, 1240, 1830, 2330],
       resbala: [],
       retos: [
-        { k: "tiempo", v: 104 },
+        { k: "tiempo", v: 108 },
         { k: "derrape", v: 1800 },
         { k: "saltos", v: 3 },
       ],
@@ -89,8 +89,8 @@
         ca: "Carrers de pedra i cantonades tancades",
       },
       ancho: 8,
-      limite: 80,
-      objetivo: 100,
+      limite: 90,
+      objetivo: 104,
       bonus: 10,
       tramos: [
         [120, 0],
@@ -133,7 +133,7 @@
       retos: [
         { k: "sinchoque", v: 2 },
         { k: "billetes", v: 10 },
-        { k: "tiempo", v: 94 },
+        { k: "tiempo", v: 98 },
       ],
     },
     {
@@ -145,8 +145,8 @@
         ca: "Camps oberts, vaques i un pont",
       },
       ancho: 9.6,
-      limite: 84,
-      objetivo: 108,
+      limite: 94,
+      objetivo: 112,
       bonus: 12,
       tramos: [
         [140, 0],
@@ -186,7 +186,7 @@
       retos: [
         { k: "vacas", v: 0 },
         { k: "derrape", v: 2200 },
-        { k: "tiempo", v: 106 },
+        { k: "tiempo", v: 110 },
       ],
     },
     {
@@ -194,8 +194,8 @@
       nom: { es: "MONTAÑA", en: "MOUNTAIN", ca: "MUNTANYA" },
       sub: { es: "Barro, nieve y precipicios", en: "Mud, snow and cliffs", ca: "Fang, neu i precipicis" },
       ancho: 8.8,
-      limite: 92,
-      objetivo: 118,
+      limite: 104,
+      objetivo: 124,
       bonus: 12,
       tramos: [
         [120, 0],
@@ -237,7 +237,7 @@
         [1800, 2150],
       ],
       retos: [
-        { k: "tiempo", v: 118 },
+        { k: "tiempo", v: 126 },
         { k: "turbos", v: 8 },
         { k: "sinchoque", v: 3 },
       ],

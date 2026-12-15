@@ -4,7 +4,7 @@
   "use strict";
   const T = THREE;
   let MD = { co: null };
-  function todoterreno() {
+  function todoterreno(opc) {
     const g = new T.Group(),
       cl = (v, a, b) => Math.max(a, Math.min(b, v)),
       mix = (a, b, t) => a + (b - a) * t,
@@ -186,7 +186,7 @@
       dC = qC.createImageData(TW, TH),
       dE = qE.createImageData(TW, TH),
       dR = qR.createImageData(TW, TH);
-    const NAR = [188, 78, 28],
+    const NAR = (opc && opc.nar) || [188, 78, 28],
       NEG = [15, 15, 17],
       regla = (x, y, z, c) => {
         const ax = Math.abs(x);

@@ -9,6 +9,7 @@
     mix = U.mix,
     sm = U.sm,
     $ = (id) => document.getElementById(id);
+  const logErr = (donde, e) => console.warn("DUSTY RUN · " + donde, e);
   const Q = new URLSearchParams(location.search),
     EMB = Q.get("emb") === "1",
     LITE = Q.get("cal") === "0",
@@ -17,7 +18,7 @@
     if (EMB)
       try {
         parent.postMessage(m, location.origin);
-      } catch (e) {}
+      } catch (e) { logErr("catch", e); }
   };
   const cvTex = (w, h, fn) => {
     const c = document.createElement("canvas");
@@ -73,6 +74,10 @@
       t_vacas: "No choques con las vacas",
       t_turbos: "Usa el turbo {v} veces",
       freno: "FRENO",
+      pos: "POS",
+      skinT: "COCHE",
+      skins: ["NARANJA", "AZUL", "VERDE", "ROJO"],
+      rPos: "Posición",
       errCarga: "No se pudo cargar la etapa. Inténtalo de nuevo.",
       rBono: "Bonus de tiempo",
       rBill: "Billetes",
@@ -137,6 +142,10 @@
       t_vacas: "Do not hit the cows",
       t_turbos: "Use nitro {v} times",
       freno: "BRAKE",
+      pos: "POS",
+      skinT: "CAR",
+      skins: ["ORANGE", "BLUE", "GREEN", "RED"],
+      rPos: "Position",
       errCarga: "The stage could not load. Please try again.",
       rBono: "Time bonus",
       rBill: "Cash",
@@ -201,6 +210,10 @@
       t_vacas: "No xoquis amb les vaques",
       t_turbos: "Fes servir el turbo {v} cops",
       freno: "FRE",
+      pos: "POS",
+      skinT: "COTXE",
+      skins: ["TARONJA", "BLAU", "VERD", "VERMELL"],
+      rPos: "Posició",
       errCarga: "No s'ha pogut carregar l'etapa. Torna-ho a provar.",
       rBono: "Bonus de temps",
       rBill: "Bitllets",
@@ -248,16 +261,24 @@
     document.querySelectorAll("[data-t]").forEach((e) => {
       e.textContent = Tt(e.dataset.t);
     });
+    document.querySelectorAll("[data-al]").forEach((e) => e.setAttribute("aria-label", Tt(e.dataset.al)));
     try {
       if (S.fase === "menu") menu();
       retosHUD();
-    } catch (e) {}
+    } catch (e) { logErr("catch", e); }
   }
 
   /* ---------- estado general ---------- */
   const TACTIL = !!(window.matchMedia && matchMedia("(pointer:coarse)").matches),
     DPRMAX = TACTIL ? 1.25 : 1.75;
   const RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const SKINS = [
+    { c: [188, 78, 28], un: 0 },
+    { c: [34, 96, 196], un: 3 },
+    { c: [40, 130, 74], un: 6 },
+    { c: [186, 36, 40], un: 9 },
+  ];
+  let rivales = [];
   const S = {
     fase: "carga",
     ei: 0,
@@ -269,14 +290,17 @@
     rec: {},
   };
   try {
-    S.rec = JSON.parse(localStorage.getItem("MSGAME_DUSTYRUN") || "{}");
-    for (const k in S.rec) {
-      const r = S.rec[k] || {};
-      S.rec[k] = Object.assign({}, r, {
-        est: Math.min(3, Math.max(0, +r.est | 0)),
-        pts: Math.min(1e6, Math.max(0, Math.round(+r.pts) || 0)),
-        p: Math.round(+r.p) || 0,
-      });
+    const crudo = JSON.parse(localStorage.getItem("MSGAME_DUSTYRUN") || "{}");
+    S.rec = {};
+    for (const k of ["bosque", "pueblo", "granja", "montana", "rally"]) {
+      const r = crudo && crudo[k];
+      if (r && typeof r === "object")
+        S.rec[k] = {
+          est: Math.min(3, Math.max(0, +r.est | 0)),
+          pts: Math.min(1e6, Math.max(0, Math.round(+r.pts) || 0)),
+          p: Math.round(+r.p) || 0,
+          t: Number.isFinite(+r.t) ? +r.t : 0,
+        };
     }
   } catch (e) {
     S.rec = {};
@@ -654,7 +678,7 @@
         menu();
         const av = $("menuAviso");
         if (av) av.textContent = Tt("errCarga");
-      } catch (e) {}
+      } catch (e) { logErr("catch", e); }
     });
   }
   cv.addEventListener("webglcontextlost", (e) => {
@@ -696,7 +720,7 @@
       });
       try {
         R.renderLists.dispose();
-      } catch (e) {}
+      } catch (e) { logErr("catch", e); }
     }
     esc = new T.Scene();
     cam = new T.PerspectiveCamera(62, innerWidth / innerHeight, 0.3, 700);
@@ -712,12 +736,10 @@
     if (CO === undefined || CO === null) CO = await cargaCoches();
     DR_PIEZAS.setCoches(CO);
     OB = DR_OBJETOS.crea({ escena: esc, P, def, O, W, cv: cvTex, coches: CO, env: ENV });
-    try {
-      R.compile(esc, cam);
-    } catch (e) {}
+    R.shadowMap.enabled = !LITE && S.sombra !== false;
     // coche
     coche = new T.Group();
-    const ca = DR_PIEZAS.todoterreno();
+    const ca = DR_PIEZAS.todoterreno({ nar: SKINS[S.skin].c });
     coche.add(ca);
     cuerpo = ca;
     ruedas = ca.userData.ruedas || [];
@@ -811,6 +833,43 @@
       esc.add(ghM);
     }
     esc.add(coche);
+    rivales = [];
+    {
+      const otros = [0, 1, 2, 3].filter((k) => k !== S.skin).slice(0, 2),
+        niv = [0.8, 0.62];
+      otros.forEach((k, i) => {
+        const g = new T.Group(),
+          m = DR_PIEZAS.todoterreno({ nar: SKINS[k].c });
+        g.add(m);
+        m.traverse((q) => {
+          if (q.isMesh) {
+            q.castShadow = true;
+            if (q.material && q.material.envMap !== undefined) {
+              q.material.envMap = ENV;
+              q.material.envMapIntensity = 0.9;
+            }
+          }
+        });
+        esc.add(g);
+        const rc = J.nuevo(P),
+          pp = P.mundo(6, i ? 2.4 : -2.4);
+        rc.x = pp.x;
+        rc.z = pp.z;
+        rivales.push({
+          g,
+          c: rc,
+          niv: niv[i],
+          ruedas: m.userData.ruedas || [],
+          O: { obst: [], picks: [], puertas: [], pads: [], dyn: [], curvas: [] },
+          ev: [],
+        });
+      });
+    }
+    try {
+      R.compile(esc, cam);
+    } catch (e) {
+      logErr("compile", e);
+    }
     polvo = Particulas(LITE ? 220 : 520);
     esc.add(polvo.pts);
     huellas = Huellas(esc, 700);
@@ -819,6 +878,8 @@
     c = J.nuevo(P);
     c.reloj = 0;
     ev = [];
+    S.posAnt = 0;
+    $("hPos").textContent = "";
     shake = 0;
     camHd = c.hd;
     camY = c.y + 3;
@@ -890,6 +951,7 @@
         mal = (r.k === "sinchoque" || r.k === "vacas") && r.valor > r.meta;
       d.classList.toggle("ok", bien && r.k !== "tiempo");
       d.classList.toggle("mal", mal);
+      d.firstChild.textContent = mal ? "✗" : bien && r.k !== "tiempo" ? "✓" : "★";
     });
   }
   let mapaC = null,
@@ -976,6 +1038,37 @@
   } catch (e) {
     S.gh = {};
   }
+  S.skin = 0;
+  try {
+    S.skin = Math.min(3, Math.max(0, +localStorage.getItem("MSGAME_DUSTYRUN_K") | 0));
+  } catch (e) {
+    logErr("skin", e);
+  }
+  const estTotal = () => ["bosque", "pueblo", "granja", "montana"].reduce((a, k) => a + ((S.rec[k] || {}).est || 0), 0);
+  const skinNom = (i) => ((TX[LG] && TX[LG].skins) || TX.es.skins)[i];
+  function skinUI() {
+    const b = $("btnSkin"),
+      bloq = estTotal() < SKINS[S.skin].un;
+    if (bloq) S.skin = 0;
+    b.textContent = Tt("skinT") + ": " + skinNom(S.skin);
+    b.style.borderColor = "rgb(" + SKINS[S.skin].c.join(",") + ")";
+    b.onclick = () => {
+      let n = S.skin;
+      for (let q = 0; q < 4; q++) {
+        n = (n + 1) % 4;
+        if (estTotal() >= SKINS[n].un) break;
+      }
+      S.skin = n;
+      try {
+        localStorage.setItem("MSGAME_DUSTYRUN_K", String(n));
+      } catch (e) {
+        logErr("skin", e);
+      }
+      skinUI();
+      const sig = SKINS.find((k, i) => i > n && estTotal() < k.un);
+      $("menuAviso").textContent = sig ? Tt("lock", { v: sig.un }) + " · " + skinNom(SKINS.indexOf(sig)) : "";
+    };
+  }
   let ghM = null;
   const IN = {
     steer: 0,
@@ -1010,6 +1103,12 @@
   };
   addEventListener("keydown", (e) => tecla(e, true));
   addEventListener("keyup", (e) => tecla(e, false));
+  addEventListener("keydown", (e) => {
+    if (e.key === "Tab" && S.pausa) {
+      e.preventDefault();
+      ($("bCont") === document.activeElement ? $("bSalir") : $("bCont")).focus();
+    }
+  });
   const sinFoco = () => {
     IN.teclas = {};
     IN.kS = 0;
@@ -1026,7 +1125,6 @@
     if (m.t === "pad") {
       IN.pad = { x: +m.x, y: +m.y, d: !!m.d };
       IN.tPad = performance.now();
-      if (S.fase === "menu" && m.d) menuTecla();
     } else if (m.t === "fire") {
       IN.rafaga = true;
       audioInicia();
@@ -1041,7 +1139,7 @@
   function audioPara() {
     try {
       AU.ctx && AU.ctx.suspend();
-    } catch (e) {}
+    } catch (e) { logErr("catch", e); }
   }
   cv.addEventListener("pointerdown", (e) => {
     audioInicia();
@@ -1098,18 +1196,57 @@
         if (st9 && !IN.gpStart) pausa(S.fase === "carrera" ? !S.pausa : false);
         IN.gpStart = st9;
         const bA = b(0);
-        if (bA && !IN.gpA && S.fase !== "carrera") {
-          audioInicia();
-          menuTecla();
+        if (S.fase !== "carrera") {
+          if (bA && !IN.gpA) {
+            audioInicia();
+            gpAccion();
+          }
+          const dx = (b(15) ? 1 : 0) - (b(14) ? 1 : 0) + (Math.abs(ax) > 0.6 ? Math.sign(ax) : 0),
+            dy = (b(13) ? 1 : 0) - (b(12) ? 1 : 0) + (Math.abs(gp.axes[1] || 0) > 0.6 ? Math.sign(gp.axes[1]) : 0),
+            dir = dx * 3 + dy;
+          if (dir && dir !== IN.gpDir) moverFoco(dx, dy);
+          IN.gpDir = dir;
+          if (b(1) && !IN.gpB && S.pausa) pausa(false);
+          IN.gpB = b(1);
         }
         IN.gpA = bA;
       }
-    } catch (e) {}
+    } catch (e) { logErr("catch", e); }
     if (IN.btnNitro) nitro = true;
     if (IN.btnFreno) brake = true;
     const rafaga = IN.rafaga;
     IN.rafaga = false;
     return { steer: st, gas: 1, brake, nitro, mano, rafaga };
+  }
+  function moverFoco(dx, dy) {
+    const lista = [...document.querySelectorAll(".pan.on .tv-focusable, .pan.on button")].filter((e) => e.offsetParent);
+    if (!lista.length) return;
+    const act = document.activeElement,
+      a = act && lista.includes(act) ? act.getBoundingClientRect() : null;
+    if (!a) return lista[0].focus();
+    let mejor = null,
+      md = 1e9;
+    for (const e of lista) {
+      if (e === act) continue;
+      const r = e.getBoundingClientRect(),
+        ex = r.left + r.width / 2 - (a.left + a.width / 2),
+        ey = r.top + r.height / 2 - (a.top + a.height / 2),
+        prim = dx ? ex * dx : ey * dy,
+        cruz = dx ? Math.abs(ey) : Math.abs(ex);
+      if (prim <= 1) continue;
+      const d = prim + cruz * 2;
+      if (d < md) {
+        md = d;
+        mejor = e;
+      }
+    }
+    if (mejor) mejor.focus();
+  }
+  function gpAccion() {
+    const act = document.activeElement;
+    if (S.pausa) return act && act.id === "bSalir" ? $("bSalir").click() : $("bCont").click();
+    if (act && act.classList && act.classList.contains("tv-focusable") && act.offsetParent) act.click();
+    else menuTecla();
   }
   function menuTecla() {
     if (S.fase === "menu") {
@@ -1157,7 +1294,10 @@
             : "☆☆☆") +
         "</span>";
       d.onclick = () => {
-        if (bloq) return;
+        if (bloq) {
+          $("menuAviso").textContent = Tt("lock", { v: UN[i] });
+          return;
+        }
         audioInicia();
         empezar("etapa", i);
       };
@@ -1167,11 +1307,29 @@
       audioInicia();
       empezar("rally", 0);
     };
+    skinUI();
+    setTimeout(() => {
+      try {
+        $("btnRally").focus();
+      } catch (e) {
+        logErr("foco", e);
+      }
+    }, 60);
+  }
+  function posicion() {
+    let p = 1;
+    for (const r of rivales) {
+      const q = r.c;
+      if (q.fin && c.fin ? q.tFin < c.tFin : q.fin ? true : !c.fin && q.s > c.s + 1) p++;
+    }
+    return p;
   }
   function pausa(v) {
     if (S.fase !== "carrera" && !S.pausa) return;
     S.pausa = v;
     $("pausa").classList.toggle("on", v);
+    if (v) setTimeout(() => $("bCont").focus(), 30);
+    else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     if (AU.ctx) {
       if (v) AU.ctx.suspend();
       else AU.ctx.resume();
@@ -1183,18 +1341,21 @@
     const r = ok
       ? J.puntos(def, c)
       : {
-          retos: J.retos(def, c),
+          retos: J.retos(def, c).map((x) => ({ ...x, ok: false })),
           estrellas: 0,
           resto: 0,
           total: Math.max(0, Math.round(c.driftPts + c.billetes * 100 + c.puertas * 150 + c.trofeo * 500)),
         };
     r.ok = ok;
     r.t = c.tFin || c.t;
+    r.pos = posicion();
+    r.bonoPos = ok ? [500, 250][r.pos - 1] || 0 : 0;
+    r.total += r.bonoPos;
     if (ok && S.fRec && S.fRec.length >= 8 && (!S.gh[def.id] || r.t < S.gh[def.id].t)) {
       S.gh[def.id] = { t: r.t, d: S.fRec.map(Math.round) };
       try {
         localStorage.setItem("MSGAME_DUSTYRUN_G", JSON.stringify(S.gh));
-      } catch (e) {}
+      } catch (e) { logErr("catch", e); }
     }
     S.resultados.push(r);
     S.total += r.total;
@@ -1203,7 +1364,7 @@
       S.rec[def.id] = { pts: r.total, est: r.estrellas, t: r.t };
       try {
         localStorage.setItem("MSGAME_DUSTYRUN", JSON.stringify(S.rec));
-      } catch (e) {}
+      } catch (e) { logErr("catch", e); }
       r.nuevo = true;
     }
     const R2 = $("resultado");
@@ -1242,6 +1403,7 @@
           c.puertas * 150 +
           "</b></li>" +
           (c.trofeo ? "<li><span>" + Tt("rCopa") + "</span><b>+500</b></li>" : "") +
+          "<li><span>" + Tt("rPos") + "</span><b>" + r.pos + "º" + (r.bonoPos ? " +" + r.bonoPos : "") + "</b></li>" +
           "<li><span>" +
           Tt("rRetos") +
           " ×" +
@@ -1285,7 +1447,7 @@
     setTimeout(() => {
       try {
         $("btnSig").focus();
-      } catch (e) {}
+      } catch (e) { logErr("catch", e); }
     }, 80);
   }
   function resBotones(ok) {
@@ -1337,7 +1499,7 @@
         S.rec.rally = { pts: tot, est: 0, p: 0 };
         try {
           localStorage.setItem("MSGAME_DUSTYRUN", JSON.stringify(S.rec));
-        } catch (e) {}
+        } catch (e) { logErr("catch", e); }
       }
     }
     const e = S.resultados.reduce((a, r) => a + r.estrellas, 0);
@@ -1375,18 +1537,29 @@
     setTimeout(() => {
       try {
         $("btnOtra").focus();
-      } catch (e) {}
+      } catch (e) { logErr("catch", e); }
     }, 80);
     manda({ t: "fin", v: Math.round(S.total) });
   }
 
   /* ---------- bucle ---------- */
+  let RAF = 0;
+  function destruye() {
+    cancelAnimationFrame(RAF);
+    try {
+      R.dispose();
+      R.forceContextLoss();
+    } catch (e) {
+      logErr("destruye", e);
+    }
+  }
+  addEventListener("pagehide", destruye);
   let ant = performance.now(),
     acc = 0,
     fpsE = 1 / 60,
     fpsT = 0;
   function bucleP(ahora) {
-    requestAnimationFrame(bucleP);
+    RAF = requestAnimationFrame(bucleP);
     let dt = Math.min(0.05, (ahora - ant) / 1000);
     ant = ahora;
     if (!R) return;
@@ -1397,7 +1570,16 @@
       if (fpsE > 0.03 && S.dpr > 0.8) {
         S.dpr = Math.max(0.75, S.dpr - 0.25);
         tam();
+      } else if (fpsE > 0.03 && S.dpr <= 0.8 && S.sombra !== false) {
+        if ((S.malFps = (S.malFps || 0) + 1) >= 3) {
+          S.sombra = false;
+          R.shadowMap.enabled = false;
+          esc.traverse((o) => {
+            if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => (m.needsUpdate = true));
+          });
+        }
       } else if (fpsE < 0.0195 && S.dpr < Math.min(DPRMAX, devicePixelRatio || 1)) {
+        S.malFps = 0;
         S.dpr = Math.min(DPRMAX, S.dpr + 0.25);
         tam();
       }
@@ -1437,6 +1619,12 @@
       J.mueveDin(O, c, P, def, 1 / 60);
       const dato = S.fase === "carrera" || S.fase === "meta" ? i : { steer: 0, gas: 0, brake: true };
       J.paso(c, dato, P, def, O, 1 / 60, ev);
+      for (const r of rivales) {
+        const q = r.c,
+          corre = S.fase === "carrera" || S.fase === "meta";
+        r.ev.length = 0;
+        J.paso(q, corre && !q.fin ? J.piloto(q, P, O, def, r.niv) : { steer: 0, gas: 0, brake: true }, P, def, r.O, 1 / 60, r.ev);
+      }
       if (S.fase === "carrera" && c.t > 0) {
         S.tCarrera += 1 / 60;
         if ((S.gf = (S.gf || 0) + 1) % 3 === 0 && S.fRec.length < 11000)
@@ -1529,7 +1717,7 @@
         IN.vib = 1;
         try {
           navigator.vibrate && navigator.vibrate(60);
-        } catch (x) {}
+        } catch (x) { logErr("vibrate", x); }
         if (e.k === "policia") una("cristal", 0.35);
       } else if (e.t === "aterriza") {
         shake = Math.max(shake, Math.min(1, e.f / 12));
@@ -1632,6 +1820,21 @@
 
   function dibuja(dt, quieto) {
     const t = performance.now() / 1000; // coche
+    for (const r of rivales) {
+      const q = r.c;
+      r.g.position.set(q.x, q.y, q.z);
+      r.g.rotation.order = "YXZ";
+      r.g.rotation.y = q.hd;
+      r.g.rotation.z += (cl(-(q.yaw || 0) * q.spd * 0.0105, -0.14, 0.14) - r.g.rotation.z) * Math.min(1, dt * 8);
+      r.ruedas.forEach((w) => (w.rotation.x += ((q.vf || 0) * dt) / 0.34));
+    }
+    if (S.fase === "carrera") {
+      const pos = posicion();
+      if (S.posAnt !== pos) {
+        S.posAnt = pos;
+        $("hPos").innerHTML = pos + "º<small>" + Tt("pos") + " " + pos + "/" + (rivales.length + 1) + "</small>";
+      }
+    }
     if (ghM) {
       const d = S.gh[def.id].d,
         u = S.tCarrera * 20,
@@ -1682,7 +1885,7 @@
       for (const sg of [-1, 1]) {
         const wx = c.x + rx * sg * 0.9 - sn * 1.4,
           wz = c.z + rz * sg * 0.9 - cs * 1.4;
-        if (grande && Math.random() < tasa * 85 * dt)
+        if (grande && Math.random() < tasa * 140 * dt)
           polvo.emite(
             wx,
             c.y + 0.15,
@@ -1694,14 +1897,14 @@
             col[1],
             col[2],
             1.5,
-            4.6 + c.slip * 4,
+            6 + c.slip * 5,
             1.1 + Math.random() * 1,
-            0.55 + Math.min(0.3, c.slip),
+            0.7 + Math.min(0.25, c.slip),
             0,
           );
         if (grande && c.slip > 0.22) {
           for (let k = 0; k < 2; k++)
-            if (Math.random() < 38 * dt)
+            if (Math.random() < 70 * dt)
               polvo.emite(
                 wx,
                 c.y + 0.2,
@@ -1719,7 +1922,7 @@
                 16,
               );
         }
-        if (grande && c.slip > 0.22 && Math.random() < 30 * dt)
+        if (grande && c.slip > 0.22 && Math.random() < 50 * dt)
           polvo.emite(
             wx,
             c.y + 0.1,
@@ -1804,7 +2007,7 @@
     const i = J.piloto(c, P, O, def, 0.85);
     return { x: 0.5 + i.steer / 2.7, y: 0.5, d: !!i.nitro, f: i.rafaga ? 1 : 0, cada: 900 };
   };
-  if (Q.get("debug") === "1" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
     window.DUSTY = {
       S,
       J,
@@ -1853,7 +2056,7 @@
     const e = Q.get("etapa"),
       qi = PS.ETAPAS.findIndex((x) => x.id === e);
     if (qi >= 0) empezar("etapa", qi);
-    requestAnimationFrame(bucleP);
+    RAF = requestAnimationFrame(bucleP);
     $("bPausa").onclick = () => pausa(true);
     $("bCont").onclick = () => pausa(false);
     $("bSalir").onclick = () => {

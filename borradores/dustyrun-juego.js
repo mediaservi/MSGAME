@@ -569,7 +569,7 @@
     if (o.k === "vaca") c.vacas++;
     if (o.brk || o.k === "vaca" || o.dyn) {
       o.vivo = false;
-      o.vuela = { t: 0, vs: Math.max(4, v * 0.5), vd: (o.d > c.d ? 1 : -1) * (3 + Math.random() * 5) };
+      o.vuela = { t: 0, vs: Math.max(4, v * 0.5), vd: (o.d > c.d ? 1 : -1) * (3 + ((Math.abs(Math.sin(o.s * 12.9898 + o.d * 78.233)) * 43758.5453) % 1) * 5) };
     }
     ev.push({ t: "choque", k: o.k, f, o });
   }
@@ -627,9 +627,11 @@
     for (const g of O.puertas)
       if (!g.hecha && c.s >= g.s) {
         g.hecha = true;
-        c.puertas++;
-        c.reloj += def.bonus;
-        ev.push({ t: "puerta", bonus: def.bonus, n: c.puertas });
+        if (Math.abs(c.d) <= P.mitad + 2.4) {
+          c.puertas++;
+          c.reloj += def.bonus;
+          ev.push({ t: "puerta", bonus: def.bonus, n: c.puertas });
+        } else ev.push({ t: "puertaFalla" });
       }
     // turbos
     for (const p of O.pads)

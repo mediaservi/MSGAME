@@ -111,7 +111,7 @@ html,body{margin:0;height:100%;background:#0a0710;overflow:hidden;touch-action:n
 #msgs{position:absolute;left:0;right:0;top:20%;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6)}
 .msg{font:400 calc(var(--u)*4.4)/1 RS,"Arial Black",sans-serif;color:#fff;text-shadow:0 .07em 0 #000,0 0 .6em rgba(0,0,0,.5);animation:pop 1.6s ease-out forwards;white-space:nowrap}.msg.bien{color:#8dff9d}.msg.mal{color:#ff7a6a}.msg.gran{font-size:calc(var(--u)*8);color:var(--oro)}
 @keyframes pop{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.15)}22%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-14%)}}
-#cuenta{position:absolute;left:0;right:0;top:24%;text-align:center;font:400 calc(var(--u)*13)/1 RS,"Arial Black",sans-serif;color:#fff;text-shadow:0 .06em 0 #000,0 0 .5em var(--nar);opacity:0}#cuenta.on{opacity:1;animation:cu .9s ease-out}#cuenta.go{color:#3cff8a}
+#cuenta{position:absolute;left:0;right:0;top:24%;text-align:center;font:400 calc(var(--u)*13)/1 RS,"Arial Black",sans-serif;color:#fff;text-shadow:0 .06em 0 #000,0 0 .5em var(--nar);opacity:0}#cuenta.on{opacity:1;animation:cu .9s ease-out}#cuenta.go{color:var(--oro)}
 @keyframes cu{0%{transform:scale(2);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:.9}}
 .tbtn{position:absolute;bottom:calc(var(--u)*2.4);pointer-events:auto!important;display:none;align-items:center;justify-content:center;width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;border:calc(var(--u)*.35) solid #1a1400;background:rgba(255,138,31,.9);color:#1a1400;font:400 calc(var(--u)*2)/1 RS,"Arial Black",sans-serif;touch-action:none}
 .tbtn.on{filter:brightness(1.3)}#bNitro{right:calc(var(--u)*2)}#bFreno{right:calc(var(--u)*14.5);background:rgba(255,255,255,.85);width:calc(var(--u)*8);height:calc(var(--u)*8)}
@@ -147,25 +147,35 @@ html,body{margin:0;height:100%;background:#0a0710;overflow:hidden;touch-action:n
 @media (pointer:coarse){#bPausa{min-width:44px;min-height:44px}}
 @media (max-aspect-ratio:3/4){#hRetos{top:calc(var(--u)*13)}.rl.dos{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#rayos,#vina{display:none}}
+/* v53.52 · segunda ronda */
+#menu{gap:calc(var(--u)*1.1)}#menu h1 img{height:calc(var(--u)*15)}#menu .ayuda span{padding:calc(var(--u)*.45) calc(var(--u)*1.2)}#menu .ayuda{gap:calc(var(--u)*1.4)}
+.ptsb small,.nit small,.tit small{font-size:max(10px,calc(var(--u)*1.25))}#bPausa{font-size:max(14px,calc(var(--u)*1.6))}
+.rst i{color:#7a6aa8}.rst i.on{color:var(--oro)}
+@media (pointer:coarse){.rbts .boton{min-height:44px;font-size:max(14px,calc(var(--u)*2.6))}}
+@media (max-aspect-ratio:3/4){.rbts{flex-direction:column;align-items:stretch}.rbts .boton{width:100%}}
+#hPos{position:absolute;top:calc(var(--u)*1.4);left:calc(var(--u)*17);padding:calc(var(--u)*.6) calc(var(--u)*1.6);background:rgba(10,6,20,.62);border:calc(var(--u)*.25) solid rgba(255,210,63,.55);border-radius:calc(var(--u)*1.2);font:400 calc(var(--u)*3.6)/1 RS,"Arial Black",sans-serif;color:var(--oro);text-shadow:0 .06em 0 #5a2a00}#hPos small{font:700 max(10px,calc(var(--u)*1.25))/1 BSC,Arial;color:#fff;margin-left:.4em;letter-spacing:.08em}
+@media (max-aspect-ratio:3/4){#hPos{left:auto;right:calc(var(--u)*17);top:calc(var(--u)*7)}}
+#menu .rbts .boton{font-size:calc(var(--u)*2.8)}
+#menu{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%3Cg fill='%23321a5c' opacity='.9'%3E%3Cpolygon points='-20,260 20.0,68 60,260'/%3E%3Cpolygon points='19,260 63.0,49 107,260'/%3E%3Cpolygon points='52,260 78.5,132 105,260'/%3E%3Cpolygon points='116,260 144.0,126 172,260'/%3E%3Cpolygon points='169,260 195.0,136 221,260'/%3E%3Cpolygon points='231,260 265.0,96 299,260'/%3E%3Cpolygon points='263,260 290.5,128 318,260'/%3E%3Cpolygon points='320,260 365.5,43 411,260'/%3E%3Cpolygon points='354,260 389.5,89 425,260'/%3E%3Cpolygon points='389,260 434.5,42 480,260'/%3E%3Cpolygon points='422,260 451.5,119 481,260'/%3E%3Cpolygon points='466,260 492.0,135 518,260'/%3E%3Cpolygon points='532,260 576.0,49 620,260'/%3E%3Cpolygon points='565,260 599.5,94 634,260'/%3E%3Cpolygon points='597,260 627.0,116 657,260'/%3E%3Cpolygon points='645,260 690.5,43 736,260'/%3E%3Cpolygon points='684,260 736.0,12 788,260'/%3E%3Cpolygon points='721,260 760.0,72 799,260'/%3E%3Cpolygon points='786,260 818.5,104 851,260'/%3E%3Cpolygon points='822,260 855.0,102 888,260'/%3E%3Cpolygon points='875,260 903.0,126 931,260'/%3E%3Cpolygon points='940,260 966.0,134 992,260'/%3E%3Cpolygon points='1006,260 1032.0,135 1058,260'/%3E%3Cpolygon points='1075,260 1109.0,98 1143,260'/%3E%3Cpolygon points='1136,260 1187.5,14 1239,260'/%3E%3Cpolygon points='1193,260 1232.5,70 1272,260'/%3E%3C/g%3E%3C/svg%3E") bottom center/100% 34% no-repeat,radial-gradient(70% 55% at 50% 38%,rgba(255,176,72,.38),transparent 70%),radial-gradient(100% 80% at 50% 0,rgba(255,138,31,.35),transparent 60%),linear-gradient(#1a0c36,#07040f)}
 </style>
 </head>
 <body>
 <div id="st">
 <canvas id="cv" role="img" aria-label="DUSTY RUN"></canvas><div id="rayos"></div><div id="vina"></div>
 <div id="carga" class="pan"><b id="cargaNom">DUSTY RUN</b><i data-t="cargando">Preparando la etapa…</i><div class="barra"><span></span></div></div>
-<div id="menu" class="pan"><h1><img src="../juegos/dustyrun/titulo.webp?v=19.4" alt="DUSTY RUN"></h1><div class="ayuda"><span data-t="c1">Cruza las PUERTAS para ganar tiempo</span><span data-t="c2">Rayos y cintas amarillas dan turbo</span><span data-t="c3">Derrapa y salta rampas para sumar</span></div><p id="menuAviso" role="alert" style="margin:0;color:#ff9a8a;font:700 max(12px,calc(var(--u)*1.7)) BSC,Arial"></p><div id="menuEtapas"></div><button id="btnRally" type="button" class="boton tv-focusable" data-t="jugar">EMPEZAR RALLY</button><div class="ctl"><span data-t="ayuda1">Gira con el móvil (o ← →). El acelerador es automático.</span><br><span data-t="ayuda2">Turbo: toca o pulsa espacio · Freno: ↓ · Derrape: Mayús</span></div></div>
+<div id="menu" class="pan"><h1><img src="../juegos/dustyrun/titulo.webp?v=19.4" alt="DUSTY RUN"></h1><div class="ayuda"><span data-t="c1">Cruza las PUERTAS para ganar tiempo</span><span data-t="c2">Rayos y cintas amarillas dan turbo</span><span data-t="c3">Derrapa y salta rampas para sumar</span></div><p id="menuAviso" role="alert" style="margin:0;color:#ff9a8a;font:700 max(12px,calc(var(--u)*1.7)) BSC,Arial"></p><div id="menuEtapas"></div><div class="rbts"><button id="btnRally" type="button" class="boton tv-focusable" data-t="jugar">EMPEZAR RALLY</button><button id="btnSkin" type="button" class="boton sec tv-focusable"></button></div><div class="ctl"><span data-t="ayuda1">Gira con el móvil (o ← →). El acelerador es automático.</span><br><span data-t="ayuda2">Turbo: toca o pulsa espacio · Freno: ↓ · Derrape: Mayús</span></div></div>
 <div id="hud" class="pan">
  <div class="tit caja"><b id="hEtapa">BOSQUE</b><small data-t="retos">RETOS</small></div>
  <div class="arriba"><div class="caja"><div id="hReloj">60.0</div></div></div>
  <div class="ptsb caja"><small data-t="pts">puntos</small><div id="hPts">0</div></div>
- <button id="bPausa" type="button" aria-label="Pausa">II</button>
+ <button id="bPausa" type="button" aria-label="Pausa" data-al="pausa">II</button>
  <canvas id="mapa" width="260" height="340"></canvas>
  <div id="hRetos"></div>
- <div id="hDer"></div><div id="msgs" role="status" aria-live="polite"></div><div id="cuenta" role="status" aria-live="assertive"></div>
+ <div id="hPos" aria-label="Posición"></div><div id="hDer"></div><div id="msgs" role="status" aria-live="polite"></div><div id="cuenta" role="status" aria-live="assertive"></div>
  <div class="vel caja"><b id="hKmh">0</b><small data-t="km">km/h</small></div>
  <div class="nit caja"><small data-t="turbo">TURBO</small><div><span id="hNitro"></span></div></div>
  <div class="prog"><span id="hProg"></span></div>
- <button id="bNitro" class="tbtn" type="button" data-t="turbo">TURBO</button><button id="bFreno" class="tbtn" type="button" data-t="freno" aria-label="Freno">FRENO</button>
+ <button id="bNitro" class="tbtn" type="button" data-t="turbo">TURBO</button><button id="bFreno" class="tbtn" type="button" data-t="freno">FRENO</button>
 </div>
 <div id="resultado" class="pan"></div><div id="final" class="pan"></div>
 <div id="pausa" class="pan" role="dialog" aria-modal="true" aria-labelledby="tPausa"><div class="rcaja"><h2 id="tPausa" data-t="pausa">PAUSA</h2><button id="bCont" type="button" class="boton tv-focusable" data-t="cont">Seguir</button><button id="bSalir" type="button" class="boton tv-focusable" style="background:#fff;font-size:calc(var(--u)*2.4)" data-t="salir">Salir</button></div></div>

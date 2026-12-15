@@ -950,7 +950,7 @@
     const gente = PZ.junta([tintaG(gen, 0xffffff), tintaG(cab, 0xe8bf9a)]);
     const cuerpos = [];
     const grupo = (s0, n, sg) => {
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < Math.ceil(n * 0.55); i++) {
         const s = s0 + (R() - 0.5) * 18,
           a = P.mitad + 2.6 + R() * 2.4;
         if (enCurva(s, sg * a)) continue;
