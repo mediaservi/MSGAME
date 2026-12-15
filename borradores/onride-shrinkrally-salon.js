@@ -61,7 +61,18 @@
     /* la habitación al fondo: paredes, ventanal, sofá y estantería (para que el horizonte no sea un plano vacío) */
     const parM = mat(0xefe2cc, .9, .1);
     caja(1500, 300, 2, 340, 0, -430, parM); caja(1500, 300, 2, 340, 0, 430, parM); caja(2, 300, 900, -400, 0, 0, parM); caja(2, 300, 900, 1080, 0, 0, parM);
-    caja(160, 110, 1, 330, 70, -428, new T.MeshBasicMaterial({ color: K(0xfffbe6), fog: false }));
+    caja(160, 110, 1, 330, 70, -427, new T.MeshBasicMaterial({ color: K(0xfffbe6), fog: false }));
+    /* pulido de la habitación: papel pintado a rayas, rodapié, techo, marco del ventanal y cuadros */
+    { const papel = (rep) => { const t = lienzo(T, 256, 256, (x, w, h) => { x.fillStyle = '#efe2cc'; x.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) { x.fillStyle = i % 2 ? '#e4cfae' : '#d9b99a'; x.fillRect(i * 64 + 40, 0, 20, h); }
+          x.fillStyle = 'rgba(160,90,70,.35)'; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const cx = i * 64 + 20, cy = j * 64 + 32; x.beginPath(); x.ellipse(cx, cy, 5, 9, 0, 0, TAU); x.fill(); x.beginPath(); x.arc(cx, cy - 12, 3, 0, TAU); x.fill(); }
+          for (let i = 0; i < 4000; i++) { x.fillStyle = `rgba(90,60,40,${rnd() * .04})`; x.fillRect(rnd() * w, rnd() * h, 2, 2); } }, tira, true); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep, 6); t.anisotropy = 8; return std({ map: t, roughness: .9, envMapIntensity: .15 }); };
+      const pL = papel(40), pC = papel(24), rod = mat(0x6b4426, .6), tec = mat(0xf6ecda, .95);
+      caja(1500, 300, 2, 340, 0, -428.5, pL); caja(1500, 300, 2, 340, 0, 428.5, pL); caja(2, 300, 900, -398.5, 0, 0, pC); caja(2, 300, 900, 1078.5, 0, 0, pC);
+      caja(1500, 2, 900, 340, 300, 0, tec);
+      caja(1500, 11, 3, 340, 0, -426, rod); caja(1500, 11, 3, 340, 0, 426, rod); caja(3, 11, 900, -396, 0, 0, rod); caja(3, 11, 900, 1076, 0, 0, rod);
+      const mar = mat(0xf1e9d8, .5); caja(176, 5, 3, 330, 66, -426.5, mar); caja(176, 5, 3, 330, 180, -426.5, mar); caja(5, 114, 3, 246, 68, -426.5, mar); caja(5, 114, 3, 414, 68, -426.5, mar); caja(4, 114, 3, 330, 68, -426.5, mar); caja(168, 4, 3, 330, 123, -426.5, mar);
+      [[140, 110, '#6fa8dc', '#f6d365'], [195, 150, '#8fbf7f', '#e8a87c'], [640, 150, '#c58fd0', '#f7e08a'], [790, 120, '#e07a5f', '#81b29a']].forEach(([x, y, c1, c2]) => { const cu = lienzo(T, 128, 96, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(40,60,40,.55)'; g.beginPath(); g.moveTo(0, h); g.lineTo(w * .35, h * .45); g.lineTo(w * .6, h); g.fill(); g.beginPath(); g.moveTo(w * .4, h); g.lineTo(w * .75, h * .35); g.lineTo(w, h); g.fill(); g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc(w * .75, h * .25, 9, 0, TAU); g.fill(); }, tira, true);
+        caja(46, 34, 2.5, x, y, -426.6, mat(0x5a3a1e, .5)); caja(40, 28, 2.8, x, y + 3, -426.3, new T.MeshBasicMaterial({ map: cu, fog: false })); }); }
     tgt = E2; const sof = mat(0x8e5a3c, .85); caja(90, 14, 30, 120, 0, -330, sof); caja(90, 26, 8, 120, 0, -343, sof); caja(10, 20, 30, 70, 0, -330, sof); caja(10, 20, 30, 170, 0, -330, sof);
     for (let i = 0; i < 5; i++) caja(110, 3, 16, 520, 18 + i * 22, -410, mad); caja(112, 120, 3, 520, 0, -418, mad);
     for (let i = 0; i < 40; i++) caja(2 + rnd() * 2, 8 + rnd() * 10, 8, 470 + i * 2.7, 20 + (i % 5) * 22, -410, lib2[i % 6]);
