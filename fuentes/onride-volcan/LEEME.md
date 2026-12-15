@@ -33,3 +33,28 @@ El exterior se dibuja con `borradores/onride-vulkan-isla.js`, que `onride-volcan
 Para ver un instante del viaje sin gafas: copia `_pv.html` a `borradores/`, sirve el repositorio desde la raíz y llama en la consola a `ir(t, giro, inclinacion)` con los segundos del viaje (la isla va de 0 a 70, el interior de 70 a 147 y la vuelta de 147 a 205; `ir2` avanza segundo y medio antes de la foto, para ver las explosiones), o a `corre(t0, t1, n)`.
 
 Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y ambientCG con los enlaces de los créditos.
+
+## Perfil del interior (v53.21)
+`ruta.py` ahora remuestrea el interior a **1609 muestras fijas** (804,5 m de etiqueta) y escala la velocidad: así nada de lo que va por distancia fuera del interior (isla, pantalán, fauna, luau) se mueve. Para cambiar solo el interior de un `ruta.json` ya unido, sin la isla (que no está en el repositorio): `ruta.py` → `cueva.py` → `python3 une_interior.py <cueva>/ruta.json packs/onride/volcan/ruta.json <salida>` y copiar `cueva.glb`, `luz.png` y el `ruta.json` unido. Si cambia el número de muestras, el script se niega.
+
+## Tubo final, rejilla y luces (v53.25)
+- `ruta.py`: el tubo final da una vuelta hacia el oeste (x hasta -148) para subir a ≤~20° (antes 27°). `cueva.py`: rejilla `LO=[-158,-82,-248]` (si el tubo sale de la rejilla, la cueva queda vacía) y grietas de lava a pie de pared en galerías/gruta (`LE*7`).
+- `une_interior.py` toma `vol` (lo/n del volumen de luz) de la cueva nueva: si se conserva el viejo, `luz.png` se lee desalineada (error de v53.25 detectado por QA).
+- Comprobación rápida tras regenerar: `ruta.json['vol']['lo'][0]` debe ser -158 y `n[0]` = 108; el tubo (zona 7) debe quedar dentro del volumen.
+
+## Prueba ejecutable (v53.27)
+`python3 fuentes/onride-volcan/prueba_ruta.py .` comprueba sobre ruta.json: volumen de luz que cubre el interior, pendientes ≤21°, que el chirrido se dispara y la frecuencia de los baches. Correrla tras regenerar la cueva.
+
+## Modo confort y viñeta (v53.27-28)
+`?confort=1` (o prefers-reduced-motion) activa el modo confort; `?confort=0` lo apaga. Constantes: `SUSP` (baches), `CONF` (×.5 baches, ×.6 cabeceo/balanceo, viñeta base .4), viñeta base .12 en gafas + curvas/salto/sacudidas. La viñeta es una esfera negra que sigue la cabeza (op.cam) y se libera en quita().
+
+## v53.29
+`SOFT` (gafas o confort) suaviza el descarrilamiento (rampa 26 % del evento) y el salto (×.55). Mirada al núcleo de lava: `cab -= …` en s 645–715 de donde(). `VIN` agrupa las constantes de la viñeta.
+
+## v53.30 · núcleo de lava y confort
+- `NU` (onride-volcan.js, bloque «EL NÚCLEO DE LAVA»): domo de magma en (14, Lv, -122) con halo; comprobar con `prueba_ruta.py` que queda ≥8 m del borde de la vía.
+- `soft()` = `CONF || XRON` (XRON se actualiza cada fotograma con `xr.isPresenting`); las constantes del modo suave están en `SOFTK` (salto .5, rampa descarrila .32, mirada .06).
+
+## v53.33
+- Domo `NU` r14/h20 con ruido en el perfil, anillo de costra y 7 fragmentos oscuros; `prueba_ruta.py` exige ≥8 m del borde de la vía (hoy 9,3 m).
+- Cifras de g (jueces R5, diferencias centrales a 0,1–0,2 s, sin cabeceo/balanceo): salto 1,0–1,25 g con suave (2,0–2,5 sin él); descarrila lateral 0,7–0,9 g con suave; los picos verticales residuales del final del descarrila se han reducido pero no se han vuelto a medir con gafas.

@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.18 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.33 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,44 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.18)
+## Cambios de la versión actual (v53.33)
+- VULKAN (BETA): domo de magma más grande (r14) con perfil irregular, costra oscura y fragmentos que rompen la silueta (9 m del borde de la vía); botes y pulso final del descarrila sin cúspides y suavizados en gafas/confort; vibración del descarrila a menor frecuencia y componente de 10 Hz reducida en suave; constantes `SOFTK`/`MIRA`.
+
+## (v53.32)
+- HOLIDAY WORLD (BETA) · dragón, ronda 1 de jueces: el dragón se oculta al salir (antes seguía dibujándose en el hall: ~45 llamadas de más), la campana del dragón ya no la pisa la antigua (sonaba ~10 veces más fuerte), el dragón suena con la música de fuegos y el rótulo de ciudad sube y gana tamaño.
+- HOLIDAY WORLD (BETA) · DRAGÓN DE FIN DE AÑO: tras la Nochevieja aparece el dragón chino, gira y se pone bajo el caldero; vuelo de 345 s sobre 9 ciudades (Hong Kong, Sídney, Tokio, Dubái, Madrid, Londres, Río, Nueva York, Barcelona la última) con rótulo es/en/ca, fuegos, campanadas y el reloj de cada una. Medido en un ojo: 33–54 llamadas y 110–135k triángulos. Sin probar aún en gafas ni oído el sonido.
+- VULKAN (BETA): núcleo de lava = domo de magma con halo en el lago de la gran sala (s≈645–715, a 12 m del borde de la vía); el suavizado de salto/descarrila (`soft()`) solo actúa con gafas reales (sesión WebXR) o confort, ya no por existir `navigator.xr`; rebote del descarrila sin cúspides (g lateral ≈1,3 g); constantes en `SOFTK`; prueba ejecutable ampliada.
+
+## (v53.29)
+- VULKAN (BETA) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa el centro del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
+
+## (v53.28)
+- VULKAN (BETA) · ronda 3 de jueces: la vibración fina de 30 Hz se atenúa en gafas (×.45) y en confort (×.2), y la viñeta se libera al salir. Modo confort: `?confort=1` (o movimiento reducido) baja baches al 50 %, cabeceo y balanceo al 60 % y la viñeta base a .4; `?confort=0` lo apaga.
+
+## (v53.27)
+- VULKAN (BETA) · confort en gafas: viñeta dinámica (se cierra con las curvas, el salto y las sacudidas), modo confort (`?confort=1` o movimiento reducido: baches, cabeceo y balanceo a ~50 %), cabeceo con tope y el salto despega con rampa (sin velocidad vertical brusca). Prueba ejecutable de la ruta: `fuentes/onride-volcan/prueba_ruta.py`.
+
+## (v53.26)
+- VULKAN (BETA) · ronda 2 de jueces: corregida la luz del volumen (`vol` de ruta.json se conservaba viejo y la luz de la cueva salía desalineada; ahora sale de la cueva nueva), baches con entrada suave de 1,5 m y 1,9 Hz a 17 m/s, comentarios y reglas al día.
+
+## (v53.25)
+- VULKAN (BETA) · tubo final con recorrido sinuoso y pendiente máx. ~20° (antes 27°, marea en gafas), rejilla de la cueva ampliada hacia el oeste, grietas de lava a pie de pared en galerías y gruta (más brillo naranja por delante), interior +2,8 s (206,9 s en total; los eventos del salto, derrumbe y explosión conservan su tiempo ±0,5 s).
+
+## (v53.24)
+- VULKAN (BETA) · ronda 1 de jueces (≈69/100) corregida: el chirrido de las ruedas ahora SÍ se dispara en las curvas (umbral 0,45 m/s²; antes 2,2 era inalcanzable), baches más suaves y de baja frecuencia (menos mareo en gafas), entradas suaves sin escalones, balanceo en curva visible, interior más luminoso (luz ×1,35, exposición hasta 2,9) y gancho de depuración de las manos protegido.
+
+## (v53.23)
+- VULKAN (BETA) · el núcleo de lava del lago de la gran sala ilumina ~80 % más (se ve y se refleja en vía y paredes al bajar hacia él).
+
+## (v53.22)
+- VULKAN (BETA) · recorrido interior con carácter: mirador alto antes de la gran sala, descenso hasta rozar el lago de lava (8-10 m sobre él), repecho, bajada hacia la cascada de lava; pendientes de hasta 20°, mismo número de muestras (el exterior no se mueve), 0,7 s menos de viaje.
+
+## (v53.21)
+- HOLIDAY WORLD (BETA): créditos de música verificados (hall: Turning_Pages; túneles: The_Mountain).
+- VULKAN (BETA) · más emoción: suspensión que rebota con baches cada ~5 m (subida y cabeceo), chasis que se inclina en las curvas, peralte que se ladea en el salón y galerías de lava, chirrido de metal (fx-chirrido de Josep) en cada curva y rodadura metálica más presente; salida del volcán sin planta flotante y con luz que se abre en los últimos 40 m y se readapta fuera. Sin cambiar el trazado.
+
+## (v53.19)
+- WILD WATERS (BETA): pasadas 8 a 10 (cascada con vista al abismo, dársena en la estación, barca sin timón, duelo y kraken legibles, modo confort, menos llamadas de dibujo) y encargado nuevo en las estaciones
 - MEVILAND (BETA): correcciones de la auditoría (fuga de texturas, álbum de pegatinas consultable desde menú y pausa, pausa y pergamino, accesibilidad y salas más pulidas).
 - VULKAN (BETA) · la cascada suena solo al pasar junto a ella (25–34 s, con fundidos) y 6,5 dB más baja (de −14 a −21,5 LUFS).
 

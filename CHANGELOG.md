@@ -1,5 +1,57 @@
 # MSGAME · historial de cambios
 
+## v53.33
+- VULKAN (BETA) · último parche hacia el 90: domo de magma r14 irregular con costra y fragmentos; `botes` con sin² (sin cúspides) y suavizado; pulso final del descarrila ×.5 en suave y ancho; descarrila a 1,1 rad/m y componente de alta frecuencia ×.15 en suave; `MIRA` agrupa el tramo de la mirada. Medición (jueces R5, diferencias a 0,1–0,2 s): salto con suave ≈1,0–1,25 g, lateral del descarrila 0,7–0,9 g; picos residuales sin medir con gafas.
+
+## v53.32
+- HOLIDAY WORLD (BETA) · dragón, ronda 1 de jueces: el dragón se oculta al salir (antes seguía dibujándose en el hall: ~45 llamadas de más), la campana del dragón ya no la pisa la antigua (sonaba ~10 veces más fuerte), el dragón suena con la música de fuegos y el rótulo de ciudad sube y gana tamaño.
+
+## v53.31
+- HOLIDAY WORLD (BETA) · DRAGÓN DE FIN DE AÑO: tras la Nochevieja aparece el dragón chino, gira y se pone bajo el caldero; vuelo de 345 s sobre 9 ciudades (Hong Kong, Sídney, Tokio, Dubái, Madrid, Londres, Río, Nueva York, Barcelona la última) con rótulo es/en/ca, fuegos, campanadas y el reloj de cada una. Medido en un ojo: 33–54 llamadas y 110–135k triángulos. Sin probar aún en gafas ni oído el sonido.
+
+## v53.30
+- VULKAN (BETA) · camino al 90: domo de magma (núcleo de lava) con halo en el lago de la gran sala, visible de frente en la bajada (t≈98–104 s); `soft()` depende de gafas reales (XRON), no de `navigator.xr`; descarrila sin `abs(sin)` (sin cúspides), rampa .32 y salto ×.5 en suave; constantes `SOFTK`; `prueba_ruta.py` y reglas VK-F9/F10.
+
+## v53.29
+- VULKAN (BETA) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa el centro del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
+
+## v53.28
+- VULKAN (BETA) · ronda 3 de jueces: la vibración fina de 30 Hz se atenúa en gafas (×.45) y en confort (×.2), y la viñeta se libera al salir. Modo confort: `?confort=1` (o movimiento reducido) baja baches al 50 %, cabeceo y balanceo al 60 % y la viñeta base a .4; `?confort=0` lo apaga.
+
+## v53.27
+- VULKAN (BETA) · confort en gafas: viñeta dinámica (se cierra con las curvas, el salto y las sacudidas), modo confort (`?confort=1` o movimiento reducido: baches, cabeceo y balanceo a ~50 %), cabeceo con tope y el salto despega con rampa (sin velocidad vertical brusca). Prueba ejecutable de la ruta: `fuentes/onride-volcan/prueba_ruta.py`.
+
+## v53.26
+- VULKAN (BETA) · ronda 2 de jueces: corregida la luz del volumen (`vol` de ruta.json se conservaba viejo y la luz de la cueva salía desalineada; ahora sale de la cueva nueva), baches con entrada suave de 1,5 m y 1,9 Hz a 17 m/s, comentarios y reglas al día.
+
+## v53.25
+- VULKAN (BETA) · tubo final con recorrido sinuoso y pendiente máx. ~20° (antes 27°, marea en gafas), rejilla de la cueva ampliada hacia el oeste, grietas de lava a pie de pared en galerías y gruta (más brillo naranja por delante), interior +2,8 s (206,9 s en total; los eventos del salto, derrumbe y explosión conservan su tiempo ±0,5 s).
+
+## v53.24
+- VULKAN (BETA) · ronda 1 de jueces (≈69/100) corregida: el chirrido de las ruedas ahora SÍ se dispara en las curvas (umbral 0,45 m/s²; antes 2,2 era inalcanzable), baches más suaves y de baja frecuencia (menos mareo en gafas), entradas suaves sin escalones, balanceo en curva visible, interior más luminoso (luz ×1,35, exposición hasta 2,9) y gancho de depuración de las manos protegido.
+
+## v53.23
+- VULKAN (BETA) · lago de lava de la gran sala más luminoso.
+
+## v53.22
+- VULKAN (BETA) · interior con subidas, un descenso al lago de lava y un repecho; cueva regenerada, exterior intacto.
+
+## v53.21
+- HOLIDAY WORLD (BETA): créditos reales de las músicas del hall (The Forgotten Relic, Turning_Pages, Pixabay 492095) y de los túneles (Documentary Cinematic, The_Mountain, Pixabay 645583); sustituye al «pendiente autor/licencia».
+
+
+## v53.20
+- VULKAN (BETA) · amortiguación, peralte, chirrido de metal en curvas, salida del volcán con transición de luz y sin planta flotante.
+
+## v53.19
+- WILD WATERS (segunda pasada completa): Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris real, borde, caída y chapuzón; tiempos y música recalculados).
+- WILD WATERS: una sola serpiente estelar en lugar de varias; la primera fila va más adelante (ojo [.05,.30]) y ya no se queda detrás del casco.
+- WILD WATERS: calavera detallada de ZOMBIELAND (calavera-zombie.glb), operador nuevo visible en pie sobre el suelo, oro liso y banderas nuevas.
+- WILD WATERS: cañonazos con fogonazo, humo, balanceo del galeón y audio propio (estampido, madera, eco de bahía, bala, plof y chapuzón); columnas de agua y splash al entrar.
+- WILD WATERS: física de vegetación y agua: el casco aparta hierbas, juncos, helechos, nenúfares modelados y ramas, con V de proa, anillos y salpicaduras; los animales se apartan.
+- OnRide: encargado nuevo en la estación (abuelo con polo negro, gorra AVHUB y ONRIDE LAB) y tres personas más en la cola; sube también onride-estacion.js para vencer la caché.
+- WILD WATERS (pasadas 8 y 9): cascada con muros de agua con volumen, labio lobulado y zambullida con corona, alas y ola radial; calavera de hueso mate, serpiente sin cubo en el cuello que se hunde con splash, sin astilla amarilla en la salida, entrada al agua con ola de proa y operario nuevo visible en los seis viajes.
+- WILD WATERS (pasada 10): cascada con vista al abismo desde la cresta, dársena y cauce con agua en la estación, barca de primera fila sin timón (barra de agarre del cartel), duelo de esqueletos legible con desaparición mágica, kraken centrado, puestos piratas en la cueva, modo confort de movimiento, serpiente que nada en horizontal, cocodrilo fuera de la proa, humo de cañón suave, menos llamadas de dibujo.
 
 ## v53.18
 - MEVILAND (BETA), correcciones tras la auditoría de ocho jueces: fuga de texturas al cambiar de sala reducida (de +42 a +11 por vuelta; las texturas de lienzo ya se liberan), fuegos de la montaña sin acumular animadores, la pegatina se guarda en el momento de superar la sala (aviso «¡Pegatina nueva!») y el álbum se consulta desde el menú y la pausa, con pegatinas ilustradas, pista de la tierra en las que faltan y datos del almacenamiento validados; el modo DEMO y ?ver= ya no escriben álbum ni récords; pausar durante el desfile ya no congela el juego y salir desde la pausa cierra el pergamino; textos de Mevi traducidos; paneles con rol de diálogo y foco, botón de pausa con nombre, objetivos táctiles de 48 px, movimiento reducido y subtítulo que no tapa los paneles; cristales de torno en lugar de octaedros facetados, luna menos deslumbrante, nevera y biblioteca decoradas y lavadora con acabado metálico; comprobación de origen en el mensaje de voces y escape de los datos de la pantalla final.
@@ -311,7 +363,7 @@ Actualización automática: el service worker borra las copias guardadas de vers
 ## v52.3
 OnRide (BETA): MADMINE con gran salto espectacular (rampa, vuelo, lava, aterrizaje), dinamita que pasa de topo en topo con explosión y empujón, ascensor con aspas fijadas, murciélagos y voz propia por topo, logo nuevo y vagoneta de 2 filas; VULKAN, MEVI SKY y CYBERTRIP con 2.ª fila (selector Primera/Segunda fila); jugador y Mevi siempre en la primera por defecto; semáforo común rehecho; brazos y manos del operador bien riggeados; el globo del niño Héctor pasa a Mevi; ruedas sobre raíl, gravilla y chirridos audibles, cadena más baja que la música, FX de tramo cortados y música de estación al llegar; GAFAS VR solo en gafas reales y menú sin cortes en móvil.
 
-## v52.1
+## v53.21
 OnRide MICROCOASTER en 3D (BETA): encoges al tamaño de una hormiga y recorres en carrito de hojalata, con Mevi a tu lado, un circuito cerrado de tres mundos. DESAYUNO: mantel con azucarillos, subida por una espátula hasta la caja de cereales, tostadora que dispara tostadas, charco de leche entre aros de cereal y salto desde el borde de la mesa a un portal. TALLER: banco de carpintero con martillo, tornillos, tuercas, cinta métrica y virutas. ESCRITORIO: teclado con teclas que se hunden, libro que se cierra, grapadora que dispara, hoja de libreta, regla, monedas, clips y flexo con charco de luz. Vuelta por la mesa del desayuno hasta la estación del cielo, donde el niño de la familia le da su globo rojo a Mevi. Tres carriles, música y sonido propios y subtítulos en tres idiomas.
 
 ## v52.0

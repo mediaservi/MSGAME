@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.18', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
+  const VER = '53.19', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
   /* v52.30 · cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a): golpes 3 · 2 · 1 a CTA s del primer y ¡YA! largo a DUR s; arranca en T0 */
   const CTA = [0, 1.33, 2.67], DUR = 4.0, T0 = PRE - DUR;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -30,17 +30,17 @@
   /* ---------- cada viaje: lado del andén (+1 derecha), ojos del viajero respecto al eje (ox), suelo del andén respecto a los ojos,
      hueco libre (distancia al eje: xMin…xMax; a lo largo: zA delante … zB detrás), segundos de espera propios del viaje y estilo ---------- */
   const TEMA = {
-    volcan: { logo: 'vulkan', estilo: 'tiki', lado: 1, ox: .27, suelo: -1.62, xMin: 1.75, xMax: 4.05, zA: -8.5, zB: 5, techo: 2.6, espera: 0,
+    volcan: { logo: 'vulkan', estilo: 'tiki', opDz: -2.1, opDd: .45,  gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-herrero-lite.glb'], lado: 1, ox: .27, suelo: -1.62, xMin: 1.75, xMax: 4.05, zA: -8.5, zB: 5, techo: 2.6, espera: 0,
       luz: [0xffd6a0, 0x7a4a7a], guirnalda: [0xff5a3c, 0xffc23a, 0x2fc4a8, 0xff7ac0, 0x8fe04a], confeti: [0xff5a3c, 0xffc23a, 0x2fc4a8, 0xff7ac0, 0xffffff], globo: 0xff5a3c },
-    madmine: { logo: 'madmine', estilo: 'mina', lado: 1, ox: .27, suelo: -1.21, xMin: 1.75, xMax: 5.4, zA: -9, zB: 5.5, techo: 2.45, espera: 0,
+    madmine: { logo: 'madmine', estilo: 'mina', gente: ['packs/modelos/a3D-herrero-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb'], lado: 1, ox: .27, suelo: -1.21, xMin: 1.75, xMax: 5.4, zA: -9, zB: 5.5, techo: 2.45, espera: 0,
       luz: [0xffe2b8, 0x6a4a3a], guirnalda: [0xe63b2e, 0xffc23a, 0x2f8fd8, 0x3fbf5a, 0xffffff], confeti: [0xe63b2e, 0xffc23a, 0x9a5cff, 0x2fd08a, 0xffffff], globo: 0x9a5cff },
-    wildwaters: { logo: 'wildwaters', estilo: 'barco', lado: 1, ox: .27, suelo: -.9, xMin: 1.75, xMax: 4.6, zA: -9, zB: 2.5, techo: 2.5, espera: 3,
+    wildwaters: { logo: 'wildwaters', estilo: 'barco', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-herrero-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb'], lado: 1, ox: .27, suelo: -.9, xMin: 1.75, xMax: 4.6, zA: -9, zB: 2.5, techo: 2.5, espera: 3,
       luz: [0xfff2d8, 0x2a5a4a], guirnalda: [0x1fb5c0, 0xffd23a, 0xff6a3a, 0xffffff, 0x7a4ad8], confeti: [0x1fb5c0, 0xffd23a, 0xff6a3a, 0xffffff, 0x3fdf8a], globo: 0x1fb5c0 },
-    cybertrip: { logo: 'cybertrip', estilo: 'neon', lado: 1, ox: .27, suelo: -1.0, xMin: 2.1, xMax: 7.5, zA: -9, zB: 6, techo: 3.2, espera: 4.2,
+    cybertrip: { logo: 'cybertrip', estilo: 'neon', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-robot-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/onride/cybertrip/modelos/robot-rig.glb'], lado: 1, ox: .27, suelo: -1.0, xMin: 2.1, xMax: 7.5, zA: -9, zB: 6, techo: 3.2, espera: 4.2,
       luz: [0xd8c8ff, 0x2a1050], guirnalda: [0x38e6ff, 0xff2d95, 0xb02ae0, 0xfff176], confeti: [0x38e6ff, 0xff2d95, 0xfff176, 0xb02ae0, 0xffffff], globo: 0xff2d95 },
-    mevisky: { logo: 'mevisky', estilo: 'cielo', lado: 1, ox: .27, suelo: -1.35, opZ: -.65, xMin: 5.2, xMax: 9.2, zA: -9, zB: 6, techo: 3.2, espera: 2.5,
+    mevisky: { logo: 'mevisky', estilo: 'cielo', opDz: -3.2, opDd: -1.7,  gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb'], lado: 1, ox: .27, suelo: -1.35, opZ: -.65, xMin: 5.2, xMax: 9.2, zA: -9, zB: 6, techo: 3.2, espera: 2.5,
       luz: [0xfff0e8, 0xb89ad8], guirnalda: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xc8a8ff], confeti: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xffffff], globo: 0xff8fb1 },
-    holidayworld: { logo: 'holidayworld', estilo: 'fiesta', lado: 1, ox: .27, suelo: -.95, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
+    holidayworld: { logo: 'holidayworld', opLuz: 2.1, opDz: -1.8, opDd: .3, estilo: 'fiesta', gente: ['packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb'], lado: 1, ox: .27, suelo: -.95, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
       luz: [0xffd8b0, 0x3a2a5a], guirnalda: [0xff7a1a, 0x7a3ad8, 0x3fbf5a, 0xe63b2e, 0xffffff], confeti: [0xff7a1a, 0x7a3ad8, 0x3fdf6a, 0xe63b2e, 0xffffff], globo: 0xff7a1a },
     /* v52.1 · MICROCOASTER: andén en el lado de Mevi (sobre la mesa del desayuno); al volver, el pequeño (Héctor) le da su globo sin que ella baje (el viaje lo recoge en G.userData.hijo; daGlobo salta la bajada con el operador) */
     microcoaster: { logo: 'microcoaster', estilo: 'cielo', lado: -1, ox: .27, xMin: 1.75, xMax: 6, zA: -9, zB: 5, techo: 2.6, espera: 0, daGlobo: true,
@@ -68,6 +68,8 @@
       .catch(e => { console.warn('OnRide estación', e); PROM = null; return { fam: [], golf: null, logo: null, iso: null }; });
     return PROM;
   }
+  /* v52.67 · modelos riggeados extra para variar la gente de la cola (uno por personaje, con caché) */
+  const GXC = {}, cargaX = (raiz, u) => GXC[u] || (GXC[u] = new Promise(ok => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + u, ok, null, e => { console.warn('OnRide estación', u, e); ok(null); }); }));
   const logos = {};
   const logoViaje = (raiz, n) => logos[n] || (logos[n] = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = raiz + 'packs/onride/logos/hd/' + n + '.webp?v=52.3'; }));
   const AUD = {};
@@ -127,7 +129,7 @@
       puertas: [-1.85, -.55, .75],          /* z de los postes de las puertas del andén (dos hojas) */
       embarque: [[a + .95, -1.25], [a + .95, .2]],
       cola: [[dm, .75], [dm, 1.85], [dm, 2.95]], colaZ: [-.6, Math.min(tm.zB - .4, 4.6)],
-      torno: [dm, -.75], consola: [a + .5, -3.5], operador: [a + 1.15, -3.55],
+      torno: [dm, -.75], consola: [a + .5 + (tm.opDd || 0), -4.7 + (tm.opDz || 0)], operador: [a + .7 + (tm.opDd || 0), -3.25 + (tm.opDz || 0)],   /* v53.19 · P8 · opDd/opDz: desplazan operador y consola (lateral / a lo largo) en los viajes donde se perdía de vista */   /* v53.5 · P7 · el operador ya no se esconde tras la caseta: la caseta pasa 1,2 m hacia delante y él se queda de pie en el andén, 1,45 m por detrás de ella (a ~34° de la mirada de frente y a 3,9 m), mirando al viajero */
       salida: [-5.9, a + .55, Math.min(b - .1, a + 2.3)], semaforo: [a + .15, -7.4], arco: Math.min(tm.zB - .3, 4.4)
     };
 
@@ -382,7 +384,7 @@
             for (let i = 0; i < pa.count; i++) { const I = [si.getX(i), si.getY(i), si.getZ(i), si.getW(i)], Wt = [sw.getX(i), sw.getY(i), sw.getZ(i), sw.getW(i)]; let wsum = 0; for (let j = 0; j < 4; j++) if (I[j] === hi) wsum += Wt[j]; if (wsum < .5) continue; const q = new T.Vector3().fromBufferAttribute(pa, i).applyMatrix4(m); pts.push(q); ym = Math.max(ym, q.y); }
             pts.forEach(q => { if (q.y > ym * .55) { acc.add(q); nn++; } }); });
           if (nn) { acc.divideScalar(nn); if (acc.length() > 1e-6) { acc.normalize(); if (acc.y > .8) ax.copy(acc); } } } catch (e) { console.warn('OnRide estación · mano', e); }
-        p.rg[n] = { h, q0, pl, ax }; if (window.ORDEBUG) console.log('EST RIG', p.nombre, n, 'codo', h.toArray(), 'palma', pl.toArray(), 'dedos', ax.toArray().map(v => +v.toFixed(2))); }); }
+        p.rg[n] = { h, q0, pl, ax }; }); }
     /* gira el hueso bo (mundo) con el cuaternión q, sin tocar sus hijos locales */
     function rota(bo, q) { const a = new T.Quaternion(), b = new T.Quaternion(); bo.getWorldQuaternion(a); a.premultiply(q); bo.parent.getWorldQuaternion(b).invert(); bo.quaternion.copy(b.multiply(a)); bo.updateMatrixWorld(true); }
     const palmaW = (p, n) => p.rg[n].pl.clone().applyQuaternion(p.B[n + 'Hand'].getWorldQuaternion(new T.Quaternion()));
@@ -417,7 +419,7 @@
           x.putImageData(D, 0, 0); r = new T.CanvasTexture(cv); r.flipY = mp.flipY; r.wrapS = mp.wrapS; r.wrapT = mp.wrapT; if (T.sRGBEncoding) r.encoding = T.sRGBEncoding; r.anisotropy = 4; texs.push(r); } } catch (e) { console.warn('OnRide estación · pelo', e); }
       claras.set(mp, r); return r; }
     function persona(gl, op2) { if (!gl) return null; const su = T.SkeletonUtils || window.SkeletonUtils; const raizP = new T.Group(), mdl = su && su.clone ? su.clone(gl.scene) : gl.scene; raizP.add(mdl);
-      mdl.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const m0 = o.material; o.material = new T.MeshMatcapMaterial({ map: op2.nombre === 'operador' ? (m0.map || null) : aclara(m0.map), color: m0.color ? m0.color.clone() : new T.Color(1, 1, 1), matcap: MC, side: m0.side }); mats.push(o.material); } });
+      mdl.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const m0 = o.material; o.material = new T.MeshMatcapMaterial({ map: op2.nombre === 'operador' ? (m0.map || null) : aclara(m0.map), color: m0.color ? m0.color.clone() : new T.Color(1, 1, 1), matcap: MC, side: m0.side, vertexColors: !!(o.geometry && o.geometry.attributes.color) });   /* v52.67 · los modelos «lite» llevan el color en los vértices */ mats.push(o.material); } });
       const B = {}; mdl.traverse(o => { if (o.isBone) { const n = o.name.replace(/^mixamorig:?/, ''); if (!B[n]) B[n] = o; } });
       /* tamaño: de los pies a la cabeza */
       raizP.updateMatrixWorld(true); let alto, pieY; if (B.HeadTop_End) { const cab = B.HeadTop_End.getWorldPosition(new T.Vector3()), pie = (B.LeftToe_End || B.LeftToeBase || B.LeftFoot).getWorldPosition(new T.Vector3()); alto = cab.y - pie.y; pieY = pie.y; }
@@ -431,6 +433,7 @@
       E.add(raizP); GENTE.push(p); return p; }
     const pon = (p, d, z, ry) => { if (!p) return; p.raiz.position.copy(P(d, 0, z)); p.yaw = ry; p.raiz.rotation.y = ry; };
     const haciaVia = Math.atan2(-s, 0);   /* mirando a la vía */
+    const miraCam = (d, z) => Math.atan2(tm.ox - s * d, -z), OPDZ = PL.operador[1] - PL.consola[1];   /* v53.5 · rumbo hacia el viajero desde (d, z) del andén; distancia del operador a su caseta */
     /* direcciones en el cuerpo de p: x = su izquierda, y = arriba, z = delante */
     const cuerpo = (p, x, y, z, out) => { const q = p.raiz.getWorldQuaternion(Q2); out = out || new T.Vector3(); return out.set(x, y, z).applyQuaternion(q); };
     const D = new T.Vector3(), D2 = new T.Vector3();
@@ -486,7 +489,7 @@
         if (PT.length < 20) return; const yTop = PT.reduce((a, q) => Math.max(a, q.y), -9), yB = yTop - (yTop - yH) * .36;
         const bx = new T.Box3(); PT.forEach(q => { if (q.y > yB - .015) bx.expandByPoint(q); }); const hx = H.getWorldPosition(new T.Vector3()).applyMatrix4(inv).x;
         const c = bx.getCenter(new T.Vector3()); c.x = hx; let rx = Math.max(bx.max.x - hx, hx - bx.min.x, .04), rz = Math.max((bx.max.z - bx.min.z) / 2, .04), ry = Math.max((yTop - yB) * 1.1, .03);
-        if (window.ORDEBUG) console.log('EST gorra', JSON.stringify(bx.min), JSON.stringify(bx.max), yH.toFixed(3), yB.toFixed(3), yTop.toFixed(3));
+        
         const sc = p.alto / 1.8, G = new T.Group(); G.name = 'gorra'; G.position.set(c.x, yB - .01 * sc, c.z); G.rotation.x = -.08; p.raiz.add(G); G.updateMatrix();
         const mN = new T.MeshMatcapMaterial({ color: 0x0d0d0f, matcap: MC }); mats.push(mN);
         /* costuras de los seis gajos y ojetes, pintados en la copa */
@@ -555,12 +558,11 @@
         const B = p.B, inv = new T.Matrix4().copy(p.raiz.matrixWorld).invert(), W0 = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld);
         const loc = i => (m.boneTransform ? m.boneTransform(i, new T.Vector3().fromBufferAttribute(pa, i)) : new T.Vector3().fromBufferAttribute(pa, i)).applyMatrix4(W0), yb = o => o.getWorldPosition(new T.Vector3()).applyMatrix4(inv).y;
         const yCuello = yb(B.Neck), yPecho = yb(B.Spine2), yCint = yb(B.Spine);
-        if (window.ORDEBUG) { const bx = new T.Box3(); for (let i = 0; i < pa.count; i += 7) bx.expandByPoint(loc(i)); console.log('EST polo', yCuello.toFixed(2), yPecho.toFixed(2), yCint.toFixed(2), JSON.stringify(bx.min), JSON.stringify(bx.max)); }
         const calca = (dentro, uv, lz, pol) => { const sel = [], uvA = new Float32Array(pa.count * 2), a0 = new T.Vector3(), b0 = new T.Vector3(), c0 = new T.Vector3(), nn = new T.Vector3();
           for (let f = 0; f < nT; f++) { const i0 = idx ? idx.getX(f * 3) : f * 3, i1 = idx ? idx.getX(f * 3 + 1) : f * 3 + 1, i2 = idx ? idx.getX(f * 3 + 2) : f * 3 + 2; a0.copy(loc(i0)); b0.copy(loc(i1)); c0.copy(loc(i2));
             nn.subVectors(b0, a0).cross(c0.clone().sub(a0)).normalize(); const cen = a0.clone().add(b0).add(c0).multiplyScalar(1 / 3); if (!dentro(cen, nn, i0, i1, i2)) continue; sel.push(i0, i1, i2);
             [[i0, a0], [i1, b0], [i2, c0]].forEach(([i, v]) => { const u = uv(v); uvA[i * 2] = u[0]; uvA[i * 2 + 1] = u[1]; }); }
-          if (window.ORDEBUG) console.log('EST calca', sel.length / 3, 'triángulos'); if (sel.length < 9) return; const g2 = new T.BufferGeometry(); for (const k in gm.attributes) if (k !== 'uv' && k !== 'uv2') g2.setAttribute(k, gm.attributes[k]); g2.setAttribute('uv', new T.BufferAttribute(uvA, 2)); g2.setIndex(sel); geos.push(g2);
+          if (sel.length < 9) return; const g2 = new T.BufferGeometry(); for (const k in gm.attributes) if (k !== 'uv' && k !== 'uv2') g2.setAttribute(k, gm.attributes[k]); g2.setAttribute('uv', new T.BufferAttribute(uvA, 2)); g2.setIndex(sel); geos.push(g2);
           const mt = new T.MeshMatcapMaterial({ map: lz.t, matcap: MC, transparent: true, alphaTest: .35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, side: T.FrontSide }); mats.push(mt);
           const dm2 = new T.SkinnedMesh(g2, mt); dm2.bind(m.skeleton, m.bindMatrix); dm2.position.copy(m.position); dm2.quaternion.copy(m.quaternion); dm2.scale.copy(m.scale); dm2.frustumCulled = false; dm2.renderOrder = 2; m.parent.add(dm2); };
         /* pecho (a su izquierda, que mira hacia +x del modelo; delante = +z) */
@@ -587,12 +589,56 @@
                 if (prev) { const [a0, a1, a2, a3] = prev; ci.push(a0, a1, v0, v0, a1, v1, a2, a3, v2, v2, a3, v3, a1, a2, v1, v1, a2, v2); } prev = [v0, v1, v2, v3]; }
               const gk = new T.BufferGeometry(); gk.setAttribute('position', new T.Float32BufferAttribute(cp2, 3)); gk.setIndex(ci); gk.computeVertexNormals(); geos.push(gk);
               const mK = new T.MeshMatcapMaterial({ color: 0x070708, matcap: MC, side: T.DoubleSide }); mats.push(mK); const K = new T.Mesh(gk, mK); K.position.set(nk.x, 0, nk.z); K.frustumCulled = false; p.raiz.add(K); (B.Spine2 || B.Spine1 || B.Spine).attach(K);
-              if (window.ORDEBUG) console.log('EST cuello', ok, Rin[0].toFixed(3), Rin[NS / 2].toFixed(3), Yin[0].toFixed(3), Yin[NS / 2].toFixed(3)); } } } catch (e) { console.warn('OnRide estación · cuello', e); }
+              } } } catch (e) { console.warn('OnRide estación · cuello', e); }
         /* espalda */
         const lzE = lienzo(1024, 400); { const x = lzE.x; x.clearRect(0, 0, 1024, 400); x.fillStyle = '#f4f1ea'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (logo) { const k = Math.min(1000 / logo.width, 210 / logo.height); x.drawImage(logo, 512 - logo.width * k / 2, 120 - logo.height * k / 2, logo.width * k, logo.height * k); } else { x.font = '700 150px ' + fuente; x.fillText('ONRIDE', 512, 120); } x.font = '700 120px ' + fuente; x.fillText('LAB · STAFF', 512, 290); borda(lzE); lzE.t.needsUpdate = true; }
         const ey = (yCuello + yCint) / 2 + .02, eW = .36 * p.alto / 1.8, eH = eW * .4;
         calca((c, n) => n.z < -.35 && Math.abs(c.x) < eW * .6 && Math.abs(c.y - ey) < eH * .62 && c.z < 0, v => [.5 - v.x / eW, .5 + (v.y - ey) / eH], lzE, 0);
       } catch (e) { console.warn('OnRide estación · logo del polo', e); } }
+
+    /* v52.67 · ENCARGADO nuevo (Josep 13-12, concepto B de NanoBanana): el cuerpo de fam-4 (barba blanca, gafas redondas; camisa → polo negro, pantalón → gris), la cabeza un poco más pequeña, gorra negra con el isotipo de AVHUB y el logo ONRIDE LAB bordado grande en pecho y espalda */
+    function visteEncargado(p, logo, iso) { try {
+        const sk = []; p.mdl.traverse(o => { if (o.isSkinnedMesh && !o.userData.dec) sk.push(o); }); const m = sk[0]; if (!m) return; p.esEnc = true;
+        const sc = p.alto / 1.8; p.rest.forEach(r => r[0].quaternion.copy(r[1])); if (p.hip) p.B.Hips.position.copy(p.hip); p.raiz.updateMatrixWorld(true); m.updateMatrixWorld(true);   /* v53.5 · P7 · se mide en la postura de reposo (la de cada fotograma), no con el clip «mira» aplicado: ese clip subía la cadera ~0,9 m y el encargado quedaba hundido en el suelo */ p.raiz.updateMatrixWorld(true);
+        const B = p.B; let inv = new T.Matrix4().copy(p.raiz.matrixWorld).invert(), W0 = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld);
+        let gm = m.geometry; const pa = gm.attributes.position, uv = gm.attributes.uv, idx = gm.index; if (!idx || !uv) return;
+        const loc = i => (m.boneTransform ? m.boneTransform(i, new T.Vector3().fromBufferAttribute(pa, i)) : new T.Vector3().fromBufferAttribute(pa, i)).applyMatrix4(W0);
+        /* altura real: persona() mide la caja de la malla sin piel y en este modelo sale corta; aquí se mide con los vértices ya posados y se reescala a p.alto */
+        { let y0 = 9, y1 = -9; for (let i = 0; i < pa.count; i += 3) { const v = loc(i); if (v.y < y0) y0 = v.y; if (v.y > y1) y1 = v.y; } const k2 = p.alto / Math.max(.1, y1 - y0); 
+          if (Math.abs(k2 - 1) > .03) { p.mdl.scale.multiplyScalar(k2); p.mdl.position.y = k2 * (p.mdl.position.y - y0); p.raiz.updateMatrixWorld(true); m.updateMatrixWorld(true); inv = new T.Matrix4().copy(p.raiz.matrixWorld).invert(); W0 = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld); } }
+        const yb = o => o.getWorldPosition(new T.Vector3()).applyMatrix4(inv).y;
+        const yH = yb(B.Head), top = B.HeadTop_End ? yb(B.HeadTop_End) : yH + .2 * sc, yCuello = yb(B.Neck), yPecho = yb(B.Spine2), yCint = yb(B.Spine), hx = B.Head.getWorldPosition(new T.Vector3()).applyMatrix4(inv).x;
+        /* 1) la camisa azul claro pasa a polo negro y el pantalón azul marino a gris oscuro (color de la textura, conservando el sombreado) */
+        try { const mp = m.material.map, im = mp && mp.image; if (im && im.width) { const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0); const ID = x.getImageData(0, 0, cv.width, cv.height), d = ID.data; let nC = 0, nP = 0;
+            for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b2 = d[i + 2], l = r * .3 + g * .59 + b2 * .11;
+              if (b2 > r * 1.18 && b2 > g * 1.02 && l > 105 && b2 - r > 22) { const k = cl(l / 215, .25, 1.1); d[i] = 24 * k + 6; d[i + 1] = 24 * k + 6; d[i + 2] = 28 * k + 6; nC++; }
+              else if (b2 > r * 1.35 && l < 100 && l > 18 && b2 - r > 14) { const k = cl(l / 55, .4, 1.3); d[i] = 58 * k; d[i + 1] = 60 * k; d[i + 2] = 64 * k; nP++; } }
+            
+            x.putImageData(ID, 0, 0); const t = new T.CanvasTexture(cv); t.flipY = mp.flipY; t.wrapS = mp.wrapS; t.wrapT = mp.wrapT; if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; texs.push(t); m.material.map = t; m.material.needsUpdate = true; } } catch (e) { console.warn('OnRide estación · polo del encargado', e); }
+        /* 2) logo ONRIDE LAB bordado: pecho (su izquierda) y espalda; calcas que siguen al esqueleto */
+        const calca = (dentro, uvf, lz) => { const sel = [], uvA = new Float32Array(pa.count * 2), a0 = new T.Vector3(), b0 = new T.Vector3(), c0 = new T.Vector3(), nn = new T.Vector3();
+          for (let f = 0; f < idx.count; f += 3) { const i0 = idx.getX(f), i1 = idx.getX(f + 1), i2 = idx.getX(f + 2); a0.copy(loc(i0)); b0.copy(loc(i1)); c0.copy(loc(i2)); nn.subVectors(b0, a0).cross(c0.clone().sub(a0)).normalize(); const cen = a0.clone().add(b0).add(c0).multiplyScalar(1 / 3);
+            if (!dentro(cen, nn)) continue; sel.push(i0, i1, i2); [[i0, a0], [i1, b0], [i2, c0]].forEach(([i, v]) => { const u = uvf(v); uvA[i * 2] = u[0]; uvA[i * 2 + 1] = u[1]; }); }
+          if (sel.length < 9) return; const g2 = new T.BufferGeometry(); for (const k in gm.attributes) if (k !== 'uv' && k !== 'uv2') g2.setAttribute(k, gm.attributes[k]); g2.setAttribute('uv', new T.BufferAttribute(uvA, 2)); g2.setIndex(sel); geos.push(g2);
+          const mt = new T.MeshMatcapMaterial({ map: lz.t, matcap: MC, transparent: true, alphaTest: .35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); mats.push(mt);
+          const d2 = new T.SkinnedMesh(g2, mt); d2.userData.dec = 1; d2.bind(m.skeleton, m.bindMatrix); d2.position.copy(m.position); d2.quaternion.copy(m.quaternion); d2.scale.copy(m.scale); d2.frustumCulled = false; d2.renderOrder = 2; m.parent.add(d2); };
+        const rotulo = (w, h, k0) => { const lz = lienzo(w, h), x = lz.x; x.clearRect(0, 0, w, h);
+          if (logo) { const k = Math.min((w - 16) / logo.width, h * .56 / logo.height); x.drawImage(logo, (w - logo.width * k) / 2, h * .06 + (h * .56 - logo.height * k) * .8, logo.width * k, logo.height * k); }
+          x.fillStyle = '#f4f1ea'; x.font = '700 ' + Math.round(h * .33) + 'px ' + fuente; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('LAB', w / 2, h * .81); borda(lz); lz.t.flipY = true; lz.t.needsUpdate = true; return lz; };
+        { const cx = .118 * sc, wL = .24 * sc, hL = wL * .72, cy = yPecho + (yCuello - yPecho) * .12 - .012 * sc;
+          calca((c, n) => n.z > .35 && Math.abs(c.x - cx) < wL * .62 && Math.abs(c.y - cy) < hL * .62 && c.z > 0, v => [.5 + (v.x - cx) / wL, .5 + (v.y - cy) / hL], rotulo(1024, 737)); }
+        { const wE = .36 * sc, hE = wE * .72, ey = (yCuello + yCint) / 2 + .01;
+          calca((c, n) => n.z < -.35 && Math.abs(c.x) < wE * .62 && Math.abs(c.y - ey) < hE * .62 && c.z < 0, v => [.5 - v.x / wE, .5 + (v.y - ey) / hE], rotulo(1024, 737)); }
+        /* 3) la gorra con el isotipo (se calcula sobre la cabeza a tamaño normal) y después la cabeza entera se reduce un poco: proporciones menos «cabezonas» */
+        gorra(p, iso); B.Head.scale.multiplyScalar(.84);
+        /* v53.5 · P7 · BUG: el encargado quedaba hundido ~0,9 m en el suelo (solo se le veía de cintura para arriba): la medición de arriba se hace con la malla aún sin posar y la corrección de altura solo corría si cambiaba la escala.
+           Se le pisa el suelo con los vértices ya posados: el punto más bajo de la malla (en el espacio de su raíz) vuelve a y = 0 */
+        plantaPies(p);
+      } catch (e) { console.warn('OnRide estación · encargado', e); } }
+    function plantaPies(p) { const m = (() => { let r = null; p.mdl.traverse(o => { if (o.isSkinnedMesh && !o.userData.dec && !r) r = o; }); return r; })(); if (!m || !m.boneTransform) return;
+      for (let it = 0; it < 2; it++) { p.raiz.updateMatrixWorld(true); m.updateMatrixWorld(true); m.skeleton.update(); const inv = new T.Matrix4().copy(p.raiz.matrixWorld).invert(), W = new T.Matrix4().multiplyMatrices(inv, m.matrixWorld), pa = m.geometry.attributes.position, v = new T.Vector3(); let y0 = 9;
+        for (let i = 0; i < pa.count; i += 3) { v.fromBufferAttribute(pa, i); m.boneTransform(i, v); v.applyMatrix4(W); if (v.y < y0) y0 = v.y; }
+        if (Math.abs(y0) < .004) break; p.mdl.position.y -= y0; } }
 
     /* ---------- sonido propio de la estación ---------- */
     const SN = (() => { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; let A; try { A = new C(); } catch (e) { return null; }
@@ -612,7 +658,6 @@
         else if (e === 'neon') { nota(lar ? 1320 : 880, t0, lar ? .7 : .16, 'square', .1, lar ? 1760 : 0); if (lar) nota(440, t0, .6, 'sawtooth', .08, 1760); }
         else if (e === 'cielo') { const f = lar ? [784, 988, 1175, 1568] : [988]; f.forEach((q, i) => nota(q, t0 + i * .07, lar ? 1 : .5, 'sine', .22)); }
         else { nota(lar ? 523 : 392, t0, lar ? 1.2 : .45, 'triangle', .25); if (lar) [659, 784, 1047].forEach((q, i) => nota(q, t0 + .08 * (i + 1), .9, 'triangle', .14)); } };
-      const din = () => { const t0 = A.currentTime + .01; campana(784, t0, 1.2, .14); campana(622, t0 + .42, 1.4, .14); };
       const neum = (abre) => soplo(A.currentTime + .01, abre ? .45 : .3, abre ? 2600 : 1800, .12);
       const clic = () => { const t0 = A.currentTime + .01; for (let i = 0; i < 3; i++) nota(2200, t0 + i * .09, .03, 'square', .05); };
       /* aplausos y rumor de gente (grabaciones de la biblioteca común) */
@@ -626,7 +671,7 @@
       const toca = (b, vol) => { if (!b || cerrado) return false; const s0 = A.createBufferSource(), g = A.createGain(); s0.buffer = b; g.gain.value = vol; s0.connect(g); g.connect(bus); s0.start(A.currentTime + .01); return true; };
       const salida = () => toca(bS, .42), llegada = () => toca(bL, .4);
       let cerrado = false;
-      return { A, pita, salida, llegada, din, neum, clic, aplauso, rumor(v) { gR.gain.setTargetAtTime(v, A.currentTime, .6); },
+      return { A, pita, salida, llegada, neum, clic, aplauso, rumor(v) { gR.gain.setTargetAtTime(v, A.currentTime, .6); },
         pausa(p) { try { p ? A.suspend() : A.resume(); } catch (e) {} }, para() { cerrado = true; try { sal.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => { try { A.close(); } catch (e) {} }, 400); } catch (e) {} } }; })();
     const despierta = () => { if (SN && SN.A.state === 'suspended' && !estado.pausa) SN.A.resume().catch(() => {}); };
     ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
@@ -635,16 +680,22 @@
     let FAM = [], OP = null, listo = false;
     const estado = { pausa: false };
     const objetivoVia = new T.Vector3();
-    recursos(raiz).then(R0 => { if (estado.fin) return; const nom = ['papa', 'mama', 'hijo', 'abuelo', 'abuela'], alto = [1.5, 1.42, 1.46, 1.45, 1.34];
-      FAM = R0.fam.map((g, i) => persona(g, { nombre: nom[i], alto: alto[i] }));
-      const [papa, mama, hijo, abuelo, abuela] = FAM; if (window.ORDEBUG) window.ESFAM = FAM;
+    recursos(raiz).then(R0 => Promise.all((tm.gente || []).map(u => cargaX(raiz, u))).then(GX => { R0.gx = GX.filter(Boolean); return R0; })).then(R0 => { if (estado.fin) return; const nom = ['papa', 'mama', 'hijo', 'abuelo', 'abuela'], alto = [1.5, 1.42, 1.46, 1.45, 1.34];
+      /* v52.67 · fam-4 (el abuelo) pasa a ser el ENCARGADO; en su sitio de la cola va otro cuerpo (con los mismos clips de fam-4) y la cola gana 3 personas más */
+      const gx = R0.gx || [], gP = gx[0] && R0.fam[3] ? { scene: gx[0].scene, animations: R0.fam[3].animations } : R0.fam[3];
+      FAM = R0.fam.map((g, i) => persona(i === 3 ? gP : g, { nombre: nom[i], alto: alto[i] }));
+      const [papa, mama, hijo, abuelo, abuela] = FAM;
+      if (gx[0] && FAM[3]) FAM[3].base = 1;   /* los modelos «lite» vienen en T: brazos caídos por el rig de brazos */
+      const EXT = [[dm, 4.05, 1.62], [d2, 1.3, 1.55], [d2, 2.6, 1.68]].filter((q, i) => gx[i + 1] && (i === 0 ? q[1] <= PL.colaZ[1] + .2 : d2 < b - .05));
+      EXT.forEach((q, i) => { const e = persona(R0.fam[1] ? { scene: gx[i + 1].scene, animations: R0.fam[1].animations } : gx[i + 1], { nombre: 'extra' + (i + 1), alto: q[2] }); if (!e) return; e.base = 1; e.ext = 5 + i * 1.3; pon(e, q[0], q[1], Math.PI + s * (.25 + .12 * i)); FAM.push(e); });
+      if (window.ORDEBUG) window.ESFAM = FAM;
       pon(mama, PL.embarque[0][0], PL.embarque[0][1], haciaVia + s * .35); pon(hijo, PL.embarque[1][0], PL.embarque[1][1], haciaVia - s * .25);
       pon(abuela, PL.cola[0][0], PL.cola[0][1], Math.PI + s * .5); pon(abuelo, PL.cola[1][0], PL.cola[1][1], Math.PI + s * .3); pon(papa, PL.cola[2][0], PL.cola[2][1], Math.PI);
       /* el pequeño lleva un globo del color del viaje */
       HIJO = hijo;   /* v52.3 · su globo es el que le da a Mevi en la llegada */
       if (hijo && hijo.B.LeftHand) { const gb = new T.Group(); hijo.raiz.add(gb); const gm = mm(tm.daGlobo ? tm.globo : (tm.guirnalda.find(c => c !== tm.globo && c !== 0xffffff) || 0xffd23a)); const gl = esf(.17, gm, 0, 0, 0, gb, 16);   /* v50.8 · distinto del globo del operador/Mevi: un globo por personaje */ gl.scale.set(1, 1.18, 1); hijo.globo = { g: gb, f: new T.Vector3(), h: new T.Vector3(), libre: false, hilo: new T.Line(geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), new T.LineBasicMaterial({ color: 0xffffff })) }; mats.push(hijo.globo.hilo.material); hijo.raiz.add(hijo.globo.hilo); if (tm.daGlobo) G.userData.hijo = hijo; }
       if (papa && papa.B.RightHand) { papa.raiz.updateMatrixWorld(true); const ws = papa.B.RightHand.getWorldScale(new T.Vector3()); const mov = caja(.075, .14, .012, mm(0x1a1a22), 0, 0, 0, papa.B.RightHand); mov.scale.setScalar(1 / Math.max(1e-4, ws.x)); papa.movil = mov; }
-      if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.golf) { OP = persona(R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], haciaVia + s * .55); vistePolo(OP, R0.logo); gorra(OP, R0.iso); preparaOP(R0); if (window.ORDEBUG) window.ESTOP = OP; } }
+      if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.fam[3] || R0.golf) { const enc = !!R0.fam[3]; OP = persona(enc ? R0.fam[3] : R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { if (!enc) OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], miraCam(PL.operador[0], PL.operador[1])); if (enc) visteEncargado(OP, R0.logo, R0.iso); else { vistePolo(OP, R0.logo); gorra(OP, R0.iso); } preparaOP(R0); if (tm.opLuz) OP.raiz.traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.multiplyScalar(tm.opLuz); });   /* v53.19 · P8 · estación a contraluz (HOLIDAY WORLD): el operador se aclara para que se lea */ if (window.ORDEBUG) { window.ESTOP = OP; window.ESTGENTE = GENTE; } } }
       Promise.all([logoViaje(raiz, tm.logo), Promise.resolve(R0.logo)]).then(([lv, lo]) => { if (!estado.fin) pintaArco(lv, lo); });
       listo = true; }).catch(e => { console.warn('OnRide estación', e); listo = true; });
     setTimeout(() => { listo = true; }, 9000);
@@ -662,11 +713,11 @@
       if (n === 'operador') {
         if (fase === 'pre') { if (tf < 2.6) { o.saluda = tf > .5 && tf < 2.4 ? 1 : 0; ver = cam; vk = 1; } else if (tf < 5.2) { o.boton = tf > 3.6 ? 1 : .2; ver = info.consola; vk = .8; } else if (tf < PRE - .5) { o.ok = 1; ver = info.sem; vk = 1; } else { o.da = 1; ver = cam; vk = .7; } }
         else if (fase === 'sale') { o.saluda = tf < 4 ? 1 : 0; ver = cam; vk = .8; }
-        else if (fase === 'llega') { o.saluda = AY.on ? 0 : 1; ver = AY.on && AY.ver ? AY.ver : cam; vk = 1; }
+        else if (fase === 'llega') { const espera = AY.on && AY.plan && AY.u < AY.plan.uOp0 - .2; o.saluda = !AY.on || espera ? 1 : 0; ver = AY.on && AY.ver && !espera ? AY.ver : cam; vk = 1; }   /* v53.5 · mientras el vehículo llega, el operador saluda de cara a él y solo después va a recibir a Mevi */
         else if (fase === 'fin') { const lib = !AY.on || AY.libre; o.aplaude = lib && (tf % 6) < 3 ? 1 : 0; o.saluda = lib && (tf % 6) >= 3 ? 1 : 0; ver = !lib && AY.ver ? AY.ver : cam; vk = 1; }
         else { ver = info.consola; vk = .5; }
       } else {
-        const ord = { mama: 0, hijo: 1, abuela: 2, abuelo: 3, papa: 4 }[n] || 0, fase2 = (tf + ord * .7) % 7;
+        const ord = { mama: 0, hijo: 1, abuela: 2, abuelo: 3, papa: 4 }[n] || p.ext || 0, fase2 = (tf + ord * .7) % 7;
         if (fase === 'pre') { if (tf < 1) p.yaMiro = 0;
           if (tf < 3) { if (n === 'mama' || n === 'hijo') o.saluda = tf > .4 + ord * .3 ? 1 : 0; else if (n === 'abuelo') { o.senala = 1; p.objetivo = info.via; } ver = cam; vk = 1; }
           else if (n === 'abuelo' && tf < 3.2 + dt && p.ac.mira && !p.yaMiro) { p.yaMiro = 1; p.vuelta = p.ac.mira.getClip().duration; }
@@ -683,6 +734,13 @@
       const sal = (p.w.vitorea || 0) * Math.abs(Math.sin(p.t * 7 + sd)) * .09 + (p.w.cuenta || 0) * Math.max(0, Math.sin(p.t * 6.3 + sd)) * .03; p.raiz.position.y = sal; }
 
     /* fotograma: tt = tiempo global, info = fase y puntos de interés */
+    /* v53.19 · rendimiento: las mallas de la gente van con frustumCulled = false (se animan a mano), así que se pintaban aunque quedaran a la espalda del visor (hasta 15 000 triángulos cada una).
+       Aquí se ocultan (solo el dibujo; la animación sigue) las que están fuera del cono de visión (en pantalla) o, dentro de las gafas, tras el plano de los ojos (no se conoce el campo de cada ojo: ese plano nunca falla). */
+    const frG = new T.Frustum(), pmG = new T.Matrix4(), spG = new T.Sphere(), fwG = new T.Vector3(), eyG = new T.Vector3(), ppG = new T.Vector3(); let cuG = 0;
+    function recortaGente() { const cm = op.cam; if (!cm || !cm.matrixWorld || !cm.projectionMatrix || ++cuG < 4) return; const xr = !!(op.R && op.R.xr && op.R.xr.isPresenting);
+      if (xr) { fwG.set(0, 0, -1).transformDirection(cm.matrixWorld); eyG.setFromMatrixPosition(cm.matrixWorld); } else { pmG.multiplyMatrices(cm.projectionMatrix, cm.matrixWorldInverse); frG.setFromProjectionMatrix(pmG); }
+      for (let i = 0; i < GENTE.length; i++) { const p = GENTE[i]; if (!p) continue; p.raiz.getWorldPosition(ppG); ppG.y += p.alto * .5; const r = p.alto * .75 + .3;
+        p.mdl.visible = xr ? ppG.sub(eyG).dot(fwG) > -r : frG.intersectsSphere(spG.set(ppG, r)); } }
     const cam0 = new T.Vector3(), mInv = new T.Matrix4(), semW = new T.Vector3(), conW = new T.Vector3(), viaW = new T.Vector3();
     let iniciado = false, colocado = false;
     /* lo que ya hay en el andén de cada viaje (topos, barriles, loros…): la gente y la consola buscan un hueco libre cerca de su sitio */
@@ -695,8 +753,8 @@
       const zs = [0, .35, -.35, .7, -.7, 1.05, -1.05, 1.4, -1.4], ds = [0, .3, -.3, .6];
       FAM.forEach(p => { if (!p) return; const q = p.raiz.position, d = Math.abs(q.x), z = q.z, enCola = d > d1 - .1; mueve(p, d, z, zs, enCola ? [0] : ds, .22); });
       /* la consola y el operador se mueven juntos a lo largo del andén */
-      for (const dz of [0, -.5, .5, -1, 1, -1.5, 1.5, -2]) { if (performance.now() - t0 > 400) break; const zc = PL.consola[1] + dz; if (!ocupado(PL.consola[0], zc, .42) && !ocupado(PL.operador[0], zc - .05, .22)) { con.position.z = zc; if (OP) pon(OP, PL.operador[0], zc - .05, OP.raiz.rotation.y); PL.consola[1] = zc; break; } }
-      if (window.ORDEBUG) console.log('EST huecos', objs.length, Math.round(performance.now() - t0) + ' ms'); }
+      for (const dz of [0, -.5, .5, -1, 1, -1.5, 1.5, -2]) { if (performance.now() - t0 > 400) break; const zc = PL.consola[1] + dz; if (!ocupado(PL.consola[0], zc, .42) && !ocupado(PL.operador[0], zc + OPDZ, .24) && !ocupado(PL.operador[0] - .3, zc + OPDZ, .24)) { con.position.z = zc; if (OP) pon(OP, PL.operador[0], zc + OPDZ, miraCam(PL.operador[0], zc + OPDZ)); PL.consola[1] = zc; PL.operador[1] = zc + OPDZ; break; } }
+      }
     /* v47.9 · menos llamadas de dibujo: dentro de cada grupo, las piezas fijas de matcap opaco con el mismo color se funden en una sola malla
        (barandillas, postes, consola, semáforo, arco, hojas de las puertas…). Lo que se mueve sigue moviéndose: se funde dentro de su propio grupo. Mismo aspecto. */
     (function fusiona() { const mueve = new Set([campana, banderin].filter(Boolean)), mI = new T.Matrix4(), nM = new T.Matrix3();
@@ -775,7 +833,7 @@
       K.H = {}; piv.traverse(b => { if (b.isBone) K.H[b.name.replace(/^mixamorig:?/, '')] = b; }); K.seat = K.rest.map(r => [r[0], r[0].quaternion.clone(), r[0].position.clone()]);
       E.attach(piv); K.mando = true; AY.mando = K; AY.ges = ''; AY.tg = 0; AY.p0 = piv.position.clone(); K.sv = { p: piv.position.clone(), q: piv.quaternion.clone(), s: piv.scale.clone() }; AY.pm = { raiz: piv };
       const f = new T.Vector3(0, 0, 1).applyQuaternion(piv.quaternion); AY.myaw = Math.atan2(f.x, f.z); AY.mp = trayecto();
-      if (window.ORDEBUG) console.log('EST Mevi toma', AY.p0.toArray().map(v => +v.toFixed(2)), 'camino', AY.mp.L[AY.mp.L.length - 1].toFixed(2)); }
+      }
     function suelta() { const K = AY.mando; if (K) { K.mando = false; if (K.m.piv.parent === E && K.C.parent) { K.C.add(K.m.piv); if (K.sv) { K.m.piv.position.copy(K.sv.p); K.m.piv.quaternion.copy(K.sv.q); K.m.piv.scale.copy(K.sv.s); } } if (K.seat) K.seat.forEach(r => { r[0].quaternion.copy(r[1]); r[0].position.copy(r[2]); }); } if (HIJO && HIJO.globo) HIJO.globo.libre = false; AY.hg = null; AY.mando = null;   /* v52.3 · el globo vuelve a la mano de Héctor */
       AY.mp = null; AY.cph = null; AY.ges = ''; }
     const gest = (n, dt) => { const K = AY.mando; if (!K) return; if (AY.ges !== n) { K.m.gesto(n); AY.ges = n; AY.tg = 0; } else { AY.tg += dt; if (n === 'andar' && AY.tg >= 1) { K.m.gesto('andar'); AY.tg = 0; } } };
@@ -790,7 +848,7 @@
       AY.act = true; AY.K = K; if (!AY.plan) AY.plan = planea(); const pl = AY.plan, sd = (u - pl.uOp0) * V_OP, q = alo(pl.pts, pl.L, sd), mov = u > pl.uOp0 && sd < pl.L[pl.L.length - 1] - .02, { uL, uG0, uG1 } = tiempos();
       AY.libre = u > uG1 + .3; AY.uL = uL; AY.uG0 = uG0; AY.uG1 = uG1; AY.da = u > uG0 - 1.7 && u < uG0 + 1;   /* Héctor tiende el globo */
       OP.raiz.position.copy(P(q.d, 0, q.z));
-      const Tp = P(pl.T[0], 0, pl.T[1]), mv = AY.mando && AY.mp ? OP.raiz.position : null; let yT = mov ? q.hd : pl.yawQ;
+      const Tp = P(pl.T[0], 0, pl.T[1]), mv = AY.mando && AY.mp ? OP.raiz.position : null; let yT = mov ? q.hd : (u < pl.uOp0 ? miraCam(q.d, q.z) : pl.yawQ);
       if (!mov && AY.mando) { const mp = K.m.piv.position; if (u > uG0 - .3 && u < uG1 + .6) yT = Math.atan2(mp.x - OP.raiz.position.x, mp.z - OP.raiz.position.z); else if (AY.libre) yT = Math.atan2(-OP.raiz.position.x, -OP.raiz.position.z + .0); }
       OP.raiz.rotation.y = yawA(OP.raiz.rotation.y, yT, 1 - Math.exp(-(mov ? 14 : 7) * dt)); OP.yaw = OP.raiz.rotation.y;
       AY.wk += ((mov ? 1 : 0) - AY.wk) * (1 - Math.exp(-9 * dt)); if (OP.ac.anda) OP.ac.anda.setEffectiveWeight(AY.wk);
@@ -834,7 +892,7 @@
           const h = k < T0 ? -1 : k < T0 + CTA[1] ? 0 : k < T0 + CTA[2] ? 1 : 2;   /* golpe 3 · 2 · 1 */
           if (h < 0) { ponLuz(-1); pintaPanel(tx.prox, quedan > 0 ? String(quedan) : '', '#ffd23f'); pintaPant('ONRIDE LAB', k < 3.6 ? 'OK' : '» ' + quedan, '#39ff8a'); }
           else { ponLuz(h < 2 ? 0 : 1); pintaPanel(h < 2 ? tx.prep : tx.listos, String(3 - h), h < 2 ? '#ff4a3a' : '#ffb21a'); pintaPant('ONRIDE LAB', String(3 - h), h < 2 ? '#ff4a3a' : '#ffb21a'); }
-          if (h !== ultCuenta) { if (h < 0) fxSal = false; else if (h === 0) { fxSal = SN ? SN.salida() : false; if (window.ORDEBUG) console.log('EST cuenta', fxSal); } if (h >= 0 && SN && !fxSal) SN.pita(h < 2 ? 0 : 1); ultCuenta = h; }
+          if (h !== ultCuenta) { if (h < 0) fxSal = false; else if (h === 0) { fxSal = SN ? SN.salida() : false; } if (h >= 0 && SN && !fxSal) SN.pita(h < 2 ? 0 : 1); ultCuenta = h; }
           /* v52.37 · sin «ding dong» de timbre (Josep 13-12) */
           ponPuertas(false, dtA); ponSalida(false, dtA); }
         else if (fase === 'sale') { if (ent && SN) { if (!fxSal) SN.pita(2); fxSal = false; SN.aplauso(.45, 2.2); } ponLuz(tFase < 2.5 ? 2 : tFase < 5 && Math.floor(tFase * 3) % 2 ? 2 : -1); pintaPanel(tFase < 4 ? tx.ya : tx.viaje, '', tFase < 4 ? '#3aff6a' : '#ffd23f'); pintaPant('ONRIDE LAB', '• • •', '#39ff8a');
@@ -859,13 +917,14 @@
         ayudaPre(dtA, info);
         GENTE.forEach(p => { if (!p) return; p.t += dtA; p.tEst += dtA; p.rest.forEach(r => r[0].quaternion.copy(r[1])); if (p.hip) p.B.Hips.position.copy(p.hip);
           if (p.mixer) { const m = p.ac.mira; if (m) { const va = p.vuelta && p.vuelta > 0; if (va) { m.paused = false; p.vuelta -= dtA; if (p.vuelta <= 0) { m.paused = true; m.time = 0; } } } p.mixer.update(dtA); }
+          if (p.esEnc && (p.calib = (p.calib || 0) + 1) < 6 && p.calib > 1) { p.raiz.updateMatrixWorld(true); plantaPies(p); }   /* v53.5 · P7 · el encargado se planta con la pose real (mixer incluido) */
           p.raiz.updateMatrixWorld(true); coreo(p, dtA, tG, inf); brazos(p, dtA); mira(p, p.ver, p.vk);
           if (p.B.Spine1 && !(p.vuelta > 0)) { gira(p.B.Spine1, cuerpo(p, 1, 0, 0, V2), .025 * Math.sin(p.t * 2.1 + p.seed)); gira(p.B.Spine, cuerpo(p, 0, 0, 1, V2), .035 * Math.sin(p.t * .55 + p.seed)); }
           if (p.globo) { const gl = p.globo, h = p.B.LeftHand.getWorldPosition(V1); const loc = p.raiz.worldToLocal(h.clone()); gl.h.copy(loc); gl.f.set(loc.x + Math.sin(p.t * 1.3) * .06, loc.y + 1.2 + Math.sin(p.t * 1.9) * .03,   /* por encima de las cabezas: desde un asiento bajo tapaba la cara de la familia */ loc.z + Math.cos(p.t * 1.1) * .05);
             if (!gl.libre) { gl.g.position.copy(gl.f);   /* v52.3 · libre: lo lleva la llegada (de su mano a la de Mevi) */
               const pa2 = gl.hilo.geometry.attributes.position; pa2.setXYZ(0, loc.x, loc.y, loc.z); pa2.setXYZ(1, gl.g.position.x, gl.g.position.y - .2, gl.g.position.z); pa2.needsUpdate = true; } }
           if (p.movil) { p.movil.visible = (p.w.foto || 0) > .3; if ((p.w.foto || 0) > .8 && Math.random() < dtA * (fase === 'sale' && tFase < 2 ? 5 : .5)) flash(E.worldToLocal(p.movil.getWorldPosition(new T.Vector3()))); } });
-        ayudaPost(dtA);
+        ayudaPost(dtA); recortaGente();
       },
       quita() { estado.fin = true; try { suelta(); } catch (e) {} if (SN) SN.para(); ['pointerdown', 'keydown', 'touchend'].forEach(e => removeEventListener(e, despierta, { capture: true })); W.remove(G); geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(t => { try { t.dispose(); } catch (e) {} }); }
     };
@@ -877,13 +936,14 @@
     const T = THREE, tm = TEMA[id], ic = M.ctrl, espera = (ORMUNDOS[id] && ORMUNDOS[id].CFG && ORMUNDOS[id].CFG.espera != null) ? +ORMUNDOS[id].CFG.espera : (tm.espera || 0);
     let W = nuevos.find(o => o.matrixAutoUpdate === false) || null, EST = null, k = 0, pre = true, pausa = false, yaw = 0, fin = false, err = false, pegado = false;
     const ctrl = new EventTarget();
+    let soltar = false; setTimeout(() => { soltar = true; }, 14000);   /* reserva: nunca se retiene la carga más de 14 s */
     /* v50.9 · 'ended' espera a que acabe la secuencia de llegada (Mevi baja, el operador le da el globo): el botón «otra vez» y el crédito la tapaban a los 0,3 s */
     let retiene = false, tRet = 0, tmRet = 0;   /* v52.0 · tmRet: temporizador de reserva por si el anfitrión deja de llamar a avanza tras el 'ended' nativo */
     ['error', 'canplay', 'playing', 'play', 'pause', 'timeupdate'].forEach(ev => ic.addEventListener(ev, () => ctrl.dispatchEvent(new Event(ev))));
     ic.addEventListener('ended', () => { if (EST && !err && !pre) { retiene = true; tRet = 0; clearTimeout(tmRet); tmRet = setTimeout(() => { if (retiene && !fin) { retiene = false; ctrl.dispatchEvent(new Event('ended')); } }, 26500); } else ctrl.dispatchEvent(new Event('ended')); });
     const relevo = () => { pre = false; if (EST) EST.fase('sale'); if (!pausa && ic.paused) ic.play(); };
     Object.defineProperties(ctrl, {
-      paused: { get: () => pre ? pausa : ic.paused }, ended: { get: () => !pre && ic.ended && !retiene }, duration: { get: () => ic.duration }, readyState: { get: () => ic.readyState },
+      paused: { get: () => pre ? pausa : ic.paused }, ended: { get: () => !pre && ic.ended && !retiene }, duration: { get: () => ic.duration }, readyState: { get: () => { const r = ic.readyState; return r >= 4 && pre && !err && !fin && !soltar && (!EST || !EST.listo) ? 3 : r; } },   /* v53.19 · P8 · la cubierta de carga del anfitrión no se quita hasta que la estación (y el operador) existen: CYBERTRIP declara readyState 4 al instante y se veía una estación vacía los primeros segundos */
       currentTime: { get: () => pre ? 0 : ic.currentTime, set: v => { retiene = false; clearTimeout(tmRet); if (v <= .05) { pre = !err; k = 0; ic.currentTime = 0; if (pre) { ic.pause(); if (EST) EST.fase('pre'); } } else { const eraPre = pre; pre = false; ic.currentTime = v; if (EST) EST.fase('fuera'); if (eraPre && !pausa && ic.paused) ic.play(); } } }   /* v47 · saltar fuera de la pre-estación deja el viaje andando (antes se quedaba en pausa) */
     });
     ctrl.play = () => { pausa = false; if (EST) EST.pausa(false); if (!pre || k >= PRE - espera) return ic.play(); return Promise.resolve(); };
