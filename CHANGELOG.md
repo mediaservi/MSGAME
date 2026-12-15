@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.54
+- MEVILAND (BETA) · Mevi algo menos grande (+10 % en vez de +20 %) para que no se recorte en los bordes.
+
 ## v53.53
 - MEVILAND (BETA) · pase de arte: lavandería cósmica (espuma, pompas, botes de detergente, luz del tambor), nevera con carámbanos, rayo de luz y niebla fría, montaña con planeta anillado, noria iluminada y guirnaldas, y Mevi un 20 % más grande.
 
