@@ -1843,7 +1843,7 @@
       tz = tz0;
     if (def && def.id === "pueblo") {
       const pr = P.proy(tx0, tz0, c.s),
-        lim = P.mitad + 2.1;
+        lim = P.mitad + 1.0;
       if (Math.abs(pr.d) > lim) {
         const q = P.mundo(pr.s, pr.d > 0 ? lim : -lim);
         tx = q.x;
