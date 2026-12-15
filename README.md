@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.50 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.51 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.50)
-- VULKAN (BETA) · v53.50: la cámara ya no se teletransporta en el empalme interior→exterior (s≈1243,5: salto de 1,86 m y 15° absorbido en 8 m, `JOIN`) y los botes en gafas/confort bajan (`SOFTK.botes` .35 → .2). Sin medir con gafas.
+## Cambios de la versión actual (v53.51)
+- VULKAN (BETA) · v53.51: la cámara ya no se teletransporta en el empalme interior→exterior (s≈1243,5: salto de 1,86 m y 15° absorbido en 8 m, `JOIN`) y los botes en gafas/confort bajan (`SOFTK.botes` .35 → .2). Sin medir con gafas.
 - VULKAN (BETA) · v53.49: docs y comentarios al día con los valores reales (giro real ≈28°/≈14°, g con dos cálculos, entradas anteriores marcadas «histórico»), unidades de `DON.kurv` (yaw·V, rad/s) aclaradas, lava del domo menos saturada (1,45 → 1,2) y costra más oscura.
 - VULKAN (BETA) · núcleo de lava delante de la vía: domo de magma de perfil irregular (radio base 8 m, máximo 9,8 m en los vértices y 10,2 m con la costra) en (3, −89), a ≈30° del rumbo en s 680–715 (hasta ≈80° al final de la mirada) y con un mínimo global de 8,5 m al eje de la vía contando el borde máximo (en s≈515, `prueba_ruta.py`); la cámara gira hacia él en s 676–728 (rampa de 24 m; topes de giro 60° pantalla y 23° gafas/confort; giro real medido sobre ruta.json ≈28° y ≈14°, sin solape con salto 636–661, botes 661–674 ni derrumbe 730,5). Cifras de aceleración vertical con modo suave (gafas o `?confort=1`): botes ≈1,3–1,9 g y salto ≈1,1 g (ventana 0,1 s; dos cálculos distintos); en pantalla normal botes ≈3,7 g y salto ≈2,2 g (sin medir con gafas). Sin cambios de audio.
 - HOLIDAY WORLD (BETA) · dragón, lote 8: rótulo un 16 % mayor con la ciudad siguiente en todas, velas de los juncos como conos, menos carteles rojos y taxis más grandes en Nueva York, rótulo reescrito en funciones legibles y verificador que también comprueba las 9 ciudades y sus textos es/en/ca.
