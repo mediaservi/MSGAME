@@ -71,7 +71,7 @@ function sinAvance(anims) { (anims || []).forEach(c => { if (!/^(and|walk|run|sn
 function cargaTodo(prog) {
   return new Promise(ok => conMeshopt(() => {
     const L = new T.GLTFLoader(); L.setMeshoptDecoder(window.MeshoptDecoder);
-    const todo = LISTA.map(n => [n, PK + n + '.glb?v=18.41']).concat([['mevi', '../packs/comun/mevi/mevi.glb?v=18.37'], ['farol', '../packs/modelos/a3D-farol.glb?v=18.42'], ['corona', '../packs/modelos/a3D-corona.glb?v=18.42']]);
+    const todo = LISTA.map(n => [n, PK + n + '.glb?v=18.41']).concat([['mevi', '../packs/comun/mevi/mevi.glb?v=18.37'], ['lavadora', '../packs/modelos/meviland-lavadora.glb?v=53.56'], ['nevera', '../packs/modelos/meviland-nevera.glb?v=53.56'], ['estrella3d', '../packs/modelos/meviland-estrella3d.glb?v=53.56'], ['farol', '../packs/modelos/a3D-farol.glb?v=18.42'], ['corona', '../packs/modelos/a3D-corona.glb?v=18.42']]);
     let n = 0;
     todo.forEach(([k, u]) => L.load(u, g => { g.scene.traverse(o => { if (o.isMesh) { if (o.geometry) o.geometry.userData.mod = true; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; const m = o.material; if (m && m.map) m.map.anisotropy = 4; } }); sinAvance(g.animations); MOD[k] = g; n++; prog(n / todo.length); if (n === todo.length) ok(); }, undefined, () => { n++; prog(n / todo.length); if (n === todo.length) ok(); }));
   }));

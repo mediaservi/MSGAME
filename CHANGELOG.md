@@ -1,5 +1,17 @@
 # MSGAME · historial de cambios
 
+## v53.60
+- VULKAN (BETA) · v53.60 · norma de calidad Blender: el domo de lava pasa de 40×16 a 96×40 con tres octavas de ruido y UV equidistantes (sin vetas estiradas), la costra y los 7 bloques ganan relieve (icosaedros subdivididos, anillo 16×64), normales suaves y color por vértice (roca oscura, grietas incandescentes y resplandor hacia el domo). ≈13 k triángulos en 2 mallas (antes ≈2 k). Sin medir fps en gafas.
+
+## v53.59
+- MEVILAND (BETA) · norma de calidad Blender: lavadora (ojo de buey abierto, tambor perforado, mandos), interior de la nevera (baldas de cristal, cajones, botellas, carámbanos) y estrellas 3D de la montaña, modelados con bpy (`fuentes/meviland-modelos/`); calcetines mayores y bloques de hielo con más contraste.
+
+## v53.58
+- Voz de Mevi (BETA): 7 frases regrabadas y elegidas por Josep — es 03 EK CHUAH, 08 ZOMBIELAND, 09 ALPINE; ca 09 ALPINE, 10 CITY RUNNER, 15 MADMINE («Endinsa't a la mina, amb compte!», con subtítulo catalán nuevo) y 19 HOLIDAY WORLD. Sustituidos 7 mp3 y sus duraciones; las otras 44 frases no se tocan.
+
+## v53.56
+- HOLIDAY WORLD (BETA) · la zona del dragón se llama siempre `SN.zona(za.id)` (regla HW-14); el mapeo dragón→música de fuegos vive dentro de `SN.zona`. Sin cambios audibles.
+
 ## v53.55
 - MEVILAND (BETA) · estrellas de la montaña un 40 % mayores con halo, Mevi más hacia dentro de la pantalla y cueva de cristales con charcos de luz de colores.
 
