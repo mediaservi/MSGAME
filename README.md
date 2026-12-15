@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.61 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.62 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.61)
+## Cambios de la versión actual (v53.62)
+- DUSTY RUN (BETA) · v53.62: contacto con rivales y cámara del pueblo centrada.
 - DUSTY RUN (BETA) · v53.61: pase 6 (cámara sin entrar en casas, ~130 llamadas de dibujo, pinos y montaña más finos, polvo y HUD).
 - DUSTY RUN (BETA) · v53.60: rehecho con modelos de Blender con LOD (pinos, robles, casas, objetos, espectadores), control nuevo, mando completo y podio.
 - MEVILAND (BETA) · estrellas de la montaña un 40 % mayores con halo, Mevi más hacia dentro de la pantalla y cueva de cristales con charcos de luz de colores.

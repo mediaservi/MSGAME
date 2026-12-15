@@ -1775,6 +1775,7 @@
         r.ev.length = 0;
         J.paso(q, corre && !q.fin ? J.piloto(q, P, O, def, cl(r.niv + cl((c.s - q.s) / 140, -0.12, 0.12), 0.5, 0.95)) : { steer: 0, gas: 0, brake: true }, P, def, r.O, 1 / 60, r.ev);
       }
+      if (S.fase === "carrera" && c.t > 0) contactoRivales();
       if (S.fase === "carrera" && c.t > 0) {
         S.tCarrera += 1 / 60;
         if ((S.gf = (S.gf || 0) + 1) % 3 === 0 && S.fRec.length < 11000)
@@ -1868,6 +1869,47 @@
     }
   }
 
+  /* contacto con los rivales: se separan, intercambian velocidad a lo largo de la normal y suena un golpe suave (sin perder puntos) */
+  function contactoRivales() {
+    for (const r of rivales) {
+      const q = r.c;
+      let dx = c.x - q.x,
+        dz = c.z - q.z;
+      const fx = Math.sin(c.hd),
+        fz = Math.cos(c.hd),
+        along = -(dx * fx + dz * fz),
+        lat = -(dx * fz - dz * fx) * -1;
+      const e = Math.hypot(along / 4.3, lat / 1.95);
+      if (e >= 1) continue;
+      const dist = Math.hypot(dx, dz) || 1e-3;
+      dx /= dist;
+      dz /= dist;
+      const prof = (1 - e) * 1.2;
+      c.x += dx * prof * 0.5;
+      c.z += dz * prof * 0.5;
+      q.x -= dx * prof * 0.5;
+      q.z -= dz * prof * 0.5;
+      const vn = (c.vx - q.vx) * dx + (c.vz - q.vz) * dz;
+      if (vn < 0) {
+        const j = -vn * 0.55,
+          imp = (k, sg) => {
+            const sn = Math.sin(k.hd),
+              cs = Math.cos(k.hd);
+            k.vf = (k.vf || 0) + sg * j * (dx * sn + dz * cs);
+            k.vr = (k.vr || 0) + sg * j * (-dx * cs + dz * sn);
+          };
+        imp(c, 1);
+        imp(q, -1);
+        c.vf *= 0.99;
+        if (-vn > 2.2 && (S.tContacto || 0) < S.tCarrera - 0.6) {
+          S.tContacto = S.tCarrera;
+          shake = Math.max(shake, Math.min(0.5, -vn * 0.06));
+          una("choque", Math.min(0.45, -vn * 0.05), 1.3 + Math.random() * 0.3);
+          IN.vib = 0.5;
+        }
+      }
+    }
+  }
   function procesaEventos() {
     for (const e of ev) {
       if (e.t === "choque") {
@@ -1996,7 +2038,7 @@
           ddz = q.z - c.z,
           along = ddx * Math.sin(c.hd) + ddz * Math.cos(c.hd),
           lat = ddx * Math.cos(c.hd) - ddz * Math.sin(c.hd);
-        solapa = Math.hypot(along / 4.6, lat / 2.2) < 1;
+        solapa = Math.hypot(along / 4.6, lat / 2.2) < 0.5;
       }
       const dc = cam ? Math.hypot(q.x - cam.position.x, q.z - cam.position.z) : 99;
       r.g.visible = !solapa && dc > 5.5;

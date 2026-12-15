@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.62
+- DUSTY RUN (BETA) · contacto con rivales: los coches se empujan y se separan (golpe suave, sin perder puntos) y el rival solo se oculta si se solapa del todo; cámara del pueblo centrada en la calle
+
 ## v53.61
 - DUSTY RUN (BETA) · pase 6 tras la ronda 6: la cámara ya no entra en las casas del pueblo; coche del jugador fusionado (llamadas de dibujo ~290→~130, dentro del límite de Quest 3); pinos con textura 2048 y alfa a cobertura; estratos y relieve en el acantilado de la montaña; rocas de obstáculo oscuras y con volumen; muretes asentados en una zanja; polvo más visible y estable a pocos fps; rayos de sol suaves; HUD más opaco y botón de pausa con borde dorado; aviso en consola si un .glb no carga; rivales ocultos antes de tapar la cámara; sin récord con 0 puntos
 
