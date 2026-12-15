@@ -1,9 +1,13 @@
 # MSGAME · historial de cambios
 
+## v53.68
+- VULKAN (BETA) · ronda 12: rocas de lava y cimientos suavizados (SphereGeometry indexada), culling del domo/costra, SOFTK.sala, viñeta bal*3, cifras (≈26 k tri).
+
 ## v53.67
-- VULKAN (BETA) · ronda 11: domo/costra suavizados (≈19 k tri), fragmento flotante de la cueva quitado, postes de antorcha hundidos, confort VR (zf, DON.bal/cab en la viñeta), g como estimaciones, prueba_luau segura, reglas VK-F14–F18.
+- VULKAN (BETA) · ronda 11: domo/costra suavizados (≈26 k tri), fragmento flotante de la cueva quitado, postes de antorcha hundidos, confort VR (zf, DON.bal/cab en la viñeta), g como estimaciones, prueba_luau segura, reglas VK-F14–F18.
 
 ## v53.66
+- VULKAN (BETA) · (agrupado con v53.67–68: ver arriba).
 - HOLIDAY WORLD (BETA): montes de Hong Kong, Río y Tokio rehechos en Blender (terreno suave con relieve); los 41 GLB se cargan tras empezar el viaje (arranque más rápido) y, si falta alguno, se usa el dibujo antiguo completo; correas doradas atan la olla al dragón; `M.dragonListo()`.
 
 ## v53.65
