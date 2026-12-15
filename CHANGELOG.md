@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.47
+- HOLIDAY WORLD (BETA) · dragón, lote 10 (calidad de código y pruebas): efectos por ciudad en una tabla `FXC`, textos unificados en `TXT` (es/en/ca), líneas largas partidas, empalme del bundle por script (`empalma-dragon.py`), verificador ampliado y nueva prueba de vuelo completo en navegador (`prueba-dragon.cjs`: 9 ciudades en orden, ≤150 llamadas de dibujo, sin errores), Fuente Mágica de Barcelona más visible. Sin cambios de aspecto. Solo beta.
+
 ## v53.46
 - HOLIDAY WORLD (BETA) · dragón, lote 9: rótulo de 3 líneas (título 64 px, subtítulo 46 px, línea dorada 60 px con campanadas ♪ n/N y «→ ciudad siguiente»), despedida en Barcelona («Gracias por volar con nosotros» es/en/ca), velas de los juncos de Hong Kong más oscuras con farol, carteles de Shibuya más pequeños, taxis con cabina y luz, textos en tabla (NCAMP/TCAMP) y `ocultaLejanas`/`lineaExtra` fuera de z.ani, verificador ampliado. Solo beta.
 
