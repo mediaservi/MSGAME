@@ -38,6 +38,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
         if ((m = /^r([\d.]+)$/.exec(t0))) { t = +m[1]; await pg.evaluate(() => { V.ctrl.currentTime = 0; }); await avanza(Math.max(0, t - .1)); }
         else if ((m = /^h(\d*)$/.exec(t0))) { const n = +(m[1] || 0); await pg.evaluate(n => { M.irHall([0, 1, 2, 3, 4, 5].slice(0, n)); V.ctrl.play(); }, n); await avanza(4); }
         else if ((m = /^w(\d+)@([\d.]+)$/.exec(t0))) { await pg.evaluate(k => { M.irHall([]); V.ctrl.play(); M.elige(+k); for (let g = 0; g < 3000 && M.FASE.m !== 'ruta'; g++) M.avanza(.05, null); }, m[1]); await avanza(+m[2]); }   /* w<k>@<s>: el mundo k, s segundos después de cruzar su puerta */
+        else if ((m = /^d@([\d.]+)$/.exec(t0))) { await pg.evaluate(() => { M.irHall([]); V.ctrl.play(); M.elige(5); for (let g = 0; g < 20000 && !(M.FASE.m === 'libre' && M.FASE.tipo === 'dragon'); g++) M.avanza(.05, null); }); await avanza(+m[1]); }   /* d@<s>: el vuelo del dragón (tras la fiesta 5), s segundos después de empezar (solo en árboles que lo tienen) */
         else if ((m = /^p(\d+)$/.exec(t0))) { await pg.evaluate(k => { M.irHall([]); V.ctrl.play(); M.elige(+k); for (let g = 0; g < 3000 && M.FASE.tipo !== 'lee'; g++) M.avanza(.05, null); }, m[1]); await avanza(2); }   /* p<k>: el pergamino de la fiesta k */
         else throw new Error('punto de holidayworld desconocido: ' + t0);
       } else {
