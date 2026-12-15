@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.52
+- DUSTY RUN (BETA) · rehecho tras la ronda 1 de 8 jueces: física (muro, giro, freno de mano, turbo), tiempos y retos ajustados con datos, fantasma, desbloqueo por estrellas, repetir etapa e intentos, resultados responsivos con etiquetas propias, mandos y teclado, pausa sin foco, movimiento reducido y avisos accesibles, CSP, texturas liberadas, calidad media en táctil, escenario con semilla, pruebas en `borradores/dustyrun-tests/`.
+
 ## v53.51
 - VULKAN (BETA) · v53.51: la cámara ya no se teletransporta en el empalme interior→exterior (s≈1243,5: salto de 1,86 m y 15° absorbido en 8 m, `JOIN`) y los botes en gafas/confort bajan (`SOFTK.botes` .35 → .2). Sin medir con gafas.
 

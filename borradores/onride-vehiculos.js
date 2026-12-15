@@ -23,7 +23,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.43';
+  const VER = '53.52';
   /* v52.35 · ojo: [dy, dz] = cuánto más ALTO (dy) y más ADELANTADO (dz) van los ojos de quien viaja respecto al punto «ojo» del modelo, en m. Norma de OnRide: por defecto 1.ª fila, pegado al timón o la barra y con la vía despejada delante.
      El vehículo entero (piezas y puntos, salvo «ojo») se mueve −dy en y y +dz en z: el capó o el borde delantero tapan menos y el volante queda más cerca. Mevi y los agarres se mueven con él. Vale igual en 1.ª y 2.ª fila. */
   /* radio de las ruedas (m), separación entre la 1.ª y la 2.ª fila en los vehículos que la tienen (fila2, m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
