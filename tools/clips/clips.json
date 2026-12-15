@@ -1,0 +1,347 @@
+{
+ "_": "Manifiesto de clips del monitor (juegos/demo). grabado = versión de la app y huella de las fuentes visuales cuando se grabó; rev = revisión visual del código que vive dentro de index.html (se sube con tools/clips/clips.mjs subir <clave>). Lo rellena tools/clips/clips.mjs sellar.",
+ "clips": {
+  "hit_halloween": {
+   "g": "hit",
+   "sel": {
+    "hhTheme": "halloween"
+   },
+   "fuentes": [],
+   "rev": 1
+  },
+  "hit_zombies": {
+   "g": "hit",
+   "sel": {
+    "hhTheme": "zombies"
+   },
+   "fuentes": [],
+   "rev": 1
+  },
+  "hit_aliens": {
+   "g": "hit",
+   "sel": {
+    "hhTheme": "aliens"
+   },
+   "fuentes": [],
+   "rev": 1
+  },
+  "hit_sports": {
+   "g": "hit",
+   "sel": {
+    "hhTheme": "sports"
+   },
+   "fuentes": [],
+   "rev": 1
+  },
+  "hit_disco": {
+   "g": "hit",
+   "sel": {
+    "hhTheme": "disco"
+   },
+   "fuentes": [],
+   "rev": 1
+  },
+  "shoot_western": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "western"
+   },
+   "fuentes": [
+    "packs/western/**"
+   ],
+   "rev": 1
+  },
+  "shoot_galaxy": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "galaxy"
+   },
+   "fuentes": [],
+   "rev": 1
+  },
+  "shoot_zombieland": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "zombieland"
+   },
+   "fuentes": [
+    "packs/zombieland/**"
+   ],
+   "rev": 1
+  },
+  "shoot_haunted": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "haunted"
+   },
+   "fuentes": [],
+   "rev": 1
+  },
+  "shoot_alpine": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "alpine"
+   },
+   "fuentes": [],
+   "rev": 1
+  },
+  "shoot_warfront": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "warfront"
+   },
+   "fuentes": [
+    "packs/warfront/**"
+   ],
+   "rev": 1
+  },
+  "race_runner": {
+   "g": "race",
+   "sel": {
+    "rcVeh": "runner"
+   },
+   "fuentes": [
+    "packs/racer/**"
+   ],
+   "rev": 1
+  },
+  "race_dirty": {
+   "g": "race",
+   "sel": {
+    "rcVeh": "dirty"
+   },
+   "fuentes": [
+    "packs/modelos/a3D-car-dusty.glb",
+    "borradores/dustyrun*.js"
+   ],
+   "rev": 1
+  },
+  "ballhop": {
+   "g": "hoop",
+   "sel": {
+    "hpMode": "ballhop"
+   },
+   "fuentes": [
+    "packs/ballhop/**"
+   ],
+   "rev": 1
+  },
+  "basket": {
+   "g": "hoop",
+   "sel": {
+    "hpMode": "basket"
+   },
+   "fuentes": [
+    "packs/basket/**",
+    "packs/modelos/a3D-basket.glb"
+   ],
+   "rev": 1
+  },
+  "calle": {
+   "g": "hoop",
+   "sel": {
+    "hpMode": "calle"
+   },
+   "fuentes": [
+    "packs/basket/**"
+   ],
+   "rev": 1
+  },
+  "paint": {
+   "g": "paint",
+   "fuentes": [],
+   "rev": 1
+  },
+  "wheel": {
+   "g": "wheel",
+   "fuentes": [
+    "packs/fortuna/**"
+   ],
+   "rev": 1
+  },
+  "bowl": {
+   "g": "bowl",
+   "fuentes": [
+    "packs/modelos/a3D-bowl.glb"
+   ],
+   "rev": 1
+  },
+  "duck": {
+   "g": "duck",
+   "fuentes": [
+    "packs/patopesca/**",
+    "packs/modelos/a3D-patito*.glb"
+   ],
+   "rev": 1
+  },
+  "walk": {
+   "g": "walk",
+   "fuentes": [
+    "packs/wonderwalk/**",
+    "borradores/wonderwalk.html",
+    "packs/modelos/a3D-castillo.glb"
+   ],
+   "rev": 1
+  },
+  "golf": {
+   "g": "golf",
+   "fuentes": [
+    "packs/krazygolf/**",
+    "borradores/krazygolf*.js",
+    "packs/modelos/a3D-golfer.glb",
+    "packs/modelos/krazygolf-golfista.glb"
+   ],
+   "rev": 1
+  },
+  "osaka": {
+   "g": "osaka",
+   "fuentes": [
+    "packs/shateki/**"
+   ],
+   "rev": 1
+  },
+  "ekchuah": {
+   "g": "ekchuah",
+   "fuentes": [
+    "packs/ekchuah/**",
+    "borradores/ekchuah.html"
+   ],
+   "rev": 1
+  },
+  "diana": {
+   "g": "diana",
+   "fuentes": [
+    "packs/diana/**",
+    "borradores/diana.html"
+   ],
+   "rev": 1
+  },
+  "runas": {
+   "g": "runas",
+   "fuentes": [
+    "borradores/runas.html"
+   ],
+   "rev": 1
+  },
+  "meviland": {
+   "g": "meviland",
+   "fuentes": [
+    "packs/meviland/**",
+    "borradores/meviland*.js",
+    "borradores/meviland.html",
+    "packs/modelos/meviland-*.glb"
+   ],
+   "rev": 1
+  },
+  "traca": {
+   "g": "traca",
+   "fuentes": [
+    "packs/traca/**",
+    "borradores/traca.html"
+   ],
+   "rev": 1
+  },
+  "verdad": {
+   "g": "verdad",
+   "fuentes": [
+    "packs/verdad/**",
+    "borradores/verdad.html"
+   ],
+   "rev": 1
+  },
+  "pared": {
+   "g": "pared",
+   "fuentes": [
+    "borradores/pared*",
+    "borradores/pared.html",
+    "packs/modelos/pared-*.glb"
+   ],
+   "rev": 1
+  },
+  "burbujas": {
+   "g": "burbujas",
+   "fuentes": [
+    "borradores/burbujas.html"
+   ],
+   "rev": 1
+  },
+  "onride_volcan": {
+   "g": "onride",
+   "espera": 70,
+   "viaje": "volcan",
+   "fuentes": [
+    "borradores/onride-volcan.js",
+    "borradores/onride-vulkan-*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js"
+   ],
+   "rev": 1
+  },
+  "onride_madmine": {
+   "g": "onride",
+   "espera": 25,
+   "viaje": "madmine",
+   "fuentes": [
+    "borradores/onride-madmine*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js"
+   ],
+   "rev": 1
+  },
+  "onride_wildwaters": {
+   "g": "onride",
+   "espera": 50,
+   "viaje": "wildwaters",
+   "fuentes": [
+    "borradores/onride-wildwaters*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js"
+   ],
+   "rev": 1
+  },
+  "onride_cybertrip": {
+   "g": "onride",
+   "espera": 25,
+   "viaje": "cybertrip",
+   "fuentes": [
+    "borradores/onride-cybertrip*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js"
+   ],
+   "rev": 1
+  },
+  "onride_mevisky": {
+   "g": "onride",
+   "espera": 25,
+   "viaje": "mevisky",
+   "fuentes": [
+    "borradores/onride-mevisky*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js"
+   ],
+   "rev": 1
+  },
+  "onride_holidayworld": {
+   "g": "onride",
+   "espera": 60,
+   "viaje": "holidayworld",
+   "fuentes": [
+    "borradores/onride-holidayworld*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js"
+   ],
+   "rev": 1
+  },
+  "onride_microcoaster": {
+   "g": "onride",
+   "espera": 25,
+   "viaje": "microcoaster",
+   "fuentes": [
+    "borradores/onride-microcoaster*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js"
+   ],
+   "rev": 1
+  }
+ }
+}
