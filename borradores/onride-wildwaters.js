@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.18', ID = 'wildwaters', TAU = Math.PI * 2;
+  const VER = '53.59', ID = 'wildwaters', TAU = Math.PI * 2;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const AG = .92;      /* altura de los ojos sobre el agua cuando la barca flota */
   const VIA = 1.25;    /* altura de los ojos sobre el raíl (convenio de los vehículos) */
@@ -68,7 +68,7 @@
      El labio es una herradura (los lados adelantan BK·b²), por los lados el río cae en cortina libre y por el centro la barca baja una lengua de roca.
      Perfil de la barca: aproximación lenta (CREEP), escalón de 0,7 m (ESC), caída de LF metros (smoothstep: 55° en el centro) y remanso. */
   const CAIDA = { LF: 50, A0: 3, ESC: .5, BK: .024, BMAX: 39, WC: 6.2, WB: 10.5, VMAX: 24, ISL: [-24.5, -30.5, -36, 23.5, 29.5, 35.5],   /* ISL: islotes de roca (b) que parten la cortina */
-    ROC: [[-12.6, 1.7], [-15.3, 2.1], [-18.1, 1.6], [-21, 1.9], [13.4, 2], [16.4, 1.5], [18.9, 2.2], [26.6, 1.6], [-33.2, 1.5]],   /* v53.18 · pasada 9 · rocas que rompen la lámina en el labio: [b, radio en m] */
+    ROC: [[-12.6, 1.7], [-15.3, 2.1], [-18.1, 1.6], [-21, 1.9], [13.4, 2], [16.4, 1.5], [18.9, 2.2], [26.6, 1.6], [-33.2, 1.5]],   /* v53.19 · pasada 9 · rocas que rompen la lámina en el labio: [b, radio en m] */
     /* v53.5 · pasada 7 · LA GARGANTA: a |b| ≈ PI el labio se adelanta hasta EA m: el río se desploma por las dos caras interiores, a los lados de la lengua,
        de modo que la barca baja ENTRE dos muros de agua que nacen por encima de ella. H0-HA: tramo en que cuelga del labio, asomada al vacío */
     PI: 16, EA: 38, LD: 2.2, H0: -.4, HA: 1.5, HV: .8, FRE: 9 };   /* H0-HA: tramo colgado a HV m/s · FRE: frenada del agua al pie (m/s², antes 14: el tirón) · LD: el agua se desploma LD m por delante de la línea lab (allí está el canto de la pared modelada) */
@@ -493,11 +493,11 @@ col*=mix(vec3(.8,.88,1.),vec3(1.),lz);   /* v53.21 · la cara a contraluz, en so
 col=mix(vec3(.08,.36,.36)*1.6+vec3(.5,.9,.7)*vTr*.6,col,vK<.5?smoothstep(.0,.13,fr):vK>2.5?.1+.65*smoothstep(.02,.35,fr):1.);
 col*=uDia;col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);}`;
   /* partículas: cuadros que miran siempre a quien viaja (rocío, niebla de la cascada, humo, destellos) */
-  /* v53.18 · pasada 8 · LA ZAMBULLIDA (auditoría p7: «el impacto en la poza es agua tranquila al instante, sin volumen»). Láminas de agua que se calculan en el sombreador a partir
+  /* v53.19 · pasada 8 · LA ZAMBULLIDA (auditoría p7: «el impacto en la poza es agua tranquila al instante, sin volumen»). Láminas de agua que se calculan en el sombreador a partir
      del segundo desde que la proa toca la poza (uU): cada punto de la lámina es una gota lanzada hace «a» segundos (a = h · u) desde el costado, con la fuerza que tenía el golpe
      cuando salió (I = e^(−2,6 τ)); así suben, se abren, se rompen en hebras por arriba y caen de verdad, sin partículas. aK = (s a lo largo o ángulo, h, tipo: ±1 alas, 2 corona delante).
      Se dibujan en el marco de la barca (x derecha, y arriba, −z proa), al nivel de la poza. 2 llamadas, ≈ 900 triángulos */
-  /* v53.18 · pasada 9 · (auditoría p8: «la base del salpicón es una línea recta y a veces es solo neblina»): el pie de cada lámina sale de una línea que serpentea y se hunde
+  /* v53.19 · pasada 9 · (auditoría p8: «la base del salpicón es una línea recta y a veces es solo neblina»): el pie de cada lámina sale de una línea que serpentea y se hunde
      bajo el agua (ya no hay un canto recto a ras de la poza), y un 4.º tipo, la OLA RADIAL (k = 3): un anillo con cresta de espuma que se abre desde la proa (de 2,4 a 13 m
      en 3 s), sube a 1,3 m y se aplana mientras se aleja; su cresta lleva espuma de encaje y sus faldas son agua verde traslúcida. La misma malla: 0 llamadas más */
   const SPL_V = G_V + `attribute vec3 aK;uniform float uU;uniform float uFz;varying vec2 vQ;varying vec4 vF;varying float vA;varying vec3 vNw;varying vec3 vVw;varying float vK;varying float vDc;
@@ -530,7 +530,7 @@ float cue=smoothstep(.36+brk,.54+brk,bl*.6+st*.28+gr*.22+.16*(1.-h));   /* el cu
 a=min(1.,vA*1.9)*max(cue*.92,heb*.55)*(1.-smoothstep(.7,1.,h+(bl-.5)*.6+(gr-.5)*.25))*smoothstep(0.,.1,s+(gr-.5)*.08)*smoothstep(1.,.86,s+(bl-.5)*.1);   /* borde de arriba y extremos deshilachados */
 esp=clamp(.68+heb*.4+smoothstep(.3,.8,h)*.3+smoothstep(.55,.85,gr)*.4-.25*(1.-cue)+(1.-smoothstep(0.,.2,h))*.5,0.,1.);}   /* espuma blanca en las hebras, la cresta y el pie; en medio, agua verde translúcida */
 vec3 n=normalize(vNw);if(dot(n,vVw)>0.)n=-n;
-if(vK<2.5){float ce=1.-smoothstep(2.,9.,vDc),lz=bl*.5+gr*.3+st2*.2;a*=mix(1.,smoothstep(.5,.6,lz),ce)*smoothstep(.4,1.2,vDc)*smoothstep(.05,.35,abs(dot(n,vVw)));esp=mix(esp,1.,ce*.7);}   /* v53.18 · de cerca la lámina se rasga en jirones (antes un cristal liso con canto recto a pantalla completa) y de canto no deja una raya */
+if(vK<2.5){float ce=1.-smoothstep(2.,9.,vDc),lz=bl*.5+gr*.3+st2*.2;a*=mix(1.,smoothstep(.5,.6,lz),ce)*smoothstep(.4,1.2,vDc)*smoothstep(.05,.35,abs(dot(n,vVw)));esp=mix(esp,1.,ce*.7);}   /* v53.19 · de cerca la lámina se rasga en jirones (antes un cristal liso con canto recto a pantalla completa) y de canto no deja una raya */
 if(a<.012)discard;float dif=.62+.38*max(dot(n,uSol),0.)+.12*n.y,tras=pow(max(dot(vVw,uSol),0.),3.);
 vec3 col=mix(vec3(.6,.9,.88)*1.7+vec3(.3,.7,.55)*tras,vec3(.94,.98,1.)*3.,esp)*dif;
 col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),min(a,.9));}`;
@@ -540,7 +540,7 @@ attribute vec3 aVel;
 #endif
 void main(){vUv=uv;vDat=aDat;vec4 mv=viewMatrix*modelMatrix*vec4(aPos.xyz,1.);
 #ifdef ESTELA
-vec3 vv=(viewMatrix*modelMatrix*vec4(aVel,0.)).xyz;vec2 dv=vv.xy;float lv=length(dv);vec2 di=lv>1e-4?dv/lv:vec2(0.,1.);vec2 q=vec2(-di.y,di.x)*position.x*aPos.w+di*position.y*(aPos.w+lv*.03);   /* v53.18 · gota en movimiento: un trazo corto a lo largo de su velocidad (1/22 s de obturador) */
+vec3 vv=(viewMatrix*modelMatrix*vec4(aVel,0.)).xyz;vec2 dv=vv.xy;float lv=length(dv);vec2 di=lv>1e-4?dv/lv:vec2(0.,1.);vec2 q=vec2(-di.y,di.x)*position.x*aPos.w+di*position.y*(aPos.w+lv*.03);   /* v53.19 · gota en movimiento: un trazo corto a lo largo de su velocidad (1/22 s de obturador) */
 #else
 float c=cos(aDat.w),s=sin(aDat.w);vec2 q=vec2(position.x*c-position.y*s,position.x*s+position.y*c)*aPos.w;
 #endif
@@ -729,7 +729,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
             if (!q.v) { P[j + 3] = 0; D[j + 3] = 0; continue; } const u = q.t / q.d; vivos++; if (aV) { const j3 = i * 3; aV.array[j3] = q.w.x; aV.array[j3 + 1] = q.w.y; aV.array[j3 + 2] = q.w.z; } P[j] = q.p.x; P[j + 1] = q.p.y; P[j + 2] = q.p.z; P[j + 3] = mz(q.r0, q.r1, u); D[j] = q.c[0]; D[j + 1] = q.c[1]; D[j + 2] = q.c[2]; D[j + 3] = op.cerca ? q.a * Math.min(1, u * 3) * (1 - u * u) : q.a * Math.min(1, u * 8) * (1 - u) * (1 - u); }   /* v53.4 · la bruma entra y sale despacio */
           aP.needsUpdate = true; aD.needsUpdate = true; if (aV) { aV.needsUpdate = true; ms.visible = vivos > 0; } else if (GAF) ms.visible = vivos > 0; },   /* gafas: sin llamada de dibujo si no queda ninguna viva */   /* v53.18 · las gotas del chapuzón no cuestan una llamada el resto del viaje */
         limpia() { L.forEach(q => { q.v = 0; }); } }; }
-    const PAR = particulas(1900, false), CHI = particulas(420, true), DRO = particulas(1400, false, { duro: 1 }); const GOR = particulas(720, false, { estela: 1 });   /* v53.18 · pasada 8 · gotas gordas del gran chapuzón, con trazo de movimiento */   /* p7 · DRO: gotas de borde nítido (salpicaduras, columnas, abanicos de proa) */
+    const PAR = particulas(1900, false), CHI = particulas(420, true), DRO = particulas(1400, false, { duro: 1 }); const GOR = particulas(720, false, { estela: 1 });   /* v53.19 · pasada 8 · gotas gordas del gran chapuzón, con trazo de movimiento */   /* p7 · DRO: gotas de borde nítido (salpicaduras, columnas, abanicos de proa) */
     const BLANCO = [2.1, 2.2, 2.3];
     /* un chapuzón: columna de gotas y una nube de rocío. p en coordenadas del mundo */
     function salpica(p, fz, n) { fz = fz || 1; n = n || 14; for (let i = 0; i < n; i++) { const a = Math.random() * TAU, r = Math.random(); v1.set(Math.cos(a) * (1 + r * 2.2) * fz, (3.5 + Math.random() * 4.5) * Math.sqrt(fz), Math.sin(a) * (1 + r * 2.2) * fz);
@@ -743,16 +743,16 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
         F.forEach((q, i) => { p.push(-q[1], q[2], q[0], q[1], q[2], q[0]); if (i) ix.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2 - 1, i * 2 + 1, i * 2); }); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); geos.push(g); m = new T.Mesh(g, mt); G.add(m); }
       m.frustumCulled = false; m.renderOrder = 1; }
     /* el gran salpicón al pie de la cascada: dos muros de agua que se abren en V, la ola de proa que la barca atraviesa, gotas gruesas que llueven y una nube de rocío */
-    /* v53.18 · pasada 8 · el gran salpicón, rehecho: las láminas (alas y corona) las dibuja ZAM; aquí las gotas gordas de borde nítido que salen de sus crestas y llueven sobre la barca
+    /* v53.19 · pasada 8 · el gran salpicón, rehecho: las láminas (alas y corona) las dibuja ZAM; aquí las gotas gordas de borde nítido que salen de sus crestas y llueven sobre la barca
        (antes casi todo salía hacia delante a 0,8 × la velocidad y se veía a 13-40 m, lejos y pequeño), una lluvia que cae delante del visor y la barca atraviesa, y bruma blanda alrededor */
     function splax(pos, fw, sd, vel) { const rn = Math.random, AGUAC = [1.25, 1.75, 1.85], d = (o) => GOR.emite(o), e = (dd, r0, r1, a, g, fr, c) => PAR.emite({ p: v2, w: v1, d: dd, g: g === undefined ? 9.8 : g, r0, r1, c: c || BLANCO, a, fr: fr || 0 });
       for (let i = 0; i < 250; i++) { const lado = i % 2 ? 1 : -1, k = rn(); v2.copy(pos).addScaledVector(fw, 1.6 - rn() * 5.5).addScaledVector(sd, lado * (.8 + rn() * .7)).setY(.25 + rn() * .4); v1.copy(fw).multiplyScalar(vel * (.5 + rn() * .2)).addScaledVector(sd, lado * (2.8 + k * 4.6)); v1.y = 7 + (1 - k) * 6 + rn() * 2; d({ p: v2, w: v1, d: 1.6 + rn() * .9, g: 9.8, r0: .12 + rn() * .12, r1: .2 + rn() * .14, c: i % 4 ? BLANCO : AGUAC, a: .95 }); }   /* la corona de gotas de las alas */
       for (let i = 0; i < 160; i++) { const an = (rn() - .5) * 2.6, r = 1.6 + rn() * 1.2; v2.copy(pos).addScaledVector(fw, 4.6 + Math.cos(an) * r).addScaledVector(sd, Math.sin(an) * r).setY(.3); v1.copy(fw).multiplyScalar(vel * .62 + Math.cos(an) * (2 + rn() * 3)).addScaledVector(sd, Math.sin(an) * (3 + rn() * 3)); v1.y = 9 + rn() * 6 * Math.cos(an * .6); d({ p: v2, w: v1, d: 1.7 + rn() * .9, g: 9.8, r0: .14 + rn() * .14, r1: .24 + rn() * .16, c: i % 3 ? BLANCO : AGUAC, a: .95 }); }   /* la columna de delante */
       for (let i = 0; i < 110; i++) { v2.copy(pos).addScaledVector(fw, 6 + rn() * 9).addScaledVector(sd, (rn() - .5) * 5).setY(3.5 + rn() * 4.5); v1.copy(fw).multiplyScalar(vel * (.2 + rn() * .2)).addScaledVector(sd, (rn() - .5) * 1.5); v1.y = rn() * 2.5; d({ p: v2, w: v1, d: 1.2 + rn() * .7, g: 9.8, r0: .1 + rn() * .1, r1: .16 + rn() * .1, c: AGUAC, a: .9 }); }   /* lluvia que la barca atraviesa */
-      /* v53.18 · pasada 9 · CHORROS: 9 cuerdas de agua (14 gotas en fila sobre la misma trayectoria) que salen disparadas por delante y a los lados y se curvan al caer */
+      /* v53.19 · pasada 9 · CHORROS: 9 cuerdas de agua (14 gotas en fila sobre la misma trayectoria) que salen disparadas por delante y a los lados y se curvan al caer */
       const J3 = V3(0, 0, 0), J4 = V3(0, 0, 0); for (let j = 0; j < 9; j++) { const an = (j / 8 - .5) * 2.7 + (rn() - .5) * .25, vs = 11 + rn() * 5, el = .9 + rn() * .35, r0 = 1.4 + rn() * 1.5; J3.copy(fw).multiplyScalar(Math.cos(an)).addScaledVector(sd, Math.sin(an)); J4.copy(pos).addScaledVector(J3, r0).addScaledVector(fw, 3.2).setY(.2); J3.multiplyScalar(vs * Math.cos(el)).addScaledVector(fw, vel * .45); J3.y = vs * Math.sin(el);
         for (let q = 0; q < 14; q++) { const dt = q * .03; v2.copy(J4).addScaledVector(J3, dt); v2.y -= 4.9 * dt * dt; v1.copy(J3); v1.y -= 9.8 * dt; d({ p: v2, w: v1, d: 1.2 + rn() * .4 - dt, g: 9.8, r0: .17 - q * .006, r1: .24 - q * .007, c: q % 3 ? BLANCO : AGUAC, a: .95 }); } }
-      for (let i = 0; i < 26; i++) { const lado = i % 2 ? 1 : -1; v2.copy(pos).addScaledVector(fw, 2 - rn() * 6).addScaledVector(sd, lado * (2 + rn() * 3)).setY(.6 + rn() * 2); v1.copy(fw).multiplyScalar(vel * .45).addScaledVector(sd, lado * (1 + rn() * 2)); v1.y = 2.5 + rn() * 3; e(1.8 + rn() * 1.2, 1.1 + rn(), 3.2 + rn() * 2, .3, .6, .9); }   /* bruma de las alas (v53.18: menos y más fina: el volumen lo dan las láminas y los chorros, no la niebla) */
+      for (let i = 0; i < 26; i++) { const lado = i % 2 ? 1 : -1; v2.copy(pos).addScaledVector(fw, 2 - rn() * 6).addScaledVector(sd, lado * (2 + rn() * 3)).setY(.6 + rn() * 2); v1.copy(fw).multiplyScalar(vel * .45).addScaledVector(sd, lado * (1 + rn() * 2)); v1.y = 2.5 + rn() * 3; e(1.8 + rn() * 1.2, 1.1 + rn(), 3.2 + rn() * 2, .3, .6, .9); }   /* bruma de las alas (v53.19: menos y más fina: el volumen lo dan las láminas y los chorros, no la niebla) */
       for (let i = 0; i < 18; i++) { v2.copy(pos).addScaledVector(fw, 5 + rn() * 8).addScaledVector(sd, (rn() - .5) * 8).setY(1 + rn() * 4); v1.copy(fw).multiplyScalar(vel * .4).addScaledVector(sd, (rn() - .5) * 2); v1.y = 2 + rn() * 3; e(2.2 + rn() * 1.4, 2 + rn() * 1.5, 6 + rn() * 3, .3, .4, .6); }   /* el polvo de agua de la columna */
       for (let i = 0; i < 24; i++) { v2.copy(pos).addScaledVector(fw, rn() * 16).addScaledVector(sd, (rn() - .5) * 10).setY(.5 + rn() * 3); v1.copy(fw).multiplyScalar(vel * .5).addScaledVector(sd, (rn() - .5) * 2); v1.y = 1 + rn() * 2.5; e(2 + rn() * 1.4, 1.5 + rn() * 1.5, 3.5 + rn() * 2, .22, .4, .5); } }
     /* v53.5 · pasada 7 · LA OLA DE PROA del gran chapuzón: durante 1,3 s el casco abre dos muros de agua que suben a los lados de la proa y viajan con la barca (se ven por delante),
@@ -760,12 +760,12 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     function olaProa(dt, u, pos, fw, sd, vel) { const rn = Math.random, n = Math.round(dt * 240 * Math.max(0, 1 - u / 1.3)), AGUAC = [1.25, 1.75, 1.85];
       for (let i = 0; i < n; i++) { const lado = i % 2 ? 1 : -1, k = rn(), gruesa = i % 3 === 0; v2.copy(pos).addScaledVector(fw, 4.5 + rn() * 5).addScaledVector(sd, lado * (1.2 + rn() * 1.6)).setY(pos.y - AG + .2);
         v1.copy(fw).multiplyScalar(vel * (.9 + .12 * rn())).addScaledVector(sd, lado * (1.8 + k * 5)); v1.y = 7 + (1 - k) * 8 + rn() * 3;
-        PAR.emite({ p: v2, w: v1, d: 1.2 + rn() * .8, g: 9.8, r0: gruesa ? 1 : .35 + rn() * .3, r1: gruesa ? 2.2 + rn() * 1 : 1.1 + rn() * .8, c: i % 4 ? BLANCO : AGUAC, a: gruesa ? .38 : .8, fr: .25 }); } }   /* v53.18 · los copos gruesos, menores y más tenues (leían niebla) */   /* v53.18 · menos bruma blanda: el muro de agua lo dibuja ZAM */
-    /* v53.18 · pasada 8 · ZAM: las láminas del gran chapuzón (alas a los dos costados y corona-columna delante), en una sola malla que dibuja SPL_V a partir de uU.
+        PAR.emite({ p: v2, w: v1, d: 1.2 + rn() * .8, g: 9.8, r0: gruesa ? 1 : .35 + rn() * .3, r1: gruesa ? 2.2 + rn() * 1 : 1.1 + rn() * .8, c: i % 4 ? BLANCO : AGUAC, a: gruesa ? .38 : .8, fr: .25 }); } }   /* v53.19 · los copos gruesos, menores y más tenues (leían niebla) */   /* v53.19 · menos bruma blanda: el muro de agua lo dibuja ZAM */
+    /* v53.19 · pasada 8 · ZAM: las láminas del gran chapuzón (alas a los dos costados y corona-columna delante), en una sola malla que dibuja SPL_V a partir de uU.
        Se coloca cada fotograma en el marco de la barca a la altura de la poza; existe solo de 0 a 2,3 s tras el golpe (fuera de ahí, invisible) */
     const ZAM = (() => { const K = [], idx = []; let nv = 0; const tira_ = (tipo, NS, NH) => { const b = nv; for (let j = 0; j <= NH; j++) for (let i = 0; i <= NS; i++) { K.push(i / NS, j / NH, tipo); nv++; }
         for (let j = 0; j < NH; j++) for (let i = 0; i < NS; i++) { const a = b + j * (NS + 1) + i; idx.push(a, a + 1, a + NS + 1, a + 1, a + NS + 2, a + NS + 1); } };
-      tira_(-1, 16, 14); tira_(1, 16, 14); tira_(2, 28, 14); tira_(3, 48, 5);   /* v53.18 · la ola radial */
+      tira_(-1, 16, 14); tira_(1, 16, 14); tira_(2, 28, 14); tira_(3, 48, 5);   /* v53.19 · la ola radial */
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(nv * 3), 3)); g.setAttribute('aK', new T.Float32BufferAttribute(K, 3)); g.setIndex(idx); geos.push(g);
       const m = mat(SPL_V, SPL_F, { uU: { value: 0 }, uFz: { value: 1 } }, { transparent: true, side: T.DoubleSide, depthWrite: false }), ms = new T.Mesh(g, m); ms.frustumCulled = false; ms.renderOrder = 8; ms.matrixAutoUpdate = false; ms.visible = false; W.add(ms); if (window.ORDEBUG) window.ORWILD_ZAM = ms;
       const fh = V3(0, 0, 0), sh = V3(0, 0, 0), zz = V3(0, 0, 0), UPz = V3(0, 1, 0);
@@ -782,7 +782,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
         fragmentShader: `varying vec2 vU;uniform float uA;uniform float uG;uniform float uR;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 vec2 capa(vec2 uv,float n,float sl){uv*=n;uv.y+=uG*sl;vec2 id=floor(uv),f=fract(uv);float r1=h(id),r2=h(id+7.3);if(r1>.55)return vec2(0.);vec2 c=vec2(.25+.5*r2,.3+.4*h(id+3.1));float rad=.08+.15*r2;vec2 d=(f-c)*vec2(1.,.78);float l=length(d);
 float m=smoothstep(rad,rad*.72,l),hl=smoothstep(rad*.5,0.,length(d-vec2(-.3,.35)*rad)),rim=smoothstep(rad*.5,rad*.95,l)*m;return vec2(m*.16+rim*.34,hl*m);}
-/* v53.18 · pasada 8 · CHORREO: tras el gran chapuzón el agua resbala por el visor en regueros que serpentean y se secan */
+/* v53.19 · pasada 8 · CHORREO: tras el gran chapuzón el agua resbala por el visor en regueros que serpentean y se secan */
 vec2 regu(vec2 u){float c=floor(u.x*17.),r=h(vec2(c,3.1));if(r>.5||uR<.01)return vec2(0.);float x=fract(u.x*17.)-.5+.18*sin(u.y*7.+r*30.+uG*.8),w=.07+.12*h(vec2(c,9.7)),y=fract(u.y*.55+uG*(.18+.3*r)+r*5.);
 float m=smoothstep(w,w*.35,abs(x))*smoothstep(0.,.35,y)*smoothstep(1.,.75,y),hd=smoothstep(w*1.6,0.,length(vec2(x,(y-.97)*3.)));return vec2(m*.22+hd*.3,max(hd,m*.5)*.6);}
 void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+capa(q+9.1,19.,.07)*.7+regu(q)*uR;float b=smoothstep(.0,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(0.,.12,vU.y)*smoothstep(1.,.88,vU.y);gl_FragColor=vec4(mix(vec3(.62,.8,.9),vec3(1.),a.y),(a.x+a.y*.85)*uA*b);}` });
@@ -984,7 +984,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
                 const saw = f > .78 ? (f - .78) / .22 : 1 - f / .78 * .85;   /* cada banco: la repisa arriba (vuela), la cara se retranquea hacia abajo */
                 let dd = LD - .95 + (saw - .55) * vuela * .8 - cuel * 3.4 * Math.pow(hd / ALTO, 1.6) - grieta * (.5 + .3 * saw) + .45 * (vn(arc * .35, y * .3, 619) - .5) + .25 * (vn(arc * 1.3, y * 1.1, 623) - .5);
                 if (r === NY) dd -= .6; dd = Math.max(-1.6, dd);
-                const tono = roc[(est % 4 + 4) % 4], k = .78 + .3 * hs + .12 * (vn(arc * .2, y * .5, 631) - .5), mus = (f > .8 ? .75 : f > .7 ? .3 : 0) * ss(ALTO - 4, ALTO - 12, y) * (.5 + .5 * vn(arc * .3, est, 641)), baja = ss(14, 2, y), moj = .9 - .22 * baja + .08 * ss(ALTO - 10, ALTO - 2, y);   /* v53.18 · pasada 9 · más clara y solo mojada (oscura) abajo, donde lame el agua */
+                const tono = roc[(est % 4 + 4) % 4], k = .78 + .3 * hs + .12 * (vn(arc * .2, y * .5, 631) - .5), mus = (f > .8 ? .75 : f > .7 ? .3 : 0) * ss(ALTO - 4, ALTO - 12, y) * (.5 + .5 * vn(arc * .3, est, 641)), baja = ss(14, 2, y), moj = .9 - .22 * baja + .08 * ss(ALTO - 10, ALTO - 2, y);   /* v53.19 · pasada 9 · más clara y solo mojada (oscura) abajo, donde lame el agua */
                 let c = [tono[0] * k, tono[1] * k, tono[2] * k]; c = c.map((x, j) => mz(x, musgo[j] * (1 + hs * .4), mus)); c = c.map((x, j) => mz(x, liquen[j], baja * .55)); if (grieta) c = c.map(x => x * (1 - .55 * grieta * (f < .8 ? 1 : .4)));
                 pon(dd, y, c.map(x => x * moj)); } });
             for (let c2 = 0; c2 < BS.length - 1; c2++) for (let q = 0; q < NP - 1; q++) { const a_ = base + c2 * NP + q, b_ = a_ + 1, c_ = a_ + NP, d_ = c_ + 1; if (sg > 0) idx.push(a_, b_, c_, b_, d_, c_); else idx.push(a_, c_, b_, b_, c_, d_); } });
@@ -1062,7 +1062,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         /* ¿este triángulo queda dentro del hueco de la gruta? */
         const hueco = (x, z, h, pre) => { const f = CAMPO.de(x, z), i = f.i; if (i > R.g1 - 12 && !pre) return false;   /* v53.2 · en la boca de salida el relieve no se recorta (bordes en escalera y cuñas): se hunde hasta el suelo de la boca (más abajo) */ const boca = R.zona[i] === 5 || R.dentro[i] < 16, rf = R.RW[i] * (boca ? 1.3 : .93) + (boca ? 1.4 : 0); if (R.zona[i] < 4) return false;
           /* v51.4 · el hueco es siempre MENOR que el tubo de roca (que lo supera en rf·1,03 y en altura): una celda se quita si le toca el hueco, así que el recorte llega ~1,7 m más allá; con rf entero quedaban anillos de relieve quitados fuera de la roca, vistos como polígonos blancos (cielo) en la salida y en la sala del tesoro */
-          const rr = Math.max(1.5, rf - (boca && i > R.g1 - 26 ? 1.7 : 3.4)); if (f.d > rr) return false;   /* v53.18 · P8 · en los últimos metros del tubo el recorte llega más cerca de la pared: quedaba un talud del relieve DENTRO del hueco (la «astilla amarilla» de t ≈ 213, un triángulo visto de canto) */
+          const rr = Math.max(1.5, rf - (boca && i > R.g1 - 26 ? 1.7 : 3.4)); if (f.d > rr) return false;   /* v53.19 · P8 · en los últimos metros del tubo el recorte llega más cerca de la pared: quedaba un talud del relieve DENTRO del hueco (la «astilla amarilla» de t ≈ 213, un triángulo visto de canto) */
           { const ge = i >= R.g1 - 2 ? R.g1 : i <= R.g0 + 2 ? R.g0 : -1; if (ge >= 0) { const ah = ((x - R.P[ge].x) * R.F[ge].x + (z - R.P[ge].z) * R.F[ge].z) * (ge === R.g1 ? 1 : -1); if (ah > -2.5) return false; } }   /* ni más allá de donde acaba el tubo */
           const techo = (R.zona[i] === 4 ? 1.3 : R.P[i].y + .4) + R.RH[i] * (boca ? 1.3 : 1) * 1.03 * Math.sqrt(Math.max(0, 1 - (f.d / (rf * 1.03)) ** 2)); return h < techo + .6; };
         
@@ -1209,7 +1209,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
     const M = { ctrl, dur: DUR, cfg: CFG, est, R, UG, W, C,
       avanza(dt, B) { if (fin || !listo) return; tReloj += dt; cuadro++; const corre = !pausa && !acabado; est.corre = corre; if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         est.t = tt; donde(tt);
-        ry.makeRotationY(-yaw); rz.makeRotationZ(est.bal); mr.copy(mt).multiply(rz); rz.makeRotationX(est.cab); mr.multiply(rz).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw; UG.uInv.value.copy(mr); UG.uT.value = tReloj; ZAM.pon(tt - CAIDA.tPie, pos, fw, CAIDA.vPie || 24);   /* v53.18 · las láminas del gran chapuzón (dependen solo del reloj: se ven igual al saltar en el tiempo) */
+        ry.makeRotationY(-yaw); rz.makeRotationZ(est.bal); mr.copy(mt).multiply(rz); rz.makeRotationX(est.cab); mr.multiply(rz).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw; UG.uInv.value.copy(mr); UG.uT.value = tReloj; ZAM.pon(tt - CAIDA.tPie, pos, fw, CAIDA.vPie || 24);   /* v53.19 · las láminas del gran chapuzón (dependen solo del reloj: se ven igual al saltar en el tiempo) */
         if (FIS) FIS.avanza(dt, tReloj, pos, fw, est.v, est.agua, pos.y - AG, corre);   /* v53.4 · las últimas poses del casco: de ahí sale cómo se aparta la vegetación y la estela */
         /* luz según se esté al sol o dentro de la gruta: exposición, niebla, luces de la barca */
         const dia = est.dia, noche = 1 - dia, kx = Math.min(1, dt * 1.6); UG.uExp.value += (mz(.42, 1.5, noche) - UG.uExp.value) * (cuadro < 3 ? 1 : kx); UG.uNb.value = mz(.0026, .0075, noche * noche); UG.uNbC.value.set(mz(.96, .012, noche), mz(1.16, .03, noche), mz(1.42, .045, noche));
@@ -1240,7 +1240,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
         if (MS) { if (dt > 0) BOTE.t += dt; MS.bote = BOTE.t < 3 ? (window.ORWILD_CONFORT ? .4 : 1) * BOTE.a * Math.abs(Math.sin(BOTE.t * 8)) * Math.exp(-BOTE.t * 3.2) : 0; }
         if (GOT.m) { if (GOT.a > 0 && dt > 0) { GOT.t += dt; GOT.a = Math.max(0, GOT.a - dt * (GOT.t < .8 ? 0 : .22)); } GOT.m.visible = GOT.a > .01; GOT.m.material.uniforms.uA.value = Math.min(1, GOT.a * 1.3) * Math.min(1, GOT.t * 5); GOT.m.material.uniforms.uG.value = GOT.t; if (dt > 0) GOT.r = Math.max(0, (GOT.r || 0) - dt * .4); GOT.m.material.uniforms.uR.value = Math.min(1, (GOT.r || 0) * 1.4); }
         /* chapuzones y rocío de la propia barca */
-        if (corre) { const z = est.zona, za = est.zAnt; if (za >= 0 && z !== za) { if ((z === 1 || z === 2) && (za === 0 || za === 5)) { if (SN) SN.chapa(.9, 1.05);   /* v53.18 · P8 · sin las tres nubes de rocío de salpica() (radio de hasta 6 m delante del visor: el velo blanco que volvía fantasma la barca); la salpicadura la dibuja entrada() en las escenas */   /* p7 · menos bruma (la salpicadura de verdad la dibuja entrada() en las escenas: abanicos, cortinas y anillos) */ if (SN) SN.chof(1.5, 0); BOTE.t = 0; BOTE.a = .09; moja(.3); }
+        if (corre) { const z = est.zona, za = est.zAnt; if (za >= 0 && z !== za) { if ((z === 1 || z === 2) && (za === 0 || za === 5)) { if (SN) SN.chapa(.9, 1.05);   /* v53.19 · P8 · sin las tres nubes de rocío de salpica() (radio de hasta 6 m delante del visor: el velo blanco que volvía fantasma la barca); la salpicadura la dibuja entrada() en las escenas */   /* p7 · menos bruma (la salpicadura de verdad la dibuja entrada() en las escenas: abanicos, cortinas y anillos) */ if (SN) SN.chof(1.5, 0); BOTE.t = 0; BOTE.a = .09; moja(.3); }
               if (z === 1 && za === 3) { splax(pos, fw, sd, est.v); if (SN) { SN.zambo(); SN.chof(2.2, 0); SN.chapa(1.6, .8); } BOTE.t = 0; BOTE.a = .15; moja(1); GOT.r = 1; }
               if ((z === 0 || z === 5) && za !== 0 && za !== 5 && SN) SN.clac(); } est.zAnt = z;
           if (est.agua > .5 && est.v > 3 && Math.random() < dt * est.v * (z === 2 ? 6 : 3.2)) { const lado = Math.random() < .5 ? -1 : 1; v3.copy(pos).addScaledVector(fw, 2.4 + Math.random()).addScaledVector(sd, lado * (.5 + Math.random() * .5)).setY(pos.y - AG + .05); v4.copy(fw).multiplyScalar(est.v * .5).addScaledVector(sd, lado * (1 + Math.random() * 2)).setY(1.2 + Math.random() * (z === 2 ? 3.2 : 1.6)); PAR.emite({ p: v3, w: v4, d: .5 + Math.random() * .4, g: 9.8, r0: .16, r1: .5, c: BLANCO, a: .85 }); }
