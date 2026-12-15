@@ -75,7 +75,7 @@
       const pon = (m, x, y, z, s, ry) => { m.position.set(x, y, z); m.scale.setScalar(s || 10); if (ry) m.rotation.y = ry; W.add(m); return m; };
       const inst = (nom, items) => { if (!items.length) return; const o = pz[nom], im = new T.InstancedMesh(o.geometry, o.material, items.length), d = new T.Object3D(); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
         items.forEach((it, i) => { d.position.set(it.x, it.y || 0, it.z); d.rotation.set(0, it.ry || 0, 0); d.scale.set(it.sx || 10, it.sy || 10, it.sz || 10); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); W.add(im); };
-      pon(clon('puente'), (ZANJA.x0 + ZANJA.x1) / 2, -.66, 0); pon(clon('cuenco_madera'), ZANJA.x0 - 16, 0, 15);
+      pon(clon('puente'), (ZANJA.x0 + ZANJA.x1) / 2, -.66, 0).name = 'puente mango de cuchara de madera'; pon(clon('cuenco_madera'), ZANJA.x0 - 16, 0, 15);
       inst('hierba', GR.map(g => ({ x: g[0], z: g[1], ry: g[3], sx: 10 * g[4], sy: g[2] / .65, sz: 10 * g[4] })));
       [[120, 52], [250, -58], [470, -64], [560, 70], [600, -46]].forEach(([x, z], i) => pon(clon('tiesto'), x, 0, z, 9 + (i % 3) * 2, i));
       [-1, 1].forEach(l => { const m = pon(clon('tiesto'), 742, 0, l * 17, 13); m.scale.set(13, 15, 13); });
