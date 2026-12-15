@@ -55,6 +55,9 @@
     const bor = new T.Mesh(new T.TorusGeometry(30, 1.4, 10, 48), new T.MeshStandardMaterial({ color: K(0xffb347), roughness: .3 })); bor.rotation.x = Math.PI / 2; bor.position.set(783, -5, 0); W.add(bor);
     const pot2 = new T.Mesh(new T.CylinderGeometry(13, 10, 16, 24), terr); [-1, 1].forEach(l => { const q = pot2.clone(); q.position.set(742, 8, l * 17); q.castShadow = true; W.add(q); });                      /* los dos tiestos del hueco */
     const PT = X.util.portal(X, [1, .5, .1], [1, .9, .4]); PT.position.copy(R.en(R.sPortal, 0, X.CFG.ojo)); PT.lookAt(R.en(R.sPortal + 1, 0, X.CFG.ojo)); W.add(PT);
+    Z.superficie = s => s > s0 - .6 && s < s1 + .6 ? 'madera' : 'plastico';
+    const sReg = sDeX(rx);
+    Z.pasa = (a, b, SN) => { const pasa = x => a < x && b >= x; if (pasa(sReg - 12)) SN.fx('leche', -.4, .8); lombs.forEach(l => { if (pasa(l.s - 10)) SN.fx('leche', l.lat > 0 ? -.5 : .5, .45); }); };
     X.util.funde(T, E);
     /* ---------- animación ---------- */
     Z.avanza = (dt, tR, tl, est, o, corre, q0) => { const s = est.s; PT.userData.avanza(tR);

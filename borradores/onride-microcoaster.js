@@ -160,7 +160,7 @@
       const fondo = de ? de.fondo : S.background, niebla = de ? de.niebla : S.fog;
       TR.push({ R, Z, Wz, VIA, def, t0: tAcum, dur: R.dur, fondo, niebla, off: Wz.position.clone(), de: !!de }); tAcum += R.dur; });
     const DUR = tAcum; let TI = -1, R = TR[0].R, Z = TR[0].Z;
-    const activa = k => { if (k === TI) return; TI = k; const t = TR[k]; R = t.R; Z = t.Z; sPrev = 0; TR.forEach(q => { q.Wz.visible = q.Wz === t.Wz; }); S.background = t.fondo; S.fog = t.niebla; };
+    const activa = k => { if (k === TI) return; TI = k; const t = TR[k]; R = t.R; Z = t.Z; sPrev = 0; if (SN && k > 0 && RALLY) SN.fx('pop', 0); TR.forEach(q => { q.Wz.visible = q.Wz === t.Wz; }); S.background = t.fondo; S.fog = t.niebla; };
     const tramoDe = t => { for (let k = TR.length - 1; k > 0; k--) if (t >= TR[k].t0) return k; return 0; };
     /* que cada mundo compile sus materiales al montar (si no, el primer fotograma de cada zona se atasca) */
     if (op.R && op.cam && TR.length > 1) { const vis = TR.map(q => q.Wz.visible); try { TR.forEach(q => { if (q.de) return; TR.forEach(w => { w.Wz.visible = w.Wz === q.Wz; }); S.background = q.fondo; S.fog = q.niebla; op.R.compile(S, op.cam); }); } catch (e) { console.warn('MICROCOASTER · compila', e); } TR.forEach((q, i) => { q.Wz.visible = vis[i]; }); }
@@ -226,8 +226,8 @@
         if (U.relojes) U.relojes(est.v, Z.escala || 100);
         Z.avanza(dt, tReloj, tl, est, o, corre, q0);
         /* sonido del viaje: marcha, cadena de la subida, roces con los obstáculos, caída, leche, borde y portal */
-        if (SN && corre && dt > 0) { const cad = R.sLift >= 0 && s > R.sLift && s < R.sTopC, aut = (tAud -= dt) < 0; if (aut) { tAud = .066; SN.marcha(est.v, est.salto, cad); } if (cad && (tClac -= dt * est.v) < 0) { tClac = .9; SN.clac(-.1); }
-          const pasa = x => sPrev < x && s >= x; if (R.sLift >= 0 && pasa(R.sTopC + 2)) SN.fx('caida'); if (R.salto && pasa(R.sBorde - 1)) SN.fx('borde'); if (R.salto && pasa(R.sPortal - 8)) SN.fx('portal'); if (Z.pasa) Z.pasa(sPrev, s, SN); if (Z.charco && pasa(Z.charco.s0 + 4)) SN.fx('leche', 0);
+        if (SN && corre && dt > 0) { const cad = R.sLift >= 0 && s > R.sLift && s < R.sTopC, aut = (tAud -= dt) < 0; if (aut) { tAud = .066; SN.marcha(est.v, est.salto || (Z.aire ? Z.aire(s) > .5 : 0), cad, Z.superficie ? Z.superficie(s) : 'plastico'); } if (cad && (tClac -= dt * est.v) < 0) { tClac = .9; SN.clac(-.1); }
+          const pasa = x => sPrev < x && s >= x; if (RALLY && !est.salto && Math.floor(s / 6) !== Math.floor(sPrev / 6) && (!Z.superficie || Z.superficie(s) === 'plastico')) SN.fx('junta', 0); if (RALLY && Z.aire) { const a1 = Z.aire(s) > .5, a0 = Z.aire(sPrev) > .5; if (a0 && !a1) SN.fx('aterriza'); if (!a0 && a1) SN.fx('boing'); } if (R.sLift >= 0 && pasa(R.sTopC + 2)) SN.fx('caida'); if (R.salto && pasa(R.sBorde - 1)) SN.fx('borde'); if (R.salto && pasa(R.sPortal - 8)) SN.fx('portal'); if (Z.pasa) Z.pasa(sPrev, s, SN); if (Z.charco && pasa(Z.charco.s0 + 4)) SN.fx('leche', 0);
           (Z.obstaculos || []).forEach(q => { if (q.activo && pasa(q.s) && q.carril !== CAR.obj) SN.fx('roza', (q.carril - CAR.obj) * .7, .8); });
           if (aut) SN.mosca(Z.zumbido ? Z.zumbido.v : 0, Z.zumbido ? panDe(Z.zumbido.p) : 0); }
         sPrev = s; },
@@ -253,10 +253,16 @@
     const nota = (f, vol, dur, tipo, f2, p) => { if (A.state !== 'running') return; const o = A.createOscillator(), g = A.createGain(), t = A.currentTime; o.type = tipo || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); pan(g, p).connect(sal); o.start(t); o.stop(t + dur + .05); };
     const clic = (vol, p) => { if (A.state !== 'running') return; const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime; s.buffer = buf; f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = 3; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .05); s.connect(f); f.connect(g); pan(g, p).connect(sal); s.start(t, Math.random()); s.stop(t + .07); };
     const SN = { A,
-      marcha(v, aire, cadena) { const n = A.currentTime, k = cl(v / 12, 0, 1); rod.g.gain.setTargetAtTime(aire ? 0 : .07 + .22 * k, n, .1); rod.f.frequency.setTargetAtTime(110 + 260 * k, n, .2); vie.g.gain.setTargetAtTime(.012 + .1 * k * k + aire * .08, n, .25); vie.f.frequency.setTargetAtTime(450 + 900 * k, n, .3); },
+      /* sup = superficie bajo las ruedas: 'plastico' (camino naranja: zumbido seco), 'tierra' (grava y grumos: más grave y ruidoso), 'madera' (puente: hueco) o 'cinta' (cinta métrica: sedoso) */
+      marcha(v, aire, cadena, sup) { const n = A.currentTime, k = cl(v / 12, 0, 1), P = { plastico: [.07, .22, 110, 260, .012, 1], tierra: [.13, .3, 150, 330, .05, 2.2], madera: [.09, .26, 80, 150, .02, .7], cinta: [.05, .16, 140, 220, .01, .8] }[sup] || [.07, .22, 110, 260, .012, 1];
+        rod.g.gain.setTargetAtTime(aire ? 0 : P[0] + P[1] * k, n, .1); rod.f.frequency.setTargetAtTime(P[2] + P[3] * k, n, .2); vie.g.gain.setTargetAtTime(P[4] + .1 * k * k * P[5] + aire * .08, n, .25); vie.f.frequency.setTargetAtTime((450 + 900 * k) * (sup === 'tierra' ? 1.5 : 1), n, .3); },
       clac(p) { clic(.16, p); nota(140, .05, .06, 'square', 90, p); },
       mosca(v, p) { const n = A.currentTime; zg.gain.setTargetAtTime(v * .09, n, .08); if (zp.pan) zp.pan.setTargetAtTime(cl(p, -1, 1), n, .08); zo.frequency.setTargetAtTime(195 + v * 30, n, .1); },
       fx(n, p, vol) { vol = vol == null ? 1 : vol;
+        if (n === 'junta') { clic(.07 * vol, p); nota(95, .05 * vol, .05, 'square', 70, p); return; }
+        if (n === 'boing') { nota(170, .16 * vol, .22, 'sine', 460, p); toca('pop', .22 * vol, p, 1.3); return; }
+        if (n === 'aterriza') { toca('cae', .5 * vol, 0, .6); nota(70, .2 * vol, .3, 'sine', 40, 0); return; }
+        if (n === 'pita') { nota(520, .09 * vol, .1, 'square', 0, p); setTimeout(() => nota(620, .09 * vol, .16, 'square', 0, p), 130); return; }
         if (n === 'ding') { nota(1760, .07 * vol, 1.4, 'sine', 0, p); nota(2637, .025 * vol, .9, 'sine', 0, p); return; }
         if (n === 'pop' && toca('pop', .5 * vol, p, .8)) return; if (n === 'pop') { nota(220, .12 * vol, .18, 'sine', 90, p); return; }
         if (n === 'tostada') { toca('cae', .45 * vol, p, .7); toca('cruje', .25 * vol, p, 1.2); return; }

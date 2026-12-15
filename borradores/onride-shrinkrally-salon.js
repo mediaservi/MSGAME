@@ -66,10 +66,10 @@
     Z.avanza = (dt, tR, tl, est, o, corre, q0) => { const s = est.s;
       if (X.sombras && sol.castShadow) { sol.position.set(q0.x - 80, 140, q0.z + 90); sol.target.position.set(q0.x, 0, q0.z); sol.target.updateMatrixWorld(); }
       BL.forEach(b => { if (s < b.s - 8) { b.v = null; b.m.position.set(b.x, .35, b.z); b.m.rotation.x = b.m.rotation.z = 0; return; }
-        if (!b.v && s > b.s - 1 && Math.hypot(q0.x - b.x, q0.z - b.z) < 3.4) { const l = Math.hypot(b.x - q0.x, b.z - q0.z) || 1; b.v = [(b.x - q0.x) / l * (3 + rnd() * 3), 7 + rnd() * 3, (b.z - q0.z) / l * (3 + rnd() * 3), (rnd() - .5) * 8]; b.t = tR; }
+        if (!b.v && s > b.s - 1 && Math.hypot(q0.x - b.x, q0.z - b.z) < 3.4) { const l = Math.hypot(b.x - q0.x, b.z - q0.z) || 1; b.v = [(b.x - q0.x) / l * (3 + rnd() * 3), 7 + rnd() * 3, (b.z - q0.z) / l * (3 + rnd() * 3), (rnd() - .5) * 8]; b.t = tR; if (Z.son) Z.son('boing', b.m.position, .9); }
         if (b.v) { const k = Math.min(tR - b.t, 3.2); let y = .35 + b.v[1] * k - 4.9 * k * k, f = 1; if (y < .35) { const kb = 2 * b.v[1] / 9.8; y = .35 + (k > kb ? Math.abs(b.v[1] * .4 * (k - kb) - 4.9 * (k - kb) ** 2) : 0); f = .5; }
           b.m.position.set(b.x + b.v[0] * k * f, Math.max(.35, y), b.z + b.v[2] * k * f); b.m.rotation.x = b.v[3] * k; b.m.rotation.z = b.v[3] * k * .6; } });
-      const sc = Math.min(s + 16 + 3 * Math.sin(tR * .9), R.N * R.ds - 4), pc = R.en(sc, 5.4, 0), pd = R.en(sc + 1, 5.4, 0); co.position.set(pc.x, pc.y, pc.z); co.rotation.y = Math.atan2(-(pd.z - pc.z), pd.x - pc.x); farol.visible = Math.sin(tR * 9) > -.3; };
+      const sc = Math.min(s + 16 + 3 * Math.sin(tR * .9), R.N * R.ds - 4), pc = R.en(sc, 5.4, 0), pd = R.en(sc + 1, 5.4, 0); co.position.set(pc.x, pc.y, pc.z); co.rotation.y = Math.atan2(-(pd.z - pc.z), pd.x - pc.x); farol.visible = Math.sin(tR * 9) > -.3; const bt = Math.floor(tR / 5.5); if (bt !== Z._bt) { Z._bt = bt; if (Z.son && (est.v > 1)) Z.son('pita', co.position, .8); } };
     Z.quita = () => {};
     return Z; };
 

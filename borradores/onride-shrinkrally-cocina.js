@@ -77,6 +77,10 @@
     const gota = new T.Mesh(new T.SphereGeometry(4, 12, 10), std({ color: K(0xfff9ee), roughness: .1 })); gota.scale.y = 1.4; W.add(gota);
     for (let i = 0; i < 70; i++) { const x = -60 + rnd() * 1000, z = -220 + rnd() * 440; if (R.cerca(x, z) < 6) continue; const o = new T.Mesh(aro, ma[i % 3]); o.scale.setScalar(.35 + rnd() * .4); o.position.set(x, .6, z); o.rotation.set(-Math.PI / 2 + (rnd() - .5) * .7, 0, rnd() * TAU); o.castShadow = true; W.add(o); }
     /* ---------- animación: todo función de la posición del camión ---------- */
+    const sCuch = sDeX(110), sTos = sDeX(BOL.x + 150), sCin0 = sDeX(CINTA.x0), sCin1 = sDeX(CINTA.x1);
+    Z.superficie = s => s > sCin0 + 1 && s < sCin1 - 1 ? 'cinta' : 'plastico';
+    Z.zumbido = { v: 0, p: mosca.position };
+    Z.pasa = (a, b, SN) => { const pasa = x => a < x && b >= x; if (pasa(sCuch)) SN.fx('metal', .3, 1.2); if (pasa(sTos - 6)) SN.fx('boing', 0, .8); if (pasa(sCin0)) SN.fx('tecla', 0); };
     let t = 0;
     Z.avanza = (dt, tR, tl, est, o, corre, q0) => { t += dt || 0; const x = q0.x;
       if (X.sombras && sol.castShadow) { sol.position.set(x - 120, 200, q0.z + 120); sol.target.position.set(x, 0, q0.z); sol.target.updateMatrixWorld(); }
@@ -85,7 +89,7 @@
       gota.position.set(BOL.x + 4, 11.5 + 60 - ((t * 22) % 60), BOL.z + 6);
       aros.forEach(a => { a[0].position.y = a[1] + Math.sin(t * 1.2 + a[2]) * .22; });
       ca.lookAt(q0.x, 40, q0.z); ca.rotateY(Math.PI); cola.rotation.x = Math.sin(t * 1.6) * .35; cola.rotation.z = Math.sin(t * 1.1) * .15;
-      mosca.position.set(BOL.x + 120 + Math.sin(t * 1.3) * 22, 14 + Math.sin(t * 2.1) * 4, 20 + Math.cos(t * 1.7) * 18); mosca.rotation.y = t * 2.2; };
+      mosca.position.set(BOL.x + 120 + Math.sin(t * 1.3) * 22, 14 + Math.sin(t * 2.1) * 4, 20 + Math.cos(t * 1.7) * 18); mosca.rotation.y = t * 2.2; Z.zumbido.v = Math.max(0, 1 - Math.hypot(q0.x - mosca.position.x, q0.z - mosca.position.z) / 60); };
     Z.quita = () => {};
     /* la vuelta a la estación: el embudo te escupe a la encimera y el camión rueda despacio hasta el andén (mismo mundo, mismo suelo) */
     Z.vuelta = X2 => { const R2 = X2.R, P2 = X2.util.portal(X2, [1, .5, .1], [1, .9, .4]); P2.position.copy(R2.en(0, 0, X2.CFG.ojo)).addScaledVector(R2.F[0], -6); P2.lookAt(P2.position.clone().add(R2.F[0])); W.add(P2);
