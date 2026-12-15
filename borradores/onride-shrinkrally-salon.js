@@ -21,9 +21,10 @@
     const add = (g, m, x, y, z, ry, d) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.rotation.y = ry || 0; o.castShadow = o.receiveShadow = true; (d ? W : E).add(o); return o; };
     const bx = new T.BoxGeometry(1, 1, 1), caja = (w, h, d, x, y, z, m, ry) => { const o = add(bx, m, x, y + h / 2, z, ry); o.scale.set(w, h, d); return o; };
     /* alfombra tejida */
-    const tx = lienzo(T, 512, 512, (x, w, h) => { x.fillStyle = '#2f5d8a'; x.fillRect(0, 0, w, h); for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { x.fillStyle = (i + j) % 2 ? '#b9a98a' : '#34597f'; x.fillRect(i * 32 + 3, j * 32 + 3, 26, 26); }
-      for (let i = 0; i < 4000; i++) { x.fillStyle = `rgba(255,255,255,${rnd() * .07})`; x.fillRect(rnd() * w, rnd() * h, 2, 1); } }, tira, true);
-    tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(26, 18); tx.anisotropy = 8;
+    const tx = lienzo(T, 512, 512, (x, w, h) => { x.fillStyle = '#8a3b36'; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const cx = i * 64 + 32, cy = j * 64 + 32; x.fillStyle = '#c9a66b'; x.beginPath(); x.moveTo(cx, cy - 22); x.lineTo(cx + 22, cy); x.lineTo(cx, cy + 22); x.lineTo(cx - 22, cy); x.closePath(); x.fill(); x.fillStyle = '#5c2a4e'; x.beginPath(); x.arc(cx, cy, 8, 0, TAU); x.fill(); }
+      for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${rnd() < .5 ? '255,235,200' : '40,10,10'},${rnd() * .08})`; x.fillRect(rnd() * w, rnd() * h, 2, 1); } }, tira, true);
+    tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(70, 48); tx.anisotropy = 8;
     const al = new T.Mesh(new T.PlaneGeometry(1400, 900), std({ map: tx, roughness: .95, envMapIntensity: .15 })); al.rotation.x = -Math.PI / 2; al.position.set(340, -.03, 0); al.receiveShadow = true; W.add(al);
     /* el camino de plástico (todo menos la gatera del final) */
     const sGat = R.N * R.ds; W.add(MC.rallyDefs.camino(X, R, [[0, sGat - 2]], { ancho: 2.3 }));
@@ -35,12 +36,13 @@
     [[-4, 2.2], [4, 2.2], [-4, 8.2], [4, 8.2]].forEach(([dx, dy]) => { caja(2.4, 2.8, .3, hx + dx, dy, hz - 5.7, luz); });
     caja(2.6, 4, .4, hx, 0, hz - 5.7, mat(0x6a3f22, .6));
     for (let i = 0; i < 3; i++) caja(1.6, 1.4, 1.6, hx - 4 + i * 4, .02 + (i % 2) * 6.02, hz - 1, mat([0xc0392b, 0x2e86c1, 0xf1c40f][i], .6));
+    [[330, 112, 0x9ad0a0], [470, -96, 0xf0c27a], [560, 96, 0xa7b9e8]].forEach(([x, z, c], i) => { const w = 12 + i * 2, h = 9 + i * 2; caja(w, h, 9, x, 0, z, mat(c, .7)); const t2 = add(new T.ConeGeometry(w * .72, 5, 4), techo, x, h + 2.5, z, Math.PI / 4); t2.scale.set(1, 1, .8); caja(2, 3.4, .3, x, 0, z - 4.6, mat(0x6a3f22, .6)); [-1, 1].forEach(l => caja(2, 2.2, .3, x + l * w * .28, h * .5, z - 4.6, luz)); });
     /* figuritas y árboles de maqueta a los lados del camino, fuera de la banda del camión */
     const cil = new T.CylinderGeometry(.14, .2, .55, 8), cab = new T.SphereGeometry(.17, 10, 8), cono = new T.ConeGeometry(.9, 2.2, 8), tron = new T.CylinderGeometry(.12, .16, .7, 6);
     const col = [0xe74c3c, 0x3498db, 0xf1c40f, 0x2ecc71, 0x9b59b6, 0xff8c42], vd = [mat(0x2e7d32, .8), mat(0x388e3c, .8), mat(0x1b5e20, .8)];
     const haz = (n, f) => { for (let i = 0, k = 0; i < n && k < n * 6; k++) { const s = rnd() * R.N * R.ds, lat = (rnd() < .5 ? -1 : 1) * (4 + rnd() * 26), p = R.en(s, lat, 0); if (R.cerca(p.x, p.z) < 3.8) continue; f(p.x, p.z); i++; } };
-    haz(70, (x, z) => { const m = mat(col[rnd() * col.length | 0], .6); add(cil, m, x, .27, z); add(cab, mat(0xf3d2b0, .6), x, .66, z); });
-    haz(80, (x, z) => { add(tron, mad, x, .35, z); add(cono, vd[rnd() * 3 | 0], x, 1.7, z).scale.setScalar(.7 + rnd() * .6); });
+    haz(150, (x, z) => { const m = mat(col[rnd() * col.length | 0], .6); add(cil, m, x, .27, z); add(cab, mat(0xf3d2b0, .6), x, .66, z); });
+    haz(150, (x, z) => { add(tron, mad, x, .35, z); add(cono, vd[rnd() * 3 | 0], x, 1.7, z).scale.setScalar(.7 + rnd() * .6); });
     /* bloques de construcción que las ruedas lanzan por el aire («¡boing!») */
     const BL = [], bm = [0xe74c3c, 0x3498db, 0xf1c40f, 0x2ecc71, 0xff8c42].map(c => mat(c, .45));
     for (let s = 24; s < sGat - 24; s += 17 + rnd() * 9) { const lat = (rnd() < .5 ? -1 : 1) * (1.2 + rnd() * .9), p = R.en(s, lat, 0), m = add(bx, bm[BL.length % 5], p.x, .35, p.z, rnd() * TAU, true); m.scale.setScalar(.7); BL.push({ m, s, x: p.x, z: p.z, v: null, t: 0 }); }

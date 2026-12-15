@@ -62,7 +62,9 @@
     /* el camino de plástico en todo lo que no es cinta */
     W.add(MC.rallyDefs.camino(X, R, [[0, sc0 - 1], [sc1 + 1, R.N * R.ds]], { ancho: 2.3 }));
     /* puerta oscura al final */
-    caja(160, 150, 6, CINTA.x1 + 130, 75, 0, new T.MeshBasicMaterial({ color: K(0x0a0710), fog: false }));
+    { const dx = CINTA.x1 + 130, mar = mat(0xd9c7a3, .6), oscuro = new T.MeshBasicMaterial({ color: K(0x0a0710), fog: false });
+      caja(120, 140, 6, dx, 0, 0, oscuro); caja(10, 150, 8, dx, 0, -65, mar); caja(10, 150, 8, dx, 0, 65, mar); caja(140, 10, 8, dx, 140, 0, mar); caja(2, 6, 3, dx - 2, 70, 50, mat(0xc9ced4, .25, .9));
+      caja(140, 1, 140, dx - 8, 0, 0, new T.MeshBasicMaterial({ color: K(0xffe9b0), fog: false, transparent: true, opacity: .25 })); }
     /* la hormiga que saluda, el gato que mira, la mosca, la cuchara que cae, la gota de leche y migas por la encimera */
     /* la hormiga que saluda: abdomen, tórax y cabeza, seis patas articuladas, antenas y ojos; mira al camino y levanta una pata delantera */
     const hor = mat(0x2a1208, .45, .5), cuerpo = new T.Group(), esf = (r, x, y, z, sx, sy, sz) => { const e = new T.Mesh(new T.SphereGeometry(r, 18, 12), hor); e.position.set(x, y, z); e.scale.set(sx || 1, sy || 1, sz || 1); e.castShadow = true; cuerpo.add(e); return e; };
