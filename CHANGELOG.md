@@ -1,7 +1,21 @@
 # MSGAME · historial de cambios
 
+## v53.56
+- DUSTY RUN (BETA) · pase 2 tras la ronda 2 de 8 jueces: rivales y posición, 4 skins, mando navegable, pausa con foco, seguridad (CSP, validación de récords), rendimiento (calidad automática, liberación de memoria), menú sin recortes en catalán, puertas por carril.
+
+- DUSTY RUN (BETA) · v53.52 rehecho tras la ronda 1 de 8 jueces: física (muro, giro, freno de mano, turbo), tiempos y retos ajustados con datos, fantasma, desbloqueo por estrellas, repetir etapa e intentos, resultados responsivos con etiquetas propias, mandos y teclado, pausa sin foco, movimiento reducido y avisos accesibles, CSP, texturas liberadas, calidad media en táctil, escenario con semilla, pruebas en `borradores/dustyrun-tests/`.
+
+## v53.55
+- MEVILAND (BETA) · estrellas de la montaña un 40 % mayores con halo, Mevi más hacia dentro de la pantalla y cueva de cristales con charcos de luz de colores.
+
+## v53.54
+- MEVILAND (BETA) · Mevi algo menos grande (+10 % en vez de +20 %) para que no se recorte en los bordes.
+
+## v53.53
+- MEVILAND (BETA) · pase de arte: lavandería cósmica (espuma, pompas, botes de detergente, luz del tambor), nevera con carámbanos, rayo de luz y niebla fría, montaña con planeta anillado, noria iluminada y guirnaldas, y Mevi un 20 % más grande.
+
 ## v53.52
-- DUSTY RUN (BETA) · rehecho tras la ronda 1 de 8 jueces: física (muro, giro, freno de mano, turbo), tiempos y retos ajustados con datos, fantasma, desbloqueo por estrellas, repetir etapa e intentos, resultados responsivos con etiquetas propias, mandos y teclado, pausa sin foco, movimiento reducido y avisos accesibles, CSP, texturas liberadas, calidad media en táctil, escenario con semilla, pruebas en `borradores/dustyrun-tests/`.
+- MEVILAND (BETA) · el récord de tiempo ya no se guarda en pruebas ni demo y se valida (sin NaN), y solo se guardan pegatinas de salas reales.
 
 ## v53.51
 - VULKAN (BETA) · v53.51: la cámara ya no se teletransporta en el empalme interior→exterior (s≈1243,5: salto de 1,86 m y 15° absorbido en 8 m, `JOIN`) y los botes en gafas/confort bajan (`SOFTK.botes` .35 → .2). Sin medir con gafas.
