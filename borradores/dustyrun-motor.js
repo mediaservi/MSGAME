@@ -91,6 +91,7 @@
       terminar: "TERMINAR RALLY",
       intentos: "Intentos",
       lock: "Necesitas {v} ★",
+      faltan: "te faltan {v}",
       mejorR: "Mejor rally",
       ayuda1: "Dirige con ← →, el dedo o el mando. El acelerador es automático.",
       ayuda2: "Turbo: toca o pulsa espacio · Freno: ↓ · Derrape: Mayús",
@@ -159,6 +160,7 @@
       terminar: "END RALLY",
       intentos: "Retries",
       lock: "Need {v} ★",
+      faltan: "{v} to go",
       mejorR: "Best rally",
       ayuda1: "Steer with ← →, your finger or the pad. Throttle is automatic.",
       ayuda2: "Nitro: tap or press space · Brake: ↓ · Drift: Shift",
@@ -227,6 +229,7 @@
       terminar: "ACABA EL RALLY",
       intentos: "Intents",
       lock: "Necessites {v} ★",
+      faltan: "et falten {v}",
       mejorR: "Millor rally",
       ayuda1: "Dirigeix amb ← →, el dit o el comandament. L'accelerador és automàtic.",
       ayuda2: "Turbo: toca o prem espai · Fre: ↓ · Derrapatge: Majús",
@@ -850,7 +853,7 @@
         }
         m.traverse((q) => {
           if (q.isMesh) {
-            q.castShadow = true;
+            q.castShadow = !TACTIL;
             if (q.material && q.material.envMap !== undefined) {
               q.material.envMap = ENV;
               q.material.envMapIntensity = 0.9;
@@ -898,6 +901,14 @@
     S.cargando = false;
     S.fase = "cuenta";
     cuentaT = 0;
+    try {
+      // primera partida: mini tutorial con las dos líneas de ayuda
+      if (!localStorage.getItem("MSGAME_DUSTYRUN_T")) {
+        localStorage.setItem("MSGAME_DUSTYRUN_T", "1");
+        setTimeout(() => msg(Tt("ayuda1"), "", 4500), 3400);
+        setTimeout(() => msg(Tt("ayuda2"), "", 4500), 8200);
+      }
+    } catch (e) { logErr("catch", e); }
     S.tCarrera = 0;
     IN.rafaga = false;
     panel("hud");
@@ -928,12 +939,12 @@
       s = t - m * 60;
     return m + ":" + (s < 10 ? "0" : "") + s.toFixed(1);
   };
-  function msg(txt, tipo) {
+  function msg(txt, tipo, ms) {
     const e = document.createElement("div");
     e.className = "msg " + (tipo || "");
     e.textContent = txt;
     $("msgs").appendChild(e);
-    setTimeout(() => e.remove(), 1600);
+    setTimeout(() => e.remove(), ms || 1600);
     while ($("msgs").children.length > 3) $("msgs").firstChild.remove();
   }
   function retosHUD() {
@@ -1205,7 +1216,7 @@
         if ((gp.buttons[6] && gp.buttons[6].value > 0.3) || b(13)) brake = true;
         if (gp.buttons[7] && gp.buttons[7].value > 0.3) nitro = true;
         const st9 = b(9) || b(8);
-        if (st9 && !IN.gpStart) pausa(S.fase === "carrera" ? !S.pausa : false);
+        if (st9 && !IN.gpStart) pausa(S.fase === "carrera" || S.fase === "cuenta" ? !S.pausa : false);
         IN.gpStart = st9;
         const bA = b(0);
         if (S.fase !== "carrera" || S.pausa) {
@@ -1268,7 +1279,7 @@
     });
   }
   function moverFoco(dx, dy) {
-    const lista = [...document.querySelectorAll(".pan.on .tv-focusable, .pan.on button")].filter((e) => e.offsetParent);
+    const lista = [...document.querySelectorAll(S.pausa ? "#pausa button" : S.fase === "cuenta" ? "#nada" : ".pan.on .tv-focusable, .pan.on button")].filter((e) => e.offsetParent);
     if (!lista.length) return;
     const act = document.activeElement,
       a = act && lista.includes(act) ? act.getBoundingClientRect() : null;
@@ -1293,6 +1304,7 @@
   }
   function gpAccion() {
     const act = document.activeElement;
+    if (S.fase === "cuenta" && !S.pausa) return;
     if (S.pausa) return act && act.id === "bSalir" ? $("bSalir").click() : $("bCont").click();
     if (act && act.classList && act.classList.contains("tv-focusable") && act.offsetParent) act.click();
     else menuTecla();
@@ -1337,14 +1349,14 @@
         subE(e) +
         '</i><span class="est">' +
         (bloq
-          ? "🔒 " + Tt("lock", { v: UN[i] })
+          ? "🔒 " + Tt("lock", { v: UN[i] }) + " · " + Tt("faltan", { v: Math.max(1, UN[i] - estTotal()) })
           : r
             ? "★".repeat(r.est || 0) + "☆".repeat(3 - (r.est || 0)) + " · " + r.pts
             : "☆☆☆") +
         "</span>";
       d.onclick = () => {
         if (bloq) {
-          $("menuAviso").textContent = Tt("lock", { v: UN[i] });
+          $("menuAviso").textContent = Tt("lock", { v: UN[i] }) + " · " + Tt("faltan", { v: Math.max(1, UN[i] - estTotal()) });
           return;
         }
         audioInicia();
@@ -1621,6 +1633,20 @@
     fpsT += dt;
     if (fpsT > 2.5 && !LITE) {
       fpsT = 0;
+      if (S.sombra === false && (S.reOn || 0) < 2) {
+        // histéresis: si va sobrado de fps un buen rato, las sombras vuelven (máx. 2 veces)
+        S.buenFps = fpsE < 0.017 ? (S.buenFps || 0) + 1 : 0;
+        if (S.buenFps >= 6) {
+          S.sombra = true;
+          S.malFps = 0;
+          S.buenFps = 0;
+          S.reOn = (S.reOn || 0) + 1;
+          R.shadowMap.enabled = true;
+          esc.traverse((o) => {
+            if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => (m.needsUpdate = true));
+          });
+        }
+      }
       if (fpsE > 0.03 && S.dpr > 0.8) {
         S.dpr = Math.max(0.75, S.dpr - 0.25);
         tam();
@@ -1678,7 +1704,7 @@
         const q = r.c,
           corre = S.fase === "carrera" || S.fase === "meta";
         r.ev.length = 0;
-        J.paso(q, corre && !q.fin ? J.piloto(q, P, O, def, r.niv) : { steer: 0, gas: 0, brake: true }, P, def, r.O, 1 / 60, r.ev);
+        J.paso(q, corre && !q.fin ? J.piloto(q, P, O, def, cl(r.niv + cl((c.s - q.s) / 140, -0.12, 0.12), 0.5, 0.95)) : { steer: 0, gas: 0, brake: true }, P, def, r.O, 1 / 60, r.ev);
       }
       if (S.fase === "carrera" && c.t > 0) {
         S.tCarrera += 1 / 60;
@@ -1951,7 +1977,7 @@
       for (const sg of [-1, 1]) {
         const wx = c.x + rx * sg * 0.9 - sn * 1.4,
           wz = c.z + rz * sg * 0.9 - cs * 1.4;
-        if (grande && Math.random() < tasa * 140 * dt)
+        if (grande && Math.random() < tasa * 210 * dt)
           polvo.emite(
             wx,
             c.y + 0.15,
@@ -1963,8 +1989,8 @@
             col[1],
             col[2],
             1.5,
-            6 + c.slip * 5,
-            1.1 + Math.random() * 1,
+            8 + c.slip * 6,
+            1.2 + Math.random() * 1.1,
             0.7 + Math.min(0.25, c.slip),
             0,
           );
@@ -2127,7 +2153,7 @@
     menu();
     const e = Q.get("etapa"),
       qi = PS.ETAPAS.findIndex((x) => x.id === e);
-    if (qi >= 0) empezar("etapa", qi);
+    if (qi >= 0 && (estTotal() >= [0, 1, 3, 5][qi] || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) empezar("etapa", qi);
     RAF = requestAnimationFrame(bucleP);
     $("bPausa").onclick = () => pausa(true);
     $("bCont").onclick = () => pausa(false);

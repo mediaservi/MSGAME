@@ -33,3 +33,12 @@ CSP en la página, `postMessage` solo del padre y del mismo origen, nada de `eva
 - Skins: 4 colores desbloqueables por estrellas totales (0/3/6/9).
 - Mando: navegación D-pad/stick por el menú, Start pausa, pausa si se pierde el mando.
 - Límite conocido del test de física: el teclado de 3 estados no se simula (proxy cuantizado a 0.5).
+
+## Pase 3 y 4 (v53.57–53.58)
+- Mando: se lee también en menú, resultados y pausa (`entrada()` en `bucleP`); A, B, Start y cruceta; la cruceta dirige en carrera; en pausa el foco queda dentro del diálogo.
+- Rivales: `fusionaCoche()` funde las mallas por material (169→21 por coche) y las ruedas por separado; se ocultan al solaparse con el jugador o la cámara; banda elástica `±0,12` según la distancia al jugador. No hay colisión entre coches (declarado).
+- Puntuación: cada choque resta 40. Récord de etapa: conserva el máximo de estrellas.
+- Tutorial de la primera partida (dos mensajes) y bloqueo de etapas con «te faltan N ★»; `?etapa=` respeta el bloqueo salvo en localhost.
+- Calidad: las sombras se apagan tras 3 intervalos malos y pueden volver (máx. 2 veces) si hay fps de sobra; los rivales no proyectan sombra en táctil.
+- Consola: `fin` cierra el iframe como en el resto de juegos; el podio/final lo pinta la consola (la pantalla final propia solo se ve en modo suelto).
+- Pruebas: `dustyrun-tests/fisica.test.js` (Node) y `dustyrun-tests/flujo.test.js` (Playwright + servidor en :8123: mando, pausa y HUD en 360x740).

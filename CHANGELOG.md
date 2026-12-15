@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.58
+- DUSTY RUN (BETA) · pase 4 tras la ronda 4: HUD sin solapes en 360 px; la cruceta no saca el foco de la pausa; Start pausa también en la cuenta atrás; las etapas bloqueadas dicen cuántas estrellas faltan y `?etapa=` respeta el bloqueo; tutorial en la primera partida; rivales con banda elástica y sin sombra en táctil; las sombras vuelven si hay fps de sobra; polvo más denso; cuenta atrás más baja (no tapa el rótulo del arco); prueba de flujo en navegador (`flujo.test.js`).
+
 ## v53.57
 - DUSTY RUN (BETA) · pase 3 tras la ronda 3: el mando funciona también en menú, resultados y pausa (A, B, Start, cruceta) y la cruceta dirige en carrera; Espacio activa el botón enfocado; se puede pausar en la cuenta atrás; posición en el HUD sin solapes y con ordinales por idioma (1st, 1r); cuenta atrás más discreta; rivales fusionados (de 169 a 21 mallas por coche, ~640 → ~310 draw calls) y apartados al cruzarse con el jugador o la cámara; parrilla más ancha; el récord conserva el máximo de estrellas; botón de freno táctil de 44 px; cada choque resta 40 puntos (antes 100).
 
