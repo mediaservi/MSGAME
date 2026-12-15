@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.57
+- DUSTY RUN (BETA) · pase 3 tras la ronda 3: el mando funciona también en menú, resultados y pausa (A, B, Start, cruceta) y la cruceta dirige en carrera; Espacio activa el botón enfocado; se puede pausar en la cuenta atrás; posición en el HUD sin solapes y con ordinales por idioma (1st, 1r); cuenta atrás más discreta; rivales fusionados (de 169 a 21 mallas por coche, ~640 → ~310 draw calls) y apartados al cruzarse con el jugador o la cámara; parrilla más ancha; el récord conserva el máximo de estrellas; botón de freno táctil de 44 px; cada choque resta 40 puntos (antes 100).
+
 ## v53.56
 - DUSTY RUN (BETA) · pase 2 tras la ronda 2 de 8 jueces: rivales y posición, 4 skins, mando navegable, pausa con foco, seguridad (CSP, validación de récords), rendimiento (calidad automática, liberación de memoria), menú sin recortes en catalán, puertas por carril.
 

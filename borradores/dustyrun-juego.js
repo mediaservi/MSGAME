@@ -731,7 +731,7 @@
             c.puertas * 150 +
             c.trofeo * 500 +
             est * 600 -
-            c.hits * 100,
+            c.hits * 40,
         ),
       ),
     };

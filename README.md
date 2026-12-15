@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.56 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.57 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.56)
+## Cambios de la versión actual (v53.57)
+- DUSTY RUN (BETA) · v53.57: pase 3 (mando en menú y pausa, posición sin solapes, rivales fusionados, parrilla más ancha).
 - DUSTY RUN (BETA) · v53.56: pase 2 tras la ronda 2 (rivales, skins, mando, seguridad, rendimiento).
 
 ## (v53.55)

@@ -255,6 +255,8 @@
     return String(JI.U(s)).replace(/[<>]/g, "");
   };
   document.documentElement.lang = JI.UL;
+  const ord = (n) =>
+    LG === "en" ? n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]) : LG === "ca" ? n + (n === 1 ? "r" : n === 2 ? "n" : n === 3 ? "r" : "t") : n + "º";
   const nomE = (e) => e.nom[LG] || e.nom.es,
     subE = (e) => e.sub[LG] || e.sub.es;
   function repintaIdioma() {
@@ -841,6 +843,11 @@
         const g = new T.Group(),
           m = DR_PIEZAS.todoterreno({ nar: SKINS[k].c });
         g.add(m);
+        try {
+          fusionaCoche(m);
+        } catch (e) {
+          logErr("fusionaCoche", e);
+        }
         m.traverse((q) => {
           if (q.isMesh) {
             q.castShadow = true;
@@ -852,7 +859,7 @@
         });
         esc.add(g);
         const rc = J.nuevo(P),
-          pp = P.mundo(6, i ? 2.4 : -2.4);
+          pp = P.mundo(6, i ? 3 : -3);
         rc.x = pp.x;
         rc.z = pp.z;
         rivales.push({
@@ -1097,8 +1104,10 @@
     } else if (["ArrowDown", "s", "S"].includes(k)) IN.teclas.freno = v;
     else if (["Shift", "x", "X", "z", "Z"].includes(k)) IN.teclas.mano = v;
     else if ((k === "p" || k === "P" || k === "Escape") && v) {
-      if (S.fase === "carrera") pausa(!S.pausa);
+      if (S.fase === "carrera" || S.fase === "cuenta" || S.pausa) pausa(!S.pausa);
     } else return;
+    const enBtn = e.target && e.target.closest && e.target.closest("button");
+    if (enBtn && k === " " && (S.fase !== "carrera" || S.pausa)) return; // Espacio activa el botón enfocado
     if (["ArrowLeft", "ArrowRight", " ", "ArrowUp", "ArrowDown"].includes(k)) e.preventDefault();
   };
   addEventListener("keydown", (e) => tecla(e, true));
@@ -1153,6 +1162,8 @@
   };
   addEventListener("pointerup", sueltaP);
   addEventListener("pointercancel", sueltaP);
+  const b14 = (g) => g.buttons[14] && g.buttons[14].pressed,
+    b15 = (g) => g.buttons[15] && g.buttons[15].pressed;
   function entrada(dt) {
     if (Q.get("auto") === "1" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && c && P) {
       const i = J.piloto(c, P, O, def, 0.8);
@@ -1187,6 +1198,7 @@
       if (gp) {
         const ax = gp.axes[0] || 0;
         if (Math.abs(ax) > 0.12) st = cl((Math.abs(ax) - 0.12) / 0.88, 0, 1) * Math.sign(ax);
+        else if (S.fase === "carrera" && !S.pausa && (b14(gp) || b15(gp))) st = b15(gp) ? 1 : -1;
         const b = (i) => gp.buttons[i] && gp.buttons[i].pressed;
         if (b(0)) nitro = true;
         if (b(1) || b(2)) mano = true;
@@ -1196,7 +1208,7 @@
         if (st9 && !IN.gpStart) pausa(S.fase === "carrera" ? !S.pausa : false);
         IN.gpStart = st9;
         const bA = b(0);
-        if (S.fase !== "carrera") {
+        if (S.fase !== "carrera" || S.pausa) {
           if (bA && !IN.gpA) {
             audioInicia();
             gpAccion();
@@ -1217,6 +1229,43 @@
     const rafaga = IN.rafaga;
     IN.rafaga = false;
     return { steer: st, gas: 1, brake, nitro, mano, rafaga };
+  }
+  /* funde las mallas fijas de un coche por material (las ruedas siguen sueltas para girar): ~190 draw calls -> ~15 */
+  function fusionaCoche(raiz, sub) {
+    if (!sub) (raiz.userData.ruedas || []).forEach((w) => fusionaCoche(w, true));
+    raiz.updateMatrixWorld(true);
+    const inv = new T.Matrix4().copy(raiz.matrixWorld).invert(),
+      rue = new Set();
+    (raiz.userData.ruedas || []).forEach((w) => w.traverse((o) => rue.add(o)));
+    const grupos = new Map(),
+      quitar = [];
+    raiz.traverse((o) => {
+      if (!o.isMesh || (!sub && rue.has(o)) || o.isSkinnedMesh || !o.geometry || !o.geometry.attributes.position) return;
+      const g = o.geometry.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv, o.matrixWorld)),
+        sig = (Array.isArray(o.material) ? "m" : o.material.uuid) + Object.keys(g.attributes).sort().join(",");
+      if (Array.isArray(o.material)) return;
+      if (!grupos.has(sig)) grupos.set(sig, { mat: o.material, gs: [] });
+      grupos.get(sig).gs.push(g);
+      quitar.push(o);
+    });
+    quitar.forEach((o) => o.parent && o.parent.remove(o));
+    grupos.forEach((v) => {
+      const gs = v.gs.map((g) => (g.index ? g.toNonIndexed() : g)),
+        out = new T.BufferGeometry();
+      Object.keys(gs[0].attributes).forEach((k) => {
+        const n = gs[0].attributes[k].itemSize,
+          a = new Float32Array(gs.reduce((q, g) => q + g.attributes[k].count, 0) * n);
+        let o = 0;
+        gs.forEach((g) => {
+          a.set(g.attributes[k].array, o);
+          o += g.attributes[k].count * n;
+        });
+        out.setAttribute(k, new T.BufferAttribute(a, n));
+      });
+      const m = new T.Mesh(out, v.mat);
+      m.castShadow = true;
+      raiz.add(m);
+    });
   }
   function moverFoco(dx, dy) {
     const lista = [...document.querySelectorAll(".pan.on .tv-focusable, .pan.on button")].filter((e) => e.offsetParent);
@@ -1325,7 +1374,7 @@
     return p;
   }
   function pausa(v) {
-    if (S.fase !== "carrera" && !S.pausa) return;
+    if (S.fase !== "carrera" && S.fase !== "cuenta" && !S.pausa) return;
     S.pausa = v;
     $("pausa").classList.toggle("on", v);
     if (v) setTimeout(() => $("bCont").focus(), 30);
@@ -1360,8 +1409,13 @@
     S.resultados.push(r);
     S.total += r.total;
     const rec = S.rec[def.id];
-    if (ok && (!rec || r.total > rec.pts)) {
-      S.rec[def.id] = { pts: r.total, est: r.estrellas, t: r.t };
+    if (ok && (!rec || r.total > rec.pts || r.estrellas > (rec.est || 0))) {
+      const mejor = !rec || r.total > rec.pts;
+      S.rec[def.id] = {
+        pts: mejor ? r.total : rec.pts,
+        est: Math.max(r.estrellas, (rec && rec.est) || 0),
+        t: mejor ? r.t : rec.t,
+      };
       try {
         localStorage.setItem("MSGAME_DUSTYRUN", JSON.stringify(S.rec));
       } catch (e) { logErr("catch", e); }
@@ -1403,7 +1457,7 @@
           c.puertas * 150 +
           "</b></li>" +
           (c.trofeo ? "<li><span>" + Tt("rCopa") + "</span><b>+500</b></li>" : "") +
-          "<li><span>" + Tt("rPos") + "</span><b>" + r.pos + "º" + (r.bonoPos ? " +" + r.bonoPos : "") + "</b></li>" +
+          "<li><span>" + Tt("rPos") + "</span><b>" + ord(r.pos) + (r.bonoPos ? " +" + r.bonoPos : "") + "</b></li>" +
           "<li><span>" +
           Tt("rRetos") +
           " ×" +
@@ -1415,7 +1469,7 @@
           " ×" +
           c.hits +
           "</span><b>−" +
-          c.hits * 100 +
+          c.hits * 40 +
           "</b></li></ul>"
         : "") +
       '<div class="rtot">' +
@@ -1584,6 +1638,7 @@
         tam();
       }
     }
+    if (S.fase !== "carrera" || S.pausa) entrada(dt); // mando en menú, resultados y pausa
     if (S.fase === "carga" || S.fase === "menu" || !c) {
       if (esc && cam && S.fase !== "carga") R.render(esc, cam);
       audioActualiza(dt);
@@ -1827,12 +1882,23 @@
       r.g.rotation.y = q.hd;
       r.g.rotation.z += (cl(-(q.yaw || 0) * q.spd * 0.0105, -0.14, 0.14) - r.g.rotation.z) * Math.min(1, dt * 8);
       r.ruedas.forEach((w) => (w.rotation.x += ((q.vf || 0) * dt) / 0.34));
+      // sin colisión entre coches: el rival se oculta al cruzarse con el jugador o la cámara
+      let solapa = false;
+      if (c) {
+        const ddx = q.x - c.x,
+          ddz = q.z - c.z,
+          along = ddx * Math.sin(c.hd) + ddz * Math.cos(c.hd),
+          lat = ddx * Math.cos(c.hd) - ddz * Math.sin(c.hd);
+        solapa = Math.hypot(along / 4.6, lat / 2.2) < 1;
+      }
+      const dc = cam ? Math.hypot(q.x - cam.position.x, q.z - cam.position.z) : 99;
+      r.g.visible = !solapa && dc > 5.5;
     }
     if (S.fase === "carrera") {
       const pos = posicion();
       if (S.posAnt !== pos) {
         S.posAnt = pos;
-        $("hPos").innerHTML = pos + "º<small>" + Tt("pos") + " " + pos + "/" + (rivales.length + 1) + "</small>";
+        $("hPos").innerHTML = ord(pos) + "<small>" + Tt("pos") + " " + pos + "/" + (rivales.length + 1) + "</small>";
       }
     }
     if (ghM) {
@@ -2009,6 +2075,12 @@
   };
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
     window.DUSTY = {
+      get R() {
+        return R;
+      },
+      get rivales() {
+        return rivales;
+      },
       S,
       J,
       PS,

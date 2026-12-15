@@ -157,6 +157,11 @@ html,body{margin:0;height:100%;background:#0a0710;overflow:hidden;touch-action:n
 @media (max-aspect-ratio:3/4){#hPos{left:auto;right:calc(var(--u)*17);top:calc(var(--u)*7)}}
 #menu .rbts .boton{font-size:calc(var(--u)*2.8)}
 #menu{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%3Cg fill='%23321a5c' opacity='.9'%3E%3Cpolygon points='-20,260 20.0,68 60,260'/%3E%3Cpolygon points='19,260 63.0,49 107,260'/%3E%3Cpolygon points='52,260 78.5,132 105,260'/%3E%3Cpolygon points='116,260 144.0,126 172,260'/%3E%3Cpolygon points='169,260 195.0,136 221,260'/%3E%3Cpolygon points='231,260 265.0,96 299,260'/%3E%3Cpolygon points='263,260 290.5,128 318,260'/%3E%3Cpolygon points='320,260 365.5,43 411,260'/%3E%3Cpolygon points='354,260 389.5,89 425,260'/%3E%3Cpolygon points='389,260 434.5,42 480,260'/%3E%3Cpolygon points='422,260 451.5,119 481,260'/%3E%3Cpolygon points='466,260 492.0,135 518,260'/%3E%3Cpolygon points='532,260 576.0,49 620,260'/%3E%3Cpolygon points='565,260 599.5,94 634,260'/%3E%3Cpolygon points='597,260 627.0,116 657,260'/%3E%3Cpolygon points='645,260 690.5,43 736,260'/%3E%3Cpolygon points='684,260 736.0,12 788,260'/%3E%3Cpolygon points='721,260 760.0,72 799,260'/%3E%3Cpolygon points='786,260 818.5,104 851,260'/%3E%3Cpolygon points='822,260 855.0,102 888,260'/%3E%3Cpolygon points='875,260 903.0,126 931,260'/%3E%3Cpolygon points='940,260 966.0,134 992,260'/%3E%3Cpolygon points='1006,260 1032.0,135 1058,260'/%3E%3Cpolygon points='1075,260 1109.0,98 1143,260'/%3E%3Cpolygon points='1136,260 1187.5,14 1239,260'/%3E%3Cpolygon points='1193,260 1232.5,70 1272,260'/%3E%3C/g%3E%3C/svg%3E") bottom center/100% 34% no-repeat,radial-gradient(70% 55% at 50% 38%,rgba(255,176,72,.38),transparent 70%),radial-gradient(100% 80% at 50% 0,rgba(255,138,31,.35),transparent 60%),linear-gradient(#1a0c36,#07040f)}
+#hPos{left:50%;right:auto;transform:translateX(-50%);top:calc(var(--u)*10.2);white-space:nowrap}
+@media (max-aspect-ratio:3/4){#hPos{left:50%;right:auto;top:calc(var(--u)*10.2);transform:translateX(-22%)}}
+#cuenta{font-size:calc(var(--u)*8);top:20%;opacity:0}#cuenta.on{opacity:.92}
+.ptsb small,.nit small,.tit small,#hPos small{font-size:max(11px,calc(var(--u)*1.25))}
+.tbtn{min-width:44px;min-height:44px}
 </style>
 </head>
 <body>
@@ -171,7 +176,7 @@ html,body{margin:0;height:100%;background:#0a0710;overflow:hidden;touch-action:n
  <button id="bPausa" type="button" aria-label="Pausa" data-al="pausa">II</button>
  <canvas id="mapa" width="260" height="340"></canvas>
  <div id="hRetos"></div>
- <div id="hPos" aria-label="Posición"></div><div id="hDer"></div><div id="msgs" role="status" aria-live="polite"></div><div id="cuenta" role="status" aria-live="assertive"></div>
+ <div id="hPos" aria-label="Posición"></div><div id="hDer"></div><div id="msgs" role="status" aria-live="off"></div><div id="cuenta" role="status" aria-live="assertive"></div>
  <div class="vel caja"><b id="hKmh">0</b><small data-t="km">km/h</small></div>
  <div class="nit caja"><small data-t="turbo">TURBO</small><div><span id="hNitro"></span></div></div>
  <div class="prog"><span id="hProg"></span></div>
@@ -180,7 +185,7 @@ html,body{margin:0;height:100%;background:#0a0710;overflow:hidden;touch-action:n
 <div id="resultado" class="pan"></div><div id="final" class="pan"></div>
 <div id="pausa" class="pan" role="dialog" aria-modal="true" aria-labelledby="tPausa"><div class="rcaja"><h2 id="tPausa" data-t="pausa">PAUSA</h2><button id="bCont" type="button" class="boton tv-focusable" data-t="cont">Seguir</button><button id="bSalir" type="button" class="boton tv-focusable" style="background:#fff;font-size:calc(var(--u)*2.4)" data-t="salir">Salir</button></div></div>
 </div>
-<script src="../lib/three.min.js?v=53.56"></script><script src="../lib/gltf.js?v=53.56"></script><script src="../lib/idioma.js?v=53.56"></script>
-<script src="dustyrun-piezas.js?v=53.56"></script><script src="dustyrun-pista.js?v=53.56"></script><script src="dustyrun-juego.js?v=53.56"></script><script src="dustyrun-mundo.js?v=53.56"></script><script src="dustyrun-objetos.js?v=53.56"></script><script src="dustyrun-motor.js?v=53.56"></script>
+<script src="../lib/three.min.js?v=53.57"></script><script src="../lib/gltf.js?v=53.57"></script><script src="../lib/idioma.js?v=53.57"></script>
+<script src="dustyrun-piezas.js?v=53.57"></script><script src="dustyrun-pista.js?v=53.57"></script><script src="dustyrun-juego.js?v=53.57"></script><script src="dustyrun-mundo.js?v=53.57"></script><script src="dustyrun-objetos.js?v=53.57"></script><script src="dustyrun-motor.js?v=53.57"></script>
 </body>
 </html>
