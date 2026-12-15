@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.48
+- HOLIDAY WORLD (BETA) · dragón, lote 11: Fuente Mágica de Barcelona con chorros más altos y visibles, llaves redundantes de FXC fuera, líneas largas partidas, la prueba de vuelo comprueba campanadas (Tokio, Madrid, Londres) y cifras de rendimiento corregidas en el doc. Solo beta.
+
 ## v53.47
 - HOLIDAY WORLD (BETA) · dragón, lote 10 (calidad de código y pruebas): efectos por ciudad en una tabla `FXC`, textos unificados en `TXT` (es/en/ca), líneas largas partidas, empalme del bundle por script (`empalma-dragon.py`), verificador ampliado y nueva prueba de vuelo completo en navegador (`prueba-dragon.cjs`: 9 ciudades en orden, ≤150 llamadas de dibujo, sin errores), Fuente Mágica de Barcelona más visible. Sin cambios de aspecto. Solo beta.
 
