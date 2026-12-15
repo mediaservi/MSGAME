@@ -55,21 +55,23 @@
 
   /* ---------- carga de recursos (una sola vez por página) ---------- */
   const sc = u => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
-  let PROM = null;
+  let PROM = null, PROMG = null;   /* v53.18 · modo gafas (onride-gafas.js): las personas en su versión ligera (≤ 4 000 triángulos, mismo esqueleto y clips); se guardan aparte */
+  const MOD = u => window.ORQ ? ORQ.modelo(u) : u, GAF = () => !!(window.ORQ && ORQ.gafas);
   function recursos(raiz) {
+    if (GAF() !== (PROMG === true)) { PROM = null; } PROMG = GAF();
     if (PROM) return PROM;
     const T = THREE, img = u => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = u; });
     const libs = (window.MeshoptDecoder ? Promise.resolve() : sc(raiz + 'lib/meshopt.js')).then(() => T.GLTFLoader ? 0 : sc(raiz + 'lib/gltf.js'));
     const fu = (document.fonts && window.FontFace && ![...document.fonts].some(f => f.family.replace(/['"]/g, '') === 'Russo')) ? new FontFace('Russo', 'url(' + raiz + 'fuentes/russo-one.woff2)').load().then(f => { document.fonts.add(f); }).catch(() => {}) : Promise.resolve();
     PROM = Promise.all([libs, fu]).then(() => { const L = new T.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
       const gl = u => new Promise(ok => L.load(u, ok, null, e => { console.warn('OnRide estación', u, e); ok(null); }));
-      return Promise.all([1, 2, 3, 4, 5].map(i => gl(raiz + 'juegos/diana/fam-' + i + '.glb')).concat([gl(raiz + 'packs/modelos/krazygolf-golfista.glb?v=36.3'), img(raiz + 'packs/onride/logo-onride.webp?v=49.1'), img(raiz + 'packs/onride/avhub-isotipo.webp?v=48.6')])); })
+      return Promise.all([1, 2, 3, 4, 5].map(i => gl(MOD(raiz + 'juegos/diana/fam-' + i + '.glb'))).concat([gl(MOD(raiz + 'packs/modelos/krazygolf-golfista.glb?v=36.3')), img(raiz + 'packs/onride/logo-onride.webp?v=49.1'), img(raiz + 'packs/onride/avhub-isotipo.webp?v=48.6')])); })
       .then(r => ({ fam: r.slice(0, 5), golf: r[5], logo: r[6], iso: r[7] }))
       .catch(e => { console.warn('OnRide estación', e); PROM = null; return { fam: [], golf: null, logo: null, iso: null }; });
     return PROM;
   }
   /* v52.67 · modelos riggeados extra para variar la gente de la cola (uno por personaje, con caché) */
-  const GXC = {}, cargaX = (raiz, u) => GXC[u] || (GXC[u] = new Promise(ok => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + u, ok, null, e => { console.warn('OnRide estación', u, e); ok(null); }); }));
+  const GXC = {}, cargaX = (raiz, u0) => { const u = MOD(u0); return GXC[u] || (GXC[u] = new Promise(ok => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); L.load(raiz + u, ok, null, e => { console.warn('OnRide estación', u, e); ok(null); }); })); };
   const logos = {};
   const logoViaje = (raiz, n) => logos[n] || (logos[n] = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = raiz + 'packs/onride/logos/hd/' + n + '.webp?v=52.3'; }));
   const AUD = {};
@@ -738,8 +740,9 @@
        Aquí se ocultan (solo el dibujo; la animación sigue) las que están fuera del cono de visión (en pantalla) o, dentro de las gafas, tras el plano de los ojos (no se conoce el campo de cada ojo: ese plano nunca falla). */
     const frG = new T.Frustum(), pmG = new T.Matrix4(), spG = new T.Sphere(), fwG = new T.Vector3(), eyG = new T.Vector3(), ppG = new T.Vector3(); let cuG = 0;
     function recortaGente() { const cm = op.cam; if (!cm || !cm.matrixWorld || !cm.projectionMatrix || ++cuG < 4) return; const xr = !!(op.R && op.R.xr && op.R.xr.isPresenting);
-      if (xr) { fwG.set(0, 0, -1).transformDirection(cm.matrixWorld); eyG.setFromMatrixPosition(cm.matrixWorld); } else { pmG.multiplyMatrices(cm.projectionMatrix, cm.matrixWorldInverse); frG.setFromProjectionMatrix(pmG); }
+      if (xr || GAFQ) { fwG.set(0, 0, -1).transformDirection(cm.matrixWorld); eyG.setFromMatrixPosition(cm.matrixWorld); } if (!xr) { pmG.multiplyMatrices(cm.projectionMatrix, cm.matrixWorldInverse); frG.setFromProjectionMatrix(pmG); }
       for (let i = 0; i < GENTE.length; i++) { const p = GENTE[i]; if (!p) continue; p.raiz.getWorldPosition(ppG); ppG.y += p.alto * .5; const r = p.alto * .75 + .3;
+        if (GAFQ && ppG.distanceToSquared(eyG) > 35 * 35) { p.mdl.visible = false; continue; }   /* gafas: la gente del andén solo de cerca (a más de 35 m es un puñado de píxeles y cuesta una llamada cada uno) */
         p.mdl.visible = xr ? ppG.sub(eyG).dot(fwG) > -r : frG.intersectsSphere(spG.set(ppG, r)); } }
     const cam0 = new T.Vector3(), mInv = new T.Matrix4(), semW = new T.Vector3(), conW = new T.Vector3(), viaW = new T.Vector3();
     let iniciado = false, colocado = false;
@@ -770,6 +773,13 @@
             const ix = o.geometry.index; for (let i = 0; i < ix.count; i++) idx[i0 + i] = ix.getX(i) + v0; v0 += n; i0 += ix.count; g.remove(o); o.geometry.dispose(); });
           const gm = geo(new T.BufferGeometry()); gm.setAttribute('position', new T.BufferAttribute(pos, 3)); gm.setAttribute('normal', new T.BufferAttribute(nor, 3)); gm.setAttribute('uv', new T.BufferAttribute(uv, 2)); gm.setIndex(new T.BufferAttribute(idx, 1)); gm.computeBoundingSphere();
           const fm = new T.Mesh(gm, L[0].material); fm.name = 'est-fundida'; g.add(fm); }); }); })();
+    /* v53.18 · MODO GAFAS (onride-gafas.js): además, en toda la estación, todas las piezas fijas de matcap con la misma textura de matcap se funden en UNA malla aunque tengan
+       colores distintos (el color pasa al color de vértice: mismo aspecto) y las de básico opaco que comparten material, también las que llevan mapa. Con guardia: si algo de lo fundido
+       se mueve, se enciende/apaga o cambia de color, sale sola de la fundida. Toda la estación (E) es una unidad. En pantalla no se aplica (dibujo idéntico al de siempre). */
+    const GAFQ = !!(window.ORQ && ORQ.gafas); let FQ = null, fqHecho = false;
+    function hazFQ() { fqHecho = true; const mueve = new Set([campana, banderin, aspas, holo, globos].concat(fuegos || []).filter(Boolean));   /* se hace tras colocar la consola y la gente (huecos): lo que se mueve después sale solo de la fundida */
+      try { FQ = ORQ.funde([E], { color: true, excluye: n => mueve.has(n) || n.type === 'AuxScene', elegible: o => !mueve.has(o) && (o.material.type === 'MeshMatcapMaterial' || o.material.type === 'MeshBasicMaterial') });   /* las transparentes solo con su mismo material */ } catch (e) { console.warn('OnRide estación · fusión gafas', e); FQ = null; }
+      if (FQ && window.ORDEBUG) window.EST_FQ = FQ; }
     /* ---------- v50.7 · LLEGADA: el operador ayuda a bajar a Mevi y le da el globo ----------
        Todo es función del tiempo u (0 = el vehículo ya está parado: fase «fin»; antes, −segundos que faltan). Mevi se captura con ORMUNDOS.sientaMevi (abajo):
        al parar se levanta (mezcla de su pose sentada con su clip), anda hasta las puertas del andén (que se abren), el operador le da la mano, la recibe en el andén,
@@ -924,9 +934,9 @@
             if (!gl.libre) { gl.g.position.copy(gl.f);   /* v52.3 · libre: lo lleva la llegada (de su mano a la de Mevi) */
               const pa2 = gl.hilo.geometry.attributes.position; pa2.setXYZ(0, loc.x, loc.y, loc.z); pa2.setXYZ(1, gl.g.position.x, gl.g.position.y - .2, gl.g.position.z); pa2.needsUpdate = true; } }
           if (p.movil) { p.movil.visible = (p.w.foto || 0) > .3; if ((p.w.foto || 0) > .8 && Math.random() < dtA * (fase === 'sale' && tFase < 2 ? 5 : .5)) flash(E.worldToLocal(p.movil.getWorldPosition(new T.Vector3()))); } });
-        ayudaPost(dtA); recortaGente();
+        ayudaPost(dtA); recortaGente(); if (GAFQ && !fqHecho && colocado) hazFQ(); if (FQ) FQ.guarda();
       },
-      quita() { estado.fin = true; try { suelta(); } catch (e) {} if (SN) SN.para(); ['pointerdown', 'keydown', 'touchend'].forEach(e => removeEventListener(e, despierta, { capture: true })); W.remove(G); geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(t => { try { t.dispose(); } catch (e) {} }); }
+      quita() { estado.fin = true; try { suelta(); } catch (e) {} try { if (FQ) FQ.deshaz(); } catch (e) {} if (SN) SN.para(); ['pointerdown', 'keydown', 'touchend'].forEach(e => removeEventListener(e, despierta, { capture: true })); W.remove(G); geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(t => { try { t.dispose(); } catch (e) {} }); }
     };
     return M;
   }

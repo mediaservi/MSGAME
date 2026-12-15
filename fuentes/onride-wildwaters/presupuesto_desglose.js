@@ -17,7 +17,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
   const filas = []; let fallo = false;
   try {
     await pg.addInitScript('window.ORDEBUG=true');
-    await pg.goto(`http://localhost:${port}/borradores/onride.html?emb=1`); await pg.waitForTimeout(1500);
+    await pg.goto(`http://localhost:${port}/borradores/onride.html?emb=1${op.xr || op.q ? '&q=' + (op.q === true || !op.q ? 'gafas' : op.q) : ''}`);   /* --xr (o --q): MODO GAFAS del motor (onride-gafas.js, ?q=gafas) */ await pg.waitForTimeout(1500);
     await pg.evaluate(async (id) => { const d = document.createElement('div'); d.id = 'tv'; d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#000'; document.body.appendChild(d);
       window.V = await ORXR.mundo(d, id, { nivel: 'alto' }); V.ctrl.pause(); const R = ORREND.R, o = R.render.bind(R); window.__N = 0; R.render = function (a, c) { const r = o(a, c); window.__N++; window.__I = { c: R.info.render.calls, t: R.info.render.triangles }; window.__A=[a,c]; return r; }; }, VIAJE);
     for (let i = 0; i < 100; i++) { if (+(await pg.evaluate(() => +V.ctrl.readyState || 0)) >= 4) break; await pg.waitForTimeout(1500); }

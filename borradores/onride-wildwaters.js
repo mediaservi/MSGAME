@@ -643,6 +643,9 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
 
   /* ---------- el viaje ---------- */
   function monta(S, op) { op = op || {}; const T = THREE, raiz = op.raiz || '../', q = '?v=' + VER, tira = [], geos = [], mats = [];
+    /* v53.18 · MODO GAFAS (onride-gafas.js: en las gafas o con ?q=gafas): menos alcance de la vegetación, relieve y agua en una sola malla cada uno con detalle por distancia,
+       fusión profunda del decorado fijo, partículas a la mitad y sin llamada cuando no hay ninguna viva. Sin gafas, nada cambia. */
+    const GAF = !!(op.gafas || (window.ORQ && ORQ.gafas)), QK = (window.ORQ && ORQ.K) || { alcance: 1, particulas: 1 }; let TQ = null; const LQ = (GAF && QK.relieve) || [0, 60, 160];
     const K = h => { const c = new T.Color(h); return T.sRGBEncoding ? c.convertSRGBToLinear() : c; };
     const V3 = (x, y, z) => new T.Vector3(x, y, z), o3 = new T.Object3D(), solV = V3(SOL[0], SOL[1], SOL[2]).normalize();
     const W = new T.Group(); W.matrixAutoUpdate = false; W.visible = false; S.add(W);   /* el mundo */
@@ -676,7 +679,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     /* v53.19 · PRESUPUESTO DE DIBUJO (Quest 3: 150 llamadas / 500 k triángulos). TOPE_ALC = distancia máxima a la que se pinta cualquier pieza del decorado (antes cada pieza llevaba hasta 330 m y el terreno lejano 858 m):
        con el reloj congelado y la misma cámara, de 330 a 200 m cambian ≤ 0,17 % de los píxeles (≤ 0,09 % en las estaciones) y se ahorran hasta 95 llamadas y 170 k triángulos (cascada, t ≈ 122-126); TOPE_XR = perfil de gafas (150 m; medida en escritorio con ese tope, no probado en gafas).
        Probado y descartado: bajar el LOD del terreno (bloques de 2 y 4 celdas desde 60 / 140 m en vez de 240 / 420) no cambia el dibujo, pero separa la malla hasta 1,6 m de donde se apoyan las plantas (suelo_todo: 30 flotan) y mete terreno en el gálibo; con la condición «bloque plano (≤ 4 cm)» no ahorra nada medible. */
-    const TOPE_ALC = 200, TOPE_XR = 150;
+    const TOPE_ALC = 200, TOPE_XR = 110;   /* v53.18 · modo gafas: 110 m (antes 150); el relieve sigue hasta 2,6 × (286 m) en una sola malla */
     const VIS = [], HONDO = 46, ADELANTE = 95, porCerca = (a, b) => a.dq / (a.r * a.r) - b.dq / (b.r * b.r); let GRU = null;   /* { o, x, z, r, cueva } */
     const pon = (o, x, z, r, cueva) => { if (window.ORDEBUG) try { const mm = new Error().stack.match(/escenas\.js[^\n]*?:(\d+):\d+/g); if (mm) o.userData.pon = mm.slice(0, 3).map(q => +/:(\d+):\d+$/.exec(q)[1]).join('/'); } catch (e) { } W.add(o); if (x !== undefined) VIS.push({ o, x, z, r: r || 30, cueva: cueva ? 1 : 0 }); return o; };
     const CELDA = 56; const v1 = V3(0, 0, 0), v2 = V3(0, 0, 0), qq = new T.Quaternion(), eu = new T.Euler(), m4 = new T.Matrix4(), colT = new T.Color();
@@ -701,12 +704,13 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
       DIN.push({ im, A, Rd, Cc, Dn, Dx, Fu, n, ph: DIN.length & 1, ok: false }); }
     /* para las pruebas de suelo: pone todas las instancias, sin recortes */
     function revelaTodo() { DIN_TODO = true; DIN.forEach(d => { d.im.instanceMatrix.array.set(d.A); if (d.Cc) d.im.instanceColor.array.set(d.Cc); d.im.count = d.n; d.im.instanceMatrix.needsUpdate = true; if (d.im.instanceColor) d.im.instanceColor.needsUpdate = true; d.im.instanceMatrix.updateRange.count = -1; if (d.im.instanceColor) d.im.instanceColor.updateRange.count = -1; d.im.visible = true; }); }
-    function actualizaDin(px, py, pz, alc, hondo, dentro, cono, fx, fz, tope) { const CT = .4, ka = alc / 330;
+    function actualizaDin(px, py, pz, alc, hondo, dentro, cono, fx, fz, tope) { const CT = .4, ka = alc / 330, KAQ = GAF ? QK.alcance : 1;   /* gafas: toda la siembra (y el tramo de cada modelo: el detallado y el ligero) más cerca */
       for (let q = 0; q < DIN.length; q++) { const d = DIN[q], im = d.im; if (hondo) { im.visible = false; d.ok = false; continue; } if (d.ok && ((cuadro + d.ph) & 1)) continue; d.ok = true;
-        const A = d.A, Rd = d.Rd, Dn = d.Dn, Dx = d.Dx, Fu = d.Fu, a = im.instanceMatrix.array, ca = d.Cc ? im.instanceColor.array : null; let j = 0;
-        for (let i = 0, n = d.n; i < n; i++) { const o = i * 16, dx = A[o + 12] - px, dy = A[o + 13] - py, dz = A[o + 14] - pz, dh2 = dx * dx + dz * dz, dd = Math.sqrt(dh2 + dy * dy); let dmax = Dx[i] * ka; if (dmax > tope) dmax = tope; if (dentro && dmax > 24) dmax = 24; const dmin = Dn[i]; if (dd > dmax || dd < dmin) continue;
+        const A = d.A, Rd = d.Rd, Dn = d.Dn, Dx = d.Dx, Fu = d.Fu, a = im.instanceMatrix.array, ca = d.Cc ? im.instanceColor.array : null; let j = 0, cerca = 1e9, rmax = 0;
+        for (let i = 0, n = d.n; i < n; i++) { const o = i * 16, dx = A[o + 12] - px, dy = A[o + 13] - py, dz = A[o + 14] - pz, dh2 = dx * dx + dz * dz, dd = Math.sqrt(dh2 + dy * dy); let dmax = Dx[i] * ka * KAQ; if (dmax > tope) dmax = tope; if (dentro && dmax > 24) dmax = 24; const dmin = Dn[i] * KAQ; if (dd > dmax || dd < dmin) continue;
           if (cono && dd > 8 && dx * fx + dz * fz + Rd[i] * 1.2 + 2 < Math.sqrt(dh2) * CT) continue; let s = 1; const fl = Fu[i] ? Math.min(Fu[i], dmax - dmin) : 0; if (fl && dd > dmax - fl) { s = (dmax - dd) / fl; if (s < .03) continue; s = s * s * (3 - 2 * s); }
-          const w = j * 16; for (let k = 0; k < 12; k++) a[w + k] = A[o + k] * s; a[w + 12] = A[o + 12]; a[w + 13] = A[o + 13]; a[w + 14] = A[o + 14]; a[w + 15] = 1; if (ca) { ca[j * 3] = d.Cc[i * 3]; ca[j * 3 + 1] = d.Cc[i * 3 + 1]; ca[j * 3 + 2] = d.Cc[i * 3 + 2]; } j++; }
+          const w = j * 16; for (let k = 0; k < 12; k++) a[w + k] = A[o + k] * s; a[w + 12] = A[o + 12]; a[w + 13] = A[o + 13]; a[w + 14] = A[o + 14]; a[w + 15] = 1; if (dd < cerca) cerca = dd; if (Rd[i] > rmax) rmax = Rd[i]; if (ca) { ca[j * 3] = d.Cc[i * 3]; ca[j * 3 + 1] = d.Cc[i * 3 + 1]; ca[j * 3 + 2] = d.Cc[i * 3 + 2]; } j++; }
+        if (GAF && j && j <= 2 && cerca > 35 && rmax < 3) j = 0;   /* gafas: una o dos piezas pequeñas lejos no merecen una llamada entera */
         im.count = j; im.visible = j > 0; if (j) { im.instanceMatrix.updateRange.offset = 0; im.instanceMatrix.updateRange.count = j * 16; im.instanceMatrix.needsUpdate = true; if (ca) { im.instanceColor.updateRange.offset = 0; im.instanceColor.updateRange.count = j * 3; im.instanceColor.needsUpdate = true; } } } }
 
     /* --- luces de la gruta: se pasan al sombreado las seis más cercanas --- */
@@ -714,7 +718,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     const luz = (x, y, z, c, r, pulso) => { const l = { p: V3(x, y, z), c, r, pulso: pulso || 0, f: Math.random() * 9, k: 1 }; LUCES.push(l); return l; };
 
     /* --- partículas --- */
-    function particulas(n, aditiva, op) { op = op || {}; const g = new T.InstancedBufferGeometry(), b = new T.PlaneGeometry(1, 1); g.index = b.index; g.setAttribute('position', b.attributes.position); g.setAttribute('uv', b.attributes.uv);
+    function particulas(n, aditiva, op) { op = op || {}; if (GAF) n = Math.max(32, Math.ceil(n * QK.particulas)); const g = new T.InstancedBufferGeometry(), b = new T.PlaneGeometry(1, 1); g.index = b.index; g.setAttribute('position', b.attributes.position); g.setAttribute('uv', b.attributes.uv);
       const aP = new T.InstancedBufferAttribute(new Float32Array(n * 4), 4), aD = new T.InstancedBufferAttribute(new Float32Array(n * 4), 4); aP.setUsage(T.DynamicDrawUsage); aD.setUsage(T.DynamicDrawUsage); g.setAttribute('aPos', aP); g.setAttribute('aDat', aD); const aV = op.estela ? new T.InstancedBufferAttribute(new Float32Array(n * 3), 3) : null; if (aV) { aV.setUsage(T.DynamicDrawUsage); g.setAttribute('aVel', aV); } g.instanceCount = n; geos.push(g);
       const m = mat(PAR_V, PAR_F, { uDiaP: { value: 1 } }, { transparent: true, depthWrite: false, defines: Object.assign(aditiva ? { ADITIVA: 1 } : {}, op.cerca ? { CERCA: 1 } : {}, op.duro ? { DURO: 1 } : {}, op.estela ? { ESTELA: 1 } : {}), blending: aditiva ? T.AdditiveBlending : T.NormalBlending }), ms = new T.Mesh(g, m); ms.frustumCulled = false; ms.renderOrder = aditiva ? 9 : 8; W.add(ms);
       const L = []; for (let i = 0; i < n; i++) L.push({ v: 0, t: 0, d: 1, p: V3(0, 0, 0), w: V3(0, 0, 0), g: 0, r0: 1, r1: 1, c: [1, 1, 1], a: 1, giro: 0, fr: 0 }); let k = 0;
@@ -723,7 +727,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
         emite(o) { const q = L[k++ % n]; q.v = 1; q.t = 0; q.d = o.d || 1; q.p.copy(o.p); q.w.copy(o.w || v1.set(0, 0, 0)); q.g = o.g === undefined ? 0 : o.g; q.r0 = o.r0 || .2; q.r1 = o.r1 === undefined ? q.r0 : o.r1; q.c = o.c || [1, 1, 1]; q.a = o.a === undefined ? 1 : o.a; q.giro = Math.random() * TAU; q.fr = o.fr || 0; return q; },
         avanza(dt) { const P = aP.array, D = aD.array; let vivos = 0; for (let i = 0; i < n; i++) { const q = L[i], j = i * 4; if (q.v) { q.t += dt; if (q.t >= q.d) q.v = 0; else { q.w.y -= q.g * dt; if (q.fr) q.w.multiplyScalar(Math.max(0, 1 - q.fr * dt)); q.p.addScaledVector(q.w, dt); } }
             if (!q.v) { P[j + 3] = 0; D[j + 3] = 0; continue; } const u = q.t / q.d; vivos++; if (aV) { const j3 = i * 3; aV.array[j3] = q.w.x; aV.array[j3 + 1] = q.w.y; aV.array[j3 + 2] = q.w.z; } P[j] = q.p.x; P[j + 1] = q.p.y; P[j + 2] = q.p.z; P[j + 3] = mz(q.r0, q.r1, u); D[j] = q.c[0]; D[j + 1] = q.c[1]; D[j + 2] = q.c[2]; D[j + 3] = op.cerca ? q.a * Math.min(1, u * 3) * (1 - u * u) : q.a * Math.min(1, u * 8) * (1 - u) * (1 - u); }   /* v53.4 · la bruma entra y sale despacio */
-          aP.needsUpdate = true; aD.needsUpdate = true; if (aV) { aV.needsUpdate = true; ms.visible = vivos > 0; } },   /* v53.18 · las gotas del chapuzón no cuestan una llamada el resto del viaje */
+          aP.needsUpdate = true; aD.needsUpdate = true; if (aV) { aV.needsUpdate = true; ms.visible = vivos > 0; } else if (GAF) ms.visible = vivos > 0; },   /* gafas: sin llamada de dibujo si no queda ninguna viva */   /* v53.18 · las gotas del chapuzón no cuestan una llamada el resto del viaje */
         limpia() { L.forEach(q => { q.v = 0; }); } }; }
     const PAR = particulas(1900, false), CHI = particulas(420, true), DRO = particulas(1400, false, { duro: 1 }); const GOR = particulas(720, false, { estela: 1 });   /* v53.18 · pasada 8 · gotas gordas del gran chapuzón, con trazo de movimiento */   /* p7 · DRO: gotas de borde nítido (salpicaduras, columnas, abanicos de proa) */
     const BLANCO = [2.1, 2.2, 2.3];
@@ -1043,6 +1047,14 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       { const cu = ESC && ESC.cueva; if (cu && cu.espera) { const TARDE = {}; let to = 0; try { const r = await Promise.race([cu.espera, new Promise(r => { to = setTimeout(r, 8000, TARDE); })]);
           if (r === TARDE) { console.warn('WILD WATERS · la cueva tarda más de 8 s en cargar (red lenta): el viaje sale y los esqueletos se unen en cuanto lleguen'); cu.espera.then(() => { if (!fin && op.R && op.cam) try { cu.compila(op.R, op.cam); } catch (e) { console.warn('WILD WATERS · compila', e); } }); } } catch (e) { console.warn('WILD WATERS · cueva', e); } finally { clearTimeout(to); } } }   /* esqueletos y capitán cargados antes de salir (nada aparece de golpe); si la red no responde el viaje no se cuelga y la cueva se completa sola al llegar (queda lejos del inicio: no se ve aparecer) */
       if (fin) return;
+      /* v53.18 · MODO GAFAS: las piezas pesadas del decorado con menos triángulos (meshoptimizer, en su sitio: cada geometría una vez, para todas sus mallas e instancias).
+         Instanciadas de ≥ 600 triángulos a la mitad (error ≤ 2 % de la pieza); mallas sueltas de ≥ 4 000 al 45 % (error ≤ 1 %). Nada transparente, de agua ni animado por vértice. */
+      if (GAF && window.ORQ && ORQ.simplificador) { const ok = await ORQ.simplificador(raiz); if (fin) return;
+        if (ok) { const OKS = { position: 1, normal: 1, uv: 1, color: 1 }, hechas = new Set(); let a0 = 0, a1 = 0, nG = 0, t0 = performance.now();
+          W.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || !o.geometry || hechas.has(o.geometry)) return; const g = o.geometry, m = o.material; if (Array.isArray(m) || !m || m.transparent || !g.index || g.isInstancedBufferGeometry) return;
+            for (const k in g.attributes) if (!OKS[k]) return; const df = m.defines || {}; if (df.ONDA || df.RIO || df.ANIMA || df.ADITIVA) return; const n = g.index.count / 3; if (o.isInstancedMesh ? n < 600 : n < 4000) return;
+            hechas.add(g); const r = ORQ.simplifica(g, o.isInstancedMesh ? .5 : .45, o.isInstancedMesh ? .02 : .01); if (r) { a0 += r[0]; a1 += r[1]; nG++; } });
+          if (window.ORDEBUG) console.log('WILD WATERS · gafas · simplificadas', nG, 'geometrías:', Math.round(a0), '→', Math.round(a1), 'triángulos', Math.round(performance.now() - t0), 'ms'); } }
 
       /* --- ahora sí, el relieve y el agua de abajo, por trozos (solo se dibujan los que se ven) --- */
       const mTer = mat(TER_V, TER_F, { tAr1: { value: TX.arena[0] }, tAr2: { value: TX.arena[1] }, tHo1: { value: TX.hojas[0] }, tHo2: { value: TX.hojas[1] }, tMu1: { value: TX.musgo[0] }, tMu2: { value: TX.musgo[1] } });
@@ -1070,8 +1082,19 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
                     let todo = 1; for (let q = 0; q < st && todo; q++) for (let r = 0; r < st; r++) if (!okc[(j0 + q) * nw + i0 + r]) { todo = 0; break; }
                     if (!todo) { cel(i, j); continue; } const a = j0 * w + i0, b = a + st, c = a + st * w, d = c + st; o.push(a, c, b, b, c, d); }
                   return new T.Uint32BufferAttribute(o, 1); };
-                VIS[VIS.length - 1].ter = { g, f: g.index, c2: lv(2), c4: lv(4), n: 0 }; } }
-            if (hayAgua) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(apos, 3)); g.setAttribute('aAgua', new T.Float32BufferAttribute(aag, 4)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(apos.length / 3 * 2), 2)); g.setIndex(aidx); g.boundingSphere = new T.Sphere(V3(cx, 0, cz), rad); geos.push(g); const m = new T.Mesh(g, mAgua); m.renderOrder = 2; pon(m, cx, cz, rad + 60); VIS[VIS.length - 1].lejos = 1; } }
+                VIS[VIS.length - 1].ter = { g, f: g.index, c2: lv(2), c4: lv(4), c8: GAF ? lv(8) : null, n: 0 }; } }
+            if (hayAgua) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(apos, 3)); g.setAttribute('aAgua', new T.Float32BufferAttribute(aag, 4)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(apos.length / 3 * 2), 2)); g.setIndex(aidx); g.boundingSphere = new T.Sphere(V3(cx, 0, cz), rad); geos.push(g); const m = new T.Mesh(g, mAgua); m.renderOrder = 2; pon(m, cx, cz, rad + 60); VIS[VIS.length - 1].lejos = 1; VIS[VIS.length - 1].agua = 1; } }
+        /* v53.18 · MODO GAFAS: el relieve en UNA sola malla y el agua de abajo en otra (antes ~20 + ~20 llamadas). Cada trozo sigue decidiendo si se ve (alcance y cono, en el bucle de VIS)
+           y con qué detalle: celda entera, bloques de 2, de 4 o de 8 (borde del trozo siempre fino: sin grietas); cuando cambia algo se rehace el índice de la malla única (solo esa parte se sube). */
+        if (GAF) { const une = (lista, mat, ord, ats, ter) => { let nv = 0, ni = 0; lista.forEach(v => { const g = v.gq = v.o.geometry; v.v0 = nv; nv += g.attributes.position.count; ni += (ter ? v.ter.f : g.index).count; });
+            const g = new T.BufferGeometry(); ats.forEach(nm => { const a0 = lista[0].gq.attributes[nm], A = new Float32Array(nv * a0.itemSize); lista.forEach(v => A.set(v.gq.attributes[nm].array, v.v0 * a0.itemSize)); g.setAttribute(nm, new T.BufferAttribute(A, a0.itemSize)); });
+            const ix = new T.BufferAttribute(nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), 1); ix.setUsage(T.DynamicDrawUsage); g.setIndex(ix); g.setDrawRange(0, 0); geos.push(g);
+            const m = new T.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = ord; m.visible = false; W.add(m);
+            const Q = { m, sucio: 1, rehace() { Q.sucio = 0; const I = ix.array; let j = 0; for (let k = 0; k < lista.length; k++) { const v = lista[k]; if (!v.o.visible) continue; const a = ter ? [v.ter.f, v.ter.c2, v.ter.c4, v.ter.c8][v.ter.n] || v.ter.f : v.gq.index, A = a.array, o0 = v.v0; for (let r = 0, n = a.count; r < n; r++) I[j++] = A[r] + o0; }
+                g.setDrawRange(0, j); m.visible = j > 0; if (j) { ix.updateRange.offset = 0; ix.updateRange.count = j; ix.needsUpdate = true; } } };
+            lista.forEach(v => { W.remove(v.o); v.o = new T.Object3D(); v.o.visible = false; v.q = Q; if (ter) v.ter.n = -1; }); return Q; };
+          const lT = VIS.filter(v => v.ter), lA = VIS.filter(v => v.agua); TQ = [];
+          if (lT.length) TQ.push(une(lT, mTer, 0, ['position', 'normal', 'aMix'], true)); if (lA.length) TQ.push(une(lA, mAgua, 2, ['position', 'aAgua', 'uv'], false)); }
         /* el mar abierto, más allá de la rejilla */
         const XA = X0 + NX * PASO, ZA = Z0 + NZ * PASO; { const mp = [], mi = []; [[XA, Z0, XA + 2400, ZA + 2400], [X0 - 600, ZA, XA, ZA + 2400]].forEach((q4, n) => { mp.push(q4[0], 0, q4[1], q4[2], 0, q4[1], q4[0], 0, q4[3], q4[2], 0, q4[3]); mi.push(n * 4, n * 4 + 2, n * 4 + 1, n * 4 + 1, n * 4 + 2, n * 4 + 3); });   /* v53.20 · pasada 11 · los dos paños del mar abierto en una sola malla (1 llamada menos) */
           const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(mp, 3)); g.setAttribute('aAgua', new T.Float32BufferAttribute(new Array(8).fill([7, 1, 0]).flat(), 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(16), 2)); g.setIndex(mi); geos.push(g); const m = new T.Mesh(g, mAgua); m.frustumCulled = false; m.renderOrder = 2; W.add(m); } }
@@ -1093,7 +1116,17 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
          se funden en una sola malla. Las fuentes quedan en su sitio pero ocultas; cada 15 fotogramas se comprueba que nadie las haya movido, mostrado, cambiado de material o sacado del grupo:
          si alguien lo hace, el grupo se deshace (vuelven las fuentes y se quita la fundida). No se tocan la cueva (VIS.cueva), la estación, el vehículo (C) ni las mallas con nombre, datos propios,
          renderOrder, onBeforeRender o grupos de geometría. Mismo dibujo, menos llamadas. */
-      FUS = (() => { const REC = [], OK = { position: 1, normal: 1, uv: 1, color: 1 }, cuevas = new Set(VIS.filter(v => v.cueva).map(v => v.o)), sinFusion = o => { for (let p = o; p; p = p.parent) { if (cuevas.has(p) || p.name === 'estacion' || p.isInstancedMesh) return true; } return false; };
+      /* v53.18 · MODO GAFAS: FUSIÓN PROFUNDA (ORQ.funde) en vez de la de arriba: dentro de cada grupo del decorado que se enciende entero (VIS), todas las mallas fijas del mismo material
+         en una, aunque cuelguen de subgrupos distintos (barriles, cajas, postes, barcas varadas…); mismas reglas que la fusión de pantalla y la misma guardia. Las de textura en espacio
+         local (LOCAL) solo si no van escaladas respecto al grupo (la textura mantiene su tamaño). */
+      const mI4 = new T.Matrix4(), OKA = { position: 1, normal: 1, uv: 1, color: 1 };
+      if (GAF && window.ORQ) FUS = (() => { const cuevas = new Set(VIS.filter(v => v.cueva).map(v => v.o)), U = W.children.filter(g => g.isGroup && !cuevas.has(g) && g.name !== 'estacion');
+        const api = ORQ.funde(U, { margen: 4, excluye: n => cuevas.has(n) || n.name === 'estacion', elegible: (o, G, inv) => { if (o.name || o.renderOrder !== 0) return false; for (const k in o.userData) if (k !== 'pon' && k !== 'src') return false;
+          const m = o.material, df = m.defines || {}; if (!m.isShaderMaterial || (m.vertexShader !== OBJ_V && m.vertexShader !== FOL_V) || m.transparent || df.ONDA || df.RIO || df.ADITIVA || df.ANIMA || df.CUEVA) return false;
+          const ge = o.geometry; if (!ge.index) return false; for (const k in ge.attributes) if (!OKA[k]) return false;
+          if (df.LOCAL) { mI4.multiplyMatrices(inv, o.matrixWorld); const e = mI4.elements; for (let c = 0; c < 3; c++) if (Math.abs(Math.hypot(e[c * 4], e[c * 4 + 1], e[c * 4 + 2]) - 1) > 1e-3) return false; } return true; } });   /* LOCAL: solo sin escala (la textura conserva su tamaño; en gafas puede cambiar su fase) */
+        if (window.ORDEBUG) window.ORWILD_FUS = api; return api; })();
+      else FUS = (() => { const REC = [], OK = { position: 1, normal: 1, uv: 1, color: 1 }, cuevas = new Set(VIS.filter(v => v.cueva).map(v => v.o)), sinFusion = o => { for (let p = o; p; p = p.parent) { if (cuevas.has(p) || p.name === 'estacion' || p.isInstancedMesh) return true; } return false; };
         const elegible = (o, g) => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.visible || o.name || o.children.length || o.renderOrder !== 0 || Array.isArray(o.material)) return false;
           if (o.onBeforeRender !== T.Object3D.prototype.onBeforeRender || o.onAfterRender !== T.Object3D.prototype.onAfterRender) return false;
           for (const k in o.userData) if (k !== 'pon' && k !== 'src') return false;
@@ -1195,11 +1228,13 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
           for (let i = 0; i < 6; i++) { const l = cerca[i]; if (l) { UG.uLz.value[i].set(l.p.x, l.p.y, l.p.z, l.r); let k = l.k * (1 + (l.pulso && !window.ORWILD_CONFORT ? Math.sin(tReloj * l.pulso + l.f) * .25 : 0)); if (window.ORWILD_CONFORT) k *= Math.min(1, 1.8 / Math.max(.001, l.c[0], l.c[1], l.c[2]));   /* confort: sin parpadeo y con tope de brillo por luz */ UG.uLc.value[i].set(l.c[0] * k, l.c[1] * k, l.c[2] * k); } else { UG.uLz.value[i].set(0, -999, 0, 1); UG.uLc.value[i].set(0, 0, 0); } }
           const l0 = cerca[0]; if (l0) grutaC.color.setRGB(cl(l0.c[0], 0, 1), cl(l0.c[1], 0, 1), cl(l0.c[2], 0, 1)); }
         /* lo que queda lejos no se dibuja; dentro de la gruta, casi nada de fuera */
-        { const xrPuesto = !!(op.R && op.R.xr && op.R.xr.isPresenting), alc = mz(40, 330, dia), tope = xrPuesto ? TOPE_XR : TOPE_ALC, dn = Math.min(R.dentro[est.i], R.dentro[Math.min(R.N - 1, est.i + ADELANTE)]), dentro = dn > 30, hondo = dn > HONDO;   /* v53 pasada 3 · se mira ADELANTE m por delante: el exterior se activa con la gruta aún a oscuras y no de golpe al salir (antes aparecían hasta 10 mallas grandes en t≈206,9) */ let cono = 0, fx = 0, fz = 0; const cm = op.cam;
+        { const xrPuesto = GAF || !!(op.R && op.R.xr && op.R.xr.isPresenting), alc = mz(40, 330, dia), tope = xrPuesto ? TOPE_XR : TOPE_ALC, dn = Math.min(R.dentro[est.i], R.dentro[Math.min(R.N - 1, est.i + ADELANTE)]), dentro = dn > 30, hondo = dn > HONDO;   /* v53 pasada 3 · se mira ADELANTE m por delante: el exterior se activa con la gruta aún a oscuras y no de golpe al salir (antes aparecían hasta 10 mallas grandes en t≈206,9) */ let cono = 0, fx = 0, fz = 0; const cm = op.cam;
           /* tampoco lo que queda a la espalda de quien mira (con margen de sobra) */
           if (cm && cm.matrixWorld && cuadro > 3) { v3.set(0, 0, -1).transformDirection(cm.matrixWorld).transformDirection(mr); const h = Math.hypot(v3.x, v3.z); if (h > .8) { cono = 1; fx = v3.x / h; fz = v3.z / h; } }
           for (let i = 0; i < VIS.length; i++) { const o = VIS[i], dx = o.x - pos.x, dz = o.z - pos.z, dc = Math.hypot(dx, dz), d = dc - o.r; let v = o.cueva ? (dia < .995 || d < 60) && d < 150 : !hondo && d < Math.min(o.lejos ? alc * 2.6 : o.alc ? o.alc * alc / 330 : alc, o.lejos ? tope * 2.6 : tope) && !(dentro && d > 20) && !(o.min && d < o.min);
-            if (v && cono && d > 6 && dx * fx + dz * fz + o.r * 1.15 < dc * .38) v = false; o.o.visible = v; if (v && o.ter) { const n = d > 420 ? 2 : d > 240 ? 1 : 0; if (n !== o.ter.n) { o.ter.n = n; o.ter.g.setIndex(n === 2 ? o.ter.c4 : n === 1 ? o.ter.c2 : o.ter.f); } } }
+            if (v && cono && d > 6 && dx * fx + dz * fz + o.r * 1.15 < dc * .38) v = false; if (o.q) { if (o.o.visible !== v) { o.o.visible = v; o.q.sucio = 1; } if (v && o.ter) { const n = d > LQ[2] ? 3 : d > LQ[1] ? 2 : d > LQ[0] ? 1 : 0; if (n !== o.ter.n) { o.ter.n = n; o.q.sucio = 1; } } continue; }
+            o.o.visible = v; if (v && o.ter) { const n = d > 420 ? 2 : d > 240 ? 1 : 0; if (n !== o.ter.n) { o.ter.n = n; o.ter.g.setIndex(n === 2 ? o.ter.c4 : n === 1 ? o.ter.c2 : o.ter.f); } } }
+          if (TQ) for (let k = 0; k < TQ.length; k++) if (TQ[k].sucio) TQ[k].rehace();
           if (!DIN_TODO) actualizaDin(pos.x, pos.y, pos.z, alc, hondo, dentro, cono, fx, fz, tope);
           if (GRU) GRU.visible = dn >= 0 || Math.min(pos.distanceTo(R.P[R.g0]), pos.distanceTo(R.P[R.g1])) < 170; }
         if (MS) { if (dt > 0) BOTE.t += dt; MS.bote = BOTE.t < 3 ? (window.ORWILD_CONFORT ? .4 : 1) * BOTE.a * Math.abs(Math.sin(BOTE.t * 8)) * Math.exp(-BOTE.t * 3.2) : 0; }
