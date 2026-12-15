@@ -216,6 +216,7 @@
         m.castShadow = true;
         return m;
       };
+    const mRocaO = M({ vertexColors: true, color: 0x8f8a84, roughness: 0.95 });
     const B = {
       caja: () => {
         const g = new T.Group(),
@@ -242,7 +243,8 @@
         const g = new T.Group(),
           m = ms("roca" + Math.floor(RS() * 3));
         m.geometry.computeBoundingSphere();
-        m.scale.setScalar(r / m.geometry.boundingSphere.radius);
+        m.material = mRocaO;
+        m.scale.set(1, 1.3, 1).multiplyScalar(r / m.geometry.boundingSphere.radius);
         g.add(m);
         g.userData.rueda = m;
         return g;

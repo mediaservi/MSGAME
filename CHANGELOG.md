@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.61
+- DUSTY RUN (BETA) · pase 6 tras la ronda 6: la cámara ya no entra en las casas del pueblo; coche del jugador fusionado (llamadas de dibujo ~290→~130, dentro del límite de Quest 3); pinos con textura 2048 y alfa a cobertura; estratos y relieve en el acantilado de la montaña; rocas de obstáculo oscuras y con volumen; muretes asentados en una zanja; polvo más visible y estable a pocos fps; rayos de sol suaves; HUD más opaco y botón de pausa con borde dorado; aviso en consola si un .glb no carga; rivales ocultos antes de tapar la cámara; sin récord con 0 puntos
+
 ## v53.60
 - DUSTY RUN (BETA) · rehecho con calidad Blender (sin low poly): control del coche con modelo de bicicleta, mando completo en menú/pausa, tutorial, bloqueo por estrellas, rivales con banda elástica y podio final; pinos con ramas de agujas, rocas, enebros, robles, granero, silo y molino modelados en Blender con LOD; casas del pueblo con ventanas, postigos, puertas, tejas y chimeneas, farolas y muretes de piedra; cajas, barriles, troncos, vacas con patas, tractor y espectadores (6 modelos); atmósferas cálidas
 

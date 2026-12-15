@@ -398,9 +398,9 @@
       G = DE ? DE.g : {};
     let matCopa = null,
       matHoja = null;
-    if (DE && DE.hoja) matHoja = new T.MeshStandardMaterial({ map: DE.hoja, vertexColors: true, alphaTest: 0.5, side: T.DoubleSide, roughness: 1, metalness: 0 });
+    if (DE && DE.hoja) matHoja = new T.MeshStandardMaterial({ map: DE.hoja, vertexColors: true, alphaTest: 0.5, alphaToCoverage: true, side: T.DoubleSide, roughness: 1, metalness: 0 });
     if (DE) {
-      matCopa = new T.MeshStandardMaterial({ map: DE.tex, vertexColors: true, alphaTest: 0.5, side: T.DoubleSide, roughness: 1, metalness: 0 });
+      matCopa = new T.MeshStandardMaterial({ map: DE.tex, vertexColors: true, alphaTest: 0.5, alphaToCoverage: true, side: T.DoubleSide, roughness: 1, metalness: 0 });
       Object.keys(G).forEach((k) => {
         const g = G[k];
         if (!/copa|arbusto/.test(k) || g.userData.suave) return;
@@ -819,7 +819,7 @@ const genPino = (i) => {
             a = P.mitad + 1.1;
           if (s > L - 40 || enCurva(s, sg * a) || R() < 0.35) return null;
           const p = sitio(s, sg * a, 0);
-          return { s, x: p.x, y: p.y, z: p.z, ry: p.hd, sc: 1, c: [1, 1, 1] };
+          return { s, x: p.x, y: p.y - (hayC ? 0.06 : 0), z: p.z, ry: p.hd, sc: 1, c: [1, 1, 1] };
         },
         { paso: 12 },
       );
@@ -1179,7 +1179,11 @@ const genPino = (i) => {
           return -34 * caida * f;
         }
         const pared = sm(0.35, 0.7, Math.sin(s * 0.0051 + 3.4) * 0.5 + 0.5);
-        return 22 * pared * sm(P.mitad + 1, P.mitad + 8, a) * (0.6 + 0.4 * Math.sin(s * 0.07));
+        const fw = sm(P.mitad + 1, P.mitad + 8, a),
+          // roca real: estratos y desprendimientos (no un plano liso)
+          rug = Math.sin(s * 0.19 + a * 0.83) * 0.5 + Math.sin(s * 0.43 - a * 1.37) * 0.32 + Math.sin(a * 2.1 + s * 0.11) * 0.18,
+          est = Math.round(a * 0.45) * 0.55 - a * 0.45 * 0.55;
+        return 22 * pared * fw * (0.6 + 0.4 * Math.sin(s * 0.07)) + pared * fw * (rug * 2.6 + est * 1.6) * sm(P.mitad + 3, P.mitad + 7, a);
       };
     return null;
   }

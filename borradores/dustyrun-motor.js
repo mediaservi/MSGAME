@@ -680,7 +680,10 @@
               ok(geos);
             },
             undefined,
-            () => ok(null),
+            () => {
+              console.warn("DUSTY RUN: no carga " + glb + "; se usa la geometría procedural");
+              ok(null);
+            },
           );
         } catch (e) {
           ok(null);
@@ -799,6 +802,11 @@
     ruedas.forEach((w) => {
       w.rotation.order = "YXZ";
     });
+    try {
+      fusionaCoche(ca); // ~190 mallas -> ~20: menos llamadas de dibujo y de sombra
+    } catch (e) {
+      logErr("fusionaCoche jugador", e);
+    }
     ca.traverse((m) => {
       if (m.isMesh) {
         m.castShadow = true;
@@ -928,7 +936,7 @@
     } catch (e) {
       logErr("compile", e);
     }
-    polvo = Particulas(LITE ? 220 : 520);
+    polvo = Particulas(LITE ? 260 : 700);
     esc.add(polvo.pts);
     huellas = Huellas(esc, 700);
     nieve = def.id === "montana" ? Particulas(280) : null;
@@ -1621,7 +1629,7 @@
     {
       const tot = Math.round(S.total),
         pr = S.rec.rally;
-      if (!pr || tot > pr.pts) {
+      if (tot > 0 && (!pr || tot > pr.pts)) {
         S.rec.rally = { pts: tot, est: 0, p: 0 };
         try {
           localStorage.setItem("MSGAME_DUSTYRUN", JSON.stringify(S.rec));
@@ -1828,8 +1836,20 @@
     camHd += angd(c.hd + angd(vang, c.hd) * 0.4, camHd) * Math.min(1, dt * 5.5);
     const atras = 7.4 + cl(v / 38, 0, 1) * 1.6 + (c.turbo ? 0.9 : 0),
       alto = 2.85 + cl(v / 38, 0, 1) * 0.4,
-      tx = c.x - Math.sin(camHd) * atras,
-      tz = c.z - Math.cos(camHd) * atras;
+      tx0 = c.x - Math.sin(camHd) * atras,
+      tz0 = c.z - Math.cos(camHd) * atras;
+    // la cámara no entra en las casas: en el pueblo se queda dentro de la calle (calzada + acera)
+    let tx = tx0,
+      tz = tz0;
+    if (def && def.id === "pueblo") {
+      const pr = P.proy(tx0, tz0, c.s),
+        lim = P.mitad + 2.1;
+      if (Math.abs(pr.d) > lim) {
+        const q = P.mundo(pr.s, pr.d > 0 ? lim : -lim);
+        tx = q.x;
+        tz = q.z;
+      }
+    }
     camY += (c.y + alto - camY) * Math.min(1, dt * (c.air ? 2.2 : 6));
     const sh = shake > 0.01 && !RM ? shake : 0;
     cam.position.set(
@@ -1956,7 +1976,7 @@
   }
   const polvoC = () => {
     const k = W.A.polvo,
-      cc = new T.Color(k);
+      cc = new T.Color(k).lerp(new T.Color(0xfff0d0), 0.38);
     return [cc.r, cc.g, cc.b];
   };
 
@@ -2038,7 +2058,9 @@
       for (const sg of [-1, 1]) {
         const wx = c.x + rx * sg * 0.9 - sn * 1.4,
           wz = c.z + rz * sg * 0.9 - cs * 1.4;
-        if (grande && Math.random() < tasa * 210 * dt)
+        // con pocos fps (dt grande) se emiten varias a la vez: el polvo no depende de la tasa de cuadros
+        const nP = grande ? Math.min(14, tasa * 210 * dt) : 0;
+        for (let q = 0, nq = Math.floor(nP) + (Math.random() < nP - Math.floor(nP) ? 1 : 0); q < nq; q++)
           polvo.emite(
             wx,
             c.y + 0.15,
@@ -2052,7 +2074,7 @@
             1.5,
             8 + c.slip * 6,
             1.2 + Math.random() * 1.1,
-            0.7 + Math.min(0.25, c.slip),
+            0.88 + Math.min(0.1, c.slip),
             0,
           );
         if (grande && c.slip > 0.22) {

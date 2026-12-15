@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const ID = 'microcoaster', VER = '53.60', TAU = Math.PI * 2, G = 9.81;
+  const ID = 'microcoaster', VER = '53.61', TAU = Math.PI * 2, G = 9.81;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     espera: 1.2,        /* parado en la salida antes de arrancar */

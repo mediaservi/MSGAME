@@ -3,7 +3,7 @@ Uso: python3 agujas.py [salida.png]   (la rama va de izquierda (tronco) a derech
 import math, random, sys
 from PIL import Image, ImageDraw
 
-W, H, SS = 1024, 512, 2
+W, H, SS = 2048, 1024, 2
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/user/dr3d/out/pino_rama.png"
 rnd = random.Random(7)
 im = Image.new("RGBA", (W * SS, H * SS), (30, 62, 24, 0))
