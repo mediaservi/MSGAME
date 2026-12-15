@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.59 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.60 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.55)
+## Cambios de la versión actual (v53.60)
+- VULKAN (BETA) · v53.60 · norma de calidad Blender: el domo de lava pasa de 40×16 a 96×40 con tres octavas de ruido y UV equidistantes (sin vetas estiradas), la costra y los 7 bloques ganan relieve (icosaedros subdivididos, anillo 16×64), normales suaves y color por vértice (roca oscura, grietas incandescentes y resplandor hacia el domo). ≈13 k triángulos en 2 mallas (antes ≈2 k). Sin medir fps en gafas.
 - MEVILAND (BETA) · estrellas de la montaña un 40 % mayores con halo, Mevi más hacia dentro de la pantalla y cueva de cristales con charcos de luz de colores.
 
 ## (v53.54)
