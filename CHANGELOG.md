@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.39
+- HOLIDAY WORLD (BETA) · dragón, lote 5 (revisión de código): el horizonte de Madrid ya respeta la ruta, rastro del dragón sin desplazamientos costosos, el rótulo se desvanece al alejarse, cabeza del dragón un 40 % mayor, haces de Hong Kong más anchos y menos ondulación con movimiento reducido.
+
 ## v53.38
 - HOLIDAY WORLD (BETA) · dragón, lote 4: Cristo, Big Ben, torre del reloj de Madrid y Estatua de la Libertad mayores, pinchos del Parlamento más discretos y rótulo de ciudad un 30 % mayor.
 
