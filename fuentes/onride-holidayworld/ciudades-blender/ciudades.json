@@ -1,0 +1,895 @@
+{
+ "monumentos": [
+  {
+   "archivo": "bc-fuente.glb",
+   "ciudad": "bc",
+   "nombre": "Font Màgica",
+   "altura": 37.9,
+   "ancho": 89.6,
+   "huella": [
+    70.0,
+    89.6
+   ],
+   "pos": [
+    {
+     "x": 110,
+     "z": 54,
+     "giro": 0
+    }
+   ],
+   "triangulos": 4214,
+   "kb": 463,
+   "altura_real": 36,
+   "escala": 1.0
+  },
+  {
+   "archivo": "bc-noria.glb",
+   "ciudad": "bc",
+   "nombre": "Noria de la feria",
+   "altura": 69.6,
+   "ancho": 67.6,
+   "huella": [
+    67.6,
+    24.4
+   ],
+   "pos": [
+    {
+     "x": 60,
+     "z": 140,
+     "giro": 0
+    }
+   ],
+   "triangulos": 2094,
+   "kb": 271,
+   "altura_real": 36,
+   "escala": 0.8,
+   "partes": [
+    "rueda (pivote en el cubo, gira sobre el eje Z)"
+   ]
+  },
+  {
+   "archivo": "bc-palau.glb",
+   "ciudad": "bc",
+   "nombre": "Palau Nacional",
+   "altura": 80.0,
+   "ancho": 133.5,
+   "huella": [
+    133.5,
+    86.0
+   ],
+   "pos": [
+    {
+     "x": 262,
+     "z": 56,
+     "giro": -1.5708
+    }
+   ],
+   "triangulos": 4186,
+   "kb": 448,
+   "altura_real": 60,
+   "escala": 1.0,
+   "nota": "fachada y escalinata hacia +Z local; giro -90 deg para mirar a -X"
+  },
+  {
+   "archivo": "bc-sagrada.glb",
+   "ciudad": "bc",
+   "nombre": "Sagrada Família",
+   "altura": 124.2,
+   "ancho": 80.9,
+   "huella": [
+    59.5,
+    80.9
+   ],
+   "pos": [
+    {
+     "x": 150,
+     "z": -40,
+     "giro": 0
+    }
+   ],
+   "triangulos": 5874,
+   "kb": 602,
+   "altura_real": 172,
+   "escala": 0.65
+  },
+  {
+   "archivo": "bc-torre-veneciana.glb",
+   "ciudad": "bc",
+   "nombre": "Torre Veneciana de Montjuïc",
+   "altura": 96.2,
+   "ancho": 16.6,
+   "huella": [
+    16.6,
+    16.6
+   ],
+   "pos": [
+    {
+     "x": 70,
+     "z": 22,
+     "giro": 0
+    },
+    {
+     "x": 70,
+     "z": 86,
+     "giro": 0
+    }
+   ],
+   "triangulos": 1270,
+   "kb": 201,
+   "altura_real": 47,
+   "escala": 1.6,
+   "nota": "dos copias frente a frente"
+  },
+  {
+   "archivo": "db-burj-al-arab.glb",
+   "ciudad": "db",
+   "nombre": "Burj Al Arab",
+   "altura": 129.0,
+   "ancho": 120.4,
+   "huella": [
+    80.8,
+    120.4
+   ],
+   "pos": [
+    {
+     "x": 120,
+     "z": -30,
+     "giro": 0
+    }
+   ],
+   "triangulos": 1176,
+   "kb": 196,
+   "altura_real": 321,
+   "escala": 0.4
+  },
+  {
+   "archivo": "db-burj.glb",
+   "ciudad": "db",
+   "nombre": "Burj Khalifa",
+   "altura": 136.2,
+   "ancho": 36.4,
+   "huella": [
+    36.4,
+    33.4
+   ],
+   "pos": [
+    {
+     "x": 0,
+     "z": 0,
+     "giro": 0
+    }
+   ],
+   "triangulos": 865,
+   "kb": 166,
+   "altura_real": 828,
+   "escala": 0.165
+  },
+  {
+   "archivo": "db-torres.glb",
+   "ciudad": "db",
+   "nombre": "Rascacielos modernos curvos",
+   "altura": 124.0,
+   "ancho": 104.0,
+   "huella": [
+    104.0,
+    35.0
+   ],
+   "pos": [
+    {
+     "x": -90,
+     "z": 14,
+     "giro": 0
+    }
+   ],
+   "triangulos": 1644,
+   "kb": 228,
+   "altura_real": 300,
+   "escala": 0.4,
+   "nota": "tres torres (girada, ondulada, prisma triangular) separadas 36 m"
+  },
+  {
+   "archivo": "gen-bajo.glb",
+   "ciudad": "gen",
+   "nombre": "Edificio bajo con tejado y depósitos",
+   "altura": 30.0,
+   "ancho": 28.0,
+   "huella": [
+    28.0,
+    17.9
+   ],
+   "pos": [],
+   "triangulos": 428,
+   "kb": 130,
+   "altura_real": 27,
+   "escala": 1.0
+  },
+  {
+   "archivo": "gen-bloque.glb",
+   "ciudad": "gen",
+   "nombre": "Bloque con balcones",
+   "altura": 44.9,
+   "ancho": 54.0,
+   "huella": [
+    54.0,
+    20.2
+   ],
+   "pos": [],
+   "triangulos": 406,
+   "kb": 127,
+   "altura_real": 45,
+   "escala": 1.0
+  },
+  {
+   "archivo": "gen-torre1.glb",
+   "ciudad": "gen",
+   "nombre": "Torre en retranqueos con remate",
+   "altura": 116.1,
+   "ancho": 26.0,
+   "huella": [
+    26.0,
+    26.0
+   ],
+   "pos": [],
+   "triangulos": 998,
+   "kb": 175,
+   "altura_real": 110,
+   "escala": 1.0
+  },
+  {
+   "archivo": "gen-torre2.glb",
+   "ciudad": "gen",
+   "nombre": "Torre cristalera curva",
+   "altura": 101.1,
+   "ancho": 24.0,
+   "huella": [
+    24.0,
+    22.0
+   ],
+   "pos": [],
+   "triangulos": 670,
+   "kb": 148,
+   "altura_real": 100,
+   "escala": 1.0
+  },
+  {
+   "archivo": "hk-bancochina.glb",
+   "ciudad": "hk",
+   "nombre": "Banco de China",
+   "altura": 139.1,
+   "ancho": 26.0,
+   "huella": [
+    26.0,
+    26.0
+   ],
+   "pos": [
+    {
+     "x": -80,
+     "z": -96,
+     "giro": 0
+    }
+   ],
+   "triangulos": 746,
+   "kb": 156,
+   "altura_real": 367,
+   "escala": 0.32
+  },
+  {
+   "archivo": "hk-centralplaza.glb",
+   "ciudad": "hk",
+   "nombre": "Central Plaza",
+   "altura": 140.2,
+   "ancho": 34.0,
+   "huella": [
+    34.0,
+    30.0
+   ],
+   "pos": [
+    {
+     "x": 46,
+     "z": -10,
+     "giro": 0
+    }
+   ],
+   "triangulos": 916,
+   "kb": 169,
+   "altura_real": 374,
+   "escala": 0.32
+  },
+  {
+   "archivo": "hk-ifc.glb",
+   "ciudad": "hk",
+   "nombre": "IFC Two",
+   "altura": 129.6,
+   "ancho": 46.9,
+   "huella": [
+    46.9,
+    30.9
+   ],
+   "pos": [
+    {
+     "x": 0,
+     "z": 0,
+     "giro": 0
+    }
+   ],
+   "triangulos": 3000,
+   "kb": 344,
+   "altura_real": 412,
+   "escala": 0.32
+  },
+  {
+   "archivo": "hk-junco.glb",
+   "ciudad": "hk",
+   "nombre": "Junco chino",
+   "altura": 25.5,
+   "ancho": 26.5,
+   "huella": [
+    11.3,
+    26.5
+   ],
+   "pos": [
+    {
+     "x": 30,
+     "z": 110,
+     "giro": 0.6
+    },
+    {
+     "x": -50,
+     "z": 150,
+     "giro": 2.5
+    }
+   ],
+   "triangulos": 1525,
+   "kb": 221,
+   "altura_real": 25,
+   "escala": 1.0
+  },
+  {
+   "archivo": "hk-pico.glb",
+   "ciudad": "hk",
+   "nombre": "Victoria Peak con Peak Tower",
+   "altura": 157.1,
+   "ancho": 340.0,
+   "huella": [
+    340.0,
+    340.0
+   ],
+   "pos": [
+    {
+     "x": -30,
+     "z": -150,
+     "giro": 0
+    }
+   ],
+   "triangulos": 5198,
+   "kb": 535,
+   "altura_real": 552,
+   "escala": 0.2,
+   "nota": "colina 100 m de altura + torre del cuenco"
+  },
+  {
+   "archivo": "ld-bigben.glb",
+   "ciudad": "ld",
+   "nombre": "Big Ben y Palacio de Westminster",
+   "altura": 101.0,
+   "ancho": 194.1,
+   "huella": [
+    194.1,
+    49.9
+   ],
+   "pos": [
+    {
+     "x": -40,
+     "z": -45,
+     "giro": 0
+    }
+   ],
+   "triangulos": 3686,
+   "kb": 403,
+   "altura_real": 96,
+   "escala": 1.0,
+   "nota": "la torre del reloj en el origen; el Palacio se extiende hacia +x"
+  },
+  {
+   "archivo": "ld-ojo.glb",
+   "ciudad": "ld",
+   "nombre": "London Eye",
+   "altura": 134.9,
+   "ancho": 129.2,
+   "huella": [
+    129.2,
+    47.1
+   ],
+   "pos": [
+    {
+     "x": -90,
+     "z": 60,
+     "giro": 0
+    }
+   ],
+   "triangulos": 3462,
+   "kb": 406,
+   "altura_real": 135,
+   "escala": 0.97,
+   "partes": [
+    "rueda (pivote en el cubo, gira sobre el eje Z)"
+   ]
+  },
+  {
+   "archivo": "ld-shard.glb",
+   "ciudad": "ld",
+   "nombre": "The Shard",
+   "altura": 134.1,
+   "ancho": 44.9,
+   "huella": [
+    44.9,
+    36.9
+   ],
+   "pos": [
+    {
+     "x": -10,
+     "z": -20,
+     "giro": 0
+    }
+   ],
+   "triangulos": 1156,
+   "kb": 186,
+   "altura_real": 310,
+   "escala": 0.43
+  },
+  {
+   "archivo": "ld-towerbridge.glb",
+   "ciudad": "ld",
+   "nombre": "Tower Bridge",
+   "altura": 68.0,
+   "ancho": 238.6,
+   "huella": [
+    238.6,
+    28.0
+   ],
+   "pos": [
+    {
+     "x": 80,
+     "z": 40,
+     "giro": 0
+    }
+   ],
+   "triangulos": 3242,
+   "kb": 367,
+   "altura_real": 65,
+   "escala": 1.0
+  },
+  {
+   "archivo": "md-cibeles.glb",
+   "ciudad": "md",
+   "nombre": "Palacio y fuente de Cibeles",
+   "altura": 88.0,
+   "ancho": 116.0,
+   "huella": [
+    116.0,
+    73.2
+   ],
+   "pos": [
+    {
+     "x": 150,
+     "z": -20,
+     "giro": 0
+    }
+   ],
+   "triangulos": 2876,
+   "kb": 343,
+   "altura_real": 80,
+   "escala": 1.0,
+   "nota": "la fuente queda a +40 m en z local"
+  },
+  {
+   "archivo": "md-cuatro-torres.glb",
+   "ciudad": "md",
+   "nombre": "Cuatro Torres",
+   "altura": 134.0,
+   "ancho": 133.0,
+   "huella": [
+    133.0,
+    27.2
+   ],
+   "pos": [
+    {
+     "x": 70,
+     "z": -60,
+     "giro": 0
+    }
+   ],
+   "triangulos": 1774,
+   "kb": 237,
+   "altura_real": 250,
+   "escala": 0.5
+  },
+  {
+   "archivo": "md-metropolis.glb",
+   "ciudad": "md",
+   "nombre": "Edificio Metrópolis con la Victoria alada",
+   "altura": 62.2,
+   "ancho": 62.3,
+   "huella": [
+    62.3,
+    58.1
+   ],
+   "pos": [
+    {
+     "x": 195,
+     "z": 80,
+     "giro": 0
+    }
+   ],
+   "triangulos": 2278,
+   "kb": 282,
+   "altura_real": 60,
+   "escala": 1.0
+  },
+  {
+   "archivo": "md-puerta-alcala.glb",
+   "ciudad": "md",
+   "nombre": "Puerta de Alcalá",
+   "altura": 32.5,
+   "ancho": 38.1,
+   "huella": [
+    38.1,
+    13.7
+   ],
+   "pos": [
+    {
+     "x": 80,
+     "z": 30,
+     "giro": 0
+    }
+   ],
+   "triangulos": 746,
+   "kb": 154,
+   "altura_real": 19.5,
+   "escala": 1.5
+  },
+  {
+   "archivo": "ny-brooklyn.glb",
+   "ciudad": "ny",
+   "nombre": "Puente de Brooklyn",
+   "altura": 40.5,
+   "ancho": 445.6,
+   "huella": [
+    445.6,
+    26.6
+   ],
+   "pos": [
+    {
+     "x": 0,
+     "z": -130,
+     "giro": 0
+    }
+   ],
+   "triangulos": 5284,
+   "kb": 533,
+   "altura_real": 84,
+   "escala": 0.43
+  },
+  {
+   "archivo": "ny-chrysler.glb",
+   "ciudad": "ny",
+   "nombre": "Chrysler Building",
+   "altura": 133.3,
+   "ancho": 32.9,
+   "huella": [
+    32.9,
+    32.9
+   ],
+   "pos": [
+    {
+     "x": 60,
+     "z": -52,
+     "giro": 0
+    }
+   ],
+   "triangulos": 4400,
+   "kb": 468,
+   "altura_real": 319,
+   "escala": 0.42
+  },
+  {
+   "archivo": "ny-empire.glb",
+   "ciudad": "ny",
+   "nombre": "Empire State Building",
+   "altura": 133.3,
+   "ancho": 43.0,
+   "huella": [
+    43.0,
+    28.9
+   ],
+   "pos": [
+    {
+     "x": -120,
+     "z": -170,
+     "giro": 0
+    }
+   ],
+   "triangulos": 1798,
+   "kb": 240,
+   "altura_real": 443,
+   "escala": 0.3
+  },
+  {
+   "archivo": "ny-libertad.glb",
+   "ciudad": "ny",
+   "nombre": "Estatua de la Libertad",
+   "altura": 137.0,
+   "ancho": 87.5,
+   "huella": [
+    87.5,
+    86.6
+   ],
+   "pos": [
+    {
+     "x": 120,
+     "z": 110,
+     "giro": 0
+    }
+   ],
+   "triangulos": 1972,
+   "kb": 262,
+   "altura_real": 93,
+   "escala": 1.3
+  },
+  {
+   "archivo": "rj-corcovado.glb",
+   "ciudad": "rj",
+   "nombre": "Corcovado con el Cristo",
+   "altura": 134.0,
+   "ancho": 380.4,
+   "huella": [
+    380.4,
+    379.7
+   ],
+   "pos": [
+    {
+     "x": 210,
+     "z": -10,
+     "giro": 0
+    }
+   ],
+   "triangulos": 5908,
+   "kb": 602,
+   "altura_real": 710,
+   "escala": 0.17
+  },
+  {
+   "archivo": "rj-cristo.glb",
+   "ciudad": "rj",
+   "nombre": "Cristo Redentor con pedestal",
+   "altura": 45.0,
+   "ancho": 49.9,
+   "huella": [
+    49.9,
+    22.5
+   ],
+   "pos": [
+    {
+     "x": 210,
+     "z": -10,
+     "giro": 0
+    }
+   ],
+   "triangulos": 1348,
+   "kb": 206,
+   "altura_real": 38,
+   "escala": 1.5,
+   "nota": "suelto; sobre el Corcovado usar rj-corcovado (ya lo lleva)"
+  },
+  {
+   "archivo": "rj-panazucar.glb",
+   "ciudad": "rj",
+   "nombre": "Pan de Azúcar y Morro da Urca con teleférico",
+   "altura": 101.0,
+   "ancho": 460.0,
+   "huella": [
+    460.0,
+    460.0
+   ],
+   "pos": [
+    {
+     "x": 150,
+     "z": 60,
+     "giro": 0
+    }
+   ],
+   "triangulos": 4438,
+   "kb": 477,
+   "altura_real": 396,
+   "escala": 0.24,
+   "nota": "origen en la base del Pan de Azúcar; Urca a -105 m en x"
+  },
+  {
+   "archivo": "sy-opera.glb",
+   "ciudad": "sy",
+   "nombre": "Ópera de Sídney",
+   "altura": 66.2,
+   "ancho": 157.5,
+   "huella": [
+    157.5,
+    128.6
+   ],
+   "pos": [
+    {
+     "x": 0,
+     "z": 18,
+     "giro": 0
+    }
+   ],
+   "triangulos": 5212,
+   "kb": 527,
+   "altura_real": 65,
+   "escala": 1.0
+  },
+  {
+   "archivo": "sy-puente.glb",
+   "ciudad": "sy",
+   "nombre": "Harbour Bridge",
+   "altura": 61.2,
+   "ancho": 392.0,
+   "huella": [
+    392.0,
+    35.0
+   ],
+   "pos": [
+    {
+     "x": 0,
+     "z": -60,
+     "giro": 0
+    }
+   ],
+   "triangulos": 4028,
+   "kb": 431,
+   "altura_real": 134,
+   "escala": 0.45
+  },
+  {
+   "archivo": "tk-fuji.glb",
+   "ciudad": "tk",
+   "nombre": "Monte Fuji",
+   "altura": 149.9,
+   "ancho": 660.0,
+   "huella": [
+    660.0,
+    660.0
+   ],
+   "pos": [
+    {
+     "x": -210,
+     "z": -235,
+     "giro": 0
+    }
+   ],
+   "triangulos": 3408,
+   "kb": 382,
+   "altura_real": 3776,
+   "escala": 0.04,
+   "nota": "cono nevado de 150 m, radio 330 m"
+  },
+  {
+   "archivo": "tk-pagoda.glb",
+   "ciudad": "tk",
+   "nombre": "Pagoda y templo",
+   "altura": 30.7,
+   "ancho": 60.5,
+   "huella": [
+    60.5,
+    44.0
+   ],
+   "pos": [
+    {
+     "x": 80,
+     "z": 20,
+     "giro": 0
+    }
+   ],
+   "triangulos": 3164,
+   "kb": 358,
+   "altura_real": 55,
+   "escala": 0.8
+  },
+  {
+   "archivo": "tk-shibuya.glb",
+   "ciudad": "tk",
+   "nombre": "Cruce de Shibuya (rascacielos con pantallas)",
+   "altura": 128.0,
+   "ancho": 120.0,
+   "huella": [
+    120.0,
+    90.2
+   ],
+   "pos": [
+    {
+     "x": -10,
+     "z": 25,
+     "giro": 0
+    }
+   ],
+   "triangulos": 1834,
+   "kb": 245,
+   "altura_real": 120,
+   "escala": 1.0
+  },
+  {
+   "archivo": "tk-torre.glb",
+   "ciudad": "tk",
+   "nombre": "Tokyo Tower",
+   "altura": 132.6,
+   "ancho": 45.2,
+   "huella": [
+    45.2,
+    45.2
+   ],
+   "pos": [
+    {
+     "x": 130,
+     "z": -5,
+     "giro": 0
+    }
+   ],
+   "triangulos": 2746,
+   "kb": 322,
+   "altura_real": 333,
+   "escala": 0.39
+  }
+ ],
+ "por_ciudad": {
+  "bc": {
+   "triangulos": 17638,
+   "kb": 1985,
+   "archivos": 5
+  },
+  "db": {
+   "triangulos": 3685,
+   "kb": 590,
+   "archivos": 3
+  },
+  "gen": {
+   "triangulos": 2502,
+   "kb": 580,
+   "archivos": 4
+  },
+  "hk": {
+   "triangulos": 11385,
+   "kb": 1425,
+   "archivos": 5
+  },
+  "ld": {
+   "triangulos": 11546,
+   "kb": 1362,
+   "archivos": 4
+  },
+  "md": {
+   "triangulos": 7674,
+   "kb": 1016,
+   "archivos": 4
+  },
+  "ny": {
+   "triangulos": 13454,
+   "kb": 1503,
+   "archivos": 4
+  },
+  "rj": {
+   "triangulos": 11694,
+   "kb": 1285,
+   "archivos": 3
+  },
+  "sy": {
+   "triangulos": 9240,
+   "kb": 958,
+   "archivos": 2
+  },
+  "tk": {
+   "triangulos": 11152,
+   "kb": 1307,
+   "archivos": 4
+  }
+ },
+ "convenio": "GLB con +Y arriba, 1 unidad = 1 m, origen en el centro de la base a nivel del suelo; frente del monumento hacia +Z. pos = (x, z) locales de la ciudad como en 47-dragon.js y giro = rotación sobre Y en radianes (three.js). Un material por archivo (atlas 512 px de color + emisivo, JPEG embebido), luz y AO en el color de vértice (COLOR_0). Las piezas que giran (rueda de la noria y del London Eye) son un segundo nodo llamado \"rueda\" con su pivote en el cubo (eje Z).",
+ "genericos": "gen-*: sin posición fija, para repartir con instancias (se ven por todas partes)."
+}
