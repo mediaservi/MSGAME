@@ -1645,7 +1645,7 @@
       [[-84, -92, 140], [-78, -100, 112], [-90, -102, 90], [-70, -86, 70]].forEach(p => k.ncil(p[0], 0, p[1], 6, 6, p[2], 0x6f8ab0, 3));   /* Banco de China, prismas */
       [[0x28f0ff, -.5, .3], [0xff40d0, -.2, -.2], [0x60ff70, .15, .25], [0xffe040, .45, -.3], [0x28f0ff, .8, .1]].forEach((b, i) => k.nc(-10 + i * 12, 150, 20, 4, 220, 4, b[0], 0, b[1] * .9 + (i % 2 ? -.1 : .1)));   /* haces de luz de la bahía */
       k.caja(46, 0, -10, 22, 150, 22, 0x2a3556); k.ncil(46, 150, -10, 6, 10, 40, 0xff44aa, 6); k.ncil(46, 190, -10, .5, .5, 30, 0xffffff, 5);   /* Central Plaza con su mástil de neón */
-      const r = semilla(33); for (let i = 0; i < 6; i++) { const x = r(-90, 90), zz = r(75, 190); k.nc(x, .4, zz, 14, 3, 6, 0x6a1814); k.ncono(x - 2, 3, zz, 3.4, 15, 0x8a2a1c, 4); k.ncono(x + 3, 3, zz, 2.8, 11, 0x9a3a20, 4); }   /* juncos con velas rojas */
+      const r = semilla(33); for (let i = 0; i < 6; i++) { const x = r(-90, 90), zz = r(75, 190); k.nc(x, .4, zz, 14, 3, 6, 0x6a1814); k.ncono(x - 2, 3, zz, 3.4, 15, 0x5a2418, 4); k.ncono(x + 3, 3, zz, 2.8, 11, 0x6a301c, 4); k.nc(x, 18, zz, .9, .9, .9, 0xffd070); }   /* juncos con velas rojas */
       return {}; });
     /* ======================= 2 · SÍDNEY: la Ópera y el puente de la bahía ======================= */
     ciudad(CIU[1], 22, 250, (x, w, h, r) => mar2(x, w, h, r, h * .46), null, k => {
@@ -1660,7 +1660,7 @@
       horizonte(k, 70, 30, 210, 90, 5, (x, zz) => Math.hypot(x - 130, zz + 5) < 34);
       for (let i = 0; i < 6; i++) { const h0 = i * 22, r1 = 14 - i * 2, r2 = 14 - (i + 1) * 2; k.ncil(130, h0, -5, r1, Math.max(.8, r2), 22, i % 2 ? 0xf2f0ea : 0xff5a22, 4); }
       k.nc(130, 42, -5, 11, 4, 11, 0xff7a40); k.nc(130, 84, -5, 6, 3, 6, 0xff7a40); k.ncil(130, 132, -5, .4, .4, 26, 0xff3030, 4);      /* torre de Tokio */
-      [[-50, 20, 0xc02a6c], [-42, 30, 0x1a9cc0], [40, 24, 0xc0a02a], [52, 14, 0x4ca03a], [-60, 6, 0xc05a1a]].forEach((p, i) => { k.nc(p[0], 20, p[1], 18, 22, 1.5, p[2], i * .6); });   /* carteles de neón de Shibuya */
+      [[-50, 20, 0xc02a6c], [-42, 30, 0x1a9cc0], [40, 24, 0x8a6a2a], [52, 14, 0x2a7a6a], [-60, 6, 0xc05a1a]].forEach((p, i) => { k.nc(p[0], 20, p[1], 13, 15, 1.5, p[2], i * .6); });   /* carteles de neón de Shibuya */
       for (let i = 0; i < 3; i++) k.nc(90, 6 + i * 11, 20, 24 - i * 6, 2.2, 24 - i * 6, 0x9a2418, 0); k.ncono(90, 38, 20, 14, 10, 0x5a1a12, 4); k.nc(78, 0, 40, 14, 2, 10, 0x7a3a22); k.ncil(78, 2, 40, 3, 3, 8, 0x3a2a18, 8);   /* pagoda y la campana */
       k.ncono(-210, 0, -235, 150, 170, 0x2a3a5c, 16); k.ncono(-210, 120, -235, 44, 50, 0xe8eef8, 16);   /* el Fuji, al fondo */
       return {}; });
@@ -1701,7 +1701,7 @@
       horizonte(k, 40, 90, 220, 120, 10, (x, zz) => Math.abs(x) < 120 && Math.abs(zz) < 90);
       const r = semilla(40), COL = [0xa01830, 0x1ea8c8, 0xc86a1a, 0xa81ec8, 0xc8aa1e, 0x38c85c];
       for (let i = 0; i < 7; i++) { const x0 = -90 + i * 30; [-1, 1].forEach(sg => { const h = r(50, 92); k.caja(x0, 0, sg * 52, 24, h, 36, 0x2a2e48); for (let j = 0; j < 2; j++) k.nc(x0 + r(-3, 3), 8 + j * r(14, 24), sg * 33.2, r(9, 13), r(6, 9), 1.2, COL[Math.floor(r(0, 6))]); }); }
-      { const rt = semilla(77); for (let i = 0; i < 26; i++) k.nc(-110 + i * 9 + rt(-2, 2), .3, rt(-9, 9), 8, 2.4, 3.6, i % 3 ? 0xffc820 : 0xd0d0d8); }   /* taxis y coches en la calle */
+      { const rt = semilla(77); for (let i = 0; i < 26; i++) { const tx = -110 + i * 9 + rt(-2, 2), tz = rt(-9, 9), tc = i % 3 ? 0xffc820 : 0xd0d0d8; k.nc(tx, .3, tz, 8, 2.2, 3.6, tc); k.nc(tx + .5, 2.5, tz, 4.4, 1.8, 3, tc); k.nc(tx + .5, 4.3, tz, 1.6, .8, .8, 0xffffff); } }   /* taxis y coches en la calle */
       k.caja(60, 0, -52, 26, 118, 30, 0x2a2e48); k.ncil(60, 118, -52, .5, .5, 36, 0xcccccc, 6);   /* edificio de la bola, con su mástil */
       for (let i = 0; i < 6; i++) k.caja(-120, i * 40, -170, 30 - i * 4, 40, 30 - i * 4, 0x30344e); k.ncil(-120, 240, -170, .4, 1.6, 40, 0xffffff, 6);   /* Empire State */
       k.ncil(120, 0, 110, 20, 16, 48, 0x8a8a92, 6); k.ncono(120, 48, 110, 13, 70, 0x3aa08c, 8); k.nc(120, 112, 110, 17, 3, 17, 0x3aa08c); k.nc(138, 112, 110, 5, 40, 5, 0x3aa08c, 0, -.35); k.nesf(147, 156, 110, 5, 0xffd860);   /* Estatua de la Libertad */
@@ -1774,22 +1774,27 @@
       const L = IDI(), k = c.id + L + (ex || '');
       if (rot.k !== k) {
         rot.k = k; const x = rot.cv.getContext('2d'); panelRot(x);
-        x.fillStyle = '#ffe9a8'; x.font = 'bold 72px Georgia,serif'; x.fillText(c.n[L] || c.n.es, 512, 84);
-        const st = (c.id === 'bc' ? SUB[L][1] : SUB[L][0] + ' · 00:00') + '   ·   ' + c.s; x.fillStyle = '#ffffff'; ajusta(x, st, 56, 880); x.fillText(st, 512, 152);
-        if (ex) { x.fillStyle = '#ffd96a'; x.font = 'bold 46px Georgia,serif'; x.fillText(ex, 512, 218); }
+        x.fillStyle = '#ffe9a8'; x.font = 'bold 64px Georgia,serif'; x.fillText(c.n[L] || c.n.es, 512, 70);
+        const st = (c.id === 'bc' ? SUB[L][1] : SUB[L][0] + ' · 00:00') + '   ·   ' + c.s; x.fillStyle = '#ffffff'; ajusta(x, st, 46, 880); x.fillText(st, 512, 128);
+        if (ex) { x.fillStyle = '#ffd96a'; x.font = 'bold 60px Georgia,serif'; x.fillText(ex, 512, 212); }
         rot.tx.needsUpdate = true;
       }
       rot.m.material.opacity = a;
     };
     let nL = 0;
     z.oculta = () => { rot.m.visible = false; };
+    /* solo se dibuja la ciudad cercana (y sus norias): menos llamadas y sin monumentos de otras ciudades */
+    const ocultaLejanas = () => { for (let i = 0; i < MESHES.length; i++) { const m = MESHES[i], v = FASE.x > m.c.x - 310 && FASE.x < m.c.x + 270; if (m.g.visible !== v) m.g.visible = v; } const vv = (i, a2, b2) => FASE.x > CIU[i].x - a2 && FASE.x < CIU[i].x + b2; if (OJO.g) OJO.g.visible = vv(5, 310, 270); NORIA.visible = vv(8, 310, 270); };
+    /* tercera línea del rótulo: campanadas, ciudad siguiente o despedida (en Barcelona) */
+    const NCAMP = { tk: 108, md: 12, ld: 12 }, TCAMP = { es: 'campanadas', en: 'chimes', ca: 'campanades' }, TFIN = { es: '★ Gracias por volar con nosotros ★', en: '★ Thanks for flying with us ★', ca: '★ Gràcies per volar amb nosaltres ★' };
+    const lineaExtra = (c, ci) => { const LL = IDI(), NB = NCAMP[c.id] || 0; if (NB && nCamp > 0) return '♪ ' + TCAMP[LL] + ' ' + nCamp + '/' + NB; if (ci < CIU.length - 1) return '→ ' + (CIU[ci + 1].n[LL] || CIU[ci + 1].n.es); return TFIN[LL] || TFIN.es; };
     z.ani.push((t, dv, s, corre) => {
       if (FASE.tipo !== 'dragon') { if (ini) { ini = false; rot.m.visible = false; } return; }
       if (z._lt !== undefined && FASE.t < z._lt) { ini = false; ciA = -1; z._salva = -1; nL = 0; } z._lt = FASE.t;
-      const f = FASE.t; anim(t, dv); rot.m.visible = true; for (let i = 0; i < MESHES.length; i++) { const m = MESHES[i], v = FASE.x > m.c.x - 310 && FASE.x < m.c.x + 270; if (m.g.visible !== v) m.g.visible = v; } { const vv = (i, a2, b2) => FASE.x > CIU[i].x - a2 && FASE.x < CIU[i].x + b2; if (OJO.g) OJO.g.visible = vv(5, 310, 270); NORIA.visible = vv(8, 310, 270); }
+      const f = FASE.t; anim(t, dv); rot.m.visible = true; ocultaLejanas();
       const u = FASE.u === undefined ? 0 : FASE.u, ci = FASE.ciu || 0, c = CIU[ci], dC = Math.abs(u - uc[ci]) * LONG;
       if (ci !== ciA) { ciA = ci; tCamp = 0; nCamp = 0; tBola = 0; if (SN()) { SN().fx('gentio', 0, .35); SN().fx('ooh', 0, .3); } }
-      { const LL = IDI(), NB = c.id === 'tk' ? 108 : c.id === 'md' || c.id === 'ld' ? 12 : 0; let ex = ''; if (NB && nCamp > 0) ex = '♪ ' + (LL === 'en' ? 'chimes ' : LL === 'ca' ? 'campanades ' : 'campanadas ') + nCamp + '/' + NB; else if (ci < CIU.length - 1) ex = '→ ' + (CIU[ci + 1].n[LL] || CIU[ci + 1].n.es); pintaRot(c, (1 - ss(200, 260, dC)) * (f < 3 ? ss(1, 3, f) : 1), ex); }
+      pintaRot(c, (1 - ss(200, 260, dC)) * (f < 3 ? ss(1, 3, f) : 1), lineaExtra(c, ci));
       if (OJO.g) OJO.g.rotation.z = t * .05; NORIA.rotation.z = -t * .06;
       if (!corre) return;
       const fin = ss(DUR - 22, DUR - 4, f), aprox = f < TA ? .25 : 1;

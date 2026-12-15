@@ -13,5 +13,6 @@ const orden = ['hk', 'sy', 'tk', 'db', 'md', 'ld', 'rj', 'ny', 'bc'];
 ciudades.forEach((c, i) => { if (c[1] !== orden[i]) err('orden de ciudades: posición ' + i + ' es ' + c[1] + ' y debería ser ' + orden[i]); [2, 3, 4, 5].forEach(k => { if (!c[k].trim()) err('texto vacío en ' + c[1]); }); });
 const sub = fuente.match(/const SUB = \{([^]*?)\};/);
 if (sub) ['es', 'en', 'ca'].forEach(l => { if (!new RegExp('\\b' + l + ':').test(sub[1])) err('falta el subtítulo ' + l); });
+['TFIN', 'TCAMP'].forEach(n => { const m = fuente.match(new RegExp('\\b' + n + ' = \\{([^]*?)\\}')); if (!m) return err('falta ' + n); ['es', 'en', 'ca'].forEach(l => { if (!new RegExp('\\b' + l + ':').test(m[1])) err(n + ' sin idioma ' + l); }); });
 if (fallos) process.exit(1);
 console.log('OK: bundle y fuente coinciden (' + fuente.length + ' caracteres), 9 ciudades en orden con textos es/en/ca.');
