@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v53.45
+- VULKAN (BETA) · el núcleo de lava pasa a estar DELANTE de la vía (domo radio base 8 m, máx. 10,2 m con costra, en (3, −89), ~30° del rumbo, a 8,5 m del eje) tras comprobar sobre ruta.json que el anterior quedaba a 60–136° del rumbo y el tope de giro saturaba; la cámara gira hacia él en s 676–728 con rampa de 24 m (pantalla hasta 60°, gafas/confort hasta 23°). Sin solape con salto, botes ni derrumbe. Aceleraciones verticales de los botes solo con modo suave (gafas o confort). Sin cambios de audio.
+
+
 ## v53.44
 - HOLIDAY WORLD (BETA) · dragón, lote 8: rótulo un 16 % mayor con la ciudad siguiente en todas, velas de los juncos como conos, menos carteles rojos y taxis más grandes en Nueva York, rótulo reescrito en funciones legibles y verificador que también comprueba las 9 ciudades y sus textos es/en/ca.
 

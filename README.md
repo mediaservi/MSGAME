@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.44 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.45 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.44)
+## Cambios de la versión actual (v53.45)
+- VULKAN (BETA) · núcleo de lava delante de la vía: domo de magma de perfil irregular (radio base 8 m, máximo 9,8 m en los vértices y 10,2 m con la costra) en (3, −89), a ~30° del rumbo y a 8,5 m del eje de la vía contando el borde máximo (`prueba_ruta.py`); la cámara gira hacia él en s 676–728 (rampa de 24 m; pantalla hasta 60°, gafas/confort hasta 23°, sin solape con salto 636–661, botes 661–674 ni derrumbe 730,5). Cifras de aceleración vertical con modo suave (gafas o `?confort=1`): botes ≈0,7–1,6 g a 0,1 s; en pantalla normal los botes llegan a ≈4 g a 0,1 s (sin medir con gafas). Sin cambios de audio.
 - HOLIDAY WORLD (BETA) · dragón, lote 8: rótulo un 16 % mayor con la ciudad siguiente en todas, velas de los juncos como conos, menos carteles rojos y taxis más grandes en Nueva York, rótulo reescrito en funciones legibles y verificador que también comprueba las 9 ciudades y sus textos es/en/ca.
 - MEVILAND (BETA) · segunda ronda de jueces: fuga de texturas corregida (sombras y esqueletos liberados; 72 texturas estables tras 4 ciclos de salas), pegatinas ilustradas (12 dibujos) con pistas en el álbum, trampa de foco y botones de la esquina inertes bajo los paneles, pausa que oculta el pergamino, pantalla final sin desbordes en 844×390, tipografías mínimas de 11-12 px, fusión de mallas estáticas por firma de material y `?v=` de los scripts al día.
 
