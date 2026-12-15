@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script src="../lib/msxr.js?v=52.3"></script>
+<script src="../lib/msxr.js?v=52.91"></script>
 <meta charset="utf-8"><script>/* MSGAME · silencio (v18.90; v18.93: sin promesas falsas; en línea desde la v18.92: ningún archivo bloquea el primer pintado) · GPL-3.0 · mediaservi.com
    Cuando la página deja de verse (pestaña en segundo plano, pantalla o proyector en reposo, app de la tele cerrada),
    se calla TODO al momento: se suspenden los contextos de audio y se pausan los <audio>/<video>, también los creados con new Audio().
@@ -439,7 +439,7 @@ const VIVO = { L: null, bb: null, T: null, D: null, F: null, F2: null, pas: [], 
     g.globalCompositeOperation = 'copy'; g.drawImage(S, 0, 0); g.globalCompositeOperation = 'source-over';
     for (let y = 0; y < h; y += 2) { const p = y / h, amp = (.6 + p * 2.2) * k, dx = Math.sin(tt * 1.25 + y * .33) * amp + Math.sin(tt * .7 + y * .11) * amp * .6; g.drawImage(S, 0, y, w, 2, dx, y, w, 2); }
     g.globalCompositeOperation = 'lighter'; const lit = E.luz.v > .04, lx = (E.luz.x * U_() * k) - M.x;
-    for (let n = 0; n < 70; n++) { const sx = ((n * 97.31) % 1) * w, sy = (((n * 53.17) % 1) ** 1.3) * h, a = Math.pow(Math.max(0, Math.sin(tt * (1.1 + (n % 5) * .3) + n * 2.1)), 4); if (a < .04) continue;
+    for (let n = 0; n < 70; n++) { const sx = ((n * 97.31) % 1) * w, sy = (((n * 53.18) % 1) ** 1.3) * h, a = Math.pow(Math.max(0, Math.sin(tt * (1.1 + (n % 5) * .3) + n * 2.1)), 4); if (a < .04) continue;
       const near = lit ? Math.max(0, 1 - Math.abs(sx - lx) / (w * .2)) : 0, ww = (3 + (sy / h) * 9) * k, hh = Math.max(.8, k * (.6 + sy / h)), gr = g.createRadialGradient(0, 0, 0, 0, 0, 1);
       gr.addColorStop(0, near > .05 ? E.luz.c : '#dbe8ff'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.translate(sx + Math.sin(tt * .8 + n) * 3 * k, sy); g.scale(ww, hh); g.globalAlpha = Math.min(1, a * (.22 + near * 1.6 * E.luz.v)); g.fillStyle = gr; g.fillRect(-1, -1, 2, 2); g.restore(); }
     if (lit) { g.fillStyle = E.luz.c; for (let y = 0; y < h; y += 2 * k) { const p = y / h, a = Math.pow(Math.max(0, Math.sin(tt * 3.1 + y * .9 / k) * Math.sin(tt * 1.7 + y * .37 / k)), 2); if (a < .05) continue; const ww = w * (.03 + .08 * p) * (.6 + a); g.globalAlpha = Math.min(.9, a * E.luz.v * (.8 + p)); g.fillRect(lx - ww / 2 + Math.sin(tt * 2 + y) * 4 * k, y, ww, Math.max(1, k * (.7 + p))); } }

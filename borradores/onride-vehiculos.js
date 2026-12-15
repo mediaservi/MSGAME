@@ -23,16 +23,20 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '52.3';
+  const VER = '53.59';
+  /* v52.35 · ojo: [dy, dz] = cuánto más ALTO (dy) y más ADELANTADO (dz) van los ojos de quien viaja respecto al punto «ojo» del modelo, en m. Norma de OnRide: por defecto 1.ª fila, pegado al timón o la barra y con la vía despejada delante.
+     El vehículo entero (piezas y puntos, salvo «ojo») se mueve −dy en y y +dz en z: el capó o el borde delantero tapan menos y el volante queda más cerca. Mevi y los agarres se mueven con él. Vale igual en 1.ª y 2.ª fila. */
   /* radio de las ruedas (m), separación entre la 1.ª y la 2.ª fila en los vehículos que la tienen (fila2, m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
   const INFO = {
-    madmine: { r: .19, fila2: .66, env: [0x7a6a58, 0xc9a37a, 0x2a1d14, 0xffd9a0] },
-    volcan: { r: .33, fila2: .62, env: [0x6aa6d8, 0xf2d6a8, 0x3a2a1a, 0xfff0d0] },
-    wildwaters: { r: .09, env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
-    cybertrip: { r: .31, env: [0x08021c, 0x5a1a8a, 0x05000f, 0x38e6ff], env2: 0xff2d95 },
-    mevisky: { r: .15, env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] },
+    madmine: { r: .19, fila2: .66, ojo: [.09, .08], env: [0x7a6a58, 0xc9a37a, 0x2a1d14, 0xffd9a0] },
+    volcan: { r: .33, fila2: .62, ojo: [.10, .06], env: [0x6aa6d8, 0xf2d6a8, 0x3a2a1a, 0xfff0d0] },
+    /* v52.42 · fila2: wildwaters .85 (banco trasero a 0,85 m de la fila delantera) y mevisky .76 (segunda fila del ultraligero); agarre2 / agarreMevi2 = [x, y, z] de las manos en el respaldo de la 1.ª fila, medidas desde el ojo de la 2.ª (los GLB no traen agarre2).
+       Sin fila2, a propósito: cybertrip (la moto es de una plaza: tras el asiento a 0,55 m ya está la rueda trasera; la 2.ª butaca del sidecar queda de adorno, y sentar al jugador en ella lo sacaría del eje y de la moto) y holidayworld (el caldero tiene 0,86 m de radio: tras los respaldos quedan 0,28 m hasta la pared). */
+    wildwaters: { r: .09, fila2: .85, agarre2: [0, -.24, -.38], agarreMevi2: [-.27, -.30, -.38], ojo: [.10, .02], ojo2: [.05, .30], sin: ['timon', 'timon_base'], barra1: [.5, -.41, -.17, -.8], env: [0x7ab0d0, 0xcfe0c0, 0x24402a, 0xfff4d8] },
+    cybertrip: { r: .31, ojo: [.06, .08], env: [0x08021c, 0x5a1a8a, 0x05000f, 0x38e6ff], env2: 0xff2d95 },
+    mevisky: { r: .15, fila2: .76, agarre2: [0, -.14, -.30], agarreMevi2: [-.27, -.22, -.30], env: [0x4f97e0, 0xdbeeff, 0x9ab0c0, 0xffffff] },
     shrinkrally: { r: .54, fila2: .80, env: [0x9fc4e8, 0xfff0d8, 0x6b5a48, 0xfff4e0] },
-    holidayworld: { r: .11, env: [0x140a26, 0x4a1f5c, 0x0a0610, 0xff9a3c], env2: 0x7a3cff }
+    holidayworld: { r: .11, ojo: [.08, .06], env: [0x140a26, 0x4a1f5c, 0x0a0610, 0xff9a3c], env2: 0x7a3cff }
   };
   const lib = (raiz, src, ya) => ya() ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
 
@@ -66,11 +70,25 @@
       gl.scene.updateMatrixWorld(true);
       gl.scene.children.slice().forEach(o => { if (o.isMesh) { geos.push(o.geometry); if (o.geometry.attributes.uv) o.geometry.setAttribute('uv2', o.geometry.attributes.uv); const esC = /^cristal/.test(o.name); o.material = esC ? cri : mat; o.frustumCulled = false; if (esC) o.renderOrder = 2; G.add(o); if (!esC) pz[o.name] = o; } else pts[o.name] = o.position.clone(); });
       delete pz[id];
+      /* pasada 10 · inf.sin = piezas del GLB que no se montan. WILD WATERS: sin timón (no está en el cartel aprobado, que lleva toldo y barra de agarre, y desde la 1.ª fila tapaba ~25 % del encuadre);
+         sin él el ojo ya no tiene que ir pegado a la proa (ojo [.10, .02] en vez de [.05, .30]): desde la 1.ª fila se ve la barra de agarre del cartel delante y la tapa del agua vuelve a casar con el casco */
+      (inf.sin || []).forEach(n => { const o = pz[n]; if (!o) return; G.remove(o); delete pz[n]; });
+      /* pasada 10 · la barra de agarre del cartel en la 1.ª fila: tubo de latón envejecido de borda a borda, delante de los asientos, con dos montantes curvos atornillados a la cubierta de proa.
+         Se ve abajo del encuadre como en la carátula (la barra de la fila de delante ya la ve quien va en la 2.ª fila). inf.barra1 = [semiancho, altura de la cubierta, altura de la barra, z] en las medidas del GLB */
+      if (inf.barra1 && !((op.fila || ORMUNDOS.fila) == 2 && inf.fila2)) { const [bx, y0, y1, bz] = inf.barra1, r = .019, cv = new T.CatmullRomCurve3([[-bx, y0, bz], [-bx, y1 - .09, bz], [-bx + .03, y1 - .015, bz], [-bx + .1, y1, bz], [bx - .1, y1, bz], [bx - .03, y1 - .015, bz], [bx, y1 - .09, bz], [bx, y0, bz]].map(q => new T.Vector3(...q)), false, 'catmullrom', .1);
+        const L = [[new T.TubeGeometry(cv, 64, r, 10, false), 0x8a6a3c, null]];   /* una sola malla (1 llamada): tubo de latón, pletinas y puños oscuros con color por vértice */
+        [-1, 1].forEach(sx => { L.push([new T.CylinderGeometry(.034, .04, .02, 12), 0x2c2620, new T.Matrix4().makeTranslation(sx * bx, y0 + .01, bz)]); L.push([new T.CylinderGeometry(r * 1.45, r * 1.45, .05, 10), 0x2c2620, new T.Matrix4().makeTranslation(sx * .32, y1, bz).multiply(new T.Matrix4().makeRotationZ(Math.PI / 2))]); });
+        const P = [], N = [], C = [], c3 = new T.Color(); L.forEach(([g, col, m]) => { const q = g.index ? g.toNonIndexed() : g; if (m) q.applyMatrix4(m); c3.set(col).convertSRGBToLinear(); P.push(...q.attributes.position.array); N.push(...q.attributes.normal.array); for (let k = 0; k < q.attributes.position.count; k++) C.push(c3.r, c3.g, c3.b); g.dispose(); if (q !== g) q.dispose(); });
+        const gb = new T.BufferGeometry(); gb.setAttribute('position', new T.Float32BufferAttribute(P, 3)); gb.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); gb.setAttribute('color', new T.Float32BufferAttribute(C, 3)); geos.push(gb);
+        const mb = new T.MeshStandardMaterial({ vertexColors: true, metalness: .82, roughness: .4 }); mts.push(mb); if (env) { mb.envMap = env; mb.envMapIntensity = 1; }
+        const B = new T.Mesh(gb, mb); B.name = 'barra_cartel'; B.frustumCulled = false; G.add(B); pz.barra_cartel = B; }
       /* v52.3 · fila 2: quien viaja (y Mevi) se sienta en la 2.ª fila del vehículo. El origen sigue siendo el ojo, así que el vehículo entero retrocede fila2 metros respecto a él;
          ojo y mevi quedan donde estaban (son relativos al asiento) y el agarre pasa a ser el del respaldo de la 1.ª fila (agarre2 / agarre_mevi2) si el modelo lo trae. U.fila = 1 | 2 */
       const fl = (op.fila || ORMUNDOS.fila) == 2 && inf.fila2 ? inf.fila2 : 0;
       if (fl) { Object.keys(pts).forEach(n => { if (!/^(ojo|mevi|agarre\w*)$/.test(n)) pts[n].z -= fl; }); G.children.forEach(o => { o.position.z -= fl; });
+        if (!pts.agarre2 && inf.agarre2) pts.agarre2 = new T.Vector3(...inf.agarre2); if (!pts.agarre_mevi2 && inf.agarreMevi2) pts.agarre_mevi2 = new T.Vector3(...inf.agarreMevi2);
         if (pts.agarre2) pts.agarre = pts.agarre2; if (pts.agarre_mevi2) pts.agarre_mevi = pts.agarre_mevi2; }
+      const oj = fl && inf.ojo2 ? inf.ojo2 : inf.ojo; if (oj) {   /* pasada 10 · ojo2: el encuadre propio de la 2.ª fila (si no, el de la 1.ª) */ Object.keys(pts).forEach(n => { if (n !== 'ojo') { pts[n].y -= oj[0]; pts[n].z += oj[1]; } }); G.children.forEach(o => { o.position.y -= oj[0]; o.position.z += oj[1]; }); }
       U.id = id; U.fila = fl ? 2 : 1; U.mat = mat; U.cristal = cri; U.piezas = pz; U.ojo = pts.ojo || new T.Vector3(.27, 0, 0); U.mevi = pts.mevi || new T.Vector3(-.27, -.69, .165); U.agarre = pts.agarre || new T.Vector3(0, -.43, -.36); U.agarreMevi = pts.agarre_mevi || U.agarre;
       U.focos = ['foco_i', 'foco_d'].map(n => pts[n]).filter(Boolean); U.ruedas = Object.keys(pz).filter(n => /^rueda\d/.test(n)).sort().map(n => pz[n]);
       U.helice = pz.helice || null; U.ala = pz.ala || null; U.escMevi = .62;
@@ -110,7 +128,7 @@
       /* v50.6 · salpicadero vivo de la moto: pantalla de 256×128 que se redibuja a ~12 Hz (velocímetro con aguja y km/h, ecualizador y aviso al acelerar o frenar). U.dash(v, ac, uB, t) */
       if (id === 'cybertrip') { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const F = cv.getContext('2d'), tx = new T.CanvasTexture(cv); texs.push(tx); tx.minFilter = T.LinearFilter; tx.generateMipmaps = false; if (T.sRGBEncoding) tx.encoding = T.sRGBEncoding;
         const mp = new T.MeshBasicMaterial({ map: tx, toneMapped: false, fog: false, depthWrite: false, side: T.DoubleSide }); mts.push(mp); const gp = new T.PlaneGeometry(.236, .118); geos.push(gp); const pl = new T.Mesh(gp, mp);
-        pl.position.set(.27, -.3317 + .017 * .581, -.6488 + .017 * .814 - .002);   /* .017 m por encima de la pantalla del modelo: tapa las 5 barritas en relieve */ pl.rotation.x = -(Math.PI / 2 - .95); pl.renderOrder = 3; pl.frustumCulled = false; G.add(pl);
+        pl.position.set(.27, -.3317 + .017 * .581 - (inf.ojo ? inf.ojo[0] : 0), -.6488 + .017 * .814 - .002 + (inf.ojo ? inf.ojo[1] : 0));   /* .017 m por encima de la pantalla del modelo: tapa las 5 barritas en relieve */ pl.rotation.x = -(Math.PI / 2 - .95); pl.renderOrder = 3; pl.frustumCulled = false; G.add(pl);
         let ult = -9, vs = 0; const eq = [0, 0, 0, 0, 0, 0, 0, 0], hist = new Array(44).fill(0); let tH = 0, ener = [.62, .9, .75, 1];
         /* v52.12 · CUADRO DE MANDOS (Josep 13-12: «el panel no me vale»; ideas: cuadro de moto futurista con pantalla en marco biselado, y HUD con radar, anillos %, gráfica y barras):
            lienzo 512×256 (relación 2:1 como el plano) que se redibuja a ~15 Hz: marco biselado con luces ámbar y cian, radar con barrido y puntos, arco segmentado de velocidad con km/h grande,

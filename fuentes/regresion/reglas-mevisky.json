@@ -1,0 +1,491 @@
+{
+ "reglas": [
+  {
+   "id": "MS-02a",
+   "area": "mevisky",
+   "fecha": "2026-12-07",
+   "cita": "MEVI SKY elimina el video real y usa tu imaginación pero ya con el vehiculo que te propuse",
+   "tipo": "ausente",
+   "archivos": [
+    "borradores/onride-mevisky.js",
+    "borradores/onride-mevisky-vida.js",
+    "borradores/onride-mevisky-cielo.js",
+    "borradores/onride-mevisky-aero.js",
+    "borradores/onride-mevisky-fauna.js",
+    "borradores/onride-mevisky-pueblo.js"
+   ],
+   "patron": "\\b(video|webm|mp4|alaska)\\b|pista\\.json|avion\\.png",
+   "flags": "i",
+   "sinComentarios": true,
+   "nivel": "bloquea",
+   "nota": "Sin vídeo real ni pista.json/avion.png en el código de MEVI SKY"
+  },
+  {
+   "id": "MS-02b",
+   "area": "mevisky",
+   "fecha": "2026-12-07",
+   "cita": "MEVI SKY elimina el video real",
+   "tipo": "noExiste",
+   "archivos": [
+    "packs/onride/mevisky/pista.json",
+    "packs/onride/mevisky/avion.png"
+   ],
+   "nivel": "bloquea",
+   "nota": "Los datos del vídeo real no deben volver"
+  },
+  {
+   "id": "MS-03",
+   "area": "mevisky",
+   "fecha": "2026-12-07",
+   "cita": "de momento elimina BAHIA",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mundos.js"
+   ],
+   "patron": "bahia:\\s*\\{\\s*oculto:\\s*1",
+   "nivel": "bloquea",
+   "nota": "BAHÍA oculta del menú (ORMUNDOS.lista filtra oculto); definición conservada"
+  },
+  {
+   "id": "MS-04a",
+   "area": "mevisky",
+   "fecha": "2026-12-07",
+   "cita": "el inicio y fin de los tracks no deben estar desconectados, es un circuito con estación de carga y lanzamiento",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "CatmullRomCurve3\\(RUTA\\.map\\(p => new T\\.Vector3\\(p\\[0\\], p\\[1\\], p\\[2\\]\\)\\), true",
+   "nivel": "bloquea",
+   "nota": "Curva CERRADA (closed=true), estación/hangar al principio y al final"
+  },
+  {
+   "id": "MS-04b",
+   "area": "mevisky",
+   "fecha": "2026-12-07",
+   "cita": "circuito cerrado todas las experiencias no solo vulkan",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-estacion.js"
+   ],
+   "patron": "mevisky:\\s*\\{\\s*logo:\\s*'mevisky',\\s*estilo:\\s*'cielo'",
+   "nivel": "bloquea",
+   "nota": "Estación común con TEMA.mevisky (estilo cielo)"
+  },
+  {
+   "id": "MS-06",
+   "area": "mevisky",
+   "fecha": "2026-12-07",
+   "cita": "vehiculo que te propuse (ultraligero pendular)",
+   "tipo": "exprJs",
+   "archivos": [
+    "packs/onride/vehiculos/mevisky/vehiculo.glb"
+   ],
+   "nivel": "bloquea",
+   "nota": "GLB de 2 filas: nodo helice con z>1.9 (1 fila = 1.26). Sin binarios en el árbol de texto devuelve true (no aplica)",
+   "expr": "const hay=expande(['packs/**/*.m4a','packs/**/*.glb','packs/**/*.ktx2']).length>0; if(!hay) return true; const p='packs/onride/vehiculos/mevisky/vehiculo.glb'; if(!fs.existsSync(path.join(raiz,p))) return 'falta '+p; const b=fs.readFileSync(path.join(raiz,p)); const n=b.readUInt32LE(12); const j=JSON.parse(b.slice(20,20+n).toString('utf8')); const h=(j.nodes||[]).find(x=>x.name==='helice'); if(!h) return 'sin nodo helice'; return (h.translation&&h.translation[2]>1.9)?true:'helice z='+(h.translation&&h.translation[2])+' (GLB de 1 fila)';"
+  },
+  {
+   "id": "MS-08",
+   "area": "mevisky",
+   "fecha": "2026-12-08",
+   "cita": "las ovejas no han de dar saltitos, pon conejitos si quieres y ovejas pastando",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-vida.js"
+   ],
+   "patron": "OV\\.PATAS",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "Ovejas articuladas (patas) pastando"
+  },
+  {
+   "id": "MS-09",
+   "area": "mevisky",
+   "fecha": "2026-12-08",
+   "cita": "mevi no puede ir d pie ha de ir sentada con su arnes",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "ORMUNDOS\\.sientaMevi\\(",
+   "nivel": "bloquea",
+   "nota": "Mevi sentada en el asiento amarillo con arnés"
+  },
+  {
+   "id": "MS-11",
+   "area": "mevisky",
+   "fecha": "2026-12-08",
+   "cita": "fx para las burbujas en mevi sky",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "SN\\.pompa\\(|SN\\.estalla\\(",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "Sonido al crearse y al estallar la burbuja"
+  },
+  {
+   "id": "MS-12",
+   "area": "mevisky",
+   "fecha": "2026-12-08",
+   "cita": "mevi sentada con su arnes, sin la silla roja alta, sin que el arco le cruce la cabeza",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "quitaAlza\\(\\)",
+   "nivel": "bloquea",
+   "nota": "Se retira el alza roja y Mevi va en el asiento amarillo ASI"
+  },
+  {
+   "id": "MS-13",
+   "area": "mevisky",
+   "fecha": "2026-12-08",
+   "cita": "me falta una avioneta pasando frente y hacia nosotros que la puede conducir la runner con unas gafas de aviadora y saludarnos",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-cielo.js"
+   ],
+   "patron": "corredora\\.glb",
+   "nivel": "bloquea",
+   "nota": "Avioneta con la runner (packs/racer/corredora.glb)"
+  },
+  {
+   "id": "MS-14a",
+   "area": "mevisky",
+   "fecha": "2026-12-08",
+   "cita": "las jirafas o las haces mejor o pon allí conejitos brincando por las nubes de algodón",
+   "tipo": "ausente",
+   "archivos": [
+    "borradores/onride-mevisky.js",
+    "borradores/onride-mevisky-vida.js",
+    "borradores/onride-mevisky-cielo.js",
+    "borradores/onride-mevisky-aero.js",
+    "borradores/onride-mevisky-fauna.js",
+    "borradores/onride-mevisky-pueblo.js"
+   ],
+   "patron": "jirafa|giraffe",
+   "flags": "i",
+   "nivel": "bloquea",
+   "nota": "Las jirafas se quitaron"
+  },
+  {
+   "id": "MS-14b",
+   "area": "mevisky",
+   "fecha": "2026-12-08",
+   "cita": "conejitos brincando por las nubes de algodón comiendo zanaorias de gominola (pero bien hechos)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "NUBCON",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "Nubes de algodón con conejos y zanahorias de gominola"
+  },
+  {
+   "id": "MS-15",
+   "area": "mevisky",
+   "fecha": "2026-12-08",
+   "cita": "mariposas mejorarlas como en wonderwalk mínimo",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-cielo.js"
+   ],
+   "patron": "MARIPOSA",
+   "nivel": "aviso",
+   "nota": "Mariposas mejoradas (v46.3) en cielo.js; origen: hilo VULKAN"
+  },
+  {
+   "id": "MS-17",
+   "area": "mevisky",
+   "fecha": "2026-12-08",
+   "cita": "BETA en todo viaje sin aprobación 100% de Josep",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride.html",
+    "index.html"
+   ],
+   "nivel": "aviso",
+   "nota": "MEVI SKY no está en APROBADO/OR_APROB (solo volcan). Si Josep lo aprueba, actualizar esta regla",
+   "expr": "const h=leer('borradores/onride.html'), i=leer('index.html'); const m1=h.match(/const APROBADO=\\{([^}]*)\\}/), m2=i.match(/OR_APROB = \\{([^}]*)\\}/); if(!m1||!m2) return 'no encuentro APROBADO/OR_APROB'; return (/mevisky/.test(m1[1])||/mevisky/.test(m2[1]))?'MEVI SKY aparece como aprobado: ¿lo aprobó Josep?':true;"
+  },
+  {
+   "id": "MS-18",
+   "area": "mevisky",
+   "fecha": "2026-12-08",
+   "cita": "logos ONRIDE/MEVI SKY y carátulas (logo en vez de texto)",
+   "tipo": "exprJs",
+   "archivos": [
+    "packs/onride/logos/mevisky.webp"
+   ],
+   "nivel": "bloquea",
+   "nota": "Logo, logo HD, carteles y carátulas (normal y beta). Sin binarios devuelve true (no aplica)",
+   "expr": "const hay=expande(['packs/**/*.m4a','packs/**/*.glb','packs/**/*.ktx2']).length>0; if(!hay) return true; const f=['packs/onride/logos/mevisky.webp','packs/onride/logos/hd/mevisky.webp','packs/onride/carteles/mevisky-h.webp','packs/onride/carteles/mevisky-v.webp','juegos/caratulas/onride-mevisky.webp','juegos/caratulas/onride-mevisky-beta.webp']; const falta=f.filter(x=>!fs.existsSync(path.join(raiz,x))); return falta.length?'faltan: '+falta.join(', '):true;"
+  },
+  {
+   "id": "MS-22a",
+   "area": "mevisky",
+   "fecha": "2026-12-12",
+   "cita": "no hay viaje con la misma música todo el rato (tramos con fundido)",
+   "tipo": "exprJs",
+   "archivos": [
+    "packs/onride/mevisky/musica/musica.json"
+   ],
+   "nivel": "bloquea",
+   "nota": "durante + tramos[] + llegada",
+   "expr": "const j=JSON.parse(leer('packs/onride/mevisky/musica/musica.json')); if(!Array.isArray(j.tramos)||!j.tramos.length) return 'sin tramos'; if(!j.llegada) return 'sin llegada'; if(!j.durante) return 'sin durante'; return true;"
+  },
+  {
+   "id": "MS-22b",
+   "area": "mevisky",
+   "fecha": "2026-12-12",
+   "cita": "la música y los fx del viaje existen (yupi, campanas, amb-viento, cascada...)",
+   "tipo": "exprJs",
+   "archivos": [
+    "packs/onride/mevisky/musica/musica.json"
+   ],
+   "nivel": "bloquea",
+   "nota": "Todo .m4a de musica.json existe en packs/onride/mevisky/musica o packs/onride/fx. Sin binarios devuelve true (no aplica)",
+   "expr": "const hay=expande(['packs/**/*.m4a','packs/**/*.glb','packs/**/*.ktx2']).length>0; if(!hay) return true; const t=leer('packs/onride/mevisky/musica/musica.json'); const nombres=[...new Set((t.match(/[\\w\\-]+\\.m4a/g)||[]))]; const falta=nombres.filter(n=>!['packs/onride/mevisky/musica/','packs/onride/fx/'].some(d=>fs.existsSync(path.join(raiz,d,n)))); return falta.length?'faltan: '+falta.join(', '):true;"
+  },
+  {
+   "id": "MS-25",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "todos los vehículos deberían tener 2 filas y siempre, si no se dice nada, las personas deberían ir en la primera fila",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride.html"
+   ],
+   "patron": "JSON\\.parse\\(sessionStorage\\.getItem\\('onride_fila'\\)\\)==2\\?2:1",
+   "nivel": "bloquea",
+   "nota": "Fila por defecto = 1 (el GLB de 2 filas lo cubre MS-06)"
+  },
+  {
+   "id": "MS-26a",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "los conos de tierra aparecen como huecos, mejora algo parecido a estas montañas",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "bajo = rejilla\\([\\s\\S]{0,1200}?\\}, true, true\\)",
+   "nivel": "bloquea",
+   "nota": "v52.28: base de las islas con orientación de caras corregida (true,true)"
+  },
+  {
+   "id": "MS-26b",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "los conos de tierra aparecen como huecos",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "fusiona\\(",
+   "min": 3,
+   "nivel": "bloquea",
+   "nota": "Islas fusionadas (columnas, raíces) v52.28"
+  },
+  {
+   "id": "MS-27",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "más variedad de animales",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "ORMEVISKY_FAUNA",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "Módulo fauna (manta, delfín, peces) enganchado"
+  },
+  {
+   "id": "MS-28",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "pueblos con vida (gente que se mueve, humo, luces, animales de granja)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "ORMEVISKY_PUEBLO|ORMEVISKY_VIDA",
+   "min": 4,
+   "nivel": "bloquea",
+   "nota": "Módulos pueblo y vida enganchados"
+  },
+  {
+   "id": "MS-32",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "zepelín steampunk muy vistoso + artefacto tipo Leonardo con toque steampunk",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "sZep: 1480, sOrni: 960, sTorn: 2060",
+   "nivel": "bloquea",
+   "nota": "v52.31: zepelín, ornitóptero y tornillo aéreo"
+  },
+  {
+   "id": "MS-33",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "quitar castillo actual y nuevo inspirado en Palacio da Pena (amarillo/rojo/ocre, cúpulas, almenas)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "AMA = 0xffc83a, ROJ = 0xd9433b, OCRE = 0xe39a45",
+   "nivel": "bloquea",
+   "nota": "v52.29: castillo con la paleta amarillo/rojo/ocre"
+  },
+  {
+   "id": "MS-34",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "sin nombrarlo en nada público",
+   "tipo": "ausente",
+   "archivos": [
+    "borradores/onride-mevisky.js",
+    "borradores/onride-mevisky-vida.js",
+    "borradores/onride-mevisky-cielo.js",
+    "borradores/onride-mevisky-aero.js",
+    "borradores/onride-mevisky-fauna.js",
+    "borradores/onride-mevisky-pueblo.js"
+   ],
+   "patron": "Palacio da Pena|Sintra",
+   "flags": "i",
+   "nivel": "bloquea",
+   "nota": "No nombrar el palacio de referencia en el código/textos de MEVI SKY"
+  },
+  {
+   "id": "MS-35a",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "un track de personas hablando que se ha colado (MEVI SKY)",
+   "tipo": "noExiste",
+   "archivos": [
+    "packs/onride/mevisky/musica/amb-rodadura.m4a"
+   ],
+   "nivel": "bloquea",
+   "nota": "v52.47: amb-rodadura.m4a (cabina con pasajeros) eliminado; no debe reaparecer"
+  },
+  {
+   "id": "MS-35b",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "un track de personas hablando que se ha colado (MEVI SKY)",
+   "tipo": "jsonAusente",
+   "archivos": [
+    "packs/onride/mevisky/musica/musica.json"
+   ],
+   "patron": "rodadura",
+   "nivel": "bloquea",
+   "nota": "musica.json no debe listar amb-rodadura"
+  },
+  {
+   "id": "MS-35c",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "un track de personas hablando que se ha colado (MEVI SKY)",
+   "tipo": "ausente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "amb-rodadura",
+   "sinComentarios": true,
+   "nivel": "bloquea",
+   "nota": "El código no debe cargar amb-rodadura (solo aparece en un comentario)"
+  },
+  {
+   "id": "MS-37",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "A la derecha salta una ballena que cuando entra en el agua no hace ni un... No salpica nada",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "salpica\\(v3",
+   "min": 2,
+   "nivel": "aviso",
+   "nota": "La ballena salpica y suena al entrar/salir (chof). Verificar tamaño en captura"
+  },
+  {
+   "id": "MS-29a",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "Pueblos con vida: «carros» (coord.)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-extra.js"
+   ],
+   "patron": "carro\\(\\)|buey",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "Carro de heno tirado por un buey que va y viene entre casas (extra.js)"
+  },
+  {
+   "id": "MS-29b",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "Pueblos con vida: «barcos» (coord.)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-extra.js"
+   ],
+   "patron": "velero",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "Veleros que navegan por el mar de nubes junto al recorrido (extra.js)"
+  },
+  {
+   "id": "MS-30a",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "Usar fauna.glb de VULKAN como fauna extra (coord.)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-extra.js"
+   ],
+   "patron": "volcan/fauna\\.glb",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "iiwi, pueo, honu y nene de fauna.glb"
+  },
+  {
+   "id": "MS-30b",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "La paloma como fauna extra (coord.)",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky-extra.js"
+   ],
+   "patron": "paloma",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "Bandadas de palomas por código sobre los pueblos y el castillo"
+  },
+  {
+   "id": "MS-29c",
+   "area": "mevisky",
+   "fecha": "2026-12-13",
+   "cita": "Gancho de los extras en el viaje",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-mevisky.js"
+   ],
+   "patron": "ORMEVISKY_EXTRA",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "El módulo extra se carga y avanza desde onride-mevisky.js"
+  }
+ ]
+}

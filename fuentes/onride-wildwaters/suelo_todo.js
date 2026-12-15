@@ -39,7 +39,7 @@ const mime = { html: 'text/html', js: 'text/javascript', json: 'application/json
       const Pt = [[cx, cz], [cx + hx, cz], [cx - hx, cz], [cx, cz + hz], [cx, cz - hz]]; n++; const P = por[nombre] = por[nombre] || { n: 0, flota: 0, hundida: 0, oculta: 0 }; P.n++;
       const info = { n: nombre, x: +cx.toFixed(1), y: +base.toFixed(2), z: +cz.toFixed(1), alto: +alto.toFixed(2) };
       /* ¿queda enterrada del todo (invisible)? el primer suelo visto desde muy arriba pasa de su cima */
-      const hc = supT(cx, base + alto + 80, cz); if (hc !== null && hc > base + alto + .1) { P.oculta++; info.oculta = +(hc - base - alto).toFixed(2); mal.push(info); return; }
+      const hc = supT(cx, base + alto + 80, cz); if (hc !== null && hc > base + alto + .1) { P.oculta++; info.oculta = +(hc - base - alto).toFixed(2); { const R = M.R, f = M.campo.de(cx, cz); info.gruta = (R.zona[f.i] >= 4 || R.dentro[f.i] > 0) && f.d < R.RW[f.i] * 1.3 + 3 ? 1 : 0; } mal.push(info); return; }   /* gruta = vive DENTRO del hueco de la gruta, bajo el relieve (monedas, estalagmitas…): se ve desde dentro, no es una siembra perdida */
       const H = Pt.map(p => sup(p[0], base + 2.0, p[1], yo, id)), ok = H.filter(v => v !== null);
       if (!ok.length) { mal.push(Object.assign(info, { flota: 'nada debajo' })); P.flota++; return; }
       const gap = Math.min(...ok.map(v => base - v)), c0 = H[0] === null ? null : base - H[0];   /* hueco mínimo bajo la huella */
@@ -52,6 +52,9 @@ const mime = { html: 'text/html', js: 'text/javascript', json: 'application/json
     return { total: n, soportes: sop.length, mal, por };
   }, { MAX, HUN, BAJO, IGNORA: op.ignora || '^(arbol_hojas|arbol_ramas|pachira_hojas)(_l[23]?)?(@\\d+)?$|^palma_penacho(@\\d+)?\\*?$|^riel_' });
   const grupos = {}; res.mal.forEach(m => { const k = m.n + (m.flota !== undefined ? ' FLOTA' : m.oculta !== undefined ? ' OCULTA' : ' HUNDIDA'); grupos[k] = (grupos[k] || 0) + 1; });
+  { const oc = res.mal.filter(m => m.oculta !== undefined), og = oc.filter(m => m.gruta), hu = res.mal.filter(m => m.hundida !== undefined), hp = hu.filter(m => m.hundida > 1.2);
+    console.log('OCULTA ' + oc.length + ': dentro de la gruta (bajo el relieve, visibles desde dentro) ' + og.length + ' · ENTERRADAS DE VERDAD fuera de la gruta ' + (oc.length - og.length) + ' · HUNDIDA ' + hu.length + ' (de ellas > 1,2 m: ' + hp.length + ')');
+    res.enterradas = oc.length - og.length; }
   console.log('piezas', res.total, '· soportes (relieve/tarima/agua…)', res.soportes, '· fuera de norma', res.mal.length, '· flotan', res.mal.filter(m => m.flota !== undefined).length);
   if (op.lista) console.log(JSON.stringify(res.por));
   console.log(JSON.stringify(grupos)); res.mal.slice(0, +(op.max_lista || 60)).forEach(m => console.log(' ', JSON.stringify(m)));

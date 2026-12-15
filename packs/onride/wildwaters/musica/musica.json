@@ -20,7 +20,7 @@
    ],
    "f": "aventura.m4a",
    "dur": 73.7932,
-   "en": 130.7,
+   "en": 130.2,
    "t": "African Adventure",
    "a": "Mickeyscat"
   },
@@ -31,7 +31,7 @@
    ],
    "f": "pirata.m4a",
    "dur": 92.63,
-   "en": 172.9,
+   "en": 173,
    "t": "Pirate",
    "a": "Alex_Besss",
    "o": "buzón FX"
@@ -82,10 +82,10 @@
     0,
     28.0
    ],
-   "f": "../../fx/amb-cadena.m4a",
+   "f": "amb-cadena.m4a",
    "dur": 28.0,
    "desde": 62.2,
-   "hasta": 86.4,
+   "hasta": 87.3,
    "vol": 0.45
   },
   {
@@ -95,8 +95,8 @@
    ],
    "f": "amb-jungla.m4a",
    "dur": 29.5384,
-   "desde": 83.4,
-   "hasta": 106.3,
+   "desde": 84.3,
+   "hasta": 107.2,
    "vol": 0.55
   },
   {
@@ -106,8 +106,8 @@
    ],
    "f": "amb-cascada.m4a",
    "dur": 38.1205,
-   "desde": 103.3,
-   "hasta": 139.7,
+   "desde": 104.2,
+   "hasta": 139.2,
    "vol": 0.8
   },
   {
@@ -117,8 +117,8 @@
    ],
    "f": "amb-barca.m4a",
    "dur": 7.989,
-   "desde": 132.7,
-   "hasta": 211.0,
+   "desde": 132.2,
+   "hasta": 211.1,
    "vol": 0.4
   },
   {
@@ -128,7 +128,7 @@
    ],
    "f": "amb-bosque.m4a",
    "dur": 55.5058,
-   "desde": 214.0,
+   "desde": 214.1,
    "hasta": -3,
    "vol": 0.55
   },
@@ -139,8 +139,8 @@
    ],
    "f": "amb-gotas.m4a",
    "dur": 18.23,
-   "desde": 173.9,
-   "hasta": 212.0,
+   "desde": 174,
+   "hasta": 212.1,
    "vol": 0.7,
    "o": "buzón FX"
   }
@@ -168,52 +168,16 @@
   {
    "f": "fx-risa-pirata.m4a",
    "dur": 2.83,
-   "en": 183.8,
+   "en": 183.9,
    "vol": 0.55,
    "o": "buzón FX"
   },
   {
    "f": "fx-risa-pirata.m4a",
    "dur": 2.83,
-   "en": 197.3,
+   "en": 197.4,
    "vol": 0.55,
    "o": "buzón FX"
-  },
-  {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
-   "en": 144.4,
-   "vol": 0.85
-  },
-  {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
-   "en": 146.1,
-   "vol": 0.85
-  },
-  {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
-   "en": 147.7,
-   "vol": 0.85
-  },
-  {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
-   "en": 149.3,
-   "vol": 0.85
-  },
-  {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
-   "en": 150.9,
-   "vol": 0.85
-  },
-  {
-   "f": "fx-canonazo2.m4a",
-   "dur": 4.2,
-   "en": 152.8,
-   "vol": 0.85
   },
   {
    "f": "../../fx/fx-frenos.m4a",

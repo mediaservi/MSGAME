@@ -33,7 +33,10 @@ Todo de Pixabay (licencia de contenido de Pixabay: uso comercial permitido, sin 
 | WILD WATERS | The Desert Jungle | Gsmsea | 431811 | `wildwaters/musica/fx-animales.m4a` |
 | WILD WATERS | Sound of water when sitting in a boat (looped) | kalsstockmedia | 410627 | `wildwaters/musica/amb-barca.m4a` (de la biblioteca común, `bote-agua`) |
 | WILD WATERS | Parrots | freesound_community | 26716 | `wildwaters/musica/amb-loros.m4a` (de la biblioteca común, `loros-selva`) |
-| WILD WATERS | Cannon Shot | universfield | 352459 | `wildwaters/musica/fx-canonazo.m4a` (de la biblioteca común, `canonazo`) |
+| WILD WATERS | Loud Explosion (los cañonazos del galeón) | dragon-studio | 425457 | `wildwaters/musica/fx-explosion.m4a` (copia de `volcan/musica/fx-explosion.m4a`, origen VULKAN) |
+| WILD WATERS | chapuzón de la biblioteca común (`packs/comun/fx/chapuzon.mp3`) | ver `packs/comun/CREDITOS.md` | | `wildwaters/musica/fx-chapuzon.m4a` (copia de `volcan/musica/fx-chapuzon.m4a`, origen VULKAN) |
+| WILD WATERS | Rain on Chain Ferry | freesound_community | 54507 | `wildwaters/musica/amb-cadena.m4a` (copia de `madmine/musica/amb-cadena.m4a`, origen MADMINE / común) |
+| WILD WATERS | rodadura de raíles de VULKAN (`volcan/musica/amb-tren-a.m4a`, `amb-tren-b.m4a`) | ver las filas de VULKAN de este fichero | | `wildwaters/musica/amb-tren-a.m4a, amb-tren-b.m4a` (copias, origen VULKAN) |
 
 ## Efectos del buzón FX (v42.6 y v42.8)
 

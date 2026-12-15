@@ -1,0 +1,627 @@
+{
+ "reglas": [
+  {
+   "id": "WW-01",
+   "area": "wildwaters",
+   "fecha": "2026-12-07",
+   "cita": "un bote como vehiculo que va por tracks y por el agua en diferentes tramos",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "expr": "const t=leer('borradores/onride-wildwaters.js'); const m=t.match(/const RUTA = \\[([\\s\\S]*?)\\]\\];/); if(!m) return 'no encuentro const RUTA'; const P=[]; const re=/\\[\\s*(-?[\\d.]+)\\s*,\\s*[^,\\]]+,\\s*(-?[\\d.]+)\\s*,\\s*'([a-z])'/g; let k; while((k=re.exec(m[1]))) P.push([+k[1],+k[2],k[3]]); const z={}; P.forEach(p=>z[p[2]]=(z[p[2]]||0)+1); const f=[]; if((z.v||0)<4)f.push('vía v'); if((z.a||0)<5)f.push('agua a'); if((z.r||0)<2)f.push('rápidos r'); if((z.c||0)<1)f.push('cascada c'); if((z.g||0)<2)f.push('gruta g'); return f.length?'RUTA sin tramos suficientes: '+f.join(', ')+' ('+JSON.stringify(z)+')':true;",
+   "nivel": "bloquea",
+   "nota": "RUTA de WILD WATERS alterna vía (v), agua (a), rápidos (r), cascada (c), gruta (g) y túnel (t)."
+  },
+  {
+   "id": "WW-02",
+   "area": "wildwaters",
+   "fecha": "2026-12-07",
+   "cita": "JUNGLE BOAT para a llamarse WILD BALSA… WILD BALSA cambio a WILD WATERS",
+   "tipo": "ausente",
+   "archivos": [
+    "borradores/onride*.js",
+    "borradores/onride.html",
+    "packs/onride/wildwaters/musica/musica.json"
+   ],
+   "patron": "JUNGLE ?BOAT|WILD ?BALSA",
+   "sinComentarios": true,
+   "nivel": "bloquea",
+   "nota": "El viaje se llama WILD WATERS; los nombres anteriores no deben reaparecer."
+  },
+  {
+   "id": "WW-03",
+   "area": "wildwaters",
+   "fecha": "2026-12-07",
+   "cita": "WILD BALSA cambio a WILD WATERS con cascada incluida",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "patron": "titulo: 'WILD WATERS'",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Título del mundo en ORMUNDOS y gran cascada en la ruta (zona c)."
+  },
+  {
+   "id": "WW-04",
+   "area": "wildwaters",
+   "fecha": "2026-12-07",
+   "cita": "el final no puede acabar… vía muerta (circuito con estación, inicio = fin)",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "expr": "const t=leer('borradores/onride-wildwaters.js'); const m=t.match(/const RUTA = \\[([\\s\\S]*?)\\]\\];/); if(!m) return 'no encuentro const RUTA'; const P=[]; const re=/\\[\\s*(-?[\\d.]+)\\s*,\\s*[^,\\]]+,\\s*(-?[\\d.]+)\\s*,\\s*'([a-z])'/g; let k; while((k=re.exec(m[1]))) P.push([+k[1],+k[2],k[3]]); if(P.length<20) return 'RUTA con pocos puntos: '+P.length; const a=P[0],b=P[P.length-1]; const d=Math.hypot(a[0]-b[0],a[1]-b[1]); if(a[2]!=='v'||b[2]!=='v') return 'primer/último punto no son de vía (v): '+a[2]+'/'+b[2]; return d<20?true:'primer y último punto de la ruta a '+d.toFixed(1)+' m (circuito abierto)';",
+   "nivel": "bloquea"
+  },
+  {
+   "id": "WW-05",
+   "area": "wildwaters",
+   "fecha": "2026-12-07",
+   "cita": "Mevi «sentada a tu lado»",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js",
+    "borradores/onride-wildwaters.js"
+   ],
+   "patron": "sientaMevi|ORXR\\.mevi",
+   "min": 2,
+   "nivel": "bloquea"
+  },
+  {
+   "id": "WW-07",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "Los monos siguen siendo una penita. Busca algo que esté ya hecho",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "expr": "const sinBin=!expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length; const hay=f=>sinBin||fs.existsSync(path.join(raiz,f)); const t=leer('borradores/onride-wildwaters-escenas.js'); if(!/PZ\\.capuchino_0 && PZ\\.orangutan_0 && PZ\\.chimpance_0/.test(t)) return 'los monos ya no son los modelos libres (capuchino/orangután/chimpancé)'; return hay('packs/onride/wildwaters/modelos/fauna.glb')?true:'falta fauna.glb';",
+   "nivel": "bloquea",
+   "nota": "Monos de la biblioteca de modelos libres (CC-BY) en lugar de los hechos a mano. El .glb solo se comprueba si el árbol incluye binarios."
+  },
+  {
+   "id": "WW-09",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "lianas que cuelgan del cielo y no de frondosos manglares o arboles de la jungla",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "arbol_hojas",
+   "min": 3,
+   "nivel": "bloquea",
+   "nota": "Las lianas nacen de las copas de los árboles (arbol_hojas)."
+  },
+  {
+   "id": "WW-10",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "los peces saltan al reves… solo en casos puntuales y maximo 2 a la vez diferente trayectoria y tamaño",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "expr": "const t=leer('borradores/onride-wildwaters-escenas.js'); const n=(t.match(/\\bbanco\\(\\s*[\\d.]+/g)||[]).length; if(n<4) return 'bancos de peces: '+n+' (se esperaban ≥4)'; return /Math\\.atan2\\(-v2\\.x, -v2\\.z\\)/.test(t)?true:'falta la orientación del salto (atan2(-v2.x,-v2.z)): los peces saltarían al revés';",
+   "nivel": "bloquea",
+   "nota": "Cada banco() son 2 peces como máximo; la cabeza mira en el sentido del salto."
+  },
+  {
+   "id": "WW-11",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "mariposas mejorarlas como en wonderwalk mínimo",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "alas dibujadas",
+   "min": 1,
+   "nivel": "aviso",
+   "nota": "Mariposas con alas dibujadas (no cuadrados)."
+  },
+  {
+   "id": "WW-12",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "la barca al caer por la cascada \"se inunda\" y necesito al caer un splax brutal, no tan tímido",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "expr": "const t=leer('borradores/onride-wildwaters.js'); const c=(r)=>(t.match(r)||[]).length; const f=[]; if(c(/tapaCasco/g)<2)f.push('tapaCasco'); if(c(/splax\\(/g)<2)f.push('splax'); if(c(/\\bGOT\\b/g)<3)f.push('GOT (gotas)'); if(!/SN\\.zambo/.test(t))f.push('SN.zambo (golpe de zambullida)'); return f.length?'falta: '+f.join(', '):true;",
+   "nivel": "bloquea",
+   "nota": "Casco cubierto (no se inunda), gran salpicón y sonido de zambullida."
+  },
+  {
+   "id": "WW-13",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "la entrada de cueva craken que no sea un chiste mal dibujado",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "la roca del kraken",
+   "min": 1,
+   "nivel": "aviso",
+   "nota": "Entrada de la gruta como peñón tallado."
+  },
+  {
+   "id": "WW-14",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "la cueva del tesoro… hiperrealismo",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "oro: 1",
+   "min": 3,
+   "nivel": "aviso",
+   "nota": "Materiales de oro (cámara del tesoro, monedas)."
+  },
+  {
+   "id": "WW-15",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "busquemos musica de cueva pirata no la actual",
+   "tipo": "exprJs",
+   "archivos": [
+    "packs/onride/wildwaters/musica/musica.json"
+   ],
+   "expr": "const sinBin=!expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length; const hay=f=>sinBin||fs.existsSync(path.join(raiz,f)); const j=JSON.parse(leer('packs/onride/wildwaters/musica/musica.json')); const p=(j.tramos||[]).find(x=>/pirata/.test(x.f)); if(!p) return 'ningún tramo pirata en musica.json'; if(!(p.en>=165&&p.en<=185)) return 'el tramo pirata entra en '+p.en+' (la cueva es hacia 165–185 s)'; return hay('packs/onride/wildwaters/musica/'+p.f)?true:'falta el audio '+p.f;",
+   "nivel": "bloquea",
+   "nota": "Pirate (Alex_Besss) entra al llegar a la cueva."
+  },
+  {
+   "id": "WW-16",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "pegatina BETA hasta aprobación 100 %",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride.html"
+   ],
+   "expr": "const t=leer('borradores/onride.html'); const m=t.match(/const APROBADO=\\{([^}]*)\\}/); if(!m) return 'no encuentro const APROBADO'; return /wildwaters/.test(m[1])?'WILD WATERS figura como aprobado sin que Josep lo haya aprobado':true;",
+   "nivel": "bloquea",
+   "nota": "ACTUALIZAR esta regla cuando Josep apruebe WILD WATERS (entonces debe estar en APROBADO)."
+  },
+  {
+   "id": "WW-17",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "nuevo logo ONRIDE… everywhere / los logos deben aparecer en vez del texto",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride.html"
+   ],
+   "expr": "const sinBin=!expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length; const hay=f=>sinBin||fs.existsSync(path.join(raiz,f)); const t=leer('borradores/onride.html'); if(!/wildwaters:'wildwaters'/.test(t)) return 'onride.html no mapea wildwaters a su cartel/logo'; const f=['packs/onride/logos/wildwaters.webp','packs/onride/carteles/wildwaters-h.webp','packs/onride/carteles/wildwaters-v.webp'].filter(x=>!hay(x)); return f.length?'faltan: '+f.join(', '):true;",
+   "nivel": "bloquea"
+  },
+  {
+   "id": "WW-19",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "Los rotulos de info de las estaciones en tipo de texto ambar pixel dots",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-estacion.js"
+   ],
+   "patron": "PANELES DE TEXTO LED DE PUNTOS",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Paneles LED de puntos en las estaciones."
+  },
+  {
+   "id": "WW-20",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "Los semaforos parecen de la calle, no están \"tuneados\" con el ambiente de cada juego",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-estacion.js"
+   ],
+   "patron": "wildwaters: \\{ logo: 'wildwaters', estilo: 'barco'",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Estación y semáforo de WILD WATERS con estilo propio (barco)."
+  },
+  {
+   "id": "WW-21",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "feltan cocodrilos incluso en la estacion, alguna tortuga o ave pasando, esta muy sosa",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "FAUNA DEL EMBARCADERO",
+   "min": 1,
+   "nivel": "bloquea"
+  },
+  {
+   "id": "WW-22",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "la guacamaya de la estacion… nos ha de mirar de frente y busco que diga algo",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js",
+    "packs/onride/wildwaters/musica/musica.json"
+   ],
+   "expr": "const sinBin=!expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length; const hay=f=>sinBin||fs.existsSync(path.join(raiz,f)); const e=leer('borradores/onride-wildwaters-escenas.js'); const j=leer('packs/onride/wildwaters/musica/musica.json'); const f=[]; if(!/LORO/.test(e))f.push('LORO'); if(!/fx-loro-habla\\.m4a/.test(j))f.push('fx-loro-habla en musica.json'); if(!hay('packs/onride/wildwaters/musica/fx-loro-habla.m4a'))f.push('audio fx-loro-habla.m4a'); return f.length?'falta: '+f.join(', '):true;",
+   "nivel": "bloquea"
+  },
+  {
+   "id": "WW-23",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "a mitad de la pantalla han desaparecido… audítalo bien",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "a\\.tipo === 'cruce'",
+   "min": 1,
+   "nivel": "aviso",
+   "nota": "Aves de cruce con ciclo propio (no se apagan a media pantalla)."
+  },
+  {
+   "id": "WW-24",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "un rail central de cadena que lo tire hacia arriba con el ruido de clac, clac, clac",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "expr": "const t=leer('borradores/onride-wildwaters.js'); return (/function hazCadena/.test(t)&&/clac/.test(t))?true:'falta hazCadena o el «clac» del trinquete';",
+   "nivel": "bloquea"
+  },
+  {
+   "id": "WW-25",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "busca cocodrilos… o tortugas… lo que tienes es penoso de cocodrilo",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "PZ\\.tortuga_0",
+   "min": 1,
+   "nivel": "aviso",
+   "nota": "Cocodrilos y tortugas de modelo libre (jeremy, CC-BY) en el embarcadero."
+  },
+  {
+   "id": "WW-28",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "a la izquierda quedan como 3 o 4 baúles flotando en el aire… la auditoría me parece a mí que es un fake",
+   "tipo": "existe",
+   "archivos": [
+    "fuentes/onride-wildwaters/suelo_todo.js",
+    "fuentes/onride-wildwaters/suelo_fauna.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "Comprobaciones automáticas de suelo (nada flotando). Hay que ejecutarlas antes de publicar."
+  },
+  {
+   "id": "WW-06",
+   "area": "wildwaters",
+   "fecha": "2026-12-07",
+   "cita": "objetos en medio del circuito… No pueden tocar el carro",
+   "tipo": "existe",
+   "archivos": [
+    "fuentes/onride-wildwaters/galibo.js"
+   ],
+   "nivel": "aviso",
+   "nota": "Script de gálibo (nada atraviesa la barca). La regla solo comprueba que el script exista; hay que ejecutarlo."
+  },
+  {
+   "id": "WW-30",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "elefantes, monos… deberían aparecer en la colina arriba, a la parte izquierda, cerca del templo",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "ORWILD_HIL",
+   "min": 2,
+   "nivel": "bloquea",
+   "nota": "La colina de la estación (ORWILD_HIL) lleva elefantes/monos/capibaras de lejos."
+  },
+  {
+   "id": "WW-31",
+   "area": "wildwaters",
+   "fecha": "2026-12-08",
+   "cita": "busquemos musica… (música por tramos: durante + aventura + pirata)",
+   "tipo": "exprJs",
+   "archivos": [
+    "packs/onride/wildwaters/musica/musica.json"
+   ],
+   "expr": "const j=JSON.parse(leer('packs/onride/wildwaters/musica/musica.json')); return ((j.tramos||[]).length>=2&&j.durante)?true:'musica.json sin durante + ≥2 tramos';",
+   "nivel": "aviso"
+  },
+  {
+   "id": "WW-32",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "Creí haberte dado FX… Búscalos (todos los audios referenciados existen)",
+   "tipo": "exprJs",
+   "archivos": [
+    "packs/onride/wildwaters/musica/musica.json"
+   ],
+   "expr": "const sinBin=!expande(['packs/**/*.glb','packs/**/*.m4a','packs/**/*.webp']).length; const hay=f=>sinBin||fs.existsSync(path.join(raiz,f)); const j=JSON.parse(leer('packs/onride/wildwaters/musica/musica.json')); const d='packs/onride/wildwaters/musica/'; const fs2=[]; ['tramos','amb','fx'].forEach(k=>(j[k]||[]).forEach(x=>x.f&&fs2.push(x.f))); if(j.durante&&j.durante.f)fs2.push(j.durante.f); if(j.outro&&j.outro.f)fs2.push(j.outro.f); const mal=fs2.filter(f=>!hay(path.posix.normalize(d+f))); return mal.length?'audios que faltan: '+mal.join(', '):true;",
+   "nivel": "bloquea",
+   "nota": "Solo comprueba binarios si el árbol los incluye."
+  },
+  {
+   "id": "WW-34",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "para la cadena de estiramiento la de MadMine",
+   "tipo": "presente",
+   "archivos": [
+    "packs/onride/wildwaters/musica/musica.json"
+   ],
+   "patron": "amb-cadena",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "La cadena de la subida usa ../../fx/amb-cadena.m4a (la de MADMINE)."
+  },
+  {
+   "id": "WW-52",
+   "area": "wildwaters",
+   "fecha": "2026-12-12",
+   "cita": "¿Cómo puede ser que una cascada nazca desde el aire, desde el cielo?",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "patron": "la lámina llega hasta la orilla de roca",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "v50.9: la lámina de la cascada llega a la roca de ambos lados (no flota sobre las laderas)."
+  },
+  {
+   "id": "WW-33",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "Para los raíles usa el sonido de los raíles de Vulkan",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "patron": "amb-tren-a",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Rodar de la barca sobre raíl = sonido de VULKAN. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-35",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "los sonidos de cañonazos y cuando entran al agua no son válidos",
+   "tipo": "exprJs",
+   "archivos": [
+    "packs/onride/wildwaters/musica/musica.json",
+    "borradores/onride-wildwaters.js"
+   ],
+   "expr": "const j=JSON.parse(leer('packs/onride/wildwaters/musica/musica.json')); const s=JSON.stringify(j); const w=leer('borradores/onride-wildwaters.js'); const f=[]; if(/fx-canonazo2/.test(s))f.push('sigue el cañonazo antiguo fx-canonazo2'); if(!/fx-chapuzon/.test(w))f.push('falta el chapuzón nuevo fx-chapuzon'); return f.length?f.join('; '):true;",
+   "nivel": "bloquea",
+   "nota": "Cañonazos y chapuzón nuevos (fx-explosion/fx-chapuzon). [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-36",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "por defecto los estás poniendo… en la segunda fila… siempre… en la primera fila",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-vehiculos.js"
+   ],
+   "patron": "wildwaters: \\{[^}]*\\bojo:",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Posición de ojo en primera fila para la barca (ojo: en INFO.wildwaters). [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-37",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "el volante de la barca es un poco feucho. Mira de que se parezca todo un poquito también a la carátula original",
+   "tipo": "existe",
+   "archivos": [
+    "fuentes/onride-vehiculos/wildwaters-casco.py"
+   ],
+   "nivel": "bloquea",
+   "nota": "Barca rehecha fiel a la ficha (casco, interior liso, panel pixelado, timón). [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-38",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "El encaje y posición del agua están fatal",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "patron": "la dársena del pantalán",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Agua de la estación bien encajada. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-39",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "Los cocodrilos parecen bloques de Lego",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "const crocG\\b",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Cocodrilos hechos por código en lugar de bloques. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-40",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "Las cuerdas no parecen cuerdas, parecen trozos rectos. Pongamos ahí cuerdas de verdad, bien trenzadas",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "function cuerdaAnade",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Cuerda trenzada con catenaria. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-41",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "el mapa del tesoro de la estación podría indicar el recorrido… con la X… pergamino creíble",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "Lienzo de 1536 × 940|RECORRIDO REAL del viaje",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Mapa con el recorrido real y la X del tesoro. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-42",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "la mayoría del decorado se pinta conforme pasa… Haz algo de que lo haga antes",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "patron": "precarga contra la aparición brusca",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Precarga/calentamiento para evitar el pop-in. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-43",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "hay demasiados animales… reparte y algunos mas distantes",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "const PAC =",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Menos animales y más lejos del recorrido. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-44",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "los animales… no están animados, están ahí inmóviles",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "const anim = nom",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Animales con animación idle. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-45",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "La serpiente queda fatal, no parece que esté nadando por el agua ni que te venga hacia ti la barca",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "serpientes que NADAN",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Serpientes que nadan hacia la barca. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-46",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "el cocodrilo último creo que está como al revés, no te da susto",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "boca abierta hacia la barca",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Último cocodrilo de cara con la boca abierta. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-47",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "la cueva… es una cueva pirata… esqueletos rigueados… que luchen uno con otro",
+   "tipo": "exprJs",
+   "archivos": [
+    "borradores/onride-wildwaters.js",
+    "borradores/onride-wildwaters-cueva.js"
+   ],
+   "expr": "if(!fs.existsSync(path.join(raiz,'borradores/onride-wildwaters-cueva.js'))) return 'falta borradores/onride-wildwaters-cueva.js (cueva pirata con esqueletos)'; return /onride-wildwaters-cueva\\.js/.test(leer('borradores/onride-wildwaters.js'))?true:'la cueva pirata existe pero el motor no la carga';",
+   "nivel": "bloquea",
+   "nota": "Cueva pirata con esqueletos que luchan. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta] (+ pasada 3 en claude/ww-p3-cueva)"
+  },
+  {
+   "id": "WW-48",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "No sé qué pinta ahí el mono de oro",
+   "tipo": "ausente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "patron": "new T\\.Mesh\\(GM\\.o, mOroC\\)",
+   "nivel": "bloquea",
+   "nota": "Sin mono de oro en la cueva. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-49",
+   "area": "wildwaters",
+   "fecha": "2026-12-13",
+   "cita": "el pulpo este, que es más bien amable, no da nada de miedo",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-cueva.js"
+   ],
+   "patron": "ojos ámbar de pupila rasgada",
+   "min": 1,
+   "nivel": "bloquea",
+   "nota": "Kraken amenazante. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
+  },
+  {
+   "id": "WW-50",
+   "area": "wildwaters",
+   "fecha": "2026-12-14",
+   "cita": "Quest 3: 150 llamadas de dibujo / 500 k triángulos (norma de presupuesto de los viajes OnRide)",
+   "tipo": "presente",
+   "archivos": [
+    "fuentes/onride-wildwaters/presupuesto.js"
+   ],
+   "patron": "TOPE_LLAMADAS = \\+\\(op\\.llamadas \\|\\| 150\\), TOPE_TRI = \\+\\(op\\.tri \\|\\| 500000\\)",
+   "min": 1,
+   "nivel": "aviso",
+   "nota": "La prueba de presupuesto de dibujo (node fuentes/onride-wildwaters/presupuesto.js) conserva los topes de Quest 3. Solo comprueba que la prueba y sus topes existen; la medida necesita navegador y se lanza a mano (sale con 1 si un punto del viaje los supera)."
+  }
+ ]
+}

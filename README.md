@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v52.66 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.59 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,11 +12,49 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v52.66)
+## Cambios de la versión actual (v53.59)
+- Sala 3D: siete voces de Mevi regrabadas y subtítulo catalán de MADMINE.
+- HOLIDAY WORLD (BETA): dragón de Fin de Año sobre nueve ciudades.
+- WILD WATERS: Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris y chapuzón; tiempos y música recalculados)
+- WILD WATERS: una serpiente estelar, primera fila más adelante, calavera de ZOMBIELAND, operador nuevo visible y oro liso
+- WILD WATERS: cañonazos con fogonazo, humo, splash y audio propio; física de vegetación, nenúfares y V de proa
+- OnRide: encargado nuevo en la estación y tres personas más en la cola
+- WILD WATERS: cascada con más volumen, calavera mate, serpiente que se hunde y operario nuevo en los seis viajes
+- Sala 3D: 12 clips de monitor con grabaciones del juego real.
+- Sala 3D: hover con contorno fino de la caja, sin teñir la carátula.
+- Sala 3D: hover con marco pegado a la carátula; Mevi solo mueve la boca mientras suena su audio.
+- Sala 3D: 23 clips de monitor para las recomendaciones de Mevi.
+- Sala 3D: el resplandor del hover ya no vela la carátula.
+- Sala 3D: el resplandor del hueco del cartucho sigue su posición y se apaga cuando Mevi lo coge.
+- MADMINE: salto más espectacular, con mirada al abismo y cristales en ingravidez.
+- Sala 3D: voces de Mevi regrabadas (7 frases) y cartucho entero por delante.
+- Sala 3D: retirados siete audios de la voz de Mevi que no convencían (se regrabarán).
+- Sala 3D: voz de Mevi para las recomendaciones nuevas (es/en/ca; sin los dos clips catalanes de RUNAS y ENCESTA CALLE, pendientes de oír).
+- MADMINE: cactus orgánicos, losa en la sala del ascensor, cristales y setas suaves.
+- Sala: Mevi sin la variante del brazo suelto (dedo).
+- VULKAN: músicos que agarran el instrumento sin atravesarlo y caras limpias.
+- KRAZYGOLF (SIMULADOR): torneo de 18 hoyos, comparar golpes y rough con parches.
+- VULKAN: hoguera lejana a la izquierda, traqueteo más audible, bailarines con caras limpias y manos sobre el instrumento.
+- DUSTY RUN (BETA): rally 3D de 4 etapas con retos, estrellas y récord.
+- KRAZYGOLF: PUTTING con greens de caídas, estadísticas, repetición lenta y KRAZY con palos, potenciadores y eventos de caos.
+- VULKAN: soportes colgantes sobre la lava, mecha TNT fina y FX de explosión de Josep.
+- VULKAN: FX de cascada y jungla de Josep y eco en la puerta de la cueva.
+- VULKAN: pájaros solo hasta la cascada y exterior cortado en la boca de la cueva.
+- OnRide: la música suena desde que entras en la estación, antes de salir.
+- HOLIDAY WORLD (BETA): vitrales pintados, sin rótulo duplicado en las puertas y la hechicera en el hall.
+- OnRide WILD WATERS (integración 13-12 de las pasadas de estación, barca, fauna, cueva y sonido, sobre main v52.76): fauna con menos animales, más lejanos y con idle perceptible, serpientes que nadan hacia la barca con cuerpo por loft (sin facetas), cocodrilos nuevos modelados por loft (~4-5k triángulos por instancia) y el del salto de cara, caseta de madera en la estación, orilla de rampa y montículos de salida, árboles apoyados en el suelo; barca con interior de tablones y cuadernas, panel de proa nítido y timón rediseñado con consola (GLB regenerado con `wildwaters-p3-glb.py` y después `wildwaters-quita-postes.py`); estación con cuerdas trenzadas (también en VULKAN y MADMINE), canal a nivel de agua, rampa de varada y precalentado; mapa del tesoro en tablón con la ruta de la atracción y la X en el tesoro; cueva pirata con esqueletos y capitán que se baten en duelo, kraken amenazante (sin el pulpo amable), sin pop-in en la salida (con plantas y rocas apoyadas en la vaguada de la boca) y sin los postes delanteros del toldo que tapaban el encuadre; sonido: raíles de VULKAN, cadena de MADMINE, chapuzón y cañonazos con la explosión de VULKAN; primera fila por defecto en todos los viajes (ojos más altos y adelantados por vehículo, `INFO[id].ojo`) y segunda fila opcional con selector en WILD WATERS (0,85 m) y MEVI SKY (0,76 m); CYBERTRIP y HOLIDAY WORLD sin segunda fila a propósito.
+- (v52.76) PLOP! (JV-28, JV-29): seis fondos ilustrados (juegos/plop/fondos/*.webp, ~0,85 MB en total) que cambian cada partida al azar, sin repetir el anterior; delante de cada fondo va una capa dinámica propia (motas y brillos en el baño, nieve y estrellas con aurora, mariposas y pétalos en el prado, confeti en la feria, vapor en la fábrica, ondas y libélulas en el estanque) y desaparecen los focos de plató. El menú se simplifica: solo destaca «¡A jugar!» (grande, con latido) y jugadores, modo, cámara, logo y cómo se juega quedan tras «Ajustes ▾». Piloto de PLOP; el resto de juegos pendiente de visto bueno.
+- OnRide MEVI SKY: carros de heno con buey y veleros en el mar de nubes (los pueblos cobran vida) y más fauna: palomas, colibríes, lechuzas, tortugas y gansos.
+- Sala 3D: Mevi recomienda UN juego una sola vez cada ronda (antes las «estrella» repetían: EK CHUAH ×4, WONDERWALK ×4…). Baraja de 39 frases, una por juego/viaje, mezclada al cargar. Frases nuevas (es/en/ca) para los 6 viajes de ONRIDE LAB, SHRINK RALLY, PALOTERAPIA HALLOWEEN/SPORTS/DISCO, PUNTERÍA GALAXY/ZOMBIELAND/ALPINE, CITY RUNNER, ENCESTA CALLE, LA PARED, BURBUJAS y LETRA A LETRA/LA CLAVE/EL GRAN SHOW; EK CHUAH invita a la selva maya con sus guías Eduardo y Naomi. Las frases nuevas salen sin voz hasta que se graben (solo bocadillo).
+- Gafas VR: guarda anti doble toque (no se abren dos pantallas a la vez).
+- Puerta de publicación `fuentes/regresion/`: regresión de las peticiones de Josep y coherencia de versiones antes de cada subida a main.
 - MADMINE: raíl del pozo apoyado (viga a la pared cada 3 m) con comprobación automática de apoyos; monstruo dentro del agua y sin campana (v52.64).
 - MADMINE: el monstruo del agua sale del agua en su sitio (dentro del agua) y se quita la campana.
 - Estanterías llenas (v52.62): la sala no deja huecos, con variantes de carátula y repetidos espaciados.
 
+- Sala 3D: BASKET y CALLE de ENCESTA con carátula propia.
+- (v52.68) VULKAN (v52.68, beta): oleaje de fondo en el mar; mecha TNT sin sonido sintético.
+- VULKAN (v52.67, beta): cueva con más luz, mecha que chisporrotea, soplos con vapor de Josep, humuhumu que salpica.
 - Comparte con tus amigos: botón con icono y texto en la lista de juegos, en el menú de cada juego y en AJUSTES; abre las opciones de compartir y, si no hay, copia el enlace (con el juego y el idioma).
 - Sala 3D: estanterías llenas, con variantes de carátula y repetidos espaciados; los principales, arriba.
 - (v52.60) Carátulas ONRIDE (v52.60): placa de acero en las 7 y logo ONRIDE grande a los dos lados.- CYBERTRIP (BETA, v52.59): montaje de drones reencuadrado (formas más grandes, centradas en pantalla y en el tramo abierto de la bajada; cubo de aristas nítido).
