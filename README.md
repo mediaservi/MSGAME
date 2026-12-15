@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.57 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.59 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.57)
+## Cambios de la versión actual (v53.59)
+- Sala 3D: siete voces de Mevi regrabadas y subtítulo catalán de MADMINE.
 - HOLIDAY WORLD (BETA): dragón de Fin de Año sobre nueve ciudades.
 - WILD WATERS: Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris y chapuzón; tiempos y música recalculados)
 - WILD WATERS: una serpiente estelar, primera fila más adelante, calavera de ZOMBIELAND, operador nuevo visible y oro liso

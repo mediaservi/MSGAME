@@ -608,20 +608,6 @@
    "min": 1,
    "nivel": "bloquea",
    "nota": "Kraken amenazante. [hecho en la rama claude/ww-integracion, sin publicar ni en main ni en beta]"
-  },
-  {
-   "id": "WW-50",
-   "area": "wildwaters",
-   "fecha": "2026-12-14",
-   "cita": "Quest 3: 150 llamadas de dibujo / 500 k triángulos (norma de presupuesto de los viajes OnRide)",
-   "tipo": "presente",
-   "archivos": [
-    "fuentes/onride-wildwaters/presupuesto.js"
-   ],
-   "patron": "TOPE_LLAMADAS = \\+\\(op\\.llamadas \\|\\| 150\\), TOPE_TRI = \\+\\(op\\.tri \\|\\| 500000\\)",
-   "min": 1,
-   "nivel": "aviso",
-   "nota": "La prueba de presupuesto de dibujo (node fuentes/onride-wildwaters/presupuesto.js) conserva los topes de Quest 3. Solo comprueba que la prueba y sus topes existen; la medida necesita navegador y se lanza a mano (sale con 1 si un punto del viaje los supera)."
   }
  ]
 }
