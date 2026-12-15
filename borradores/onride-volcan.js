@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '53.69';
+  const VER = '53.70';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -718,7 +718,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
       pos.copy(R.P[lo]).lerp(R.P[j], f); fw.copy(R.F[lo]).lerp(R.F[j], f).normalize(); up.copy(R.U[lo]).lerp(R.U[j], f).normalize(); sd.crossVectors(fw, up).normalize(); up.crossVectors(sd, fw).normalize();
       let h = 0, x = 0, cab = 0, bal = 0, gui = 0; aire = false; fuera = 0;
       for (let k = 0; k < R.ev.length; k++) { const e = R.ev[k]; if (s < e.a || s > e.b) continue; const u = (s - e.a) / (e.b - e.a);
-        if (e.t === 'salto') { h += e.h * (soft() ? SOFTK.salto : 1) * Math.pow(Math.sin(Math.PI * u), 2); cab += .05 * ss(0, .08, u) * (1 - ss(.08, .22, u)) - .15 * ss(.2, .5, u) * (1 - ss(.82, 1, u));   /* v52.30 · antes la cámara se levantaba .26 rad y solo veía el techo: ahora un cabeceo mínimo al despegar y mirada hacia el hueco y la otra orilla */ bal += .07 * Math.sin(u * TAU); aire = u > .1 && u < .97; }
+        if (e.t === 'salto') { h += e.h * (soft() ? SOFTK.salto : 1) * Math.pow(Math.sin(Math.PI * u), 2); cab += .05 * ss(0, .08, u) * (1 - ss(.08, .22, u)) - .15 * (soft() ? SOFTK.salto : 1) * ss(.2, .5, u) * (1 - ss(.82, 1, u));   /* v52.30 · antes la cámara se levantaba .26 rad y solo veía el techo: ahora un cabeceo mínimo al despegar y mirada hacia el hueco y la otra orilla */ bal += .07 * Math.sin(u * TAU); aire = u > .1 && u < .97; }
         else if (e.t === 'botes') { const w = Math.pow(Math.sin(u * Math.PI * 3), 2) * Math.pow(1 - u, 1.6); h += e.h * (soft() ? SOFTK.botes : 1) * w; cab += .06 * Math.sin(u * Math.PI * 6) * (1 - u); bal += .03 * Math.sin(u * Math.PI * 4.3) * (1 - u); }
         else if (e.t === 'descarrila') { const k0 = soft() ? SOFTK.k0 : SOFTK.k0n, a = ss(0, k0, u) * (1 - ss(1 - k0, 1, u)); fuera = a; x += e.x * a; const sr = s * (soft() ? SOFTK.srS : 1.9), sg = e.x < 0 ? -1 : 1; h += a * (-.2 + .10 * (.5 + .5 * Math.sin(sr)) + .06 * (soft() ? SOFTK.hf : 1) * (.5 + .5 * Math.sin(sr * 2.7 + 1))) + .5 * (soft() ? SOFTK.pulso : 1) * ss(.8, .93, u) * (1 - ss(.93, 1, u)); bal += sg * a * (.13 + .07 * Math.sin(sr * 1.3)); cab += a * .045 * Math.sin(sr * 3.1); gui += sg * (ss(0, .1, u) * (1 - ss(.1, .3, u)) - ss(.78, .9, u) * (1 - ss(.9, 1, u))) * .22; }
         else if (e.t === 'freno') { sacude = Math.max(sacude, .5 * (1 - u)); }

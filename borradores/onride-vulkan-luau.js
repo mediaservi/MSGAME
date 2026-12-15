@@ -40,7 +40,7 @@ col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
     };
     [-1, 1].forEach(sd => { pared(sd, -9, 2); pared(sd, 9, 1); });
     { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(A.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(A.n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(A.c, 4)); g.setIndex(A.i);
-      g.computeBoundingSphere(); geos.push(g); const m = new T.Mesh(g, mDec); m.frustumCulled = false; raiz.add(m); k.dec = { tris: A.i.length / 3 }; console.log('VULKAN · tiki-decor', A.i.length / 3, 'triángulos', A.p.length / 3, 'vértices'); }
+      g.computeBoundingSphere(); geos.push(g); const m = new T.Mesh(g, mDec); m.frustumCulled = false; raiz.add(m); k.dec = { tris: A.i.length / 3 }; if (window.ORVULKAN_DEBUG) console.log('VULKAN · tiki-decor', A.i.length / 3, 'triángulos', A.p.length / 3, 'vértices'); }
 
     /* ---------- B · el grupo de luau: personajes base de 22 huesos, recoloreados y vestidos, movidos por cinemática inversa ---------- */
     const RAIZ = SRC0 ? SRC0.split('borradores/')[0] : '', Q = c.q || '';
