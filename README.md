@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.29 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.30 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.29)
+## Cambios de la versión actual (v53.30)
+- VULKAN (BETA): núcleo de lava = domo de magma con halo en el lago de la gran sala (s≈645–715, a 12 m del borde de la vía); el suavizado de salto/descarrila (`soft()`) solo actúa con gafas reales (sesión WebXR) o confort, ya no por existir `navigator.xr`; rebote del descarrila sin cúspides (g lateral ≈1,3 g); constantes en `SOFTK`; prueba ejecutable ampliada.
+
+## (v53.29)
 - VULKAN (BETA) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa el centro del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
 
 ## (v53.28)

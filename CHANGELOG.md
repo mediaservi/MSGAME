@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.30
+- VULKAN (BETA) · camino al 90: domo de magma (núcleo de lava) con halo en el lago de la gran sala, visible de frente en la bajada (t≈98–104 s); `soft()` depende de gafas reales (XRON), no de `navigator.xr`; descarrila sin `abs(sin)` (sin cúspides), rampa .32 y salto ×.5 en suave; constantes `SOFTK`; `prueba_ruta.py` y reglas VK-F9/F10.
+
 ## v53.29
 - VULKAN (BETA) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa el centro del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
 

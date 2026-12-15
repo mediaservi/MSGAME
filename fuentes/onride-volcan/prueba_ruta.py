@@ -33,4 +33,12 @@ ok(f <= 2.2, 'baches a v=%.1f m/s: %.1f Hz ≤ 2,2 Hz (w=%.2f rad/m)' % (max(V),
 t = sum(paso / v for v in V); ok(190 <= t <= 215, 'duración total %.1f s' % t)
 ev = [e['a'] for e in R['ev']]
 ok(all(0 <= e <= R['L'] for e in ev), 'eventos dentro del recorrido')
+# 6) confort y núcleo de lava (estático sobre el código): suavizado solo con gafas reales y domo lejos de la vía
+ok('const soft = () => CONF || XRON' in js and 'navigator.xr' not in js[js.index('const soft'):js.index('const soft') + 400], 'soft() usa XRON (gafas reales), no navigator.xr')
+m = re.search(r'const NU = \{ x: (-?[0-9.]+), z: (-?[0-9.]+), rx: ([0-9.]+)', js)
+if m:
+    nx, nz, nr = float(m.group(1)), float(m.group(2)), float(m.group(3))
+    dm = min(math.hypot(P[i][0] - nx, P[i][2] - nz) for i in range(n0, n1)) - nr
+    ok(dm >= 8, 'el domo del núcleo de lava queda a %.1f m del borde de la vía (≥8 m)' % dm)
+else: ok(False, 'no se encuentra el domo NU')
 print('RESULTADO:', 'TODO OK' if not fallos else '%d FALLOS' % len(fallos)); sys.exit(1 if fallos else 0)

@@ -50,3 +50,7 @@ Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y amb
 
 ## v53.29
 `SOFT` (gafas o confort) suaviza el descarrilamiento (rampa 26 % del evento) y el salto (×.55). Mirada al núcleo de lava: `cab -= …` en s 645–715 de donde(). `VIN` agrupa las constantes de la viñeta.
+
+## v53.30 · núcleo de lava y confort
+- `NU` (onride-volcan.js, bloque «EL NÚCLEO DE LAVA»): domo de magma en (14, Lv, -122) con halo; comprobar con `prueba_ruta.py` que queda ≥8 m del borde de la vía.
+- `soft()` = `CONF || XRON` (XRON se actualiza cada fotograma con `xr.isPresenting`); las constantes del modo suave están en `SOFTK` (salto .5, rampa descarrila .32, mirada .06).
