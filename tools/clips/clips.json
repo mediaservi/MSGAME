@@ -1,0 +1,608 @@
+{
+ "_": "Manifiesto de clips del monitor (juegos/demo). grabado = versión de la app y huella de las fuentes visuales cuando se grabó; rev = revisión visual del código que vive dentro de index.html (se sube con tools/clips/clips.mjs subir <clave>). Lo rellena tools/clips/clips.mjs sellar.",
+ "clips": {
+  "hit_halloween": {
+   "g": "hit",
+   "sel": {
+    "hhTheme": "halloween"
+   },
+   "fuentes": [],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "e3b0c44298fc1c14",
+    "ficheros": 0,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "hit_zombies": {
+   "g": "hit",
+   "sel": {
+    "hhTheme": "zombies"
+   },
+   "fuentes": [],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "e3b0c44298fc1c14",
+    "ficheros": 0,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "hit_aliens": {
+   "g": "hit",
+   "sel": {
+    "hhTheme": "aliens"
+   },
+   "fuentes": [],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "e3b0c44298fc1c14",
+    "ficheros": 0,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "hit_sports": {
+   "g": "hit",
+   "sel": {
+    "hhTheme": "sports"
+   },
+   "fuentes": [],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "e3b0c44298fc1c14",
+    "ficheros": 0,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "hit_disco": {
+   "g": "hit",
+   "sel": {
+    "hhTheme": "disco"
+   },
+   "fuentes": [],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "e3b0c44298fc1c14",
+    "ficheros": 0,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "shoot_western": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "western"
+   },
+   "fuentes": [
+    "packs/western/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "55ec70e2ce91e3ed",
+    "ficheros": 19,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "shoot_galaxy": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "galaxy"
+   },
+   "fuentes": [],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "e3b0c44298fc1c14",
+    "ficheros": 0,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "shoot_zombieland": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "zombieland"
+   },
+   "fuentes": [
+    "packs/zombieland/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "0841bbb1d6c0b226",
+    "ficheros": 25,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "shoot_haunted": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "haunted"
+   },
+   "fuentes": [],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "e3b0c44298fc1c14",
+    "ficheros": 0,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "shoot_alpine": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "alpine"
+   },
+   "fuentes": [],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "e3b0c44298fc1c14",
+    "ficheros": 0,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "shoot_warfront": {
+   "g": "shoot",
+   "sel": {
+    "shScene": "warfront"
+   },
+   "fuentes": [
+    "packs/warfront/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "7219421d4e0012d5",
+    "ficheros": 9,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "race_runner": {
+   "g": "race",
+   "sel": {
+    "rcVeh": "runner"
+   },
+   "fuentes": [
+    "packs/racer/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "ce09ba45411ed3e4",
+    "ficheros": 8,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "race_dirty": {
+   "g": "race",
+   "sel": {
+    "rcVeh": "dirty"
+   },
+   "fuentes": [
+    "packs/modelos/a3D-car-dusty.glb",
+    "borradores/dustyrun*.js"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "82d5601496a4e074",
+    "ficheros": 7,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "ballhop": {
+   "g": "hoop",
+   "sel": {
+    "hpMode": "ballhop"
+   },
+   "fuentes": [
+    "packs/ballhop/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "4d9bd7d2cc690c40",
+    "ficheros": 3,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "basket": {
+   "g": "hoop",
+   "sel": {
+    "hpMode": "basket"
+   },
+   "fuentes": [
+    "packs/basket/**",
+    "packs/modelos/a3D-basket.glb"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "809e64409de458e3",
+    "ficheros": 2,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "calle": {
+   "g": "hoop",
+   "sel": {
+    "hpMode": "calle"
+   },
+   "fuentes": [
+    "packs/basket/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "9ac1facb5801a90e",
+    "ficheros": 1,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "paint": {
+   "g": "paint",
+   "fuentes": [],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "e3b0c44298fc1c14",
+    "ficheros": 0,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "wheel": {
+   "g": "wheel",
+   "fuentes": [
+    "packs/fortuna/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "9ef7db88d6c42c8d",
+    "ficheros": 36,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "bowl": {
+   "g": "bowl",
+   "fuentes": [
+    "packs/modelos/a3D-bowl.glb"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "a539d1c372b41e28",
+    "ficheros": 1,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "duck": {
+   "g": "duck",
+   "fuentes": [
+    "packs/patopesca/**",
+    "packs/modelos/a3D-patito*.glb"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "4485416f75e741c7",
+    "ficheros": 5,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "walk": {
+   "g": "walk",
+   "fuentes": [
+    "packs/wonderwalk/**",
+    "borradores/wonderwalk.html",
+    "packs/modelos/a3D-castillo.glb"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "a74f61301c210eed",
+    "ficheros": 173,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "golf": {
+   "g": "golf",
+   "fuentes": [
+    "packs/krazygolf/**",
+    "borradores/krazygolf*.js",
+    "packs/modelos/a3D-golfer.glb",
+    "packs/modelos/krazygolf-golfista.glb"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "2a128bd4442ed146",
+    "ficheros": 28,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "osaka": {
+   "g": "osaka",
+   "fuentes": [
+    "packs/shateki/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "c3bcca809cfaceb9",
+    "ficheros": 3,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "ekchuah": {
+   "g": "ekchuah",
+   "fuentes": [
+    "packs/ekchuah/**",
+    "borradores/ekchuah.html"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "2339a8256cb591d0",
+    "ficheros": 4,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "diana": {
+   "g": "diana",
+   "fuentes": [
+    "packs/diana/**",
+    "borradores/diana.html"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "96c6bcd96a6b0611",
+    "ficheros": 75,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "runas": {
+   "g": "runas",
+   "fuentes": [
+    "borradores/runas.html"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "470337b271ecc9de",
+    "ficheros": 1,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "meviland": {
+   "g": "meviland",
+   "fuentes": [
+    "packs/meviland/**",
+    "borradores/meviland*.js",
+    "borradores/meviland.html",
+    "packs/modelos/meviland-*.glb"
+   ],
+   "rev": 1
+  },
+  "traca": {
+   "g": "traca",
+   "fuentes": [
+    "packs/traca/**",
+    "borradores/traca.html"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "72600484e705ad6a",
+    "ficheros": 7,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "verdad": {
+   "g": "verdad",
+   "fuentes": [
+    "packs/verdad/**",
+    "borradores/verdad.html"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "4dc4b5ae3300b443",
+    "ficheros": 1193,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "pared": {
+   "g": "pared",
+   "fuentes": [
+    "borradores/pared*",
+    "borradores/pared.html",
+    "packs/modelos/pared-*.glb"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "ba8e911abfae574f",
+    "ficheros": 4,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "burbujas": {
+   "g": "burbujas",
+   "fuentes": [
+    "borradores/burbujas.html"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "5df3411515288b21",
+    "ficheros": 1,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "onride_volcan": {
+   "g": "onride",
+   "viaje": "volcan",
+   "fuentes": [
+    "borradores/onride-volcan.js",
+    "borradores/onride-vulkan-*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js",
+    "packs/onride/volcan/**",
+    "packs/onride/vehiculos/**"
+   ],
+   "rev": 1,
+   "t0": 43,
+   "grabado": {
+    "v": "53.67",
+    "huella": "54f38da66950da51",
+    "ficheros": 144,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "onride_madmine": {
+   "g": "onride",
+   "viaje": "madmine",
+   "fuentes": [
+    "borradores/onride-madmine*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js",
+    "packs/onride/madmine/**",
+    "packs/onride/vehiculos/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "a05e4f01f94006ea",
+    "ficheros": 151,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "onride_wildwaters": {
+   "g": "onride",
+   "viaje": "wildwaters",
+   "fuentes": [
+    "borradores/onride-wildwaters*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js",
+    "packs/onride/wildwaters/**",
+    "packs/onride/vehiculos/**"
+   ],
+   "rev": 1,
+   "t0": 22,
+   "grabado": {
+    "v": "53.67",
+    "huella": "7f133fe0e8d5a520",
+    "ficheros": 66,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "onride_cybertrip": {
+   "g": "onride",
+   "viaje": "cybertrip",
+   "fuentes": [
+    "borradores/onride-cybertrip*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js",
+    "packs/onride/cybertrip/**",
+    "packs/onride/vehiculos/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "c1517ed835b0b522",
+    "ficheros": 85,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "onride_mevisky": {
+   "g": "onride",
+   "viaje": "mevisky",
+   "fuentes": [
+    "borradores/onride-mevisky*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js",
+    "packs/onride/mevisky/**",
+    "packs/onride/vehiculos/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "285a5d4ef9628b9d",
+    "ficheros": 70,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  },
+  "onride_holidayworld": {
+   "g": "onride",
+   "viaje": "holidayworld",
+   "fuentes": [
+    "borradores/onride-holidayworld*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js",
+    "packs/onride/holidayworld/**",
+    "packs/onride/vehiculos/**"
+   ],
+   "rev": 1
+  },
+  "onride_microcoaster": {
+   "g": "onride",
+   "viaje": "microcoaster",
+   "fuentes": [
+    "borradores/onride-microcoaster*.js",
+    "borradores/onride-vehiculos.js",
+    "borradores/onride-estacion.js",
+    "packs/onride/microcoaster/**",
+    "packs/onride/vehiculos/**"
+   ],
+   "rev": 1,
+   "grabado": {
+    "v": "53.67",
+    "huella": "480b9a686ad3da96",
+    "ficheros": 38,
+    "rev": 1,
+    "fecha": "2026-12-15"
+   }
+  }
+ }
+}

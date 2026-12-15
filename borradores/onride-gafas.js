@@ -13,7 +13,8 @@
                                     Las fuentes quedan ocultas en su sitio; cada 15 fotogramas guarda() comprueba que ni ellas ni sus padres se han movido, mostrado,
                                     cambiado de material o de padre: la que lo haga sale sola de la fundida (vuelve a verse) y la fundida se rehace con las demás. Devuelve { guarda(), deshaz(), n(), REC }.
                                     op: { elegible(malla, unidad, inversaUnidad) → bool, excluye(nodo) → bool (no entra en ese subárbol), color: true (hornea material.color en el color
-                                    de vértice para fundir materiales matcap de distinto color), min: 2, auto: true (la propia fundida se vigila al pintarse: para quien no tiene bucle propio, como el vehículo) }. */
+                                    de vértice para fundir materiales matcap de distinto color), clave(malla, unidad, inversaUnidad) → texto: solo se funden las que dan la misma clave (p. ej. la celda de 40 m
+                                    en que cae cada una: la fundida conserva el recorte por visión), min: 2, auto: true (la propia fundida se vigila al pintarse: para quien no tiene bucle propio, como el vehículo) }. */
 (function () {
   'use strict';
   if (!window.ORMUNDOS || window.ORQ) return;
@@ -144,7 +145,7 @@
       const recorre = n => { if (n !== U && op.excluye && op.excluye(n)) return; if (n !== U && !n.visible) return; if (n !== U && (n.isInstancedMesh || n.isSkinnedMesh || n.isBone || n.isPoints || n.isLine || n.isSprite)) return;
         if (n !== U && n.isMesh && pasa(n, U, inv)) { const m = n.material, g = n.geometry, conCol = !!(op.color && m.color && !m.vertexColors && !g.attributes.color && !m.transparent && (m.type === 'MeshMatcapMaterial' || (m.type === 'MeshBasicMaterial' && !m.map)));
           const at = Object.keys(g.attributes).sort().map(a => a + g.attributes[a].itemSize + (g.attributes[a].normalized ? 'n' : '')).join(',');
-          const k = (conCol ? 'C|' + m.type + '|' + (m.matcap ? m.matcap.uuid : '') + '|' + (m.map ? m.map.uuid : '') + '|' + m.side + '|' + m.transparent + '|' + m.opacity : m.uuid) + '|' + n.frustumCulled + '|' + at + '|' + n.renderOrder;
+          const k = (conCol ? 'C|' + m.type + '|' + (m.matcap ? m.matcap.uuid : '') + '|' + (m.map ? m.map.uuid : '') + '|' + m.side + '|' + m.transparent + '|' + m.opacity : m.uuid) + '|' + n.frustumCulled + '|' + at + '|' + n.renderOrder + (op.clave ? '|' + op.clave(n, U, inv) : '');
           if (!por.has(k)) por.set(k, { conCol, L: [] }); por.get(k).L.push(n); }
         if (n.isMesh && n !== U) return; for (let i = 0; i < n.children.length; i++) recorre(n.children[i]); };
       recorre(U);

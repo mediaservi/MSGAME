@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.59', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
+  const VER = '53.68', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
   /* v52.30 · cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a): golpes 3 · 2 · 1 a CTA s del primer y ¡YA! largo a DUR s; arranca en T0 */
   const CTA = [0, 1.33, 2.67], DUR = 4.0, T0 = PRE - DUR;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -40,7 +40,7 @@
       luz: [0xd8c8ff, 0x2a1050], guirnalda: [0x38e6ff, 0xff2d95, 0xb02ae0, 0xfff176], confeti: [0x38e6ff, 0xff2d95, 0xfff176, 0xb02ae0, 0xffffff], globo: 0xff2d95 },
     mevisky: { logo: 'mevisky', estilo: 'cielo', opDz: -3.2, opDd: -1.7,  gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb'], lado: 1, ox: .27, suelo: -1.35, opZ: -.65, xMin: 5.2, xMax: 9.2, zA: -9, zB: 6, techo: 3.2, espera: 2.5,
       luz: [0xfff0e8, 0xb89ad8], guirnalda: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xc8a8ff], confeti: [0xff8fb1, 0xffd36b, 0x8fd6ff, 0xb9f28f, 0xffffff], globo: 0xff8fb1 },
-    holidayworld: { logo: 'holidayworld', opLuz: 2.1, opDz: -1.8, opDd: .3, estilo: 'fiesta', gente: ['packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb'], lado: 1, ox: .27, suelo: -.95, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
+    holidayworld: { logo: 'holidayworld', deck: true, opLuz: 2.1, opDz: -1.8, opDd: .3, estilo: 'fiesta', gente: ['packs/modelos/a3D-bufon-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb'], lado: 1, ox: .27, suelo: -.95, xMin: 1.75, xMax: 5, zA: -9, zB: 5, techo: 2.6, espera: 0,
       luz: [0xffd8b0, 0x3a2a5a], guirnalda: [0xff7a1a, 0x7a3ad8, 0x3fbf5a, 0xe63b2e, 0xffffff], confeti: [0xff7a1a, 0x7a3ad8, 0x3fdf6a, 0xe63b2e, 0xffffff], globo: 0xff7a1a },
     /* v52.1 · MICROCOASTER: andén en el lado de Mevi (sobre la mesa del desayuno); al volver, el pequeño (Héctor) le da su globo sin que ella baje (el viaje lo recoge en G.userData.hijo; daGlobo salta la bajada con el operador) */
     microcoaster: { logo: 'microcoaster', estilo: 'cielo', lado: -1, ox: .27, xMin: 1.75, xMax: 6, zA: -9, zB: 5, techo: 2.6, espera: 0, daGlobo: true,
@@ -134,6 +134,19 @@
       torno: [dm, -.75], consola: [a + .5 + (tm.opDd || 0), -4.7 + (tm.opDz || 0)], operador: [a + .7 + (tm.opDd || 0), -3.25 + (tm.opDz || 0)],   /* v53.19 · P8 · opDd/opDz: desplazan operador y consola (lateral / a lo largo) en los viajes donde se perdía de vista */   /* v53.5 · P7 · el operador ya no se esconde tras la caseta: la caseta pasa 1,2 m hacia delante y él se queda de pie en el andén, 1,45 m por detrás de ella (a ~34° de la mirada de frente y a 3,9 m), mirando al viajero */
       salida: [-5.9, a + .55, Math.min(b - .1, a + 2.3)], semaforo: [a + .15, -7.4], arco: Math.min(tm.zB - .3, 4.4)
     };
+    /* v53.58 · tm.deck: andén de tablones propio para los viajes cuyo mundo no trae suelo bajo la estación (HOLIDAY WORLD: el operador y la consola colgaban en el aire más allá de la jaula del ascensor).
+       Cubre de xMin−.3 a xMax y de zA a zB, con su canto y sus vigas por debajo; la cara superior queda justo en y = 0 (el suelo del andén). */
+    if (tm.deck) {
+      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; const x = cv.getContext('2d');
+      for (let i = 0; i < 8; i++) { const v = 78 + ((i * 37) % 24); x.fillStyle = 'rgb(' + (v + 40) + ',' + (v + 8) + ',' + (v - 24) + ')'; x.fillRect(0, i * 32, 256, 32); x.fillStyle = 'rgba(30,18,8,.75)'; x.fillRect(0, i * 32, 256, 2);
+        for (let k = 0; k < 14; k++) { x.strokeStyle = 'rgba(40,24,10,' + (.12 + (k % 3) * .06) + ')'; x.beginPath(); const yy = i * 32 + 3 + k * 2; x.moveTo(0, yy); x.lineTo(256, yy + ((k * 7 + i) % 3) - 1); x.stroke(); }
+        x.fillStyle = 'rgba(20,12,6,.8)'; x.fillRect(((i * 97) % 200) + 10, i * 32, 2, 32); x.fillStyle = '#2a1e12'; for (const px of [14, 242]) { x.beginPath(); x.arc(px, i * 32 + 16, 2.2, 0, TAU); x.fill(); } }
+      const tt = new T.CanvasTexture(cv); tt.wrapS = tt.wrapT = T.RepeatWrapping; tt.repeat.set(Math.max(1, Math.round((tm.xMax - tm.xMin + .3) / 1.6)), Math.max(1, Math.round((tm.zB - tm.zA) / 1.6))); if (T.sRGBEncoding) tt.encoding = T.sRGBEncoding; tt.anisotropy = 4; texs.push(tt);
+      const mT = mm(0xffffff, { map: tt }), mV = mm(0x3a2a1a), x0 = tm.xMin - .3, x1 = tm.xMax, ww = x1 - x0, zz0 = tm.zA, zz1 = tm.zB, zl = zz1 - zz0;
+      caja(ww, .14, zl, mT, s * (x0 + x1) / 2, -.07, (zz0 + zz1) / 2);
+      for (let k = 0; k <= Math.round(zl / 1.5); k++) caja(ww + .1, .22, .14, mV, s * (x0 + x1) / 2, -.25, zz0 + .1 + k * (zl - .2) / Math.max(1, Math.round(zl / 1.5)));
+      [x0 + .05, x1 - .05].forEach(dx => caja(.12, .3, zl, mV, s * dx, -.2, (zz0 + zz1) / 2));
+    }
 
   /* CUERDA TRENZADA (WILD WATERS pasada 3): tres cordones bien marcados. Un tubo de sección trilobulada (suave, 3 crestas) cuyo giro sigue el paso de torsión, con UV (U = vuelta, V = longitud / 3 pasos) y una textura de cáñamo
      (cordones diagonales con hendiduras oscuras y fibras; el relieve va en el canal azul del segundo mapa) cuya diagonal coincide con las crestas: se lee trenzada a 2 m. Normales radiales (sin costura), muestreo ≥ 5 anillos por paso de torsión.
@@ -934,7 +947,7 @@
             if (!gl.libre) { gl.g.position.copy(gl.f);   /* v52.3 · libre: lo lleva la llegada (de su mano a la de Mevi) */
               const pa2 = gl.hilo.geometry.attributes.position; pa2.setXYZ(0, loc.x, loc.y, loc.z); pa2.setXYZ(1, gl.g.position.x, gl.g.position.y - .2, gl.g.position.z); pa2.needsUpdate = true; } }
           if (p.movil) { p.movil.visible = (p.w.foto || 0) > .3; if ((p.w.foto || 0) > .8 && Math.random() < dtA * (fase === 'sale' && tFase < 2 ? 5 : .5)) flash(E.worldToLocal(p.movil.getWorldPosition(new T.Vector3()))); } });
-        ayudaPost(dtA); recortaGente(); if (GAFQ && !fqHecho && colocado) hazFQ(); if (FQ) FQ.guarda();
+        ayudaPost(dtA); recortaGente(); if (GAFQ && !fqHecho && (colocado || tG > 2)) hazFQ();   /* gafas (parte b): si la gente tarda en cargar, la estación se funde igual a los 2 s a la vista; lo que se coloque luego sale solo de la fundida */ if (FQ) FQ.guarda();
       },
       quita() { estado.fin = true; try { suelta(); } catch (e) {} try { if (FQ) FQ.deshaz(); } catch (e) {} if (SN) SN.para(); ['pointerdown', 'keydown', 'touchend'].forEach(e => removeEventListener(e, despierta, { capture: true })); W.remove(G); geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(t => { try { t.dispose(); } catch (e) {} }); }
     };

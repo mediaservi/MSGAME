@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.59', ID = 'wildwaters', TAU = Math.PI * 2;
+  const VER = '53.68', ID = 'wildwaters', TAU = Math.PI * 2;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const AG = .92;      /* altura de los ojos sobre el agua cuando la barca flota */
   const VIA = 1.25;    /* altura de los ojos sobre el raíl (convenio de los vehículos) */
@@ -727,7 +727,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
         emite(o) { const q = L[k++ % n]; q.v = 1; q.t = 0; q.d = o.d || 1; q.p.copy(o.p); q.w.copy(o.w || v1.set(0, 0, 0)); q.g = o.g === undefined ? 0 : o.g; q.r0 = o.r0 || .2; q.r1 = o.r1 === undefined ? q.r0 : o.r1; q.c = o.c || [1, 1, 1]; q.a = o.a === undefined ? 1 : o.a; q.giro = Math.random() * TAU; q.fr = o.fr || 0; return q; },
         avanza(dt) { const P = aP.array, D = aD.array; let vivos = 0; for (let i = 0; i < n; i++) { const q = L[i], j = i * 4; if (q.v) { q.t += dt; if (q.t >= q.d) q.v = 0; else { q.w.y -= q.g * dt; if (q.fr) q.w.multiplyScalar(Math.max(0, 1 - q.fr * dt)); q.p.addScaledVector(q.w, dt); } }
             if (!q.v) { P[j + 3] = 0; D[j + 3] = 0; continue; } const u = q.t / q.d; vivos++; if (aV) { const j3 = i * 3; aV.array[j3] = q.w.x; aV.array[j3 + 1] = q.w.y; aV.array[j3 + 2] = q.w.z; } P[j] = q.p.x; P[j + 1] = q.p.y; P[j + 2] = q.p.z; P[j + 3] = mz(q.r0, q.r1, u); D[j] = q.c[0]; D[j + 1] = q.c[1]; D[j + 2] = q.c[2]; D[j + 3] = op.cerca ? q.a * Math.min(1, u * 3) * (1 - u * u) : q.a * Math.min(1, u * 8) * (1 - u) * (1 - u); }   /* v53.4 · la bruma entra y sale despacio */
-          aP.needsUpdate = true; aD.needsUpdate = true; if (aV) { aV.needsUpdate = true; ms.visible = vivos > 0; } else if (GAF) ms.visible = vivos > 0; },   /* gafas: sin llamada de dibujo si no queda ninguna viva */   /* v53.19 · las gotas del chapuzón no cuestan una llamada el resto del viaje */
+          aP.needsUpdate = true; aD.needsUpdate = true; if (aV) { aV.needsUpdate = true; ms.visible = vivos > 0; } else if (GAF) ms.visible = vivos > 0; },   /* gafas: sin llamada de dibujo si no queda ninguna viva */   /* v53.18 · las gotas del chapuzón no cuestan una llamada el resto del viaje */
         limpia() { L.forEach(q => { q.v = 0; }); } }; }
     const PAR = particulas(1900, false), CHI = particulas(420, true), DRO = particulas(1400, false, { duro: 1 }); const GOR = particulas(720, false, { estela: 1 });   /* v53.19 · pasada 8 · gotas gordas del gran chapuzón, con trazo de movimiento */   /* p7 · DRO: gotas de borde nítido (salpicaduras, columnas, abanicos de proa) */
     const BLANCO = [2.1, 2.2, 2.3];

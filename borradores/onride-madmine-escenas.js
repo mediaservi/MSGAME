@@ -9,6 +9,7 @@
     let sem = 20261207; const rnd = () => { sem = (sem + 0x6D2B79F5) | 0; let t = Math.imul(sem ^ (sem >>> 15), 1 | sem); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, ra = (a, b) => a + (b - a) * rnd(), elige = a => a[Math.floor(rnd() * a.length)];
     const AT = {}; if (ctx.atrezo) ctx.atrezo.scene.traverse(o => { if (o.isMesh) { AT[o.name] = o; o.geometry.computeBoundingBox(); } });
     const SN = () => ctx.SN, v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3();
+    const GAF = !!(window.ORQ && ORQ.gafas), LEJOS_Q = 38;   /* v53.19 · modo gafas: los topos (y sus armas) a más de 38 m no se dibujan; los pistoleros de cartón, a más de 60 m */
     let malos = 0;
 
     /* ---------- sitios: el marco de la vía en s, con la vertical del mundo ---------- */
@@ -939,6 +940,7 @@
       L.cierra(); sem = semT;
             let reloj = 0, tHit = 3 + Math.random() * 2;
       vive(g, (dt, st, t) => { if (st.pausa) return; reloj += dt; const S = SN();
+        if (GAF) tiros.forEach(o => { o.sp.visible = v1.copy(o.p).applyMatrix4(W.matrixWorld).length() < 60; });
         tiros.forEach(o => { if (o.hitT > 0) { o.hitT -= dt; o.t.offset.x = (o.hitT > 0 ? o.tp.cel.hit[0] : o.tp.cel.espera[0]) / o.tp.n; if (o.hitT > 0) return; } o.ac += dt; const dw = v1.copy(o.p).applyMatrix4(W.matrixWorld).length(), cerca = dw < 46;
           if (o.fl > 0) { o.fl -= dt; if (o.fl <= 0) { const c = o.tp.cel.apunta[0]; o.t.offset.x = c / o.tp.n; } }
           if (cerca && o.ac >= o.sig) { o.ac = 0; o.sig = 1.3 + Math.random() * 2.6; o.fl = .13; o.t.offset.x = o.tp.cel.dispara[0] / o.tp.n; const px = v1.x;
@@ -958,6 +960,7 @@
     let reloj = 0;
     ctx.anima((dt, st) => { reloj += dt; if (!st.pausa) pryAnim(dt, st); for (let i = 0; i < vis.length; i++) vis[i][0].visible = vis[i][1](st);
       for (let i = 0; i < vivos.length; i++) if (vivos[i][0].visible) vivos[i][1](dt, st, reloj);
+      if (GAF) { const u = v1; for (let i = 0; i < TOPOS.length; i++) { const g = TOPOS[i], d = u.setFromMatrixPosition(g.matrixWorld).length(), lj = d > LEJOS_Q, ud = g.userData; if (lj !== !!ud.lejosQ) { ud.lejosQ = lj; if (lj) { ud.visQ = g.visible; g.visible = false; } else g.visible = ud.visQ !== false; } } }
       for (let i = 0; i < TOPOS.length; i++) { const g = TOPOS[i]; let o = g, v = true; while (o && o !== W) { if (!o.visible) { v = false; break; } o = o.parent; } if (v) { mueveTopo(g, dt, reloj); vozProx(g, dt, st); tiraTopo(g, dt, st); } } });
     if (malos) console.info('madmine · piezas descartadas por gálibo:', malos);
     return ESC; };

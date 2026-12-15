@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.59', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '53.68', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const semilla = s => { const f = () => (s = (s * 16807) % 2147483647) / 2147483647; f.g = () => s; f.p = v => { s = v; }; return f; };   /* g/p: guardar y devolver el estado, para añadir cosas sin mover el azar del resto */
   const CFG = { vehiculo: 'cybertrip', espera: 4.2 };
@@ -166,6 +166,7 @@ vec3 normalW(vec3 n){
     const W = new T.Group(); W.matrixAutoUpdate = false; S.add(W);     /* el mundo */
     const C = new T.Group(); S.add(C);                                  /* la moto, Mevi y lo que viaja contigo */
     const CIU = new T.Group(), CIB = new T.Group(); W.add(CIU, CIB);     /* la ciudad (se apaga dentro del túnel de datos) y el ciberespacio */
+    let FQ = null; const GAFQ = !!(window.ORQ && ORQ.gafas);   /* v53.19 · modo gafas */
     let fin = false, pausa = false, tt = 0, acabado = false, yaw = 0, MV = null, MS = null, VEH = null, OX = 0, SN = null, tReloj = 0, tVivo = 0;
     const fondoAntes = S.background, nieblaAntes = S.fog; S.background = new T.Color(0x05020f); S.fog = null;
     const UC = { uT: { value: 0 }, uNb: { value: 1 }, uNc: { value: V3(.34, .085, .40) }, uB: { value: V3(0, 0, 0) }, uSeat: { value: new T.Matrix4() } };
@@ -872,8 +873,9 @@ void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 al=texture2D(u
     VIVE.push((dt, t, s) => { const A = MOD.and; if (!A) return; const fiesta = tt < tL + 2 || tt > tFre; CAND.length = 0; A.c.n = A.l.n = A.h.n = 0;
       for (let k = 0; k < AND.length; k++) { const a = AND[k]; if (a.pose === 'camina' || a.pose === 'carga') { const u = (t * a.vel + a.f * 5) % (2 * a.len), q = u < a.len ? u / a.len : 2 - u / a.len, sg = u < a.len ? 1 : -1; a.x = mz(a.xa, a.xb, q); a.z = mz(a.za, a.zb, q); a.ry = Math.atan2(sg * (a.xb - a.xa), sg * (a.zb - a.za)); a.ph = u * 4.4; if (a.pose === 'carga') a.lb = a.ox > 0 ? (Math.cos(a.ry) > 0 ? -1 : 1) : (Math.cos(a.ry) > 0 ? 1 : -1); }
         const dx = a.x - posV.x, dz = a.z - posV.z, dy = a.y - posV.y, d2 = dx * dx + dz * dz + dy * dy; if (a.holo) { if (d2 < 170 * 170 && CIU.visible) { posa(a, t * .5, fiesta); mete(A.h, a); } continue; }
-        if (a.fuera || d2 > 82 * 82 || dx * fw.x + dz * fw.z < -24) continue; a.d2 = d2; CAND.push(a); }
-      if (CIU.visible) { CAND.sort((p, q) => p.d2 - q.d2); const capC = s > sKin - 40 && s < sKout + 20 ? 3 : A.c.cap;   /* en el club el primer plano es el público de carne y hueso: menos androides de detalle */
+        if (a.fuera || d2 > (GAFQ ? 60 * 60 : 82 * 82) || dx * fw.x + dz * fw.z < -24) continue;   /* gafas: los androides ligeros solo hasta 60 m */ a.d2 = d2; CAND.push(a); }
+      if (CIU.visible) { CAND.sort((p, q) => p.d2 - q.d2); const capC = GAFQ ? 0 : s > sKin - 40 && s < sKout + 20 ? 3 : A.c.cap;   /* v53.19 · gafas: todos en versión ligera (el juego de detalle son 11 llamadas de dibujo aunque sea uno solo) */
+          /* en el club el primer plano es el público de carne y hueso: menos androides de detalle */
         for (let k = 0; k < CAND.length; k++) { const a = CAND[k], S0 = a.d2 < 110 && A.c.n < capC ? A.c : A.l; if (S0.n >= S0.cap) break; posa(a, t, fiesta); mete(S0, a); } }
       cierra(A.c); cierra(A.l); cierra(A.h); });
 
@@ -1338,7 +1340,7 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
     PEZ.forEach(p => { p.f = pezCam(p); });
 
     const M = { ctrl, dur: DUR, cfg: CFG, est, R, marcas: () => ({ tiburon: PEZ.map(p => p.t0), peces: BANCO.map(q => R.tDe(q.s - q.ant)), surtidor: GEI.map(g => R.tDe(g.s - 26)), club: [R.tDe(sKin), R.tDe(sKout)], bloque: [R.tDe(sBin), R.tDe(sBout)], cruza: CRUZA.map(c => R.tDe(c.s - 34)) }),
-      avanza(dt, Bm) { if (fin) return; tReloj += dt; const corre = !pausa && !acabado, dv = corre ? dt : 0; if (corre) { tt += dt; tVivo += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
+      avanza(dt, Bm) { if (fin) return; if (FQ) FQ.guarda(); tReloj += dt; const corre = !pausa && !acabado, dv = corre ? dt : 0; if (corre) { tt += dt; tVivo += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         donde(tt); const s = est.s, t = tReloj;
         ry.makeRotationY(-yaw); rz.makeRotationZ(-est.ban * .3 + (Math.sin(t * 41) * .0016 + Math.sin(t * 27.3 + 1) * .0012) * (est.v / 31) ** 2 * (pausa ? 0 : 1));   /* v50.6 · vibración de viento proporcional a v² (≈ ±0,16° a 31 m/s) */ mr.copy(mt).multiply(rz).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
         UC.uT.value = t; uTv.value = tVivo; UC.uSeat.value.copy(mr); uCam.value.copy(posV); cielo.position.copy(posV); if (op.R) uPx.value = (op.R.xr && op.R.xr.isPresenting ? 1900 : op.R.domElement.height) * .62;
@@ -1411,7 +1413,13 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; if(a<0.||a>1.){ gl_Position=vec4(3.,3.,
       quita() { fin = true; try { [COR.mx].concat(GENTE.map(q => q.mx), (MOD.tib || []).map(q => q.mx)).forEach(m => { if (m) { m.stopAllAction(); m.uncacheRoot(m.getRoot()); } }); } catch (e) {} if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (VEH) try { VEH.userData.quita(); } catch (e) {}
         S.remove(W, C); S.background = fondoAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     const IR = inst(gRob, mSol, ROB.length, W), IB = inst(gBra, mSol, ROB.length * 2, W), cR = new T.Color(); ROB.forEach((r, k) => { IR.setColorAt(k, cR.set(r.c)); IB.setColorAt(k * 2, cR); IB.setColorAt(k * 2 + 1, cR); });
-    reinicia(); M.avanza(0, null); return M; }
+    /* v53.19 · MODO GAFAS: dentro de cada grupo de la ciudad (los que se encienden y apagan enteros) y por celdas de 120 m, las mallas fijas opacas con el mismo material se funden en una;
+       la que se mueva, se muestre u oculte sale sola de la fundida (onride-gafas.js, ORQ.funde) */
+    if (window.ORQ && ORQ.gafas) try { const mQ = new T.Vector3(); FQ = ORQ.funde([W].concat(W.children.filter(g => g.isGroup && g.name !== 'estacion')), { margen: 2, clave: (n, U, inv) => { mQ.setFromMatrixPosition(n.matrixWorld).applyMatrix4(inv); return Math.floor(mQ.x / 120) + ',' + Math.floor(mQ.z / 120); },
+      excluye: n => n.isSkinnedMesh || n.isSprite || n.name === 'estacion' || n === cielo || (n.isGroup && n.parent === W), elegible: o => !o.material.transparent && o.geometry.attributes.position.usage === T.StaticDrawUsage }); if (window.ORDEBUG) window.ORCT_FUS = FQ; } catch (e) { console.warn('CYBERTRIP · fusión de gafas', e); }
+    reinicia(); M.avanza(0, null);
+    if (window.ORQ && ORQ.gafas) { const id = 'cybertrip'; (ORQ.pB || (ORQ.pB = new Promise(ok => { const s = document.createElement('script'); s.src = raiz + 'lib/onride-gafas-b.js?v=' + VER; s.onload = s.onerror = () => ok(); document.head.appendChild(s); }))).then(() => { if (ORQ.b && !fin) ORQ.b.activa(M, S, { raiz, id, cam: op.cam, lejos: { sprite: 110, piel: 90 } }); }); }   /* v53.19 · modo gafas (parte b): aligera las geometrías pesadas */
+    return M; }
 
   /* se cuelga de ORMUNDOS en el sitio que ya tenía CYBERTRIP en el menú */
   const montaAntes = ORMUNDOS.monta, dur0 = (() => { try { return recorrido(THREE).dur; } catch (e) { return 0; } });
