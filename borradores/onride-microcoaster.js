@@ -205,7 +205,7 @@
       const pa = GL.hilo.geometry.attributes.position, d = 1 - u; pa.setXYZ(0, mano.x + (b.x - mano.x) * d, mano.y + (b.y - .2 - mano.y) * d, mano.z + (b.z - mano.z) * d); pa.setXYZ(1, b.x, b.y - .2, b.z); pa.needsUpdate = true; };
     const M = { ctrl, dur: DUR, cfg: CFG, est, car: CAR, pod: POD, tramos: TR, get R() { return R; }, get zona() { return Z; }, get tramo() { return TI; },
       avanza(dt, B) { if (fin) return; tReloj += dt; const corre = !pausa && !acabado;
-        if (corre) { tt += dt * (R.salto ? 1 - .55 * ss(R.sBorde + 1, R.sBorde + 4, est.s) * (1 - ss(R.sBorde + 14, R.sBorde + 20, est.s)) : 1); /* cámara lenta (bullet time) en lo alto del salto */ if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
+        if (corre) { const dtLento = dt * (R.salto ? 1 - .55 * ss(R.sBorde + 1, R.sBorde + 4, est.s) * (1 - ss(R.sBorde + 14, R.sBorde + 20, est.s)) : 1); tt += dtLento; /* cámara lenta (bullet time) en lo alto del salto */ if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         activa(tramoDe(tt)); const TRk = TR[TI], tl = tt - TRk.t0;   /* tl: el reloj del tramo en curso */
         const s = R.sDe(tl); R.marco(s, o); est.s = s; est.tramo = TI; est.v = tl <= R.tAc[0] && TI === 0 ? 0 : o.v; est.salto = R.salto && s > R.sBorde + 1.6 ? 1 : 0; est.borde = R.salto && tl > R.tDe(R.sBorde) - .1 && tl < R.tAc[R.iBorde + 1] ? 1 : 0;
         est.x = CAR.x;
