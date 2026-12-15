@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.43 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.45 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,17 +12,21 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.43)
+## Cambios de la versión actual (v53.45)
 - VULKAN (BETA) · núcleo de lava delante de la vía: domo de magma de perfil irregular (radio base 8 m, máximo 9,8 m en los vértices y 10,2 m con la costra) en (3, −89), a ~30° del rumbo y a 8,5 m del eje de la vía contando el borde máximo (`prueba_ruta.py`); la cámara gira hacia él en s 676–728 (rampa de 24 m; pantalla hasta 60°, gafas/confort hasta 23°, sin solape con salto 636–661, botes 661–674 ni derrumbe 730,5). Cifras de aceleración vertical con modo suave (gafas o `?confort=1`): botes ≈0,7–1,6 g a 0,1 s; en pantalla normal los botes llegan a ≈4 g a 0,1 s (sin medir con gafas). Sin cambios de audio.
+- HOLIDAY WORLD (BETA) · dragón, lote 8: rótulo un 16 % mayor con la ciudad siguiente en todas, velas de los juncos como conos, menos carteles rojos y taxis más grandes en Nueva York, rótulo reescrito en funciones legibles y verificador que también comprueba las 9 ciudades y sus textos es/en/ca.
+- MEVILAND (BETA) · segunda ronda de jueces: fuga de texturas corregida (sombras y esqueletos liberados; 72 texturas estables tras 4 ciclos de salas), pegatinas ilustradas (12 dibujos) con pistas en el álbum, trampa de foco y botones de la esquina inertes bajo los paneles, pausa que oculta el pergamino, pantalla final sin desbordes en 844×390, tipografías mínimas de 11-12 px, fusión de mallas estáticas por firma de material y `?v=` de los scripts al día.
+
+## (v53.42)
 - HOLIDAY WORLD (BETA) · dragón, lote 7: rótulo en tres líneas (el subtítulo de campanadas y el aviso de la ciudad siguiente van en su línea y más grandes), balizas pequeñas en lugar de bloques rojos planos, taxis en Nueva York, Burj Al Arab en Dubái y verificador de que el bundle coincide con la fuente (fuentes/onride-holidayworld/verifica-dragon.js).
 - HOLIDAY WORLD (BETA) · dragón, lote 6: ventanas propias por ciudad (frías en HK/Sídney/Tokio, cálidas y grandes en Dubái/Madrid/Barcelona), subtítulo de campanadas (♪ n/N) y aviso de la ciudad siguiente en el rótulo, fuegos a la mitad y fuente sin parpadeo rápido con movimiento reducido, torres venecianas flanqueando la fuente, rastro del dragón sin asignaciones por fotograma.
-- VULKAN (BETA) · [histórico, sustituido por v53.43: posición, radio y cifras actuales arriba]: núcleo de lava = domo de magma de perfil irregular (radio máximo 14 m, a 12,3 m del eje de la vía; `prueba_ruta.py`) con costra y bloques en una sola malla (2 llamadas de dibujo) y halo ancho; en la bajada (s 676–722, ya fuera del salto y los botes) la cámara gira hacia él (gira .8 / tope .8 rad en pantalla; .35 / .4 en gafas o confort). Botes ×.35 en suave. Cifras de g medidas solo con h y x (sin gafas): salto 1,0 g (0,2 s) / 1,25 g (0,1 s); descarrila lateral 0,65–0,9 g; botes ≈0,5 g (0,2 s) / ≈1,3 g (0,1 s) (escaladas desde la medición con .45). Quedan picos de unos 3,8 g a 0,05 s en un bote.
+- VULKAN (BETA): núcleo de lava = domo de magma de perfil irregular (radio máximo 14 m, a 12,3 m del eje de la vía; `prueba_ruta.py`) con costra y bloques en una sola malla (2 llamadas de dibujo) y halo ancho; en la bajada (s 676–722, ya fuera del salto y los botes) la cámara gira hacia él (gira .8 / tope .8 rad en pantalla; .35 / .4 en gafas o confort). Botes ×.35 en suave. Cifras de g medidas solo con h y x (sin gafas): salto 1,0 g (0,2 s) / 1,25 g (0,1 s); descarrila lateral 0,65–0,9 g; botes ≈0,5 g (0,2 s) / ≈1,3 g (0,1 s) (escaladas desde la medición con .45). Quedan picos de unos 3,8 g a 0,05 s en un bote.
 
-## (v53.39 · HOLIDAY WORLD y VULKAN)
+## (v53.39)
 - HOLIDAY WORLD (BETA) · dragón, lote 5 (revisión de código): el horizonte de Madrid ya respeta la ruta, rastro del dragón sin desplazamientos costosos, el rótulo se desvanece al alejarse, cabeza del dragón un 40 % mayor, haces de Hong Kong más anchos y menos ondulación con movimiento reducido.
 - HOLIDAY WORLD (BETA) · dragón, lote 4: Cristo, Big Ben, torre del reloj de Madrid y Estatua de la Libertad mayores, pinchos del Parlamento más discretos y rótulo de ciudad un 30 % mayor.
 - HOLIDAY WORLD (BETA) · dragón, lote 3: Torre de Tokio y Cristo por delante del rumbo, Banco de China alejado, haces de luz en Hong Kong, Estatua de la Libertad, torres venecianas con pilastras y guirnalda, ventanas en Correos y el Parlamento, solo se dibuja la ciudad cercana (menos llamadas y sin cameos de otras ciudades), subtítulo del rótulo ajustado al panel y más opaco.
-- VULKAN (BETA) · [histórico, sustituido por v53.43: posición, radio y cifras actuales arriba]: el núcleo de lava es un domo de magma de perfil irregular (radio real 13 m, a 13 m del borde de la vía, comprobado en `prueba_ruta.py`) con costra y bloques oscuros fundidos en una malla (2 llamadas de dibujo); en la bajada la cámara gira hacia él (en gafas/confort mucho menos, 0,2 frente a 0,5). Botes y pulso del descarrila sin cúspides (picos de 1,0–2,2 g medidos a 0,1 s con el modo suave; 0,7–1,3 g a 0,2 s; sin medir con gafas). `kurv` pasa a `DON.kurv`.
+- VULKAN (BETA): el núcleo de lava es un domo de magma de perfil irregular (radio real 13 m, a 13 m del borde de la vía, comprobado en `prueba_ruta.py`) con costra y bloques oscuros fundidos en una malla (2 llamadas de dibujo); en la bajada la cámara gira hacia él (en gafas/confort mucho menos, 0,2 frente a 0,5). Botes y pulso del descarrila sin cúspides (picos de 1,0–2,2 g medidos a 0,1 s con el modo suave; 0,7–1,3 g a 0,2 s; sin medir con gafas). `kurv` pasa a `DON.kurv`.
 
 ## (v53.35)
 - HOLIDAY WORLD (BETA) · dragón de fin de año (v53.31–53.35 reunidas): 9 ciudades (Hong Kong a Barcelona), capa de color propia por ciudad, Cristo, torre del reloj de Madrid, puente y Ópera de Sídney, dragón más detallado, rótulo es/en/ca más alto y grande; el dragón se oculta al salir, la campana ya no se duplica y suena la música de fuegos.
