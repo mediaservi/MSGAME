@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '53.45';
+  const VER = '53.48';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -555,7 +555,7 @@ void main(){vec4 wp=modelMatrix*vec4(position,1.);vec3 p=(uCueva*wp).xyz;vec3 n=
         const trozos_ = [], gt = new T.TorusGeometry(NU.rx * .97, 2.4, 8, 36); gt.rotateX(Math.PI / 2); gt.scale(1, .55, 1); gt.translate(NU.x, Lv - .2, NU.z); trozos_.push(gt.toNonIndexed()); gt.dispose();
         for (let k = 0; k < 7; k++) { const a = k * 2.4 + .6, rr = NU.rx * (.35 + .08 * (k % 3)), gl = new T.IcosahedronGeometry(1.5 + (k % 3) * .7, 0); gl.scale(1.4, .6, 1.1); gl.rotateX(k); gl.rotateY(k * 2); gl.translate(NU.x + Math.cos(a) * rr, Lv - 1.5 + NU.h * Math.sqrt(Math.max(0, 1 - (rr / NU.rx) ** 2)) * .86, NU.z + Math.sin(a) * rr); trozos_.push(gl.toNonIndexed()); gl.dispose(); }
         const nV = trozos_.reduce((q, z) => q + z.attributes.position.count, 0), pp = new Float32Array(nV * 3); let off = 0; trozos_.forEach(z => { pp.set(z.attributes.position.array, off); off += z.attributes.position.array.length; z.dispose(); });
-        const gc = new T.BufferGeometry(); gc.setAttribute('position', new T.BufferAttribute(pp, 3)); gc.computeBoundingSphere(); geos.push(gc); const mc = new T.MeshBasicMaterial({ color: 0x2a0e04 }); mats.push(mc); const oc = new T.Mesh(gc, mc); oc.frustumCulled = false; W.add(oc);
+        const gc = new T.BufferGeometry(); gc.setAttribute('position', new T.BufferAttribute(pp, 3)); gc.computeBoundingSphere(); geos.push(gc); const mc = new T.MeshBasicMaterial({ color: 0x120502 }); mats.push(mc); const oc = new T.Mesh(gc, mc); oc.frustumCulled = false; W.add(oc);
         halos.push([NU.x, Lv + 9, NU.z, 46, 1.1, .34, .06, 0]); halos.push([NU.x, Lv + 14, NU.z, 16, 1.0, .5, .15, 0]); halos.push([NU.x, Lv + 2, NU.z, 26, .8, .22, .04, 0]); }
 
       /* ---------- v43.7 · flora luminiscente donde antes había cristales (su luz de color sigue horneada en la roca) ---------- */

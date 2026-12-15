@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.48
+- VULKAN (BETA) · v53.48: docs y comentarios al día con los valores reales (giro real ≈28°/≈14°, g con dos cálculos, entradas anteriores marcadas «histórico»), unidades de `DON.kurv` (yaw·V, rad/s) aclaradas y lava del domo menos saturada (1,45 → 1,2).
+
 ## v53.47
 - HOLIDAY WORLD (BETA) · dragón, lote 10 (calidad de código y pruebas): efectos por ciudad en una tabla `FXC`, textos unificados en `TXT` (es/en/ca), líneas largas partidas, empalme del bundle por script (`empalma-dragon.py`), verificador ampliado y nueva prueba de vuelo completo en navegador (`prueba-dragon.cjs`: 9 ciudades en orden, ≤150 llamadas de dibujo, sin errores), Fuente Mágica de Barcelona más visible. Sin cambios de aspecto. Solo beta.
 
