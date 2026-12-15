@@ -1556,6 +1556,18 @@
       menu();
     }
   }
+  function podioHTML() {
+    const ult = S.resultados[S.resultados.length - 1],
+      mia = Math.min(3, Math.max(1, (ult && ult.pos) || 1)),
+      col = (k) => "rgb(" + SKINS[k].c.join(",") + ")",
+      otros = [0, 1, 2, 3].filter((k) => k !== S.skin).slice(0, 2),
+      orden = [];
+    let j = 0;
+    for (let r = 1; r <= 3; r++) orden[r] = r === mia ? { k: S.skin, yo: true } : { k: otros[j++] };
+    const paso = (r) =>
+      '<div class="pd p' + r + (orden[r].yo ? " yo" : "") + '"><i style="background:' + col(orden[r].k) + '">' + (orden[r].yo ? "30" : "") + "</i><b>" + ord(r) + "</b></div>";
+    return '<div class="podio" aria-hidden="true">' + paso(2) + paso(1) + paso(3) + "</div>";
+  }
   function finalRally() {
     S.fase = "final";
     {
@@ -1586,6 +1598,7 @@
         )
         .join("") +
       "</ul>" +
+      podioHTML() +
       (S.rec.rally && S.rec.rally.pts ? '<p class="rn">' + Tt("mejorR") + ": " + S.rec.rally.pts + "</p>" : "") +
       '<div class="rbts"><button id="btnOtra" type="button" class="boton tv-focusable">' +
       Tt("otra") +
@@ -2107,6 +2120,7 @@
       get rivales() {
         return rivales;
       },
+      finalRally,
       S,
       J,
       PS,
