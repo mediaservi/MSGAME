@@ -903,6 +903,10 @@ function decoraSala(g, id) {
     [1.4, 5.2].forEach(y => { const b = new T.Mesh(new T.BoxGeometry(30, .18, 4), mat('#bfe6ff', { roughness: .1, transparent: true, opacity: .55 })); b.position.set(0, y, -13.6); g.add(b); });
     const l = new T.PointLight('#bfe6ff', 1.3, 30); l.position.set(0, 8, -2); g.add(l); chispasAmbiente(g, LITE ? 40 : 120, '#ffffff', 12);
   }
+  if (id === 'cristales') {   /* v53.55 · charcos de luz de colores y más destellos para que la cueva no quede vacía */
+    [['#7fd0ff', -6, -6], ['#ff7ac6', 6, -7], ['#b98bff', 0, -11], ['#7dffb0', -10, -12], ['#ffd76a', 10, -12]].forEach(([c, x, z]) => { const l = new T.PointLight(c, 1.1, 14); l.position.set(x, 1.4, z); g.add(l); const h = brillo(c, 6, .35); h.position.set(x, .3, z); g.add(h); });
+    chispasAmbiente(g, LITE ? 40 : 120, '#d8f0ff', 14);
+  }
   if (id === 'lavadora') {   /* v53.53 · lavandería cósmica: espuma, pompas grandes que flotan, botes de detergente y luz azulada del tambor */
     const esp = mat('#ffffff', { roughness: .35, emissive: '#cfe8ff', emissiveIntensity: .12 });
     for (let i = 0; i < (LITE ? 8 : 18); i++) { const r = rnd(.5, 1.5), m = new T.Mesh(new T.SphereGeometry(r, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), esp); m.position.set((i % 2 ? 1 : -1) * rnd(5.5, 17), 0, -rnd(1, 12)); m.scale.y = rnd(.5, .9); g.add(m); }
@@ -1264,7 +1268,7 @@ SALAS.montana = { dur: [48, 44, 40], crea(ctx) {
   const emM = new T.Mesh(new T.PlaneGeometry(.3, .3), new T.MeshBasicMaterial({ map: TEX.estrella, color: '#ffd23f', transparent: true, depthWrite: false })); emM.position.set(0, -.98, -1.94); morro.add(emM);
   const luzM = []; for (let i = 0; i < 11; i++) { const mm = new T.MeshStandardMaterial({ color: '#6a5a3a', emissive: ['#ffd27a', '#ff8fd0', '#8fd8ff'][i % 3], emissiveIntensity: 2 }), bo = bola(.045, mm, 8); bo.position.set(-2 + i * .4, -.72, -2.02); morro.add(bo); luzM.push(mm); }
   anim((dt, tt) => { morro.position.copy(CAM.position); morro.quaternion.copy(CAM.quaternion); luzM.forEach((mm, i) => { mm.emissiveIntensity = (i + Math.floor(tt * 5)) % 3 ? .7 : 2.6; }); });
-  const E = []; const nE = 34; for (let i = 0; i < nE; i++) { const u = (i + .5) / nE, s = rnd(-2.2, 2.2), p = lado(u, s); p.y += rnd(1.6, 3); const m = new T.Mesh(new T.PlaneGeometry(.9, .9), new T.MeshBasicMaterial({ map: TEX.estrella, color: '#ffd23f', transparent: true, depthWrite: false })); m.position.copy(p); g.add(m); const hl = brillo('#ffd23f', 1.4, .5); m.add(hl); m.userData.est = true; ctx.diana(m, 'est'); E.push({ m, u, vis: true }); }
+  const E = []; const nE = 34; for (let i = 0; i < nE; i++) { const u = (i + .5) / nE, s = rnd(-2.2, 2.2), p = lado(u, s); p.y += rnd(1.6, 3); const m = new T.Mesh(new T.PlaneGeometry(1.3, 1.3), new T.MeshBasicMaterial({ map: TEX.estrella, color: '#ffd23f', transparent: true, depthWrite: false })); m.position.copy(p); g.add(m); const hl = brillo('#fff2a0', 2.8, .7); m.add(hl); m.userData.est = true; ctx.diana(m, 'est'); E.push({ m, u, vis: true }); }
   let u = 0, vu = 0, vueltas = 0;
   const camP = new T.Vector3(), camM = new T.Vector3(), LV = cv.getLength(), dF = 2.7 / LV, SR = sonidoRusa();   /* v18.63 · vamos en el asiento de atrás: delante, en la vía, el primer coche del tren */
   const coloca = dt => { const tg = cv.getTangentAt(u), p = cv.getPointAt(u); const obj = .045 * ctx.vel * (1 + clamp(-tg.y, -.5, .8) * .9); vu = lerp(vu, obj, .05); const u0 = u; u = (u + vu * dt) % 1; if (u < u0) { vueltas++; E.forEach(e => { e.vis = true; e.m.visible = true; if (!ctx.objs.includes(e.m)) ctx.objs.push(e.m); }); }

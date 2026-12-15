@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.55
+- MEVILAND (BETA) · estrellas de la montaña un 40 % mayores con halo, Mevi más hacia dentro de la pantalla y cueva de cristales con charcos de luz de colores.
+
 ## v53.54
 - MEVILAND (BETA) · Mevi algo menos grande (+10 % en vez de +20 %) para que no se recorte en los bordes.
 

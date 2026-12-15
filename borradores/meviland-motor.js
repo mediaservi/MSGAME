@@ -286,7 +286,7 @@ function pasaMevi(dt) {
   else {   /* su sitio: el punto del suelo que cae abajo a la derecha de la vista (pies y sombra siempre dentro de la pantalla, sea cual sea el formato) */
     const vc = MEVI.vc || (MEVI.vc = new T.PerspectiveCamera()); vc.fov = CAM.fov; vc.aspect = CAM.aspect; vc.near = CAM.near; vc.far = CAM.far; vc.updateProjectionMatrix();
     if (typeof MU !== 'undefined' && !MU.libre) { vc.position.copy(MU.cp); vc.lookAt(MU.cm); MV1.copy(MU.cp); } else { vc.position.copy(MV1); vc.quaternion.copy(CAM.getWorldQuaternion(MEVI.q || (MEVI.q = new T.Quaternion()))); }
-    vc.updateMatrixWorld(true); const ax = CAM.aspect < 1 ? .5 : (MEVI.ax !== undefined ? MEVI.ax : .66);   /* v18.59 · MEVI.ax: cada sala puede ponerla en otro lado para que no tape nada */ MV3.set(ax, -.8, .5).unproject(vc).sub(MV1).normalize();
+    vc.updateMatrixWorld(true); const ax = CAM.aspect < 1 ? .5 : (MEVI.ax !== undefined ? MEVI.ax : .56);   /* v18.59 · MEVI.ax: cada sala puede ponerla en otro lado para que no tape nada */ MV3.set(ax, -.8, .5).unproject(vc).sub(MV1).normalize();
     MV2.y = 0; if (MV2.lengthSq() < 1e-4) MV2.set(0, 0, -1); MV2.normalize();
     let tt2 = MV3.y < -.02 ? (MEVI.suelo - MV1.y) / MV3.y : 99; const plano = Math.hypot(MV3.x, MV3.z) * tt2;
     if (plano > 3 && plano < 11) MEVI.dest.copy(MV1).addScaledVector(MV3, tt2); else { const dd = clamp(plano, 3.4, 8); MEVI.dest.copy(MV1).addScaledVector(MV2, dd * .86).addScaledVector(MV3.set(-MV2.z, 0, MV2.x), dd * .5 * (CAM.aspect < 1 ? .5 : 1)); }
