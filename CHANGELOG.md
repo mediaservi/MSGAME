@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.52
+- MEVILAND (BETA) · el récord de tiempo ya no se guarda en pruebas ni demo y se valida (sin NaN), y solo se guardan pegatinas de salas reales.
+
 ## v53.51
 - VULKAN (BETA) · v53.51: la cámara ya no se teletransporta en el empalme interior→exterior (s≈1243,5: salto de 1,86 m y 15° absorbido en 8 m, `JOIN`) y los botes en gafas/confort bajan (`SOFTK.botes` .35 → .2). Sin medir con gafas.
 
