@@ -1,0 +1,64 @@
+/* OnRide · SHRINK RALLY · fase 4 · JARDÍN DE TIERRA «Mini otra vez» (BETA)
+   Otra vez diminutos: tierra suelta, hierba como selva, tiestos enormes, lombrices que asoman, mariquitas como coches, una regadera que gotea una cascada
+   y un puente con el mango de una cuchara de madera sobre una zanja. Lo animado depende de la posición del camión (est.s): se puede rebobinar. */
+(function () {
+  'use strict';
+  if (!window.ORMUNDOS || !ORMUNDOS.microcoaster || !ORMUNDOS.microcoaster.rallyDefs) return;
+  const MC = ORMUNDOS.microcoaster, TAU = Math.PI * 2, ZANJA = { x0: 332, x1: 408 };
+  const RUTA = [[0, 0, 0], [40, 0, 0], [80, 0, 18], [120, 0, 30], [160, 0, 10], [200, 0, -20], [240, 0, -30], [280, 0, -5], [326, 0, 0], [ZANJA.x0 + 6, 0, 0], [ZANJA.x1 - 6, 0, 0], [ZANJA.x1 + 20, 0, 0], [470, 0, 25], [520, 0, 40], [566, 0, 12], [610, 0, 0], [660, 0, 0]];
+  MC.rutas.jardin = { zona: 'jardin', ruta: RUTA, salto: [], pos: [12000, 0, 0], op: { energia: true, v0: 9, vmin: 9, vmax: 16, roz: .008, espera: 0, final: true, cola: 1.5, velo: true } };
+
+  MC.zonas.jardin = function (X) {
+    const { T, K, W, R, std, tira, lienzo, semilla, S, ss } = X, rnd = semilla(58), Z = { obstaculos: [], escala: 1 };
+    const CIELO = 0xbfdcf0; S.background = K(CIELO); S.fog = new T.Fog(K(CIELO), 150, 950);
+    W.add(new T.HemisphereLight(K(0xdff0ff), K(0x6b5238), X.env ? .36 : .9));
+    const sol = new T.DirectionalLight(K(0xfff2d0), 1.45); sol.position.set(-90, 160, 70); W.add(sol, sol.target);
+    if (X.sombras) { sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); const c = sol.shadow.camera; c.left = c.bottom = -80; c.right = c.top = 80; c.near = 1; c.far = 450; sol.shadow.bias = -.0006; sol.shadow.normalBias = .06; sol.shadow.radius = 3; }
+    const mat = (c, r, e) => std({ color: K(c), roughness: r == null ? .8 : r, envMapIntensity: e == null ? .3 : e });
+    const E = new T.Group(); W.add(E);
+    const add = (g, m, x, y, z, ry, d) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.rotation.y = ry || 0; o.castShadow = o.receiveShadow = true; (d ? W : E).add(o); return o; };
+    const bx = new T.BoxGeometry(1, 1, 1), caja = (w, h, d, x, y, z, m, ry) => { const o = add(bx, m, x, y + h / 2, z, ry); o.scale.set(w, h, d); return o; };
+    /* tierra con grumos; la zanja del puente es un hueco entre dos terrenos */
+    const tt = lienzo(T, 512, 512, (x, w, h) => { x.fillStyle = '#5a3d27'; x.fillRect(0, 0, w, h); for (let i = 0; i < 5000; i++) { const v = 50 + rnd() * 60 | 0; x.fillStyle = `rgba(${v + 25},${v},${v - 18},${.2 + rnd() * .4})`; x.beginPath(); x.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, TAU); x.fill(); } }, tira, true);
+    tt.wrapS = tt.wrapT = T.RepeatWrapping; tt.repeat.set(30, 20); tt.anisotropy = 8;
+    const suelo = std({ map: tt, roughness: 1, envMapIntensity: .1 }), plano = (x0, x1) => { const m = new T.Mesh(new T.PlaneGeometry(x1 - x0, 900), suelo); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, -.03, 0); m.receiveShadow = true; W.add(m); };
+    plano(-400, ZANJA.x0); plano(ZANJA.x1, 1100);
+    const fon = new T.Mesh(new T.PlaneGeometry(ZANJA.x1 - ZANJA.x0, 900), mat(0x1a1008, 1)); fon.rotation.x = -Math.PI / 2; fon.position.set((ZANJA.x0 + ZANJA.x1) / 2, -9, 0); W.add(fon);
+    caja(.5, 9, 900, ZANJA.x0 - .25, -9, 0, mat(0x4a3220, 1)); caja(.5, 9, 900, ZANJA.x1 + .25, -9, 0, mat(0x4a3220, 1));
+    /* el camino (menos la zanja) y el mango de la cuchara de madera que la cruza */
+    const sDeX = x => { for (let i = 0; i < R.N; i++) if (R.P[i].x >= x) return i * R.ds; return R.N * R.ds; }, s0 = sDeX(ZANJA.x0), s1 = sDeX(ZANJA.x1);
+    W.add(MC.rallyDefs.camino(X, R, [[0, s0 - .6], [s1 + .6, R.N * R.ds]], { ancho: 2.3 }));
+    const mad = mat(0xb98650, .65, .4); caja(ZANJA.x1 - ZANJA.x0 + 10, .7, 5.4, (ZANJA.x0 + ZANJA.x1) / 2, -.7, 0, mad);
+    for (let x = ZANJA.x0 - 4; x < ZANJA.x1 + 4; x += 6) caja(.18, .08, 5.4, x, .01, 0, mat(0x8a5f33, .7));        /* vetas */
+    const cu = add(new T.SphereGeometry(7, 20, 12), mad, ZANJA.x0 - 16, .5, 15); cu.scale.set(1.2, .25, .8);        /* el cuenco de la cuchara se ve antes de cruzar */
+    /* hierba como selva, fuera de la banda del camino */
+    const hoja = new T.ConeGeometry(.3, 1, 4), vd = [0x3f8f3a, 0x2f7a2f, 0x5aa24a, 0x28692e].map(c => mat(c, .7));
+    for (let i = 0, k = 0; i < 520 && k < 4000; k++) { const s = rnd() * R.N * R.ds, lat = (rnd() < .5 ? -1 : 1) * (4.6 + rnd() * 34), p = R.en(s, lat, 0); if (R.cerca(p.x, p.z) < 4.2) continue; const h = 4 + rnd() * 6, o = add(hoja, vd[i % 4], p.x, h / 2, p.z, rnd() * TAU); o.scale.set(1 + rnd(), h, 1 + rnd()); o.rotation.z = (rnd() - .5) * .35; i++; }
+    /* tiestos enormes con plantas */
+    const terr = mat(0xc4673a, .8, .3), hojam = mat(0x2f8f3c, .7);
+    [[120, 52], [250, -58], [470, -64], [560, 70], [600, -46]].forEach(([x, z], i) => { const r = 9 + (i % 3) * 2, h = 8 + (i % 2) * 3; add(new T.CylinderGeometry(r, r * .75, h, 22), terr, x, h / 2, z); add(new T.TorusGeometry(r, .9, 8, 24), terr, x, h, z).rotation.x = Math.PI / 2; add(new T.CylinderGeometry(r - .6, r - .6, .4, 22), mat(0x3a2616, 1), x, h - .2, z);
+      for (let k = 0; k < 7; k++) { const a = k / 7 * TAU, l = add(new T.SphereGeometry(4.2, 10, 8), hojam, x + Math.cos(a) * r * .5, h + 5 + (k % 3) * 2, z + Math.sin(a) * r * .5); l.scale.set(1, .5, 1.4); l.rotation.y = a; } });
+    /* regadera que gotea una cascada sobre un charco */
+    const rx = 540, rz = -24, rc = mat(0x2e86c1, .35, .6); add(new T.CylinderGeometry(5, 5, 7, 18), rc, rx, 9, rz); add(new T.CylinderGeometry(.6, .9, 9, 8), rc, rx - 7, 10, rz).rotation.z = 1.0;
+    const agua = new T.MeshBasicMaterial({ color: K(0x9fd8ff), transparent: true, opacity: .55, fog: false }), gotas = [];
+    for (let i = 0; i < 16; i++) { const g = new T.Mesh(new T.SphereGeometry(.3, 6, 5), agua); g.scale.y = 2; W.add(g); gotas.push(g); }
+    const charco = new T.Mesh(new T.CircleGeometry(8, 20), new T.MeshStandardMaterial({ color: K(0x3b8fc8), roughness: .05, metalness: .2, transparent: true, opacity: .8 })); charco.rotation.x = -Math.PI / 2; charco.position.set(rx - 12, .02, rz); W.add(charco);
+    /* mariquitas junto al camino y lombrices que asoman al pasar */
+    const roj = mat(0xd62b1f, .3, .6), neg = mat(0x111111, .5), maris = [];
+    for (let i = 0; i < 9; i++) { const s = 60 + i * 60 + rnd() * 20, lat = (i % 2 ? -1 : 1) * (6.5 + rnd() * 3), g = new T.Group(); const c = new T.Mesh(new T.SphereGeometry(1.5, 14, 10, 0, TAU, 0, Math.PI / 2), roj); c.scale.set(1.3, .8, 1); c.castShadow = true; g.add(c); const h = new T.Mesh(new T.SphereGeometry(.7, 8, 6), neg); h.position.x = 1.8; g.add(h);
+      for (let k = 0; k < 5; k++) { const p = new T.Mesh(new T.SphereGeometry(.22, 6, 5), neg); p.position.set((rnd() - .5) * 1.6, .9 + rnd() * .2, (rnd() - .5) * 1.6); g.add(p); } W.add(g); maris.push({ g, s, lat, v: .5 + rnd() * 1.2 }); }
+    const lomb = mat(0xe8a0a0, .5, .4), lombs = [];
+    for (let i = 0; i < 6; i++) { const s = 90 + i * 85 + rnd() * 25, lat = (i % 2 ? -1 : 1) * (5.2 + rnd() * 2.5), seg = []; for (let k = 0; k < 7; k++) { const m = new T.Mesh(new T.SphereGeometry(1.1 - k * .06, 10, 8), lomb); m.castShadow = true; W.add(m); seg.push(m); } lombs.push({ seg, s, lat }); }
+    X.util.funde(T, E);
+    /* ---------- animación ---------- */
+    Z.avanza = (dt, tR, tl, est, o, corre, q0) => { const s = est.s;
+      if (X.sombras && sol.castShadow) { sol.position.set(q0.x - 90, 160, q0.z + 70); sol.target.position.set(q0.x, 0, q0.z); sol.target.updateMatrixWorld(); }
+      gotas.forEach((g, i) => { const k = ((tR * 1.1 + i / gotas.length) % 1); g.position.set(rx - 12 + (k * 2 - 1) * .7, 9 * (1 - k * k) + .3, rz + Math.sin(i * 2.3) * 1.2); });
+      maris.forEach(m => { const sm = Math.min(m.s + m.v * tR * .4, R.N * R.ds - 2), p = R.en(sm, m.lat, 0), q = R.en(sm + 1, m.lat, 0); m.g.position.set(p.x, .1, p.z); m.g.rotation.y = Math.atan2(-(q.z - p.z), q.x - p.x); });
+      lombs.forEach(l => { const k = ss(l.s - 22, l.s - 6, s) * (1 - ss(l.s + 4, l.s + 18, s)), p = R.en(l.s, l.lat, 0); l.seg.forEach((m, i) => { const h = k * (7 - i * .7); m.position.set(p.x + Math.sin(tR * 2 + i * .6) * .5 * k, -3 + h, p.z + i * .12); m.visible = k > .02; }); }); };
+    Z.quita = () => {};
+    return Z; };
+
+  MC.rallyDefs.defs = MC.rallyDefs.defs.filter(d => d.zona !== 'jardin').concat([MC.rutas.jardin]);
+  if (MC.rally) MC.rally.defs = MC.rallyDefs.defs;
+})();

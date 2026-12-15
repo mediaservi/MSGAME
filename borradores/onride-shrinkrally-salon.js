@@ -8,7 +8,7 @@
   const MC = ORMUNDOS.microcoaster, TAU = Math.PI * 2;
   const LIBROS = { x0: 300, x1: 392 }, GATERA_X = 676;
   const RUTA = [[0, 0, 0], [50, 0, 0], [100, 0, -25], [150, 0, -62], [200, 0, -62], [250, 0, -30], [300, 0, 0], [346, 0, 0], [392, 0, 0], [440, 0, 30], [490, 0, 52], [545, 0, 30], [600, 0, 0], [650, 0, 0], [GATERA_X - 6, 0, 0]];
-  MC.rutas.salon = { zona: 'salon', ruta: RUTA, salto: [], pos: [6000, 0, 0], op: { energia: true, v0: 9, vmin: 9, vmax: 16, roz: .008, espera: 0, final: true, cola: 1.5, velo: true } };
+  MC.rutas.salon = { zona: 'salon', ruta: RUTA, salto: [], pos: [6000, 0, 0], op: { energia: true, v0: 9, vmin: 9, vmax: 16, roz: .008, espera: 0, final: false, velo: true } };
 
   MC.zonas.salon = function (X) {
     const { T, K, W, R, std, tira, lienzo, semilla, S, ss } = X, rnd = semilla(33), Z = { obstaculos: [], escala: 1 };
