@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.74
+- OnRide (BETA) · modo gafas común (`?q=gafas` / XR real, módulo onride-gafas.js): presupuesto 150 llamadas / 500 k tri en los 6 viajes salvo MEVI SKY (estación, parcial); estación y encargado completos, pies asentados. Escritorio sin cambios.
+
 ## v53.73
 - VULKAN (BETA) · hueco de la malla de la cueva junto al núcleo rellenado con cúpula de roca (regla VK-F22); la mancha negra ya no se ve.
 
