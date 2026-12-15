@@ -153,6 +153,7 @@
     const R = recorrido(T), DUR = R.dur, rnd = semilla(20261208), tira = [];
     const W = new T.Group(), C = new T.Group(); W.matrixAutoUpdate = false; S.add(W, C); W.visible = false; C.visible = false;
     const fondoAntes = S.background, nieblaAntes = S.fog; S.background = new T.Color(0x000000); S.fog = new T.Fog(0x000000, 8, 60);
+    const GAF = !!(window.ORQ && ORQ.gafas); let FQ = null;   /* v53.19 · modo gafas (onride-gafas.js / lib/onride-gafas-b.js) */
     let fin = false, listo = false, pausa = true, quiere = false, acabado = false, tt = 0, tReloj = 0, tVivo = 0, yaw = 0, OX = .27, VEH = null, MV = null, MS = null, SN = null;
 
     /* ---------- zonas ---------- */
@@ -475,13 +476,13 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
       /* pruebas: irHall([vistas]) te deja parado en el centro del hall como si ya hubieras visitado esas fiestas; irLlega() te pone a la entrada del hall viniendo del túnel de la mansión */
       irHall(v) { HUB.vistas = v || []; HUB.dentro = false; FASE.h = 0; aEspera(); donde(tt); }, irLlega(v) { HUB.vistas = v || []; HUB.dentro = false; llegada(3.6); donde(tt); },
       avanza(dt, Bm) { if (fin) return; if (!listo) return; tReloj += dt; const corre = !pausa && !acabado, dv = corre ? dt : 0; if (corre) { tt += dt; tVivo += dt; if (!HM && tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } if (HM) avanzaHub(dv); }
-        flashTic(dt); donde(tt); const s = est.s, t = tReloj; HUD.tic();
+        if (FQ) FQ.guarda(); flashTic(dt); donde(tt); const s = est.s, t = tReloj; HUD.tic();
         ryM.makeRotationY(-yaw); rzM.makeRotationZ(0); mr.copy(mt).multiply(rzM).multiply(ryM); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
         uCie.uT.value = t; uTh.value = t; uTv.value = tVivo; cielo.position.copy(posV); if (op.R) uPx.value = (op.R.xr && op.R.xr.isPresenting ? 1900 : op.R.domElement.height) * .62;
         if (Bm) bandas.set(Bm[0] || 0, Bm[1] || 0, Bm[2] || 0); else { const p = Math.exp(-((tt * 1.6) % 1) * 4); bandas.set(p * .7, .35 + .3 * Math.sin(tt * 3.1), .3 + .3 * Math.sin(tt * 5.3 + 1)); } uB.lerp(bandas, Math.min(1, dt * 12 + (dt ? 0 : 1)));
         /* mundo actual, niebla, cielo y luces */
         const zl = HM && FASE.m !== 'ruta' ? (FASE.est ? ZL[0] : ZLH) : zonaDe(s), za = zl.z, a = za.amb, ci = cierre(); if (za !== zAct) { zAct = za; if (SN) SN.zona(za.id); } zonaM = za.id === 'cementerio' ? 'mansion' : za.id === 'puertas' ? (HM && FASE.m === 'libre' && (FASE.tipo === 'sale' || FASE.tipo === 'camina' || FASE.tipo === 'lee') ? 'tunel' : 'hall') : za.id;
-        ZL.forEach(q => { q.z._v = false; }); if (HM && FASE.m !== 'ruta') { if (FASE.est) ZL[0].z._v = true; else Z.puertas._v = true; } else { ZL.forEach(q => { if (s > q.s0 - 15 && s < q.s1 + 24) q.z._v = true; }); if (s > R.L - 26) ZL[0].z._v = true; } Object.keys(Z).forEach(k => { const z = Z[k]; if (z.vis !== z._v) { z.vis = z._v; z.g.visible = z._v; } });
+        ZL.forEach(q => { q.z._v = false; }); if (HM && FASE.m !== 'ruta') { if (FASE.est) ZL[0].z._v = true; else Z.puertas._v = true; } else { ZL.forEach(q => { if (s > q.s0 - (GAF ? 9 : 15) && s < q.s1 + (GAF ? 14 : 24)) q.z._v = true; }); if (s > R.L - 26) ZL[0].z._v = true; } Object.keys(Z).forEach(k => { const z = Z[k]; if (z.vis !== z._v) { z.vis = z._v; z.g.visible = z._v; } });
         const k = 1 - ci; cA.set(a.nb[0]).lerp(negro, ci * .92); S.fog.color.copy(cA).convertSRGBToLinear(); S.fog.near = mz(1.5, a.nb[1], k); S.fog.far = mz(9, a.nb[2], k); uNb.value.set(S.fog.near, S.fog.far, 0);
         uCie.uTop.value.set(a.cielo[0]).convertSRGBToLinear(); uCie.uHor.value.set(a.cielo[1]).convertSRGBToLinear(); uCie.uEst.value = a.es * k; uCie.uLun.value = a.lu * k; uCie.uOsc.value = k * k;
         HEMI.color.set(a.he[0]); HEMI.groundColor.set(a.he[1]); HEMI.intensity = a.he[2] * mz(.25, 1, k); SOL.color.set(a.so[0]); SOL.intensity = a.so[1] * k; SOL.position.copy(posV).add(v3.set(a.so[2], a.so[3], a.so[4]).multiplyScalar(40)); SOL.target.position.copy(posV); SOL.target.updateMatrixWorld();
@@ -513,7 +514,12 @@ void main(){ float t=uTv-aN.x, a=t/aN.y; vS=aG.z; if(a<0.||a>1.||(aG.z>.5)!=(${s
 
     /* ---------- carga: modelos y escenas; mientras llegan no se enseña el mundo ni corre el reloj ---------- */
     cargaTodo().then(() => { if (fin) return; const ES2 = ORMUNDOS.holidayworld.escenas; ['base', 'mansion', 'cementerio', 'puertas', 'ascensor', 'navidad', 'pascua', 'valentin', 'patricio', 'cosecha', 'fuegos'].forEach(n => { if (op.solo && n !== 'base' && op.solo.indexOf(n) < 0) return; try { if (ES2[n]) ES2[n](CTX); } catch (e) { console.error('HOLIDAY WORLD · escena ' + n, e); } }); try { if (ES2.fin) ES2.fin(CTX); } catch (e) { console.error('HOLIDAY WORLD · fin', e); }
-      CTX.alReiniciar.push(() => PERG.cierra(true)); Object.keys(Z).forEach(k => cierraHalos(Z[k])); W.visible = true; C.visible = true; listo = true; if (HM) iniViaje(); else reinicia(); if (quiere) ctrl.play(); M.avanza(0, null); ctrl.dispatchEvent(new Event('canplay')); ctrl.dispatchEvent(new Event('durationchange')); }).catch(e => { console.error('HOLIDAY WORLD · carga', e); });
+      CTX.alReiniciar.push(() => PERG.cierra(true)); Object.keys(Z).forEach(k => cierraHalos(Z[k]));
+      /* v53.19 · MODO GAFAS: dentro de cada mundo y por celdas de 40 m, las mallas fijas opacas con el mismo material se funden en una (la que se mueve, se muestra u oculta sale sola de la fundida) */
+      if (GAF) try { const mQ = new T.Vector3(); FQ = ORQ.funde([].concat.apply([], Object.keys(Z).map(k => Z[k].fusU || [])).concat(Object.keys(Z).map(k => Z[k].g)), { margen: 2, clave: (n, U, inv) => { if (U === Z.puertas.g) return 'sala'; mQ.setFromMatrixPosition(n.matrixWorld).applyMatrix4(inv); return Math.floor(mQ.x / 40) + ',' + Math.floor(mQ.z / 40); },
+        excluye: n => n.isSkinnedMesh || n.isSprite || n.name === 'cielo', elegible: o => !o.material.transparent && o.geometry.attributes.position.usage === T.StaticDrawUsage && !o.userData.noFus }); if (window.ORDEBUG) window.ORHW_FUS = FQ; } catch (e) { console.warn('HOLIDAY WORLD · fusión de gafas', e); }
+      W.visible = true; C.visible = true; listo = true; if (HM) iniViaje(); else reinicia(); if (quiere) ctrl.play(); M.avanza(0, null); ctrl.dispatchEvent(new Event('canplay')); ctrl.dispatchEvent(new Event('durationchange')); }).catch(e => { console.error('HOLIDAY WORLD · carga', e); });
+    if (window.ORQ && ORQ.gafas) { const id = 'holidayworld'; (ORQ.pB || (ORQ.pB = new Promise(ok => { const s = document.createElement('script'); s.src = raiz + 'lib/onride-gafas-b.js?v=' + VER; s.onload = s.onerror = () => ok(); document.head.appendChild(s); }))).then(() => { if (ORQ.b && !fin) ORQ.b.activa(M, S, { raiz, id, cam: op.cam, niebla: true, lejos: { sprite: 80, piel: 70 } }); }); }   /* v53.19 · modo gafas (parte b): aligera las geometrías pesadas */
     return M; }
 
   /* se cuelga de ORMUNDOS; ocupa en el menú el sitio del antiguo viaje del desierto, que desaparece */

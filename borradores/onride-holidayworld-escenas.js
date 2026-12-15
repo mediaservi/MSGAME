@@ -1595,6 +1595,7 @@
     const cj = [[Q, Q], [Q, -Q], [-Q, Q], [-Q, -Q]].map(p => ({ o: cuer(AX + p[0], AZ + p[1]), p })); const cp = cuer(AX + 2.9, AZ - 3.5);
     const contra = new T.Group(); contra.position.set(AX + 2.9, 2, AZ - 3.5); z.g.add(contra); const bl = new T.Mesh(new T.BoxGeometry(1, 1.5, 1), piedra); bl.position.y = -.75; contra.add(bl); caja(contra, hierro, 1.08, .1, 1.08, 0, -.1, 0);
     let cy = ALTO, rot = 0, cyPrev = ALTO;
+    z.fusU = (z.fusU || []).concat([r1, r2, viga, jaula, contra]);   /* gafas: cada pieza que se mueve de una pieza (la jaula, las ruedas, el contrapeso) se funde en SU espacio y viaja con ella */
     z.ani.push((t, dv) => { const baja = FASE.m === 'libre' && FASE.tipo === 'baja'; if (baja) cy = FASE.y; else if (FASE.m === 'libre' && FASE.tipo === 'llega' && cy < 0.01) cy = Math.max(0, cy); else { cy = Math.min(ALTO, cy + dv * 2.2); if (FASE.m === 'espera' && FASE.t < .1) cy = Math.min(cy, 0); }
       if (!baja && FASE.m === 'espera' && FASE.t > 3) cy = Math.min(ALTO, cy + dv * 2.2);
       jaula.position.y = cy; contra.position.y = 2 + (ALTO - cy); rot += (cy - cyPrev) * -.9; cyPrev = cy; r1.rotation.z = rot; r2.rotation.z = -rot * 1.35;
