@@ -38,9 +38,9 @@ ok('const soft = () => CONF || XRON' in js and 'navigator.xr' not in js[js.index
 m = re.search(r'const NU = \{ x: (-?[0-9.]+), z: (-?[0-9.]+), rx: ([0-9.]+), h: ([0-9.]+), ext: ([0-9.]+) \}', js)
 if m:
     nx, nz, nrx, nh, ext = [float(m.group(i)) for i in range(1, 6)]
-    ok(nrx * 1.14 <= ext and nrx * .97 + 2.4 <= ext, 'ext=%.1f cubre el perfil con ruido (×1,14 = %.1f) y la costra (%.1f)' % (ext, nrx * 1.14, nrx * .97 + 2.4))
+    ok(nrx * 1.23 <= ext and nrx * .97 + 2.4 <= ext, 'ext=%.1f cubre el perfil con ruido (×1,23 = %.1f) y la costra (%.1f)' % (ext, nrx * 1.23, nrx * .97 + 2.4))
     dm = min(math.hypot(P[i][0] - nx, P[i][2] - nz) for i in range(n0, n1)) - ext
-    ok(dm >= 8, 'el domo (radio real %.1f m) queda a %.1f m del borde de la vía (≥8 m)' % (ext, dm))
+    ok(dm >= 8, 'el domo (radio real %.1f m) queda a %.1f m del eje de la vía (≥8 m)' % (ext, dm))
     cm = min(math.hypot(c[0] - nx, c[1] - nz) - c[2] - ext for c in R['columnas'] if c[1] > -125)
     print('  (info) separación a la columna horneada más próxima: %.1f m (negativa = el domo la rodea; las columnas van de la lava al techo)' % cm)
 else: ok(False, 'no se encuentra el domo NU')
