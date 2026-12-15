@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.39
+- VULKAN (BETA) · pase hacia el 90: domo NU (perfil con ruido ×1,23, ext 14, a 12,3 m del eje de la vía) con halo ancho y bloques marrón oscuro; la cámara gira hacia él en s 676–722 (MIRA, fuera del salto y los botes; SOFTK.gira .8 / giraS .35, tope .8 / .4 rad); `SOFTK.botes` .35; `prueba_ruta.py` mide el radio real. Cifras de g en el README (solo h y x, sin gafas).
+
 ## v53.38
 - HOLIDAY WORLD (BETA) · dragón, lote 4: Cristo, Big Ben, torre del reloj de Madrid y Estatua de la Libertad mayores, pinchos del Parlamento más discretos y rótulo de ciudad un 30 % mayor.
 
@@ -25,10 +28,10 @@
 - HOLIDAY WORLD (BETA) · DRAGÓN DE FIN DE AÑO: tras la Nochevieja aparece el dragón chino, gira y se pone bajo el caldero; vuelo de 345 s sobre 9 ciudades (Hong Kong, Sídney, Tokio, Dubái, Madrid, Londres, Río, Nueva York, Barcelona la última) con rótulo es/en/ca, fuegos, campanadas y el reloj de cada una. Medido en un ojo: 33–54 llamadas y 110–135k triángulos. Sin probar aún en gafas ni oído el sonido.
 
 ## v53.30
-- VULKAN (BETA) · camino al 90: domo de magma (núcleo de lava) con halo en el lago de la gran sala, visible de frente en la bajada (t≈98–104 s); `soft()` depende de gafas reales (XRON), no de `navigator.xr`; descarrila sin `abs(sin)` (sin cúspides), rampa .32 y salto ×.5 en suave; constantes `SOFTK`; `prueba_ruta.py` y reglas VK-F9/F10.
+- VULKAN (BETA) · camino al 90: domo de magma (núcleo de lava) con halo en el lago de la gran sala, visible en la bajada en la bajada (t≈98–104 s); `soft()` depende de gafas reales (XRON), no de `navigator.xr`; descarrila sin `abs(sin)` (sin cúspides), rampa .32 y salto ×.5 en suave; constantes `SOFTK`; `prueba_ruta.py` y reglas VK-F9/F10.
 
 ## v53.29
-- VULKAN (BETA) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa el centro del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
+- VULKAN (BETA) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa buena parte del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
 
 ## v53.28
 - VULKAN (BETA) · ronda 3 de jueces: la vibración fina de 30 Hz se atenúa en gafas (×.45) y en confort (×.2), y la viñeta se libera al salir. Modo confort: `?confort=1` (o movimiento reducido) baja baches al 50 %, cabeceo y balanceo al 60 % y la viñeta base a .4; `?confort=0` lo apaga.

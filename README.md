@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.38 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.39 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,10 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.38)
+## Cambios de la versión actual (v53.39)
+- VULKAN (BETA): núcleo de lava = domo de magma de perfil irregular (radio máximo 14 m, a 12,3 m del eje de la vía; `prueba_ruta.py`) con costra y bloques en una sola malla (2 llamadas de dibujo) y halo ancho; en la bajada (s 676–722, ya fuera del salto y los botes) la cámara gira hacia él (gira .8 / tope .8 rad en pantalla; .35 / .4 en gafas o confort). Botes ×.35 en suave. Cifras de g medidas solo con h y x (sin gafas): salto 1,0 g (0,2 s) / 1,25 g (0,1 s); descarrila lateral 0,65–0,9 g; botes ≈0,5 g (0,2 s) / ≈1,3 g (0,1 s) (escaladas desde la medición con .45). Quedan picos de unos 3,8 g a 0,05 s en un bote.
+
+## (v53.38)
 - HOLIDAY WORLD (BETA) · dragón, lote 4: Cristo, Big Ben, torre del reloj de Madrid y Estatua de la Libertad mayores, pinchos del Parlamento más discretos y rótulo de ciudad un 30 % mayor.
 - HOLIDAY WORLD (BETA) · dragón, lote 3: Torre de Tokio y Cristo por delante del rumbo, Banco de China alejado, haces de luz en Hong Kong, Estatua de la Libertad, torres venecianas con pilastras y guirnalda, ventanas en Correos y el Parlamento, solo se dibuja la ciudad cercana (menos llamadas y sin cameos de otras ciudades), subtítulo del rótulo ajustado al panel y más opaco.
 - VULKAN (BETA): el núcleo de lava es un domo de magma de perfil irregular (radio real 13 m, a 13 m del borde de la vía, comprobado en `prueba_ruta.py`) con costra y bloques oscuros fundidos en una malla (2 llamadas de dibujo); en la bajada la cámara gira hacia él (en gafas/confort mucho menos, 0,2 frente a 0,5). Botes y pulso del descarrila sin cúspides (picos de 1,0–2,2 g medidos a 0,1 s con el modo suave; 0,7–1,3 g a 0,2 s; sin medir con gafas). `kurv` pasa a `DON.kurv`.
@@ -27,7 +30,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - VULKAN (BETA, v53.30): núcleo de lava = domo de magma con halo en el lago de la gran sala; `soft()` solo con gafas reales (WebXR) o confort, constantes en `SOFTK`; prueba ejecutable ampliada.
 
 ## (v53.29)
-- VULKAN (BETA) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa el centro del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
+- VULKAN (BETA) · camino al 90: en la bajada al lago de la gran sala (t≈98–104 s) el cabeceo baja la vista hacia el núcleo de lava, que ahora ocupa buena parte del encuadre; en gafas/confort el descarrilamiento y el salto se suavizan (≤ ~1,2 g); constantes de la viñeta agrupadas en `VIN`. Medido: con `?confort=1` los bordes de la imagen se oscurecen un 33 % y el centro no cambia.
 
 ## (v53.28)
 - VULKAN (BETA) · ronda 3 de jueces: la vibración fina de 30 Hz se atenúa en gafas (×.45) y en confort (×.2), y la viñeta se libera al salir. Modo confort: `?confort=1` (o movimiento reducido) baja baches al 50 %, cabeceo y balanceo al 60 % y la viñeta base a .4; `?confort=0` lo apaga.
