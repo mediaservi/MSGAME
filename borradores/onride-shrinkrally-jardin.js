@@ -25,6 +25,15 @@
     const suelo = std({ map: tt, roughness: 1, envMapIntensity: .1 }), plano = (x0, x1) => { const m = new T.Mesh(new T.PlaneGeometry(x1 - x0, 900), suelo); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, -.03, 0); m.receiveShadow = true; W.add(m); };
     plano(-400, ZANJA.x0); plano(ZANJA.x1, 1100);
     const fon = new T.Mesh(new T.PlaneGeometry(ZANJA.x1 - ZANJA.x0, 900), mat(0x1a1008, 1)); fon.rotation.x = -Math.PI / 2; fon.position.set((ZANJA.x0 + ZANJA.x1) / 2, -9, 0); W.add(fon);
+    /* pulido del cielo y el fondo: sol, nubes de algodón y valla de tablones lejana (una sola malla instanciada) */
+    { const bola = (r0, r1, a) => { const t = lienzo(T, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, r0, 64, 64, r1); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, tira, true); return t; };
+      const sol = new T.Sprite(new T.SpriteMaterial({ map: bola(8, 62, 1), color: K(0xfff2c0), fog: false, depthWrite: false })); sol.scale.set(420, 420, 1); sol.position.set(260, 760, -1400); W.add(sol);
+      const nb = new T.SpriteMaterial({ map: bola(0, 60, .9), color: K(0xffffff), fog: false, depthWrite: false, transparent: true });
+      for (let i = 0; i < 16; i++) for (let k = 0; k < 4; k++) { const c = new T.Sprite(nb); const w = 220 + rnd() * 260; c.scale.set(w, w * (.32 + rnd() * .1), 1); c.position.set(-500 + i * 130 + k * 40 + rnd() * 60, 520 + rnd() * 260 + k * 8, -1350 - rnd() * 300); W.add(c); }
+      const tab = lienzo(T, 64, 256, (g, w, h) => { g.fillStyle = '#b98a55'; g.fillRect(0, 0, w, h); for (let i = 0; i < 600; i++) { g.fillStyle = `rgba(${rnd() < .5 ? '90,55,25' : '230,190,130'},${rnd() * .18})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 6 + rnd() * 30); } g.strokeStyle = 'rgba(40,20,5,.55)'; g.lineWidth = 3; g.strokeRect(1, 1, w - 2, h - 2); }, tira, true);
+      const nt = 160, tabG = new T.BoxGeometry(22, 1, 2), tabM = std({ map: tab, roughness: .9, envMapIntensity: .1 }), vl = new T.InstancedMesh(tabG, tabM, nt * 2), dm = new T.Object3D();
+      for (let l = 0; l < 2; l++) for (let i = 0; i < nt; i++) { const h = 230 + rnd() * 60; dm.position.set(-380 + i * 24, h / 2, (l ? 1 : -1) * 470); dm.scale.set(1, h, 1); dm.rotation.set(0, 0, (rnd() - .5) * .02); dm.updateMatrix(); vl.setMatrixAt(l * nt + i, dm.matrix); }
+      vl.receiveShadow = true; vl.frustumCulled = false; W.add(vl); }
     caja(.5, 9, 900, ZANJA.x0 - .25, -9, 0, mat(0x4a3220, 1)); caja(.5, 9, 900, ZANJA.x1 + .25, -9, 0, mat(0x4a3220, 1));
     /* el camino (menos la zanja) y el mango de la cuchara de madera que la cruza */
     const sDeX = x => { for (let i = 0; i < R.N; i++) if (R.P[i].x >= x) return i * R.ds; return R.N * R.ds; }, s0 = sDeX(ZANJA.x0), s1 = sDeX(ZANJA.x1);
