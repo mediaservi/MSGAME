@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.56
+- HOLIDAY WORLD (BETA) · la zona del dragón se llama siempre `SN.zona(za.id)` (regla HW-14); el mapeo dragón→música de fuegos vive dentro de `SN.zona`. Sin cambios audibles.
+
 ## v53.55
 - MEVILAND (BETA) · estrellas de la montaña un 40 % mayores con halo, Mevi más hacia dentro de la pantalla y cueva de cristales con charcos de luz de colores.
 
