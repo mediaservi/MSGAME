@@ -20,6 +20,8 @@ const orden = ['hk', 'sy', 'tk', 'db', 'md', 'ld', 'rj', 'ny', 'bc'];
       return { camp, seq, maxC, tipoOk, fin: M.FASE.tipo, t }; });
     if (!r.tipoOk) err('el vuelo del dragón no arrancó');
     if (JSON.stringify(r.seq) !== JSON.stringify([0, 1, 2, 3, 4, 5, 6, 7, 8])) err('ruta de ciudades inesperada: ' + JSON.stringify(r.seq) + ' (esperado ' + orden.join(',') + ')');
+    /* Tokio muestra «n/108» como cuenta simbólica (un golpe cada 2 s: en su tramo de ~37 s suenan ~10); Madrid y Londres completan 12 */
+    if (r.camp[4] !== 12 || r.camp[5] !== 12) err('Madrid y Londres deben dar 12 campanadas: ' + JSON.stringify(r.camp)); if (r.camp[2] < 8 || r.camp[2] > 108) err('Tokio fuera de rango: ' + r.camp[2]);
     [2, 4, 5].forEach(i => { if (!(r.camp[i] > 0)) err('sin campanadas en la ciudad ' + orden[i] + ' (' + JSON.stringify(r.camp) + ')'); }); [0, 1, 3, 6, 7, 8].forEach(i => { if (r.camp[i] > 0) err('campanadas inesperadas en ' + orden[i]); });
     if (r.maxC > 150) err('demasiadas llamadas de dibujo: ' + r.maxC);
     if (r.fin === 'dragon') err('el vuelo no termina en ' + Math.round(r.t) + ' s');

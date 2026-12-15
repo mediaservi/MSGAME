@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.50
+- HOLIDAY WORLD (BETA) · dragón, lote 12: líneas largas partidas (ninguna >200 caracteres), la prueba de vuelo exige 12 campanadas en Madrid y Londres y rango en Tokio, nota de estéreo y cuenta simbólica de Tokio en el doc. Solo beta.
+
 ## v53.49
 - VULKAN (BETA) · v53.49: docs y comentarios al día con los valores reales (giro real ≈28°/≈14°, g con dos cálculos, entradas anteriores marcadas «histórico»), unidades de `DON.kurv` (yaw·V, rad/s) aclaradas, lava del domo menos saturada (1,45 → 1,2) y costra más oscura.
 

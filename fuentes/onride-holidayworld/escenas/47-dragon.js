@@ -22,16 +22,23 @@
       { id: 'ny', n: { es: 'NUEVA YORK', en: 'NEW YORK', ca: 'NOVA YORK' }, s: 'Happy New Year', x: 2310, z: 60, lado: -1, alt: 40, off: 0, foco: [60, -52] },
       { id: 'bc', n: { es: 'BARCELONA', en: 'BARCELONA', ca: 'BARCELONA' }, s: 'Bon Any Nou', x: 2640, z: 0, lado: -1, alt: 42, foco: [110, 54] }];
     const TXT = { sub: { es: ['Medianoche', 'Montjuïc · Plaça d’Espanya'], en: ['Midnight', 'Montjuïc · Plaça d’Espanya'], ca: ['Mitjanit', 'Montjuïc · Plaça d’Espanya'] },
-        camp: { es: 'campanadas', en: 'chimes', ca: 'campanades' }, fin: { es: '★ Gracias por volar con nosotros ★', en: '★ Thanks for flying with us ★', ca: '★ Gràcies per volar amb nosaltres ★' } };
+        camp: { es: 'campanadas', en: 'chimes', ca: 'campanades' },
+      fin: { es: '★ Gracias por volar con nosotros ★', en: '★ Thanks for flying with us ★', ca: '★ Gràcies per volar amb nosaltres ★' } };
     /* ---------- texturas y materiales comunes ---------- */
     const VEN = lienzo(256, 256, (x, w, h) => { const r = semilla(5);
-      x.fillStyle = '#05070f'; x.fillRect(0, 0, w, h); for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) if (r() < .55) { x.fillStyle = r() < .8 ? `rgba(255,${190 + r(0, 50) | 0},${110 + r(0, 80) | 0},${.55 + r(0, .45)})` : 'rgba(170,210,255,.9)';
+      x.fillStyle = '#05070f'; x.fillRect(0, 0, w, h);
+      for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) if (r() < .55) {
+        x.fillStyle = r() < .8 ? `rgba(255,${190 + r(0, 50) | 0},${110 + r(0, 80) | 0},${.55 + r(0, .45)})` : 'rgba(170,210,255,.9)';
       x.fillRect(i * 32 + 6, j * 32 + 7, 18, 16); } }, { rep: 1 });
     const MA = mat({ vcol: true, emisMap: VEN, emis: 0xffffff, emisInt: 1.15, rough: .8 }), MN = mat({ basico: true, vcol: true, lado: 2 });
     const VEN_B = lienzo(256, 256, (x, w, h) => { const r = semilla(15);
-      x.fillStyle = '#04060e'; x.fillRect(0, 0, w, h); for (let j = 0; j < 12; j++) for (let i = 0; i < 8; i++) if (r() < .7) { x.fillStyle = r() < .85 ? `rgba(${190 + r(0, 50) | 0},${225 + r(0, 30) | 0},255,${.55 + r(0, .4)})` : 'rgba(255,120,200,.9)';
+      x.fillStyle = '#04060e'; x.fillRect(0, 0, w, h);
+      for (let j = 0; j < 12; j++) for (let i = 0; i < 8; i++) if (r() < .7) {
+        x.fillStyle = r() < .85 ? `rgba(${190 + r(0, 50) | 0},${225 + r(0, 30) | 0},255,${.55 + r(0, .4)})` : 'rgba(255,120,200,.9)';
       x.fillRect(i * 32 + 9, j * 21 + 4, 12, 13); } }, { rep: 1 }), VEN_C = lienzo(256, 256, (x, w, h) => { const r = semilla(25);
-      x.fillStyle = '#0a0706'; x.fillRect(0, 0, w, h); for (let j = 0; j < 6; j++) for (let i = 0; i < 4; i++) if (r() < .5) { x.fillStyle = `rgba(255,${170 + r(0, 50) | 0},${70 + r(0, 50) | 0},${.7 + r(0, .3)})`;
+      x.fillStyle = '#0a0706'; x.fillRect(0, 0, w, h);
+      for (let j = 0; j < 6; j++) for (let i = 0; i < 4; i++) if (r() < .5) {
+        x.fillStyle = `rgba(255,${170 + r(0, 50) | 0},${70 + r(0, 50) | 0},${.7 + r(0, .3)})`;
       x.fillRect(i * 64 + 10, j * 42 + 8, 40, 24); } }, { rep: 1 });
     const MA_B = mat({ vcol: true, emisMap: VEN_B, emis: 0xffffff, emisInt: 1.15, rough: .8 }), MA_C = mat({ vcol: true, emisMap: VEN_C, emis: 0xffffff, emisInt: 1.15,
         rough: .8 }), MAV = { hk: MA_B, sy: MA_B, tk: MA_B, db: MA_C, md: MA_C, bc: MA_C };
