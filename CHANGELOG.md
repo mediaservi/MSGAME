@@ -1,7 +1,10 @@
 # MSGAME · historial de cambios
 
+## v53.72
+- VULKAN (BETA) · micro-pase ronda 15: g de botes ≈0,75 g y reglas F1..F21 en los docs, costra del domo más oscura y cálida, bloques menos facetados. Mancha negra de la cueva: pendiente declarado.
+
 ## v53.71
-- VULKAN (BETA) · último pase ronda 14: pilar horneado s10011 quitado, anillo de costra del domo deformado centrado (sin falda de pinchos), piedras de antorcha con volumen, bloques de lava suaves, LEEME coherente (botes .2, VK-F19/F20).
+- VULKAN (BETA) · último pase ronda 14: pilar horneado s10011 quitado, anillo de costra del domo deformado centrado (sin falda de pinchos), piedras de antorcha con volumen, bloques de lava suaves, LEEME coherente (botes .2 ≈0,75 g estimado, reglas VK-F1..F21).
 
 ## v53.70
 - VULKAN (BETA) · micro-pase ronda 13: base de piedras en las antorchas, cabeceo del salto con SOFTK.salto, gP suave, prueba_luau segura.
