@@ -20,7 +20,7 @@ CAV = {c['id']: c for c in R['cavs']}
 HC = np.array(CAV['sala']['c'], float); HR = np.array(CAV['sala']['r'], float); LAVA_Y = R['lava']
 CH = R['chimenea']
 RES = float(sys.argv[2]) if len(sys.argv) > 2 else 0.45
-LO = np.array([-114., -82., -248.]); HI = np.array([98., 30., 28.])
+LO = np.array([-158., -82., -248.]); HI = np.array([98., 30., 28.])
 N = np.ceil((HI-LO)/RES).astype(int)+1
 log('rejilla', N, round(N.prod()/1e6, 1), 'M')
 rng = np.random.default_rng(11)
@@ -270,10 +270,12 @@ em_rio = RIO[::10]+np.array([0, -.15, 0])
 log('luces: faroles', len(FAROLES), 'cristales', len(CRIS), 'lago', len(em_lago), 'charca', len(em_charca), 'río', len(em_rio))
 # lista general: posición, intensidad RGB (a 1 m), alcance, y si emite solo hacia arriba (superficies de lava)
 LUZ = []
-for p in em_lago: LUZ.append((p, LE*9.0*9.0*.30, 150, 1))
+for p in em_lago: LUZ.append((p, LE*9.0*9.0*.55, 150, 1))   # v53.23 · el núcleo de lava del lago ilumina más la gran sala (Josep 15-12: que se vea y emocione); antes .30
 for p in em_charca: LUZ.append((p, LE*6.0*6.0*.55, 70, 1))
 for p in em_casc: LUZ.append((p, LE*22, 60, 0))
 for p in em_rio: LUZ.append((p, LE*5.5, 20, 0))
+for i in range(40, NP_-60, 28):                                       # v53.24 · grietas de lava a pie de pared en galerías y gruta: brillo naranja por delante que rompe la oscuridad y la monotonía (jueces 15-12)
+    if ZONA[i] in (0, 2, 4): LUZ.append((P[i]+L[i]*(2.2 if (i//28) % 2 else -2.2)-U[i]*1.0, LE*7.0, 16, 0))
 for fa in FAROLES: LUZ.append((np.array(fa['p']), np.array([1.0, .60, .27])*13, 24, 0))
 for c in CRIS: LUZ.append((np.array(c['p'])+np.array(c['n'])*.45*c['t'], CCOL[c['c']]*(2.2*c['t']**1.7), 9+9*c['t'], 0))
 for bx in (-1.6, 0, 1.6):                                             # la luz del día que entra por la boca

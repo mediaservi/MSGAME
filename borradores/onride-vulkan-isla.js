@@ -31,6 +31,8 @@ void main(){vec3 c=cieloDe(normalize(vD))*(uExp/.42);gl_FragColor=vec4(pow(clamp
       /* la estación ocupa su sitio: nada plantado dentro de su huella */
       const EI = 12, EP = R.P[EI], EF = R.F[EI], ELx = -EF.z, ELz = EF.x, enEst = o => { const dx = o[0] - EP.x, dz = o[2] - EP.z, a = dx * EF.x + dz * EF.z, l = dx * ELx + dz * ELz; return Math.abs(a) < 21 && Math.abs(l) < 9.5; };
       ['palmeras', 'arboles', 'plantas', 'rocas', 'antorchas', 'tikis'].forEach(k => { I[k] = I[k].filter(o => !enEst(o)); });
+      /* v53.17 · la boca de salida del volcán queda despejada: una planta flotaba en el aire junto al túnel (Josep 15-12) */
+      { const SX = I.fin && I.fin.sale; if (SX) ['palmeras', 'arboles', 'plantas', 'rocas'].forEach(k => { I[k] = I[k].filter(o => Math.hypot(o[0] - SX[0], o[2] - SX[2]) > (k === 'plantas' ? 20 : 11)); }); }
       /* v43.1 · todo pisa el suelo que se ve: las alturas de isla.json salen del relieve fino y la malla del terreno está aligerada, así que tallas, antorchas, rocas o cabañas
          podían quedar medio palmo en el aire o hundidas. Se mide la malla (triángulos repartidos en una rejilla de 3 m) y cada cosa baja o sube a su sitio; las anchas, al punto más bajo de su base. */
       let altT = () => null;
