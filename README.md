@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.34 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.35 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.34)
-- HOLIDAY WORLD (BETA) · dragón de fin de año (v53.31–53.34 reunidas): 9 ciudades (Hong Kong a Barcelona), capa de color propia por ciudad, Cristo, torre del reloj de Madrid, puente y Ópera de Sídney, dragón más detallado, rótulo es/en/ca más alto y grande; el dragón se oculta al salir, la campana ya no se duplica y suena la música de fuegos.
+## Cambios de la versión actual (v53.35)
+- HOLIDAY WORLD (BETA) · dragón de fin de año (v53.31–53.35 reunidas): 9 ciudades (Hong Kong a Barcelona), capa de color propia por ciudad, Cristo, torre del reloj de Madrid, puente y Ópera de Sídney, dragón más detallado, rótulo es/en/ca más alto y grande; el dragón se oculta al salir, la campana ya no se duplica y suena la música de fuegos.
+- MEVILAND (BETA): piezas fijas fundidas en la plaza y el desfile, niebla del damero en las salas del Absurdo.
 - VULKAN (BETA): domo de magma más grande (r14) con perfil irregular, costra oscura y fragmentos que rompen la silueta (9 m del borde de la vía); botes y pulso final del descarrila sin cúspides y suavizados en gafas/confort; vibración del descarrila a menor frecuencia y componente de 10 Hz reducida en suave; constantes `SOFTK`/`MIRA`.
 
 ## (v53.32)

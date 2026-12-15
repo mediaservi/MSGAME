@@ -454,6 +454,7 @@ function patioCastillo(o) {
     /* la luz cálida de la fiesta: antorchas y faroles iluminan el patio */
     [[-9, 4.5, -2, 2.2, 26], [9, 4.5, -2, 2.2, 26], [0, 6, -8, 1.6, 24]].forEach(([x, y, z, i2, d]) => { if (LITE && x > 0) return; const pl = new T.PointLight('#ffb468', i2, d, 1.6); pl.position.set(x, y, z); g.add(pl); }); g.add(new T.HemisphereLight('#c8a8ff', '#5a3a30', .45));
     if (o.f) o.f(g);
+    fusionaEstatico(g);
   });
 }
 /* v18.50 · tras el portón de la plaza: la plaza interior del castillo, con la fachada de la sala gótica y el balcón de los reyes.

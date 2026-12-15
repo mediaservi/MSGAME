@@ -463,7 +463,7 @@ function ambiente(g, tierra, o) {
     cielo(g, [[0, '#10306e'], [.22, '#16639a'], [.38, '#27a59a'], [.46, '#e8b043'], [.5, '#ff8455'], [.56, '#b8457a'], [1, '#5a2060']]);
     luces(g, { cielo: '#7ad0d8', suelo: '#8a3a78', sol: '#ffb86a', si: 1.85, hi: .95, amb: '#ffd0a0', ai: .2, env: 'absurdo2', dx: -9, dy: 7, dz: -3 });
     solBajo(g, -46, 7, -150, '#ff9a4a', 8);
-    suelo(g, txSuelo('absurdo'), 70, '#c4bab6'); ESC.fog = new T.Fog('#d98562', 38, 125);
+    suelo(g, txSuelo('absurdo'), 70, '#c4bab6'); ESC.fog = new T.Fog('#d98562', 24, 80);
     flotantes(g, LITE ? 8 : 18, ['#e0409f', '#e8b22a', '#2f78e0', '#2fb85a', '#f07a2c'], 18);
   } else if (tierra === 'golosinas') {   /* atardecer de fresa y naranja */
     cielo(g, [[0, '#5a2f8f'], [.2, '#a8479c'], [.36, '#e85f8f'], [.45, '#ff8f6f'], [.5, '#ffc070'], [.56, '#d0707a'], [1, '#7a3a5a']]);
@@ -730,6 +730,28 @@ function puertaGrande() {
   G.userData.abre = 0; anim(dt => { const v = lerp(-hojas[0].rotation.y, G.userData.abre * 1.3, Math.min(1, dt * 1.6)); hojas[0].rotation.y = -v; hojas[1].rotation.y = v; }); G.userData.al = al; G.userData.an = an; return G;
 }
 
+/* v53.19 · rendimiento: las piezas fijas de la escena que comparten material se funden en una sola malla (la plaza pasa de unas 650 llamadas de dibujo a muchas menos).
+   Solo se funde lo que no se mueve entre dos fotogramas separados, no es seleccionable (sin userData en sí ni en sus padres), no es piel ni sprite. */
+function fusionaEstatico(g) {
+  const cand = () => { const L = []; g.updateMatrixWorld(true); g.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || !o.visible || Array.isArray(o.material) || !o.geometry || !o.geometry.attributes.position || !o.geometry.attributes.normal) return; if (o.material.transparent && o.material.depthWrite === false) return; let a = o; while (a && a !== g) { if (a.userData && Object.keys(a.userData).filter(k => k !== 'mod' && k !== 'x' && k !== 'name').length) return; if (!a.visible) return; a = a.parent; } L.push(o); }); return L; };
+  setTimeout(() => {
+    if (MU.g !== g) return; const A = cand(), snap = new Map(A.map(o => [o, o.matrixWorld.elements.slice()]));
+    setTimeout(() => {
+      if (MU.g !== g) return; g.updateMatrixWorld(true); const grupos = new Map(); let n0 = 0;
+      A.forEach(o => { if (!o.parent) return; const e = o.matrixWorld.elements, s0 = snap.get(o); for (let i = 0; i < 16; i++) if (Math.abs(e[i] - s0[i]) > 1e-5) return; const k = o.material.uuid + '|' + (o.geometry.attributes.uv ? 1 : 0) + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + '|' + o.renderOrder; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(o); });
+      const inv = new T.Matrix4().copy(g.matrixWorld).invert(), M = new T.Matrix4(), NM = new T.Matrix3(), v = new T.Vector3();
+      grupos.forEach(L => { if (L.length < 3) return; let nv = 0, ni = 0; L.forEach(o => { nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count; }); if (nv > 4000000) return;
+        const uv = !!L[0].geometry.attributes.uv, P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), U = uv ? new Float32Array(nv * 2) : null, I = new Uint32Array(ni); let vo = 0, io = 0;
+        L.forEach(o => { const ge = o.geometry, pa = ge.attributes.position, na = ge.attributes.normal, ua = ge.attributes.uv; M.multiplyMatrices(inv, o.matrixWorld); NM.getNormalMatrix(M);
+          for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(M); P[(vo + i) * 3] = v.x; P[(vo + i) * 3 + 1] = v.y; P[(vo + i) * 3 + 2] = v.z; v.fromBufferAttribute(na, i).applyMatrix3(NM).normalize(); N[(vo + i) * 3] = v.x; N[(vo + i) * 3 + 1] = v.y; N[(vo + i) * 3 + 2] = v.z; if (U) { U[(vo + i) * 2] = ua ? ua.getX(i) : 0; U[(vo + i) * 2 + 1] = ua ? ua.getY(i) : 0; } }
+          if (ge.index) for (let i = 0; i < ge.index.count; i++) I[io++] = ge.index.getX(i) + vo; else for (let i = 0; i < pa.count; i++) I[io++] = vo + i; vo += pa.count; });
+        const G = new T.BufferGeometry(); G.setAttribute('position', new T.BufferAttribute(P, 3)); G.setAttribute('normal', new T.BufferAttribute(N, 3)); if (U) G.setAttribute('uv', new T.BufferAttribute(U, 2)); G.setIndex(new T.BufferAttribute(I, 1)); G.computeBoundingSphere();
+        const m = new T.Mesh(G, L[0].material); m.castShadow = L[0].castShadow; m.receiveShadow = L[0].receiveShadow; m.renderOrder = L[0].renderOrder; g.add(m); n0 += L.length;
+        L.forEach(o => { o.parent.remove(o); if (o.geometry && !o.geometry.userData.mod) o.geometry.dispose(); }); });
+      MU.fusion = n0;
+    }, 900);
+  }, 1600);
+}
 function plaza(op) {
   op = op || {};
   nuevaEscena(g => {
@@ -773,6 +795,7 @@ function plaza(op) {
     if (MU.hora < .9) { bandada(g, 7, 30, -90); bandada(g, 5, 38, -120); }
     ardilla(g, [-9, 9, -8, 3.5]); if (window.paseantes && !op.sinGente) { paseantes(g); guardia(g, PZ); }
     if (window.montsoriu) montsoriu(g, { x: 0, y: -5, z: PZ - 100, s: 1.9, fz: .6, arboles: LITE ? 60 : 150 });   /* tras el portón, el Castillo de las Estrellas en su cerro */
+    fusionaEstatico(g);
   });
 }
 function llenaSlot(i, ya) {

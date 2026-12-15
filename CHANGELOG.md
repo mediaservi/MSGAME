@@ -1,7 +1,10 @@
 # MSGAME · historial de cambios
 
+## v53.35
+- HOLIDAY WORLD (BETA) · dragón de fin de año (v53.31–53.35 reunidas): 9 ciudades (Hong Kong a Barcelona), capa de color propia por ciudad, Cristo, torre del reloj de Madrid, puente y Ópera de Sídney, dragón más detallado, rótulo es/en/ca más alto y grande; el dragón se oculta al salir, la campana ya no se duplica y suena la música de fuegos.
+
 ## v53.34
-- HOLIDAY WORLD (BETA) · dragón de fin de año (v53.31–53.34 reunidas): 9 ciudades (Hong Kong a Barcelona), capa de color propia por ciudad, Cristo, torre del reloj de Madrid, puente y Ópera de Sídney, dragón más detallado, rótulo es/en/ca más alto y grande; el dragón se oculta al salir, la campana ya no se duplica y suena la música de fuegos.
+- MEVILAND (BETA): las piezas fijas de la plaza y del patio del desfile que comparten material se funden en una sola malla (menos llamadas de dibujo, imagen idéntica), niebla más cercana en las salas del Absurdo para que el damero deje de repetirse hasta el horizonte y aviso de la mitad de Mevi que no se pierde.
 
 ## v53.33
 - VULKAN (BETA) · último parche hacia el 90: domo de magma r14 irregular con costra y fragmentos; `botes` con sin² (sin cúspides) y suavizado; pulso final del descarrila ×.5 en suave y ancho; descarrila a 1,1 rad/m y componente de alta frecuencia ×.15 en suave; `MIRA` agrupa el tramo de la mirada. Medición (jueces R5, diferencias a 0,1–0,2 s): salto con suave ≈1,0–1,25 g, lateral del descarrila 0,7–0,9 g; picos residuales sin medir con gafas.
