@@ -47,3 +47,6 @@ Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y amb
 
 ## Modo confort y viñeta (v53.27-28)
 `?confort=1` (o prefers-reduced-motion) activa el modo confort; `?confort=0` lo apaga. Constantes: `SUSP` (baches), `CONF` (×.5 baches, ×.6 cabeceo/balanceo, viñeta base .4), viñeta base .12 en gafas + curvas/salto/sacudidas. La viñeta es una esfera negra que sigue la cabeza (op.cam) y se libera en quita().
+
+## v53.29
+`SOFT` (gafas o confort) suaviza el descarrilamiento (rampa 26 % del evento) y el salto (×.55). Mirada al núcleo de lava: `cab -= …` en s 645–715 de donde(). `VIN` agrupa las constantes de la viñeta.
