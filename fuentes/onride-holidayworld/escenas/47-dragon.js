@@ -70,7 +70,7 @@
       k.ncono(-30, 0, -150, 150, 110, 0x16302a, 14);   /* el Pico, detrás */
       k.caja(0, 0, 0, 26, 205, 26, 0x2e3a5c); k.caja(0, 205, 0, 18, 24, 18, 0x2e3a5c); k.caja(0, 229, 0, 10, 14, 10, 0x2e3a5c); k.ncil(0, 243, 0, .5, .5, 30, 0xff3344, 6);   /* IFC */
       [[-84, -92, 140], [-78, -100, 112], [-90, -102, 90], [-70, -86, 70]].forEach(p => k.ncil(p[0], 0, p[1], 6, 6, p[2], 0x6f8ab0, 3));   /* Banco de China, prismas */
-      [[0x28f0ff, -.5, .3], [0xff40d0, -.2, -.2], [0x60ff70, .15, .25], [0xffe040, .45, -.3], [0x28f0ff, .8, .1]].forEach((b, i) => k.nc(-10 + i * 12, 150, 20, 2.4, 190, 2.4, b[0], 0, b[1] * .9 + (i % 2 ? -.1 : .1)));   /* haces de luz de la bahía */
+      [[0x28f0ff, -.5, .3], [0xff40d0, -.2, -.2], [0x60ff70, .15, .25], [0xffe040, .45, -.3], [0x28f0ff, .8, .1]].forEach((b, i) => k.nc(-10 + i * 12, 150, 20, 4, 220, 4, b[0], 0, b[1] * .9 + (i % 2 ? -.1 : .1)));   /* haces de luz de la bahía */
       k.caja(46, 0, -10, 22, 150, 22, 0x2a3556); k.ncil(46, 150, -10, 6, 10, 40, 0xff44aa, 6); k.ncil(46, 190, -10, .5, .5, 30, 0xffffff, 5);   /* Central Plaza con su mástil de neón */
       const r = semilla(33); for (let i = 0; i < 6; i++) { const x = r(-90, 90), zz = r(75, 190); k.nc(x, .4, zz, 14, 3, 6, 0x6a1814); k.nc(x - 2, 3, zz, 1.2, 14, 8, 0x8a1a14, 0, .06); k.nc(x + 3, 3, zz, 1.2, 11, 7, 0x9a3418, 0, -.06); }   /* juncos con velas rojas */
       return {}; });
@@ -100,7 +100,7 @@
       return { h: y + 46 }; });
     /* ======================= 5 · MADRID: Puerta del Sol, el reloj de Gobernación y las uvas ======================= */
     ciudad(CIU[4], 25, 250, null, (x, w, h, r) => { x.fillStyle = 'rgba(255,230,170,.9)'; for (let i = 0; i < 900; i++) { const a = r(0, TAU), d = r(0, 120); x.fillRect(w / 2 + Math.cos(a) * d * 1.3, h / 2 + 20 + Math.sin(a) * d, 2, 2); } }, k => {
-      horizonte(k, 60, 70, 220, 60, 7); k.cx += 150; k.cz += 50; k.caja(0, 0, -70, 100, 28, 36, 0x7a3a2a); k.nc(0, 0, -52, 100, 26, 2, 0xe8b878);   /* Real Casa de Correos, fachada iluminada */
+      k.cx += 150; k.cz += 50; horizonte(k, 60, 70, 220, 60, 7); k.caja(0, 0, -70, 100, 28, 36, 0x7a3a2a); k.nc(0, 0, -52, 100, 26, 2, 0xe8b878);   /* Real Casa de Correos, fachada iluminada */
       k.caja(0, 28, -70, 18, 52, 18, 0x8a4a38); k.nc(0, 58, -60.6, 14, 14, 1, 0xfff0c8); k.nc(0, 58, -79.4, 14, 14, 1, 0xfff0c8); k.nc(-9.6, 58, -70, 1, 14, 14, 0xfff0c8); k.nc(9.6, 58, -70, 1, 14, 14, 0xfff0c8); k.ncono(0, 80, -70, 13, 26, 0x3a3a46, 8); k.caja(-70, 0, -20, 24, 36, 24, 0xd8d0c0); k.ncono(-70, 36, -20, 13, 14, 0x2a8a7a, 10); k.nesf(-70, 52, -20, 2, 0xffd060); k.nesf(0, 50, -70, 2, 0xffd060);   /* torre del reloj con las uvas */
       for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) k.nc(-46 + i * 8.4, 4 + j * 11, -51.7, 4.4, 7, .6, 0x6a4020);   /* ventanas de la Casa de Correos */
       [-40, 40].forEach(x => { k.caja(x, 0, 30, 30, 34, 22, 0x4a3a34); k.nc(x, 0, 18.5, 30, 30, 1.5, 0xd8a86a); });
@@ -168,22 +168,23 @@
     const lFon = luz(z, CIU[8].x + 110, 8, CIU[8].z + 54, 0x6090ff, 1.8, 60), lHead = luz(z, 0, 0, 0, 0xffa050, 1.4, 24), lBody = luz(z, 0, 0, 0, 0xff5030, 1.0, 16);
     const ps = Array.from({ length: NS }, () => V3(0, 0, 0)), hist = [], M4 = new T.Matrix4(), Vf = V3(0, 0, 0), Vs = V3(0, 0, 0), Vu = V3(0, 0, 0), UP = V3(0, 1, 0), Q = new T.Quaternion(), Sc = V3(1, 1, 1), Pq = V3(0, 0, 0), hd = V3(0, 0, 0), swoop = [], SWC = new T.CatmullRomCurve3([V3(0, 0, 0), V3(1, 0, 0), V3(2, 0, 0), V3(3, 0, 0), V3(4, 0, 0), V3(5, 0, 0), V3(6, 0, 0)]), A1 = V3(0, 0, 0), A2 = V3(0, 0, 0), A3 = V3(0, 0, 0), A4 = V3(0, 0, 0);
     let ini = false, sw0 = 0;
-    const empuja = p => { const n = hist.length; if (n && hist[n - 1].distanceToSquared(p) <= .09) hist[n - 1].copy(p); else { hist.push(p.clone()); if (hist.length > 1100) hist.shift(); } };
+    const empuja = p => { const n = hist.length; if (n && hist[n - 1].distanceToSquared(p) <= .09) hist[n - 1].copy(p); else { hist.push(p.clone()); if (hist.length > 1200) hist.splice(0, 100); } };
     const arranca = () => { ini = true; hist.length = 0; const pA = ruta.punto(uDe(TA), V3()), tA = ruta.tangente(uDe(TA), V3()), fd = V3(tA.x, 0, tA.z).normalize(), dr = V3(-fd.z, 0, fd.x), kk = (v, a, b, c) => pA.clone().addScaledVector(fd, a).addScaledVector(dr, b).add(V3(0, c, 0));
       const K = [kk(0, 320, 90, 28), kk(0, 120, 46, 15), kk(0, 4, -30, 2), kk(0, -80, -62, 8), kk(0, -120, -10, 1), kk(0, -62, 0, -3.3), kk(0, ADV, 0, -3.3)]; K.forEach((p, i) => SWC.points[i].copy(p)); SWC.updateArcLengths();
       for (let d = 110; d >= 0; d -= .6) hist.push(K[0].clone().addScaledVector(fd, d)); };   /* el cuerpo ya viene detrás de la cabeza */
     const cabezaEn = (t, o) => { const wS = 1 - Math.pow(1 - cl(t / TA, 0, 1), 3); SWC.getPointAt(wS, Pq); const u = uDe(t); ruta.punto(u + ADV / LONG, o); o.y -= 3.35; const k = ss(TA - 1.6, TA + 2.2, t); return o.lerpVectors(Pq, o, k); };
+    const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();   /* movimiento reducido: el cuerpo ondula menos */
     const anim = (t, dv) => { const f = FASE.t; if (!ini) arranca(); cabezaEn(f, hd); empuja(hd);
       /* se reparte el cuerpo por el rastro */
       const last = hist.length - 1; ps[0].copy(hist[last]); let kk = 1, d0 = 0; for (let i = last; i > 0 && kk < NS; i--) { const a = hist[i], b = hist[i - 1], d = a.distanceTo(b); while (kk < NS && d0 + d >= kk * SP) { ps[kk].lerpVectors(a, b, (kk * SP - d0) / d); kk++; } d0 += d; } for (; kk < NS; kk++) ps[kk].copy(ps[kk - 1]);
-      const w0 = t * 3.2; for (let k = 0; k < NS; k++) { const kp = ps[Math.max(0, k - 1)], kn = ps[Math.min(NS - 1, k + 1)]; Vf.subVectors(kp, kn).normalize(); if (Vf.lengthSq() < .01) Vf.set(1, 0, 0); Vs.crossVectors(UP, Vf).normalize(); Vu.crossVectors(Vf, Vs); const am = 3.6 * ss(0, 6, Math.abs(k - KR)) * (k < KR ? .6 : 1), lat = Math.sin(w0 - k * .42) * am, alt = Math.sin(w0 * .8 - k * .33 + 1) * am * .45; Pq.copy(ps[k]).addScaledVector(Vs, lat).addScaledVector(Vu, alt); if (k === 0) { hd.copy(Pq); }
+      const w0 = t * 3.2; for (let k = 0; k < NS; k++) { const kp = ps[Math.max(0, k - 1)], kn = ps[Math.min(NS - 1, k + 1)]; Vf.subVectors(kp, kn).normalize(); if (Vf.lengthSq() < .01) Vf.set(1, 0, 0); Vs.crossVectors(UP, Vf).normalize(); Vu.crossVectors(Vf, Vs); const am = (RM ? 1.1 : 3.6) * ss(0, 6, Math.abs(k - KR)) * (k < KR ? .6 : 1), lat = Math.sin(w0 - k * .42) * am, alt = Math.sin(w0 * .8 - k * .33 + 1) * am * .45; Pq.copy(ps[k]).addScaledVector(Vs, lat).addScaledVector(Vu, alt); if (k === 0) { hd.copy(Pq); }
         const r = radio(k); M4.makeBasis(A1.copy(Vs).multiplyScalar(r), A2.copy(Vu).multiplyScalar(r * .94), A3.copy(Vf).multiplyScalar(SP * 1.3)); M4.setPosition(Pq); cuerpo.setMatrixAt(k, M4);
         M4.makeBasis(A1.copy(Vs).multiplyScalar(r * .32), A2.copy(Vu).multiplyScalar(r * (k % 2 ? .7 : .55)), A3.copy(Vf).multiplyScalar(r * .32)); M4.setPosition(A4.set(Pq.x + Vu.x * r * .98, Pq.y + Vu.y * r * .98, Pq.z + Vu.z * r * .98)); puas.setMatrixAt(k, M4);
         M4.makeBasis(A1.copy(Vs).multiplyScalar(r * .7), A2.copy(Vu).multiplyScalar(r * .5), A3.copy(Vf).multiplyScalar(SP * .95)); M4.setPosition(A4.set(Pq.x - Vu.x * r * .62, Pq.y - Vu.y * r * .62, Pq.z - Vu.z * r * .62)); vientre.setMatrixAt(k, M4);
         if (k === 0) { Vf.subVectors(ps[0], ps[2]).normalize(); } }
       [cuerpo, puas, vientre].forEach(m => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
       /* cabeza: delante, mirando a donde vuela */
-      Vf.subVectors(ps[0], ps[3]).normalize(); Vs.crossVectors(UP, Vf).normalize(); Vu.crossVectors(Vf, Vs); M4.makeBasis(Vs, Vu, Vf); cabeza.quaternion.setFromRotationMatrix(M4); cabeza.position.copy(ps[0]).addScaledVector(Vf, 1.3); const bb = Math.sin(t * 2.4); bigote.forEach((g, i) => { g.rotation.y = bb * .2 * (i ? 1 : -1); g.rotation.z = Math.sin(t * 3 + i) * .12; });
+      Vf.subVectors(ps[0], ps[3]).normalize(); Vs.crossVectors(UP, Vf).normalize(); Vu.crossVectors(Vf, Vs); M4.makeBasis(Vs, Vu, Vf); cabeza.quaternion.setFromRotationMatrix(M4); cabeza.scale.setScalar(1.4); cabeza.position.copy(ps[0]).addScaledVector(Vf, 1.3); const bb = Math.sin(t * 2.4); bigote.forEach((g, i) => { g.rotation.y = bb * .2 * (i ? 1 : -1); g.rotation.z = Math.sin(t * 3 + i) * .12; });
       perla.position.copy(cabeza.position).addScaledVector(Vf, 9 + Math.sin(t * 1.7) * .6).addScaledVector(Vu, 2.2); aura.position.copy(perla.position); lHead.p.copy(perla.position); lBody.p.set(FASE.x, FASE.y + 1.45 - 2, FASE.z); };
     /* ====================================== EVENTOS, LUCES Y SONIDO POR CIUDAD ====================================== */
     const PAL = [[1, .3, .25], [1, .75, .2], [.35, 1, .45], [.35, .7, 1], [1, .4, .85], [1, 1, .9], [.7, .45, 1]], PALCIU = { hk: [[1, .2, .15], [1, .8, .2]], sy: [[1, 1, 1], [1, .85, .4]], tk: [[1, .3, .6], [.4, .9, 1], [1, .9, .4]], db: [[.6, .85, 1], [1, 1, 1], [1, .8, .4]], md: [[1, .8, .3], [1, .35, .25]], ld: [[.4, .6, 1], [1, 1, 1], [1, .35, .35]], rj: [[1, 1, 1], [.3, 1, .5], [1, .9, .2]], ny: PAL, bc: PAL };
@@ -200,7 +201,7 @@
       const f = FASE.t; anim(t, dv); rot.m.visible = true; for (let i = 0; i < MESHES.length; i++) { const m = MESHES[i], v = FASE.x > m.c.x - 310 && FASE.x < m.c.x + 270; if (m.g.visible !== v) m.g.visible = v; } { const vv = (i, a2, b2) => FASE.x > CIU[i].x - a2 && FASE.x < CIU[i].x + b2; if (OJO.g) OJO.g.visible = vv(5, 310, 270); NORIA.visible = vv(8, 310, 270); }
       const u = FASE.u === undefined ? 0 : FASE.u, ci = FASE.ciu || 0, c = CIU[ci], dC = Math.abs(u - uc[ci]) * LONG;
       if (ci !== ciA) { ciA = ci; tCamp = 0; nCamp = 0; tBola = 0; if (SN()) { SN().fx('gentio', 0, .35); SN().fx('ooh', 0, .3); } }
-      pintaRot(c, ss(0, 1.2, dC < 260 ? 1 : 0) * (f < 3 ? ss(1, 3, f) : 1));
+      pintaRot(c, (1 - ss(200, 260, dC)) * (f < 3 ? ss(1, 3, f) : 1));
       if (OJO.g) OJO.g.rotation.z = t * .05; NORIA.rotation.z = -t * .06;
       if (!corre) return;
       const pos = V3(FASE.x, FASE.y, FASE.z), fin = ss(DUR - 22, DUR - 4, f), aprox = f < TA ? .25 : 1;
