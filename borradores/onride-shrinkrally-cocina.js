@@ -87,7 +87,12 @@
       ca.lookAt(q0.x, 40, q0.z); ca.rotateY(Math.PI); cola.rotation.x = Math.sin(t * 1.6) * .35; cola.rotation.z = Math.sin(t * 1.1) * .15;
       mosca.position.set(BOL.x + 120 + Math.sin(t * 1.3) * 22, 14 + Math.sin(t * 2.1) * 4, 20 + Math.cos(t * 1.7) * 18); mosca.rotation.y = t * 2.2; };
     Z.quita = () => {};
+    /* la vuelta a la estación: el embudo te escupe a la encimera y el camión rueda despacio hasta el andén (mismo mundo, mismo suelo) */
+    Z.vuelta = X2 => { const R2 = X2.R, P2 = X2.util.portal(X2, [1, .5, .1], [1, .9, .4]); P2.position.copy(R2.en(0, 0, X2.CFG.ojo)).addScaledVector(R2.F[0], -6); P2.lookAt(P2.position.clone().add(R2.F[0])); W.add(P2);
+      W.add(MC.rallyDefs.camino(X2, R2, [[0, R2.N * R2.ds]], { ancho: 2.3 }));
+      return { obstaculos: [], quita() {}, avanza(dt, tR, tl, est, o, corre, q0) { P2.userData.avanza(tR); Z.avanza(dt, tR, tl, est, o, corre, q0); } }; };
     return Z; };
+  MC.vuelta = { zona: 'cocina', de: 0, ruta: [[-170, 0, 76], [-140, 0, 54], [-108, 0, 34], [-74, 0, 18], [-40, 0, 7], [-14, 0, 1.2], [0, 0, 0]], salto: [], op: { energia: true, v0: 8, vmin: 2.5, vmax: 10, roz: .02, final: true, cola: 6 } };
 
   MC.rallyDefs.defs = [MC.rutas.cocina];
   if (/[?&]rally=pista/.test(location.search)) MC.rallyDefs.defs = [MC.rutas.pista];

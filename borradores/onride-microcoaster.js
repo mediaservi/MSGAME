@@ -144,7 +144,7 @@
     /* los tramos: cada zona en su grupo, separado de las demás (solo se ve la del tramo en curso); la vuelta a la estación reutiliza el mundo del desayuno */
     const MC = ORMUNDOS.microcoaster, RALLY = MC.rally || null, DEFS = RALLY ? RALLY.defs.slice() : [DESAYUNO].concat(MC.orden.map(id => MC.rutas[id]).filter(d => d && MC.zonas[d.zona]));
     if (RALLY) CFG.ojo = RALLY.ojo || CFG.ojo;   /* el camión va más alto: ojos a 2,1 m del camino */
-    if (!RALLY && DEFS.length > 1 && MC.vuelta) DEFS.push(MC.vuelta);   /* v52.2 · modo SHRINK RALLY: la lista de tramos la da MC.rally (onride-shrinkrally.js) */   /* sin más zonas, el viaje acaba en el portal como en la v51.0 */
+    if (DEFS.length > 1 && MC.vuelta) DEFS.push(MC.vuelta);   /* v52.2 · modo SHRINK RALLY: la lista de tramos la da MC.rally (onride-shrinkrally.js) */   /* sin más zonas, el viaje acaba en el portal como en la v51.0 */
     /* modelos GLB para las zonas (CC0), cargados una vez por montaje: glb(url) → promesa de { nombre: malla } */
     const GLBS = {}, libGLB = () => { const carga = (src, ya) => ya() ? Promise.resolve() : new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = raiz + src; sc.onload = ok; sc.onerror = () => ko(new Error(src)); document.head.appendChild(sc); });
       return carga('lib/meshopt.js', () => window.MeshoptDecoder).catch(() => {}).then(() => carga('lib/gltf.js', () => T.GLTFLoader)); };

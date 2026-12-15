@@ -5,8 +5,9 @@
   'use strict';
   if (!window.ORMUNDOS || !ORMUNDOS.microcoaster || !ORMUNDOS.microcoaster.rallyDefs) return;
   const MC = ORMUNDOS.microcoaster, TAU = Math.PI * 2, ZANJA = { x0: 332, x1: 408 };
-  const RUTA = [[0, 0, 0], [40, 0, 0], [80, 0, 18], [120, 0, 30], [160, 0, 10], [200, 0, -20], [240, 0, -30], [280, 0, -5], [326, 0, 0], [ZANJA.x0 + 6, 0, 0], [ZANJA.x1 - 6, 0, 0], [ZANJA.x1 + 20, 0, 0], [470, 0, 25], [520, 0, 40], [566, 0, 12], [610, 0, 0], [660, 0, 0]];
-  MC.rutas.jardin = { zona: 'jardin', ruta: RUTA, salto: [], pos: [12000, 0, 0], op: { energia: true, v0: 9, vmin: 9, vmax: 16, roz: .008, espera: 0, final: true, cola: 1.5, velo: true } };
+  const RUTA = [[0, 0, 0], [40, 0, 0], [80, 0, 18], [120, 0, 30], [160, 0, 10], [200, 0, -20], [240, 0, -30], [280, 0, -5], [326, 0, 0], [ZANJA.x0 + 6, 0, 0], [ZANJA.x1 - 6, 0, 0], [ZANJA.x1 + 20, 0, 0], [470, 0, 25], [520, 0, 40], [566, 0, 12], [610, 0, 0], [650, 0, 0], [690, 3, 0], [722, 9.5, 0]];
+  const SALTO = [[731, 10, 0], [741, 9.4, 0], [752, 6.6, 0], [762, 0, 0], [771, -9, 0], [778, -21, 0], [783, -34, 0]];   /* despegue de la rampa, cámara lenta arriba y caída al embudo */
+  MC.rutas.jardin = { zona: 'jardin', ruta: RUTA, salto: SALTO, pos: [12000, 0, 0], op: { energia: true, v0: 9, vmin: 9, vmax: 16, roz: .008, espera: 0, portalY: -32, velo: true } };
 
   MC.zonas.jardin = function (X) {
     const { T, K, W, R, std, tira, lienzo, semilla, S, ss } = X, rnd = semilla(58), Z = { obstaculos: [], escala: 1 };
@@ -27,7 +28,7 @@
     caja(.5, 9, 900, ZANJA.x0 - .25, -9, 0, mat(0x4a3220, 1)); caja(.5, 9, 900, ZANJA.x1 + .25, -9, 0, mat(0x4a3220, 1));
     /* el camino (menos la zanja) y el mango de la cuchara de madera que la cruza */
     const sDeX = x => { for (let i = 0; i < R.N; i++) if (R.P[i].x >= x) return i * R.ds; return R.N * R.ds; }, s0 = sDeX(ZANJA.x0), s1 = sDeX(ZANJA.x1);
-    W.add(MC.rallyDefs.camino(X, R, [[0, s0 - .6], [s1 + .6, R.N * R.ds]], { ancho: 2.3 }));
+    W.add(MC.rallyDefs.camino(X, R, [[0, s0 - .6], [s1 + .6, R.sBorde]], { ancho: 2.3 }));
     const mad = mat(0xb98650, .65, .4); caja(ZANJA.x1 - ZANJA.x0 + 10, .7, 5.4, (ZANJA.x0 + ZANJA.x1) / 2, -.7, 0, mad);
     for (let x = ZANJA.x0 - 4; x < ZANJA.x1 + 4; x += 6) caja(.18, .08, 5.4, x, .01, 0, mat(0x8a5f33, .7));        /* vetas */
     const cu = add(new T.SphereGeometry(7, 20, 12), mad, ZANJA.x0 - 16, .5, 15); cu.scale.set(1.2, .25, .8);        /* el cuenco de la cuchara se ve antes de cruzar */
@@ -49,9 +50,14 @@
       for (let k = 0; k < 5; k++) { const p = new T.Mesh(new T.SphereGeometry(.22, 6, 5), neg); p.position.set((rnd() - .5) * 1.6, .9 + rnd() * .2, (rnd() - .5) * 1.6); g.add(p); } W.add(g); maris.push({ g, s, lat, v: .5 + rnd() * 1.2 }); }
     const lomb = mat(0xe8a0a0, .5, .4), lombs = [];
     for (let i = 0; i < 6; i++) { const s = 90 + i * 85 + rnd() * 25, lat = (i % 2 ? -1 : 1) * (5.2 + rnd() * 2.5), seg = []; for (let k = 0; k < 7; k++) { const m = new T.Mesh(new T.SphereGeometry(1.1 - k * .06, 10, 8), lomb); m.castShadow = true; W.add(m); seg.push(m); } lombs.push({ seg, s, lat }); }
+    /* el embudo naranja gigante: te encesta y te escupe a la cocina */
+    const emb = new T.Mesh(new T.CylinderGeometry(30, 6, 34, 40, 1, true), new T.MeshStandardMaterial({ color: K(0xff7a14), roughness: .35, side: T.DoubleSide, envMapIntensity: .5 })); emb.position.set(783, -22, 0); emb.castShadow = emb.receiveShadow = true; W.add(emb);
+    const bor = new T.Mesh(new T.TorusGeometry(30, 1.4, 10, 48), new T.MeshStandardMaterial({ color: K(0xffb347), roughness: .3 })); bor.rotation.x = Math.PI / 2; bor.position.set(783, -5, 0); W.add(bor);
+    const pot2 = new T.Mesh(new T.CylinderGeometry(13, 10, 16, 24), terr); [-1, 1].forEach(l => { const q = pot2.clone(); q.position.set(742, 8, l * 17); q.castShadow = true; W.add(q); });                      /* los dos tiestos del hueco */
+    const PT = X.util.portal(X, [1, .5, .1], [1, .9, .4]); PT.position.copy(R.en(R.sPortal, 0, X.CFG.ojo)); PT.lookAt(R.en(R.sPortal + 1, 0, X.CFG.ojo)); W.add(PT);
     X.util.funde(T, E);
     /* ---------- animación ---------- */
-    Z.avanza = (dt, tR, tl, est, o, corre, q0) => { const s = est.s;
+    Z.avanza = (dt, tR, tl, est, o, corre, q0) => { const s = est.s; PT.userData.avanza(tR);
       if (X.sombras && sol.castShadow) { sol.position.set(q0.x - 90, 160, q0.z + 70); sol.target.position.set(q0.x, 0, q0.z); sol.target.updateMatrixWorld(); }
       gotas.forEach((g, i) => { const k = ((tR * 1.1 + i / gotas.length) % 1); g.position.set(rx - 12 + (k * 2 - 1) * .7, 9 * (1 - k * k) + .3, rz + Math.sin(i * 2.3) * 1.2); });
       maris.forEach(m => { const sm = Math.min(m.s + m.v * tR * .4, R.N * R.ds - 2), p = R.en(sm, m.lat, 0), q = R.en(sm + 1, m.lat, 0); m.g.position.set(p.x, .1, p.z); m.g.rotation.y = Math.atan2(-(q.z - p.z), q.x - p.x); });
