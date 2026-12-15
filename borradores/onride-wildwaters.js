@@ -648,7 +648,7 @@ col*=mix(.08,1.,uDiaP);col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),a);
     const W = new T.Group(); W.matrixAutoUpdate = false; W.visible = false; S.add(W);   /* el mundo */
     const C = new T.Group(); C.visible = false; S.add(C);                                /* la barca, Mevi y lo que viaja contigo */
     const R = recorrido(T), CAMPO = campo(R), sK = R.sK, tK = R.tK, DUR = R.dur;
-    let fin = false, listo = false, pausa = true, tt = 0, acabado = false, yaw = 0, MV = null, MS = null, VEH = null, CAD = null, GAN = null, dCad = 0, tCad = 0, OX = .27, SN = null, tReloj = 0, ESC = null, cuenta = 4, cuadro = 0;
+    let FUS = null, fin = false, listo = false, pausa = true, tt = 0, acabado = false, yaw = 0, MV = null, MS = null, VEH = null, CAD = null, GAN = null, dCad = 0, tCad = 0, OX = .27, SN = null, tReloj = 0, ESC = null, cuenta = 4, cuadro = 0;
     const fondoAntes = S.background, nieblaAntes = S.fog; S.background = new T.Color(0x000000);
 
     /* --- uniformes comunes --- */
@@ -1089,6 +1089,32 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
       W.updateMatrixWorld(true); W.traverse(o => { if (o.frustumCulled || !o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(o.material) || !o.geometry || !o.geometry.attributes.position) return; const m = o.material, df = m.defines || {};
         if (!m.isShaderMaterial || (m.vertexShader !== OBJ_V && m.vertexShader !== FOL_V) || df.ONDA || df.RIO || df.ADITIVA || o.renderOrder > 1) return; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingSphere || g.boundingSphere.radius > 250) return;
         if (!g.userData.recortado) { g.boundingSphere.radius += 4; g.userData.recortado = 1; } o.frustumCulled = true; });
+      /* v53.21 · pasada 12 · MENOS LLAMADAS: dentro de cada grupo del decorado, las mallas sueltas que comparten material (sombreado de objeto u hoja, opacas, sin colocar: matriz identidad)
+         se funden en una sola malla. Las fuentes quedan en su sitio pero ocultas; cada 15 fotogramas se comprueba que nadie las haya movido, mostrado, cambiado de material o sacado del grupo:
+         si alguien lo hace, el grupo se deshace (vuelven las fuentes y se quita la fundida). No se tocan la cueva (VIS.cueva), la estación, el vehículo (C) ni las mallas con nombre, datos propios,
+         renderOrder, onBeforeRender o grupos de geometría. Mismo dibujo, menos llamadas. */
+      FUS = (() => { const REC = [], OK = { position: 1, normal: 1, uv: 1, color: 1 }, cuevas = new Set(VIS.filter(v => v.cueva).map(v => v.o)), sinFusion = o => { for (let p = o; p; p = p.parent) { if (cuevas.has(p) || p.name === 'estacion' || p.isInstancedMesh) return true; } return false; };
+        const elegible = (o, g) => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.visible || o.name || o.children.length || o.renderOrder !== 0 || Array.isArray(o.material)) return false;
+          if (o.onBeforeRender !== T.Object3D.prototype.onBeforeRender || o.onAfterRender !== T.Object3D.prototype.onAfterRender) return false;
+          for (const k in o.userData) if (k !== 'pon' && k !== 'src') return false;
+          const m = o.material, df = m && m.defines || {}; if (!m || !m.isShaderMaterial || (m.vertexShader !== OBJ_V && m.vertexShader !== FOL_V) || m.transparent || df.ONDA || df.RIO || df.ADITIVA || df.ANIMA || df.CUEVA) return false;
+          const ge = o.geometry; if (!ge || !ge.index || ge.groups.length || ge.morphAttributes && Object.keys(ge.morphAttributes).length) return false; for (const k in ge.attributes) if (!OK[k] || ge.attributes[k].isInterleavedBufferAttribute) return false; if (!ge.attributes.position) return false;
+          o.updateMatrix(); const e = o.matrix.elements; for (let i = 0; i < 16; i++) if (Math.abs(e[i] - (i % 5 ? 0 : 1)) > 1e-6) return false; return true; };
+        const grupos = []; W.traverse(g => { if (g !== W && g.isGroup && !sinFusion(g)) grupos.push(g); });
+        let nF = 0, nG = 0;
+        grupos.forEach(g => { const por = new Map(); g.children.forEach(o => { if (!elegible(o, g)) return; const ge = o.geometry, k = o.material.uuid + '|' + o.frustumCulled + '|' + Object.keys(ge.attributes).sort().map(n => n + ge.attributes[n].itemSize).join(',');
+            if (!por.has(k)) por.set(k, []); por.get(k).push(o); });
+          por.forEach(L => { if (L.length < 2) return; let nv = 0, ni = 0; L.forEach(o => { nv += o.geometry.attributes.position.count; ni += o.geometry.index.count; });
+            const at = {}; Object.keys(L[0].geometry.attributes).forEach(n => { at[n] = new Float32Array(nv * L[0].geometry.attributes[n].itemSize); }); const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let v0 = 0, i0 = 0;
+            L.forEach(o => { const ga = o.geometry.attributes, n = ga.position.count; Object.keys(at).forEach(nm => { const a = ga[nm], sz = a.itemSize; for (let i = 0; i < n; i++) for (let c = 0; c < sz; c++) at[nm][(v0 + i) * sz + c] = a.getComponent ? a.getComponent(i, c) : a.array[i * sz + c]; });
+              const ix = o.geometry.index; for (let i = 0; i < ix.count; i++) idx[i0 + i] = ix.getX(i) + v0; v0 += n; i0 += ix.count; });
+            const gm = new T.BufferGeometry(); Object.keys(at).forEach(nm => gm.setAttribute(nm, new T.BufferAttribute(at[nm], L[0].geometry.attributes[nm].itemSize, L[0].geometry.attributes[nm].normalized))); gm.setIndex(new T.BufferAttribute(idx, 1)); gm.computeBoundingSphere();
+            const mf = new T.Mesh(gm, L[0].material); mf.name = 'fus'; mf.frustumCulled = L[0].frustumCulled; if (mf.frustumCulled && gm.boundingSphere) gm.boundingSphere.radius += 4;   /* mismo margen que las sueltas (viento) */
+            geos.push(gm); g.add(mf); L.forEach(o => { o.visible = false; }); REC.push({ g, mf, f: L.map(o => ({ o, p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), m: o.material })), on: true }); nF += L.length; nG++; }); });
+        let n = 0; const deshaz = r => { r.on = false; r.f.forEach(x => { if (x.o.parent === r.g) x.o.visible = true; }); if (r.mf.parent) r.mf.parent.remove(r.mf); };
+        const api = { REC, n: () => [nG, nF], guarda() { if (++n % 15) return; for (let i = 0; i < REC.length; i++) { const r = REC[i]; if (!r.on) continue; let mal = r.mf.parent !== r.g; for (let j = 0; j < r.f.length && !mal; j++) { const x = r.f[j], o = x.o; mal = o.parent !== r.g || o.visible || o.material !== x.m || !o.position.equals(x.p) || !o.quaternion.equals(x.q) || !o.scale.equals(x.s); } if (mal) { r.why = r.mf.parent !== r.g ? 'fundida' : r.f.map(x => x.o.parent !== r.g ? 'padre' : x.o.visible ? 'visible' : x.o.material !== x.m ? 'material' : !x.o.position.equals(x.p) ? 'pos' : !x.o.quaternion.equals(x.q) ? 'rot' : !x.o.scale.equals(x.s) ? 'esc' : '').filter(Boolean)[0]; deshaz(r); } } },
+          deshaz() { REC.forEach(r => { if (r.on) deshaz(r); }); } };
+        if (window.ORDEBUG) window.ORWILD_FUS = api; return api; })();
       if (op.R && op.cam && ESC && ESC.cueva) try { ESC.cueva.compila(op.R, op.cam); } catch (e) { console.warn('WILD WATERS · compila', e); }   /* v53.0 · sombreados de la cueva compilados de antemano */
       /* precarga contra la aparición brusca (WW-42: el decorado ya no se pinta al pasar) · PRECALENTADO (v52.31 + v52.5 fundidos en un solo pase): antes de la salida se compilan los sombreadores y se suben a la GPU mallas, instancias y texturas con TODO visible (se pinta una vez en un blanco de 8 × 8); después cada fotograma decide qué se ve.
          Todo lo que se toca (visibilidad, recortes, instancias, blanco de pintura) se restaura en el finally aunque falle la compilación. */
@@ -1194,6 +1220,7 @@ void main(){vec2 q=vU*vec2(1.35,1.);vec2 a=capa(q,6.,.22)+capa(q+3.7,11.,.13)+ca
             FOV.o += (obj - FOV.o) * Math.min(1, dt * 2.2); if (Math.abs(FOV.o) < .01 && obj === 0) FOV.o = 0; cm.fov = FOV.b + FOV.o; cm.updateProjectionMatrix(); } }
         if (FIS) FIS.antes();
         if (ESC) ESC.avanza(est, corre ? dt : 0, tt, tReloj, B);
+        if (FUS) FUS.guarda();   /* v53.21 · comprueba que las fuentes de las mallas fundidas siguen quietas */
         if (FIS) FIS.despues(dt, pos, fw);   /* v53.4 · animales que se apartan de la barca */
         PAR.avanza(corre ? dt : 0); CHI.avanza(corre ? dt : 0); DRO.avanza(corre ? dt : 0); GOR.avanza(corre ? dt : 0);
         /* Mevi */
