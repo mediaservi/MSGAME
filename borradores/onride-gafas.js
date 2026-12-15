@@ -68,8 +68,8 @@
      sean posición, normal, uv, uv2, color (o los de op.atributos; op.todos: cualquiera, los vértices no cambian, solo se quitan triángulos), ni lo que diga op.excluye(o). Fuera de gafas no hace nada. */
   ORQ.aligera = async (raiz, op) => { op = op || {}; if (!ORQ.gafas || !raiz) return [0, 0, 0]; const ok = await ORQ.simplificador(op.raiz); if (!ok) return [0, 0, 0];
     const OKS = Object.assign({ position: 1, normal: 1, uv: 1, uv2: 1, color: 1 }, op.atributos || {}), hechas = new Set(); let a0 = 0, a1 = 0, nG = 0;
-    const ver = o => { if (o !== raiz && op.excluye && op.excluye(o)) return; for (let i = 0; i < o.children.length; i++) ver(o.children[i]);
-      if (!o.isMesh || o.isSkinnedMesh || !o.geometry || hechas.has(o.geometry)) return; const g = o.geometry, m = o.material; if (Array.isArray(m) || !m || m.transparent || !g.index || (g.isInstancedBufferGeometry && !o.isInstancedMesh)) return;
+    const ver = o => { if (o !== raiz && op.excluye && op.excluye(o)) return; if (o.userData.noAligeraQ) return; for (let i = 0; i < o.children.length; i++) ver(o.children[i]);
+      if (!o.isMesh || o.isSkinnedMesh || !o.geometry || hechas.has(o.geometry) || o.userData.fusQ) return;   /* fase 3 (norma 15-12): ni lo fundido (piezas pequeñas juntas: el error se mediría sobre todo el conjunto y las facetaría) ni lo marcado noAligeraQ (la estación) */ const g = o.geometry, m = o.material; if (Array.isArray(m) || !m || m.transparent || !g.index || (g.isInstancedBufferGeometry && !o.isInstancedMesh)) return;
       if ((g.groups && g.groups.length) || g.drawRange.start || g.drawRange.count !== Infinity || g.userData.ini) return;   /* tramos por grupos o por rango (raíles, mechas): sus índices los usa el viaje */
       if (!op.todos) for (const k in g.attributes) if (!OKS[k]) return; if (g.morphAttributes && Object.keys(g.morphAttributes).length) return; const n = g.index.count / 3; if (o.isInstancedMesh ? n < (op.minI || 600) && n * o.count < (op.minTI || 8000) : n < (op.minM || 4000)) return;
       if (!g.boundingSphere) g.computeBoundingSphere(); const esc = o.getWorldScale(new THREE.Vector3()), rW = (g.boundingSphere ? g.boundingSphere.radius : 1) * Math.max(esc.x, esc.y, esc.z) || 1;
@@ -103,7 +103,7 @@
      se deja suelto para que se siga recortando por vista), min (2) }. Las unidades con menos de 3 mallas no se tocan. */
   ORQ.fundeGrupos = (raiz, op) => { op = op || {}; if (!ORQ.gafas || !raiz) return null; const U = [];
     raiz.children.forEach(g => { if (g.isMesh || !g.children.length || (op.excluye && op.excluye(g))) return; let n = 0; g.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh) n++; }); if (n >= 3) U.push(g); });
-    if (!U.length) return null; return funde(U, { auto: true, min: op.min || 2, maxTri: op.maxTri || 6000, excluye: op.excluye, elegible: o => !o.material.transparent && o.material.depthTest !== false && o.renderOrder >= 0 }); };
+    if (!U.length) return null; return funde(U, { auto: true, color: !!op.color, min: op.min || 2, maxTri: op.maxTri || 6000, excluye: op.excluye, elegible: o => !o.material.transparent && o.material.depthTest !== false && o.renderOrder >= 0 }); };
   ORQ.recorta = (raiz, op) => { op = op || {}; const ya = new WeakSet(), L = [], maxR = op.maxR || 700, m = op.margen === undefined ? 2 : op.margen, cada = op.cada || 90; let k = 0;
     if (!ORQ.gafas || !raiz) return { tic() {}, deshaz() {}, n: () => 0 }; parcheFrustum();
     const apto = o => { if (!o.isMesh || o.isSkinnedMesh || o.frustumCulled || o.renderOrder < 0) return false; const g = o.geometry; if (!g || !g.attributes || !g.attributes.position) return false;
@@ -118,11 +118,120 @@
     return { tic() { if (++k % cada === 0) { repasa(); tarde(); } }, n: () => L.length,
       deshaz() { L.forEach(o => { delete o.userData.esQ; o.frustumCulled = false; }); L.length = 0; } }; };
 
+  /* ---------- LOD POR DISTANCIA (fase 3 · norma de calidad 15-12: nada facetado de cerca) ----------
+     En vez de quitar triángulos para siempre, cada malla pesada guarda VERSIONES por tramos de distancia a la cámara que comparten TODOS sus atributos (posición, normales
+     suaves, uv, piel, color…): solo cambia la lista de triángulos (meshoptimizer, error acotado). De cerca se ve el modelo completo; de lejos, el ligero, con la misma textura,
+     las mismas normales y el mismo esqueleto (no se desdibujan caras ni costuras). Fuera de gafas no hace nada.
+     ORQ.geoLigera(g, ratio, error) → geometría nueva con los MISMOS atributos y menos triángulos (o g si no compensa). Necesita ORQ.simplificador() resuelto.
+     ORQ.lodDist(raiz, op) → { tic(), deshaz(), n() }: op.piel (tramos de las mallas con esqueleto, p. ej. [[5, 1], [12, .5], [1e9, .25]] = completo hasta 5 m, mitad hasta 12 m,
+       un cuarto más allá), op.fijo (tramos de las mallas fijas, por defecto [[22, 1], [1e9, .4]]; null = no se tocan), op.minTri (1 500), op.excluye(o), op.cada (6 fotogramas).
+       La distancia es desde la cámara (ORQ.cam) al borde de la esfera de la pieza. Las fundidas (fusQ), instanciadas, transparentes y calcas no entran. Lo que nace tarde se
+       repasa cada 90 fotogramas. Se pasa sola en cada fotograma del viaje (V.avanza).
+     ORQ.lodInst(im, op) → { tic(), deshaz() }: para una InstancedMesh con muchas copias pequeñas repartidas (piedras, flores): las copias a menos de op.cerca (18 m) se pintan con
+       su geometría completa; las de op.cerca a op.max (160 m), con una versión ligera (op.ratio .35) en una segunda InstancedMesh; más allá, ninguna. Dos llamadas como mucho. */
+  const TICS = []; ORQ.cam = null; ORQ.TICS = TICS;
+  const posPlano = g => { const P = g.attributes.position; if (P.array instanceof Float32Array && !P.isInterleavedBufferAttribute && !P.normalized && P.itemSize === 3) return P.array;
+    const a = new Float32Array(P.count * 3); for (let i = 0; i < P.count; i++) { a[i * 3] = P.getX(i); a[i * 3 + 1] = P.getY(i); a[i * 3 + 2] = P.getZ(i); } return a; };
+  /* fase 3 · ORQ.hornea(lista) → una BufferGeometry con las piezas fijas [{ g, m, c }] (geometría, matriz y color opcional de la copia) ya colocadas: lo que se pintaba
+     como N copias por instancias de varias geometrías con el mismo material pasa a una sola malla (mismas mallas, UV y normales; el color de copia va al color de vértice).
+     null si no casan los atributos. */
+  ORQ.hornea = lista => { const T = THREE; if (!lista || !lista.length) return null; const g0 = lista[0].g, nom = g => Object.keys(g.attributes).filter(k => k !== 'color').sort(), nombres = nom(g0), v = new T.Vector3(), nM = new T.Matrix3();
+    if (lista.some(x => nom(x.g).join() !== nombres.join() || nombres.some(nm => x.g.attributes[nm].itemSize !== g0.attributes[nm].itemSize || x.g.attributes[nm].isInterleavedBufferAttribute) || (x.g.morphAttributes && Object.keys(x.g.morphAttributes).length))) return null;
+    const conC = lista.some(x => x.c || x.g.attributes.color); let nv = 0, ni = 0; lista.forEach(x => { nv += x.g.attributes.position.count; ni += x.g.index ? x.g.index.count : x.g.attributes.position.count; });
+    const A = {}; nombres.forEach(nm => { A[nm] = new Float32Array(nv * g0.attributes[nm].itemSize); }); if (conC) A.color = new Float32Array(nv * 3); const I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let v0 = 0, i0 = 0;
+    lista.forEach(({ g, m, c }) => { const n = g.attributes.position.count; nM.getNormalMatrix(m); nombres.forEach(nm => { const a = g.attributes[nm], sz = a.itemSize, d = A[nm];
+        if (nm === 'position') for (let i = 0; i < n; i++) { v.fromBufferAttribute(a, i).applyMatrix4(m); d.set([v.x, v.y, v.z], (v0 + i) * 3); }
+        else if (nm === 'normal') for (let i = 0; i < n; i++) { v.fromBufferAttribute(a, i).applyMatrix3(nM).normalize(); d.set([v.x, v.y, v.z], (v0 + i) * 3); }
+        else { const gx = ['getX', 'getY', 'getZ', 'getW']; for (let i = 0; i < n; i++) for (let k = 0; k < sz; k++) d[(v0 + i) * sz + k] = a[gx[k]](i); } });
+      if (conC) { const gc = g.attributes.color, d = A.color, r = c ? c.r : 1, gg = c ? c.g : 1, b = c ? c.b : 1; for (let i = 0; i < n; i++) { d[(v0 + i) * 3] = r * (gc ? gc.getX(i) : 1); d[(v0 + i) * 3 + 1] = gg * (gc ? gc.getY(i) : 1); d[(v0 + i) * 3 + 2] = b * (gc ? gc.getZ(i) : 1); } }
+      const ix = g.index; if (ix) for (let i = 0; i < ix.count; i++) I[i0 + i] = ix.getX(i) + v0; else for (let i = 0; i < n; i++) I[i0 + i] = i + v0; v0 += n; i0 += ix ? ix.count : n; });
+    const h = new T.BufferGeometry(); for (const nm in A) h.setAttribute(nm, new T.BufferAttribute(A[nm], nm === 'color' ? 3 : g0.attributes[nm].itemSize)); h.setIndex(new T.BufferAttribute(I, 1)); h.computeBoundingSphere(); h.computeBoundingBox(); return h; };
+  /* fase 3 · ORQ.horneaInst(raiz, op) → { tic, deshaz }: en gafas, las mallas por instancias QUIETAS (su instanceMatrix no cambia entre dos repasos) que cuelgan del mismo padre
+     y comparten material se hornean en UNA malla (ORQ.hornea). Si alguna se mueve después, se deshace ese horneado y vuelven las originales. op: { maxTri (60 000), excluye(o) }.
+     Las de ShaderMaterial (bola, nubes…) no se tocan. */
+  ORQ.horneaInst = (raiz, op) => { op = op || {}; const api = { tic() {}, deshaz() {}, H: [] }; if (!ORQ.gafas || !raiz || !ORQ.hornea) return api; const T = THREE, visto = new Map(), hecho = new WeakSet(), maxTri = op.maxTri || 60000, M = new T.Matrix4(), C = new T.Color(); let k = 0;
+    const triDe = o => (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * o.count;
+    const repasa = () => { const por = new Map(); let nuevo = 0;
+      raiz.traverse(o => { if (!o.isInstancedMesh || hecho.has(o) || no.has(o) || !o.visible || !(o.layers.mask & 1) || o.material.isShaderMaterial || Array.isArray(o.material) || o.material.transparent || o.onBeforeRender !== T.Object3D.prototype.onBeforeRender || o.userData.fusQ || /Q(-lejos)?$/.test(o.name) || (op.excluye && op.excluye(o))) return;
+        const v = o.instanceMatrix.version + '|' + o.count + '|' + (o.instanceColor ? o.instanceColor.version : '-'), a = visto.get(o); visto.set(o, v); if (a !== v || !o.count) return;
+        const kk = o.parent.uuid + '|' + o.material.uuid; if (!por.has(kk)) por.set(kk, []); por.get(kk).push(o); });
+      por.forEach(L => { if (L.length < 2) return; L.sort((a, b) => triDe(a) - triDe(b)); let t = 0; const Lm = L.filter(o => (t += triDe(o)) <= maxTri); if (Lm.length < 2) return; const lista = [];
+        Lm.forEach(o => { for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); lista.push({ g: o.geometry, m: M.clone(), c: o.instanceColor ? (o.getColorAt(i, C), C.clone()) : null }); } });
+        const h = ORQ.hornea(lista); if (!h) return; let mat = Lm[0].material; const conC = !!h.attributes.color; if (conC && !mat.vertexColors) { mat = mat.clone(); mat.vertexColors = true; mat.needsUpdate = true; }
+        const mf = new T.Mesh(h, mat); mf.name = 'hornoQ'; mf.renderOrder = Lm[0].renderOrder; mf.castShadow = Lm[0].castShadow; mf.receiveShadow = Lm[0].receiveShadow; Lm[0].parent.add(mf);
+        Lm.forEach(o => { hecho.add(o); o.visible = false; }); api.H.push({ mf, L: Lm, v: Lm.map(o => visto.get(o)), mc: mat !== Lm[0].material ? mat : null }); nuevo = 1; }); if (nuevo) TICS.forEach(t => { if (t.repasa) try { t.repasa(); } catch (e) {} }); };
+    const no = new WeakSet(), quita = r => { r.L.forEach(o => { o.visible = true; hecho.delete(o); }); if (r.mf.parent) r.mf.parent.remove(r.mf); r.mf.geometry.dispose(); if (r.mc) r.mc.dispose(); };
+    api.tic = () => { ++k; if (k % 10 === 0) for (let i = api.H.length - 1; i >= 0; i--) { const r = api.H[i]; if (r.L.some(o => o.visible)) { r.L.forEach(o => no.add(o)); quita(r); api.H.splice(i, 1); } }   /* alguien la vuelve a encender por su cuenta: se deshace y no se repite */
+      if (k % 150 && k !== 20 && k !== 45) return; for (let i = api.H.length - 1; i >= 0; i--) { const r = api.H[i]; if (r.L.some((o, j) => o.instanceMatrix.version + '|' + o.count + '|' + (o.instanceColor ? o.instanceColor.version : '-') !== r.v[j] || !o.parent)) { quita(r); api.H.splice(i, 1); } } repasa(); };
+    api.deshaz = () => { api.H.forEach(quita); api.H.length = 0; const j = TICS.indexOf(api); if (j >= 0) TICS.splice(j, 1); }; TICS.push(api); return api; };
+  ORQ.geoLigera = (g, ratio, error) => { const MS = window.MeshoptSimplifier; if (!MS || !g || !g.index || !g.attributes.position) return g; const ix = g.index, n0 = ix.count; if (n0 < 90) return g;
+    try { const I = ix.array instanceof Uint32Array ? ix.array : Uint32Array.from(ix.array), r = MS.simplify(I, posPlano(g), 3, Math.max(3, Math.floor(n0 * ratio / 3) * 3), error || .01, []), J = r[0];
+      if (!J || J.length >= n0 * .85) return g; const h = new THREE.BufferGeometry(); for (const k in g.attributes) h.setAttribute(k, g.attributes[k]);
+      if (g.morphAttributes) for (const k in g.morphAttributes) h.morphAttributes[k] = g.morphAttributes[k]; h.morphTargetsRelative = g.morphTargetsRelative;
+      h.setIndex(new THREE.BufferAttribute(g.attributes.position.count > 65535 ? new Uint32Array(J) : new Uint16Array(J), 1)); if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingBox) g.computeBoundingBox();
+      h.boundingSphere = g.boundingSphere.clone(); h.boundingBox = g.boundingBox.clone(); h.userData.lodQ = 1; h.name = g.name; return h; } catch (e) { console.warn('ORQ · geoLigera', e); return g; } };
+  const vC = () => ORQ.cam && ORQ.cam.matrixWorld ? (ORQ._vc || (ORQ._vc = new THREE.Vector3())).setFromMatrixPosition(ORQ.cam.matrixWorld) : null;
+  ORQ.lodDist = (raiz, op) => { op = op || {}; const api = { tic() {}, deshaz() {}, n: () => 0 }; if (!ORQ.gafas || !raiz) return api;
+    const TP = op.piel || [[5, 1], [12, .5], [1e9, .25]], TF = op.fijo === undefined ? [[22, 1], [1e9, .4]] : op.fijo, minTri = op.minTri || 1500, cada = op.cada || 6;
+    const L = [], ya = new WeakSet(), cache = new Map(), s = new THREE.Sphere(); let listo = false, k = 0, vivo = true;
+    const vers = (g, T, err) => { let v = cache.get(g); if (!v) { v = T.map(([d, r]) => r >= .999 ? g : ORQ.geoLigera(g, r, err)); cache.set(g, v); } return v; };
+    const repasa = () => { const ver = o => { if (o !== raiz && ((op.excluye && op.excluye(o)) || o.userData.noAligeraQ)) return; if (!ya.has(o)) { ya.add(o);
+        if (o.isMesh && !o.isInstancedMesh && !o.userData.fusQ && !o.userData.dec && (o.layers.mask & 1) && o.geometry && o.geometry.index && !o.geometry.userData.lodQ && !(o.geometry.drawRange.start || o.geometry.drawRange.count !== Infinity) && !(o.geometry.groups && o.geometry.groups.length) && !Array.isArray(o.material) && o.material && !o.material.transparent && o.geometry.index.count / 3 >= minTri) {
+          const T = o.isSkinnedMesh ? TP : TF; if (T) { const g0 = o.geometry; if (!g0.boundingSphere) g0.computeBoundingSphere(); const ew = o.getWorldScale(s.center.clone()), rW = (g0.boundingSphere ? g0.boundingSphere.radius : 1) * Math.max(ew.x, ew.y, ew.z) || 1, v = vers(g0, T, Math.min(o.isSkinnedMesh ? .008 : .015, .05 / rW));   /* el error, como mucho 5 cm reales: en las piezas grandes no se facetan las partes pequeñas */ if (v.some(x => x !== g0)) L.push({ o, g0, v, T, k: 0 }); } } }
+        for (let i = 0; i < o.children.length; i++) ver(o.children[i]); }; ver(raiz); };
+    ORQ.simplificador(op.raiz).then(ok => { if (!ok || !vivo) return; repasa(); listo = true; });
+    const cw = new THREE.Vector3();
+    api.repasa = () => { if (listo) repasa(); };   /* lo que nace después (p. ej. lo horneado por ORQ.horneaInst) entra en su tramo sin esperar al repaso */
+    api.tic = () => { if (!listo || ++k % cada) return; if (k % 90 === 0) repasa(); const c = vC(); if (!c) return;
+      for (let i = 0; i < L.length; i++) { const e = L[i], o = e.o; if (o.geometry !== e.v[e.k]) { if (o.geometry !== e.g0) continue; e.k = 0; }   /* el viaje cambió la geometría por su cuenta: no se toca */
+        let d; if (o.isSkinnedMesh) { o.getWorldPosition(cw); d = cw.distanceTo(c) - 1; } else { s.copy(e.g0.boundingSphere).applyMatrix4(o.matrixWorld); d = s.center.distanceTo(c) - s.radius; }
+        let t = 0; while (t < e.T.length - 1 && d > e.T[t][0]) t++; if (t !== e.k) { e.k = t; o.geometry = e.v[t]; } } };
+    api.n = () => L.length; api.deshaz = () => { vivo = false; L.forEach(e => { e.o.geometry = e.g0; }); cache.forEach(v => v.forEach(g => { if (g.userData.lodQ) g.dispose(); })); L.length = 0; const i = TICS.indexOf(api); if (i >= 0) TICS.splice(i, 1); };
+    TICS.push(api); return api; };
+  ORQ.lodInst = (im, op) => { op = op || {}; const api = { tic() {}, deshaz() {} }; if (!ORQ.gafas || !im || !im.isInstancedMesh) return api;
+    const N = im.count, M0 = im.instanceMatrix.array.slice(0, N * 16), C0 = im.instanceColor ? im.instanceColor.array.slice(0, N * 3) : null, cerca = op.cerca || 18, max = op.max || 160, cada = op.cada || 10;
+    im.geometry.userData.simpQ = 1;   /* la cercana no la aligera nadie más */ let far = null, k = 0, vivo = true; const inv = new THREE.Matrix4(), lc = new THREE.Vector3();
+    ORQ.simplificador(op.raiz).then(ok => { if (!ok || !vivo || !im.parent) return; const gL = ORQ.geoLigera(im.geometry, op.ratio || .35, op.error || .03); gL.userData.simpQ = 1;
+      far = new THREE.InstancedMesh(gL, im.material, N); far.name = (im.name || 'inst') + '-lejos'; far.frustumCulled = false; far.renderOrder = im.renderOrder; far.count = 0;
+      far.position.copy(im.position); far.quaternion.copy(im.quaternion); far.scale.copy(im.scale); if (C0) { far.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3); } im.parent.add(far); });
+    api.tic = () => { if (!far || ++k % cada) return; const c = vC(); if (!c) return; im.updateMatrixWorld(); inv.copy(im.matrixWorld).invert(); lc.copy(c).applyMatrix4(inv);
+      const A = im.instanceMatrix.array, B = far.instanceMatrix.array, CA = im.instanceColor && im.instanceColor.array, CB = far.instanceColor && far.instanceColor.array, c2 = cerca * cerca, m2 = max * max; let a = 0, b = 0;
+      for (let i = 0; i < N; i++) { const o = i * 16, dx = M0[o + 12] - lc.x, dy = M0[o + 13] - lc.y, dz = M0[o + 14] - lc.z, d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 < c2) { A.set(M0.subarray(o, o + 16), a * 16); if (C0 && CA) CA.set(C0.subarray(i * 3, i * 3 + 3), a * 3); a++; } else if (d2 < m2) { B.set(M0.subarray(o, o + 16), b * 16); if (C0 && CB) CB.set(C0.subarray(i * 3, i * 3 + 3), b * 3); b++; } }
+      im.count = a; far.count = b; im.instanceMatrix.needsUpdate = far.instanceMatrix.needsUpdate = true; if (C0) { if (im.instanceColor) im.instanceColor.needsUpdate = true; if (far.instanceColor) far.instanceColor.needsUpdate = true; } };
+    api.deshaz = () => { vivo = false; if (far) { if (far.parent) far.parent.remove(far); far.geometry.dispose(); far = null; } im.instanceMatrix.array.set(M0); if (C0 && im.instanceColor) im.instanceColor.array.set(C0); im.count = N; im.instanceMatrix.needsUpdate = true; const i = TICS.indexOf(api); if (i >= 0) TICS.splice(i, 1); };
+    TICS.push(api); return api; };
+
+  /* ORQ.rebano(raiz, grupos, op) → { tic(), deshaz() }: criaturas hechas de piezas que se mueven (cuerpo, alas, aletas, pinzas: una llamada por pieza y criatura) se pintan
+     con UNA InstancedMesh por pieza distinta (misma geometría y material) para todas las criaturas, dos si la pieza es pesada: completa a < op.lejos (22 m) y ligera más lejos.
+     Las piezas originales siguen moviéndose igual (las anima el viaje) pero no se pintan (capa 31); en cada fotograma se copian sus matrices (solo las visibles y dentro de la vista).
+     El material se copia con el mismo sombreado y los mismos uniformes, añadiendo instanceMatrix a modelMatrix. Fuera de gafas no hace nada. */
+  const matInst = new Map();
+  const instMat = m => { if (!m.isShaderMaterial) return m; let c = matInst.get(m); if (c) return c; const vs = m.vertexShader, i = vs.lastIndexOf('void main(){'); if (i < 0) return null;
+    c = m.clone(); c.uniforms = m.uniforms; c.vertexShader = vs.slice(0, i) + 'void main(){mat4 mMq=modelMatrix;\n#ifdef USE_INSTANCING\nmMq=modelMatrix*instanceMatrix;\n#endif\n' + vs.slice(i + 12).replace(/\bmodelMatrix\b/g, 'mMq'); matInst.set(m, c); return c; };
+  ORQ.rebano = (raiz, grupos, op) => { op = op || {}; const api = { tic() {}, deshaz() {} }; if (!ORQ.gafas || !raiz || !grupos || !grupos.length) return api;
+    const B = new Map(), lejos = op.lejos || 22, inv = new THREE.Matrix4(), rel = new THREE.Matrix4(), sp = new THREE.Sphere(), fr = new THREE.Frustum(), pm = new THREE.Matrix4(), c = new THREE.Vector3(); let n = 0;
+    grupos.forEach(g => g.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.material || Array.isArray(o.material) || !o.geometry || o.material.transparent) return; const mi = instMat(o.material); if (!mi) return;
+      const k = o.geometry.uuid + '|' + o.material.uuid; let b = B.get(k); if (!b) { b = { geo: o.geometry, mat: mi, L: [], im: null, imL: null }; B.set(k, b); } b.L.push({ o, g }); n++; }));
+    if (!n) return api;
+    B.forEach(b => { if (!b.geo.boundingSphere) b.geo.computeBoundingSphere(); b.im = new THREE.InstancedMesh(b.geo, b.mat, b.L.length); b.im.frustumCulled = false; b.im.count = 0; b.im.name = 'rebanoQ'; raiz.add(b.im); b.L.forEach(x => x.o.layers.set(31)); });
+    ORQ.simplificador(op.raiz).then(ok => { if (!ok || !api.vivo) return; B.forEach(b => { if (b.geo.index && b.geo.index.count / 3 >= 1500) { const gL = ORQ.geoLigera(b.geo, op.ratio || .4, .02); if (gL !== b.geo) { b.imL = new THREE.InstancedMesh(gL, b.mat, b.L.length); b.imL.frustumCulled = false; b.imL.count = 0; b.imL.name = 'rebanoQ-lejos'; raiz.add(b.imL); } } }); });
+    api.vivo = true; const vis = (o, g) => { for (let p = o.parent; p && p !== raiz; p = p.parent) if (!p.visible) return false; return o.visible; };
+    api.tic = () => { const cm = ORQ.cam; raiz.updateMatrixWorld(); inv.copy(raiz.matrixWorld).invert(); if (cm) { cm.updateMatrixWorld(); pm.multiplyMatrices(cm.projectionMatrix, cm.matrixWorldInverse); fr.setFromProjectionMatrix(pm); c.setFromMatrixPosition(cm.matrixWorld); }
+      grupos.forEach(g => { if (g.visible && g.parent) g.updateMatrixWorld(true); });
+      B.forEach(b => { let a = 0, l = 0; const A = b.im.instanceMatrix.array, AL = b.imL && b.imL.instanceMatrix.array, bs = b.geo.boundingSphere;
+        for (let i = 0; i < b.L.length; i++) { const x = b.L[i]; if (!x.g.visible || !vis(x.o, x.g)) continue; sp.copy(bs).applyMatrix4(x.o.matrixWorld); if (cm && !fr.intersectsSphere(sp)) continue;
+          rel.multiplyMatrices(inv, x.o.matrixWorld); if (AL && cm && sp.center.distanceTo(c) - sp.radius > lejos) { rel.toArray(AL, l * 16); l++; } else { rel.toArray(A, a * 16); a++; } }
+        b.im.count = a; b.im.visible = a > 0; b.im.instanceMatrix.needsUpdate = true; if (b.imL) { b.imL.count = l; b.imL.visible = l > 0; b.imL.instanceMatrix.needsUpdate = true; } }); };
+    api.deshaz = () => { api.vivo = false; B.forEach(b => { b.L.forEach(x => x.o.layers.set(0)); [b.im, b.imL].forEach(m => { if (m && m.parent) m.parent.remove(m); }); if (b.imL) b.imL.geometry.dispose(); }); const i = TICS.indexOf(api); if (i >= 0) TICS.splice(i, 1); };
+    TICS.push(api); return api; };
+
   /* ---------- fusión profunda con guardia ---------- */
   function funde(unidades, op) { op = op || {}; const T = THREE, REC = [], min = op.min || 2, mI = new T.Matrix4(), nM = new T.Matrix3(), v = new T.Vector3(), colL = new T.Color();
     const matsColor = new Map();   /* material de color horneado, uno por (tipo, matcap, mapa, lado) */
-    const matColor = m => { const k = m.type + '|' + (m.matcap ? m.matcap.uuid : '') + '|' + (m.map ? m.map.uuid : '') + '|' + m.side; let r = matsColor.get(k); if (!r) { r = m.clone(); r.color.setRGB(1, 1, 1); r.vertexColors = true; r.needsUpdate = true; matsColor.set(k, r); } return r; };
+    const matColor = m => { const k = m.type + '|' + (m.matcap ? m.matcap.uuid : '') + '|' + (m.map ? m.map.uuid : '') + '|' + m.side + '|' + m.roughness + '|' + m.metalness + '|' + (m.emissive ? m.emissive.getHex() : '') + '|' + m.emissiveIntensity + '|' + (m.envMap ? m.envMap.uuid : '') + '|' + m.flatShading; let r = matsColor.get(k); if (!r) { r = m.clone(); r.color.setRGB(1, 1, 1); r.vertexColors = true; r.needsUpdate = true; matsColor.set(k, r); } return r; };
     const pasa = (o, U, inv) => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.visible || o.children.length || Array.isArray(o.material) || !o.material || o.userData.fusQ) return false;
+      if (!(o.layers.mask & 1)) return false;   /* fase 3: lo que está en otra capa (31: lo pintan por instancias lote/rebano) no se pinta: fundirlo lo duplicaba (globos de MEVI SKY) */
       if (o.onBeforeRender !== T.Object3D.prototype.onBeforeRender || o.onAfterRender !== T.Object3D.prototype.onAfterRender) return false;
       const g = o.geometry; if (!g || !g.attributes.position || g.isInstancedBufferGeometry || (g.morphAttributes && Object.keys(g.morphAttributes).length)) return false;
       for (const k in g.attributes) if (g.attributes[k].isInterleavedBufferAttribute) return false; return op.elegible ? op.elegible(o, U, inv) : true; };
@@ -143,9 +252,10 @@
       if (op.margen && gm.boundingSphere) gm.boundingSphere.radius += op.margen; r.mf.geometry = gm; };
     unidades.forEach(U => { if (!U) return; U.updateMatrixWorld(true); const inv = new T.Matrix4().copy(U.matrixWorld).invert(), por = new Map();
       const recorre = n => { if (n !== U && op.excluye && op.excluye(n)) return; if (n !== U && !n.visible) return; if (n !== U && (n.isInstancedMesh || n.isSkinnedMesh || n.isBone || n.isPoints || n.isLine || n.isSprite)) return;
-        if (n !== U && n.isMesh && pasa(n, U, inv)) { const m = n.material, g = n.geometry, conCol = !!(op.color && m.color && !m.vertexColors && !g.attributes.color && !m.transparent && (m.type === 'MeshMatcapMaterial' || (m.type === 'MeshBasicMaterial' && !m.map)));
+        if (n !== U && n.isMesh && pasa(n, U, inv)) { const m = n.material, g = n.geometry, pbr = /^Mesh(Standard|Lambert|Phong)Material$/.test(m.type) && !m.map && !m.emissiveMap && !m.normalMap && !m.roughnessMap && !m.alphaMap && !m.aoMap && !m.lightMap && m.onBeforeCompile === THREE.Material.prototype.onBeforeCompile && !m.userData.shader /* fase 3: también los de luz sin texturas (solo cambia el color) */,
+            conCol = !!(op.color && m.color && !m.vertexColors && !g.attributes.color && !m.transparent && (m.type === 'MeshMatcapMaterial' || (m.type === 'MeshBasicMaterial' && !m.map) || pbr));
           const at = Object.keys(g.attributes).sort().map(a => a + g.attributes[a].itemSize + (g.attributes[a].normalized ? 'n' : '')).join(',');
-          const k = (conCol ? 'C|' + m.type + '|' + (m.matcap ? m.matcap.uuid : '') + '|' + (m.map ? m.map.uuid : '') + '|' + m.side + '|' + m.transparent + '|' + m.opacity : m.uuid) + '|' + n.frustumCulled + '|' + at + '|' + n.renderOrder + (op.clave ? '|' + op.clave(n, U, inv) : '');
+          const k = (conCol ? 'C|' + m.type + '|' + (m.matcap ? m.matcap.uuid : '') + '|' + (m.map ? m.map.uuid : '') + '|' + m.side + '|' + m.transparent + '|' + m.opacity + (pbr ? '|' + m.roughness + '|' + m.metalness + '|' + (m.emissive ? m.emissive.getHex() : '') + '|' + m.emissiveIntensity + '|' + (m.envMap ? m.envMap.uuid : '') + '|' + m.envMapIntensity + '|' + m.flatShading + '|' + m.fog + '|' + m.toneMapped + '|' + (m.specular ? m.specular.getHex() + '|' + m.shininess : '') : '') : m.uuid) + '|' + n.frustumCulled + '|' + at + '|' + n.renderOrder + (op.clave ? '|' + op.clave(n, U, inv) : '');
           if (!por.has(k)) por.set(k, { conCol, L: [] }); por.get(k).L.push(n); }
         if (n.isMesh && n !== U) return; for (let i = 0; i < n.children.length; i++) recorre(n.children[i]); };
       recorre(U);
@@ -168,14 +278,15 @@
 
   /* ---------- se cuelga de ORMUNDOS.monta (la envoltura de fuera): decide el modo antes de montar nada ---------- */
   const montaAntes = ORMUNDOS.monta;
-  ORMUNDOS.monta = (id, S, op) => { op = op || {}; const g = !!op.gafas || ORQ.detecta(op.R); ORQ.gafas = g; ORQ.nivel = g ? 'gafas' : 'alto'; op.gafas = g;
+  ORMUNDOS.monta = (id, S, op) => { op = op || {}; const g = !!op.gafas || ORQ.detecta(op.R); ORQ.gafas = g; ORQ.nivel = g ? 'gafas' : 'alto'; op.gafas = g; TICS.length = 0; ORQ.cam = op.cam || null;
     if (g && op.R && op.R.xr && op.R.xr.isPresenting && op.R.xr.setFoveation) try { op.R.xr.setFoveation(1); } catch (e) {}   /* menos píxeles en los bordes de cada ojo, donde no se nota */
     const V = montaAntes(id, S, op); if (!g || !V || !V.avanza) return V;
     /* en gafas, lo transparente de doble cara se pinta en UNA pasada (three lo parte en dos: caras de atrás y de delante); se repasa de vez en cuando
        porque el viaje siembra cosas nuevas mientras avanza. Fuera de gafas no se toca nada. */
     const vistos = new WeakSet(); let k = 0; const unaPasada = () => S.traverse(o => { const ms = o.material; if (!ms) return; (Array.isArray(ms) ? ms : [ms]).forEach(m => {
       if (vistos.has(m)) return; vistos.add(m); if (m.transparent && m.side === THREE.DoubleSide && !m.forceSinglePass) m.forceSinglePass = true; }); });
-    const av = V.avanza; V.avanza = function () { if (k++ % 120 === 1) try { unaPasada(); } catch (e) {} return av.apply(this, arguments); };
+    const av = V.avanza; V.avanza = function () { if (k++ % 120 === 1) try { unaPasada(); } catch (e) {} const r = av.apply(this, arguments);
+      for (let i = 0; i < TICS.length; i++) try { TICS[i].tic(); } catch (e) { console.warn('ORQ · lod', e); TICS.splice(i--, 1); }   /* fase 3: LOD por distancia */ return r; };
     return V; };
   window.ORQ = ORQ;
 })();

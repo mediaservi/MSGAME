@@ -56,7 +56,9 @@
   /* ---------- carga de recursos (una sola vez por página) ---------- */
   const sc = u => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
   let PROM = null, PROMG = null;   /* v53.18 · modo gafas (onride-gafas.js): las personas en su versión ligera (≤ 4 000 triángulos, mismo esqueleto y clips); se guardan aparte */
-  const MOD = u => window.ORQ ? ORQ.modelo(u) : u, GAF = () => !!(window.ORQ && ORQ.gafas);
+  /* fase 3 (norma de calidad 15-12): también en gafas se cargan las personas COMPLETAS (15 000 triángulos, su textura y sus normales); el coste se baja con ORQ.lodDist según la distancia
+     (completas de cerca, la mitad a media distancia, un cuarto de lejos: mismas uv, piel y textura), no con un modelo ligero para todos que de cerca se veía facetado */
+  const MOD = u => u, GAF = () => !!(window.ORQ && ORQ.gafas);
   function recursos(raiz) {
     if (GAF() !== (PROMG === true)) { PROM = null; } PROMG = GAF();
     if (PROM) return PROM;
@@ -83,7 +85,7 @@
     const T = THREE, raiz = op.raiz || '../', s = tm.lado, lang = ((document.documentElement.lang || 'es').slice(0, 2)), tx = TX[lang] || TX.es;
     const K = h => { const c = new T.Color(h); return T.sRGBEncoding ? c.convertSRGBToLinear() : c; };
     const geos = [], mats = [], texs = [];
-    const G = new T.Group(); G.name = 'estacion'; G.visible = false; W.add(G);
+    const G = new T.Group(); G.name = 'estacion'; G.visible = false; G.userData.noAligeraQ = 1; W.add(G);   /* gafas (fase 3): la estación no se simplifica a ciegas (pocos triángulos y se ve de cerca) */
     const E = new T.Group(); G.add(E);   /* marco del andén: x = distancia al eje (con su lado), y = suelo del andén, z = a lo largo */
     const P = (d, y, z) => new T.Vector3(s * d, y, z);
 
@@ -266,7 +268,7 @@
     /* ---------- semáforo: tres luces con el estilo del viaje y un panel encima ---------- */
     const sem = new T.Group(); sem.position.copy(P(PL.semaforo[0], 0, PL.semaforo[1])); E.add(sem);
     const LUZ = [0xff2a1a, 0xffb21a, 0x2aff5a], lamp = [];
-    let fuegos = [], campana = null, banderin = null, aros = [], pnl = null, holo = null, globos = null;
+    let fuegos = [], campana = null, banderin = null, aros = [], pnl = null, holo = null, globos = null; const GORQ = [];
     const hy = [2.19, 1.9, 1.61];   /* v52.3 · alturas de los tres focos (rojo, ámbar, verde) dentro de la caja, 0,29 m entre centros */
     (function semaforo() { const e = tm.estilo, cara = new T.Group(); cara.position.set(s * .05, 0, 0); sem.add(cara);
       const lente = (i, r, x, y, z, padre) => { const m = esf(r, mb(LUZ[i], { transparent: true, opacity: 1 }), x, y, z, padre || cara, 16); m.scale.z = .6; m.material.color.copy(K(LUZ[i])).multiplyScalar(.2); const g = brillo(LUZ[i], r * 8); g.position.set(x, y, z + .12); g.visible = false; (padre || cara).add(g); lamp.push({ m, g, c: K(LUZ[i]) }); };
@@ -529,7 +531,7 @@
         for (let i = 0; i <= vs; i++) { const a = Math.PI * (.08 + .84 * i / vs), ca = Math.cos(a), sa = Math.sin(a), ph = Math.atan2(sa, -ca), r = rB(ph) * .93; const xi = ca * r, zi = sa * r, f = Math.pow(sa, 1.6), xo = ca * r * (1 - .1 * f), zo = zi + L * f, lado = Math.abs(ca), yo = -.004 * sc * f - lado * lado * .012 * sc;
           pos.push(xi, .012 * sc, zi, xo, yo, zo, xi, .012 * sc - dV, zi, xo, yo - dV * .6, zo); }
         for (let i = 0; i < vs; i++) { const a = i * 4, b = a + 4; ix.push(a, a + 1, b, b, a + 1, b + 1, a + 2, b + 2, a + 3, b + 2, b + 3, a + 3, a + 1, a + 3, b + 1, b + 1, a + 3, b + 3); }
-        vg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); vg.setIndex(ix); vg.computeVertexNormals(); geos.push(vg); const Vi = new T.Mesh(vg, mN); G.add(Vi);
+        vg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); vg.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); vg.setIndex(ix); vg.computeVertexNormals(); geos.push(vg); const Vi = new T.Mesh(vg, mN); G.add(Vi);
         /* isotipo bordado en el panel frontal: el mismo trozo de copa, un pelo por fuera, con la imagen */
         if (iso) { const lz = lienzo(512, 420); const x = lz.x; x.clearRect(0, 0, 512, 420); const k = Math.min(440 / iso.width, 360 / iso.height); x.drawImage(iso, (512 - iso.width * k) / 2, (420 - iso.height * k) / 2, iso.width * k, iso.height * k); borda(lz); lz.t.needsUpdate = true;
           const aW = .62, t0 = .9, t1 = 1.47, fp = [], fu = [], fi = [], nI = 14, nJ = 10;
@@ -541,6 +543,7 @@
           const fm = new T.MeshMatcapMaterial({ map: lz.t, matcap: MC, transparent: true, alphaTest: .3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, side: T.DoubleSide }); mats.push(fm);
           const F = new T.Mesh(fg, fm); F.renderOrder = 2; G.add(F); }
         G.traverse(o => { o.frustumCulled = false; }); H.attach(G);
+        if (GAF() && ORQ.funde) try { GORQ.push(ORQ.funde([G], { color: true, auto: true })); } catch (e) {}   /* fase 3: copa, visera y botón de la gorra en una malla (se mueve entera con la cabeza) */
       } catch (e) { console.warn('OnRide estación · gorra', e); } }
     /* ---------- el polo del operador: color y logo ---------- */
     function vistePolo(p, logo) { const sk = []; p.mdl.traverse(o => { if (o.isSkinnedMesh) sk.push(o); }); if (!sk.length) return;
@@ -577,7 +580,7 @@
           for (let f = 0; f < nT; f++) { const i0 = idx ? idx.getX(f * 3) : f * 3, i1 = idx ? idx.getX(f * 3 + 1) : f * 3 + 1, i2 = idx ? idx.getX(f * 3 + 2) : f * 3 + 2; a0.copy(loc(i0)); b0.copy(loc(i1)); c0.copy(loc(i2));
             nn.subVectors(b0, a0).cross(c0.clone().sub(a0)).normalize(); const cen = a0.clone().add(b0).add(c0).multiplyScalar(1 / 3); if (!dentro(cen, nn, i0, i1, i2)) continue; sel.push(i0, i1, i2);
             [[i0, a0], [i1, b0], [i2, c0]].forEach(([i, v]) => { const u = uv(v); uvA[i * 2] = u[0]; uvA[i * 2 + 1] = u[1]; }); }
-          if (sel.length < 9) return; const g2 = new T.BufferGeometry(); for (const k in gm.attributes) if (k !== 'uv' && k !== 'uv2') g2.setAttribute(k, gm.attributes[k]); g2.setAttribute('uv', new T.BufferAttribute(uvA, 2)); g2.setIndex(sel); geos.push(g2);
+          if (sel.length < 9) return; if (GAF()) { decQ.push({ sel, uvA, lz }); return; }   /* gafas (fase 3): pecho y espalda en una sola calca (abajo) */ const g2 = new T.BufferGeometry(); for (const k in gm.attributes) if (k !== 'uv' && k !== 'uv2') g2.setAttribute(k, gm.attributes[k]); g2.setAttribute('uv', new T.BufferAttribute(uvA, 2)); g2.setIndex(sel); geos.push(g2);
           const mt = new T.MeshMatcapMaterial({ map: lz.t, matcap: MC, transparent: true, alphaTest: .35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, side: T.FrontSide }); mats.push(mt);
           const dm2 = new T.SkinnedMesh(g2, mt); dm2.bind(m.skeleton, m.bindMatrix); dm2.position.copy(m.position); dm2.quaternion.copy(m.quaternion); dm2.scale.copy(m.scale); dm2.frustumCulled = false; dm2.renderOrder = 2; m.parent.add(dm2); };
         /* pecho (a su izquierda, que mira hacia +x del modelo; delante = +z) */
@@ -631,6 +634,7 @@
             
             x.putImageData(ID, 0, 0); const t = new T.CanvasTexture(cv); t.flipY = mp.flipY; t.wrapS = mp.wrapS; t.wrapT = mp.wrapT; if (T.sRGBEncoding) t.encoding = T.sRGBEncoding; texs.push(t); m.material.map = t; m.material.needsUpdate = true; } } catch (e) { console.warn('OnRide estación · polo del encargado', e); }
         /* 2) logo ONRIDE LAB bordado: pecho (su izquierda) y espalda; calcas que siguen al esqueleto */
+        const decQ = [];
         const calca = (dentro, uvf, lz) => { const sel = [], uvA = new Float32Array(pa.count * 2), a0 = new T.Vector3(), b0 = new T.Vector3(), c0 = new T.Vector3(), nn = new T.Vector3();
           for (let f = 0; f < idx.count; f += 3) { const i0 = idx.getX(f), i1 = idx.getX(f + 1), i2 = idx.getX(f + 2); a0.copy(loc(i0)); b0.copy(loc(i1)); c0.copy(loc(i2)); nn.subVectors(b0, a0).cross(c0.clone().sub(a0)).normalize(); const cen = a0.clone().add(b0).add(c0).multiplyScalar(1 / 3);
             if (!dentro(cen, nn)) continue; sel.push(i0, i1, i2); [[i0, a0], [i1, b0], [i2, c0]].forEach(([i, v]) => { const u = uvf(v); uvA[i * 2] = u[0]; uvA[i * 2 + 1] = u[1]; }); }
@@ -645,6 +649,10 @@
         { const wE = .36 * sc, hE = wE * .72, ey = (yCuello + yCint) / 2 + .01;
           calca((c, n) => n.z < -.35 && Math.abs(c.x) < wE * .62 && Math.abs(c.y - ey) < hE * .62 && c.z < 0, v => [.5 - v.x / wE, .5 + (v.y - ey) / hE], rotulo(1024, 737)); }
         /* 3) la gorra con el isotipo (se calcula sobre la cabeza a tamaño normal) y después la cabeza entera se reduce un poco: proporciones menos «cabezonas» */
+        if (decQ.length) { const uvA = new Float32Array(pa.count * 2), sel = []; decQ.forEach(d => { for (let k = 0; k < d.sel.length; k++) { const i = d.sel[k]; sel.push(i); uvA[i * 2] = d.uvA[i * 2]; uvA[i * 2 + 1] = d.uvA[i * 2 + 1]; } });   /* las dos calcas usan el mismo rótulo */
+          const g2 = new T.BufferGeometry(); for (const k in gm.attributes) if (k !== 'uv' && k !== 'uv2') g2.setAttribute(k, gm.attributes[k]); g2.setAttribute('uv', new T.BufferAttribute(uvA, 2)); g2.setIndex(sel); geos.push(g2);
+          const mt = new T.MeshMatcapMaterial({ map: decQ[0].lz.t, matcap: MC, transparent: true, alphaTest: .35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); mats.push(mt);
+          const d2 = new T.SkinnedMesh(g2, mt); d2.userData.dec = 1; d2.bind(m.skeleton, m.bindMatrix); d2.position.copy(m.position); d2.quaternion.copy(m.quaternion); d2.scale.copy(m.scale); d2.frustumCulled = false; d2.renderOrder = 2; m.parent.add(d2); }
         gorra(p, iso); B.Head.scale.multiplyScalar(.84);
         /* v53.5 · P7 · BUG: el encargado quedaba hundido ~0,9 m en el suelo (solo se le veía de cintura para arriba): la medición de arriba se hace con la malla aún sin posar y la corrección de altura solo corría si cambiaba la escala.
            Se le pisa el suelo con los vértices ya posados: el punto más bajo de la malla (en el espacio de su raíz) vuelve a y = 0 */
@@ -701,7 +709,7 @@
       FAM = R0.fam.map((g, i) => persona(i === 3 ? gP : g, { nombre: nom[i], alto: alto[i] }));
       const [papa, mama, hijo, abuelo, abuela] = FAM;
       if (gx[0] && FAM[3]) FAM[3].base = 1;   /* los modelos «lite» vienen en T: brazos caídos por el rig de brazos */
-      const EXT = [[dm, 4.05, 1.62], [d2, 1.3, 1.55], [d2, 2.6, 1.68]].filter((q, i) => gx[i + 1] && (i === 0 ? q[1] <= PL.colaZ[1] + .2 : d2 < b - .05));
+      const dX = b - d2 >= .6 ? d2 + .35 : d2 - .32, EXT = [[dm, 4.05, 1.62], [dX, 1.3, 1.55], [dX, 2.6, 1.68]]   /* fase 3: los dos de fuera ya no quedan atravesados por la barandilla (estaban justo en su línea, d2): a 35 cm por fuera o, si no cabe, a 32 cm por dentro */.filter((q, i) => gx[i + 1] && (i === 0 ? q[1] <= PL.colaZ[1] + .2 : d2 < b - .05));
       EXT.forEach((q, i) => { const e = persona(R0.fam[1] ? { scene: gx[i + 1].scene, animations: R0.fam[1].animations } : gx[i + 1], { nombre: 'extra' + (i + 1), alto: q[2] }); if (!e) return; e.base = 1; e.ext = 5 + i * 1.3; pon(e, q[0], q[1], Math.PI + s * (.25 + .12 * i)); FAM.push(e); });
       if (window.ORDEBUG) window.ESFAM = FAM;
       pon(mama, PL.embarque[0][0], PL.embarque[0][1], haciaVia + s * .35); pon(hijo, PL.embarque[1][0], PL.embarque[1][1], haciaVia - s * .25);
@@ -712,6 +720,8 @@
       if (papa && papa.B.RightHand) { papa.raiz.updateMatrixWorld(true); const ws = papa.B.RightHand.getWorldScale(new T.Vector3()); const mov = caja(.075, .14, .012, mm(0x1a1a22), 0, 0, 0, papa.B.RightHand); mov.scale.setScalar(1 / Math.max(1e-4, ws.x)); papa.movil = mov; }
       if (R0.logo) { logoOR = R0.logo; pintaPant('ONRIDE LAB', 'OK'); } if (R0.fam[3] || R0.golf) { const enc = !!R0.fam[3]; OP = persona(enc ? R0.fam[3] : R0.golf, { nombre: 'operador', alto: 1.72 }); if (OP) { if (!enc) OP.base = 1; pon(OP, PL.operador[0], PL.operador[1], miraCam(PL.operador[0], PL.operador[1])); if (enc) visteEncargado(OP, R0.logo, R0.iso); else { vistePolo(OP, R0.logo); gorra(OP, R0.iso); } preparaOP(R0); if (tm.opLuz) OP.raiz.traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.multiplyScalar(tm.opLuz); });   /* v53.19 · P8 · estación a contraluz (HOLIDAY WORLD): el operador se aclara para que se lea */ if (window.ORDEBUG) { window.ESTOP = OP; window.ESTGENTE = GENTE; } } }
       Promise.all([logoViaje(raiz, tm.logo), Promise.resolve(R0.logo)]).then(([lv, lo]) => { if (!estado.fin) pintaArco(lv, lo); });
+      if (GAF() && ORQ.lodDist) LQ = ORQ.lodDist(E, { fijo: null, raiz, piel: [[2.5, 1], [8, .5], [1e9, .25]], excluye: o => !!(OP && o === OP.raiz) });   /* fase 3: gente por distancia; el encargado, siempre completo */
+      setTimeout(() => { if (!estado.fin) FAM.forEach(p => { if (p && p.est === 'quieto') try { plantaPies(p); } catch (e) {} }); }, 1500);   /* fase 3: los de la cola flotaban ~3,5 cm (su pie se medía sin posar): ya posados, el punto más bajo vuelve al suelo, como el encargado */
       listo = true; }).catch(e => { console.warn('OnRide estación', e); listo = true; });
     setTimeout(() => { listo = true; }, 9000);
 
@@ -756,9 +766,11 @@
       if (xr || GAFQ) { fwG.set(0, 0, -1).transformDirection(cm.matrixWorld); eyG.setFromMatrixPosition(cm.matrixWorld); } if (!xr) { pmG.multiplyMatrices(cm.projectionMatrix, cm.matrixWorldInverse); frG.setFromProjectionMatrix(pmG); }
       for (let i = 0; i < GENTE.length; i++) { const p = GENTE[i]; if (!p) continue; p.raiz.getWorldPosition(ppG); ppG.y += p.alto * .5; const r = p.alto * .75 + .3;
         if (GAFQ && ppG.distanceToSquared(eyG) > 35 * 35) { p.mdl.visible = false; continue; }   /* gafas: la gente del andén solo de cerca (a más de 35 m es un puñado de píxeles y cuesta una llamada cada uno) */
-        p.mdl.visible = xr ? ppG.sub(eyG).dot(fwG) > -r : frG.intersectsSphere(spG.set(ppG, r)); } }
+        if (xr) { ppG.sub(eyG); const d = ppG.length(); p.mdl.visible = d < r || Math.acos(Math.max(-1, Math.min(1, ppG.dot(fwG) / d))) < CONOQ + Math.asin(Math.min(1, r / d)); }   /* fase 3: el cono de visión de las gafas (Quest 3: 110° × 96°; aquí 62° de semiángulo más el tamaño de la persona), no el semiespacio de delante */
+        else p.mdl.visible = frG.intersectsSphere(spG.set(ppG, r)); } }
+    const CONOQ = 62 * Math.PI / 180;
     const cam0 = new T.Vector3(), mInv = new T.Matrix4(), semW = new T.Vector3(), conW = new T.Vector3(), viaW = new T.Vector3();
-    let iniciado = false, colocado = false;
+    let iniciado = false, colocado = false, LQ = null;
     /* lo que ya hay en el andén de cada viaje (topos, barriles, loros…): la gente y la consola buscan un hueco libre cerca de su sitio */
     function huecos() { colocado = true; const t0 = performance.now(), rc = new T.Raycaster(), objs = [], dn = new T.Vector3(0, -1, 0);
       W.updateMatrixWorld(true); W.traverse(o => { if (o === G) return; if ((o.isMesh || o.isInstancedMesh) && o.visible && !o.isPoints) { let p = o, mio = false; while (p) { if (p === G) { mio = true; break; } p = p.parent; } if (!mio) objs.push(o); } });
@@ -770,7 +782,36 @@
       FAM.forEach(p => { if (!p) return; const q = p.raiz.position, d = Math.abs(q.x), z = q.z, enCola = d > d1 - .1; mueve(p, d, z, zs, enCola ? [0] : ds, .22); });
       /* la consola y el operador se mueven juntos a lo largo del andén */
       for (const dz of [0, -.5, .5, -1, 1, -1.5, 1.5, -2]) { if (performance.now() - t0 > 400) break; const zc = PL.consola[1] + dz; if (!ocupado(PL.consola[0], zc, .42) && !ocupado(PL.operador[0], zc + OPDZ, .24) && !ocupado(PL.operador[0] - .3, zc + OPDZ, .24)) { con.position.z = zc; if (OP) pon(OP, PL.operador[0], zc + OPDZ, miraCam(PL.operador[0], zc + OPDZ)); PL.consola[1] = zc; PL.operador[1] = zc + OPDZ; break; } }
+      apoyos();
       }
+    /* fase 3 (Josep 15-12: «el encargado aparece flotando en el aire» en HOLIDAY WORLD): el andén de tablones propio (tm.deck) quedaba colgado en el vacío del salón en cuanto
+       el ascensor bajaba: tablones, consola y encargado flotando sin nada debajo. Aquí se busca el suelo real bajo el andén (raycast hacia abajo desde sus dos cantos, cada ≤ 2,6 m)
+       y, donde hay más de 30 cm de vacío, se planta un pie derecho de madera redondo (16 lados, sin facetas) con su zapata de piedra y cruces de San Andrés entre pies vecinos.
+       Todo en UNA malla de madera y otra de piedra (2 llamadas). Los pies no entran en la jaula del ascensor (fila interior a ≥ 2,75 m del eje). */
+    function apoyos() { if (!tm.deck || apoyos.hecho) return; apoyos.hecho = true; try {
+      const rc = new T.Raycaster(), objs = [], cE = E.getWorldPosition(new T.Vector3()), sph = new T.Sphere(); E.updateMatrixWorld(true);
+      W.traverse(o => { if (!(o.isMesh || o.isInstancedMesh) || o.isSkinnedMesh || o.isPoints) return; for (let p = o; p; p = p.parent) { if (p === G || !p.visible) return; } const m = o.material, g = o.geometry; if (!g || !m || Array.isArray(m) || (m.transparent && m.opacity < .6)) return;
+        if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingSphere) return; sph.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); if (sph.radius > 400 || sph.center.distanceTo(cE) - sph.radius > 60) return; objs.push(o); });
+      const dW = new T.Vector3(0, -1, 0).applyQuaternion(E.getWorldQuaternion(new T.Quaternion())).normalize(), Y0 = -.36, x0 = tm.xMin - .3, filas = [Math.max(x0 + .22, 2.75), tm.xMax - .2], zl = tm.zB - tm.zA, nz = Math.max(1, Math.ceil((zl - .6) / 2.6));
+      const largo = (d, z) => { const o = E.localToWorld(P(d, Y0, z)); rc.set(o, dW); rc.far = 60; const h = rc.intersectObjects(objs, false)[0]; return h && h.distance > .3 ? h.distance : 0; };
+      const pies = filas.map(d => { const L = []; for (let k = 0; k <= nz; k++) { const z = tm.zA + .3 + k * (zl - .6) / nz; L.push({ d, z, h: largo(d, z) }); } return L; });
+      const mad = [], pie = [], M4 = new T.Matrix4(), Qn = new T.Quaternion(), V1 = new T.Vector3(), Vs = new T.Vector3(1, 1, 1);
+      pies.forEach(L => L.forEach(q => { if (!q.h) return; const c = P(q.d, Y0 - q.h / 2, q.z); mad.push([new T.CylinderGeometry(.11, .13, q.h, 16, 1), M4.clone().compose(c, Qn.identity(), Vs)]);
+        pie.push([new T.BoxGeometry(.46, .22, .46, 1, 1, 1), M4.clone().compose(P(q.d, Y0 - q.h + .09, q.z), Qn.identity(), Vs)]);
+        mad.push([new T.CylinderGeometry(.16, .16, .1, 16, 1), M4.clone().compose(P(q.d, Y0 - .02, q.z), Qn.identity(), Vs)]); }));
+      /* cruces entre pies vecinos de la misma fila (desde el canto hasta 3 m más abajo como mucho) y entre las dos filas */
+      const cruz = (A, B) => { if (!A.h || !B.h) return; const hh = Math.min(A.h, B.h, 3.2) - .25; if (hh < .8) return; [[0, 1], [1, 0]].forEach(([u, v]) => { const a = P(A.d, Y0 - .15 - u * hh, A.z), b = P(B.d, Y0 - .15 - v * hh, B.z), dd = b.clone().sub(a), l = dd.length();
+          mad.push([new T.BoxGeometry(.07, .13, l, 1, 1, 1), M4.clone().compose(a.clone().add(b).multiplyScalar(.5), Qn.setFromUnitVectors(new T.Vector3(0, 0, 1), dd.normalize()), Vs)]); }); };
+      pies.forEach(L => { for (let k = 1; k < L.length; k++) cruz(L[k - 1], L[k]); }); if (pies.length === 2) for (let k = 0; k < pies[0].length; k += 2) cruz(pies[0][k], pies[1][k]);
+      const une = (lista, mat, nom) => { if (!lista.length) return; let nv = 0, ni = 0; lista.forEach(([g]) => { nv += g.attributes.position.count; ni += g.index.count; });
+        const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), nm = new T.Matrix3(), v = new T.Vector3(); let v0 = 0, i0 = 0;
+        lista.forEach(([g, m]) => { nm.getNormalMatrix(m); const a = g.attributes, n = a.position.count; for (let i = 0; i < n; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(m); pos.set([v.x, v.y, v.z], (v0 + i) * 3); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); nor.set([v.x, v.y, v.z], (v0 + i) * 3); uv[(v0 + i) * 2] = a.uv.getX(i); uv[(v0 + i) * 2 + 1] = a.uv.getY(i); }
+          for (let i = 0; i < g.index.count; i++) idx[i0 + i] = g.index.getX(i) + v0; v0 += n; i0 += g.index.count; g.dispose(); });
+        const gm = geo(new T.BufferGeometry()); gm.setAttribute('position', new T.BufferAttribute(pos, 3)); gm.setAttribute('normal', new T.BufferAttribute(nor, 3)); gm.setAttribute('uv', new T.BufferAttribute(uv, 2)); gm.setIndex(new T.BufferAttribute(idx, 1)); gm.computeBoundingSphere();
+        const o = new T.Mesh(gm, mat); o.name = nom; E.add(o); };
+      une(mad, mm(0x5a3f26), 'est-apoyos'); une(pie, mm(0x77716a), 'est-zapatas');
+      if (window.ORDEBUG) console.log('OnRide estación · apoyos del andén', pies.map(L => L.map(q => q.h.toFixed(1)).join(' ')).join(' | '));
+    } catch (e) { console.warn('OnRide estación · apoyos', e); } }
     /* v47.9 · menos llamadas de dibujo: dentro de cada grupo, las piezas fijas de matcap opaco con el mismo color se funden en una sola malla
        (barandillas, postes, consola, semáforo, arco, hojas de las puertas…). Lo que se mueve sigue moviéndose: se funde dentro de su propio grupo. Mismo aspecto. */
     (function fusiona() { const mueve = new Set([campana, banderin].filter(Boolean)), mI = new T.Matrix4(), nM = new T.Matrix3();
@@ -789,9 +830,10 @@
     /* v53.18 · MODO GAFAS (onride-gafas.js): además, en toda la estación, todas las piezas fijas de matcap con la misma textura de matcap se funden en UNA malla aunque tengan
        colores distintos (el color pasa al color de vértice: mismo aspecto) y las de básico opaco que comparten material, también las que llevan mapa. Con guardia: si algo de lo fundido
        se mueve, se enciende/apaga o cambia de color, sale sola de la fundida. Toda la estación (E) es una unidad. En pantalla no se aplica (dibujo idéntico al de siempre). */
-    const GAFQ = !!(window.ORQ && ORQ.gafas); let FQ = null, fqHecho = false;
+    const GAFQ = !!(window.ORQ && ORQ.gafas); let FQ = null, GQ = null, fqHecho = false;
     function hazFQ() { fqHecho = true; const mueve = new Set([campana, banderin, aspas, holo, globos].concat(fuegos || []).filter(Boolean));   /* se hace tras colocar la consola y la gente (huecos): lo que se mueve después sale solo de la fundida */
       try { FQ = ORQ.funde([E], { color: true, excluye: n => mueve.has(n) || n.type === 'AuxScene', elegible: o => !mueve.has(o) && (o.material.type === 'MeshMatcapMaterial' || o.material.type === 'MeshBasicMaterial') });   /* las transparentes solo con su mismo material */ } catch (e) { console.warn('OnRide estación · fusión gafas', e); FQ = null; }
+      if (globos) try { GQ = ORQ.funde([globos], { color: true, auto: true }); } catch (e) { GQ = null; }   /* fase 3: el racimo se mece entero: sus globos y cuerdas, fundidos dentro de él */
       if (FQ && window.ORDEBUG) window.EST_FQ = FQ; }
     /* ---------- v50.7 · LLEGADA: el operador ayuda a bajar a Mevi y le da el globo ----------
        Todo es función del tiempo u (0 = el vehículo ya está parado: fase «fin»; antes, −segundos que faltan). Mevi se captura con ORMUNDOS.sientaMevi (abajo):
@@ -949,7 +991,7 @@
           if (p.movil) { p.movil.visible = (p.w.foto || 0) > .3; if ((p.w.foto || 0) > .8 && Math.random() < dtA * (fase === 'sale' && tFase < 2 ? 5 : .5)) flash(E.worldToLocal(p.movil.getWorldPosition(new T.Vector3()))); } });
         ayudaPost(dtA); recortaGente(); if (GAFQ && !fqHecho && (colocado || tG > 2)) hazFQ();   /* gafas (parte b): si la gente tarda en cargar, la estación se funde igual a los 2 s a la vista; lo que se coloque luego sale solo de la fundida */ if (FQ) FQ.guarda();
       },
-      quita() { estado.fin = true; try { suelta(); } catch (e) {} try { if (FQ) FQ.deshaz(); } catch (e) {} if (SN) SN.para(); ['pointerdown', 'keydown', 'touchend'].forEach(e => removeEventListener(e, despierta, { capture: true })); W.remove(G); geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(t => { try { t.dispose(); } catch (e) {} }); }
+      quita() { estado.fin = true; try { suelta(); } catch (e) {} try { if (FQ) FQ.deshaz(); if (GQ) GQ.deshaz(); GORQ.forEach(q => q && q.deshaz()); if (LQ) LQ.deshaz(); } catch (e) {} if (SN) SN.para(); ['pointerdown', 'keydown', 'touchend'].forEach(e => removeEventListener(e, despierta, { capture: true })); W.remove(G); geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(t => { try { t.dispose(); } catch (e) {} }); }
     };
     return M;
   }

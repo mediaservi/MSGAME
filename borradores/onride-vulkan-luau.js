@@ -49,7 +49,7 @@ col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
     const LD = new T.GLTFLoader(); if (window.MeshoptDecoder && LD.setMeshoptDecoder) LD.setMeshoptDecoder(window.MeshoptDecoder);
     const gl = u => new Promise((ok, ko) => LD.load(RAIZ + u + Q, ok, undefined, ko));
     const BASES = { aldeana: 'packs/modelos/a3D-aldeana-lite.glb', aldeano: 'packs/modelos/a3D-aldeano-lite.glb', herrero: 'packs/modelos/a3D-herrero-lite.glb' };
-    const lig = u => window.ORQ && ORQ.gafas ? ORQ.modelo(u).replace(/\?v=.*$/, '') : u;   /* gafas (fase 2): la versión ligera de cada base (mismo esqueleto, ≤ 4 500 tri) */
+    const lig = u => u;   /* gafas (fase 3, norma de calidad 15-12): las bases COMPLETAS también en gafas (la ligera de 3 500 tri desdibujaba caras y ojos de cerca); el coste lo baja ORQ.lodDist por distancia */
     const [gLu, gAna, gAno, gHer] = await Promise.all([c.glb('luau.glb'), gl(lig(BASES.aldeana)), gl(lig(BASES.aldeano)), gl(lig(BASES.herrero))]), GB = { aldeana: gAna, aldeano: gAno, herrero: gHer };
     const uTs = { value: 0 };
     /* sombreado de los personajes: piel y ropa por vértice con luz de volumen, sol bajo del atardecer y niebla; con esqueleto (cuerpo y piezas vestidas) y meneo de las hojas y el pelo (alfa del color) */
@@ -119,6 +119,14 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
         const ix = a.g.index; for (let i = 0; i < ix.count; i++) I.push(off + ix.getX(i)); off += m; });
       let acc = null; if (P.length) { const ga = new T.BufferGeometry(); ga.setAttribute('position', new T.Float32BufferAttribute(P, 3)); ga.setAttribute('normal', new T.Float32BufferAttribute(Nn, 3)); ga.setAttribute('color', new T.Float32BufferAttribute(C, 4)); ga.setAttribute('skinIndex', new T.Uint16BufferAttribute(SI, 4)); ga.setAttribute('skinWeight', new T.Float32BufferAttribute(SW, 4)); ga.setIndex(I); geos.push(ga);
         acc = new T.SkinnedMesh(ga, mHoja); acc.frustumCulled = false; cc.add(acc); acc.bind(sm.skeleton, sm.bindMatrix); }
+      /* gafas (fase 3): cuerpo y piezas vestidas en UNA malla con esqueleto (una llamada por personaje en vez de dos). El cuerpo lleva alfa 0 en su color, así que con el sombreado
+         de las hojas no se menea ni brilla distinto: mismo dibujo (las caras de atrás del cuerpo, cerrado, quedan tapadas). En pantalla, como siempre. */
+      if (acc && window.ORQ && ORQ.gafas) try { const gb = sm.geometry, gc = acc.geometry, nb = gb.attributes.position.count, nc = gc.attributes.position.count, nv = nb + nc, gm = new T.BufferGeometry();
+        [['position', 3, Float32Array], ['normal', 3, Float32Array], ['color', 4, Float32Array], ['skinIndex', 4, Uint16Array], ['skinWeight', 4, Float32Array]].forEach(([nm, sz, Ty]) => { const o = new Ty(nv * sz);
+          [[gb, 0, nb], [gc, nb, nc]].forEach(([g, v0, n]) => { const A = g.attributes[nm], F = [A.getX, A.getY, A.getZ, A.getW]; for (let i = 0; i < n; i++) for (let k = 0; k < sz; k++) o[(v0 + i) * sz + k] = F[k].call(A, i); });
+          gm.setAttribute(nm, new T.BufferAttribute(o, sz)); });
+        const ib = gb.index, ic = gc.index, ix = new Uint32Array(ib.count + ic.count); for (let i = 0; i < ib.count; i++) ix[i] = ib.getX(i); for (let i = 0; i < ic.count; i++) ix[ib.count + i] = ic.getX(i) + nb;
+        gm.setIndex(new T.BufferAttribute(ix, 1)); gm.computeBoundingSphere(); geos.push(gm); sm.geometry = gm; sm.material = mHoja; cc.remove(acc); acc = null; } catch (e) { console.warn('VULKAN · luau gafas', e); }
       geos.push(ge);
       (padre || grupoL).add(g); if (d.x !== undefined) { g.position.set(d.x, -.38, d.z); g.rotation.y = -d.lado * Math.PI / 2 + (d.rot || 0); } else { g.position.copy(d.pos); g.rotation.y = d.ry; }
       const ch = { d, g, cc, sm, acc, H, props: [], fase: rnd() * 6.28, tipo: d.tipo, anM: new T.Matrix4() }; iniciaRig(ch);
