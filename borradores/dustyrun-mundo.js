@@ -141,6 +141,10 @@
       actualiza(s, a0, a1, forzar) {
         if (!forzar && Math.abs(s - ult) < (opc.paso || 14)) return;
         ult = s;
+        if (opc.win) {
+          a0 = opc.win[0];
+          a1 = opc.win[1];
+        }
         let lo = 0,
           hi = items.length;
         const s0 = s - a0;
@@ -152,6 +156,7 @@
         let n = 0;
         for (let i = lo; i < items.length && items[i].s < s + a1 && n < cap; i++) {
           const it = items[i];
+          if (opc.ex && it.s > s - opc.ex[0] && it.s < s + opc.ex[1]) continue;
           e.set(it.rx || 0, it.ry || 0, it.rz || 0);
           q.setFromEuler(e);
           v.set(it.x, it.y, it.z);
@@ -388,9 +393,58 @@
       return d;
     };
     const tintaG = (g, hex, f) => PZ.tinta(g, hex, f);
+    // decorado modelado en Blender: copas y enebros con normales suaves (luz de follaje) y material con alfa
+    const DE = ctx.deco && ctx.deco.g && ctx.deco.g.pino0_copa ? ctx.deco : null,
+      G = DE ? DE.g : {};
+    let matCopa = null,
+      matHoja = null;
+    if (DE && DE.hoja) matHoja = new T.MeshStandardMaterial({ map: DE.hoja, vertexColors: true, alphaTest: 0.5, side: T.DoubleSide, roughness: 1, metalness: 0 });
+    if (DE) {
+      matCopa = new T.MeshStandardMaterial({ map: DE.tex, vertexColors: true, alphaTest: 0.5, side: T.DoubleSide, roughness: 1, metalness: 0 });
+      Object.keys(G).forEach((k) => {
+        const g = G[k];
+        if (!/copa|arbusto/.test(k) || g.userData.suave) return;
+        g.userData.suave = true;
+        const P0 = g.attributes.position,
+          N0 = g.attributes.normal;
+        for (let i = 0; i < P0.count; i++) {
+          const x = P0.getX(i),
+            z = P0.getZ(i),
+            l = Math.hypot(x, z) || 1,
+            nx = (x / l) * 0.55,
+            ny = 0.85,
+            nz = (z / l) * 0.55,
+            m = Math.hypot(nx, ny, nz);
+          N0.setXYZ(i, nx / m, ny / m, nz / m);
+        }
+      });
+    }
     if (id === "bosque" || id === "montana") {
       window.DR_PINO_SEG = cal === "baja" ? 8 : 12;
-      const pinos = [1, 2, 3].map((i) => {
+const genPino = (i) => {
+            const s = R() * L,
+              sg = lado(),
+              a = id === "bosque" ? (R() < 0.5 ? 9.6 + R() * 7 : 16 + R() * R() * 60) : 14 + R() * 70;
+            if (enCurva(s, sg * a) || Math.abs(P.at(s).y) > 900) return null;
+            const d = sg * a;
+            if (id === "montana") {
+              const q = P.rel(s, d, E.entorno(s, d));
+              if (q > 8 || (sg > 0 && q < -6)) return null;
+            }
+            const p = sitio(s, d, -0.25),
+              k = id === "bosque" ? (a < 18 ? 1.15 + R() * 0.6 : 1 + R() * 0.9) : 0.8 + R() * 0.6;
+            const v = 0.8 + R() * 0.35;
+            return {
+              s,
+              x: p.x,
+              y: p.y,
+              z: p.z,
+              ry: R() * 6.28,
+              sc: k,
+              c: id === "montana" ? [v * 0.9, v, v * 1.05] : [v, v * 1.02, v * 0.9],
+            };
+          };
+      const pinos = DE ? [] : [1, 2, 3].map((i) => {
         const p = PZ.pinoGeo(17 * i + 5),
           cp = p.copa,
           n = cp.attributes.position.count,
@@ -405,6 +459,24 @@
         return PZ.junta([cp, tr]);
       });
       const nT = Math.round((id === "bosque" ? 3300 : 900) * dens);
+      if (DE) {
+        [0, 1, 2].forEach((gi) => {
+          const it = items(Math.round(nT / 3), genPino),
+            win = id === "bosque" ? [22, 62] : [22, 70],
+            col = id === "montana" ? 0.8 : 1;
+          it.forEach((q) => {
+            q.c = q.c.map((x) => x * col * 0.82);
+            q.sc *= 0.86;
+          });
+          [
+            [G["pino" + gi + "_tr"], matV, G["pinoL" + gi + "_tr"], matV],
+            [G["pino" + gi + "_copa"], matCopa, G["pinoL" + gi + "_copa"], matCopa],
+          ].forEach(([gn, mn, gf, mf]) => {
+            W.disp.push(Dispersa(escena, gn, mn, it, 160, { color: true, paso: 12, win }));
+            W.disp.push(Dispersa(escena, gf, mf, it, id === "bosque" ? 460 : 200, { color: true, paso: 12, ex: win }));
+          });
+        });
+      } else
       pinos.forEach((g, gi) =>
         poblar(
           g,
@@ -448,6 +520,26 @@
         arb.computeVertexNormals();
         tintaG(arb, 0xffffff, (i) => 0.85 + (0.3 * (i % 7)) / 7);
       }
+      const genArb = (i) => {
+          const s = R() * L,
+            sg = lado(),
+            a = 5.6 + R() * R() * 22;
+          if (enCurva(s, sg * a)) return null;
+          const p = sitio(s, sg * a, -0.1),
+            k = 0.7 + R() * 1.4;
+          const v = id === "montana" ? [0.5, 0.62, 0.58] : mezcla([0.22, 0.4, 0.12], [0.55, 0.6, 0.18], R());
+          return { s, x: p.x, y: p.y, z: p.z, ry: R() * 6, sc: k, sy: k * 0.8, c: v };
+        };
+      if (DE)
+        [0, 1].forEach((gi) => {
+          const it = items(Math.round((Math.round((id === "bosque" ? 1900 : 500) * dens)) / 2), genArb);
+          it.forEach((q) => {
+            const k = 0.85 + R() * 0.3;
+            q.c = id === "montana" ? [k * 0.8, k, k * 0.95] : [k, k * 1.04, k * 0.88];
+          });
+          W.disp.push(Dispersa(escena, G["arbusto" + gi], matCopa, it, 130, { color: true, paso: 12 }));
+        });
+      else
       poblar(
         arb,
         matV,
@@ -476,6 +568,37 @@
         roca.computeVertexNormals();
         tintaG(roca, 0xffffff);
       }
+      const genRoca = (i) => {
+          const s = R() * L,
+            sg = lado(),
+            a = id === "bosque" ? 6.4 + R() * 28 : 6.2 + R() * 45;
+          if (enCurva(s, sg * a)) return null;
+          const p = sitio(s, sg * a, id === "montana" ? 0.1 : -0.15),
+            k = id === "montana" ? 0.8 + R() * R() * 4.2 : 0.5 + R() * 1.2,
+            v = id === "montana" ? 0.36 + R() * 0.2 : 0.4 + R() * 0.15;
+          return {
+            s,
+            x: p.x,
+            y: p.y,
+            z: p.z,
+            ry: R() * 6,
+            sc: k,
+            sy: k * 0.9,
+            c: id === "montana" ? [v, v * 1.0, v * 1.06] : [v * 1.1, v * 1.06, v * 0.95],
+          };
+        };
+      if (DE)
+        [0, 1, 2].forEach((gi) => {
+          const it = items(Math.round((Math.round((id === "bosque" ? 420 : 1100) * dens)) / 3), genRoca),
+            win = [18, 75];
+          it.forEach((q) => {
+            const k = 0.8 + R() * 0.4;
+            q.c = id === "montana" ? [k * 0.9, k * 0.95, k * 1.05] : [k, k * 0.97, k * 0.92];
+          });
+          W.disp.push(Dispersa(escena, G["roca" + gi], matV, it, 60, { color: true, paso: 12, win }));
+          W.disp.push(Dispersa(escena, G["rocaL" + gi], matV, it, id === "bosque" ? 90 : 200, { color: true, paso: 12, ex: win }));
+        });
+      else
       poblar(
         roca,
         matV,
@@ -552,10 +675,11 @@
           g2 = g1.clone().rotateY(Math.PI / 2);
         return { g: PZ.junta([g1, g2]), m };
       })();
+      if (id === "bosque")
       poblar(
         hierba.g,
         hierba.m,
-        Math.round((id === "bosque" ? 1900 : 420) * dens),
+        Math.round(1900 * dens),
         260,
         (i) => {
           const s = R() * L,
@@ -564,7 +688,7 @@
           if (enCurva(s, sg * a)) return null;
           const p = sitio(s, sg * a, 0);
           const k = 0.8 + R() * 1.1;
-          return { s, x: p.x, y: p.y, z: p.z, ry: R() * 6, sc: k, c: [1, 1, 1] };
+          return { s, x: p.x, y: p.y, z: p.z, ry: R() * 6, sc: k, c: id === "bosque" ? [0.66, 0.72, 0.42] : [0.78, 0.86, 0.58] };
         },
         { paso: 10 },
       );
@@ -619,7 +743,11 @@
         [7, 10.4, 7.5, 5],
       ].map(([w, h, d, i]) => casa(w, h, d, i));
       const matTe = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
-      tipos.forEach((t, ti) => {
+      const hayC = DE && [0, 1, 2, 3, 4, 5].every((i) => DE.g["casa" + i] && DE.g["casaL" + i]),
+        matCasa = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, side: T.DoubleSide });
+      tipos.forEach((t0, ti) => {
+        const t = hayC ? { cuerpo: DE.g["casa" + ti], m: matCasa, resto: null } : t0,
+          winC = [10, 48];
         poblar(
           t.cuerpo,
           t.m,
@@ -641,10 +769,14 @@
               c: [1, 1, 1],
             };
           },
-          { paso: 18 },
+          hayC ? { paso: 12, win: winC } : { paso: 18 },
         );
         const it = W.disp[W.disp.length - 1];
-        if (it) {
+        if (it && hayC)
+          W.disp.push(
+            Dispersa(escena, DE.g["casaL" + ti], matCasa, it.items.map((o) => Object.assign({}, o)), 90, { paso: 12, ex: winC }),
+          );
+        if (it && t.resto) {
           const rest = Dispersa(
             escena,
             t.resto,
@@ -662,7 +794,7 @@
         tintaG(new T.SphereGeometry(0.28, 10, 8).translate(0, 4.7, 0), 0xffe9a8),
       ]);
       poblar(
-        fa,
+        hayC && DE.g.farola ? DE.g.farola : fa,
         matV,
         200,
         40,
@@ -671,13 +803,13 @@
             sg = i % 2 ? 1 : -1;
           if (s > L - 60) return null;
           const p = sitio(s, sg * (P.mitad + 1.2), 0);
-          return { s, x: p.x, y: p.y, z: p.z, sc: 1, c: [1, 1, 1] };
+          return { s, x: p.x, y: p.y, z: p.z, ry: hayC && DE.g.farola ? p.hd + (sg > 0 ? -Math.PI / 2 : Math.PI / 2) : 0, sc: 1, c: [1, 1, 1] };
         },
         { paso: 16 },
       );
       const mur = tintaG(new T.BoxGeometry(4, 0.9, 0.6).translate(0, 0.45, 0), 0xb9ad98, () => 0.85 + RS() * 0.3);
       poblar(
-        mur,
+        hayC && DE.g.murete ? DE.g.murete : mur,
         matV,
         260,
         90,
@@ -712,6 +844,41 @@
       );
     }
     if (id === "granja") {
+      const genRoble = (i) => {
+          const s = R() * L,
+            sg = lado(),
+            a = P.mitad + 9 + R() * R() * 90;
+          if (enCurva(s, sg * a)) return null;
+          if (def.puente && s > def.puente[0] - 30 && s < def.puente[1] + 30 && Math.abs(sg * a) < 45) return null;
+          const p = sitio(s, sg * a, -0.2);
+          return {
+            s,
+            x: p.x,
+            y: p.y,
+            z: p.z,
+            ry: R() * 6,
+            sc: 0.9 + R() * 1.1,
+            c: ((v) => [v, v * 1.02, v * 0.92])(0.8 + R() * 0.4),
+          };
+        };
+      const HR = !!(DE && matHoja && G.roble0_copa);
+      if (HR)
+        [0, 1, 2].forEach((gi) => {
+          const it = items(Math.round(520 * dens / 3), genRoble),
+            win = [22, 80];
+          it.forEach((q) => {
+            q.sc *= 0.85;
+            q.c = q.c.map((x) => x * 0.95);
+          });
+          [
+            [G["roble" + gi + "_tr"], matV, G["robleL" + gi + "_tr"], matV],
+            [G["roble" + gi + "_copa"], matHoja, G["robleL" + gi + "_copa"], matHoja],
+          ].forEach(([gn, mn, gf, mf]) => {
+            W.disp.push(Dispersa(escena, gn, mn, it, 90, { color: true, paso: 12, win }));
+            W.disp.push(Dispersa(escena, gf, mf, it, 220, { color: true, paso: 12, ex: win }));
+          });
+        });
+      else {
       const roble = (() => {
         const g = [];
         for (let k = 0; k < 4; k++) {
@@ -749,6 +916,7 @@
         },
         { color: true, paso: 20 },
       );
+      }
       // vallas de madera
       const poste = PZ.junta([
         tintaG(new T.BoxGeometry(0.16, 1.25, 0.16).translate(0, 0.62, 0), 0x6a4a2a),
@@ -772,7 +940,7 @@
         { paso: 12 },
       );
       // pacas redondas, graneros
-      const paca = tintaG(
+      const paca = G.paca0 || tintaG(
         new T.CylinderGeometry(0.9, 0.9, 1.3, 14).rotateZ(Math.PI / 2).translate(0, 0.9, 0),
         0xdcbb5a,
         () => 0.85 + RS() * 0.3,
@@ -810,7 +978,7 @@
           tintaG(new T.SphereGeometry(2, 14, 8, 0, 6.3, 0, 1.57).translate(0, 11, 0), 0x9aa3ab),
         ]);
       poblar(
-        granero,
+        G.granero0 || granero,
         matV,
         22,
         8,
@@ -833,7 +1001,7 @@
         { paso: 30 },
       );
       poblar(
-        silo,
+        G.silo0 || silo,
         matV,
         12,
         5,
@@ -852,11 +1020,16 @@
         mol = new T.Group();
       mol.position.set(mp.x, sitio(L * 0.32, -48).y, mp.z);
       {
-        const to = tintaG(new T.CylinderGeometry(0.8, 1.6, 15, 10).translate(0, 7.5, 0), 0xe8e2d4);
+        const to = G.molino_torre || tintaG(new T.CylinderGeometry(0.8, 1.6, 15, 10).translate(0, 7.5, 0), 0xe8e2d4);
         const m = new T.Mesh(to, matV);
         mol.add(m);
         const asp = new T.Group();
         asp.position.set(0, 14, 1.4);
+        if (G.molino_aspas) {
+          const ma = new T.Mesh(G.molino_aspas, matV);
+          ma.rotation.y = Math.PI;
+          asp.add(ma);
+        } else
         for (let i = 0; i < 4; i++) {
           const b = new T.Mesh(tintaG(new T.BoxGeometry(1.1, 7.5, 0.12).translate(0, 4.2, 0), 0xf3efe3), matV);
           b.rotation.z = i * 1.5708;
@@ -977,8 +1150,17 @@
     });
     if (id === "pueblo") for (let s = 60; s < L - 80; s += 70) grupo(s, 8, R() < 0.5 ? 1 : -1);
     if (cuerpos.length) {
-      const g = Dispersa(escena, gente, matV, cuerpos, 260, { color: true, paso: 16 });
-      W.disp.push(g);
+      const hayG = DE && [0, 1, 2, 3, 4, 5].every((i) => DE.g["gente" + i]);
+      if (hayG) {
+        // seis personas de Blender (ropa y pelo en el color de vértice), repartidas por las gradas
+        for (let v = 0; v < 6; v++) {
+          const its = cuerpos.filter((_, i) => i % 6 === v).map((q) => Object.assign({}, q, { c: [1, 1, 1] }));
+          if (its.length) W.disp.push(Dispersa(escena, DE.g["gente" + v], matV, its, 60, { color: true, paso: 16 }));
+        }
+      } else {
+        const g = Dispersa(escena, gente, matV, cuerpos, 260, { color: true, paso: 16 });
+        W.disp.push(g);
+      }
     }
     W.sitio = sitio;
     W.dens = dens;

@@ -208,10 +208,78 @@
       g.userData.luces = [r, az];
       return g;
     };
+    // ---- versiones Blender (objetos.glb / decorado.glb); si no cargan, quedan las primitivas de abajo ----
+    const DG = ctx.deco && ctx.deco.g,
+      mV = M({ vertexColors: true, roughness: 0.85 }),
+      ms = (n) => {
+        const m = new T.Mesh(DG[n], mV);
+        m.castShadow = true;
+        return m;
+      };
+    const B = {
+      caja: () => {
+        const g = new T.Group(),
+          a = ms("caja0"),
+          b = ms("caja1");
+        b.position.set(0.05, 0.9, 0.05);
+        b.rotation.y = 0.35;
+        g.add(a, b);
+        return g;
+      },
+      barril: () => {
+        const g = new T.Group();
+        g.add(ms(RS() < 0.5 ? "barril_azul" : "barril_rojo"));
+        return g;
+      },
+      tronco: (w) => {
+        const g = new T.Group(),
+          m = ms("tronco_c");
+        m.scale.x = w;
+        g.add(m);
+        return g;
+      },
+      roca: (r) => {
+        const g = new T.Group(),
+          m = ms("roca" + Math.floor(RS() * 3));
+        m.geometry.computeBoundingSphere();
+        m.scale.setScalar(r / m.geometry.boundingSphere.radius);
+        g.add(m);
+        g.userData.rueda = m;
+        return g;
+      },
+      vaca: () => {
+        const g = new T.Group();
+        g.add(ms("vaca_cuerpo"));
+        g.userData.patas = [0, 1, 2, 3].map((i) => {
+          const l = ms("vaca_pata" + i),
+            p = DG["vaca_pata" + i].userData.pos || [0, 0, 0];
+          l.position.set(p[0], p[1], p[2]);
+          g.add(l);
+          return l;
+        });
+        g.scale.setScalar(1.12);
+        return g;
+      },
+      tractor: () => {
+        const g = new T.Group();
+        g.add(ms("tractor"));
+        return g;
+      },
+    };
+    const ok = (n) => DG && DG[n];
+    const tieneB = {
+      caja: ok("caja0") && ok("caja1"),
+      barril: ok("barril_azul") && ok("barril_rojo"),
+      tronco: ok("tronco_c"),
+      roca: ok("roca0") && ok("roca1") && ok("roca2"),
+      vaca: ok("vaca_cuerpo") && ok("vaca_pata3"),
+      tractor: ok("tractor"),
+    };
     // ---- construcción por tipo ----
     const proto = (o) => {
       let g;
-      if (o.k === "fardo" && PD) g = PD.muro(o.w, 0);
+      if (tieneB[o.k]) g = B[o.k](o.k === "tronco" ? o.rd * 2 + 1.2 : o.rd * 0.95);
+      else if (o.k === "fardo" && PD) g = PD.muro(o.w, 0);
       else if (o.k === "valla" && PD) g = PD.muro(o.w, 1);
       else if (o.k === "cono") {
         const c = ctx.coches && ctx.coches.scene.getObjectByName("cono");

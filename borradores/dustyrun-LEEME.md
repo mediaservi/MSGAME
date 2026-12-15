@@ -42,3 +42,9 @@ CSP en la página, `postMessage` solo del padre y del mismo origen, nada de `eva
 - Calidad: las sombras se apagan tras 3 intervalos malos y pueden volver (máx. 2 veces) si hay fps de sobra; los rivales no proyectan sombra en táctil.
 - Consola: `fin` cierra el iframe como en el resto de juegos; el podio/final lo pinta la consola (la pantalla final propia solo se ve en modo suelto).
 - Pruebas: `dustyrun-tests/fisica.test.js` (Node) y `dustyrun-tests/flujo.test.js` (Playwright + servidor en :8123: mando, pausa y HUD en 360x740).
+
+## Arte en Blender (v53.59)
+- Fuentes en `fuentes/dustyrun/` (`bpy` headless: `pip install bpy`): `decorado.py` (pinos, rocas, enebros, helechos, troncos), `agujas.py`/`hojas.py` (texturas con alfa de rama y hojas), `granja.py` (robles, paca, silo, granero, molino), `objetos.py` (cajas, barriles, tronco, vaca + 4 patas, tractor, 6 espectadores), `casas.py` (6 casas + 6 versiones lejanas, farola, murete). Cada script escribe un `.glb` en `/home/user/dr3d/out/`; se copian a `juegos/dustyrun/`.
+- Convenio: Blender Z arriba, la pieza apoya en z=0; color de vértice (sRGB→lineal con `**2.2`) con la luz de contacto horneada; sin materiales: el motor usa `MeshStandardMaterial({vertexColors:true})` (copas y hojas con alfa y normales suaves calculadas en JS; casas con `DoubleSide`).
+- LOD: cerca/lejos con `Dispersa(..., {win})` y `{ex}` (mismo rango en el par); presupuesto medido (swiftshader, no fps reales): 160–460 k triángulos y 290–370 llamadas por etapa.
+- `cargaDeco()` (motor) carga `decorado`, `granja`, `objetos`, `casas` y las texturas; si algo falla, el mundo vuelve a la geometría procedural antigua.

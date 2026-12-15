@@ -661,6 +661,53 @@
     });
   }
 
+  /* decorado modelado en Blender (pinos con agujas, rocas, enebros, troncos, helechos): .glb + textura de rama */
+  let DECO;
+  function cargaDeco() {
+    const carga = (glb) =>
+      new Promise((ok) => {
+        try {
+          new T.GLTFLoader().load(
+            "../juegos/dustyrun/" + glb + "?v=" + VER,
+            (g) => {
+              const geos = {};
+              g.scene.traverse((o) => {
+                if (o.isMesh) {
+                  geos[o.name] = o.geometry;
+                  o.geometry.userData.pos = o.position.toArray();
+                }
+              });
+              ok(geos);
+            },
+            undefined,
+            () => ok(null),
+          );
+        } catch (e) {
+          ok(null);
+        }
+      }),
+      textura = (f) =>
+        new Promise((ok) => {
+          try {
+            new T.TextureLoader().load(
+              "../juegos/dustyrun/" + f + "?v=" + VER,
+              (tex) => {
+                tex.encoding = T.sRGBEncoding;
+                tex.anisotropy = 4;
+                ok(tex);
+              },
+              undefined,
+              () => ok(null),
+            );
+          } catch (e) {
+            ok(null);
+          }
+        });
+    return Promise.all([carga("decorado.glb"), carga("granja.glb"), carga("objetos.glb"), carga("casas.glb"), textura("pino_rama.webp"), textura("hojas.webp")]).then(
+      ([a, b, ob, ca, t1, t2]) => (a && t1 ? { g: Object.assign({}, a, b || {}, ob || {}, ca || {}), tex: t1, hoja: t2 } : null),
+    );
+  }
+
   /* ---------- etapa ---------- */
   let cuerpo = null,
     ruedas = [],
@@ -736,11 +783,12 @@
     O = J.coloca(P, def);
     await new Promise((r) => setTimeout(r, 20));
     const cal = LITE ? "baja" : S.cal || (TACTIL ? "media" : "alta");
-    W = DR_MUNDO.crea({ escena: esc, P, def, O, cvTex, calidad: cal, progreso: () => {} });
+    if (DECO === undefined) DECO = await cargaDeco();
+    W = DR_MUNDO.crea({ escena: esc, P, def, O, cvTex, calidad: cal, deco: DECO, progreso: () => {} });
     await new Promise((r) => setTimeout(r, 20));
     if (CO === undefined || CO === null) CO = await cargaCoches();
     DR_PIEZAS.setCoches(CO);
-    OB = DR_OBJETOS.crea({ escena: esc, P, def, O, W, cv: cvTex, coches: CO, env: ENV });
+    OB = DR_OBJETOS.crea({ escena: esc, P, def, O, W, cv: cvTex, coches: CO, env: ENV, deco: DECO });
     R.shadowMap.enabled = !LITE && S.sombra !== false;
     // coche
     coche = new T.Group();
