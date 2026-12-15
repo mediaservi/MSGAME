@@ -11,7 +11,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
-  const VER = '53.27';
+  const VER = '53.28';
   const semilla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   function poster(raiz) { const cv = document.createElement('canvas'); cv.width = 480; cv.height = 280; const x = cv.getContext('2d');
@@ -713,7 +713,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         const j4 = Math.min(R.N - 1, lo + 4), yr = (R.F[lo].x * R.F[j4].z - R.F[lo].z * R.F[j4].x) / ((j4 - lo) * R.paso + 1e-6); kurv = yr * v;   /* aceleración lateral (m/s²) con signo */
         bal += cl(kurv * .045, -.07, .07) * (1 - ss(.1, .3, fuera));
         { const zn = R.zona[lo]; if (zn === 1 || zn === 3) bal += .075 * Math.sin(s * .052); if (zn === 1 || zn === 3) cab += .035 * Math.sin(s * .031 + 1.3); }   /* en el salón de lava y las galerías: peralte que se ladea a un lado y a otro y deja ver el núcleo de lava */ }
-      h += .007 * Math.sin(s * 11) * v / 12 + (sacude * .012 + tiembla * .02) * Math.sin(tt * 61); x += tiembla * .012 * Math.sin(tt * 47);
+      h += (CONF ? .2 : navigator.xr ? .45 : 1) * .007 * Math.sin(s * 11) * v / 12 + (sacude * .012 + tiembla * .02) * Math.sin(tt * 61); x += tiembla * .012 * Math.sin(tt * 47);
       pos.addScaledVector(up, 1.25 + h).addScaledVector(sd, x + OX);
       if (CONF) { cab *= .6; bal *= .6; } cab = cl(cab, -.35, .35); qx.setFromAxisAngle(sd, cab); qz.setFromAxisAngle(fw, -bal); fw.applyQuaternion(qx).applyQuaternion(qz); up.applyQuaternion(qx).applyQuaternion(qz); if (gui) { qx.setFromAxisAngle(up, -gui); fw.applyQuaternion(qx); } sd.crossVectors(fw, up).normalize();
       mt.makeBasis(sd, up, v1.copy(fw).negate()); mt.setPosition(pos); return { lo, s, h, v }; }
@@ -819,6 +819,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
           vVeh = st.v; } },
       recentra(a) { yaw = a; },
       quita() { fin = true; if (MV) MV.quita(); if (VEH) VEH.userData.quita(); if (SN) SN.para(); SN = null; try { if (volMus !== null && typeof menuAud !== 'undefined') menuAud.volume = volMus; } catch (e) {}
+        if (viñ) { S.remove(viñ); try { viñ.geometry.dispose(); viñ.material.dispose(); } catch (e) {} viñ = null; }
         S.remove(W, C); S.fog = null; geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(x => { try { x.dispose(); } catch (e) {} });
         try { if (KL) KL.dispose(); } catch (e) {} try { if (rProp) rProp.dispose(); } catch (e) {} } };
     return M; }
