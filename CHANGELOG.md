@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.33
+- HOLIDAY WORLD (BETA) · dragón, ronda 2: capa de color propia por ciudad, Cristo grande con brazos, torre del reloj de Madrid mayor y cúpula Metrópolis, puente de Sídney oscuro con farolas y velas de la Ópera más redondas, carteles de Tokio más sobrios, dragón con degradado a oro, cejas, fosas y aletas, y más separación de los edificios.
+
 ## v53.32
 - HOLIDAY WORLD (BETA) · dragón, ronda 1 de jueces: el dragón se oculta al salir (antes seguía dibujándose en el hall: ~45 llamadas de más), la campana del dragón ya no la pisa la antigua (sonaba ~10 veces más fuerte), el dragón suena con la música de fuegos y el rótulo de ciudad sube y gana tamaño.
 
