@@ -934,7 +934,7 @@
             if (!gl.libre) { gl.g.position.copy(gl.f);   /* v52.3 · libre: lo lleva la llegada (de su mano a la de Mevi) */
               const pa2 = gl.hilo.geometry.attributes.position; pa2.setXYZ(0, loc.x, loc.y, loc.z); pa2.setXYZ(1, gl.g.position.x, gl.g.position.y - .2, gl.g.position.z); pa2.needsUpdate = true; } }
           if (p.movil) { p.movil.visible = (p.w.foto || 0) > .3; if ((p.w.foto || 0) > .8 && Math.random() < dtA * (fase === 'sale' && tFase < 2 ? 5 : .5)) flash(E.worldToLocal(p.movil.getWorldPosition(new T.Vector3()))); } });
-        ayudaPost(dtA); recortaGente(); if (GAFQ && !fqHecho && colocado) hazFQ(); if (FQ) FQ.guarda();
+        ayudaPost(dtA); recortaGente(); if (GAFQ && !fqHecho && (colocado || tG > 2)) hazFQ();   /* gafas (parte b): si la gente tarda en cargar, la estación se funde igual a los 2 s a la vista; lo que se coloque luego sale solo de la fundida */ if (FQ) FQ.guarda();
       },
       quita() { estado.fin = true; try { suelta(); } catch (e) {} try { if (FQ) FQ.deshaz(); } catch (e) {} if (SN) SN.para(); ['pointerdown', 'keydown', 'touchend'].forEach(e => removeEventListener(e, despierta, { capture: true })); W.remove(G); geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(t => { try { t.dispose(); } catch (e) {} }); }
     };
