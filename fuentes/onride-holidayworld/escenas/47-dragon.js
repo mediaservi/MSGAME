@@ -21,7 +21,8 @@
       { id: 'rj', n: { es: 'RÍO DE JANEIRO', en: 'RIO DE JANEIRO', ca: 'RIO DE JANEIRO' }, s: 'Feliz Ano Novo', x: 1980, z: -70, lado: 1, alt: 58, foco: [210, -10] },
       { id: 'ny', n: { es: 'NUEVA YORK', en: 'NEW YORK', ca: 'NOVA YORK' }, s: 'Happy New Year', x: 2310, z: 60, lado: -1, alt: 40, off: 0, foco: [60, -52] },
       { id: 'bc', n: { es: 'BARCELONA', en: 'BARCELONA', ca: 'BARCELONA' }, s: 'Bon Any Nou', x: 2640, z: 0, lado: -1, alt: 42, foco: [110, 54] }];
-    const TXT = { sub: { es: ['Medianoche', 'Montjuïc · Plaça d’Espanya'], en: ['Midnight', 'Montjuïc · Plaça d’Espanya'], ca: ['Mitjanit', 'Montjuïc · Plaça d’Espanya'] }, camp: { es: 'campanadas', en: 'chimes', ca: 'campanades' }, fin: { es: '★ Gracias por volar con nosotros ★', en: '★ Thanks for flying with us ★', ca: '★ Gràcies per volar amb nosaltres ★' } };
+    const TXT = { sub: { es: ['Medianoche', 'Montjuïc · Plaça d’Espanya'], en: ['Midnight', 'Montjuïc · Plaça d’Espanya'], ca: ['Mitjanit', 'Montjuïc · Plaça d’Espanya'] },
+        camp: { es: 'campanadas', en: 'chimes', ca: 'campanades' }, fin: { es: '★ Gracias por volar con nosotros ★', en: '★ Thanks for flying with us ★', ca: '★ Gràcies per volar amb nosaltres ★' } };
     /* ---------- texturas y materiales comunes ---------- */
     const VEN = lienzo(256, 256, (x, w, h) => { const r = semilla(5);
       x.fillStyle = '#05070f'; x.fillRect(0, 0, w, h); for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) if (r() < .55) { x.fillStyle = r() < .8 ? `rgba(255,${190 + r(0, 50) | 0},${110 + r(0, 80) | 0},${.55 + r(0, .45)})` : 'rgba(170,210,255,.9)';
@@ -32,7 +33,8 @@
       x.fillRect(i * 32 + 9, j * 21 + 4, 12, 13); } }, { rep: 1 }), VEN_C = lienzo(256, 256, (x, w, h) => { const r = semilla(25);
       x.fillStyle = '#0a0706'; x.fillRect(0, 0, w, h); for (let j = 0; j < 6; j++) for (let i = 0; i < 4; i++) if (r() < .5) { x.fillStyle = `rgba(255,${170 + r(0, 50) | 0},${70 + r(0, 50) | 0},${.7 + r(0, .3)})`;
       x.fillRect(i * 64 + 10, j * 42 + 8, 40, 24); } }, { rep: 1 });
-    const MA_B = mat({ vcol: true, emisMap: VEN_B, emis: 0xffffff, emisInt: 1.15, rough: .8 }), MA_C = mat({ vcol: true, emisMap: VEN_C, emis: 0xffffff, emisInt: 1.15, rough: .8 }), MAV = { hk: MA_B, sy: MA_B, tk: MA_B, db: MA_C, md: MA_C, bc: MA_C };
+    const MA_B = mat({ vcol: true, emisMap: VEN_B, emis: 0xffffff, emisInt: 1.15, rough: .8 }), MA_C = mat({ vcol: true, emisMap: VEN_C, emis: 0xffffff, emisInt: 1.15,
+        rough: .8 }), MAV = { hk: MA_B, sy: MA_B, tk: MA_B, db: MA_C, md: MA_C, bc: MA_C };
     const MARtex = lienzo(256, 256, (x, w, h) => { const r = semilla(9);
       x.fillStyle = '#040a1e'; x.fillRect(0, 0, w, h); for (let i = 0; i < 160; i++) { x.fillStyle = `rgba(90,130,220,${r(.05, .2)})`;
       x.fillRect(r() * w, r() * h, r(6, 30), 1.5); } }, { rep: 1 });
@@ -89,7 +91,8 @@
         CURVA.getTangentAt(cl(u + .0015, 0, 1), tng); f.x = tmp.x; f.z = tmp.z;
         f.y = tmp.y; let hh = Math.atan2(tng.z, tng.x); { let ci0 = 0;
         for (let c = 0; c < uc.length; c++) if (u >= uc[c] - 150 / LONG) ci0 = c;
-        const c0 = CIU[ci0], fx = c0.x + c0.foco[0] - tmp.x, fz = c0.z + c0.foco[1] - tmp.z, dd = Math.hypot(fx, fz), ang = Math.atan2(fz, fx) - hh, an = Math.atan2(Math.sin(ang), Math.cos(ang)), w = Math.exp(-Math.pow(dd / 190, 2));
+        const c0 = CIU[ci0], fx = c0.x + c0.foco[0] - tmp.x, fz = c0.z + c0.foco[1] - tmp.z, dd = Math.hypot(fx, fz), ang = Math.atan2(fz, fx) - hh, an = Math.atan2(Math.sin(ang),
+            Math.cos(ang)), w = Math.exp(-Math.pow(dd / 190, 2));
         hh += Math.max(-.75, Math.min(.75, an * .6 * w)); } f.h = f.h === undefined || f.t < .05 ? hh : f.h + Math.atan2(Math.sin(hh - f.h), Math.cos(hh - f.h)) * .12;
         f.p = Math.atan2(tng.y, Math.hypot(tng.x, tng.z)) * .7; f.v = (uDe(t + .1) - u) / .1 * LONG;
         f.u = u; let ci = 0; for (let c = 0; c < uc.length; c++) if (u >= uc[c] - 40 / LONG) ci = c;
@@ -106,7 +109,9 @@
       nesf: (x, y, zz, r, c, sx, sy, sz) => N.push([EF(r, 14, 10), c, o => { o.position.set(K.cx + x, y, K.cz + zz); o.scale.set(sx || 1, sy || 1, sz || 1); }]),
       ngeo: (g, c, x, y, zz, ry, rz, s) => N.push([g, c, o => { o.position.set(K.cx + x, y, K.cz + zz); if (ry) o.rotation.y = ry; if (rz) o.rotation.z = rz; if (s) o.scale.setScalar(s); }]) };
         return K; };
-    const PALED = { hk: [0x2a3c6a, 0x34305a, 0x1f4060], sy: [0x4a3c44, 0x3c3a52, 0x5a4638], tk: [0x3a2c60, 0x2c3a66, 0x4a2c52], db: [0x6a5430, 0x4c4a58, 0x7a6038], md: [0x6a3a30, 0x5a4034, 0x4a3038], ld: [0x4a3834, 0x38404a, 0x50383a], rj: [0x2a5256, 0x3a4a6a, 0x5a4a52], ny: [0x30384a, 0x3c3c4c, 0x283850], bc: [0x6a5440, 0x584a5a, 0x4a4a60] };
+    const PALED = { hk: [0x2a3c6a, 0x34305a, 0x1f4060], sy: [0x4a3c44, 0x3c3a52, 0x5a4638], tk: [0x3a2c60, 0x2c3a66, 0x4a2c52], db: [0x6a5430, 0x4c4a58, 0x7a6038],
+        md: [0x6a3a30, 0x5a4034, 0x4a3038], ld: [0x4a3834, 0x38404a, 0x50383a], rj: [0x2a5256, 0x3a4a6a, 0x5a4a52], ny: [0x30384a, 0x3c3c4c, 0x283850], bc: [0x6a5440,
+        0x584a5a, 0x4a4a60] };
       let PALC = PALED.hk;
     const horizonte = (k, n, r0, r1, hmax, sem, evita) => { const r = semilla(sem);
       r1 = Math.min(r1, 170); for (let i = 0; i < n; i++) { const a = r(0, TAU), d = r(r0, r1), x = Math.cos(a) * d, zz = Math.sin(a) * d;
@@ -135,7 +140,8 @@
         k.caja(0, 229, 0, 10, 14, 10, 0x2e3a5c); k.ncil(0, 243, 0, .5, .5, 30, 0xff3344, 6);
         /* IFC */
       [[-84, -92, 140], [-78, -100, 112], [-90, -102, 90], [-70, -86, 70]].forEach(p => k.ncil(p[0], 0, p[1], 6, 6, p[2], 0x6f8ab0, 3));   /* Banco de China, prismas */
-      [[0x28f0ff, -.5, .3], [0xff40d0, -.2, -.2], [0x60ff70, .15, .25], [0xffe040, .45, -.3], [0x28f0ff, .8, .1]].forEach((b, i) => k.nc(-10 + i * 12, 150, 20, 4, 220, 4, b[0], 0, b[1] * .9 + (i % 2 ? -.1 : .1)));
+      [[0x28f0ff, -.5, .3], [0xff40d0, -.2, -.2], [0x60ff70, .15, .25], [0xffe040, .45, -.3], [0x28f0ff, .8, .1]].forEach((b, i) => k.nc(-10 + i * 12, 150, 20,
+          4, 220, 4, b[0], 0, b[1] * .9 + (i % 2 ? -.1 : .1)));
         /* haces de luz de la bahía */
       k.caja(46, 0, -10, 22, 150, 22, 0x2a3556); k.ncil(46, 150, -10, 6, 10, 40, 0xff44aa, 6);
         k.ncil(46, 190, -10, .5, .5, 30, 0xffffff, 5);   /* Central Plaza con su mástil de neón */
@@ -148,10 +154,12 @@
     ciudad(CIU[1], 22, 250, (x, w, h, r) => mar2(x, w, h, r, h * .46), null, k => {
       horizonte(k, 46, 60, 220, 100, 4, (x, zz) => zz > -10);
       k.nc(0, 0, 18, 100, 5, 56, 0xbca98a);
-      [[-30, 34, 20], [-4, 28, 17], [20, 20, 13]].forEach((q, i) => { [-1, 1].forEach(sg => { k.ngeo(new T.ConeGeometry(q[2], q[1], 6), sg > 0 ? 0xf6eed8 : 0xe6d4aa, q[0] + sg * 5, 5 + q[1] / 2, 18 + i * 3, sg * .5 + .3, sg * -.18, 1);
+      [[-30, 34, 20], [-4, 28, 17], [20, 20, 13]].forEach((q, i) => { [-1, 1].forEach(sg => { k.ngeo(new T.ConeGeometry(q[2], q[1], 6), sg > 0 ? 0xf6eed8 : 0xe6d4aa,
+          q[0] + sg * 5, 5 + q[1] / 2, 18 + i * 3, sg * .5 + .3, sg * -.18, 1);
         }); });
         /* las velas */
-      for (let i = 0; i < 26; i++) { const t0 = i / 26, t1 = (i + 1) / 26, x0 = -75 + t0 * 150, x1 = -75 + t1 * 150, y0 = 56 * (1 - Math.pow((x0) / 75, 2)) + 22, y1 = 56 * (1 - Math.pow(x1 / 75, 2)) + 22, L = Math.hypot(x1 - x0, y1 - y0) + .6;
+      for (let i = 0; i < 26; i++) { const t0 = i / 26, t1 = (i + 1) / 26, x0 = -75 + t0 * 150, x1 = -75 + t1 * 150, y0 = 56 * (1 - Math.pow((x0) / 75, 2)) + 22,
+          y1 = 56 * (1 - Math.pow(x1 / 75, 2)) + 22, L = Math.hypot(x1 - x0, y1 - y0) + .6;
         k.nc((x0 + x1) / 2, (y0 + y1) / 2 - 1.5, -60, L, 3, 5, 0x56627e, 0, Math.atan2(y1 - y0, x1 - x0));
         }
       k.nc(0, 20, -60, 160, 3, 14, 0x4a5470); for (let i = 0; i < 30; i++) [-7, 7].forEach(sg => k.nc(-75 + i * 5.2, 23, -60 + sg, .9, .9, .9, 0xffe0a0));
@@ -307,7 +315,9 @@
     const NS = 72, SP = 1.5, KR = 9, ADV = 14;
     const radio = k => { const q = k / (NS - 1); return q < .07 ? mz(1, 1.6, q / .07) : q < .5 ? mz(1.6, 2.2, (q - .07) / .43) : mz(2.2, .2, ss(.5, 1, q)); };
     const matD = mat({ vcol: false, rough: .42, metal: .22, emis: 0x1c0204, emisInt: 1 });
-    const cuerpo = new T.InstancedMesh(new T.SphereGeometry(1, 12, 9), matD, NS), puas = new T.InstancedMesh(new T.ConeGeometry(.5, 1, 5), mat({ vcol: false, rough: .4, metal: .5, emis: 0x6a4200, emisInt: 1, color: 0xf2b53a }), NS), vientre = new T.InstancedMesh(new T.SphereGeometry(1, 10, 6), mat({ vcol: false, rough: .5, emis: 0x5a3a00, emisInt: 1, color: 0xf0c050 }), NS);
+    const cuerpo = new T.InstancedMesh(new T.SphereGeometry(1, 12, 9), matD, NS), puas = new T.InstancedMesh(new T.ConeGeometry(.5, 1, 5), mat({ vcol: false,
+        rough: .4, metal: .5, emis: 0x6a4200, emisInt: 1, color: 0xf2b53a }), NS), vientre = new T.InstancedMesh(new T.SphereGeometry(1, 10, 6), mat({ vcol: false,
+        rough: .5, emis: 0x5a3a00, emisInt: 1, color: 0xf0c050 }), NS);
     [cuerpo, puas, vientre].forEach(m => { m.frustumCulled = false; z.g.add(m); tira.push(m.geometry); });
       const CG = new T.Color(), cR = new T.Color(), cO = new T.Color(0xf2b53a);
     for (let k = 0; k < NS; k++) { cR.set(k % 6 < 2 ? 0x9a0c14 : k % 6 < 4 ? 0x7e0a12 : 0xb01a14);
@@ -338,7 +348,8 @@
       m.position.set(s * 1.05, .62, 2.3); cabeza.add(m); return m;
       });
     const bigote = [-1, 1].map(s => { const g = new T.Group();
-      g.position.set(s * .9, -.05, 3.9); const tb = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V3(0, 0, 0), V3(s * 1.6, .2, 1.8), V3(s * 3.4, -.9, 2.6), V3(s * 5.2, -2.4, 2.2)]), 14, .07, 5), mat({ vcol: false, color: 0xf2b53a, basico: true }));
+      g.position.set(s * .9, -.05, 3.9); const tb = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V3(0, 0, 0), V3(s * 1.6, .2, 1.8), V3(s * 3.4, -.9,
+          2.6), V3(s * 5.2, -2.4, 2.2)]), 14, .07, 5), mat({ vcol: false, color: 0xf2b53a, basico: true }));
       g.add(tb); cabeza.add(g); tira.push(tb.geometry); return g;
       });
     const perla = new T.Mesh(new T.SphereGeometry(1.1, 12, 10), mat({ basico: true, vcol: false, color: 0xffe9a0 }));
@@ -348,13 +359,16 @@
         x.fillRect(0, 0, w, h); }), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false }));
       aura.scale.setScalar(9); z.g.add(aura);
     const lFon = luz(z, CIU[8].x + 110, 8, CIU[8].z + 54, 0x6090ff, 2.6, 70), lHead = luz(z, 0, 0, 0, 0xffa050, 1.4, 24), lBody = luz(z, 0, 0, 0, 0xff5030, 1.0, 16);
-    const ps = Array.from({ length: NS }, () => V3(0, 0, 0)), hist = [], M4 = new T.Matrix4(), Vf = V3(0, 0, 0), Vs = V3(0, 0, 0), Vu = V3(0, 0, 0), UP = V3(0, 1, 0), Q = new T.Quaternion(), Sc = V3(1, 1, 1), Pq = V3(0, 0, 0), hd = V3(0, 0, 0), swoop = [], SWC = new T.CatmullRomCurve3([V3(0, 0, 0), V3(1, 0, 0), V3(2, 0, 0), V3(3, 0, 0), V3(4, 0, 0), V3(5, 0, 0), V3(6, 0, 0)]), A1 = V3(0, 0, 0), A2 = V3(0, 0, 0), A3 = V3(0, 0, 0), A4 = V3(0, 0, 0);
+    const ps = Array.from({ length: NS }, () => V3(0, 0, 0)), hist = [], M4 = new T.Matrix4(), Vf = V3(0, 0, 0), Vs = V3(0, 0, 0), Vu = V3(0, 0, 0), UP = V3(0,
+        1, 0), Q = new T.Quaternion(), Sc = V3(1, 1, 1), Pq = V3(0, 0, 0), hd = V3(0, 0, 0), swoop = [], SWC = new T.CatmullRomCurve3([V3(0, 0, 0), V3(1, 0, 0),
+        V3(2, 0, 0), V3(3, 0, 0), V3(4, 0, 0), V3(5, 0, 0), V3(6, 0, 0)]), A1 = V3(0, 0, 0), A2 = V3(0, 0, 0), A3 = V3(0, 0, 0), A4 = V3(0, 0, 0);
     let ini = false, sw0 = 0;
     const pool = [], empuja = p => { const n = hist.length; if (n && hist[n - 1].distanceToSquared(p) <= .09) hist[n - 1].copy(p);
       else { const v = pool.pop() || V3(0, 0, 0); hist.push(v.copy(p));
       if (hist.length > 1200) pool.push(...hist.splice(0, 100)); } };
     const arranca = () => { ini = true; hist.length = 0;
-      const pA = ruta.punto(uDe(TA), V3()), tA = ruta.tangente(uDe(TA), V3()), fd = V3(tA.x, 0, tA.z).normalize(), dr = V3(-fd.z, 0, fd.x), kk = (v, a, b, c) => pA.clone().addScaledVector(fd, a).addScaledVector(dr, b).add(V3(0, c, 0));
+      const pA = ruta.punto(uDe(TA), V3()), tA = ruta.tangente(uDe(TA), V3()), fd = V3(tA.x, 0, tA.z).normalize(), dr = V3(-fd.z, 0, fd.x), kk = (v, a, b, c) => pA.clone().addScaledVector(fd,
+          a).addScaledVector(dr, b).add(V3(0, c, 0));
       const K = [kk(0, 320, 90, 28), kk(0, 120, 46, 15), kk(0, 4, -30, 2), kk(0, -80, -62, 8), kk(0, -120, -10, 1), kk(0, -62, 0, -3.3), kk(0, ADV, 0, -3.3)];
         K.forEach((p, i) => SWC.points[i].copy(p)); SWC.updateArcLengths();
       for (let d = 110; d >= 0; d -= .6) hist.push(K[0].clone().addScaledVector(fd, d)); };   /* el cuerpo ya viene detrás de la cabeza */
@@ -395,7 +409,9 @@
         aura.position.copy(perla.position); lHead.p.copy(perla.position);
         lBody.p.set(FASE.x, FASE.y + 1.45 - 2, FASE.z); };
     /* ====================================== EVENTOS, LUCES Y SONIDO POR CIUDAD ====================================== */
-    const PAL = [[1, .3, .25], [1, .75, .2], [.35, 1, .45], [.35, .7, 1], [1, .4, .85], [1, 1, .9], [.7, .45, 1]], PALCIU = { hk: [[1, .2, .15], [1, .8, .2]], sy: [[1, 1, 1], [1, .85, .4]], tk: [[1, .3, .6], [.4, .9, 1], [1, .9, .4]], db: [[.6, .85, 1], [1, 1, 1], [1, .8, .4]], md: [[1, .8, .3], [1, .35, .25]], ld: [[.4, .6, 1], [1, 1, 1], [1, .35, .35]], rj: [[1, 1, 1], [.3, 1, .5], [1, .9, .2]], ny: PAL, bc: PAL };
+    const PAL = [[1, .3, .25], [1, .75, .2], [.35, 1, .45], [.35, .7, 1], [1, .4, .85], [1, 1, .9], [.7, .45, 1]], PALCIU = { hk: [[1, .2, .15], [1, .8, .2]],
+        sy: [[1, 1, 1], [1, .85, .4]], tk: [[1, .3, .6], [.4, .9, 1], [1, .9, .4]], db: [[.6, .85, 1], [1, 1, 1], [1, .8, .4]], md: [[1, .8, .3], [1, .35, .25]],
+        ld: [[.4, .6, 1], [1, 1, 1], [1, .35, .35]], rj: [[1, 1, 1], [.3, 1, .5], [1, .9, .2]], ny: PAL, bc: PAL };
     let tFu = 1, ciA = -1, gen = 0, tCamp = 0, nCamp = 0, tChu = 0, tFx = 0, tBola = 0; const vTipo = V3(0, 0, 0);
     const rafaga = (id, cx, cz, n, rmax, hmin, hmax, tam) => { const pal = PALCIU[id] || PAL;
       for (let i = 0; i < n; i++) { const a = rnd() * TAU, d = 40 + rnd() * rmax;
@@ -404,7 +420,8 @@
     /* rótulo con el nombre de la ciudad, pegado a la cabeza del viajero */
     const rot = (() => { const cv = document.createElement('canvas');
       cv.width = 1024; cv.height = 256; const tx = new T.CanvasTexture(cv);
-      tx.encoding = T.sRGBEncoding; tira.push(tx); const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false }));
+      tx.encoding = T.sRGBEncoding; tira.push(tx); const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false,
+          depthWrite: false, fog: false, toneMapped: false }));
       m.renderOrder = 998; m.visible = false; m.frustumCulled = false;
       m.scale.set(2.9, .725, 1); m.position.set(0, 1.12, -2.2);
       C.add(m); return { cv, tx, m, k: '' }; })();
@@ -441,35 +458,39 @@
       return TXT.fin[LL] || TXT.fin.es; };
     /* efectos propios de cada ciudad: FXC[id](c, dC, dv, u, fin) — un trozo por ciudad, fácil de probar y ampliar */
     const FXC = {
-      hk: (c, dC, dv, u, fin) => { { tFx -= dv; if (tFx <= 0) { tFx = .1;
+      hk: (c, dC, dv, u, fin) => { tFx -= dv; if (tFx <= 0) { tFx = .1;
         chispa(5, c.x + (rnd() - .5) * 150, 6, c.z + 70 + rnd() * 90, () => [(rnd() - .5) * 8, 7 + rnd() * 9, (rnd() - .5) * 8], [1, .25 + rnd() * .3, .1], 1.1, .9, 1, 1.2);
-        } } },
-      sy: (c, dC, dv, u, fin) => { { tFx -= dv; if (tFx <= 0) { tFx = .04;
+        } },
+      sy: (c, dC, dv, u, fin) => { tFx -= dv; if (tFx <= 0) { tFx = .04;
         const x0 = -75 + rnd() * 150, y0 = 56 * (1 - Math.pow(x0 / 75, 2)) + 22;
         chispa(4, c.x + x0, y0, c.z - 60 + (rnd() - .5) * 4, () => [(rnd() - .5) * 1.5, -2 - rnd() * 3, (rnd() - .5) * 1.5], [1, .85, .45], .8, 2.2, .35, 1.4);
-        } } },
+        } },
       tk: (c, dC, dv, u, fin) => { if (dC < 170) { tCamp -= dv; if (tCamp <= 0 && nCamp < 108) { tCamp = 2.0; nCamp++; if (SN()) SN().campanaD(150, .6, 0); } } },
-      db: (c, dC, dv, u, fin) => { { tFx -= dv; if (tFx <= 0 && dC < 220) { tFx = .5;
+      db: (c, dC, dv, u, fin) => { tFx -= dv; if (tFx <= 0 && dC < 220) { tFx = .5;
         fuego(c.x + (rnd() - .5) * 16, 30 + rnd() * 230, c.z + (rnd() - .5) * 16, [.6, .85, 1], .7);
-        } } },
+        } },
       md: (c, dC, dv, u, fin) => { if (dC < 210) { tCamp -= dv; if (tCamp <= 0 && nCamp < 12) { tCamp = 1.15;
-        nCamp++; if (SN()) SN().campanaD(230, .7, 0); chispa(10, c.x + 150 + (rnd() - .5) * 30, 66, c.z - 20 + (rnd() - .5) * 30, () => [(rnd() - .5) * 5, 3 + rnd() * 3, (rnd() - .5) * 5], [.5, .9, .3], 1.4, 3.5, .6, 1, 1);
+        nCamp++; if (SN()) SN().campanaD(230, .7, 0); chispa(10, c.x + 150 + (rnd() - .5) * 30, 66, c.z - 20 + (rnd() - .5) * 30, () => [(rnd() - .5) * 5, 3 + rnd() * 3,
+            (rnd() - .5) * 5], [.5, .9, .3], 1.4, 3.5, .6, 1, 1);
         } } },
       ld: (c, dC, dv, u, fin) => { if (dC < 220) { tCamp -= dv; if (tCamp <= 0 && nCamp < 12) { tCamp = 1.9; nCamp++; if (SN()) SN().campanaD(98, .9, 0); } } },
-      rj: (c, dC, dv, u, fin) => { { tFx -= dv; if (tFx <= 0) { tFx = .12;
+      rj: (c, dC, dv, u, fin) => { tFx -= dv; if (tFx <= 0) { tFx = .12;
         chispa(6, c.x + (rnd() - .5) * 200, 4, c.z + 40 + rnd() * 120, () => [(rnd() - .5) * 6, 4 + rnd() * 8, (rnd() - .5) * 6], [1, 1, 1], 1, 2.2, .5, 1.2, 1);
-        } } },
-      ny: (c, dC, dv, u, fin) => { { const q = cl((u - (uc[7] - 140 / LONG)) / (200 / LONG), 0, 1);
+        } },
+      ny: (c, dC, dv, u, fin) => { const q = cl((u - (uc[7] - 140 / LONG)) / (200 / LONG), 0, 1);
         BOLA.position.y = 155 - 32 * q; tFx -= dv; if (tFx <= 0 && dC < 150) { tFx = .08;
-        chispa(8, c.x + (rnd() - .5) * 180, 80 + rnd() * 30, c.z + (rnd() - .5) * 60, () => [(rnd() - .5) * 5, -1 - rnd() * 2, (rnd() - .5) * 5], () => PAL[Math.floor(rnd() * PAL.length)], 1.1, 5, .25, 1.4, 1);
-        } } },
-      bc: (c, dC, dv, u, fin) => { { tFx -= dv; if (tFx <= 0) { tFx = RM ? .25 : .025;
+        chispa(8, c.x + (rnd() - .5) * 180, 80 + rnd() * 30, c.z + (rnd() - .5) * 60, () => [(rnd() - .5) * 5, -1 - rnd() * 2, (rnd() - .5) * 5], () => PAL[Math.floor(rnd() * PAL.length)],
+            1.1, 5, .25, 1.4, 1);
+        } },
+      bc: (c, dC, dv, u, fin) => { tFx -= dv; if (tFx <= 0) { tFx = RM ? .25 : .025;
         const col = [[.35, .6, 1], [1, 1, 1], [.8, .4, 1], [1, .5, .8]][Math.floor(rnd() * 4)];
         lFon.c.setRGB(col[0], col[1], col[2]); for (let i = 0; i < 8; i++) { const a = rnd() * TAU, d = rnd() * 26;
-        chispa(4, FUENTE.x + Math.cos(a) * d, .6, FUENTE.z + Math.sin(a) * d, () => [(rnd() - .5) * 4 + (-Math.cos(a)) * 1.8, 24 + rnd() * 14 + (26 - d) * .5, (rnd() - .5) * 4 + (-Math.sin(a)) * 1.8], col, 1.7, 2.8, 1, 1.1);
+        chispa(4, FUENTE.x + Math.cos(a) * d, .6, FUENTE.z + Math.sin(a) * d, () => [(rnd() - .5) * 4 + (-Math.cos(a)) * 1.8, 40 + rnd() * 20 + (26 - d) * .8, (rnd() - .5) * 4 + (-Math.sin(a)) * 1.8],
+            col, 2.6, 3.4, 1, 1.1);
         } } if (fin > .05) { nL -= dv; if (nL <= 0) { nL = .16 * (1.3 - fin);
-        rafaga('bc', c.x + 40, c.z, 1, 90, 40, 140, 1.3); } } } },
+        rafaga('bc', c.x + 40, c.z, 1, 90, 40, 140, 1.3); } } },
     };
+    z.dbg = () => ({ nCamp, ciA, tCamp });   /* solo para pruebas: estado de las campanadas */
     z.ani.push((t, dv, s, corre) => {
       if (FASE.tipo !== 'dragon') { if (ini) { ini = false; rot.m.visible = false; } return; }
       if (z._lt !== undefined && FASE.t < z._lt) { ini = false; ciA = -1; z._salva = -1; nL = 0; } z._lt = FASE.t;
