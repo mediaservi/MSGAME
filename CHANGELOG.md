@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.46
+- HOLIDAY WORLD (BETA) · dragón, lote 9: rótulo de 3 líneas (título 64 px, subtítulo 46 px, línea dorada 60 px con campanadas ♪ n/N y «→ ciudad siguiente»), despedida en Barcelona («Gracias por volar con nosotros» es/en/ca), velas de los juncos de Hong Kong más oscuras con farol, carteles de Shibuya más pequeños, taxis con cabina y luz, textos en tabla (NCAMP/TCAMP) y `ocultaLejanas`/`lineaExtra` fuera de z.ani, verificador ampliado. Solo beta.
+
 ## v53.45
 - VULKAN (BETA) · el núcleo de lava pasa a estar DELANTE de la vía (domo radio base 8 m, máx. 10,2 m con costra, en (3, −89), ~30° del rumbo, a 8,5 m del eje) tras comprobar sobre ruta.json que el anterior quedaba a 60–136° del rumbo y el tope de giro saturaba; la cámara gira hacia él en s 676–728 con rampa de 24 m (pantalla hasta 60°, gafas/confort hasta 23°). Sin solape con salto, botes ni derrumbe. Aceleraciones verticales de los botes solo con modo suave (gafas o confort). Sin cambios de audio.
 
