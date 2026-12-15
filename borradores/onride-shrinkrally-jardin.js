@@ -16,8 +16,8 @@
     const sol = new T.DirectionalLight(K(0xfff2d0), 1.45); sol.position.set(-90, 160, 70); W.add(sol, sol.target);
     if (X.sombras) { sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); const c = sol.shadow.camera; c.left = c.bottom = -80; c.right = c.top = 80; c.near = 1; c.far = 450; sol.shadow.bias = -.0006; sol.shadow.normalBias = .06; sol.shadow.radius = 3; }
     const mat = (c, r, e) => std({ color: K(c), roughness: r == null ? .8 : r, envMapIntensity: e == null ? .3 : e });
-    const E = new T.Group(); W.add(E);
-    const add = (g, m, x, y, z, ry, d) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.rotation.y = ry || 0; o.castShadow = o.receiveShadow = true; (d ? W : E).add(o); return o; };
+    const E = new T.Group(), E2 = new T.Group(); W.add(E, E2); let tgt = E; const GR = [];   /* E2 = lo que sustituyen los modelos de Blender */
+    const add = (g, m, x, y, z, ry, d) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.rotation.y = ry || 0; o.castShadow = o.receiveShadow = true; (d ? W : tgt).add(o); return o; };
     const bx = new T.BoxGeometry(1, 1, 1), caja = (w, h, d, x, y, z, m, ry) => { const o = add(bx, m, x, y + h / 2, z, ry); o.scale.set(w, h, d); return o; };
     /* tierra con grumos; la zanja del puente es un hueco entre dos terrenos */
     const tt = lienzo(T, 512, 512, (x, w, h) => { x.fillStyle = '#5a3d27'; x.fillRect(0, 0, w, h); for (let i = 0; i < 5000; i++) { const v = 50 + rnd() * 60 | 0; x.fillStyle = `rgba(${v + 25},${v},${v - 18},${.2 + rnd() * .4})`; x.beginPath(); x.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, TAU); x.fill(); } }, tira, true);
@@ -29,18 +29,20 @@
     /* el camino (menos la zanja) y el mango de la cuchara de madera que la cruza */
     const sDeX = x => { for (let i = 0; i < R.N; i++) if (R.P[i].x >= x) return i * R.ds; return R.N * R.ds; }, s0 = sDeX(ZANJA.x0), s1 = sDeX(ZANJA.x1);
     W.add(MC.rallyDefs.camino(X, R, [[0, s0 - .6], [s1 + .6, R.sBorde]], { ancho: 2.3 }));
+    tgt = E2;
     const mad = mat(0xb98650, .65, .4); caja(ZANJA.x1 - ZANJA.x0 + 10, .7, 5.4, (ZANJA.x0 + ZANJA.x1) / 2, -.7, 0, mad);
     for (let x = ZANJA.x0 - 4; x < ZANJA.x1 + 4; x += 6) caja(.18, .08, 5.4, x, .01, 0, mat(0x8a5f33, .7));        /* vetas */
     const cu = add(new T.SphereGeometry(7, 20, 12), mad, ZANJA.x0 - 16, .5, 15); cu.scale.set(1.2, .25, .8);        /* el cuenco de la cuchara se ve antes de cruzar */
     /* hierba como selva, fuera de la banda del camino */
     const hoja = new T.ConeGeometry(.3, 1, 4), vd = [0x3f8f3a, 0x2f7a2f, 0x5aa24a, 0x28692e].map(c => mat(c, .7));
-    for (let i = 0, k = 0; i < 520 && k < 4000; k++) { const s = rnd() * R.N * R.ds, lat = (rnd() < .5 ? -1 : 1) * (4.6 + rnd() * 34), p = R.en(s, lat, 0); if (R.cerca(p.x, p.z) < 4.2) continue; const h = 4 + rnd() * 6, o = add(hoja, vd[i % 4], p.x, h / 2, p.z, rnd() * TAU); o.scale.set(1 + rnd(), h, 1 + rnd()); o.rotation.z = (rnd() - .5) * .35; i++; }
+    for (let i = 0, k = 0; i < 520 && k < 4000; k++) { const s = rnd() * R.N * R.ds, lat = (rnd() < .5 ? -1 : 1) * (4.6 + rnd() * 34), p = R.en(s, lat, 0); if (R.cerca(p.x, p.z) < 4.2) continue; const h = 4 + rnd() * 6, o = add(hoja, vd[i % 4], p.x, h / 2, p.z, rnd() * TAU); o.scale.set(1 + rnd(), h, 1 + rnd()); o.rotation.z = (rnd() - .5) * .35; GR.push([p.x, p.z, h, o.rotation.y, o.scale.x]); i++; }
     /* tiestos enormes con plantas */
     const terr = mat(0xc4673a, .8, .3), hojam = mat(0x2f8f3c, .7);
     [[120, 52], [250, -58], [470, -64], [560, 70], [600, -46]].forEach(([x, z], i) => { const r = 9 + (i % 3) * 2, h = 8 + (i % 2) * 3; add(new T.CylinderGeometry(r, r * .75, h, 22), terr, x, h / 2, z); add(new T.TorusGeometry(r, .9, 8, 24), terr, x, h, z).rotation.x = Math.PI / 2; add(new T.CylinderGeometry(r - .6, r - .6, .4, 22), mat(0x3a2616, 1), x, h - .2, z);
       for (let k = 0; k < 7; k++) { const a = k / 7 * TAU, l = add(new T.SphereGeometry(4.2, 10, 8), hojam, x + Math.cos(a) * r * .5, h + 5 + (k % 3) * 2, z + Math.sin(a) * r * .5); l.scale.set(1, .5, 1.4); l.rotation.y = a; } });
     /* regadera que gotea una cascada sobre un charco */
     const rx = 540, rz = -24, rc = mat(0x2e86c1, .35, .6); add(new T.CylinderGeometry(5, 5, 7, 18), rc, rx, 9, rz); add(new T.CylinderGeometry(.6, .9, 9, 8), rc, rx - 7, 10, rz).rotation.z = 1.0;
+    tgt = E;
     const agua = new T.MeshBasicMaterial({ color: K(0x9fd8ff), transparent: true, opacity: .55, fog: false }), gotas = [];
     for (let i = 0; i < 16; i++) { const g = new T.Mesh(new T.SphereGeometry(.3, 6, 5), agua); g.scale.y = 2; W.add(g); gotas.push(g); }
     const charco = new T.Mesh(new T.CircleGeometry(8, 20), new T.MeshStandardMaterial({ color: K(0x3b8fc8), roughness: .05, metalness: .2, transparent: true, opacity: .8 })); charco.rotation.x = -Math.PI / 2; charco.position.set(rx - 12, .02, rz); W.add(charco);
@@ -58,14 +60,40 @@
     Z.superficie = s => s > s0 - .6 && s < s1 + .6 ? 'madera' : 'plastico';
     const sReg = sDeX(rx);
     Z.pasa = (a, b, SN) => { const pasa = x => a < x && b >= x; if (pasa(sReg - 12)) SN.fx('leche', -.4, .8); lombs.forEach(l => { if (pasa(l.s - 10)) SN.fx('leche', l.lat > 0 ? -.5 : .5, .45); }); };
-    X.util.funde(T, E);
+    X.util.funde(T, E); X.util.funde(T, E2);
     /* ---------- animación ---------- */
     Z.avanza = (dt, tR, tl, est, o, corre, q0) => { const s = est.s; PT.userData.avanza(tR);
       if (X.sombras && sol.castShadow) { sol.position.set(q0.x - 90, 160, q0.z + 70); sol.target.position.set(q0.x, 0, q0.z); sol.target.updateMatrixWorld(); }
       gotas.forEach((g, i) => { const k = ((tR * 1.1 + i / gotas.length) % 1); g.position.set(rx - 12 + (k * 2 - 1) * .7, 9 * (1 - k * k) + .3, rz + Math.sin(i * 2.3) * 1.2); });
       maris.forEach(m => { const sm = Math.min(m.s + m.v * tR * .4, R.N * R.ds - 2), p = R.en(sm, m.lat, 0), q = R.en(sm + 1, m.lat, 0); m.g.position.set(p.x, .1, p.z); m.g.rotation.y = Math.atan2(-(q.z - p.z), q.x - p.x); });
       lombs.forEach(l => { const k = ss(l.s - 22, l.s - 6, s) * (1 - ss(l.s + 4, l.s + 18, s)), p = R.en(l.s, l.lat, 0); l.seg.forEach((m, i) => { const h = k * (7 - i * .7); m.position.set(p.x + Math.sin(tR * 2 + i * .6) * .5 * k, -3 + h, p.z + i * .12); m.visible = k > .02; }); }); };
-    Z.quita = () => {};
+    /* ---------- los objetos modelados en Blender (packs/onride/shrinkrally/jardin/): sustituyen a las primitivas en cuanto cargan; si falla algo, se quedan las de primitivas ---------- */
+    let propsG = null;
+    MC.rallyProps(X, 'jardin').then(P => {
+      propsG = P; const { clon, pz } = P, RAD = Math.PI, r2 = X.semilla(77);
+      W.remove(E2); [emb, bor].forEach(o => W.remove(o)); W.children.filter(o => o.isMesh && o.geometry === pot2.geometry && o !== pot2).forEach(o => W.remove(o));
+      const pon = (m, x, y, z, s, ry) => { m.position.set(x, y, z); m.scale.setScalar(s || 10); if (ry) m.rotation.y = ry; W.add(m); return m; };
+      const inst = (nom, items) => { if (!items.length) return; const o = pz[nom], im = new T.InstancedMesh(o.geometry, o.material, items.length), d = new T.Object3D(); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
+        items.forEach((it, i) => { d.position.set(it.x, it.y || 0, it.z); d.rotation.set(0, it.ry || 0, 0); d.scale.set(it.sx || 10, it.sy || 10, it.sz || 10); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); W.add(im); };
+      pon(clon('puente'), (ZANJA.x0 + ZANJA.x1) / 2, -.66, 0); pon(clon('cuenco_madera'), ZANJA.x0 - 16, 0, 15);
+      inst('hierba', GR.map(g => ({ x: g[0], z: g[1], ry: g[3], sx: 10 * g[4], sy: g[2] / .65, sz: 10 * g[4] })));
+      [[120, 52], [250, -58], [470, -64], [560, 70], [600, -46]].forEach(([x, z], i) => pon(clon('tiesto'), x, 0, z, 9 + (i % 3) * 2, i));
+      [-1, 1].forEach(l => { const m = pon(clon('tiesto'), 742, 0, l * 17, 13); m.scale.set(13, 15, 13); });
+      pon(clon('regadera'), rx, 5.5, rz, 10).rotation.z = .3;
+      pon(clon('embudo'), 783, -39, 0, 10);
+      /* decorado nuevo a los lados del camino: flores, setas y piedras (fuera de la banda del camión) */
+      const sit = (n, f) => { for (let i = 0, k = 0; i < n && k < n * 8; k++) { const s_ = r2() * R.N * R.ds, lat = (r2() < .5 ? -1 : 1) * (5 + r2() * 34), p = R.en(s_, lat, 0); if (R.cerca(p.x, p.z) < 4.6) continue; f(p, i); i++; } };
+      const FL = [], SE = [], PI0 = [], PI1 = [];
+      sit(70, p => FL.push({ x: p.x, z: p.z, ry: r2() * 6.28, sx: 6 + r2() * 5, sy: 6 + r2() * 5, sz: 6 + r2() * 5 }));
+      sit(26, p => SE.push({ x: p.x, z: p.z, ry: r2() * 6.28, sx: 8 + r2() * 5, sy: 8 + r2() * 5, sz: 8 + r2() * 5 }));
+      sit(90, (p, i) => (i % 2 ? PI1 : PI0).push({ x: p.x, z: p.z, ry: r2() * 6.28, sx: 6 + r2() * 14, sy: 6 + r2() * 10, sz: 6 + r2() * 14 }));
+      inst('flor', FL); inst('seta', SE); inst('piedra0', PI0); inst('piedra1', PI1);
+      /* mariquitas: el modelo sustituye a la bola roja (mira a +x) */
+      maris.forEach(m => { m.g.children.slice().forEach(c => m.g.remove(c)); const ig = new T.Group(), c = clon('mariquita'); c.scale.setScalar(10); ig.rotation.y = -RAD / 2; ig.add(c); m.g.add(ig); });
+      /* lombrices: cada segmento es un anillo de lombriz del modelo */
+      lombs.forEach(l => l.seg.forEach((m, k) => { m.geometry = pz.lombriz.geometry; m.material = pz.lombriz.material; m.scale.setScalar(10 * (1 - k * .055)); }));
+    }).catch(e => console.warn('SHRINK RALLY · jardín · modelos de Blender', e));
+    Z.quita = () => { if (propsG) propsG.quita(); };
     return Z; };
 
   MC.rallyDefs.defs = MC.rallyDefs.defs.filter(d => d.zona !== 'jardin').concat([MC.rutas.jardin]);

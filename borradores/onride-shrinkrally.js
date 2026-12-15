@@ -83,11 +83,12 @@
     return (async () => {
       await lib('lib/gltf.js', () => T.GLTFLoader); await lib('lib/ktx2.js', () => T.KTX2Loader);
       const rP = X.ren ? null : new T.WebGLRenderer(), KL = new T.KTX2Loader().setTranscoderPath(raiz + 'lib/basis/').detectSupport(X.ren || rP);
-      const ktx = (n, srgb) => new Promise((ok, ko) => KL.load(B + n + '.ktx2', tx => { tx.encoding = srgb ? T.sRGBEncoding : T.LinearEncoding; tx.anisotropy = 8; tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.needsUpdate = true; texs.push(tx); ok(tx); }, undefined, ko));
-      let gl, tC, tN, tO;
-      try { [gl, tC, tN, tO] = await Promise.all([new Promise((ok, ko) => new T.GLTFLoader().load(B + 'props.glb', ok, undefined, ko)), ktx('color', true), ktx('normal', false), ktx('orm', false)]); }
+      const ktx = (n, srgb, opc) => new Promise((ok, ko) => KL.load(B + n + '.ktx2', tx => { tx.encoding = srgb ? T.sRGBEncoding : T.LinearEncoding; tx.anisotropy = 8; tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.needsUpdate = true; texs.push(tx); ok(tx); }, undefined, e => opc ? ok(null) : ko(e)));
+      let gl, tC, tN, tO, tE;
+      try { [gl, tC, tN, tO, tE] = await Promise.all([new Promise((ok, ko) => new T.GLTFLoader().load(B + 'props.glb', ok, undefined, ko)), ktx('color', true), ktx('normal', false), ktx('orm', false), ktx('emis', true, true)]); }
       finally { KL.dispose(); if (rP) { rP.dispose(); if (rP.forceContextLoss) rP.forceContextLoss(); } }
       const mat = new T.MeshStandardMaterial({ map: tC, normalMap: tN, roughnessMap: tO, metalnessMap: tO, aoMap: tO, aoMapIntensity: .6, roughness: 1, metalness: 1 }); mts.push(mat);
+      if (tE) { mat.emissiveMap = tE; mat.emissive = new T.Color(0xffffff); mat.emissiveIntensity = 1.4; }
       const cri = new T.MeshStandardMaterial({ color: 0xcfe6ff, transparent: true, opacity: .45, roughness: .1, metalness: 0, side: T.DoubleSide, depthWrite: false }); mts.push(cri);
       if (X.env) mat.envMap = cri.envMap = X.env; mat.envMapIntensity = .55;
       const pz = {}; gl.scene.updateMatrixWorld(true);

@@ -17,8 +17,8 @@
     const sol = new T.DirectionalLight(K(0xffe6bd), 1.3); sol.position.set(-80, 140, 90); W.add(sol, sol.target);
     if (X.sombras) { sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); const c = sol.shadow.camera; c.left = c.bottom = -70; c.right = c.top = 70; c.near = 1; c.far = 400; sol.shadow.bias = -.0006; sol.shadow.normalBias = .05; sol.shadow.radius = 3; }
     const mat = (c, r, e) => std({ color: K(c), roughness: r == null ? .55 : r, envMapIntensity: e == null ? .4 : e });
-    const E = new T.Group(); W.add(E);   /* lo estático va aquí y se funde por materiales al final (menos llamadas de dibujo) */
-    const add = (g, m, x, y, z, ry, d) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.rotation.y = ry || 0; o.castShadow = o.receiveShadow = true; (d ? W : E).add(o); return o; };
+    const E = new T.Group(), E2 = new T.Group(); W.add(E, E2); let tgt = E;   /* E2 = lo que sustituyen los modelos de Blender */   /* lo estático va aquí y se funde por materiales al final (menos llamadas de dibujo) */
+    const add = (g, m, x, y, z, ry, d) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.rotation.y = ry || 0; o.castShadow = o.receiveShadow = true; (d ? W : tgt).add(o); return o; };
     const bx = new T.BoxGeometry(1, 1, 1), caja = (w, h, d, x, y, z, m, ry) => { const o = add(bx, m, x, y + h / 2, z, ry); o.scale.set(w, h, d); return o; };
     /* alfombra tejida */
     const tx = lienzo(T, 512, 512, (x, w, h) => { x.fillStyle = '#8a3b36'; x.fillRect(0, 0, w, h);
@@ -28,6 +28,7 @@
     const al = new T.Mesh(new T.PlaneGeometry(1400, 900), std({ map: tx, roughness: .95, envMapIntensity: .15 })); al.rotation.x = -Math.PI / 2; al.position.set(340, -.03, 0); al.receiveShadow = true; W.add(al);
     /* el camino de plástico (todo menos la gatera del final) */
     const sGat = R.N * R.ds; W.add(MC.rallyDefs.camino(X, R, [[0, sGat - 2]], { ancho: 2.3 }));
+    tgt = E2; const FIG = [], ARB = [], LIB = [];
     /* casa de muñecas abierta por delante, con luces cálidas en las ventanas */
     const pared = mat(0xf2d6c4, .7), techo = mat(0xb5412e, .6), mad = mat(0xc89a62, .7), luz = new T.MeshBasicMaterial({ color: K(0xffd98a), fog: false });
     const hx = 150, hz = -112;
@@ -41,15 +42,18 @@
     const cil = new T.CylinderGeometry(.14, .2, .55, 8), cab = new T.SphereGeometry(.17, 10, 8), cono = new T.ConeGeometry(.9, 2.2, 8), tron = new T.CylinderGeometry(.12, .16, .7, 6);
     const col = [0xe74c3c, 0x3498db, 0xf1c40f, 0x2ecc71, 0x9b59b6, 0xff8c42], vd = [mat(0x2e7d32, .8), mat(0x388e3c, .8), mat(0x1b5e20, .8)];
     const haz = (n, f) => { for (let i = 0, k = 0; i < n && k < n * 6; k++) { const s = rnd() * R.N * R.ds, lat = (rnd() < .5 ? -1 : 1) * (4 + rnd() * 26), p = R.en(s, lat, 0); if (R.cerca(p.x, p.z) < 3.8) continue; f(p.x, p.z); i++; } };
-    haz(150, (x, z) => { const m = mat(col[rnd() * col.length | 0], .6); add(cil, m, x, .27, z); add(cab, mat(0xf3d2b0, .6), x, .66, z); });
-    haz(150, (x, z) => { add(tron, mad, x, .35, z); add(cono, vd[rnd() * 3 | 0], x, 1.7, z).scale.setScalar(.7 + rnd() * .6); });
+    haz(150, (x, z) => { const ci = rnd() * col.length | 0, m = mat(col[ci], .6); FIG.push([x, z, ci]); add(cil, m, x, .27, z); add(cab, mat(0xf3d2b0, .6), x, .66, z); });
+    haz(150, (x, z) => { const vi = vd[rnd() * 3 | 0], sc = .7 + rnd() * .6; ARB.push([x, z, sc]); add(tron, mad, x, .35, z); add(cono, vi, x, 1.7, z).scale.setScalar(sc); });
+    tgt = E;
     /* bloques de construcción que las ruedas lanzan por el aire («¡boing!») */
     const BL = [], bm = [0xe74c3c, 0x3498db, 0xf1c40f, 0x2ecc71, 0xff8c42].map(c => mat(c, .45));
     for (let s = 24; s < sGat - 24; s += 17 + rnd() * 9) { const lat = (rnd() < .5 ? -1 : 1) * (1.2 + rnd() * .9), p = R.en(s, lat, 0), m = add(bx, bm[BL.length % 5], p.x, .35, p.z, rnd() * TAU, true); m.scale.setScalar(.7); BL.push({ m, s, x: p.x, z: p.z, v: null, t: 0 }); }
+    tgt = E2;
     /* cañón de libros apilados (atajo) */
     const lib = [0x7a2e2e, 0x2e4a7a, 0x2e6a4a, 0xa8742e, 0x5a3a6a, 0x8a8a2e].map(c => mat(c, .7));
     const lib2 = lib;
-    for (const l of [-1, 1]) for (let s = LIBROS.x0; s < LIBROS.x1; s += 3.2) { const p = R.en(s, l * 6.4, 0); let y = 0; for (let k = 0; k < 5; k++) { const h = .55 + rnd() * .35; caja(2.6 + rnd() * .6, h, 3.2, p.x + (rnd() - .5) * .5, y, p.z + (rnd() - .5) * .3, lib[(k + (s | 0)) % 6], (rnd() - .5) * .25); y += h; } }
+    for (const l of [-1, 1]) for (let s = LIBROS.x0; s < LIBROS.x1; s += 3.2) { const p = R.en(s, l * 6.4, 0); let y = 0; for (let k = 0; k < 5; k++) { const h = .55 + rnd() * .35, w = 2.6 + rnd() * .6, bx = p.x + (rnd() - .5) * .5, bz = p.z + (rnd() - .5) * .3, br = (rnd() - .5) * .25, ci = (k + (s | 0)) % 6; LIB.push([w, h, bx, y, bz, br, ci]); caja(w, h, 3.2, bx, y, bz, lib[ci], br); y += h; } }
+    tgt = E;
     /* cochecito de juguete que corre a tu lado y te pita */
     const co = new T.Group();   /* dinámico: no se funde */ [[1.5, .5, .9, 0xe74c3c, .35], [.8, .4, .8, 0xf5f5f5, .85]].forEach(([w, h, d, c, y]) => { const o = new T.Mesh(bx, mat(c, .35, .6)); o.scale.set(w, h, d); o.position.set(y > .5 ? -.15 : 0, y > .5 ? .72 : .38, 0); o.castShadow = true; co.add(o); });
     [[-.5, .17, .45], [.5, .17, .45], [-.5, .17, -.45], [.5, .17, -.45]].forEach(([x, y, z]) => { const r = new T.Mesh(new T.CylinderGeometry(.19, .19, .16, 10), mat(0x111111, .8)); r.rotation.x = Math.PI / 2; r.position.set(x, y, z); co.add(r); });
@@ -58,12 +62,32 @@
     const parM = mat(0xefe2cc, .9, .1);
     caja(1500, 300, 2, 340, 0, -430, parM); caja(1500, 300, 2, 340, 0, 430, parM); caja(2, 300, 900, -400, 0, 0, parM); caja(2, 300, 900, 1080, 0, 0, parM);
     caja(160, 110, 1, 330, 70, -428, new T.MeshBasicMaterial({ color: K(0xfffbe6), fog: false }));
-    const sof = mat(0x8e5a3c, .85); caja(90, 14, 30, 120, 0, -330, sof); caja(90, 26, 8, 120, 0, -343, sof); caja(10, 20, 30, 70, 0, -330, sof); caja(10, 20, 30, 170, 0, -330, sof);
+    tgt = E2; const sof = mat(0x8e5a3c, .85); caja(90, 14, 30, 120, 0, -330, sof); caja(90, 26, 8, 120, 0, -343, sof); caja(10, 20, 30, 70, 0, -330, sof); caja(10, 20, 30, 170, 0, -330, sof);
     for (let i = 0; i < 5; i++) caja(110, 3, 16, 520, 18 + i * 22, -410, mad); caja(112, 120, 3, 520, 0, -418, mad);
     for (let i = 0; i < 40; i++) caja(2 + rnd() * 2, 8 + rnd() * 10, 8, 470 + i * 2.7, 20 + (i % 5) * 22, -410, lib2[i % 6]);
     /* gatera de cartón al final: marco de listones y boca oscura */
     const gx = GATERA_X; caja(1, 7, 22, gx, 0, 0, mat(0xb98a55, .8)); caja(1.1, 4.6, 7.4, gx - .1, 0, 0, new T.MeshBasicMaterial({ color: K(0x07050a), fog: false })); caja(1, 3, 9, gx + .1, 7, 0, mat(0x8a5a2e, .8));
-    X.util.funde(T, E);
+    X.util.funde(T, E); X.util.funde(T, E2);
+    /* ---------- los objetos modelados en Blender (packs/onride/shrinkrally/salon/): sustituyen a las primitivas en cuanto cargan; si falla algo, se quedan las de primitivas ---------- */
+    let propsG = null;
+    MC.rallyProps(X, 'salon').then(P => {
+      propsG = P; const { clon, pz } = P, RAD = Math.PI;
+      W.remove(E2);
+      const pon = (m, x, y, z, s, ry) => { m.position.set(x, y, z); m.scale.setScalar(s || 10); if (ry) m.rotation.y = ry; W.add(m); return m; };
+      const inst = (nom, items) => { if (!items.length) return; const o = pz[nom], im = new T.InstancedMesh(o.geometry, o.material, items.length), d = new T.Object3D(); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
+        items.forEach((it, i) => { d.position.set(it.x, it.y || 0, it.z); d.rotation.set(0, it.ry || 0, 0); d.scale.set(it.sx || 10, it.sy || 10, it.sz || 10); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); W.add(im); };
+      pon(clon('casa'), hx, 0, hz, 10, RAD);
+      [[330, 112, 0], [470, -96, 1], [560, 96, 2]].forEach(([x, z, i]) => pon(clon('casita' + i), x, 0, z, 8.6 + i * 1.4, z > 0 ? 0 : RAD));
+      for (let k = 0; k < 3; k++) inst('fig' + k, FIG.filter(f => f[2] % 3 === k).map(f => ({ x: f[0], z: f[1], ry: (f[0] * 7.3) % 6.28 })));
+      for (let k = 0; k < 2; k++) inst('arbol' + k, ARB.filter((a, i) => i % 2 === k).map(a => ({ x: a[0], z: a[1], ry: (a[0] * 3.1) % 6.28, sx: 10 * a[2], sy: 10 * a[2], sz: 10 * a[2] })));
+      for (let k = 0; k < 6; k++) inst('libro' + k, LIB.filter(b => b[6] === k).map(b => ({ x: b[2], y: b[3], z: b[4], ry: b[5], sx: b[0] / .29, sy: b[1] / .07, sz: 10 })));
+      pon(clon('sofa'), 120, 0, -330, 4.5, RAD); pon(clon('estanteria'), 520, 0, -410, 100, RAD); pon(clon('gatera'), gx, 0, 0, 10, RAD / 2);
+      /* los bloques que saltan: cada uno es un grupo (la animación mueve su centro) con el modelo dentro */
+      BL.forEach((b, i) => { const g = new T.Group(), c = clon('bloque' + (i % 5)); c.scale.setScalar(10); c.position.set(0, -.35, 0); g.add(c); g.position.copy(b.m.position); g.rotation.copy(b.m.rotation); W.add(g); W.remove(b.m); b.m = g; });
+      /* cochecito: carrocería con faros, a tu lado */
+      co.children.slice().forEach(c => { if (c !== farol) co.remove(c); }); const cg = new T.Group(), cc = clon('coche'); cc.scale.setScalar(10); cg.rotation.y = -RAD / 2; cg.add(cc); co.add(cg);
+      ['cristal_cabina_cristal'].forEach(n => { const w = pz[n]; if (w) { const c = new T.Mesh(w.geometry, w.material); c.scale.setScalar(10); cg.add(c); } });
+    }).catch(e => console.warn('SHRINK RALLY · salón · modelos de Blender', e));
     /* ---------- animación ---------- */
     Z.avanza = (dt, tR, tl, est, o, corre, q0) => { const s = est.s;
       if (X.sombras && sol.castShadow) { sol.position.set(q0.x - 80, 140, q0.z + 90); sol.target.position.set(q0.x, 0, q0.z); sol.target.updateMatrixWorld(); }
@@ -72,7 +96,7 @@
         if (b.v) { const k = Math.min(tR - b.t, 3.2); let y = .35 + b.v[1] * k - 4.9 * k * k, f = 1; if (y < .35) { const kb = 2 * b.v[1] / 9.8; y = .35 + (k > kb ? Math.abs(b.v[1] * .4 * (k - kb) - 4.9 * (k - kb) ** 2) : 0); f = .5; }
           b.m.position.set(b.x + b.v[0] * k * f, Math.max(.35, y), b.z + b.v[2] * k * f); b.m.rotation.x = b.v[3] * k; b.m.rotation.z = b.v[3] * k * .6; } });
       const sc = Math.min(s + 16 + 3 * Math.sin(tR * .9), R.N * R.ds - 4), pc = R.en(sc, 5.4, 0), pd = R.en(sc + 1, 5.4, 0); co.position.set(pc.x, pc.y, pc.z); co.rotation.y = Math.atan2(-(pd.z - pc.z), pd.x - pc.x); farol.visible = Math.sin(tR * 9) > -.3; const bt = Math.floor(tR / 5.5); if (bt !== Z._bt) { Z._bt = bt; if (Z.son && (est.v > 1)) Z.son('pita', co.position, .8); } };
-    Z.quita = () => {};
+    Z.quita = () => { if (propsG) propsG.quita(); };
     return Z; };
 
   MC.rallyDefs.defs = MC.rallyDefs.defs.filter(d => d.zona !== 'salon' && d.zona !== 'pista').concat([MC.rutas.salon]);

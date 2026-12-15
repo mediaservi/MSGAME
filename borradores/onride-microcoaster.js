@@ -185,7 +185,7 @@
     ctrl.play = () => { if (fin) return Promise.resolve(); pausa = false; if (SN) SN.pausa(false); else if (!op.mudo) SN = sonido(raiz); return Promise.resolve(); }; ctrl.pause = () => { pausa = true; if (SN) SN.pausa(true); };
     const panDe = p => { v3.copy(p).sub(o.p); const dd = v3.length() || 1; return -v3.dot(o.l) / dd; }; TR.forEach(q => { q.Z.son = (n, p, vol) => { if (SN && !pausa && q.Z === Z) SN.fx(n, p ? panDe(p) : 0, vol); }; }); let SN = null, sPrev = 0, tClac = 0, tAud = 0;
     const mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), rz = new T.Matrix4(), rx = new T.Matrix4(), pv = new T.Matrix4(), o = { p: new T.Vector3(), f: new T.Vector3(), l: new T.Vector3(), u: new T.Vector3(), ban: 0, v: 0 }, rr = new T.Vector3(), rB = new T.Vector3(), uB = new T.Vector3(), q0 = new T.Vector3(), v3 = new T.Vector3(), v4 = new T.Vector3(), v5 = new T.Vector3();
-    const est = { s: 0, v: 0, carril: 0, x: 0, salto: 0, borde: 0 };
+    const est = { s: 0, v: 0, x: 0, salto: 0, borde: 0 };
     /* v52.2 · camión: gira las ruedas y mueve la suspensión (muelle con amortiguador por rueda). Empuja la curvatura vertical de la ruta (valles comprimen, crestas alivian), el aire estira del todo y el firme da pequeños golpes */
     const SU = { x: [0, 0, 0, 0], v: [0, 0, 0, 0], ph: [0, 1.7, 3.1, 4.4] };
     const camion = (dt, s) => { const U = VEH.userData; U.avanza(dt, est.v); if (!U.susp || !(dt > 0)) return; const h = Math.min(dt, .04), th = q => Math.asin(cl(R.F[cl(Math.round(q / R.ds), 0, R.N)].y, -1, 1));
@@ -208,7 +208,7 @@
         if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         activa(tramoDe(tt)); const TRk = TR[TI], tl = tt - TRk.t0;   /* tl: el reloj del tramo en curso */
         const s = R.sDe(tl); R.marco(s, o); est.s = s; est.tramo = TI; est.v = tl <= R.tAc[0] && TI === 0 ? 0 : o.v; est.salto = R.salto && s > R.sBorde + 1.6 ? 1 : 0; est.borde = R.salto && tl > R.tDe(R.sBorde) - .1 && tl < R.tAc[R.iBorde + 1] ? 1 : 0;
-        est.carril = CAR.obj; est.x = CAR.x;
+        est.x = CAR.x;
         /* asiento: punto del raíl + desplazamiento lateral, con peralte y un poco de inclinación al cambiar de carril */
         rr.copy(o.l).negate(); const fw = v3.copy(o.f), up = v4.crossVectors(rr, fw).normalize();
         /* el carril se separa por el plano peraltado de la vía (si no, en curva el carrito atraviesa los raíles) */
@@ -228,7 +228,6 @@
         /* sonido del viaje: marcha, cadena de la subida, roces con los obstáculos, caída, leche, borde y portal */
         if (SN && corre && dt > 0) { const cad = R.sLift >= 0 && s > R.sLift && s < R.sTopC, aut = (tAud -= dt) < 0; if (aut) { tAud = .066; SN.marcha(est.v, est.salto || (Z.aire ? Z.aire(s) > .5 : 0), cad, Z.superficie ? Z.superficie(s) : 'plastico'); } if (cad && (tClac -= dt * est.v) < 0) { tClac = .9; SN.clac(-.1); }
           const pasa = x => sPrev < x && s >= x; if (RALLY && !est.salto && Math.floor(s / 6) !== Math.floor(sPrev / 6) && (!Z.superficie || Z.superficie(s) === 'plastico')) SN.fx('junta', 0); if (RALLY && Z.aire) { const a1 = Z.aire(s) > .5, a0 = Z.aire(sPrev) > .5; if (a0 && !a1) SN.fx('aterriza'); if (!a0 && a1) SN.fx('boing'); } if (R.sLift >= 0 && pasa(R.sTopC + 2)) SN.fx('caida'); if (R.salto && pasa(R.sBorde - 1)) SN.fx('borde'); if (R.salto && pasa(R.sPortal - 8)) SN.fx('portal'); if (Z.pasa) Z.pasa(sPrev, s, SN); if (Z.charco && pasa(Z.charco.s0 + 4)) SN.fx('leche', 0);
-          (Z.obstaculos || []).forEach(q => { if (q.activo && pasa(q.s) && q.carril !== CAR.obj) SN.fx('roza', (q.carril - CAR.obj) * .7, .8); });
           if (aut) SN.mosca(Z.zumbido ? Z.zumbido.v : 0, Z.zumbido ? panDe(Z.zumbido.p) : 0); }
         sPrev = s; },
       recentra(a) { yaw = a; },
