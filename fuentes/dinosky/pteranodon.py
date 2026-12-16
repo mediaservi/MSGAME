@@ -22,18 +22,18 @@ P = [
  (0,2.9,.80,.05,.07)]
 E = [(i, i+1) for i in range(13)] + [(9,14),(14,15),(15,16),(3,17),(17,18),(18,19),(3,20),(20,21),(21,22),(10,23)]
 for i, q in enumerate(P):
-    k = 1.7 if i in (1,2,3,4,5) else (1.0 if i in (6,7,8) else 1.25 if i in (9,10) else 1.15 if i in (11,12,13,23) else 1.0)
+    k = 1.7 if i in (1,2,3,4,5) else (1.0 if i in (6,7,8) else 1.0 if i in (9,10) else 1.15 if i in (11,12,13,23) else 1.0)
     P[i] = (q[0], q[1], q[2], q[3] * k, q[4] * k)
 cuerpo = piel(P, E, 'cuerpo', M_PIEL, sub=2, rs=1.0)
 
 def col_cuerpo(p, n, i):
     y, z = p.y, p.z
-    base = mezcla(0xC48748, 0xD9A25E, ruido(p.x, y, z, 2.2))
+    base = mezcla(0x8E7357, 0xA68A68, ruido(p.x, y, z, 2.2))
     vientre = max(0, min(1, (-n.z - .05) * 2.2)) if y < 2.0 else 0
     c = mezcla(base, 0xF1DCAE, vientre)
     if y < 1.6 and n.z > .3: c = mezcla(c, 0x6A381C, max(0, math.sin(y * 7.0 + p.x * 3)) * .75 * (1 if y > -1.2 else .5))
-    if y > 1.35 and y < 2.6 and z > 1.12: c = mezcla(c, 0xE6502C, 1)
-    if y > 3.0: c = mezcla(c, 0xE9B544, min(1, (y - 3.0) * 1.2)); c = mezcla(c, 0x4A2A12, max(0, (y - 3.9) * 3))
+    if y > 1.35 and y < 2.6 and z > 1.12: c = mezcla(c, 0xA84B32, 1)
+    if y > 3.0: c = mezcla(c, 0xCDB07A, min(1, (y - 3.0) * 1.2)); c = mezcla(c, 0x4A2A12, max(0, (y - 3.9) * 3))
     if 2.2 < y < 3.1: c = mezcla(c, 0xF4D68E, max(0, -n.z) * .8)
     if z < -.05: c = mezcla(c, 0x9A8B6A, .7)
     return c
@@ -132,9 +132,9 @@ for sx in (-.3, .3):
 silla = une(S_, 'silla')
 ojos = []
 for sx in (-1, 1):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=.048, segments=24, ring_count=16, location=(sx * .155, 2.5, 1.02)); o = bpy.context.active_object; o.scale = (.8, 1.0, 1.0)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.032, segments=24, ring_count=16, location=(sx * .14, 2.55, 1.03)); o = bpy.context.active_object; o.scale = (.8, 1.0, 1.0)
     bpy.ops.object.transform_apply(scale=True); bpy.ops.object.shade_smooth(); o.data.materials.append(M_OJO); ojos.append(o)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=.014, segments=12, ring_count=8, location=(sx * .192, 2.53, 1.045)); o = bpy.context.active_object; o.data.materials.append(M_BRILLO); ojos.append(o)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.010, segments=12, ring_count=8, location=(sx * .168, 2.58, 1.05)); o = bpy.context.active_object; o.data.materials.append(M_BRILLO); ojos.append(o)
 ojo = une(ojos, 'ojos')
 pesos(ojo, {'head': HUESOS['head']}, k=1)
 silla.vertex_groups.new(name='root'); silla.vertex_groups['root'].add([v.index for v in silla.data.vertices], 1.0, 'REPLACE')

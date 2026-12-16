@@ -94,7 +94,9 @@
     const G = {};
     { const tr = tubo([0, 1, 2, 3, 4, 5.2].map(i => new T.Vector3(Math.sin(i * .5) * .18, i, Math.cos(i * .4) * .1)), t => .46 * (1 - t * .55), 8, corteza, corteza2);
       const v1 = Kc(T, 0x2f8a3a), v2 = Kc(T, 0x8cd44a);
-      G.latifolio = unir([tr, blob(0, 5.9, 0, 2.9, [1, .86, 1], v1, v2, 1), blob(1.8, 5.1, .6, 2.1, [1, .9, 1], Kc(T, 0x3b9b3e), v2, 2, 14), blob(-1.6, 5.3, -.9, 2.3, [1, .9, 1], Kc(T, 0x2a7c34), Kc(T, 0x7cc044), 3, 14)]); }
+      const gr = [tr, blob(0, 5.9, 0, 2.9, [1, .86, 1], v1, v2, 1, 22), blob(1.8, 5.1, .6, 2.1, [1, .9, 1], Kc(T, 0x3b9b3e), v2, 2, 18), blob(-1.6, 5.3, -.9, 2.3, [1, .9, 1], Kc(T, 0x2a7c34), Kc(T, 0x7cc044), 3, 18)];
+      for (let q = 0; q < 9; q++) { const a = q * 2.4 + .5, h = 4.6 + hash2(q, 7) * 2.6, rr = 2.2 + hash2(q, 9) * 1.3; gr.push(blob(Math.cos(a) * rr, h, Math.sin(a) * rr, .95 + hash2(q, 11) * .5, [1, .8, 1], Kc(T, q % 2 ? 0x3aa043 : 0x2c8a3a), Kc(T, 0xa4e056), 20 + q, 10)); }
+      G.latifolio = unir(gr); }
     { const tr = tubo([0, 1.5, 3, 4.5, 6].map(i => new T.Vector3(0, i, 0)), t => .5 * (1 - t * .6), 8, Kc(T, 0x4a2f1c), corteza);
       const a = Kc(T, 0x1d5a3a), b = Kc(T, 0x56a560);
       G.conifera = unir([tr, cono(2.2, 3.7, 4.4, 20, a, b, 1), cono(4.6, 3.0, 4.2, 20, a, b, 2), cono(6.9, 2.3, 4.0, 18, a, b, 3), cono(9.0, 1.5, 3.6, 16, a, b, 4)]); }
