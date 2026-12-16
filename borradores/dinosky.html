@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="../lib/msxr.js?v=53.60"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ONRIDE · DINO SKY</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0c1726;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#ini{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.2vh,30px);background:radial-gradient(circle at 50% 38%,rgba(40,90,140,.35),rgba(6,14,26,.86) 70%);transition:opacity .5s}
+#ini.fuera{opacity:0;pointer-events:none}
+.chapa{padding:6px 20px;border-radius:10px;background:linear-gradient(180deg,#6b7280,#1f2937);border:2px solid #cbd5e1;color:#f9fafb;font-weight:900;letter-spacing:.32em;font-size:clamp(11px,1.8vh,15px);box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.logo{font-weight:900;line-height:.9;text-align:center;font-size:clamp(46px,12vh,104px);letter-spacing:.03em}
+.logo b{display:block;font-weight:900}
+.l1{color:#f59e0b;text-shadow:0 5px 0 #78350f,0 12px 26px rgba(0,0,0,.55)}
+.l2{color:#7dd3fc;text-shadow:0 5px 0 #0369a1,0 12px 26px rgba(0,0,0,.55)}
+.fila{display:flex;gap:18px;align-items:center;justify-content:center}
+.bt{width:clamp(70px,12vh,104px);height:clamp(70px,12vh,104px);border-radius:50%;border:4px solid rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.45);transition:transform .16s,filter .16s}
+.bt:hover{transform:scale(1.08);filter:brightness(1.1)}.bt:active{transform:scale(.94)}
+.bt.jug{width:clamp(88px,15vh,128px);height:clamp(88px,15vh,128px);background:linear-gradient(180deg,#4ade80,#16a34a)}
+.bt.vr{background:linear-gradient(180deg,#38bdf8,#0284c7)}
+.bt.cal{background:linear-gradient(180deg,#a78bfa,#6d28d9)}
+.bt svg{width:52%;height:52%}
+#cargaw{width:min(360px,70vw);height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+#carga{height:100%;width:0;background:linear-gradient(90deg,#4ade80,#38bdf8,#fbbf24)}
+#sal{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));z-index:15;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(10,10,18,.62);color:#fff;font:800 18px/1 system-ui;cursor:pointer;display:none}
+body.emb #sal{display:block}
+/* controles táctiles (solo en móvil/tableta) */
+#tact{position:fixed;inset:0;z-index:12;pointer-events:none;display:none}
+body.tactil #tact{display:block}
+#joy{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(255,255,255,.5)}
+.btn{position:absolute;width:76px;height:76px;border-radius:50%;background:rgba(15,23,42,.58);border:3px solid rgba(255,255,255,.7);display:grid;place-items:center;pointer-events:auto;touch-action:none}
+.btn svg{width:56%;height:56%}
+.btn.on{background:rgba(250,204,21,.7)}
+#bAle{right:max(24px,env(safe-area-inset-right));bottom:max(30px,env(safe-area-inset-bottom))}
+#bAcc{right:max(112px,calc(env(safe-area-inset-right) + 90px));bottom:max(86px,calc(env(safe-area-inset-bottom) + 56px));display:none}
+#bFre{right:max(24px,env(safe-area-inset-right));bottom:max(122px,calc(env(safe-area-inset-bottom) + 90px))}
+#nodisp{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#0c1726;color:#fff;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<button id="sal" aria-label="Salir">✕</button>
+<div id="ini">
+  <div class="chapa">ONRIDE</div>
+  <div class="logo"><b class="l1">DINO</b><b class="l2">SKY</b></div>
+  <div id="cargaw"><div id="carga"></div></div>
+  <div class="fila" id="botones" style="visibility:hidden">
+    <div class="bt jug" id="bJug" role="button" aria-label="Jugar"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></div>
+    <div class="bt vr" id="bVr" role="button" aria-label="Gafas VR" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8a2 2 0 0 1-2 2h-4l-2-3h-2l-2 3H5a2 2 0 0 1-2-2z"/></svg></div>
+    <div class="bt cal" id="bCal" role="button" aria-label="Calidad"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></div>
+  </div>
+</div>
+<div id="tact">
+  <div id="joy"><i></i></div>
+  <div class="btn" id="bFre"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 13l6 6 6-6"/></svg></div>
+  <div class="btn" id="bAcc"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M8 12l3 3 5-6"/></svg></div>
+  <div class="btn" id="bAle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14c4-6 7-6 10-1 3-5 6-5 10 1"/><path d="M12 13v7"/></svg></div>
+</div>
+<div id="nodisp"><div><div class="logo"><b class="l1">DINO</b><b class="l2">SKY</b></div><p style="margin-top:20px;font-size:20px">WebGL</p></div></div>
+<script src="../lib/three.min.js"></script>
+<script src="../lib/meshopt.js"></script>
+<script src="../lib/gltf.js"></script>
+<script src="../lib/mevicara.js"></script>
+<script src="onride-mundos.js?v=53.60"></script><script src="onride-xr.js?v=53.60"></script><script src="onride-madmine.js?v=53.60"></script><script src="onride-musica.js?v=53.60"></script>
+<script src="dinosky-fisica.js?v=53.60"></script>
+<script src="dinosky-mundo.js?v=53.60"></script>
+<script src="dinosky-juego.js?v=53.60"></script>
+</body>
+</html>
