@@ -147,7 +147,7 @@
     /* paso final que quita el color (y lo entinta un poco, como una copia vieja) mientras uBN > 0 */
     const bn = m => { if (!m || m.userData.bn) return; m.userData.bn = 1; const o = m.onBeforeCompile, k = m.customProgramCacheKey ? m.customProgramCacheKey() : ''; m.onBeforeCompile = function (sh, r) { if (o) o.call(this, sh, r); sh.uniforms.uBN = uBN;
         sh.fragmentShader = 'uniform float uBN;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  { float gBN = dot(gl_FragColor.rgb, vec3(.299, .587, .114)); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(gBN) * vec3(1.05, 1., .9), uBN); }'); }; m.customProgramCacheKey = () => k + '|bn'; m.needsUpdate = true; };
-    const NLAM = ['frente', 'izq', 'der', 'publico-frente', 'publico-izq', 'publico-der'].concat(['frente', 'atras', 'izq', 'der', 'techo', 'suelo', 'liston'].map(n => 'cabina/' + n), ['satelite', 'marciano-1', 'marciano-2', 'autobus', 'pato', 'velero', 'tostadora', 'sofa', 'gnomo', 'cono', 'bota'].map(n => 'gags/' + n)), LAM = {};
+    const NLAM = ['frente', 'izq', 'der', 'publico-frente', 'publico-izq', 'publico-der'].concat(['frente', 'atras', 'izq', 'der', 'techo', 'suelo', 'liston'].map(n => 'cabina/' + n), ['satelite', 'marciano-1', 'marciano-2', 'autobus', 'pato', 'tostadora', 'sofa', 'gnomo', 'bota'].map(n => 'gags/' + n)), LAM = {};
     const lamina = n => new Promise(ok => new T.TextureLoader().load(raiz + 'packs/onride/moonexplorer/' + (n.indexOf('/') < 0 ? 'feria/' : '') + n + '.webp' + v, t => { t.encoding = T.sRGBEncoding; t.anisotropy = 4; LAM[n] = t; tira.push(t); ok(); }, undefined, () => { console.warn('MOON EXPLORER · lámina', n); ok(); }));
     return Promise.all([ctx.carga('viaje.glb'), fetch(raiz + 'packs/onride/moonexplorer/modelos/modelos.json' + v).then(r => r.json())].concat(NLAM.map(lamina))).then(q => { const gl = q[0], MOD = q[1]; if (!gl) throw new Error('viaje.glb'); ctx.MOD = MOD;
       const N = {}, luzBN = ctx.luzMat.clone(); tira.push(luzBN); bn(luzBN);
@@ -160,7 +160,8 @@
 
       /* ---- decorado del acto 1 (SET): un teatro de papel. Las láminas de la feria (grabados) hacen de bastidores, el público va recortado
               en primer término y se mueve con paralaje al paso de la cápsula; detrás de la boca pintada del cañón está el ánima de verdad ---- */
-      const SET = new T.Group(); SET.name = 'decorado'; SET.matrixAutoUpdate = false; S.add(SET); CAN.position.set(0, 0, 0); SET.add(CAN); CAN.traverse(o => { if (o.isMesh && o.material.color && !/__luz$/.test(o.name)) o.material.color.multiplyScalar(.42); });   /* el ánima, en penumbra */
+      const SET = new T.Group(); SET.name = 'decorado'; SET.matrixAutoUpdate = false; S.add(SET); CAN.scale.setScalar(1.6); CAN.position.set(0, -1.44, 0); SET.add(CAN);   /* 1,6 veces desde la recámara: el ánima (radio 2,3) queda por fuera del cuarto pintado de la cabina */
+       CAN.traverse(o => { if (o.isMesh && o.material.color && !/__luz$/.test(o.name)) o.material.color.multiplyScalar(.42); });   /* el ánima, en penumbra */
       const tTe = cieloPapel(T), tGl = globoLuna(T); tira.push(tTe, tGl);
       const FER = new T.Group(); FER.name = 'feria'; SET.add(FER); const BAILA = [], gLam = new T.PlaneGeometry(1, 1); tira.push(gLam);
       const lam = (n, an, al, x, y, z, ry, ord, esp) => { const t = LAM[n]; if (!t) return null; const m = new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, side: esp ? T.BackSide : T.FrontSide }); bn(m); tira.push(m);
@@ -172,13 +173,13 @@
         pon(lam('publico-frente', 11, 3.2, 0, 1.5, 13, 0, -19), 5.2, .07);
         [-1, 1].forEach(s => [21, 29.5, 38, 46.5, 55].forEach((z, i) => { const k = (i + (s > 0 ? 1 : 0)) % 2, w = k ? 8.05 : 8.65; pon(lam(k ? 'publico-der' : 'publico-izq', w, 3, s * (7.6 + (i % 2) * 1.3), 1.35, z, -s * Math.PI / 2, -20, (i >> 1) % 2), 4.3 + i * .37, .06 + (i % 3) * .02); })); }
       /* la recámara: un embudo oscuro entre la boca pintada y el ánima */
-      { const g = new T.CylinderGeometry(6.6, 2.2, 3.4, 40, 1, true), m = new T.MeshBasicMaterial({ color: 0x060606, side: T.BackSide }), o = new T.Mesh(g, m); o.rotation.x = Math.PI / 2; o.position.set(0, 2.4, 1.25); SET.add(o); tira.push(g, m); }
+      { const g = new T.CylinderGeometry(6.6, 3.1, 3.4, 40, 1, true), m = new T.MeshBasicMaterial({ color: 0x060606, side: T.BackSide }), o = new T.Mesh(g, m); o.rotation.x = Math.PI / 2; o.position.set(0, 2.4, 1.25); SET.add(o); tira.push(g, m); }
       const tel = new T.Mesh(new T.SphereGeometry(900, 48, 24), new T.MeshBasicMaterial({ map: tTe, side: T.BackSide, depthWrite: false, transparent: true, toneMapped: false })); bn(tel.material); tel.matrixAutoUpdate = false; tel.renderOrder = -30; tel.frustumCulled = false; S.add(tel);
       const lsol = new T.DirectionalLight(0xfff4e0, 2.3), lhem = new T.HemisphereLight(0x8a8a8a, 0x2b2b2b, .75); lsol.position.set(-26, 42, 34); lsol.target.position.set(0, 2, -6); SET.add(lsol, lsol.target, lhem);
       [[-5.4, 4.6, 8], [5.4, 4.6, 20]].forEach(p => { const f = new T.PointLight(0xffd9a0, 1.4, 22, 1.6); f.position.set(p[0], p[1], p[2]); SET.add(f); });
       /* anillos del ánima: dan la medida de la velocidad dentro del tubo */
       const EL = 10 * G, eje = s => s < 0 ? [0, 1.95 + .45 * ss(-8, 0, s), -s] : [0, 2.4 + s * Math.sin(EL), -s * Math.cos(EL)];
-      { const ga = new T.TorusGeometry(1.4, .05, 8, 48), ma = new T.MeshBasicMaterial({ color: 0x8a7452 }); bn(ma); tira.push(ga, ma); for (let i = 0; i < 11; i++) { const a = new T.Mesh(ga, ma), e = eje(2.5 + i * 3); a.position.set(e[0], e[1], e[2]); a.rotation.x = EL; SET.add(a); } }
+      { const ga = new T.TorusGeometry(2.26, .07, 8, 48), ma = new T.MeshBasicMaterial({ color: 0x8a7452 }); bn(ma); tira.push(ga, ma); for (let i = 0; i < 11; i++) { const a = new T.Mesh(ga, ma), e = eje(3 + i * 4.8); a.position.set(e[0], e[1], e[2]); a.rotation.x = EL; SET.add(a); } }
 
       /* ---- la cabina: la cápsula cuelga de C con los ojos en el origen ---- */
       C.add(CAP); CAP.position.copy(OJO).multiplyScalar(-1); CAP.rotation.set(0, 0, 0);
@@ -214,13 +215,13 @@
       const rayas = new T.LineSegments(gS, mS); rayas.frustumCulled = false; rayas.renderOrder = -10; ESP.add(rayas); tira.push(gS, mS);
       { const n = 1400, p = new Float32Array(n * 3), r2 = azar(5); for (let i = 0; i < n; i++) { const u = r2() * 2 - 1, a = r2() * TAU, s = Math.sqrt(1 - u * u); p[i * 3] = Math.cos(a) * s * 850; p[i * 3 + 1] = u * 850; p[i * 3 + 2] = Math.sin(a) * s * 850; } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); const m = new T.PointsMaterial({ color: 0xdfe6ff, size: 1.6, sizeAttenuation: false, transparent: true, depthWrite: false }); const o = new T.Points(g, m); o.renderOrder = -20; o.frustumCulled = false; ESP.add(o); ESP.userData.fijas = m; tira.push(g, m); }
       const solE = new T.DirectionalLight(0xfffaf0, 2.8), hemE = new T.HemisphereLight(0x1a2030, 0x06070a, .55); solE.position.set(6, 5, 3); ESP.add(solE, solE.target, hemE);
-      const tierraE = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshStandardMaterial({ roughness: .85, metalness: 0 })), lunaE = new T.Mesh(new T.SphereGeometry(1, 64, 40), new T.MeshStandardMaterial({ map: tGl, bumpMap: tGl, bumpScale: .02, roughness: 1, metalness: 0 })); ESP.add(tierraE, lunaE);
+      const tierraE = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshStandardMaterial({ roughness: .85, metalness: 0 })), lunaE = new T.Mesh(new T.SphereGeometry(1, 64, 40), new T.MeshStandardMaterial({ map: tGl, bumpMap: tGl, bumpScale: .02, roughness: 1, metalness: 0 })); [tierraE, lunaE].forEach(o => { o.material.transparent = true; o.renderOrder = -5; });   /* se pintan después de las estelas y las tapan */ ESP.add(tierraE, lunaE);
       new T.TextureLoader().load(raiz + 'packs/onride/moonexplorer/tierra/dia.jpg' + v, t => { t.encoding = T.sRGBEncoding; tierraE.material.map = t; tierraE.material.needsUpdate = true; tira.push(t); });
       /* los vecinos: láminas pintadas que miran siempre a quien viaja. [lámina, entra (s desde el inicio de la hipervelocidad), dura, lado, distancia, altura, ancho (m), vaivén, adelanta, frase] */
       const gagL = (n, an) => { const t = LAM['gags/' + n]; if (!t) return null; const m = new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, side: T.DoubleSide }); tira.push(m);
         const q = new T.Mesh(gLam, m); q.userData.an = an; q.userData.al = an * t.image.height / t.image.width; q.scale.set(an, q.userData.al, 1); q.renderOrder = 5; q.visible = false; q.frustumCulled = false; ESP.add(q); return q; };
-      const GAGS = [['satelite', 1.5, 9, 1, 3.3, .25, 7, .1, 0, 'g_sat'], ['marciano-1', 7, 11, -1, 2.5, -.15, 5.2, .05, 0, 'g_marciano'], ['autobus', 14.5, 8, 1, 3.6, -.2, 10, .02, 1, 'g_bus'], ['pato', 20, 9, -1, 2.7, -.3, 3.6, .12, 0, 'g_pato'],
-        ['velero', 25, 9.5, 1, 4.8, .3, 11, .04, 1, null /* la frase del velero está por grabar */], ['tostadora', 29.5, 8, -1, 2.7, .1, 3.8, .1, 0, 'g_tosta'], ['sofa', 31, 9, 1, 3.3, -.3, 5.6, .16, 0, ''], ['gnomo', 30.5, 5.2, -1, 1.9, .5, 1.3, .5, 0, 'g_trastos'], ['cono', 31.3, 5.6, 1, 2.1, .8, 1.4, .7, 0, '']]
+      const GAGS = [['satelite', 1.5, 9, 1, 3.3, .25, 7, .1, 0, 'g_sat'], ['marciano-1', 7, 11, -1, 2.5, -.15, 5.2, .05, 0, 'g_marciano'], ['autobus', 14.5, 8, 1, 3.6, -.2, 10, .02, 1, 'g_loco'], ['pato', 19.5, 8, -1, 2.7, -.3, 3.6, .12, 0, 'g_pato'],
+        ['tostadora', 26.5, 7, -1, 2.7, .1, 3.8, .1, 0, 'g_tosta'], ['sofa', 28.5, 6.5, 1, 3.3, -.3, 5.6, .16, 0, ''], ['gnomo', 33.5, 4.5, -1, 1.9, .5, 1.3, .5, 0, 'g_trastos']]
         .map(g => ({ n: g[0], o: gagL(g[0], g[6]), t0: g[1], d: g[2], l: g[3], x: g[4], y: g[5], w: g[7], inv: g[8], tx: g[9] })).filter(g => g.o);
       const BOTA = gagL('bota', .5), GMAR = (GAGS.find(g => g.n === 'marciano-1') || {}).o, saluda = t => { if (GMAR) GMAR.material.map = LAM['gags/marciano-' + (1 + (Math.floor(t * 3.2) & 1))] || GMAR.material.map; };
 
@@ -322,7 +323,7 @@
             GAGS.forEach(g => { if (!g.o.visible || !g.tx) return; const u = (th2 - g.t0) / g.d, w = Math.pow(Math.sin(Math.PI * cl((u - .18) / .64, 0, 1)), 2), p = g.o.position; if (w > mW) { mW = w; mA = cl(Math.atan2(-p.x, -p.z), -.85, .85) * w; } });
             miraObj = (RR && RR.xr && RR.xr.isPresenting) ? 0 : mA;
             /* la bota: viene de frente, da en el morro de cristal y sale rebotada */
-            if (BOTA) { const ub = th2 - 33.2; BOTA.visible = ub > 0 && ub < 4.5; if (BOTA.visible) { if (ub < 1.2) BOTA.position.set(.5 - .32 * ub, .3 - .1 * ub, -46 + 37.4 * ub); else { const w = ub - 1.2; BOTA.position.set(.12 + 1.1 * w, .18 + 1.6 * w, -1.12 - 2.5 * w - 5 * w * w); } BOTA.rotation.set(0, 0, ub * 5); if (una(TM.hiper + 33.2 + 1.2)) { son('cristal', 0, .6); son('bum', 0, .5); MEVI.gesto('feliz'); } } }
+            if (BOTA) { const ub = th2 - 34.8; BOTA.visible = ub > 0 && ub < 4.5; if (BOTA.visible) { if (ub < 1.2) BOTA.position.set(.5 - .32 * ub, .3 - .1 * ub, -46 + 37.4 * ub); else { const w = ub - 1.2; BOTA.position.set(.12 + 1.1 * w, .18 + 1.6 * w, -1.12 - 2.5 * w - 5 * w * w); } BOTA.rotation.set(0, 0, ub * 5); if (una(TM.hiper + 34.8 + 1.2)) { son('cristal', 0, .6); son('bum', 0, .5); MEVI.gesto('feliz'); } } }
             if (una(TM.luna - .5)) U.dice('a2_frena');
           } else { SET.visible = tel.visible = ESP.visible = false; W.visible = true; uBN.value = 0; U.peli.material.uniforms.uA.value = 0; if (t < TM.libre) U.cartel('', 0);   /* en el paseo el cartel es suyo (el del final no debe apagarse en pausa) */ }
           /* ===== ALUNIZAJE (dentro de la cápsula, ya sobre el terreno real) ===== */
