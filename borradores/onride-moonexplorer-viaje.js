@@ -166,11 +166,11 @@
       const lam = (n, an, al, x, y, z, ry, ord, esp) => { const t = LAM[n]; if (!t) return null; const m = new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, side: esp ? T.BackSide : T.FrontSide }); bn(m); tira.push(m);
         const q = new T.Mesh(gLam, m); q.scale.set(esp ? -an : an, al, 1); q.position.set(x, y, z); q.rotation.y = ry; q.renderOrder = ord; FER.add(q); return q; };
       /* bastidores: el gran cañón al frente (con la boca abierta), la feria a los lados y detrás */
-      lam('frente', 60, 33.75, .24, 3.41, 3, 0, -24); lam('izq', 55, 30.9, -24, 5.6, 30.5, Math.PI / 2, -22); lam('der', 55, 30.9, 24, 5.6, 30.5, -Math.PI / 2, -22); lam('izq', 55, 30.9, 0, 5.6, 58, Math.PI, -24, 1);
+      lam('frente', 60, 33.75, .04, 4.09, 3, 0, -24); lam('izq', 55, 30.9, -24, 5.6, 30.5, Math.PI / 2, -22); lam('der', 55, 30.9, 24, 5.6, 30.5, -Math.PI / 2, -22); lam('izq', 55, 30.9, 0, 5.6, 58, Math.PI, -24, 1);
       /* el público: dos grupos tras el cordón, junto a la boca, y una fila a cada lado de la vía; cada lámina salta y se mece a su aire */
       { const pon = (q, f, a) => { if (q) BAILA.push({ o: q, y: q.position.y, f, a, p: BAILA.length * 1.7 }); };
         pon(lam('publico-frente', 11, 3.2, 0, 1.5, 13, 0, -19), 5.2, .07);
-        [-1, 1].forEach(s => [21, 29.5, 38, 46.5, 55].forEach((z, i) => { const k = (i + (s > 0 ? 1 : 0)) % 2, w = k ? 10 : 8.65; pon(lam(k ? 'publico-der' : 'publico-izq', w, 3, s * (7.6 + (i % 2) * 1.3), 1.35, z, -s * Math.PI / 2, -20, (i >> 1) % 2), 4.3 + i * .37, .06 + (i % 3) * .02); })); }
+        [-1, 1].forEach(s => [21, 29.5, 38, 46.5, 55].forEach((z, i) => { const k = (i + (s > 0 ? 1 : 0)) % 2, w = k ? 8.05 : 8.65; pon(lam(k ? 'publico-der' : 'publico-izq', w, 3, s * (7.6 + (i % 2) * 1.3), 1.35, z, -s * Math.PI / 2, -20, (i >> 1) % 2), 4.3 + i * .37, .06 + (i % 3) * .02); })); }
       /* la recámara: un embudo oscuro entre la boca pintada y el ánima */
       { const g = new T.CylinderGeometry(6.6, 2.2, 3.4, 40, 1, true), m = new T.MeshBasicMaterial({ color: 0x060606, side: T.BackSide }), o = new T.Mesh(g, m); o.rotation.x = Math.PI / 2; o.position.set(0, 2.4, 1.25); SET.add(o); tira.push(g, m); }
       const tel = new T.Mesh(new T.SphereGeometry(900, 48, 24), new T.MeshBasicMaterial({ map: tTe, side: T.BackSide, depthWrite: false, transparent: true, toneMapped: false })); bn(tel.material); tel.matrixAutoUpdate = false; tel.renderOrder = -30; tel.frustumCulled = false; S.add(tel);
