@@ -191,7 +191,7 @@ function tunel(k) {
     /* costillas con bombillas: se van encendiendo delante de vosotros a medida que avanzáis */
     const aros = []; for (let i = 0; i < 7; i++) { const z = -.5 - i * 2.6, ar = new T.Mesh(new T.TorusGeometry(RAD - .08, .13, 8, 28, Math.PI), mat(mezcla(T0.col, '#2a1c3a', .5), { roughness: .5, metalness: .3 })); ar.position.set(0, 1.1, z); g.add(ar);
       [-1, 1].forEach(s => { const pi = caja(.26, 1.1, .26, ar.material); pi.position.set(s * (RAD - .08), .55, z); g.add(pi); });
-      const ms = []; for (let j = 1; j < 10; j++) { const a = j / 10 * Math.PI, c = j % 2 ? U.luz : T0.col, mm = new T.MeshStandardMaterial({ color: mezcla(c, '#3a2a3a', .5), emissive: c, emissiveIntensity: 0, roughness: .3 }), b = bola(.085, mm, 20); b.position.set(Math.cos(a) * (RAD - .26), 1.1 + Math.sin(a) * (RAD - .26), z); g.add(b); { const cq = cil(.05, .062, .1, CASQ, 14); cq.position.set(Math.cos(a) * (RAD - .16), 1.1 + Math.sin(a) * (RAD - .16), z); cq.rotation.z = a - Math.PI / 2; g.add(cq); } ms.push(mm); }   /* v53.79 · bombillas redondas con casquillo (eran esferas de 8 caras) */
+      const ms = []; for (let j = 1; j < 10; j++) { const a = j / 10 * Math.PI, c = j % 2 ? U.luz : T0.col, mm = new T.MeshStandardMaterial({ color: mezcla(c, '#8a7a9a', .45), emissive: c, emissiveIntensity: 0, roughness: .18 }), b = bola(.085, mm, 20); b.position.set(Math.cos(a) * (RAD - .26), 1.1 + Math.sin(a) * (RAD - .26), z); g.add(b); { const cq = cil(.05, .062, .1, CASQ, 14); cq.position.set(Math.cos(a) * (RAD - .16), 1.1 + Math.sin(a) * (RAD - .16), z); cq.rotation.z = a - Math.PI / 2; g.add(cq); } ms.push(mm); }   /* v53.79 · bombillas redondas con casquillo (eran esferas de 8 caras) */
       const pl = new T.PointLight(U.luz, 0, 7.5); pl.position.set(0, 2.9, z); if (i % 2 === 0 || !LITE) g.add(pl); aros.push({ z, ms, pl, k: 0 }); }
     /* v53.77 · adornos de cada tierra: siempre en el centro de cada tramo (entre dos costillas, nunca metidos en ellas) y apoyados de verdad en la bóveda o en el suelo */
     const UPt = new T.Vector3(0, 1, 0);
@@ -215,7 +215,7 @@ function tunel(k) {
     setTimeout(() => { if (J.fase === 'tunel') di(t('tunel_' + k)); }, 300);
     MU.upd = dt => { z -= vel * dt; paso += vel * dt * 2.1; const bob = Math.abs(Math.sin(paso)) * .07; if (Math.floor(paso / Math.PI) !== pie) { pie = Math.floor(paso / Math.PI); sint(70 + (pie % 2) * 12, .09, 'sine', .12); }
       CAM.position.set(Math.sin(paso * .5) * .06, 1.62 + bob, z); CAM.lookAt((PTR.x - .5) * 2.4, 1.7 + (.5 - PTR.y) * 1.4 + bob * .4, z - 6);
-      aros.forEach(a => { const cerca = z - a.z < 7.5; a.k = clamp(a.k + (cerca ? dt * 3 : 0), 0, 1); const f = a.k < 1 && a.k > 0 && Math.sin(a.k * 40) < 0 ? .4 : a.k; a.ms.forEach(m => { m.emissiveIntensity = f * 2.4; }); a.pl.intensity = f * .9; });
+      aros.forEach(a => { const cerca = z - a.z < 7.5; a.k = clamp(a.k + (cerca ? dt * 3 : 0), 0, 1); const f = a.k < 1 && a.k > 0 && Math.sin(a.k * 40) < 0 ? .4 : a.k; a.ms.forEach(m => { m.emissiveIntensity = f * .5; });   /* v53.80 · encendidas sin quemar: se sigue viendo el volumen del cristal */ a.pl.intensity = f * .9; });
       const kk = clamp((ZS + 4.5 - z) / 4.2, 0, 1); hor.material.uniforms.k.value = kk; ls.intensity = 1.8 + kk * 2; hal.material.opacity = .25 + kk * .35; CAM.fov = fov0 + kk * kk * 24; CAM.updateProjectionMatrix();   /* al acercarse, la superficie se agita y la vista se abre */
       if (!fin && z <= ZF) { fin = true; MU.upd = null; fx('nivel', .7); sint(196, .6, 'sine', .14); sint(392, .45, 'sine', .08); muro(); setTimeout(() => { CAM.fov = fov0; CAM.updateProjectionMatrix(); }, 470); } };
 
@@ -349,7 +349,7 @@ function paseantes(g) {
    Se construye por código y a escala; se ve a lo lejos tras el Gran Portal y de cerca en el gran desfile. */
 function montsoriu(g, o) {
   o = o || {}; const C = new T.Group(); C.position.set(o.x || 0, o.y || 0, o.z || 0); C.scale.setScalar(o.s || 1); g.add(C); const nb = o.niebla !== false, FZ = o.fz || .8;   /* FZ: fondo del cerro (menos, para que no se meta en la plaza interior del castillo) */
-  const txc = txPiedra('#a58a78', '#c9ad8f', '#6a564e').clone(); txc.needsUpdate = true; txc.wrapS = txc.wrapT = T.RepeatWrapping; txc.repeat.set(7, 4); const piedra = mat('#b39a84', { map: txc, roughness: .92, fog: nb }), piedra2 = mat('#9d8676', { roughness: .92, fog: nb }), teja = mat('#7a3a36', { roughness: .7, fog: nb }), bosque = mat('#2c5a3a', { roughness: 1, flatShading: true, fog: nb }), bosque2 = mat('#3f6e3c', { roughness: 1, flatShading: true, fog: nb });
+  const txc = txPiedra('#a58a78', '#c9ad8f', '#6a564e').clone(); txc.needsUpdate = true; txc.wrapS = txc.wrapT = T.RepeatWrapping; txc.repeat.set(7, 4); const piedra = mat('#b39a84', { map: txc, roughness: .92, fog: nb }), piedra2 = (() => { const t2 = txPiedra('#a58a78', '#c9ad8f', '#6a564e').clone(); t2.needsUpdate = true; t2.wrapS = t2.wrapT = T.RepeatWrapping; t2.repeat.set(.5, .5); return mat('#a8917f', { map: t2, roughness: .92, fog: nb }); })()   /* v53.80 · almenas con sillares (eran cubos lisos) */, teja = mat('#7a3a36', { roughness: .7, fog: nb }), bosque = mat('#2c5a3a', { roughness: 1, flatShading: true, fog: nb }), bosque2 = mat('#3f6e3c', { roughness: 1, flatShading: true, fog: nb });
   /* el cerro, en tres escalones, y su bosque */
   [[62, 44, 9, 0], [44, 30, 8, 9], [28, 17, 7, 17]].forEach(([r0, r1, h, y], i) => { const m = new T.Mesh(new T.CylinderGeometry(r1, r0, h, 20, 1), i ? bosque2 : bosque); m.position.y = y + h / 2; m.scale.z = FZ; m.receiveShadow = true; C.add(m); });
   const nA = o.arboles || 150, dm = new T.Object3D(), pone = (i, d, hN) => { const a = rnd(0, 6.283), n = ri(3), R = [rnd(46, 60), rnd(31, 42), rnd(19, 26)][n]; d.position.set(Math.cos(a) * R, [rnd(1, 6), rnd(9.5, 14), rnd(17.5, 21)][n] - .4, Math.sin(a) * R * FZ); const e = rnd(4.5, 8) / (hN || 4.6); d.scale.set(e, e * rnd(.9, 1.2), e); d.rotation.y = rnd(0, 6); };
@@ -626,7 +626,8 @@ SALAS.tiro = { dur: [58, 52, 46], sinFondo: true, crea(ctx) {
   return {
     empieza() {}, previa(dt) { this.mueve(dt || .016); },
     mueve(dt) { D.forEach(d => { d.gr.position.x += d.f.v * sentido * ctx.vel * dt; if (d.gr.position.x > LIM) { d.gr.position.x -= LIM * 2; if (d.caida <= 0) viste(d); } if (d.gr.position.x < -LIM) { d.gr.position.x += LIM * 2; if (d.caida <= 0) viste(d); }
-      if (d.caida > 0) { d.caida -= dt; d.piv.rotation.x = -Math.min(1, (1.5 - d.caida) * 6) * 1.5; if (d.caida <= 0) { viste(d); d.piv.rotation.x = 0; d.gr.position.x = d.f.v * sentido > 0 ? -LIM : LIM; } }
+      if (d.caida > 0) { d.caida -= dt; d.piv.rotation.x = -Math.min(1, (1.5 - d.caida) * 6) * 1.5; if (d.caida <= 0) { viste(d); d.piv.rotation.x = 0; } }   /* v53.80 · se levanta en su sitio: al reaparecer en el borde se montaba sobre la vecina */
+      else d.piv.rotation.x = -(1 - clamp((LIM - Math.abs(d.gr.position.x)) / .9, 0, 1)) * 1.5;   /* v53.80 · entra y sale abatida por los extremos (antes aparecía cortada en el aire) */
       if (d.mal > 0) { d.mal -= dt; d.piv.rotation.z = Math.sin(d.mal * 50) * .25; if (d.mal <= 0) d.piv.rotation.z = 0; } }); },
     paso(dt) { this.mueve(dt); },
     muta() { sentido = -1; anima(mc, 'Cheer', true); },
