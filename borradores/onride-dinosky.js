@@ -124,7 +124,7 @@ vec3 dsCielo(vec3 d){vec3 c=dsCieloBase(d);float s=max(dot(d,uSol),0.);
     const R = recorrido(T);
     { const sA = R.sDeU(I_BOCA) - 16, sB = R.sDeU(I_SALE) + 6, v = V3(0, 0, 0); TUNEL = []; for (let i = 0; i < 5; i++) { R.en(mz(sA, sB, i / 4), 0, 0, v); TUNEL.push([v.x, v.y, v.z]); } R.sA = sA; R.sB = sB; R.sBoca = sA + 16; R.sCanon = R.sDeU(I_CANON);
       /* dónde entra y sale de verdad el vuelo bajo la roca */
-      const den = s => { R.en(s, 0, 0, v); return v.y - alto(v.x, v.z) < -1.5; }; let a = sA, b = sB; while (a < sB && !den(a)) a += 1; while (b > a && !den(b)) b -= 1; R.sIn = a; R.sOut = b; R.hueco = []; for (let i = 0; i < 5; i++) { R.en(mz(a + 1, b - 1, i / 4), 0, 0, v); R.hueco.push(V3(v.x, v.y, v.z)); } }
+      const den = s => { R.en(s, 0, 0, v); return v.y - alto(v.x, v.z) < -1.5; }; let a = sA, b = sB; while (a < sB && !den(a)) a += 1; while (b > a && !den(b)) b -= 1; R.sIn = a; R.sOut = b; R.hueco = []; for (let i = 0; i < 9; i++) { R.en(mz(a + 1, b - 1, i / 8), 0, 0, v); R.hueco.push(V3(v.x, v.y, v.z)); } }
     const fondoAntes = S.background, nieblaAntes = S.fog; S.background = new T.Color(0); S.fog = null;
     const col = a => new T.Vector3(a[0], a[1], a[2]);
     const UG = { uSol: { value: col(DIA.sol).normalize() }, uSolC: { value: col(DIA.solC) }, uCieloC: { value: col(DIA.cielo) }, uSueloC: { value: col(DIA.suelo) }, uFogC: { value: col(DIA.fog) }, uCam: { value: V3(0, 0, 0) }, uFogD: { value: DIA.fogD }, uT: { value: 0 }, uTarde: { value: 0 }, uCueva: { value: 0 },
@@ -221,10 +221,10 @@ vec3 dsCielo(vec3 d){vec3 c=dsCieloBase(d);float s=max(dot(d,uSol),0.);
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3)); g.setAttribute('aC', new T.BufferAttribute(co, 4)); g.setAttribute('aM', new T.BufferAttribute(ma, 3)); g.setIndex(new T.BufferAttribute(idx, 1));
       const mat = sm({ uniforms: { uTex: { value: 0 }, tH1: { value: null }, tH2: { value: null }, tR1: { value: null }, tR2: { value: null }, tA1: { value: null }, tG1: { value: null } },
         vertexShader: 'attribute vec4 aC;attribute vec3 aM;varying vec3 vP,vN,vM;varying vec4 vC;void main(){vP=position;vN=normal;vC=aC;vM=aM;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-        fragmentShader: GL + `varying vec3 vP,vN,vM;varying vec4 vC;uniform sampler2D tH1,tH2,tR1,tR2,tA1,tG1;uniform vec3 uTun[5];uniform float uTex;
+        fragmentShader: GL + `varying vec3 vP,vN,vM;varying vec4 vC;uniform sampler2D tH1,tH2,tR1,tR2,tA1,tG1;uniform vec3 uTun[9];uniform float uTex;
 vec2 dCap(vec3 p,vec3 a,vec3 b){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return vec2(length(pa-ba*h),a.y+ba.y*h);}
 void main(){
- if(distance(vP,uTun[2])<90.){vec2 d=dCap(vP,uTun[0],uTun[1]),e=dCap(vP,uTun[1],uTun[2]);if(e.x<d.x)d=e;e=dCap(vP,uTun[2],uTun[3]);if(e.x<d.x)d=e;e=dCap(vP,uTun[3],uTun[4]);if(e.x<d.x)d=e;if(d.x<6.4&&vP.y>d.y-4.8)discard;}
+ if(distance(vP,uTun[4])<90.){vec2 d=dCap(vP,uTun[0],uTun[1]),e;for(int i=1;i<8;i++){e=dCap(vP,uTun[i],uTun[i+1]);if(e.x<d.x)d=e;}if(d.x<6.25&&vP.y>d.y-4.4)discard;}
  vec3 n=normalize(vN);float pend=1.-n.y;vec2 u=vP.xz;
  vec3 dh=vec3(1.),dhf=vec3(1.),da=vec3(1.),dr=vec3(1.),dr2=vec3(1.);vec4 h2=vec4(.5,.5,1.,.5);vec3 r2x=vec3(.5,.5,1.),r2y=r2x,r2z=r2x;float rAlt=.5;vec3 w=pow(abs(n),vec3(6.));w/=(w.x+w.y+w.z);
  if(uTex>.5){vec3 hm=texture2D(tH1,u*.17,8.).rgb+.015;dh=clamp(texture2D(tH1,u*.17).rgb/hm,.35,2.2);dhf=clamp(texture2D(tH1,u*.023).rgb/hm,.5,1.7);h2=texture2D(tH2,u*.17);

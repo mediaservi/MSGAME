@@ -83,7 +83,11 @@ void main(){vec2 u=vU*uRep;vec4 a=texture2D(t1,u);vec3 alb=a.rgb*uTinte*vK;vec3 
       return mat(d, F_UV, { uniforms: { t1: { value: t1 }, t2: { value: t2 }, uTinte: { value: V3.apply(null, o.tinte || [1, 1, 1]) }, uNor: { value: o.nor === undefined ? 1 : o.nor }, uRep: { value: o.rep || 1 } }, lado: o.lado, color: o.color }); };
     /* triplanar: para lo que no tiene UV (troncos propios, la gruta, postes); el color de la textura solo da el detalle */
     const F_TRI = `uniform sampler2D t1,t2;uniform vec3 uTinte,uEmis;uniform float uEsc,uNor,uMusgo;
-void main(){vec3 n=normalize(vN);vec3 w=pow(abs(n),vec3(5.));w/=(w.x+w.y+w.z);
+void main(){
+#ifdef CORTE
+ if(vU.x>0.)discard;
+#endif
+ vec3 n=normalize(vN);vec3 w=pow(abs(n),vec3(5.));w/=(w.x+w.y+w.z);
  vec3 rm=texture2D(t1,vP.xz*uEsc,8.).rgb+.012;
  vec3 d=clamp((texture2D(t1,vP.zy*uEsc).rgb*w.x+texture2D(t1,vP.xz*uEsc).rgb*w.y+texture2D(t1,vP.xy*uEsc).rgb*w.z)/rm,.4,2.1);
  vec3 alb=uTinte*vK*mix(vec3(1.),d,.85);float ao=1.;
@@ -96,7 +100,7 @@ void main(){vec3 n=normalize(vN);vec3 w=pow(abs(n),vec3(5.));w/=(w.x+w.y+w.z);
  alb=mix(alb,vec3(.13,.30,.06)*(.7+.6*dsN(vP.xz*.9)),uMusgo*smoothstep(.35,.85,n.y)*(.45+.55*dsN(vP.xz*.35+vP.y*.2)));
  vec3 c=dsLuz(n,alb,ao*vLz.a,smoothstep(0.,.6,vLz.a))+alb*vLz.rgb+uEmis;
  gl_FragColor=vec4(dsSal(dsNiebla(c,vP)),1.);}`;
-    const tri = (t, o) => { o = o || {}; const d = {}, t1 = Array.isArray(t) ? t[0] : t, t2 = Array.isArray(t) ? t[1] : null; if (t2) d.NORMAL = 1; if (o.luzv) d.LUZV = 1;
+    const tri = (t, o) => { o = o || {}; const d = {}, t1 = Array.isArray(t) ? t[0] : t, t2 = Array.isArray(t) ? t[1] : null; if (t2) d.NORMAL = 1; if (o.luzv) d.LUZV = 1; if (o.corte) d.CORTE = 1;
       return mat(d, F_TRI, { uniforms: { t1: { value: t1 }, t2: { value: t2 }, uTinte: { value: V3.apply(null, o.tinte || [.5, .4, .3]) }, uEmis: { value: V3(0, 0, 0) }, uEsc: { value: o.esc || .1 }, uNor: { value: o.nor === undefined ? 1 : o.nor }, uMusgo: { value: o.musgo || 0 } }, lado: o.lado, color: o.color }); };
     /* copa lejana: un bulto con moteado de hojas */
     const F_COPA = `void main(){float m=dsF(vP.xz*.33+vP.y*.21),m2=dsN(vP.xz*1.5+vP.y*1.1);vec3 alb=vK*mix(.55,1.3,m)*mix(.78,1.12,m2);
@@ -136,8 +140,8 @@ void main(){vec3 n=normalize(vN);vec3 c;
  if(vTa.x<.5){float s=dsN(vec2(atan(n.z,n.x)*2.5,vP.y*.55))*.55+dsN(vP.xz*2.6+vP.y)*.45;vec3 alb=mix(vec3(.10,.075,.055),vec3(.27,.21,.15),s);c=dsLuz(n,alb,mix(.55,1.,s)*mix(.45,1.,vTa.y),mix(.4,1.,vTa.y));}
  else{vec3 alb;float hueco=1.;
   if(vTa.x>1.5){vec4 t=texture2D(tMap,vU,-.8);if(t.a<.36)discard;float l=dot(t.rgb,vec3(.3,.5,.2));alb=vK*clamp(l/.27,.3,2.1)*mix(vec3(1.),t.rgb/max(l,.02)*vec3(.95,.62,1.5),.45);}
-  else{vec2 q=vP.xz*.9+vP.y*vec2(.37,.29);float d1=dsCel(q);float cu=smoothstep(.7,.1,d1);alb=vK*mix(.3,.8,cu);hueco=.62;}
-  alb=mix(alb,alb*vec3(1.28,1.2,.66),smoothstep(.1,.95,n.y)*.5);
+  else{vec3 an=abs(n);vec2 q=an.y>an.x&&an.y>an.z?vP.xz:(an.x>an.z?vP.zy:vP.xy);vec2 qa=fract(q*.62)*.46+.02,qb=fract(q.yx*.41+.37)*.46+vec2(.52,.52);vec4 ta=texture2D(tMap,qa),tb=texture2D(tMap,qb);float la=dot(ta.rgb,vec3(.3,.5,.2)),lb=dot(tb.rgb,vec3(.3,.5,.2));float ho=max(ta.a*clamp(la/.27,.5,1.7),tb.a*clamp(lb/.27,.5,1.7)*.85);alb=vK*mix(.5,1.,clamp(ho,0.,1.4));hueco=mix(.7,1.,clamp(ho,0.,1.));}
+  alb=mix(alb,alb*vec3(1.2,1.2,.74),smoothstep(.1,.95,n.y)*.45);
   float nl=dot(n,uSol);float dif=max(nl,0.)*.78+.22*smoothstep(-.7,1.,nl);float ao=mix(.30,1.,smoothstep(0.,.85,vTa.y))*hueco;
   vec3 amb=mix(uSueloC,uCieloC,n.y*.5+.5);vec3 v=normalize(uCam-vP);float tras=pow(max(dot(-v,uSol),0.),3.)*.35;
   c=alb*(uSolC*(dif*mix(.4,1.,ao)+tras*vec3(.9,1.,.4))+amb*ao);}
@@ -147,10 +151,15 @@ void main(){vec3 n=normalize(vN);vec3 c;
     const n3 = (x, y, z) => (c.vn(x + y * .71 + 3.1, z - y * .53 + 1.7) + c.vn(y + z * .61 + 9.2, x - z * .47 + 4.3)) * .5;
     /* un árbol: tronco con raíces y ramas, bultos interiores oscuros y, encima, cartas de hojas con normal esférica (copa mullida, silueta de hojas de verdad) */
     /* un bulto de copa: núcleo oscuro y, encima, cartas de racimos de hojas con la normal de una esfera */
-    function bulto(A, b, k, det, nC, tam, rn, y0, y1) { const pos = A.pos, nor = A.nor, uv = A.uv, ta = A.ta, idx = A.idx, I = ico[det - 1], b0 = pos.length / 3, ri = b[3] * (nC ? .8 : 1);
-      for (let i = 0; i < I.vs.length; i += 3) { const x = I.vs[i], y = I.vs[i + 1], z = I.vs[i + 2], kk = 1 + .4 * (n3(x * 2.3 + k * 7, y * 2.3, z * 2.3) - .5), py = b[1] + (y < -.3 ? -.3 + (y + .3) * .35 : y) * ri * .8 * kk;
+    function bulto(A, b, k, det, nC, tam, rn, y0, y1) { const pos = A.pos, nor = A.nor, uv = A.uv, ta = A.ta, idx = A.idx, I = ico[det - 1], b0 = pos.length / 3, ri = b[3] * (nC ? 1.02 : 1);
+      /* copa mullida: cada bulto es una bola con lóbulos (como un brócoli pintado), no una esfera lisa */
+      const lob = []; { const nl = 0; for (let i = 0; i < nl; i++) { let dx, dy, dz, l; do { dx = rn() * 2 - 1; dy = rn() * 2 - 1; dz = rn() * 2 - 1; l = dx * dx + dy * dy + dz * dz; } while (l > 1 || l < .05); l = Math.sqrt(l); lob.push([dx / l, dy / l * .8 + .2, dz / l, .75 + rn() * .5]); } }
+      for (let i = 0; i < I.vs.length; i += 3) { const x = I.vs[i], y = I.vs[i + 1], z = I.vs[i + 2]; let m = 0, mj = -1; for (let j = 0; j < lob.length; j++) { const L = lob[j], d = x * L[0] + y * L[1] + z * L[2], w = d > 0 ? Math.pow(d, 7) * L[3] : 0; if (w > m) { m = w; mj = j; } }
+        const kk = (lob.length ? .8 + .3 * m : 1) + .22 * (n3(x * 2.3 + k * 7, y * 2.3, z * 2.3) - .5), py = b[1] + (y < -.35 ? -.35 + (y + .35) * .5 : y) * ri * 1.0 * kk;
         pos.push(b[0] + x * ri * kk, py, b[2] + z * ri * kk); nor.push(x, y * .9 + .12, z); uv.push(0, 0); ta.push(1, cl((py - y0) / (y1 - y0), 0, 1)); }
       for (let i = 0; i < I.ix.length; i++) idx.push(b0 + I.ix[i]);
+      if (lob.length) { const nv = I.vs.length / 3, ac = new Float32Array(nv * 3); for (let i = 0; i < I.ix.length; i += 3) { const ia = b0 + I.ix[i], ib = b0 + I.ix[i + 1], ic = b0 + I.ix[i + 2], ux = pos[ib * 3] - pos[ia * 3], uy = pos[ib * 3 + 1] - pos[ia * 3 + 1], uz = pos[ib * 3 + 2] - pos[ia * 3 + 2], wx = pos[ic * 3] - pos[ia * 3], wy = pos[ic * 3 + 1] - pos[ia * 3 + 1], wz = pos[ic * 3 + 2] - pos[ia * 3 + 2], nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; for (let j = 0; j < 3; j++) { const q = I.ix[i + j] * 3; ac[q] += nx; ac[q + 1] += ny; ac[q + 2] += nz; } }
+        for (let i = 0; i < nv; i++) { const l = Math.hypot(ac[i * 3], ac[i * 3 + 1], ac[i * 3 + 2]) || 1, q = (b0 + i) * 3; nor[q] = nor[q] * .45 + ac[i * 3] / l * .55; nor[q + 1] = nor[q + 1] * .45 + ac[i * 3 + 1] / l * .55; nor[q + 2] = nor[q + 2] * .45 + ac[i * 3 + 2] / l * .55; } }
       for (let i = 0; i < nC; i++) { let dx, dy, dz, l; do { dx = rn() * 2 - 1; dy = rn() * 2 - 1; dz = rn() * 2 - 1; l = dx * dx + dy * dy + dz * dz; } while (l > 1 || l < .05 || dy / Math.sqrt(l) < -.55); l = Math.sqrt(l); dx /= l; dy /= l; dz /= l;
         const rad = b[3] * (.84 + rn() * .3), cx = b[0] + dx * rad, cy = b[1] + dy * rad * .82, cz = b[2] + dz * rad, n = V3(dx + (rn() - .5) * 1.1, dy + (rn() - .5) * 1.1 + .25, dz + (rn() - .5) * 1.1).normalize(), t = V3(rn() - .5, rn() - .5, rn() - .5).cross(n).normalize(), bt = n.clone().cross(t), sz = tam * (.8 + rn() * .5), c0 = pos.length / 3, fu = rn() < .5, fv = rn() < .5, qx = rn() < .5 ? 0 : .5, qy = rn() < .5 ? 0 : .5, hy = cl((cy - y0) / (y1 - y0), 0, 1);
         [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, e]) => { pos.push(cx + (t.x * a + bt.x * e) * sz, cy + (t.y * a + bt.y * e) * sz, cz + (t.z * a + bt.z * e) * sz); nor.push(dx * .85 + n.x * .15, dy * .85 + n.y * .15 + .1, dz * .85 + n.z * .15); uv.push(qx + ((a > 0) !== fu ? .5 : 0), qy + ((e > 0) !== fv ? .5 : 0)); ta.push(2, hy); });
@@ -165,13 +174,16 @@ void main(){vec3 n=normalize(vN);vec3 c;
       if (segs > 2) for (let k = 0; k < 5; k++) { const a = k / 5 * TAU + .4; tubo([Math.cos(a) * v.r * .5, v.copaY * .2, Math.sin(a) * v.r * .5], [Math.cos(a) * v.r * 1.6, v.copaY * .05, Math.sin(a) * v.r * 1.6], [Math.cos(a) * v.r * 3.2, -.03, Math.sin(a) * v.r * 3.2], v.r * .5, v.r * .16, 3); }
       const bs = v.bultos.slice(0, o.bultos || 99); let y0 = 9, y1 = -9; bs.forEach(b => { y0 = Math.min(y0, b[1] - b[3] * .7); y1 = Math.max(y1, b[1] + b[3] * .9); });
       bs.forEach((b, k) => { if (segs > 1) tubo(top, [mz(top[0], b[0], .5), mz(top[1], b[1], .3), mz(top[2], b[2], .5)], [b[0], b[1] - b[3] * .2, b[2]], v.r * .5, v.r * .14, Math.max(2, segs - 2));
-        bulto(A, b, k, o.det, o.cartas ? Math.round(o.cartas * (.6 + b[3] / .27 * .6)) : 0, b[3] * o.tam, rn, y0, y1); });
+        bulto(A, b, k, o.det, o.cartas ? Math.round(o.cartas * (.6 + b[3] / .27 * .6)) : 0, b[3] * o.tam, rn, y0, y1);
+        /* bultos hijos: bolas más pequeñas asomando por fuera, que dan la copa redonda y frondosa */
+        for (let h = 0; h < (o.hijos || 0); h++) { const a = (h + rn() * .7) / o.hijos * TAU, e = -.15 + rn() * .95, ce = Math.cos(e), rr = b[3] * (.62 + rn() * .2), hb = [b[0] + Math.cos(a) * ce * rr, b[1] + Math.sin(e) * rr * .9, b[2] + Math.sin(a) * ce * rr, b[3] * (.46 + rn() * .2)];
+          bulto(A, hb, k * 9 + h + 3, o.detH || 2, o.cartasH || 0, hb[3] * o.tam * 1.3, rn, y0, y1); } });
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aT', new T.Float32BufferAttribute(ta, 2)); g.setIndex(idx); return g; }
     const VAR = [{ copaY: .74, inclina: .05, r: .043, bultos: [[.02, .80, 0, .27], [.25, .71, .06, .2], [-.24, .73, .1, .2], [.05, .70, -.26, .19], [-.06, .92, .03, .17], [.02, .72, .27, .17]] },
       { copaY: .58, inclina: -.06, r: .038, bultos: [[-.04, .62, 0, .2], [.12, .76, .05, .19], [-.12, .88, -.03, .16], [0, 1.0, 0, .115], [-.17, .68, .12, .14], [.14, .60, -.12, .13]] }];
-    const eArb = VAR.map(v => especie([{ partes: [[arbolGeo(v, { det: 2, cartas: 46, tam: .7, lados: 7, segs: 4 }), mArbol]], d0: 0, d1: 70 }, { partes: [[arbolGeo(v, { det: 1, cartas: 10, tam: 1.02, lados: 4, segs: 1 }), mArbol]], d0: 70, d1: 165 }, { partes: [[arbolGeo(v, { det: 1, cartas: 5, tam: 1.25, lados: 3, segs: 1, bultos: 3 }), mArbol]], d0: 165, d1: 900 }], 96));
+    const eArb = VAR.map(v => especie([{ partes: [[arbolGeo(v, { det: 3, cartas: 14, tam: .42, lados: 7, segs: 4, hijos: 5, detH: 2, cartasH: 5 }), mArbol]], d0: 0, d1: 70 }, { partes: [[arbolGeo(v, { det: 2, cartas: 5, tam: .6, lados: 4, segs: 1, hijos: 3, detH: 1 }), mArbol]], d0: 70, d1: 165 }, { partes: [[arbolGeo(v, { det: 1, cartas: 5, tam: 1.25, lados: 3, segs: 1, bultos: 3 }), mArbol]], d0: 165, d1: 900 }], 96));
     const VB = [{ copaY: .05, inclina: 0, r: .004, bultos: [[0, .5, 0, .5], [.42, .4, .1, .36], [-.36, .42, -.16, .38], [.05, .38, .42, .3]] }];
-    const eArbu = especie([{ partes: [[arbolGeo(VB[0], { det: 1, cartas: 12, tam: .8, lados: 3, segs: 1 }), mArbol]], d0: 0, d1: 70 }, { partes: [[arbolGeo(VB[0], { det: 1, cartas: 5, tam: 1.0, lados: 3, segs: 1, bultos: 2 }), mArbol]], d0: 70, d1: 230 }], 96);
+    const eArbu = especie([{ partes: [[arbolGeo(VB[0], { det: 2, cartas: 6, tam: .5, lados: 3, segs: 1, hijos: 4, detH: 2, cartasH: 3 }), mArbol]], d0: 0, d1: 70 }, { partes: [[arbolGeo(VB[0], { det: 1, cartas: 5, tam: 1.0, lados: 3, segs: 1, bultos: 2 }), mArbol]], d0: 70, d1: 230 }], 96);
     const mHel = hoja(tHel, { tinte: [1.3, 1.9, .8], viento: .02, alto: .4, ao: [.55, 0, .3] }), mCal = hoja(tCal, { tinte: [1.4, 1.8, .9], viento: .015, alto: .4, ao: [.55, 0, .3] }), mAnt = hoja(tAnt, { tinte: [1.4, 1.7, 1.0], viento: .015, alto: .5, ao: [.55, 0, .3] });
     const eHel = especie([{ partes: [[piezas.helecho1, mHel]], d0: 0, d1: 50 }]), eCal = especie([{ partes: [[piezas.calatea1, mCal]], d0: 0, d1: 55 }]), eAnt = especie([{ partes: [[piezas.anturio1, mAnt]], d0: 0, d1: 55 }]);
     const mRoca = tri(c.tRoca, { tinte: [.56, .47, .37], esc: .13, nor: 1.2, musgo: .55 });
@@ -214,7 +226,8 @@ void main(){vec3 n=normalize(vN);vec3 c;
     /* sotobosque: arbustos en los bordes del bosque, al pie de los farallones y junto al vuelo */
     let nArbu = 0; for (let gx = -230; gx <= 230; gx += 6.5) for (let gz = -230; gz <= 230; gz += 6.5) { const x = gx + rr(-3, 3), z = gz + rr(-3, 3), r = Math.hypot(x, z); if (r > 232) continue; const h = alto(x, z); if (!zonaLibre(x, z, h)) continue; const bosque = fbm(x * .013 + 70, z * .013 + 20, 3), s = pend(x, z, h); if (s > 3) continue;
       const pr = (bosque > .43 ? .34 : bosque > .38 ? .2 : .03) + (s > 1 ? .2 : 0); if (rnd() > pr) continue; const e = rr(2.2, 5.2); if (!libre(x, z, e, 5)) continue; const v = TONO[Math.floor(rnd() * TONO.length)], k = rr(.8, 1.2);
-      pon(eArbu, x, h - e * .12, z, e, rr(0, TAU), [v[0] * k, v[1] * k, v[2] * k], 0, 0, e * rr(.7, 1.05)); c.sombra(x + SOLX * e * .3, z + SOLZ * e * .3, e * .7, .4); nArbu++; }
+      const ry = rr(0, TAU), ey = e * rr(.7, 1.05); if (s > 1.25) continue;   /* en las laderas de roca no hay arbustos: quedaban colgando */
+      pon(eArbu, x, h - e * (.1 + s * .09), z, e, ry, [v[0] * k, v[1] * k, v[2] * k], 0, 0, ey); c.sombra(x + SOLX * e * .3, z + SOLZ * e * .3, e * .7, .4); nArbu++; }
     /* palmeras junto al agua y alrededor de la estación */
     const ponPalma = (x, z, prob) => { if (enClaro(x, z)) return; const h = alto(x, z); if (h < NIVEL + .35 || h > 7 && prob < 2) return; if (rnd() > prob) return; if (pend(x, z, h) > 2.2) return; const e = rr(.85, 1.3); if (!libre(x, z, 12.5 * e, 11)) return; const k = rr(.85, 1.15); pon(palma[Math.floor(rnd() * 2)], x, h, z, e, rr(0, TAU), [k, k, k], rr(-.07, .07), rr(-.07, .07)); c.sombra(x, z, 4.5 * e, .22); nPal++; };
     for (let gx = -80; gx <= 165; gx += 7) for (let gz = -60; gz <= 125; gz += 7) { const x = gx + rr(-3, 3), z = gz + rr(-3, 3), d = c.rio(x, z); if (d > 1.2 && d < 17) ponPalma(x, z, .34 * ss(17, 4, d) + .08); }
