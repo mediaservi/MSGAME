@@ -148,3 +148,18 @@ Soltados por Josep en el «Buzón FX OnRide» y montados con `fuentes/onride-mus
 | CYBERTRIP · moto (lecho y pasada) | Jet Engine Powering Down | freesound_community (Pixabay) | 101014 | `cybertrip/fx/jet-bajando.m4a` |
 | CYBERTRIP · moto (empuje) | Nitro Activation | freesound_community (Pixabay) | 48077 | `cybertrip/fx/nitro.m4a` |
 | CYBERTRIP · moto (empuje) | Rizer 4 | soundreality (Pixabay) | 135441 | `cybertrip/fx/rizer.m4a` |
+
+### HOLIDAY WORLD · Nochevieja (una música por ciudad)
+
+| Dónde suena | Título original | Autor | Licencia | Archivo |
+|---|---|---|---|---|
+| Nochevieja · embarque | Magical Transition | Kevin MacLeod | CC0 1.0 (FreePD) | `holidayworld/musica/nv-emb.m4a` |
+| Nochevieja · Hong Kong | Shenzhen Nightlife | Kevin MacLeod | CC0 1.0 (FreePD) | `holidayworld/musica/nv-hk.m4a` |
+| Nochevieja · Sídney | Surfy Vibe (Soulja Unit Edit) | SouljaUnit (loop: deadrobotmusic) | CC0 1.0 (Freesound) | `holidayworld/musica/nv-syd.m4a` |
+| Nochevieja · Tokio | Mortal Combat in Japan | Land of Books | Pixabay Content License | `holidayworld/musica/nv-tok.m4a` |
+| Nochevieja · Dubái | Desert Fox | Rafael Krux | CC0 1.0 (FreePD) | `holidayworld/musica/nv-dub.m4a` |
+| Nochevieja · Londres | The Crown | Alexander Nakarada | CC0 1.0 (FreePD) | `holidayworld/musica/nv-lon.m4a` |
+| Nochevieja · Río de Janeiro | Samba | raquelgalvao | CC0 1.0 (Freesound) | `holidayworld/musica/nv-rio.m4a` |
+| Nochevieja · Nueva York | Groovin | Brian Boyko | CC0 1.0 (FreePD) | `holidayworld/musica/nv-nyc.m4a` |
+| Nochevieja · Madrid | Sierra Serenade | city11 | CC0 1.0 (Freesound) | `holidayworld/musica/nv-mad.m4a` |
+| Nochevieja · Barcelona | Heroic Adventure | autor no indicado en la fuente | CC0 1.0 (FreePD) | `holidayworld/musica/nv-bcn.m4a` |

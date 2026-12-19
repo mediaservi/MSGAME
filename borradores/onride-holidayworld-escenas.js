@@ -2362,7 +2362,7 @@
         const sc = new T.Scene(), m1 = new T.Mesh(geo, mp), m2 = new T.Mesh(gt, mp); m1.frustumCulled = m2.frustumCulled = false; sc.add(m1); sc.add(m2);
         const R = X.GLR; if (R) { const rt0 = R.getRenderTarget(), xe = R.xr.enabled, c0 = new T.Color(), a0 = R.getClearAlpha(); R.getClearColor(c0);
         R.xr.enabled = false; R.setRenderTarget(RT); R.setClearColor(0xffff00, 1); R.clear(); R.render(sc, P); R.setRenderTarget(rt0); R.setClearColor(c0, a0); R.xr.enabled = xe; } mp.dispose(); }
-      const carga = (f, srgb, lista) => { const t = new T.TextureLoader().load(X.PK + 'nochevieja/' + f + (X.QV || ''), lista); if (srgb) t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.MirroredRepeatWrapping; t.anisotropy = 8; return t; };
+      const carga = (f, srgb, lista) => { const t = new T.TextureLoader().load(X.PK + 'nochevieja/' + f + (X.QV || ''), lista); if (srgb) t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.MirroredRepeatWrapping; t.anisotropy = srgb ? 4 : 1; return t; };
       let uni; const tA = carga(id + '.jpg', 1, t => { if (uni) uni.uA.value = t; else tA.lista = 1; }), tB = carga(id + '-b.jpg', 1), tM = carga(id + '-m.png', 0);
       const fg = []; for (let i = 0; i < NFG; i++) { const f = (d.fuegos || [])[i]; fg.push(f ? new T.Vector4(f[0] / W, 1 - f[1] / H, f[2] / H, f[3]) : new T.Vector4(0, 0, 0, 0)); }
       uni = { uA: { value: tA.lista ? tA : tB }   /* mientras llega la imagen grande se ve la pequeña */, uB: { value: tB }, uM: { value: tM }, uD: { value: RT.texture }, uVP: { value: VP }, uPP: { value: P.position }, uFg: { value: fg }, uWH: { value: new T.Vector2(W, H) }, uVivo: { value: 1 }, uFi: { value: d.hf * PI / 360 }, uOp: { value: new T.Vector3(d.amb === undefined ? .16 : d.amb, d.plano ? 1 : 0, d.plano === 'agua' ? 2 : d.agua ? 1 : 0) }, uRD: { value: D }, uTelV: { value: .8 * (1 - d.tel / H) } };
@@ -2382,12 +2382,13 @@
           if(sue>.5&&uOp.y<.5&&fx>.045) discard;   /* en tierra, a los lados del encuadre manda la ciudad de alrededor */
           vec3 m=texture2D(uM,u).rgb;
           u+=m.g*uVivo*(1.-vol)*vec2(sin(u.y*520.+uT*4.6)+sin(u.x*310.-uT*3.1),sin(u.x*440.+uT*3.9))*.0011;
-          float lado=step(.5,plg)*step(1e-4,fx); vec3 a=lado>.5?texture2D(uB,u).rgb:texture2D(uA,u).rgb;   /* a los lados, la imagen en espejo y sin sus monumentos (no se repiten) */
-          float dm=dot(texture2D(uD,u).rg,vec2(1.,1./255.))*${DMAX}., dist=distance(vL,uPP), oc=step(dm*1.025+1.5,dist)*step(fx,0.)*step(fy,0.);
+          float lado=step(.5,plg)*step(1e-4,fx); vec3 a=lado>.5?texture2D(uB,u,sue*2.2).rgb*(1.-.55*sue)*sst(3.1416,2.8,abs(az)):texture2D(uA,u).rgb;   /* a los lados, la imagen en espejo y sin sus monumentos (no se repiten) */
+          float dm=dot(texture2D(uD,u).rg,vec2(1.,1./255.))*${DMAX}., dist=distance(vL,uPP), oc=step(dm*1.06+3.,dist)*step(fx,0.)*step(fy,0.);
           vec3 b=vol>.5?texture2D(uA,u,4.5).rgb*.42:texture2D(uB,u).rgb;
           a=mix(a,b,oc);
           /* los fuegos de la imagen nacen, se abren y se apagan, cada uno a su ritmo */
           float e=uOp.x, luz=0.;
+          if(m.r>.01||lado>.5)
           for(int i=0;i<${NFG};i++){ vec4 f=uFg[i]; if(f.z<=0.) continue; float tt=mod(uT+float(i)*1.93,f.w), dd=length((u-f.xy)*vec2(uWH.x/uWH.y,1.))/f.z;
             float ab=1.-exp(-tt*3.2), br=exp(-tt*1.25)*sst(0.,.07,tt);
             e+=sst(ab*1.06,ab*1.06-.14,dd)*br*sst(1.12,.82,dd)*1.75; luz+=br; }
@@ -2409,7 +2410,7 @@
           if(plg<.5){ float bd=min(min(uv.x,1.-uv.x),uv.y), den=sst(0.,.035,mix(min(uv.x,1.-uv.x),bd,1.-sue))*step(.01,q.w);
             vec3 fu=texture2D(uB,clamp(u,.003,.997),5.).rgb*.3; a=mix(fu,a,mix(den,1.,vol*.75)); a*=1.-.4*vol*sst(0.,.3,fx); }
           a*=1.-.45*sst(0.,.5,fy); a*=mix(1.,.5+.5*exp(-fx*1.6),plg);
-          a*=mix(sst(1.3,1.,uv.y),.05+.95*sst(1.9,1.,uv.y),vol);   /* por encima del borde de la imagen, a oscuras */
+          a*=mix(sst(1.3,1.,uv.y),.03+.97*sst(1.45,1.,uv.y),vol);   /* por encima del borde de la imagen, a oscuras */
           a=a/(1.-.22*min(a,vec3(.97)));
           float al=1.; if(tel>.5) al=sst(0.,.16,1.-uv.y);
           gl_FragColor=vec4(aPantalla(a),al);
@@ -2418,7 +2419,7 @@
       const m1 = new T.Mesh(geo, mat), m2 = new T.Mesh(gt, matT); m1.frustumCulled = m2.frustumCulled = false; m1.matrixAutoUpdate = m2.matrixAutoUpdate = false; m2.renderOrder = -1; g.add(m1); g.add(m2);
       g.updateMatrixWorld(true); K.calls = g.children.length; K.tris = (K.tris || 0) + pos.length / 9 + 2;
       K.dec = { P, D, suelo, enPlanoX, altoEn, uni };
-      K.alSoltar = () => { tA.dispose(); tB.dispose(); tM.dispose(); RT.dispose(); };
+      K.alSoltar = () => { tA.dispose(); tB.dispose(); tM.dispose(); RT.dispose(); mat.dispose(); matT.dispose(); [mat, matT].forEach(m => { const i = tira.indexOf(m); if (i >= 0) tira.splice(i, 1); }); };
       return K;
     };
     /* =====================================================================================================
