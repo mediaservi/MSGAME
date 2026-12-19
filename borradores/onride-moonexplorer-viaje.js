@@ -147,7 +147,7 @@
     /* paso final que quita el color (y lo entinta un poco, como una copia vieja) mientras uBN > 0 */
     const bn = m => { if (!m || m.userData.bn) return; m.userData.bn = 1; const o = m.onBeforeCompile, k = m.customProgramCacheKey ? m.customProgramCacheKey() : ''; m.onBeforeCompile = function (sh, r) { if (o) o.call(this, sh, r); sh.uniforms.uBN = uBN;
         sh.fragmentShader = 'uniform float uBN;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  { float gBN = dot(gl_FragColor.rgb, vec3(.299, .587, .114)); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(gBN) * vec3(1.05, 1., .9), uBN); }'); }; m.customProgramCacheKey = () => k + '|bn'; m.needsUpdate = true; };
-    const NLAM = ['frente', 'izq', 'der', 'publico-frente', 'publico-izq', 'publico-der'].concat(['frente', 'atras', 'izq', 'der', 'techo', 'suelo', 'liston'].map(n => 'cabina/' + n), ['satelite', 'marciano-1', 'marciano-2', 'autobus', 'pato', 'tostadora', 'sofa', 'gnomo', 'bota'].map(n => 'gags/' + n)), LAM = {};
+    const NLAM = ['frente', 'izq', 'der', 'publico-frente', 'publico-izq', 'publico-der'].concat(['frente', 'atras', 'izq', 'der', 'techo', 'suelo', 'liston'].map(n => 'cabina/' + n), ['satelite', 'marciano-1', 'marciano-2', 'autobus', 'pato', 'tostadora', 'sofa', 'gnomo', 'bota'].map(n => 'gags/' + n), ['de-pie', 'saluda', 'senala', 'feliz', 'anda-1', 'anda-2', 'espalda'].map(n => 'luna/luna-mevi-' + n)), LAM = {};
     const lamina = n => new Promise(ok => new T.TextureLoader().load(raiz + 'packs/onride/moonexplorer/' + (n.indexOf('/') < 0 ? 'feria/' : '') + n + '.webp' + v, t => { t.encoding = T.sRGBEncoding; t.anisotropy = 4; LAM[n] = t; tira.push(t); ok(); }, undefined, () => { console.warn('MOON EXPLORER · lámina', n); ok(); }));
     return Promise.all([ctx.carga('viaje.glb'), fetch(raiz + 'packs/onride/moonexplorer/modelos/modelos.json' + v).then(r => r.json())].concat(NLAM.map(lamina))).then(q => { const gl = q[0], MOD = q[1]; if (!gl) throw new Error('viaje.glb'); ctx.MOD = MOD;
       const N = {}, luzBN = ctx.luzMat.clone(); tira.push(luzBN); bn(luzBN);
@@ -232,11 +232,27 @@
 
       /* ---- Mevi ---- */
       let MV = null, mvH = 1, mvY = 0, burb = null, casq = null, fin = false;
-      const MEVI = { get lista() { return !!MV; },
+      /* Mevi pintada (láminas de Gemini, como la carátula): un cartón que mira siempre a quien la ve y cambia de pose según lo que hace (parada, andando, de espaldas, saluda, señala, salta de alegría) */
+      const PMT = n => LAM['luna/luna-mevi-' + n]; let PM = null;
+      if (['de-pie', 'saluda', 'senala', 'feliz', 'anda-1', 'anda-2', 'espalda'].every(PMT)) {
+        const g = new T.Group(), m = new T.MeshBasicMaterial({ map: PMT('de-pie'), transparent: true, alphaTest: .04, toneMapped: false }), q = new T.Mesh(gLam, m), cv = document.createElement('canvas'); cv.width = cv.height = 64; { const x = cv.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); }
+        const tb = new T.CanvasTexture(cv), mb = new T.MeshBasicMaterial({ map: tb, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 }), bl = new T.Mesh(gLam, mb); bn(m); bn(mb); tira.push(m, tb, mb); q.renderOrder = 8; bl.renderOrder = 7; bl.rotation.x = -Math.PI / 2; g.add(bl, q); g.name = 'mevi_pintada';
+        const vc = new T.Vector3(), pq = new T.Quaternion(), yq = new T.Quaternion(), YA = new T.Vector3(0, 1, 0), f3 = new T.Vector3(), c3 = new T.Vector3();
+        PM = { g, ges: '', hasta: 0, t0: 0, x: 0, z: 0, v: 0, fase: 0,
+          pon(padre, x, y, z, alto, dx, dz) { if (g.parent !== padre) padre.add(g); const ahora = performance.now() / 1000, dt = Math.min(.25, Math.max(.001, ahora - this.t0)), sp = this.t0 ? Math.hypot(x - this.x, z - this.z) / dt : 0; this.t0 = ahora; this.x = x; this.z = z; this.v += (Math.min(sp, 8) - this.v) * Math.min(1, dt * 5); this.fase += dt * (3 + this.v * .9);
+            const ph = alto * 700 / 688, pw = ph * 534 / 700; g.position.set(x, y + ph * (.5 - 6 / 700), z); g.visible = true; g.updateMatrixWorld(true); padre.getWorldQuaternion(pq); const cam = op.cam; if (cam) cam.getWorldPosition(vc); const wp = g.getWorldPosition(c3.set(0, 0, 0)); const cx = vc.x - wp.x, cz = vc.z - wp.z, yaw = Math.atan2(cx, cz);
+            yq.setFromAxisAngle(YA, yaw); g.quaternion.copy(pq).invert().multiply(yq);
+            f3.set(dx == null ? 0 : dx, 0, dz == null ? 1 : dz).applyQuaternion(pq).normalize(); const lado = f3.x * Math.cos(yaw) - f3.z * Math.sin(yaw), haz = f3.x * Math.sin(yaw) + f3.z * Math.cos(yaw);   /* lado: + hacia la derecha de la imagen; haz: + hacia quien mira */
+            let pose = 'de-pie', fl = 1, salto = 0;
+            if (ahora < this.hasta) pose = this.ges; else if (this.v > .35) { if (haz < -.5) { pose = 'espalda'; salto = Math.abs(Math.sin(this.fase)) * .04; } else { pose = (Math.floor(this.fase / Math.PI) & 1) ? 'anda-2' : 'anda-1'; fl = lado < 0 ? -1 : 1; salto = Math.abs(Math.sin(this.fase)) * .03; } }
+            if (m.map !== PMT(pose)) { m.map = PMT(pose); m.needsUpdate = true; }
+            q.scale.set(pw * fl, ph, 1); q.position.y = salto; q.position.x = 0; bl.scale.set(alto * .8, alto * .5, 1); bl.position.set(0, -ph * (.5 - 6 / 700) + .03, 0); }, gesto(n) { if (n === 'saluda' || n === 'senala' || n === 'feliz') { this.ges = n; this.hasta = performance.now() / 1000 + 2.6; } } };
+      }
+      const MEVI = { get lista() { return !!PM || !!MV; },
         /* la coloca de pie en «padre», con los pies en (x, y, z), «alto» metros de alta y mirando hacia (dx, dz) */
-        pon(padre, x, y, z, alto, dx, dz) { if (!MV) return; const p = MV.piv, k = alto / mvH; if (p.parent !== padre) padre.add(p); p.scale.set(-k, k, k); p.position.set(x, y - mvY * k, z); if (dx != null) MV.gira(Math.atan2(dx, dz)); p.visible = true; },
-        gesto(n) { if (MV) MV.gesto(n); }, casco(b) { if (burb) burb.visible = b; if (casq) casq.visible = b; }, oculta() { if (MV) MV.piv.visible = false; }, get piv() { return MV ? MV.piv : null; } };
-      if (op.mevi) Promise.resolve(op.mevi(C)).then(m => { if (!m) return; if (fin) { m.quita(); return; } const p = m.piv; p.scale.set(1, 1, 1); p.position.set(0, 0, 0); p.rotation.set(0, 0, 0); const ry = C.rotation.y; C.rotation.y = 0; C.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(p); C.rotation.y = ry; mvH = Math.max(.2, bb.max.y - bb.min.y); mvY = bb.min.y;
+        pon(padre, x, y, z, alto, dx, dz) { if (PM) return PM.pon(padre, x, y, z, alto, dx, dz); if (!MV) return; const p = MV.piv, k = alto / mvH; if (p.parent !== padre) padre.add(p); p.scale.set(-k, k, k); p.position.set(x, y - mvY * k, z); if (dx != null) MV.gira(Math.atan2(dx, dz)); p.visible = true; },
+        gesto(n) { if (PM) PM.gesto(n); else if (MV) MV.gesto(n); }, casco(b) { if (burb) burb.visible = b; if (casq) casq.visible = b; }, oculta() { if (PM) PM.g.visible = false; else if (MV) MV.piv.visible = false; }, get piv() { return PM ? PM.g : MV ? MV.piv : null; } };
+      if (op.mevi && !PM) Promise.resolve(op.mevi(C)).then(m => { if (!m) return; if (fin) { m.quita(); return; } const p = m.piv; p.scale.set(1, 1, 1); p.position.set(0, 0, 0); p.rotation.set(0, 0, 0); const ry = C.rotation.y; C.rotation.y = 0; C.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(p); C.rotation.y = ry; mvH = Math.max(.2, bb.max.y - bb.min.y); mvY = bb.min.y;
         p.traverse(o => { if (o.isMesh) { bn(o.material); o.castShadow = true; } });
         /* traje espacial blanco como en la carátula: lo lila de su ropa pasa a blanco (copia propia de la malla; el ribete lima se queda) */
         p.traverse(o => { const g0 = o.isMesh && o.geometry, c0 = g0 && g0.attributes.aMC; if (!c0) return; const g = g0.clone(), c = g.attributes.aMC, q = c.array; tira.push(g); o.geometry = g;
@@ -304,7 +320,7 @@
             mS1.makeRotationX(th); mS1.setPosition(e[0] + (Math.random() - .5) * tiembla, e[1] + (Math.random() - .5) * tiembla, e[2]); mS1.invert(); mS2.makeRotationY(yaw); mS3.makeTranslation(-OJO.x, -OJO.y, -OJO.z); SET.matrix.multiplyMatrices(mS2, mS3).multiply(mS1); SET.matrixWorldNeedsUpdate = true;
             mS1.extractRotation(SET.matrix); tel.matrix.copy(mS1); tel.matrixWorldNeedsUpdate = true;
             agujas.forEach((a, i) => { if (a) a.rotation.z = -1.1 + (t < TM.bum ? ss(TM.breech, TM.bum, t) * 1.5 : 2.1) + Math.sin(t * (7 + i * 3)) * (t < TM.bum ? .05 : .16); }); palancas.forEach((p, i) => { if (p) p.rotation.x = -.5 * ss(TM.bum - .5 - i * .3, TM.bum - .1, t); });
-            if (MV) { MEVI.pon(PIN, -.7, cS + .46, -.7, .62, .7, .7); if (una(1.5)) MEVI.gesto('saluda'); if (una(TM.bum - 1)) MEVI.gesto('senala'); if (una(TM.bum + 2.5)) MEVI.gesto('feliz'); }
+            if (MV || PM) { MEVI.pon(PIN, -.7, cS + .46, -.7, .62, .7, .7); if (una(1.5)) MEVI.gesto('saluda'); if (una(TM.bum - 1)) MEVI.gesto('senala'); if (una(TM.bum + 2.5)) MEVI.gesto('feliz'); }
             if (una(4.2)) U.dice('a1_listos'); if (una(TM.breech + .6)) { son('puerta', 0, .9); son('metal', 0, .5, .6); } if (una(TM.breech + 1.6)) U.dice('a1_cuenta'); [3, 2, 1].forEach(k => { if (una(TM.bum - k)) son('tic', 0, 1.4); });
             if (una(TM.bum)) { son('canon'); U.calla(); } if (una(TM.bum + 3.2)) U.dice('a1_color');
             if (SN()) SN().cohete(t < TM.bum ? (t > TM.rueda && t < TM.breech ? .12 : 0) : .25 + .75 * Math.exp(-tb * .25), t > TM.bum ? ss(0, 3, tb) * .8 : 0);
@@ -330,7 +346,7 @@
           if (modo === 'baja') { capsulaAlSuelo(false); ponCasco(false); MEVI.casco(false); const u = cl((t - TM.baja) / (TM.toca - TM.baja), 0, 1), f = (1 - Math.pow(1 - u, 2.3)) * (DESC.length - 1), p = cr(DESC, f), h = Math.max(1.95, cr(ALT, f)), tq = t - TM.toca;
             const bote = tq > 0 ? 1.15 * Math.exp(-tq * .85) * Math.abs(Math.sin(tq * 2.6)) : 0; P.x = p[0]; P.z = p[1]; P.rumbo = 0; P.alto = 1.95 + OJO.y; P.vuelo = (h - 1.95) + bote;
             U.fundido(Math.max(1 - ss(TM.baja, TM.baja + 1, t), ss(TM.sal, TM.sal + 1, t)), t < TM.baja + 1.2);
-            if (MV) MEVI.pon(PIN, -.7, cS + .46, -.7, .62, .7, .7); if (SN()) SN().cohete(tq < 0 ? .35 + .5 * u : 0, tq < 0 ? .4 * (1 - u) : 0);
+            if (MV || PM) MEVI.pon(PIN, -.7, cS + .46, -.7, .62, .7, .7); if (SN()) SN().cohete(tq < 0 ? .35 + .5 * u : 0, tq < 0 ? .4 * (1 - u) : 0);
             const hs = h - 1.95, sx = POSA[0], sz = POSA[1], sy = L.altura(sx, sz); if (corre && tq < 0 && hs < 30 && Math.random() < .9) U.emite(sx, sy + .05, sz, 5, { v: 5 + (30 - hs) * .22, ab: 1, arr: .12, r: 1.4, tam: .5, vida: 2.4 });   /* el chorro barre el polvo en sábana, a ras de suelo */
             [0, 1, 2, 3].forEach(k => { if (una(TM.toca + k * Math.PI / 2.6 + .001)) { son('boing', 0, 1 - k * .22); son('bum', 0, .9 - k * .22); U.emite(sx, sy + .05, sz, 46 - k * 10, { v: 3.2 - k * .6, arr: .5, r: 1.6, tam: .42, vida: 2.6 }); } });
             if (una(TM.toca + 1.4)) { U.dice('a2_bum'); MEVI.gesto('feliz'); } if (una(TM.sal)) son('siseo', 0, 1, 1.6); }
@@ -340,7 +356,7 @@
             P.x = mz(A2[i][0], A2[i + 1][0], k); P.z = mz(A2[i][1], A2[i + 1][1], k); P.rumbo = mz(-20, -37, ss(TM.anda, TM.anda + 12, t)) * G; P.alto += (ME.CFG.ojo - P.alto) * Math.min(1, dt * 6); P.vuelo = 0;
             U.fundido(1 - ss(0, 1.4, ta)); U.cartel('c3', ss(.3, 1, ta) * (1 - ss(3, 3.8, ta)));
             const fx = Math.sin(P.rumbo), fz = -Math.cos(P.rumbo), mxx = P.x + Math.cos(P.rumbo) * 1.15 + fx * 2.3, mzz = P.z + Math.sin(P.rumbo) * 1.15 + fz * 2.3, lle = ss(0, 3.4, ta), ex = mz(POSA[0] - 1.6, mxx, lle), ez = mz(POSA[1] - 1.2, mzz, lle), salto = Math.abs(Math.sin(t * 1.9)) * (.16 + .5 * (1 - lle) + (t > TM.anda && t < TM.anda + 14 ? .2 : 0));
-            if (MV) MEVI.pon(W, ex, L.altura(ex, ez) + salto, ez, 1.02, t > TM.pie + 5 && t < TM.pie + 10 ? -.2 : P.x - ex, t > TM.pie + 5 && t < TM.pie + 10 ? -1 : P.z - ez);
+            if (MV || PM) MEVI.pon(W, ex, L.altura(ex, ez) + salto, ez, 1.02, t > TM.pie + 5 && t < TM.pie + 10 ? -.2 : P.x - ex, t > TM.pie + 5 && t < TM.pie + 10 ? -1 : P.z - ez);
             if (una(TM.pie + 3.6)) { U.dice('a2_luna'); MEVI.gesto('feliz'); } if (una(TM.pie + 8)) { U.dice('a2_tierra'); MEVI.gesto('senala'); } if (una(TM.anda - .8)) { U.dice('a2_paso'); MEVI.gesto('invita'); } if (una(TM.anda + 14.6)) { U.dice('a2_modulo'); MEVI.gesto('senala'); }
             if (corre && t > TM.anda && t < TM.anda + 14) { tPaso -= dt; if (tPaso <= 0) { tPaso = .95; son('paso', 0, 1); U.emite(P.x + fx * .3, L.altura(P.x, P.z) + .03, P.z + fz * .3, 9, { v: .9, arr: .7, tam: .16, vida: 1.5 }); } } }
           /* los pilotos del casco respiran (despacio: es un detalle en la esquina, no una alarma) */
