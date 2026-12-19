@@ -8,7 +8,7 @@
   const P = ORMUNDOS.dinoskyPartes = ORMUNDOS.dinoskyPartes || {};
   /* claros: donde pacen los dinosaurios no se siembran árboles (x, z, radio) */
   P.claros = [[4, -65, 38], [84, -50, 17], [-15, 70, 13], [125, 32, 12], [151, 62, 8], [-120, 26, 16], [-34, 145, 8]];
-  const ESC = { brachio: 3.2, trike: 2.2, trex: 4.8, anky: 2.0, ptero: 1, ptero_l: 1, montura: 1, brachio_l: 3.2, trike_l: 2.2, anky_l: 2.0 };
+  const ESC = { brachio: 3.2, trike: 2.2, trex: 5.5, anky: 2.0, ptero: 1, ptero_l: 1, montura: 1, brachio_l: 3.2, trike_l: 2.2, anky_l: 2.0 };
 
   P.vida = async function (c) {
     const T = c.T, W = c.W, C = c.C, R = c.R, GL = c.GL, alto = c.alto, LUG = c.LUG, cl = c.cl, mz = c.mz, ss = c.ss, TAU = Math.PI * 2, B = c.B, UG = c.UG;
