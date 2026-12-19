@@ -2458,9 +2458,9 @@
           float barr=.72+.28*sin(vO.y*26.-uT*5.), onda=sst(.86,1.,sin(vO.y*.9-uT*2.2+vO.x*.15))*.6, lat=.9+.1*sin(uT*1.9+vO.x*.21+vO.z*.17);
           float chis=step(.992,h21(floor(vO.xz*3.)+floor(uT*7.)))*2.;
           float esc=.5+.5*dot(vC,vec3(.33));   /* el relieve pintado de las escamas modula la luz */
-          vec3 jade=mix(vec3(.0,.34,.17),vec3(.12,1.,.55),fr)*(.03+.06*esc+.8*fr+onda*.2+chis*fr)*barr;
+          vec3 jade=mix(vec3(.0,.3,.13),vec3(.03,.7,.3),fr)*(.035+.07*esc+.62*fr+onda*.16+chis*fr)*barr;
           vec3 dor=mix(vec3(.8,.4,.04),vec3(1.,.8,.3),fr)*(.14+.8*fr+onda*.2)*mix(1.,barr,.5);
-          vec3 col=mix(jade,dor,oro)*lat*uVis;
+          vec3 col=mix(jade,dor,max(oro,.3*sst(.55,.95,esc)))*lat*uVis;   /* el canto de cada escama, en oro */
           gl_FragColor=vec4(aPantalla(col+destellos(vO,n)*.006*uVis),1.);
         }`;
       /* una sola pasada: suma de luz que además escribe profundidad (no se ve el interior y cuesta la mitad de triángulos) */
