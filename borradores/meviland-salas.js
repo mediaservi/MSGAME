@@ -569,6 +569,19 @@ const NAT = {};
 function cargaNat() { const B0 = '../packs/wonderwalk/'; return Promise.all([fetch(B0 + 'naturaleza.json').then(r => r.json()), fetch(B0 + 'naturaleza.bin').then(r => r.arrayBuffer())]).then(([Jn, B]) => { const tl = new T.TextureLoader(), mats = {}, EXT = { Bark_NormalTree: 'jpg', Rocks_Diffuse: 'jpg', Mushrooms: 'jpg' };
     const mt = (n, alfa) => mats[n] || (mats[n] = (() => { const tx = tl.load(B0 + 'tex/' + n + '.' + (EXT[n] || 'png')); tx.flipY = false; tx.encoding = T.sRGBEncoding; tx.wrapS = tx.wrapT = T.RepeatWrapping; return new T.MeshStandardMaterial({ map: tx, alphaTest: alfa ? .45 : 0, side: alfa ? T.DoubleSide : T.FrontSide, roughness: .95 }); })());
     Object.keys(Jn).forEach(k => { NAT[k] = { h: Jn[k].h, prims: Jn[k].prims.map(pr => { const ge = new T.BufferGeometry(); ge.setAttribute('position', new T.BufferAttribute(new Float32Array(B, pr.p, pr.n * 3), 3)); ge.setAttribute('normal', new T.BufferAttribute(new Int8Array(B, pr.no, pr.n * 3), 3, true)); ge.setAttribute('uv', new T.BufferAttribute(new Float32Array(B, pr.uv, pr.n * 2), 2)); ge.setIndex(new T.BufferAttribute(new Uint16Array(B, pr.i, pr.ni), 1)); ge.computeBoundingSphere(); ge.userData.mod = true; return { g: ge, m: mt(pr.tex, pr.alfa) }; }) }; }); }).catch(() => {}); }
+/* v53.79 · ciprés de jardín recortado: macetón de piedra torneado con su tierra, tronco y copa lisa en forma de llama, con hoja pintada */
+let TXHOJA = null;
+function cipresPlaza(g, x, z, alto) {
+  TXHOJA = TXHOJA || lienzo(256, 256, (q, w) => { q.fillStyle = '#2f6b3c'; q.fillRect(0, 0, w, w); for (let i = 0; i < 900; i++) { const px = Math.random() * w, py = Math.random() * w, r = 3 + Math.random() * 5; q.fillStyle = ['#245a31', '#3c8048', '#4a9457', '#1f4d2a'][i % 4]; [-w, 0, w].forEach(dx => [-w, 0, w].forEach(dy => { q.beginPath(); q.ellipse(px + dx, py + dy, r, r * .55, i, 0, 7); q.fill(); })); } });
+  const G = new T.Group(), tx = TXHOJA.clone(); tx.needsUpdate = true; tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(6, 5);
+  const pie = mat('#cdbda6', { map: txPiedra('#d8c9b0', '#bfae94'), roughness: .8 }), V = a => a.map(([r, y]) => new T.Vector2(r, y));
+  const mc = new T.Mesh(new T.LatheGeometry(V([[0, 0], [.66, 0], [.7, .06], [.62, .14], [.6, .2], [.78, .62], [.86, .7], [.9, .78], [.86, .86], [.74, .86], [.72, .8], [0, .8]]), 40), pie); mc.castShadow = mc.receiveShadow = true; G.add(mc);
+  const ti = cil(.73, .73, .04, mat('#4a3426', { roughness: 1 }), 32); ti.position.y = .8; G.add(ti);
+  const tr = cil(.11, .15, 1.0, mat('#6b4a33', { roughness: .9 }), 16); tr.position.y = 1.25; tr.castShadow = true; G.add(tr);
+  const h = alto - 1.5, R = h * .2, pf = []; for (let i = 0; i <= 28; i++) { const t = i / 28; pf.push([R * Math.pow(Math.sin(Math.PI * Math.pow(t, .62)), .8) * (1 + .035 * Math.sin(t * 34)), 1.5 + t * h]); }
+  const co = new T.Mesh(new T.LatheGeometry(V(pf), 48), mat('#ffffff', { map: tx, roughness: .95 })); co.castShadow = co.receiveShadow = true; G.add(co);
+  G.position.set(x, 0, z); g.add(G); return G;
+}
 function arbol(g, tipo, x, z, alto, ry) { const N = NAT[tipo]; if (!N) { const c = new T.Mesh(new T.ConeGeometry(alto * .16, alto, 12), mat('#2f5a3a', { roughness: 1 })); c.position.set(x, alto / 2, z); c.castShadow = true; g.add(c); return c; } const G = new T.Group(), e = alto / N.h; N.prims.forEach(pr => { const m = new T.Mesh(pr.g, pr.m.clone()); m.castShadow = true; m.receiveShadow = true; G.add(m); }); G.scale.setScalar(e); G.position.set(x, 0, z); G.rotation.y = ry === undefined ? rnd(0, 6.28) : ry; g.add(G); return G; }
 /* bosque: muchos árboles del mismo tipo en mallas instanciadas; f(i, objeto) coloca cada uno */
 function bosqueNat(g, tipo, n, f, niebla) { const N = NAT[tipo]; if (!N) return false; const dm = new T.Object3D(), ms = N.prims.map(pr => { const mm = pr.m.clone(); mm.fog = niebla !== false; const im = new T.InstancedMesh(pr.g, mm, n); g.add(im); return im; }); for (let i = 0; i < n; i++) { dm.position.set(0, 0, 0); dm.rotation.set(0, 0, 0); dm.scale.setScalar(1); f(i, dm, N.h); dm.updateMatrix(); ms.forEach(im => im.setMatrixAt(i, dm.matrix)); } return true; }
@@ -820,7 +833,7 @@ function plaza(op) {
     /* farolas de aceite con el estandarte del reino: se encienden una tras otra, de la fuente hacia el portón */
     [[-9.3, -4.8], [9.3, -4.8], [-5.3, -10.4], [5.3, -10.4], [-12.2, 4.6], [12.2, 4.6]].forEach(([x, z], i) => { farola(g, x, z, 4.4, .4 + i * .4, null, { luz: i < 2 && !LITE ? 9 : 0 }); obstaculo(x, z, .45); });
     /* árboles en sus alcorques de piedra, al pie de la muralla (los del bosque de WONDERWALK) */
-    [[-12.5, -11.3, 'Pine_4', 6.4], [12.5, -11.3, 'Pine_4', 6.4], [-14.9, -2.2, 'Pine_4', 5.6], [14.9, -2.2, 'Pine_4', 5.6], [-16, 8, 'Pine_2', 6], [16, 8, 'Pine_2', 6]].forEach(([x, z, tp, al]) => { arbol(g, tp, x, z, al); const m = cil(.8, .9, .45, mat('#8f7868', { roughness: .9 }), 12); m.position.set(x, .22, z); m.castShadow = m.receiveShadow = true; g.add(m); obstaculo(x, z, 1); });
+    [[-12.5, -11.3, 'Pine_4', 6.4], [12.5, -11.3, 'Pine_4', 6.4], [-14.9, -2.2, 'Pine_4', 5.6], [14.9, -2.2, 'Pine_4', 5.6], [-16, 8, 'Pine_2', 6], [16, 8, 'Pine_2', 6]].forEach(([x, z, tp, al]) => { cipresPlaza(g, x, z, al); obstaculo(x, z, 1); });   /* v53.79 · cipreses de jardín en su macetón de piedra (los pinos de antes eran de recortes planos) */
     chispasAmbiente(g, LITE ? 40 : (MU.hora > .4 ? 130 : 60), '#ffd58a', 16);   /* luciérnagas */
     if (MU.hora < .9) { bandada(g, 7, 30, -90); bandada(g, 5, 38, -120); }
     ardilla(g, [-9, 9, -8, 3.5]); if (window.paseantes && !op.sinGente) { paseantes(g); guardia(g, PZ); }
