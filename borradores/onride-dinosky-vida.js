@@ -7,7 +7,7 @@
   if (!window.ORMUNDOS) return;
   const P = ORMUNDOS.dinoskyPartes = ORMUNDOS.dinoskyPartes || {};
   /* claros: donde pacen los dinosaurios no se siembran árboles (x, z, radio) */
-  P.claros = [[4, -65, 38], [84, -50, 17], [-15, 70, 13]];
+  P.claros = [[4, -65, 38], [84, -50, 17], [-15, 70, 13], [125, 32, 12], [151, 62, 8], [-120, 26, 16], [-115, 108, 12]];
   const ESC = { brachio: 3.2, trike: 2.2, trex: 3.4, anky: 2.0, ptero: 1, ptero_l: 1, montura: 1, brachio_l: 3.2, trike_l: 2.2, anky_l: 2.0 };
 
   P.vida = async function (c) {
@@ -90,7 +90,13 @@
       pon('trike', 31, -61, .6, .88, 'pace', { mira: 1 }),
       pon('anky', 78, -48.5, Math.PI + .2, 1, 'bebe', {}),
       pon('anky', 90, -50.5, Math.PI - .35, .9, 'bebe', {}),
-      pon('trex', LUG.trex[0] + .5, LUG.trex[1] - 1, -.9, 1, 'guarda', { rum: -.9 })
+      pon('trex', LUG.trex[0] + .5, LUG.trex[1] - 1, -.9, 1, 'guarda', { rum: -.9 }),
+      /* vida en los tramos que quedaban vacíos: ribera tras la cascada, cañón y la vuelta sobre el valle */
+      pon('trike', 127, 28, .5, .9, 'pace', { mira: 1 }), pon('trike', 123, 37, .9, .5, 'pace', { mira: 1 }),
+      pon('anky', 151, 62, -2.2, 1, 'bebe', {}),
+      pon('anky', -36, 153.5, 1.3, .95, 'bebe', {}), pon('anky', -47, 148, 1.9, .6, 'bebe', {}),
+      pon('brachio', -124, 18, .4, 1.0, 'come', { mira: -1 }), pon('brachio', -116, 34, .9, .6, 'come', { mira: -1 }),
+      pon('trike', -118, 112, 2.6, 1, 'pace', { mira: -1 }), pon('trike', -112, 104, 2.2, .85, 'pace', { mira: 1 })
     ]); if (fin) return { avanza() {}, quita() {} };
     animales.forEach(d => { d.raizY = d.cr.H.raiz.position.y; });
     const TREX = lista[10];
@@ -99,7 +105,7 @@
     /* ================= el Pteranodon que te lleva ================= */
     const MG = new T.Group(); C.add(MG); const MP = V3(-.27, -1.38, -.2); MG.position.copy(MP);
     const [pt, mon] = await Promise.all([criatura('ptero'), modelo('montura').then(m => c.carga.glbDe(m.buf).then(g => { g.scene.traverse(x => { if (x.isMesh) { x.material = m.mat; x.frustumCulled = false; if (!x.geometry.attributes.uv2) x.geometry.setAttribute('uv2', x.geometry.attributes.uv); } }); return g.scene; }))]); if (fin) return { avanza() {}, quita() {} };
-    pt.malla.frustumCulled = false; MG.add(pt.o, mon);
+    pt.malla.frustumCulled = false; MG.add(pt.o, mon); if (window.ORQ && ORQ.gafas && ORQ.aligeraPiel) ORQ.aligeraPiel(pt.o, .62, .006, c.raiz).catch(() => {});
     let MV = null, MS = null, cuentaG = 0;
     if (c.op.mevi) c.op.mevi(C).then(m => { MV = m; if (fin) { m.quita(); return; } if (window.ORQ && ORQ.gafas && ORQ.aligeraPiel) ORQ.aligeraPiel(m.piv, .5, .008, c.raiz).catch(() => {}); try { MS = ORMUNDOS.sientaMevi(T, C, MV, { x: -.66, esc: .6, asiento: -.63, z: -.16, barra: { y: -.5, z: -.64 } }); if (!MS || !MS.ok) { MS = null; MV.piv.position.set(-.54, -.75, .02); MV.piv.scale.setScalar(.7); MV.piv.rotation.y = Math.PI; } } catch (e) { MS = null; } }).catch(() => {});
     /* alas: f = fase del aleteo, amp = amplitud, v = alas en alto (0…1), como al posarse */
@@ -148,8 +154,9 @@
       vuelo.amp += (quiere * .62 - vuelo.amp) * Math.min(1, dt * 1.5); vuelo.f += dt * (4.6 + 2.6 * quiere) * (vivo ? 1 : .35); alas(pt, vuelo.f, vuelo.amp + posado * .05 * Math.sin(t * 1.3), posado);
       MG.position.set(MP.x, MP.y + .022 * vuelo.amp / .6 * Math.sin(vuelo.f - 1.1), MP.z); MG.rotation.set(est.cab * .28 + .02 * Math.sin(vuelo.f - .5) * vuelo.amp, 0, -est.ban * .16);
       /* cabeza: mira hacia donde gira; al salir y al volver te mira a ti */
-      const teMira = Math.max(ss(1.4, .2, tt) * (s < 20 ? 1 : 0), ss(c.DUR - 1.6, c.DUR - .3, tt)), obj = mz(-est.ban * .55 + .1 * Math.sin(t * .37), -.78, teMira); vuelo.mira += (obj - vuelo.mira) * Math.min(1, dt * 2.2); vuelo.boca += ((vuelo.grito > 0 ? 1 : 0) - vuelo.boca) * Math.min(1, dt * 9); vuelo.grito = Math.max(0, vuelo.grito - dt);
-      pt.gira('cuello1', .03 * Math.sin(vuelo.f - .4) * vuelo.amp, vuelo.mira, 0); pt.gira('cuello2', 0, vuelo.mira, 0); pt.gira('cabeza', -.05 + .08 * teMira, vuelo.mira * .9, -vuelo.mira * .12); pt.gira('mandibula', -.5 * vuelo.boca - .03, 0, 0);
+      const teMira = Math.max(ss(1.4, .2, tt) * (s < 20 ? 1 : 0), ss(c.DUR - 1.6, c.DUR - .3, tt)), obj = mz(-est.ban * .55 + .1 * Math.sin(t * .37), -.42, teMira); vuelo.mira += (obj - vuelo.mira) * Math.min(1, dt * 2.2); vuelo.boca += ((vuelo.grito > 0 ? 1 : 0) - vuelo.boca) * Math.min(1, dt * 9); vuelo.grito = Math.max(0, vuelo.grito - dt);
+      /* en vuelo el cuello va tendido hacia delante y abajo: deja libre el centro de la vista */ const cBaja = (1 - posado) * .9 + posado * .35;
+      pt.gira('cuello1', -.24 * cBaja + .03 * Math.sin(vuelo.f - .4) * vuelo.amp, vuelo.mira, 0); pt.gira('cuello2', -.2 * cBaja, vuelo.mira, 0); pt.gira('cabeza', -.05 + .08 * teMira + .3 * cBaja, vuelo.mira * .9, -vuelo.mira * .12); pt.gira('mandibula', -.5 * vuelo.boca - .03, 0, 0);
       pt.gira('cola', .05 * Math.sin(vuelo.f - 1.6) * vuelo.amp, .05 * Math.sin(t * .8), 0); pt.gira('pierna1L', -.1 * posado + .04 * Math.sin(t * 1.1), 0, 0); pt.gira('pierna1R', -.1 * posado + .04 * Math.sin(t * 1.1 + 1), 0, 0);
       const baja = Math.sin(vuelo.f) < 0 && aleAnt >= 0; aleAnt = Math.sin(vuelo.f); if (baja && SN && vivo && vuelo.amp > .16) SN.aleteo(cl(vuelo.amp / .5, .3, 1.2));
       /* --- Mevi --- */

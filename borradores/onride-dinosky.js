@@ -245,8 +245,8 @@ void main(){
  float hum=smoothstep(1.6,.5,vP.y)*(1.-kR);alb*=mix(1.,.62,hum);
  vec3 c=dsLuz(nn,alb,ao,smoothstep(.2,.95,vC.a));
  gl_FragColor=vec4(dsSal(dsNiebla(c,vP)),1.);}` });
-      /* el relieve va en 3 x 3 trozos que comparten vértices: cada uno se deja de pintar cuando queda fuera de la vista */
-      { const NC = 3, nq = N / NC; for (let cz = 0; cz < NC; cz++) for (let cx = 0; cx < NC; cx++) { const ix0 = cx * nq, iz0 = cz * nq, id = new Uint32Array(nq * nq * 6); let q = 0, y0 = 1e9, y1 = -1e9;
+      /* el relieve va en 6 x 6 trozos que comparten vértices: cada uno se deja de pintar cuando queda fuera de la vista */
+      { const NC = 6, nq = N / NC; for (let cz = 0; cz < NC; cz++) for (let cx = 0; cx < NC; cx++) { const ix0 = cx * nq, iz0 = cz * nq, id = new Uint32Array(nq * nq * 6); let q = 0, y0 = 1e9, y1 = -1e9;
           for (let iz = iz0; iz < iz0 + nq; iz++) for (let ix = ix0; ix < ix0 + nq; ix++) { const a = iz * n1 + ix, b = a + 1, d = a + n1, e = d + 1; id[q++] = a; id[q++] = d; id[q++] = b; id[q++] = b; id[q++] = d; id[q++] = e; y0 = Math.min(y0, H[a]); y1 = Math.max(y1, H[a]); }
           const gc = new T.BufferGeometry(); ['position', 'normal', 'aC', 'aM'].forEach(n => gc.setAttribute(n, g.attributes[n])); gc.setIndex(new T.BufferAttribute(id, 1)); const lc = nq * paso / 2;
           gc.boundingSphere = new T.Sphere(new T.Vector3(-L + (ix0 + nq / 2) * paso, (y0 + y1) / 2, -L + (iz0 + nq / 2) * paso), Math.hypot(lc, lc, (y1 - y0) / 2) + 2); const mc = new T.Mesh(gc, mat); W.add(mc); tira.push(gc); } }
