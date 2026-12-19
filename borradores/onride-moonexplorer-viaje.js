@@ -300,7 +300,7 @@
             /* la bota: viene de frente, da en el morro de cristal y sale rebotada */
             if (BOTA) { const ub = th2 - 33.2; BOTA.visible = ub > 0 && ub < 4.5; if (BOTA.visible) { if (ub < 1.2) BOTA.position.set(.5 - .2 * ub, .3 + .1 * ub, -46 + 36 * ub); else { const w = ub - 1.2; BOTA.position.set(.26 + 1.3 * w, .42 + 2.2 * w, -2.9 - 1.4 * w + 2.6 * w * w); } BOTA.rotation.set(ub * 5, ub * 2, ub * 3); if (una(TM.hiper + 33.2 + 1.2)) { son('cristal', 0, .6); son('bum', 0, .5); MEVI.gesto('feliz'); } } }
             if (una(TM.luna - .5)) U.dice('a2_frena');
-          } else { SET.visible = tel.visible = ESP.visible = false; W.visible = true; uBN.value = 0; U.peli.material.uniforms.uA.value = 0; U.cartel('', 0); }
+          } else { SET.visible = tel.visible = ESP.visible = false; W.visible = true; uBN.value = 0; U.peli.material.uniforms.uA.value = 0; if (t < TM.libre) U.cartel('', 0);   /* en el paseo el cartel es suyo (el del final no debe apagarse en pausa) */ }
           /* ===== ALUNIZAJE (dentro de la cápsula, ya sobre el terreno real) ===== */
           if (modo === 'baja') { capsulaAlSuelo(false); ponCasco(false); MEVI.casco(false); const u = cl((t - TM.baja) / (TM.toca - TM.baja), 0, 1), f = (1 - Math.pow(1 - u, 2.3)) * (DESC.length - 1), p = cr(DESC, f), h = Math.max(1.95, cr(ALT, f)), tq = t - TM.toca;
             const bote = tq > 0 ? 1.15 * Math.exp(-tq * .85) * Math.abs(Math.sin(tq * 2.6)) : 0; P.x = p[0]; P.z = p[1]; P.rumbo = 0; P.alto = 1.95 + OJO.y; P.vuelo = (h - 1.95) + bote;
