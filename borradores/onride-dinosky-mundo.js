@@ -191,8 +191,8 @@ void main(){vec3 n=normalize(vN);vec3 c;
     const eArb = selva.map(a => { const mh = hoja(a.th, { tinte: [6.0, 4.5, 12.5], viento: .1, alto: 1, esf: V3(a.copa[0], a.copa[1] - .12, a.copa[2]), ao: [.42, a.copa[1] - .3, .5] }), mt = conUV([a.tt, a.tn], { tinte: [1.25, 1.12, 1.0], sink: true }), mr = conUV(a.tr, { tinte: [1.1, 1.05, .95], sink: true, lado: T.DoubleSide });
       const n0 = { partes: [[a.m.tronco0, mt], [a.m.hojas0, mh], [a.m.ramas0, mr]], d0: 0, d1: 40 }, n1 = { partes: [[a.m.tronco1, mt], [a.m.hojas3, mh]], d0: 40, d1: 120 }, n2 = { partes: [[a.m.tronco2, mt], [a.m.hojas2, mh]], d0: 120, d1: 900 };
       /* en gafas (las distancias se multiplican por QK): cerca el nivel medio, luego el ligero y, de lejos, solo la copa */
-      return especie(QK < 1 ? [{ partes: n1.partes, d0: 0, d1: 90 }, { partes: n2.partes, d0: 90, d1: 190 }, { partes: [[a.m.hojas4, mh]], d0: 190, d1: 900 }] : [n0, n1, n2], 96); });
-    if (QK < 1) eArb[2] = eArb[0];   /* una especie menos: menos llamadas de dibujo */
+      return especie(QK < 1 ? [{ partes: [[a.m.tronco1, n1.partes[0][1]], [a.m.hojas1, mh]], d0: 0, d1: 38 }, { partes: n1.partes, d0: 38, d1: 90 }, { partes: n2.partes, d0: 90, d1: 165 }, { partes: [[a.m.hojas4, mh]], d0: 165, d1: 330 }, { partes: [[a.m.hojas5, mh]], d0: 330, d1: 900 }] : [n0, n1, n2], QK < 1 ? 64 : 96); });
+    if (QK < 1) eArb[2] = eArb[1] = eArb[0];   /* una especie menos: menos llamadas de dibujo */
     const VB = [{ copaY: .05, inclina: 0, r: .004, bultos: [[0, .5, 0, .5], [.42, .4, .1, .36], [-.36, .42, -.16, .38], [.05, .38, .42, .3]] }];
     /* sotobosque: matas con la hoja de los árboles, sin tronco, asentadas en el suelo */
     const mata = (a, n) => { const g = a.m['mata' + n].clone(); g.computeBoundingBox(); const b = g.boundingBox, al = b.max.y - b.min.y; g.translate(-(b.min.x + b.max.x) / 2, -b.min.y - al * .2, -(b.min.z + b.max.z) / 2); g.scale(1.25 / al, .95 / al, 1.25 / al); return g; };
@@ -286,9 +286,9 @@ void main(){vec3 n=normalize(vN);vec3 c;
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
       const m = new T.Mesh(g, tri(tRam, { tinte: [.24, .175, .12], esc: .085, nor: 1.4, musgo: .8 })); m.frustumCulled = false; W.add(m);
       /* la copa: bultos de hojas como los de la selva, a lo grande */
-      { const A = { pos: [], nor: [], uv: [], ta: [], idx: [] }, rn = c.semilla(5150), todos = []; racimos.forEach(([p, e]) => { todos.push([p.x, p.y + e * .25, p.z, e * 1.12]); todos.push([p.x + rr(-3.5, 3.5), p.y + rr(-1.5, 2.2), p.z + rr(-3.5, 3.5), e * .85]); });
+      { const A = { pos: [], nor: [], uv: [], ta: [], idx: [] }, rn = c.semilla(5150), todos = []; racimos.forEach(([p, e]) => { todos.push([p.x, p.y + e * .25, p.z, e * 1.12]); const q2 = [p.x + rr(-3.5, 3.5), p.y + rr(-1.5, 2.2), p.z + rr(-3.5, 3.5), e * .85]; if (QK === 1 || todos.length % 6 < 2) todos.push(q2); /* en gafas, un tercio de los racimos menores */ });
         /* cada racimo es una copa de hoja real (la de los árboles de la selva), a lo grande */
-        const a = selva[0], g = a.m[QK < 1 ? 'hojas2' : 'hojas1'].clone(); g.translate(-a.copa[0], -a.copa[1], -a.copa[2]); g.computeBoundingBox(); const kr = 1 / Math.max(g.boundingBox.max.x, g.boundingBox.max.z, -g.boundingBox.min.x, -g.boundingBox.min.z); g.scale(kr, kr * .8, kr);
+        const a = selva[0], g = a.m[QK < 1 ? 'hojas4' : 'hojas1'].clone(); g.translate(-a.copa[0], -a.copa[1], -a.copa[2]); g.computeBoundingBox(); const kr = 1 / Math.max(g.boundingBox.max.x, g.boundingBox.max.z, -g.boundingBox.min.x, -g.boundingBox.min.z); g.scale(kr, kr * .8, kr);
         const mc = hoja(a.th, { tinte: [6.0, 4.5, 12.5], viento: .02, alto: 1, esf: V3(0, -.35, 0), ao: [.4, -.7, 1.1] }), im = new T.InstancedMesh(g, mc, todos.length), o = new T.Object3D(); todos.forEach((b, k) => { o.position.set(b[0], b[1], b[2]); o.rotation.set(0, rn() * TAU, 0); o.scale.setScalar(b[3] * 1.25); o.updateMatrix(); im.setMatrixAt(k, o.matrix); const q = .85 + rn() * .3; im.setColorAt(k, kol.setRGB(.105 * q, .225 * q, .05 * q)); }); im.frustumCulled = false; W.add(im); }
       /* lianas que cuelgan de las ramas */
       { const pos2 = [], nor2 = [], col2 = [], idx2 = [], q = (A, B, C, D, c1) => { const b0 = pos2.length / 3; [A, B, C, D].forEach(v => { pos2.push(v[0], v[1], v[2]); nor2.push(0, .4, 1); col2.push(c1[0], c1[1], c1[2]); }); idx2.push(b0, b0 + 1, b0 + 2, b0 + 1, b0 + 3, b0 + 2); };
