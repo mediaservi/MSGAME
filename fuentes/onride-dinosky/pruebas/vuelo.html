@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0;background:#000;overflow:hidden">
+<script src="/repo/lib/three.min.js"></script><script src="/repo/lib/gltf.js"></script><script src="/repo/lib/ktx2.js"></script>
+<script>window.ORMUNDOS={lista:[],monta:()=>null};if(/q=gafas/.test(location.search))window.ORQ={gafas:true,K:{alcance:.65,particulas:.5}};</script>
+<script src="/repo/borradores/onride-dinosky.js"></script><script src="/repo/borradores/onride-dinosky-mundo.js"></script><script src="/repo/borradores/onride-dinosky-lugares.js"></script><script src="/repo/borradores/onride-dinosky-vida.js"></script>
+<script>
+const T=THREE,qs=new URLSearchParams(location.search),R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(innerWidth,innerHeight);R.outputEncoding=T.sRGBEncoding;document.body.appendChild(R.domElement);
+const S=new T.Scene(),cam=new T.PerspectiveCamera(+(qs.get('fov')||75),innerWidth/innerHeight,.05,2000);
+const t0=performance.now();const M=ORMUNDOS.monta('dinosky',S,{raiz:'/repo/',R,cam,mevi:qs.get('mevi')==='0'?null:undefined,sinEstacion:true});window.M=M;window.S=S;window.R=R;window.cam=cam;
+window.listo=false;const esp=setInterval(()=>{if(M.c.listo){clearInterval(esp);window.tCarga=performance.now()-t0;window.listo=true;}},100);
+window.ir=(t,yaw,pit,dt)=>{M.ctrl.pause();M.ctrl.currentTime=t;M.avanza(dt||0,null);cam.position.set(0,0,0);cam.rotation.set(pit||0,yaw||0,0,'YXZ');R.render(S,cam);return{s:M.est.s,v:M.est.v,ll:R.info.render.calls,tri:R.info.render.triangles};};
+window.anda=(t,seg,yaw,pit)=>{M.ctrl.pause();M.ctrl.currentTime=t;const n=Math.round(seg*30);M.ctrl.play();for(let i=0;i<n;i++)M.avanza(1/30,null);M.ctrl.pause();cam.position.set(0,0,0);cam.rotation.set(pit||0,yaw||0,0,'YXZ');R.render(S,cam);return{t:M.ctrl.currentTime,ll:R.info.render.calls,tri:R.info.render.triangles};};
+window.libre=(t,px,py,pz,tx,ty,tz)=>{M.ctrl.pause();M.ctrl.currentTime=t;M.avanza(1/30,null);S.updateMatrixWorld(true);cam.position.set(px,py,pz).applyMatrix4(M.W.matrix);cam.up.set(0,1,0).transformDirection(M.W.matrix);cam.lookAt(new T.Vector3(tx,ty,tz).applyMatrix4(M.W.matrix));R.render(S,cam);cam.up.set(0,1,0);return{ll:R.info.render.calls,tri:R.info.render.triangles};};
+</script></body></html>

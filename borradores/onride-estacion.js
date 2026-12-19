@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.76', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
+  const VER = '53.77', TAU = Math.PI * 2, PRE = 7, GALIBO = 1.45;
   /* v52.30 · cuenta atrás de Josep (packs/onride/fx/cuenta-atras.m4a): golpes 3 · 2 · 1 a CTA s del primer y ¡YA! largo a DUR s; arranca en T0 */
   const CTA = [0, 1.33, 2.67], DUR = 4.0, T0 = PRE - DUR;
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -44,7 +44,10 @@
       luz: [0xffd8b0, 0x3a2a5a], guirnalda: [0xff7a1a, 0x7a3ad8, 0x3fbf5a, 0xe63b2e, 0xffffff], confeti: [0xff7a1a, 0x7a3ad8, 0x3fdf6a, 0xe63b2e, 0xffffff], globo: 0xff7a1a },
     /* v52.1 · MICROCOASTER: andén en el lado de Mevi (sobre la mesa del desayuno); al volver, el pequeño (Héctor) le da su globo sin que ella baje (el viaje lo recoge en G.userData.hijo; daGlobo salta la bajada con el operador) */
     microcoaster: { logo: 'microcoaster', estilo: 'cielo', lado: -1, ox: .27, xMin: 1.75, xMax: 6, zA: -9, zB: 5, techo: 2.6, espera: 0, daGlobo: true,
-      luz: [0xfff0dc, 0x8a6a4a], guirnalda: [0xe8322e, 0xffc23a, 0x2fa0e0, 0x4fc05a, 0xffffff], confeti: [0xe8322e, 0xffc23a, 0x2fa0e0, 0x4fc05a, 0xffffff], globo: 0xe8322e }
+      luz: [0xfff0dc, 0x8a6a4a], guirnalda: [0xe8322e, 0xffc23a, 0x2fa0e0, 0x4fc05a, 0xffffff], confeti: [0xe8322e, 0xffc23a, 0x2fa0e0, 0x4fc05a, 0xffffff], globo: 0xe8322e },
+    /* DINO SKY: andén de troncos junto al nido del Pteranodon, a la derecha del viajero (el entarimado lo pone el propio viaje) */
+    dinosky: { logo: 'dinosky', estilo: 'tiki', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-herrero-lite.glb'], lado: 1, ox: .27, suelo: -1.41, xMin: 2.9, xMax: 5.6, zA: -9, zB: 5, techo: 2.8, espera: 0,
+      luz: [0xffe2b0, 0x4a6a3a], guirnalda: [0xff8a2a, 0x2fb8c8, 0xffd23a, 0x6fd04a, 0xffffff], confeti: [0xff8a2a, 0x2fb8c8, 0xffd23a, 0x6fd04a, 0xffffff], globo: 0x2fb8c8 }
   };
   /* textos del panel del semáforo */
   const TX = {

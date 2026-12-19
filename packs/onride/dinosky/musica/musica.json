@@ -1,0 +1,84 @@
+{
+ "titulo": "DINO SKY",
+ "vol": 0.72,
+ "durante": {
+  "f": "../../../musica/runas-440117/musica.mp3",
+  "lazo": [
+   27.8977,
+   104.6913
+  ],
+  "dur": 141.8725,
+  "t": "Epic Eagle Flight",
+  "a": "juliush"
+ },
+ "amb": [
+  {
+   "lazo": [
+    0,
+    47.524
+   ],
+   "f": "../../volcan/musica/amb-selva.m4a",
+   "dur": 47.524,
+   "desde": 0,
+   "hasta": 47,
+   "vol": 0.9
+  },
+  {
+   "lazo": [
+    0,
+    67.173
+   ],
+   "f": "../../volcan/musica/amb-pajaros.m4a",
+   "dur": 67.173,
+   "desde": 0,
+   "hasta": 30,
+   "vol": 0.6
+  },
+  {
+   "lazo": [
+    0,
+    23.5
+   ],
+   "f": "../../volcan/musica/amb-cascada.m4a",
+   "dur": 23.5,
+   "desde": 29,
+   "hasta": 41,
+   "vol": 0.8
+  },
+  {
+   "lazo": [
+    0,
+    26.222
+   ],
+   "f": "../../volcan/musica/amb-lava.m4a",
+   "dur": 26.222,
+   "desde": 80,
+   "hasta": 98,
+   "vol": 0.9
+  },
+  {
+   "lazo": [
+    0,
+    47.524
+   ],
+   "f": "../../volcan/musica/amb-selva.m4a",
+   "dur": 47.524,
+   "desde": 98,
+   "hasta": null,
+   "vol": 0.7
+  },
+  {
+   "lazo": [
+    0,
+    28.0
+   ],
+   "f": "../../volcan/musica/amb-antorchas.m4a",
+   "dur": 28.0,
+   "desde": 120,
+   "hasta": null,
+   "vol": 0.3
+  }
+ ],
+ "creditos": "Pixabay (licencia de contenido de Pixabay): «Epic Eagle Flight» de juliush (440117). Archivo compartido con RUNAS: packs/musica/runas-440117/. Ambientes compartidos con VULKAN.",
+ "nota": "Música provisional de la biblioteca hasta que Josep entregue la definitiva."
+}

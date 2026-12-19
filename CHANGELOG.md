@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.77
+- DINO SKY (BETA) · viaje nuevo de OnRide: vuelas 132 s a lomos de un Pteranodon, con Mevi a tu lado, sobre el valle de los dinosaurios. Sales de un nido en el acantilado, pasas junto al Árbol Milenario y los braquiosaurios, los tricerátops y los anquilosaurios del río, la Gran Cascada con su arcoíris, la Gruta de Cristal, el cañón donde duerme (y se despierta) el T-Rex y el Volcán Sol con sus ríos de lava, y vuelves al atardecer. Modelos propios con versión de cerca y de lejos, bandada de Pteranodones, sonido sintetizado, música provisional de la biblioteca y balda en la sala. Modo gafas: 14 de 16 puntos medidos dentro de 150 llamadas / 500 000 triángulos (la llegada se pasa un 4–8 %). Pendiente: música y voces definitivas, logo del arco, oírlo y probarlo en gafas.
+
 ## v53.76
 - WILD WATERS (BETA) · cocodrilo del río como pidió Josep: viene nadando por el agua hacia la barca con solo el lomo, los ojos y el hocico fuera, abre la boca (cabeza algo alzada, dientes y paladar a la vista) y pasa de largo por la izquierda a 3 m; ya no salta ni se alza. Banderas de la cueva con más malla y doble onda.
 

@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.74 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.77 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.74)
+## Cambios de la versión actual (v53.77)
+- DINO SKY (BETA) · v53.77 · viaje nuevo de OnRide: vuelas 132 s a lomos de un Pteranodon, con Mevi a tu lado, sobre el valle de los dinosaurios. Sales de un nido en el acantilado, pasas junto al Árbol Milenario y los braquiosaurios, los tricerátops y los anquilosaurios del río, la Gran Cascada con su arcoíris, la Gruta de Cristal, el cañón donde duerme (y se despierta) el T-Rex y el Volcán Sol con sus ríos de lava, y vuelves al atardecer. Modelos propios con versión de cerca y de lejos, bandada de Pteranodones, sonido sintetizado, música provisional de la biblioteca y balda en la sala. Modo gafas: 14 de 16 puntos medidos dentro de 150 llamadas / 500 000 triángulos (la llegada se pasa un 4–8 %). Pendiente: música y voces definitivas, logo del arco, oírlo y probarlo en gafas.
 - VULKAN (BETA) · v53.73 · la mancha negra junto al núcleo de lava era un HUECO sin caras en la malla horneada de la cueva (los rayos no impactan; con la cueva anulada se ve la forma del agujero): se rellena con una cúpula de roca oscura y cálida (radio 100 m, centrada en el domo, más caliente abajo por la lava) que solo se dibuja con la cámara a menos de 85 m (s 448–604 y 645–809 según `ruta.json`; solo rellena píxeles vacíos); el exterior no cambia. Sin coste apreciable: 1 llamada, ≈700 triángulos.
 - VULKAN (BETA) · v53.72 (anterior) · micro-pase de la ronda 15: docs con el g de los botes recalculado (≈0,75 g, estimación 3,7 g × `SOFTK.botes` .2) y reglas VK-F1..F21; costra del domo en marrón oscuro cálido (antes salía grisácea) y bloques con menos facetas. La mancha negra de la cueva quedó pendiente en esta versión y se resuelve en v53.73.
 - VULKAN (BETA) · v53.71 (anterior) · último pase de la ronda 14: quitado un pilar horneado que parecía una hoja flotando sobre la lava; arreglado el anillo de costra del domo (se deformaba desde el origen del mundo y salía una falda de pinchos grises); piedras de las antorchas con volumen y sombreado; bloques de lava con relieve suave y más hundidos; LEEME con `botes .2` y reglas VK-F1..F21.

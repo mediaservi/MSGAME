@@ -69,7 +69,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const CON = ['volcan', 'madmine', 'mevisky', 'wildwaters', 'cybertrip', 'holidayworld', 'microcoaster'];
+  const CON = ['volcan', 'madmine', 'mevisky', 'wildwaters', 'cybertrip', 'holidayworld', 'microcoaster', 'dinosky'];
   const XF = 2.2, XA = 2.0;   /* fundidos: cambio de tema y capas de ambiente (s) */
   let AC = null;
   const ctx = () => { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { AC = new C({ latencyHint: 'playback' }); } catch (e) { try { AC = new C(); } catch (e2) { return null; } } } return AC; };
@@ -78,7 +78,7 @@
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, despierta, { capture: true, passive: true }));
   let VIVO = null;   /* el motor que está sonando (solo uno a la vez) */
 
-  const VERM = '53.76';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
+  const VERM = '53.77';   /* v52.0 · versión de la app: que musica.json/fx.json no salgan viejos de la caché */
   const json = u => fetch(u + (u.indexOf('?') < 0 ? '?v=' + VERM : '')).then(r => r.ok ? r.json() : null).catch(() => null);
   const BUF = new Map();
   function buffer(u) { if (!BUF.has(u)) BUF.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })
