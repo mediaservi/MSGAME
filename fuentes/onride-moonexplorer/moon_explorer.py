@@ -154,6 +154,8 @@ def exporta(nombre, raices):
 def principal():
     os.makedirs(SALIDA, exist_ok=True)
     U.TEX.update(me_texturas.genera(os.path.join(SALIDA, 'tex')))
+    import me_cc0
+    me_cc0.TEXDIR = os.path.join(SALIDA, 'tex')
     col = U.limpia()
     suelo = Suelo()
     quiero = lambda n: SOLO is None or n in SOLO          # noqa: E731

@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image
 
 N = 512
+REALES = {'panel': ('MetalPlates001', .22, .5), 'suelo': ('MetalPlates015A', .55, .42), 'fino': ('Plastic013A', .08, .5)}   # textura del guion -> (material CC0, cuánto contraste del dibujo se conserva, rugosidad media)
 
 
 def ruido(beta, semilla, n=N):
@@ -194,6 +195,23 @@ def genera(carpeta):
             dr.ellipse((ox + 160, oy + 144, ox + 172, oy + 156), fill=BL)
     mon = np.asarray(im).astype(np.float64) / 255.
     T['monitor'] = _guarda(carpeta, 'monitor', mon, np.zeros((N, N)), 0.)
+    # materiales reales (CC0, ambientCG; ver cc0/CREDITOS.md): sustituyen a los generados donde hay carpeta
+    for clave, (nombre, gama, rug) in REALES.items():
+        d = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cc0', nombre)
+        if not os.path.isfile(os.path.join(d, 'Color.jpg')):
+            continue
+        c = np.asarray(Image.open(os.path.join(d, 'Color.jpg')).convert('RGB'), np.float64) / 255
+        if os.path.isfile(os.path.join(d, 'AmbientOcclusion.jpg')):
+            c = c * (np.asarray(Image.open(os.path.join(d, 'AmbientOcclusion.jpg')).convert('L'), np.float64) / 255)[..., None] ** .8
+        g = c.mean(-1)
+        lo, hi = np.percentile(g, 2), np.percentile(g, 98)
+        c = np.clip(1 - gama + gama * (c - lo) / max(1e-3, hi - lo), 0, 1)       # el dibujo real, llevado a blanco: el tinte de cada pieza va en el color de vértice
+        o = {'color': os.path.join(carpeta, clave + '_c.png'), 'normal': os.path.join(carpeta, clave + '_n.png'), 'rug': os.path.join(carpeta, clave + '_r.png')}
+        Image.fromarray((c * 255).astype(np.uint8)).save(o['color'])
+        Image.open(os.path.join(d, 'NormalGL.jpg')).convert('RGB').save(o['normal'])
+        r = np.asarray(Image.open(os.path.join(d, 'Roughness.jpg')).convert('L'), np.float64) / 255
+        Image.fromarray((np.clip(r / max(.05, r.mean()) * rug, 0, 1) * 255).astype(np.uint8)).save(o['rug'])   # la textura real varía la rugosidad alrededor de la media pedida
+        T[clave] = o
     return T
 
 

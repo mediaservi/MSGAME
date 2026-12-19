@@ -90,7 +90,7 @@
     /* baliza: un rombo que flota sobre lo siguiente que hay que hacer */
     const bal = new T.Group(), rombo = new T.Mesh(new T.OctahedronGeometry(.26), new T.MeshBasicMaterial({ color: 0x38e6ff, toneMapped: false, transparent: true, opacity: .95 })), haz = new T.Mesh(new T.CylinderGeometry(.035, .035, 1, 8, 1, true), new T.MeshBasicMaterial({ color: 0x38e6ff, toneMapped: false, transparent: true, opacity: .3, depthWrite: false })); rombo.scale.y = 1.5; bal.add(rombo, haz); bal.visible = false; W.add(bal);
     /* quienes vienen a despedirse al final */
-    const VIS = [D.N.gag_marciano, D.N.gag_pato].filter(Boolean);
+    const VIS = [D.N.gag_marciano, D.N.gag_pato].filter(Boolean), VIS0 = VIS.map(o => ({ p: o.parent, pos: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), v: o.visible }));
 
     /* ---------- mandos ---------- */
     const K = {}, tec = e => { K[e.code] = e.type === 'keydown'; if (E.activo && e.code === 'Space') e.preventDefault(); }; addEventListener('keydown', tec); addEventListener('keyup', tec); const sinTeclas = () => { for (const k in K) K[k] = false; }; addEventListener('blur', sinTeclas);   /* al perder el foco no se queda ninguna tecla pulsada */
@@ -113,7 +113,7 @@
     const hCab = () => { let e = op.cam ? op.cam.matrixWorld.elements : null; if (xrOn()) { const cs = RR.xr.getCamera().cameras; if (cs && cs[0]) e = cs[0].matrix.elements; } return P.rumbo + ctx.yaw() + (e ? Math.atan2(-e[8], e[10]) : 0); };
 
     /* ---------- estado ---------- */
-    const E = { activo: false, modo: 'pie', dentro: false, vy: 0, tMan: -99, auto: false, mis: { panel: 0, riego: 0, bat: 0 }, pr: { panel: 0, riego: 0, bat: 0, sube: 0 }, lleva: false, abre: 0, ciclo: -1, aire: false, fin: -1, dicho: {}, ruta: [], obj: '', tPaso: 0, vel: 0, parp: -1, parpFn: null, atasco: 0, dAnt: 0, saltos: 0, tRiego: -1, tLuz: -1, mx: 0, mz: 0, tAuto: 0, t: 0, rRuta: null, tSub: 0 };
+    const E = { activo: false, modo: 'pie', dentro: false, vy: 0, tMan: -99, auto: false, mis: { panel: 0, riego: 0, bat: 0 }, pr: { panel: 0, riego: 0, bat: 0, sube: 0 }, lleva: false, abre: 0, ciclo: -1, aire: false, fin: -1, dicho: {}, ruta: [], obj: '', tPaso: 0, vel: 0, parp: -1, parpFn: null, atasco: 0, dAnt: 0, saltos: 0, tRiego: -1, tLuz: -1, mx: 0, mz: 0, tAuto: 0, t: 0, rRuta: null, tSub: 0, tCoge: -1, pegado: false };
     const dice = id => { if (E.dicho[id]) return false; E.dicho[id] = 1; U.dice(id); return true; };
     const parpadea = fn => { if (E.parp >= 0) { fn(); return; } E.parp = 0; E.parpFn = fn; };
     /* local del todoterreno (x a su derecha, z hacia atrás) → mundo */
@@ -121,7 +121,7 @@
     function ponRover() { const cab = (alt(0, -1.2) - alt(0, 1.2)) / 2.4, bl = (alt(1, 0) - alt(-1, 0)) / 2; rov.position.set(RV.x, L.altura(RV.x, RV.z), RV.z); rov.rotation.set(Math.atan(cab) * .7, -RV.h, Math.atan(bl) * .7); }
     function reinicia() { E.modo = 'pie'; E.dentro = false; E.vy = 0; E.tMan = -99; E.auto = false; E.mis.panel = E.mis.riego = E.mis.bat = 0; E.pr.panel = E.pr.riego = E.pr.bat = E.pr.sube = 0; E.lleva = false; E.abre = 0; E.ciclo = -1; E.aire = false; E.fin = -1; E.dicho = {}; E.ruta = []; E.obj = ''; E.parp = -1; E.saltos = 0; E.tRiego = E.tLuz = -1; E.activo = false; E.rRuta = null;
       RV.x = R0.x; RV.z = R0.z; RV.h = R0.h; RV.v = 0; ponRover(); bat0.padre.add(bat); bat.position.copy(bat0.p); bat.quaternion.copy(bat0.q); bat.scale.setScalar(1); puerta.position.y = py0; capa.material.uniforms.uK.value = 0; capa.visible = true; piloto.material.color.setHex(0xff3020); if (cult) cult.scale.set(1, 1, 1);
-      B.int.visible = false; bal.visible = false; U.tareas(null); ctx.luzMat.color.setRGB(3.2, 3.2, 3.2); VIS.forEach(o => { if (o.parent === W) { o.visible = false; } }); if (dom) dom.style.display = 'none'; if (ctx.SN) { ctx.SN.motor(0, false); ctx.SN.chorro(0); } }
+      B.int.visible = false; bal.visible = false; U.tareas(null); ctx.luzMat.color.setRGB(3.2, 3.2, 3.2); VIS.forEach((o, i) => { if (o.parent === W) { const z = VIS0[i]; if (z.p) z.p.add(o); o.position.copy(z.pos); o.quaternion.copy(z.q); o.scale.copy(z.s); o.visible = z.v; } }); E.tCoge = -1; E.pegado = false; E.ciega = false; bat.visible = true; if (E.ter) E.ter.forEach(o => { o.visible = true; }); B.sinSombra = false; if (dom) dom.style.display = 'none'; if (ctx.SN) { ctx.SN.motor(0, false); ctx.SN.chorro(0); } }
     const enPuerta = (x, z) => Math.abs(x - BX) < .8 && z > LINEA - .6 && z < ESC.z1 + 4.4, okPie = (x, z) => enPuerta(x, z) || (E.dentro ? dentroOK(x, z) : fueraOK(x, z, .3)), okRov = (x, z) => fueraOK(x, z, 1.7, true);
 
     /* ---------- el guía: adónde ir ahora y por dónde ---------- */
@@ -139,7 +139,7 @@
       out.push({ x: aMx(-2.5, 0), z: aMz(-2.5, 0), sube: o === 'panel' }); E.ruta = out; }
 
     function sube() { parpadea(() => { E.modo = 'rover'; E.vy = 0; P.vuelo = 0; RV.v = 0; E.pr.sube = 0; E.ruta = []; son('caja', 0, .6); }); }
-    function baja() { parpadea(() => { E.modo = 'pie'; RV.v = 0; let ok = false; [[-2.5, 0], [2.5, 0], [0, 3], [-2.6, 1.5], [2.6, 1.5], [0, -3.2]].some(q => { const x = aMx(q[0], q[1]), z = aMz(q[0], q[1]); if (fueraOK(x, z, .3)) { P.x = x; P.z = z; ok = true; } return ok; }); if (!ok) { P.x = aMx(-2.6, 0); P.z = aMz(-2.6, 0); } E.mx = E.mz = 0; E.ruta = []; if (ctx.SN) ctx.SN.motor(0, false); }); }
+    function baja() { parpadea(() => { E.modo = 'pie'; RV.v = 0; let ok = false; [[-2.5, 0], [2.5, 0], [0, 3], [-2.6, 1.5], [2.6, 1.5], [0, -3.2]].some(q => { const x = aMx(q[0], q[1]), z = aMz(q[0], q[1]); if (fueraOK(x, z, .3)) { P.x = x; P.z = z; ok = true; } return ok; }); if (!ok) { P.x = aMx(-2.6, 0); P.z = aMz(-2.6, 0); } E.mx = E.mz = 0; E.ruta = []; E.pegado = true; if (ctx.SN) ctx.SN.motor(0, false); }); }
 
     const mvp = { x: 0, z: 0, y: 0, ok: false };
     const PS = { estado: E, rover: RV, reinicia, dentroOK, fueraOK, rutaDentro, SAL, metas: { PANP, RIEP, HUEP, MIR, FUERA, EC },
@@ -148,7 +148,7 @@
         if (!E.activo) { E.activo = true; E.rel = t; E.relT = t; E.tMan = t - 2; E.t0 = t; ponRover(); if (dom) dom.style.display = 'block'; if (ctx.SN) ctx.SN.musica('espacio', .5); D.ponCasco(true); MEVI.casco(true); P.alto = OJO; P.vuelo = 0; }
         /* reloj propio: el del viaje se para al llegar a su duración y el paseo sigue */ if (corre) E.rel = (E.rel || t) + dt; if (t < E.relT - .01 || t > E.rel || !E.rel) E.rel = t; E.relT = t; t = E.rel;
         const ta = t - E.t0; E.t = t; if (!corre) return; const I = entrada(), fuerza = H(I.mx, I.mz);
-        U.cartel('c3', ss(.2, .9, ta) * (1 - ss(3, 3.8, ta))); U.tareas(ta > 4.2 ? [[tx('h_panel'), E.mis.panel], [tx('h_riego'), E.mis.riego], [tx('h_bat'), E.mis.bat]] : null);   /* las tareas salen cuando se ha ido el cartel del acto */
+        U.cartel('', 0); U.tareas(ta > 1.5 ? [[tx('h_panel'), E.mis.panel], [tx('h_riego'), E.mis.riego], [tx('h_bat'), E.mis.bat]] : null);   /* las tareas salen cuando se ha ido el cartel del acto */
         if (ta > 1.2) dice('a3_mandas'); if (ta > 7.5 && !E.dicho.ct) { E.dicho.ct = 1; U.dice(tx(xrOn() ? 'ct_vr' : tactil ? 'ct_tactil' : 'ct_pc'), 0, 7); } if (ta > 15.5) dice('m_lista');
         /* parpadeo: se cierra, pasa lo que tenga que pasar y se abre */
         if (E.parp >= 0) { const a = E.parp; E.parp += dt; if (a < .2 && E.parp >= .2 && E.parpFn) { E.parpFn(); E.parpFn = null; } U.fundido(E.parp < .2 ? E.parp / .2 : 1 - (E.parp - .2) / .25); if (E.parp > .45) { E.parp = -1; U.fundido(0); } }
@@ -160,7 +160,8 @@
 
         /* ===== en el todoterreno ===== */
         if (E.modo === 'rover') { let ac = 0, gi = 0, bajar = I.acc;
-          if (E.auto) { if (!E.ruta.length) trazaRuta(); const w = E.ruta[0]; if (w) { const d = H(w.x - RV.x, w.z - RV.z), da = ang(Math.atan2(w.x - RV.x, -(w.z - RV.z)) - RV.h); gi = cl(da * 1.6, -1, 1); ac = Math.abs(da) > 1 ? .22 : (w.baja ? cl(d / 7, .25, 1) : 1) * (1 - Math.min(.6, Math.abs(da))); if (d < (w.baja ? 1.3 : 3.2)) { E.ruta.shift(); if (w.baja) bajar = 1; } } }
+          if (E.auto) { if (!E.ruta.length) trazaRuta(); const w = E.ruta[0]; if (w) { const d = H(w.x - RV.x, w.z - RV.z), da = ang(Math.atan2(w.x - RV.x, -(w.z - RV.z)) - RV.h); gi = cl(da * 1.6, -1, 1); ac = Math.abs(da) > 1 ? .22 : (w.baja ? cl(d / 7, .25, 1) : 1) * (1 - Math.min(.6, Math.abs(da))); if (d < (w.baja ? 1.3 : 3.2)) { E.ruta.shift(); if (w.baja) bajar = 1; }
+              E.atRov = Math.abs(RV.v) < .35 ? (E.atRov || 0) + dt : 0; if (E.atRov > 6 && E.parp < 0) { E.atRov = 0; const q = w; parpadea(() => { RV.x = q.x; RV.z = q.z; RV.v = 0; ponRover(); }); } } }
           else { ac = I.mz; gi = I.mx; }
           RV.v += (ac * 6.8 - RV.v) * Math.min(1, dt * (Math.abs(ac) > .05 ? 1.1 : 2)); RV.gi += (gi - RV.gi) * Math.min(1, dt * 4); const w = RV.gi * .75 * cl(Math.abs(RV.v) / 2.2, 0, 1) * (RV.v < 0 ? -1 : 1); RV.h += w * dt; gira = w;
           const m = mover(RV.x, RV.z, Math.sin(RV.h) * RV.v * dt, -Math.cos(RV.h) * RV.v * dt, okRov); if (!m.ok) RV.v *= .5; RV.x = m.x; RV.z = m.z; ponRover(); ruedas.forEach(r => { if (r) r.rotation.x -= RV.v * dt / .42; });
@@ -171,7 +172,7 @@
         /* ===== a pie ===== */
         else { if (I.giro) P.rumbo += I.giro * 30 * G; let vel = E.dentro ? 1.75 : 2.5;
           if (E.auto) { if (!E.ruta.length || objetivo() !== E.obj) trazaRuta(); const w = E.ruta[0];
-            if (w) { const d = H(w.x - P.x, w.z - P.z), rb = Math.atan2(w.x - P.x, -(w.z - P.z)), da = ang(rb - P.rumbo), lim = (E.dentro ? 70 : 55) * G * dt, g = cl(da, -lim, lim); P.rumbo += g; gira = g / dt;
+            if (w) { const d = H(w.x - P.x, w.z - P.z), rb = Math.atan2(w.x - P.x, -(w.z - P.z)), da = ang(rb - P.rumbo), lim = 42 * G * dt; let g = 0; if (xrOn()) { E.tSalto = (E.tSalto || 0) - dt; if (Math.abs(da) > 24 * G && E.tSalto <= 0) { g = Math.sign(da) * Math.min(Math.abs(da), 30 * G); E.tSalto = .45; E.vinS = 1; } P.rumbo += g; } else { g = cl(da, -lim, lim); P.rumbo += g; gira = g / dt; }
               const k = Math.abs(da) > 1.2 ? 0 : 1 - Math.abs(da) * .5, ult = E.ruta.length === 1, v = vel * k * (ult ? cl(d / 1.6, .25, 1) : 1); vx = Math.sin(rb) * v; vz = -Math.cos(rb) * v;
               if (w.salto && d < 7 && P.vuelo <= 0 && E.saltos < 2 && !E.dentro) { E.saltos++; E.vy = 3.4; dice('m_salto'); son('whoosh', 0, .5, 1.3); }
               if (d < (ult ? .45 : 1.1) || (w.sube && H(P.x - RV.x, P.z - RV.z) < 2.9)) { E.ruta.shift(); if (w.sube) { dice('m_rover'); sube(); } }
@@ -185,8 +186,9 @@
           if (anda > .5 && P.vuelo <= 0) { E.tPaso -= dt * anda / 2.2; if (E.tPaso <= 0) { E.tPaso = .62; son('paso', 0, E.dentro ? .7 : 1); if (!E.dentro) U.emite(P.x, L.altura(P.x, P.z) + .03, P.z, 6, { v: .8, arr: .7, tam: .15, vida: 1.3 }); } }
           if (Math.abs(P.x - BX) < 2.2 && P.z > ESC.z0 - 1 && P.z < ESC.z1 + 5) E.dentro = P.z < LINEA; const rampa = Math.abs(P.x - BX) < 2.2 ? ss(ESC.z1 + 3.8, ESC.z1 + .3, P.z) : 0; P.alto += (OJO + (E.dentro ? SUELO : SUELO * rampa) - P.alto) * Math.min(1, dt * 8);
           /* subir al todoterreno: con el botón, o quedándose un momento a su lado */
-          const dr = H(P.x - RV.x, P.z - RV.z); if (!E.dentro && dr < 3.1 && P.vuelo <= 0 && E.parp < 0) { if (I.acc) sube(); else if (!E.auto && anda < .35 && !(E.mis.panel && !E.lleva && !E.mis.bat)) { E.pr.sube += dt / 1.8; U.aviso(tx('h_sube'), E.pr.sube); if (E.pr.sube >= 1) sube(); } else E.pr.sube = 0;
-            if (E.mis.panel && !E.lleva && !E.mis.bat) { E.lleva = true; C.add(bat); bat.position.set(.46, -.5, -.95); bat.rotation.set(1.15, .35, .12); bat.scale.setScalar(.3); dice('m_bat_coge'); son('caja', .3, .7); E.ruta = []; } } else E.pr.sube = 0;
+          const dr = H(P.x - RV.x, P.z - RV.z); if (dr > 4.2) E.pegado = false; if (!E.dentro && dr < 3.1 && P.vuelo <= 0 && E.parp < 0) { if (I.acc) sube(); else if (!E.auto && !E.pegado && anda < .35 && !(E.mis.panel && !E.lleva && !E.mis.bat)) { E.pr.sube += dt / 1.8; U.aviso(tx('h_sube'), E.pr.sube); if (E.pr.sube >= 1) sube(); } else E.pr.sube = 0;
+            if (E.mis.panel && !E.lleva && !E.mis.bat) { E.lleva = true; C.add(bat); bat.position.set(.3, -.32, -1.1); bat.rotation.set(1.15, .35, .12); bat.scale.setScalar(.3); E.tCoge = 0; dice('m_bat_coge'); son('caja', .3, .7); E.ruta = []; } } else E.pr.sube = 0;
+          if (E.tCoge >= 0) { E.tCoge += dt; const k = ss(.5, 1.3, E.tCoge); bat.position.set(.3 + .25 * k, -.32 - .75 * k, -1.1 + .5 * k); bat.scale.setScalar(.3 * (1 - .6 * k)); if (k >= 1) { bat.visible = false; E.tCoge = -1; } }
           tareas(dt, t, anda); }
 
         /* la puerta de la esclusa se abre al acercarse; al entrar, la esclusa se llena de aire y fuera el casco */
@@ -194,28 +196,33 @@
         if (E.dentro && !E.aire) { if (E.ciclo < 0) { E.ciclo = 0; dice('m_esclusa'); son('siseo', 0, 1, 3); } E.ciclo += dt; if (E.ciclo > 3.2) { E.aire = true; D.ponCasco(false); MEVI.casco(false); dice('m_casco'); son('ding'); if (ctx.SN) ctx.SN.musica('base', .5); } }
         if (!E.dentro && (E.aire || E.ciclo >= 0)) { E.aire = false; E.ciclo = -1; D.ponCasco(true); MEVI.casco(true); if (ctx.SN) ctx.SN.musica('espacio', .5); }
         B.int.visible = E.dentro || dp < 16;
+        { /* en las salas sin ventanas no se pinta el terreno lunar (es la mitad de los triángulos); en los pasillos se mantiene lo último */
+          const sa = E.dentro ? salaDe(P.x, P.z) : 'fuera'; if (sa) E.ciega = sa === 'plaza' || sa === 'energia' || sa === 'nudo_n';
+          if (!E.ter) { E.ter = []; W.traverse(o => { if (/^terreno\d/.test(o.name)) E.ter.push(o); }); }
+          E.ter.forEach(o => { o.visible = !E.ciega; }); B.sinSombra = !!E.ciega; }
         CUL.forEach(c => { c.o.visible = H(P.x - c.x, P.z - c.z) < (E.dentro ? 26 : 64); });   /* los cultivos de cada invernadero solo se pintan de cerca: son un tercio de los triángulos */
         /* efectos de las tareas ya hechas */
         if (E.tRiego >= 0) { E.tRiego += dt; if (E.tRiego < 9) { for (let i = 0; i < 5; i++) { const a = Math.random() * TAU, r = sn.r * (.3 + Math.random() * .62); U.emite(sn.x + Math.cos(a) * r, L.altura(sn.x, sn.z) + SUELO + 3.3, sn.z + Math.sin(a) * r, 1, { v: .25, arr: -.6, tam: .05, vida: 2, col: [.7, .88, 1] }); } } if (cult) { const k = 1 + .14 * ss(.5, 7, E.tRiego); cult.scale.set(1, k, 1); } }
         if (E.tLuz >= 0) { E.tLuz += dt; const k = 3.2 + 2.6 * Math.exp(-E.tLuz * .5) * (.75 + .25 * Math.sin(E.tLuz * 20)) + .5; ctx.luzMat.color.setRGB(k, k, k); }
         /* viñeta de confort al girar el mundo (solo en gafas) */
-        const vq = U.vin.material.uniforms.uA; vq.value += ((xrOn() ? cl(Math.abs(gira) * .55, 0, .55) : 0) - vq.value) * Math.min(1, dt * 5);
+        const vq = U.vin.material.uniforms.uA; E.vinS = Math.max(0, (E.vinS || 0) - dt * 2.2); const vel2 = E.modo === 'rover' ? Math.abs(RV.v) / 6.8 : H(E.mx, E.mz) / 2.5; vq.value += ((xrOn() ? cl(Math.max(Math.abs(gira) * .55, E.vinS * .5, vel2 * (E.auto ? .42 : .3)), 0, .55) : 0) - vq.value) * Math.min(1, dt * 5);
         mevi(dt, t, H(E.mx, E.mz)); baliza(dt, t); },
       quita() { removeEventListener('keydown', tec); removeEventListener('keyup', tec); removeEventListener('blur', sinTeclas); if (dom && dom.parentNode) dom.parentNode.removeChild(dom); } };
 
     /* las tres tareas: basta con quedarse junto a cada cosa */
     function tareas(dt, t, anda) { const m = E.mis, cerca = (p, r) => H(P.x - p.x, P.z - p.z) < (r || 1.9) && P.vuelo <= 0;
-      const mira = q => { if (E.auto && anda < .4) P.rumbo += cl(ang(Math.atan2(q.x - P.x, -(q.z - P.z)) - P.rumbo), -1.4 * dt, 1.4 * dt); };
+      const mira = q => { if (E.auto && anda < .4 && !xrOn()) P.rumbo += cl(ang(Math.atan2(q.x - P.x, -(q.z - P.z)) - P.rumbo), -1.4 * dt, 1.4 * dt); };
       if (!m.panel && !E.dentro && cerca(PANP, 2.3)) { if (dice('m_panel')) { } mira(MAST); E.pr.panel += dt / 4.2; capa.material.uniforms.uK.value = E.pr.panel * 1.06; U.aviso(tx('h_limpia'), E.pr.panel); if (Math.random() < dt * 22) { const u = E.pr.panel - .5; U.emite(capa.position.x + hs.z * u * 8.4, capa.position.y - 1 + Math.random() * 2, capa.position.z - hs.x * u * 8.4, 2, { v: .9, arr: .3, tam: .2, vida: 1.6 }); }
         if (E.pr.panel >= 1) { m.panel = 1; capa.visible = false; piloto.material.color.setHex(0x30ff70); son('ok'); U.dice('m_panel_ok'); MEVI.gesto('feliz'); E.ruta = []; } }
       if (!m.riego && E.dentro && cerca(RIEP, 2)) { dice('m_riego'); mira(RIE); E.pr.riego += dt / 3.2; U.aviso(tx('h_riega'), E.pr.riego); if (E.pr.riego >= 1) { m.riego = 1; E.tRiego = 0; son('ok'); son('burbuja', 0, .8); son('siseo', 0, .5, 6); U.dice('m_riego_ok'); MEVI.gesto('feliz'); E.ruta = []; } }
       if (!m.bat && E.dentro && salaDe(P.x, P.z) === 'energia') dice('m_bat');
-      if (!m.bat && E.lleva && E.dentro && cerca(HUEP, 2)) { mira(HUE); E.pr.bat += dt / 3; U.aviso(tx('h_enchufa'), E.pr.bat); if (E.pr.bat >= 1) { m.bat = 1; E.lleva = false; hb.parent.add(bat); bat.position.copy(hb.position); bat.rotation.set(0, 0, 0); bat.scale.setScalar(1); E.tLuz = 0; son('ok'); son('runa', 0, .8); U.dice('m_bat_ok'); MEVI.gesto('feliz'); E.ruta = []; } }
+      if (!m.bat && E.lleva && E.dentro && cerca(HUEP, 2)) { mira(HUE); E.pr.bat += dt / 3; U.aviso(tx('h_enchufa'), E.pr.bat); if (E.pr.bat >= 1) { m.bat = 1; E.lleva = false; E.tCoge = -1; bat.visible = true; hb.parent.add(bat); bat.position.copy(hb.position); bat.rotation.set(0, 0, 0); bat.scale.setScalar(1); E.tLuz = 0; son('ok'); son('runa', 0, .8); U.dice('m_bat_ok'); MEVI.gesto('feliz'); E.ruta = []; } }
       if (m.panel && m.riego && m.bat) { if (dice('m_mirador')) son('victoria', 0, .5); if (E.dentro && H(P.x - MIR.x, P.z - MIR.z) < 3.4) { E.fin = 0; E.auto = false; E.ruta = []; } } }
 
     /* el final, en el mirador: la Tierra, las visitas y el cartel */
     function final(dt, t) { const a = E.fin; E.fin += dt; const f = E.fin, una = te => a < te && f >= te, s = SAL.mirador, yb = L.altura(s.x, s.z) + SUELO;
-      P.rumbo += ang(0 - P.rumbo) * Math.min(1, dt * 1.2); const m = mover(P.x, P.z, (MIR.x - P.x) * Math.min(1, dt), (MIR.z - P.z) * Math.min(1, dt), dentroOK); P.x = m.x; P.z = m.z; E.mx = E.mz = 0;
+      { const vq = U.vin.material.uniforms.uA; vq.value *= 1 - Math.min(1, dt * 5); }
+      if (xrOn()) { if (a === 0) parpadea(() => { P.rumbo = 0; P.x = MIR.x; P.z = MIR.z; }); } else { P.rumbo += ang(0 - P.rumbo) * Math.min(1, dt * 1.2); const m = mover(P.x, P.z, (MIR.x - P.x) * Math.min(1, dt), (MIR.z - P.z) * Math.min(1, dt), dentroOK); P.x = m.x; P.z = m.z; } E.mx = E.mz = 0;
       if (una(.6)) U.dice('fin1'); if (una(7.5)) { U.dice('fin2'); son('sorpresa', 0, .6); MEVI.gesto('saluda'); } if (una(13.5)) { U.dice('fin3'); MEVI.gesto('feliz'); }
       VIS.forEach((o, i) => { if (f > 5.5) { if (o.parent !== W) W.add(o); o.visible = true; const k = ss(5.5, 9.5, f), bx = s.x + (i ? 5.4 : -4.6), bz = s.z - 13 - i * 2.5; o.position.set(bx + Math.sin(f * .5 + i) * .6, yb + mz(-7, 3.6 + i * 1.3, k) + Math.sin(f * 1.3 + i * 2) * .25, bz); o.rotation.set(0, i ? f * .5 : Math.atan2(P.x - bx, P.z - bz) + Math.PI, i ? Math.sin(f) * .2 : 0); o.scale.setScalar(i ? 1.5 : 1.9); } });
       if (D.N.gag_marciano_brazo) D.N.gag_marciano_brazo.rotation.z = .5 + Math.sin(f * 7) * .55; if (una(9.6)) son('pato', .5, .7);

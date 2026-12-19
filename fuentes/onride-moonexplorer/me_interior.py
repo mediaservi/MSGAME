@@ -2,6 +2,7 @@
    Sigue el mismo PLANO que el exterior (me_base.SALAS / PASILLOS). Los invernaderos por dentro van en `base_comun` (se ven desde fuera).
    La luz interior se hornea al color de vértice con Cycles (hornea_luz): en el juego estas mallas no necesitan luces.
    Devuelve también el mapa de por dónde se puede andar (modelos.json → plano)."""
+import me_cc0
 import math
 import random
 import bpy
@@ -179,6 +180,10 @@ def sala(g, nombre, rnd, techo_hueco=0., sector=None):
         for pz, lc in marco(3.5, 2.95, .55, .32):
             g.pon(pz, 'gris_claro', m=Mp @ Matrix.Translation(lc))
         g.pon(caja(3.5, .2, ALTO - 2.9 + .5, .02), 'pared', m=Mp @ Matrix.Translation((0, .12, 2.95 + (ALTO - 2.9) / 2 + .1)))
+        y0 = r * math.cos(da) - (r - .02) - .12            # jambas: cierran la rendija entre el final del muro curvo y el portal plano
+        for sx in (-1, 1):
+            g.pon(caja(.14, .3 - y0, ALTO + .4, .01), 'gris_claro', m=Mp @ Matrix.Translation((sx * 1.79, (y0 + .3) / 2, (ALTO + .4) / 2)))
+        g.pon(caja(3.72, .3 - y0, .14, .01), 'gris_claro', m=Mp @ Matrix.Translation((0, (y0 + .3) / 2, ALTO + .33)))
         g.pon(caja(1.6, .06, .12, .01), COLOR_DESTINO[q[3]], m=Mp @ Matrix.Translation((0, -.3, 2.72)))
     return x, y, r, cup[-1][1]
 
@@ -250,6 +255,13 @@ def interior(col, suelo, lugares):
         plano['salas'][nombre] = {'x': x, 'y': y, 'r': r, 'tipo': tipo}
         ps = puertas(nombre)
         libre = lambda a, margen=.5: all(abs((a - p + math.pi) % math.tau - math.pi) > margen for p in ps)      # noqa: E731
+
+        def atr(modelo, a, dist, lado=0., giro=0., obst=0., z=0., x=x, y=y, r=r, **kw):
+            """atrezo real (CC0) contra el muro de la sala: en el ángulo a, a `dist` del muro, corrido `lado` a lo largo y girado `giro`"""
+            m = Matrix.Translation((x, y, SUELO + z)) @ Matrix.Rotation(a - math.pi / 2, 4, 'Z') @ Matrix.Translation((lado, r - dist, 0)) @ Matrix.Rotation(giro, 4, 'Z')
+            if me_cc0.pon(g, modelo, m=m, **kw) and obst:
+                q = m @ Vector((0, 0, 0))
+                plano['obstaculos'].append([round(q.x, 2), round(q.y, 2), obst])
         if tipo == 'nudo':
             sala(g, nombre, rnd)
             g.pon(cil(.55, ALTO + r * .34, 20), 'gris_claro', loc=(x, y, SUELO))
@@ -264,7 +276,13 @@ def interior(col, suelo, lugares):
                 a = math.tau * k / 8 + .2
                 if libre(a, .62):
                     m = Matrix.Translation((x, y, SUELO)) @ Matrix.Rotation(a - math.pi / 2, 4, 'Z') @ Matrix.Translation((0, r - .45, 0))
-                    banco(g, m, 1.5) if k % 2 else (g.pon(cil(.4, .5, 16, bisel=.04), 'gris_claro', m=m), mata(g, rnd, tuple(m @ Vector((0, 0, .5))), .5, .35, 14))
+                    if k % 2:
+                        banco(g, m, 1.5)
+                    elif me_cc0.hay('potted_plant_02'):
+                        atr('potted_plant_02', a, .5, giro=k * 1.3, alto=1.25, parte=[1, 2], tris=2000, doble=True)
+                    else:
+                        g.pon(cil(.4, .5, 16, bisel=.04), 'gris_claro', m=m)
+                        mata(g, rnd, tuple(m @ Vector((0, 0, .5))), .5, .35, 14)
         elif tipo == 'plaza':
             sala(g, nombre, rnd, techo_hueco=2.3)
             # jardinera central con un árbol joven y banco corrido
@@ -273,21 +291,24 @@ def interior(col, suelo, lugares):
             g.pon(torno([(3.0, 0), (3.0, .42), (2.62, .42)], 36), 'cian', loc=(x, y, SUELO))
             g.pon(torno([(2.98, .03), (3.02, .03), (3.02, .07), (2.98, .07)], 36), 'luz_cian', loc=(x, y, SUELO))
             plano['obstaculos'].append([x, y, 3.3])
-            # árbol joven: tronco con raíces a la vista, ramas curvas y copa de ramilletes de hojas
-            tr = [(0, 0, .38), (.05, .02, .8), (.07, .05, 1.3), (-.02, .08, 1.9), (.03, .02, 2.5), (.0, -.03, 3.0)]
-            g.pon(tubo(tr, [.17, .13, .11, .09, .065, .03], 12), 'corteza', loc=(x, y, SUELO))
-            for i in range(5):
-                a = i * 1.257 + .3
-                g.pon(tubo([(math.cos(a) * .1, math.sin(a) * .1, .62), (math.cos(a) * .2, math.sin(a) * .2, .47), (math.cos(a) * .42, math.sin(a) * .42, .4)], [.06, .05, .02], 8), 'corteza', loc=(x, y, SUELO))
-            for i in range(11):
-                a, zz = i * 2.4, 1.45 + (i % 5) * .32
-                al = 1.15 - (i % 5) * .15
-                e = Vector((math.cos(a) * al, math.sin(a) * al, zz + .55))
-                mid = Vector((math.cos(a) * al * .5, math.sin(a) * al * .5, zz + .12))
-                g.pon(tubo([(tr[2][0], tr[2][1], zz - .15), mid, e], [.05, .035, .012], 7), 'corteza', loc=(x, y, SUELO))
-                for dx, dy, dz, rr in ((0, 0, 0, .66), (.28, .1, -.18, .5), (-.2, -.22, .12, .48)):
-                    mata(g, rnd, (x + e.x + dx, y + e.y + dy, SUELO + e.z + dz), rr, .26, 9)
-            mata(g, rnd, (x, y, SUELO + 3.1), .7, .3, 12)
+            if me_cc0.hay('pachira_aquatica_01'):          # árbol real (CC0): tronco trenzado y copa de hojas
+                me_cc0.pon(g, 'pachira_aquatica_01', loc=(x, y, SUELO + .4), rot_z=.6, alto=4.3, parte=[6, 7], tris=9000, doble=True)
+            else:
+                # árbol joven: tronco con raíces a la vista, ramas curvas y copa de ramilletes de hojas
+                tr = [(0, 0, .38), (.05, .02, .8), (.07, .05, 1.3), (-.02, .08, 1.9), (.03, .02, 2.5), (.0, -.03, 3.0)]
+                g.pon(tubo(tr, [.17, .13, .11, .09, .065, .03], 12), 'corteza', loc=(x, y, SUELO))
+                for i in range(5):
+                    a = i * 1.257 + .3
+                    g.pon(tubo([(math.cos(a) * .1, math.sin(a) * .1, .62), (math.cos(a) * .2, math.sin(a) * .2, .47), (math.cos(a) * .42, math.sin(a) * .42, .4)], [.06, .05, .02], 8), 'corteza', loc=(x, y, SUELO))
+                for i in range(11):
+                    a, zz = i * 2.4, 1.45 + (i % 5) * .32
+                    al = 1.15 - (i % 5) * .15
+                    e = Vector((math.cos(a) * al, math.sin(a) * al, zz + .55))
+                    mid = Vector((math.cos(a) * al * .5, math.sin(a) * al * .5, zz + .12))
+                    g.pon(tubo([(tr[2][0], tr[2][1], zz - .15), mid, e], [.05, .035, .012], 7), 'corteza', loc=(x, y, SUELO))
+                    for dx, dy, dz, rr in ((0, 0, 0, .66), (.28, .1, -.18, .5), (-.2, -.22, .12, .48)):
+                        mata(g, rnd, (x + e.x + dx, y + e.y + dy, SUELO + e.z + dz), rr, .26, 9)
+                mata(g, rnd, (x, y, SUELO + 3.1), .7, .3, 12)
             for i in range(14):
                 a = i * 2.4
                 mata(g, rnd, (x + math.cos(a) * rnd.uniform(.7, 1.9), y + math.sin(a) * rnd.uniform(.7, 1.9), SUELO + .42), rnd.uniform(.25, .4), .2, 9)
@@ -303,8 +324,13 @@ def interior(col, suelo, lugares):
                     traje(g, m @ M((0, .1, 0), (0, 0, 180)))
                     g.pon(caja(.9, .1, 2.1, .03), 'gris_claro', m=m @ M((0, .42, 1.05)))
                     g.pon(caja(.7, .02, .05, 0), 'luz_lima', m=m @ M((0, .36, 2.05)))
+                elif me_cc0.hay('Sofa_01'):
+                    atr('Sofa_01', a, .75, alto=.8, tris=1800, obst=.9)
                 else:
                     banco(g, m, 1.8)
+                a2 = a + math.tau / 24
+                if k % 2 == 0 and libre(a2, .42):
+                    atr('potted_plant_02', a2, .5, giro=k * 1.3, alto=1.35, parte=[1, 2], tris=2000, doble=True)
             gx, gy = x + 5.6, y + 2.2
             g.pon(cil(.7, .75, 20, bisel=.05), 'gris_claro', loc=(gx, gy, SUELO))
             g.pon(torno([(.6, .76), (.72, .76), (.72, .8), (.6, .8)], 20), 'luz_cian', loc=(gx, gy, SUELO))
@@ -369,6 +395,10 @@ def interior(col, suelo, lugares):
             consola(g, m @ M((0, 0, 0), (0, 0, 180)), 1.2, k=2)
             plano['obstaculos'].append([round((m @ Vector((0, 0, 0))).x, 2), round((m @ Vector((0, 0, 0))).y, 2), .8])
             g.vacio('consola_energia', tuple(m @ Vector((0, 0, SUELO + 1))))
+            # carro de herramientas y carro de carga con cajas junto a los armarios
+            for a, modelo, kw in ((math.tau * 2.5 / n + .1, 'tool_cart', dict(alto=.96, tris=3200)), (math.tau * 10.5 / n + .1, 'industrial_storage_cart', dict(alto=1.38, tris=3200))):
+                if libre(a, .5):
+                    atr(modelo, a, 1.45, giro=.25, obst=.85, **kw)
         elif tipo == 'mirador':
             sala(g, nombre, rnd, sector=(8, 172))
             # antepecho bajo la cristalera, tarima escalonada, consolas en arco y butacas mirando a la Tierra
@@ -396,6 +426,19 @@ def interior(col, suelo, lugares):
             g.pon(monitor(1.2, 1.2, 1), 'monitor', loc=(mx, my, SUELO + .824))
             g.pon(torno([(.92, .8), (1.0, .8), (1.0, .84), (.92, .84)], 24), 'luz_cian', loc=(mx, my, SUELO))
             plano['obstaculos'].append([mx, my, 1.3])
+            # pared del fondo: estantería con cajas, sofá y plantas
+            for i, gr in enumerate((196, 224, 252, 288, 316, 344)):
+                a = R(gr)
+                if not libre(a, .55):
+                    continue
+                if i in (0, 5):
+                    atr('potted_plant_02', a, .55, giro=i * 1.3, alto=1.4, parte=[1, 2], tris=2000, doble=True)
+                elif i in (1, 4):
+                    atr('steel_frame_shelves_01', a, .5, alto=2.0, obst=.8)
+                    for j in range(3):
+                        atr('plastic_crate_02', a, .5, lado=1.0, giro=.1 * j, z=.25 * j, alto=.25, tris=500)
+                else:
+                    atr('Sofa_01', a, .75, alto=.8, tris=1800, obst=.9)
         elif tipo == 'esclusa':
             # cámara rectangular: taquillas con trajes, bancos y las dos puertas
             w, d0, d1 = 3.0, -3.55, r
@@ -418,6 +461,12 @@ def interior(col, suelo, lugares):
                     g.pon(caja(1.0, .03, .05, 0), 'luz_lima', m=m @ M((0, -.26, 2.12)))
             for yy in (-1.2, 1.2):
                 g.pon(caja(.5, 1.6, .05, .01), 'luz_blanca', loc=(x, y + yy, SUELO + ALTO - .03))
+            # cajas de material apiladas junto a la puerta interior
+            for sx, modelo, kw in ((-1, 'plastic_crate_02', dict(alto=.25, tris=500)), (1, 'industrial_pastic_container', dict(alto=.42, parte=0, tris=500))):
+                h = kw['alto']
+                for j in range(3):
+                    me_cc0.pon(g, modelo, loc=(x + sx * (2.45 - .06 * (j % 2)), y + 2.55, SUELO + h * j), rot_z=1.57 + .12 * j, **kw)
+                me_cc0.pon(g, modelo, loc=(x + sx * 2.4, y + 1.95, SUELO), rot_z=1.3, **kw)
             plano['salas'][nombre].update({'rect': [x - w + .9, y + d0, x + w - .9, y + d1]})
         elif tipo == 'invernadero':
             # el suelo, los bancales y la cristalera ya están en base_comun; aquí solo los portales y la consola de riego

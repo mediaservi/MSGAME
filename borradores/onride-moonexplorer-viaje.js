@@ -9,10 +9,11 @@
   'use strict';
   if (!window.ORMUNDOS || !ORMUNDOS.moonexplorer) return;
   const ME = ORMUNDOS.moonexplorer, cl = ME.cl, ss = ME.ss, mz = ME.mz, TAU = Math.PI * 2, G = Math.PI / 180;
+  const CALMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;   /* el sistema pide menos movimiento */
   /* el reloj del viaje (s) */
   const TM = ME.TM = { rueda: 3.4, breech: 14.5, bum: 20, hiper: 27, luna: 63, baja: 68, toca: 84, sal: 90.5, pie: 92.5, anda: 106, libre: 125 };
   const TXT = ME.TXT = {
-    c1a: ['ACTO I', 'ACT I', 'ACTE I'], c1b: ['El cañón', 'The cannon', 'El canó'], c2a: ['ACTO II', 'ACT II', 'ACTE II'], c2b: ['El primer paso', 'The first step', 'El primer pas'], c3a: ['ACTO III', 'ACT III', 'ACTE III'], c3b: ['La base lunar', 'The Moon base', 'La base lunar'],
+    c1a: ['ACTO I', 'ACT I', 'ACTE I'], c1b: ['El cañón', 'The cannon', 'El canó'], c2a: ['ACTO II', 'ACT II', 'ACTE II'], c2b: ['El gran salto', 'The great leap', 'El gran salt'], c3a: ['ACTO III', 'ACT III', 'ACTE III'], c3b: ['El primer paso', 'The first step', 'El primer pas'],
     cfa: ['FIN', 'THE END', 'FI'], cfb: ['Gracias por explorar', 'Thanks for exploring', 'Gràcies per explorar'],
     a1_listos: ['¡Todo listo! Hoy viajamos a la Luna… como en las películas de antes.', 'All set! Today we travel to the Moon… just like in the old films.', 'Tot a punt! Avui viatgem a la Lluna… com a les pel·lícules d’abans.'],
     a1_cuenta: ['Cinturones abrochados… Tres, dos, uno…', 'Seat belts on… Three, two, one…', 'Cinturons cordats… Tres, dos, u…'],
@@ -77,10 +78,10 @@
     /* rótulo: lo que dice Mevi, los avisos y, en el paseo, las tres tareas */
     const cv = lienzo(1024, 320), cx = cv.getContext('2d'), tex = new T.CanvasTexture(cv); tex.encoding = T.sRGBEncoding; tex.anisotropy = 4; tira.push(tex);
     const rot = pega(new T.Mesh(new T.PlaneGeometry(1.3, .406), new T.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false })), en(0, -.43, -1.2, -.2)); rot.renderOrder = 995; rot.visible = false;
-    let rTxt = '', rHasta = 0, rOp = 0, rBarra = -1, rTareas = null, rQuien = 1, rSucio = false, tU = 0;
+    let rTxt = '', rHasta = 0, rOp = 0, rBarra = -1, rTareas = null, rQuien = 1, rSucio = false, tU = 0, rTT = 0, rAten = false;
     const caja = (x, y, w, h, r) => { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); };
     function pinta() { rSucio = false; cx.clearRect(0, 0, 1024, 320);
-      if (rTareas) { let x = 512 - 472; rTareas.forEach(q => { caja(x, 5, 300, 60, 30); cx.fillStyle = q[1] ? 'rgba(14,74,52,.92)' : 'rgba(6,10,18,.84)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = q[1] ? '#5dffb0' : 'rgba(150,225,255,.8)'; cx.stroke(); cx.font = '700 33px system-ui, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = q[1] ? '#b8ffd9' : '#e4f4ff'; cx.fillText((q[1] ? '✓ ' : '○ ') + q[0], x + 150, 36); x += 322; }); }   /* tres pastillas grandes: se leen también en el móvil */
+      if (rTareas) { let x = 512 - 472; cx.globalAlpha = rAten ? .5 : 1;   /* pasados unos segundos sin cambios, las tareas se atenúan para no tapar la vista */ rTareas.forEach(q => { caja(x, 5, 300, 60, 30); cx.fillStyle = q[1] ? 'rgba(14,74,52,.92)' : 'rgba(6,10,18,.84)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = q[1] ? '#5dffb0' : 'rgba(150,225,255,.8)'; cx.stroke(); cx.font = '700 33px system-ui, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = q[1] ? '#b8ffd9' : '#e4f4ff'; cx.fillText((q[1] ? '✓ ' : '○ ') + q[0], x + 150, 36); x += 322; }); cx.globalAlpha = 1; }   /* tres pastillas grandes: se leen también en el móvil */
       if (rTxt) { cx.font = '600 37px system-ui, Arial, sans-serif'; const pal = rTxt.split(' '), lin = []; let l = ''; pal.forEach(p => { const n = l ? l + ' ' + p : p; if (cx.measureText(n).width > 900 && l) { lin.push(l); l = p; } else l = n; }); if (l) lin.push(l); const n = Math.min(4, lin.length), alto = 46 * n + (rBarra >= 0 ? 60 : 44), y0 = 78 + (238 - alto) / 2;
         caja(22, y0, 980, alto, 26); cx.fillStyle = 'rgba(5,9,16,.8)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = rQuien ? 'rgba(90,220,255,.85)' : 'rgba(255,220,130,.8)'; cx.stroke();
         cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = '#fff'; for (let i = 0; i < n; i++) cx.fillText(lin[i], 512, y0 + 44 + i * 46 - 10);
@@ -115,14 +116,14 @@
       dice(id, quien, seg) { const s = TXT[id] ? tx(id) : id; rTxt = s; rQuien = quien == null ? 1 : quien; rBarra = -1; rHasta = tU + (seg || 2.4 + s.length * .062); rSucio = true; if (rQuien && ctx.SN && TXT[id]) ctx.SN.voz(id); },
       aviso(s, barra) { if (rTxt && rQuien === 1 && tU < rHasta) { const b = barra == null ? -1 : barra; if (Math.abs(b - rBarra) >= .03) { rBarra = b; rSucio = true; } return; }   /* mientras Mevi habla, su frase no se pisa: solo se añade la barra */
         if (s === rTxt && Math.abs((barra == null ? -1 : barra) - rBarra) < .03) { rHasta = tU + .4; return; } rTxt = s; rQuien = 0; rBarra = barra == null ? -1 : barra; rHasta = tU + .4; rSucio = true; },
-      tareas(l) { const k = l ? l.map(q => q[0] + (q[1] ? 1 : 0)).join() : ''; if (k !== (rot.userData.k || '')) { rot.userData.k = k; rTareas = l; rSucio = true; } },
+      tareas(l) { const k = l ? l.map(q => q[0] + (q[1] ? 1 : 0)).join() : ''; if (k !== (rot.userData.k || '')) { rot.userData.k = k; rTareas = l; rSucio = true; rTT = tU; rAten = false; } },
       calla() { rTxt = ''; rHasta = 0; rSucio = true; }, get hablando() { return !!rTxt && rQuien === 1 && tU < rHasta; },
       cartel(id, op) { if (id && id !== cId) { cId = id; cartel(tx(id + 'a'), tx(id + 'b')); } car.material.opacity = op; car.visible = op > .004; },
       fundido(op, blanco) { velo.material.color.setRGB(blanco ? 1 : 0, blanco ? 1 : 0, blanco ? 1 : 0); velo.material.opacity = cl(op, 0, 1); velo.visible = op > .004; },
-      avanza(dt, cam) { tU += dt; if (rTxt && tU > rHasta) { rTxt = ''; rSucio = true; } if (rSucio) pinta(); const quiere = (rTxt || rTareas) ? 1 : 0; rOp += (quiere - rOp) * Math.min(1, dt * 7); rot.material.opacity = rOp; rot.visible = rOp > .01;
+      avanza(dt, cam) { tU += dt; if (rTxt && tU > rHasta) { rTxt = ''; rSucio = true; } if (rTareas && !rAten && tU - rTT > 6) { rAten = true; rSucio = true; } if (rSucio) pinta(); const quiere = (rTxt || rTareas) ? 1 : 0; rOp += (quiere - rOp) * Math.min(1, dt * 7); rot.material.opacity = rOp; rot.visible = rOp > .01;
         /* en pantallas estrechas (móvil en vertical) el rótulo y el cartel encogen para caber enteros */
-        if (cam && !(RR && RR.xr && RR.xr.isPresenting)) { const e0 = cam.projectionMatrix.elements[0] || 1; [[rot, 1.2, 1.3], [car, 1.75, 1.5]].forEach(q => { const k = Math.min(1, 2 * q[1] / e0 * .93 / q[2]), o = q[0]; if (!o.userData.loc0) o.userData.loc0 = o.userData.loc.clone(); if (o.userData.kE !== k) { o.userData.kE = k; o.userData.loc.copy(o.userData.loc0).scale(esc3.set(k, k, k)); } }); }
-        peli.material.uniforms.uT.value = tU; peli.visible = peli.material.uniforms.uA.value > .004; vin.visible = vin.material.uniforms.uA.value > .004;
+        if (cam && !(RR && RR.xr && RR.xr.isPresenting)) { const e0 = cam.projectionMatrix.elements[0] || 1; [[rot, 1.2, 1.3], [car, 1.75, 1.5]].forEach(q => { const k = Math.min(q[0] === rot && innerHeight < 520 ? 1.35 : 1, 2 * q[1] / e0 * .93 / q[2]), o = q[0]; if (!o.userData.loc0) o.userData.loc0 = o.userData.loc.clone(); if (o.userData.kE !== k) { o.userData.kE = k; o.userData.loc.copy(o.userData.loc0).scale(esc3.set(k, k, k)); } }); }
+        peli.material.uniforms.uT.value = CALMA ? 0 : tU; peli.visible = peli.material.uniforms.uA.value > .004; vin.visible = vin.material.uniforms.uA.value > .004;
         if (RR) { RR.getSize(tam); const pr = RR.xr && RR.xr.isPresenting ? 1.6 : RR.getPixelRatio(); mp.uniforms.uE.value = tam.y * pr * .5 * (cam ? cam.projectionMatrix.elements[5] : 1.3); }
         if (pViva > 0) { pViva -= dt; for (let i = 0; i < NP; i++) { const e = pd[i * 4]; if (e >= pd[i * 4 + 1]) continue; pd[i * 4] = e + dt; pv[i * 3 + 1] -= pd[i * 4 + 3] * dt; pp[i * 3] += pv[i * 3] * dt; pp[i * 3 + 1] += pv[i * 3 + 1] * dt; pp[i * 3 + 2] += pv[i * 3 + 2] * dt; } gp.attributes.position.needsUpdate = true; gp.attributes.aD.needsUpdate = true; } },
       quita() { S.remove(CAB); CAB.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); } };
@@ -250,7 +251,7 @@
             U.cartel('c1', ss(.2, .9, t) * (1 - ss(2.6, 3.4, t))); U.fundido(Math.max(1 - ss(0, 1.2, t), t > TM.bum ? (1 - ss(.05, .9, tb)) * .9 : 0, ss(TM.baja - .7, TM.baja - .05, t)), t > TM.bum - 1);
             /* la cápsula: rueda por la vía (s < 0), entra en la recámara y sale disparada por el ánima */
             let s = t < TM.breech ? -40 + 38.5 * ss(TM.rueda, TM.breech, t) : t < TM.bum ? -1.5 + 4.5 * ss(TM.breech, TM.bum - 1.5, t) : 3 + 13 * tb * tb + 30 * Math.max(0, tb - 1.5) * (tb - 1.5);
-            const e = eje(s), th = EL * ss(-1, 4, s), tiembla = t > TM.bum ? Math.exp(-tb * 1.2) * .05 : (t > TM.bum - 3 ? .004 : 0);
+            const e = eje(s), th = EL * ss(-1, 4, s), tiembla = CALMA ? 0 : t > TM.bum ? Math.exp(-tb * 1.2) * .05 : (t > TM.bum - 3 ? .004 : 0);
             SET.visible = tb < 7; tel.visible = tb < 6; tel.material.opacity = 1 - ss(1.6, 5.6, tb);
             mS1.makeRotationX(th); mS1.setPosition(e[0] + (Math.random() - .5) * tiembla, e[1] + (Math.random() - .5) * tiembla, e[2]); mS1.invert(); mS2.makeRotationY(yaw); mS3.makeTranslation(-OJO.x, -OJO.y, -OJO.z); SET.matrix.multiplyMatrices(mS2, mS3).multiply(mS1); SET.matrixWorldNeedsUpdate = true;
             mS1.extractRotation(SET.matrix); tel.matrix.copy(mS1); tel.matrixWorldNeedsUpdate = true;
@@ -260,7 +261,7 @@
             if (una(TM.bum)) { son('canon'); U.calla(); } if (una(TM.bum + 3.2)) U.dice('a1_color');
             if (SN()) SN().cohete(t < TM.bum ? (t > TM.rueda && t < TM.breech ? .12 : 0) : .25 + .75 * Math.exp(-tb * .25), t > TM.bum ? ss(0, 3, tb) * .8 : 0);
             /* --- hipervelocidad --- */
-            const th2 = t - TM.hiper, vel = t < TM.bum ? 0 : 6 + 230 * ss(1.5, 9, tb) - 200 * ss(TM.luna, TM.baja, t); ESP.visible = tb > 1.4; ESP.rotation.y = yaw + (ctx.giro || 0); if (corre) zS += vel * dt; mS.uniforms.uZ.value = zS; mS.uniforms.uL.value = .15 + vel * .11; mS.uniforms.uO.value = ss(1.6, 5, tb); ESP.userData.fijas.opacity = ss(1.6, 5, tb);
+            const th2 = t - TM.hiper; if (th2 > 0) U.cartel('c2', ss(.5, 1.2, th2) * (1 - ss(3.4, 4.2, th2))); const vel = t < TM.bum ? 0 : 6 + 230 * ss(1.5, 9, tb) - 200 * ss(TM.luna, TM.baja, t); ESP.visible = tb > 1.4; ESP.rotation.y = yaw + (ctx.giro || 0); if (corre) zS += vel * dt; mS.uniforms.uZ.value = zS; mS.uniforms.uL.value = .15 + vel * .11; mS.uniforms.uO.value = ss(1.6, 5, tb); ESP.userData.fijas.opacity = ss(1.6, 5, tb);
             const kt = cl((t - TM.bum - 2) / (TM.baja - TM.bum - 2), 0, 1); tierraE.position.set(-34 - 60 * kt, -14 - 30 * kt, 70 + 900 * kt); tierraE.scale.setScalar(46); tierraE.rotation.y = 2.2 + t * .01; tierraE.visible = tb > 1.4;
             const kl = cl(th2 / (TM.baja - TM.hiper), 0, 1), dl = mz(900, 150, kl * kl); lunaE.position.set(dl * .12, dl * .1, -dl); lunaE.scale.setScalar(mz(26, 150, Math.pow(kl, 3))); lunaE.rotation.y = 4.2;
             let mW = 0, mA = 0;
@@ -286,7 +287,7 @@
           if (modo === 'pie') capsulaAlSuelo(true);   /* también si se salta directo al paseo: la cápsula se queda posada */
           if (modo === 'pie' && t < TM.libre) { capsulaAlSuelo(true); ponCasco(true); MEVI.casco(true); const ta = t - TM.pie, ua = ss(TM.anda, TM.anda + 14, t) * 2, i = Math.min(1, Math.floor(ua)), k = ua - i;
             P.x = mz(A2[i][0], A2[i + 1][0], k); P.z = mz(A2[i][1], A2[i + 1][1], k); P.rumbo = mz(-20, -37, ss(TM.anda, TM.anda + 12, t)) * G; P.alto += (ME.CFG.ojo - P.alto) * Math.min(1, dt * 6); P.vuelo = 0;
-            U.fundido(1 - ss(0, 1.4, ta)); U.cartel('c2', ss(.3, 1, ta) * (1 - ss(3, 3.8, ta)));
+            U.fundido(1 - ss(0, 1.4, ta)); U.cartel('c3', ss(.3, 1, ta) * (1 - ss(3, 3.8, ta)));
             const fx = Math.sin(P.rumbo), fz = -Math.cos(P.rumbo), mxx = P.x + Math.cos(P.rumbo) * 1.15 + fx * 2.3, mzz = P.z + Math.sin(P.rumbo) * 1.15 + fz * 2.3, lle = ss(0, 3.4, ta), ex = mz(POSA[0] - 1.6, mxx, lle), ez = mz(POSA[1] - 1.2, mzz, lle), salto = Math.abs(Math.sin(t * 1.9)) * (.16 + .5 * (1 - lle) + (t > TM.anda && t < TM.anda + 14 ? .2 : 0));
             if (MV) MEVI.pon(W, ex, L.altura(ex, ez) + salto, ez, 1.02, t > TM.pie + 5 && t < TM.pie + 10 ? -.2 : P.x - ex, t > TM.pie + 5 && t < TM.pie + 10 ? -1 : P.z - ez);
             if (una(TM.pie + 3.6)) { U.dice('a2_luna'); MEVI.gesto('feliz'); } if (una(TM.pie + 8)) { U.dice('a2_tierra'); MEVI.gesto('senala'); } if (una(TM.anda - .8)) { U.dice('a2_paso'); MEVI.gesto('invita'); } if (una(TM.anda + 14.6)) { U.dice('a2_modulo'); MEVI.gesto('senala'); }

@@ -143,7 +143,7 @@ def mat(nombre):
             nt.links.new(ic.outputs['Color'], mx.inputs['A'])
             mx.inputs['B'].default_value = (*color, 1)
             nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
-        if fuerza > 0:
+        if fuerza > 0 and t.get('normal'):
             im = nt.nodes.new('ShaderNodeTexImage')
             im.image = marca(bpy.data.images.load(t['normal'], check_existing=True))
             im.image.colorspace_settings.name = 'Non-Color'
@@ -152,6 +152,22 @@ def mat(nombre):
             nm.inputs['Strength'].default_value = fuerza
             nt.links.new(im.outputs['Color'], nm.inputs['Color'])
             nt.links.new(nm.outputs['Normal'], p.inputs['Normal'])
+    if tex and TEX.get(tex) and TEX[tex].get('rug'):
+        ir = nt.nodes.new('ShaderNodeTexImage')
+        ir.image = marca(bpy.data.images.load(TEX[tex]['rug'], check_existing=True))
+        ir.image.colorspace_settings.name = 'Non-Color'
+        nt.links.new(mp.outputs['Vector'], ir.inputs['Vector'])
+        nt.links.new(ir.outputs['Color'], p.inputs['Roughness'])
+        m['rug'] = rug
+    if tex and TEX.get(tex) and TEX[tex].get('arm'):           # textura AO/rugosidad/metal (canales R/G/B), como la usa glTF
+        ia = nt.nodes.new('ShaderNodeTexImage')
+        ia.image = marca(bpy.data.images.load(TEX[tex]['arm'], check_existing=True))
+        ia.image.colorspace_settings.name = 'Non-Color'
+        nt.links.new(mp.outputs['Vector'], ia.inputs['Vector'])
+        sp = nt.nodes.new('ShaderNodeSeparateColor')
+        nt.links.new(ia.outputs['Color'], sp.inputs['Color'])
+        nt.links.new(sp.outputs['Green'], p.inputs['Roughness'])
+        nt.links.new(sp.outputs['Blue'], p.inputs['Metallic'])
     if 'emis' in ex:
         p.inputs['Emission Color'].default_value = (*ex['emis'][0], 1)
         p.inputs['Emission Strength'].default_value = ex['emis'][1]

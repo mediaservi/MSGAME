@@ -3,6 +3,7 @@
    el interior (me_interior.py) y el juego (choques y rutas: se exporta en modelos.json).
    Conjuntos: `base` (cascos opacos), `base_comun` (lo que se ve igual desde dentro y desde fuera: cristaleras, cultivos), `paneles`, `antena`, `camino`.
    Coordenadas locales de la base: x = este, y = norte, z = arriba, origen en el centro de la explanada."""
+import me_cc0
 import math
 import random
 from mathutils import Vector, Matrix
@@ -86,6 +87,10 @@ def hoja(largo, ancho, alza, cae, giro, inclina=0., riza=0., n=5, fase=0.):
 
 def mata(g, rnd, loc, r, h, hojas=9, material='hojas'):
     """roseta de hojas anchas y rizadas (lechuga, acelga...): corona abierta, corona media y cogollo"""
+    if me_cc0.hay('celandine_01'):           # planta real (CC0): mata de hojas redondas; variantes ligeras para los bancales y la grande para jardineras
+        gr = r >= .45
+        me_cc0.pon(g, 'celandine_01', loc=loc, rot_z=rnd.uniform(0, 6.28), esc=r / (.105 if gr else .12) * rnd.uniform(.9, 1.1), parte=2 if gr else rnd.choice((0, 1, 4)), tris=900 if gr else (110 if r < .25 else 190), doble=True)
+        return
     a0 = rnd.uniform(0, 6.28)
     k = 0
     for cuantas, lr, an, al, ca, inc in ((max(5, hojas * 7 // 9), (.85, 1.1), (.42, .56), 1., (.5, 1.1), 0.), (max(3, hojas // 3), (.6, .78), (.4, .5), 1.7, (.15, .3), -.35), (2, (.32, .42), (.3, .38), 2.2, (0., .05), -.9)):
@@ -160,7 +165,13 @@ def cultivos(g, rnd, r, ps=(), luz='luz_cultivo'):
         p = Vector((math.cos(a) * r * .22, math.sin(a) * r * .22, z))
         g.pon(cil(.09, 2.3, 10), 'blanco_liso', loc=p)
         g.pon(cil(.16, .1, 10), 'gris', loc=p)
-        for j in range(9):
+        if me_cc0.hay('celandine_01'):               # matas reales asomando de los alveolos de la torre
+            for j in range(10):
+                b = j * 2.4 + k
+                q = Vector((p.x + math.cos(b) * .1, p.y + math.sin(b) * .1, z + .4 + j * .19))
+                g.pon(cil(.05, .05, 6), 'gris', m=Matrix.Translation(q) @ Matrix.Rotation(b, 4, 'Z') @ Matrix.Rotation(math.radians(50), 4, 'Y') @ Matrix.Translation((0, 0, -.03)))
+                me_cc0.pon(g, 'celandine_01', m=Matrix.Translation(q) @ Matrix.Rotation(b, 4, 'Z') @ Matrix.Rotation(math.radians(38), 4, 'Y') @ Matrix.Rotation(j * 1.7, 4, 'Z'), esc=1.15, parte=(0, 1, 4)[(j + k) % 3], tris=110, doble=True)
+        for j in range(0 if me_cc0.hay('celandine_01') else 9):
             b = j * 2.4 + k
             g.pon(hoja(.24, .085, .1, .1, b, riza=.05, n=2), 'hojas', loc=(p.x + math.cos(b) * .09, p.y + math.sin(b) * .09, z + .35 + j * .21))
             g.pon(hoja(.2, .075, .1, .08, b + 2.4, riza=.05, n=2), 'hojas', loc=(p.x + math.cos(b + 2.4) * .09, p.y + math.sin(b + 2.4) * .09, z + .42 + j * .21))

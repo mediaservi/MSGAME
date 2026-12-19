@@ -34,7 +34,12 @@
         LUNA = ctx.L; BASE = ctx.B; DIR = ctx.D; PAS = Ps; listo = true; ctrl.dispatchEvent(new Event('canplay')); })
       .catch(e => { console.warn('MOON EXPLORER', e); ctrl.dispatchEvent(new Event('error')); if (fin) { libera(); return; }
         /* si un archivo no llega, se dice en pantalla (el cartel de carga no se queda esperando en negro) */
+        [ctx.D, ctx.U, ctx.B].forEach(x => { try { if (x && x.quita) x.quita(); } catch (e2) {} });   /* lo que llegó a montarse antes del fallo se suelta */
         aviso = document.createElement('div'); aviso.textContent = ['No se ha podido cargar el viaje. Sal y vuelve a entrar.', 'The ride could not be loaded. Leave and come back in.', 'No s’ha pogut carregar el viatge. Surt i torna a entrar.'][ME.idioma ? ME.idioma() : 0];
+        try { /* el mismo aviso dentro del mundo, delante de los ojos: en gafas la página no se ve */
+          const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256; const c = cv.getContext('2d'); c.fillStyle = 'rgba(5,9,16,.94)'; c.fillRect(0, 0, 1024, 256); c.strokeStyle = '#5adcff'; c.lineWidth = 6; c.strokeRect(6, 6, 1012, 244);
+          c.fillStyle = '#fff'; c.font = '600 38px system-ui, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(aviso.textContent, 512, 128, 960);
+          const pl = new T.Mesh(new T.PlaneGeometry(1.6, .4), new T.MeshBasicMaterial({ map: new T.CanvasTexture(cv), transparent: true, depthTest: false, toneMapped: false })); pl.position.set(0, 0, -1.6); pl.renderOrder = 999; C.add(pl); } catch (e2) {}
         aviso.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80vw;padding:18px 26px;border-radius:14px;background:rgba(5,9,16,.92);border:2px solid #5adcff;color:#fff;font:600 20px system-ui,Arial,sans-serif;text-align:center;z-index:99999';
         document.body.appendChild(aviso); const mc = document.getElementById('mCarga'); if (mc) mc.remove(); });
     let aviso = null;

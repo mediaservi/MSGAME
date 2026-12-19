@@ -35,14 +35,14 @@
 
     const luzMat = new T.MeshBasicMaterial({ vertexColors: true, color: new T.Color(3.2, 3.2, 3.2) }); tira.push(luzMat);
     ctx.carga = carga; ctx.luzMat = luzMat;
-    const DEN = []; let sondeado = false;
+    const DEN = []; let sondeado = false, nS = 0, aS = 0, bS = 0, cS = 0;
     const nodos = {}, prepara = (g, dentro) => { if (!g) return null; g.scene.traverse(o => { if (o.name) nodos[o.name] = o; if (!o.isMesh) return; let m = o.material; o.castShadow = o.receiveShadow = !dentro;
         if (/__luz$/.test(o.name)) { m = o.material = luzMat; o.castShadow = o.receiveShadow = false; return; }   /* lo que emite luz: su color va en el color de vértice */
         if (/__monitor$/.test(o.name)) { const b = new T.MeshBasicMaterial({ map: m.map, color: new T.Color(1.25, 1.25, 1.25) }); o.material = b; tira.push(b); if (b.map) b.map.anisotropy = 8; o.castShadow = false; return; }   /* pantallas: se ven siempre encendidas */
         if (dentro && !(m.transparent || m.opacity < 1)) { /* interior: la luz viene horneada en el color de vértice (×2: se guardó a la mitad) */
           /* la luz difusa es la horneada (como un material sin luces) y encima van los reflejos del propio interior: suelos y metales dejan de verse planos */
-          const b = new T.MeshStandardMaterial({ map: m.map, normalMap: m.normalMap || null, roughness: m.roughness, metalness: m.metalness, vertexColors: true, color: m.color.clone(), side: m.side, envMapIntensity: 0 }); if (m.normalMap && m.normalScale) b.normalScale.copy(m.normalScale);
-          b.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <aomap_fragment>', '#include <aomap_fragment>\n reflectedLight.directDiffuse = vec3(0.); reflectedLight.directSpecular = vec3(0.); reflectedLight.indirectDiffuse = diffuseColor.rgb * 1.5;'); };
+          const b = new T.MeshStandardMaterial({ map: m.map, normalMap: m.normalMap || null, roughnessMap: m.roughnessMap || null, metalnessMap: m.metalnessMap || null, roughness: m.roughness, metalness: m.metalness, vertexColors: true, color: m.color.clone(), side: m.side, envMapIntensity: 0 }); if (m.normalMap && m.normalScale) b.normalScale.copy(m.normalScale);
+          b.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <aomap_fragment>', '#include <aomap_fragment>\n reflectedLight.directDiffuse = vec3(0.); reflectedLight.directSpecular = vec3(0.); vec3 meArr = normalize((viewMatrix * vec4(.3, 1., .2, 0.)).xyz); reflectedLight.indirectDiffuse = diffuseColor.rgb * 1.5 * clamp(1. + dot(normal - geometryNormal, meArr) * 1.8, .55, 1.5);'   /* el relieve del mapa de normales también modula la luz horneada (juntas, remaches, rejillas) */); };
           o.material = b; tira.push(b); DEN.push(b); if (b.map) b.map.anisotropy = 4; if (b.normalMap) b.normalMap.anisotropy = 4; return; }
         if (m.transparent || m.opacity < 1) { m.transparent = true; m.depthWrite = false; o.castShadow = false; o.renderOrder = 5; m.envMapIntensity = 1.6; m.side = T.DoubleSide; }
         else m.envMapIntensity = m.metalness > .5 ? 1.25 : .8;
@@ -60,11 +60,14 @@
         sonda() { sondeado = true; if (!R || !int || !DEN.length) return; try { const lg = ctx.MOD && ctx.MOD.lugares && ctx.MOD.lugares.base, pl = ctx.MOD && ctx.MOD.plano; if (!lg) return;
             const rt = new T.WebGLCubeRenderTarget(128), cc = new T.CubeCamera(.3, 90, rt), vi = int.visible; cc.position.set(lg[0] - 6.2, L.altura(lg[0], lg[1]) + ((pl && pl.suelo) || 0) + 1.7, lg[1] + 2.5); G.add(cc); int.visible = true; G.updateMatrixWorld(true);
             const vis = S.children.map(o => o.visible); S.children.forEach(o => { o.visible = o === ctx.W; });   /* solo el mundo lunar: ni la cabina ni el decorado del acto 1 */
-            cc.update(R, S); S.children.forEach((o, i) => { o.visible = vis[i]; }); const pm = new T.PMREMGenerator(R), e = pm.fromCubemap(rt.texture); pm.dispose(); rt.dispose(); G.remove(cc); int.visible = vi; tira.push(e);
+            const xr0 = R.xr.enabled; R.xr.enabled = false; cc.update(R, S); R.xr.enabled = xr0; S.children.forEach((o, i) => { o.visible = vis[i]; }); const pm = new T.PMREMGenerator(R), e = pm.fromCubemap(rt.texture); pm.dispose(); rt.dispose(); G.remove(cc); int.visible = vi; tira.push(e);
             DEN.forEach(m => { m.envMap = e.texture; m.envMapIntensity = m.metalness > .5 ? 1. : .22; m.needsUpdate = true; }); } catch (e) { console.warn('MOON EXPLORER · sonda', e); } },
         avanza(dt, t, ojo) { if (!sondeado) B.sonda(); /* el mapa de sombras sigue a quien mira, a saltos de un píxel suyo (si no, los bordes bailan al andar) */
           const a = Math.round(ojo.dot(eR) / px) * px, b = Math.round(ojo.dot(eU) / px) * px, c = Math.round(ojo.dot(L.SOL));
-          q.copy(eR).multiplyScalar(a).addScaledVector(eU, b).addScaledVector(L.SOL, c); sol.target.position.copy(q); sol.position.copy(q).addScaledVector(L.SOL, 170); },
+          q.copy(eR).multiplyScalar(a).addScaledVector(eU, b).addScaledVector(L.SOL, c); sol.target.position.copy(q); sol.position.copy(q).addScaledVector(L.SOL, 170);
+          /* el mapa de sombras no se repinta en cada fotograma: solo al moverse su encuadre o cada 3 (lo que se mueve va despacio), y nunca en las salas sin ventanas; en gafas, a mitad de tamaño aunque se entre después */
+          const xr = !!(R && R.xr && R.xr.isPresenting), quiero = xr ? 1024 : MAPA; if (sol.shadow.mapSize.x !== quiero && sol.shadow.map) { sol.shadow.mapSize.set(quiero, quiero); sol.shadow.map.dispose(); sol.shadow.map = null; uS.uSomPx.value = 1 / quiero; }
+          nS++; const mov = a !== aS || b !== bS || c !== cS; aS = a; bS = b; cS = c; sol.shadow.autoUpdate = false; if (!B.sinSombra && (mov || nS % 3 === 0 || !sol.shadow.map)) sol.shadow.needsUpdate = true; },
         quita() { S.environment = antes.env || null; if (R) { R.shadowMap.enabled = antes.som; R.shadowMap.type = antes.tipo; } L.anillos[0].onBeforeRender = () => {}; if (sol.shadow.map) sol.shadow.map.dispose(); } };
       return B; });
   };
