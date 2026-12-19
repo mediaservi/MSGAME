@@ -130,14 +130,14 @@ window.ORWILD_CUEVA = function (c, X) {
       x.fillStyle = '#110c10'; [-1, 1].forEach(s => { x.beginPath(); x.ellipse(cx + s * 15 * u, cy - 1 * u, 10 * u, 11.5 * u, s * .12, 0, TAU); x.fill(); }); x.beginPath(); x.moveTo(cx, cy + 6 * u); x.lineTo(cx - 5 * u, cy + 18 * u); x.lineTo(cx + 5 * u, cy + 18 * u); x.fill();
       x.fillStyle = '#fffdf2'; for (let k = 0; k < 6; k++) { x.fillRect(cx - 21 * u + k * 7.2 * u, cy + 21 * u, 5.4 * u, 12 * u); } x.strokeStyle = '#4a4438'; x.lineWidth = 1.5 * u; for (let k = 0; k <= 6; k++) { x.beginPath(); x.moveTo(cx - 21.6 * u + k * 7.2 * u, cy + 21 * u); x.lineTo(cx - 21.6 * u + k * 7.2 * u, cy + 33 * u); x.stroke(); } x.beginPath(); x.moveTo(cx - 22 * u, cy + 27 * u); x.lineTo(cx + 22 * u, cy + 27 * u); x.stroke(); };
   const tFla = lienzo(512, 320, (x, w, h) => jolly(x, w, h, '#1b1a22', '#c9b36a'));
-  const mFla = ondea({ tex: tFla, tinte: [1.5, 1.5, 1.5], lados: 1, cueva: 1, brillo: .1, rep: 1 }, 'lp.xyz+=ln*sin(uT*4.4+uv.x*6.5+lp.y*1.3)*.1*uv.x;');
+  const mFla = ondea({ tex: tFla, tinte: [1.5, 1.5, 1.5], lados: 1, cueva: 1, brillo: .1, rep: 1 }, 'lp.xyz+=ln*(sin(uT*4.4+uv.x*6.5+lp.y*1.3)*.1+sin(uT*7.1+uv.x*13.+lp.y*2.9)*.025)*uv.x; lp.y-=uv.x*uv.x*.05;');
   /* telaraña de esquina: hilos blancos sobre negro (el negro se descarta) */
   const tWeb = lienzo(256, 256, (x, w, h) => { x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.strokeStyle = '#d9dde0'; x.lineWidth = 2; x.lineCap = 'round'; const n = 7; for (let k = 0; k <= n; k++) { const a = k / n * Math.PI / 2; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a) * w * 1.05, Math.sin(a) * h * 1.05); x.stroke(); }
     for (let r = 1; r <= 8; r++) { const R0 = r * w * .125; x.beginPath(); for (let k = 0; k <= n; k++) { const a = k / n * Math.PI / 2, rr0 = R0 * (k % 2 ? .93 : 1); const px = Math.cos(a) * rr0, py = Math.sin(a) * rr0; if (k) x.quadraticCurveTo(Math.cos(a - Math.PI / 4 / n) * R0 * .8, Math.sin(a - Math.PI / 4 / n) * R0 * .8, px, py); else x.moveTo(px, py); } x.stroke(); } });
   const mWeb = c.objeto({ tex: tWeb, recorte: 1, tinte: [1.5, 1.55, 1.6], lados: 1, cueva: 1, brillo: .1 });
   { const LF = [], LB = [];
     /* mástil con bandera en el poste de cada muelle; el paño sale hacia un lado */
-    [['guardia', -1, 3.4], ['duelo', 1, 3.8], ['capitan', 1, 3.6]].forEach(a => { const U = MU[a[0]], x = a[1] * (U.w / 2 - .12), z = -U.d / 2 + .2; U.Lm.push(P(cil(.05, .06, 1.5, 6), MAD2, x, a[2] + .7, z)); SKP.push([a[0], x, a[2] + 1.62, z, (a[1] > 0 ? -.5 : .5), .34, 0]); const g = new T.PlaneGeometry(1.5, .95, 6, 3); g.translate(.75, -.475, 0); const p = U.mundo(x, z); LF.push(P(g, [1, 1, 1], p.x, .55 + a[2] + 1.35, p.z, 0, U.ry - a[1] * Math.PI / 2, 0)); });
+    [['guardia', -1, 3.4], ['duelo', 1, 3.8], ['capitan', 1, 3.6]].forEach(a => { const U = MU[a[0]], x = a[1] * (U.w / 2 - .12), z = -U.d / 2 + .2; U.Lm.push(P(cil(.05, .06, 1.5, 6), MAD2, x, a[2] + .7, z)); SKP.push([a[0], x, a[2] + 1.62, z, (a[1] > 0 ? -.5 : .5), .34, 0]); const g = new T.PlaneGeometry(1.5, .95, 18, 8); g.translate(.75, -.475, 0); const p = U.mundo(x, z); LF.push(P(g, [1, 1, 1], p.x, .55 + a[2] + 1.35, p.z, 0, U.ry - a[1] * Math.PI / 2, 0)); });
     /* banderolas verticales colgadas del techo: entrada, tesoro y salida del tesoro */
     [[30.9, 4.6, 0], [32.0, -3.8, .3], [33.6, 4.2, 0]].forEach(a => { const i = R.iDe(sK(a[0])), o = enI(i, a[1], 0), g = new T.PlaneGeometry(1.4, 3.0, 4, 8); g.translate(.7, -1.5, 0); const yT = 1.3 + R.RH[i] * Math.sqrt(Math.max(0, 1 - Math.pow(a[1] / R.RW[i], 2))) * .86; LF.push(P(g, [1, 1, 1], o.x, yT - .2, o.z, 0, mira2(o, R.P[i]) + Math.PI / 2 + a[2], 0)); });
     const i0 = R.iDe(sK(32)), mF = new T.Mesh(c.fusion(T, K, LF, true), mFla); geos.push(mF.geometry); mF.frustumCulled = false; c.pon(mF, R.P[i0].x, R.P[i0].z, 90, 1); GRUPOS.push(mF);
@@ -155,7 +155,7 @@ window.ORWILD_CUEVA = function (c, X) {
     x.beginPath(); x.moveTo(w, 0); for (let y = 0; y <= h; y += 14) x.lineTo(w - 24 - r() * 78, y); x.lineTo(w, h); x.closePath(); x.fill();   /* el borde libre, deshilachado */
     [[.2, .2], [.78, .78], [.3, .86]].forEach(q => { const px = w * q[0], py = h * q[1], rad = 16 + r() * 18; x.beginPath(); for (let a = 0; a < TAU; a += .45) { const r0 = rad * (.55 + r() * .7); x.lineTo(px + Math.cos(a) * r0, py + Math.sin(a) * r0); } x.closePath(); x.fill(); });
     x.beginPath(); x.moveTo(w * .58, h); x.lineTo(w * .66, h * .64); x.lineTo(w * .74, h); x.closePath(); x.fill(); });
-  const mFlaR = ondea({ tex: tFlaR, recorte: 1, tinte: [1.5, 1.5, 1.5], lados: 1, cueva: 1, brillo: .1, rep: 1 }, 'lp.xyz+=ln*sin(uT*3.1+uv.x*6.5+lp.y*1.3)*.09*uv.x;');
+  const mFlaR = ondea({ tex: tFlaR, recorte: 1, tinte: [1.5, 1.5, 1.5], lados: 1, cueva: 1, brillo: .1, rep: 1 }, 'lp.xyz+=ln*(sin(uT*3.1+uv.x*6.5+lp.y*1.3)*.09+sin(uT*6.3+uv.x*13.+lp.y*2.9)*.025)*uv.x; lp.y-=uv.x*uv.x*.05;');
   const mRubi = emi(1.6, .04, .07, 1);
   /* antorcha de poste: palo, cesto de hierro y llama; su luz es cálida y algo trémula (quieta en modo confort) */
   const antorcha = (U, lx, lz, h) => { U.Lm.push(P(cil(.06, .08, h, 6), MAD2, lx, h / 2, lz)); U.Lc.push(P(cil(.17, .09, .28, 7), HIERRO, lx, h + .1, lz), P(new T.TorusGeometry(.17, .025, 4, 10), HIERRO, lx, h + .24, lz, Math.PI / 2));
@@ -169,7 +169,7 @@ window.ORWILD_CUEVA = function (c, X) {
     U.Lc.push(...mueve(hueso(), lx + .1, yJ - .6, zc + .05, .4, .9), ...mueve(hueso(), lx - .12, yJ - .58, zc - .1, 2.1, .8)); return [lx, yJ - .63, zc]; };
   /* bandera rota en mástil propio (se funde con el muelle: el mástil sale en su malla) */
   const LFR = [], LWR = [];
-  const banderaRota = (U, lx, lz, h, lado) => { U.Lm.push(P(cil(.05, .07, h, 6), MAD2, lx, h / 2, lz)); const g = new T.PlaneGeometry(1.6, 1.0, 6, 3); g.translate(.8, -.5, 0); const p = U.mundo(lx, lz); LFR.push(P(g, [1, 1, 1], p.x, .55 + h - .05, p.z, 0, U.ry - lado * Math.PI / 2, 0)); };
+  const banderaRota = (U, lx, lz, h, lado) => { U.Lm.push(P(cil(.05, .07, h, 6), MAD2, lx, h / 2, lz)); const g = new T.PlaneGeometry(1.6, 1.0, 18, 8); g.translate(.8, -.5, 0); const p = U.mundo(lx, lz); LFR.push(P(g, [1, 1, 1], p.x, .55 + h - .05, p.z, 0, U.ry - lado * Math.PI / 2, 0)); };
   const telar = (U, lx, ly, lz, dir, sz) => { const g = new T.PlaneGeometry(sz, sz); g.translate(sz / 2, -sz / 2, 0); const p = U.mundo(lx, lz); LWR.push(P(g, [1, 1, 1], p.x, ly + .55, p.z, 0, U.ry, 0, dir, 1, 1)); };
   const balas = (x, z) => { const L = []; [[0, 0, 0], [.22, 0, 0], [-.22, 0, 0], [.11, 0, .19], [-.11, 0, .19], [0, 0, -.19], [.11, .18, .06], [-.11, .18, .06], [0, .18, -.12], [0, .34, 0]].forEach(q => L.push(P(esf(.11, 1, 1, 1, 7), HIERRO, x + q[0], .11 + q[1], z + q[2]))); return L; };
   const PUESTOS = [];
