@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.82 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.84 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.82)
+## Cambios de la versión actual (v53.84)
+- Créditos · el «coworker» pasa a decir «diferentes IAs o Superinteligencias» en todos los juegos (es/en/ca), README y fichas; sello nuevo «IAs + MEDIASERVI» (logos/sello-ias.png/svg) y cinta BITIAS en la sala.
+- (anterior v53.82)
 - MEVILAND · sexta tanda de pulido (sigue en curso): las fichas de la Sopa de Letras ya no se hunden en el caldo (se veían cortadas por la mitad); la pantalla final deja ver la escena (la bola de nieve con sus fuegos ya no queda tapada por un velo casi opaco).
 - MEVILAND · v53.81 (anterior) · quinta tanda de pulido (sigue en curso): Biblioteca convertida en sala de torre cerrada con estanterías altas, tapices y lámpara de velas; Río de Chocolate con brillo líquido y caramelos en tres carriles que ya no se cruzan; Cueva de Cristales con prismas tallados, roca con relieve, estalagmitas y guijarros; castillo de la plaza con cornisas, zócalo y almenas biseladas, y fuente con chorros; feria de las salas con valla de lona, casetas y carpas; guirnaldas y fuegos en la Montaña (antes no llegaban a encenderse); estrella pequeña en el capó del coche; estrellas que encogen al pasar junto a la cámara; reyes visibles en el palco; ficha de color junto a la barra de progreso y Mevi entera en la Lavadora. Pendiente: arte de la sopa y de los finales, y comprobación en móvil vertical, gafas y mando.
 - MEVILAND · v53.80 (anterior) · cuarta tanda de pulido (sigue en curso): caramelos del Río de Chocolate medio hundidos y con su onda; toldo del carrusel de lona con caída curva y faldón de festones; columnillas torneadas con sombra en los túneles; suelo de Fantasía sin costura; fuegos artificiales de colores sin destello blanco. Pendiente: arte de varias salas y comprobación en móvil vertical, gafas y mando.
@@ -202,13 +204,13 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 ## Fichas de los juegos
 
 ### ENCESTA
-<img src="logos/sello-claude.png" alt="Sello CLAUDE + MEDIASERVI" width="72" align="right">
+<img src="logos/sello-ias.png" alt="Sello IAs + MEDIASERVI" width="72" align="right">
 
-- **Sellos:** 👤 1–4 jugadores · edad recomendada +3 · sello **CLAUDE + MEDIASERVI** (juego hecho entre los dos)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +3 · sello **IAs + MEDIASERVI** (juego hecho en cowork con diferentes IAs o Superinteligencias)
 - **De qué va:** tres juegos de lanzar en un cartucho. BALLHOP: la bola sube por la rampa, salta y cae en los aros. BASKET: canasta de recreativa por niveles. STREET: la misma canasta en una cancha de barrio al atardecer.
 - **Jugadores y controles:** de 1 a varios, por turnos; ratón, dedo, mando o el móvil como mando. Apuntar y lanzar (en FÁCIL, BALLHOP se lanza con un toque).
 - **Una idea de:** Josep · mediaservi.com
-- <img src="logos/sello-claude.png" alt="" width="28" align="top"> **Coworker:** Claude, la IA de Anthropic. El diseño, el código, las texturas y las escenas 3D de ENCESTA están creados en un 95 % por Claude.
+- <img src="logos/sello-ias.png" alt="" width="28" align="top"> **Coworker:** diferentes IAs o Superinteligencias. El diseño, el código, las texturas y las escenas 3D de ENCESTA están creados en un 95 % en cowork con diferentes IAs.
 - **Referencias e inspiración:** las máquinas de feria de bolas y de canastas, y las canchas de barrio con vallas y muros pintados.
 - **Assets:** modelos 3D de las máquinas de bolas y balón de neón · mediaservi. Texturas y escenas · dibujados por código. Fondo de STREET (cancha de barrio al atardecer) · mediaservi.
 
@@ -218,7 +220,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** cinco formas de acertar al centro en un cartucho. HACHAS Y ARCO en un campamento vikingo, con viento; DARDOS de taberna a 301; AL BARREÑO, la caseta de feria que tira a Bonifacio al agua; TARTAZOS a los personajes que asoman; y BOMBEROS, con la manguera contra los fuegos.
 - **Jugadores y controles:** por turnos; en TARTAZOS y BOMBEROS, todos a la vez con su móvil (cada uno con su punto de mira y sus puntos). Ratón, dedo, teclado, mando de la tele o el móvil como mando. Apuntar y lanzar; en BOMBEROS se mantiene pulsado.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** las casetas de tiro de las ferias de pueblo, el tiro con hacha y con arco de los campamentos nórdicos, los dardos de taberna (la partida de 301), el barreño de feria, los tartazos de teatrillo y los bomberos de barrio.
 - **Assets:** personajes y modelos 3D, fondos e ilustraciones · mediaservi. Música (Pixabay): «Ancient Wind» · harumachimusic (sala de inicio), «Against All Gods» · joelfazhari (hachas), «Irish Jig» · musictown (dardos), «Comedy Circus» · top_sue (barreño), «Show» · kulakovka (tartazos), «Fire» · alexrockbeat (bomberos). Efectos de sonido · biblioteca de Pixabay y Freesound («Dart Thud 3» · CosmicEmbers, CC BY 3.0; «Splats» · jjxmf y «Air Puff» · waymonds, CC0); detalle en `packs/diana/fx/CREDITOS.md`. Fuentes: Luckiest Guy (Apache 2.0), Barlow Semi Condensed y Sedgwick Ave Display (OFL).
 
@@ -228,7 +230,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** golpear lo que sale antes de que se esconda, en cinco ambientes: HALLOWEEN, ZOMBIES, ALIENS, SPORTS y DISCO.
 - **Jugadores y controles:** por turnos o a la vez; ratón, dedo, la mano ante la cámara o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** las casetas de feria de dar con el mazo, las noches de disfraces, los estadios y las pistas de baile.
 - **Assets:** personajes y escenarios · mediaservi. Música · psychronic, slimeyfox, reganati, bombinsound, sound4stock, hd-studio, lnplusmusic, tolsetmusic y serhii_kliets (licencia de contenido de Pixabay; detalle en `packs/musica/CREDITOS.md`).
 
@@ -238,7 +240,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** galería de tiro con seis escenas; antes de empezar, la tarjeta de reglas enseña a qué se dispara y a qué no.
 - **Jugadores y controles:** por turnos o a la vez; ratón, dedo o el móvil como mando (apuntar, disparar y recargar).
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** las casetas de tiro de las ferias y el cine del Oeste, de casas encantadas y de aventuras.
 - **Assets:** personajes y modelos 3D · mediaservi; personajes de ZOMBIELAND · Robert Pinero (uso citando al autor); animales y fusil · Quaternius (CC0). Música · grumpynora, kaazoom, music_for_creators, soundtracklegends, monume, villatic_music y moodmode (licencia de contenido de Pixabay; detalle en `packs/musica/CREDITOS.md`). Efectos de ZOMBIELAND · Cyber Apps; detalle en `packs/zombieland/CREDITOS.md`.
 
@@ -248,7 +250,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** pescar patitos de goma por el aro antes de que se acabe el tiempo; cada color vale distinto y el pirata resta.
 - **Jugadores y controles:** por turnos; ratón, dedo o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** la caseta de pescar patitos de las ferias.
 - **Assets:** escena dibujada por código; patitos · mediaservi. Música (Pixabay) · «Comedy Cartoon Background Music» de FreeBeatsOfficial y «Bienvenue au cirque» de Jean-Paul V; detalle en `packs/patopesca/CREDITOS.md` y `packs/circo/CREDITOS.md`.
 
@@ -258,7 +260,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** una plaza de feria con tres puestos que reparten la misma lista de premios, con existencias reales: LA ADIVINA (tres cartas y la bola de cristal), LA RULETA y LA TRAGAPERRAS (tres rodillos y palanca).
 - **Jugadores y controles:** uno tras otro; ratón, dedo, teclado, mando de la tele o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** las ferias circenses de antes, las tómbolas, las carpas de adivina y las máquinas de rodillos de salón.
 - **Assets:** plaza, puestos, máquina, carpa, cartas y símbolos · mediaservi; la hechicera es el modelo 3D de WONDERWALK. Música y efectos · Pixabay y Freesound (CC0 y CC BY); detalle en `packs/fortuna/CREDITOS.md`.
 
@@ -268,7 +270,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** una partida de bolos de diez cuadros.
 - **Jugadores y controles:** por turnos; ratón, dedo, teclado o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** las boleras de barrio de toda la vida.
 - **Assets:** pista y bolos dibujados por código. Música · TRONIK FM, la radio de la sala (temas de Pixabay, cada uno con su autor; detalle en `packs/radio/CREDITOS.md`). OnRide · ONRIDE FM y la música de los viajes (Pixabay; detalle en `packs/onride/CREDITOS-MUSICA.md`).
 
@@ -278,7 +280,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** pintar murales con espray sobre la pared; los murales se guardan y salen luego en otros juegos.
 - **Jugadores y controles:** ratón, dedo o el móvil como espray.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** los murales y el arte urbano de barrio.
 - **Assets:** paredes y esprays dibujados por código. Música · kromaspere, shimafm y u_98o9hlkn7r (licencia de contenido de Pixabay; detalle en `packs/musica/CREDITOS.md`).
 
@@ -288,7 +290,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** tumbar a corchazos los premios del estante: solo cuenta lo que cae.
 - **Jugadores y controles:** por turnos; ratón, dedo o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** el shateki, el tiro con corcho de los festivales japoneses.
 - **Assets:** modelos 3D · mediaservi. Música (Pixabay) · «The Rising Sun» de kaazoom, diamond_tunes y oldways_music; detalle en `packs/shateki/CREDITOS.md`.
 
@@ -298,7 +300,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** carrera a pie por la ciudad esquivando obstáculos al ritmo de la música.
 - **Jugadores y controles:** ratón, dedo, teclado, el cuerpo ante la cámara o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** las carreras populares de ciudad.
 - **Assets:** corredora, animaciones y ciudad · Quaternius (CC0); detalle en `packs/racer/CREDITOS.md`. Música · kulakovka (licencia de contenido de Pixabay; detalle en `packs/musica/CREDITOS.md`).
 
@@ -308,7 +310,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** rally arcade en todoterreno por pistas de tierra, al ritmo de la música: esquiva fardos y vallas, recoge copas, banderas y rayos, y evita las obras y la policía.
 - **Jugadores y controles:** ratón, dedo, teclado, el cuerpo ante la cámara o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** los rallyes por pistas de tierra.
 - **Assets:** coches · Kenney (CC0); detalle en `packs/racer/CREDITOS.md`. Música (licencia de contenido de Pixabay; detalle en `packs/musica/CREDITOS.md`). Efectos de sonido (Pixabay): motor y choque · freesound_community, derrapes · floraphonic, frenazo · universfield; detalle en `packs/comun/CREDITOS.md` y `packs/comun/fx/fx.json`.
 
@@ -318,7 +320,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** dibuja runas en el aire para deshacer las que caen de la aurora boreal hacia el cristal que guarda un vikingo sabio, en un claro de bosque nórdico junto a un fiordo. Tormenta final y supermagia.
 - **Jugadores y controles:** hasta 4 a la vez; la mano delante de la cámara, el móvil como mando (cada móvil con su varita y sus puntos), el ratón o el dedo. Al final, MVP de la tormenta.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** las runas del futhark antiguo, las auroras boreales y los fiordos del norte, y las piedras rúnicas escandinavas.
 - **Assets:** vikingo sabio, lobo, oso e ilustraciones · mediaservi. Música (Pixabay): «Epic Eagle Flight» · juliush y «The Northmen Saga» · onecinematicstudio; detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · coghezzi, universfield y dragon-studio; detalle en `packs/comun/fx/fx.json`. Fuentes: Uncial Antiqua (OFL), Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
 
@@ -331,7 +333,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **Preguntas:** 10 packs de fábrica (es, en, ca), el pack MUNDIAL con 1.618 preguntas de Open Trivia Database (es, en, ca; CC BY-SA 4.0) y plantillas propias para cada evento, con editor e importación desde Excel en AJUSTES.
 - **Voz de Mevi:** las preguntas de fábrica y sus respuestas, leídas con voz sintética propia en es, en y ca (Kokoro-82M · hexgrad, Apache 2.0; timbre con OpenVoice V2 · MyShell, MIT; catalán con Piper «ca_ES-upc_ona», corpus FestCat de la UPC, CC BY-SA 3.0 ES); detalle en [`packs/verdad/voz/CREDITOS.md`](packs/verdad/voz/CREDITOS.md). Las preguntas propias y las de OpenTDB, con la voz del navegador.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** los concursos de preguntas de la tele y los juegos de preguntas de las fiestas y los cumpleaños.
 - **Assets:** escenario, focos e iconos dibujados por código · mediaservi; rótulo y carátula · mediaservi; preguntas de fábrica · mediaservi; pack MUNDIAL y PREGUNTAS RÁPIDAS · [Open Trivia Database](https://opentdb.com) (CC BY-SA 4.0), seleccionadas y traducidas por mediaservi. Música (Pixabay): «Carefree Disco Groove» · 9jackjack8 (tema común de MSGAME); detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · liecio, pw23check, universfield, soundreality, creatorshome y freesound_community; detalle en `packs/comun/fx/fx.json`. Fuentes: Lilita One y Barlow Semi Condensed (OFL).
 
@@ -341,7 +343,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** la cinta te lleva hacia una pared con un hueco en forma de postura, quieta en su riel al fondo del plató. Ponte en esa postura antes de llegar: si encajas, pasas y sumas de 100 a 300 puntos; si no, la pared te arrastra. A los tres arrastrones se acaba. Al final, ticket con tu postura más absurda.
 - **Jugadores y controles:** con la cámara (Intel RealSense o cualquier webcam), tu cuerpo es la silueta; la imagen se procesa en el equipo y no se graba ni se envía. Con el móvil: mantén el botón y apunta para cada brazo, y con un toque corto cambias las piernas. Con el teclado, el mando de la tele o un mando de juego: ←/→ eligen brazo o piernas y ↑/↓ los mueven. También tocando la silueta en la pantalla. Modo libre sin puntos para showroom.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** los concursos de la tele en los que hay que pasar por el hueco de la pared.
 - **Assets:** plató, cinta, pared, huecos y ticket dibujados por código · mediaservi; jugador: el golfista de KRAZYGOLF con chándal, animado con Mixamo · mediaservi; rótulo y carátula · mediaservi. Música (Pixabay): «Sport Sports Rock» · lnplusmusic (tema SPORTS de PALOTERAPIA, provisional); detalle en `packs/musica/CREDITOS.md`. Efectos de sonido (Pixabay) · soundreality, freesound_community, universfield, pw23check, liecio, alexis_gaming_cam y floraphonic; detalle en `packs/comun/fx/fx.json`. Fuentes: Lilita One y Barlow Semi Condensed (OFL).
 
@@ -351,7 +353,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** el plató se llena de burbujas y hay que reventar todas las que puedas antes de que se acabe el tiempo. Las normales dan 10 puntos, las doradas (rápidas) 50 y los globos, que explotan con confeti, 20. De vez en cuando PLOP regala una burbuja gigante: vuela hasta ella, la pica con el pico y estalla: 100 puntos y lluvia de burbujas.
 - **Jugadores y controles:** con la cámara (cualquier webcam), tu silueta revienta las burbujas al tocarlas; la imagen se procesa en el equipo y no se graba ni se envía. Con el móvil: mueve el puntero y pulsa «Reventar». También con el dedo o el ratón en la pantalla, con el teclado o con un mando de juego. Modo FÁCIL (basta pasar por encima) y modo libre sin puntos para showroom, con tu logo dentro de las burbujas.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Assets:** plató, burbujas, globos y rótulo dibujados por código · mediaservi. PLOP (mascota, hoja de sprites y cartel) y carátula · mediaservi. El globo suena con el efecto de PALOTERAPIA. Música (Pixabay), un tema distinto en cada partida: «Bubbles» · alanajordan, «Bubbles in the Sky» · dupilupiworld, «Bubbles in the Air» · elephantgreen y «Happy Happy Music» · gr0za; detalle en `packs/musica/CREDITOS.md`. Efectos de sonido de la biblioteca común; detalle en `packs/comun/fx/fx.json`. Fuentes: Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
 
 ### ONRIDE LAB
@@ -360,7 +362,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** montañas rusas de verdad en primera persona. Eliges una de las 17 atracciones del catálogo (34 vídeos de YouTube, todos en 4K u 8K salvo uno en 1440p, y 5 viajes 360° de archivo con licencia libre) y tu asiento (primera fila, última fila, cámara VR o vídeo oficial), en plano, en 180° o en 360°. ¡SORPRÉNDEME! elige por ti, el modo infinito encadena viajes y con «Pon tu vídeo» montas cualquier vídeo de YouTube.
 - **Jugadores y controles:** una persona, con el ratón, el dedo, el teclado o el mando de la tele. La radio se mezcla con el sonido del vídeo. En la franja de abajo, ⏮ y ⏭ saltan de un vídeo a otro, y la seta STOP para la imagen si alguien se marea. Con gafas de realidad virtual (Meta Quest y otras), GAFAS VR abre un menú dentro de las gafas con los viajes 360° de archivo; los de YouTube se abren en YouTube VR. La pantalla de la sala enseña lo mismo que las gafas.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Assets:** carátula · mediaservi. Vídeos: los de sus canales de YouTube (cada uno con su autor). Viajes 360° de archivo, de Wikimedia Commons: «Video 360 VR on board de Raul Sanchez en Bellpuig» · Fotos, Joel Molina · CC BY 3.0; «2021 06 12 PARA 360 Tolmin SokoleONE 2» · Sokole ONE · CC BY 3.0; «Fly Above Alaskan Glaciers in 360» · NASA Goddard · dominio público; «3-mins-in-360 on The Old Ghost Road» · 360 New Zealand Ltd · CC BY-SA 3.0; «Não veja este video 360 se tiver vertigens! Madeira - Cabo Girão» · Vasco Marques · CC BY 3.0. Radio: radio-browser.info. Viaje 3D VULKAN, con recursos CC0: rocas «Dark Rock» y «Dark Rock 02» · Amal Kumar (Poly Haven); «Lava001», «Planks037A», «Metal064» y «Gravel022» · ambientCG; farol «Lantern 01» · Rajil Jose Macatangay, barriles «Wooden Barrels 01» y caja «Wooden Crate 01» · James Ray Cock, llanta «Rusted Wheel Rim 01» · John Hutcheson y pico «Picke Dirty 01» · Dennis Halbeck (Poly Haven); detalle en `packs/onride/volcan/CREDITOS.md`. Viaje MEVI SKY: vídeo «Fly Above Alaskan Glaciers in 360» · NASA Goddard · dominio público (Wikimedia Commons); cabina, globos, pájaros y demás modelos, hechos para MSGAME; detalle en `packs/onride/mevisky/CREDITOS.md`.
 
 ### TRACA
@@ -371,7 +373,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **Aviso:** antes de cada partida recuerda que los menores nunca deben manejar fuego ni pirotecnia sin la supervisión de un adulto.
 - **Con:** Bluffy, el gato del antifaz.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** las tracas y castillos de fuegos de las fiestas mediterráneas y los pirotécnicos de las fiestas de pueblo.
 - **Assets:** Bluffy, carátula, rótulo y fondo · mediaservi. Música (Pixabay), uno de estos temas al azar: «Disco» · electroanimals, «Disco Party» · atlasaudio, «Disco» · sub_clair, «Waka Waka Moon» · djovan y «Carefree Disco Groove» · 9jackjack8; en el modo Nochevieja, «A New Year» · starlight_music y «New Year» · artmylife; detalle en `packs/musica/CREDITOS.md`. Traca final: «Cohetes silbadores, explosiones» · impacrecords (Pixabay); detalle en `packs/wonderwalk/CREDITOS.md`. Cohetes y estallidos (Pixabay) · dragon-studio y u_xg7ssi08yr; detalle en `packs/traca/fx/CREDITOS.md`; efectos de público y victoria (Pixabay) · freesound_community, universfield, pw23check y creatorshome; detalle en `packs/comun/fx/fx.json`. Fuentes: Luckiest Guy (Apache 2.0) y Barlow Semi Condensed (OFL).
 
@@ -381,7 +383,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** aventura de vídeo interactivo en un templo maya: se elige guía, se entra al templo y se superan las pruebas del cetro solar antes de que se apaguen las tres antorchas. Dos rutas, la del cacao y la del jade.
 - **Jugadores y controles:** ratón, dedo o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com (guion y material)
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** la mitología maya, Ek Chuah (dios del cacao y de los mercaderes) y las ciudades mayas de la selva.
 - **Assets:** vídeos e ilustraciones · mediaservi. Música (Pixabay): «The Jungle Citadel» y «Temple of the Sun» · onecinematicstudio. Efectos de sonido (Pixabay) · sergequadrado, fronbondi_skegs y freesound_community; detalle en `packs/comun/fx/fx.json`.
 
@@ -391,7 +393,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** el reino de fantasía de Mevi, en 3D y en primera persona: la gran plaza de la muralla al atardecer y cuatro mundos (Fantasía, Absurdo, Golosinas y Feria) con doce pruebas, puertas trampa y cuatro finales, uno secreto.
 - **Jugadores y controles:** ratón, dedo, teclado o el móvil como mando.
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** el Castell de Montsoriu (Montseny), en recreación libre, y las ferias y los desfiles de pueblo.
 - **Assets:** personajes y objetos · mediaservi; árboles · Quaternius (CC0); chispas · Kenney (CC0). Música (Pixabay): «Echoes of Brass 1» · surprising_media y «Circus Comes to Town» · moonpub. Efectos de sonido (Pixabay) · floraphonic y freesound_community. Fuentes: Bowlby One, Berkshire Swash, Dancing Script y UnifrakturMaguntia (OFL). Detalle en `packs/meviland/CREDITOS.md`.
 
@@ -401,7 +403,7 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **De qué va:** tres formas de jugar al golf en un cartucho: KRAZY (doce hoyos en la «Casa de fiesta», del dormitorio y la cocina a la piscina, el cine, la bodega y la pista de baile, con una pelota absurda que sale en la ruleta), MINIGOLF (doce hoyos de minigolf de jardín) y SIMULADOR (simulador de sala: campo de 3 o 12 hoyos con viento, arena y agua, campo de prácticas con dianas, MÁS CERCA y DRIVE MÁS LARGO, con los datos de cada golpe como en un monitor de lanzamiento). El golfista de la carátula juega cada golpe con su palo.
 - **Jugadores y controles:** por turnos en cada hoyo, con el marcador de todos; ratón, dedo, teclado o mando de la tele (tres pulsaciones), el móvil como palo y, en el SIMULADOR, monitores de lanzamiento reales por el puente local (`tools/puente-golf.mjs`, con token y solo en este equipo por defecto).
 - **Una idea de:** Josep · mediaservi.com
-- **Coworker:** Claude, la IA de Anthropic.
+- **Coworker:** Diferentes IAs o Superinteligencias.
 - **Referencias e inspiración:** los minigolf de jardín de toda la vida y los campos de golf junto al mar.
 - **Assets:** golfista riggeado con Mixamo (animaciones putt, drive y chip); modelos 3D · Kenney, Minigolf Kit (CC0) y Kay Lousberg, KayKit Furniture Bits (CC0). Música (Pixabay): «Funny Bouncy Cartoon Mischief» · alex-morgan. Efectos de sonido (Pixabay) · freesound_community, floraphonic y ribhavagrawal. Fuentes del título: Lilita One y Fredericka the Great (OFL). Cielo, agua, hierba y texturas del SIMULADOR, hechos por código. Detalle en `packs/krazygolf/CREDITOS.md`.
 
