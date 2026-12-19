@@ -96,3 +96,7 @@ Todo el material es **CC0 / dominio público** (sin necesidad de atribución). D
 - Los GLB del Smithsonian pueden usar compresión Draco: el visor necesita DRACOLoader.
 - Poly Haven: modelos en glTF 2K con texturas en `textures/`; materiales PBR 2K (diffuse, normal GL, ARM, displacement). Sin lava ni musgo-lava específicos; las mejores bases volcánicas son `volcanic_herringbone_01`, `burned_ground_01`, `dark_rock*`.
 - Se descartó `jacaranda_tree` (448 MB) para no superar el límite de tamaño.
+
+## Dinosaurios CC-BY 4.0 (atribución obligatoria)
+
+Ver `dinos-ccby/CREDITOS.md`: 11 modelos de Sketchfab con autor, título, URL y licencia. Hay que mostrar esos créditos en el juego.
