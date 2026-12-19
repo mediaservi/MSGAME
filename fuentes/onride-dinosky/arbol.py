@@ -76,6 +76,8 @@ for i, o in enumerate(niv):
     if o['ram']: mallas['%s_ramas%d' % (ID, i)] = ramitas(o['ram'])
     print(i, {n: len(m[3]) // 3 for n, m in mallas.items() if n.endswith(str(i))})
 
+# sotobosque: la misma hoja en matas sin tronco (dos niveles)
+mallas[ID + '_mata0'] = laminas(1500, (N / 1500) ** .5 * 1.0); mallas[ID + "_mata1"] = laminas(400, (N / 400) ** .5 * 1.0)
 # ---------- GLB ----------
 bin_ = bytearray(); bvs = []; acs = []; meshes = []; nodes = []
 def acc(a, tipo, ct, target=None, mm=False):
