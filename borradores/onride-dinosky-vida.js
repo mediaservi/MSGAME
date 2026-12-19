@@ -124,6 +124,8 @@
     /* ================= sonido (sintetizado; sale por el bus común de OnRide) ================= */
     const SN = (() => { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; let A; try { A = new AC(); } catch (e) { return null; }
       const sal = A.createGain(); sal.gain.value = .9; sal.connect(A.destination); const nb = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+      /* efectos grabados (los de Josep): si no cargan, queda el sonido sintetizado */
+      const MUE = {}; fetch(c.B + 'fx/rugido-trex.m4a' + c.q).then(r => r.ok ? r.arrayBuffer() : null).then(ab => ab && A.decodeAudioData(ab, bf => { MUE.rugido = bf; }, () => {})).catch(() => {});
       const pan = p => { if (!A.createStereoPanner) return sal; const n = A.createStereoPanner(); n.pan.value = cl(p || 0, -1, 1); n.connect(sal); return n; };
       const lazo = (tipo, fr, q) => { const s = A.createBufferSource(); s.buffer = nb; s.loop = true; const fl = A.createBiquadFilter(); fl.type = tipo; fl.frequency.value = fr; fl.Q.value = q || .7; const g = A.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(sal); s.start(); return { g, fl }; };
       const viento = lazo('bandpass', 420, .5), agua = lazo('lowpass', 1500, .4), lava = lazo('lowpass', 150, .8), fuego = lazo('bandpass', 900, .8);
@@ -138,7 +140,7 @@
         berrido(vol, p) { voz([[0, 118], [.4, 150], [1, 96]], 1.9, .2 * (vol || 1), p, 'sawtooth', 5.5); soplo(1.8, 260, 180, .07 * (vol || 1), p, 'lowpass'); },
         mugido(vol, p) { voz([[0, 170], [.5, 210], [1, 150]], .9, .13 * (vol || 1), p, 'square', 9); },
         ronquido(vol, p) { soplo(1.5, 150, 80, .22 * (vol || 1), p, 'lowpass'); },
-        rugido(vol, p) { voz([[0, 70], [.3, 105], [1, 52]], 2.3, .3 * (vol || 1), p, 'sawtooth', 21); soplo(2.3, 520, 170, .22 * (vol || 1), p, 'lowpass'); },
+        rugido(vol, p) { if (MUE.rugido) { const sb = A.createBufferSource(), g = A.createGain(); sb.buffer = MUE.rugido; g.gain.value = .95 * (vol || 1); sb.connect(g); g.connect(pan(p)); sb.start(); return; } voz([[0, 70], [.3, 105], [1, 52]], 2.3, .3 * (vol || 1), p, 'sawtooth', 21); soplo(2.3, 520, 170, .22 * (vol || 1), p, 'lowpass'); },
         cristal(p) { const t = A.currentTime, hz = [1318, 1568, 1976, 2349, 2637][Math.floor(Math.random() * 5)]; [1, 2.01].forEach((m, i) => { const o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.value = hz * m; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(i ? .012 : .045, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 2.2); o.connect(g); g.connect(pan(p)); o.start(t); o.stop(t + 2.3); }); },
         geiser(vol, p) { soplo(2.4, 2600, 900, .14 * (vol || 1), p, 'highpass'); },
         pausa(p) { try { p ? A.suspend() : A.resume(); } catch (e) {} }, quita() { try { A.close(); } catch (e) {} } }; })();
