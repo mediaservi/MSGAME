@@ -8,7 +8,7 @@
   const P = ORMUNDOS.dinoskyPartes = ORMUNDOS.dinoskyPartes || {};
   /* claros: donde pacen los dinosaurios no se siembran árboles (x, z, radio) */
   P.claros = [[4, -65, 38], [84, -50, 17], [-15, 70, 13]];
-  const ESC = { brachio: 3.2, trike: 2.2, trex: 4.6, anky: 2.0, ptero: 1, ptero_l: 1, montura: 1, brachio_l: 3.2, trike_l: 2.2, anky_l: 2.0 };
+  const ESC = { brachio: 3.2, trike: 2.2, trex: 3.4, anky: 2.0, ptero: 1, ptero_l: 1, montura: 1, brachio_l: 3.2, trike_l: 2.2, anky_l: 2.0 };
 
   P.vida = async function (c) {
     const T = c.T, W = c.W, C = c.C, R = c.R, GL = c.GL, alto = c.alto, LUG = c.LUG, cl = c.cl, mz = c.mz, ss = c.ss, TAU = Math.PI * 2, B = c.B, UG = c.UG;
@@ -42,7 +42,7 @@
     const animales = [];
     const QK = window.ORQ && ORQ.gafas ? .55 : 1;
     async function pon(tipo, x, z, rumbo, k, modo, o) { const cr = await criatura(tipo), crB = tipo === 'trex' ? null : await criatura(tipo + '_l').catch(() => null); if (fin) return null; const G = new T.Group(); G.add(cr.o); if (crB) { G.add(crB.o); crB.o.visible = false; crB.malla.frustumCulled = true; } W.add(G); const esc = cr.esc * (k || 1); G.scale.setScalar(esc); cr.malla.frustumCulled = true;
-      const d = Object.assign({ tipo, cr, crA: cr, crB, lo: false, G, x, z, x0: x, z0: z, rumbo, esc, modo, fase: rnd() * TAU, pie: { brachio: [.42, .6], trike: [.42, .55], anky: [.55, .55], trex: [.8, 1.6] }[tipo], alt: { brachio: 2.4, trike: 1.9, anky: 1.25, trex: 1.2 }[tipo] * esc, rad: { brachio: 1.5, trike: 1.25, anky: 1.3, trex: 2.6 }[tipo] * esc, som: sombraNueva(), solK: -1 }, o || {});
+      const d = Object.assign({ tipo, cr, crA: cr, crB, lo: false, G, x, z, x0: x, z0: z, rumbo, esc, modo, fase: rnd() * TAU, pie: { brachio: [.42, .6], trike: [.42, .55], anky: [.55, .55], trex: [.52, .3] }[tipo], alt: { brachio: 2.4, trike: 1.9, anky: 1.25, trex: 2.6 }[tipo] * esc, rad: { brachio: 1.5, trike: 1.25, anky: 1.3, trex: 1.5 }[tipo] * esc, som: sombraNueva(), solK: -1 }, o || {});
       asienta(d); animales.push(d); return d; }
 
     /* ---------- gestos por huesos ---------- */
@@ -65,9 +65,14 @@
         cola(g, t, ['cola1', 'cola2'], .16, .9, f); const resp = Math.sin(t * 1.1 + f); d.cr.H.pecho.scale.set(1 + .012 * resp, 1 + .012 * resp, 1); },
       anky(d, t) { const g = d.cr.gira, f = d.fase, bebe = ss(.3, .7, Math.sin(t * .25 + f) * .5 + .5); g('pecho', -.05 * bebe, 0, 0); g('cabeza', -.3 * bebe + .04 * Math.sin(t * 3.4 + f) * bebe, .18 * Math.sin(t * .4 + f) * (1 - bebe), 0);
         g('cola1', 0, .26 * Math.sin(t * 1.0 + f), 0); g('cola2', 0, .34 * Math.sin(t * 1.0 + f - .6), 0); g('maza', 0, .3 * Math.sin(t * 1.0 + f - 1.2), 0); const resp = Math.sin(t * 1.0 + f); d.cr.H.pecho.scale.set(1 + .012 * resp, 1 + .012 * resp, 1); },
-      trex(d, t) { const g = d.cr.gira, resp = Math.sin(t * .85), k = d.despierta || 0; d.cr.H.pecho.scale.set(1 + .03 * resp, 1 + .04 * resp, 1); g('pecho', .015 * resp, 0, 0);
-        g('cuello', .3 * k + .01 * resp, -.25 * k, 0); g('cabeza', .22 * k, -.3 * k + .03 * Math.sin(t * .4), 0); g('mandibula', -(.04 + .05 * Math.max(0, resp)) - .55 * (d.boca || 0), 0, 0);
-        g('cola3', 0, .06 * Math.sin(t * .6), 0); g('cola4', 0, .16 * Math.sin(t * .6 - .8) + .25 * k * Math.sin(t * 5), 0); }
+      /* el guardián del corral: de pie, sigue al pasajero con el cuerpo, da dos pisotones y ruge por encima de la empalizada */
+      trex(d, t) { const g = d.cr.gira, resp = Math.sin(t * .85), k = d.despierta || 0, b = d.boca || 0, pis = Math.sin(t * 2.4) * k * (1 - b);
+        d.G.rotation.y += ((d.rum || 0) - d.G.rotation.y) * .06; d.cr.H.pecho.scale.set(1 + .025 * resp, 1 + .03 * resp, 1);
+        g('raiz', -.05 * k - .16 * b, .05 * Math.sin(t * .5), .03 * pis); g('pecho', .02 * resp - .1 * b, 0, 0);
+        g('cuello', .1 * k + .32 * b + .02 * resp, .1 * Math.sin(t * .45) * (1 - b), 0); g('cabeza', .06 * k + .3 * b, .1 * Math.sin(t * .6) * (1 - b) + .09 * Math.sin(t * 11) * b, .07 * Math.sin(t * 9) * b);
+        g('mandibula', -(.05 + .05 * Math.max(0, resp)) - .7 * b, 0, 0); g('brazoL', .25 * Math.sin(t * 3.1) * (.3 + b), 0, 0); g('brazoR', .25 * Math.sin(t * 3.1 + 1.6) * (.3 + b), 0, 0);
+        g('pata1L', .14 * Math.max(0, pis), 0, 0); g('pata2L', -.2 * Math.max(0, pis), 0, 0); g('pata1R', .14 * Math.max(0, -pis), 0, 0); g('pata2R', -.2 * Math.max(0, -pis), 0, 0);
+        g('cola1', .05 * b, .1 * Math.sin(t * .7), 0); g('cola2', .06 * b, .14 * Math.sin(t * .7 - .7), 0); g('cola3', 0, .18 * Math.sin(t * .7 - 1.4) + .1 * b * Math.sin(t * 6), 0); g('cola4', 0, .22 * Math.sin(t * .7 - 2.1) + .2 * b * Math.sin(t * 6 - .8), 0); }
     };
 
     /* ================= el reparto ================= */
@@ -85,13 +90,11 @@
       pon('trike', 31, -61, .6, .88, 'pace', { mira: 1 }),
       pon('anky', 78, -48.5, Math.PI + .2, 1, 'bebe', {}),
       pon('anky', 90, -50.5, Math.PI - .35, .9, 'bebe', {}),
-      pon('trex', LUG.trex[0] + .5, LUG.trex[1] + 3.2, Math.PI / 2 + .25, 1, 'duerme', {})
+      pon('trex', LUG.trex[0] + .5, LUG.trex[1] - 1, -.9, 1, 'guarda', { rum: -.9 })
     ]); if (fin) return { avanza() {}, quita() {} };
     animales.forEach(d => { d.raizY = d.cr.H.raiz.position.y; });
     const TREX = lista[10];
     /* «Zzz» del dormilón */
-    const zeta = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const x = cv.getContext('2d'); x.font = '900 104px Arial Black, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 12; x.strokeStyle = '#27466b'; x.strokeText('Z', 64, 68); x.fillStyle = '#ffffff'; x.fillText('Z', 64, 68);
-      const tx = new T.CanvasTexture(cv); tx.encoding = T.sRGBEncoding; c.tira.push(tx); const L = []; for (let i = 0; i < 3; i++) { const m = new T.SpriteMaterial({ map: tx, transparent: true, depthWrite: false, fog: false, color: 0xbfd8ee }); c.tira.push(m); const s = new T.Sprite(m); W.add(s); L.push(s); } return L; })();
 
     /* ================= el Pteranodon que te lleva ================= */
     const MG = new T.Group(); C.add(MG); const MP = V3(-.27, -1.38, -.2); MG.position.copy(MP);
@@ -154,9 +157,9 @@
       const gesto = n => { if (MV && MV.gesto) try { MV.gesto(n); } catch (e) {} }, grita = (v) => { vuelo.grito = .5; if (SN) SN.graznido(v || 1, 0); };
       /* --- los animales --- */
       for (let i = 0; i < animales.length; i++) { const d = animales[i], lejos = Math.hypot(d.x - pos.x, d.z - pos.z), ve = lejos < (QK < 1 ? 215 : 300); if (d.G.visible !== ve) d.G.visible = ve; { const vs = ve && lejos < 170 * QK + 30; if (d.som.m.visible !== vs) d.som.m.visible = vs; } if (!ve) continue; { const lo = !!d.crB && lejos > (d.lo ? 62 : 70) * d.esc / 2.2 * QK; if (lo !== d.lo) { d.lo = lo; d.crA.o.visible = !lo; d.crB.o.visible = lo; d.cr = lo ? d.crB : d.crA; } } GESTO[d.tipo](d, t, dt, tt); if (d.anda || Math.abs(est.tarde - d.solK) > .03) { d.solK = est.tarde; sombraPon(d.som, d.x, d.z, d.rad, d.alt); } }
-      if (TREX) { const cerca = ss(R.sOut + 24, R.sOut + 52, s) * (1 - ss(R.sOut + 86, R.sOut + 104, s)); TREX.despierta = cerca; TREX.boca = ss(R.sOut + 44, R.sOut + 56, s) * (1 - ss(R.sOut + 70, R.sOut + 84, s));
-        const hd = TREX.cr.H.cabeza.getWorldPosition(v1); W.worldToLocal(hd); zeta.forEach((z, i) => { const u = (t * .32 + i / 3) % 1; z.position.set(hd.x + .6 * Math.sin(u * 5 + i), hd.y + 1.2 + u * 4.2, hd.z + .5 * Math.cos(u * 4)); z.scale.setScalar(.5 + u * 1.1); z.material.opacity = Math.sin(Math.PI * u) * (1 - cerca) * .95; z.visible = z.material.opacity > .02; });
-        if (SN && vivo) { tRon -= dt; const dT = Math.hypot(TREX.x - pos.x, TREX.z - pos.z); if (tRon <= 0 && dT < 90 && cerca < .3) { tRon = 3.7; SN.ronquido(cl(1.3 - dT / 80, .15, 1), -.5); } if (TREX.boca > .5) una('rugido', () => { SN.rugido(1, -.5); gesto('sorpresa'); }); } }
+      if (TREX) { const cerca = ss(R.sOut + 6, R.sOut + 30, s) * (1 - ss(R.sOut + 96, R.sOut + 116, s)); TREX.despierta = cerca; TREX.boca = ss(R.sOut + 34, R.sOut + 46, s) * (1 - ss(R.sOut + 72, R.sOut + 86, s));
+        if (cerca > .02) TREX.rum = cl(Math.atan2(-(pos.x - TREX.x), -(pos.z - TREX.z)), -1.25, 1.25);
+        if (SN && vivo && TREX.boca > .5) una('rugido', () => { SN.rugido(1, -.5); gesto('sorpresa'); }); }
       /* --- la bandada --- */
       for (let i = 0; i < BAN.length; i++) { const b = BAN[i], w = peso(s, i); b.f += dt * b.w * (.8 + .3 * Math.sin(t * .23 + i));
         if (w > .002 && cueva < .5) { const u = 1 - w; R.en(Math.min(LARGO - 1, s + b.ds + 70 * u + 2.5 * Math.sin(t * .31 + i)), b.lat + b.lado * 42 * u + 1.2 * Math.sin(t * .43 + i * 2), b.alt + 36 * u + .9 * Math.sin(t * .52 + i * 1.3), b.q); }
