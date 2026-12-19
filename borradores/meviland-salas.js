@@ -1272,7 +1272,7 @@ SALAS.sopa = { dur: [60, 55, 50], crea(ctx) {
   reparte(); pinta();   /* v53.78 · la palabra que hay que formar se ve desde el primer momento */
   return {
     empieza() { pinta(); }, previa(dt) { this.paso(dt || .016, 0); },
-    paso(dt, tt) { const q = quiere(); L.forEach(o => { o.a += WR[o.n] * dt * ctx.vel; o.salto = Math.max(0, o.salto - dt); const p = new T.Vector3(Math.cos(o.a) * o.r, 2.0 + Math.sin(tt * 2 + o.f) * .03 + Math.sin(o.salto * Math.PI) * .2 * (1 - o.n * .45) /* v53.80 · salto corto: con .8 la letra del anillo de fuera se veía sobre la pared de la olla */, -4.9 + Math.sin(o.a) * o.r * .76); o.m.position.copy(p); o.m.lookAt(MU.cp); if (Math.random() < dt * .08) o.salto = 1; }); },
+    paso(dt, tt) { const q = quiere(); L.forEach(o => { o.a += WR[o.n] * dt * ctx.vel; o.salto = Math.max(0, o.salto - dt); const p = new T.Vector3(Math.cos(o.a) * o.r, 2.27 + Math.sin(tt * 2 + o.f) * .03 + Math.sin(o.salto * Math.PI) * .2 * (1 - o.n * .45) /* v53.80 · salto corto: con .8 la letra del anillo de fuera se veía sobre la pared de la olla */, -4.9 + Math.sin(o.a) * o.r * .76); o.m.position.copy(p); o.m.lookAt(MU.cp); if (Math.random() < dt * .08) o.salto = 1; }); },
     toca(h) { const m = h && deQuien(h.object, 'letra'); if (!m) return; const p = m.position.clone();
       if (m.userData.letra === quiere()) { li++; fx('pop'); ctx.bien(p, 60); g.remove(m); ctx.quita(m); L.splice(L.findIndex(o => o.m === m), 1); if (li >= pal[wi].length) { wi++; li = 0; fx('nivel'); grito(pal[wi - 1], 1100); anim(() => {}); reparte(); } pinta(); }
       else { ctx.mal(p); const o = L.find(o => o.m === m); if (o) o.salto = 1; } },
@@ -1523,7 +1523,7 @@ function final() {
           const pie = cil(14, 16, 4, mat('#7a3f1c', { roughness: .5 }), 64); pie.position.set(0, -2, -2); g.add(pie); const aro = new T.Mesh(new T.TorusGeometry(14.2, .4, 10, 64), mat('#ffd23f', { metalness: .9, roughness: .2 })); aro.rotation.x = Math.PI / 2; aro.position.set(0, 0, -2); g.add(aro);
           let tb = 0; anim((dt, tt) => { tb += dt; if (tb > 3 && nieve.length < (LITE ? 120 : 320)) for (let i = 0; i < 4; i++) { const s = new T.Sprite(new T.SpriteMaterial({ map: TEX.chispa, color: '#ffffff', transparent: true, depthWrite: false })); const z = rnd(.06, .16); s.scale.set(z, z, 1); s.position.set(rnd(-12, 12), rnd(8, 15), rnd(-14, 10)); g.add(s); nieve.push({ s, v: rnd(.4, .9), f: rnd(0, 6) }); }
             nieve.forEach(n => { n.s.position.y -= n.v * dt; n.s.position.x += Math.sin(tt + n.f) * dt * .3; if (n.s.position.y < 0) n.s.position.y = 14; });
-            esf.material.opacity = clamp((tb - 6) * .05, 0, .16); });
+            esf.material.opacity = clamp((tb - 6) * .05, 0, .24); });
           setTimeout(() => { if (J.fase === 'final') viaje(new T.Vector3(0, 14, 44), new T.Vector3(0, 2, -2), 7, () => {}); }, (BOT || DEMO) ? 100 : 6500);
         } }
     }

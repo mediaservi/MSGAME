@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.82
+- MEVILAND · sexta tanda de pulido (sigue en curso): las fichas de la Sopa de Letras ya no se hunden en el caldo (se veían cortadas por la mitad); la pantalla final deja ver la escena (la bola de nieve con sus fuegos ya no queda tapada por un velo casi opaco).
+
 ## v53.81
 - MEVILAND · quinta tanda de pulido (sigue en curso): Biblioteca convertida en sala de torre cerrada con estanterías altas, tapices y lámpara de velas; Río de Chocolate con brillo líquido y caramelos en tres carriles que ya no se cruzan; Cueva de Cristales con prismas tallados, roca con relieve, estalagmitas y guijarros; castillo de la plaza con cornisas, zócalo y almenas biseladas, y fuente con chorros; feria de las salas con valla de lona, casetas y carpas; guirnaldas y fuegos en la Montaña (antes no llegaban a encenderse); estrella pequeña en el capó del coche; estrellas que encogen al pasar junto a la cámara; reyes visibles en el palco; ficha de color junto a la barra de progreso y Mevi entera en la Lavadora. Pendiente: arte de la sopa y de los finales, y comprobación en móvil vertical, gafas y mando.
 
