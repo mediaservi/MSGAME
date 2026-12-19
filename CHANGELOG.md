@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.75
+- WILD WATERS (BETA) · tanda de la lista de Josep del 17-12: quitado el «doble halo» de proa (cintas en V y media luna de espuma), estela de espuma más estrecha; lo sembrado se funde con la bruma en el borde del alcance (sin «crecer» delante de los ojos); nenúfares se apartan 4 veces menos; guacamayos que graznan al pasar y gaviotas en la bahía; cañonazo más fuerte; chapuzón de la gran caída sincronizado con el golpe de proa; músicas de tensión en la subida y en la caída; piratas más pequeños; mapa del andén sin travesaños que lo cortan, con pies propios; cauce de vuelta excavado desde el túnel (el agua ya no flota sobre la hierba). Reglas WW-53 a WW-60.
+
 ## v53.74
 - OnRide (BETA) · modo gafas común (`?q=gafas` / XR real, módulo onride-gafas.js): presupuesto 150 llamadas / 500 k tri en los 6 viajes salvo MEVI SKY (estación, parcial); estación y encargado completos, pies asentados. Escritorio sin cambios.
 

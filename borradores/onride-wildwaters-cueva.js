@@ -347,7 +347,7 @@ window.ORWILD_CUEVA = function (c, X) {
     /* duelo: A (sable, pañuelo azul) y B (tricornio, parche); ciclo de 12 s sincronizado con el paso de la barca */
     const U = MU.duelo, LZ = .8, YD = Math.atan2(.7, 1.6);   /* v53.3 · P5: la barca llega por el lado +x y los ve en un ángulo de 30-70° respecto al tablado: la víctima (B) va delante, junto a la vía, y el espadachín (A) 1,6 m más atrás y al otro lado; la línea que los une queda siempre cruzada a la visual */
     /* v53.19 · P10 · a escala legible (1,2 → 1,6), con tricornio grande de color (granate con galón y negro con galón: se recortan sobre la roca) y capa */
-    const ESD = 1.6, dA = esqueleto('Skeleton_Minion', ESD, 0), dB = esqueleto('Skeleton_Minion', ESD, 1);
+    const ESD = 1.3,   /* v53.75 · Josep 17-12: piratas demasiado grandes (1,6 → 1,3; guardias 1,3-1,4 → 1,05-1,1) */  dA = esqueleto('Skeleton_Minion', ESD, 0), dB = esqueleto('Skeleton_Minion', ESD, 1);
     daCabeza(dA, sube(tricornio(0x6e1c24), .3).concat(parche()), .42, 1.25); daCabeza(dB, sube(tricornio(0x1d1a26), .28).concat([P(esf(.17, 1, 1, .35, 8), 0x0a0a0c, -.16, 0, .35)]), .42, 1.25);
     daCapa(dA, 0x8e1d1d, 1); daCapa(dB, 0x23345e, 1);
     daSable(dA); daSable(dB); prepara(dA); prepara(dB);
@@ -369,10 +369,10 @@ window.ORWILD_CUEVA = function (c, X) {
     /* v53.19 · P10 · esqueletos de guardia de los puestos nuevos: el de la horca de pie con sable y tricornio, el artillero de la avanzada, y en el fondo uno sentado y otro que se burla de la barca */
     DBG.clips = Object.keys(clipsP);
     const guarda = (nom, lx, lz, ly, ry, esc, vari, seg, cab, off) => { const A = esqueleto('Skeleton_Minion', esc, vari); if (cab) daCabeza(A, cab, .42, 1.2); prepara(A); A.seg = seg; A.P = 12; A.sin = 1; A.off = off || 0; pon(A, MU[nom], lx, lz, ly || 0, ry || 0, 40); return A; };
-    { const A = guarda('horca', -.3, .5, 0, .35, 1.4, 0, [[0, 'Idle_B', { l: 1, v: .7 }], [6, 'Taunt', { l: 1, v: .8 }], [8.5, 'Idle_B', { l: 1, v: .7 }]], sube(tricornio(0x3a2416), .3), .4); daSable(A); daCapa(A, 0x5a1414, .95); }
-    guarda('avanzada', .0, .1, 0, -.6, 1.35, 2, [[0, 'Idle', { l: 1 }], [3, 'Cheer', { l: 1, v: .8 }], [5.5, 'Idle', { l: 1 }]], sube(panuelo(ROJO), .32).concat(parche()), 2.1);
-    guarda('guardia2', 1.4, -1.0, .85, Math.PI * .85, 1.3, 1, [[0, 'Sit_Chair_Idle', { l: 1 }]], sube(panuelo(AZUL), .32), 0);
-    { const A = guarda('guardia2', -.4, .5, 0, .2, 1.4, 0, [[0, 'Taunt', { l: 1, v: .9 }], [4, 'Idle_B', { l: 1 }], [7, 'Cheer', { l: 1 }], [9.5, 'Idle_B', { l: 1 }]], sube(tricornio(0x1d1a26), .28), 3.3); daSable(A); }
+    { const A = guarda('horca', -.3, .5, 0, .35, 1.1, 0, [[0, 'Idle_B', { l: 1, v: .7 }], [6, 'Taunt', { l: 1, v: .8 }], [8.5, 'Idle_B', { l: 1, v: .7 }]], sube(tricornio(0x3a2416), .3), .4); daSable(A); daCapa(A, 0x5a1414, .95); }
+    guarda('avanzada', .0, .1, 0, -.6, 1.08, 2, [[0, 'Idle', { l: 1 }], [3, 'Cheer', { l: 1, v: .8 }], [5.5, 'Idle', { l: 1 }]], sube(panuelo(ROJO), .32).concat(parche()), 2.1);
+    guarda('guardia2', 1.4, -1.0, .85, Math.PI * .85, 1.05, 1, [[0, 'Sit_Chair_Idle', { l: 1 }]], sube(panuelo(AZUL), .32), 0);
+    { const A = guarda('guardia2', -.4, .5, 0, .2, 1.1, 0, [[0, 'Taunt', { l: 1, v: .9 }], [4, 'Idle_B', { l: 1 }], [7, 'Cheer', { l: 1 }], [9.5, 'Idle_B', { l: 1 }]], sube(tricornio(0x1d1a26), .28), 3.3); daSable(A); }
 
     /* el capitán: el herrero con otra pintura (casaca roja y camisa de rayas, barba y pelo negros), sombrero de tres picos, parche y sable; sentado en su trono */
     if (HG) { const H = T.SkeletonUtils.clone(HG.scene), G = new T.Group(); let sm = null; H.traverse(o => { if (o.isSkinnedMesh) sm = o; });

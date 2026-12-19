@@ -190,6 +190,55 @@
    "dur": 6.873,
    "en": -3,
    "vol": 0.5
+  },
+  {
+   "f": "fx-gaviotas.m4a",
+   "dur": 3.85,
+   "en": 134,
+   "vol": 0.45,
+   "o": "gaviotas de la bahía (clip de CYBERTRIP); v53.75"
+  },
+  {
+   "f": "fx-gaviotas.m4a",
+   "dur": 3.85,
+   "en": 141,
+   "vol": 0.45,
+   "o": "gaviotas de la bahía (clip de CYBERTRIP); v53.75"
+  },
+  {
+   "f": "fx-gaviotas.m4a",
+   "dur": 3.85,
+   "en": 148,
+   "vol": 0.45,
+   "o": "gaviotas de la bahía (clip de CYBERTRIP); v53.75"
+  },
+  {
+   "f": "fx-gaviotas.m4a",
+   "dur": 3.85,
+   "en": 156,
+   "vol": 0.45,
+   "o": "gaviotas de la bahía (clip de CYBERTRIP); v53.75"
+  },
+  {
+   "f": "fx-gaviotas.m4a",
+   "dur": 3.85,
+   "en": 163,
+   "vol": 0.45,
+   "o": "gaviotas de la bahía (clip de CYBERTRIP); v53.75"
+  },
+  {
+   "f": "fx-subida.m4a",
+   "dur": 26.0,
+   "en": 62.0,
+   "vol": 0.5,
+   "o": "v53.75 · tensión creciente durante la subida por la cadena (cadena 61,7 s → cima 88,3 s)"
+  },
+  {
+   "f": "fx-bajada.m4a",
+   "dur": 8.0,
+   "en": 123.0,
+   "vol": 0.7,
+   "o": "v53.75 · vuelo y golpe de la gran caída: el estampido cae en el chapuzón (128,6 s)"
   }
  ],
  "creditos": "Pixabay (licencia de contenido de Pixabay)",
