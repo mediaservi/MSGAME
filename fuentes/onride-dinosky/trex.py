@@ -14,7 +14,7 @@ D.ell((0, 1.72, -.5), (.6, .66, .75), hueso='pecho', k=.22)
 D.ell((0, 1.5, -.2), (.5, .45, .9), hueso='raiz', k=.2)                       # panza
 D.cap((0, 1.95, -1.0), (0, 2.28, -1.6), .46, .4, hueso='cuello', k=.2)
 # cabeza grande y cuadrada
-D.ell((0, 2.4, -1.9), (.43, .42, .52), hueso='cabeza', k=.14)
+D.ell((0, 2.4, -1.9), (.39, .38, .5), hueso='cabeza', k=.14)
 D.ell((0, 2.36, -2.5), (.34, .3, .52), hueso='cabeza', k=.14)
 D.ell((0, 2.3, -2.9), (.28, .22, .2), hueso='cabeza', k=.1)                   # morro
 D.ell((0, 2.02, -2.3), (.31, .14, .66), hueso='mandibula', k=.05)
@@ -25,19 +25,19 @@ for sx in (1, -1):
     D.ell((sx * .16, 2.5, -2.92), (.045, .03, .05), hueso='cabeza', tag='hoyo', k=.015, op='sub')
     for i in range(7):
         z = -2.2 - i * .12; x = sx * (.33 - i * .018 - max(0, i - 4) * .03)
-        D.cap((x, 2.2, z), (x * 1.02, 2.04 + (i % 2) * .025, z), .042, .01, hueso='cabeza', tag='diente', k=.006)
+        D.cap((x, 2.2, z), (x * 1.02, 2.07 + (i % 2) * .03, z), .03, .004, hueso='cabeza', tag='diente', k=.006)
     for i in range(6):
         z = -2.14 - i * .12; x = sx * (.27 - i * .017 - max(0, i - 3) * .03)
-        D.cap((x, 2.1, z), (x, 2.22 - (i % 2) * .02, z), .034, .009, hueso='mandibula', tag='diente', k=.006)
+        D.cap((x, 2.1, z), (x, 2.2 - (i % 2) * .02, z), .026, .004, hueso='mandibula', tag='diente', k=.006)
 # bracitos
 D.cap((.4, 1.55, -1.05), (.46, 1.3, -1.28), .095, .065, hueso='brazo', k=.06, par=True)
 D.cap((.46, 1.3, -1.28), (.44, 1.2, -1.5), .06, .045, hueso='brazo', k=.04, par=True)
 for dx in (-.035, .035):
     D.cap((.44 + dx, 1.2, -1.5), (.44 + dx * 1.8, 1.1, -1.6), .028, .008, hueso='brazo', tag='garra', k=.01, par=True)
 # patas de ave gigante
-D.ell((.5, 1.5, .25), (.32, .64, .52), rot([1, 0, 0], .35), hueso='pata1', k=.14, par=True)
-D.cap((.52, 1.05, -.02), (.52, .5, .45), .21, .13, hueso='pata2', k=.1, par=True)
-D.cap((.52, .5, .45), (.52, .16, .2), .125, .12, hueso='pata3', k=.06, par=True)
+D.ell((.5, 1.5, .25), (.38, .7, .6), rot([1, 0, 0], .35), hueso='pata1', k=.14, par=True)
+D.cap((.52, 1.05, -.02), (.52, .5, .45), .27, .17, hueso='pata2', k=.1, par=True)
+D.cap((.52, .5, .45), (.52, .16, .2), .16, .15, hueso='pata3', k=.06, par=True)
 D.ell((.52, .1, -.02), (.2, .1, .36), hueso='pata3', k=.07, par=True)
 for dx in (-.13, 0, .13):
     D.cap((.52 + dx, .09, -.28), (.52 + dx * 1.5, .04, -.5 + abs(dx) * .5), .055, .012, hueso='pata3', tag='garra', k=.012, par=True)
@@ -48,9 +48,9 @@ for i in range(4):
 
 def pinta(c):
     P, N = c.P, c.N; n = len(P)
-    col, pz = piel(c, '#9a62b4', '#5e3a86', '#f3e2cc', s=11, f_man=1.3, corte=(.42, .6), tam=.06)
+    col, pz = piel(c, '#8f7a3e', '#4d4a26', '#ecdcae', s=11, f_man=1.3, corte=(.42, .6), tam=.06)
     fr = sstep(.5, .9, np.sin(P[:, 2] * 4.4 + np.abs(P[:, 0]) * 2.2 + fbm(P, 1.2, 2, 8) * 3) * .5 + .5) * sstep(.15, .7, N[:, 1]) * (1 - pz)
-    col = mix(col, rgb('#4a2c74'), fr * .55)
+    col = mix(col, rgb('#3b3520'), fr * .7)
     rug = np.full(n, .68); met = np.zeros(n)
     col, rug, met, _ = pon(c, col, rug, met, 'garra', rgb('#3c2f3a'), .4)
     # interior de la boca rosado

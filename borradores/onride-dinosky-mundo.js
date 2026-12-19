@@ -228,6 +228,12 @@ void main(){vec3 n=normalize(vN);vec3 c;
       const pr = (bosque > .43 ? .34 : bosque > .38 ? .2 : .03) + (s > 1 ? .2 : 0); if (rnd() > pr) continue; const e = rr(2.2, 5.2); if (!libre(x, z, e, 5)) continue; const v = TONO[Math.floor(rnd() * TONO.length)], k = rr(.8, 1.2);
       const ry = rr(0, TAU), ey = e * rr(.7, 1.05); if (s > 1.25) continue;   /* en las laderas de roca no hay arbustos: quedaban colgando */
       pon(eArbu, x, h - e * (.1 + s * .09), z, e, ry, [v[0] * k, v[1] * k, v[2] * k], 0, 0, ey); c.sombra(x + SOLX * e * .3, z + SOLZ * e * .3, e * .7, .4); nArbu++; }
+    /* el cañón de la salida de la gruta: matas, helechos y piedras al pie de las paredes (antes era un pasillo de tierra pelada) */
+    c.vestirCanon = () => { for (let k = 0; k < 2; k++) { const a = c.CAN[k], b = c.CAN[k + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L, nz = (b[0] - a[0]) / L;
+        for (let d = 0; d < L; d += 2.2) for (let lado = -1; lado <= 1; lado += 2) { const u = d + rr(-1, 1), w = lado * rr(9, 14.5), x = mz(a[0], b[0], u / L) + nx * w, z = mz(a[1], b[1], u / L) + nz * w; if (Math.abs(x - LUG.trex[0]) < 23 && z > 164) continue; if (enClaro(x, z)) continue; const h = alto(x, z), sl = pend(x, z, h), t = rnd();
+          if (t < .34) { if (sl < 1.5 && libre(x, z, 3, 5.5)) { const e = rr(1.4, 2.6), v = TONO[Math.floor(rnd() * TONO.length)], kk = rr(.85, 1.2); pon(eArbu, x, h - e * (.1 + sl * .09), z, e, rr(0, TAU), [v[0] * kk, v[1] * kk, v[2] * kk], 0, 0, e * rr(.75, 1.05)); c.sombra(x, z, e * .7, .4); } }
+          else if (t < .62) { if (libre(x, z, 1.5, 4)) ponPlanta(x, z); }
+          else if (t < .78) ponRoca(x, z, rr(.6, 1.5)); } } };
     /* palmeras junto al agua y alrededor de la estación */
     const ponPalma = (x, z, prob) => { if (enClaro(x, z)) return; const h = alto(x, z); if (h < NIVEL + .35 || h > 7 && prob < 2) return; if (rnd() > prob) return; if (pend(x, z, h) > 2.2) return; const e = rr(.85, 1.3); if (!libre(x, z, 12.5 * e, 11)) return; const k = rr(.85, 1.15); pon(palma[Math.floor(rnd() * 2)], x, h, z, e, rr(0, TAU), [k, k, k], rr(-.07, .07), rr(-.07, .07)); c.sombra(x, z, 4.5 * e, .22); nPal++; };
     for (let gx = -80; gx <= 165; gx += 7) for (let gz = -60; gz <= 125; gz += 7) { const x = gx + rr(-3, 3), z = gz + rr(-3, 3), d = c.rio(x, z); if (d > 1.2 && d < 17) ponPalma(x, z, .34 * ss(17, 4, d) + .08); }
@@ -239,6 +245,7 @@ void main(){vec3 n=normalize(vN);vec3 c;
     [[LUG.arbol, 9, 30, 70], [LUG.trex, 12, 22, 46], [LUG.est, 14, 24, 40], [[140, -25], 13, 26, 46], [LUG.lago, 25, 36, 50]].forEach(([o, r0, r1, n]) => { for (let i = 0; i < n; i++) { const a = rr(0, TAU), d = rr(r0, r1); ponPlanta(o[0] + Math.cos(a) * d, o[1] + Math.sin(a) * d); } });
     /* rocas: al pie de los farallones, en las orillas y en el cañón */
     const ponRoca = (x, z, e, hundida) => { if (enClaro(x, z)) return; const h = Math.min(alto(x, z), alto(x + 1.3, z), alto(x - 1.3, z), alto(x, z + 1.3), alto(x, z - 1.3)); if (pend(x, z, alto(x, z)) > 1.5 || !libre(x, z, 1.2 * e, 6 + e)) return; const k = rr(.8, 1.15); pon(eRoca[Math.floor(rnd() * 2)], x, h - e * (hundida === undefined ? .4 : hundida + .12), z, e, rr(0, TAU), [k, k * rr(.95, 1.02), k * rr(.9, 1)], rr(-.3, .3), rr(-.3, .3), e * rr(.7, 1.1)); c.sombra(x, z, 1.6 * e, .3); nRoc++; };
+    c.vestirCanon();
     for (let gx = -250; gx <= 250; gx += 9) for (let gz = -250; gz <= 250; gz += 9) { const x = gx + rr(-4, 4), z = gz + rr(-4, 4), h = alto(x, z); if (h < NIVEL + .2 || Math.hypot(x - LUG.est[0], z - LUG.est[1]) < 20) continue; const s = pend(x, z, h), dr = c.rio(x, z), dc = dCanon(x, z);
       if (s > .9 && s < 2.4 && h < 34 && rnd() < .2) ponRoca(x, z, rr(1.6, 4.2), .3); else if (dr > .5 && dr < 5 && rnd() < .16) ponRoca(x, z, rr(.7, 1.9), .35); else if (dc > 7 && dc < 15 && rnd() < .5) ponRoca(x, z, rr(1.2, 3.4)); else if (s < 1 && rnd() < .012 && dRuta(x, z) < 90) ponRoca(x, z, rr(1, 2.6), .4); }
 

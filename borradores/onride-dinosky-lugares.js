@@ -35,7 +35,7 @@ void main(){float r=length(vQ);if(r>1.)discard;float f=1.-r,a;vec3 col=vK.rgb;
       return { m: me, pon(x, y, z, vx, vy, vz, vida, s0, s1, col, a, vaiven, tipo) { if (k >= n) return; aO.set([x, y, z, rnd()], k * 4); aV.set([vx, vy, vz, vida], k * 4); aS.set([s0, s1, vaiven || 0, tipo || 0], k * 4); aK.set([col[0], col[1], col[2], a], k * 4); k++; },
         fin() { g.instanceCount = k; [['aO', aO], ['aV', aV], ['aS', aS], ['aK', aK]].forEach(([nm, ar]) => g.setAttribute(nm, new T.InstancedBufferAttribute(ar, 4))); return this; } }; }
     c.fx = { particulas };
-    const bruma = particulas(420), humo = particulas(110, { orden: 5 }), chispas = particulas(420, { aditivo: true }), brasas = particulas(140, { aditivo: true, g: [0, -7, 0] }), chorro = particulas(90, { g: [0, -7.5, 0] });
+    const bruma = particulas(420), humo = particulas(170, { orden: 5 }), chispas = particulas(420, { aditivo: true }), brasas = particulas(300, { aditivo: true, g: [0, -7, 0] }), chorro = particulas(90, { g: [0, -7.5, 0] });
 
     /* cajas orientadas (tablones, vigas) con uv a lo largo de la veta */
     function caja(A, cx, cy, cz, hx, hy, hz, ux, uz, tono) { const b0 = A.pos.length / 3, uy = V3(0, 1, 0), ej = [ux, uy, uz], h = [hx, hy, hz], largo = hx >= hz ? 0 : 2, otro = 2 - largo, tn = tono || 1, loc = [0, 0, 0];
@@ -128,14 +128,18 @@ void main(){float r=length(vQ);if(r>1.)discard;float f=1.-r,a;vec3 col=vK.rgb;
       /* el lago del cráter */
       { const b0 = A.pos.length / 3, N = 26; A.pos.push(vx, yC + 2.2, vz); A.uv.push(0, 0); A.col.push(0, 1, 0); for (let i = 0; i <= N; i++) { const a = i / N * TAU; A.pos.push(vx + Math.cos(a) * 21, yC + 2.2, vz + Math.sin(a) * 21); A.uv.push(0, 21); A.col.push(0, 1, 0); if (i) A.idx.push(b0, b0 + i + 1, b0 + i); } }
       const mL = M.mat({}, `void main(){float fl=vU.y*.11-uT*.2;float n=dsF(vec2(vU.x*1.5+vK.g*vP.x*.1,fl+vK.g*vP.z*.1)),n2=dsF(vec2(vU.x*4.+7.,vU.y*.4-uT*.55)+vK.g*vP.xz*.3);
- float calor=n*.62+n2*.38+(1.-abs(vU.x))*.2-vK.r*.2+vK.g*.1;float vivo=smoothstep(.47,.6,calor);
- vec3 costra=vec3(.05,.035,.035)*(uSolC*.3+uCieloC);vec3 lava=mix(vec3(1.5,.16,.01),vec3(3.6,1.7,.28),smoothstep(.5,.85,calor));
- vec3 c=mix(costra,lava,vivo);float a=smoothstep(.95,.5,abs(vU.x)+(n2-.5)*.4)*smoothstep(0.,.04,vK.r+vK.g)*smoothstep(1.,.9,vK.r);
+ float bx=abs(vU.x);float calor=n*.62+n2*.38+(1.-bx*bx*2.1)*.3-vK.r*.2+vK.g*.1;float vivo=smoothstep(.47,.56,calor);
+ vec3 costra=vec3(.075,.05,.045)*(.55+.9*dsF(vU*vec2(5.,.9)+3.))*(uSolC*.3+uCieloC)+vec3(.9,.16,.02)*smoothstep(.36,.47,calor)*.5;vec3 lava=mix(vec3(1.5,.16,.01),vec3(3.6,1.7,.28),smoothstep(.5,.85,calor));
+ vec3 c=mix(costra,lava,vivo);float a=smoothstep(1.,.8,bx+(n2-.5)*.3)*smoothstep(0.,.04,vK.r+vK.g)*smoothstep(1.,.9,vK.r);
  gl_FragColor=vec4(dsSal(mix(dsNiebla(c,vP),c,vivo*.5)),a);}`, { color: true, lado: T.DoubleSide }); mL.transparent = true; mL.depthWrite = false; mL.polygonOffset = true; mL.polygonOffsetFactor = -2; mL.polygonOffsetUnits = -2; malla(geo(A), mL, 1);
       /* resplandor del cráter y de las coladas, brasas que saltan */
       chispas.pon(vx, yC + 12, vz, 0, 0, 0, 7, 62, 62, [1.9, .55, .08], .5, 0, 2);
       [C1, C2, C3, C4].forEach(pts => { for (let i = 4; i < pts.length; i += 5) { const q = pts[i]; chispas.pon(q[0], alto(q[0], q[1]) + 1.2, q[1], 0, 0, 0, 5, 9 + rnd() * 4, 9, [1.7, .42, .05], .2, 0, 2); if (i % 2) for (let k = 0; k < 2; k++) chispas.pon(q[0] + rr(-2, 2), alto(q[0], q[1]) + .4, q[1] + rr(-2, 2), rr(-.5, .5), rr(1.2, 3.2), rr(-.5, .5), rr(2.5, 5), rr(.2, .34), .05, [3, 1.1, .2], 1, .7, 1); } });
       for (let i = 0; i < 90; i++) { const a = rr(0, TAU), d = rr(0, 16); brasas.pon(vx + Math.cos(a) * d, yC + 4, vz + Math.sin(a) * d, rr(-5, 5), rr(15, 27), rr(-5, 5), rr(3, 5), rr(.6, 1.1), .25, [3.2, 1.2, .2], 1, 0, 1); }
+      /* la erupción: surtidor de lava que sube en chorro y cae en bombas, con columna de ceniza oscura */
+      for (let i = 0; i < 110; i++) { const a = rr(0, TAU), d = rr(0, 7), sp = rr(3, 13); brasas.pon(vx + Math.cos(a) * d, yC + 5, vz + Math.sin(a) * d, Math.cos(a) * sp, rr(30, 52), Math.sin(a) * sp, rr(5.5, 8), rr(3, 6), 1.2, [1.25, rr(.2, .38), .02], .85, 0, 1); }
+      for (let i = 0; i < 26; i++) { const a = rr(0, TAU), d = rr(0, 6); chispas.pon(vx + Math.cos(a) * d, yC + rr(8, 30), vz + Math.sin(a) * d, 0, rr(6, 14), 0, rr(2, 3.5), rr(12, 20), rr(22, 34), [2.2, .5, .06], .4, 2, 1); }
+      for (let i = 0; i < 46; i++) { const a = rr(0, TAU), d = rr(0, 9), g = rr(.16, .3); humo.pon(vx + Math.cos(a) * d, yC + rr(6, 14), vz + Math.sin(a) * d, rr(1.8, 3.2), rr(11, 16), rr(-1.8, -.8), rr(16, 22), rr(10, 15), rr(42, 60), [g * 1.15, g, g * .95], rr(.6, .8), 3, 0); }
       /* el penacho: se lo lleva el viento del valle */
       for (let i = 0; i < 64; i++) { const a = rr(0, TAU), d = rr(0, 13), g = rr(.5, .7); humo.pon(vx + Math.cos(a) * d, yC + rr(4, 10), vz + Math.sin(a) * d, rr(2.6, 4.2), rr(6.5, 9.5), rr(-2.4, -1.2), rr(22, 30), rr(13, 19), rr(55, 80), [g, g * .96, g * .93], rr(.5, .72), 3.5, 0); }
       /* géiseres en la ladera, junto al paso del vuelo */
