@@ -9,6 +9,8 @@
    Un solo sombreado propio para todo (sin luces dinámicas de three.js): luz horneada + foco de la vagoneta + niebla con la luz del volumen + curva de cine.
    Sonido 3D (HRTF) con reverberación de cueva, generado en el momento con WebAudio; TRONIK FM baja mientras dura el viaje. */
 (function () {
+  /* v53.81 · los ajustes de depuración (ORVULKAN_DEBUG/YAW) solo valen con ?vdebug=1 en la dirección; desde la consola de un visitante no hacen nada */
+  if (!/[?&]vdebug=1/.test(location.search)) { try { Object.defineProperty(window, 'ORVULKAN_DEBUG', { get() { return false; }, set() {}, configurable: false }); } catch (e) {} }
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
   const VER = '53.80';
@@ -254,7 +256,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
   /* v41.1 · ORMUNDOS.vagoneta(T, { raiz, R, lampara }) → Promise<Group>: la misma vagoneta con materiales normales de three.js (le afectan las luces de la escena).
      userData.ruedas = los cuatro pivotes (girar rotation.x), userData.foco = punto del farol, userData.luz = PointLight si lampara, userData.quita() libera todo. */
   function vagoneta(T, op) { op = op || {}; const raiz = op.raiz || '../', B = raiz + 'packs/onride/volcan/', q = '?v=' + VER, geos = [], texs = [], mts = [];
-    const lib = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+    const lib = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = () => { s.remove(); ok(); }; s.onerror = ko; document.head.appendChild(s); });
     return (async () => { if (!T.GLTFLoader) await lib('lib/gltf.js'); if (!T.KTX2Loader) await lib('lib/ktx2.js?v=' + VER);
       const rP = op.R ? null : new T.WebGLRenderer(), KL = new T.KTX2Loader().setTranscoderPath(raiz + 'lib/basis/').detectSupport(op.R || rP);
       const ktx = n => new Promise((ok, ko) => KL.load(B + 'tex/' + n + '_1.ktx2' + q, tx => { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.anisotropy = 4; tx.encoding = T.sRGBEncoding; tx.needsUpdate = true; texs.push(tx); ok(tx); }, undefined, ko));
@@ -280,7 +282,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
 
     /* ---------- texturas KTX2 (Basis Universal): comprimidas también en la memoria de las gafas ---------- */
     let KL = null;
-    const cargaLib = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+    const cargaLib = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + src; s.onload = () => { s.remove(); ok(); }; s.onerror = ko; document.head.appendChild(s); });
     const ktx = (n, rep) => new Promise((ok, ko) => KL.load(B + 'tex/' + n + '.ktx2' + q, tx => { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.anisotropy = rep === 0 ? 2 : 4; tx.encoding = T.LinearEncoding; tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.needsUpdate = true; texs.push(tx); ok(tx); }, undefined, ko));
     const par = n => Promise.all([ktx(n + '_1'), ktx(n + '_2')]);
     const atrezo = (tp, o) => { o = o || {}; return mat(ATR_V, ATR_F, { t1: { value: tp[0] }, t2: { value: tp[1] }, uTinte: { value: new T.Vector3().fromArray(o.tinte || [1.5, 1.5, 1.5]) }, uMetal: { value: o.metal === undefined ? 0 : o.metal }, uRug: { value: o.rug || 1 }, uRep: { value: new T.Vector2(o.rep || 1, o.rep || 1) }, uEmi: { value: new T.Vector3() }, uGr: { value: new T.Vector2(o.gr ? o.gr[0] : 1, o.gr ? o.gr[1] : 2) } }, Object.assign({}, o.ex || {}, o.largo ? { defines: { LARGO: 1 } } : {})); };
@@ -426,7 +428,7 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
             if (ar === 3) { antM[0] = antM[1] = null; const borde = !ant || aire(Math.min(NS - 1, j + 1)) !== 3; if (!borde && (j % 3)) continue; if (hay.has(i)) { ant = null; continue; }
               const pies = [-1, 1].map(sd => { const a = top.clone().addScaledVector(lat, sd * .95), d = fondo(a, zn), b = a.clone().addScaledVector(up0, -d).addScaledVector(lat, sd * Math.min(2.2, d * .07)); viga(postes, a, b, 1); return [a, b, d]; });
               viga(riost, pies[0][0].clone().addScaledVector(lat, -.3), pies[1][0].clone().addScaledVector(lat, .3), 1.6);
-              const dm = Math.min(pies[0][2], pies[1][2]); for (let y = .5, k = 0; y < dm - 1.2 && k < 5; y += 4.6, k++) { const f = y / pies[0][2], f2 = Math.min(1, (y + 4.2) / pies[1][2]); viga(riost, pies[0][0].clone().lerp(pies[0][1], f), pies[1][0].clone().lerp(pies[1][1], f2)); viga(riost, pies[1][0].clone().lerp(pies[1][1], y / pies[1][2]), pies[0][0].clone().lerp(pies[0][1], Math.min(1, (y + 4.2) / pies[0][2]))); }
+              const dm = Math.min(pies[0][2], pies[1][2]); for (let y = .5, k = 0; y < dm - 1.2 && k < (dm > 14 ? 1 : 3); y += 9, k++) { const f = y / pies[0][2], f2 = Math.min(1, (y + 4.2) / pies[1][2]); viga(riost, pies[0][0].clone().lerp(pies[0][1], f), pies[1][0].clone().lerp(pies[1][1], f2), 1.8); viga(riost, pies[1][0].clone().lerp(pies[1][1], y / pies[1][2]), pies[0][0].clone().lerp(pies[0][1], Math.min(1, (y + 4.2) / pies[0][2])), 1.8); }
               if (ant) [-1, 1].forEach(sd => viga(larg, ant.t.clone().addScaledVector(ant.l, sd * .55), top.clone().addScaledVector(lat, sd * .55)));
               ant = { t: top, l: lat }; }
             else { ant = null; for (let l = 0; l < 2; l++) { if (!(ar & (l + 1))) { antM[l] = null; continue; } const sd = l ? 1 : -1, c = P[i].clone().addScaledVector(R.L[i], sd * 1.36).addScaledVector(R.U[i], -.34);
@@ -445,8 +447,8 @@ void main(){float d=length(vQ);if(d>1.)discard;float a=pow(1.-d,2.6)+pow(max(0.,
           if (enLava(top.x, top.y - Math.min(dL, dR) - .2, top.z) && cuelga(top, lat)) { viga(riost, top.clone().addScaledVector(lat, -1.25), top.clone().addScaledVector(lat, 1.25), 1.6); if (ant && Math.abs(ant.i - i) < 12) [-1, 1].forEach(sd => viga(larg, ant.t.clone().addScaledVector(ant.l, sd * .55), top.clone().addScaledVector(lat, sd * .55))); ant = { i, t: top, l: lat }; return; }   /* v52.85 · sobre lava: cuelga de las paredes */
           [[-1, dL], [1, dR]].forEach(([sd, d]) => { const a = top.clone().addScaledVector(lat, sd * .95), b = a.clone().addScaledVector(up0, -d).addScaledVector(lat, sd * Math.min(2.2, d * .07)); viga(postes, a, b, 1); pies.push([a, b, d]); });
           viga(riost, pies[0][0].clone().addScaledVector(lat, -.3), pies[1][0].clone().addScaledVector(lat, .3), 1.6);                                   /* cabezal */
-          const dm = Math.min(dL, dR); for (let y = 1.2, k = 0; y < dm - 1.5 && k < 9; y += 4.6, k++) { const f0 = y / dL, f1 = Math.min(1, (y + 4.2) / dR), g0 = y / dR, g1 = Math.min(1, (y + 4.2) / dL);
-            viga(riost, pies[0][0].clone().lerp(pies[0][1], f0), pies[1][0].clone().lerp(pies[1][1], f1)); viga(riost, pies[1][0].clone().lerp(pies[1][1], g0), pies[0][0].clone().lerp(pies[0][1], g1)); }
+          const dm = Math.min(dL, dR); for (let y = 1.2, k = 0; y < dm - 1.5 && k < (dm > 14 ? 1 : 4); y += 9, k++) { const f0 = y / dL, f1 = Math.min(1, (y + 4.2) / dR), g0 = y / dR, g1 = Math.min(1, (y + 4.2) / dL);
+            viga(riost, pies[0][0].clone().lerp(pies[0][1], f0), pies[1][0].clone().lerp(pies[1][1], f1), 1.8); viga(riost, pies[1][0].clone().lerp(pies[1][1], g0), pies[0][0].clone().lerp(pies[0][1], g1), 1.8); }
           if (ant && Math.abs(ant.i - i) < 12) [-1, 1].forEach((sd, k) => viga(larg, ant.t.clone().addScaledVector(ant.l, sd * .55), top.clone().addScaledVector(lat, sd * .55)));
           ant = { i, t: top, l: lat }; });
         /* el puente roto: tablas que caen al acercarse la vagoneta y vigas partidas en los dos bordes */
@@ -749,7 +751,7 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
         fgK = Math.max(0, fgK - dt * fgK * 3.2 - dt * .4); UG.uFg.value.set(fgP.x, fgP.y, fgP.z, fgK * (.72 + .16 * Math.sin(T0 * 31) + .12 * Math.sin(T0 * 12.7 + 1.3) * Math.sin(T0 * 5.1)));
         UHUMO.value += ((zona >= 5 ? .30 : .014) - UHUMO.value) * Math.min(1, dt * 2); if (ISLA) ISLA.avanza(st, dt, T0, zona, expo, fgK, pausa);
         /* luz ambiente del tramo: exposición (como el ojo, se adapta), niebla y luces de Mevi */
-        const am = R.amb, ar = am[i * 3], ag = am[i * 3 + 1], ab = am[i * 3 + 2], lum = ar * .3 + ag * .5 + ab * .2, obj = cl(.27 / Math.pow(lum + .012, .55), .42, 2.3); expo += (obj - expo) * Math.min(1, dt * .9); flash = Math.max(0, flash - dt * 1.7); UG.uExp.value = expo * (1 + 1.6 * flash);   /* v52 · destello del evento (reventón, impactos del derrumbe) */
+        const am = R.amb, ar = am[i * 3], ag = am[i * 3 + 1], ab = am[i * 3 + 2], lum = ar * .3 + ag * .5 + ab * .2, obj = cl(.31 / Math.pow(lum + .012, .55), .42, 2.6); expo += (obj - expo) * Math.min(1, dt * .7);   /* v53.81 · cueva algo más clara (.27→.31, tope 2,3→2,6) y ojo que se adapta más despacio (.9→.7): salida a la isla menos brusca */ flash = Math.max(0, flash - dt * 1.7); UG.uExp.value = expo * (1 + 1.6 * flash);   /* v52 · destello del evento (reventón, impactos del derrumbe) */
         UG.uNiebla.value = (zona >= 5 ? .0026 : zona === 1 ? .0048 : zona === 3 ? .007 : .010) * (1 + (B ? (B[0] + B[1]) * .08 : 0));
         const km = 2.4 * expo; colA.setRGB(Math.min(2, ar * km + .03), Math.min(2, ag * km + .03), Math.min(2, ab * km + .03)); hemi.color.copy(colA); hemi.groundColor.setRGB(colA.r * .8, colA.g * .5, colA.b * .4); if (ar > 2.5) { hemi.color.setRGB(colA.r * .92, colA.g * .62, colA.b * .7); hemi.groundColor.setRGB(colA.r * .7, colA.g * .33, colA.b * .26); }   /* fuera: la luz del atardecer */ hemi.intensity = 1; luzM.intensity = .5 * Math.min(1.6, expo);
         
@@ -805,8 +807,12 @@ gl_FragColor=vec4(emi*dens*ap*min(uExp,1.3)*1.1+vec3(1.,.96,.92)*uHumo*humo*(.6+
           vVeh = st.v; } },
       recentra(a) { yaw = a; },
       quita() { fin = true; if (MV) MV.quita(); if (VEH) VEH.userData.quita(); if (SN) SN.para(); SN = null; try { if (volMus !== null && typeof menuAud !== 'undefined') menuAud.volume = volMus; } catch (e) {}
-        S.remove(W, C); S.fog = null; geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(m => { try { m.dispose(); } catch (e) {} }); texs.forEach(x => { try { x.dispose(); } catch (e) {} });
-        try { if (KL) KL.dispose(); } catch (e) {} try { if (rProp) rProp.dispose(); } catch (e) {} } };
+        /* v53.81 · fuga de ~190 MB por reapertura: las texturas KTX2 guardan su copia en la memoria de JS (mipmaps[].data) aunque se liberen de la GPU, y el contexto del viaje seguía referenciado. Se vacían a mano. */
+        const libT = x => { try { x.dispose(); if (x.mipmaps) x.mipmaps.length = 0; x.image = null; x.source && (x.source.data = null); } catch (e) {} }, libM = m => { try { m.dispose(); ['map', 'normalMap', 'emissiveMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'alphaMap', 'lightMap'].forEach(k => { if (m[k] && m[k].isTexture) libT(m[k]); }); if (m.uniforms) Object.keys(m.uniforms).forEach(k => { const v = m.uniforms[k] && m.uniforms[k].value; if (v && v.isTexture) libT(v); }); } catch (e) {} };
+        const libO = o => { if (o.geometry) try { o.geometry.dispose(); } catch (e) {} if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(libM); };
+        try { W.traverse(libO); if (VEH) { VEH.traverse(libO); if (VEH.userData && VEH.userData.mat) libM(VEH.userData.mat); VEH.clear(); } W.clear(); } catch (e) {}
+        S.remove(W, C); S.fog = null; geos.forEach(g => { try { g.dispose(); } catch (e) {} }); mats.forEach(libM); texs.forEach(libT); geos.length = mats.length = texs.length = 0;
+        try { if (KL) KL.dispose(); } catch (e) {} try { if (rProp) rProp.dispose(); } catch (e) {} ['ORVULKAN_ISLA', 'ORVULKAN_FAUNA', 'ORVULKAN_LUAU'].forEach(k => { try { delete window[k]; } catch (e) {} }); ISLA = null; } };
     return M; }
 
   const montaAntes = ORMUNDOS.monta;
