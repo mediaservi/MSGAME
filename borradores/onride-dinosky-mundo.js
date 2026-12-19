@@ -16,6 +16,8 @@
     /* árboles, rocas y troncos de la selva: modelos de dominio público reducidos a varios niveles de detalle (fuentes/onride-dinosky/cc0) */
     const CC = c.B + 'cc0/', kx = c.carga.ktx, selva = await Promise.all([1, 2, 3].map(async i => { const [g, th, tt, tn, tr] = await Promise.all([c.carga.glb(CC + 'arbol' + i + '.glb'), kx(CC + 'arbol' + i + '_hojas/color.ktx2', true), kx(CC + 'arbol' + i + '_tronco/color.ktx2', true), kx(CC + 'arbol' + i + '_tronco/normal.ktx2', false), kx(CC + 'arbol' + i + '_ramas/color.ktx2', true)]);
       const m = {}; g.scene.traverse(o => { if (o.isMesh) m[o.name.replace('arbol' + i + '_', '')] = o.geometry; }); return { m, th, tt, tn, tr, copa: g.parser.json.extras.copa }; }));
+    /* rocas, tronco caído, raíz y paredes de roca escaneados: dos niveles cada uno, con su color y su relieve */
+    const cc0 = {}; await Promise.all(['roca2', 'roca3', 'tronco1', 'raiz1', 'pared1', 'pared2'].map(async n => { const [g, tc, tn] = await Promise.all([c.carga.glb(CC + n + '.glb'), kx(CC + n + '/color.ktx2', true), kx(CC + n + '/normal.ktx2', false)]); const m = []; g.scene.traverse(o => { if (o.isMesh) m[+o.name.slice(-1)] = o.geometry; }); cc0[n] = { m, tc, tn }; }));
     const piezas = {}; ga.scene.traverse(o => { if (o.isMesh) piezas[o.name] = o.geometry; });
 
     /* ================= materiales ================= */
@@ -201,7 +203,8 @@ void main(){vec3 n=normalize(vN);vec3 c;
     const mHel = hoja(tHel, { tinte: [1.3, 1.9, .8], viento: .02, alto: .4, ao: [.55, 0, .3] }), mCal = hoja(tCal, { tinte: [1.4, 1.8, .9], viento: .015, alto: .4, ao: [.55, 0, .3] }), mAnt = hoja(tAnt, { tinte: [1.4, 1.7, 1.0], viento: .015, alto: .5, ao: [.55, 0, .3] });
     const eHel = especie([{ partes: [[piezas.helecho1, mHel]], d0: 0, d1: 50 }]), eCal = especie([{ partes: [[piezas.calatea1, mCal]], d0: 0, d1: 55 }]), eAnt = especie([{ partes: [[piezas.anturio1, mAnt]], d0: 0, d1: 55 }]);
     const mRoca = tri(c.tRoca, { tinte: [.56, .47, .37], esc: .13, nor: 1.2, musgo: .55 });
-    const eRoca = [1, 3].map(i => especie([{ partes: [[piezas['roca' + i], mRoca]], d0: 0, d1: 170 }], 96));
+    const pz = (n, k, tinte, d1, d2, dy) => { const a = cc0[n], mt = conUV([a.tc, a.tn], { tinte }), g = a.m.map(x => { const y = x.clone(); y.scale(k, k, k); if (dy) y.translate(0, dy, 0); return y; }); return especie([{ partes: [[g[0], mt]], d0: 0, d1 }, { partes: [[g[1], mt]], d0: d1, d1: d2 }], 96); };
+    const eRoca = [pz('roca2', 3.3, [1.05, 1, .95], 46, 240, .5), pz('roca3', 2.9, [1.05, 1, .95], 46, 240, .5)], eTronco = pz('tronco1', 1, [1.1, 1.05, 1], 40, 170), eRaiz = pz('raiz1', 1, [1.1, 1.05, 1], 40, 170);
     /* copas lejanas, fuera del anillo */
     const gCopa = (() => { const I = ico[0], pos = [], nor = [], ta = [], uvc = [], ixc = I.ix.slice(); for (let i = 0; i < I.vs.length; i += 3) { uvc.push(0, 0); const x = I.vs[i], y = I.vs[i + 1], z = I.vs[i + 2], k = 1 + .36 * (n3(x * 2.1, y * 2.1, z * 2.1) - .5); pos.push(x * k, Math.max(y, -.35) * k * .78, z * k); nor.push(x, y * .9 + .12, z); ta.push(1, cl(y * .6 + .5, 0, 1)); }
       { const rn = c.semilla(4242); for (let i = 0; i < 9; i++) { let dx = rn() * 2 - 1, dy = rn() * .9 + .05, dz = rn() * 2 - 1, l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l; const n = V3(dx + (rn() - .5), dy + (rn() - .5) + .3, dz + (rn() - .5)).normalize(), t = V3(rn() - .5, rn() - .5, rn() - .5).cross(n).normalize(), bt = n.clone().cross(t), sz = .6, c0 = pos.length / 3; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, e]) => { pos.push(dx * 1.02 + (t.x * a + bt.x * e) * sz, dy * .8 + (t.y * a + bt.y * e) * sz, dz * 1.02 + (t.z * a + bt.z * e) * sz); nor.push(dx, dy + .1, dz); uvc.push((i % 2) * .5 + (a > 0 ? .5 : 0), (i % 3 ? .5 : 0) + (e > 0 ? .5 : 0)); ta.push(2, cl(dy * .6 + .5, 0, 1)); }); ixc.push(c0, c0 + 1, c0 + 2, c0 + 1, c0 + 3, c0 + 2); } }
@@ -261,7 +264,9 @@ void main(){vec3 n=normalize(vN);vec3 c;
     const ponRoca = (x, z, e, hundida) => { if (enClaro(x, z)) return; const q = Math.max(1.3, .85 * e), h = Math.min(alto(x, z), alto(x + q, z), alto(x - q, z), alto(x, z + q), alto(x, z - q)); const pe = pend(x, z, alto(x, z)); if (pe > 1.5 || (pe > 1 && e > 2) || !libre(x, z, 1.2 * e, 6 + e)) return; const k = rr(.8, 1.15); pon(eRoca[Math.floor(rnd() * 2)], x, h - e * (hundida === undefined ? .4 : hundida + .12) - e * pe * .22, z, e, rr(0, TAU), [k, k * rr(.95, 1.02), k * rr(.9, 1)], rr(-.3, .3), rr(-.3, .3), e * rr(.7, 1.1)); c.sombra(x, z, 1.6 * e, .3); nRoc++; };
     c.vestirCanon();
     for (let gx = -250; gx <= 250; gx += 9) for (let gz = -250; gz <= 250; gz += 9) { const x = gx + rr(-4, 4), z = gz + rr(-4, 4), h = alto(x, z); if (h < NIVEL + .2 || Math.hypot(x - LUG.est[0], z - LUG.est[1]) < 20) continue; const s = pend(x, z, h), dr = c.rio(x, z), dc = dCanon(x, z);
-      if (s > .9 && s < 2.4 && h < 34 && rnd() < .2) ponRoca(x, z, rr(1.6, 4.2), .3); else if (dr > .5 && dr < 5 && rnd() < .16) ponRoca(x, z, rr(.7, 1.9), .35); else if (dc > 7 && dc < 15 && rnd() < .5) ponRoca(x, z, rr(1.2, 3.4)); else if (s < 1 && rnd() < .012 && dRuta(x, z) < 90) ponRoca(x, z, rr(1, 2.6), .4); }
+      if (s > .9 && s < 2.4 && h < 34 && rnd() < .2) ponRoca(x, z, rr(1.6, 4.2), .3); else if (dr > .5 && dr < 5 && rnd() < .16) ponRoca(x, z, rr(.7, 1.9), .35); else if (dc > 7 && dc < 15 && rnd() < .5) ponRoca(x, z, rr(1.2, 3.4)); else if (s < 1 && rnd() < .012 && dRuta(x, z) < 90) ponRoca(x, z, rr(1, 2.6), .4);
+      /* troncos caídos y raíces viejas en el suelo de la selva, cerca del recorrido */
+      else if (s < .45 && h > NIVEL + .6 && rnd() < .05 && dRuta(x, z) > 5 && dRuta(x, z) < 45 && !enClaro(x, z) && libre(x, z, 3.5, 7)) { const lg = rnd() < .6, e = lg ? rr(3.2, 5.6) : rr(2.6, 4.4), k = rr(.85, 1.1); pon(lg ? eTronco : eRaiz, x, Math.min(h, alto(x + 1.5, z), alto(x - 1.5, z), alto(x, z + 1.5), alto(x, z - 1.5)) - e * .03, z, e, rr(0, TAU), [k, k, k], 0, 0, e); c.sombra(x, z, e * .6, .3); } }
 
     /* ================= el Árbol Milenario ================= */
     const ARBOL = (() => { const cx = LUG.arbol[0], cz = LUG.arbol[1], y0 = alto(cx, cz) - 2.2, ALT = 27, NA = 34, NS = 44, pos = [], idx = [];
@@ -300,7 +305,7 @@ void main(){vec3 n=normalize(vN);vec3 c;
       for (let i = 0; i < 16; i++) { const a = rr(0, TAU), d = rr(8.5, 13); ponRoca(cx + Math.cos(a) * d, cz + Math.sin(a) * d, rr(.8, 1.8), .3); }
       return { y0, ALT, racimos }; })();
 
-    c.mat = { hoja, conUV, tri, mat, VERT }; c.piezas = piezas; c.tex = { tHoj, tRam, tTro, tHel, tRoca, tPal, tMad, tPaj, tBam }; c.siembra = { especie, pon, eRoca, eHel, eCal, eAnt, palma, eArb, ponRoca, ponPlanta }; c.libre = libre; c.dRuta = dRuta; c.dCanon = dCanon; c.pend = pend; c.arbol = ARBOL; c.rr = rr; c.rnd = rnd;
+    c.mat = { hoja, conUV, tri, mat, VERT }; c.piezas = piezas; c.tex = { tHoj, tRam, tTro, tHel, tRoca, tPal, tMad, tPaj, tBam }; c.siembra = { especie, pon, eRoca, eTronco, eRaiz, eHel, eCal, eAnt, palma, eArb, ponRoca, ponPlanta }; c.libre = libre; c.dRuta = dRuta; c.dCanon = dCanon; c.pend = pend; c.arbol = ARBOL; c.rr = rr; c.rnd = rnd;
     c.alFinal = c.alFinal || []; c.alFinal.push(() => { construye(); c.cuenta = { arboles: nArb, arbustos: nArbu, copas: nCopa, palmeras: nPal, plantas: nPla, rocas: nRoc, celdas: celdas.size, grupos: grupos.length }; });
     return { avanza(dt, t, pos) { if ((nTic++ & 3) === 0 || dt === 0) recorta(pos); }, quita() {} };
   };
