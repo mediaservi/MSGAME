@@ -83,17 +83,17 @@
   #pts.pum{animation:pum .45s cubic-bezier(.3,1.8,.5,1)} @keyframes pum{40%{transform:scale(1.28)}}   /* v18.59 · el marcador, arriba a la izquierda (lo tapaban los botones) y late al llegarle puntos */
   .fl.vuela{animation:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.5,0,.6,1),opacity .7s,transform .7s;z-index:6}
   /* barra de la prueba (energía, tiempo, progreso) */
-  #barra{position:absolute;left:50%;top:calc(var(--u)*1.4);transform:translateX(-50%);width:calc(var(--u)*25);display:none;z-index:4}
+  #barra{position:absolute;left:50%;top:calc(var(--u)*.9);transform:translateX(-50%);width:calc(var(--u)*25);display:none;z-index:4;padding:calc(var(--u)*.7) calc(var(--u)*1) calc(var(--u)*.8);border-radius:calc(var(--u)*1.2);background:rgba(28,12,58,.62);border:calc(var(--u)*.12) solid rgba(255,222,140,.55)}   /* v53.81 · la barra lleva su placa, como el marcador: sobre fondos claros se confundía con el decorado */
   #barra.on{display:block}
   #barra b{display:block;text-align:center;font:400 calc(var(--u)*1.35)/1 LIL,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 2px 4px #000;margin-bottom:calc(var(--u)*.4)}
   #barra .tub{height:calc(var(--u)*1.25);border-radius:99px;background:rgba(20,8,40,.75);border:calc(var(--u)*.15) solid rgba(255,255,255,.7);overflow:hidden}
   #barra .tub i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff6bd6,#ffd23f,#7dff9a);transition:width .15s}
   /* objetivo grande (palabra de la sopa, color del bosque) */
-  #meta{position:absolute;left:50%;top:calc(var(--u)*5.2);transform:translateX(-50%);display:none;gap:calc(var(--u)*.5);z-index:4}
+  #meta{position:absolute;left:50%;top:calc(var(--u)*6.4);transform:translateX(-50%);display:none;gap:calc(var(--u)*.5);z-index:4}
   #meta.on{display:flex}
   #meta span{min-width:calc(var(--u)*4);height:calc(var(--u)*5);padding:0 calc(var(--u)*.6);display:flex;align-items:center;justify-content:center;font:400 calc(var(--u)*3.4)/1 LG,sans-serif;color:#7a3b00;background:linear-gradient(#fff6c8,#ffd76a);border-radius:calc(var(--u)*.9);box-shadow:0 calc(var(--u)*.35) 0 #a8640a,0 calc(var(--u)*.6) calc(var(--u)*1) rgba(0,0,0,.4);transition:transform .2s,background .2s}
   #meta span.ok{background:linear-gradient(#c9ffd6,#4fe08a);color:#064d24;box-shadow:0 calc(var(--u)*.35) 0 #0b7a3a;transform:translateY(calc(var(--u)*.3))}
-  #meta span.col{width:calc(var(--u)*5);min-width:0;border-radius:50%}
+  #meta span.col{width:calc(var(--u)*6.4);height:calc(var(--u)*3);min-width:0;border-radius:calc(var(--u)*1.5);border:calc(var(--u)*.28) solid #fff;box-shadow:none;box-sizing:border-box}@media (orientation:landscape){#meta:has(.col){left:calc(50% + var(--u)*14.4);top:calc(var(--u)*1.85);transform:none}}#meta:has(.col){padding:calc(var(--u)*.45) calc(var(--u)*.7);background:rgba(28,12,58,.72);border:1px solid rgba(255,226,122,.45);border-radius:calc(var(--u)*2.2)}  /* v53.81 · el color pedido es una ficha plana dentro de su placa: como bola con brillo parecía un objeto flotando en la escena */
   /* ---------- subtítulos de Mevi ---------- */
   #sub{position:absolute;left:50%;bottom:calc(var(--u)*2.2);transform:translateX(-50%) translateY(20%);max-width:calc(var(--u)*62);padding:calc(var(--u)*1) calc(var(--u)*2) calc(var(--u)*1.1);background:linear-gradient(rgba(36,14,74,.92),rgba(22,8,48,.92));border:calc(var(--u)*.2) solid #ffd25a;border-radius:calc(var(--u)*1.6);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.8) rgba(0,0,0,.55),inset 0 0 calc(var(--u)*1.2) rgba(255,120,240,.25);opacity:0;transition:opacity .25s,transform .25s;z-index:5;pointer-events:none}
   #sub.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -155,6 +155,7 @@
   #pFin dl{display:grid;grid-template-columns:auto auto;gap:calc(var(--u)*.5) calc(var(--u)*3);margin:calc(var(--u)*.6) 0;font-size:calc(var(--u)*1.8)}
   /* v53.77 · con el álbum dentro, el final no cabía y el título salía cortado por arriba: álbum en 6 columnas (dos filas) y menos aire */
   #pFin{gap:calc(var(--u)*.9);box-sizing:border-box;padding-right:22%}#pFin dl{margin:0;gap:calc(var(--u)*.3) calc(var(--u)*3)}#pFin .albBox{width:min(96%,calc(var(--u)*76));margin-top:0}#pFin .albG{grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*.55)}
+#pFin dl{background:rgba(14,5,36,.72);border:1px solid rgba(255,226,122,.28);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.7) calc(var(--u)*1.8)}  /* v53.81 · las cifras llevan su placa: la copa del fondo ya no les quita lectura */
   #pFin dt{color:#d9c8ff}
   #pFin dd{margin:0;text-align:right;font:700 calc(var(--u)*1.9)/1 "Share Tech Mono",ui-monospace,monospace;color:#ffe27a}
   #pPausa{background:rgba(10,3,24,.7)}
@@ -245,8 +246,8 @@
 <script src="../lib/mevicara.js?v=18.37"></script>
 <script src="../lib/idioma.js?v=35.4"></script>
 <script src="../lib/creditos.js?v=41.6"></script>
-<script src="meviland-motor.js?v=53.80"></script>
-<script src="meviland-salas.js?v=53.80"></script>
-<script src="meviland-mundo.js?v=53.80"></script>
+<script src="meviland-motor.js?v=53.81"></script>
+<script src="meviland-salas.js?v=53.81"></script>
+<script src="meviland-mundo.js?v=53.81"></script>
 </body>
 </html>
