@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 N = 512
-REALES = {'panel': ('MetalPlates001', .22, .5), 'suelo': ('MetalPlates015A', .55, .42), 'fino': ('Plastic013A', .08, .5)}   # textura del guion -> (material CC0, cuánto contraste del dibujo se conserva, rugosidad media)
+REALES = {'panel': ('MetalPlates001', .22, .5), 'suelo': ('MetalPlates005', .5, .5), 'fino': ('Plastic013A', .08, .5)}   # textura del guion -> (material CC0, cuánto contraste del dibujo se conserva, rugosidad media)
 
 
 def ruido(beta, semilla, n=N):

@@ -52,7 +52,7 @@
     fin2: ['¡Anda, han venido a despedirse!', 'Oh look, they’ve come to say goodbye!', 'Mira, han vingut a acomiadar-se!'],
     fin3: ['Gracias por explorar conmigo. ¡Hasta el próximo viaje!', 'Thanks for exploring with me. See you on the next trip!', 'Gràcies per explorar amb mi. Fins al pròxim viatge!'],
     h_panel: ['PANEL', 'PANEL', 'PANELL'], h_riego: ['HUERTO', 'GARDEN', 'HORT'], h_bat: ['BATERÍA', 'BATTERY', 'BATERIA'], h_sube: ['Subiendo al todoterreno', 'Getting in the rover', 'Pujant al tot terreny'], h_limpia: ['Limpiando el panel', 'Cleaning the panel', 'Netejant el panell'], h_riega: ['Abriendo el riego', 'Turning the water on', 'Obrint el reg'], h_enchufa: ['Enchufando la batería', 'Plugging in the battery', 'Endollant la bateria'], h_guia: ['Mevi te guía', 'Mevi is guiding you', 'La Mevi et guia'] };
-  const idioma = ME.idioma = () => { const i = ((/[?&]lang=(\w\w)/.exec(location.search) || [])[1] || document.documentElement.lang || navigator.language || 'es').slice(0, 2).toLowerCase(); return i === 'en' ? 1 : i === 'ca' ? 2 : 0; };
+  const idioma = ME.idioma = () => { const i = ((/[?&]lang=(\w\w)/.exec(location.search) || [])[1] || document.documentElement.lang || navigator.language || 'es').slice(0, 2).toLowerCase(); return i === 'es' ? 0 : i === 'ca' ? 2 : 1; };   /* cualquier otro idioma: inglés */
   const lienzo = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const azar = s => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 
@@ -176,6 +176,19 @@
       const tel = new T.Mesh(new T.SphereGeometry(900, 48, 24), new T.MeshBasicMaterial({ map: tTe, side: T.BackSide, depthWrite: false, transparent: true, toneMapped: false })); tel.matrixAutoUpdate = false; tel.renderOrder = -30; tel.frustumCulled = false; S.add(tel);
       const lsol = new T.DirectionalLight(0xfff4e0, 2.3), lhem = new T.HemisphereLight(0x8a8a8a, 0x2b2b2b, .75); lsol.position.set(-26, 42, 34); lsol.target.position.set(0, 2, -6); lsol.castShadow = true; lsol.shadow.mapSize.set(1024, 1024); { const c = lsol.shadow.camera; c.left = c.bottom = -40; c.right = c.top = 40; c.near = 5; c.far = 130; } lsol.shadow.bias = -.0006; lsol.shadow.normalBias = .03; SET.add(lsol, lsol.target, lhem);
       [[-5.4, 4.6, 8], [5.4, 4.6, 20]].forEach(p => { const f = new T.PointLight(0xffd9a0, 1.4, 22, 1.6); f.position.set(p[0], p[1], p[2]); SET.add(f); });
+      /* público animado en primera fila (la familia de MSGAME, la misma de otros viajes): aplauden y saludan al paso de la cápsula */
+      const PUB = [];
+      if (T.SkeletonUtils && ctx.carga) Promise.all([1, 2, 3, 4, 5].map(i => ctx.carga('gente-' + i + '.glb')).concat([ctx.carga('gente-clips.glb')])).then(L => { const CL = L[5]; if (fin || !CL || !CL.animations || !CL.animations.length) return;
+        let sem = 1865; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647, v1 = new T.Vector3(), v2 = new T.Vector3(), MATS = [], CLIPS = {};
+        const clipDe = nom => { if (CLIPS[nom]) return CLIPS[nom]; const c = (T.AnimationClip.findByName(CL.animations, nom) || CL.animations[0]).clone(); c.tracks = c.tracks.filter(tr => /\.quaternion$/.test(tr.name)); return (CLIPS[nom] = c); };   /* solo los giros: cada cuerpo conserva su altura */
+        [-1, 1].forEach(s => { for (let i = 0; i < 26; i += 4) { const k = (i / 4 + (s > 0 ? 2 : 0)) % 5, g = L[k]; if (!g) continue;
+          if (!MATS[k]) { let mp = null; g.scene.traverse(o => { if (o.isMesh) { if (!mp) mp = o.material.map; if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); } }); const m = new T.MeshStandardMaterial({ map: mp, roughness: .8, metalness: 0, color: new T.Color(1.1, 1.1, 1.1) }); bn(m); tira.push(m); MATS[k] = m; }
+          const sc = T.SkeletonUtils.clone(g.scene), G = new T.Group(); sc.traverse(o => { if (o.isMesh) { o.material = MATS[k]; o.frustumCulled = false; o.castShadow = true; } }); G.add(sc); G.updateMatrixWorld(true);
+          const B = n => sc.getObjectByName('mixamorig' + n), cab = B('HeadTop_End') || B('Head'), pie = B('LeftToeBase') || B('LeftFoot'); if (!cab || !pie) continue;
+          cab.getWorldPosition(v1); pie.getWorldPosition(v2); const corto = !B('HeadTop_End'), alto = 1.5 + rnd() * .3, e = alto * (corto ? .83 : 1) / Math.max(.01, v1.y - v2.y); sc.scale.multiplyScalar(e); sc.position.y = -v2.y * e + (corto ? .09 : 0);
+          G.position.set(s * (3.0 + rnd() * .15), 0, 34 - i * 1.3); G.rotation.y = -s * Math.PI / 2 + (rnd() - .5) * .6; CAN.add(G);
+          const mx = new T.AnimationMixer(sc), ac = mx.clipAction(clipDe(['aplaude', 'saluda', 'feliz', 'emocion'][Math.floor(rnd() * 4)])); ac.play(); ac.time = rnd() * 3; PUB.push(mx); } });
+      }).catch(e => console.warn('MOON EXPLORER · público', e));
       /* anillos del ánima: dan la medida de la velocidad dentro del tubo */
       const EL = 10 * G, eje = s => s < 0 ? [0, 1.95 + .45 * ss(-8, 0, s), -s] : [0, 2.4 + s * Math.sin(EL), -s * Math.cos(EL)];
       { const ga = new T.TorusGeometry(1.5, .035, 6, 40), ma = new T.MeshBasicMaterial({ color: 0x6a5a48 }); bn(ma); tira.push(ga, ma); for (let i = 0; i < 11; i++) { const a = new T.Mesh(ga, ma), e = eje(2.5 + i * 3); a.position.set(e[0], e[1], e[2]); a.rotation.x = EL; a.scale.setScalar(1.22 - i * .024); SET.add(a); } }
@@ -209,16 +222,25 @@
       let cascoOn = false; const ponCasco = b => { if (b === cascoOn) return; cascoOn = b; casco.forEach(o => { o.visible = b; }); if (ctx.SN) ctx.SN.casco(b); };
 
       /* ---- Mevi ---- */
-      let MV = null, mvH = 1, mvY = 0, burb = null, fin = false;
+      let MV = null, mvH = 1, mvY = 0, burb = null, casq = null, fin = false;
       const MEVI = { get lista() { return !!MV; },
         /* la coloca de pie en «padre», con los pies en (x, y, z), «alto» metros de alta y mirando hacia (dx, dz) */
         pon(padre, x, y, z, alto, dx, dz) { if (!MV) return; const p = MV.piv, k = alto / mvH; if (p.parent !== padre) padre.add(p); p.scale.set(-k, k, k); p.position.set(x, y - mvY * k, z); if (dx != null) MV.gira(Math.atan2(dx, dz)); p.visible = true; },
-        gesto(n) { if (MV) MV.gesto(n); }, casco(b) { if (burb) burb.visible = b; }, oculta() { if (MV) MV.piv.visible = false; }, get piv() { return MV ? MV.piv : null; } };
+        gesto(n) { if (MV) MV.gesto(n); }, casco(b) { if (burb) burb.visible = b; if (casq) casq.visible = b; }, oculta() { if (MV) MV.piv.visible = false; }, get piv() { return MV ? MV.piv : null; } };
       if (op.mevi) Promise.resolve(op.mevi(C)).then(m => { if (!m) return; if (fin) { m.quita(); return; } const p = m.piv; p.scale.set(1, 1, 1); p.position.set(0, 0, 0); p.rotation.set(0, 0, 0); const ry = C.rotation.y; C.rotation.y = 0; C.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(p); C.rotation.y = ry; mvH = Math.max(.2, bb.max.y - bb.min.y); mvY = bb.min.y;
         p.traverse(o => { if (o.isMesh) { bn(o.material); o.castShadow = true; } });
         /* traje espacial blanco como en la carátula: lo lila de su ropa pasa a blanco (copia propia de la malla; el ribete lima se queda) */
         p.traverse(o => { const g0 = o.isMesh && o.geometry, c0 = g0 && g0.attributes.aMC; if (!c0) return; const g = g0.clone(), c = g.attributes.aMC, q = c.array; tira.push(g); o.geometry = g;
-          for (let i = 0; i < q.length; i += 3) { const r = q[i], v = q[i + 1], b = q[i + 2]; if (r > .08 && b > .12 && r > v * 3 && b > v * 3) { const k = .8 + .5 * (r + b); q[i] = .8 * k; q[i + 1] = .83 * k; q[i + 2] = .87 * k; } } c.needsUpdate = true; });
+          for (let i = 0; i < q.length; i += 3) { const r = q[i], v = q[i + 1], b = q[i + 2]; if (r > .08 && b > .12 && r > v * 3 && b > v * 3) { const k = .8 + .5 * (r + b); q[i] = .8 * k; q[i + 1] = .83 * k; q[i + 2] = .87 * k; } }
+          /* guantes y botas grises y franjas lima en muñecas y tobillos, como en la carátula: se pinta según el hueso que manda en cada vértice */
+          const sk = o.isSkinnedMesh && o.skeleton, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, ps = g.attributes.position;
+          if (sk && si && sw && ps && c.itemSize === 3) { const nom = sk.bones.map(b => b.name), pos = sk.boneInverses.map(m => new T.Vector3().setFromMatrixPosition(new T.Matrix4().copy(m).invert())), v = new T.Vector3(), ab = new T.Vector3(), GR = [.085, .095, .115], LI = [.32, .85, .06], XYZW = ['getX', 'getY', 'getZ', 'getW'];
+            const hijo = (i, re) => { const b = sk.bones[i].children.find(h => h.isBone && re.test(h.name)), j = b ? sk.bones.indexOf(b) : -1; return j >= 0 ? pos[j] : null; };
+            for (let i = 0; i < ps.count; i++) { let bi = 0, bw = -1; for (let k = 0; k < 4; k++) { const w = sw[XYZW[k]](i); if (w > bw) { bw = w; bi = si[XYZW[k]](i); } } const n = nom[bi] || ''; let col = null;
+              if (/Hand|Thumb|Index|Middle|Ring|Pinky|Foot|Toe/.test(n)) col = GR;
+              else if (/ForeArm$|(Left|Right)Leg$/.test(n)) { const A = pos[bi], B = hijo(bi, /Hand$|Foot$/); if (B) { v.fromBufferAttribute(ps, i).applyMatrix4(o.bindMatrix); const u = v.sub(A).dot(ab.copy(B).sub(A)) / ab.lengthSq(), pierna = /Leg$/.test(n); if (u > (pierna ? .74 : .8)) col = GR; else if (u > (pierna ? .5 : .56)) col = LI; } }
+              if (col) { q[i * 3] = col[0]; q[i * 3 + 1] = col[1]; q[i * 3 + 2] = col[2]; } } }
+          c.needsUpdate = true; });
         let nb = null; p.traverse(o => { if (o.isBone && /Neck$/.test(o.name)) nb = o; }); const vq = new T.Vector3(); let yN = mvY + mvH * .5; if (nb) { p.updateMatrixWorld(true); nb.getWorldPosition(vq); p.worldToLocal(vq); yN = vq.y; }
         const hC = (bb.max.y - yN) * .5, rB = hC * 1.22;
         /* su casco: una burbuja que solo se ve por el borde y por el brillo del sol, con su collar */
@@ -228,6 +250,23 @@
         const e = new T.Mesh(new T.SphereGeometry(rB, 32, 20), mb), a = new T.Mesh(new T.TorusGeometry(rB * .6, rB * .09, 10, 32), new T.MeshStandardMaterial({ color: 0xe9edf2, roughness: .45, metalness: .2 })); a.rotation.x = Math.PI / 2; a.position.y = -hC * .96; e.renderOrder = 9; burb.add(e, a); burb.position.set(0, yN + hC, 0); burb.visible = false; p.add(burb);
         /* el casco sigue al cuello (va con un fotograma de retraso, no se nota) */
         if (nb) e.onBeforeRender = () => { nb.getWorldPosition(vq); p.worldToLocal(vq); burb.position.set(vq.x, vq.y + hC, vq.z); };
+        /* mochila de soporte vital, caja de mandos en el pecho y casco blanco abierto por delante, como en la carátula: van cogidos a sus huesos */
+        try { const hs = {}; p.traverse(o => { if (o.isBone) { const k = o.name.replace(/^mixamorig:?/, ''); if (!hs[k]) hs[k] = o; } }); const lp = b => { const w = new T.Vector3(); b.getWorldPosition(w); return p.worldToLocal(w); };
+          if (hs.Spine2 && hs.Hips && hs.Head) { p.updateMatrixWorld(true); const f = new T.Vector3(0, 0, 1); if (hs.LeftFoot && hs.LeftToeBase) { f.copy(lp(hs.LeftToeBase)).sub(lp(hs.LeftFoot)).setY(0); if (f.lengthSq() < 1e-8) f.set(0, 0, 1); f.normalize(); }
+            const hip = lp(hs.Hips), cue = new T.Vector3(0, yN, 0), esp = lp(hs.Spine2), alt = Math.max(.05, (yN - hip.y)), ry = Math.atan2(f.x, f.z), u = mvH;
+            const mB = new T.MeshStandardMaterial({ color: 0xe4e8ee, roughness: .55, metalness: .05 }), mG = new T.MeshStandardMaterial({ color: 0x6d747e, roughness: .45, metalness: .35 }), mL = new T.MeshStandardMaterial({ color: 0x9dff3a, emissive: 0x3c7a10, roughness: .5 }), mC = new T.MeshStandardMaterial({ color: 0x38e6ff, emissive: 0x1a7f96, roughness: .4 }); [mB, mG, mL, mC].forEach(x => { bn(x); tira.push(x); });
+            const pon = (geo, mat, x, y, z, sx, sy, sz, padre) => { const me = new T.Mesh(geo, mat); me.position.set(x, y, z); me.scale.set(sx, sy, sz); me.castShadow = true; padre.add(me); tira.push(geo); return me; }, esf = new T.SphereGeometry(1, 20, 14), cil = new T.CylinderGeometry(1, 1, 1, 14);
+            const tor = new T.Group(); tor.position.set(esp.x, hip.y + alt * .56, esp.z); tor.rotation.y = ry; p.add(tor);
+            pon(esf, mB, 0, 0, -u * .085, u * .105, alt * .46, u * .06, tor); pon(esf, mG, 0, alt * .34, -u * .1, u * .075, alt * .13, u * .04, tor);   /* mochila y su tapa */
+            [-1, 1].forEach(k => pon(cil, mG, k * u * .05, alt * .02, -u * .135, u * .022, alt * .5, u * .022, tor));   /* dos botellas */
+            pon(esf, mL, 0, -alt * .3, -u * .14, u * .02, u * .02, u * .012, tor);
+            pon(esf, mG, 0, alt * .02, u * .075, u * .06, alt * .16, u * .028, tor); pon(esf, mL, -u * .025, alt * .05, u * .1, u * .012, u * .012, u * .008, tor); pon(esf, mC, u * .025, alt * .05, u * .1, u * .012, u * .012, u * .008, tor);   /* caja de mandos del pecho con sus dos pilotos */
+            p.updateMatrixWorld(true); hs.Spine2.attach(tor);
+            /* casco: media esfera blanca por detrás y un aro alrededor de la cara; se quita con la burbuja */
+            const cab = new T.Group(); cab.position.set(0, yN + hC, 0); cab.rotation.y = ry; p.add(cab);
+            const gC = new T.SphereGeometry(rB * 1.03, 28, 18, 0, Math.PI); tira.push(gC); const mB2 = new T.MeshStandardMaterial({ color: 0xe4e8ee, roughness: .55, metalness: .05, side: T.DoubleSide }); bn(mB2); tira.push(mB2); const c1 = new T.Mesh(gC, mB2); c1.rotation.y = Math.PI; c1.castShadow = true; cab.add(c1);   /* la mitad de atrás */
+            const gA = new T.TorusGeometry(rB * 1.03, rB * .07, 10, 36); tira.push(gA); cab.add(new T.Mesh(gA, mB)); [-1, 1].forEach(k => pon(cil, mG, k * rB * 1.04, 0, 0, rB * .2, rB * .12, rB * .2, cab).rotation.z = Math.PI / 2);   /* aro y los dos discos de las orejas */
+            p.updateMatrixWorld(true); hs.Head.attach(cab); cab.visible = false; casq = cab; } } catch (e2) { console.warn('MOON EXPLORER · traje', e2); }
         MV = m; }).catch(e => console.warn('MOON EXPLORER · Mevi', e));
 
       /* ---- el reloj: lo que pasa una sola vez al cruzar su instante ---- */
@@ -252,7 +291,7 @@
             /* la cápsula: rueda por la vía (s < 0), entra en la recámara y sale disparada por el ánima */
             let s = t < TM.breech ? -40 + 38.5 * ss(TM.rueda, TM.breech, t) : t < TM.bum ? -1.5 + 4.5 * ss(TM.breech, TM.bum - 1.5, t) : 3 + 13 * tb * tb + 30 * Math.max(0, tb - 1.5) * (tb - 1.5);
             const e = eje(s), th = EL * ss(-1, 4, s), tiembla = CALMA ? 0 : t > TM.bum ? Math.exp(-tb * 1.2) * .05 : (t > TM.bum - 3 ? .004 : 0);
-            SET.visible = tb < 7; tel.visible = tb < 6; tel.material.opacity = 1 - ss(1.6, 5.6, tb);
+            SET.visible = tb < 7; if (SET.visible && corre) PUB.forEach(mx => mx.update(dt)); tel.visible = tb < 6; tel.material.opacity = 1 - ss(1.6, 5.6, tb);
             mS1.makeRotationX(th); mS1.setPosition(e[0] + (Math.random() - .5) * tiembla, e[1] + (Math.random() - .5) * tiembla, e[2]); mS1.invert(); mS2.makeRotationY(yaw); mS3.makeTranslation(-OJO.x, -OJO.y, -OJO.z); SET.matrix.multiplyMatrices(mS2, mS3).multiply(mS1); SET.matrixWorldNeedsUpdate = true;
             mS1.extractRotation(SET.matrix); tel.matrix.copy(mS1); tel.matrixWorldNeedsUpdate = true;
             agujas.forEach((a, i) => { if (a) a.rotation.z = -1.1 + (t < TM.bum ? ss(TM.breech, TM.bum, t) * 1.5 : 2.1) + Math.sin(t * (7 + i * 3)) * (t < TM.bum ? .05 : .16); }); palancas.forEach((p, i) => { if (p) p.rotation.x = -.5 * ss(TM.bum - .5 - i * .3, TM.bum - .1, t); });
@@ -296,7 +335,7 @@
           if (cascoOn) { tEx += dt; const r = .55 + .45 * Math.sin(tEx * TAU / 4.2); leds.forEach((o, i) => { o.material.color.setRGB(.1 + .12 * r, .55 + .45 * r, .7 + .3 * r); }); }
           if (RR && t < TM.pie) RR.toneMappingExposure = exp; else if (RR) RR.toneMappingExposure = ME.CFG.exposicion;
           tAnt = t; },
-        quita() { fin = true; S.remove(SET, tel, ESP); [SET, tel, ESP].forEach(g => g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => m.dispose()); })); if (lsol.shadow.map) lsol.shadow.map.dispose(); if (MV) { try { MV.quita(); } catch (e) {} } } };
+        quita() { fin = true; PUB.forEach(mx => { try { mx.stopAllAction(); mx.uncacheRoot(mx.getRoot()); } catch (e) {} }); S.remove(SET, tel, ESP); [SET, tel, ESP].forEach(g => g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => m.dispose()); })); if (lsol.shadow.map) lsol.shadow.map.dispose(); if (MV) { try { MV.quita(); } catch (e) {} } } };
       return D; });
   };
 })();

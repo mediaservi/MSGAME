@@ -195,7 +195,7 @@
         const dp = H(P.x - BX, P.z - ESC.z1), cerca = E.modo === 'pie' && (dp < 6.5 || (P.z > ESC.z0 && P.z < ESC.z1 + 1 && Math.abs(P.x - BX) < 2.2)); const a0 = E.abre; E.abre = cl(E.abre + (cerca ? 1 : -1) * dt / 1.1, 0, 1); if ((a0 === 0 && E.abre > 0) || (a0 === 1 && E.abre < 1)) son('puerta', 0, .6, 1.2); puerta.position.y = py0 + 3.05 * ss(0, 1, E.abre);
         if (E.dentro && !E.aire) { if (E.ciclo < 0) { E.ciclo = 0; dice('m_esclusa'); son('siseo', 0, 1, 3); } E.ciclo += dt; if (E.ciclo > 3.2) { E.aire = true; D.ponCasco(false); MEVI.casco(false); dice('m_casco'); son('ding'); if (ctx.SN) ctx.SN.musica('base', .5); } }
         if (!E.dentro && (E.aire || E.ciclo >= 0)) { E.aire = false; E.ciclo = -1; D.ponCasco(true); MEVI.casco(true); if (ctx.SN) ctx.SN.musica('espacio', .5); }
-        B.int.visible = E.dentro || dp < 16;
+        B.int.visible = E.dentro || (dp < 16 && E.abre > 0);   /* desde fuera el interior solo se ve por la puerta de la esclusa, y solo si está abierta */
         { /* en las salas sin ventanas no se pinta el terreno lunar (es la mitad de los triángulos); en los pasillos se mantiene lo último */
           const sa = E.dentro ? salaDe(P.x, P.z) : 'fuera'; if (sa) E.ciega = sa === 'plaza' || sa === 'energia' || sa === 'nudo_n';
           if (!E.ter) { E.ter = []; W.traverse(o => { if (/^terreno\d/.test(o.name)) E.ter.push(o); }); }

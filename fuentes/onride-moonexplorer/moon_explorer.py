@@ -170,6 +170,11 @@ def principal():
         tris['modulo'] = me_modulo.modulo(c2, suelo.en('modulo'), 35).cierra()
         tris['bandera'] = me_modulo.bandera(c2, suelo.en('bandera'), -20).cierra()
         tris['instrumentos'] = me_modulo.instrumentos(c2, suelo.en('instrumentos'), 60).cierra()
+        # piedras lunares reales (escaneadas, CC0): tres mallas de 1 m de alto que el juego reparte a cientos por el llano
+        rg = U.Grupo('rocas', c2, (0, 0, -300))
+        for i, (nm, kw) in enumerate((('moon_rock_01', dict(parte=3)), ('moon_rock_03', {}), ('moon_rock_05', {}))):
+            me_cc0.pon(U.Grupo('roca_%d' % i, c2, (i * 3, 0, 0), 0, rg), nm, alto=1., tris=170, px=512, **kw)
+        tris['rocas'] = rg.cierra()
     for modulo_py, fn in (('me_base', 'base'), ('me_interior', 'interior'), ('me_rover', 'rover'), ('me_viaje', 'viaje'), ('me_camaras', 'camaras')):
         if not quiero(fn) or not os.path.exists(os.path.join(AQUI, modulo_py + '.py')):
             continue
@@ -182,7 +187,7 @@ def principal():
             mod.hornea_luz(['interior'])
 
     print('TRIÁNGULOS', json.dumps(tris), 'total', sum(tris.values()))
-    exporta('exterior', ['modulo', 'bandera', 'instrumentos', 'base', 'base_comun', 'rover', 'paneles', 'antena', 'camino'])
+    exporta('exterior', ['modulo', 'bandera', 'instrumentos', 'rocas', 'base', 'base_comun', 'rover', 'paneles', 'antena', 'camino'])
     exporta('interior', ['interior'])
     exporta('viaje', ['canon', 'capsula', 'gags', 'visor'])
     json.dump({'tris': tris, 'lugares': LUGARES, **extra}, open(os.path.join(SALIDA, 'modelos.json'), 'w'))

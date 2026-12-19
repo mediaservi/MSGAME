@@ -1,6 +1,6 @@
 /* OnRide · MOON EXPLORER · sonido, música y voz (v53.76, BETA) · mediaservi.com · GPL-3.0
    ORMUNDOS.moonexplorer.sonido(raiz, idioma) → { pausa(b), avanza(dt), fx(nombre, pan, vol), musica(modo), casco(b), respira(v), cohete(v), motor(v), voz(id), quita() } | null
-   · Todo sale de un AudioContext propio (pasa por el bus común ORBUS, grupo «viaje»). Los efectos son de la biblioteca común (packs/comun/fx).
+   · Todo sale de un AudioContext propio, directo a la salida (no pasa por el bus común ORBUS). Los efectos son de la biblioteca común (packs/comun/fx).
    · Música propia, generada aquí (sin archivos ni licencias): «cine» (pianola de película muda, acto 1), «espacio» (colchón lento con campanas) y «base» (más cálida, con pulso).
    · En la superficie no hay aire: con el casco puesto los efectos suenan apagados, como a través del traje; la respiración y la radio, no.
    · Voz de Mevi: packs/onride/moonexplorer/voz/<idioma>/<id>.m4a. Si el archivo no está, suena el pitido de radio y queda el subtítulo. */

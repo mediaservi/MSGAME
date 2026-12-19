@@ -29,13 +29,19 @@ def _imagen(nodo_mat):
     return None
 
 
-def _reduce(ruta, px, nombre):
+GAN = {'cc0_Sofa_01': 2.1, 'cc0_dutch_ship_medium_hull': 1.9, 'cc0_dutch_ship_medium_rigging': 2.2, 'cc0_dutch_ship_medium_sails': 1.3}     # texturas de color muy oscuras: se aclaran
+
+
+def _reduce(ruta, px, nombre, gan=1.):
     if not ruta or not os.path.isfile(ruta):
         return None
     os.makedirs(TEXDIR, exist_ok=True)
     o = os.path.join(TEXDIR, nombre + '.png')
     if not os.path.isfile(o):
-        Image.open(ruta).convert('RGB').resize((px, px), Image.LANCZOS).save(o)
+        im = Image.open(ruta).convert('RGB').resize((px, px), Image.LANCZOS)
+        if gan != 1.:
+            im = im.point(lambda v: min(255, int(255 * (v / 255) ** (1 / gan ** .8) + .5)))
+        im.save(o)
     return o
 
 
@@ -44,7 +50,7 @@ def _material(m, px, doble):
     if clave in U.MATERIALES:
         return clave
     dif = _imagen(m)
-    t = {'color': _reduce(dif, px, clave + '_c'), 'normal': None}
+    t = {'color': _reduce(dif, px, clave + '_c', GAN.get(clave, 1.)), 'normal': None}
     if dif:
         t['normal'] = _reduce(dif.replace('_diff_', '_nor_gl_'), px, clave + '_n')
         for suf, k in (('_arm_', 'arm'), ('_rough_', 'rug')):

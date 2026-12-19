@@ -3,6 +3,7 @@
    y las rutas de cada acto como curvas. Cada gag es un subconjunto centrado en su origen: el juego lo clona y lo anima.
    Cápsula: morro = +y, origen en el eje, a la altura del centro de la cabina."""
 import math
+import me_cc0
 import random
 import bpy
 from mathutils import Vector, Matrix
@@ -168,7 +169,7 @@ def canon(col):
         for i in range(26):                                       # dos filas a cada lado de la vía, mirando pasar la cápsula
             yy = -34 + i * 1.3 + rnd.uniform(-.3, .3)
             for fila in (0, 1):
-                if rnd.random() < .18:
+                if rnd.random() < .18 or (fila == 0 and i % 4 == 0):      # esos huecos de la primera fila son del público animado que pone el juego
                     continue
                 xx = s * (3.0 + fila * .95 + rnd.uniform(-.2, .2))
                 nino = rnd.random() < .2
@@ -290,78 +291,89 @@ def gags(col):
         s.pon(caja(.6, .8, .4, .08), ('rojo', 'cian', 'naranja', 'lima')[i], loc=(-.5 + (i % 2) * 1.0, -1 + (i // 2) * 1.2, 1.2))
     s.pon(tubo([(-1, -1.6, 1.05), (-1, -1.6, 1.5), (1, -1.6, 1.5), (1, -1.6, 1.05)], .03, 6), 'acero')
 
-    # locomotora de vapor con alas
+    # un velero antiguo que navega por el espacio (modelo real CC0); si falta, la locomotora con alas
     s = sub('locomotora')
-    s.pon(cil(.8, 3.4, 24, bisel=.06), 'oscuro', m=M((0, -1.2, 0), (-90, 0, 0)))
-    s.pon(caja(1.9, 1.6, 2.0, .1), 'rojo', loc=(0, -1.9, .35))
-    s.pon(caja(1.94, .9, .6, .04), 'cristal_oscuro', loc=(0, -1.9, .8))
-    s.pon(caja(2.2, 1.9, .12, .04), 'oscuro', loc=(0, -1.9, 1.4))
-    s.pon(torno([(.2, 0), (.22, .7), (.36, 1.0), (.3, 1.0), (.16, .7), (.14, 0)][::-1], 16), 'oscuro', loc=(0, 1.5, .7))
-    s.pon(esfera(.3, 14, 8, 0, 90), 'laton', loc=(0, .4, .75))
-    s.pon(prisma([(-.95, 0), (.95, 0), (0, 1.3)], .5, .03, -1.0), 'rojo', m=M((0, 2.2, -.6), (0, 0, 0)))
-    for sx in (-1, 1):
-        for i, yy in enumerate((-1.9, -.5, .7, 1.7)):
-            rr = .55 if i < 2 else .38
-            s.pon(cil(rr, .16, 20, bisel=.03), 'rojo', m=M((sx * .92, yy, -.95 + rr - .55), (0, 90, 0)) @ Matrix.Translation((0, 0, -.08)))
-        s.pon(barra((sx * 1.02, -1.9, -.95), (sx * 1.02, .7, -.95), .05), 'acero')
-        al = [(0, 0), (2.6, .5), (3.0, 1.4), (1.6, 1.2), (.2, .9)]
-        s.pon(prisma(al if sx > 0 else [(-x, y) for x, y in al][::-1], .06, .01, 0), 'blanco_liso', loc=(sx * .8, -.6, .3))
-    for i in range(3):
-        s.pon(esfera(.3 + i * .14, 12, 8), 'blanco_liso', loc=(0, 1.5 - i * .5, 2.0 + i * .5))
+    if not me_cc0.pon(s, 'dutch_ship_medium', loc=(0, 0, -2.2), rot_z=math.pi / 2, alto=7.5, tris=30000, px=512, doble=True):
+        s.pon(cil(.8, 3.4, 24, bisel=.06), 'oscuro', m=M((0, -1.2, 0), (-90, 0, 0)))
+        s.pon(caja(1.9, 1.6, 2.0, .1), 'rojo', loc=(0, -1.9, .35))
+        s.pon(caja(1.94, .9, .6, .04), 'cristal_oscuro', loc=(0, -1.9, .8))
+        s.pon(caja(2.2, 1.9, .12, .04), 'oscuro', loc=(0, -1.9, 1.4))
+        s.pon(torno([(.2, 0), (.22, .7), (.36, 1.0), (.3, 1.0), (.16, .7), (.14, 0)][::-1], 16), 'oscuro', loc=(0, 1.5, .7))
+        s.pon(esfera(.3, 14, 8, 0, 90), 'laton', loc=(0, .4, .75))
+        s.pon(prisma([(-.95, 0), (.95, 0), (0, 1.3)], .5, .03, -1.0), 'rojo', m=M((0, 2.2, -.6), (0, 0, 0)))
+        for sx in (-1, 1):
+            for i, yy in enumerate((-1.9, -.5, .7, 1.7)):
+                rr = .55 if i < 2 else .38
+                s.pon(cil(rr, .16, 20, bisel=.03), 'rojo', m=M((sx * .92, yy, -.95 + rr - .55), (0, 90, 0)) @ Matrix.Translation((0, 0, -.08)))
+            s.pon(barra((sx * 1.02, -1.9, -.95), (sx * 1.02, .7, -.95), .05), 'acero')
+            al = [(0, 0), (2.6, .5), (3.0, 1.4), (1.6, 1.2), (.2, .9)]
+            s.pon(prisma(al if sx > 0 else [(-x, y) for x, y in al][::-1], .06, .01, 0), 'blanco_liso', loc=(sx * .8, -.6, .3))
+        for i in range(3):
+            s.pon(esfera(.3 + i * .14, 12, 8), 'blanco_liso', loc=(0, 1.5 - i * .5, 2.0 + i * .5))
 
     # pato de goma gigante con casco
     s = sub('pato')
-    s.pon(esfera(1.0, 24, 14, ez=.8), 'amarillo')
-    s.pon(esfera(.62, 20, 12), 'amarillo', loc=(0, .65, .95))
-    s.pon(torno([(0, 0), (.3, .05), (.34, .14), (0, .22)], 14), 'naranja', m=M((0, 1.15, .82), (-80, 0, 0)), esc=None)
-    s.pon(malla([(0, -1.0, .1), (-.35, -1.25, .55), (.35, -1.25, .55)], [(0, 1, 2), (0, 2, 1)]), 'amarillo')
-    for sx in (-1, 1):
-        s.pon(esfera(.09, 10, 6), 'oscuro', loc=(sx * .3, 1.12, 1.15))
-        s.pon(esfera(.5, 14, 8, ez=.5), 'amarillo', m=M((sx * .85, -.1, .05), (0, sx * 20, 0)))
-    s.pon(esfera(.8, 24, 14), 'cristal', loc=(0, .68, 1.0))
-    s.pon(torno([(.52, -.05), (.6, -.05), (.6, .05), (.52, .05)], 20), 'gris_claro', loc=(0, .65, .42))
+    if not me_cc0.pon(s, 'rubber_duck_toy', loc=(0, .1, -.8), rot_z=math.pi, alto=2.05, px=1024):
+        s.pon(esfera(1.0, 24, 14, ez=.8), 'amarillo')
+        s.pon(esfera(.62, 20, 12), 'amarillo', loc=(0, .65, .95))
+        s.pon(torno([(0, 0), (.3, .05), (.34, .14), (0, .22)], 14), 'naranja', m=M((0, 1.15, .82), (-80, 0, 0)), esc=None)
+        s.pon(malla([(0, -1.0, .1), (-.35, -1.25, .55), (.35, -1.25, .55)], [(0, 1, 2), (0, 2, 1)]), 'amarillo')
+        for sx in (-1, 1):
+            s.pon(esfera(.09, 10, 6), 'oscuro', loc=(sx * .3, 1.12, 1.15))
+            s.pon(esfera(.5, 14, 8, ez=.5), 'amarillo', m=M((sx * .85, -.1, .05), (0, sx * 20, 0)))
+    s.pon(esfera(.8, 24, 14), 'cristal', loc=(0, .66, .9))
+    s.pon(torno([(.52, -.05), (.6, -.05), (.6, .05), (.52, .05)], 20), 'gris_claro', loc=(0, .66, .3))
 
     # tostadora con alas y dos tostadas saltando
     s = sub('tostadora')
-    s.pon(caja(1.0, .6, .7, .12, 3), 'plata')
-    s.pon(caja(.8, .12, .04, .01), 'oscuro', loc=(0, -.13, .345))
-    s.pon(caja(.8, .12, .04, .01), 'oscuro', loc=(0, .13, .345))
-    for sy in (-1, 1):
-        s.pon(caja(.62, .07, .6, .08, 2), 'madera', loc=(0, sy * .13, .55 + (sy + 1) * .12))
-    s.pon(caja(.06, .1, .3, .01), 'oscuro', loc=(.52, 0, 0))
-    s.pon(caja(.1, .12, .06, .02), 'rojo', loc=(.56, 0, .12))
-    for sx in (-1, 1):
-        al = [(0, 0), (.9, .15), (1.1, .5), (.5, .45), (.05, .3)]
-        s.pon(prisma(al if sx > 0 else [(-x, y) for x, y in al][::-1], .03, .005, 0), 'blanco_liso', m=M((sx * .5, 0, .0), (90, 0, 0)))
+    if me_cc0.hay('croissant'):
+        me_cc0.pon(s, 'croissant', m=M((-.1, 0, 0), (25, -20, 30)), esc=7.5, px=512)
+        me_cc0.pon(s, 'croissant', m=M((1.1, .3, .7), (-40, 30, 200)), esc=5., px=512)
+        me_cc0.pon(s, 'carrot_cake', m=M((-1.2, -.2, .6), (20, 15, 0)), esc=4.2, tris=3000, px=512)
+    else:
+        s.pon(caja(1.0, .6, .7, .12, 3), 'plata')
+        s.pon(caja(.8, .12, .04, .01), 'oscuro', loc=(0, -.13, .345))
+        s.pon(caja(.8, .12, .04, .01), 'oscuro', loc=(0, .13, .345))
+        for sy in (-1, 1):
+            s.pon(caja(.62, .07, .6, .08, 2), 'madera', loc=(0, sy * .13, .55 + (sy + 1) * .12))
+        s.pon(caja(.06, .1, .3, .01), 'oscuro', loc=(.52, 0, 0))
+        s.pon(caja(.1, .12, .06, .02), 'rojo', loc=(.56, 0, .12))
+        for sx in (-1, 1):
+            al = [(0, 0), (.9, .15), (1.1, .5), (.5, .45), (.05, .3)]
+            s.pon(prisma(al if sx > 0 else [(-x, y) for x, y in al][::-1], .03, .005, 0), 'blanco_liso', m=M((sx * .5, 0, .0), (90, 0, 0)))
 
     # sofá con lámpara de pie
     s = sub('sofa')
-    s.pon(caja(2.2, .9, .4, .12, 2), 'capitone', loc=(0, 0, 0))
-    s.pon(caja(2.2, .3, .9, .12, 2), 'capitone', loc=(0, .4, .45))
-    for sx in (-1, 1):
-        s.pon(caja(.3, .9, .7, .12, 2), 'capitone', loc=(sx * 1.05, 0, .2))
-    s.pon(caja(.6, .6, .16, .07, 2), 'lima', m=M((-.5, -.05, .3), (0, 0, 15)))
+    if not me_cc0.pon(s, 'Sofa_01', loc=(0, 0, -.3), rot_z=0, alto=1.15, px=1024):
+        s.pon(caja(2.2, .9, .4, .12, 2), 'capitone', loc=(0, 0, 0))
+        s.pon(caja(2.2, .3, .9, .12, 2), 'capitone', loc=(0, .4, .45))
+        for sx in (-1, 1):
+            s.pon(caja(.3, .9, .7, .12, 2), 'capitone', loc=(sx * 1.05, 0, .2))
+        s.pon(caja(.6, .6, .16, .07, 2), 'lima', m=M((-.5, -.05, .3), (0, 0, 15)))
     s.pon(cil(.02, 1.6, 6), 'laton', loc=(1.5, .3, -.2))
     s.pon(torno([(.14, 0), (.3, -.35), (.28, -.35), (.12, 0)][::-1], 14), 'luz_calida', loc=(1.5, .3, 1.6))
 
     # trastos: rosquilla, bota y cono
     s = sub('rosquilla')
-    c = [(.62 + math.cos(R(a)) * .3, math.sin(R(a)) * .3) for a in range(-90, 271, 30)]
-    s.pon(torno(c, 28), 'madera')
-    s.pon(torno([(.62 + math.cos(R(a)) * .32, math.sin(R(a)) * .32) for a in range(-10, 191, 20)], 28), 'rosa')
-    for i in range(40):
-        a, b = rnd.uniform(0, 6.28), R(rnd.uniform(20, 160))
-        rr = .62 + math.cos(b) * .33
-        s.pon(caja(.1, .03, .03, .008), ('lima', 'cian', 'amarillo', 'blanco_liso')[i % 4], m=M((math.cos(a) * rr, math.sin(a) * rr, math.sin(b) * .33), (rnd.uniform(0, 90), 0, rnd.uniform(0, 180))))
+    if not me_cc0.pon(s, 'garden_gnome', m=M((0, 0, -.9), (15, 0, 180)), esc=3., tris=6000, px=512):
+        c = [(.62 + math.cos(R(a)) * .3, math.sin(R(a)) * .3) for a in range(-90, 271, 30)]
+        s.pon(torno(c, 28), 'madera')
+        s.pon(torno([(.62 + math.cos(R(a)) * .32, math.sin(R(a)) * .32) for a in range(-10, 191, 20)], 28), 'rosa')
+        for i in range(40):
+            a, b = rnd.uniform(0, 6.28), R(rnd.uniform(20, 160))
+            rr = .62 + math.cos(b) * .33
+            s.pon(caja(.1, .03, .03, .008), ('lima', 'cian', 'amarillo', 'blanco_liso')[i % 4], m=M((math.cos(a) * rr, math.sin(a) * rr, math.sin(b) * .33), (rnd.uniform(0, 90), 0, rnd.uniform(0, 180))))
     s = sub('bota')
-    s.pon(tubo([(0, 0, .15), (0, 0, .9)], [.2, .24], 14), 'blanco_liso')
-    s.pon(caja(.4, .75, .3, .12, 2), 'blanco_liso', loc=(0, -.17, .08))
-    s.pon(caja(.44, .8, .1, .03), 'gris', loc=(0, -.17, -.1))
-    s.pon(torno([(.25, .86), (.27, .86), (.27, .94), (.25, .94)], 14), 'lima')
+    if not me_cc0.pon(s, 'rubber_boots', m=M((0, 0, -.3), (0, 0, 180)), esc=3.2, parte=[0, 1], tris=6000, px=512):
+        s.pon(tubo([(0, 0, .15), (0, 0, .9)], [.2, .24], 14), 'blanco_liso')
+        s.pon(caja(.4, .75, .3, .12, 2), 'blanco_liso', loc=(0, -.17, .08))
+        s.pon(caja(.44, .8, .1, .03), 'gris', loc=(0, -.17, -.1))
+        s.pon(torno([(.25, .86), (.27, .86), (.27, .94), (.25, .94)], 14), 'lima')
     s = sub('cono')
-    s.pon(torno([(.38, 0), (.08, 1.0), (0, 1.0)], 20), 'naranja')
-    s.pon(torno([(.3, .28), (.21, .56)], 20), 'blanco_liso', loc=(0, 0, 0), esc=(1.02, 1.02, 1))
-    s.pon(caja(.95, .95, .06, .02), 'naranja', loc=(0, 0, 0))
+    if not me_cc0.pon(s, 'WetFloorSign_01', m=M((0, 0, 0), (0, 0, 180)), esc=2.2, px=512, doble=True):
+        s.pon(torno([(.38, 0), (.08, 1.0), (0, 1.0)], 20), 'naranja')
+        s.pon(torno([(.3, .28), (.21, .56)], 20), 'blanco_liso', loc=(0, 0, 0), esc=(1.02, 1.02, 1))
+        s.pon(caja(.95, .95, .06, .02), 'naranja', loc=(0, 0, 0))
     return g
 
 

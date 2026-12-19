@@ -143,6 +143,9 @@ def sala(g, nombre, rnd, techo_hueco=0., sector=None):
     x, y, r, tipo = SALAS[nombre]
     ps = puertas(nombre)
     g.pon(torno(fino([(0, SUELO), (r + .1, SUELO)]), 40), 'suelo', loc=(x, y, 0))
+    if r > 5:                                              # guía de luz embutida en el suelo y zócalo oscuro al pie del muro
+        g.pon(torno([(r * .74, SUELO + .004), (r * .74 + .07, SUELO + .004)], 48), 'luz_cian', loc=(x, y, 0))
+        g.pon(torno([(r - .55, SUELO + .003), (r + .05, SUELO + .003)], 48), 'oscuro', loc=(x, y, 0))
     da = math.asin(1.72 / r)
     cortes = [(p - da, p + da) for p in ps]
     if sector:
@@ -168,6 +171,16 @@ def sala(g, nombre, rnd, techo_hueco=0., sector=None):
         g.pon(torno([(r - .025, SUELO + 1.02), (r - .025, SUELO + 1.3)], seg, arco=(a0, a1)), COLOR_SALA[tipo], loc=(x, y, 0), gira_caras=True)       # franja de color: cada sala tiene el suyo
         g.pon(torno([(r - .025, SUELO + 1.36), (r - .025, SUELO + 1.41)], seg, arco=(a0, a1)), COLOR_SALA[tipo], loc=(x, y, 0), gira_caras=True)
         g.pon(torno([(r - .03, SUELO + ALTO - .22), (r - .1, SUELO + ALTO - .18), (r - .1, SUELO + ALTO - .1)], seg, arco=(a0 + .03, a1 - .03)), 'luz_calida', loc=(x, y, 0), gira_caras=True)
+        # costillas: pilastra en el muro cada 2,6 m y nervio que sube por la cúpula hasta el aro del techo
+        nc = max(1, int((a1 - a0) * r / 2.6))
+        for i in range(nc + 1):
+            a = a0 + .06 + (a1 - a0 - .12) * i / nc
+            Mc = Matrix.Translation((x, y, SUELO)) @ Matrix.Rotation(a - math.pi / 2, 4, 'Z')
+            g.pon(caja(.26, .16, ALTO, .03), 'gris', m=Mc @ Matrix.Translation((0, r - .08, ALTO / 2)))
+            g.pon(caja(.3, .2, .12, .02), 'acero', m=Mc @ Matrix.Translation((0, r - .1, .06)))
+            g.pon(caja(.06, .02, ALTO - 1.9, 0), 'luz_cian', m=Mc @ Matrix.Translation((0, r - .165, 1.6 + (ALTO - 1.9) / 2)))
+            if not sector:
+                g.pon(tubo([(math.cos(a) * (c[0] - .07), math.sin(a) * (c[0] - .07), c[1] - .05) for c in cup], .07, 6), 'gris', loc=(x, y, 0))
     if sector:
         b0, b1 = R(sector[1]), R(sector[0]) + math.tau
         g.pon(torno(fino(cup, .8), 40, arco=(b0 - .01, b1 + .01)), 'blanco_liso', loc=(x, y, 0), gira_caras=True)
