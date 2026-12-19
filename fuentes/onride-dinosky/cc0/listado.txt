@@ -1,0 +1,403 @@
+total 32
+-rw-r--r--@ 1 jtarroja  wheel  13452 Dec 19 16:24 LICENCIAS.md
+drwxr-xr-x@ 7 jtarroja  wheel    224 Dec 19 16:24 materiales
+drwxr-xr-x@ 9 jtarroja  wheel    288 Dec 19 16:24 modelos
+
+./materiales:
+total 0
+drwxr-xr-x@ 3 jtarroja  wheel   96 Dec 19 16:24 corteza
+drwxr-xr-x@ 3 jtarroja  wheel   96 Dec 19 16:24 musgo
+drwxr-xr-x@ 3 jtarroja  wheel   96 Dec 19 16:24 roca_acantilado
+drwxr-xr-x@ 3 jtarroja  wheel   96 Dec 19 16:24 tierra_selva
+drwxr-xr-x@ 4 jtarroja  wheel  128 Dec 19 16:24 volcanica
+
+./materiales/corteza:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 bark_brown_02
+
+./materiales/corteza/bark_brown_02:
+total 13520
+-rw-r--r--@ 1 jtarroja  wheel   849538 Dec 19 16:24 bark_brown_02_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2356592 Dec 19 16:24 bark_brown_02_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3707907 Dec 19 16:24 bark_brown_02_nor_gl_2k.jpg
+
+./materiales/musgo:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 rock_pitted_mossy
+
+./materiales/musgo/rock_pitted_mossy:
+total 23096
+-rw-r--r--@ 1 jtarroja  wheel  3034281 Dec 19 16:24 rock_pitted_mossy_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  4272323 Dec 19 16:24 rock_pitted_mossy_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  4510263 Dec 19 16:24 rock_pitted_mossy_nor_gl_2k.jpg
+
+./materiales/roca_acantilado:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 cliff_side
+
+./materiales/roca_acantilado/cliff_side:
+total 17792
+-rw-r--r--@ 1 jtarroja  wheel  2130381 Dec 19 16:24 cliff_side_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3387348 Dec 19 16:24 cliff_side_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3585856 Dec 19 16:24 cliff_side_nor_gl_2k.jpg
+
+./materiales/tierra_selva:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 forest_ground_04
+
+./materiales/tierra_selva/forest_ground_04:
+total 25864
+-rw-r--r--@ 1 jtarroja  wheel  3418726 Dec 19 16:24 forest_ground_04_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  4529321 Dec 19 16:24 forest_ground_04_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  5288849 Dec 19 16:24 forest_ground_04_nor_gl_2k.jpg
+
+./materiales/volcanica:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 dark_rock
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 volcanic_herringbone_01
+
+./materiales/volcanica/dark_rock:
+total 17048
+-rw-r--r--@ 1 jtarroja  wheel  2750758 Dec 19 16:24 dark_rock_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2159653 Dec 19 16:24 dark_rock_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3811444 Dec 19 16:24 dark_rock_nor_gl_2k.jpg
+
+./materiales/volcanica/volcanic_herringbone_01:
+total 19840
+-rw-r--r--@ 1 jtarroja  wheel  2462006 Dec 19 16:24 volcanic_herringbone_01_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3103887 Dec 19 16:24 volcanic_herringbone_01_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  4586649 Dec 19 16:24 volcanic_herringbone_01_nor_gl_2k.jpg
+
+./modelos:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 acantilados
+drwxr-xr-x@ 6 jtarroja  wheel  192 Dec 19 16:24 arboles
+drwxr-xr-x@ 3 jtarroja  wheel   96 Dec 19 16:24 dinosaurios
+drwxr-xr-x@ 4 jtarroja  wheel  128 Dec 19 16:24 palmeras
+drwxr-xr-x@ 7 jtarroja  wheel  224 Dec 19 16:24 plantas
+drwxr-xr-x@ 7 jtarroja  wheel  224 Dec 19 16:24 rocas
+drwxr-xr-x@ 6 jtarroja  wheel  192 Dec 19 16:24 troncos_raices
+
+./modelos/acantilados:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 mountainside
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 namaqualand_cliff_01
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 rock_face_01
+
+./modelos/acantilados/mountainside:
+total 8624
+-rw-r--r--@ 1 jtarroja  wheel  4409280 Dec 19 16:24 mountainside.bin
+-rw-r--r--@ 1 jtarroja  wheel     2776 Dec 19 16:24 mountainside_1k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel      160 Dec 19 16:24 textures
+
+./modelos/acantilados/mountainside/textures:
+total 5816
+-rw-r--r--@ 1 jtarroja  wheel   791031 Dec 19 16:24 mountainside_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   942046 Dec 19 16:24 mountainside_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1240239 Dec 19 16:24 mountainside_nor_gl_1k.jpg
+
+./modelos/acantilados/namaqualand_cliff_01:
+total 4272
+-rw-r--r--@ 1 jtarroja  wheel  2179752 Dec 19 16:24 namaqualand_cliff_01.bin
+-rw-r--r--@ 1 jtarroja  wheel     2848 Dec 19 16:24 namaqualand_cliff_01_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel      160 Dec 19 16:24 textures
+
+./modelos/acantilados/namaqualand_cliff_01/textures:
+total 17616
+-rw-r--r--@ 1 jtarroja  wheel  2497804 Dec 19 16:24 namaqualand_cliff_01_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2651260 Dec 19 16:24 namaqualand_cliff_01_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3865130 Dec 19 16:24 namaqualand_cliff_01_nor_gl_2k.jpg
+
+./modelos/acantilados/rock_face_01:
+total 944
+-rw-r--r--@ 1 jtarroja  wheel  476436 Dec 19 16:24 rock_face_01.bin
+-rw-r--r--@ 1 jtarroja  wheel    2793 Dec 19 16:24 rock_face_01_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel     160 Dec 19 16:24 textures
+
+./modelos/acantilados/rock_face_01/textures:
+total 19024
+-rw-r--r--@ 1 jtarroja  wheel  2592972 Dec 19 16:24 rock_face_01_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3167302 Dec 19 16:24 rock_face_01_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3970196 Dec 19 16:24 rock_face_01_nor_gl_2k.jpg
+
+./modelos/arboles:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:23 island_tree_01
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:23 island_tree_02
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 island_tree_03
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 tree_small_02
+
+./modelos/arboles/island_tree_01:
+total 118600
+-rw-r--r--@  1 jtarroja  wheel  60709812 Dec 19 16:23 island_tree_01.bin
+-rw-r--r--@  1 jtarroja  wheel      8576 Dec 19 16:23 island_tree_01_1k.gltf
+drwxr-xr-x@ 11 jtarroja  wheel       352 Dec 19 16:23 textures
+
+./modelos/arboles/island_tree_01/textures:
+total 11000
+-rw-r--r--@ 1 jtarroja  wheel   727403 Dec 19 16:23 island_tree_01_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   484806 Dec 19 16:23 island_tree_01_branches_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   528304 Dec 19 16:23 island_tree_01_branches_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   819101 Dec 19 16:23 island_tree_01_branches_nor_gl_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   791327 Dec 19 16:23 island_tree_01_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   489476 Dec 19 16:23 island_tree_01_leaves_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   191886 Dec 19 16:23 island_tree_01_leaves_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   379443 Dec 19 16:23 island_tree_01_leaves_nor_gl_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1207134 Dec 19 16:23 island_tree_01_nor_gl_1k.jpg
+
+./modelos/arboles/island_tree_02:
+total 79496
+-rw-r--r--@  1 jtarroja  wheel  40686576 Dec 19 16:23 island_tree_02.bin
+-rw-r--r--@  1 jtarroja  wheel      8545 Dec 19 16:23 island_tree_02_1k.gltf
+drwxr-xr-x@ 11 jtarroja  wheel       352 Dec 19 16:23 textures
+
+./modelos/arboles/island_tree_02/textures:
+total 10728
+-rw-r--r--@ 1 jtarroja  wheel   688305 Dec 19 16:23 island_tree_02_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   484806 Dec 19 16:23 island_tree_02_branches_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   528304 Dec 19 16:23 island_tree_02_branches_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   819101 Dec 19 16:23 island_tree_02_branches_nor_gl_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   738738 Dec 19 16:23 island_tree_02_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   489476 Dec 19 16:23 island_tree_02_leaves_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   191886 Dec 19 16:23 island_tree_02_leaves_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   379443 Dec 19 16:23 island_tree_02_leaves_nor_gl_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1157226 Dec 19 16:23 island_tree_02_nor_gl_1k.jpg
+
+./modelos/arboles/island_tree_03:
+total 155424
+-rw-r--r--@  1 jtarroja  wheel  79562548 Dec 19 16:24 island_tree_03.bin
+-rw-r--r--@  1 jtarroja  wheel      8557 Dec 19 16:24 island_tree_03_1k.gltf
+drwxr-xr-x@ 11 jtarroja  wheel       352 Dec 19 16:24 textures
+
+./modelos/arboles/island_tree_03/textures:
+total 10408
+-rw-r--r--@ 1 jtarroja  wheel   611708 Dec 19 16:24 island_tree_03_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   484806 Dec 19 16:24 island_tree_03_branches_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   528304 Dec 19 16:24 island_tree_03_branches_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   819101 Dec 19 16:24 island_tree_03_branches_nor_gl_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   757828 Dec 19 16:24 island_tree_03_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   489476 Dec 19 16:24 island_tree_03_leaves_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   191886 Dec 19 16:24 island_tree_03_leaves_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   379443 Dec 19 16:24 island_tree_03_leaves_nor_gl_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1051809 Dec 19 16:24 island_tree_03_nor_gl_1k.jpg
+
+./modelos/arboles/tree_small_02:
+total 185776
+drwxr-xr-x@ 11 jtarroja  wheel       352 Dec 19 16:24 textures
+-rw-r--r--@  1 jtarroja  wheel  95102324 Dec 19 16:24 tree_small_02.bin
+-rw-r--r--@  1 jtarroja  wheel      9075 Dec 19 16:24 tree_small_02_1k.gltf
+
+./modelos/arboles/tree_small_02/textures:
+total 11472
+-rw-r--r--@ 1 jtarroja  wheel   708242 Dec 19 16:24 tree_small_02_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   375732 Dec 19 16:24 tree_small_02_branch_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   449977 Dec 19 16:24 tree_small_02_branch_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   581596 Dec 19 16:24 tree_small_02_branch_nor_gl_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   863246 Dec 19 16:24 tree_small_02_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   633698 Dec 19 16:24 tree_small_02_leaves_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   340003 Dec 19 16:24 tree_small_02_leaves_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   681604 Dec 19 16:24 tree_small_02_leaves_nor_gl_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1228646 Dec 19 16:24 tree_small_02_nor_gl_1k.jpg
+
+./modelos/dinosaurios:
+total 19232
+-rw-r--r--@ 1 jtarroja  wheel  9842696 Dec 19 16:24 Triceratops_20M-150k-4096-high.glb
+
+./modelos/palmeras:
+total 464
+-rw-r--r--@ 1 jtarroja  wheel  118032 Dec 19 16:24 Palm_Tree_A6cKJYFsIb.glb
+-rw-r--r--@ 1 jtarroja  wheel  115980 Dec 19 16:24 Palm_Tree_DsrrAYmucG.glb
+
+./modelos/plantas:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 anthurium_botany_01
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 calathea_orbifolia_01
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 fern_02
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 pachira_aquatica_01
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 shrub_02
+
+./modelos/plantas/anthurium_botany_01:
+total 3432
+-rw-r--r--@ 1 jtarroja  wheel  1744256 Dec 19 16:24 anthurium_botany_01.bin
+-rw-r--r--@ 1 jtarroja  wheel    10675 Dec 19 16:24 anthurium_botany_01_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel      160 Dec 19 16:24 textures
+
+./modelos/plantas/anthurium_botany_01/textures:
+total 10360
+-rw-r--r--@ 1 jtarroja  wheel  1833646 Dec 19 16:24 anthurium_botany_01_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1565878 Dec 19 16:24 anthurium_botany_01_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1900025 Dec 19 16:24 anthurium_botany_01_nor_gl_2k.jpg
+
+./modelos/plantas/calathea_orbifolia_01:
+total 824
+-rw-r--r--@ 1 jtarroja  wheel  407968 Dec 19 16:24 calathea_orbifolia_01.bin
+-rw-r--r--@ 1 jtarroja  wheel    9309 Dec 19 16:24 calathea_orbifolia_01_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel     160 Dec 19 16:24 textures
+
+./modelos/plantas/calathea_orbifolia_01/textures:
+total 10424
+-rw-r--r--@ 1 jtarroja  wheel  1426349 Dec 19 16:24 calathea_orbifolia_01_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1584695 Dec 19 16:24 calathea_orbifolia_01_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2319308 Dec 19 16:24 calathea_orbifolia_01_nor_gl_2k.jpg
+
+./modelos/plantas/fern_02:
+total 368
+-rw-r--r--@ 1 jtarroja  wheel  176176 Dec 19 16:24 fern_02.bin
+-rw-r--r--@ 1 jtarroja  wheel    6899 Dec 19 16:24 fern_02_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel     160 Dec 19 16:24 textures
+
+./modelos/plantas/fern_02/textures:
+total 6280
+-rw-r--r--@ 1 jtarroja  wheel   850856 Dec 19 16:24 fern_02_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   993703 Dec 19 16:24 fern_02_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1365615 Dec 19 16:24 fern_02_nor_gl_2k.jpg
+
+./modelos/plantas/pachira_aquatica_01:
+total 4016
+-rw-r--r--@ 1 jtarroja  wheel  2036788 Dec 19 16:24 pachira_aquatica_01.bin
+-rw-r--r--@ 1 jtarroja  wheel    13730 Dec 19 16:24 pachira_aquatica_01_1k.gltf
+drwxr-xr-x@ 8 jtarroja  wheel      256 Dec 19 16:24 textures
+
+./modelos/plantas/pachira_aquatica_01/textures:
+total 6056
+-rw-r--r--@ 1 jtarroja  wheel  588614 Dec 19 16:24 pachira_aquatica_01_bark_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  592488 Dec 19 16:24 pachira_aquatica_01_bark_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  723624 Dec 19 16:24 pachira_aquatica_01_bark_nor_gl_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  372937 Dec 19 16:24 pachira_aquatica_01_leaves_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  320484 Dec 19 16:24 pachira_aquatica_01_leaves_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  490166 Dec 19 16:24 pachira_aquatica_01_leaves_nor_gl_1k.jpg
+
+./modelos/plantas/shrub_02:
+total 1504
+-rw-r--r--@ 1 jtarroja  wheel  758692 Dec 19 16:24 shrub_02.bin
+-rw-r--r--@ 1 jtarroja  wheel    8083 Dec 19 16:24 shrub_02_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel     160 Dec 19 16:24 textures
+
+./modelos/plantas/shrub_02/textures:
+total 7880
+-rw-r--r--@ 1 jtarroja  wheel  1039322 Dec 19 16:24 shrub_02_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1319985 Dec 19 16:24 shrub_02_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1667532 Dec 19 16:24 shrub_02_nor_gl_2k.jpg
+
+./modelos/rocas:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 boulder_01
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 namaqualand_boulder_02
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 namaqualand_boulder_03
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 rock_07
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 rock_09
+
+./modelos/rocas/boulder_01:
+total 5752
+-rw-r--r--@ 1 jtarroja  wheel  2938808 Dec 19 16:24 boulder_01.bin
+-rw-r--r--@ 1 jtarroja  wheel     2773 Dec 19 16:24 boulder_01_1k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel      160 Dec 19 16:24 textures
+
+./modelos/rocas/boulder_01/textures:
+total 5536
+-rw-r--r--@ 1 jtarroja  wheel   659386 Dec 19 16:24 boulder_01_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   987467 Dec 19 16:24 boulder_01_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1183552 Dec 19 16:24 boulder_01_nor_gl_1k.jpg
+
+./modelos/rocas/namaqualand_boulder_02:
+total 4496
+-rw-r--r--@ 1 jtarroja  wheel  2297768 Dec 19 16:24 namaqualand_boulder_02.bin
+-rw-r--r--@ 1 jtarroja  wheel     2818 Dec 19 16:24 namaqualand_boulder_02_1k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel      160 Dec 19 16:24 textures
+
+./modelos/rocas/namaqualand_boulder_02/textures:
+total 5552
+-rw-r--r--@ 1 jtarroja  wheel   796910 Dec 19 16:24 namaqualand_boulder_02_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1010348 Dec 19 16:24 namaqualand_boulder_02_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1031460 Dec 19 16:24 namaqualand_boulder_02_nor_gl_1k.jpg
+
+./modelos/rocas/namaqualand_boulder_03:
+total 2848
+-rw-r--r--@ 1 jtarroja  wheel  1450268 Dec 19 16:24 namaqualand_boulder_03.bin
+-rw-r--r--@ 1 jtarroja  wheel     2823 Dec 19 16:24 namaqualand_boulder_03_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel      160 Dec 19 16:24 textures
+
+./modelos/rocas/namaqualand_boulder_03/textures:
+total 17008
+-rw-r--r--@ 1 jtarroja  wheel  2441884 Dec 19 16:24 namaqualand_boulder_03_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3341422 Dec 19 16:24 namaqualand_boulder_03_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2919390 Dec 19 16:24 namaqualand_boulder_03_nor_gl_2k.jpg
+
+./modelos/rocas/rock_07:
+total 928
+-rw-r--r--@ 1 jtarroja  wheel  468936 Dec 19 16:24 rock_07.bin
+-rw-r--r--@ 1 jtarroja  wheel    2979 Dec 19 16:24 rock_07_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel     160 Dec 19 16:24 textures
+
+./modelos/rocas/rock_07/textures:
+total 11416
+-rw-r--r--@ 1 jtarroja  wheel   829879 Dec 19 16:24 rock_07_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2227207 Dec 19 16:24 rock_07_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2781907 Dec 19 16:24 rock_07_nor_gl_2k.jpg
+
+./modelos/rocas/rock_09:
+total 568
+-rw-r--r--@ 1 jtarroja  wheel  286592 Dec 19 16:24 rock_09.bin
+-rw-r--r--@ 1 jtarroja  wheel    2745 Dec 19 16:24 rock_09_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel     160 Dec 19 16:24 textures
+
+./modelos/rocas/rock_09/textures:
+total 10816
+-rw-r--r--@ 1 jtarroja  wheel   863180 Dec 19 16:24 rock_09_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2102702 Dec 19 16:24 rock_09_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2565303 Dec 19 16:24 rock_09_nor_gl_2k.jpg
+
+./modelos/troncos_raices:
+total 0
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 dead_tree_trunk
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 dead_tree_trunk_02
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 root_cluster_01
+drwxr-xr-x@ 5 jtarroja  wheel  160 Dec 19 16:24 single_root
+
+./modelos/troncos_raices/dead_tree_trunk:
+total 4496
+-rw-r--r--@ 1 jtarroja  wheel  2293788 Dec 19 16:24 dead_tree_trunk.bin
+-rw-r--r--@ 1 jtarroja  wheel     2812 Dec 19 16:24 dead_tree_trunk_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel      160 Dec 19 16:24 textures
+
+./modelos/troncos_raices/dead_tree_trunk/textures:
+total 17568
+-rw-r--r--@ 1 jtarroja  wheel  2608763 Dec 19 16:24 dead_tree_trunk_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2580084 Dec 19 16:24 dead_tree_trunk_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3804907 Dec 19 16:24 dead_tree_trunk_nor_gl_2k.jpg
+
+./modelos/troncos_raices/dead_tree_trunk_02:
+total 3872
+-rw-r--r--@ 1 jtarroja  wheel  1974352 Dec 19 16:24 dead_tree_trunk_02.bin
+-rw-r--r--@ 1 jtarroja  wheel     2849 Dec 19 16:24 dead_tree_trunk_02_1k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel      160 Dec 19 16:24 textures
+
+./modelos/troncos_raices/dead_tree_trunk_02/textures:
+total 5736
+-rw-r--r--@ 1 jtarroja  wheel   805609 Dec 19 16:24 dead_tree_trunk_02_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   932059 Dec 19 16:24 dead_tree_trunk_02_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1192056 Dec 19 16:24 dead_tree_trunk_02_nor_gl_1k.jpg
+
+./modelos/troncos_raices/root_cluster_01:
+total 12640
+-rw-r--r--@ 1 jtarroja  wheel  6464764 Dec 19 16:24 root_cluster_01.bin
+-rw-r--r--@ 1 jtarroja  wheel     2827 Dec 19 16:24 root_cluster_01_1k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel      160 Dec 19 16:24 textures
+
+./modelos/troncos_raices/root_cluster_01/textures:
+total 5840
+-rw-r--r--@ 1 jtarroja  wheel   875276 Dec 19 16:24 root_cluster_01_arm_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel   769880 Dec 19 16:24 root_cluster_01_diff_1k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  1340361 Dec 19 16:24 root_cluster_01_nor_gl_1k.jpg
+
+./modelos/troncos_raices/single_root:
+total 3744
+-rw-r--r--@ 1 jtarroja  wheel  1911860 Dec 19 16:24 single_root.bin
+-rw-r--r--@ 1 jtarroja  wheel     3023 Dec 19 16:24 single_root_2k.gltf
+drwxr-xr-x@ 5 jtarroja  wheel      160 Dec 19 16:24 textures
+
+./modelos/troncos_raices/single_root/textures:
+total 14368
+-rw-r--r--@ 1 jtarroja  wheel  2098875 Dec 19 16:24 single_root_arm_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  2077245 Dec 19 16:24 single_root_diff_2k.jpg
+-rw-r--r--@ 1 jtarroja  wheel  3172272 Dec 19 16:24 single_root_nor_gl_2k.jpg
