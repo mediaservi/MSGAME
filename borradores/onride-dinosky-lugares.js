@@ -121,7 +121,7 @@ void main(){float r=length(vQ);if(r>1.)discard;float f=1.-r,a;vec3 col=vK.rgb;
 
     /* ================= el Volcán Sol ================= */
     { const vx = LUG.volcan[0], vz = LUG.volcan[1], A = nuevo(), yC = alto(vx, vz);
-      const colada = (az0, r0, r1, w0, w1, sem) => { const N = 150, b0 = A.pos.length / 3, pts = []; for (let i = 0; i <= N; i++) { const t = i / N, r = mz(r0, r1, t), az = az0 + .2 * Math.sin(r * .055 + sem) * t + .08 * Math.sin(r * .17 + sem * 2); pts.push([vx + Math.cos(az) * r, vz + Math.sin(az) * r, r, t]); }
+      const colada = (az0, r0, r1, w0, w1, sem) => { /* la lava no sube cuestas: se corta donde el terreno deja de bajar */ { let hm = 1e9; for (let r = r0; r < r1; r += 1.5) { const az = az0 + .2 * Math.sin(r * .055 + sem) * (r - r0) / (r1 - r0) + .08 * Math.sin(r * .17 + sem * 2), h = alto(vx + Math.cos(az) * r, vz + Math.sin(az) * r); if (h > hm + .8) { r1 = r; break; } hm = Math.min(hm, h); } } const N = 150, b0 = A.pos.length / 3, pts = []; for (let i = 0; i <= N; i++) { const t = i / N, r = mz(r0, r1, t), az = az0 + .2 * Math.sin(r * .055 + sem) * t + .08 * Math.sin(r * .17 + sem * 2); pts.push([vx + Math.cos(az) * r, vz + Math.sin(az) * r, r, t]); }
         for (let i = 0; i <= N; i++) { const q = pts[i], a = pts[Math.max(0, i - 1)], b = pts[Math.min(N, i + 1)], tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz) || 1, w = mz(w0, w1, q[3]) * (1 + .25 * Math.sin(q[2] * .3 + sem)); for (let j = -4; j <= 4; j++) { const x = q[0] - tz / l * w * j / 4, z = q[1] + tx / l * w * j / 4; A.pos.push(x, Math.max(alto(x, z), alto(x + 1.2, z), alto(x - 1.2, z), alto(x, z + 1.2), alto(x, z - 1.2)) + .2 + .3 * (1 - j * j / 16), z); A.uv.push(j / 4, q[2]); A.col.push(q[3], 0, 0); } }
         for (let i = 0; i < N; i++) for (let j = 0; j < 8; j++) { const a = b0 + i * 9 + j, b = a + 1, d = a + 9, e = d + 1; A.idx.push(a, b, d, b, e, d); } return pts; };
       const C1 = colada(2.22, 23, 124, 1.8, 4.2, 1), C2 = colada(2.56, 24, 132, 2.2, 5, 4), C3 = colada(2.92, 23, 118, 1.7, 3.8, 7), C4 = colada(1.62, 24, 126, 2.0, 4.5, 9);
@@ -146,7 +146,7 @@ void main(){float r=length(vQ);if(r>1.)discard;float f=1.-r,a;vec3 col=vK.rgb;
       const v = V3(0, 0, 0); c.geiseres = []; [[1258, -15], [1292, 13], [1330, -12], [1352, 14]].forEach(([s, lat]) => { R.en(s, lat, 0, v); const y = alto(v.x, v.z); c.geiseres.push([v.x, y, v.z]);
         for (let k = 0; k < 20; k++) chorro.pon(v.x + rr(-.3, .3), y + .2, v.z + rr(-.3, .3), rr(-1.2, 1.2), rr(11, 16), rr(-1.2, 1.2), rr(2.2, 3.2), rr(.7, 1.1), rr(3.5, 5.5), [1, 1, 1], .34, .2, 0);
         for (let k = 0; k < 5; k++) bruma.pon(v.x, y + 1, v.z, rr(1, 2), rr(2, 3.5), rr(-1, 0), rr(6, 9), 2, rr(8, 11), [1, 1, 1], .2, 1, 0);
-        for (let k = 0; k < 7; k++) { const a = k / 7 * TAU + rr(-.2, .2), e = rr(.6, 1.2), d = rr(1.3, 2); S.pon(S.eRoca[k % 2], v.x + Math.cos(a) * d, y - e * .4, v.z + Math.sin(a) * d, e, rr(0, TAU), [.35, .33, .33], rr(-.3, .3), rr(-.3, .3), e); } });
+        for (let k = 0; k < 7; k++) { const a = k / 7 * TAU + rr(-.2, .2), e = rr(.6, 1.2), d = rr(1.3, 2); const gx = v.x + Math.cos(a) * d, gz = v.z + Math.sin(a) * d; S.pon(S.eRoca[k % 2], gx, Math.min(alto(gx, gz), alto(gx + 1, gz), alto(gx - 1, gz), alto(gx, gz + 1), alto(gx, gz - 1)) - e * .45, gz, e, rr(0, TAU), [.35, .33, .33], rr(-.3, .3), rr(-.3, .3), e); } });
     }
 
     /* ================= el corral del T-Rex ================= */
