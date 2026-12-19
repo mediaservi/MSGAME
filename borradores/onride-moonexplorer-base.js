@@ -55,6 +55,22 @@
       return g.scene; };
 
     return Promise.all([carga('exterior.glb')]).then(r => { const ext = prepara(r[0], false), int = new T.Group();   /* la base se visita solo por fuera: el interior ya no se carga (queda un grupo vacío para no tocar a quien lo nombra) */ if (!ext) throw new Error('faltan los modelos de la base');
+      /* menos llamadas de dibujo: todo lo que no se mueve y comparte material se funde en una sola malla por material (en gafas cada llamada cuenta doble) */
+      { const NO = /(^|\/)(rover|jet|antena_plato|rocas?\d*|roca_\d+)(\/|$)|__(cc0_celandine_01|hojas)$/, ruta = o => { let r = o.name || ''; for (let p = o.parent; p && p !== ext; p = p.parent) r = (p.name || '') + '/' + r; return r; }, G = {}; ext.updateMatrixWorld(true);
+        const inv = new T.Matrix4().copy(ext.matrixWorld).invert(), m4 = new T.Matrix4(), n3 = new T.Matrix3(), v = new T.Vector3();
+        ext.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(o.material) || NO.test(ruta(o))) return; const g = o.geometry, k = [o.material.uuid, +o.castShadow, +o.receiveShadow, o.renderOrder, Object.keys(g.attributes).sort().map(n => n + g.attributes[n].itemSize).join()].join('|'); (G[k] = G[k] || []).push(o); });
+        Object.keys(G).forEach(k => { const L = G[k]; if (L.length < 2) return; const A = {}, nom = Object.keys(L[0].geometry.attributes); let nv = 0, ni = 0; L.forEach(o => { nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count; });
+          nom.forEach(n => { A[n] = new Float32Array(nv * L[0].geometry.attributes[n].itemSize); }); const I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let bv = 0, bi = 0;
+          L.forEach(o => { const g = o.geometry, np = g.attributes.position.count; m4.multiplyMatrices(inv, o.matrixWorld); n3.getNormalMatrix(m4);
+            nom.forEach(n => { const a = g.attributes[n], t = a.itemSize, d = A[n]; for (let i = 0; i < np; i++) { const q = (bv + i) * t;
+              if (n === 'position') { v.fromBufferAttribute(a, i).applyMatrix4(m4); d[q] = v.x; d[q + 1] = v.y; d[q + 2] = v.z; }
+              else if (n === 'normal') { v.fromBufferAttribute(a, i).applyMatrix3(n3).normalize(); d[q] = v.x; d[q + 1] = v.y; d[q + 2] = v.z; }
+              else if (n === 'tangent') { v.fromBufferAttribute(a, i).transformDirection(m4); d[q] = v.x; d[q + 1] = v.y; d[q + 2] = v.z; d[q + 3] = a.getW(i); }
+              else { d[q] = a.getX(i); if (t > 1) d[q + 1] = a.getY(i); if (t > 2) d[q + 2] = a.getZ(i); if (t > 3) d[q + 3] = a.getW(i); } } });
+            if (g.index) for (let i = 0; i < g.index.count; i++) I[bi++] = g.index.getX(i) + bv; else for (let i = 0; i < np; i++) I[bi++] = bv + i; bv += np; });
+          const gg = new T.BufferGeometry(); nom.forEach(n => gg.setAttribute(n, new T.BufferAttribute(A[n], L[0].geometry.attributes[n].itemSize))); gg.setIndex(new T.BufferAttribute(I, 1)); gg.computeBoundingSphere(); gg.computeBoundingBox();
+          const M = new T.Mesh(gg, L[0].material); M.name = 'fundido__' + (L[0].name.split('__')[1] || ''); M.castShadow = L[0].castShadow; M.receiveShadow = L[0].receiveShadow; M.renderOrder = L[0].renderOrder; ext.add(M);
+          L.forEach(o => { o.parent.remove(o); o.geometry.dispose(); }); }); }
       /* piedras lunares reales (escaneadas) repartidas por el llano: tres mallas y muchas copias pequeñas (no estorban al andar ni al rodar) */
       try { let sem = 7919; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647, m4 = new T.Matrix4(), q4 = new T.Quaternion(), e4 = new T.Euler(), p4 = new T.Vector3(), s4 = new T.Vector3(), lg = Object.assign({ alunizaje: [0, 0], modulo: [-12, -17], bandera: [-5.5, -12.5], instrumentos: [-21, -9], base: [0, -178], rover: [7.5, -119.5] }, (ctx.MOD && ctx.MOD.lugares) || {}), bs = lg.base;   /* los mismos sitios que usa el generador de modelos */
         const libre = (x, z) => Math.hypot(x - bs[0], z - bs[1]) > 70 && !(Math.abs(x + 2) < 5 && z < 6 && z > bs[1] + 40) && !['modulo', 'bandera', 'instrumentos', 'rover', 'alunizaje'].some(k => lg[k] && Math.hypot(x - lg[k][0], z - lg[k][1]) < (k === 'modulo' ? 8 : 3.5));

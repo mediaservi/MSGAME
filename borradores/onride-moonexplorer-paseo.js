@@ -204,7 +204,7 @@
           const sa = E.dentro ? salaDe(P.x, P.z) : 'fuera'; if (sa) E.ciega = sa === 'plaza' || sa === 'energia' || sa === 'nudo_n';
           if (!E.ter) { E.ter = []; W.traverse(o => { if (/^terreno\d/.test(o.name)) E.ter.push(o); }); }
           E.ter.forEach(o => { o.visible = !E.ciega; }); B.sinSombra = !!E.ciega; }
-        CUL.forEach(c => { c.o.visible = H(P.x - c.x, P.z - c.z) < 46; });   /* los cultivos de cada invernadero solo se pintan de cerca: son un tercio de los triángulos */
+        CUL.forEach(c => { c.o.visible = H(P.x - c.x, P.z - c.z) < 34; });   /* los cultivos de cada invernadero solo se pintan de cerca: son un tercio de los triángulos */
         /* efectos de las tareas ya hechas */
         if (E.tRiego >= 0) { E.tRiego += dt; if (E.tRiego < 9) { for (let i = 0; i < 5; i++) { const a = Math.random() * TAU, r = sn.r * (.3 + Math.random() * .62); U.emite(sn.x + Math.cos(a) * r, L.altura(sn.x, sn.z) + SUELO + 3.3, sn.z + Math.sin(a) * r, 1, { v: .25, arr: -.6, tam: .05, vida: 2, col: [.7, .88, 1] }); } } if (cult) { const k = 1 + .14 * ss(.5, 7, E.tRiego); cult.scale.set(1, k, 1); } }
         if (E.tLuz >= 0) { E.tLuz += dt; const k = 3.2 + 2.6 * Math.exp(-E.tLuz * .5) * (.75 + .25 * Math.sin(E.tLuz * 20)) + .5; ctx.luzMat.color.setRGB(k, k, k); }
@@ -227,13 +227,13 @@
       { const vq = U.vin.material.uniforms.uA; vq.value *= 1 - Math.min(1, dt * 5); }
       if (xrOn()) { if (a === 0) parpadea(() => { P.rumbo = 0; P.x = MIR.x; P.z = MIR.z; }); } else { P.rumbo += ang(0 - P.rumbo) * Math.min(1, dt * 1.2); const m = mover(P.x, P.z, (MIR.x - P.x) * Math.min(1, dt), (MIR.z - P.z) * Math.min(1, dt), (x, z) => fueraOK(x, z, .3)); P.x = m.x; P.z = m.z; } E.mx = E.mz = 0;
       if (una(.6)) U.dice('fin1'); if (una(7.5)) { U.dice('fin2'); son('sorpresa', 0, .6); MEVI.gesto('saluda'); } if (una(13.5)) { U.dice('fin3'); MEVI.gesto('feliz'); }
-      VIS.forEach((o, i) => { if (f > 5.5) { if (o.parent !== W) W.add(o); o.visible = true; const k = ss(5.5, 9.5, f), bx = s.x + (i ? 5.4 : -4.6), bz = s.z - 13 - i * 2.5; o.position.set(bx + Math.sin(f * .5 + i) * .6, yb + mz(-7, 3.6 + i * 1.3, k) + Math.sin(f * 1.3 + i * 2) * .25, bz); o.rotation.set(0, i ? f * .5 : Math.atan2(P.x - bx, P.z - bz) + Math.PI, i ? Math.sin(f) * .2 : 0); o.scale.setScalar(i ? 1.5 : 1.9); } });
+      VIS.forEach((o, i) => { if (f > 5.5) { if (o.parent !== W) W.add(o); o.visible = true; const k = ss(5.5, 9.5, f), bx = s.x + (i ? 7.2 : 1.2), bz = s.z - 13 - i * 2.5; o.position.set(bx + Math.sin(f * .5 + i) * .6, yb + mz(-7, 3.6 + i * 1.3, k) + Math.sin(f * 1.3 + i * 2) * .25, bz); o.rotation.set(0, i ? f * .5 : Math.atan2(P.x - bx, P.z - bz) + Math.PI, i ? Math.sin(f) * .2 : 0); o.scale.setScalar(i ? 1.5 : 1.9); } });
       if (D.N.gag_marciano_brazo) D.N.gag_marciano_brazo.rotation.z = .5 + Math.sin(f * 7) * .55; if (una(9.6)) son('pato', .5, .7);
       U.cartel('cf', ss(17, 18.2, f)); if (una(17)) { son('victoria', 0, .6); } if (f > 23.5) ctx.acaba(); }
 
     /* Mevi: delante cuando guía, al lado cuando mandas tú; a saltitos lentos */
     function mevi(dt, t, anda) { if (!MEVI.lista) return; if (E.modo === 'rover') { MEVI.pon(rov, rMev.x, rMev.y - .12, rMev.z, .78, 0, -1); mvp.ok = false; return; }
-      const h = P.rumbo, fx = Math.sin(h), fz = -Math.cos(h), del = anda > .4 ? 3.4 : 1.7, lad = anda > .4 ? 2.8 : 2.4; let x = P.x + fx * del + Math.cos(h) * lad, z = P.z + fz * del + Math.sin(h) * lad;   /* siempre a un lado (unos 38°) y a más de tres metros: nunca entre los ojos y lo que se mira */
+      const h = P.rumbo, fx = Math.sin(h), fz = -Math.cos(h), del = anda > .4 ? 4.6 : 3.3, lad = anda > .4 ? 2.3 : 1.9; let x = P.x + fx * del + Math.cos(h) * lad, z = P.z + fz * del + Math.sin(h) * lad;   /* siempre a un lado (unos 38°) y a más de tres metros: nunca entre los ojos y lo que se mira */
       const ok = (a, b) => fueraOK(a, b, .25); if (!ok(x, z)) { x = P.x + fx * del - Math.cos(h) * lad; z = P.z + fz * del - Math.sin(h) * lad; if (!ok(x, z) && mvp.ok && H(mvp.x - P.x, mvp.z - P.z) > 2.2) { x = mvp.x; z = mvp.z; } }   /* sin sitio a ningún lado: se queda donde estaba mientras no esté encima */
       if (!mvp.ok || H(mvp.x - P.x, mvp.z - P.z) > 9) { mvp.x = x; mvp.z = z; mvp.ok = true; } const k = Math.min(1, dt * 2.6), dx = x - mvp.x, dz = z - mvp.z, v = H(dx, dz); mvp.x += dx * k; mvp.z += dz * k;
       const y = L.altura(mvp.x, mvp.z) + (E.dentro ? SUELO : SUELO * (Math.abs(mvp.x - BX) < 2.2 ? ss(ESC.z1 + 3.8, ESC.z1 + .3, mvp.z) : 0)) + Math.abs(Math.sin(t * (E.dentro ? 3.2 : 2))) * (E.dentro ? .05 : .13 + Math.min(.3, v * .25)) + Math.min(P.vuelo * .8, 6);

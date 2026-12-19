@@ -40,7 +40,7 @@
     m_rover: ['¡El todoterreno! Sube: vamos a los paneles solares.', 'The rover! Hop in: off to the solar panels.', 'El tot terreny! Puja: anem als panells solars.'],
     m_panel: ['Este panel está lleno de polvo lunar. Quédate cerca y lo limpiamos.', 'This panel is covered in moon dust. Stay close and we’ll clean it.', 'Aquest panell és ple de pols lunar. Queda’t a prop i el netegem.'],
     m_panel_ok: ['¡Reluciente! La base vuelve a tener toda su energía.', 'Sparkling! The base is back to full power.', 'Lluent! La base torna a tenir tota l’energia.'],
-    m_bat_coge: ['Llévate la batería del todoterreno: hace falta dentro.', 'Grab the rover’s battery: they need it inside.', 'Emporta’t la bateria del tot terreny: fa falta a dins.'],
+    m_bat_coge: ['Llévate la batería del todoterreno: hace falta en la base.', 'Grab the rover’s battery: they need it at the base.', 'Emporta’t la bateria del tot terreny: fa falta a la base.'],
     m_esclusa: ['La esclusa. Entramos, se cierra… y llega el aire.', 'The airlock. In we go, it closes… and here comes the air.', 'L’esclusa. Entrem, es tanca… i arriba l’aire.'],
     m_casco: ['Ya puedes quitarte el casco. ¡Huele a tomatera!', 'You can take your helmet off. It smells of tomato plants!', 'Ja et pots treure el casc. Fa olor de tomaquera!'],
     m_riego: ['El huerto tiene sed. Acércate a la consola de riego.', 'The garden is thirsty. Step up to the watering console.', 'L’hort té set. Acosta’t a la consola de reg.'],
@@ -274,7 +274,7 @@
           /* ===== ACTO 1 ===== */
           if (s1) { W.visible = false; ponCasco(false); capsulaAlSuelo(false); MEVI.casco(false);
             const tb = t - TM.bum, bnv = 1 - ss(.4, 5.5, tb); uBN.value = bnv; U.peli.material.uniforms.uA.value = bnv; exp *= 1 + bnv * .07 * Math.sin(t * 31) * Math.sin(t * 7.3);
-            U.cartel('c1', ss(.2, .9, t) * (1 - ss(2.6, 3.4, t))); U.fundido(Math.max(1 - ss(0, 1.2, t), t > TM.bum ? (1 - ss(.05, .9, tb)) * .9 : 0, ss(TM.baja - .7, TM.baja - .05, t)), t > TM.bum - 1);
+            U.cartel('c1', ss(.2, .9, t) * (1 - ss(3.6, 4.2, t))); U.fundido(Math.max(1 - ss(0, 1.2, t), t > TM.bum ? (1 - ss(.05, .9, tb)) * .9 : 0, ss(TM.baja - .7, TM.baja - .05, t)), t > TM.bum - 1);
             /* la cápsula: rueda por la vía (s < 0), entra en la recámara y sale disparada por el ánima */
             let s = t < TM.breech ? -40 + 38.5 * ss(TM.rueda, TM.breech, t) : t < TM.bum ? -1.5 + 4.5 * ss(TM.breech, TM.bum - 1.5, t) : 3 + 13 * tb * tb + 30 * Math.max(0, tb - 1.5) * (tb - 1.5);
             const e = eje(s), th = EL * ss(-1, 4, s), tiembla = CALMA ? 0 : t > TM.bum ? Math.exp(-tb * 1.2) * .05 : (t > TM.bum - 3 ? .004 : 0);
