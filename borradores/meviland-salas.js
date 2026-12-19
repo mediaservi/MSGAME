@@ -1323,7 +1323,7 @@ SALAS.montana = { dur: [48, 44, 40], crea(ctx) {
   const ANCHO = .56, tubo = (s, h, r, seg, m) => { const ps = []; for (let i = 0; i < 300; i++) ps.push(lado(i / 300, s, h)); const t = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(ps, true), LITE ? 720 : 1800, r, seg, true), m); t.castShadow = true; g.add(t); return t; };
   const rail = mat('#f1ecff', { metalness: .35, roughness: .22 }), viga = mat('#e83f9c', { metalness: .25, roughness: .35 }), acero = mat('#7a45d8', { metalness: .25, roughness: .4 }), horm = mat('#8f879c', { roughness: .9 });
   tubo(-ANCHO, 0, .065, 16, rail); tubo(ANCHO, 0, .065, 16, rail); tubo(0, -.46, .17, 24, viga);
-  { const sh = new T.Shape(); [[-ANCHO, -.03], [-ANCHO, -.12], [-.19, -.5], [.19, -.5], [ANCHO, -.12], [ANCHO, -.03], [ANCHO - .13, -.03], [.13, -.33], [-.13, -.33], [-ANCHO + .13, -.03]].forEach((p, i) => i ? sh.lineTo(p[0], p[1]) : sh.moveTo(p[0], p[1]));
+  { const sh = new T.Shape(); [[-ANCHO, -.03], [-ANCHO, -.12], [-.16, -.4], [.16, -.4], [ANCHO, -.12], [ANCHO, -.03], [ANCHO - .13, -.03], [.13, -.33], [-.13, -.33], [-ANCHO + .13, -.03]].forEach((p, i) => i ? sh.lineTo(p[0], p[1]) : sh.moveTo(p[0], p[1]));
     const gt = new T.ExtrudeGeometry(sh, { depth: .07, bevelEnabled: false }); gt.translate(0, 0, -.035); const NT = Math.round(LV / .62), tr = new T.InstancedMesh(gt, viga, NT), mx = new T.Matrix4();
     for (let i = 0; i < NT; i++) { const m = marco(i / NT); mx.makeBasis(m.b, m.n, m.tg).setPosition(m.p); tr.setMatrixAt(i, mx); } tr.castShadow = true; g.add(tr); }
   /* pilares: columna (o caballete en A si es alta) desde su zapata de hormigón hasta el collar que abraza la viga; si una pata cruzara otro tramo de vía, se prueba otra o no se pone */
@@ -1374,6 +1374,13 @@ function cocheRusa(ANCHO) {
   ext(perfil([[.42, .3], [.42, .84], [.9, .88, 1.14, .6], [1.24, .44, 1.18, .3]]), 1.12, rojo, .04);
   ext(perfil([[-1.18, .3], [-1.18, .9], [-1.18, 1.07, -1.0, 1.07], [-.88, 1.07, -.84, .9], [-.78, .3]]), 1.12, rojo, .03);
   const piso = caja(1.14, .12, 2.3, negro); piso.position.set(0, .3, 0); G.add(piso);
+  /* v53.79 · capó con franja de carreras (crema entre dos filetes dorados) y salpicadero con dos relojes: desde el asiento el morro ya no es una plancha lisa */
+  { const crema = mat('#fff1d6', { roughness: .3, metalness: .1 }), fr = [[.4, .3], [.4, .885], [.9, .925, 1.185, .625], [1.295, .44, 1.22, .3]];
+    ext(perfil(fr), .2, crema, .012); [-1, 1].forEach(sg => { const f = ext(perfil(fr), .035, oro, .01); f.position.x = sg * .15; });
+    const sal = caja(.96, .2, .05, negro); sal.position.set(0, .8, .4); sal.rotation.x = .35; G.add(sal);
+    [-1, 1].forEach(sg => { const aro = new T.Mesh(new T.TorusGeometry(.07, .014, 10, 28), oro); aro.position.set(sg * .26, .81, .368); aro.rotation.x = .35; G.add(aro);
+      const es = new T.Mesh(new T.CircleGeometry(.068, 28), new T.MeshStandardMaterial({ color: '#fff6d0', emissive: '#ffe9a8', emissiveIntensity: .8, roughness: .4 })); es.position.set(sg * .26, .812, .366); es.rotation.set(.35 + Math.PI, 0, 0); G.add(es);
+      const ag = caja(.008, .055, .006, mat('#d81f3c', { roughness: .4 })); ag.position.set(sg * .26 + .012, .825, .36); ag.rotation.set(.35, 0, -.6 * sg); G.add(ag); }); }
   /* asiento y respaldo acolchados */
   ext(perfil([[-.8, .38], [-.8, .5], [-.8, .58, -.7, .58], [-.2, .58], [-.1, .58, -.1, .5], [-.1, .38]]), .98, cuero, .05);
   { const r = ext(perfil([[-.86, .56], [-.9, .98], [-.9, 1.06, -.82, 1.06], [-.74, 1.06, -.72, .98], [-.66, .56]]), .98, cuero, .05); r.position.z = 0; }
