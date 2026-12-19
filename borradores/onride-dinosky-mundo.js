@@ -117,7 +117,7 @@ void main(){vec3 n=normalize(vN);vec3 w=pow(abs(n),vec3(5.));w/=(w.x+w.y+w.z);
     const especie = (niveles, cel) => { const e = { niveles, cel: (cel || 64) * (window.ORQ && ORQ.gafas ? 1.5 : 1), id: especies.length }; especies.push(e); return e; };
     const pon = (e, x, y, z, esc, ry, col, rx, rz, ey) => { const k = e.cel + ':' + Math.floor(x / e.cel) + ':' + Math.floor(z / e.cel); let q = celdas.get(k); if (!q) celdas.set(k, q = { cel: e.cel, por: new Map(), y0: 1e9, y1: -1e9, x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 });
       let l = q.por.get(e); if (!l) q.por.set(e, l = []); l.push([x, y, z, esc, ry || 0, col || null, rx || 0, rz || 0, ey || esc]); q.y0 = Math.min(q.y0, y); q.y1 = Math.max(q.y1, y + esc * 4); q.x0 = Math.min(q.x0, x); q.x1 = Math.max(q.x1, x); q.z0 = Math.min(q.z0, z); q.z1 = Math.max(q.z1, z); };
-    const QK = window.ORQ && ORQ.gafas ? .4 : 1;   /* en gafas el detalle fino llega menos lejos (tope: 500 000 triángulos por ojo) */
+    const QK = window.ORQ && ORQ.gafas ? .34 : 1;   /* en gafas el detalle fino llega menos lejos (tope: 500 000 triángulos por ojo) */
     const grupos = [], o3 = new T.Object3D(), kol = new T.Color();
     function construye() { celdas.forEach(q => { q.c = V3((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2, (q.z0 + q.z1) / 2); q.r = Math.hypot(q.x1 - q.x0, q.y1 - q.y0, q.z1 - q.z0) / 2 + 14; q.gr = [];
         q.por.forEach((l, e) => e.niveles.forEach(nv => { const ms = nv.partes.map(([geo, mate]) => { const im = new T.InstancedMesh(geo, mate, l.length); im.frustumCulled = false; im.name = 'e' + e.id + '.' + e.niveles.indexOf(nv);

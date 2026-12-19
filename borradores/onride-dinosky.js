@@ -139,7 +139,7 @@ vec3 dsCielo(vec3 d){vec3 c=dsCieloBase(d);float s=max(dot(d,uSol),0.);
     /* --- carga --- */
     let KL = null; const texs = [];
     const kl = () => KL || (KL = new T.KTX2Loader().setTranscoderPath(raiz + 'lib/basis/').detectSupport(op.R || (kl.r = new T.WebGLRenderer())));
-    const ktx = (u, srgb) => new Promise((ok, ko) => kl().load(u + q, tx => { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.anisotropy = 4; tx.encoding = srgb ? T.sRGBEncoding : T.LinearEncoding; tx.needsUpdate = true; texs.push(tx); ok(tx); }, undefined, ko));
+    const ktx = (u, srgb) => new Promise((ok, ko) => kl().load(u + q, tx => { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.anisotropy = 4; tx.encoding = srgb ? T.sRGBEncoding : T.LinearEncoding; tx.needsUpdate = true; if (fin) { tx.dispose(); ko(new Error('desmontado')); return; } texs.push(tx); ok(tx); }, undefined, ko));
     const carga = { ktx, par: n => Promise.all([ktx(BV + 'tex/' + n + '_1.ktx2', true), ktx(BV + 'tex/' + n + '_2.ktx2', false)]), uno: n => ktx(BV + 'tex/' + n + '_1.ktx2', true),
       glb: u => new Promise((ok, ko) => new T.GLTFLoader().load(u + q, ok, undefined, ko)), buf: u => fetch(u + q).then(r => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }), glbDe: b => new Promise((ok, ko) => new T.GLTFLoader().parse(b.slice(0), '', ok, ko)) };
 
@@ -165,7 +165,7 @@ vec3 dsCielo(vec3 d){vec3 c=dsCieloBase(d);float s=max(dot(d,uSol),0.);
       Object.assign(TER.mat.uniforms, { tH1: { value: tH[0] }, tH2: { value: tH[1] }, tR1: { value: tR[0] }, tR2: { value: tR[1] }, tA1: { value: tA }, tG1: { value: tG } }); TER.mat.uniforms.uTex.value = 1; c.tRoca = tR; c.tMusgo = tH; c.tArena = tA;
       const r = []; for (const n of ['mundo', 'lugares', 'vida']) { if (!P[n] || fin) continue; try { r.push(await P[n](c)); } catch (e) { console.warn('DINO SKY ' + n, e); } }
       if (fin) { r.forEach(m => m && m.quita && m.quita()); return; } r.forEach(m => m && mods.push(m)); (c.alFinal || []).forEach(fn => fn()); TER.sube(); listo = true; c.listo = true; try { ctrl.dispatchEvent(new Event('canplay')); } catch (e) {} };
-    arranca().catch(e => { console.warn('DINO SKY', e); listo = true; });
+    arranca().catch(e => { console.warn('DINO SKY', e); /* si la carga falla, el viaje sale con lo que haya en vez de quedarse esperando */ try { TER.sube(); } catch (e2) {} listo = true; c.listo = true; try { ctrl.dispatchEvent(new Event('canplay')); } catch (e2) {} });
 
     /* --- reloj del viaje (se maneja como un vídeo) --- */
     let pausa = false, tt = 0, acabado = false, yaw = 0, tReloj = 0;
@@ -201,7 +201,7 @@ vec3 dsCielo(vec3 d){vec3 c=dsCieloBase(d);float s=max(dot(d,uSol),0.);
       recentra(a) { yaw = a; },
       quita() { fin = true; mods.forEach(m => { try { m.quita && m.quita(); } catch (e) {} }); S.remove(W, C, hemi, solL, solL.target, gruL, gruL.target); S.background = fondoAntes || null; S.fog = nieblaAntes || null;
         const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); }));
-        texs.forEach(x => { try { x.dispose(); } catch (e) {} }); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); if (kl.r) kl.r.dispose(); } };
+        texs.forEach(x => { try { x.dispose(); } catch (e) {} }); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); if (KL) try { KL.dispose(); } catch (e) {} if (kl.r) { try { kl.r.forceContextLoss(); } catch (e) {} kl.r.dispose(); } } };
     M.avanza(0, null); return M;
 
     /* ================= terreno ================= */
@@ -247,13 +247,13 @@ void main(){
  float hum=smoothstep(1.6,.5,vP.y)*(1.-kR);alb*=mix(1.,.62,hum);
  vec3 c=dsLuz(nn,alb,ao,smoothstep(.2,.95,vC.a));
  gl_FragColor=vec4(dsSal(dsNiebla(c,vP)),1.);}` });
-      /* el relieve va en 6 x 6 trozos que comparten vértices: cada uno se deja de pintar cuando queda fuera de la vista */
-      { const NC = 6, nq = N / NC; for (let cz = 0; cz < NC; cz++) for (let cx = 0; cx < NC; cx++) { const ix0 = cx * nq, iz0 = cz * nq, id = new Uint32Array(nq * nq * 6); let q = 0, y0 = 1e9, y1 = -1e9;
+      /* el relieve va en 3 x 3 trozos que comparten vértices: cada uno se deja de pintar cuando queda fuera de la vista */
+      { const NC = 3, nq = N / NC; for (let cz = 0; cz < NC; cz++) for (let cx = 0; cx < NC; cx++) { const ix0 = cx * nq, iz0 = cz * nq, id = new Uint32Array(nq * nq * 6); let q = 0, y0 = 1e9, y1 = -1e9;
           for (let iz = iz0; iz < iz0 + nq; iz++) for (let ix = ix0; ix < ix0 + nq; ix++) { const a = iz * n1 + ix, b = a + 1, d = a + n1, e = d + 1; id[q++] = a; id[q++] = d; id[q++] = b; id[q++] = b; id[q++] = d; id[q++] = e; y0 = Math.min(y0, H[a]); y1 = Math.max(y1, H[a]); }
           const gc = new T.BufferGeometry(); ['position', 'normal', 'aC', 'aM'].forEach(n => gc.setAttribute(n, g.attributes[n])); gc.setIndex(new T.BufferAttribute(id, 1)); const lc = nq * paso / 2;
           gc.boundingSphere = new T.Sphere(new T.Vector3(-L + (ix0 + nq / 2) * paso, (y0 + y1) / 2, -L + (iz0 + nq / 2) * paso), Math.hypot(lc, lc, (y1 - y0) / 2) + 2); const mc = new T.Mesh(gc, mat); W.add(mc); tira.push(gc); } }
       /* el contorno lejano: malla más abierta, por fuera de la de cerca */
-      { const P2 = 12, L2 = 732, N2 = Math.round(2 * L2 / P2), m1 = N2 + 1, p = [], nn = [], cc = [], mm = [], ii = [], H2 = new Float32Array(m1 * m1);
+      { const P2 = (window.ORQ && ORQ.gafas) ? 24 : 12, L2 = 732, N2 = Math.round(2 * L2 / P2), m1 = N2 + 1, p = [], nn = [], cc = [], mm = [], ii = [], H2 = new Float32Array(m1 * m1);
         for (let iz = 0; iz < m1; iz++) for (let ix = 0; ix < m1; ix++) { const x = -L2 + ix * P2, z = -L2 + iz * P2; let h = alto(x, z); if (Math.abs(x) < L - .5 && Math.abs(z) < L - .5) h -= 1.2; H2[iz * m1 + ix] = h; p.push(x, h, z); const a = fbm(x * .012 + 5, z * .012 + 1, 3); cc.push(mz(.06, .15, a), mz(.18, .29, a), .055, 1); mm.push(0, 0, ss(150, 70, Math.hypot(x - LUG.volcan[0], z - LUG.volcan[1]))); }
         const g2 = (ix, iz) => H2[cl(iz, 0, N2) * m1 + cl(ix, 0, N2)];
         for (let iz = 0; iz < m1; iz++) for (let ix = 0; ix < m1; ix++) { const dx = (g2(ix + 1, iz) - g2(ix - 1, iz)) / (2 * P2), dz = (g2(ix, iz + 1) - g2(ix, iz - 1)) / (2 * P2), l = Math.hypot(dx, 1, dz); nn.push(-dx / l, 1 / l, -dz / l); }
