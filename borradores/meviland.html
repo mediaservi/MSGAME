@@ -83,13 +83,13 @@
   #pts.pum{animation:pum .45s cubic-bezier(.3,1.8,.5,1)} @keyframes pum{40%{transform:scale(1.28)}}   /* v18.59 · el marcador, arriba a la izquierda (lo tapaban los botones) y late al llegarle puntos */
   .fl.vuela{animation:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.5,0,.6,1),opacity .7s,transform .7s;z-index:6}
   /* barra de la prueba (energía, tiempo, progreso) */
-  #barra{position:absolute;left:50%;top:calc(var(--u)*1.4);transform:translateX(-50%);width:calc(var(--u)*25);display:none;z-index:4}
+  #barra{position:absolute;left:50%;top:calc(var(--u)*.9);transform:translateX(-50%);width:calc(var(--u)*25);display:none;z-index:4;padding:calc(var(--u)*.7) calc(var(--u)*1) calc(var(--u)*.8);border-radius:calc(var(--u)*1.2);background:rgba(28,12,58,.62);border:calc(var(--u)*.12) solid rgba(255,222,140,.55)}   /* v53.81 · la barra lleva su placa, como el marcador: sobre fondos claros se confundía con el decorado */
   #barra.on{display:block}
   #barra b{display:block;text-align:center;font:400 calc(var(--u)*1.35)/1 LIL,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 2px 4px #000;margin-bottom:calc(var(--u)*.4)}
   #barra .tub{height:calc(var(--u)*1.25);border-radius:99px;background:rgba(20,8,40,.75);border:calc(var(--u)*.15) solid rgba(255,255,255,.7);overflow:hidden}
   #barra .tub i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff6bd6,#ffd23f,#7dff9a);transition:width .15s}
   /* objetivo grande (palabra de la sopa, color del bosque) */
-  #meta{position:absolute;left:50%;top:calc(var(--u)*5.2);transform:translateX(-50%);display:none;gap:calc(var(--u)*.5);z-index:4}
+  #meta{position:absolute;left:50%;top:calc(var(--u)*6.4);transform:translateX(-50%);display:none;gap:calc(var(--u)*.5);z-index:4}
   #meta.on{display:flex}
   #meta span{min-width:calc(var(--u)*4);height:calc(var(--u)*5);padding:0 calc(var(--u)*.6);display:flex;align-items:center;justify-content:center;font:400 calc(var(--u)*3.4)/1 LG,sans-serif;color:#7a3b00;background:linear-gradient(#fff6c8,#ffd76a);border-radius:calc(var(--u)*.9);box-shadow:0 calc(var(--u)*.35) 0 #a8640a,0 calc(var(--u)*.6) calc(var(--u)*1) rgba(0,0,0,.4);transition:transform .2s,background .2s}
   #meta span.ok{background:linear-gradient(#c9ffd6,#4fe08a);color:#064d24;box-shadow:0 calc(var(--u)*.35) 0 #0b7a3a;transform:translateY(calc(var(--u)*.3))}
