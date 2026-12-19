@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.81
+- MEVILAND · quinta tanda de pulido (sigue en curso): Biblioteca convertida en sala de torre cerrada con estanterías altas, tapices y lámpara de velas; Río de Chocolate con brillo líquido y caramelos en tres carriles que ya no se cruzan; Cueva de Cristales con prismas tallados, roca con relieve, estalagmitas y guijarros; castillo de la plaza con cornisas, zócalo y almenas biseladas, y fuente con chorros; feria de las salas con valla de lona, casetas y carpas; guirnaldas y fuegos en la Montaña (antes no llegaban a encenderse); estrella pequeña en el capó del coche; estrellas que encogen al pasar junto a la cámara; reyes visibles en el palco; ficha de color junto a la barra de progreso y Mevi entera en la Lavadora. Pendiente: arte de la sopa y de los finales, y comprobación en móvil vertical, gafas y mando.
+
 ## v53.80
 - MEVILAND · cuarta tanda de pulido (sigue en curso): caramelos del Río de Chocolate medio hundidos y con su onda; toldo del carrusel de lona con caída curva y faldón de festones; columnillas torneadas con sombra en los túneles; suelo de Fantasía sin costura; fuegos artificiales de colores sin destello blanco. Pendiente: arte de varias salas y comprobación en móvil vertical, gafas y mando.
 
