@@ -1219,7 +1219,7 @@ SALAS.sopa = { dur: [60, 55, 50], crea(ctx) {
   reparte(); pinta();   /* v53.78 · la palabra que hay que formar se ve desde el primer momento */
   return {
     empieza() { pinta(); }, previa(dt) { this.paso(dt || .016, 0); },
-    paso(dt, tt) { const q = quiere(); L.forEach(o => { o.a += WR[o.n] * dt * ctx.vel; o.salto = Math.max(0, o.salto - dt); const p = new T.Vector3(Math.cos(o.a) * o.r, 2.13 + Math.sin(tt * 2 + o.f) * .03 + Math.sin(o.salto * Math.PI) * .8, -5 + Math.sin(o.a) * o.r * .85); o.m.position.copy(p); o.m.lookAt(MU.cp); if (Math.random() < dt * .08) o.salto = 1; }); },
+    paso(dt, tt) { const q = quiere(); L.forEach(o => { o.a += WR[o.n] * dt * ctx.vel; o.salto = Math.max(0, o.salto - dt); const p = new T.Vector3(Math.cos(o.a) * o.r, 2.13 + Math.sin(tt * 2 + o.f) * .03 + Math.sin(o.salto * Math.PI) * .2 /* v53.80 · salto corto: con .8 la letra del anillo de fuera se veía sobre la pared de la olla */, -5 + Math.sin(o.a) * o.r * .85); o.m.position.copy(p); o.m.lookAt(MU.cp); if (Math.random() < dt * .08) o.salto = 1; }); },
     toca(h) { const m = h && deQuien(h.object, 'letra'); if (!m) return; const p = m.position.clone();
       if (m.userData.letra === quiere()) { li++; fx('pop'); ctx.bien(p, 60); g.remove(m); ctx.quita(m); L.splice(L.findIndex(o => o.m === m), 1); if (li >= pal[wi].length) { wi++; li = 0; fx('nivel'); grito(pal[wi - 1], 1100); anim(() => {}); reparte(); } pinta(); }
       else { ctx.mal(p); const o = L.find(o => o.m === m); if (o) o.salto = 1; } },
