@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.79
+- MEVILAND · tercera tanda de pulido (sigue en curso): noria nueva en la Feria y en la montaña rusa (dos aros, radios hasta el aro, cabinas redondas con techo, bombillas y caballetes con zapata); cipreses de jardín en macetones de piedra en la plaza; pilastras de piedra con basa y capitel en los túneles; roca de la Cueva de los Cristales con estratos, grietas y vetas; fuegos artificiales con estela limpia; traviesas de la montaña rusa apoyadas en la viga y capó del coche con franja y salpicadero; copa final más grande. Pendiente: arte de varias salas y comprobación en móvil vertical, gafas y mando.
+
 ## v53.78
 - MEVILAND · segunda tanda de pulido (sigue en curso): puertas de Nonsense rehechas como neveras retro esmaltadas de colores, con dos hojas, tiradores cromados, placa e imanes de letras; en la montaña rusa la vista va fija al coche (centrada y a nivel) y gira menos al mirar a los lados; dianas del tiro que se levantan en su sitio sin solaparse; postes del carrusel hasta el toldo; baldas de cristal visibles en la nevera; estalactitas unidas a la bóveda; almenas con sillares y bombillas de túnel con volumen; letras de la sopa más bajas, siempre dentro de la olla. Pendiente: arte de varias salas y comprobación en móvil vertical, gafas y mando.
 
