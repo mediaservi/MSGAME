@@ -443,6 +443,48 @@ def base(col, suelo, lugares):
     gp.pon(tubo([(50, -26, .08), (66, -26, .08)], .07, 6), 'naranja')
     gp.pon(tubo([(50, -26, .08), (44, -29, .08), (36, -29, .3)], .07, 6), 'naranja')
 
+    # ------------------------------------------------ puestos de trabajo al aire libre, junto al invernadero este: riego y batería
+    from me_interior import consola
+    ar = math.radians(-20)
+    rx, ry = 26 + 9.2 * math.cos(ar), -29 + 9.2 * math.sin(ar)
+    mr = Matrix.Translation((rx, ry, .1)) @ Matrix.Rotation(ar + math.pi / 2, 4, 'Z')
+    gp.pon(cil(1.15, .14, 28, bisel=.03), 'gris', loc=(rx, ry, -.04))
+    consola(gp, mr, 1.2, k=0)
+    for s in (-1, 1):                                             # tuberías del riego: del puesto a la pared del invernadero
+        gp.pon(tubo([tuple(mr @ Vector((s * .5, .3, .25))), tuple(mr @ Vector((s * .5, .75, .25))), tuple(mr @ Vector((s * .5, .95, .9)))], .055, 10), 'naranja' if s > 0 else 'acero')
+        gp.pon(cil(.09, .06, 14), 'acero', m=mr @ M((s * .5, .52, .25), (90, 0, 0)))
+    gp.pon(torno([(.16, -.015), (.19, 0), (.16, .015), (.13, 0)], 20), 'naranja', m=mr @ M((.5, .52, .37)))        # volante de la llave de paso
+    gp.pon(cil(.02, .12, 8), 'acero', m=mr @ M((.5, .52, .27)))
+    gp.vacio('consola_riego', tuple(mr @ Vector((0, 0, 1))))
+    bx_, by_ = 43.6, -31.6                                        # armario de baterías, donde el cable del campo solar entra a la base
+    mb = Matrix.Translation((bx_, by_, .1)) @ Matrix.Rotation(math.radians(90), 4, 'Z')
+    gp.pon(caja(2.2, 1.5, .14, .03), 'gris', loc=(bx_, by_, .03))
+    for sx in (-1, 1):                                            # patas con zapata
+        for sy in (-1, 1):
+            gp.pon(cil(.05, .32, 10), 'acero', m=mb @ M((sx * .52, sy * .26, .06)))
+            gp.pon(cil(.1, .04, 12), 'gris', m=mb @ M((sx * .52, sy * .26, .06)))
+    gp.pon(caja(1.3, .7, 1.1, .05, 2), 'gris', m=mb @ M((0, 0, .93)))                 # cuerpo de chapa remachada
+    gp.pon(caja(1.42, .82, .06, .02), 'blanco_liso', m=mb @ M((0, 0, 1.51)))
+    gp.pon(caja(1.5, 1.0, .04, .015), 'aluminio', m=mb @ M((0, -.12, 1.78), (-10, 0, 0)))   # visera contra el polvo
+    for sx in (-1, 1):
+        gp.pon(tubo([tuple(mb @ Vector((sx * .62, .3, 1.54))), tuple(mb @ Vector((sx * .62, .3, 1.84)))], .022, 8), 'acero')
+        gp.pon(tubo([tuple(mb @ Vector((sx * .62, -.3, 1.54))), tuple(mb @ Vector((sx * .62, -.3, 1.72)))], .022, 8), 'acero')
+        for i in range(7):                                        # aletas de refrigeración a cada lado
+            gp.pon(caja(.03, .56, .78, .008), 'aluminio', m=mb @ M((sx * (.67 + .0), -.0, .95)) @ M((sx * .02, -.24 + i * .08, 0), (0, 0, 90)))
+    gp.pon(caja(.95, .06, .34, .01), 'oscuro', m=mb @ M((0, -.33, 1.05)))            # hueco libre
+    for pz, lc in marco(.99, .38, .05, .04, .005):
+        gp.pon(pz, 'luz_ambar', m=mb @ M((0, -.37, .86)) @ Matrix.Translation(lc))
+    gp.pon(caja(.95, .1, .26, .02), 'oscuro', m=mb @ M((0, -.34, .62)))              # batería ya puesta, con asa y pilotos
+    gp.pon(tubo([tuple(mb @ Vector((-.16, -.4, .62))), tuple(mb @ Vector((-.16, -.46, .62))), tuple(mb @ Vector((.16, -.46, .62))), tuple(mb @ Vector((.16, -.4, .62)))], .014, 8), 'acero')
+    for i in range(6):
+        gp.pon(caja(.05, .02, .05, .003), 'luz_lima' if i != 2 else 'luz_ambar', m=mb @ M((-.4 + i * .08, -.36, 1.36)))
+    gp.pon(caja(.4, .012, .09, .004), 'amarillo', m=mb @ M((.25, -.356, 1.36)))
+    gp.pon(caja(1.3, .012, .05, .004), 'amarillo', m=mb @ M((0, -.356, .44)))
+    gp.pon(tubo([(bx_ + .2, by_ + .7, .25), (bx_ + .3, by_ + 1.6, .1), (44, -29, .08)], .06, 8), 'naranja')
+    gp.pon(tubo([tuple(mb @ Vector((.45, .1, 1.6))), tuple(mb @ Vector((.45, .1, 2.5)))], .02, 6), 'acero')
+    gp.pon(esfera(.05, 10, 8), 'luz_roja', m=mb @ M((.45, .1, 2.52)))
+    gp.vacio('hueco_bateria', tuple(mb @ Vector((0, -.42, 1.05))))
+
     # ------------------------------------------------ antena de comunicaciones (al noroeste): mástil de celosía y plato que gira
     ga = Grupo('antena', col['base'], (ORG[0] - 30, ORG[1] + 34, ORG[2]))
     H = 15.

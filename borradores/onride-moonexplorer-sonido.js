@@ -1,6 +1,6 @@
 /* OnRide · MOON EXPLORER · sonido, música y voz (v53.76, BETA) · mediaservi.com · GPL-3.0
    ORMUNDOS.moonexplorer.sonido(raiz, idioma) → { pausa(b), avanza(dt), fx(nombre, pan, vol), musica(modo), casco(b), respira(v), cohete(v), motor(v), voz(id), quita() } | null
-   · Todo sale de un AudioContext propio, directo a la salida (no pasa por el bus común ORBUS). Los efectos son de la biblioteca común (packs/comun/fx).
+   · Todo sale de un AudioContext propio; la página lo mete en su bus común (ORBUS, grupo «viaje»), al que se le pide que deje pasar los graves. Los efectos son de la biblioteca común (packs/comun/fx).
    · Música propia, generada aquí (sin archivos ni licencias): «cine» (pianola de película muda, acto 1), «espacio» (colchón lento con campanas) y «base» (más cálida, con pulso).
    · En la superficie no hay aire: con el casco puesto los efectos suenan apagados, como a través del traje; la respiración y la radio, no.
    · Voz de Mevi: packs/onride/moonexplorer/voz/<idioma>/<id>.m4a. Si el archivo no está, suena el pitido de radio y queda el subtítulo. */
@@ -12,7 +12,7 @@
     burbuja: 'burbuja.mp3', runa: 'runa-enciende.mp3', metal: 'aro-metal.mp3', carga: 'laser-carga.mp3', paso1: 'mevi-paso-1.mp3', paso2: 'mevi-paso-2.mp3', victoria: 'victoria.mp3', clic: 'ruleta-clic.mp3', caja: 'caja-1.mp3', puerta: 'piedra-puerta.mp3', timbre: 'telefono-timbre.mp3', cristal: 'cristal-1.mp3' };
   const mtof = n => 440 * Math.pow(2, (n - 69) / 12);
 
-  ME.sonido = function (raiz, idi) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; let A; try { A = new AC(); } catch (e) { return null; }
+  ME.sonido = function (raiz, idi) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; let A; try { A = new AC(); } catch (e) { return null; } try { if (window.ORBUS && ORBUS.graves) ORBUS.graves(A, 30); } catch (e) {}   /* el bus común recorta por debajo de 100 Hz: se baja a 30 para que el cañonazo y el retumbo conserven el grave */
     const sal = A.createGain(); sal.gain.value = 0; sal.connect(A.destination); sal.gain.setTargetAtTime(1, A.currentTime, .4);
     /* los efectos pasan por un filtro: abierto dentro de la base y en la cápsula, cerrado con el casco puesto */
     const traje = A.createBiquadFilter(); traje.type = 'lowpass'; traje.frequency.value = 18000; traje.Q.value = .4; traje.connect(sal);

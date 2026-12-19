@@ -29,10 +29,11 @@
     const gesto = () => { if (!fin && SN && !pausa) SN.pausa(false); }; addEventListener('pointerdown', gesto, true); addEventListener('keydown', gesto, true);
     ctrl.play = () => { if (fin) return Promise.resolve(); pausa = false; if (SN) SN.pausa(false); else arranca(); return Promise.resolve(); };
     ctrl.pause = () => { pausa = true; if (SN) SN.pausa(true); };
-    ME.luna(ctx).then(L => { ctx.L = L; W.add(L.grupo); return ME.base(ctx, L); }).then(Bs => { ctx.B = Bs; if (Bs) W.add(Bs.grupo); ctx.U = ME.util(ctx); return ME.viaje(ctx); }).then(D => { ctx.D = D; return ME.paseo ? ME.paseo(ctx) : null; })
+    const sigo = () => { if (fin) throw new Error('salida durante la carga'); };   /* si se sale a media carga, la cadena se corta en la etapa siguiente: no se bajan más modelos */
+    ME.luna(ctx).then(L => { ctx.L = L; sigo(); W.add(L.grupo); return ME.base(ctx, L); }).then(Bs => { ctx.B = Bs; sigo(); if (Bs) W.add(Bs.grupo); ctx.U = ME.util(ctx); return ME.viaje(ctx); }).then(D => { ctx.D = D; sigo(); return ME.paseo ? ME.paseo(ctx) : null; })
       .then(Ps => { if (fin) { /* se salió mientras cargaba: lo que acaba de llegar se suelta aquí */ [Ps, ctx.D, ctx.U, ctx.B].forEach(x => { try { if (x && x.quita) x.quita(); } catch (e) {} }); libera(); return; }
         LUNA = ctx.L; BASE = ctx.B; DIR = ctx.D; PAS = Ps; listo = true; ctrl.dispatchEvent(new Event('canplay')); })
-      .catch(e => { console.warn('MOON EXPLORER', e); ctrl.dispatchEvent(new Event('error')); if (fin) { libera(); return; }
+      .catch(e => { if (fin) { [ctx.D, ctx.U, ctx.B].forEach(x => { try { if (x && x.quita) x.quita(); } catch (e2) {} }); libera(); return; } console.warn('MOON EXPLORER', e); ctrl.dispatchEvent(new Event('error'));
         /* si un archivo no llega, se dice en pantalla (el cartel de carga no se queda esperando en negro) */
         [ctx.D, ctx.U, ctx.B].forEach(x => { try { if (x && x.quita) x.quita(); } catch (e2) {} });   /* lo que llegó a montarse antes del fallo se suelta */
         aviso = document.createElement('div'); aviso.textContent = ['No se ha podido cargar el viaje. Sal y vuelve a entrar.', 'The ride could not be loaded. Leave and come back in.', 'No s’ha pogut carregar el viatge. Surt i torna a entrar.'][ME.idioma ? ME.idioma() : 0];

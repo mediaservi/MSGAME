@@ -91,7 +91,7 @@ def capsula(col, loc=(0, 0, 0), rot_z=0.):
 
 
 def canon(col):
-    """el cañón: tubo zunchado de 34 m apoyado en dos caballetes, con la recámara abierta a ras de suelo y la vía de carga"""
+    """el cañón: solo el tubo zunchado de 34 m con su ánima; lo de fuera (boca, caballetes, feria y público) son láminas pintadas"""
     g = Grupo('canon', col, (0, 0, 0))
     el = R(10)
     Mb = Matrix.Translation((0, 0, 2.4)) @ Matrix.Rotation(el, 4, 'X') @ TUMBA      # el tubo va hacia +y y sube
@@ -104,132 +104,7 @@ def canon(col):
         for k in range(32):
             a = math.tau * k / 32
             g.pon(esfera(.05, 6, 4), 'acero', m=Mb @ M((math.cos(a) * (rr + .15), math.sin(a) * (rr + .15), yy)))
-    # puerta de la recámara abatida a un lado
-    g.pon(cil(2.2, .3, 40, bisel=.05), 'acero', m=Matrix.Translation((-4.6, -.2, 2.4)) @ Matrix.Rotation(R(-75), 4, 'Z') @ Matrix.Rotation(el, 4, 'X') @ TUMBA)
-    g.pon(tubo([(-2.3, 0, 2.4), (-2.6, -.1, 2.4)], .2, 8), 'acero')
-    # caballetes
-    for yy, hh in ((9., 2.4 + math.tan(el) * 9), (25., 2.4 + math.tan(el) * 25)):
-        for s in (-1, 1):
-            for dy in (-2.2, 2.2):
-                g.pon(tubo([(s * 4.2, yy + dy, -.2), (s * 1.9, yy, hh - .4)], [.3, .2], 10), 'acero')
-            g.pon(caja(1.6, 6.0, .5, .08), 'gris', loc=(s * 4.2, yy, .1))
-        g.pon(caja(5.0, .9, .8, .1), 'acero', loc=(0, yy, hh - 2.1 - yy * .012))
-    # explanada de sillería, vía de carga y traviesas
-    g.pon(caja(26, 60, .5, .1), 'gris', loc=(0, 4, -.25))
-    for s in (-1, 1):
-        g.pon(caja(.12, 30, .16, .02), 'acero', loc=(s * .75, -15, .08))
-    for i in range(30):
-        g.pon(caja(2.2, .28, .1, .02), 'madera', loc=(0, -29.5 + i, .04))
-    # andamio con escalera, barriles, cajas y farolas
-    for s in (-1, 1):
-        x0 = s * 7.5
-        for dx in (-1, 1):
-            for dy in (-1, 1):
-                g.pon(cil(.09, 9, 8), 'madera', loc=(x0 + dx * 1.2, -6 + dy * 1.2, 0))
-        for zz in (3, 6, 9):
-            g.pon(caja(2.8, 2.8, .12, .02), 'madera', loc=(x0, -6, zz))
-            for dx in (-1, 1):
-                g.pon(barra((x0 + dx * 1.2, -7.2, zz - 3), (x0 + dx * 1.2, -4.8, zz), .05, 6), 'madera')
-        for i in range(5):
-            a = i * 1.3 + s
-            g.pon(cil(.42, 1.1, 14, bisel=.05), 'madera', loc=(x0 + math.cos(a) * 2.6 + s * 1.5, -14 + math.sin(a) * 2 - i * .4, 0))
-        for i in range(4):
-            px, py = s * 5.2, -26 + i * 8.
-            g.pon(cil(.07, 4.2, 8), 'oscuro', loc=(px, py, 0))
-            g.pon(caja(.34, .34, .46, .03), 'luz_calida', loc=(px, py, 4.4))
-            g.pon(prisma(poligono(4, .34, R(45)), .16, 0, 4.63), 'oscuro', loc=(px, py, 0))
-    # --- la feria del lanzamiento: público, banderines, carpas, globo y la ciudad al fondo ---
-    rnd = random.Random(1865)
-
-    def persona(x, y, alto, tipo, giro):
-        m = M((x, y, 0), (0, 0, giro), alto / 1.7)
-        tono = rnd.choice(('oscuro', 'gris', 'gris_claro', 'madera'))
-        if tipo == 0:                                             # caballero: pantalón, levita y chistera
-            for sx in (-1, 1):
-                g.pon(cil(.075, .85, 8, r2=.09), 'oscuro', m=m @ M((sx * .1, 0, 0)))
-            g.pon(torno([(.2, .78), (.24, .95), (.21, 1.38), (.1, 1.46)], 12), tono, m=m)
-            g.pon(cil(.11, .24, 12), 'oscuro', m=m @ M((0, 0, 1.68)))
-            g.pon(cil(.17, .02, 12), 'oscuro', m=m @ M((0, 0, 1.67)))
-        else:                                                     # dama: falda de campana, talle y sombrero de ala
-            g.pon(torno([(.42, 0), (.4, .1), (.16, .95), (.19, 1.2), (.17, 1.4), (.09, 1.46)], 14), tono, m=m)
-            g.pon(torno([(.26, 1.7), (.1, 1.72), (.09, 1.8), (0, 1.82)], 12), 'gris_claro' if tono != 'gris_claro' else 'oscuro', m=m)
-        g.pon(esfera(.105, 10, 7), 'blanco_liso', m=m @ M((0, 0, 1.57)))
-        sube = rnd.random() < .6
-        for sx in (-1, 1):
-            if sube and sx > 0:                                   # brazo en alto: saluda con pañuelo o sombrero
-                g.pon(tubo([(sx * .2, 0, 1.36), (sx * .34, 0, 1.62), (sx * .3, 0, 1.92)], .04, 6), tono, m=m)
-                g.pon(caja(.16, .02, .14, .005), 'blanco_liso', m=m @ M((sx * .3, 0, 2.0), (0, 20, 0)))
-            else:
-                g.pon(tubo([(sx * .2, 0, 1.36), (sx * .27, 0, 1.1), (sx * .24, .04, .86)], .04, 6), tono, m=m)
-        if tipo == 2:                                             # con globo
-            g.pon(barra((.24, .04, .86), (.3, 0, 2.6), .006, 4), 'oscuro', m=m)
-            g.pon(esfera(.24, 12, 8, ez=1.2), rnd.choice(('rojo', 'amarillo', 'cian', 'blanco_liso')), m=m @ M((.3, 0, 2.86)))
-
-    for s in (-1, 1):
-        for i in range(26):                                       # dos filas a cada lado de la vía, mirando pasar la cápsula
-            yy = -34 + i * 1.3 + rnd.uniform(-.3, .3)
-            for fila in (0, 1):
-                if rnd.random() < .18 or (fila == 0 and i % 4 == 0):      # esos huecos de la primera fila son del público animado que pone el juego
-                    continue
-                xx = s * (3.0 + fila * .95 + rnd.uniform(-.2, .2))
-                nino = rnd.random() < .2
-                persona(xx, yy + fila * .5, rnd.uniform(1.0, 1.2) if nino else rnd.uniform(1.55, 1.85), 2 if nino else rnd.randrange(2), -90 * s + rnd.uniform(-25, 25))
-        # valla de cuerda entre el público y la vía
-        for i in range(14):
-            g.pon(cil(.04, 1.0, 8), 'madera', loc=(s * 2.25, -34 + i * 2.6, 0))
-            g.pon(esfera(.06, 8, 5), 'laton', loc=(s * 2.25, -34 + i * 2.6, 1.02))
-            if i < 13:
-                g.pon(tubo([(s * 2.25, -34 + i * 2.6, .95), (s * 2.25, -32.7 + i * 2.6, .78), (s * 2.25, -31.4 + i * 2.6, .95)], .018, 5), 'laton')
-        # guirnaldas de banderines de farola a farola y cruzando la vía
-        for i in range(3):
-            p0, p1 = Vector((s * 5.2, -26 + i * 8., 4.3)), Vector((s * 5.2, -18 + i * 8., 4.3))
-            for j in range(12):
-                q = p0.lerp(p1, (j + .5) / 12) - Vector((0, 0, 1.1 * math.sin(math.pi * (j + .5) / 12)))
-                g.pon(prisma([(-.24, 0), (.24, 0), (0, -.52)], .012), ('rojo', 'blanco_liso', 'amarillo', 'cian')[j % 4], m=M(tuple(q), (90, 0, 90)))
-            g.pon(tubo([tuple(p0.lerp(p1, j / 12) - Vector((0, 0, 1.1 * math.sin(math.pi * j / 12)))) for j in range(13)], .012, 4), 'oscuro')
-    for i in range(4):
-        p0, p1 = Vector((-5.2, -26 + i * 8., 4.3)), Vector((5.2, -26 + i * 8., 4.3))
-        for j in range(14):
-            q = p0.lerp(p1, (j + .5) / 14) + Vector((0, 0, 1.5 - 1.0 * math.sin(math.pi * (j + .5) / 14)))
-            g.pon(prisma([(-.24, 0), (.24, 0), (0, -.52)], .012), ('amarillo', 'rojo', 'blanco_liso', 'cian')[j % 4], m=M(tuple(q), (90, 0, 0)))
-        g.pon(tubo([tuple(p0.lerp(p1, j / 14) + Vector((0, 0, 1.5 - 1.0 * math.sin(math.pi * j / 14)))) for j in range(15)], .012, 4), 'oscuro')
-        for sx in (-1, 1):
-            g.pon(cil(.03, 1.6, 6), 'oscuro', loc=(sx * 5.2, -26 + i * 8., 4.3))
-    # carpas de rayas con gallardete
-    for cx, cy, rr in ((-10.5, -20, 3.2), (10.8, -12, 3.6), (-11, -2, 2.8), (10.5, -30, 2.6)):
-        for k in range(12):
-            a0, a1 = math.tau * k / 12, math.tau * (k + 1) / 12
-            mt = 'rojo' if k % 2 else 'blanco_liso'
-            g.pon(torno([(rr, 0), (rr, 2.2)], 2, arco=(a0, a1)), mt, loc=(cx, cy, 0))
-            g.pon(torno([(rr + .25, 2.1), (rr * .5, 3.6), (.05, 4.6)], 2, arco=(a0, a1)), mt, loc=(cx, cy, 0))
-        g.pon(cil(.04, 1.5, 6), 'oscuro', loc=(cx, cy, 4.5))
-        g.pon(prisma([(0, .2), (0, -.2), (.9, 0)], .012), 'amarillo', m=M((cx, cy, 5.75), (90, 0, 0)))
-    # globo cautivo con su barquilla
-    gx, gy, gz = -15., 6., 15.
-    for k in range(16):
-        g.pon(torno([(.4, -3.6), (2.2, -2.2), (3.4, 0), (3.0, 2.0), (1.6, 3.3), (.05, 3.7)], 2, arco=(math.tau * k / 16, math.tau * (k + 1) / 16)), 'rojo' if k % 2 else 'blanco_liso', loc=(gx, gy, gz))
-    g.pon(caja(1.3, 1.3, 1.0, .08), 'madera', loc=(gx, gy, gz - 6.2))
-    for k in range(4):
-        a = math.tau * k / 4 + .78
-        g.pon(barra((gx + math.cos(a) * .6, gy + math.sin(a) * .6, gz - 5.7), (gx + math.cos(a) * 1.8, gy + math.sin(a) * 1.8, gz - 2.6), .02, 4), 'oscuro')
-    g.pon(barra((gx, gy, gz - 6.7), (gx + 2.5, gy - 2, 0), .02, 4), 'oscuro')
-    # la ciudad al fondo: tejados, chimeneas y una torre con reloj
-    for k in range(64):
-        a = math.tau * k / 64
-        d = rnd.uniform(46, 58)
-        w, h = rnd.uniform(4, 8), rnd.uniform(5, 15)
-        m = M((math.cos(a) * d, 4 + math.sin(a) * d, 0), (0, 0, math.degrees(a) + 90))
-        g.pon(caja(w, rnd.uniform(4, 7), h, .05), rnd.choice(('gris', 'oscuro', 'gris_claro')), m=m @ M((0, 0, h / 2 - .3)))
-        if k % 2:
-            g.pon(prisma([(-w / 2, 0), (w / 2, 0), (0, rnd.uniform(1.5, 3))], 4.5, 0, -2.2), 'oscuro', m=m @ M((0, 0, h - .3), (90, 0, 0)))
-        if k % 3 == 0:
-            g.pon(caja(.7, .7, 3.2, .04), 'gris', m=m @ M((w * .3, 0, h + 1.2)))
-    tx, ty = 13.5, 44.
-    g.pon(caja(4, 4, 26, .1), 'gris_claro', loc=(tx, ty, 13))
-    g.pon(cil(1.9, 5.5, 4, r2=.05), 'oscuro', m=M((tx, ty, 26), (0, 0, 45)))
-    g.pon(cil(1.5, .2, 24), 'blanco_liso', m=M((tx, ty - 2.05, 21), (90, 0, 0)))
-    g.pon(barra((tx, ty - 2.3, 21), (tx, ty - 2.3, 22.2), .07, 4), 'oscuro')
-    g.pon(barra((tx, ty - 2.3, 21), (tx + .8, ty - 2.3, 21.3), .07, 4), 'oscuro')
+    # la feria ya no se modela: es un teatro de papel con las láminas pintadas (packs/.../feria), montado en el propio juego
     return g
 
 

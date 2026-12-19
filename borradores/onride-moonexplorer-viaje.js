@@ -14,7 +14,7 @@
   const TM = ME.TM = { rueda: 3.4, breech: 14.5, bum: 20, hiper: 27, luna: 63, baja: 68, toca: 84, sal: 90.5, pie: 92.5, anda: 106, libre: 125 };
   const TXT = ME.TXT = {
     c1a: ['ACTO I', 'ACT I', 'ACTE I'], c1b: ['El cañón', 'The cannon', 'El canó'], c2a: ['ACTO II', 'ACT II', 'ACTE II'], c2b: ['El gran salto', 'The great leap', 'El gran salt'], c3a: ['ACTO III', 'ACT III', 'ACTE III'], c3b: ['El primer paso', 'The first step', 'El primer pas'],
-    cfa: ['FIN', 'THE END', 'FI'], cfb: ['Gracias por explorar', 'Thanks for exploring', 'Gràcies per explorar'],
+    cfa: ['FIN', 'THE END', 'FI'], cfb: ['Tres de tres · Gracias por explorar', 'Three out of three · Thanks for exploring', 'Tres de tres · Gràcies per explorar'],
     a1_listos: ['¡Todo listo! Hoy viajamos a la Luna… como en las películas de antes.', 'All set! Today we travel to the Moon… just like in the old films.', 'Tot a punt! Avui viatgem a la Lluna… com a les pel·lícules d’abans.'],
     a1_cuenta: ['Cinturones abrochados… Tres, dos, uno…', 'Seat belts on… Three, two, one…', 'Cinturons cordats… Tres, dos, u…'],
     a1_color: ['¡Hala, el color! Ahora sí: rumbo a la Luna.', 'Wow, colour! Now we’re talking: next stop, the Moon.', 'Apa, el color! Ara sí: rumb a la Lluna.'],
@@ -51,7 +51,7 @@
     fin1: ['La Tierra entera, de un vistazo. Desde aquí no se ve ni una frontera.', 'The whole Earth at a glance. From here you can’t see a single border.', 'La Terra sencera, d’un cop d’ull. Des d’aquí no es veu cap frontera.'],
     fin2: ['¡Anda, han venido a despedirse!', 'Oh look, they’ve come to say goodbye!', 'Mira, han vingut a acomiadar-se!'],
     fin3: ['Gracias por explorar conmigo. ¡Hasta el próximo viaje!', 'Thanks for exploring with me. See you on the next trip!', 'Gràcies per explorar amb mi. Fins al pròxim viatge!'],
-    h_panel: ['PANEL', 'PANEL', 'PANELL'], h_riego: ['HUERTO', 'GARDEN', 'HORT'], h_bat: ['BATERÍA', 'BATTERY', 'BATERIA'], h_sube: ['Subiendo al todoterreno', 'Getting in the rover', 'Pujant al tot terreny'], h_limpia: ['Limpiando el panel', 'Cleaning the panel', 'Netejant el panell'], h_riega: ['Abriendo el riego', 'Turning the water on', 'Obrint el reg'], h_enchufa: ['Enchufando la batería', 'Plugging in the battery', 'Endollant la bateria'], h_guia: ['Mevi te guía', 'Mevi is guiding you', 'La Mevi et guia'] };
+    h_tareas: ['TAREAS', 'JOBS', 'FEINES'], h_panel: ['PANEL', 'PANEL', 'PANELL'], h_riego: ['HUERTO', 'GARDEN', 'HORT'], h_bat: ['BATERÍA', 'BATTERY', 'BATERIA'], h_sube: ['Subiendo al todoterreno', 'Getting in the rover', 'Pujant al tot terreny'], h_limpia: ['Limpiando el panel', 'Cleaning the panel', 'Netejant el panell'], h_riega: ['Abriendo el riego', 'Turning the water on', 'Obrint el reg'], h_enchufa: ['Enchufando la batería', 'Plugging in the battery', 'Endollant la bateria'], h_guia: ['Mevi te guía', 'Mevi is guiding you', 'La Mevi et guia'] };
   const idioma = ME.idioma = () => { const i = ((/[?&]lang=(\w\w)/.exec(location.search) || [])[1] || document.documentElement.lang || navigator.language || 'es').slice(0, 2).toLowerCase(); return i === 'es' ? 0 : i === 'ca' ? 2 : 1; };   /* cualquier otro idioma: inglés */
   const lienzo = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const azar = s => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
@@ -81,7 +81,8 @@
     let rTxt = '', rHasta = 0, rOp = 0, rBarra = -1, rTareas = null, rQuien = 1, rSucio = false, tU = 0, rTT = 0, rAten = false;
     const caja = (x, y, w, h, r) => { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); };
     function pinta() { rSucio = false; cx.clearRect(0, 0, 1024, 320);
-      if (rTareas) { let x = 512 - 472; cx.globalAlpha = rAten ? .5 : 1;   /* pasados unos segundos sin cambios, las tareas se atenúan para no tapar la vista */ rTareas.forEach(q => { caja(x, 5, 300, 60, 30); cx.fillStyle = q[1] ? 'rgba(14,74,52,.92)' : 'rgba(6,10,18,.84)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = q[1] ? '#5dffb0' : 'rgba(150,225,255,.8)'; cx.stroke(); cx.font = '700 33px system-ui, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = q[1] ? '#b8ffd9' : '#e4f4ff'; cx.fillText((q[1] ? '✓ ' : '○ ') + q[0], x + 150, 36); x += 322; }); cx.globalAlpha = 1; }   /* tres pastillas grandes: se leen también en el móvil */
+      if (rTareas && rAten) { /* pasados unos segundos sin cambios, las tres pastillas se pliegan en una sola, pequeña y opaca: «TAREAS 1/3» */ const n = rTareas.filter(q => q[1]).length; caja(40, 9, 250, 52, 26); cx.fillStyle = 'rgba(6,10,18,.92)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = 'rgba(150,225,255,.85)'; cx.stroke(); cx.font = '700 29px system-ui, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = '#ffffff'; cx.fillText(tx('h_tareas') + ' ' + n + '/' + rTareas.length, 165, 36); }
+      else if (rTareas) { let x = 512 - 472; rTareas.forEach(q => { caja(x, 5, 300, 60, 30); cx.fillStyle = q[1] ? 'rgba(14,74,52,.92)' : 'rgba(6,10,18,.84)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = q[1] ? '#5dffb0' : 'rgba(150,225,255,.8)'; cx.stroke(); cx.font = '700 33px system-ui, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = q[1] ? '#b8ffd9' : '#e4f4ff'; cx.fillText((q[1] ? '✓ ' : '○ ') + q[0], x + 150, 36); x += 322; }); cx.globalAlpha = 1; }   /* tres pastillas grandes: se leen también en el móvil */
       if (rTxt) { cx.font = '600 37px system-ui, Arial, sans-serif'; const pal = rTxt.split(' '), lin = []; let l = ''; pal.forEach(p => { const n = l ? l + ' ' + p : p; if (cx.measureText(n).width > 900 && l) { lin.push(l); l = p; } else l = n; }); if (l) lin.push(l); const n = Math.min(4, lin.length), alto = 46 * n + (rBarra >= 0 ? 60 : 44), y0 = 78 + (238 - alto) / 2;
         caja(22, y0, 980, alto, 26); cx.fillStyle = 'rgba(5,9,16,.8)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = rQuien ? 'rgba(90,220,255,.85)' : 'rgba(255,220,130,.8)'; cx.stroke();
         cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = '#fff'; for (let i = 0; i < n; i++) cx.fillText(lin[i], 512, y0 + 44 + i * 46 - 10);
@@ -130,23 +131,10 @@
     return U; };
 
   /* ================= texturas pintadas a mano (lienzo) ================= */
-  function telon(T) { const c = lienzo(2048, 1024), x = c.getContext('2d'), r = azar(7), g = x.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, '#0a0a0a'); g.addColorStop(.42, '#1b1b1b'); g.addColorStop(.5, '#3a3a3a'); g.addColorStop(.52, '#151515'); g.addColorStop(1, '#0c0c0c'); x.fillStyle = g; x.fillRect(0, 0, 2048, 1024);
-    /* estrellas de cinco puntas, como recortadas en cartón */
-    for (let i = 0; i < 170; i++) { const px = r() * 2048, py = r() * 440, s = 3 + r() * 8; x.save(); x.translate(px, py); x.rotate(r() * TAU); x.fillStyle = 'rgba(235,235,225,' + (.5 + r() * .5) + ')'; x.beginPath(); for (let k = 0; k < 10; k++) { const a = k * TAU / 10, q = k % 2 ? s * .42 : s; x.lineTo(Math.cos(a) * q, Math.sin(a) * q); } x.closePath(); x.fill(); x.restore(); }
-    /* la Luna del decorado, con su cara amable: hacia ella apunta el cañón (−z = u .75) */
-    const mx = 1536, my = 512 - 24 / 180 * 1024, R = 88; let gl = x.createRadialGradient(mx, my, R * .6, mx, my, R * 2.4); gl.addColorStop(0, 'rgba(255,255,240,.34)'); gl.addColorStop(1, 'rgba(255,255,240,0)'); x.fillStyle = gl; x.fillRect(mx - 240, my - 240, 480, 480);
-    gl = x.createRadialGradient(mx - 22, my - 26, 8, mx, my, R); gl.addColorStop(0, '#fbfbf0'); gl.addColorStop(1, '#c9c9bb'); x.fillStyle = gl; x.beginPath(); x.arc(mx, my, R, 0, TAU); x.fill();
-    [[-38, -44, 15], [42, 34, 19], [-12, 52, 11], [50, -30, 9], [-58, 14, 8]].forEach(q => { x.fillStyle = 'rgba(120,120,110,.3)'; x.beginPath(); x.arc(mx + q[0], my + q[1], q[2], 0, TAU); x.fill(); });
-    x.fillStyle = '#26261f'; [[-28, -14], [26, -14]].forEach(q => { x.beginPath(); x.ellipse(mx + q[0], my + q[1], 8, 11, 0, 0, TAU); x.fill(); }); x.strokeStyle = '#26261f'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.arc(mx, my + 8, 38, .18 * Math.PI, .82 * Math.PI); x.stroke();
-    x.fillStyle = 'rgba(190,150,150,.3)'; [[-50, 16], [50, 16]].forEach(q => { x.beginPath(); x.arc(mx + q[0], my + q[1], 12, 0, TAU); x.fill(); });
-    /* nubes de tramoya */
-    for (let i = 0; i < 16; i++) { const px = r() * 2048, py = 330 + r() * 150; x.fillStyle = 'rgba(70,70,70,.5)'; for (let k = 0; k < 6; k++) { x.beginPath(); x.ellipse(px + (k - 3) * 30, py + (r() - .5) * 14, 44, 17, 0, 0, TAU); x.fill(); } }
+  /* el cielo del teatro de papel: papel claro con el rayado del grabado, más gris bajo el horizonte */
+  function cieloPapel(T) { const c = lienzo(1024, 512), x = c.getContext('2d'), r = azar(7), g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#d9d7cf'); g.addColorStop(.38, '#eceae3'); g.addColorStop(.5, '#e4e2da'); g.addColorStop(.56, '#aaa79e'); g.addColorStop(1, '#8b8880'); x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+    x.strokeStyle = 'rgba(60,60,58,.10)'; x.lineWidth = 1; for (let i = 0; i < 150; i++) { const py = r() * 250, px = r() * 1024, l = 30 + r() * 120; x.beginPath(); x.moveTo(px, py); x.lineTo(px + l, py + (r() - .5) * 3); x.stroke(); }
     const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; }
-  function montes(T) { const c = lienzo(2048, 256), x = c.getContext('2d'), r = azar(31); [['#151515', 150, 80], ['#242424', 190, 46], ['#0d0d0d', 222, 22]].forEach((q, n) => { x.fillStyle = q[0]; x.beginPath(); x.moveTo(0, 256); const f = [3 + n, 7 + n * 2, 13 + n * 3], ph = [r() * 6, r() * 6, r() * 6];
-      for (let i = 0; i <= 2048; i += 8) { const a = i / 2048 * TAU; x.lineTo(i, q[1] - q[2] * (.5 + .3 * Math.sin(a * f[0] + ph[0]) + .15 * Math.sin(a * f[1] + ph[1]) + .08 * Math.sin(a * f[2] + ph[2]))); } x.lineTo(2048, 256); x.closePath(); x.fill(); });
-    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; }
-  function adoquin(T) { const c = lienzo(512, 512), x = c.getContext('2d'), r = azar(5); x.fillStyle = '#4d4d4a'; x.fillRect(0, 0, 512, 512); for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) { const v = 60 + r() * 40 | 0; x.fillStyle = 'rgb(' + v + ',' + v + ',' + (v - 4) + ')'; x.fillRect(i * 32 + (j % 2) * 16 + 2, j * 32 + 2, 28, 28); }
-    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(90, 90); t.anisotropy = 4; return t; }
   function globoLuna(T) { const c = lienzo(1024, 512), x = c.getContext('2d'), r = azar(11); x.fillStyle = '#9d9a94'; x.fillRect(0, 0, 1024, 512);
     for (let i = 0; i < 46; i++) { const px = 300 + r() * 520, py = 90 + r() * 300, s = 24 + r() * 74; const g = x.createRadialGradient(px, py, 0, px, py, s); g.addColorStop(0, 'rgba(72,72,78,.5)'); g.addColorStop(1, 'rgba(72,72,78,0)'); x.fillStyle = g; x.fillRect(px - s, py - s, s * 2, s * 2); }
     for (let i = 0; i < 620; i++) { const px = r() * 1024, py = r() * 512, s = 1 + Math.pow(r(), 4) * 20; x.fillStyle = 'rgba(62,60,58,.34)'; x.beginPath(); x.arc(px, py, s, 0, TAU); x.fill(); x.strokeStyle = 'rgba(232,230,222,.5)'; x.lineWidth = Math.max(1, s * .18); x.beginPath(); x.arc(px - s * .1, py - s * .1, s, 0, TAU); x.stroke();
@@ -159,7 +147,9 @@
     /* paso final que quita el color (y lo entinta un poco, como una copia vieja) mientras uBN > 0 */
     const bn = m => { if (!m || m.userData.bn) return; m.userData.bn = 1; const o = m.onBeforeCompile, k = m.customProgramCacheKey ? m.customProgramCacheKey() : ''; m.onBeforeCompile = function (sh, r) { if (o) o.call(this, sh, r); sh.uniforms.uBN = uBN;
         sh.fragmentShader = 'uniform float uBN;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  { float gBN = dot(gl_FragColor.rgb, vec3(.299, .587, .114)); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(gBN) * vec3(1.05, 1., .9), uBN); }'); }; m.customProgramCacheKey = () => k + '|bn'; m.needsUpdate = true; };
-    return Promise.all([ctx.carga('viaje.glb'), fetch(raiz + 'packs/onride/moonexplorer/modelos/modelos.json' + v).then(r => r.json())]).then(q => { const gl = q[0], MOD = q[1]; if (!gl) throw new Error('viaje.glb'); ctx.MOD = MOD;
+    const NLAM = ['frente', 'izq', 'der', 'publico-frente', 'publico-izq', 'publico-der'], LAM = {};
+    const lamina = n => new Promise(ok => new T.TextureLoader().load(raiz + 'packs/onride/moonexplorer/feria/' + n + '.webp' + v, t => { t.encoding = T.sRGBEncoding; t.anisotropy = 4; LAM[n] = t; tira.push(t); ok(); }, undefined, () => { console.warn('MOON EXPLORER · lámina', n); ok(); }));
+    return Promise.all([ctx.carga('viaje.glb'), fetch(raiz + 'packs/onride/moonexplorer/modelos/modelos.json' + v).then(r => r.json())].concat(NLAM.map(lamina))).then(q => { const gl = q[0], MOD = q[1]; if (!gl) throw new Error('viaje.glb'); ctx.MOD = MOD;
       const N = {}, luzBN = ctx.luzMat.clone(); tira.push(luzBN); bn(luzBN);
       gl.scene.traverse(o => { if (o.name) N[o.name] = o; if (!o.isMesh) return; const m = o.material, vis = /^visor/.test(o.name); o.castShadow = o.receiveShadow = !vis && !/^gag_|^capsula/.test(o.name);
         if (/__luz$/.test(o.name)) { o.material = vis ? ctx.luzMat : luzBN; o.castShadow = o.receiveShadow = false; return; }
@@ -168,30 +158,27 @@
         ['map', 'normalMap', 'roughnessMap', 'metalnessMap'].forEach(k => { if (m[k]) m[k].anisotropy = 4; }); bn(m); });
       const CAP = N.capsula, CAN = N.canon, VIS = N.visor, OJO = N.capsula_ojo.position.clone(), agujas = [0, 1, 2].map(i => N['capsula_aguja' + i]), palancas = [0, 1].map(i => N['capsula_palanca' + i]);
 
-      /* ---- decorado del acto 1 (SET): el cañón sobre su explanada, monte de tramoya y telón pintado ---- */
-      const SET = new T.Group(); SET.name = 'decorado'; SET.matrixAutoUpdate = false; S.add(SET); CAN.position.set(0, 0, 0); SET.add(CAN);
-      const tAd = adoquin(T), tMo = montes(T), tTe = telon(T), tGl = globoLuna(T); tira.push(tAd, tMo, tTe, tGl);
-      const suelo = new T.Mesh(new T.CircleGeometry(420, 48), new T.MeshStandardMaterial({ map: tAd, roughness: 1, metalness: 0, color: 0x9a9a9a })); suelo.rotation.x = -Math.PI / 2; suelo.position.y = -.32; suelo.receiveShadow = true; bn(suelo.material); SET.add(suelo);
-      const mon = new T.Mesh(new T.CylinderGeometry(330, 330, 82, 72, 1, true), new T.MeshBasicMaterial({ map: tMo, transparent: true, side: T.BackSide, depthWrite: false })); mon.position.y = 40; SET.add(mon);
-      const tel = new T.Mesh(new T.SphereGeometry(900, 48, 24), new T.MeshBasicMaterial({ map: tTe, side: T.BackSide, depthWrite: false, transparent: true, toneMapped: false })); tel.matrixAutoUpdate = false; tel.renderOrder = -30; tel.frustumCulled = false; S.add(tel);
-      const lsol = new T.DirectionalLight(0xfff4e0, 2.3), lhem = new T.HemisphereLight(0x8a8a8a, 0x2b2b2b, .75); lsol.position.set(-26, 42, 34); lsol.target.position.set(0, 2, -6); lsol.castShadow = true; lsol.shadow.mapSize.set(1024, 1024); { const c = lsol.shadow.camera; c.left = c.bottom = -40; c.right = c.top = 40; c.near = 5; c.far = 130; } lsol.shadow.bias = -.0006; lsol.shadow.normalBias = .03; SET.add(lsol, lsol.target, lhem);
+      /* ---- decorado del acto 1 (SET): un teatro de papel. Las láminas de la feria (grabados) hacen de bastidores, el público va recortado
+              en primer término y se mueve con paralaje al paso de la cápsula; detrás de la boca pintada del cañón está el ánima de verdad ---- */
+      const SET = new T.Group(); SET.name = 'decorado'; SET.matrixAutoUpdate = false; S.add(SET); CAN.position.set(0, 0, 0); SET.add(CAN); CAN.traverse(o => { if (o.isMesh && o.material.color && !/__luz$/.test(o.name)) o.material.color.multiplyScalar(.42); });   /* el ánima, en penumbra */
+      const tTe = cieloPapel(T), tGl = globoLuna(T); tira.push(tTe, tGl);
+      const FER = new T.Group(); FER.name = 'feria'; SET.add(FER); const BAILA = [], gLam = new T.PlaneGeometry(1, 1); tira.push(gLam);
+      const lam = (n, an, al, x, y, z, ry, ord, esp) => { const t = LAM[n]; if (!t) return null; const m = new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, side: esp ? T.BackSide : T.FrontSide }); bn(m); tira.push(m);
+        const q = new T.Mesh(gLam, m); q.scale.set(esp ? -an : an, al, 1); q.position.set(x, y, z); q.rotation.y = ry; q.renderOrder = ord; FER.add(q); return q; };
+      /* bastidores: el gran cañón al frente (con la boca abierta), la feria a los lados y detrás */
+      lam('frente', 60, 33.75, .24, 3.41, 3, 0, -24); lam('izq', 55, 30.9, -24, 5.6, 30.5, Math.PI / 2, -22); lam('der', 55, 30.9, 24, 5.6, 30.5, -Math.PI / 2, -22); lam('izq', 55, 30.9, 0, 5.6, 58, Math.PI, -24, 1);
+      /* el público: dos grupos tras el cordón, junto a la boca, y una fila a cada lado de la vía; cada lámina salta y se mece a su aire */
+      { const pon = (q, f, a) => { if (q) BAILA.push({ o: q, y: q.position.y, f, a, p: BAILA.length * 1.7 }); };
+        pon(lam('publico-frente', 11, 3.2, 0, 1.5, 13, 0, -19), 5.2, .07);
+        [-1, 1].forEach(s => [21, 29.5, 38, 46.5, 55].forEach((z, i) => { const k = (i + (s > 0 ? 1 : 0)) % 2, w = k ? 10 : 8.65; pon(lam(k ? 'publico-der' : 'publico-izq', w, 3, s * (7.6 + (i % 2) * 1.3), 1.35, z, -s * Math.PI / 2, -20, (i >> 1) % 2), 4.3 + i * .37, .06 + (i % 3) * .02); })); }
+      /* la recámara: un embudo oscuro entre la boca pintada y el ánima */
+      { const g = new T.CylinderGeometry(6.6, 2.2, 3.4, 40, 1, true), m = new T.MeshBasicMaterial({ color: 0x060606, side: T.BackSide }), o = new T.Mesh(g, m); o.rotation.x = Math.PI / 2; o.position.set(0, 2.4, 1.25); SET.add(o); tira.push(g, m); }
+      const tel = new T.Mesh(new T.SphereGeometry(900, 48, 24), new T.MeshBasicMaterial({ map: tTe, side: T.BackSide, depthWrite: false, transparent: true, toneMapped: false })); bn(tel.material); tel.matrixAutoUpdate = false; tel.renderOrder = -30; tel.frustumCulled = false; S.add(tel);
+      const lsol = new T.DirectionalLight(0xfff4e0, 2.3), lhem = new T.HemisphereLight(0x8a8a8a, 0x2b2b2b, .75); lsol.position.set(-26, 42, 34); lsol.target.position.set(0, 2, -6); SET.add(lsol, lsol.target, lhem);
       [[-5.4, 4.6, 8], [5.4, 4.6, 20]].forEach(p => { const f = new T.PointLight(0xffd9a0, 1.4, 22, 1.6); f.position.set(p[0], p[1], p[2]); SET.add(f); });
-      /* público animado en primera fila (la familia de MSGAME, la misma de otros viajes): aplauden y saludan al paso de la cápsula */
-      const PUB = [];
-      if (T.SkeletonUtils && ctx.carga) Promise.all([1, 2, 3, 4, 5].map(i => ctx.carga('gente-' + i + '.glb')).concat([ctx.carga('gente-clips.glb')])).then(L => { const CL = L[5]; if (fin || !CL || !CL.animations || !CL.animations.length) return;
-        let sem = 1865; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647, v1 = new T.Vector3(), v2 = new T.Vector3(), MATS = [], CLIPS = {};
-        const clipDe = nom => { if (CLIPS[nom]) return CLIPS[nom]; const c = (T.AnimationClip.findByName(CL.animations, nom) || CL.animations[0]).clone(); c.tracks = c.tracks.filter(tr => /\.quaternion$/.test(tr.name)); return (CLIPS[nom] = c); };   /* solo los giros: cada cuerpo conserva su altura */
-        [-1, 1].forEach(s => { for (let i = 0; i < 26; i += 4) { const k = (i / 4 + (s > 0 ? 2 : 0)) % 5, g = L[k]; if (!g) continue;
-          if (!MATS[k]) { let mp = null; g.scene.traverse(o => { if (o.isMesh) { if (!mp) mp = o.material.map; if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); } }); const m = new T.MeshStandardMaterial({ map: mp, roughness: .8, metalness: 0, color: new T.Color(1.1, 1.1, 1.1) }); bn(m); tira.push(m); MATS[k] = m; }
-          const sc = T.SkeletonUtils.clone(g.scene), G = new T.Group(); sc.traverse(o => { if (o.isMesh) { o.material = MATS[k]; o.frustumCulled = false; o.castShadow = true; } }); G.add(sc); G.updateMatrixWorld(true);
-          const B = n => sc.getObjectByName('mixamorig' + n), cab = B('HeadTop_End') || B('Head'), pie = B('LeftToeBase') || B('LeftFoot'); if (!cab || !pie) continue;
-          cab.getWorldPosition(v1); pie.getWorldPosition(v2); const corto = !B('HeadTop_End'), alto = 1.5 + rnd() * .3, e = alto * (corto ? .83 : 1) / Math.max(.01, v1.y - v2.y); sc.scale.multiplyScalar(e); sc.position.y = -v2.y * e + (corto ? .09 : 0);
-          G.position.set(s * (3.0 + rnd() * .15), 0, 34 - i * 1.3); G.rotation.y = -s * Math.PI / 2 + (rnd() - .5) * .6; CAN.add(G);
-          const mx = new T.AnimationMixer(sc), ac = mx.clipAction(clipDe(['aplaude', 'saluda', 'feliz', 'emocion'][Math.floor(rnd() * 4)])); ac.play(); ac.time = rnd() * 3; PUB.push(mx); } });
-      }).catch(e => console.warn('MOON EXPLORER · público', e));
       /* anillos del ánima: dan la medida de la velocidad dentro del tubo */
       const EL = 10 * G, eje = s => s < 0 ? [0, 1.95 + .45 * ss(-8, 0, s), -s] : [0, 2.4 + s * Math.sin(EL), -s * Math.cos(EL)];
-      { const ga = new T.TorusGeometry(1.5, .035, 6, 40), ma = new T.MeshBasicMaterial({ color: 0x6a5a48 }); bn(ma); tira.push(ga, ma); for (let i = 0; i < 11; i++) { const a = new T.Mesh(ga, ma), e = eje(2.5 + i * 3); a.position.set(e[0], e[1], e[2]); a.rotation.x = EL; a.scale.setScalar(1.22 - i * .024); SET.add(a); } }
+      { const ga = new T.TorusGeometry(1.4, .05, 8, 48), ma = new T.MeshBasicMaterial({ color: 0x8a7452 }); bn(ma); tira.push(ga, ma); for (let i = 0; i < 11; i++) { const a = new T.Mesh(ga, ma), e = eje(2.5 + i * 3); a.position.set(e[0], e[1], e[2]); a.rotation.x = EL; SET.add(a); } }
 
       /* ---- la cabina: la cápsula cuelga de C con los ojos en el origen ---- */
       C.add(CAP); CAP.position.copy(OJO).multiplyScalar(-1); CAP.rotation.set(0, 0, 0);
@@ -291,17 +278,17 @@
             /* la cápsula: rueda por la vía (s < 0), entra en la recámara y sale disparada por el ánima */
             let s = t < TM.breech ? -40 + 38.5 * ss(TM.rueda, TM.breech, t) : t < TM.bum ? -1.5 + 4.5 * ss(TM.breech, TM.bum - 1.5, t) : 3 + 13 * tb * tb + 30 * Math.max(0, tb - 1.5) * (tb - 1.5);
             const e = eje(s), th = EL * ss(-1, 4, s), tiembla = CALMA ? 0 : t > TM.bum ? Math.exp(-tb * 1.2) * .05 : (t > TM.bum - 3 ? .004 : 0);
-            SET.visible = tb < 7; if (SET.visible && corre) PUB.forEach(mx => mx.update(dt)); tel.visible = tb < 6; tel.material.opacity = 1 - ss(1.6, 5.6, tb);
+            SET.visible = s < 37; FER.visible = s < 8; if (FER.visible) BAILA.forEach(b => { const w = t * b.f + b.p; b.o.position.y = b.y + Math.abs(Math.sin(w)) * b.a; b.o.rotation.z = Math.sin(w * .5) * .014; }); tel.visible = tb < 3.4; tel.material.opacity = 1 - ss(1.3, 3.3, tb);
             mS1.makeRotationX(th); mS1.setPosition(e[0] + (Math.random() - .5) * tiembla, e[1] + (Math.random() - .5) * tiembla, e[2]); mS1.invert(); mS2.makeRotationY(yaw); mS3.makeTranslation(-OJO.x, -OJO.y, -OJO.z); SET.matrix.multiplyMatrices(mS2, mS3).multiply(mS1); SET.matrixWorldNeedsUpdate = true;
             mS1.extractRotation(SET.matrix); tel.matrix.copy(mS1); tel.matrixWorldNeedsUpdate = true;
             agujas.forEach((a, i) => { if (a) a.rotation.z = -1.1 + (t < TM.bum ? ss(TM.breech, TM.bum, t) * 1.5 : 2.1) + Math.sin(t * (7 + i * 3)) * (t < TM.bum ? .05 : .16); }); palancas.forEach((p, i) => { if (p) p.rotation.x = -.5 * ss(TM.bum - .5 - i * .3, TM.bum - .1, t); });
-            if (MV) { MEVI.pon(CAP, -.52, -.78, -.55, .82, .5, .9); if (una(1.5)) MEVI.gesto('saluda'); if (una(TM.bum - 1)) MEVI.gesto('senala'); if (una(TM.bum + 2.5)) MEVI.gesto('feliz'); }
+            if (MV) { MEVI.pon(CAP, -.98, -.7, -.62, .72, .5, .9); if (una(1.5)) MEVI.gesto('saluda'); if (una(TM.bum - 1)) MEVI.gesto('senala'); if (una(TM.bum + 2.5)) MEVI.gesto('feliz'); }
             if (una(4.2)) U.dice('a1_listos'); if (una(TM.breech + .6)) { son('puerta', 0, .9); son('metal', 0, .5, .6); } if (una(TM.breech + 1.6)) U.dice('a1_cuenta'); [3, 2, 1].forEach(k => { if (una(TM.bum - k)) son('tic', 0, 1.4); });
             if (una(TM.bum)) { son('canon'); U.calla(); } if (una(TM.bum + 3.2)) U.dice('a1_color');
             if (SN()) SN().cohete(t < TM.bum ? (t > TM.rueda && t < TM.breech ? .12 : 0) : .25 + .75 * Math.exp(-tb * .25), t > TM.bum ? ss(0, 3, tb) * .8 : 0);
             /* --- hipervelocidad --- */
             const th2 = t - TM.hiper; if (th2 > 0) U.cartel('c2', ss(.5, 1.2, th2) * (1 - ss(3.4, 4.2, th2))); const vel = t < TM.bum ? 0 : 6 + 230 * ss(1.5, 9, tb) - 200 * ss(TM.luna, TM.baja, t); ESP.visible = tb > 1.4; ESP.rotation.y = yaw + (ctx.giro || 0); if (corre) zS += vel * dt; mS.uniforms.uZ.value = zS; mS.uniforms.uL.value = .15 + vel * .11; mS.uniforms.uO.value = ss(1.6, 5, tb); ESP.userData.fijas.opacity = ss(1.6, 5, tb);
-            const kt = cl((t - TM.bum - 2) / (TM.baja - TM.bum - 2), 0, 1); tierraE.position.set(-34 - 60 * kt, -14 - 30 * kt, 70 + 900 * kt); tierraE.scale.setScalar(46); tierraE.rotation.y = 2.2 + t * .01; tierraE.visible = tb > 1.4;
+            const kt = cl((t - TM.bum - 2) / (TM.baja - TM.bum - 2), 0, 1); tierraE.position.set(-34 - 60 * kt, -14 - 30 * kt, 70 + 900 * kt); tierraE.scale.setScalar(46); tierraE.rotation.y = 2.2 + t * .01; tierraE.visible = tb > 2.7;
             const kl = cl(th2 / (TM.baja - TM.hiper), 0, 1), dl = mz(900, 150, kl * kl); lunaE.position.set(dl * .12, dl * .1, -dl); lunaE.scale.setScalar(mz(26, 150, Math.pow(kl, 3))); lunaE.rotation.y = 4.2;
             let mW = 0, mA = 0;
             GAGS.forEach(g => { const u = (th2 - g.t0) / g.d; g.o.visible = u > 0 && u < 1; if (!g.o.visible) return; const f = u + .13 * Math.sin(TAU * u), z = g.inv ? 49 - 105 * f : -56 + 105 * f; g.o.position.set(g.l * g.x * (1 + .3 * (1 - Math.sin(Math.PI * u))), g.y + .25 * Math.sin(t * 1.3 + g.t0), z); g.o.rotation.set(g.w ? Math.sin(t * g.w) * .3 : 0, g.r0 + (g.w ? t * g.w : 0) + (g.o.name === 'gag_marciano' ? Math.atan2(-g.o.position.x, -g.o.position.z) + Math.PI : 0), g.w ? Math.cos(t * g.w * .7) * .25 : 0);
@@ -318,7 +305,7 @@
           if (modo === 'baja') { capsulaAlSuelo(false); ponCasco(false); MEVI.casco(false); const u = cl((t - TM.baja) / (TM.toca - TM.baja), 0, 1), f = (1 - Math.pow(1 - u, 2.3)) * (DESC.length - 1), p = cr(DESC, f), h = Math.max(1.95, cr(ALT, f)), tq = t - TM.toca;
             const bote = tq > 0 ? 1.15 * Math.exp(-tq * .85) * Math.abs(Math.sin(tq * 2.6)) : 0; P.x = p[0]; P.z = p[1]; P.rumbo = 0; P.alto = 1.95 + OJO.y; P.vuelo = (h - 1.95) + bote;
             U.fundido(Math.max(1 - ss(TM.baja, TM.baja + 1, t), ss(TM.sal, TM.sal + 1, t)), t < TM.baja + 1.2);
-            if (MV) MEVI.pon(CAP, -.52, -.78, -.55, .82, .5, .9); if (SN()) SN().cohete(tq < 0 ? .35 + .5 * u : 0, tq < 0 ? .4 * (1 - u) : 0);
+            if (MV) MEVI.pon(CAP, -.98, -.7, -.62, .72, .5, .9); if (SN()) SN().cohete(tq < 0 ? .35 + .5 * u : 0, tq < 0 ? .4 * (1 - u) : 0);
             const hs = h - 1.95, sx = POSA[0], sz = POSA[1], sy = L.altura(sx, sz); if (corre && tq < 0 && hs < 30 && Math.random() < .9) U.emite(sx, sy + .05, sz, 5, { v: 5 + (30 - hs) * .22, ab: 1, arr: .12, r: 1.4, tam: .5, vida: 2.4 });   /* el chorro barre el polvo en sábana, a ras de suelo */
             [0, 1, 2, 3].forEach(k => { if (una(TM.toca + k * Math.PI / 2.6 + .001)) { son('boing', 0, 1 - k * .22); son('bum', 0, .9 - k * .22); U.emite(sx, sy + .05, sz, 46 - k * 10, { v: 3.2 - k * .6, arr: .5, r: 1.6, tam: .42, vida: 2.6 }); } });
             if (una(TM.toca + 1.4)) { U.dice('a2_bum'); MEVI.gesto('feliz'); } if (una(TM.sal)) son('siseo', 0, 1, 1.6); }
@@ -335,7 +322,7 @@
           if (cascoOn) { tEx += dt; const r = .55 + .45 * Math.sin(tEx * TAU / 4.2); leds.forEach((o, i) => { o.material.color.setRGB(.1 + .12 * r, .55 + .45 * r, .7 + .3 * r); }); }
           if (RR && t < TM.pie) RR.toneMappingExposure = exp; else if (RR) RR.toneMappingExposure = ME.CFG.exposicion;
           tAnt = t; },
-        quita() { fin = true; PUB.forEach(mx => { try { mx.stopAllAction(); mx.uncacheRoot(mx.getRoot()); } catch (e) {} }); S.remove(SET, tel, ESP); [SET, tel, ESP].forEach(g => g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => m.dispose()); })); if (lsol.shadow.map) lsol.shadow.map.dispose(); if (MV) { try { MV.quita(); } catch (e) {} } } };
+        quita() { fin = true; S.remove(SET, tel, ESP); [SET, tel, ESP].forEach(g => g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => m.dispose()); })); if (MV) { try { MV.quita(); } catch (e) {} } } };
       return D; });
   };
 })();

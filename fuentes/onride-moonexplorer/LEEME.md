@@ -45,7 +45,7 @@ Presupuesto en gafas: 150 llamadas de dibujo y 500 000 triángulos. Confort: sin
 
 ## Licencias
 
-Texturas de la Tierra: Solar System Scope (CC BY 4.0, modificadas). Modelos y materiales escaneados de Poly Haven y ambientCG (CC0). El público de la feria es la familia de MSGAME. El resto es original (GPL-3.0, como el resto del proyecto). Detalle en `packs/onride/moonexplorer/CREDITOS.md`.
+Texturas de la Tierra: Solar System Scope (CC BY 4.0, modificadas). Modelos y materiales escaneados de Poly Haven y ambientCG (CC0). La feria del acto 1 son seis láminas en grabado generadas con Gemini por encargo (packs/onride/moonexplorer/feria/), montadas como teatro de papel en `borradores/onride-moonexplorer-viaje.js`. El resto es original (GPL-3.0, como el resto del proyecto). Detalle en `packs/onride/moonexplorer/CREDITOS.md`.
 
 ## Modelos y materiales libres (carpeta `cc0/`, no va en el repositorio: 76 MB)
 
@@ -56,3 +56,8 @@ Se bajan de Poly Haven y ambientCG (dominio público, CC0) y se dejan en `cc0/<n
 - MetalPlates015A
 - Plastic013A
 - modelos
+
+## Recorte del 19-12 (tras la tercera revisión)
+
+- La feria ya no se modela: `me_viaje.py` solo deja el tubo del cañón con su ánima. Lo de fuera son láminas pintadas.
+- El interior de la base no se carga ni se publica (`me_interior.py` queda en fuentes por si se retoma). Las tareas del paseo están fuera: panel solar, armario de la batería y consola de riego junto al invernadero; se acaba en el mirador de la Tierra.

@@ -37,6 +37,7 @@
     ctx.carga = carga; ctx.luzMat = luzMat;
     const DEN = []; let sondeado = false, nS = 0, aS = 0, bS = 0, cS = 0;
     const nodos = {}, prepara = (g, dentro) => { if (!g) return null; g.scene.traverse(o => { if (o.name) nodos[o.name] = o; if (!o.isMesh) return; let m = o.material; o.castShadow = o.receiveShadow = !dentro;
+        if (/celdas/.test(o.name)) o.receiveShadow = false;   /* la sombra de la fila vecina sobre las células parecía un fallo de textura */
         if (/__luz$/.test(o.name)) { m = o.material = luzMat; o.castShadow = o.receiveShadow = false; return; }   /* lo que emite luz: su color va en el color de vértice */
         if (/__monitor$/.test(o.name)) { const b = new T.MeshBasicMaterial({ map: m.map, color: new T.Color(1.25, 1.25, 1.25) }); o.material = b; tira.push(b); if (b.map) b.map.anisotropy = 8; o.castShadow = false; return; }   /* pantallas: se ven siempre encendidas */
         if (dentro && !(m.transparent || m.opacity < 1)) { /* interior: la luz viene horneada en el color de vértice (×2: se guardó a la mitad) */
@@ -53,11 +54,11 @@
         ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap'].forEach(k => { if (m[k]) m[k].anisotropy = 4; }); });
       return g.scene; };
 
-    return Promise.all([carga('exterior.glb'), carga('interior.glb')]).then(r => { const ext = prepara(r[0], false), int = prepara(r[1], true); if (!ext || !int) throw new Error('faltan los modelos de la base');
+    return Promise.all([carga('exterior.glb')]).then(r => { const ext = prepara(r[0], false), int = new T.Group();   /* la base se visita solo por fuera: el interior ya no se carga (queda un grupo vacío para no tocar a quien lo nombra) */ if (!ext) throw new Error('faltan los modelos de la base');
       /* piedras lunares reales (escaneadas) repartidas por el llano: tres mallas y muchas copias pequeñas (no estorban al andar ni al rodar) */
       try { let sem = 7919; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647, m4 = new T.Matrix4(), q4 = new T.Quaternion(), e4 = new T.Euler(), p4 = new T.Vector3(), s4 = new T.Vector3(), lg = Object.assign({ alunizaje: [0, 0], modulo: [-12, -17], bandera: [-5.5, -12.5], instrumentos: [-21, -9], base: [0, -178], rover: [7.5, -119.5] }, (ctx.MOD && ctx.MOD.lugares) || {}), bs = lg.base;   /* los mismos sitios que usa el generador de modelos */
         const libre = (x, z) => Math.hypot(x - bs[0], z - bs[1]) > 70 && !(Math.abs(x + 2) < 5 && z < 6 && z > bs[1] + 40) && !['modulo', 'bandera', 'instrumentos', 'rover', 'alunizaje'].some(k => lg[k] && Math.hypot(x - lg[k][0], z - lg[k][1]) < (k === 'modulo' ? 8 : 3.5));
-        [0, 1, 2].forEach(i => { let src = null; const n = nodos['roca_' + i]; if (n) n.traverse(o => { if (o.isMesh && !src) src = o; }); if (!src) return; const N = 72, im = new T.InstancedMesh(src.geometry, src.material, N); im.name = 'rocas' + i; im.castShadow = im.receiveShadow = true; im.frustumCulled = false; src.material.roughness = 1; src.material.metalness = 0; src.material.envMapIntensity = .2; src.material.color.setRGB(.82, .8, .78);
+        [0, 1, 2].forEach(i => { let src = null; const n = nodos['roca_' + i]; if (n) n.traverse(o => { if (o.isMesh && !src) src = o; }); if (!src) return; const N = 72, im = new T.InstancedMesh(src.geometry, src.material, N); im.name = 'rocas' + i; im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false;   /* piedras de un palmo: su sombra no compensa repintar 216 copias en el mapa de sombras */ src.material.roughness = 1; src.material.metalness = 0; src.material.envMapIntensity = .2; src.material.color.setRGB(.82, .8, .78);
           let k = 0, tope = 0; while (k < N && tope++ < 6000) { const a = rnd() * Math.PI * 2, d = 5 + 135 * Math.pow(rnd(), 1.6), x = Math.cos(a) * d + (rnd() < .5 ? -4 : 2), z = Math.sin(a) * d - 55 * rnd(); if (!libre(x, z)) continue; const h = .07 + .5 * Math.pow(rnd(), 3.2);
             p4.set(x, L.altura(x, z) - h * .18, z); e4.set(rnd() * .5 - .25, rnd() * 6.28, rnd() * .5 - .25); q4.setFromEuler(e4); s4.set(h * (.9 + rnd() * .5), h, h * (.9 + rnd() * .5)); im.setMatrixAt(k++, m4.compose(p4, q4, s4)); }
           im.count = k; im.instanceMatrix.needsUpdate = true; ext.add(im); }); if (nodos.rocas) nodos.rocas.visible = false; } catch (e) { console.warn('MOON EXPLORER · piedras', e); }
@@ -75,7 +76,7 @@
           q.copy(eR).multiplyScalar(a).addScaledVector(eU, b).addScaledVector(L.SOL, c); sol.target.position.copy(q); sol.position.copy(q).addScaledVector(L.SOL, 170);
           /* el mapa de sombras no se repinta en cada fotograma: solo al moverse su encuadre o cada 3 (lo que se mueve va despacio), y nunca en las salas sin ventanas; en gafas, a mitad de tamaño aunque se entre después */
           const xr = !!(R && R.xr && R.xr.isPresenting), quiero = xr ? 1024 : MAPA; if (sol.shadow.mapSize.x !== quiero && sol.shadow.map) { sol.shadow.mapSize.set(quiero, quiero); sol.shadow.map.dispose(); sol.shadow.map = null; uS.uSomPx.value = 1 / quiero; }
-          nS++; const mov = a !== aS || b !== bS || c !== cS; aS = a; bS = b; cS = c; sol.shadow.autoUpdate = false; if (!B.sinSombra && (mov || nS % 3 === 0 || !sol.shadow.map)) sol.shadow.needsUpdate = true; },
+          nS++; const mov = a !== aS || b !== bS || c !== cS; aS = a; bS = b; cS = c; sol.shadow.autoUpdate = false; if (!B.sinSombra && ((mov && (!xr || nS % 2 === 0)) || nS % 3 === 0 || !sol.shadow.map)) sol.shadow.needsUpdate = true;   /* en gafas, al moverse, uno de cada dos fotogramas */ },
         quita() { S.environment = antes.env || null; if (R) { R.shadowMap.enabled = antes.som; R.shadowMap.type = antes.tipo; } L.anillos[0].onBeforeRender = () => {}; if (sol.shadow.map) sol.shadow.map.dispose(); } };
       return B; });
   };
