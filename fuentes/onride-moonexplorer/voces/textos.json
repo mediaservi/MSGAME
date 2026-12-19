@@ -1,0 +1,167 @@
+{
+ "a1_listos": {
+  "es": "¡Todo listo! Hoy viajamos a la Luna… como en las películas de antes.",
+  "en": "All set! Today we travel to the Moon… just like in the old films.",
+  "ca": "Tot a punt! Avui viatgem a la Lluna… com a les pel·lícules d’abans."
+ },
+ "a1_cuenta": {
+  "es": "Cinturones abrochados… Tres, dos, uno…",
+  "en": "Seat belts on… Three, two, one…",
+  "ca": "Cinturons cordats… Tres, dos, u…"
+ },
+ "a1_color": {
+  "es": "¡Hala, el color! Ahora sí: rumbo a la Luna.",
+  "en": "Wow, colour! Now we’re talking: next stop, the Moon.",
+  "ca": "Apa, el color! Ara sí: rumb a la Lluna."
+ },
+ "a2_frena": {
+  "es": "Ahí está la Luna. Agárrate: alunizamos… con muelles.",
+  "en": "There’s the Moon. Hold tight: we land… on springs.",
+  "ca": "Allà hi ha la Lluna. Agafa’t: allunem… amb molles."
+ },
+ "a2_bum": {
+  "es": "¡Boing! Alunizaje perfecto. Bueno, casi.",
+  "en": "Boing! A perfect landing. Well, almost.",
+  "ca": "Boing! Allunatge perfecte. Bé, gairebé."
+ },
+ "a2_luna": {
+  "es": "Casco puesto y aire de sobra. ¡Estamos en la Luna!",
+  "en": "Helmet on and plenty of air. We’re on the Moon!",
+  "ca": "Casc posat i aire de sobres. Som a la Lluna!"
+ },
+ "a2_tierra": {
+  "es": "Mira arriba: esa canica azul es nuestra casa.",
+  "en": "Look up: that blue marble is our home.",
+  "ca": "Mira amunt: aquella bala blava és casa nostra."
+ },
+ "a2_paso": {
+  "es": "Aquí todo pesa seis veces menos. Tus primeros pasos, despacito.",
+  "en": "Everything weighs six times less here. Your first steps, nice and slow.",
+  "ca": "Aquí tot pesa sis vegades menys. Els teus primers passos, a poc a poc."
+ },
+ "a2_modulo": {
+  "es": "Un módulo como los de quienes llegaron primero. Y una bandera blanca: la Luna es de todos.",
+  "en": "A lander like the ones the first visitors flew. And a white flag: the Moon belongs to everyone.",
+  "ca": "Un mòdul com els dels primers que hi van arribar. I una bandera blanca: la Lluna és de tothom."
+ },
+ "a3_mandas": {
+  "es": "¡Ahora mandas tú! Explora a tu aire; si te paras, te guío yo.",
+  "en": "Now you’re in charge! Explore freely; if you stop, I’ll guide you.",
+  "ca": "Ara manes tu! Explora al teu aire; si t’atures, et guio jo."
+ },
+ "m_lista": {
+  "es": "Tres tareas en la base: limpiar un panel solar, regar el huerto y enchufar una batería.",
+  "en": "Three jobs at the base: clean a solar panel, water the garden and plug in a battery.",
+  "ca": "Tres feines a la base: netejar un panell solar, regar l’hort i endollar una bateria."
+ },
+ "m_salto": {
+  "es": "Con tan poca gravedad, el propulsor te lleva volando. ¡Salta!",
+  "en": "With so little gravity, the jetpack sends you flying. Jump!",
+  "ca": "Amb tan poca gravetat, el propulsor et fa volar. Salta!"
+ },
+ "m_rover": {
+  "es": "¡El todoterreno! Sube: vamos a los paneles solares.",
+  "en": "The rover! Hop in: off to the solar panels.",
+  "ca": "El tot terreny! Puja: anem als panells solars."
+ },
+ "m_bat_coge": {
+  "es": "Llévate la batería del todoterreno: hace falta dentro.",
+  "en": "Grab the rover’s battery: they need it inside.",
+  "ca": "Emporta’t la bateria del tot terreny: fa falta a dins."
+ },
+ "m_esclusa": {
+  "es": "La esclusa. Entramos, se cierra… y llega el aire.",
+  "en": "The airlock. In we go, it closes… and here comes the air.",
+  "ca": "L’esclusa. Entrem, es tanca… i arriba l’aire."
+ },
+ "m_casco": {
+  "es": "Ya puedes quitarte el casco. ¡Huele a tomatera!",
+  "en": "You can take your helmet off. It smells of tomato plants!",
+  "ca": "Ja et pots treure el casc. Fa olor de tomaquera!"
+ },
+ "m_panel": {
+  "es": "Este panel está lleno de polvo lunar. Quédate cerca y lo limpiamos.",
+  "en": "This panel is covered in moon dust. Stay close and we’ll clean it.",
+  "ca": "Aquest panell és ple de pols lunar. Queda’t a prop i el netegem."
+ },
+ "m_panel_ok": {
+  "es": "¡Reluciente! La base vuelve a tener toda su energía.",
+  "en": "Sparkling! The base is back to full power.",
+  "ca": "Lluent! La base torna a tenir tota l’energia."
+ },
+ "m_riego": {
+  "es": "El huerto tiene sed. Acércate a la consola de riego.",
+  "en": "The garden is thirsty. Step up to the watering console.",
+  "ca": "L’hort té set. Acosta’t a la consola de reg."
+ },
+ "m_riego_ok": {
+  "es": "¡Lluvia en la Luna! Mira qué contentas se ponen las plantas.",
+  "en": "Rain on the Moon! Look how happy the plants are.",
+  "ca": "Pluja a la Lluna! Mira que contentes es posen les plantes."
+ },
+ "m_bat": {
+  "es": "La sala de energía. Lleva la batería a su hueco.",
+  "en": "The power room. Take the battery to its slot.",
+  "ca": "La sala d’energia. Porta la bateria al seu lloc."
+ },
+ "m_bat_ok": {
+  "es": "¡Enchufada! Luces a tope.",
+  "en": "Plugged in! Lights at full blast.",
+  "ca": "Endollada! Llums a tope."
+ },
+ "m_mirador": {
+  "es": "¡Tres de tres! Te has ganado las mejores vistas: vamos al mirador.",
+  "en": "Three out of three! You’ve earned the best view: off to the lookout.",
+  "ca": "Tres de tres! T’has guanyat les millors vistes: anem al mirador."
+ },
+ "fin1": {
+  "es": "La Tierra entera, de un vistazo. Desde aquí no se ve ni una frontera.",
+  "en": "The whole Earth at a glance. From here you can’t see a single border.",
+  "ca": "La Terra sencera, d’un cop d’ull. Des d’aquí no es veu cap frontera."
+ },
+ "fin2": {
+  "es": "¡Anda, han venido a despedirse!",
+  "en": "Oh look, they’ve come to say goodbye!",
+  "ca": "Mira, han vingut a acomiadar-se!"
+ },
+ "fin3": {
+  "es": "Gracias por explorar conmigo. ¡Hasta el próximo viaje!",
+  "en": "Thanks for exploring with me. See you on the next trip!",
+  "ca": "Gràcies per explorar amb mi. Fins al pròxim viatge!"
+ },
+ "g_sat": {
+  "es": "Un satélite. Sonríe, que sales en la foto.",
+  "en": "A satellite. Smile, you’re in the picture.",
+  "ca": "Un satèl·lit. Somriu, que surts a la foto."
+ },
+ "g_marciano": {
+  "es": "¡Mira, un vecino! ¡Holaaa!",
+  "en": "Look, a neighbour! Hellooo!",
+  "ca": "Mira, un veí! Holaaa!"
+ },
+ "g_bus": {
+  "es": "El autobús de las excursiones. Siempre con prisas.",
+  "en": "The school-trip bus. Always in a hurry.",
+  "ca": "L’autobús de les excursions. Sempre amb presses."
+ },
+ "g_pato": {
+  "es": "¿Eso es… un pato de goma?",
+  "en": "Is that… a rubber duck?",
+  "ca": "Això és… un ànec de goma?"
+ },
+ "g_loco": {
+  "es": "¡Ese tren se ha equivocado de vía!",
+  "en": "That train took the wrong track!",
+  "ca": "Aquest tren s’ha equivocat de via!"
+ },
+ "g_tosta": {
+  "es": "A alguien se le ha escapado el desayuno. Y el sofá.",
+  "en": "Somebody’s breakfast got away. And their sofa.",
+  "ca": "A algú se li ha escapat l’esmorzar. I el sofà."
+ },
+ "g_trastos": {
+  "es": "Cuánto trasto suelto… ¡Cuidado con la bota!",
+  "en": "So much stuff floating about… Watch out for the boot!",
+  "ca": "Quants trastos… Compte amb la bota!"
+ }
+}
