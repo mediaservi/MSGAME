@@ -1,0 +1,71 @@
+/* OnRide · MOON EXPLORER · lo construido: módulo de alunizaje, bandera, base lunar y vehículos (v53.76, BETA) · mediaservi.com · GPL-3.0
+   ORMUNDOS.moonexplorer.base(ctx, luna) → Promise<{ grupo, nodo(nombre), ext, int, luz, avanza(dt, t, ojo), quita() }>
+   · Los modelos salen de fuentes/onride-moonexplorer/moon_explorer.py (Blender por código) y ya vienen colocados en su sitio del terreno.
+   · Luz: el mismo sol del terreno (una sola luz dura, como en la Luna), el rebote del suelo iluminando por debajo y un entorno de reflejos
+     hecho a medida (suelo gris soleado, cielo negro) para que el oro y el aluminio reflejen lo que tienen delante.
+   · Sombras: un mapa de sombras que sigue a quien mira; el terreno lo lee en su propio sombreador (uSom*), así los objetos se asientan en el suelo. */
+(function () {
+  'use strict';
+  if (!window.ORMUNDOS || !ORMUNDOS.moonexplorer) return;
+  const ME = ORMUNDOS.moonexplorer, RUTA = 'packs/onride/moonexplorer/modelos/';
+  const guion = u => new Promise(ok => { const s = document.createElement('script'); s.src = u; s.onload = s.onerror = () => ok(); document.head.appendChild(s); });
+
+  /* entorno de reflejos: media esfera de suelo iluminado (más claro hacia donde da el sol) bajo un cielo negro */
+  function entorno(T, R, SOL, tira) { if (!R) return null; const sc = new T.Scene();
+    const m = new T.ShaderMaterial({ side: T.BackSide, uniforms: { uSol: { value: SOL } }, vertexShader: 'varying vec3 vD; void main() { vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: 'varying vec3 vD; uniform vec3 uSol; void main() { vec3 d = normalize(vD); float s = smoothstep(.02, -.06, d.y); vec3 az = normalize(vec3(uSol.x, 0., uSol.z)); float haz = dot(normalize(vec3(d.x, 0., d.z) + 1e-5), az);' +
+        ' vec3 suelo = vec3(.36, .34, .31) * (.55 + .3 * haz) * (.6 + .4 * smoothstep(-1., -.1, d.y)); vec3 cielo = vec3(.006, .007, .012) + vec3(1.6, 1.5, 1.3) * pow(max(dot(d, uSol), 0.), 90.); gl_FragColor = vec4(mix(cielo, suelo, s), 1.); }' });
+    const g = new T.SphereGeometry(10, 32, 16); sc.add(new T.Mesh(g, m)); const xr = R.xr.enabled; R.xr.enabled = false; const tm = R.toneMapping; R.toneMapping = T.NoToneMapping;
+    const pm = new T.PMREMGenerator(R), rt = pm.fromScene(sc, 0, .1, 100); pm.dispose(); g.dispose(); m.dispose(); R.toneMapping = tm; R.xr.enabled = xr; tira.push(rt); return rt.texture; }
+
+  ME.base = function (ctx, L) { const T = ctx.T, raiz = ctx.raiz, tira = ctx.tira, R = ctx.R, S = ctx.S, v = '?v=' + ME.VER, G = new T.Group(); G.name = 'base';
+    const libs = (window.MeshoptDecoder ? Promise.resolve() : guion(raiz + 'lib/meshopt.js' + v)).then(() => T.GLTFLoader ? 0 : guion(raiz + 'lib/gltf.js' + v));
+    const carga = f => libs.then(() => new Promise(ok => { const Ld = new T.GLTFLoader(); if (window.MeshoptDecoder && Ld.setMeshoptDecoder) Ld.setMeshoptDecoder(window.MeshoptDecoder); Ld.load(raiz + RUTA + f + v, ok, undefined, e => { console.warn('MOON EXPLORER ·', f, e); ok(null); }); }));
+    const antes = { env: S.environment, som: R ? R.shadowMap.enabled : false, tipo: R ? R.shadowMap.type : 0 };
+    const env = entorno(T, R, L.SOL, tira); if (env) S.environment = env;
+
+    /* el sol y el rebote del suelo */
+    const EXT = 34, MAPA = (R && R.xr && R.xr.isPresenting) ? 1024 : 2048,   /* en gafas, la mitad: el mapa de sombras se pinta dos veces menos caro */ sol = new T.DirectionalLight(0xfffbf2, 3.1), reb = new T.HemisphereLight(0x05060a, 0x6e6860, .62); sol.name = 'sol';
+    sol.castShadow = true; sol.shadow.mapSize.set(MAPA, MAPA); { const c = sol.shadow.camera; c.left = c.bottom = -EXT; c.right = c.top = EXT; c.near = 40; c.far = 300; } sol.shadow.bias = -.0004; sol.shadow.normalBias = .02;
+    G.add(sol, sol.target, reb); if (R) { R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; }
+    const eR = new T.Vector3().crossVectors(new T.Vector3(0, 1, 0), L.SOL).normalize(), eU = new T.Vector3().crossVectors(L.SOL, eR).normalize(), px = 2 * EXT / MAPA, q = new T.Vector3();
+    /* el terreno lee este mismo mapa de sombras */
+    const uS = L.uni; uS.uSomPx.value = 1 / MAPA;
+    L.anillos[0].onBeforeRender = () => { const mp = sol.shadow.map; if (mp) { uS.tSom.value = mp.texture; uS.uSomM.value.multiplyMatrices(sol.shadow.matrix, ctx.W.matrixWorld); uS.uSomOn.value = 1; } };
+
+    const luzMat = new T.MeshBasicMaterial({ vertexColors: true, color: new T.Color(3.2, 3.2, 3.2) }); tira.push(luzMat);
+    ctx.carga = carga; ctx.luzMat = luzMat;
+    const DEN = []; let sondeado = false;
+    const nodos = {}, prepara = (g, dentro) => { if (!g) return null; g.scene.traverse(o => { if (o.name) nodos[o.name] = o; if (!o.isMesh) return; let m = o.material; o.castShadow = o.receiveShadow = !dentro;
+        if (/__luz$/.test(o.name)) { m = o.material = luzMat; o.castShadow = o.receiveShadow = false; return; }   /* lo que emite luz: su color va en el color de vértice */
+        if (/__monitor$/.test(o.name)) { const b = new T.MeshBasicMaterial({ map: m.map, color: new T.Color(1.25, 1.25, 1.25) }); o.material = b; tira.push(b); if (b.map) b.map.anisotropy = 8; o.castShadow = false; return; }   /* pantallas: se ven siempre encendidas */
+        if (dentro && !(m.transparent || m.opacity < 1)) { /* interior: la luz viene horneada en el color de vértice (×2: se guardó a la mitad) */
+          /* la luz difusa es la horneada (como un material sin luces) y encima van los reflejos del propio interior: suelos y metales dejan de verse planos */
+          const b = new T.MeshStandardMaterial({ map: m.map, normalMap: m.normalMap || null, roughness: m.roughness, metalness: m.metalness, vertexColors: true, color: m.color.clone(), side: m.side, envMapIntensity: 0 }); if (m.normalMap && m.normalScale) b.normalScale.copy(m.normalScale);
+          b.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <aomap_fragment>', '#include <aomap_fragment>\n reflectedLight.directDiffuse = vec3(0.); reflectedLight.directSpecular = vec3(0.); reflectedLight.indirectDiffuse = diffuseColor.rgb * 1.5;'); };
+          o.material = b; tira.push(b); DEN.push(b); if (b.map) b.map.anisotropy = 4; if (b.normalMap) b.normalMap.anisotropy = 4; return; }
+        if (m.transparent || m.opacity < 1) { m.transparent = true; m.depthWrite = false; o.castShadow = false; o.renderOrder = 5; m.envMapIntensity = 1.6; m.side = T.DoubleSide; }
+        else m.envMapIntensity = m.metalness > .5 ? 1.25 : .8;
+        if (/^(base_comun|cultivo_)/.test(o.name) && !m.transparent && m.metalness < .5) { m.emissive = new T.Color(.07, .05, .065); m.emissiveMap = m.map || null; }   /* luz de las lámparas de cultivo dentro de los invernaderos */
+        if (/__hojas$/.test(o.name)) { o.castShadow = o.receiveShadow = false;   /* sin sombras duras de hoja sobre hoja (parecían de papel doblado) */ m.roughness = .85; m.envMapIntensity = .3; m.emissive = new T.Color(.07, .09, .045); m.emissiveMap = m.map || null; }   /* hojas mates y algo traslúcidas: sin brillos duros del sol */
+        if (m.emissiveIntensity > 1 || (m.emissive && (m.emissive.r + m.emissive.g + m.emissive.b) > .01)) { o.castShadow = false; }
+        ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap'].forEach(k => { if (m[k]) m[k].anisotropy = 4; }); });
+      return g.scene; };
+
+    return Promise.all([carga('exterior.glb'), carga('interior.glb')]).then(r => { const ext = prepara(r[0], false), int = prepara(r[1], true); if (!ext || !int) throw new Error('faltan los modelos de la base');
+      /* interior: lo que el horneado dejó casi negro (marcos y rincones donde no llegaban los rayos) sube a penumbra */
+      const yaC = new Set(); if (int) int.traverse(o => { const c = o.isMesh && !/__luz$/.test(o.name) && o.geometry.attributes.color; if (!c || yaC.has(c)) return; yaC.add(c); const a = c.array, k = c.normalized ? (a instanceof Uint16Array ? 65535 : 255) : 1; for (let i = 0; i < a.length; i++) { if (c.itemSize === 4 && i % 4 === 3) continue; const v = Math.pow(a[i] / k, 1.35); a[i] = (v + .1 * Math.pow(1 - Math.min(1, v), 3)) * k;   /* un poco más de contraste: se leen las juntas y los rincones */ } c.needsUpdate = true; }); if (ext) G.add(ext); if (int) { int.visible = false; G.add(int); }
+      const B = { grupo: G, nodos, nodo: n => nodos[n] || null, ext, int, sol, reb,
+        /* una foto en cubo del interior (una vez, al empezar) da los reflejos de dentro */
+        sonda() { sondeado = true; if (!R || !int || !DEN.length) return; try { const lg = ctx.MOD && ctx.MOD.lugares && ctx.MOD.lugares.base, pl = ctx.MOD && ctx.MOD.plano; if (!lg) return;
+            const rt = new T.WebGLCubeRenderTarget(128), cc = new T.CubeCamera(.3, 90, rt), vi = int.visible; cc.position.set(lg[0] - 6.2, L.altura(lg[0], lg[1]) + ((pl && pl.suelo) || 0) + 1.7, lg[1] + 2.5); G.add(cc); int.visible = true; G.updateMatrixWorld(true);
+            const vis = S.children.map(o => o.visible); S.children.forEach(o => { o.visible = o === ctx.W; });   /* solo el mundo lunar: ni la cabina ni el decorado del acto 1 */
+            cc.update(R, S); S.children.forEach((o, i) => { o.visible = vis[i]; }); const pm = new T.PMREMGenerator(R), e = pm.fromCubemap(rt.texture); pm.dispose(); rt.dispose(); G.remove(cc); int.visible = vi; tira.push(e);
+            DEN.forEach(m => { m.envMap = e.texture; m.envMapIntensity = m.metalness > .5 ? 1. : .22; m.needsUpdate = true; }); } catch (e) { console.warn('MOON EXPLORER · sonda', e); } },
+        avanza(dt, t, ojo) { if (!sondeado) B.sonda(); /* el mapa de sombras sigue a quien mira, a saltos de un píxel suyo (si no, los bordes bailan al andar) */
+          const a = Math.round(ojo.dot(eR) / px) * px, b = Math.round(ojo.dot(eU) / px) * px, c = Math.round(ojo.dot(L.SOL));
+          q.copy(eR).multiplyScalar(a).addScaledVector(eU, b).addScaledVector(L.SOL, c); sol.target.position.copy(q); sol.position.copy(q).addScaledVector(L.SOL, 170); },
+        quita() { S.environment = antes.env || null; if (R) { R.shadowMap.enabled = antes.som; R.shadowMap.type = antes.tipo; } L.anillos[0].onBeforeRender = () => {}; if (sol.shadow.map) sol.shadow.map.dispose(); } };
+      return B; });
+  };
+})();

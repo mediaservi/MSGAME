@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.77
+- OnRide · MOON EXPLORER (BETA, viaje nuevo): un viaje a la Luna en tres actos. Acto 1: disparo de cañón de feria en blanco y negro, el color llega con el estampido y, a hipervelocidad, pasan por las ventanas un satélite, un vecino marciano, un autobús de excursiones, un pato de goma y más trastos. Acto 2: alunizaje con muelles junto a un módulo clásico y una bandera blanca, con la Tierra en el cielo; casco con visor sutil y luces solo en las esquinas. Acto 3: paseo libre con poca gravedad (andar, propulsor y todoterreno), esclusa, pasillos, invernaderos, sala de energía y mirador; tres tareas sin «game over» (limpiar un panel solar, regar el huerto, enchufar una batería) y despedida en el mirador. Si nadie toca nada, Mevi guía el paseo sola. Teclado (W A S D, Espacio, F), táctil y mandos de gafas (giro a saltos, viñeta de confort). Música y efectos generados, subtítulos en español, inglés y catalán. Todo el arte sale de un guion de Blender propio (`fuentes/onride-moonexplorer/`, con LEEME y pruebas); texturas de la Tierra y la Luna de Solar System Scope (CC BY 4.0).
+
 ## v53.76
 - WILD WATERS (BETA) · cocodrilo del río como pidió Josep: viene nadando por el agua hacia la barca con solo el lomo, los ojos y el hocico fuera, abre la boca (cabeza algo alzada, dientes y paladar a la vista) y pasa de largo por la izquierda a 3 m; ya no salta ni se alza. Banderas de la cueva con más malla y doble onda.
 

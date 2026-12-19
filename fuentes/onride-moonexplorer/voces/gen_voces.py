@@ -20,7 +20,7 @@ VOZ = "zh-CN-XiaoyouMultilingualNeural"; LOC = {"es": "es-ES", "en": "en-US", "c
 TXT = json.load(open(AQUI / "textos.json", encoding="utf-8"))
 
 def pide(url, datos, cab):
-    r = urllib.request.Request(url, datos, dict(cab, **{"Ocp-Apim-Subscription-Key": KEY, "User-Agent": "avhub-voces"}))
+    r = urllib.request.Request(url, datos, dict(cab, **{"Ocp-Apim-Subscription-Key": KEY, "User-Agent": "voces"}))
     for i in range(5):
         try: return urllib.request.urlopen(r, timeout=60).read()
         except urllib.error.HTTPError as e:

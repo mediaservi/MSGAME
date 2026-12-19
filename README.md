@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.74 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.77 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,8 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.74)
+## Cambios de la versión actual (v53.77)
+- OnRide · MOON EXPLORER (BETA, viaje nuevo): un viaje a la Luna en tres actos. Acto 1: disparo de cañón de feria en blanco y negro, el color llega con el estampido y, a hipervelocidad, pasan por las ventanas un satélite, un vecino marciano, un autobús de excursiones, un pato de goma y más trastos. Acto 2: alunizaje con muelles junto a un módulo clásico y una bandera blanca, con la Tierra en el cielo; casco con visor sutil y luces solo en las esquinas. Acto 3: paseo libre con poca gravedad (andar, propulsor y todoterreno), esclusa, pasillos, invernaderos, sala de energía y mirador; tres tareas sin «game over» (limpiar un panel solar, regar el huerto, enchufar una batería) y despedida en el mirador. Si nadie toca nada, Mevi guía el paseo sola. Teclado (W A S D, Espacio, F), táctil y mandos de gafas (giro a saltos, viñeta de confort). Música y efectos generados, subtítulos en español, inglés y catalán. Todo el arte sale de un guion de Blender propio (`fuentes/onride-moonexplorer/`, con LEEME y pruebas); texturas de la Tierra y la Luna de Solar System Scope (CC BY 4.0).
 - VULKAN (BETA) · v53.73 · la mancha negra junto al núcleo de lava era un HUECO sin caras en la malla horneada de la cueva (los rayos no impactan; con la cueva anulada se ve la forma del agujero): se rellena con una cúpula de roca oscura y cálida (radio 100 m, centrada en el domo, más caliente abajo por la lava) que solo se dibuja con la cámara a menos de 85 m (s 448–604 y 645–809 según `ruta.json`; solo rellena píxeles vacíos); el exterior no cambia. Sin coste apreciable: 1 llamada, ≈700 triángulos.
 - VULKAN (BETA) · v53.72 (anterior) · micro-pase de la ronda 15: docs con el g de los botes recalculado (≈0,75 g, estimación 3,7 g × `SOFTK.botes` .2) y reglas VK-F1..F21; costra del domo en marrón oscuro cálido (antes salía grisácea) y bloques con menos facetas. La mancha negra de la cueva quedó pendiente en esta versión y se resuelve en v53.73.
 - VULKAN (BETA) · v53.71 (anterior) · último pase de la ronda 14: quitado un pilar horneado que parecía una hoja flotando sobre la lava; arreglado el anillo de costra del domo (se deformaba desde el origen del mundo y salía una falda de pinchos grises); piedras de las antorchas con volumen y sombreado; bloques de lava con relieve suave y más hundidos; LEEME con `botes .2` y reglas VK-F1..F21.
