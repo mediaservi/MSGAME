@@ -145,7 +145,8 @@
     const PS = { estado: E, rover: RV, reinicia, dentroOK, fueraOK, rutaDentro, SAL, metas: { PANP, RIEP, HUEP, MIR, FUERA, EC },
       avanza(dt, t, corre, activo) { if (plato) plato.rotation.y = Math.sin(t * .05) * .8;
         if (!activo) { if (E.activo) reinicia(); return; }
-        if (!E.activo) { E.activo = true; E.tMan = t - 2; E.t0 = t; ponRover(); if (dom) dom.style.display = 'block'; if (ctx.SN) ctx.SN.musica('espacio', .5); D.ponCasco(true); MEVI.casco(true); P.alto = OJO; P.vuelo = 0; }
+        if (!E.activo) { E.activo = true; E.rel = t; E.relT = t; E.tMan = t - 2; E.t0 = t; ponRover(); if (dom) dom.style.display = 'block'; if (ctx.SN) ctx.SN.musica('espacio', .5); D.ponCasco(true); MEVI.casco(true); P.alto = OJO; P.vuelo = 0; }
+        /* reloj propio: el del viaje se para al llegar a su duración y el paseo sigue */ if (corre) E.rel = (E.rel || t) + dt; if (t < E.relT - .01 || t > E.rel || !E.rel) E.rel = t; E.relT = t; t = E.rel;
         const ta = t - E.t0; E.t = t; if (!corre) return; const I = entrada(), fuerza = H(I.mx, I.mz);
         U.cartel('c3', ss(.2, .9, ta) * (1 - ss(3, 3.8, ta))); U.tareas(ta > 4.2 ? [[tx('h_panel'), E.mis.panel], [tx('h_riego'), E.mis.riego], [tx('h_bat'), E.mis.bat]] : null);   /* las tareas salen cuando se ha ido el cartel del acto */
         if (ta > 1.2) dice('a3_mandas'); if (ta > 7.5 && !E.dicho.ct) { E.dicho.ct = 1; U.dice(tx(xrOn() ? 'ct_vr' : tactil ? 'ct_tactil' : 'ct_pc'), 0, 7); } if (ta > 15.5) dice('m_lista');

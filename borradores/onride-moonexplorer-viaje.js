@@ -113,7 +113,8 @@
     const U = { CAB, IDI, tx, pega, en, cabeza, emite, velo, peli, vin,
       /* subtítulo: id de TXT (o texto), quién (1 = Mevi, 0 = aviso), segundos (0 = según lo largo) */
       dice(id, quien, seg) { const s = TXT[id] ? tx(id) : id; rTxt = s; rQuien = quien == null ? 1 : quien; rBarra = -1; rHasta = tU + (seg || 2.4 + s.length * .062); rSucio = true; if (rQuien && ctx.SN && TXT[id]) ctx.SN.voz(id); },
-      aviso(s, barra) { if (s === rTxt && Math.abs((barra == null ? -1 : barra) - rBarra) < .03) { rHasta = tU + .4; return; } rTxt = s; rQuien = 0; rBarra = barra == null ? -1 : barra; rHasta = tU + .4; rSucio = true; },
+      aviso(s, barra) { if (rTxt && rQuien === 1 && tU < rHasta) { const b = barra == null ? -1 : barra; if (Math.abs(b - rBarra) >= .03) { rBarra = b; rSucio = true; } return; }   /* mientras Mevi habla, su frase no se pisa: solo se añade la barra */
+        if (s === rTxt && Math.abs((barra == null ? -1 : barra) - rBarra) < .03) { rHasta = tU + .4; return; } rTxt = s; rQuien = 0; rBarra = barra == null ? -1 : barra; rHasta = tU + .4; rSucio = true; },
       tareas(l) { const k = l ? l.map(q => q[0] + (q[1] ? 1 : 0)).join() : ''; if (k !== (rot.userData.k || '')) { rot.userData.k = k; rTareas = l; rSucio = true; } },
       calla() { rTxt = ''; rHasta = 0; rSucio = true; }, get hablando() { return !!rTxt && rQuien === 1 && tU < rHasta; },
       cartel(id, op) { if (id && id !== cId) { cId = id; cartel(tx(id + 'a'), tx(id + 'b')); } car.material.opacity = op; car.visible = op > .004; },
