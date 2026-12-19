@@ -1230,7 +1230,7 @@ SALAS.lavadora = { dur: [50, 45, 42], crea(ctx) {
   const lv = pieza('lavadora', 10.2, {}); lv.position.set(0, 0, -9.4); g.add(lv); lv.updateMatrixWorld(true); sombra(lv);
   const mk3 = n => { const o = lv.getObjectByName(n); return o ? o.getWorldPosition(new T.Vector3()) : new T.Vector3(0, 5, -6); };
   const Pc = mk3('centro'), Pf = mk3('fondo'), Pb = mk3('borde'), RD = Math.max(1.5, Math.abs(Pb.x - Pc.x) * .93);
-  MU.cam.p.set(0, Pc.y - .3, 6.7); MU.cam.m.set(0, Pc.y - 1.1, -6);   /* v53.81 · un paso atrás: la tapa de la lavadora queda bajo los marcadores */
+  MU.cam.p.set(0, Pc.y - .3, 6.7); MU.cam.m.set(0, Pc.y - .72, -6);   /* v53.81 · un paso atrás: la tapa de la lavadora queda bajo los marcadores */
   const C0 = new T.Vector3(0, Pc.y, Pc.z + (Pf.z - Pc.z) * .3);   /* los calcetines giran dentro del tambor, cerca de la boca */
   const fondoT = new T.Mesh(new T.CircleGeometry(RD, 48), new T.MeshStandardMaterial({ color: '#1a1446', roughness: .6, metalness: .3, map: TEX.remolino, emissive: '#2a2a9a', emissiveIntensity: .25 })); fondoT.position.set(0, Pc.y, Pf.z + .05); g.add(fondoT);
   const cristal = new T.Mesh(new T.CircleGeometry(RD * .98, 48), new T.MeshStandardMaterial({ color: '#bfe8ff', transparent: true, opacity: .10, roughness: .02, metalness: .6, depthWrite: false })); cristal.position.set(0, Pc.y, Pc.z + .12); g.add(cristal);
