@@ -43,6 +43,7 @@
           /* la luz difusa es la horneada (como un material sin luces) y encima van los reflejos del propio interior: suelos y metales dejan de verse planos */
           const b = new T.MeshStandardMaterial({ map: m.map, normalMap: m.normalMap || null, roughnessMap: m.roughnessMap || null, metalnessMap: m.metalnessMap || null, roughness: m.roughness, metalness: m.metalness, vertexColors: true, color: m.color.clone(), side: m.side, envMapIntensity: 0 }); if (m.normalMap && m.normalScale) b.normalScale.copy(m.normalScale);
           b.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <aomap_fragment>', '#include <aomap_fragment>\n reflectedLight.directDiffuse = vec3(0.); reflectedLight.directSpecular = vec3(0.); vec3 meArr = normalize((viewMatrix * vec4(.3, 1., .2, 0.)).xyz); reflectedLight.indirectDiffuse = diffuseColor.rgb * 1.5 * clamp(1. + dot(normal - geometryNormal, meArr) * 1.8, .55, 1.5);'   /* el relieve del mapa de normales también modula la luz horneada (juntas, remaches, rejillas) */); };
+          if (/__suelo$/.test(o.name)) b.color.multiply(new T.Color(1, .87, .775));   /* la chapa del suelo salía azulada: se lleva a gris neutro */
           o.material = b; tira.push(b); DEN.push(b); if (b.map) b.map.anisotropy = 4; if (b.normalMap) b.normalMap.anisotropy = 4; return; }
         if (m.transparent || m.opacity < 1) { m.transparent = true; m.depthWrite = false; o.castShadow = false; o.renderOrder = 5; m.envMapIntensity = 1.6; m.side = T.DoubleSide; }
         else m.envMapIntensity = m.metalness > .5 ? 1.25 : .8;
@@ -62,7 +63,7 @@
           im.count = k; im.instanceMatrix.needsUpdate = true; ext.add(im); }); if (nodos.rocas) nodos.rocas.visible = false; } catch (e) { console.warn('MOON EXPLORER · piedras', e); }
       /* interior: lo que el horneado dejó casi negro (marcos y rincones donde no llegaban los rayos) sube a penumbra */
       const yaC = new Set(); if (int) int.traverse(o => { const c = o.isMesh && !/__luz$/.test(o.name) && o.geometry.attributes.color; if (!c || yaC.has(c)) return; yaC.add(c); const a = c.array, k = c.normalized ? (a instanceof Uint16Array ? 65535 : 255) : 1; for (let i = 0; i < a.length; i++) { if (c.itemSize === 4 && i % 4 === 3) continue; const v = Math.pow(a[i] / k, 1.35); a[i] = (v + .1 * Math.pow(1 - Math.min(1, v), 3)) * k;   /* un poco más de contraste: se leen las juntas y los rincones */ } c.needsUpdate = true; }); if (ext) G.add(ext); if (int) { int.visible = false; G.add(int); }
-      const B = { grupo: G, nodos, nodo: n => nodos[n] || null, ext, int, sol, reb,
+      const B = { grupo: G, nodos, nodo: n => nodos[n] || null, ext, int, sol, reb, rocas: ext.children.filter(o => /^rocas\d/.test(o.name)),
         /* una foto en cubo del interior (una vez, al empezar) da los reflejos de dentro */
         sonda() { sondeado = true; if (!R || !int || !DEN.length) return; try { const lg = ctx.MOD && ctx.MOD.lugares && ctx.MOD.lugares.base, pl = ctx.MOD && ctx.MOD.plano; if (!lg) return;
             const rt = new T.WebGLCubeRenderTarget(128), cc = new T.CubeCamera(.3, 90, rt), vi = int.visible; cc.position.set(lg[0] - 6.2, L.altura(lg[0], lg[1]) + ((pl && pl.suelo) || 0) + 1.7, lg[1] + 2.5); G.add(cc); int.visible = true; G.updateMatrixWorld(true);

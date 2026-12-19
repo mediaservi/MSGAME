@@ -144,7 +144,7 @@
     const mvp = { x: 0, z: 0, y: 0, ok: false };
     const PS = { estado: E, rover: RV, reinicia, dentroOK, fueraOK, rutaDentro, SAL, metas: { PANP, RIEP, HUEP, MIR, FUERA, EC },
       avanza(dt, t, corre, activo) { if (plato) plato.rotation.y = Math.sin(t * .05) * .8;
-        if (!activo) { if (E.activo) reinicia(); return; }
+        if (!activo) { if (E.activo) reinicia(); CUL.forEach(c => { c.o.visible = false; }); return; }   /* durante el viaje guiado los cultivos (a 170 m, tras el cristal) no se pintan */
         if (!E.activo) { E.activo = true; E.rel = t; E.relT = t; E.tMan = t - 2; E.t0 = t; ponRover(); if (dom) dom.style.display = 'block'; if (ctx.SN) ctx.SN.musica('espacio', .5); D.ponCasco(true); MEVI.casco(true); P.alto = OJO; P.vuelo = 0; }
         /* reloj propio: el del viaje se para al llegar a su duración y el paseo sigue */ if (corre) E.rel = (E.rel || t) + dt; if (t < E.relT - .01 || t > E.rel || !E.rel) E.rel = t; E.relT = t; t = E.rel;
         const ta = t - E.t0; E.t = t; if (!corre) return; const I = entrada(), fuerza = H(I.mx, I.mz);
@@ -195,12 +195,13 @@
         const dp = H(P.x - BX, P.z - ESC.z1), cerca = E.modo === 'pie' && (dp < 6.5 || (P.z > ESC.z0 && P.z < ESC.z1 + 1 && Math.abs(P.x - BX) < 2.2)); const a0 = E.abre; E.abre = cl(E.abre + (cerca ? 1 : -1) * dt / 1.1, 0, 1); if ((a0 === 0 && E.abre > 0) || (a0 === 1 && E.abre < 1)) son('puerta', 0, .6, 1.2); puerta.position.y = py0 + 3.05 * ss(0, 1, E.abre);
         if (E.dentro && !E.aire) { if (E.ciclo < 0) { E.ciclo = 0; dice('m_esclusa'); son('siseo', 0, 1, 3); } E.ciclo += dt; if (E.ciclo > 3.2) { E.aire = true; D.ponCasco(false); MEVI.casco(false); dice('m_casco'); son('ding'); if (ctx.SN) ctx.SN.musica('base', .5); } }
         if (!E.dentro && (E.aire || E.ciclo >= 0)) { E.aire = false; E.ciclo = -1; D.ponCasco(true); MEVI.casco(true); if (ctx.SN) ctx.SN.musica('espacio', .5); }
-        B.int.visible = E.dentro || (dp < 16 && E.abre > 0);   /* desde fuera el interior solo se ve por la puerta de la esclusa, y solo si está abierta */
+        B.int.visible = E.dentro || (dp < 16 && E.abre > 0);
+        const lejos = E.dentro && H(P.x, P.z + 178) < 60; (B.rocas || []).forEach(r => { r.visible = !lejos; }); ['modulo', 'capsula', 'bandera', 'instrumentos'].forEach(k => { if (N[k]) N[k].visible = !lejos; });   /* bien dentro de la base no se pinta el lugar del alunizaje (a 170 m) ni las piedras */   /* desde fuera el interior solo se ve por la puerta de la esclusa, y solo si está abierta */
         { /* en las salas sin ventanas no se pinta el terreno lunar (es la mitad de los triángulos); en los pasillos se mantiene lo último */
           const sa = E.dentro ? salaDe(P.x, P.z) : 'fuera'; if (sa) E.ciega = sa === 'plaza' || sa === 'energia' || sa === 'nudo_n';
           if (!E.ter) { E.ter = []; W.traverse(o => { if (/^terreno\d/.test(o.name)) E.ter.push(o); }); }
           E.ter.forEach(o => { o.visible = !E.ciega; }); B.sinSombra = !!E.ciega; }
-        CUL.forEach(c => { c.o.visible = H(P.x - c.x, P.z - c.z) < (E.dentro ? 26 : 64); });   /* los cultivos de cada invernadero solo se pintan de cerca: son un tercio de los triángulos */
+        CUL.forEach(c => { c.o.visible = H(P.x - c.x, P.z - c.z) < (E.dentro ? 26 : B.int.visible ? 36 : 64); });   /* los cultivos de cada invernadero solo se pintan de cerca: son un tercio de los triángulos */
         /* efectos de las tareas ya hechas */
         if (E.tRiego >= 0) { E.tRiego += dt; if (E.tRiego < 9) { for (let i = 0; i < 5; i++) { const a = Math.random() * TAU, r = sn.r * (.3 + Math.random() * .62); U.emite(sn.x + Math.cos(a) * r, L.altura(sn.x, sn.z) + SUELO + 3.3, sn.z + Math.sin(a) * r, 1, { v: .25, arr: -.6, tam: .05, vida: 2, col: [.7, .88, 1] }); } } if (cult) { const k = 1 + .14 * ss(.5, 7, E.tRiego); cult.scale.set(1, k, 1); } }
         if (E.tLuz >= 0) { E.tLuz += dt; const k = 3.2 + 2.6 * Math.exp(-E.tLuz * .5) * (.75 + .25 * Math.sin(E.tLuz * 20)) + .5; ctx.luzMat.color.setRGB(k, k, k); }

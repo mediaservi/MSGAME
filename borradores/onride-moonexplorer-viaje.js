@@ -212,7 +212,7 @@
       new T.TextureLoader().load(raiz + 'packs/onride/moonexplorer/tierra/dia.jpg' + v, t => { t.encoding = T.sRGBEncoding; tierraE.material.map = t; tierraE.material.needsUpdate = true; tira.push(t); });
       /* los vecinos: [nodo, entra (s desde el inicio de la hipervelocidad), dura, lado, distancia, altura, giro propio, giro base, adelanta] */
       const GAGS = [['gag_satelite', 1.5, 9, 1, 7.5, -.3, .25, 0, 0, 'g_sat'], ['gag_marciano', 7, 11, -1, 4.4, -.9, 0, 0, 0, 'g_marciano'], ['gag_bus', 14.5, 8, 1, 6.2, -.6, 0, 0, 1, 'g_bus'], ['gag_pato', 20, 9, -1, 5.2, -1, .5, .6, 0, 'g_pato'],
-        ['gag_locomotora', 25, 9.5, 1, 9.5, -1.2, 0, 0, 1, 'g_loco'], ['gag_tostadora', 29.5, 8, -1, 4.6, -.5, .35, .4, 0, 'g_tosta'], ['gag_sofa', 31, 9, 1, 5.6, -.4, .22, -.5, 0, ''], ['gag_rosquilla', 30.5, 5.2, -1, 2.9, 1.3, 1.6, 0, 0, 'g_trastos'], ['gag_cono', 31.3, 5.6, 1, 3.3, 1.7, 1.1, 0, 0, '']]
+        ['gag_locomotora', 25, 9.5, 1, 9.5, -1.2, 0, 0, 1, null /* ahora es un velero: la frase del tren (g_loco) no se dice hasta grabar la del barco */], ['gag_tostadora', 29.5, 8, -1, 4.6, -.5, .35, .4, 0, 'g_tosta'], ['gag_sofa', 31, 9, 1, 5.6, -.4, .22, -.5, 0, ''], ['gag_rosquilla', 30.5, 5.2, -1, 2.9, 1.3, 1.6, 0, 0, 'g_trastos'], ['gag_cono', 31.3, 5.6, 1, 3.3, 1.7, 1.1, 0, 0, '']]
         .map(g => { const o = N[g[0]]; if (o) { ESP.add(o); o.visible = false; } return { o, t0: g[1], d: g[2], l: g[3], x: g[4], y: g[5], w: g[6], r0: g[7], inv: g[8], tx: g[9] }; }).filter(g => g.o);
       const BOTA = N.gag_bota; if (BOTA) { ESP.add(BOTA); BOTA.visible = false; } const BRAZO = N.gag_marciano_brazo;
 
