@@ -207,7 +207,7 @@ vec3 dsCielo(vec3 d){vec3 c=dsCieloBase(d);float s=max(dot(d,uSol),0.);
 
     /* ================= terreno ================= */
     function terreno(T, sm, W) {
-      const N = 204, L = 265.2, n1 = N + 1, paso = 2 * L / N, nv = n1 * n1, pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), co = new Float32Array(nv * 4), ma = new Float32Array(nv * 3), H = new Float32Array(nv), idx = new Uint32Array(N * N * 6);
+      const N = window.ORQ && ORQ.gafas ? 186 : 204 /* en gafas, malla algo más abierta: margen para el tope de triángulos */, L = 265.2, n1 = N + 1, paso = 2 * L / N, nv = n1 * n1, pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), co = new Float32Array(nv * 4), ma = new Float32Array(nv * 3), H = new Float32Array(nv), idx = new Uint32Array(N * N * 6);
       for (let iz = 0; iz < n1; iz++) for (let ix = 0; ix < n1; ix++) { const i = iz * n1 + ix, x = -L + ix * paso, z = -L + iz * paso, h = alto(x, z); H[i] = h; pos[i * 3] = x; pos[i * 3 + 1] = h; pos[i * 3 + 2] = z; }
       const hh = (ix, iz) => H[cl(iz, 0, N) * n1 + cl(ix, 0, N)];
       for (let iz = 0; iz < n1; iz++) for (let ix = 0; ix < n1; ix++) { const i = iz * n1 + ix, x = pos[i * 3], z = pos[i * 3 + 2], h = H[i], dx = (hh(ix + 1, iz) - hh(ix - 1, iz)) / (2 * paso), dz = (hh(ix, iz + 1) - hh(ix, iz - 1)) / (2 * paso), l = Math.hypot(dx, 1, dz); nor[i * 3] = -dx / l; nor[i * 3 + 1] = 1 / l; nor[i * 3 + 2] = -dz / l;
