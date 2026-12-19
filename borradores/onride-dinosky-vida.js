@@ -21,6 +21,8 @@
       [col, nor, orm].forEach(t => { t.wrapS = t.wrapT = T.ClampToEdgeWrapping; }); const mat = c.matStd(new T.MeshStandardMaterial({ map: col, normalMap: nor, roughnessMap: orm, metalnessMap: orm, aoMap: orm, aoMapIntensity: .9, metalness: 1, roughness: 1 })); c.tira.push(mat); return { buf, mat }; }).catch(e => { delete MODS[id]; throw e; }));
     async function criatura(id) { const m = await modelo(id), g = await c.carga.glbDe(m.buf), o = g.scene, H = {}, rest = {}; let malla = null;
       o.traverse(x => { if (x.isMesh) { x.material = m.mat; malla = x; const ge = x.geometry; if (!ge.attributes.uv2 && ge.attributes.uv) ge.setAttribute('uv2', ge.attributes.uv); if (!ge.boundingSphere) ge.computeBoundingSphere(); ge.boundingSphere.radius *= 1.35; } if (x.isBone) { H[x.name] = x; rest[x.name] = x.quaternion.clone(); } });
+      /* los modelos adoptados traen la cadena con otros tramos: mismos gestos con el hueso equivalente */
+      [['cuello', 'cuello1'], ['cuello1', 'cuello'], ['maza', 'cola4'], ['maza', 'cola3'], ['cola3', 'cola2'], ['pecho', 'raiz']].forEach(([n, de]) => { if (!H[n] && H[de]) { H[n] = H[de]; rest[n] = rest[de]; } });
       const gira = (n, x, y, z) => { const b = H[n]; if (b) b.quaternion.copy(rest[n]).multiply(qt.setFromEuler(eu.set(x || 0, y || 0, z || 0))); };
       return { o, H, gira, malla, esc: ESC[id] || 1 }; }
 
