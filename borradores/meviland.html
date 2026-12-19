@@ -78,8 +78,8 @@
   #crono.prisa{color:#ff6b6b;animation:lat .5s infinite alternate}
   @keyframes lat{to{transform:scale(1.12)}}
   #pts{position:absolute;left:calc(var(--u)*1.6);top:calc(var(--u)*8.2);display:none;font:400 calc(var(--u)*3.6)/1 LG,sans-serif;transform-origin:0 50%;color:#fff;text-shadow:0 calc(var(--u)*.25) 0 #6a1b9a,0 0 calc(var(--u)*1.2) rgba(255,120,240,.6);z-index:4}
-  #pts.on{display:block}
-  #pts small{display:block;font:700 calc(var(--u)*1.1)/1 BSC,sans-serif;color:#ffe78a;letter-spacing:.12em;text-align:left;margin-bottom:calc(var(--u)*.3);text-shadow:0 1px 3px #000}
+  #pts.on{display:block;background:rgba(36,14,72,.55);padding:calc(var(--u)*.55) calc(var(--u)*1.1) calc(var(--u)*.35);border-radius:calc(var(--u)*1.1);left:calc(var(--u)*1.2)}   /* v53.79 · placa oscura tras los puntos: sobre decorado claro no se leían */
+  #pts small{display:block;font:700 max(calc(var(--u)*1.1),11px)/1 BSC,sans-serif;color:#ffe78a;letter-spacing:.12em;text-align:left;margin-bottom:calc(var(--u)*.3);text-shadow:0 1px 3px #000}
   #pts.pum{animation:pum .45s cubic-bezier(.3,1.8,.5,1)} @keyframes pum{40%{transform:scale(1.28)}}   /* v18.59 · el marcador, arriba a la izquierda (lo tapaban los botones) y late al llegarle puntos */
   .fl.vuela{animation:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.5,0,.6,1),opacity .7s,transform .7s;z-index:6}
   /* barra de la prueba (energía, tiempo, progreso) */
@@ -117,8 +117,8 @@
   .modo{position:relative;width:calc(var(--u)*22);padding:calc(var(--u)*1.4) calc(var(--u)*1.2) calc(var(--u)*1.2);border-radius:calc(var(--u)*1.8);cursor:pointer;text-align:center;color:#fff;border:calc(var(--u)*.25) solid rgba(255,255,255,.85);box-shadow:0 calc(var(--u)*.55) 0 rgba(0,0,0,.35),0 calc(var(--u)*.9) calc(var(--u)*2) rgba(0,0,0,.45);transition:transform .15s,box-shadow .15s}
   .modo:hover,.modo:focus-visible,.modo.sel{transform:translateY(calc(var(--u)*-.6)) scale(1.04);outline:calc(var(--u)*.35) solid #56f700;outline-offset:calc(var(--u)*.2)}
   .modo b{display:block;font:400 calc(var(--u)*2.6)/1 LG,sans-serif;letter-spacing:.02em;text-shadow:0 calc(var(--u)*.22) 0 rgba(0,0,0,.35)}
-  .modo em{display:block;font-style:normal;font:400 calc(var(--u)*1.35)/1 LIL,sans-serif;margin:calc(var(--u)*.45) 0 calc(var(--u)*.7);opacity:.95}
-  .modo span{display:block;font:500 calc(var(--u)*1.15)/1.3 BSC5,BSC,sans-serif;opacity:.95;min-height:3.9em}
+  .modo em{display:block;font-style:normal;font:400 max(calc(var(--u)*1.35),12px)/1 LIL,sans-serif;margin:calc(var(--u)*.45) 0 calc(var(--u)*.7);opacity:.95}
+  .modo span{display:block;font:500 max(calc(var(--u)*1.15),11px)/1.3 BSC5,BSC,sans-serif;opacity:.95;min-height:3.9em}
   .modo .ll{display:flex;justify-content:center;gap:calc(var(--u)*.3);margin-top:calc(var(--u)*.6)}
   .modo .ll i{width:calc(var(--u)*2);height:calc(var(--u)*2);background:center/contain no-repeat}
   .m0{background:linear-gradient(160deg,#5fe3a1,#18a35e)}
@@ -133,11 +133,28 @@
   #cargaT{font:500 calc(var(--u)*1.2)/1 BSC5,BSC,sans-serif;color:#d9c8ff;letter-spacing:.06em}
   .esq{position:absolute;top:calc(var(--u)*1.2);right:calc(var(--u)*1.2);display:flex;gap:calc(var(--u)*.6);z-index:9}
   .esq button.b{font-size:calc(var(--u)*1.1);padding:calc(var(--u)*.45) calc(var(--u)*.9)}
+  /* v52.79 · álbum de pegatinas, objetivos táctiles y movimiento reducido */
+  .albBox{box-sizing:border-box;width:min(92%,calc(var(--u)*52));max-width:100%;margin:calc(var(--u)*.4) auto 0}
+  .albT{font:700 max(calc(var(--u)*1.6),13px)/1 BSC,sans-serif;letter-spacing:.12em;color:#ffd76a;margin-bottom:calc(var(--u)*.6);text-align:center}
+  .albG{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.7)}
+  .albG li{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.2);padding:calc(var(--u)*.5) calc(var(--u)*.3);border-radius:calc(var(--u)*.9);font:700 max(calc(var(--u)*1.3),12px)/1.15 BSC,sans-serif;text-align:center;overflow-wrap:anywhere}
+  .albG li.si{background:color-mix(in srgb,var(--c) 22%,#1a0d33);color:#fff;box-shadow:0 0 calc(var(--u)*1) color-mix(in srgb,var(--c) 55%,transparent);transform:rotate(var(--r));border:2px solid var(--c)}
+  .albG li.no{background:#ffffff1a;color:#fff;border:2px dashed #ffffff88}
+  .albG li svg{width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);min-width:26px;min-height:26px}
+  .albG li b{position:absolute;top:calc(var(--u)*-.8);right:calc(var(--u)*-.4);background:#ff4fb4;color:#fff;border-radius:99px;padding:.1em .6em;font-size:max(calc(var(--u)*1.1),11px)}
+  .albG li.nu{animation:pegado .7s cubic-bezier(.2,1.6,.4,1) both}
+  @keyframes pegado{0%{transform:scale(2.4) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(var(--r));opacity:1}}
+  #pAlbum{background:radial-gradient(ellipse at 50% 45%,rgba(24,6,56,.88),rgba(10,3,24,.95))}
+  @media (pointer:coarse){#pFin button.b,#idiomas button.b,#bIdiVuelve,#bSalir,#bAlbVuelve,#bAlbum,#bAlbumP,#bSigue,#bSalSi,#bSalNo{min-height:48px;min-width:48px;font-size:max(calc(var(--u)*1.5),16px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
   @media (pointer:coarse){.esq{gap:max(calc(var(--u)*.8),10px)}.esq button.b{min-width:48px;min-height:48px;font-size:max(calc(var(--u)*1.3),17px);display:inline-flex;align-items:center;justify-content:center}}   /* v18.59 · con el dedo, botones de 48 px como mínimo y separados */
+  @media (max-height:460px){#pFin{gap:calc(var(--u)*.6);overflow-y:auto;justify-content:flex-start;padding:calc(var(--u)*1.2) 0}#pFin h2{font-size:calc(var(--u)*3.6)}#pFin p{font-size:max(calc(var(--u)*1.4),12px)}#pFin dl{margin:0;gap:calc(var(--u)*.3) calc(var(--u)*2)}.albBox{width:min(96%,calc(var(--u)*60))}.albG{grid-template-columns:repeat(6,1fr)}}
   #pFin{background:radial-gradient(ellipse at 50% 45%,rgba(24,6,56,.78),rgba(10,3,24,.9))}
   #pFin h2{margin:0;font:400 calc(var(--u)*4.6)/1 LG,sans-serif;color:#ffe27a;text-align:center;text-shadow:0 calc(var(--u)*.35) 0 #8a2be2,0 0 calc(var(--u)*2.2) rgba(255,180,60,.6)}
-  #pFin p{margin:0;max-width:64%;text-align:center;font:500 calc(var(--u)*1.7)/1.35 BSC5,BSC,sans-serif;color:#f3eaff}
+  #pFin p{margin:0;max-width:min(64%,calc(var(--u)*52));text-align:center;font:500 calc(var(--u)*1.7)/1.35 BSC5,BSC,sans-serif;color:#f3eaff}
   #pFin dl{display:grid;grid-template-columns:auto auto;gap:calc(var(--u)*.5) calc(var(--u)*3);margin:calc(var(--u)*.6) 0;font-size:calc(var(--u)*1.8)}
+  /* v53.77 · con el álbum dentro, el final no cabía y el título salía cortado por arriba: álbum en 6 columnas (dos filas) y menos aire */
+  #pFin{gap:calc(var(--u)*.9);box-sizing:border-box;padding-right:22%}#pFin dl{margin:0;gap:calc(var(--u)*.3) calc(var(--u)*3)}#pFin .albBox{width:min(96%,calc(var(--u)*76));margin-top:0}#pFin .albG{grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*.55)}
   #pFin dt{color:#d9c8ff}
   #pFin dd{margin:0;text-align:right;font:700 calc(var(--u)*1.9)/1 "Share Tech Mono",ui-monospace,monospace;color:#ffe27a}
   #pPausa{background:rgba(10,3,24,.7)}
@@ -152,7 +169,7 @@
   #bSalir{font-size:calc(var(--u)*1.3);padding:calc(var(--u)*.6) calc(var(--u)*1.4);min-height:44px;opacity:.92}
   #salirSeg{display:none;align-items:center;gap:calc(var(--u)*1);font:400 calc(var(--u)*1.8)/1 LIL,sans-serif;color:#fff}
   #salirSeg.on{display:flex} #salirSeg button.b{min-width:56px;min-height:48px;font-size:calc(var(--u)*1.8)} #bSalSi{color:#fff;background:linear-gradient(#ff9a9a,#e23a3a 55%,#9a1414);border-color:#5a0a0a;box-shadow:0 calc(var(--u)*.32) 0 #5a0a0a}
-  #pie{position:absolute;left:0;right:0;bottom:calc(var(--u)*.6);text-align:center;font:500 calc(var(--u)*.95)/1 BSC5,BSC,sans-serif;color:rgba(255,255,255,.55);pointer-events:none;z-index:9}
+  #pie{position:absolute;left:0;right:0;bottom:calc(var(--u)*.6);text-align:center;font:500 calc(var(--u)*.95)/1 BSC5,BSC,sans-serif;color:rgba(255,255,255,.82);text-shadow:0 1px 3px rgba(0,0,0,.9);font-size:max(calc(var(--u)*.95),11px);pointer-events:none;z-index:9}
   #pie.off{display:none}
   /* móvil de pie: el escenario 16:9 ocupa el centro; los textos crecen un poco */
   @media (max-aspect-ratio:1/1){#sub span{font-size:calc(var(--u)*2.4)}#sub{max-width:calc(var(--u)*92)}}
@@ -199,7 +216,7 @@
   <div id="grito"></div>
   <div id="sub" role="status" aria-live="polite"><b>MEVI</b><span id="subT"></span></div>
   <div id="reti"><svg viewBox="-50 -50 100 100"><circle r="30" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="5"/><circle class="anillo" r="40" fill="none" stroke="#56f700" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90)"/><circle r="6" fill="#ff4fb4" stroke="#fff" stroke-width="3"/><path d="M0 -46V-34M0 34V46M-46 0H-34M34 0H46" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
-  <div class="esq" id="esq"><button type="button" class="b" id="bIdioma" title="Idioma" style="display:none">🌐 ES</button><button type="button" class="b" id="bVoz" title="Voz de Mevi">🔊</button><button type="button" class="b" id="bPausa">❚❚</button></div>
+  <div class="esq" id="esq"><button type="button" class="b" id="bIdioma" title="Idioma" style="display:none">🌐 ES</button><button type="button" class="b" id="bVoz" title="Voz de Mevi">🔊</button><button type="button" class="b" id="bPausa" aria-label="Pausa">❚❚</button></div>
   <div id="perga" role="dialog" aria-live="polite"><div class="hoja">
     <img id="pgTit" alt="MEVILAND" src="../juegos/logo_meviland.webp?v=18.43"><div id="pgSub"></div><div class="orla"></div>
     <div id="pgTxt"></div>
@@ -213,10 +230,12 @@
     <div id="cargaBox" class="fila" style="flex-direction:column"><div id="carga"><i id="cargaI"></i></div><div id="cargaT"></div></div>
     <div class="niv" id="niv" style="display:none"></div>
     <div class="fila" id="lenguas" style="display:none"><button type="button" class="b" data-lang="es">ES</button><button type="button" class="b" data-lang="ca">CA</button><button type="button" class="b" data-lang="en">EN</button></div>
+    <div class="fila" id="filaAlbum"><button type="button" class="b" id="bAlbum"></button></div>
   </div>
-  <div class="pan" id="pIdioma"><h2 id="tIdioma">🌐</h2><div id="idiomas"></div><div class="fila"><button type="button" class="b" id="bIdiVuelve"></button></div></div>
-  <div class="pan" id="pPausa"><h2 id="tPausa">PAUSA</h2><div class="fila"><button type="button" class="b" id="bSigue"></button><button type="button" class="b" id="bSalir"></button><div id="salirSeg"><span id="tSeguro"></span><button type="button" class="b" id="bSalSi" aria-label="Sí">✔</button><button type="button" class="b" id="bSalNo" aria-label="No">✖</button></div></div></div>
-  <div class="pan" id="pFin"><h2 id="fTit"></h2><p id="fTxt"></p><dl id="fDl"></dl><div class="fila"><button type="button" class="b" id="bOtra"></button><button type="button" class="b" id="bMenu"></button></div></div>
+  <div class="pan" id="pIdioma" role="dialog" aria-modal="true" aria-label="Idioma"><h2 id="tIdioma">🌐</h2><div id="idiomas"></div><div class="fila"><button type="button" class="b" id="bIdiVuelve"></button></div></div>
+  <div class="pan" id="pPausa" role="dialog" aria-modal="true" aria-label="Pausa"><h2 id="tPausa">PAUSA</h2><div class="fila"><button type="button" class="b" id="bSigue"></button><button type="button" class="b" id="bAlbumP"></button><button type="button" class="b" id="bSalir"></button><div id="salirSeg"><span id="tSeguro"></span><button type="button" class="b" id="bSalSi" aria-label="Sí">✔</button><button type="button" class="b" id="bSalNo" aria-label="No">✖</button></div></div></div>
+  <div class="pan" id="pFin" role="dialog" aria-modal="true" aria-label="MEVILAND"><h2 id="fTit"></h2><p id="fTxt"></p><dl id="fDl"></dl><div class="fila"><button type="button" class="b" id="bOtra"></button><button type="button" class="b" id="bMenu"></button></div></div>
+  <div class="pan" id="pAlbum" role="dialog" aria-modal="true" aria-label="Álbum"><div id="albPan" class="albBox"></div><div class="fila"><button type="button" class="b" id="bAlbVuelve"></button></div></div>
   <div id="pie">MEVILAND · MSGAME · mediaservi.com</div>
 </div>
 <div id="gira" aria-live="polite"><div class="gm"><img alt="" src="mevi2d/img/mevi-saluda1.webp"><i><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2" fill="#2a1f3d"/><path d="M10.5 18.5h3"/></svg></i></div><b id="tGira"></b>
@@ -226,8 +245,8 @@
 <script src="../lib/mevicara.js?v=18.37"></script>
 <script src="../lib/idioma.js?v=35.4"></script>
 <script src="../lib/creditos.js?v=41.6"></script>
-<script src="meviland-motor.js?v=33.7"></script>
-<script src="meviland-salas.js?v=36.0"></script>
-<script src="meviland-mundo.js?v=35.3"></script>
+<script src="meviland-motor.js?v=53.77"></script>
+<script src="meviland-salas.js?v=53.77"></script>
+<script src="meviland-mundo.js?v=53.77"></script>
 </body>
 </html>

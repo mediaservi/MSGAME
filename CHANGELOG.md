@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.77
+- MEVILAND · versión intermedia de pulido (sigue en curso): montaña rusa con coche nuevo alineado con la vía, vía de acero continua con soportes apoyados y cámara desde el asiento; relojes de pared completos y bien colocados en el pasillo y los muros de Nonsense (uno por hueco); torres redondas con tejado de pizarra; río de chocolate marrón; nevera sin objetos flotando; galletas con volumen; carrusel con suelo y eje nuevos; copa final sobre pedestal; letras de la sopa siempre dentro de la olla; marcador con fondo; créditos en el idioma elegido. Pendiente: arte de varias salas (cristales, sopa, fachadas de Nonsense) y comprobación en móvil vertical, gafas y mando.
+
 ## v53.59
 - Sala 3D · voz de Mevi: siete frases regrabadas, elegidas por Josep oyéndolas (EK CHUAH es, ZOMBIELAND es, ALPINE es/ca, CITY RUNNER ca, MADMINE ca, HOLIDAY WORLD ca), y subtítulo catalán de MADMINE.
 

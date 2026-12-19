@@ -48,7 +48,7 @@ function entorno(arriba, abajo, sol) {
 }
 
 /* ---------- texturas hechas por código ---------- */
-function lienzo(w, h, f, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; tx.anisotropy = 4; if (rep) { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(rep[0], rep[1]); } return tx; }
+function lienzo(w, h, f, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; tx.anisotropy = rep ? 16 : 4; if (rep) { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(rep[0], rep[1]); } return tx; }
 function estrella2D(q, x, y, R1, R2, n) { q.beginPath(); for (let i = 0; i <= n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, r = i % 2 ? R2 : R1; i ? q.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r) : q.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } q.closePath(); }
 const TEX = {};
 TEX.llave = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const q = c.getContext('2d'); const g = q.createRadialGradient(48, 40, 4, 48, 48, 46); g.addColorStop(0, '#fffbe0'); g.addColorStop(.5, '#ffd23f'); g.addColorStop(1, '#e08a00'); q.fillStyle = g; estrella2D(q, 48, 50, 44, 19, 5); q.fill(); q.lineWidth = 5; q.strokeStyle = '#7a3b00'; q.stroke(); return c.toDataURL(); })();
@@ -63,7 +63,7 @@ const mat = (c, o) => new T.MeshStandardMaterial(Object.assign({ color: c, rough
 const matB = (c, o) => new T.MeshBasicMaterial(Object.assign({ color: c }, o || {}));
 
 /* ---------- modelos ---------- */
-const MOD = {}, LISTA = ['brocoli', 'maestro', 'buho', 'gusano', 'chef', 'vagoneta', 'caballo', 'calcetin', 'leche', 'portal', 'libro', 'espejo', 'puertacaramelo', 'caramelo', 'copa', 'llave', 'arco', 'puertafantasia', 'fuente', 'pato'];
+const MOD = {}, LISTA = ['brocoli', 'maestro', 'buho', 'gusano', 'chef', 'caballo', 'calcetin', 'leche', 'portal', 'libro', 'espejo', 'puertacaramelo', 'caramelo', 'copa', 'llave', 'arco', 'puertafantasia', 'fuente', 'pato'];
 function conMeshopt(f) { if (window.MeshoptDecoder) return window.MeshoptDecoder.ready.then(f); const s = document.createElement('script'); s.src = '../lib/meshopt.js'; s.onload = () => window.MeshoptDecoder.ready.then(f); document.head.appendChild(s); }
 /* andar en el sitio: a los clips de caminar y correr se les quita el avance de la cadera (si no, el personaje da un tirón hacia delante y vuelve atrás en cada ciclo);
    quien lo mueve por el mundo es el juego */
@@ -71,7 +71,7 @@ function sinAvance(anims) { (anims || []).forEach(c => { if (!/^(and|walk|run|sn
 function cargaTodo(prog) {
   return new Promise(ok => conMeshopt(() => {
     const L = new T.GLTFLoader(); L.setMeshoptDecoder(window.MeshoptDecoder);
-    const todo = LISTA.map(n => [n, PK + n + '.glb?v=18.41']).concat([['mevi', '../packs/comun/mevi/mevi.glb?v=18.37'], ['farol', '../packs/modelos/a3D-farol.glb?v=18.42'], ['corona', '../packs/modelos/a3D-corona.glb?v=18.42']]);
+    const todo = LISTA.map(n => [n, PK + n + '.glb?v=18.41']).concat([['mevi', '../packs/comun/mevi/mevi.glb?v=18.37'], ['lavadora', '../packs/modelos/meviland-lavadora.glb?v=53.56'], ['nevera', '../packs/modelos/meviland-nevera.glb?v=53.56'], ['estrella3d', '../packs/modelos/meviland-estrella3d.glb?v=53.56'], ['vagoneta2', '../packs/modelos/meviland-vagoneta.glb?v=53.77'], ['farol', '../packs/modelos/a3D-farol.glb?v=18.42'], ['corona', '../packs/modelos/a3D-corona.glb?v=18.42']]);
     let n = 0;
     todo.forEach(([k, u]) => L.load(u, g => { g.scene.traverse(o => { if (o.isMesh) { if (o.geometry) o.geometry.userData.mod = true; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; const m = o.material; if (m && m.map) m.map.anisotropy = 4; } }); sinAvance(g.animations); MOD[k] = g; n++; prog(n / todo.length); if (n === todo.length) ok(); }, undefined, () => { n++; prog(n / todo.length); if (n === todo.length) ok(); }));
   }));
@@ -212,7 +212,7 @@ function suena(canal, n, o) {
 /* ---------- voz de Mevi (narración, también para quien no ve bien la pantalla) ---------- */
 /* v18.64 · el interruptor «Voces» de los ajustes de la consola manda sobre el del juego */
 const vocesOk = () => { try { return localStorage.getItem('MSGAME_VOCES') !== '0'; } catch (e) { return true; } };
-addEventListener('message', e => { const m = e.data; if (m && m.t === 'voces' && !m.v) { try { if (VOZ.el) VOZ.el.pause(); } catch (x) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (x) {} } });
+addEventListener('message', e => { if (e.source !== parent || e.origin !== location.origin) return; const m = e.data; if (m && m.t === 'voces' && !m.v) { try { if (VOZ.el) VOZ.el.pause(); } catch (x) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (x) {} } });
 /* La voz de Mevi va grabada (packs/meviland/voz/<idioma>/<huella>.mp3, una por frase; <idioma>.json guarda lo que dura cada una).
    Si una frase no tiene grabación (por ejemplo, el saludo con los nombres de los jugadores) se usa la que se indique en VOZ.alt y,
    en último caso, la voz del navegador. */
@@ -286,11 +286,10 @@ function pasaMevi(dt) {
   else {   /* su sitio: el punto del suelo que cae abajo a la derecha de la vista (pies y sombra siempre dentro de la pantalla, sea cual sea el formato) */
     const vc = MEVI.vc || (MEVI.vc = new T.PerspectiveCamera()); vc.fov = CAM.fov; vc.aspect = CAM.aspect; vc.near = CAM.near; vc.far = CAM.far; vc.updateProjectionMatrix();
     if (typeof MU !== 'undefined' && !MU.libre) { vc.position.copy(MU.cp); vc.lookAt(MU.cm); MV1.copy(MU.cp); } else { vc.position.copy(MV1); vc.quaternion.copy(CAM.getWorldQuaternion(MEVI.q || (MEVI.q = new T.Quaternion()))); }
-    vc.updateMatrixWorld(true); const ax = CAM.aspect < 1 ? .5 : (MEVI.ax !== undefined ? MEVI.ax : .66);   /* v18.59 · MEVI.ax: cada sala puede ponerla en otro lado para que no tape nada */ MV3.set(ax, -.8, .5).unproject(vc).sub(MV1).normalize();
-    MV2.y = 0; if (MV2.lengthSq() < 1e-4) MV2.set(0, 0, -1); MV2.normalize();
-    let tt2 = MV3.y < -.02 ? (MEVI.suelo - MV1.y) / MV3.y : 99; const plano = Math.hypot(MV3.x, MV3.z) * tt2;
+    vc.updateMatrixWorld(true); const ax = CAM.aspect < 1 ? .5 : (MEVI.ax !== undefined ? MEVI.ax : .56);   /* v18.59 · MEVI.ax: cada sala puede ponerla en otro lado para que no tape nada */ MV2.y = 0; if (MV2.lengthSq() < 1e-4) MV2.set(0, 0, -1); MV2.normalize();
+    let tt2 = 99, plano = 0; for (let ny = -.8; ny <= -.5; ny += .06) { MV3.set(ax, ny, .5).unproject(vc).sub(MV1).normalize(); tt2 = MV3.y < -.02 ? (MEVI.suelo - MV1.y) / MV3.y : 99; plano = Math.hypot(MV3.x, MV3.z) * tt2; if (plano > 3.6) break; }   /* v53.78 · si a ras del borde inferior quedaría demasiado cerca (y con las piernas cortadas), se coloca algo más arriba en la vista */
     if (plano > 3 && plano < 11) MEVI.dest.copy(MV1).addScaledVector(MV3, tt2); else { const dd = clamp(plano, 3.4, 8); MEVI.dest.copy(MV1).addScaledVector(MV2, dd * .86).addScaledVector(MV3.set(-MV2.z, 0, MV2.x), dd * .5 * (CAM.aspect < 1 ? .5 : 1)); }
-    MEVI.dest.y = MEVI.suelo; MEVI.alto = lerp(MEVI.alto, clamp(MEVI.dest.distanceTo(MV1) * .24, 1.15, 1.75), MEVI.salto ? 1 : Math.min(1, dt * 3)); CAM.getWorldPosition(MV1);
+    MEVI.dest.y = MEVI.suelo; MEVI.alto = lerp(MEVI.alto, clamp(MEVI.dest.distanceTo(MV1) * .255, 1.25, 1.85), MEVI.salto ? 1 : Math.min(1, dt * 3)); CAM.getWorldPosition(MV1);
   }
   if (window.apartado && MU.obs) { if (!MU.cuerpos.includes(MEVI.cu)) MEVI.cu = cuerpo(() => MEVI.visible && MEVI.modo !== 'camara' ? MEVI.p.position : null, .4); apartado(MEVI.dest, .4, MEVI.cu); }   /* v18.51 · su sitio, nunca dentro de la fuente ni de nadie */
   if (MEVI.salto) { p.position.copy(MEVI.dest); MEVI.salto = false; MEVI.anda = false; }
