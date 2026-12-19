@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.84
+- Créditos · el «coworker» pasa a decir «diferentes IAs o Superinteligencias» en todos los juegos (es/en/ca), README y fichas; sello nuevo «IAs + MEDIASERVI» (logos/sello-ias.png/svg) y cinta BITIAS en la sala.
+
 ## v53.83
 - VULKAN · correcciones de memoria y cueva, SOLO EN BETA (nota real 40/100, no terminado): al cerrar el viaje se liberan los mipmaps KTX2 y se retiran scripts y globales ORVULKAN; ORVULKAN_DEBUG solo con ?vdebug=1; ménsulas de hierro finas y oscuras sin tirantes diagonales, menos riostras en los caballetes, cueva más clara, mecha del TNT parda oscura; buggy decimado de 6,0 a 2,6 MB. Abiertos: antorchas inclinadas, roca de lava facetada, tablones de cueva, 0,8–1,2 M triángulos, fuga residual (~29 MB por ciclo), Quest 3 y sonido sin verificar.
 
@@ -1155,7 +1158,7 @@ OnRide MEVI SKY más pulido: las ovejas ya andan (patas articuladas, dan unos pa
 - Versión ligera: foto nueva del equipo y cartucho a juego.
 
 ## v39.0
-- Cartuchos con el título de su carátula, sin repetirlo, y con los sellos de la caja (jugadores, edad, CLAUDE + MEDIASERVI); ENCESTA con su carátula y rótulo en todos los modos.
+- Cartuchos con el título de su carátula, sin repetirlo, y con los sellos de la caja (jugadores, edad, IAs + MEDIASERVI); ENCESTA con su carátula y rótulo en todos los modos.
 - Pegatina de jugadores en la cabecera de las carátulas y lemas traducidos.
 - Versión ligera: cartucho en la consola para todos los juegos y balda con un cartucho por juego.
 - KRAZYGOLF · SIMULADOR: tarjeta del hoyo ajustada al plano en el móvil en vertical.
