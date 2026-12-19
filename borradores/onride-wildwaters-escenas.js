@@ -823,22 +823,22 @@ window.ORWILD_ESCENAS = function (c) {
       { const A = acum(); A.cil(.24, .27, 3.4, -4.2, .02, -8.7, Math.PI / 2, 0, 0, .8, 8); A.cil(.1, .13, 1.2, -4.0, .1, -7.0, Math.PI / 2, .6, 0, .7, 6); const m = A.malla(mMadO); c.pon(m, -4.2, -8, 60); } }
     /* el que se lanza · v53.1 (WW-46: boca abierta hacia la barca, de cara al pasajero): sale en el EJE, a 3,5 m de la barca (en su punto más alto), de cara al pasajero y con la mandíbula abierta de par en par (ejemplar de 6,8 m: de frente se ve la boca); se alza casi vertical (cabeza y patas delanteras a la vista, el resto bajo el agua)
        y se hunde hacia la izquierda justo cuando la barca llega (nunca ocupa el gálibo a la vez que ella). Antes salía a 5 m a la derecha y lo tapaba el poste del toldo. */
-    const kL = 9.0, sJ = sK(kL), tpJ = tK(kL), vJ = (sK(kL + .1) - sK(kL - .1)) / (tK(kL + .1) - tK(kL - .1)), DUR = 2.3, tL = tpJ - 2.3 / vJ - DUR * .5, ESC = 2.5, PIT = .17, GIR = -.12, vt = V3(0, 0, 0), eg = new T.Euler(0, 0, 0, 'YXZ'), tmp = V3(0, 0, 0);
+    const kL = 9.0, sJ = sK(kL), tpJ = tK(kL), vJ = (sK(kL + .1) - sK(kL - .1)) / (tK(kL + .1) - tK(kL - .1)), DUR = 8, tL = tpJ - 4.4, ESC = 1.5, PIT = .17, GIR = -.12, vt = V3(0, 0, 0), eg = new T.Euler(0, 0, 0, 'YXZ'), tmp = V3(0, 0, 0);
     const mCrJ = mCr2, CJ = crocP(.3), sal = new T.Group(), jb = new T.Mesh(CJ.body, mCrJ), jj = new T.Mesh(CJ.jaw, mCrJ);   /* v53.3 · P5: cabeza y mandíbula separadas (la mandíbula gira en la comisura) */
     jj.position.set(0, CJ.hy, CJ.hz); sal.add(jb, jj); jb.frustumCulled = jj.frustumCulled = false; sal.scale.setScalar(ESC); sal.visible = false; W.add(sal); let cae = 0, wl = 0;
     una(tL, () => { R.en(sJ + .6, 1.1, 0, tmp); v1.set(tmp.x, .05, tmp.z); c.salpica(v1, 2.4, 30); chof(1.4, .6); });
     una(tL + .2, () => { const sn = c.sonido(); if (sn) sn.rugido(.5); });
     REI.push(() => { cae = 0; sal.visible = false; });
-    ANI.push((est, dt, t) => { const u = (t - tL) / DUR; sal.visible = u > 0 && u < 1; if (!sal.visible) return; const e = Math.pow(Math.sin(Math.PI * u), .8), pit = PIT * (.6 + .4 * e);
-      /* pasada 10 · nunca dentro del casco (auditoría: en t ≈ 56 la mandíbula atravesaba la proa): el lado ya no va por el reloj sino por la DISTANCIA real de la barca (db, en m por la vía).
-         De frente en el eje mientras la barca está a más de 8 m; entre 8 y 4,5 m se aparta a la izquierda hasta 3,4 m del eje (la punta del hocico a ≥ 2,6 m del costado) y, ya a un lado, se hunde girando hacia fuera */
-      const db = sJ + 1.1 * (1 - u) + .1 - est.s, lado = ss(8, 4.5, db), hunde = ss(3.5, .5, db);
-      R.en(sJ + 1.1 * (1 - u) + .1, .05 - 3.4 * Math.max(lado, ss(.55, .93, u)), 0, tmp); const ya = -.9 + 2.5 * e - 2.6 * hunde;   /* v53.2 · P4: por el EJE hasta u = .55 y solo entonces se desplaza a la izquierda (antes se iba al lado desde el principio) */   /* ya = altura de la punta del hocico sobre el agua */
-      const ry = Math.atan2(est.pos.x - tmp.x, est.pos.z - tmp.z) + GIR * e + .9 * hunde;   /* al hundirse gira el hocico hacia fuera */ eg.set(-pit, ry, 0, 'YXZ'); sal.rotation.copy(eg); vt.set(0, CJ.mid * ESC, CJ.tip * ESC).applyEuler(eg);
-      sal.position.set(tmp.x - vt.x, ya - vt.y, tmp.z - vt.z);
-      jj.rotation.x = u < .55 ? mz(.12, .82, ss(.08, .32, u)) : mz(.82, .04, ss(.55, .63, u));   /* abre de par en par al acercarse la barca y cierra de golpe */
-      if (u > .04 && u < .62) { wl += dt; if (wl > .11) { wl = 0; v1.set(tmp.x - Math.sin(ry) * 1.6, .03, tmp.z - Math.cos(ry) * 1.6); c.salpica(v1, .7, 4); } }
-      if (u > .8 && !cae) { cae = 1; v1.set(tmp.x, .05, tmp.z); c.salpica(v1, 1.6, 18); } else if (u < .5) cae = 0; }); }
+    /* 19-12 · Josep: el cocodrilo viene NADANDO hacia ti dentro del agua, solo asoma la superficie (hocico, ojos, lomo), abre la boca y pasa de largo a un lado; ya no salta ni se alza.
+       Cuerpo horizontal con el lomo a ras (y = −.3), por el eje hasta 12 m de la barca y desviado 3 m a la izquierda antes de cruzarse (cuerpo rígido: la cola nunca entra en el gálibo). */
+    const VC = 3.0, YN = -.3;
+    ANI.push((est, dt, t) => { const u = (t - tL) / DUR; sal.visible = u > 0 && u < 1; if (!sal.visible) return;
+      const sc = sJ + (tpJ - t) * VC, db = sc - est.s, lado = ss(12, 7, db), lat = .05 - 3.0 * lado;
+      R.en(sc, lat, 0, tmp); R.en(sc - .6, lat, 0, vt); const ry = Math.atan2(vt.x - tmp.x, vt.z - tmp.z);
+      const sube = ss(0, .12, u) * (1 - ss(.88, 1, u)), ola = .015 * Math.sin(t * 3.1), ab = mz(.05, .78, ss(16, 8, db)) * (1 - ss(-1, -3.5, db)), y = YN - 1.1 * (1 - sube) + ola + .16 * ab;
+      eg.set(-.26 * ab + .025 * Math.sin(t * 2.3), ry, .03 * Math.sin(t * 1.7), 'YXZ'); sal.rotation.copy(eg); sal.position.set(tmp.x, y, tmp.z);
+      jj.rotation.x = ab;   /* abre al acercarse la barca y cierra al cruzarse */
+      wl += dt; if (wl > .22 && sube > .5) { wl = 0; v1.set(tmp.x + Math.sin(ry) * CJ.tip * ESC, .03, tmp.z + Math.cos(ry) * CJ.tip * ESC); c.salpica(v1, .5, 3); } }); }
 
   /* v53.4 · P6 · serpientes que NADAN hacia la barca (WW-45), rehechas. Josep 14-12: «demasiadas serpientes y mal hechas» → solo DOS encuentros (k 5,2 · t ≈ 31 y k 7,4 · t ≈ 46) y de verdad serpientes.
      Un solo cuerpo continuo, de sección elíptica variable (4,4 m, 31 cm de grosor máximo): cabeza triangular y aplanada de hocico largo, cuello fino y tronco grueso que afina en la cola. La piel es una textura de pitón reticulado

@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS || window.ORQ) return;
-  const VER = '53.75';
+  const VER = '53.76';
   const URLG = /[?&]q=gafas\b/.test(location.search);
   /* personas con su versión ligera en packs/modelos/gafas/ (hechas con meshoptimizer: misma piel, huesos, clips y coordenadas de textura) */
   const LIGEROS = /(juegos\/diana\/fam-[1-5]|packs\/modelos\/a3D-(aldeano|aldeana|sirvienta|herrero|bufon|robot)-lite|packs\/modelos\/krazygolf-golfista)\.glb/;
