@@ -173,7 +173,7 @@ def principal():
         # piedras lunares reales (escaneadas, CC0): tres mallas de 1 m de alto que el juego reparte a cientos por el llano
         rg = U.Grupo('rocas', c2, (0, 0, -300))
         for i, (nm, kw) in enumerate((('moon_rock_01', dict(parte=3)), ('moon_rock_03', {}), ('moon_rock_05', {}))):
-            me_cc0.pon(U.Grupo('roca_%d' % i, c2, (i * 3, 0, 0), 0, rg), nm, alto=1., tris=170, px=512, **kw)
+            me_cc0.pon(U.Grupo('roca_%d' % i, c2, (i * 3, 0, 0), 0, rg), nm, alto=1., tris=420, px=512, **kw)
         tris['rocas'] = rg.cierra()
     for modulo_py, fn in (('me_base', 'base'), ('me_interior', 'interior'), ('me_rover', 'rover'), ('me_viaje', 'viaje'), ('me_camaras', 'camaras')):
         if not quiero(fn) or not os.path.exists(os.path.join(AQUI, modulo_py + '.py')):

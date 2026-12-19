@@ -29,7 +29,8 @@ def _imagen(nodo_mat):
     return None
 
 
-GAN = {'cc0_Sofa_01': 2.1, 'cc0_dutch_ship_medium_hull': 1.9, 'cc0_dutch_ship_medium_rigging': 2.2, 'cc0_dutch_ship_medium_sails': 1.3}     # texturas de color muy oscuras: se aclaran
+GRISES = ('cc0_moon_rock_01', 'cc0_moon_rock_03', 'cc0_moon_rock_05')
+GAN = {'cc0_moon_rock_01': 1.5, 'cc0_moon_rock_03': 1.5, 'cc0_moon_rock_05': 1.5, 'cc0_Sofa_01': 2.1, 'cc0_dutch_ship_medium_hull': 1.9, 'cc0_dutch_ship_medium_rigging': 2.2, 'cc0_dutch_ship_medium_sails': 1.3}     # texturas de color muy oscuras: se aclaran
 
 
 def _reduce(ruta, px, nombre, gan=1.):
@@ -39,6 +40,9 @@ def _reduce(ruta, px, nombre, gan=1.):
     o = os.path.join(TEXDIR, nombre + '.png')
     if not os.path.isfile(o):
         im = Image.open(ruta).convert('RGB').resize((px, px), Image.LANCZOS)
+        if nombre[:-2] in GRISES:                     # piedra lunar: casi sin color, como el regolito que la rodea
+            from PIL import ImageEnhance
+            im = ImageEnhance.Color(im).enhance(.2)
         if gan != 1.:
             im = im.point(lambda v: min(255, int(255 * (v / 255) ** (1 / gan ** .8) + .5)))
         im.save(o)

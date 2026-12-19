@@ -170,7 +170,7 @@
           if (bajar && Math.abs(RV.v) < 2.5) baja(); }
 
         /* ===== a pie ===== */
-        else { if (I.giro) P.rumbo += I.giro * 30 * G; let vel = E.dentro ? 1.75 : 2.5;
+        else { if (I.giro) P.rumbo += I.giro * 30 * G; let vel = E.dentro ? (E.auto ? 2.3 : 1.75) : (E.auto ? 3.5 : 2.5);   /* llevado por el guía se va más ligero: menos tiempo de trayecto sin nada que hacer */
           if (E.auto) { if (!E.ruta.length || objetivo() !== E.obj) trazaRuta(); const w = E.ruta[0];
             if (w) { const d = H(w.x - P.x, w.z - P.z), rb = Math.atan2(w.x - P.x, -(w.z - P.z)), da = ang(rb - P.rumbo), lim = 42 * G * dt; let g = 0; if (xrOn()) { E.tSalto = (E.tSalto || 0) - dt; if (Math.abs(da) > 24 * G && E.tSalto <= 0) { g = Math.sign(da) * Math.min(Math.abs(da), 30 * G); E.tSalto = .45; E.vinS = 1; } P.rumbo += g; } else { g = cl(da, -lim, lim); P.rumbo += g; gira = g / dt; }
               const k = Math.abs(da) > 1.2 ? 0 : 1 - Math.abs(da) * .5, ult = E.ruta.length === 1, v = vel * k * (ult ? cl(d / 1.6, .25, 1) : 1); vx = Math.sin(rb) * v; vz = -Math.cos(rb) * v;

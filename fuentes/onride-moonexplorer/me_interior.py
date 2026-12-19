@@ -178,7 +178,7 @@ def sala(g, nombre, rnd, techo_hueco=0., sector=None):
             Mc = Matrix.Translation((x, y, SUELO)) @ Matrix.Rotation(a - math.pi / 2, 4, 'Z')
             g.pon(caja(.26, .16, ALTO, .03), 'gris', m=Mc @ Matrix.Translation((0, r - .08, ALTO / 2)))
             g.pon(caja(.3, .2, .12, .02), 'acero', m=Mc @ Matrix.Translation((0, r - .1, .06)))
-            g.pon(caja(.06, .02, ALTO - 1.9, 0), 'luz_cian', m=Mc @ Matrix.Translation((0, r - .165, 1.6 + (ALTO - 1.9) / 2)))
+            g.pon(caja(.06, .02, ALTO - 1.9, 0), 'luz_calida', m=Mc @ Matrix.Translation((0, r - .165, 1.6 + (ALTO - 1.9) / 2)))
             if not sector:
                 g.pon(tubo([(math.cos(a) * (c[0] - .07), math.sin(a) * (c[0] - .07), c[1] - .05) for c in cup], .07, 6), 'gris', loc=(x, y, 0))
     if sector:
@@ -439,6 +439,11 @@ def interior(col, suelo, lugares):
             g.pon(monitor(1.2, 1.2, 1), 'monitor', loc=(mx, my, SUELO + .824))
             g.pon(torno([(.92, .8), (1.0, .8), (1.0, .84), (.92, .84)], 24), 'luz_cian', loc=(mx, my, SUELO))
             plano['obstaculos'].append([mx, my, 1.3])
+            # dos rincones de descanso mirando a la cristalera: sofá y planta
+            for sx in (-1, 1):
+                if me_cc0.pon(g, 'Sofa_01', loc=(x + sx * 5.3, y - .7, SUELO), rot_z=math.pi - sx * .35, alto=.8, tris=1800):
+                    plano['obstaculos'].append([x + sx * 5.3, y - .7, 1.0])
+                    me_cc0.pon(g, 'potted_plant_02', loc=(x + sx * 6.7, y - 1.1, SUELO), rot_z=sx * 1.1, alto=1.3, parte=[1, 2], tris=2000, doble=True)
             # pared del fondo: estantería con cajas, sofá y plantas
             for i, gr in enumerate((196, 224, 252, 288, 316, 344)):
                 a = R(gr)

@@ -45,4 +45,4 @@ Presupuesto en gafas: 150 llamadas de dibujo y 500 000 triángulos. Confort: sin
 
 ## Licencias
 
-Texturas de la Tierra y de la Luna: Solar System Scope (CC BY 4.0). Todo lo demás es original (GPL-3.0, como el resto del proyecto).
+Texturas de la Tierra: Solar System Scope (CC BY 4.0, modificadas). Modelos y materiales escaneados de Poly Haven y ambientCG (CC0). El público de la feria es la familia de MSGAME. El resto es original (GPL-3.0, como el resto del proyecto). Detalle en `packs/onride/moonexplorer/CREDITOS.md`.
