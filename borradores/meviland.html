@@ -153,6 +153,8 @@
   #pFin h2{margin:0;font:400 calc(var(--u)*4.6)/1 LG,sans-serif;color:#ffe27a;text-align:center;text-shadow:0 calc(var(--u)*.35) 0 #8a2be2,0 0 calc(var(--u)*2.2) rgba(255,180,60,.6)}
   #pFin p{margin:0;max-width:min(64%,calc(var(--u)*52));text-align:center;font:500 calc(var(--u)*1.7)/1.35 BSC5,BSC,sans-serif;color:#f3eaff}
   #pFin dl{display:grid;grid-template-columns:auto auto;gap:calc(var(--u)*.5) calc(var(--u)*3);margin:calc(var(--u)*.6) 0;font-size:calc(var(--u)*1.8)}
+  /* v53.77 · con el álbum dentro, el final no cabía y el título salía cortado por arriba: álbum en 6 columnas (dos filas) y menos aire */
+  #pFin{gap:calc(var(--u)*.9)}#pFin dl{margin:0;gap:calc(var(--u)*.3) calc(var(--u)*3)}#pFin .albBox{width:min(96%,calc(var(--u)*76));margin-top:0}#pFin .albG{grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*.55)}
   #pFin dt{color:#d9c8ff}
   #pFin dd{margin:0;text-align:right;font:700 calc(var(--u)*1.9)/1 "Share Tech Mono",ui-monospace,monospace;color:#ffe27a}
   #pPausa{background:rgba(10,3,24,.7)}

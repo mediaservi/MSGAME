@@ -108,7 +108,7 @@ const MUROS = {
   feria: [{ tx: ['rayas', '#c22a3a', '#d8c2a0'], zoc: '#6a1626', corn: '#e8a92c', luz: '#ffd27a' }, { tx: ['tablas', '#8a5a3a', '#a8703f'], zoc: '#4a2c1c', corn: '#c22a3a', luz: '#ffc56b' }, { tx: ['telon', '#1c2a7a', '#e8c04a'], zoc: '#101a4a', corn: '#e8a92c', luz: '#9ad0ff' }]
 };
 /* aplique de pared con su halo */
-function aplique(g, x, y, z, col, ret) { const p = new T.Group(); const br = cil(.05, .05, .3, mat('#3b2a55', { metalness: .6, roughness: .4 }), 6); br.rotation.x = Math.PI / 2; br.position.z = .15; p.add(br); const mv = new T.MeshStandardMaterial({ color: '#5b4a52', emissive: col, emissiveIntensity: 0, roughness: .3 }); const b = bola(.2, mv, 14); b.position.z = .36; p.add(b); const h = brillo(col, 2.2, 0); h.position.z = .4; p.add(h); const m = new T.Mesh(new T.CircleGeometry(1.7, 20), new T.MeshBasicMaterial({ map: TEX.chispa, color: col, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending })); m.position.z = .03; p.add(m); p.position.set(x, y, z); g.add(p); prende(k => { mv.emissiveIntensity = k * 2.4; h.material.opacity = k * .7; m.material.opacity = k * .4; }, ret || 0); return p; }
+function aplique(g, x, y, z, col, ret) { const p = new T.Group(); const br = cil(.05, .05, .3, mat('#3b2a55', { metalness: .6, roughness: .4 }), 6); br.rotation.x = Math.PI / 2; br.position.z = .15; p.add(br); const mv = new T.MeshStandardMaterial({ color: mezcla(col, '#ffffff', .45), emissive: col, emissiveIntensity: .3, roughness: .3 });   /* v53.77 · globo de cristal esmerilado: apagado (de día) sigue pareciendo una lámpara, no una bola negra */ const b = bola(.2, mv, 14); b.position.z = .36; p.add(b); const h = brillo(col, 2.2, 0); h.position.z = .4; p.add(h); const m = new T.Mesh(new T.CircleGeometry(1.7, 20), new T.MeshBasicMaterial({ map: TEX.chispa, color: col, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending })); m.position.z = .03; p.add(m); p.position.set(x, y, z); g.add(p); prende(k => { mv.emissiveIntensity = .3 + k * 2.1; h.material.opacity = k * .7; m.material.opacity = k * .4; }, ret || 0); return p; }
 /* fachada con sus alas: cierra la vista por los tres lados para que ninguna puerta deje ver «lo de detrás» */
 function fachada(g, k, n, xs) {
   const D = MUROS[k][n % 3], ZM = -6, AL = 6.6, AN = 30, tx0 = D.tx[0] === 'piedra' ? txPiedra(D.tx[1], D.tx[2]) : txMuro.apply(null, D.tx);
@@ -140,9 +140,16 @@ function puertaDe(tierra) {
   if (tierra === 'fantasia') g.add(pieza('puertafantasia', 4.2));
   else if (tierra === 'golosinas') g.add(pieza('puertacaramelo', 4.2));
   else if (tierra === 'absurdo') { /* nevera de puerta: redondeada y con imanes */
-    const cuerpo = caja(2.3, 4, .6, mat('#cfdbe2', { roughness: .25, metalness: .15 })); cuerpo.position.y = 2; g.add(cuerpo); const raya = caja(2.32, .05, .62, mat('#8a9aa8')); raya.position.y = 2.95; g.add(raya);
-    const asa = cil(.05, .05, 1.4, mat('#b8c4cc', { metalness: .9, roughness: .2 }), 10); asa.position.set(.85, 1.9, .42); g.add(asa); const asa2 = asa.clone(); asa2.scale.y = .45; asa2.position.y = 3.4; g.add(asa2);
-    ['#e0409f', '#e8b22a', '#2f78e0', '#2fb85a', '#f07a2c'].forEach((c, i) => { const im = new T.Mesh(i % 2 ? new T.CircleGeometry(.16, 20) : new T.CircleGeometry(.14, 5), mat(c)); im.position.set(rnd(-.8, .5), rnd(1, 3.6), .31); g.add(im); }); sombra(g);
+    /* v53.77 · nevera de verdad: cuerpo de cantos redondeados, junta entre congelador y nevera, tiradores con sus soportes, patas, placa y los imanes con una nota */
+    const rr = (w, h, r) => { const sh = new T.Shape(), x = -w / 2; sh.moveTo(x + r, 0); sh.lineTo(-x - r, 0); sh.quadraticCurveTo(-x, 0, -x, r); sh.lineTo(-x, h - r); sh.quadraticCurveTo(-x, h, -x - r, h); sh.lineTo(x + r, h); sh.quadraticCurveTo(x, h, x, h - r); sh.lineTo(x, r); sh.quadraticCurveTo(x, 0, x + r, 0); return sh; };
+    const esm = mat('#d5e2ea', { roughness: .22, metalness: .12 }), cro = mat('#c4cdd6', { metalness: .3, roughness: .18 }), gom = mat('#7d8c98', { roughness: .7 });
+    const cuerpo = new T.Mesh(new T.ExtrudeGeometry(rr(2.3, 3.94, .2), { depth: .44, bevelEnabled: true, bevelThickness: .06, bevelSize: .06, bevelSegments: 4, curveSegments: 10 }), esm); cuerpo.position.set(0, .08, -.25); g.add(cuerpo);
+    const junta = caja(2.44, .045, .58, gom); junta.position.set(0, 2.98, 0); g.add(junta);
+    [[1.95, 1.3], [3.42, .5]].forEach(q => { const as = cil(.045, .045, q[1], cro, 12); as.position.set(.86, q[0], .4); g.add(as); [-1, 1].forEach(k => { const so = cil(.035, .035, .14, cro, 10); so.rotation.x = Math.PI / 2; so.position.set(.86, q[0] + k * (q[1] / 2 - .08), .33); g.add(so); }); });
+    [-.85, .85].forEach(x => { const pa = cil(.09, .11, .1, gom, 12); pa.position.set(x, .05, 0); g.add(pa); });
+    const placa = caja(.5, .1, .02, cro); placa.position.set(-.7, 3.72, .31); g.add(placa);
+    ['#e0409f', '#e8b22a', '#2f78e0', '#2fb85a', '#f07a2c'].forEach((c, i) => { const im = cil(i % 2 ? .15 : .12, i % 2 ? .15 : .12, .05, mat(c, { roughness: .35 }), i % 2 ? 24 : 6); im.rotation.x = Math.PI / 2; im.position.set(-.75 + (i % 3) * .42 + rnd(-.08, .08), 1.15 + i * .34 + rnd(-.08, .08), .335); g.add(im); });
+    const nota = caja(.42, .5, .012, mat('#fff3a8', { roughness: .9 })); nota.position.set(-.3, 2.35, .318); nota.rotation.z = .08; g.add(nota); const chi = cil(.05, .05, .04, mat('#e0409f'), 14); chi.rotation.x = Math.PI / 2; chi.position.set(-.3, 2.55, .335); g.add(chi); sombra(g);
   } else { /* feria: boca de carpa con cortinas y bombillas */
     const m1 = mat('#e8a92c', { metalness: .7, roughness: .3 }); [-1.25, 1.25].forEach(x => { const po = cil(.14, .16, 4, m1, 10); po.position.set(x, 2, .2); g.add(po); const bo = bola(.24, m1, 12); bo.position.set(x, 4.1, .2); g.add(bo); });
     const arco = new T.Mesh(new T.TorusGeometry(1.25, .16, 10, 28, Math.PI), m1); arco.position.set(0, 3.6, .2); g.add(arco);
@@ -230,7 +237,7 @@ function aroPortal(k, R, col, U) {
   const n = k === 'feria' ? 18 : 9, bombillas = [];
   for (let i = 0; i < n; i++) { const a = Math.PI / 2 + i / n * Math.PI * 2, x = Math.cos(a) * (R + .05), y = Math.sin(a) * (R + .05); let o;
     if (k === 'fantasia') { o = new T.Mesh(crGeo(.17), mat('#e8d0ff', { emissive: '#b07bff', emissiveIntensity: 1.2, roughness: .1 })); o.scale.y = 1.8; o.rotation.z = a - Math.PI / 2; }
-    else if (k === 'absurdo') { o = new T.Group(); const d = cil(.2, .2, .07, mat('#f2e6cc'), 18); d.rotation.x = Math.PI / 2; o.add(d); const ag = caja(.025, .15, .02, matB('#2a0b4a')); ag.position.set(0, .06, .05); ag.rotation.z = i; o.add(ag); }
+    else if (k === 'absurdo') { o = relojPared(.2, i % 2 ? '#2aa39a' : '#d19a12'); }
     else if (k === 'golosinas') { o = bola(.15, mat(['#e0408a', '#e8b22a', '#3f98e0', '#2fb85a', '#9a62e8'][i % 5], { roughness: .2 }), 12); o.scale.z = .7; }
     else { const mm = new T.MeshStandardMaterial({ color: '#6a5a3a', emissive: '#ffd27a', emissiveIntensity: 2, roughness: .3 }); o = bola(.08, mm, 8); bombillas.push(mm); }
     o.position.set(x, y, .18); G.add(o); }
@@ -620,8 +627,8 @@ SALAS.tiro = { dur: [58, 52, 46], sinFondo: true, crea(ctx) {
   const VER = (location.search.match(/[?&]ver=([a-z0-9:]+)/) || [])[1];   /* revisión: ?ver=plaza[:acceso] | tunel:feria | muro:feria:1 | sala:nevera | final:copa | castillo */
   if (VER) { const [a, b] = VER.split(':'); abre(null); J.t0 = performance.now(); J.fase = 'ver'; MU.libre = false; MU.upd = null;
     if (a === 'plaza') { J.llaves = ORDEN_T.slice(0, +b || 0); hud(true); pintaHud(); plaza({}); }
-    else if (a === 'tunel') { J.tierra = b; J.cola = TIERRAS[b].salas.slice(); J.muro = 0; hud(true); tunel(b); }
-    else if (a === 'muro' || a === 'pasillo') { const n = +(VER.split(':')[2] || 0); J.tierra = b; J.cola = TIERRAS[b].salas.slice(0, 3 - n); J.muro = n; hud(true); muro(); }
+    else if (a === 'tunel') { J.tierra = b; J.cola = TIERRAS[b].salas.slice(); J.muro = 0; hud(true); pintaHud(); tunel(b); }
+    else if (a === 'muro' || a === 'pasillo') { const n = +(VER.split(':')[2] || 0); J.tierra = b; J.cola = TIERRAS[b].salas.slice(0, 3 - n); J.muro = n; hud(true); pintaHud(); muro(); }
     else if (a === 'sala') { J.tierra = ORDEN_T.find(k => TIERRAS[k].salas.includes(b)); hud(true); pintaHud(); sala(b); }
     else if (a === 'final') { J.modo = { desfile: 0, guardianes: 1, copa: 2, bola: 2 }[b]; J.patos = b === 'bola' ? 4 : 0; J.llaves = ORDEN_T.slice(0, J.modo + 2); final(); } }
   window.__MEVILAND_OK = true;
