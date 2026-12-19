@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.80', TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const VER = '53.81', TAU = Math.PI * 2, RAD = Math.PI / 180;
   const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mz = (a, b, t) => a + (b - a) * t;
   const CFG = {
     dur: 198,                 /* segundos: los mismos de siempre, así la música encaja sin tocarla */
@@ -173,12 +173,16 @@
     return { B,
       absorbe(raiz, o) { o = o || {}; const it = { raiz, max: o.max || 0, L: [] }; raiz.updateWorldMatrix(true, true); raiz.traverse(m => { if (!m.isMesh || m.isInstancedMesh || m.isSkinnedMesh || m.userData.suelto) return; const esp = m.matrixWorld.determinant() * ref.matrixWorld.determinant() < 0 ? 1 : 0, k = clave(m, esp); let b = B.get(k);
           if (!b) { const mt = m.material.clone(); mt.color.set(0xffffff); if (m.material.onBeforeCompile) { mt.onBeforeCompile = m.material.onBeforeCompile; mt.customProgramCacheKey = m.material.customProgramCacheKey; } b = { geo: m.geometry, mat: mt, esp, L: [], I: null }; B.set(k, b); } const e = { m, col: m.material.color, b }; b.L.push(e); it.L.push(e); m.layers.set(31); }); RA.push(it); return it; },
-      monta() { B.forEach(b => { if (b.I) { if (b.I.instanceMatrix.count >= b.L.length) return; ref.remove(b.I); b.I.dispose(); } const I = new T.InstancedMesh(b.geo, b.mat, b.L.length); I.frustumCulled = false; I.count = 0; I.setColorAt(0, BL); if (b.esp) I.scale.x = -1; ref.add(I); b.I = I; }); },
-      tic(pos) { B.forEach(b => { b.n = 0; }); mR.copy(ref.matrixWorld).invert();
+      monta() { B.forEach(b => { if (b.I) { if (b.I.instanceMatrix.count >= b.L.length) return; ref.remove(b.I); b.I.dispose(); } const I = new T.InstancedMesh(b.geo, b.mat, b.L.length); I.frustumCulled = false; I.count = 0; I.setColorAt(0, BL); if (b.esp) I.scale.x = -1; ref.add(I); b.I = I;
+          if (b.IL) { ref.remove(b.IL); b.IL.dispose(); b.IL = null; b.lej = 0; } }); if (this.conLejos) this.lejos(); },
+      lejos() { this.conLejos = true; if (!(window.ORQ && ORQ.gafas && ORQ.geoLigera)) return; B.forEach(b => { if (!b.I || b.lej) return; b.lej = 1; const nT = (b.geo.index ? b.geo.index.count : b.geo.attributes.position.count) / 3; if (nT < 3000) return;   /* gafas (fase 3): de lejos (>40 m) la misma pieza con malla aligerada de silueta suave; cerca, la completa */
+          const gl = b.gl || (b.gl = ORQ.geoLigera(b.geo, .3, .01)); if (gl === b.geo) return; const IL = new T.InstancedMesh(gl, b.mat, b.L.length); IL.frustumCulled = false; IL.count = 0; IL.visible = false; IL.setColorAt(0, BL); if (b.esp) IL.scale.x = -1; ref.add(IL); b.IL = IL; }); },
+      tic(pos) { B.forEach(b => { b.n = 0; b.nl = 0; }); mR.copy(ref.matrixWorld).invert();
         RA.forEach(it => { const r = it.raiz; let p = r, ve = true; while (p && p !== ref) { if (!p.visible) { ve = false; break; } p = p.parent; } if (!ve) return; if (it.max && pos && r.position.distanceTo(pos) > it.max) return; r.updateMatrixWorld(true);
-          it.L.forEach(e => { const m = e.m; if (!m.visible) return; let q = m.parent, v2 = true; while (q && q !== r) { if (!q.visible) { v2 = false; break; } q = q.parent; } if (!v2) return; const b = e.b; if (!b.I) return; mI.multiplyMatrices(mR, m.matrixWorld); if (b.esp) mI.premultiply(ESP); b.I.setMatrixAt(b.n, mI); b.I.setColorAt(b.n, e.col); b.n++; }); });
-        B.forEach(b => { if (!b.I) return; b.I.count = b.n; if (b.n) { b.I.instanceMatrix.needsUpdate = true; b.I.instanceColor.needsUpdate = true; } }); },
-      quita() { B.forEach(b => { if (b.I) { ref.remove(b.I); b.I.dispose(); b.mat.dispose(); } }); } }; }
+          it.L.forEach(e => { const m = e.m; if (!m.visible) return; let q = m.parent, v2 = true; while (q && q !== r) { if (!q.visible) { v2 = false; break; } q = q.parent; } if (!v2) return; const b = e.b; if (!b.I) return; mI.multiplyMatrices(mR, m.matrixWorld); if (b.esp) mI.premultiply(ESP); const E = mI.elements;
+            if (b.IL && pos && (E[12] - pos.x) ** 2 + (E[13] - pos.y) ** 2 + (E[14] - pos.z) ** 2 > 1600) { b.IL.setMatrixAt(b.nl, mI); b.IL.setColorAt(b.nl, e.col); b.nl++; return; } b.I.setMatrixAt(b.n, mI); b.I.setColorAt(b.n, e.col); b.n++; }); });
+        B.forEach(b => { if (!b.I) return; b.I.count = b.n; b.I.visible = b.n > 0; if (b.n) { b.I.instanceMatrix.needsUpdate = true; b.I.instanceColor.needsUpdate = true; } const L = b.IL; if (L) { L.count = b.nl; L.visible = b.nl > 0; if (b.nl) { L.instanceMatrix.needsUpdate = true; L.instanceColor.needsUpdate = true; } } }); },
+      quita() { B.forEach(b => { if (b.IL) { ref.remove(b.IL); b.IL.dispose(); } if (b.I) { ref.remove(b.I); b.I.dispose(); b.mat.dispose(); } }); } }; }
 
   /* ---------- pájaro de colores ---------- */
   function pajaro(T, K, c1, c2, comun) { const G = new T.Group(), m1 = new T.MeshStandardMaterial({ color: K(c1), roughness: .55, envMap: comun.env, envMapIntensity: .4, side: T.DoubleSide, emissive: K(0x9aa0b2) }), m2 = new T.MeshStandardMaterial({ color: K(c2), roughness: .55, envMap: comun.env, envMapIntensity: .4, side: T.DoubleSide, emissive: K(0x9aa0b2) });   /* v52.1 · emisivo suave: la cara en sombra de las alas ya no se ve lila ni translúcida */
@@ -509,10 +513,15 @@
       const g = rejilla(T, 6, 28, (u, v) => { const w = ancho * (1 + v * .7 + .45 * ss(.78, 1, v)) * (u - .5), d = dv(v); return [o.x + ex * d + tx * w, yv(v), o.z + ez * d + tz * w]; }); const m = new T.Mesh(g, mCas); m.renderOrder = 3; m.frustumCulled = false; W.add(m);
       const g2 = rejilla(T, 6, 28, (u, v) => { const w = ancho * .62 * (1 + v * .7 + .3 * ss(.78, 1, v)) * (u - .5), d = dv(v); return [o.x + ex * d + nx * w, yv(v), o.z + ez * d + nz * w]; }); const m2 = new T.Mesh(g2, mCas); m2.renderOrder = 3; m2.frustumCulled = false; W.add(m2);
       /* bruma y espuma al pie y en el labio */ const dF = dv(1), fx = o.x + ex * dF, fz = o.z + ez * dF, fy = yv(1), rr = semilla(Math.round(Math.abs(fx * 7 + fz * 3)) + 5);
-      for (let k = 0; k < 7; k++) { const sp = new T.Sprite(mEsp), a = rr() * TAU, q = rr(); sp.position.set(fx + Math.cos(a) * ancho * .7 * q, fy + 1 + k * ancho * .22, fz + Math.sin(a) * ancho * .7 * q); sp.scale.setScalar(ancho * (2.9 - k * .22) * (.8 + rr() * .4)); sp.renderOrder = 4; W.add(sp); }
-      for (let k = 0; k < 3; k++) { const sp = new T.Sprite(mEsp); sp.position.set(o.x + ex * dv(.11) + tx * (k - 1) * ancho * .3, py + .5, o.z + ez * dv(.11) + tz * (k - 1) * ancho * .3); sp.scale.setScalar(ancho * .7); sp.renderOrder = 4; W.add(sp); }
+      for (let k = 0; k < 7; k++) { const sp = new T.Sprite(mEsp), a = rr() * TAU, q = rr(); sp.position.set(fx + Math.cos(a) * ancho * .7 * q, fy + 1 + k * ancho * .22, fz + Math.sin(a) * ancho * .7 * q); sp.scale.setScalar(ancho * (2.9 - k * .22) * (.8 + rr() * .4)); sp.renderOrder = 4; if (ESPQ) ESPQ.push(sp); else W.add(sp); }
+      for (let k = 0; k < 3; k++) { const sp = new T.Sprite(mEsp); sp.position.set(o.x + ex * dv(.11) + tx * (k - 1) * ancho * .3, py + .5, o.z + ez * dv(.11) + tz * (k - 1) * ancho * .3); sp.scale.setScalar(ancho * .7); sp.renderOrder = 4; if (ESPQ) ESPQ.push(sp); else W.add(sp); }
       nube(o.x + ex * 1.05, py - alto * .78, o.z + ez * 1.05, ancho * 2.2, 7); };
+    const ESPQ = window.ORQ && ORQ.gafas ? [] : null;   /* gafas (fase 3): la bruma de las cascadas, las mismas 40 manchas siempre de cara, en una sola llamada */
     cascada(GRANJA, 1.15, 8, 70); cascada(REINO, 2.2, 6.5, 90); cascada(REINO, 5.3, 5.5, 90); cascada(CASA, 3.2, 8, 80);
+    if (ESPQ && ESPQ.length) { const mB = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { map: { value: texEsp }, tinte: { value: new T.Color(0xf4fbff) } },
+        vertexShader: 'varying vec2 vU; void main(){ vU = uv; vec4 mv = modelViewMatrix * instanceMatrix * vec4(0., 0., 0., 1.); mv.xy += position.xy * length(instanceMatrix[0].xyz); gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'uniform sampler2D map; uniform vec3 tinte; varying vec2 vU; void main(){ vec4 t = texture2D(map, vU); gl_FragColor = vec4(tinte * t.rgb, t.a);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' });
+      const IE = new T.InstancedMesh(new T.PlaneGeometry(1, 1), mB, ESPQ.length); ESPQ.forEach((sp, i) => { sp.updateMatrix(); IE.setMatrixAt(i, sp.matrix); }); IE.frustumCulled = false; IE.renderOrder = 4; IE.name = 'brumaQ'; W.add(IE); }
 
     /* --- el castillo de cuento, con banderas y cometas --- */
     const cas = new T.Mesh(gCastillo(T, K), mVC2); cas.position.set(REINO.o.x, REINO.alto(REINO.o.x, REINO.o.z) - .6, REINO.o.z); cas.rotation.y = Math.atan2(-400 + 338, 380 - 282); W.add(cas); REF.cas = cas;
@@ -548,9 +557,13 @@
     const LT = lote(T, W); GLOBOS.forEach(o => LT.absorbe(o.g, { max: 620 })); COM.forEach(c2 => LT.absorbe(c2.g)); LT.monta();
 
     /* --- racimos de globos de fiesta: suben al pasar el arcoíris y al aterrizar --- */
-    const gGl = new T.SphereGeometry(1, 18, 13); gGl.scale(1, 1.18, 1); const RACIMOS = [];
+    const gGl = new T.SphereGeometry(1, 18, 13); gGl.scale(1, 1.18, 1); const RACIMOS = []; let RQ = null;
+    const GAFQ = !!(window.ORQ && ORQ.gafas);   /* gafas (fase 2): los 7 globos de cada racimo en una malla instanciada (un material blanco, color por copia) y sus 7 hilos en otra: 2 llamadas en vez de 14 */
     for (let r = 0; r < 8; r++) { const G = new T.Group(); for (let i = 0; i < 7; i++) { const a = i * TAU / 6, c = i === 6, b = new T.Mesh(gGl, new T.MeshStandardMaterial({ color: K(PALETA[(i + r * 3) % 8]), roughness: .16, metalness: 0, envMap: env, envMapIntensity: 1.2, transparent: true, opacity: .93 }));
         b.position.set(c ? 0 : Math.cos(a) * 1.5, c ? 1.5 : Math.sin(i * 2.3) * .5, c ? 0 : Math.sin(a) * 1.5); b.scale.setScalar(1.05); G.add(b); const hilo = new T.Mesh(comun.gCuerda, comun.cuero); const p1 = V3(0, -4.2, 0), p0 = b.position.clone().add(V3(0, -1.2, 0)); hilo.position.copy(p0).add(p1).multiplyScalar(.5); hilo.scale.set(.5, p0.distanceTo(p1), .5); hilo.quaternion.setFromUnitVectors(V3(0, 1, 0), p1.clone().sub(p0).normalize()); G.add(hilo); }
+      if (GAFQ) { const bs = G.children.filter(o => o.geometry === gGl), hs = G.children.filter(o => o.geometry !== gGl);   /* fase 3: los 8 racimos comparten las dos mallas (globos e hilos): 2 llamadas en total */
+        if (!RQ) { const mB = bs[0].material.clone(); mB.color.setRGB(1, 1, 1); RQ = { B: new T.InstancedMesh(gGl, mB, 8 * 7), H: new T.InstancedMesh(hs[0].geometry, hs[0].material, 8 * 7), L: [], m: new T.Matrix4() }; RQ.B.frustumCulled = RQ.H.frustumCulled = false; RQ.B.count = RQ.H.count = 0; RQ.B.setColorAt(0, bs[0].material.color); W.add(RQ.B, RQ.H); }
+        const q = { G, b: [], h: [] }; bs.forEach(b => { b.updateMatrix(); q.b.push({ m: b.matrix.clone(), c: b.material.color.clone() }); b.material.dispose(); G.remove(b); }); hs.forEach(h => { h.updateMatrix(); q.h.push(h.matrix.clone()); G.remove(h); }); RQ.L.push(q); }
       G.visible = false; W.add(G); RACIMOS.push({ g: G, p0: r < 4 ? R.en(sK(14.75) + r * 26, (r % 2 ? 1 : -1) * (12 + r * 4), -30) : V3([-13, 13, -16, 15][r - 4], 2, 58 - (r - 4) * 9), t0: r < 4 ? tK(14.2) + r * .6 : DUR - 5.5 + (r - 4) * .5, v: 3.4 + (r % 3) * .5 }); }
 
     /* --- arcoíris: un arco enorme con los pies en las nubes; pasas por debajo --- */
@@ -597,7 +610,7 @@
         /* carros con buey, veleros, palomas y fauna de VULKAN (MS-29, MS-30): onride-mevisky-extra.js */
         .then(() => fin ? null : (window.ORMEVISKY_EXTRA ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = raiz + 'borradores/onride-mevisky-extra.js?v=' + VER; s.onload = ok; s.onerror = () => ko(new Error('onride-mevisky-extra.js')); document.head.appendChild(s); }))
           .then(() => window.ORMEVISKY_EXTRA(Object.assign({}, ctxV, { fin: () => fin }))).then(v => { if (fin) { if (v) v.quita(); return; } EXTRA = v; })).catch(e => { try { console.warn('MEVI SKY · extras', e); } catch (x) {} })
-        .then(() => { listo = true; if (!fin) W.visible = C.visible = true; }); }
+        .then(() => { listo = true; if (!fin) W.visible = C.visible = true; if (!fin && window.ORQ && ORQ.gafas) { ORQ.simplificador(raiz).then(ok => { if (ok && !fin) { LT.lejos(); if (window.ORDEBUG) console.log('MEVI SKY · gafas · lote lejano'); } }); W.userData.fq = ORQ.fundeGrupos(W, { color: true }); if (ORQ.lodDist) W.userData.lq = ORQ.lodDist(W, { raiz }); if (ORQ.horneaInst) W.userData.hq = ORQ.horneaInst(W); W.userData.rq = ORQ.recorta(W, { aligera: { raiz } }); ORQ.aligera(W, { raiz }).then(r => { if (window.ORDEBUG) console.log('MEVI SKY · gafas · simplificadas', r); }).catch(e => console.warn('MEVI SKY · gafas', e)); } }); }   /* gafas (fase 2): recorte por vista con la esfera real; en pantalla nada cambia */
 
     /* --- el ultraligero y Mevi --- */
     let POD = trike(T, K, tira, env); C.add(POD);
@@ -624,7 +637,7 @@
         const hb = new T.Mesh(new T.CylinderGeometry(.036, .036, .014, 18), mCromo); hb.rotation.x = Math.PI / 2; hb.position.copy(heb); const hb2 = new T.Mesh(new T.CylinderGeometry(.019, .019, .018, 14), mRojo); hb2.rotation.x = Math.PI / 2; hb2.position.copy(heb); G.add(hb, hb2); }
       SILLA = G; C.add(G); };
     if (CFG.vehiculo && typeof ORMUNDOS.vehiculo === 'function') { try { Promise.resolve(ORMUNDOS.vehiculo(T, CFG.vehiculo, { raiz, R: op.R })).then(g => { if (!g || !g.isObject3D) return; if (fin) { if (g.userData && g.userData.quita) g.userData.quita(); return; } C.remove(POD); POD.traverse(o => { if (o.geometry) o.geometry.dispose(); }); POD = g; if (g.userData.ojo) POD.position.x = -g.userData.ojo.x; C.add(POD); sientaM(); }).catch(() => {}); } catch (e) {} }
-    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) { m.quita(); return; } /* v45.4 · con la luz clara del amanecer su color se quemaba (manos y pies en amarillo chillón): se atenúa y se le quita el reflejo del cielo */ m.piv.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setScalar(.66); if ('envMapIntensity' in o.material) o.material.envMapIntensity = .25; } }); m.gira(Math.PI); sientaM(); }).catch(() => {});
+    if (op.mevi) op.mevi(C).then(m => { MV = m; if (fin) { m.quita(); return; } if (window.ORQ && ORQ.gafas) ORQ.aligeraPiel(m.piv, .5, .008, raiz).catch(() => {});   /* gafas (fase 2): Mevi a la mitad de triángulos (error ≤ 0,8 %) */ /* v45.4 · con la luz clara del amanecer su color se quemaba (manos y pies en amarillo chillón): se atenúa y se le quita el reflejo del cielo */ m.piv.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setScalar(.66); if ('envMapIntensity' in o.material) o.material.envMapIntensity = .25; } }); m.gira(Math.PI); sientaM(); }).catch(() => {});
 
     /* --- pájaros: una bandada que se pone a tu izquierda y vuela contigo un rato --- */
     const pz = piezasPajaro(T, K, env), BANDA = new T.Group(); C.add(BANDA); const PAJ = [];
@@ -657,7 +670,7 @@
     function donde(t) { const s = R.sDe(t), f = cl(s / R.ds, 0, R.N - .001), i = Math.floor(f), j = (i + 1) % R.N, k = f - i; est.s = s; est.v = t <= CFG.espera || t >= DUR ? 0 : mz(R.V[i], R.V[j], k); est.ban = mz(R.ban[i], R.ban[j], k);
       pos.copy(R.P[i]).lerp(R.P[j], k); fw.copy(R.F[i]).lerp(R.F[j], k); fw.y *= .55; fw.normalize(); sd.crossVectors(fw, UP).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); mt.setPosition(pos); est.y = pos.y; }
     const M = { ctrl, dur: DUR, cfg: CFG, est, R, vida: () => VIDA, cielo: () => CIELO, aero: () => AERO, fauna: () => FAUNA, pueblo: () => PUEBLO, extra: () => EXTRA, ref: REF,
-      avanza(dt, B) { if (fin) return; tReloj += dt; const corre = !pausa && !acabado && listo; if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
+      avanza(dt, B) { if (fin) return; if (W.userData.rq) W.userData.rq.tic(); tReloj += dt; const corre = !pausa && !acabado && listo; if (corre) { tt += dt; if (tt >= DUR) { tt = DUR; acabado = true; pausa = true; ctrl.dispatchEvent(new Event('ended')); } }
         donde(tt); const enAire = ss(1.5, 4.2, est.y), rueda = (1 - enAire) * cl(est.v / 8, 0, 1), vivo = corre ? 1 : 0;
         /* el mundo se coloca al revés que el asiento; el horizonte solo se inclina una pizca y el ala hace el resto */
         ry.makeRotationY(-yaw); rz.makeRotationZ(-est.ban * .2); mr.copy(mt).multiply(rz).multiply(ry); W.matrix.copy(mr).invert(); W.matrixWorldNeedsUpdate = true; C.rotation.y = yaw;
@@ -678,6 +691,8 @@
         /* globos */
         GLOBOS.forEach(o => { const g = o.g; g.position.y = o.y0 + Math.sin(tReloj * .5 + o.f) * (o.amarrado ? .4 : 1.6); g.rotation.y += dt * .05; g.userData.llama.scale.set(1, .6 + .5 * Math.abs(Math.sin(tReloj * 9 + o.f)) * (Math.sin(tReloj * .7 + o.f) > .2 ? 1 : .15), 1); });
         RACIMOS.forEach((o, k) => { const e = tt - o.t0; o.g.visible = e > 0 && e < 40; if (o.g.visible) { o.g.position.set(o.p0.x + Math.sin(e * .5 + k) * 1.5, o.p0.y + e * o.v, o.p0.z); o.g.rotation.y = e * .25 + k; o.g.rotation.z = Math.sin(tReloj * .9 + k) * .06; } });
+        if (RQ) { let nb = 0, nh = 0; RQ.L.forEach(q => { if (!q.G.visible) return; q.G.updateMatrix(); q.b.forEach(x => { RQ.m.multiplyMatrices(q.G.matrix, x.m); RQ.B.setMatrixAt(nb, RQ.m); RQ.B.setColorAt(nb++, x.c); }); q.h.forEach(m => { RQ.m.multiplyMatrices(q.G.matrix, m); RQ.H.setMatrixAt(nh++, RQ.m); }); });
+          RQ.B.count = nb; RQ.H.count = nh; RQ.B.visible = nb > 0; RQ.H.visible = nh > 0; if (nb) { RQ.B.instanceMatrix.needsUpdate = RQ.H.instanceMatrix.needsUpdate = true; RQ.B.instanceColor.needsUpdate = true; } }
         /* ballenas */
         BAL.forEach(b => { const g = b.g; if (b.tipo === 'lado') { const e = tt - b.t0, vis = tt > b.t0 - 4 && tt < b.t1 + 6; g.visible = vis; if (!vis) return; const s = b.s0 + e * b.v, k = ss(b.t0 - 4, b.t0 + 3, tt) * (1 - ss(b.t1 - 2, b.t1 + 6, tt)), ond = Math.sin(tReloj * .9 + b.f);
               R.en(s, b.lat, 0, v3); const base = altoMar(v3.x, v3.z)[0]; g.position.set(v3.x, mz(base - b.esc * .3, R.en(s, 0, 0, v4).y + b.dy, k) + ond * b.esc * .045, v3.z); g.rotation.set(Math.cos(tReloj * .9 + b.f) * .1 - (1 - k) * .3 * (tt < b.t1 ? 1 : -1), R.rumbo(s), Math.sin(tReloj * .5 + b.f) * .05, 'YXZ'); b.cola.rotation.x = Math.sin(tReloj * 1.8 + b.f) * .38;
@@ -716,7 +731,7 @@
         /* viento y motor */
         if (SN) { SN.viento(enAire * .05 * vivo * cl(est.v / 14, 0, 1) + .004); SN.motor((.012 + .012 * (1 - enAire)) * (vivo ? 1 : .35), .75 + .3 * cl(est.v / 14, 0, 1)); } },
       recentra(a) { yaw = a; },
-      quita() { fin = true; LT.quita(); LTB.quita(); if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (AERO) AERO.quita(); if (FAUNA) FAUNA.quita(); if (PUEBLO) PUEBLO.quita(); if (EXTRA) EXTRA.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
+      quita() { fin = true; try { if (W.userData.hq) W.userData.hq.deshaz(); if (W.userData.lq) W.userData.lq.deshaz(); if (W.userData.fq) W.userData.fq.deshaz(); if (W.userData.rq) W.userData.rq.deshaz(); } catch (e) {}   /* gafas (fase 2) */ LT.quita(); LTB.quita(); if (VIDA) VIDA.quita(); if (CIELO) CIELO.quita(); if (AERO) AERO.quita(); if (FAUNA) FAUNA.quita(); if (PUEBLO) PUEBLO.quita(); if (EXTRA) EXTRA.quita(); if (MV) MV.quita(); if (SN) SN.para(); SN = null; if (POD.userData && POD.userData.quita) try { POD.userData.quita(); } catch (e) {}
         S.remove(W, C); S.background = fondoAntes || null; S.environment = envAntes || null; S.fog = nieblaAntes || null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => { if (!ya.has(m)) { ya.add(m); m.dispose(); } }); })); tira.forEach(x => { try { x.dispose(); } catch (e) {} }); } };
     reinicia(); M.avanza(0, null); return M; }
 

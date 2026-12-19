@@ -40,7 +40,7 @@ col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
     };
     [-1, 1].forEach(sd => { pared(sd, -9, 2); pared(sd, 9, 1); });
     { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(A.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(A.n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(A.c, 4)); g.setIndex(A.i);
-      g.computeBoundingSphere(); geos.push(g); const m = new T.Mesh(g, mDec); m.frustumCulled = false; raiz.add(m); k.dec = { tris: A.i.length / 3 }; window.ORVULKAN_DEBUG && console.log('VULKAN · tiki-decor', A.i.length / 3, 'triángulos', A.p.length / 3, 'vértices'); }
+      g.computeBoundingSphere(); geos.push(g); const m = new T.Mesh(g, mDec); m.frustumCulled = false; raiz.add(m); k.dec = { tris: A.i.length / 3 }; if (window.ORVULKAN_DEBUG) console.log('VULKAN · tiki-decor', A.i.length / 3, 'triángulos', A.p.length / 3, 'vértices'); }
 
     /* ---------- B · el grupo de luau: personajes base de 22 huesos, recoloreados y vestidos, movidos por cinemática inversa ---------- */
     const RAIZ = SRC0 ? SRC0.split('borradores/')[0] : '', Q = c.q || '';
@@ -49,7 +49,8 @@ col=mix(col,vF.rgb,vF.a);gl_FragColor=vec4(cine(col),1.);}`;
     const LD = new T.GLTFLoader(); if (window.MeshoptDecoder && LD.setMeshoptDecoder) LD.setMeshoptDecoder(window.MeshoptDecoder);
     const gl = u => new Promise((ok, ko) => LD.load(RAIZ + u + Q, ok, undefined, ko));
     const BASES = { aldeana: 'packs/modelos/a3D-aldeana-lite.glb', aldeano: 'packs/modelos/a3D-aldeano-lite.glb', herrero: 'packs/modelos/a3D-herrero-lite.glb' };
-    const [gLu, gAna, gAno, gHer] = await Promise.all([c.glb('luau.glb'), gl(BASES.aldeana), gl(BASES.aldeano), gl(BASES.herrero)]), GB = { aldeana: gAna, aldeano: gAno, herrero: gHer };
+    const lig = u => u;   /* gafas (fase 3, norma de calidad 15-12): las bases COMPLETAS también en gafas (la ligera de 3 500 tri desdibujaba caras y ojos de cerca); el coste lo baja ORQ.lodDist por distancia */
+    const [gLu, gAna, gAno, gHer] = await Promise.all([c.glb('luau.glb'), gl(lig(BASES.aldeana)), gl(lig(BASES.aldeano)), gl(lig(BASES.herrero))]), GB = { aldeana: gAna, aldeano: gAno, herrero: gHer };
     const uTs = { value: 0 };
     /* sombreado de los personajes: piel y ropa por vértice con luz de volumen, sol bajo del atardecer y niebla; con esqueleto (cuerpo y piezas vestidas) y meneo de las hojas y el pelo (alfa del color) */
     const CH_V = (sway) => G_V + `attribute vec4 color;uniform float uTs;varying vec3 vCol;varying vec3 vN;varying vec3 vV;varying vec4 vF;varying vec3 vL;varying float vFu;varying float vG;
@@ -87,7 +88,7 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
     /* un grupo pequeño en la playa, junto a la vía, poco después de salir de la estación: s = metros de recorrido, lat = distancia al eje, en = metros por delante (+) o por detrás (−) */
     const ISL = [{ s: 52, ys: [{ id: 'hula', base: 'aldeana', tipo: 'hula', lat: 3.4, en: 0 }, { id: 'uke', base: 'aldeano', tipo: 'uke', lat: 3.9, en: -3.4 }] }];
     /* instrumentos: se cuelgan del marco de Spine2 (ancla en el espacio del personaje en reposo); las manos van a puntos del instrumento */
-    const ANC = { uke: { p: [-.05, -.12, .29], e: 0.42, esc: 1.5, prop: 'ukelele@-', izq: () => [.27, 0, .03], der: s => [-.01, s * .075, .095] }, ipu: { p: [0, -.43, .33], e: 0, esc: 1, prop: 'ipu@-', izq: s => [.07, .72 - .15 * s, 0], der: () => [-.19, .21, 0] } };
+    const ANC = { uke: { p: [.084, -.269, .318], e: 0.369, esc: 1.374, prop: 'ukelele@-', izq: () => [.27, 0, .03], der: s => [.06, s * .075 - .074, .101] }   /* v53.62 · más bajo y hacia la izquierda y un 8 % más pequeño: el antebrazo derecho ya no cruza el cuerpo del ukelele (prueba_luau: separación ≥ .07 m) */, ipu: { p: [-.028, -.393, .387], e: .003, esc: .99, prop: 'ipu@-', izq: s => [.052, .734 - .15 * s, -.015], der: () => [-.148, .244, -.049] }   /* v53.61 · brazos del percusionista fuera del ipu (antebrazos a ≥ .13 m de la superficie) */ };
     const KESC = .88, grupoL = new T.Group(); raiz.add(grupoL); grupoL.visible = false;
     const wq = new T.Quaternion(), wq2 = new T.Quaternion(), wp1 = new T.Vector3(), wp2 = new T.Vector3(), wp3 = new T.Vector3(), wv1 = new T.Vector3(), wv2 = new T.Vector3(), wm = new T.Matrix4(), wm2 = new T.Matrix4(), wm3 = new T.Matrix4();
     const crea = (d, padre) => {
@@ -118,12 +119,20 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
         const ix = a.g.index; for (let i = 0; i < ix.count; i++) I.push(off + ix.getX(i)); off += m; });
       let acc = null; if (P.length) { const ga = new T.BufferGeometry(); ga.setAttribute('position', new T.Float32BufferAttribute(P, 3)); ga.setAttribute('normal', new T.Float32BufferAttribute(Nn, 3)); ga.setAttribute('color', new T.Float32BufferAttribute(C, 4)); ga.setAttribute('skinIndex', new T.Uint16BufferAttribute(SI, 4)); ga.setAttribute('skinWeight', new T.Float32BufferAttribute(SW, 4)); ga.setIndex(I); geos.push(ga);
         acc = new T.SkinnedMesh(ga, mHoja); acc.frustumCulled = false; cc.add(acc); acc.bind(sm.skeleton, sm.bindMatrix); }
+      /* gafas (fase 3): cuerpo y piezas vestidas en UNA malla con esqueleto (una llamada por personaje en vez de dos). El cuerpo lleva alfa 0 en su color, así que con el sombreado
+         de las hojas no se menea ni brilla distinto: mismo dibujo (las caras de atrás del cuerpo, cerrado, quedan tapadas). En pantalla, como siempre. */
+      if (acc && window.ORQ && ORQ.gafas) try { const gb = sm.geometry, gc = acc.geometry, nb = gb.attributes.position.count, nc = gc.attributes.position.count, nv = nb + nc, gm = new T.BufferGeometry();
+        [['position', 3, Float32Array], ['normal', 3, Float32Array], ['color', 4, Float32Array], ['skinIndex', 4, Uint16Array], ['skinWeight', 4, Float32Array]].forEach(([nm, sz, Ty]) => { const o = new Ty(nv * sz);
+          [[gb, 0, nb], [gc, nb, nc]].forEach(([g, v0, n]) => { const A = g.attributes[nm], F = [A.getX, A.getY, A.getZ, A.getW]; for (let i = 0; i < n; i++) for (let k = 0; k < sz; k++) o[(v0 + i) * sz + k] = F[k].call(A, i); });
+          gm.setAttribute(nm, new T.BufferAttribute(o, sz)); });
+        const ib = gb.index, ic = gc.index, ix = new Uint32Array(ib.count + ic.count); for (let i = 0; i < ib.count; i++) ix[i] = ib.getX(i); for (let i = 0; i < ic.count; i++) ix[ib.count + i] = ic.getX(i) + nb;
+        gm.setIndex(new T.BufferAttribute(ix, 1)); gm.computeBoundingSphere(); geos.push(gm); sm.geometry = gm; sm.material = mHoja; cc.remove(acc); acc = null; } catch (e) { console.warn('VULKAN · luau gafas', e); }
       geos.push(ge);
       (padre || grupoL).add(g); if (d.x !== undefined) { g.position.set(d.x, -.38, d.z); g.rotation.y = -d.lado * Math.PI / 2 + (d.rot || 0); } else { g.position.copy(d.pos); g.rotation.y = d.ry; }
       const ch = { d, g, cc, sm, acc, H, props: [], fase: rnd() * 6.28, tipo: d.tipo, anM: new T.Matrix4() }; iniciaRig(ch);
       const an = ANC[d.tipo]; if (an) { const gp = prop(an.prop); if (gp) { const m = new T.Mesh(gp, mProp); m.frustumCulled = false; m.matrixAutoUpdate = false; cc.add(m); ch.prop = m; }
         /* ancla en reposo respecto a Spine2 */
-        wm.copy(cc.matrixWorld).invert().multiply(H.Spine2.matrixWorld).invert(); wm2.compose(wp1.set(an.p[0], an.p[1], an.p[2]), wq.setFromEuler(new T.Euler(0, 0, an.e)), wp2.set(an.esc, an.esc, an.esc)); ch.anRel = wm.clone().multiply(wm2); ch.an = an; }
+        wm.copy(cc.matrixWorld).invert().multiply(H.Spine2.matrixWorld).invert(); wm2.compose(wp1.set(an.p[0], an.p[1], an.p[2]), wq.setFromEuler(new T.Euler(0, 0, an.e)), wp2.set(an.esc, an.esc, an.esc)); ch.anBase = wm.clone(); ch.anRel = wm.clone().multiply(wm2); ch.an = an; }
       return ch; };
 
     /* ---------- esqueleto: reposo, huesos y cinemática inversa ---------- */
@@ -172,12 +181,12 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
         hx = .0; hy = -.50 + .008 * Math.abs(a); hz = .02; inc = .15; spR = .04 * Math.sin((t + ch.fase) * ww * .5); cabR = .12 * Math.sin((t + ch.fase) * ww * .5 + .5); cabY = -.12;
         T_.pie = [[.10, P0.LeftFoot.y - .13, .27], [-.10, P0.RightFoot.y - .13, .27]]; T_.polP = [[1.2, .6, .2], [-1.2, .6, .2]];
         const strum = Math.sin((t + ch.fase) * ww * 2) * .5 + .5 * Math.sin((t + ch.fase) * ww * 4), hl = P0.LeftArm, hr = P0.RightArm;
-        T_.mano[0] = 'uke-izq'; T_.mano[1] = 'uke-der'; T_.strum = strum; T_.polM = [[hl.x + .5, hl.y - .5, hl.z - .2], [hr.x - .3, hr.y - .6, hr.z - .3]];
+        T_.mano[0] = 'uke-izq'; T_.mano[1] = 'uke-der'; T_.strum = strum; T_.polM = [[hl.x + .5, hl.y - .5, hl.z - .2], [hr.x - .247, hr.y - .849, hr.z + .949]];
       } else {
         const ww = 2 * Math.PI / .9, a = Math.sin((t + ch.fase) * ww), ab = Math.abs(a);
         hx = .03 * Math.sin((t + ch.fase) * ww * .5); hy = -.045 - .05 * ab; roll = .06 * a; yaw = .15 * Math.sin((t + ch.fase) * ww * .5); inc = .1; spR = -.06 * a; cabR = .10 * Math.sin((t + ch.fase) * ww * .5); cabY = .1 * Math.sin((t + ch.fase) * ww * .25);
         T_.pie = [[fp(1).x + .05, fp(1).y + Math.max(0, a) * .04, fp(1).z + .02], [fp(-1).x - .05, fp(-1).y + Math.max(0, -a) * .04, fp(-1).z + .02]];
-        T_.mano[0] = 'ipu-izq'; T_.mano[1] = 'ipu-der'; T_.strum = Math.max(0, Math.sin((t + ch.fase) * ww)); T_.polM = [[.6, -.5, -.2], [-.6, -.5, -.2]];
+        T_.mano[0] = 'ipu-izq'; T_.mano[1] = 'ipu-der'; T_.strum = Math.max(0, Math.sin((t + ch.fase) * ww)); T_.polM = [[.728, -.107, .335], [-.287, -.82, -1.129]];
       }
       /* cadera y columna */
       H.Hips.position.x += hx; H.Hips.position.y += hy; H.Hips.position.z += hz; H.Hips.updateMatrixWorld(true);
@@ -188,12 +197,13 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
       [['Left', 0], ['Right', 1]].forEach(([s, i]) => { const f = T_.pie[i], pl = T_.polP[i], kn = P0[s + 'Leg'], k = ch.len[s + 'UpLeg']; ptoW(ch, f[0], f[1], f[2], wp3); const polo = ptoW(ch, kn.x + pl[0] * 1.5, kn.y + pl[1] * 1.5, kn.z + pl[2] * 1.5, new T.Vector3());
         ik2(H[s + 'UpLeg'], H[s + 'Leg'], H[s + 'Foot'], k[0] * ch.cc.scale.x, k[1] * ch.cc.scale.x, wp3, polo); fijaQ(H[s + 'Foot'], ch.bwq[s + 'Foot']); });
       /* instrumento: ancla en c-local a partir de la columna ya movida */
-      if (ch.an) { wm.copy(ch.cc.matrixWorld).invert().multiply(H.Spine2.matrixWorld).multiply(ch.anRel); ch.anM.copy(wm); if (ch.prop) { ch.prop.matrix.copy(wm); ch.prop.matrixWorldNeedsUpdate = true; } }
+      if (ch.an) { const ao = window.ORVULKAN_DEBUG && window.ORVULKAN_ANCOFF && window.ORVULKAN_ANCOFF[ch.tipo]; if (ao) ch.anRel = ch.anBase.clone().multiply(wm2.compose(wp1.set(ch.an.p[0] + ao[0], ch.an.p[1] + ao[1], ch.an.p[2] + ao[2]), wq.setFromEuler(new T.Euler(0, 0, ch.an.e + (ao[3] || 0))), wp2.setScalar(ch.an.esc * (ao[4] || 1))));
+        wm.copy(ch.cc.matrixWorld).invert().multiply(H.Spine2.matrixWorld).multiply(ch.anRel); ch.anM.copy(wm); if (ch.prop) { ch.prop.matrix.copy(wm); ch.prop.matrixWorldNeedsUpdate = true; } }
       /* manos */
       [['Left', 0], ['Right', 1]].forEach(([s, i]) => { let m = T_.mano[i]; const k = ch.len[s + 'Arm'];
-        if (ch.an && typeof m === 'string') { const o = (i === 0 ? ch.an.izq(T_.strum) : ch.an.der(T_.strum)).slice(), of = window.ORVULKAN_OFF && window.ORVULKAN_OFF[ch.tipo + i]; o[2] -= .08; if (of) { o[0] += of[0]; o[1] += of[1]; o[2] += of[2]; }   /* v52.93 · el agarre se apoya 8 cm hacia el jugador: la mano queda sobre el instrumento, no dentro */ wp3.set(o[0], o[1], o[2]).applyMatrix4(ch.anM).applyMatrix4(ch.cc.matrixWorld); H[s + 'Arm'].getWorldPosition(wp1); wv1.subVectors(wp3, wp1).normalize(); wp3.addScaledVector(wv1, -.055 * ch.cc.scale.x); }   /* v52.86 · la muñeca se queda un poco antes del punto de agarre: la palma queda SOBRE el instrumento, no dentro */
+        if (ch.an && typeof m === 'string') { const o = (i === 0 ? ch.an.izq(T_.strum) : ch.an.der(T_.strum)).slice(), of = window.ORVULKAN_DEBUG && window.ORVULKAN_OFF && window.ORVULKAN_OFF[ch.tipo + i]; o[2] -= .08; if (of) { o[0] += of[0]; o[1] += of[1]; o[2] += of[2]; }   /* v52.93 · el agarre se apoya 8 cm hacia el jugador: la mano queda sobre el instrumento, no dentro */ wp3.set(o[0], o[1], o[2]).applyMatrix4(ch.anM).applyMatrix4(ch.cc.matrixWorld); H[s + 'Arm'].getWorldPosition(wp1); wv1.subVectors(wp3, wp1).normalize(); wp3.addScaledVector(wv1, -.055 * ch.cc.scale.x); }   /* v52.86 · la muñeca se queda un poco antes del punto de agarre: la palma queda SOBRE el instrumento, no dentro */
         else ptoW(ch, m[0], m[1], m[2], wp3);
-        const pl = T_.polM[i]; const polo = ptoW(ch, pl[0], pl[1], pl[2], new T.Vector3()); ik2(H[s + 'Arm'], H[s + 'ForeArm'], H[s + 'Hand'], k[0] * ch.cc.scale.x, k[1] * ch.cc.scale.x, wp3, polo); });
+        const pl = T_.polM[i].slice(), pd = window.ORVULKAN_DEBUG && window.ORVULKAN_POLO && window.ORVULKAN_POLO[ch.tipo + i]; if (pd) { pl[0] += pd[0]; pl[1] += pd[1]; pl[2] += pd[2]; } const polo = ptoW(ch, pl[0], pl[1], pl[2], new T.Vector3()); ik2(H[s + 'Arm'], H[s + 'ForeArm'], H[s + 'Hand'], k[0] * ch.cc.scale.x, k[1] * ch.cc.scale.x, wp3, polo); });
       ch.cc.updateMatrixWorld(true);
     }
     const chars = DEF.map(d => crea(d)), grupos = [{ g: grupoL, s: S_EST, a: -26, b: 75, chars }];
@@ -205,6 +215,7 @@ float sp=pow(max(dot(reflect(-uSol,n),normalize(vV)),0.),30.)*vG;col+=vec3(2.4,1
       grupos.push({ g, s: gi.s, a: -20, b: 85, chars: cs }); });
     function avanza(st, dt, t, quieto) { const d = sRel(S_EST, st.s); raiz.visible = d > -40 && d < 120; uTs.value = t;
       grupos.forEach(gr => { const dd = sRel(gr.s, st.s), on = dd > gr.a && dd < gr.b; gr.g.visible = on; if (on) gr.chars.forEach(ch => posa(ch, t, dt)); }); }
+    if (window.ORVULKAN_DEBUG) { window.ORVULKAN_LUAU.dbgGrupos = grupos; window.ORVULKAN_LUAU.dbgPosa = posa; }   /* v53.62 · para la prueba de penetraciones brazo/instrumento (prueba_luau.js) */
     return { avanza, quita() { if (raiz.parent) raiz.parent.remove(raiz); grupos.forEach(gr => { if (gr.g.parent) gr.g.parent.remove(gr.g); }); geos.forEach(g => g.dispose()); } };
   }
   window.ORVULKAN_LUAU = { monta };

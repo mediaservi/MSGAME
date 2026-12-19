@@ -23,7 +23,7 @@
 (function () {
   'use strict';
   if (!window.ORMUNDOS) return;
-  const VER = '53.80';
+  const VER = '53.81';
   /* v52.35 · ojo: [dy, dz] = cuánto más ALTO (dy) y más ADELANTADO (dz) van los ojos de quien viaja respecto al punto «ojo» del modelo, en m. Norma de OnRide: por defecto 1.ª fila, pegado al timón o la barra y con la vía despejada delante.
      El vehículo entero (piezas y puntos, salvo «ojo») se mueve −dy en y y +dz en z: el capó o el borde delantero tapan menos y el volante queda más cerca. Mevi y los agarres se mueven con él. Vale igual en 1.ª y 2.ª fila. */
   /* radio de las ruedas (m), separación entre la 1.ª y la 2.ª fila en los vehículos que la tienen (fila2, m) y colores del entorno de reflejos: [cielo, horizonte, suelo, luz] */
@@ -167,6 +167,7 @@
           tx.needsUpdate = true; };
         U.dash(0, 0, { x: 0, y: 0, z: 0 }, 0); }
       U.quita = () => { if (G.parent) G.parent.remove(G); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); mts.forEach(m => m.dispose()); };
+      if (window.ORQ && ORQ.gafas) try { G.userData.fusQ = ORQ.funde([G], { auto: true, excluye: n => (U.ruedas || []).indexOf(n) >= 0 || n === pz.turbina || n === pz.helice, elegible: o => !o.material.transparent }); } catch (e) { console.warn('vehículo · fusión gafas', e); }   /* v53.18 · gafas: las piezas fijas del vehículo que comparten material, en una malla (ruedas, turbina y hélice aparte; lo que se mueva sale solo) */
       return G; })(); }
 
   ORMUNDOS.vehiculo = vehiculo; ORMUNDOS.vehiculos = Object.keys(INFO); ORMUNDOS.dosFilas = Object.keys(INFO).filter(k => INFO[k].fila2);   /* ORMUNDOS.fila = 1 | 2 (o op.fila al montar el vehículo): fila en la que se sienta quien viaja */

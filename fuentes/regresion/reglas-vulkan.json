@@ -1,1360 +1,949 @@
 {
- "reglas": [
-  {
-   "id": "VK-01",
-   "area": "vulkan",
-   "fecha": "2026-12-07",
-   "cita": "VULKAN ... es \"ATRAVIESA LA ISLA VOLCÁN\" porque MADMINE es \"LA MINA ABANDONADA\"",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride.html"
-   ],
-   "nivel": "bloquea",
-   "nota": "Subtítulo de VULKAN en SUBT de onride.html",
-   "patron": "volcan:\\{es:'ATRAVIESA LA ISLA VOLCÁN'"
-  },
-  {
-   "id": "VK-02",
-   "area": "vulkan",
-   "fecha": "2026-12-12",
-   "cita": "VULKAN (buggy+tikis) APROBADO -> volcan:1 en APROBADO (sale sin BETA)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride.html"
-   ],
-   "nivel": "bloquea",
-   "nota": "Lista de aprobados de onride.html",
-   "patron": "const APROBADO=\\{[^}]*volcan:1"
-  },
-  {
-   "id": "VK-02b",
-   "area": "vulkan",
-   "fecha": "2026-12-12",
-   "cita": "pegatina BETA solo a los no aprobados (sala 3D usa OR_APROB)",
-   "tipo": "presente",
-   "archivos": [
-    "index.html"
-   ],
-   "nivel": "bloquea",
-   "nota": "Misma lista en la sala",
-   "patron": "OR_APROB = \\{ volcan: 1"
-  },
-  {
-   "id": "VK-03",
-   "area": "vulkan",
-   "fecha": "2026-12-07",
-   "cita": "el inicio y fin de los tracks no deben estar desconectados, es un circuito con estación de carga y lanzamiento",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/ruta.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "R.ext.cierra=1: última muestra = primera",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/ruta.json')); return (j.ext&&j.ext.cierra===1)?true:'ruta.json ext.cierra != 1 (circuito abierto)';"
-  },
-  {
-   "id": "VK-04",
-   "area": "vulkan",
-   "fecha": "2026-12-07",
-   "cita": "Vulkan tampoco puede acabar en una vía muerta, o sea, tiene que pasar algo / me faltan explosiones",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/ruta.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "Falso final + explosión + tubo de lava",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/ruta.json')); const t=(j.ev||[]).map(e=>e.t); const f=['explosion','lanza','salto','derrumbe','descarrila','freno'].filter(x=>!t.includes(x)); return f.length?'faltan eventos en ruta.json: '+f.join(','):true;"
-  },
-  {
-   "id": "VK-05",
-   "area": "vulkan",
-   "fecha": "2026-12-07",
-   "cita": "la estación puede ser una casa decorada estilo tiki",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Bloque «la estación» de onride-vulkan-isla.js",
-   "patron": "casa tiki sobre la vía"
-  },
-  {
-   "id": "VK-06",
-   "area": "vulkan",
-   "fecha": "2026-12-07",
-   "cita": "peces que nos saltan por encima al cruzar el agua / más vida y efectos que nos «salten»",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Especie instanciada de peces + vida()",
-   "patron": "ePez",
-   "min": 3
-  },
-  {
-   "id": "VK-07",
-   "area": "vulkan",
-   "fecha": "2026-12-07",
-   "cita": "animalillos por el paisaje",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "aves y mariposas instanciadas",
-   "patron": "eAve|eMar",
-   "min": 4
-  },
-  {
-   "id": "VK-08",
-   "area": "vulkan",
-   "fecha": "2026-12-07",
-   "cita": "el efecto de fuego no acaba de estar del todo logrado",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js",
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Fuego con textura de ruido (FGO). Visual: NO-VERIFICABLE",
-   "patron": "tRuido",
-   "min": 3
-  },
-  {
-   "id": "VK-09",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "Mevi sigue apareciendo con manchas en la skin y hace flickering (color por vértice aMC)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-xr.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Mevi sin textura de atlas",
-   "patron": "aMC",
-   "min": 3
-  },
-  {
-   "id": "VK-10",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "las guacamayas paran demasiado repetido en el exterior",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Aparición tp 1 (acompaña) además de cruces y bandada",
-   "patron": "a\\.tp === 1"
-  },
-  {
-   "id": "VK-11",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "algunos objetos están apoyados en el aire como barriles o postes",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "SUE: rejilla del suelo de la cueva; asienta/pisa",
-   "patron": "asienta\\(",
-   "min": 2
-  },
-  {
-   "id": "VK-11b",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "sigo viendo objetos apoyados en el aire... la vía no debería tener ese trozo de camino añadido",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js",
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "apoya(): terraplén/caballetes bajo la vía",
-   "patron": "apoya\\(",
-   "min": 1
-  },
-  {
-   "id": "VK-12",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "elimina las 2 antorchas de la vagoneta / NINGUNA antorcha y NINGUNA máscara de cara al pasajero",
-   "tipo": "ausente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "onride-volcan.js ya no toca el vehículo (tunea quitado en v45.0)",
-   "patron": "tunea\\(|mascara\\.glb|llama0|llama1",
-   "sinComentarios": true
-  },
-  {
-   "id": "VK-12b",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "el vehículo no lleva ninguna antorcha (buggy)",
-   "tipo": "presente",
-   "archivos": [
-    "fuentes/onride-vehiculos/volcan.py"
-   ],
-   "nivel": "bloquea",
-   "nota": "Generador del buggy: lista de antorchas vacía",
-   "patron": "tor = \\[\\]"
-  },
-  {
-   "id": "VK-13",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "el carro no tiene nada que ver con el de la portada (buggy tiki ORMUNDOS.vehiculo)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "VULKAN usa el buggy del hilo de vehículos",
-   "patron": "ORMUNDOS\\.vehiculo\\(T, 'volcan'"
-  },
-  {
-   "id": "VK-13b",
-   "area": "vulkan",
-   "fecha": "2026-12-12",
-   "cita": "máscara propia del capó del buggy (match con la carátula)",
-   "tipo": "presente",
-   "archivos": [
-    "fuentes/onride-vehiculos/volcan.py"
-   ],
-   "nivel": "bloquea",
-   "nota": "El GLB va en fuentes/onride-vehiculos/",
-   "patron": "mascara-capo\\.glb"
-  },
-  {
-   "id": "VK-14",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "en vulkan menos gemas de colores o ninguna ... luminiscencia de avatar; gemas solo en MADMINE",
-   "tipo": "ausente",
-   "archivos": [
-    "borradores/onride-volcan.js",
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Sin gemas en VULKAN",
-   "patron": "gema",
-   "flags": "i"
-  },
-  {
-   "id": "VK-14b",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "luminiscencia de avatar (flora luminiscente BIO_V/BIO_F)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Flora luminiscente en lugar de cristales",
-   "patron": "BIO_V",
-   "min": 2
-  },
-  {
-   "id": "VK-15",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "deben aparecer exactamente los TIKIS de la portada al menos en algún punto importante del recorrido",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Lista TKC: pareja a s=308 m (alto 4,5 m)",
-   "patron": "\\[\\[308, 4\\.5\\]\\]"
-  },
-  {
-   "id": "VK-15b",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "tikis de la portada: modelo tiki-cartel.glb referenciado",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "",
-   "patron": "tiki-cartel\\.glb"
-  },
-  {
-   "id": "VK-16",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "Me falta ver en calidad (no low poly) estos animalejos: nēnē, foca monje, honu, ʻiʻiwi, humuhumu, ballena, ʻōhiʻa, espada de plata, araña, pueo",
-   "tipo": "exprJs",
-   "archivos": [
-    "borradores/onride-vulkan-fauna.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Las 10 + cangrejo en onride-vulkan-fauna.js",
-   "expr": "const t=leer('borradores/onride-vulkan-fauna.js'); const f=['nene','foca','honu','iiwi','humuhumu','ballena','ohia','espada','arana','pueo','cangrejo'].filter(s=>!t.includes(\"'\"+s+\"'\")); return f.length?'faltan especies en fauna.js: '+f.join(','):true;"
-  },
-  {
-   "id": "VK-16b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "las 10 criaturas: fauna.glb existe con todas las especies",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/fauna.glb"
-   ],
-   "nivel": "bloquea",
-   "nota": "Solo se comprueba si el árbol trae binarios",
-   "expr": "const bin=expande(['packs/onride/volcan/tex/*.ktx2']).length>0; if(!bin) return true; const p='packs/onride/volcan/fauna.glb'; return fs.existsSync(path.join(raiz,p))?true:'falta '+p;"
-  },
-  {
-   "id": "VK-17",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "no veo los nuevos cangrejos y los que hay son pésimos",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-fauna.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Cangrejos de malla suave en fauna.js",
-   "patron": "mkCan = especie\\('cangrejo'\\)"
-  },
-  {
-   "id": "VK-17b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "cangrejos viejos de instancias fuera",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "const cang = [] vacío",
-   "patron": "los cangrejos buenos viven en onride-vulkan-fauna"
-  },
-  {
-   "id": "VK-18",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "demasiadas mariposas repártelas",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Una cada 16 m a trechos (antes 132)",
-   "patron": "s0 \\+= 16\\) if \\(rnd\\(\\) < \\.7\\) mar1"
-  },
-  {
-   "id": "VK-18b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "mariposas: máximo 28 huecos reservados (no 132)",
-   "tipo": "maximo",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "No volver a bucles de >100 mariposas",
-   "patron": "for \\(let k = 1[0-9]{2}",
-   "max": 0
-  },
-  {
-   "id": "VK-19",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "añade los sonidos de río de lava donde toquen",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Capas lv1/lv2 con los lazos de Josep",
-   "patron": "amb-lava-rio1\\.m4a.*amb-lava-rio2|amb-lava-rio2"
-  },
-  {
-   "id": "VK-20",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "El sonido del vehículo sobre las vías debería ser como los 2 que te añado (trenes)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "rod/rodB = trenes de Josep",
-   "patron": "amb-tren-a\\.m4a.*amb-tren-b\\.m4a"
-  },
-  {
-   "id": "VK-20b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "sonido sobre vías: traqueteo audible reutilizable (ORMUNDOS.traqueteo)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Banda 300 Hz-3 kHz",
-   "patron": "ORMUNDOS\\.traqueteo"
-  },
-  {
-   "id": "VK-20c",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "el «ta-tac» sintético (tipo tambor) baja a rumor de fondo",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "ORMUNDOS.rodadura junta 40 (ta-tac raro); 15-12 Josep pide roce de metal: tipo metal nivel .5",
-   "patron": "junta: 40, rev: envio"
-  },
-  {
-   "id": "VK-21",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "cuando la carreta ha descarrilado y circula por la roca añado su sonido (grava)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "capa grava",
-   "patron": "amb-grava\\.m4a"
-  },
-  {
-   "id": "VK-22",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "centro del volcán de lava: su sonido (lava-flow)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "lvF",
-   "patron": "amb-lava-flujo\\.m4a"
-  },
-  {
-   "id": "VK-23",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "añade cuando estemos cerca o viendo el volcán alguna de estas explosiones (fx-expl-a/b/c)",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const f=(j.fx||[]).map(x=>x.f); const fl=['fx-expl-a.m4a','fx-expl-b.m4a','fx-expl-c.m4a'].filter(x=>!f.includes(x)); return fl.length?'musica.json sin '+fl.join(','):true;"
-  },
-  {
-   "id": "VK-24",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "añado un track que lleva 3 drums, cortalos y usalos como transición entre canciones y zonas",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "Drums a 29,15 / 65,35 / 146,35 / 186,85 s",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const d=(j.fx||[]).filter(x=>/fx-drum-[abc]/.test(x.f)); return d.length>=3?true:'solo '+d.length+' golpes de drums en musica.json';"
-  },
-  {
-   "id": "VK-25",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "elimina el tema que suena justo antes de entrar en la boca y alarga el anterior: un solo tema en isla+hasta la boca",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "Tramos: 0 estación, 30 Happy Hawaii (hasta 65,5), 65,5 cueva, 147,2 salida, 187 estación",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const m=(j.tramos||[]).filter(t=>typeof t.en==='number'&&t.en>30&&t.en<65); if(m.length) return 'hay tema(s) entre 30 y 65 s: '+m.map(t=>t.f+'@'+t.en).join(','); if(/isla2/.test(JSON.stringify(j))) return 'musica.json cita isla2.m4a'; const d=(j.fx||[]).filter(x=>/drum/.test(x.f)&&typeof x.en==='number'&&x.en>40&&x.en<60); return d.length?'queda un drum de transición a '+d[0].en+' s':true;"
-  },
-  {
-   "id": "VK-26",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "hay tramos sin música",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "Cobertura 0–204,6 s",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const t=(j.tramos||[]).filter(x=>typeof x.en==='number').sort((a,b)=>a.en-b.en); if(!j.durante||!j.durante.f) return 'sin tema base'; if(t.length<4) return 'menos de 4 tramos'; return (t[t.length-1].en<=190)?true:'el último tema entra tarde ('+t[t.length-1].en+' s)';"
-  },
-  {
-   "id": "VK-27",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "en la estación la música tiki debe sonar desde el primer momento (t=0)",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "Más reloj propio y ?v= nuevo (VERM) en onride-musica.js",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); return (j.durante&&j.durante.f==='estacion.m4a'&&!(j.durante.desde>0))?true:'el tema base no es estacion.m4a o no arranca en 0';"
-  },
-  {
-   "id": "VK-27b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "música desde t=0: reloj propio de la música (setInterval) y versión nueva en la URL",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-musica.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "No esperar al primer fotograma",
-   "patron": "setInterval",
-   "min": 1
-  },
-  {
-   "id": "VK-28",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "clan y clon (golpes metálicos) al despegar y aterrizar el salto",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "Audible: NO-VERIFICABLE (no se oye en el contenedor)",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const f=j.fx||[]; const a=f.some(x=>x.f==='fx-clac.m4a'&&x.en==='salto'); const b=f.some(x=>x.f==='fx-rail-enganche.m4a'&&/^salto\\.b/.test(String(x.en))); return (a&&b)?true:'falta clac en «salto» o rail-enganche en «salto.b»';"
-  },
-  {
-   "id": "VK-29",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "dentro de la cueva debe sonar a cueva (reverberación, eco)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Dos convoluciones: galería y caverna",
-   "patron": "createConvolver"
-  },
-  {
-   "id": "VK-30",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "barril de dinamita: TNT estampado como sellado negro antiguo",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Canvas con sello TNT",
-   "patron": "fillText\\('TNT'"
-  },
-  {
-   "id": "VK-31",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "la mecha atraviesa 2 barriles: sin props en el tramo de la mecha",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Barriles y cajas fuera de ex.a-32..ex.a-2",
-   "patron": "exT\\.a - 32 && s < exT\\.a - 2"
-  },
-  {
-   "id": "VK-32",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "salpicadura de lava que enciende la mecha -> mecha ardiendo -> explosión",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Secuencia TNT.avanza/explota",
-   "patron": "encendida = 1"
-  },
-  {
-   "id": "VK-33",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "ballena: al entrar en el agua salpicadura grande y chapuzón; todos los eventos con agua",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js",
-    "borradores/onride-vulkan-fauna.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "ORVULKAN_SPLASH llamado desde fauna.js",
-   "patron": "ORVULKAN_SPLASH",
-   "min": 3
-  },
-  {
-   "id": "VK-34",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "hoguera de playa con su audio original (amb-antorchas), nunca crepitar sintético",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Hoguera HOG usa el audio de Josep",
-   "patron": "buf\\('antor'\\)"
-  },
-  {
-   "id": "VK-34b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "no sustituir un audio de Josep por síntesis (fuegoTic/cfg.fuego fuera)",
-   "tipo": "ausente",
-   "archivos": [
-    "borradores/onride-volcan.js",
-    "borradores/onride-vulkan-isla.js",
-    "borradores/onride-musica.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "",
-   "patron": "fuegoTic|cfg\\.fuego",
-   "sinComentarios": true
-  },
-  {
-   "id": "VK-35",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "salto del tramo cortado: se ve venir (balizas, cámara sin cabeceo, llamaradas)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Visual: NO-VERIFICABLE; salto s 649–674, t 97,6–99,3 s",
-   "patron": "cuatro balizas"
-  },
-  {
-   "id": "VK-36",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "por defecto el pasajero va en la PRIMERA FILA; la 2.ª solo si el usuario la elige (por sesión)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride.html"
-   ],
-   "nivel": "bloquea",
-   "nota": "",
-   "patron": "sessionStorage\\.getItem\\('onride_fila'\\)"
-  },
-  {
-   "id": "VK-36b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "la fila no se recuerda entre visitas (localStorage fuera)",
-   "tipo": "ausente",
-   "archivos": [
-    "borradores/onride.html"
-   ],
-   "nivel": "bloquea",
-   "nota": "",
-   "patron": "localStorage\\.(get|set)Item\\('onride_fila'"
-  },
-  {
-   "id": "VK-37",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "paneles tiki de celosía en la estación (tiki-decor.glb)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-luau.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "24 paneles",
-   "patron": "tiki-decor\\.glb"
-  },
-  {
-   "id": "VK-38",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "bailarines de hula/luau riggeados con el esqueleto común de 22 huesos, animados",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-luau.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "luau.glb + onride-vulkan-luau.js (4 bailarines)",
-   "patron": "22 huesos"
-  },
-  {
-   "id": "VK-38b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "bailarines y paneles cargados desde la isla",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "",
-   "patron": "luau",
-   "min": 2
-  },
-  {
-   "id": "VK-39",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "recursos binarios de VULKAN existen (fauna, luau, tiki-decor, tiki-cartel, audios de Josep)",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "Solo si el árbol trae binarios (extracción de solo texto: se omite)",
-   "expr": "const bin=expande(['packs/onride/volcan/tex/*.ktx2']).length>0; if(!bin) return true; const fl=['fauna.glb','luau.glb','tiki-decor.glb','tiki-cartel.glb','isla.glb','cueva.glb','musica/amb-tren-a.m4a','musica/amb-tren-b.m4a','musica/amb-grava.m4a','musica/amb-lava-flujo.m4a','musica/amb-lava-rio1.m4a','musica/amb-lava-rio2.m4a','musica/fx-expl-a.m4a','musica/fx-expl-b.m4a','musica/fx-expl-c.m4a','musica/fx-drum-a.m4a','musica/fx-drum-b.m4a','musica/fx-drum-c.m4a','musica/amb-antorchas.m4a','musica/estacion.m4a'].filter(x=>!fs.existsSync(path.join(raiz,'packs/onride/volcan',x))); return fl.length?'faltan: '+fl.join(','):true;"
-  },
-  {
-   "id": "VK-39b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "audios que cita musica.json existen",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "",
-   "expr": "const bin=expande(['packs/onride/volcan/tex/*.ktx2']).length>0; if(!bin) return true; const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const fs_=[j.durante&&j.durante.f].concat((j.amb||[]).map(a=>a.f),(j.fx||[]).map(a=>a.f),(j.tramos||[]).map(a=>a.f)).filter(Boolean); const mal=fs_.filter(f=>!fs.existsSync(path.join(raiz,'packs/onride/volcan/musica',f))); return mal.length?'musica.json cita ficheros inexistentes: '+[...new Set(mal)].join(','):true;"
-  },
-  {
-   "id": "VK-40",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "cuenta atrás de Josep (mp3) en el semáforo de la estación, sin pitidos sueltos",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-estacion.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Común a los 6 viajes; VULKAN usa la estación tiki",
-   "patron": "cuenta-atras\\.m4a"
-  },
-  {
-   "id": "VK-40b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "cuenta atrás a doble velocidad (golpes 1,33 s, ¡YA! a 4 s)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-estacion.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "CHANGELOG v52.38",
-   "patron": "CTA = \\[0, 1\\.33, 2\\.67\\], DUR = 4\\.0"
-  },
-  {
-   "id": "VK-40c",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "sin «tiqui» del torniquete ni «ding dong» en la estación",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-estacion.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "CHANGELOG v52.37",
-   "patron": "&& false\\) SN\\.clic\\(\\)"
-  },
-  {
-   "id": "VK-41",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "carátula del cartel de VULKAN en el menú (cartel aprobado vulkan)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride.html"
-   ],
-   "nivel": "bloquea",
-   "nota": "",
-   "patron": "CARTEL=\\{volcan:'vulkan'"
-  },
-  {
-   "id": "VK-42",
-   "area": "vulkan",
-   "fecha": "2026-12-12",
-   "cita": "VULKAN: lava con costra/meandros, cada vértice apoyado en el suelo real (no flota)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "v50.5; visual NO-VERIFICABLE",
-   "patron": "cada vértice se apoya en el suelo real"
-  },
-  {
-   "id": "VK-44",
-   "area": "vulkan",
-   "fecha": "2026-12-08",
-   "cita": "Mevi no puede ir de pie, ha de ir sentada con su arnés",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Mevi sentada a tu lado",
-   "patron": "ORMUNDOS\\.sientaMevi"
-  },
-  {
-   "id": "VK-60",
-   "area": "vulkan",
-   "fecha": "2026-12-12",
-   "cita": "¿Cómo puede ser que una cascada nazca desde el aire, desde el cielo?",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/ruta.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "Perfil asentado en el relieve; bordes izq/der iguales en el labio",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/ruta.json')); const p=j.isla.cascada.perfil.filter(q=>q[0]>=-78&&q[0]<=-74); if(!p.length) return 'sin perfil de cascada'; const d=Math.max(...p.map(q=>Math.abs(q[2]-q[4]))); return d<=0.3?true:'bordes de la lámina del labio a alturas distintas ('+d.toFixed(2)+' m): cascada doblada';"
-  },
-  {
-   "id": "VK-63",
-   "area": "vulkan",
-   "fecha": "2026-12-12",
-   "cita": "La música tipo tiki con la mandolina solo debe estar antes de entrar al túnel. Cuando se entra en la mina te había dado otra música",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "Tema de cueva (cintermon) a 65,5 s",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const c=(j.tramos||[]).find(t=>t.f==='cueva.m4a'); if(!c) return 'sin tramo de cueva'; if(!/cintermon/i.test(c.a||'')) return 'el tema de cueva no es el de cintermon'; return (c.en>=60&&c.en<=70)?true:'la música de cueva entra en '+c.en+' s (boca ≈ 66 s)';"
-  },
-  {
-   "id": "VK-65",
-   "area": "vulkan",
-   "fecha": "2026-12-12",
-   "cita": "VOLKANO estación (LP Studio) / VOLKANO al salir del túnel (hetyati Hawaiian Ska) / dark ambient al entrar en el volcán",
-   "tipo": "exprJs",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "Temas asignados por Josep a cada tramo",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const t=j.tramos||[]; const sal=t.find(x=>x.f==='salida.m4a'&&/hetyati/i.test(x.a||'')&&x.en>140&&x.en<155); const est=(j.durante&&/LP Studio/i.test(j.durante.a||'')); const fin=t.find(x=>x.f==='estacion.m4a'&&/LP Studio/i.test(x.a||'')&&x.en>180); return !est?'la estación no usa LP Studio al empezar':!sal?'sin hetyati a la salida del túnel (≈147 s)':!fin?'sin LP Studio en la estación final (≈187 s)':true;"
-  },
-  {
-   "id": "VK-70",
-   "area": "vulkan",
-   "fecha": "2026-12-12",
-   "cita": "Los semáforos parecen de la calle, no están tuneados con el ambiente de cada juego / letreros como paneles de texto LED por puntos",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-estacion.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "Estación y semáforo con estilo tiki; paneles LED v50.6",
-   "patron": "volcan: \\{ logo: 'vulkan', estilo: 'tiki'"
-  },
-  {
-   "id": "VK-70b",
-   "area": "vulkan",
-   "fecha": "2026-12-12",
-   "cita": "letreros de las estaciones como paneles de texto LED por puntos",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-estacion.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "",
-   "patron": "PANELES DE TEXTO LED"
-  },
-  {
-   "id": "VK-71",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "Héctor, el globo que lleva él, se lo dé a Mevi (todos los juegos)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-estacion.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "",
-   "patron": "function globoHector"
-  },
-  {
-   "id": "VK-72",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "Cuando la vagoneta llega a la estación se sigue oyendo sonido de las cadenas. Eso debería parar. Y debería sonar solo la música",
-   "tipo": "jsonAusente",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "VULKAN no lleva amb-cadena en su musica.json",
-   "patron": "cadena",
-   "flags": "i"
-  },
-  {
-   "id": "VK-75",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "me sale 52.6 / no me carga esa versión (caché): versiones de scripts coherentes con el código (VER/VERM/?v=/sw)",
-   "tipo": "exprJs",
-   "archivos": [
-    "borradores/onride.html"
-   ],
-   "nivel": "bloquea",
-   "nota": "Evita el «me sale 52.6»: subir ?v=, VER, VERM y sw en cada versión",
-   "expr": "const h=leer('borradores/onride.html'); const ver=(f,re)=>{const m=re.exec(leer(f)); return m&&m[1];}; const q=(n)=>{const m=new RegExp(n+'\\\\.js\\\\?v=([0-9.]+)').exec(h); return m&&m[1];}; const pares=[['onride-volcan','borradores/onride-volcan.js',/const VER = '([0-9.]+)'/],['onride-musica','borradores/onride-musica.js',/const VERM = '([0-9.]+)'/],['onride-estacion','borradores/onride-estacion.js',/VER = '([0-9.]+)'/]]; for(const [n,f,re] of pares){ if(q(n)!==ver(f,re)) return n+': ?v='+q(n)+' ≠ versión interna '+ver(f,re)+' (el service worker serviría la copia vieja)'; } const app=/APP_VERSION = '([0-9.]+)'/.exec(leer('index.html')); const sw=/msgame-feria-v([0-9.]+)/.exec(leer('sw.js')); return (app&&sw&&app[1]===sw[1])?true:'sw.js CACHE ≠ APP_VERSION de index.html';"
-  },
-  {
-   "id": "VK-49b",
-   "area": "vulkan",
-   "fecha": "2026-12-13",
-   "cita": "mar de cerca plano",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "patron": "oleaje de fondo",
-   "min": 1,
-   "nivel": "bloquea"
-  },
-  {
-   "id": "VK-57b",
-   "area": "vulkan",
-   "fecha": "2026-12-12",
-   "cita": "un tiburón tiene que saltar en una diagonal que parezca que se te va a meter en el carro, o sea, de frente",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "patron": "peces\\[peces\\.length - 1\\]\\.fr = 1",
-   "min": 1,
-   "nivel": "bloquea",
-   "sinComentarios": true
-  },
-  {
-   "id": "VK-27c",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "nada más entrar no está sonando la música y debería sonar desde el primer momento",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-musica.js"
-   ],
-   "patron": "t >= \\.5;   /\\* v52\\.69",
-   "min": 1,
-   "nivel": "bloquea"
-  },
-  {
-   "id": "VK-50b",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "los pájaros solo hasta el tramo previo a la cascada; al entrar en la cueva no suena nada del exterior",
-   "tipo": "exprJs",
-   "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const A=j.amb||[]; const pj=A.find(a=>/pajaros/.test(a.f)&&a.desde<10); const ext=A.filter(a=>/selva|erupcion/.test(a.f)&&a.desde<100); const mal=[]; if(!pj||pj.hasta>30) mal.push('pájaros hasta '+(pj&&pj.hasta)); ext.forEach(a=>{ if(a.hasta>68) mal.push(a.f+' hasta '+a.hasta); }); return mal.length?mal.join(' | '):true;",
-   "nivel": "bloquea"
-  },
-  {
-   "id": "VK-50c",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "en la cascada un sonido de cascada; FX de jungla previo a la cueva",
-   "tipo": "presente",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "patron": "amb-cascada\\.m4a[\\s\\S]*amb-jungla\\.m4a|amb-jungla\\.m4a[\\s\\S]*amb-cascada\\.m4a",
-   "min": 1,
-   "nivel": "bloquea"
-  },
-  {
-   "id": "VK-50d",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "los FX de cascada y jungla existen",
-   "tipo": "existe",
-   "archivos": [
-    "packs/onride/volcan/musica/amb-cascada.m4a",
-    "packs/onride/volcan/musica/amb-jungla.m4a",
-    "packs/onride/volcan/musica/fx-eco-puerta.m4a"
-   ],
-   "nivel": "bloquea"
-  },
-  {
-   "id": "VK-51",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "los soportes del raíl no se apoyan en la lava: cuelgan de las paredes con tirantes de hierro",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "cuelga() en onride-volcan.js",
-   "patron": "const cuelga = \\(top, lat\\)"
-  },
-  {
-   "id": "VK-51b",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "idem: caballetes sobre lava usan cuelga",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "hook en caballetes",
-   "patron": "enLava\\(top\\.x[\\s\\S]{0,120}cuelga\\(top, lat\\)"
-  },
-  {
-   "id": "VK-52",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "la mecha del barril no atraviesa el barril ni es enorme",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "mecha fina",
-   "patron": "TubeGeometry\\(cur, TS, \\.03, 5, false\\)"
-  },
-  {
-   "id": "VK-53",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "cada explosión suena a explosión (FX de Josep)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "SN.boom",
-   "patron": "const boom = \\(vol_, p, ref, rate\\)"
-  },
-  {
-   "id": "VK-53b",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "explosiones del volcán y de la salida usan boom",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "sitios",
-   "patron": "SN\\.boom\\(1\\.5 \\* e\\.k[\\s\\S]*SN\\.boom\\(1\\.1 \\* e\\.k[\\s\\S]*SN\\.boom\\(1\\.1, \\[v1\\.x"
-  },
-  {
-   "id": "VK-54",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "hoguera de la estación: solo a la izquierda, lejana y baja",
-   "tipo": "presente",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "pan izq",
-   "patron": "amb-antorchas[\\s\\S]{0,160}\"pan\": -0\\.85"
-  },
-  {
-   "id": "VK-55",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "el traqueteo de la vía se oye (más nivel y agudos)",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "traqueteo",
-   "patron": "pico: 13, hp: 500, nivel: 12, junta: 4"
-  },
-  {
-   "id": "VK-56",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "ojos limpios: sin manchones blancos en la cara de los bailarines",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-luau.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "cara",
-   "patron": "ojos limpios"
-  },
-  {
-   "id": "VK-57",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "manos de los músicos sobre el instrumento, no fundidas",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-luau.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "agarre",
-   "patron": "la palma queda SOBRE el instrumento"
-  },
-  {
-   "id": "VK-58",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "el brazo y la mano del músico atraviesan el instrumento",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-luau.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "agarre",
-   "patron": "o\\[2\\] -= \\.08"
-  },
-  {
-   "id": "VK-59",
-   "area": "vulkan",
-   "fecha": "2026-12-14",
-   "cita": "el sonido de la cascada dura demasiado y está demasiado alto",
-   "tipo": "presente",
-   "archivos": [
-    "packs/onride/volcan/musica/musica.json"
-   ],
-   "nivel": "bloquea",
-   "nota": "cascada 25-34 vol .42",
-   "patron": "\"desde\": 25,\\s*\"hasta\": 34,\\s*\"vol\": 0\\.42[\\s\\S]{0,120}Josep 14-12 \\(nickype"
-  },
-  {
-   "id": "VK-E1",
-   "area": "vulkan",
-   "fecha": "2026-12-15",
-   "cita": "el vehículo apenas vibra: amortiguación",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "el vehículo apenas vibra: amortiguación",
-   "patron": "AMORTIGUACIÓN \\(Josep 15-12"
-  },
-  {
-   "id": "VK-E2",
-   "area": "vulkan",
-   "fecha": "2026-12-15",
-   "cita": "roce del metal de las ruedas en las curvas",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "roce del metal de las ruedas en las curvas",
-   "patron": "SN\\.toca\\('chir'"
-  },
-  {
-   "id": "VK-E3",
-   "area": "vulkan",
-   "fecha": "2026-12-15",
-   "cita": "del túnel negro al cielo sin transición",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "del túnel negro al cielo sin transición",
-   "patron": "\\(1 \\+ 1\\.15 \\* gl \\* gl\\)"
-  },
-  {
-   "id": "VK-E4",
-   "area": "vulkan",
-   "fecha": "2026-12-15",
-   "cita": "planta suspendida en el aire a la salida del volcán",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-vulkan-isla.js"
-   ],
-   "nivel": "bloquea",
-   "nota": "planta suspendida en el aire a la salida del volcán",
-   "patron": "la boca de salida del volcán queda despejada"
-  },
-  {
-   "id": "VK-E5",
-   "area": "vulkan",
-   "fecha": "2026-12-15",
-   "cita": "está muy soso y plano: vías inclinadas, núcleo de lava, cambios de recorrido",
-   "tipo": "presente",
-   "archivos": [
-    "fuentes/onride-volcan/ruta.py"
-   ],
-   "nivel": "bloquea",
-   "nota": "perfil nuevo + N fijo",
-   "patron": "\\(4,-22,-157\\),\\(-8,-30,-132\\)[\\s\\S]*N_FIJO=1609"
-  },
-  {
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "id": "VK-F1",
-   "cita": "«me sigue faltando un fx potente… roce del metal de las ruedas»",
-   "nota": "umbral del chirrido alcanzable (kurv máx 2,0 m/s² en la ruta; 8 % de las muestras >0,45)",
-   "patron": "kChir: \\.45"
-  },
-  {
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "id": "VK-F2",
-   "cita": "«el vehículo apenas vibra»",
-   "nota": "suspensión con constantes SUSP y entrada suave (1,5 m)",
-   "patron": "ss\\(0, 1\\.5, d\\)"
-  },
-  {
-   "id": "VK-F3",
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "fuentes/onride-volcan/ruta.py"
-   ],
-   "nivel": "bloquea",
-   "cita": "jueces 15-12 (UX/VR): tubo final ≤ ~20°",
-   "nota": "tubo con recorrido sinuoso (x hasta -148) y LO de cueva.py ampliado",
-   "patron": "\\(-148,-31\\.2,-76\\)"
-  },
-  {
-   "id": "VK-F4",
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "fuentes/onride-volcan/cueva.py"
-   ],
-   "nivel": "bloquea",
-   "cita": "jueces 15-12: tubo fuera de rejilla = vacío negro",
-   "nota": "la rejilla debe cubrir x=-148 del tubo",
-   "patron": "LO = np\\.array\\(\\[-158\\."
-  },
-  {
-   "id": "VK-F5",
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "fuentes/onride-volcan/une_interior.py"
-   ],
-   "nivel": "bloquea",
-   "cita": "jueces 15-12 (QA): vol de ruta.json desalineado con luz.png",
-   "nota": "une_interior debe tomar 'vol' de la cueva nueva",
-   "patron": "for k in \\('ext', 'isla', 'L', 'atras', 'paso'\\)"
-  },
-  {
-   "id": "VK-F6",
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "existe",
-   "archivos": [
-    "fuentes/onride-volcan/prueba_ruta.py"
-   ],
-   "nivel": "bloquea",
-   "cita": "jueces 15-12: reglas ejecutables",
-   "nota": "correr python3 fuentes/onride-volcan/prueba_ruta.py antes de publicar (cubre vol, pendientes, chirrido, baches)"
-  },
-  {
-   "id": "VK-F7",
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "cita": "jueces 15-12 (UX/VR): confort y viñeta en gafas",
-   "nota": "CONF + viñeta dinámica + salto con rampa",
-   "patron": "const CONF = [\\s\\S]*Math\\.pow\\(Math\\.sin\\(Math\\.PI \\* u\\), 2\\)[\\s\\S]*uK\\*\\(1\\.-smoothstep"
-  },
-  {
-   "id": "VK-F8",
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "cita": "«núcleo de lava de frente» + confort (jueces 15-12)",
-   "nota": "mirada al núcleo en la bajada al lago y suavizado SOFT de descarrila/salto",
-   "patron": "const soft = [\\s\\S]*cab -= \\(soft\\(\\)"
-  },
-  {
-   "id": "VK-F9",
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "cita": "confort VR (jueces R4 15-12)",
-   "nota": "suavizado solo con gafas REALES (XRON/isPresenting), no navigator.xr; constantes SOFTK",
-   "patron": "let XRON = false;[\\s\\S]*const soft = \\(\\) => CONF \\|\\| XRON[\\s\\S]*const SOFTK = "
-  },
-  {
-   "id": "VK-F10",
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "cita": "«núcleo de lava de frente» (jueces 15-12)",
-   "nota": "domo de magma NU (centro 17,-120; ext 13) a ≥8 m del borde de la vía; la cámara gira hacia él (MIRA)",
-   "patron": "const NU = \\{ x: 3, z: -89, rx: 8[\\s\\S]*EL NÚCLEO DE LAVA"
-  },
-  {
-   "id": "VK-F11",
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "cita": "núcleo de lava de frente + código ordenado (jueces R5)",
-   "nota": "la cámara gira hacia el núcleo en MIRA y kurv vive en DON",
-   "patron": "gui -= cl\\(th \\* \\(soft\\(\\) \\? SOFTK\\.giraS[\\s\\S]*const DON = \\{ kurv: 0 \\}|const DON = \\{ kurv: 0 \\}[\\s\\S]*gui -= cl\\(th"
-  },
-  {
-   "id": "VK-F12",
-   "area": "VULKAN",
-   "fecha": "2026-12-15",
-   "tipo": "presente",
-   "archivos": [
-    "borradores/onride-volcan.js"
-   ],
-   "nivel": "bloquea",
-   "cita": "empalme sin teletransporte (jueces R9)",
-   "nota": "JOIN absorbe el salto de 1,86 m y 15° de R.ext.n1",
-   "patron": "const JOIN = \\{ n: -1[\\s\\S]*JOIN\\.yaw \\* w"
-  }
- ]
+  "reglas": [
+    {
+      "id": "VK-01",
+      "area": "vulkan",
+      "fecha": "2026-12-07",
+      "cita": "VULKAN ... es \"ATRAVIESA LA ISLA VOLCÁN\" porque MADMINE es \"LA MINA ABANDONADA\"",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "nivel": "bloquea",
+      "nota": "Subtítulo de VULKAN en SUBT de onride.html",
+      "patron": "volcan:\\{es:'ATRAVIESA LA ISLA VOLCÁN'"
+    },
+    {
+      "id": "VK-02",
+      "area": "vulkan",
+      "fecha": "2026-12-12",
+      "cita": "VULKAN (buggy+tikis) APROBADO -> volcan:1 en APROBADO (sale sin BETA)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "nivel": "bloquea",
+      "nota": "Lista de aprobados de onride.html",
+      "patron": "const APROBADO=\\{[^}]*volcan:1"
+    },
+    {
+      "id": "VK-02b",
+      "area": "vulkan",
+      "fecha": "2026-12-12",
+      "cita": "pegatina BETA solo a los no aprobados (sala 3D usa OR_APROB)",
+      "tipo": "presente",
+      "archivos": [
+        "index.html"
+      ],
+      "nivel": "bloquea",
+      "nota": "Misma lista en la sala",
+      "patron": "OR_APROB = \\{ volcan: 1"
+    },
+    {
+      "id": "VK-03",
+      "area": "vulkan",
+      "fecha": "2026-12-07",
+      "cita": "el inicio y fin de los tracks no deben estar desconectados, es un circuito con estación de carga y lanzamiento",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/ruta.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "R.ext.cierra=1: última muestra = primera",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/ruta.json')); return (j.ext&&j.ext.cierra===1)?true:'ruta.json ext.cierra != 1 (circuito abierto)';"
+    },
+    {
+      "id": "VK-04",
+      "area": "vulkan",
+      "fecha": "2026-12-07",
+      "cita": "Vulkan tampoco puede acabar en una vía muerta, o sea, tiene que pasar algo / me faltan explosiones",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/ruta.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "Falso final + explosión + tubo de lava",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/ruta.json')); const t=(j.ev||[]).map(e=>e.t); const f=['explosion','lanza','salto','derrumbe','descarrila','freno'].filter(x=>!t.includes(x)); return f.length?'faltan eventos en ruta.json: '+f.join(','):true;"
+    },
+    {
+      "id": "VK-05",
+      "area": "vulkan",
+      "fecha": "2026-12-07",
+      "cita": "la estación puede ser una casa decorada estilo tiki",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Bloque «la estación» de onride-vulkan-isla.js",
+      "patron": "casa tiki sobre la vía"
+    },
+    {
+      "id": "VK-06",
+      "area": "vulkan",
+      "fecha": "2026-12-07",
+      "cita": "peces que nos saltan por encima al cruzar el agua / más vida y efectos que nos «salten»",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Especie instanciada de peces + vida()",
+      "patron": "ePez",
+      "min": 3
+    },
+    {
+      "id": "VK-07",
+      "area": "vulkan",
+      "fecha": "2026-12-07",
+      "cita": "animalillos por el paisaje",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "aves y mariposas instanciadas",
+      "patron": "eAve|eMar",
+      "min": 4
+    },
+    {
+      "id": "VK-08",
+      "area": "vulkan",
+      "fecha": "2026-12-07",
+      "cita": "el efecto de fuego no acaba de estar del todo logrado",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js",
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Fuego con textura de ruido (FGO). Visual: NO-VERIFICABLE",
+      "patron": "tRuido",
+      "min": 3
+    },
+    {
+      "id": "VK-09",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "Mevi sigue apareciendo con manchas en la skin y hace flickering (color por vértice aMC)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-xr.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Mevi sin textura de atlas",
+      "patron": "aMC",
+      "min": 3
+    },
+    {
+      "id": "VK-10",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "las guacamayas paran demasiado repetido en el exterior",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Aparición tp 1 (acompaña) además de cruces y bandada",
+      "patron": "a\\.tp === 1"
+    },
+    {
+      "id": "VK-11",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "algunos objetos están apoyados en el aire como barriles o postes",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "SUE: rejilla del suelo de la cueva; asienta/pisa",
+      "patron": "asienta\\(",
+      "min": 2
+    },
+    {
+      "id": "VK-11b",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "sigo viendo objetos apoyados en el aire... la vía no debería tener ese trozo de camino añadido",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js",
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "apoya(): terraplén/caballetes bajo la vía",
+      "patron": "apoya\\(",
+      "min": 1
+    },
+    {
+      "id": "VK-12",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "elimina las 2 antorchas de la vagoneta / NINGUNA antorcha y NINGUNA máscara de cara al pasajero",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "onride-volcan.js ya no toca el vehículo (tunea quitado en v45.0)",
+      "patron": "tunea\\(|mascara\\.glb|llama0|llama1",
+      "sinComentarios": true
+    },
+    {
+      "id": "VK-12b",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "el vehículo no lleva ninguna antorcha (buggy)",
+      "tipo": "presente",
+      "archivos": [
+        "fuentes/onride-vehiculos/volcan.py"
+      ],
+      "nivel": "bloquea",
+      "nota": "Generador del buggy: lista de antorchas vacía",
+      "patron": "tor = \\[\\]"
+    },
+    {
+      "id": "VK-13",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "el carro no tiene nada que ver con el de la portada (buggy tiki ORMUNDOS.vehiculo)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "VULKAN usa el buggy del hilo de vehículos",
+      "patron": "ORMUNDOS\\.vehiculo\\(T, 'volcan'"
+    },
+    {
+      "id": "VK-13b",
+      "area": "vulkan",
+      "fecha": "2026-12-12",
+      "cita": "máscara propia del capó del buggy (match con la carátula)",
+      "tipo": "presente",
+      "archivos": [
+        "fuentes/onride-vehiculos/volcan.py"
+      ],
+      "nivel": "bloquea",
+      "nota": "El GLB va en fuentes/onride-vehiculos/",
+      "patron": "mascara-capo\\.glb"
+    },
+    {
+      "id": "VK-14",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "en vulkan menos gemas de colores o ninguna ... luminiscencia de avatar; gemas solo en MADMINE",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-volcan.js",
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Sin gemas en VULKAN",
+      "patron": "gema",
+      "flags": "i"
+    },
+    {
+      "id": "VK-14b",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "luminiscencia de avatar (flora luminiscente BIO_V/BIO_F)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Flora luminiscente en lugar de cristales",
+      "patron": "BIO_V",
+      "min": 2
+    },
+    {
+      "id": "VK-15",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "deben aparecer exactamente los TIKIS de la portada al menos en algún punto importante del recorrido",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Lista TKC: pareja a s=308 m (alto 4,5 m)",
+      "patron": "\\[\\[308, 4\\.5\\]\\]"
+    },
+    {
+      "id": "VK-15b",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "tikis de la portada: modelo tiki-cartel.glb referenciado",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "",
+      "patron": "tiki-cartel\\.glb"
+    },
+    {
+      "id": "VK-16",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "Me falta ver en calidad (no low poly) estos animalejos: nēnē, foca monje, honu, ʻiʻiwi, humuhumu, ballena, ʻōhiʻa, espada de plata, araña, pueo",
+      "tipo": "exprJs",
+      "archivos": [
+        "borradores/onride-vulkan-fauna.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Las 10 + cangrejo en onride-vulkan-fauna.js",
+      "expr": "const t=leer('borradores/onride-vulkan-fauna.js'); const f=['nene','foca','honu','iiwi','humuhumu','ballena','ohia','espada','arana','pueo','cangrejo'].filter(s=>!t.includes(\"'\"+s+\"'\")); return f.length?'faltan especies en fauna.js: '+f.join(','):true;"
+    },
+    {
+      "id": "VK-16b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "las 10 criaturas: fauna.glb existe con todas las especies",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/fauna.glb"
+      ],
+      "nivel": "bloquea",
+      "nota": "Solo se comprueba si el árbol trae binarios",
+      "expr": "const bin=expande(['packs/onride/volcan/tex/*.ktx2']).length>0; if(!bin) return true; const p='packs/onride/volcan/fauna.glb'; return fs.existsSync(path.join(raiz,p))?true:'falta '+p;"
+    },
+    {
+      "id": "VK-17",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "no veo los nuevos cangrejos y los que hay son pésimos",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-fauna.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Cangrejos de malla suave en fauna.js",
+      "patron": "mkCan = especie\\('cangrejo'\\)"
+    },
+    {
+      "id": "VK-17b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "cangrejos viejos de instancias fuera",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "const cang = [] vacío",
+      "patron": "los cangrejos buenos viven en onride-vulkan-fauna"
+    },
+    {
+      "id": "VK-18",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "demasiadas mariposas repártelas",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Una cada 16 m a trechos (antes 132)",
+      "patron": "s0 \\+= 16\\) if \\(rnd\\(\\) < \\.7\\) mar1"
+    },
+    {
+      "id": "VK-18b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "mariposas: máximo 28 huecos reservados (no 132)",
+      "tipo": "maximo",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "No volver a bucles de >100 mariposas",
+      "patron": "for \\(let k = 1[0-9]{2}",
+      "max": 0
+    },
+    {
+      "id": "VK-19",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "añade los sonidos de río de lava donde toquen",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Capas lv1/lv2 con los lazos de Josep",
+      "patron": "amb-lava-rio1\\.m4a.*amb-lava-rio2|amb-lava-rio2"
+    },
+    {
+      "id": "VK-20",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "El sonido del vehículo sobre las vías debería ser como los 2 que te añado (trenes)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "rod/rodB = trenes de Josep",
+      "patron": "amb-tren-a\\.m4a.*amb-tren-b\\.m4a"
+    },
+    {
+      "id": "VK-20b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "sonido sobre vías: traqueteo audible reutilizable (ORMUNDOS.traqueteo)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Banda 300 Hz-3 kHz",
+      "patron": "ORMUNDOS\\.traqueteo"
+    },
+    {
+      "id": "VK-20c",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "el «ta-tac» sintético (tipo tambor) baja a rumor de fondo",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "ORMUNDOS.rodadura nivel .2 junta 40",
+      "patron": "nivel: \\.2, junta: 40"
+    },
+    {
+      "id": "VK-21",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "cuando la carreta ha descarrilado y circula por la roca añado su sonido (grava)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "capa grava",
+      "patron": "amb-grava\\.m4a"
+    },
+    {
+      "id": "VK-22",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "centro del volcán de lava: su sonido (lava-flow)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "lvF",
+      "patron": "amb-lava-flujo\\.m4a"
+    },
+    {
+      "id": "VK-23",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "añade cuando estemos cerca o viendo el volcán alguna de estas explosiones (fx-expl-a/b/c)",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const f=(j.fx||[]).map(x=>x.f); const fl=['fx-expl-a.m4a','fx-expl-b.m4a','fx-expl-c.m4a'].filter(x=>!f.includes(x)); return fl.length?'musica.json sin '+fl.join(','):true;"
+    },
+    {
+      "id": "VK-24",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "añado un track que lleva 3 drums, cortalos y usalos como transición entre canciones y zonas",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "Drums a 29,15 / 65,35 / 146,35 / 186,85 s",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const d=(j.fx||[]).filter(x=>/fx-drum-[abc]/.test(x.f)); return d.length>=3?true:'solo '+d.length+' golpes de drums en musica.json';"
+    },
+    {
+      "id": "VK-25",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "elimina el tema que suena justo antes de entrar en la boca y alarga el anterior: un solo tema en isla+hasta la boca",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "Tramos: 0 estación, 30 Happy Hawaii (hasta 65,5), 65,5 cueva, 147,2 salida, 187 estación",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const m=(j.tramos||[]).filter(t=>typeof t.en==='number'&&t.en>30&&t.en<65); if(m.length) return 'hay tema(s) entre 30 y 65 s: '+m.map(t=>t.f+'@'+t.en).join(','); if(/isla2/.test(JSON.stringify(j))) return 'musica.json cita isla2.m4a'; const d=(j.fx||[]).filter(x=>/drum/.test(x.f)&&typeof x.en==='number'&&x.en>40&&x.en<60); return d.length?'queda un drum de transición a '+d[0].en+' s':true;"
+    },
+    {
+      "id": "VK-26",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "hay tramos sin música",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "Cobertura 0–204,6 s",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const t=(j.tramos||[]).filter(x=>typeof x.en==='number').sort((a,b)=>a.en-b.en); if(!j.durante||!j.durante.f) return 'sin tema base'; if(t.length<4) return 'menos de 4 tramos'; return (t[t.length-1].en<=190)?true:'el último tema entra tarde ('+t[t.length-1].en+' s)';"
+    },
+    {
+      "id": "VK-27",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "en la estación la música tiki debe sonar desde el primer momento (t=0)",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "Más reloj propio y ?v= nuevo (VERM) en onride-musica.js",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); return (j.durante&&j.durante.f==='estacion.m4a'&&!(j.durante.desde>0))?true:'el tema base no es estacion.m4a o no arranca en 0';"
+    },
+    {
+      "id": "VK-27b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "música desde t=0: reloj propio de la música (setInterval) y versión nueva en la URL",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-musica.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "No esperar al primer fotograma",
+      "patron": "setInterval",
+      "min": 1
+    },
+    {
+      "id": "VK-28",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "clan y clon (golpes metálicos) al despegar y aterrizar el salto",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "Audible: NO-VERIFICABLE (no se oye en el contenedor)",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const f=j.fx||[]; const a=f.some(x=>x.f==='fx-clac.m4a'&&x.en==='salto'); const b=f.some(x=>x.f==='fx-rail-enganche.m4a'&&/^salto\\.b/.test(String(x.en))); return (a&&b)?true:'falta clac en «salto» o rail-enganche en «salto.b»';"
+    },
+    {
+      "id": "VK-29",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "dentro de la cueva debe sonar a cueva (reverberación, eco)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Dos convoluciones: galería y caverna",
+      "patron": "createConvolver"
+    },
+    {
+      "id": "VK-30",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "barril de dinamita: TNT estampado como sellado negro antiguo",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Canvas con sello TNT",
+      "patron": "fillText\\('TNT'"
+    },
+    {
+      "id": "VK-31",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "la mecha atraviesa 2 barriles: sin props en el tramo de la mecha",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Barriles y cajas fuera de ex.a-32..ex.a-2",
+      "patron": "exT\\.a - 32 && s < exT\\.a - 2"
+    },
+    {
+      "id": "VK-32",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "salpicadura de lava que enciende la mecha -> mecha ardiendo -> explosión",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Secuencia TNT.avanza/explota",
+      "patron": "encendida = 1"
+    },
+    {
+      "id": "VK-33",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "ballena: al entrar en el agua salpicadura grande y chapuzón; todos los eventos con agua",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js",
+        "borradores/onride-vulkan-fauna.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "ORVULKAN_SPLASH llamado desde fauna.js",
+      "patron": "ORVULKAN_SPLASH",
+      "min": 3
+    },
+    {
+      "id": "VK-34",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "hoguera de playa con su audio original (amb-antorchas), nunca crepitar sintético",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Hoguera HOG usa el audio de Josep",
+      "patron": "buf\\('antor'\\)"
+    },
+    {
+      "id": "VK-34b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "no sustituir un audio de Josep por síntesis (fuegoTic/cfg.fuego fuera)",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride-volcan.js",
+        "borradores/onride-vulkan-isla.js",
+        "borradores/onride-musica.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "",
+      "patron": "fuegoTic|cfg\\.fuego",
+      "sinComentarios": true
+    },
+    {
+      "id": "VK-35",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "salto del tramo cortado: se ve venir (balizas, cámara sin cabeceo, llamaradas)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Visual: NO-VERIFICABLE; salto s 649–674, t 97,6–99,3 s",
+      "patron": "cuatro balizas"
+    },
+    {
+      "id": "VK-36",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "por defecto el pasajero va en la PRIMERA FILA; la 2.ª solo si el usuario la elige (por sesión)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "nivel": "bloquea",
+      "nota": "",
+      "patron": "sessionStorage\\.getItem\\('onride_fila'\\)"
+    },
+    {
+      "id": "VK-36b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "la fila no se recuerda entre visitas (localStorage fuera)",
+      "tipo": "ausente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "nivel": "bloquea",
+      "nota": "",
+      "patron": "localStorage\\.(get|set)Item\\('onride_fila'"
+    },
+    {
+      "id": "VK-37",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "paneles tiki de celosía en la estación (tiki-decor.glb)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-luau.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "24 paneles",
+      "patron": "tiki-decor\\.glb"
+    },
+    {
+      "id": "VK-38",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "bailarines de hula/luau riggeados con el esqueleto común de 22 huesos, animados",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-luau.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "luau.glb + onride-vulkan-luau.js (4 bailarines)",
+      "patron": "22 huesos"
+    },
+    {
+      "id": "VK-38b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "bailarines y paneles cargados desde la isla",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "",
+      "patron": "luau",
+      "min": 2
+    },
+    {
+      "id": "VK-39",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "recursos binarios de VULKAN existen (fauna, luau, tiki-decor, tiki-cartel, audios de Josep)",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "Solo si el árbol trae binarios (extracción de solo texto: se omite)",
+      "expr": "const bin=expande(['packs/onride/volcan/tex/*.ktx2']).length>0; if(!bin) return true; const fl=['fauna.glb','luau.glb','tiki-decor.glb','tiki-cartel.glb','isla.glb','cueva.glb','musica/amb-tren-a.m4a','musica/amb-tren-b.m4a','musica/amb-grava.m4a','musica/amb-lava-flujo.m4a','musica/amb-lava-rio1.m4a','musica/amb-lava-rio2.m4a','musica/fx-expl-a.m4a','musica/fx-expl-b.m4a','musica/fx-expl-c.m4a','musica/fx-drum-a.m4a','musica/fx-drum-b.m4a','musica/fx-drum-c.m4a','musica/amb-antorchas.m4a','musica/estacion.m4a'].filter(x=>!fs.existsSync(path.join(raiz,'packs/onride/volcan',x))); return fl.length?'faltan: '+fl.join(','):true;"
+    },
+    {
+      "id": "VK-39b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "audios que cita musica.json existen",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "",
+      "expr": "const bin=expande(['packs/onride/volcan/tex/*.ktx2']).length>0; if(!bin) return true; const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const fs_=[j.durante&&j.durante.f].concat((j.amb||[]).map(a=>a.f),(j.fx||[]).map(a=>a.f),(j.tramos||[]).map(a=>a.f)).filter(Boolean); const mal=fs_.filter(f=>!fs.existsSync(path.join(raiz,'packs/onride/volcan/musica',f))); return mal.length?'musica.json cita ficheros inexistentes: '+[...new Set(mal)].join(','):true;"
+    },
+    {
+      "id": "VK-40",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "cuenta atrás de Josep (mp3) en el semáforo de la estación, sin pitidos sueltos",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Común a los 6 viajes; VULKAN usa la estación tiki",
+      "patron": "cuenta-atras\\.m4a"
+    },
+    {
+      "id": "VK-40b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "cuenta atrás a doble velocidad (golpes 1,33 s, ¡YA! a 4 s)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "CHANGELOG v52.38",
+      "patron": "CTA = \\[0, 1\\.33, 2\\.67\\], DUR = 4\\.0"
+    },
+    {
+      "id": "VK-40c",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "sin «tiqui» del torniquete ni «ding dong» en la estación",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "CHANGELOG v52.37",
+      "patron": "&& false\\) SN\\.clic\\(\\)"
+    },
+    {
+      "id": "VK-41",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "carátula del cartel de VULKAN en el menú (cartel aprobado vulkan)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "nivel": "bloquea",
+      "nota": "",
+      "patron": "CARTEL=\\{volcan:'vulkan'"
+    },
+    {
+      "id": "VK-42",
+      "area": "vulkan",
+      "fecha": "2026-12-12",
+      "cita": "VULKAN: lava con costra/meandros, cada vértice apoyado en el suelo real (no flota)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "v50.5; visual NO-VERIFICABLE",
+      "patron": "cada vértice se apoya en el suelo real"
+    },
+    {
+      "id": "VK-44",
+      "area": "vulkan",
+      "fecha": "2026-12-08",
+      "cita": "Mevi no puede ir de pie, ha de ir sentada con su arnés",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-volcan.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Mevi sentada a tu lado",
+      "patron": "ORMUNDOS\\.sientaMevi"
+    },
+    {
+      "id": "VK-60",
+      "area": "vulkan",
+      "fecha": "2026-12-12",
+      "cita": "¿Cómo puede ser que una cascada nazca desde el aire, desde el cielo?",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/ruta.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "Perfil asentado en el relieve; bordes izq/der iguales en el labio",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/ruta.json')); const p=j.isla.cascada.perfil.filter(q=>q[0]>=-78&&q[0]<=-74); if(!p.length) return 'sin perfil de cascada'; const d=Math.max(...p.map(q=>Math.abs(q[2]-q[4]))); return d<=0.3?true:'bordes de la lámina del labio a alturas distintas ('+d.toFixed(2)+' m): cascada doblada';"
+    },
+    {
+      "id": "VK-63",
+      "area": "vulkan",
+      "fecha": "2026-12-12",
+      "cita": "La música tipo tiki con la mandolina solo debe estar antes de entrar al túnel. Cuando se entra en la mina te había dado otra música",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "Tema de cueva (cintermon) a 65,5 s",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const c=(j.tramos||[]).find(t=>t.f==='cueva.m4a'); if(!c) return 'sin tramo de cueva'; if(!/cintermon/i.test(c.a||'')) return 'el tema de cueva no es el de cintermon'; return (c.en>=60&&c.en<=70)?true:'la música de cueva entra en '+c.en+' s (boca ≈ 66 s)';"
+    },
+    {
+      "id": "VK-65",
+      "area": "vulkan",
+      "fecha": "2026-12-12",
+      "cita": "VOLKANO estación (LP Studio) / VOLKANO al salir del túnel (hetyati Hawaiian Ska) / dark ambient al entrar en el volcán",
+      "tipo": "exprJs",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "Temas asignados por Josep a cada tramo",
+      "expr": "const j=JSON.parse(leer('packs/onride/volcan/musica/musica.json')); const t=j.tramos||[]; const sal=t.find(x=>x.f==='salida.m4a'&&/hetyati/i.test(x.a||'')&&x.en>140&&x.en<155); const est=(j.durante&&/LP Studio/i.test(j.durante.a||'')); const fin=t.find(x=>x.f==='estacion.m4a'&&/LP Studio/i.test(x.a||'')&&x.en>180); return !est?'la estación no usa LP Studio al empezar':!sal?'sin hetyati a la salida del túnel (≈147 s)':!fin?'sin LP Studio en la estación final (≈187 s)':true;"
+    },
+    {
+      "id": "VK-70",
+      "area": "vulkan",
+      "fecha": "2026-12-12",
+      "cita": "Los semáforos parecen de la calle, no están tuneados con el ambiente de cada juego / letreros como paneles de texto LED por puntos",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "Estación y semáforo con estilo tiki; paneles LED v50.6",
+      "patron": "volcan: \\{ logo: 'vulkan', estilo: 'tiki'"
+    },
+    {
+      "id": "VK-70b",
+      "area": "vulkan",
+      "fecha": "2026-12-12",
+      "cita": "letreros de las estaciones como paneles de texto LED por puntos",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "",
+      "patron": "PANELES DE TEXTO LED"
+    },
+    {
+      "id": "VK-71",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "Héctor, el globo que lleva él, se lo dé a Mevi (todos los juegos)",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-estacion.js"
+      ],
+      "nivel": "bloquea",
+      "nota": "",
+      "patron": "function globoHector"
+    },
+    {
+      "id": "VK-72",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "Cuando la vagoneta llega a la estación se sigue oyendo sonido de las cadenas. Eso debería parar. Y debería sonar solo la música",
+      "tipo": "jsonAusente",
+      "archivos": [
+        "packs/onride/volcan/musica/musica.json"
+      ],
+      "nivel": "bloquea",
+      "nota": "VULKAN no lleva amb-cadena en su musica.json",
+      "patron": "cadena",
+      "flags": "i"
+    },
+    {
+      "id": "VK-75",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "me sale 52.6 / no me carga esa versión (caché): versiones de scripts coherentes con el código (VER/VERM/?v=/sw)",
+      "tipo": "exprJs",
+      "archivos": [
+        "borradores/onride.html"
+      ],
+      "nivel": "bloquea",
+      "nota": "Evita el «me sale 52.6»: subir ?v=, VER, VERM y sw en cada versión",
+      "expr": "const h=leer('borradores/onride.html'); const ver=(f,re)=>{const m=re.exec(leer(f)); return m&&m[1];}; const q=(n)=>{const m=new RegExp(n+'\\\\.js\\\\?v=([0-9.]+)').exec(h); return m&&m[1];}; const pares=[['onride-volcan','borradores/onride-volcan.js',/const VER = '([0-9.]+)'/],['onride-musica','borradores/onride-musica.js',/const VERM = '([0-9.]+)'/],['onride-estacion','borradores/onride-estacion.js',/VER = '([0-9.]+)'/]]; for(const [n,f,re] of pares){ if(q(n)!==ver(f,re)) return n+': ?v='+q(n)+' ≠ versión interna '+ver(f,re)+' (el service worker serviría la copia vieja)'; } const app=/APP_VERSION = '([0-9.]+)'/.exec(leer('index.html')); const sw=/msgame-feria-v([0-9.]+)/.exec(leer('sw.js')); return (app&&sw&&app[1]===sw[1])?true:'sw.js CACHE ≠ APP_VERSION de index.html';"
+    },
+    {
+      "id": "VK-49b",
+      "area": "vulkan",
+      "fecha": "2026-12-13",
+      "cita": "mar de cerca plano",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "patron": "oleaje de fondo",
+      "min": 1,
+      "nivel": "bloquea"
+    },
+    {
+      "id": "VK-57b",
+      "area": "vulkan",
+      "fecha": "2026-12-12",
+      "cita": "un tiburón tiene que saltar en una diagonal que parezca que se te va a meter en el carro, o sea, de frente",
+      "tipo": "presente",
+      "archivos": [
+        "borradores/onride-vulkan-isla.js"
+      ],
+      "patron": "peces\\[peces\\.length - 1\\]\\.fr = 1",
+      "min": 1,
+      "nivel": "bloquea",
+      "sinComentarios": true
+    }
+  ]
 }

@@ -16,7 +16,7 @@
 (function () {
   if (!window.ORMUNDOS) return;
   const TAU = Math.PI * 2, cl = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  const VER = '53.80';
+  const VER = '53.81';
   const GEMA = [0xb45cff, 0x38e070, 0xff3d4f, 0x7d6bff];   /* amatista, esmeralda, rubí y violeta azulado, como en el cartel */
   /* caja libre alrededor de la vía, en el marco de cada muestra (m): a los lados, por debajo y por encima del raíl, y por detrás y por delante del asiento */
   const GALIBO = { lado: 1.2, bajo: -.2, alto: 2.9, atras: 1.5, delante: 1.7 };
@@ -461,6 +461,14 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
       W.updateMatrixWorld(true);
       if (window.MADMINE_ESCENAS) { try { ESC = await window.MADMINE_ESCENAS(ctx); } catch (e) { console.warn('madmine · escenas', e); } }
       await Promise.all(esperas); if (fin) return;
+      /* v53.19 · MODO GAFAS: los 24 trozos del terreno exterior (e_i_j, una llamada de dibujo cada uno) se unen en cuadrantes (6 trozos por malla); el resto del viaje los sigue tratando como un trozo más.
+         Los originales se quedan en el terreno, ocultos (los rayos del decorado ya se lanzaron contra ellos). */
+      if (window.ORQ && ORQ.gafas) try { const por = {}; trozos.forEach(z => { const m = z.tipo === 'e' && z.m.geometry.index && z.m.matrix.equals(new T.Matrix4()) && /e_(\d+)_(\d+)/.exec(z.m.name || ''); if (m) { const k = (m[1] >> 1) + ',' + Math.floor(m[2] / 3); (por[k] = por[k] || []).push(z); } });
+        Object.keys(por).forEach(k => { const L = por[k]; if (L.length < 2) return; const g0 = L[0].m.geometry, nombres = Object.keys(g0.attributes); if (L.some(z => z.m.material !== L[0].m.material || Object.keys(z.m.geometry.attributes).join() !== nombres.join() || nombres.some(n => z.m.geometry.attributes[n].array.constructor !== g0.attributes[n].array.constructor))) return;
+          let nv = 0, ni = 0; L.forEach(z => { nv += z.m.geometry.attributes.position.count; ni += z.m.geometry.index.count; }); const gm = new T.BufferGeometry(), at = {}; nombres.forEach(n => { at[n] = new g0.attributes[n].array.constructor(nv * g0.attributes[n].itemSize); }); const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let v0 = 0, i0 = 0;
+          L.forEach(z => { const g = z.m.geometry; nombres.forEach(n => at[n].set(g.attributes[n].array, v0 * g.attributes[n].itemSize)); for (let i = 0; i < g.index.count; i++) idx[i0 + i] = g.index.array[i] + v0; v0 += g.attributes.position.count; i0 += g.index.count; });
+          nombres.forEach(n => gm.setAttribute(n, new T.BufferAttribute(at[n], g0.attributes[n].itemSize, g0.attributes[n].normalized))); gm.setIndex(new T.BufferAttribute(idx, 1)); gm.computeBoundingSphere(); geos.push(gm);
+          const mm = new T.Mesh(gm, L[0].m.material); mm.name = 'e_unido'; mm.renderOrder = L[0].m.renderOrder; W.add(mm); L.forEach((z, j) => { z.m.visible = false; if (j) trozos.splice(trozos.indexOf(z), 1); }); L[0].m = mm; }); } catch (e) { console.warn('MADMINE · terreno de gafas', e); }
       M.ctx = ctx; W.visible = C.visible = true; listo = true; ctrl.dispatchEvent(new Event('canplay'));
     })().catch(e => { console.warn('madmine', e); ctrl.dispatchEvent(new Event('error')); });
 
@@ -563,6 +571,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
       recentra(a) { yaw = a; },
       quita() { fin = true; if (MV) MV.quita(); if (SN) SN.para(); SN = null; try { if (volMus !== null && typeof menuAud !== 'undefined') menuAud.volume = volMus; } catch (e) {} if (ESC && ESC.quita) try { ESC.quita(); } catch (e) {}
         if (vagon && vagon.userData.quita) vagon.userData.quita(); S.remove(W, C); S.fog = null; const ya = new Set(); [W, C].forEach(G0 => G0.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !ya.has(o.geometry)) { ya.add(o.geometry); o.geometry.dispose(); } if (o.material) [].concat(o.material).forEach(m => m.dispose()); })); geos.forEach(g => g.dispose()); texs.forEach(x => x.dispose()); tira.forEach(x => x.dispose()); try { if (KL) KL.dispose(); if (rProp) rProp.dispose(); } catch (e) {} } };
+    if (window.ORQ && ORQ.gafas) { const id = 'madmine'; (ORQ.pB || (ORQ.pB = new Promise(ok => { const s = document.createElement('script'); s.src = raiz + 'lib/onride-gafas-b.js?v=' + VER; s.onload = s.onerror = () => ok(); document.head.appendChild(s); }))).then(() => { if (ORQ.b && !fin) ORQ.b.activa(M, S, { raiz, id, cam: op.cam, niebla: true, lejos: { sprite: 70, piel: 70 } }); }); }   /* v53.19 · modo gafas (parte b): aligera las geometrías pesadas */
     return M; }
 
   const montaAntes = ORMUNDOS.monta;
