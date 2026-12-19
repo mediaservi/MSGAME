@@ -198,9 +198,9 @@
             lis(CZ, sx * x1, y1, cZ, sx * R4 * 0, -sx * Math.PI / 2, 0); lis(CZ, sx * x1, y0, cZ, 0, -sx * Math.PI / 2, 0); });   /* largueros de techo y suelo */
           [z0, z1].forEach((z, i) => { lis(CX, 0, y1, z, 0, i ? Math.PI : 0, 0); lis(CX, 0, y0, z, 0, i ? Math.PI : 0, 0); }); } }
       { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
-        const t = new T.CanvasTexture(c), m = new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }), q = new T.Mesh(gLam, m); q.scale.set(.4, .36, 1); q.rotation.x = -Math.PI / 2; q.position.set(-.7, cS + .312, -.7); q.renderOrder = 1; PIN.add(q); tira.push(t, m);
+        const t = new T.CanvasTexture(c), m = new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }), q = new T.Mesh(gLam, m); q.scale.set(.32, .3, 1); q.rotation.x = -Math.PI / 2; q.position.set(-.7, cS + .472, -.7); q.renderOrder = 1; PIN.add(q); tira.push(t, m);
         /* Mevi viaja subida a un cajón de la misma madera: así su cara queda a la altura de los ojos de buey y no tapa la vista */
-        const ts = LAM['cabina/suelo']; if (ts) { const gb = new T.BoxGeometry(.42, .3, .42), mb = new T.MeshBasicMaterial({ map: ts, toneMapped: false, color: 0xb0a59a }); bn(mb); tira.push(gb, mb); const b = new T.Mesh(gb, mb); b.position.set(-.7, cS + .15, -.7); b.rotation.y = .5; PIN.add(b); } }
+        const ts = LAM['cabina/suelo']; if (ts) { const gb = new T.BoxGeometry(.36, .46, .36), mb = new T.MeshBasicMaterial({ map: ts, toneMapped: false, color: 0xb0a59a }); bn(mb); tira.push(gb, mb); const b = new T.Mesh(gb, mb); b.position.set(-.7, cS + .23, -.7); b.rotation.y = .5; PIN.add(b); } }
       const dentro = b => { PIN.visible = b; capMallas.forEach(o => { o.visible = !b; }); }; dentro(true);
 
       /* ---- el espacio (ESP): estrellas que se estiran con la velocidad, la Tierra que queda atrás, la Luna que crece y los vecinos ---- */
@@ -303,7 +303,7 @@
             mS1.makeRotationX(th); mS1.setPosition(e[0] + (Math.random() - .5) * tiembla, e[1] + (Math.random() - .5) * tiembla, e[2]); mS1.invert(); mS2.makeRotationY(yaw); mS3.makeTranslation(-OJO.x, -OJO.y, -OJO.z); SET.matrix.multiplyMatrices(mS2, mS3).multiply(mS1); SET.matrixWorldNeedsUpdate = true;
             mS1.extractRotation(SET.matrix); tel.matrix.copy(mS1); tel.matrixWorldNeedsUpdate = true;
             agujas.forEach((a, i) => { if (a) a.rotation.z = -1.1 + (t < TM.bum ? ss(TM.breech, TM.bum, t) * 1.5 : 2.1) + Math.sin(t * (7 + i * 3)) * (t < TM.bum ? .05 : .16); }); palancas.forEach((p, i) => { if (p) p.rotation.x = -.5 * ss(TM.bum - .5 - i * .3, TM.bum - .1, t); });
-            if (MV) { MEVI.pon(PIN, -.7, cS + .3, -.7, .8, .7, .7); if (una(1.5)) MEVI.gesto('saluda'); if (una(TM.bum - 1)) MEVI.gesto('senala'); if (una(TM.bum + 2.5)) MEVI.gesto('feliz'); }
+            if (MV) { MEVI.pon(PIN, -.7, cS + .46, -.7, .62, .7, .7); if (una(1.5)) MEVI.gesto('saluda'); if (una(TM.bum - 1)) MEVI.gesto('senala'); if (una(TM.bum + 2.5)) MEVI.gesto('feliz'); }
             if (una(4.2)) U.dice('a1_listos'); if (una(TM.breech + .6)) { son('puerta', 0, .9); son('metal', 0, .5, .6); } if (una(TM.breech + 1.6)) U.dice('a1_cuenta'); [3, 2, 1].forEach(k => { if (una(TM.bum - k)) son('tic', 0, 1.4); });
             if (una(TM.bum)) { son('canon'); U.calla(); } if (una(TM.bum + 3.2)) U.dice('a1_color');
             if (SN()) SN().cohete(t < TM.bum ? (t > TM.rueda && t < TM.breech ? .12 : 0) : .25 + .75 * Math.exp(-tb * .25), t > TM.bum ? ss(0, 3, tb) * .8 : 0);
@@ -329,7 +329,7 @@
           if (modo === 'baja') { capsulaAlSuelo(false); ponCasco(false); MEVI.casco(false); const u = cl((t - TM.baja) / (TM.toca - TM.baja), 0, 1), f = (1 - Math.pow(1 - u, 2.3)) * (DESC.length - 1), p = cr(DESC, f), h = Math.max(1.95, cr(ALT, f)), tq = t - TM.toca;
             const bote = tq > 0 ? 1.15 * Math.exp(-tq * .85) * Math.abs(Math.sin(tq * 2.6)) : 0; P.x = p[0]; P.z = p[1]; P.rumbo = 0; P.alto = 1.95 + OJO.y; P.vuelo = (h - 1.95) + bote;
             U.fundido(Math.max(1 - ss(TM.baja, TM.baja + 1, t), ss(TM.sal, TM.sal + 1, t)), t < TM.baja + 1.2);
-            if (MV) MEVI.pon(PIN, -.7, cS + .3, -.7, .8, .7, .7); if (SN()) SN().cohete(tq < 0 ? .35 + .5 * u : 0, tq < 0 ? .4 * (1 - u) : 0);
+            if (MV) MEVI.pon(PIN, -.7, cS + .46, -.7, .62, .7, .7); if (SN()) SN().cohete(tq < 0 ? .35 + .5 * u : 0, tq < 0 ? .4 * (1 - u) : 0);
             const hs = h - 1.95, sx = POSA[0], sz = POSA[1], sy = L.altura(sx, sz); if (corre && tq < 0 && hs < 30 && Math.random() < .9) U.emite(sx, sy + .05, sz, 5, { v: 5 + (30 - hs) * .22, ab: 1, arr: .12, r: 1.4, tam: .5, vida: 2.4 });   /* el chorro barre el polvo en sábana, a ras de suelo */
             [0, 1, 2, 3].forEach(k => { if (una(TM.toca + k * Math.PI / 2.6 + .001)) { son('boing', 0, 1 - k * .22); son('bum', 0, .9 - k * .22); U.emite(sx, sy + .05, sz, 46 - k * 10, { v: 3.2 - k * .6, arr: .5, r: 1.6, tam: .42, vida: 2.6 }); } });
             if (una(TM.toca + 1.4)) { U.dice('a2_bum'); MEVI.gesto('feliz'); } if (una(TM.sal)) son('siseo', 0, 1, 1.6); }
