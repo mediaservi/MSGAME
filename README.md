@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.77 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.78 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,8 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.77)
-- MEVILAND · versión intermedia de pulido (sigue en curso): montaña rusa con coche nuevo alineado con la vía, vía de acero continua con soportes apoyados y cámara desde el asiento; relojes de pared completos y bien colocados en el pasillo y los muros de Nonsense (uno por hueco); torres redondas con tejado de pizarra; río de chocolate marrón; nevera sin objetos flotando; galletas con volumen; carrusel con suelo y eje nuevos; copa final sobre pedestal; letras de la sopa siempre dentro de la olla; marcador con fondo; créditos en el idioma elegido. Pendiente: arte de varias salas (cristales, sopa, fachadas de Nonsense) y comprobación en móvil vertical, gafas y mando.
+## Cambios de la versión actual (v53.78)
+- MEVILAND · segunda tanda de pulido (sigue en curso): puertas de Nonsense rehechas como neveras retro esmaltadas de colores, con dos hojas, tiradores cromados, placa e imanes de letras; en la montaña rusa la vista va fija al coche (centrada y a nivel) y gira menos al mirar a los lados; dianas del tiro que se levantan en su sitio sin solaparse; postes del carrusel hasta el toldo; baldas de cristal visibles en la nevera; estalactitas unidas a la bóveda; almenas con sillares y bombillas de túnel con volumen; letras de la sopa más bajas, siempre dentro de la olla. Pendiente: arte de varias salas y comprobación en móvil vertical, gafas y mando.
+- MEVILAND · v53.77 (anterior) · versión intermedia de pulido (sigue en curso): montaña rusa con coche nuevo alineado con la vía, vía de acero continua con soportes apoyados y cámara desde el asiento; relojes de pared completos y bien colocados en el pasillo y los muros de Nonsense (uno por hueco); torres redondas con tejado de pizarra; río de chocolate marrón; nevera sin objetos flotando; galletas con volumen; carrusel con suelo y eje nuevos; copa final sobre pedestal; letras de la sopa siempre dentro de la olla; marcador con fondo; créditos en el idioma elegido. Pendiente: arte de varias salas (cristales, sopa, fachadas de Nonsense) y comprobación en móvil vertical, gafas y mando.
 - Sala 3D: siete voces de Mevi regrabadas y subtítulo catalán de MADMINE.
 - HOLIDAY WORLD (BETA): dragón de Fin de Año sobre nueve ciudades.
 - WILD WATERS: Gran Cascada épica de 48 m (herradura, cortina con volumen, bruma, arcoíris y chapuzón; tiempos y música recalculados)
