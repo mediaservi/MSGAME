@@ -1138,7 +1138,8 @@ SALAS.nevera = { dur: [55, 50, 45], sinFondo: true, crea(ctx) {
   nv.traverse(o => { if (o.isMesh && o.material) { const nm = o.material.name || ''; if (/vidrio|hielo|azulcajon/.test(nm)) { o.material = o.material.clone(); o.material.transparent = true; o.material.depthWrite = false; o.material.opacity = /vidrio/.test(nm) ? .32 : /hielo/.test(nm) ? .85 : .75; } if (/led/.test(nm)) o.material.emissiveIntensity = 3; } });
   MU.cam.p.set(0, 3.0, 5.8);
   const lz2 = new T.PointLight('#e8f8ff', 1.1, 18); lz2.position.set(0, 6.6, -3); g.add(lz2);
-  const leches = []; [[-4.9, 1.96], [4.9, 3.22], [-4.9, 4.48], [4.8, .7]].forEach(([x, y], i) => { const l = pon(g, 'leche', .9, x, y, -4.6, { ry: rnd(-.6, .6), vuela: true }); leches.push({ l, y, f: i * 1.3 }); });   /* v53.78 · los cartones descansan sobre el cristal de cada balda (antes flotaban ladeados y se hundían en ella) */
+  g.traverse(m => { if (/^escarcha/.test(m.name)) m.visible = false; });   /* v53.79 · fuera los racimos de escarcha facetados del modelo: parecían trozos sueltos flotando */
+  const leches = []; [].forEach(   /* v53.79 · sin cartones de leche: quedaban ladeados y atravesando las baldas */ ([x, y], i) => { const l = pon(g, 'leche', .9, x, y, -4.6, { ry: rnd(-.6, .6), vuela: true }); leches.push({ l, y, f: i * 1.3 }); });   /* v53.78 · los cartones descansan sobre el cristal de cada balda (antes flotaban ladeados y se hundían en ella) */
   const br = pon(g, 'brocoli', 1.6, -3.7, 0, -.35, { ry: .45 }); anima(br, 'Idle'); const tiembla = { v: 1 }; anim((dt, tt) => { br.position.x = -3.7 + Math.sin(tt * 40) * .015 * tiembla.v; });
   const huecos = []; [-3.6, -1.2, 1.2, 3.6].forEach(x => [.7, 1.96, 3.22].forEach(y => huecos.push({ x, y: y + .005, b: null })));
   const premios = ['caramelo', 'calcetin', 'llave', 'libro', 'pato'];
@@ -1255,8 +1256,8 @@ SALAS.caramelos = { dur: [80, 75, 70], crea(ctx) {
 SALAS.rio = { dur: [50, 45, 42], crea(ctx) {
   const g = ctx.g; ctx.meta = [10, 12, 14][ctx.modo]; MU.cam.p.set(0, 3.1, 2.4); MU.cam.m.set(0, .2, -4.6);
   /* v53.78 · chocolate oscuro y brillante con vetas que casan en la repetición; el río va más alto que el suelo para que sus ondas no dejen ver el césped (antes parecía madera rojiza con parches verdes flotando) */
-  const txR = lz(512, 256, (q, w, h) => { q.fillStyle = '#3a1b0b'; q.fillRect(0, 0, w, h); for (let i = 0; i < 34; i++) { const y = rnd(0, h), A = rnd(4, 14), n = 1 + ri(3), f = rnd(0, 6.28); q.strokeStyle = i % 5 === 0 ? `rgba(150,92,52,${rnd(.25, .45)})` : `rgba(${88 + ri(34)},${46 + ri(20)},${22 + ri(12)},${rnd(.3, .6)})`; q.lineWidth = rnd(2, 9); [0, -h, h].forEach(dy => { q.beginPath(); for (let x = 0; x <= w; x += 8) { const yy = y + dy + Math.sin(x / w * 6.283 * n + f) * A; x ? q.lineTo(x, yy) : q.moveTo(x, yy); } q.stroke(); }); } }, [4, 1]);
-  const rio = new T.Mesh(new T.PlaneGeometry(30, 4.6, 60, 6), mat('#8a6a48', { map: txR, roughness: .28, metalness: 0, emissive: '#6b3a16', emissiveMap: txR, emissiveIntensity: .9, envMapIntensity: .25 })); /* v53.79 · el marrón va anclado con emisivo: con la luz rosa del atardecer se veía rojo */ rio.rotation.x = -Math.PI / 2; rio.position.set(0, .24, -3.2); g.add(rio);
+  const txR = lz(512, 256, (q, w, h) => { q.fillStyle = '#6e4322'; q.fillRect(0, 0, w, h); for (let i = 0; i < 34; i++) { const y = rnd(0, h), A = rnd(4, 14), n = 1 + ri(3), f = rnd(0, 6.28); q.strokeStyle = i % 4 === 0 ? `rgba(196,140,84,${rnd(.35, .6)})` : i % 4 === 1 ? `rgba(58,30,12,${rnd(.3, .55)})` : `rgba(${128 + ri(34)},${82 + ri(20)},${44 + ri(12)},${rnd(.3, .6)})`; q.lineWidth = rnd(2, 9); [0, -h, h].forEach(dy => { q.beginPath(); for (let x = 0; x <= w; x += 8) { const yy = y + dy + Math.sin(x / w * 6.283 * n + f) * A; x ? q.lineTo(x, yy) : q.moveTo(x, yy); } q.stroke(); }); } }, [4, 1]);
+  const rio = new T.Mesh(new T.PlaneGeometry(30, 4.6, 60, 6), new T.MeshStandardMaterial({ color: '#3a2a1c', map: txR, roughness: .3, metalness: 0, emissive: '#ffffff', emissiveMap: txR, emissiveIntensity: .62, envMapIntensity: .15 })); /* v53.79 · chocolate con leche: el color sale sobre todo de la propia textura (emisivo), así la luz rosa del atardecer no lo tiñe de granate */ rio.rotation.x = -Math.PI / 2; rio.position.set(0, .24, -3.2); g.add(rio);
   const pos = rio.geometry.attributes.position, base = pos.array.slice();
   const txB = lz(1024, 256, (q, w, h) => { q.fillStyle = '#f6cf94'; q.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 64) for (let y = 0; y < h; y += 64) { const gr = q.createLinearGradient(x, y, x + 64, y + 64); gr.addColorStop(0, '#e0aa62'); gr.addColorStop(1, '#fbe0b0'); q.fillStyle = gr; rr(q, x + 7, y + 7, 50, 50, 9); q.fill(); } q.strokeStyle = '#c98f4a'; q.lineWidth = 5; for (let x = 0; x <= w; x += 64) { q.beginPath(); q.moveTo(x, 0); q.lineTo(x, h); q.stroke(); } for (let y = 0; y <= h; y += 64) { q.beginPath(); q.moveTo(0, y); q.lineTo(w, y); q.stroke(); } }, [6, 1]); txB.anisotropy = 16;   /* v53.79 · barquillo con celdas en relieve y resolución ×4 (de cerca se veía pixelado) */
   [-.75, -5.65].forEach(z => { const o = caja(30, .5, .8, mat('#fff', { map: txB, roughness: .7 })); o.position.set(0, .25, z); sombra(o); g.add(o); });
@@ -1319,9 +1320,9 @@ SALAS.montana = { dur: [48, 44, 40], crea(ctx) {
   MARCO.forEach(m => { const n0 = new T.Vector3().crossVectors(m.b0, m.tg).normalize(); m.n = n0.clone().multiplyScalar(Math.cos(m.pe)).addScaledVector(m.b0, Math.sin(m.pe)); m.b = m.b0.clone().multiplyScalar(Math.cos(m.pe)).addScaledVector(n0, -Math.sin(m.pe)); });
   const marco = u => { u = (u % 1 + 1) % 1; const f = u * NM, i = Math.floor(f) % NM, j = (i + 1) % NM, k = f - Math.floor(f), A = MARCO[i], B = MARCO[j]; return { p: cv.getPointAt(u), tg: cv.getTangentAt(u), n: A.n.clone().lerp(B.n, k).normalize(), b: A.b.clone().lerp(B.b, k).normalize() }; };
   const lado = (u, s, h) => { const m = marco(u); return m.p.addScaledVector(m.b, s).addScaledVector(m.n, h || 0); };
-  const ANCHO = .56, tubo = (s, h, r, seg, m) => { const ps = []; for (let i = 0; i < 300; i++) ps.push(lado(i / 300, s, h)); const t = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(ps, true), 720, r, seg, true), m); t.castShadow = true; g.add(t); return t; };
+  const ANCHO = .56, tubo = (s, h, r, seg, m) => { const ps = []; for (let i = 0; i < 300; i++) ps.push(lado(i / 300, s, h)); const t = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(ps, true), LITE ? 720 : 1800, r, seg, true), m); t.castShadow = true; g.add(t); return t; };
   const rail = mat('#f1ecff', { metalness: .35, roughness: .22 }), viga = mat('#e83f9c', { metalness: .25, roughness: .35 }), acero = mat('#7a45d8', { metalness: .25, roughness: .4 }), horm = mat('#8f879c', { roughness: .9 });
-  tubo(-ANCHO, 0, .065, 10, rail); tubo(ANCHO, 0, .065, 10, rail); tubo(0, -.46, .17, 12, viga);
+  tubo(-ANCHO, 0, .065, 16, rail); tubo(ANCHO, 0, .065, 16, rail); tubo(0, -.46, .17, 24, viga);
   { const sh = new T.Shape(); [[-ANCHO, -.03], [-ANCHO, -.12], [-.19, -.5], [.19, -.5], [ANCHO, -.12], [ANCHO, -.03], [ANCHO - .13, -.03], [.13, -.33], [-.13, -.33], [-ANCHO + .13, -.03]].forEach((p, i) => i ? sh.lineTo(p[0], p[1]) : sh.moveTo(p[0], p[1]));
     const gt = new T.ExtrudeGeometry(sh, { depth: .07, bevelEnabled: false }); gt.translate(0, 0, -.035); const NT = Math.round(LV / .62), tr = new T.InstancedMesh(gt, viga, NT), mx = new T.Matrix4();
     for (let i = 0; i < NT; i++) { const m = marco(i / NT); mx.makeBasis(m.b, m.n, m.tg).setPosition(m.p); tr.setMatrixAt(i, mx); } tr.castShadow = true; g.add(tr); }
@@ -1333,22 +1334,22 @@ SALAS.montana = { dur: [48, 44, 40], crea(ctx) {
     const pie = s => new T.Vector3(Q.x + M.b0.x * s, 0, Q.z + M.b0.z * s), ab = Q.y > 4.6 ? Q.y * .21 : 0; let hecho = false;
     if (ab && libre(pie(-ab), Q, i0) && libre(pie(ab), Q, i0)) { [-ab, ab].forEach(s => { entre(pie(s), Q, .13, acero); zapata(pie(s)); }); const k = .5, a = pie(-ab).lerp(Q, k), b = pie(ab).lerp(Q, k); entre(a, b, .07, acero, 8); hecho = true; }
     else for (const s of [0, -1.4, 1.4, -2.8, 2.8]) if (libre(pie(s), Q, i0)) { entre(pie(s), Q, .15, acero); zapata(pie(s)); hecho = true; break; }
-    if (hecho) { const co = cil(.25, .25, .34, acero, 14); co.position.copy(M.p).addScaledVector(M.n, -.46); co.quaternion.setFromUnitVectors(up, M.tg); g.add(co); } }
+    if (hecho) { const co = cil(.25, .25, .34, acero, 32); co.position.copy(M.p).addScaledVector(M.n, -.46); co.quaternion.setFromUnitVectors(up, M.tg); g.add(co); } }
   /* bombillas en los extremos de las traviesas, a los dos lados de la vía */
   { const NB = Math.round(LV / 1.24), ge = new T.SphereGeometry(.07, 10, 8), cs = ['#ffd23f', '#ff4fb4', '#56d7ff'], ims = cs.map(c => new T.InstancedMesh(ge, new T.MeshStandardMaterial({ color: mezcla(c, '#3a2a3a', .4), emissive: c, emissiveIntensity: 2.2, roughness: .3 }), Math.ceil(NB * 2 / 3) + 2)), cu = [0, 0, 0], mx = new T.Matrix4();
     for (let i = 0; i < NB; i++) [-1, 1].forEach((s, j) => { const k = (i + j) % 3, p = lado(i / NB, s * (ANCHO + .1), -.1); mx.makeTranslation(p.x, p.y, p.z); ims[k].setMatrixAt(cu[k]++, mx); if (i % 4 === 0 && s > 0) { const h = brillo(cs[k], .55, .7); h.position.copy(p); g.add(h); } });
     ims.forEach((im, k) => { im.count = cu[k]; g.add(im); anim((dt, tt) => { im.material.emissiveIntensity = (k + Math.floor(tt * 4)) % 3 ? 1.1 : 2.8; }); }); }
   /* el primer coche del tren: el modelo mira hacia −X, así que va girado dentro de su grupo para que el morro siga la vía */
-  const va = new T.Group(), vm = pieza('vagoneta2', 2.5, { ancho: true }); vm.rotation.y = Math.PI / 2; va.add(vm); sombra(va); g.add(va);
+  const va = new T.Group(), vm = cocheRusa(ANCHO); va.add(vm); sombra(va); g.add(va);   /* v53.79 · coche modelado por código, de superficies lisas (el modelo anterior se veía facetado y con la textura emborronada) */
   const ponCoche = uf => { const m = marco(uf); va.position.copy(m.p).addScaledVector(m.n, .05); va.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3().crossVectors(m.n, m.tg), m.n, m.tg)); };
   /* v53.78 · vamos sentados en el primer coche del tren (un coche de verdad, apoyado en la vía), con otro enganchado detrás: la vista queda libre y, desde cualquier cámara, es un tren completo (antes el frente propio era una pieza pegada a la cámara) */
-  const vb = new T.Group(), vm2 = pieza('vagoneta2', 2.5, { ancho: true }); vm2.rotation.y = Math.PI / 2; vb.add(vm2); sombra(vb); g.add(vb);
+  const vb = new T.Group(), vm2 = cocheRusa(ANCHO); vb.add(vm2); sombra(vb); g.add(vb);
   const E = []; const nE = 34; for (let i = 0; i < nE; i++) { const u = (i + .5) / nE, s = (i % 2 ? 1 : -1) * rnd(1.6, 3.2), p = lado(u, s, 0); p.y += rnd(1.9, 3.2); const m = pieza('estrella3d', 1.5, {}); m.position.copy(p); g.add(m);   /* v53.56 · estrella modelada en Blender (cinco puntas hinchadas, oro con borde rosa); siempre a un lado de la vía, nunca delante de la cámara */ const hl = brillo('#fff2a0', 2.8, .7); m.add(hl); m.userData.est = true; ctx.diana(m, 'est'); E.push({ m, u, vis: true }); }
   let u = 0, vu = 0, vueltas = 0;
   MEVI.visible = false;   /* v53.79 · en marcha Mevi no cabe a la vista: asomaba hundida en el lateral del coche */
-  const camP = new T.Vector3(), camM = new T.Vector3(), dF = 2.9 / LV, dN = -.55 / LV, SR = sonidoRusa();   /* v18.63 · vamos en el asiento de atrás: delante, en la vía, el primer coche del tren */
+  const camP = new T.Vector3(), camM = new T.Vector3(), dF = 2.9 / LV, dN = .42 / LV, SR = sonidoRusa();   /* v18.63 · vamos en el asiento de atrás: delante, en la vía, el primer coche del tren */
   const coloca = dt => { const tg = cv.getTangentAt(u), p = cv.getPointAt(u); const obj = .045 * ctx.vel * (1 + clamp(-tg.y, -.5, .8) * .9); vu = lerp(vu, obj, .05); const u0 = u; u = (u + vu * dt) % 1; if (u < u0) { vueltas++; E.forEach(e => { e.vis = true; e.m.visible = true; if (!ctx.objs.includes(e.m)) ctx.objs.push(e.m); }); }
-    const mc = marco(u); ponCoche((u + dN + 1) % 1); { const mb = marco((u + dN - dF + 1) % 1); vb.position.copy(mb.p).addScaledVector(mb.n, .05); vb.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3().crossVectors(mb.n, mb.tg), mb.n, mb.tg)); } camP.copy(p).addScaledVector(mc.n, 1.5);   /* v53.79 · ojos del pasajero de la primera fila: delante solo queda la barra del coche y la vía */ camM.copy(cv.getPointAt((u + .028) % 1)).addScaledVector(marco(u + .028).n, .85); SR.pon(vu * LV, tg.y, vu * LV * dt);
+    const mc = marco(u); ponCoche((u + dN + 1) % 1); { const mb = marco((u + dN - dF + 1) % 1); vb.position.copy(mb.p).addScaledVector(mb.n, .05); vb.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3().crossVectors(mb.n, mb.tg), mb.n, mb.tg)); } camP.copy(p).addScaledVector(mc.n, 1.52);   /* v53.79 · ojos del pasajero de la primera fila: delante solo queda la barra del coche y la vía */ camM.copy(cv.getPointAt((u + .028) % 1)).addScaledVector(marco(u + .028).n, .85); SR.pon(vu * LV, tg.y, vu * LV * dt);
     RIG.position.set(0, 0, 0); CAM.position.copy(camP); const ox = (PTR.x - .5) * 3, oy = (.5 - PTR.y) * 2; const rt = mc.b; CAM.up.copy(mc.n).lerp(up, .45).normalize(); CAM.lookAt(camM.clone().addScaledVector(rt, ox).add(new T.Vector3(0, oy, 0))); MU.cp.copy(camP); MU.cm.copy(camM); };
   coloca(0);
   anim((dt, tt) => E.forEach((e, i) => { e.m.lookAt(CAM.position); e.m.rotateZ(tt * 2 + i); }));
@@ -1361,6 +1362,32 @@ SALAS.montana = { dur: [48, 44, 40], crea(ctx) {
 } };
 
 /* ---------- FERIA · El Carrusel Encantado ---------- */
+/* v53.79 · coche de la montaña rusa: carrocería roja lacada de perfil redondeado, ribete dorado, asiento acolchado, barra de seguridad y cuatro ruedas sobre los raíles. El morro mira a +Z y el origen queda sobre la vía. */
+function cocheRusa(ANCHO) {
+  const G = new T.Group(), rojo = mat('#d81f3c', { roughness: .22, metalness: .2 }), oro = mat('#f0b93a', { metalness: .7, roughness: .25, emissive: '#6a4500', emissiveIntensity: .7 }), cuero = mat('#5a2a8a', { roughness: .55 }), negro = mat('#2a2233', { roughness: .5, metalness: .3 });
+  const perfil = pts => { const sh = new T.Shape(); pts.forEach((p, i) => { if (!i) sh.moveTo(p[0], p[1]); else if (p.length === 4) sh.quadraticCurveTo(p[0], p[1], p[2], p[3]); else sh.lineTo(p[0], p[1]); }); return sh; };
+  const ext = (sh, an, m, bis) => { const ge = new T.ExtrudeGeometry(sh, { depth: an, bevelEnabled: true, bevelThickness: bis, bevelSize: bis, bevelSegments: 6, curveSegments: 28 }); ge.translate(0, 0, -an / 2); const me = new T.Mesh(ge, m); me.rotation.y = -Math.PI / 2; me.castShadow = true; me.receiveShadow = true; G.add(me); return me; };
+  /* costados: suben en la zaga, bajan en la puerta y vuelven a subir hacia el morro */
+  const lado = perfil([[-1.2, .3], [-1.2, .92], [-1.2, 1.1, -1.0, 1.1], [-.72, 1.1, -.62, .9], [-.4, .62, -.05, .66], [.3, .7, .42, .86], [.9, .9, 1.16, .6], [1.26, .44, 1.2, .3]]);
+  [-1, 1].forEach(sg => { const l = ext(lado, .1, rojo, .035); l.position.x = sg * .6; });
+  /* morro macizo y zaga con el respaldo */
+  ext(perfil([[.42, .3], [.42, .84], [.9, .88, 1.14, .6], [1.24, .44, 1.18, .3]]), 1.12, rojo, .04);
+  ext(perfil([[-1.18, .3], [-1.18, .9], [-1.18, 1.07, -1.0, 1.07], [-.88, 1.07, -.84, .9], [-.78, .3]]), 1.12, rojo, .03);
+  const piso = caja(1.14, .12, 2.3, negro); piso.position.set(0, .3, 0); G.add(piso);
+  /* asiento y respaldo acolchados */
+  ext(perfil([[-.8, .38], [-.8, .5], [-.8, .58, -.7, .58], [-.2, .58], [-.1, .58, -.1, .5], [-.1, .38]]), .98, cuero, .05);
+  { const r = ext(perfil([[-.86, .56], [-.9, .98], [-.9, 1.06, -.82, 1.06], [-.74, 1.06, -.72, .98], [-.66, .56]]), .98, cuero, .05); r.position.z = 0; }
+  /* ribete dorado en el canto de los costados y aro del morro */
+  [-1, 1].forEach(sg => { const cv = new T.CatmullRomCurve3([[-1.2, .34], [-1.21, .95], [-1.02, 1.13], [-.7, 1.02], [-.4, .68], [-.05, .69], [.32, .76], [.62, .92], [.95, .84], [1.2, .56], [1.22, .34]].map(([z, y]) => new T.Vector3(sg * .67, y, z))); const tb = new T.Mesh(new T.TubeGeometry(cv, 96, .035, 12, false), oro); tb.castShadow = true; G.add(tb); });
+  /* barra de seguridad delante del asiento */
+  { const cv = new T.CatmullRomCurve3([[-.6, .62, .22], [-.56, .86, .2], [-.4, .98, .18], [0, 1.0, .18], [.4, .98, .18], [.56, .86, .2], [.6, .62, .22]].map(p => new T.Vector3(p[0], p[1], p[2]))); const ba = new T.Mesh(new T.TubeGeometry(cv, 64, .045, 14, false), oro); ba.castShadow = true; G.add(ba); const fu = new T.Mesh(new T.CylinderGeometry(.075, .075, .62, 20), cuero); fu.rotation.z = Math.PI / 2; fu.position.set(0, 1.0, .18); G.add(fu); }
+  /* estrella dorada en el morro y dos faros */
+  { const sh = new T.Shape(); for (let k = 0; k < 10; k++) { const r = k % 2 ? .1 : .23, a = k / 10 * 6.2832 + Math.PI / 2; k ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); } const es = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: .04, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 3 }), oro); es.position.set(0, .66, 1.17); es.rotation.x = -.75; G.add(es);
+    [-1, 1].forEach(sg => { const fa = bola(.09, new T.MeshStandardMaterial({ color: '#fff6d0', emissive: '#ffe08a', emissiveIntensity: 1.6, roughness: .2 }), 16); fa.position.set(sg * .4, .5, 1.2); G.add(fa); }); }
+  /* ruedas con su llanta, apoyadas en los dos raíles */
+  [-1, 1].forEach(sx => [-.78, .78].forEach(z => { const ru = new T.Mesh(new T.CylinderGeometry(.19, .19, .13, 28), negro); ru.rotation.z = Math.PI / 2; ru.position.set(sx * ANCHO, .245, z); ru.castShadow = true; G.add(ru); const ll = new T.Mesh(new T.CylinderGeometry(.1, .1, .15, 20), oro); ll.rotation.z = Math.PI / 2; ll.position.copy(ru.position); G.add(ll); const eje = caja(.12, .1, .12, negro); eje.position.set(sx * ANCHO, .32, z); G.add(eje); }));
+  return G;
+}
 const TXREG = {};
 function txRegalo(c) { return TXREG[c] || (TXREG[c] = lienzo(256, 256, (q, w) => { q.fillStyle = c; q.fillRect(0, 0, w, w); q.fillStyle = 'rgba(255,255,255,.3)'; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { q.beginPath(); q.arc(x * 64 + 32 + (y % 2) * 32 - 16, y * 64 + 32, 11, 0, 7); q.fill(); q.beginPath(); q.arc(x * 64 + 32 + (y % 2) * 32 - 16 + (x === 3 ? -256 : 256) * ((y % 2) ? 1 : 0) * (x === 3 ? 1 : 0), y * 64 + 32, 11, 0, 7); q.fill(); } q.fillStyle = 'rgba(0,0,0,.08)'; q.fillRect(0, 0, w, 6); q.fillRect(0, w - 6, w, 6); q.fillRect(0, 0, 6, w); q.fillRect(w - 6, 0, 6, w); })); }
 SALAS.carrusel = { dur: [60, 55, 50], crea(ctx) {
