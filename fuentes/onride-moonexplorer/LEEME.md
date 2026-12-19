@@ -61,3 +61,9 @@ Se bajan de Poly Haven y ambientCG (dominio público, CC0) y se dejan en `cc0/<n
 
 - La feria ya no se modela: `me_viaje.py` solo deja el tubo del cañón con su ánima. Lo de fuera son láminas pintadas.
 - El interior de la base no se carga ni se publica (`me_interior.py` queda en fuentes por si se retoma). Las tareas del paseo están fuera: panel solar, armario de la batería y consola de riego junto al invernadero; se acaba en el mirador de la Tierra.
+
+## Cabina y vecinos pintados (19-12, tras la cuarta revisión)
+
+- Por dentro, la cápsula es un cuarto de seis láminas pintadas alrededor de los ojos (`packs/.../cabina/`), con los cristales recortados; la cápsula modelada solo se ve por fuera, posada en la Luna. Montaje en `onride-moonexplorer-viaje.js` (PIN, `pared`, `dentro`).
+- Los vecinos del acto 2 son láminas que miran siempre a quien viaja (`packs/.../gags/`, `gagL` y `GAGS`); `me_viaje.py` ya no los modela. Las dos visitas del final del paseo son las mismas láminas.
+- Las láminas llegan como imágenes con verde croma; se recortan con el guion `lam2.py` (clave G − max(R, B), sin derrame en el borde) y se guardan en WebP.

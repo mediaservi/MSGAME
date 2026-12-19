@@ -271,9 +271,8 @@ def viaje(col, suelo, lugares):
     cap = capsula(c4, (0, 0, 0))
     ca = canon(c4)
     ca.obj.location = (0, 0, -500)
-    ga = gags(c4)
-    ga.obj.location = (40, 0, -500)
-    tr = {'capsula': cap.cierra(), 'canon': ca.cierra(), 'gags': ga.cierra()}
+    # los vecinos del acto 2 ya no se modelan: son láminas pintadas (packs/onride/moonexplorer/gags)
+    tr = {'capsula': cap.cierra(), 'canon': ca.cierra()}
     cap.obj.location = (0, -40, -500 + 1.95)
     # rutas (en coordenadas del juego: x este, z sur) → curvas en Blender
     S = lambda x, z, dz=0.: (x, -z, suelo(x, z) + dz)          # noqa: E731

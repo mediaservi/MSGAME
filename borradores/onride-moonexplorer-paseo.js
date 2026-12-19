@@ -91,7 +91,7 @@
     /* baliza: un rombo que flota sobre lo siguiente que hay que hacer */
     const bal = new T.Group(), rombo = new T.Mesh(new T.OctahedronGeometry(.26), new T.MeshBasicMaterial({ color: 0x38e6ff, toneMapped: false, transparent: true, opacity: .95 })), haz = new T.Mesh(new T.CylinderGeometry(.035, .035, 1, 8, 1, true), new T.MeshBasicMaterial({ color: 0x38e6ff, toneMapped: false, transparent: true, opacity: .3, depthWrite: false })); rombo.scale.y = 1.5; bal.add(rombo, haz); bal.visible = false; W.add(bal);
     /* quienes vienen a despedirse al final */
-    const VIS = [D.N.gag_marciano, D.N.gag_pato].filter(Boolean), VIS0 = VIS.map(o => ({ p: o.parent, pos: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), v: o.visible }));
+    const VIS = D.visitas || [], VIS0 = VIS.map(o => ({ p: o.parent, pos: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), v: o.visible }));
 
     /* ---------- mandos ---------- */
     const K = {}, tec = e => { K[e.code] = e.type === 'keydown'; if (E.activo && e.code === 'Space') e.preventDefault(); }; addEventListener('keydown', tec); addEventListener('keyup', tec); const sinTeclas = () => { for (const k in K) K[k] = false; }; addEventListener('blur', sinTeclas);   /* al perder el foco no se queda ninguna tecla pulsada */
@@ -189,7 +189,7 @@
           if (anda > .5 && P.vuelo <= 0) { E.tPaso -= dt * anda / 2.2; if (E.tPaso <= 0) { E.tPaso = .62; son('paso', 0, E.dentro ? .7 : 1); if (!E.dentro) U.emite(P.x, L.altura(P.x, P.z) + .03, P.z, 6, { v: .8, arr: .7, tam: .15, vida: 1.3 }); } }
           const rampa = Math.abs(P.x - BX) < 2.2 ? ss(ESC.z1 + 3.8, ESC.z1 + .3, P.z) : 0; P.alto += (OJO + (E.dentro ? SUELO : SUELO * rampa) - P.alto) * Math.min(1, dt * 8);
           /* subir al todoterreno: con el botón, o quedándose un momento a su lado */
-          const dr = H(P.x - RV.x, P.z - RV.z); if (dr > 4.2) E.pegado = false; if (!E.dentro && dr < 3.1 && P.vuelo <= 0 && E.parp < 0) { if (I.acc) sube(); else if (!E.auto && !E.pegado && anda < .35 && !(E.mis.panel && !E.lleva && !E.mis.bat)) { E.pr.sube += dt / 1.8; U.aviso(tx('h_sube'), E.pr.sube); if (E.pr.sube >= 1) sube(); } else E.pr.sube = 0;
+          const dr = H(P.x - RV.x, P.z - RV.z); if (dr > 4.2) E.pegado = false; if (!E.dentro && dr < 3.1 && P.vuelo <= 0 && E.parp < 0) { const coge = E.mis.panel && !E.lleva && !E.mis.bat;   /* si toca recoger la batería, el botón la coge: no se sube al coche con ella en la mano */ if (I.acc && !coge) sube(); else if (!E.auto && !E.pegado && anda < .35 && !coge) { E.pr.sube += dt / 1.8; U.aviso(tx('h_sube'), E.pr.sube); if (E.pr.sube >= 1) sube(); } else E.pr.sube = 0;
             if (E.mis.panel && !E.lleva && !E.mis.bat) { E.lleva = true; C.add(bat); bat.position.set(.3, -.32, -1.1); bat.rotation.set(1.15, .35, .12); bat.scale.setScalar(.3); E.tCoge = 0; dice('m_bat_coge'); son('caja', .3, .7); E.ruta = []; } } else E.pr.sube = 0;
           if (E.tCoge >= 0) { E.tCoge += dt; const k = ss(.5, 1.3, E.tCoge); bat.position.set(.3 + .25 * k, -.32 - .75 * k, -1.1 + .5 * k); bat.scale.setScalar(.3 * (1 - .6 * k)); if (k >= 1) { bat.visible = false; E.tCoge = -1; } }
           tareas(dt, t, anda); }
@@ -227,8 +227,8 @@
       { const vq = U.vin.material.uniforms.uA; vq.value *= 1 - Math.min(1, dt * 5); }
       if (xrOn()) { if (a === 0) parpadea(() => { P.rumbo = 0; P.x = MIR.x; P.z = MIR.z; }); } else { P.rumbo += ang(0 - P.rumbo) * Math.min(1, dt * 1.2); const m = mover(P.x, P.z, (MIR.x - P.x) * Math.min(1, dt), (MIR.z - P.z) * Math.min(1, dt), (x, z) => fueraOK(x, z, .3)); P.x = m.x; P.z = m.z; } E.mx = E.mz = 0;
       if (una(.6)) U.dice('fin1'); if (una(7.5)) { U.dice('fin2'); son('sorpresa', 0, .6); MEVI.gesto('saluda'); } if (una(13.5)) { U.dice('fin3'); MEVI.gesto('feliz'); }
-      VIS.forEach((o, i) => { if (f > 5.5) { if (o.parent !== W) W.add(o); o.visible = true; const k = ss(5.5, 9.5, f), bx = s.x + (i ? 7.2 : 1.2), bz = s.z - 13 - i * 2.5; o.position.set(bx + Math.sin(f * .5 + i) * .6, yb + mz(-7, 3.6 + i * 1.3, k) + Math.sin(f * 1.3 + i * 2) * .25, bz); o.rotation.set(0, i ? f * .5 : Math.atan2(P.x - bx, P.z - bz) + Math.PI, i ? Math.sin(f) * .2 : 0); o.scale.setScalar(i ? 1.5 : 1.9); } });
-      if (D.N.gag_marciano_brazo) D.N.gag_marciano_brazo.rotation.z = .5 + Math.sin(f * 7) * .55; if (una(9.6)) son('pato', .5, .7);
+      VIS.forEach((o, i) => { if (f > 5.5) { if (o.parent !== W) W.add(o); o.visible = true; const k = ss(5.5, 9.5, f), bx = s.x + (i ? 7.2 : 1.2), bz = s.z - 13 - i * 2.5; o.position.set(bx + Math.sin(f * .5 + i) * .6, yb + mz(-7, 3.6 + i * 1.3, k) + Math.sin(f * 1.3 + i * 2) * .25, bz); o.rotation.set(0, Math.atan2(P.x - bx, P.z - bz), Math.sin(f * 1.1 + i) * (i ? .14 : .05)); const k2 = i ? .8 : 1; o.scale.set(-o.userData.an * k2, o.userData.al * k2, 1); } });
+      D.saluda(f); if (una(9.6)) son('pato', .5, .7);
       U.cartel('cf', ss(17, 18.2, f)); if (una(17)) { son('victoria', 0, .6); } if (f > 23.5) ctx.acaba(); }
 
     /* Mevi: delante cuando guía, al lado cuando mandas tú; a saltitos lentos */

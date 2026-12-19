@@ -29,6 +29,13 @@ Los archivos se bajaron de las copias públicas de esas dos bibliotecas en githu
 | `feria/frente.webp`, `feria/izq.webp`, `feria/der.webp` | El gran cañón y la feria, en grabado en blanco y negro | Ilustraciones generadas con Gemini por encargo de MEDIASERVI para este viaje; aquí pasadas a gris, con la boca del cañón recortada y los bordes difuminados |
 | `feria/publico-frente.webp`, `feria/publico-izq.webp`, `feria/publico-der.webp` | El público, recortado sobre transparente | Mismo origen; se entregaron sobre fondo verde y aquí se recortan |
 
+## Láminas de la cabina y de los vecinos del espacio (actos 1 y 2)
+
+| Archivo | Qué es | Notas |
+|---|---|---|
+| `cabina/frente.webp`, `cabina/izq.webp`, `cabina/der.webp`, `cabina/techo.webp`, `cabina/atras.webp`, `cabina/suelo.webp` | El interior de la cápsula, pintado | Ilustraciones generadas con inteligencia artificial (Gemini) por encargo de MEDIASERVI para este viaje; aquí recortadas, con los cristales (entregados en verde) hechos transparentes. La tarima sale de la lámina del frente |
+| `gags/*.webp` | Satélite, platillo (dos poses), tranvía, pato, velero, tostadora, sofá, gnomo, bota y cono | Mismo origen; entregados sobre fondo verde y aquí recortados |
+
 ## Propios
 
 | Archivo | Qué es | Notas |
