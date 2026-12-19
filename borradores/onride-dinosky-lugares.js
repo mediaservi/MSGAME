@@ -151,9 +151,9 @@ void main(){float r=length(vQ);if(r>1.)discard;float f=1.-r,a;vec3 col=vK.rgb;
     }
 
     /* ================= el corral del T-Rex ================= */
-    { const tx = LUG.trex[0], tz = LUG.trex[1], A = nuevo(), linea = [[-17.5, 171.5], [-11, 168.6], [-2, 168.2], [7, 168.5], [13, 169.4], [18, 172.5]], pts = [];
+    { const tx = LUG.trex[0], tz = LUG.trex[1], A = nuevo(), linea = [[-20, 188], [-19.6, 179], [-17.5, 171.5], [-11, 168.6], [-2, 168.2], [7, 168.5], [13, 169.4], [18, 172.5], [20.4, 180], [20, 189]], pts = [];
       for (let k = 0; k < linea.length - 1; k++) { const a = linea[k], b = linea[k + 1], n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / .58); for (let i = 0; i < n; i++) pts.push([mz(a[0], b[0], i / n) + tx, mz(a[1], b[1], i / n) - 177 + tz]); }
-      pts.forEach((q, i) => { if (i > 30 && i < 35) return; const x = q[0] + rr(-.06, .06), z = q[1] + rr(-.06, .06), y = alto(x, z), h = rr(2.3, 3.0) - (i > 27 && i < 38 ? 1.1 : 0), r = rr(.2, .27); poste(A, V3(x, y - .5, z), V3(x + rr(-.09, .09), y + h, z + rr(-.09, .09)), r * 1.1, r * .85, 8, .45, rr(.75, 1.1)); });
+      pts.forEach((q, i) => { if (i > 59 && i < 64) return; const x = q[0] + rr(-.06, .06), z = q[1] + rr(-.06, .06), y = alto(x, z), h = rr(2.3, 3.0) - (i > 56 && i < 67 ? 1.1 : 0), r = rr(.2, .27); poste(A, V3(x, y - .5, z), V3(x + rr(-.09, .09), y + h, z + rr(-.09, .09)), r * 1.1, r * .85, 8, .45, rr(.75, 1.1)); });
       for (let k = 0; k < linea.length - 1; k++) { const a = linea[k], b = linea[k + 1]; [1.0, 1.9].forEach(h => { const x0 = a[0] + tx, z0 = a[1] - 177 + tz, x1 = b[0] + tx, z1 = b[1] - 177 + tz; poste(A, V3(x0, alto(x0, z0) + h, z0 + .26), V3(x1, alto(x1, z1) + h, z1 + .26), .09, .08, 6, 0, .9); }); }
       /* antorchas a los lados */
       c.antorchas = []; [[-18.3, 172.4], [18.8, 173.4], [-6.5, 167.8], [9.5, 168.0]].forEach(([dx, dz]) => { const x = tx + dx, z = dz - 177 + tz, y = alto(x, z); poste(A, V3(x, y - .4, z), V3(x, y + 3.5, z), .1, .075, 7, 0, .8); poste(A, V3(x, y + 3.3, z), V3(x, y + 3.75, z), .08, .19, 7, 0, .55); c.antorchas.push([x, y + 3.9, z]); });

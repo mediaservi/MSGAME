@@ -8,7 +8,7 @@
   const P = ORMUNDOS.dinoskyPartes = ORMUNDOS.dinoskyPartes || {};
   /* claros: donde pacen los dinosaurios no se siembran árboles (x, z, radio) */
   P.claros = [[4, -65, 38], [84, -50, 17], [-15, 70, 13], [125, 32, 12], [151, 62, 8], [-120, 26, 16], [-34, 145, 8]];
-  const ESC = { brachio: 3.2, trike: 2.2, trex: 5.5, anky: 2.0, ptero: 1, ptero_l: 1, montura: 1, brachio_l: 3.2, trike_l: 2.2, anky_l: 2.0 };
+  const ESC = { brachio: 3.8, trike: 2.2, trex: 5.5, anky: 2.0, ptero: 1, ptero_l: 1, montura: 1, brachio_l: 3.8, trike_l: 2.2, anky_l: 2.0 };
 
   P.vida = async function (c) {
     const T = c.T, W = c.W, C = c.C, R = c.R, GL = c.GL, alto = c.alto, LUG = c.LUG, cl = c.cl, mz = c.mz, ss = c.ss, TAU = Math.PI * 2, B = c.B, UG = c.UG;
@@ -92,7 +92,7 @@
       pon('trike', 31, -61, .6, .88, 'pace', { mira: 1 }),
       pon('anky', 78, -48.5, Math.PI + .2, 1, 'bebe', {}),
       pon('anky', 90, -50.5, Math.PI - .35, .9, 'bebe', {}),
-      pon('trex', LUG.trex[0] + .5, LUG.trex[1] - .2, -.9, 1, 'guarda', { rum: -.9 }),
+      pon('trex', LUG.trex[0] + .5, LUG.trex[1] + 4.2, -.9, 1, 'guarda', { rum: -.9 }),
       /* vida en los tramos que quedaban vacíos: ribera tras la cascada, cañón y la vuelta sobre el valle */
       pon('trike', 127, 28, .5, .9, 'pace', { mira: 1 }), pon('trike', 123, 37, .9, .5, 'pace', { mira: 1 }),
       pon('anky', 151, 62, -2.2, 1, 'bebe', {}),
