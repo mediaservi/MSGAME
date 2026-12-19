@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.80
+- MEVILAND · cuarta tanda de pulido (sigue en curso): caramelos del Río de Chocolate medio hundidos y con su onda; toldo del carrusel de lona con caída curva y faldón de festones; columnillas torneadas con sombra en los túneles; suelo de Fantasía sin costura; fuegos artificiales de colores sin destello blanco. Pendiente: arte de varias salas y comprobación en móvil vertical, gafas y mando.
+
 ## v53.79
 - MEVILAND · tercera tanda de pulido (sigue en curso): noria nueva en la Feria y en la montaña rusa (dos aros, radios hasta el aro, cabinas redondas con techo, bombillas y caballetes con zapata); cipreses de jardín en macetones de piedra en la plaza; pilastras de piedra con basa y capitel en los túneles; roca de la Cueva de los Cristales con estratos, grietas y vetas; fuegos artificiales con estela limpia; traviesas de la montaña rusa apoyadas en la viga y capó del coche con franja y salpicadero; copa final más grande. Pendiente: arte de varias salas y comprobación en móvil vertical, gafas y mando.
 
