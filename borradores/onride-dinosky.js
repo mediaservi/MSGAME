@@ -229,8 +229,8 @@ void main(){
  vec3 dh=vec3(1.),dhf=vec3(1.),da=vec3(1.),dr=vec3(1.),dr2=vec3(1.);vec4 h2=vec4(.5,.5,1.,.5);vec3 r2x=vec3(.5,.5,1.),r2y=r2x,r2z=r2x;float rAlt=.5;vec3 w=pow(abs(n),vec3(6.));w/=(w.x+w.y+w.z);
  if(uTex>.5){vec3 hm=texture2D(tH1,u*.17,8.).rgb+.015;dh=clamp(texture2D(tH1,u*.17).rgb/hm,.35,2.2);dhf=clamp(texture2D(tH1,u*.023).rgb/hm,.5,1.7);h2=texture2D(tH2,u*.17);
   vec3 am=texture2D(tA1,u*.2,8.).rgb+.015;da=clamp(texture2D(tA1,u*.2).rgb/am,.4,2.);
-  vec3 rm=texture2D(tR1,u*.06,8.).rgb+.01;dr=clamp((texture2D(tR1,vP.zy*.06).rgb*w.x+texture2D(tR1,vP.xz*.06).rgb*w.y+texture2D(tR1,vP.xy*.06).rgb*w.z)/rm,.45,1.9);
-  vec4 a=texture2D(tR2,vP.zy*.06),b=texture2D(tR2,vP.xz*.06),c=texture2D(tR2,vP.xy*.06);r2x=a.xyz;r2y=b.xyz;r2z=c.xyz;rAlt=a.a*w.x+b.a*w.y+c.a*w.z;
+  vec3 rm=texture2D(tR1,u*.11,8.).rgb+.01;dr=clamp((texture2D(tR1,vP.zy*.11).rgb*w.x+texture2D(tR1,vP.xz*.11).rgb*w.y+texture2D(tR1,vP.xy*.11).rgb*w.z)/rm,.45,1.9);
+  vec4 a=texture2D(tR2,vP.zy*.11),b=texture2D(tR2,vP.xz*.11),c=texture2D(tR2,vP.xy*.11);r2x=a.xyz;r2y=b.xyz;r2z=c.xyz;rAlt=a.a*w.x+b.a*w.y+c.a*w.z;
   /* grano fino de la roca para los farallones que pasan cerca */
   vec2 ud=mix(vP.xz,(abs(n.x)>abs(n.z)?vP.zy:vP.xy),step(.45,pend));dr2=clamp(texture2D(tR1,ud*.29).rgb/rm,.5,1.7);}
  float kR=smoothstep(.17,.36,pend+(rAlt-.5)*.14+(dsN(u*.35)-.5)*.06);

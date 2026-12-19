@@ -147,7 +147,7 @@ void main(){float r=length(vQ);if(r>1.)discard;float f=1.-r,a;vec3 col=vK.rgb;
       const v = V3(0, 0, 0); c.geiseres = []; [[1258, -15], [1292, 13], [1330, -12], [1352, 14]].forEach(([s, lat]) => { R.en(s, lat, 0, v); const y = alto(v.x, v.z); c.geiseres.push([v.x, y, v.z]);
         for (let k = 0; k < 20; k++) chorro.pon(v.x + rr(-.3, .3), y + .2, v.z + rr(-.3, .3), rr(-1.2, 1.2), rr(11, 16), rr(-1.2, 1.2), rr(2.2, 3.2), rr(.7, 1.1), rr(3.5, 5.5), [1, 1, 1], .34, .2, 0);
         for (let k = 0; k < 5; k++) bruma.pon(v.x, y + 1, v.z, rr(1, 2), rr(2, 3.5), rr(-1, 0), rr(6, 9), 2, rr(8, 11), [1, 1, 1], .2, 1, 0);
-        for (let k = 0; k < 7; k++) { const a = k / 7 * TAU + rr(-.2, .2), e = rr(.6, 1.2), d = rr(1.3, 2); const gx = v.x + Math.cos(a) * d, gz = v.z + Math.sin(a) * d; S.pon(S.eRoca[k % 2], gx, Math.min(alto(gx, gz), alto(gx + 1, gz), alto(gx - 1, gz), alto(gx, gz + 1), alto(gx, gz - 1)) - e * .45, gz, e, rr(0, TAU), [.35, .33, .33], rr(-.3, .3), rr(-.3, .3), e); } });
+        for (let k = 0; k < 7; k++) { const a = k / 7 * TAU + rr(-.2, .2), e = rr(.6, 1.2), d = rr(1.3, 2); const gx = v.x + Math.cos(a) * d, gz = v.z + Math.sin(a) * d; if (c.pend(gx, gz, alto(gx, gz)) > .9) continue; S.pon(S.eRoca[k % 2], gx, S.asienta(gx, gz, e), gz, e, rr(0, TAU), [.35, .33, .33], rr(-.3, .3), rr(-.3, .3), e); } });
     }
 
     /* ================= el corral del T-Rex ================= */
@@ -182,8 +182,8 @@ void main(){float r=length(vQ);if(r>1.)discard;float f=1.-r,a;vec3 col=vK.rgb;
       [[X0 + .3, Z0 + .3], [X1 - .3, Z0 + .3], [X0 + .3, Z1 - .3], [X1 - .3, Z1 - .3]].forEach(([lx, lz]) => { const p = ptoL(lx, 0, lz); poste(Pj, V3(p.x, yD - .1, p.z), V3(p.x, yD + 3.3, p.z), .17, .13, 9, 0, .8); poste(Pj, V3(p.x, yD + 3.1, p.z), V3(p.x, yD + 3.62, p.z), .12, .26, 9, 0, .5); c.antorchas.push([p.x, yD + 3.8, p.z]); });
       malla(geo(A), M.conUV(c.tex.tMad, { tinte: [1.25, .98, .72], color: true })); malla(geo(Pj), M.conUV(c.tex.tMad, { tinte: [.9, .7, .5], color: true }));
       /* el nido: un rosco de ramas y paja en el hueco de la tarima */
-      { const N = nuevo(), NA = 40, NB = 9, RX = 1.52, RZ = 2.75, cz0 = (HZ0 + HZ1) / 2; for (let i = 0; i <= NA; i++) { const a = i / NA * TAU; for (let j = 0; j <= NB; j++) { const b = j / NB * TAU, r = .3 + .09 * Math.sin(a * 7 + b * 3) + .06 * Math.sin(a * 13 + 2), p = ptoL(Math.cos(a) * (RX + Math.cos(b) * r), yD - .12 + Math.sin(b) * r * .8, cz0 + Math.sin(a) * (RZ + Math.cos(b) * r)); N.pos.push(p.x, p.y, p.z); } }
-        for (let i = 0; i < NA; i++) for (let j = 0; j < NB; j++) { const a = i * (NB + 1) + j, b = a + 1, d = a + NB + 1, e = d + 1; N.idx.push(a, b, d, b, e, d); }
+      { const N = nuevo(), NA = 40, RX = 1.52, RZ = 2.75, cz0 = (HZ0 + HZ1) / 2;
+        /* la corona del nido: raíces y ramas viejas entrelazadas alrededor del hueco */ for (let k = 0; k < 22; k++) { const a = k / 22 * TAU + rr(-.08, .08), q = rr(-.12, .12), p0 = ptoL(Math.cos(a) * (RX + q), 0, cz0 + Math.sin(a) * (RZ + q)), p1 = ptoL(Math.cos(a + .1) * (RX + q), 0, cz0 + Math.sin(a + .1) * (RZ + q)), e = rr(1.25, 1.75), kq = rr(.8, 1.05); S.pon(S.eRaiz, p0.x, yD - .2 + rr(0, .12), p0.z, e, Math.atan2(-(p1.z - p0.z), p1.x - p0.x) + (k % 2 ? Math.PI : 0), [kq, kq * .95, kq * .85], rr(-.25, .25), rr(-.2, .2), e * rr(.9, 1.2)); }
         const b0 = N.pos.length / 3, pc = ptoL(0, yD - .36, cz0); N.pos.push(pc.x, pc.y, pc.z); for (let i = 0; i <= NA; i++) { const a = i / NA * TAU, p = ptoL(Math.cos(a) * RX, yD - .3, cz0 + Math.sin(a) * RZ); N.pos.push(p.x, p.y, p.z); if (i) N.idx.push(b0, b0 + i + 1, b0 + i); }
         malla(geo(N), M.tri(c.tex.tPaj, { tinte: [.30, .235, .12], esc: .6, nor: 1.5 })); }
       c.est = { E, ax, az, yD };
