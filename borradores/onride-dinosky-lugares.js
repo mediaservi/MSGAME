@@ -80,7 +80,7 @@ void main(){float r=length(vQ);if(r>1.)discard;float f=1.-r,a;vec3 col=vK.rgb;
     }
 
     /* ================= la Gruta de Cristal ================= */
-    const GRU = (() => { const v = V3(0, 0, 0); const sIn = R.sIn, sOut = R.sOut;
+    const GRU = (() => { const v = V3(0, 0, 0); const sIn = R.sIn, sOut = R.sOut; if (R.desfiladero) return { sIn, sOut, sitios: [] };
       const s0 = sIn - 34, s1 = sOut + 34, NS = 24, PASO = 1, NR = Math.ceil((s1 - s0) / PASO), A = nuevo(), SUELO = -5.25, cen = [], lad = [];
       const radio = (s, a) => { const fin = Math.min(s - sIn + 7, sOut + 7 - s), boca = ss(20, 6, fin); return mz(8.6 + 2.6 * (fbm(s * .06 + Math.cos(a) * 1.4, Math.sin(a) * 1.4 + 3 + s * .013, 3) - .5) * 2, 6.75, boca); };
       const punto = (s, a, o, hund) => { const f = cl(s / R.ds, 0, R.N - .001), i = Math.floor(f), F = R.F[i], l = Math.hypot(F.x, F.z) || 1, sx = -F.z / l, sz = F.x / l; R.en(s, 0, 0, v); const r = radio(s, a) + (hund || 0), y = Math.max(Math.sin(a) * r, SUELO + .7 * (fbm(s * .2, Math.cos(a) * 3, 2) - .5) - (hund || 0)); return o.set(v.x + sx * Math.cos(a) * r, v.y + y, v.z + sz * Math.cos(a) * r); };

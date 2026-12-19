@@ -32,7 +32,8 @@
     [-80, 20, 106, 14], [-62, 34, 40, 16], [-36, 46, -40, 16], [-24, 56, -108, 15], [-42, 66, -160, 13], [-92, 72, -186, 13], [-146, 68, -160, 15],
     [-170, 62, -100, 16], [-150, 54, -30, 15], [-136, 49, 50, 15], [-134, 45, 120, 13], [-136, 42, 176, 10], [-130, 40, 208, 8], [-112, 39, 224, 7], [-93, 38.2, 212, 6]];
   const I_BOCA = 14, I_SALE = 17, I_CANON = 19;                                   /* puntos de RUTA: boca de la gruta, salida al cañón y fin del cañón */
-  const GAL = []; for (let i = 0; i < RUTA.length; i++) if (i < I_BOCA || i >= I_SALE) { const j = (i + 1) % RUTA.length; GAL.push([RUTA[i][0], RUTA[i][1], RUTA[i][2], RUTA[j][0], RUTA[j][1], RUTA[j][2]]); }
+  const DESFILADERO = true;   /* el cerro se cruza por un desfiladero abierto con selva (false = por la gruta de cristal) */
+  const GAL = []; for (let i = 0; i < RUTA.length; i++) { const tajo = !(i < I_BOCA || i >= I_SALE); if (tajo && !DESFILADERO) continue; const j = (i + 1) % RUTA.length; GAL.push([RUTA[i][0], RUTA[i][1], RUTA[i][2], RUTA[j][0], RUTA[j][1], RUTA[j][2], tajo]); }
   const OJO = 1.45;                                                               /* de los ojos al entarimado de la estación */
 
   const dSeg = (px, pz, ax, az, bx, bz) => { const vx = bx - ax, vz = bz - az, t = cl(((px - ax) * vx + (pz - az) * vz) / (vx * vx + vz * vz || 1), 0, 1); dSeg.t = t; return Math.hypot(px - ax - vx * t, pz - az - vz * t); };
@@ -67,7 +68,7 @@
     { const dv = Math.hypot(x - LUG.volcan[0], z - LUG.volcan[1]); if (dv < 160) { let c = 168 * Math.pow(cl(1 - dv / 142, 0, 1), 1.2) + (fbm(x * .05 + 7, z * .05, 3) - .5) * 14 * ss(142, 70, dv) * ss(14, 40, dv);
         if (dv < 26) c = 168 * Math.pow(1 - 26 / 142, 1.2) - 15 * ss(26, 9, dv); h = smax(h, c, 8); } }
     /* gálibo: por donde pasa el vuelo, el terreno queda siempre por debajo (collados en las crestas, tajo ante la boca de la gruta) */
-    for (let i = 0; i < GAL.length; i++) { const g = GAL[i], d = dSeg(x, z, g[0], g[2], g[3], g[5]); if (d < 50) { const y = mz(g[1], g[4], dSeg.t) - 5.5 + Math.max(0, d - 9) * .9; if (h > y - 3) h = -smax(-h, -y, 3); } }
+    for (let i = 0; i < GAL.length; i++) { const g = GAL[i], d = dSeg(x, z, g[0], g[2], g[3], g[5]); if (d < 50) { const y = mz(g[1], g[4], dSeg.t) - (g[6] ? 8.5 : 5.5) + (g[6] ? Math.max(0, d - 7) * 1.7 + (fbm(x * .11, z * .11, 2) - .5) * 3 * ss(4, 12, d) : Math.max(0, d - 9) * .9); if (h > y - 3) h = -smax(-h, -y, 3); } }
     /* la repisa de la estación (después del gálibo: el entarimado se queda a su altura) */
     { const d = Math.hypot(x - LUG.est[0], z - LUG.est[1]); if (d < 24) h = mz(h, RUTA[0][1] - OJO - .32, ss(23, 13, d)); }
     return h;
@@ -124,7 +125,7 @@ vec3 dsCielo(vec3 d){vec3 c=dsCieloBase(d);float s=max(dot(d,uSol),0.);
     const R = recorrido(T);
     { const sA = R.sDeU(I_BOCA) - 16, sB = R.sDeU(I_SALE) + 6, v = V3(0, 0, 0); TUNEL = []; for (let i = 0; i < 5; i++) { R.en(mz(sA, sB, i / 4), 0, 0, v); TUNEL.push([v.x, v.y, v.z]); } R.sA = sA; R.sB = sB; R.sBoca = sA + 16; R.sCanon = R.sDeU(I_CANON);
       /* dónde entra y sale de verdad el vuelo bajo la roca */
-      const den = s => { R.en(s, 0, 0, v); return v.y - alto(v.x, v.z) < -1.5; }; let a = sA, b = sB; while (a < sB && !den(a)) a += 1; while (b > a && !den(b)) b -= 1; R.sIn = a; R.sOut = b; R.hueco = []; for (let i = 0; i < 9; i++) { R.en(mz(a + 1, b - 1, i / 8), 0, 0, v); R.hueco.push(V3(v.x, v.y, v.z)); } }
+      const den = s => { R.en(s, 0, 0, v); return v.y - alto(v.x, v.z) < -1.5; }; let a = sA, b = sB; while (a < sB && !den(a)) a += 1; while (b > a && !den(b)) b -= 1; if (DESFILADERO) { a = sA + 16; b = sB - 6; } R.sIn = a; R.sOut = b; R.desfiladero = DESFILADERO; R.hueco = []; for (let i = 0; i < 9; i++) { R.en(mz(a + 1, b - 1, i / 8), 0, 0, v); R.hueco.push(DESFILADERO ? V3(0, -9999, 0) : V3(v.x, v.y, v.z)); } }
     const fondoAntes = S.background, nieblaAntes = S.fog; S.background = new T.Color(0); S.fog = null;
     const col = a => new T.Vector3(a[0], a[1], a[2]);
     const UG = { uSol: { value: col(DIA.sol).normalize() }, uSolC: { value: col(DIA.solC) }, uCieloC: { value: col(DIA.cielo) }, uSueloC: { value: col(DIA.suelo) }, uFogC: { value: col(DIA.fog) }, uCam: { value: V3(0, 0, 0) }, uFogD: { value: DIA.fogD }, uT: { value: 0 }, uTarde: { value: 0 }, uCueva: { value: 0 },
@@ -179,7 +180,7 @@ vec3 dsCielo(vec3 d){vec3 c=dsCieloBase(d);float s=max(dot(d,uSol),0.);
     function donde(t) { const s = R.sDe(t), f = cl(s / R.ds, 0, R.N - .001), i = Math.floor(f), j = i + 1, k = f - i; est.s = s; est.t = t; est.v = t <= 0 || t >= DUR ? 0 : mz(R.V[i], R.V[j], k); est.ban = mz(R.ban[i], R.ban[j], k);
       pos.copy(R.P[i]).lerp(R.P[j], k); fw.copy(R.F[i]).lerp(R.F[j], k).normalize(); est.cab = Math.asin(cl(fw.y, -1, 1)); fw.y = Math.sin(cl(est.cab * .55, -.35, .35)); const l = Math.hypot(fw.x, fw.z) || 1, ch = Math.sqrt(1 - fw.y * fw.y); fw.x *= ch / l; fw.z *= ch / l;
       sd.crossVectors(fw, UP).normalize(); up.crossVectors(sd, fw).normalize(); mt.makeBasis(sd, up, v3.copy(fw).negate()); mt.setPosition(pos); est.y = pos.y;
-      est.tarde = ss(tBoca, tCanon, t); est.cueva = ss(R.sIn - 3, R.sIn + 9, s) * (1 - ss(R.sOut - 10, R.sOut + 3, s)); }
+      est.tarde = ss(tBoca, tCanon, t); est.cueva = DESFILADERO ? 0 : ss(R.sIn - 3, R.sIn + 9, s) * (1 - ss(R.sOut - 10, R.sOut + 3, s)); }
     const lz = (o, a, b, k) => o.set(mz(a[0], b[0], k), mz(a[1], b[1], k), mz(a[2], b[2], k));
     function luz() { const k = est.tarde, g = est.cueva;
       lz(UG.uSol.value, DIA.sol, TARDE.sol, k).normalize(); lz(UG.uSolC.value, DIA.solC, TARDE.solC, k).multiplyScalar(1 - g); lz(UG.uCieloC.value, DIA.cielo, TARDE.cielo, k).lerp(v3.fromArray(GRUTA.cielo), g); lz(UG.uSueloC.value, DIA.suelo, TARDE.suelo, k).lerp(v3.fromArray(GRUTA.suelo), g);
