@@ -226,16 +226,18 @@ vec2 dCap(vec3 p,vec3 a,vec3 b){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(
 void main(){
  if(distance(vP,uTun[2])<90.){vec2 d=dCap(vP,uTun[0],uTun[1]),e=dCap(vP,uTun[1],uTun[2]);if(e.x<d.x)d=e;e=dCap(vP,uTun[2],uTun[3]);if(e.x<d.x)d=e;e=dCap(vP,uTun[3],uTun[4]);if(e.x<d.x)d=e;if(d.x<6.4&&vP.y>d.y-4.8)discard;}
  vec3 n=normalize(vN);float pend=1.-n.y;vec2 u=vP.xz;
- vec3 dh=vec3(1.),dhf=vec3(1.),da=vec3(1.),dr=vec3(1.);vec4 h2=vec4(.5,.5,1.,.5);vec3 r2x=vec3(.5,.5,1.),r2y=r2x,r2z=r2x;float rAlt=.5;vec3 w=pow(abs(n),vec3(6.));w/=(w.x+w.y+w.z);
+ vec3 dh=vec3(1.),dhf=vec3(1.),da=vec3(1.),dr=vec3(1.),dr2=vec3(1.);vec4 h2=vec4(.5,.5,1.,.5);vec3 r2x=vec3(.5,.5,1.),r2y=r2x,r2z=r2x;float rAlt=.5;vec3 w=pow(abs(n),vec3(6.));w/=(w.x+w.y+w.z);
  if(uTex>.5){vec3 hm=texture2D(tH1,u*.17,8.).rgb+.015;dh=clamp(texture2D(tH1,u*.17).rgb/hm,.35,2.2);dhf=clamp(texture2D(tH1,u*.023).rgb/hm,.5,1.7);h2=texture2D(tH2,u*.17);
   vec3 am=texture2D(tA1,u*.2,8.).rgb+.015;da=clamp(texture2D(tA1,u*.2).rgb/am,.4,2.);
   vec3 rm=texture2D(tR1,u*.06,8.).rgb+.01;dr=clamp((texture2D(tR1,vP.zy*.06).rgb*w.x+texture2D(tR1,vP.xz*.06).rgb*w.y+texture2D(tR1,vP.xy*.06).rgb*w.z)/rm,.45,1.9);
-  vec4 a=texture2D(tR2,vP.zy*.06),b=texture2D(tR2,vP.xz*.06),c=texture2D(tR2,vP.xy*.06);r2x=a.xyz;r2y=b.xyz;r2z=c.xyz;rAlt=a.a*w.x+b.a*w.y+c.a*w.z;}
+  vec4 a=texture2D(tR2,vP.zy*.06),b=texture2D(tR2,vP.xz*.06),c=texture2D(tR2,vP.xy*.06);r2x=a.xyz;r2y=b.xyz;r2z=c.xyz;rAlt=a.a*w.x+b.a*w.y+c.a*w.z;
+  /* grano fino de la roca para los farallones que pasan cerca */
+  vec2 ud=mix(vP.xz,(abs(n.x)>abs(n.z)?vP.zy:vP.xy),step(.45,pend));dr2=clamp(texture2D(tR1,ud*.29).rgb/rm,.5,1.7);}
  float kR=smoothstep(.17,.36,pend+(rAlt-.5)*.14+(dsN(u*.35)-.5)*.06);
  /* roca: estratos pintados, oscura y volcánica junto al Volcán Sol, verdín en lo que mira arriba */
  float e=vP.y*.085+dsN(u*.035)*1.3+dsN(u*.3)*.25;float banda=smoothstep(.15,.5,fract(e))*(1.-smoothstep(.6,.95,fract(e)));
  vec3 cr=mix(vec3(.62,.50,.37),vec3(.50,.39,.30),banda*.7);cr=mix(cr,vec3(.80,.67,.50),smoothstep(.55,.95,dsN(u*.05+vP.y*.03)));cr=mix(cr,vec3(.17,.13,.13),vM.z*.9);
- cr*=mix(vec3(1.),dr,.75);cr=mix(cr,vC.rgb*.75,smoothstep(.62,.9,n.y)*.55*(1.-vM.z));
+ cr*=mix(vec3(1.),dr,.75)*mix(vec3(1.),dr2,.5);cr=mix(cr,vC.rgb*.75,smoothstep(.62,.9,n.y)*.55*(1.-vM.z));
  float bl=dsN(u*2.7)*dsN(u*8.3+3.);vec3 ah=vC.rgb*mix(vec3(1.),dh,.65)*mix(vec3(1.),dhf,.5)*mix(.78,1.28,bl);ah=mix(ah,vec3(.20,.15,.12)*dh,vM.z*.7);
  vec3 at=vec3(.40,.28,.17)*da;vec3 aa=vec3(.86,.76,.52)*mix(vec3(1.),da,.6);
  vec3 alb=mix(ah,at,vM.y*smoothstep(.25,.6,dsN(u*.22)+vM.y*.6));alb=mix(alb,aa,vM.x);alb=mix(alb,cr,kR);

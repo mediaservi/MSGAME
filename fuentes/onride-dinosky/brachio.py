@@ -17,7 +17,7 @@ D.cap((0, 3.6, -1.95), (0, 4.22, -2.2), .24, .2, hueso='cuello3', k=.1)
 D.ell((0, 4.38, -2.42), (.19, .17, .27), hueso='cabeza', k=.1)
 D.ell((0, 4.29, -2.68), (.15, .115, .18), hueso='cabeza', k=.09)
 D.ell((0, 4.56, -2.4), (.095, .1, .15), hueso='cabeza', k=.07)
-D.ell((.135, 4.43, -2.5), (.062, .062, .062), hueso='cabeza', tag='ojo', k=.008, par=True)
+D.ell((.14, 4.44, -2.5), (.078, .078, .078), hueso='cabeza', tag='ojo', k=.008, par=True)
 D.ell((.06, 4.37, -2.83), (.02, .012, .02), hueso='cabeza', tag='hoyo', k=.01, par=True, op='sub')
 D.cap((0, 1.6, 1.2), (0, 1.2, 2.0), .4, .25, hueso='cola1', k=.2)
 D.cap((0, 1.2, 2.0), (0, .78, 2.9), .25, .13, hueso='cola2', k=.1)
@@ -37,7 +37,15 @@ def pinta(c):
     col, pz = piel(c, '#74b24c', '#3f8438', '#e3eaa6', s=5, f_man=1.1, corte=(.45, .6), tam=.06)
     # franjas suaves en el lomo y el cuello
     fr = sstep(.55, .9, np.sin(P[:, 2] * 5.2 + P[:, 1] * 3.1 + fbm(P, 1.2, 2, 8) * 3) * .5 + .5) * sstep(.1, .7, N[:, 1]) * (1 - pz)
-    col = mix(col, rgb('#2f7340'), fr * .45)
+    col = mix(col, rgb('#2f7340'), fr * .3)
+    # manto de teselas (como una jirafa verde): placas oscuras con junta clara en lomo, flancos, cuello y muslos
+    d1, d2, cid = voronoi(P + fbm(P, 2.0, 2, 4)[:, None] * .06, .3, 7)
+    junta = sstep(.0, .05, d2 - d1)
+    zona = sstep(-.55, .1, N[:, 1]) * (1 - pz) * sstep(.75, 1.25, P[:, 1]) * (1 - sstep(4.2, 4.36, P[:, 1]))
+    placa = mix(rgb('#2c6a3a'), rgb('#3f8a3e'), cid)
+    col = mix(col, placa, junta * zona * .82)
+    # calcetines oscuros en las patas
+    col = mix(col, rgb('#2a5a34'), sstep(.55, .15, P[:, 1]) * .6)
     rug = np.full(n, .68); met = np.zeros(n)
     col, rug, met, _ = pon(c, col, rug, met, 'una', rgb('#efe6c8'), .4)
     # sonrisa y hocico
@@ -45,7 +53,7 @@ def pinta(c):
     boca = (1 - sstep(.0, .012, np.abs(P[:, 1] - (4.265 - .03 * sstep(-2.85, -2.5, P[:, 2]) + .035 * sstep(-2.62, -2.48, P[:, 2]))))) * cab * sstep(-2.44, -2.5, P[:, 2]) * sstep(.02, .06, np.abs(P[:, 0]) + .05)
     col = mix(col, rgb('#2c4a26'), boca * .85)
     col = mix(col, rgb('#f0a6a0'), sstep(.07, .02, np.linalg.norm(P - np.array([.17, 4.33, -2.56]) * np.where(P[:, 0:1] > 0, 1, np.array([-1, 1, 1])), axis=1)) * .35)
-    ojos(c, col, rug, met, (.135, 4.43, -2.5), (.75, .1, -.65), iris='#5a3a1a', k_iris=.75, k_pup=.5)
+    ojos(c, col, rug, met, (.14, 4.44, -2.5), (.75, .1, -.65), iris='#5a3a1a', k_iris=.75, k_pup=.5)
     return col, rug, met
 
 def altura(P, c):
