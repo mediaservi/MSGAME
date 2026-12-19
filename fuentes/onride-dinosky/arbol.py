@@ -76,6 +76,9 @@ for i, o in enumerate(niv):
     if o['ram']: mallas['%s_ramas%d' % (ID, i)] = ramitas(o['ram'])
     print(i, {n: len(m[3]) // 3 for n, m in mallas.items() if n.endswith(str(i))})
 
+# niveles ligeros de hoja para las gafas y para lo lejano
+for nm, kk in (('hojas3', 1100), ('hojas4', 150)): mallas[ID + '_' + nm] = laminas(kk, min(11., (N / kk) ** .5 * 1.08))
+mallas[ID + '_mata2'] = laminas(120, (N / 120) ** .5 * 1.0)
 # sotobosque: la misma hoja en matas sin tronco (dos niveles)
 mallas[ID + '_mata0'] = laminas(1500, (N / 1500) ** .5 * 1.0); mallas[ID + "_mata1"] = laminas(400, (N / 400) ** .5 * 1.0)
 # ---------- GLB ----------

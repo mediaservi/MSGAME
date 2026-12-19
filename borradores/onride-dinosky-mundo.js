@@ -189,13 +189,15 @@ void main(){vec3 n=normalize(vN);vec3 c;
     const VAR = [{ copaY: .74, inclina: .05, r: .043, bultos: [[.02, .80, 0, .27], [.25, .71, .06, .2], [-.24, .73, .1, .2], [.05, .70, -.26, .19], [-.06, .92, .03, .17], [.02, .72, .27, .17]] },
       { copaY: .58, inclina: -.06, r: .038, bultos: [[-.04, .62, 0, .2], [.12, .76, .05, .19], [-.12, .88, -.03, .16], [0, 1.0, 0, .115], [-.17, .68, .12, .14], [.14, .60, -.12, .13]] }];
     const eArb = selva.map(a => { const mh = hoja(a.th, { tinte: [6.0, 4.5, 12.5], viento: .1, alto: 1, esf: V3(a.copa[0], a.copa[1] - .12, a.copa[2]), ao: [.42, a.copa[1] - .3, .5] }), mt = conUV([a.tt, a.tn], { tinte: [1.25, 1.12, 1.0], sink: true }), mr = conUV(a.tr, { tinte: [1.1, 1.05, .95], sink: true, lado: T.DoubleSide });
-      const n0 = { partes: [[a.m.tronco0, mt], [a.m.hojas0, mh], [a.m.ramas0, mr]], d0: 0, d1: 40 }, n1 = { partes: [[a.m.tronco1, mt], [a.m.hojas1, mh]], d0: 40, d1: 120 }, n2 = { partes: [[a.m.tronco2, mt], [a.m.hojas2, mh]], d0: 120, d1: 900 };
-      return especie(QK < 1 ? [Object.assign({}, n1, { d0: 0 }), n2] : [n0, n1, n2], 96); });
+      const n0 = { partes: [[a.m.tronco0, mt], [a.m.hojas0, mh], [a.m.ramas0, mr]], d0: 0, d1: 40 }, n1 = { partes: [[a.m.tronco1, mt], [a.m.hojas3, mh]], d0: 40, d1: 120 }, n2 = { partes: [[a.m.tronco2, mt], [a.m.hojas2, mh]], d0: 120, d1: 900 };
+      /* en gafas (las distancias se multiplican por QK): cerca el nivel medio, luego el ligero y, de lejos, solo la copa */
+      return especie(QK < 1 ? [{ partes: n1.partes, d0: 0, d1: 90 }, { partes: n2.partes, d0: 90, d1: 190 }, { partes: [[a.m.hojas4, mh]], d0: 190, d1: 900 }] : [n0, n1, n2], 96); });
+    if (QK < 1) eArb[2] = eArb[0];   /* una especie menos: menos llamadas de dibujo */
     const VB = [{ copaY: .05, inclina: 0, r: .004, bultos: [[0, .5, 0, .5], [.42, .4, .1, .36], [-.36, .42, -.16, .38], [.05, .38, .42, .3]] }];
     /* sotobosque: matas con la hoja de los árboles, sin tronco, asentadas en el suelo */
     const mata = (a, n) => { const g = a.m['mata' + n].clone(); g.computeBoundingBox(); const b = g.boundingBox, al = b.max.y - b.min.y; g.translate(-(b.min.x + b.max.x) / 2, -b.min.y - al * .2, -(b.min.z + b.max.z) / 2); g.scale(1.25 / al, .95 / al, 1.25 / al); return g; };
     const mMata = [selva[0], selva[2]].map(a => hoja(a.th, { tinte: [5.6, 4.3, 11.5], viento: .04, alto: 1, esf: V3(0, .1, 0), ao: [.38, 0, .6] }));
-    const eArbu = especie([{ partes: [[mata(selva[0], 0), mMata[0]]], d0: 0, d1: 32 }, { partes: [[mata(selva[0], 1), mMata[0]]], d0: 32, d1: 150 }], 96);
+    const eArbu = especie(QK < 1 ? [{ partes: [[mata(selva[0], 1), mMata[0]]], d0: 0, d1: 36 }, { partes: [[mata(selva[0], 2), mMata[0]]], d0: 36, d1: 140 }] : [{ partes: [[mata(selva[0], 0), mMata[0]]], d0: 0, d1: 32 }, { partes: [[mata(selva[0], 1), mMata[0]]], d0: 32, d1: 150 }], 96);
     const mHel = hoja(tHel, { tinte: [1.3, 1.9, .8], viento: .02, alto: .4, ao: [.55, 0, .3] }), mCal = hoja(tCal, { tinte: [1.4, 1.8, .9], viento: .015, alto: .4, ao: [.55, 0, .3] }), mAnt = hoja(tAnt, { tinte: [1.4, 1.7, 1.0], viento: .015, alto: .5, ao: [.55, 0, .3] });
     const eHel = especie([{ partes: [[piezas.helecho1, mHel]], d0: 0, d1: 50 }]), eCal = especie([{ partes: [[piezas.calatea1, mCal]], d0: 0, d1: 55 }]), eAnt = especie([{ partes: [[piezas.anturio1, mAnt]], d0: 0, d1: 55 }]);
     const mRoca = tri(c.tRoca, { tinte: [.56, .47, .37], esc: .13, nor: 1.2, musgo: .55 });
