@@ -7,7 +7,7 @@
   if (!window.ORMUNDOS) return;
   const P = ORMUNDOS.dinoskyPartes = ORMUNDOS.dinoskyPartes || {};
   /* claros: donde pacen los dinosaurios no se siembran árboles (x, z, radio) */
-  P.claros = [[4, -65, 38], [84, -50, 17], [-15, 70, 13], [125, 32, 12], [151, 62, 8], [-120, 26, 16]];
+  P.claros = [[4, -65, 38], [84, -50, 17], [-15, 70, 13], [125, 32, 12], [151, 62, 8], [-120, 26, 16], [-34, 145, 8]];
   const ESC = { brachio: 3.2, trike: 2.2, trex: 4.8, anky: 2.0, ptero: 1, ptero_l: 1, montura: 1, brachio_l: 3.2, trike_l: 2.2, anky_l: 2.0 };
 
   P.vida = async function (c) {
@@ -94,7 +94,7 @@
       /* vida en los tramos que quedaban vacíos: ribera tras la cascada, cañón y la vuelta sobre el valle */
       pon('trike', 127, 28, .5, .9, 'pace', { mira: 1 }), pon('trike', 123, 37, .9, .5, 'pace', { mira: 1 }),
       pon('anky', 151, 62, -2.2, 1, 'bebe', {}),
-      pon('anky', -36, 153.5, 1.3, .95, 'bebe', {}), pon('anky', -47, 148, 1.9, .6, 'bebe', {}),
+      pon('anky', -29, 146.2, 1.3, .95, 'bebe', {}), pon('anky', -39.5, 143.6, 1.9, .6, 'bebe', {}),
       pon('brachio', -124, 18, .4, 1.0, 'come', { mira: -1 }), pon('brachio', -116, 34, .9, .6, 'come', { mira: -1 })
     ]); if (fin) return { avanza() {}, quita() {} };
     animales.forEach(d => { d.raizY = d.cr.H.raiz.position.y; });
