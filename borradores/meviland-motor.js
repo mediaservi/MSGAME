@@ -48,7 +48,7 @@ function entorno(arriba, abajo, sol) {
 }
 
 /* ---------- texturas hechas por código ---------- */
-function lienzo(w, h, f, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; tx.anisotropy = 4; if (rep) { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(rep[0], rep[1]); } return tx; }
+function lienzo(w, h, f, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; tx.anisotropy = rep ? 16 : 4; if (rep) { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(rep[0], rep[1]); } return tx; }
 function estrella2D(q, x, y, R1, R2, n) { q.beginPath(); for (let i = 0; i <= n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, r = i % 2 ? R2 : R1; i ? q.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r) : q.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } q.closePath(); }
 const TEX = {};
 TEX.llave = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const q = c.getContext('2d'); const g = q.createRadialGradient(48, 40, 4, 48, 48, 46); g.addColorStop(0, '#fffbe0'); g.addColorStop(.5, '#ffd23f'); g.addColorStop(1, '#e08a00'); q.fillStyle = g; estrella2D(q, 48, 50, 44, 19, 5); q.fill(); q.lineWidth = 5; q.strokeStyle = '#7a3b00'; q.stroke(); return c.toDataURL(); })();

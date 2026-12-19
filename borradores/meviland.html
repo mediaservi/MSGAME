@@ -78,7 +78,7 @@
   #crono.prisa{color:#ff6b6b;animation:lat .5s infinite alternate}
   @keyframes lat{to{transform:scale(1.12)}}
   #pts{position:absolute;left:calc(var(--u)*1.6);top:calc(var(--u)*8.2);display:none;font:400 calc(var(--u)*3.6)/1 LG,sans-serif;transform-origin:0 50%;color:#fff;text-shadow:0 calc(var(--u)*.25) 0 #6a1b9a,0 0 calc(var(--u)*1.2) rgba(255,120,240,.6);z-index:4}
-  #pts.on{display:block}
+  #pts.on{display:block;background:rgba(36,14,72,.55);padding:calc(var(--u)*.55) calc(var(--u)*1.1) calc(var(--u)*.35);border-radius:calc(var(--u)*1.1);left:calc(var(--u)*1.2)}   /* v53.79 · placa oscura tras los puntos: sobre decorado claro no se leían */
   #pts small{display:block;font:700 max(calc(var(--u)*1.1),11px)/1 BSC,sans-serif;color:#ffe78a;letter-spacing:.12em;text-align:left;margin-bottom:calc(var(--u)*.3);text-shadow:0 1px 3px #000}
   #pts.pum{animation:pum .45s cubic-bezier(.3,1.8,.5,1)} @keyframes pum{40%{transform:scale(1.28)}}   /* v18.59 · el marcador, arriba a la izquierda (lo tapaban los botones) y late al llegarle puntos */
   .fl.vuela{animation:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.5,0,.6,1),opacity .7s,transform .7s;z-index:6}
