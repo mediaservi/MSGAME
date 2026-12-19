@@ -193,7 +193,7 @@
         if (E.dentro && !E.aire) { if (E.ciclo < 0) { E.ciclo = 0; dice('m_esclusa'); son('siseo', 0, 1, 3); } E.ciclo += dt; if (E.ciclo > 3.2) { E.aire = true; D.ponCasco(false); MEVI.casco(false); dice('m_casco'); son('ding'); if (ctx.SN) ctx.SN.musica('base', .5); } }
         if (!E.dentro && (E.aire || E.ciclo >= 0)) { E.aire = false; E.ciclo = -1; D.ponCasco(true); MEVI.casco(true); if (ctx.SN) ctx.SN.musica('espacio', .5); }
         B.int.visible = E.dentro || dp < 16;
-        CUL.forEach(c => { c.o.visible = H(P.x - c.x, P.z - c.z) < (E.dentro ? 37 : 64); });   /* los cultivos de cada invernadero solo se pintan de cerca: son un tercio de los triángulos */
+        CUL.forEach(c => { c.o.visible = H(P.x - c.x, P.z - c.z) < (E.dentro ? 26 : 64); });   /* los cultivos de cada invernadero solo se pintan de cerca: son un tercio de los triángulos */
         /* efectos de las tareas ya hechas */
         if (E.tRiego >= 0) { E.tRiego += dt; if (E.tRiego < 9) { for (let i = 0; i < 5; i++) { const a = Math.random() * TAU, r = sn.r * (.3 + Math.random() * .62); U.emite(sn.x + Math.cos(a) * r, L.altura(sn.x, sn.z) + SUELO + 3.3, sn.z + Math.sin(a) * r, 1, { v: .25, arr: -.6, tam: .05, vida: 2, col: [.7, .88, 1] }); } } if (cult) { const k = 1 + .14 * ss(.5, 7, E.tRiego); cult.scale.set(1, k, 1); } }
         if (E.tLuz >= 0) { E.tLuz += dt; const k = 3.2 + 2.6 * Math.exp(-E.tLuz * .5) * (.75 + .25 * Math.sin(E.tLuz * 20)) + .5; ctx.luzMat.color.setRGB(k, k, k); }
