@@ -12,5 +12,12 @@
   "temploBajo": ["templo", 82, 82, 102, 0.55],
   "final": ["templo", 104, null, null],
   "cierre": ["templo", 192, null, null]
+ },
+ "ambiente": {
+  "nota": "v41 (fabrica 2026-12-22): canal de ambiente separado de la musica, cableado en el HTML (AMB/TRAMOAMB). Temple Echoes: interiores con eco (templo bajo, galeria de jade, cenote, santuario y resto de interiores). Eclipse Rising: eclipse, cupula y climax (tributo y finales). Niveles: echoes 0,20 (-14 dB rel.), eclipse 0,10 (-20 dB rel.); ducking bajo voz x0,32 (-10 dB).",
+  "pistas": {
+   "echoes": ["audio/temple-echoes.mp3", "Temple Echoes de Mohamed Hassan (Pixabay 338505), 90 s"],
+   "eclipse": ["audio/eclipse-rising.mp3", "Eclipse Rising (Pixabay 392560), 175 s"]
+  }
  }
 }
