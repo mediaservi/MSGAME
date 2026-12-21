@@ -298,13 +298,13 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 ## Fichas de los juegos
 
 ### ENCESTA
-<img src="logos/sello-ias.png" alt="Sello IAs + MEDIASERVI" width="72" align="right">
 
-- **Sellos:** 👤 1–4 jugadores · edad recomendada +3 · sello **IAs + MEDIASERVI** (juego hecho en cowork con diferentes IAs o Superinteligencias)
+
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +3
 - **De qué va:** tres juegos de lanzar en un cartucho. BALLHOP: la bola sube por la rampa, salta y cae en los aros. BASKET: canasta de recreativa por niveles. STREET: la misma canasta en una cancha de barrio al atardecer.
 - **Jugadores y controles:** de 1 a varios, por turnos; ratón, dedo, mando o el móvil como mando. Apuntar y lanzar (en FÁCIL, BALLHOP se lanza con un toque).
 - **Una idea de:** Josep · mediaservi.com
-- <img src="logos/sello-ias.png" alt="" width="28" align="top"> **Coworker:** diferentes IAs o Superinteligencias. El diseño, el código, las texturas y las escenas 3D de ENCESTA están creados en un 95 % en cowork con diferentes IAs.
+- **Coworker:** diferentes IAs o Superinteligencias. El diseño, el código, las texturas y las escenas 3D de ENCESTA están creados en un 95 % en cowork con diferentes IAs.
 - **Referencias e inspiración:** las máquinas de feria de bolas y de canastas, y las canchas de barrio con vallas y muros pintados.
 - **Assets:** modelos 3D de las máquinas de bolas y balón de neón · mediaservi. Texturas y escenas · dibujados por código. Fondo de STREET (cancha de barrio al atardecer) · mediaservi.
 
