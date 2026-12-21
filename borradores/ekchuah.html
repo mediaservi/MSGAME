@@ -58,6 +58,8 @@
   #st video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
   #st video.on{opacity:1}
   #bg{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity .4s}
+  #bgv{opacity:0}   /* v39 · el video de la puerta comparte el estilo de #st video; .on lo muestra */
+  #bgv.on{opacity:1}
   #bg.on{opacity:1}
   #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .pan{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.6)}
@@ -72,14 +74,14 @@
   .esq{position:absolute;top:calc(var(--u)*1.4);right:calc(var(--u)*1.4);display:flex;gap:calc(var(--u)*.8)}
   #saltar{position:absolute;right:calc(var(--u)*1.6);bottom:calc(var(--u)*1.6);display:none;opacity:.8}
   #saltar.on{display:block}
-  #guias{justify-content:flex-start;padding-top:calc(var(--u)*2.2)}
-  #guias h2{background:rgba(10,8,4,.55);padding:calc(var(--u)*.5) calc(var(--u)*1.6);border-radius:calc(var(--u)*1);text-shadow:0 2px 0 #000,0 0 calc(var(--u)*1.2) rgba(0,0,0,.95),0 0 calc(var(--u)*2.4) rgba(0,0,0,.8)}   /* v27.8 · se lee sobre la piedra */
-  #guias .cards{position:absolute;left:calc(var(--u)*3);right:calc(var(--u)*3);top:calc(var(--u)*9.5);display:flex;justify-content:space-between;align-items:stretch;pointer-events:none}   /* v17.6 · dos tarjetas iguales y simétricas a los lados; la puerta del templo queda a la vista en el centro */
-  #guias .card{pointer-events:auto;width:calc(var(--u)*27);box-sizing:border-box;padding:calc(var(--u)*1) calc(var(--u)*1.2) calc(var(--u)*1.2)}
-  #guias .card img{height:calc(var(--u)*25)}
-  #guias .card b{font-size:max(17px,calc(var(--u)*3))}
-  #guias .card span{font-size:max(13px,calc(var(--u)*1.45));line-height:1.2;text-align:center;min-height:2.4em;white-space:normal;max-width:100%}
-  #guias .card b{white-space:normal}
+  #ini{justify-content:flex-start;padding-top:calc(var(--u)*2.2)}
+  #ini h2{background:rgba(10,8,4,.55);padding:calc(var(--u)*.5) calc(var(--u)*1.6);border-radius:calc(var(--u)*1);text-shadow:0 2px 0 #000,0 0 calc(var(--u)*1.2) rgba(0,0,0,.95),0 0 calc(var(--u)*2.4) rgba(0,0,0,.8)}   /* v27.8 · se lee sobre la piedra */
+  #ini .cards{position:absolute;left:calc(var(--u)*3);right:calc(var(--u)*3);top:calc(var(--u)*9.5);display:flex;justify-content:space-between;align-items:stretch;pointer-events:none}   /* v17.6 · dos tarjetas iguales y simétricas a los lados; la puerta del templo queda a la vista en el centro */
+  #ini .card{pointer-events:auto;width:calc(var(--u)*27);box-sizing:border-box;padding:calc(var(--u)*1) calc(var(--u)*1.2) calc(var(--u)*1.2)}
+  #ini .card img{height:calc(var(--u)*25)}
+  #ini .card b{font-size:max(17px,calc(var(--u)*3))}
+  #ini .card span{font-size:max(13px,calc(var(--u)*1.45));line-height:1.2;text-align:center;min-height:2.4em;white-space:normal;max-width:100%}
+  #ini .card b{white-space:normal}
   .card{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6);background:linear-gradient(rgba(20,40,20,.72),rgba(10,20,8,.86));border:calc(var(--u)*.3) solid #c9a13a;border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.2) calc(var(--u)*2.4) calc(var(--u)*1.4);box-shadow:0 0 calc(var(--u)*3) rgba(255,200,80,.35);text-transform:none;color:#ffe9a8}
   .card img{height:calc(var(--u)*24);filter:drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.8) rgba(0,0,0,.7))}
   .card b{font-size:calc(var(--u)*2.2)}
@@ -143,6 +145,7 @@
 <body>
 <div id="st">
   <div id="bg"></div>
+  <video id="bgv" muted playsinline preload="auto"></video>
   <canvas id="fx"></canvas>
   <div id="hud"><div class="gui" id="hudGui"></div><div class="ant" id="ant"></div><div id="pts">0</div><span id="nombre"></span><span id="nivel"></span></div>
   <div id="aviso"></div>
@@ -154,9 +157,6 @@
     <div class="esq"><button type="button" class="peq" data-lang="es">ES</button><button type="button" class="peq" data-lang="en">EN</button><button type="button" class="peq" data-lang="ca">CA</button><button type="button" class="peq" id="full" aria-label="Pantalla completa">⛶</button></div>
     <img class="tit" src="../juegos/ekchuah/titulo.webp" alt="El Misterio de Ek Chuah">
     <div id="relevo"><small data-t="turnoDe">Turno de</small><b id="relevoN"></b></div>
-    <button type="button" id="empezar" data-t="empezar">COMENZAR EXPEDICIÓN</button>
-  </div>
-  <div class="pan" id="guias">
     <h2 data-t="elige">Elige a tu guía explorador</h2>
     <div class="cards">
       <button type="button" class="card" data-g="chico"><img src="../juegos/ekchuah/guia-chico.webp" alt=""><b data-t="chico">Eduardo</b><span data-t="chicoD">El explorador del amuleto de diente de tiburón</span></button>
@@ -247,16 +247,20 @@ const SND = { tiro() { tono(520, 1900, .22, 'sine', .14); tono(780, 2600, .18, '
   boton() { tono(880, 1320, .08, 'square', .05); } };
 
 /* ---------- música dinámica (v17.6): los dos temas repartidos por la aventura, con fundidos entre tramos (packs/ekchuah/musica.json) ---------- */
-const MUS = { j: null, buf: {}, s: null, g: null, k: '', filt: null, vol: .55 };
+const MUS = { j: null, buf: {}, s: null, g: null, k: '', filt: null, vol: .34, duck: false, apa: false };
+/* v39 · nivel único de música: volumen del tramo × estado de antorchas (musApaga) × ducking bajo la voz */
+function nivelMus() { if (MUDO()) return 0; const tr = MUS.j && MUS.k ? MUS.j.tramos[MUS.k] : null, f = tr && tr[4] != null ? tr[4] : 1; return MUS.vol * f * (MUS.apa ? .6 : 1) * (MUS.duck ? .3 : 1); }
+function duckVoz(on) { if (MUS.duck === on) return; MUS.duck = on; if (MUS.g && AC) try { MUS.g.gain.setTargetAtTime(nivelMus(), AC.currentTime, .12); } catch (e) {} }
 async function musCarga() { if (MUS.j) return; const c = ac(); if (!c) return; try { MUS.j = await fetch('../packs/ekchuah/musica.json?v=' + VQ).then(r => r.json()); await Promise.all(Object.keys(MUS.j.fuentes).map(async n => { MUS.buf[n] = await fetch('../packs/ekchuah/' + n + '.mp3?v=' + VQ).then(r => r.arrayBuffer()).then(a => c.decodeAudioData(a)); })); } catch (e) { MUS.j = null; } }
 async function mus(k, fade) { if (MUS.k === k) return; MUS.k = k; await musCarga(); if (MUS.k !== k || !MUS.j) return; const c = ac(), tr = MUS.j.tramos[k]; if (!c || !tr || !MUS.buf[tr[0]]) return; const t = c.currentTime, f = fade || 1.6;
   if (MUS.s) { const g0 = MUS.g, s0 = MUS.s; g0.gain.cancelScheduledValues(t); g0.gain.setValueAtTime(g0.gain.value, t); g0.gain.linearRampToValueAtTime(0, t + f); try { s0.stop(t + f + .05); } catch (e) {} }
-  const s = c.createBufferSource(), g = c.createGain(), fl = c.createBiquadFilter(); s.buffer = MUS.buf[tr[0]]; if (tr[2] != null) { s.loop = true; s.loopStart = tr[2]; s.loopEnd = tr[3]; } fl.type = 'lowpass'; fl.frequency.value = 20000; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(MUDO() ? 0 : MUS.vol, t + f); s.connect(fl); fl.connect(g); g.connect(c.destination); s.start(t, tr[1]); MUS.s = s; MUS.g = g; MUS.filt = fl;
+  const s = c.createBufferSource(), g = c.createGain(), fl = c.createBiquadFilter(); s.buffer = MUS.buf[tr[0]]; if (tr[2] != null) { s.loop = true; s.loopStart = tr[2]; s.loopEnd = tr[3]; } fl.type = 'lowpass'; fl.frequency.value = 20000; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(nivelMus(), t + f); s.connect(fl); fl.connect(g); g.connect(c.destination); s.start(t, tr[1]); MUS.s = s; MUS.g = g; MUS.filt = fl;
   if (tr[2] == null) s.onended = () => { if (MUS.s === s) { MUS.s = null; MUS.k = ''; } }; }
-function musApaga(on) { if (!MUS.filt || !AC) return; const t = AC.currentTime; MUS.filt.frequency.cancelScheduledValues(t); MUS.filt.frequency.setTargetAtTime(on ? 700 : 20000, t, .25); MUS.g.gain.setTargetAtTime(MUDO() ? 0 : on ? MUS.vol * .6 : MUS.vol, t, .25); }   /* al perder: la música se apaga y suena lejana hasta que vuelves a encender las antorchas */
+function musApaga(on) { if (!MUS.filt || !AC) return; const t = AC.currentTime; MUS.filt.frequency.cancelScheduledValues(t); MUS.filt.frequency.setTargetAtTime(on ? 700 : 20000, t, .25); MUS.apa = on; MUS.g.gain.setTargetAtTime(nivelMus(), t, .25); }   /* al perder: la música se apaga y suena lejana hasta que vuelves a encender las antorchas */
 function musPara(f) { if (!MUS.s || !AC) return; const t = AC.currentTime; MUS.g.gain.setTargetAtTime(0, t, (f || .8) / 3); try { MUS.s.stop(t + (f || .8)); } catch (e) {} MUS.s = null; MUS.k = ''; }
 /* JUEGO AMPLIABLE: para una escena nueva, añadir su vídeo en VID y NEXT, su prueba en PRUEBA y aquí qué tramo de música le toca (o un tramo nuevo en musica.json) */
-const TRAMO = { alux: 'acertijo', cacao: 'galerias', jade: 'galerias', santuario: 'santuario', mercado: 'galerias', cacaotal: 'galerias', fermentacion: 'galerias', tueste: 'galerias', molienda: 'galerias', tributo: 'santuario', cenote: 'galerias', observatorio: 'galerias', calendario: 'galerias', eclipse: 'galerias', puente: 'galerias', cupula: 'santuario' };
+/* v39 · la pista de la introducción («aventura») suena SOLO en la pantalla única de apertura (tramo 'portada'); el interior usa 'temploBajo' (tema del templo a volumen reducido). En el repo NO existe ninguna pista ambiental interior suave: es el hueco a producir si Josep lo decide (ver musica.json). */
+const TRAMO = { alux: 'temploBajo', cacao: 'temploBajo', jade: 'temploBajo', santuario: 'santuario', mercado: 'temploBajo', cacaotal: 'temploBajo', fermentacion: 'temploBajo', tueste: 'temploBajo', molienda: 'temploBajo', tributo: 'santuario', cenote: 'temploBajo', observatorio: 'temploBajo', calendario: 'temploBajo', eclipse: 'temploBajo', puente: 'temploBajo', cupula: 'santuario' };
 
 /* ---------- vídeos: uno por escena, con el siguiente ya cargado ---------- */
 const VID = { intro: '00_intro_titulo', chico: '0a_intro_chico', chica: '0a_intro_chica', tunel: '0b_descenso_tunel', alux: '1a_acertijo_alux', cacao: '2a_pasadizo_cacao', jade: '2b_galeria_jade', santuario: '3a_santuario_ekchuah', finSol: '3b_final_victoria', finJade: '3b_final_jade', mercado: '2c_mercado_cacao', cacaotal: '2d_cacaotal', fermentacion: '2e_fermentacion', tueste: '2f_tueste', molienda: '2g_piedra_moler', tributo: '2h_tributo', cenote: '2c_cenote_estrellas', observatorio: '2d_observatorio', calendario: '2e_calendario', eclipse: '2f_eclipse', puente: '2g_puente_serpiente', cupula: '2h_cupula_jade' };
@@ -266,7 +270,7 @@ const POOL = {}; let actual = null, subK = '', subAct = null, subLg = '', rotK =
 function subs() { let c = null; const v = actual;
   if (v && subK && (E.esc === 'video' || E.esc === 'prueba') && v.classList.contains('on') && !v.ended) { const t = v.currentTime; c = (SUBS[subK] || []).find(q => t >= q.a && t <= q.b) || null; }
   if (c && E.esc === 'prueba' && E.armado && PRUEBA[E.prueba].zonas.some(z => z.r[3] > 80 && z.r[0] < 70 && z.r[2] > 30)) c = null;
-  if (c && SUBF[subK] && !MUDO() && !(EMB && parent.MS_VOCES === false)) { const pk = subK + '|' + c.a + '|' + LG; if (pk !== subVozK) { subVozK = pk; if (subA) try { subA.pause(); } catch (e) {} subA = suenaVoz(SUBF[subK]); } }   /* v38 · el diálogo grabado suena al abrirse su ventana de subtítulo */
+  if (c && SUBF[subK] && !MUDO() && !(EMB && parent.MS_VOCES === false)) { const pk = subK + '|' + c.a + '|' + LG; if (pk !== subVozK) { subVozK = pk; encolaVoz(SUBF[subK]); } }   /* v38 · el diálogo grabado suena al abrirse su ventana de subtítulo */
   if (c !== subAct || subLg !== LG) { subAct = c; subLg = LG; const el = $('subs'); if (!c) el.classList.remove('on'); else { $('subsQ').textContent = typeof c.q === 'string' ? c.q : JI.U(c.q[LG] || c.q.es); $('subsT').textContent = JI.U(c[LG] || c.es); el.classList.add('on'); } }
   /* rótulos de los blancos que llevan nombre (los dos arcos), mientras se puede disparar */
   const rk = E.esc === 'prueba' && E.armado ? E.prueba + LG : ''; if (rk !== rotK) { rotK = rk; document.querySelectorAll('.rot').forEach(n => n.remove()); if (rk) PRUEBA[E.prueba].zonas.forEach(z => { if (!z.rot) return; const d = document.createElement('div'); d.className = 'rot'; d.style.left = (z.r[0] + z.r[2]) / 2 + '%'; d.style.top = (z.r[3] - 2) + '%'; d.textContent = T(z.rot); st.appendChild(d); }); } }
@@ -283,22 +287,22 @@ const E = { esc: 'ini', guia: '', pts: 0, best: 0, jug: null, ant: 3, prueba: nu
 const RUTA = { sol: 'rutaSol', jade: 'rutaJade' };
 /* zonas de disparo, en % del vídeo [x0, y0, x1, y1] (tecla D para verlas y ajustarlas) */
 const PRUEBA = {
-  alux: { t: 10, msg: 'arcos', zonas: [{ id: 'izq', r: [13, 9, 36, 84], col: '#ffc93a', ir: 'cacao', pts: 100, ruta: 'sol', rot: 'arcoIzq' }, { id: 'der', r: [63, 13, 89, 84], col: '#3bf3c8', ir: 'jade', pts: 100, ruta: 'jade', rot: 'arcoDer' }], fueraNoCuenta: true, alAgotar: 'izq' },
-  cacao: { t: 8, msg: 'vasijas', zonas: [{ id: 'agua', r: [5, 34, 31, 90], mal: 'noAgua' }, { id: 'sol', r: [36, 30, 64, 86], col: '#ffc93a', ir: 'mercado', pts: 300 }, { id: 'luna', r: [69, 34, 96, 90], mal: 'noLuna' }], fueraNoCuenta: true, malAgotar: 'noVasija' },
-  jade: { t: 8, msg: 'medallon', zonas: [{ id: 'medallon', r: [43, 69, 60, 98], col: '#3bffb0', ir: 'cenote', pts: 300 }], malFuera: 'noMedallon', malAgotar: 'noMedallon' },
-  santuario: { t: 8, msg: 'cristal', zonas: [{ id: 'cristal', r: [43, 19, 58, 57], col: '#ffe08a', ir: 'finSol', pts: 500 }], malFuera: 'noCristal', malAgotar: 'noCristal' },
-  /* v37 · ampliación 2026-12-20: 6 escenas nuevas por ruta; zonas razonables centradas, PENDIENTES de calibrar jugando con la tecla D sobre cada clip */
+  alux: { t: 10, msg: 'arcos', zonas: [{ id: 'izq', r: [12, 8, 35, 74], col: '#ffc93a', ir: 'cacao', pts: 100, ruta: 'sol', rot: 'arcoIzq' }, { id: 'der', r: [64, 6, 88, 74], col: '#3bf3c8', ir: 'jade', pts: 100, ruta: 'jade', rot: 'arcoDer' }], fueraNoCuenta: true, alAgotar: 'izq' },
+  cacao: { t: 8, msg: 'vasijas', zonas: [{ id: 'agua', r: [6, 30, 30, 72], mal: 'noAgua' }, { id: 'sol', r: [38, 24, 63, 76], col: '#ffc93a', ir: 'mercado', pts: 300 }, { id: 'luna', r: [70, 30, 94, 72], mal: 'noLuna' }], fueraNoCuenta: true, malAgotar: 'noVasija' },
+  jade: { t: 8, msg: 'medallon', zonas: [{ id: 'medallon', r: [31, 54, 39, 63], col: '#3bffb0', ir: 'cenote', pts: 300 }], malFuera: 'noMedallon', malAgotar: 'noMedallon' },
+  santuario: { t: 8, msg: 'cristal', zonas: [{ id: 'cristal', r: [45, 47, 55, 67], col: '#ffe08a', ir: 'finSol', pts: 500 }], malFuera: 'noCristal', malAgotar: 'noCristal' },
+  /* v39 · zonas calibradas el 2026-12-21 contra el fotograma final real de cada clip. SIN calibrar a proposito: mercado (su emblema solar queda cortado por el borde superior del clip y su mecánica propia de pesos no está montada: defecto de clip + de montaje, no maquillado) y cúpula (en el clip no se distingue ningún disco de jade). Fermentación y tueste: el clip no muestra el glifo; las zonas van sobre la caja de las abejas y el horno derecho, a la espera de clip nuevo. */
   mercado: { t: 12, msg: 'mercado', zonas: [{ id: 'agua', r: [8, 36, 30, 88], mal: 'noMercadoAgua' }, { id: 'sol', r: [40, 32, 60, 80], col: '#ffc93a', ir: 'cacaotal', pts: 150 }, { id: 'luna', r: [70, 36, 92, 88], mal: 'noMercadoLuna' }], fueraNoCuenta: true, malAgotar: 'noMercado' },
-  cacaotal: { t: 12, msg: 'cacaotal', zonas: [{ id: 'verde', r: [10, 28, 34, 70], mal: 'noCacaotal' }, { id: 'dorada', r: [44, 30, 58, 62], col: '#ffd23f', ir: 'fermentacion', pts: 200 }, { id: 'roja', r: [66, 28, 90, 70], mal: 'noCacaotal' }], fueraNoCuenta: true, malAgotar: 'noCacaotalFin' },
-  fermentacion: { t: 10, msg: 'fermentacion', zonas: [{ id: 'caja1', r: [6, 40, 32, 86], mal: 'noFermentacion' }, { id: 'glifo', r: [38, 38, 62, 84], col: '#ffc93a', ir: 'tueste', pts: 250 }, { id: 'caja2', r: [68, 40, 94, 86], mal: 'noFermentacion' }], fueraNoCuenta: true, malAgotar: 'noFermentacionFin' },
-  tueste: { t: 10, msg: 'tueste', zonas: [{ id: 'horno1', r: [6, 36, 32, 88], mal: 'noTueste' }, { id: 'glifo', r: [38, 34, 62, 86], col: '#ff9a3a', ir: 'molienda', pts: 300 }, { id: 'horno2', r: [68, 36, 94, 88], mal: 'noTueste' }], fueraNoCuenta: true, malAgotar: 'noTuesteFin' },
-  molienda: { t: 8, msg: 'molienda', zonas: [{ id: 'canal1', r: [8, 40, 34, 88], mal: 'noMolienda' }, { id: 'sol', r: [42, 36, 58, 84], col: '#ffe08a', ir: 'tributo', pts: 350 }, { id: 'canal2', r: [66, 40, 92, 88], mal: 'noMolienda' }], fueraNoCuenta: true, malAgotar: 'noMoliendaFin' },
-  tributo: { t: 12, msg: 'tributo', zonas: [{ id: 'sol', r: [16, 30, 32, 78], col: '#ffc93a', ir: 'santuario', pts: 400 }, { id: 'mazorca', r: [42, 28, 58, 78], mal: 'noOrden' }, { id: 'estrella', r: [68, 30, 84, 78], mal: 'noOrden' }], fueraNoCuenta: true, malAgotar: 'noTributo' },
-  cenote: { t: 12, msg: 'cenote', zonas: [{ id: 'cielo', r: [44, 6, 56, 28], mal: 'noCenote' }, { id: 'reflejo', r: [44, 58, 56, 80], col: '#3bffb0', ir: 'observatorio', pts: 150 }], fueraNoCuenta: true, malAgotar: 'noCenoteFin' },
-  observatorio: { t: 14, msg: 'observatorio', zonas: [{ id: 'ventana', r: [42, 26, 58, 72], col: '#3bffb0', ir: 'calendario', pts: 200 }], malFuera: 'noObservatorio', malAgotar: 'noObservatorio' },
-  calendario: { t: 10, msg: 'calendario', zonas: [{ id: 'rueda', r: [24, 32, 44, 72], col: '#3bffb0', ir: 'eclipse', pts: 250 }], malFuera: 'noCalendario', malAgotar: 'noCalendario' },
-  eclipse: { t: 7, msg: 'eclipse', zonas: [{ id: 'falso1', r: [10, 24, 28, 54], mal: 'noEclipseMal' }, { id: 'corona', r: [42, 18, 58, 52], col: '#ffe08a', ir: 'puente', pts: 300 }, { id: 'falso2', r: [72, 24, 90, 54], mal: 'noEclipseMal' }], fueraNoCuenta: true, malAgotar: 'noEclipse' },
-  puente: { t: 10, msg: 'puente', zonas: [{ id: 'ojo', r: [46, 24, 58, 44], col: '#3bffb0', ir: 'cupula', pts: 350 }], malFuera: 'noPuente', malAgotar: 'noPuente' },
+  cacaotal: { t: 12, msg: 'cacaotal', zonas: [{ id: 'verde', r: [52, 37, 57, 50], mal: 'noCacaotal' }, { id: 'dorada', r: [38, 35, 46, 56], col: '#ffd23f', ir: 'fermentacion', pts: 200 }, { id: 'roja', r: [18, 21, 24, 35], mal: 'noCacaotal' }], fueraNoCuenta: true, malAgotar: 'noCacaotalFin' },
+  fermentacion: { t: 10, msg: 'fermentacion', zonas: [{ id: 'caja1', r: [4, 60, 22, 88], mal: 'noFermentacion' }, { id: 'glifo', r: [24, 60, 60, 92], col: '#ffc93a', ir: 'tueste', pts: 250 }, { id: 'caja2', r: [60, 60, 75, 90], mal: 'noFermentacion' }], fueraNoCuenta: true, malAgotar: 'noFermentacionFin' },
+  tueste: { t: 10, msg: 'tueste', zonas: [{ id: 'horno1', r: [4, 28, 25, 70], mal: 'noTueste' }, { id: 'glifo', r: [46, 28, 70, 70], col: '#ff9a3a', ir: 'molienda', pts: 300 }, { id: 'horno2', r: [24, 28, 44, 70], mal: 'noTueste' }], fueraNoCuenta: true, malAgotar: 'noTuesteFin' },
+  molienda: { t: 8, msg: 'molienda', zonas: [{ id: 'canal1', r: [23, 57, 45, 80], mal: 'noMolienda' }, { id: 'sol', r: [54, 70, 85, 98], col: '#ffe08a', ir: 'tributo', pts: 350 }, { id: 'canal2', r: [76, 59, 88, 81], mal: 'noMolienda' }], fueraNoCuenta: true, malAgotar: 'noMoliendaFin' },
+  tributo: { t: 12, msg: 'tributo', zonas: [{ id: 'sol', r: [20, 55, 31, 100], col: '#ffc93a', ir: 'santuario', pts: 400 }, { id: 'mazorca', r: [44, 60, 56, 100], mal: 'noOrden' }, { id: 'estrella', r: [67, 55, 79, 100], mal: 'noOrden' }], fueraNoCuenta: true, malAgotar: 'noTributo' },
+  cenote: { t: 12, msg: 'cenote', zonas: [{ id: 'cielo', r: [51, 22, 56, 32], mal: 'noCenote' }, { id: 'reflejo', r: [44, 31, 59, 65], col: '#3bffb0', ir: 'observatorio', pts: 150 }], fueraNoCuenta: true, malAgotar: 'noCenoteFin' },
+  observatorio: { t: 14, msg: 'observatorio', zonas: [{ id: 'ventana', r: [46, 26, 54, 68], col: '#3bffb0', ir: 'calendario', pts: 200 }], malFuera: 'noObservatorio', malAgotar: 'noObservatorio' },
+  calendario: { t: 10, msg: 'calendario', zonas: [{ id: 'rueda', r: [27, 37, 40, 59], col: '#3bffb0', ir: 'eclipse', pts: 250 }], malFuera: 'noCalendario', malAgotar: 'noCalendario' },
+  eclipse: { t: 7, msg: 'eclipse', zonas: [{ id: 'falso1', r: [49, 78, 65, 93], mal: 'noEclipseMal' }, { id: 'corona', r: [60, 5, 80, 42], col: '#ffe08a', ir: 'puente', pts: 300 }, { id: 'falso2', r: [72, 74, 89, 89], mal: 'noEclipseMal' }], fueraNoCuenta: true, malAgotar: 'noEclipse' },
+  puente: { t: 10, msg: 'puente', zonas: [{ id: 'ojo', r: [62, 36, 75, 54], col: '#3bffb0', ir: 'cupula', pts: 350 }], malFuera: 'noPuente', malAgotar: 'noPuente' },
   cupula: { t: 14, msg: 'cupula', zonas: [{ id: 'constelaciones', r: [10, 10, 34, 44], mal: 'noCupulaMal' }, { id: 'disco', r: [43, 34, 57, 62], col: '#3bffb0', ir: 'finJade', pts: 400 }], fueraNoCuenta: true, malAgotar: 'noCupula' } };
 { const kn = { facil: 1.5, dificil: .65 }[(location.search.match(/[?&]modo=(\w+)/) || [])[1]] || 1; Object.values(PRUEBA).forEach(p => { p.t = Math.round(p.t * kn); }); }   /* v18.66 · el nivel del jugador: más o menos tiempo en cada prueba */
 function puntos(v) { E.pts = Math.max(0, E.pts + v); $('pts').textContent = String(E.pts).padStart(5, '0'); manda({ t: 'pts', v: Math.max(E.pts, E.best) }); }   /* v31.2 · a la consola va la mejor expedición: «Jugar de nuevo» ya no le borra los puntos */
@@ -313,11 +317,14 @@ function vozDe(l) { try { const vs = speechSynthesis.getVoices(), pre = l === 'c
 /* v38 · voces grabadas EK CHUAH (packs/ekchuah/voces/<idioma>/<clave>.mp3): las 16 instrucciones de prueba y los 8 diálogos de vídeo, en ES/EN/CA; si una grabación falla, se cae a la voz sintética (nunca en catalán) */
 const VOZGRAB = { arcos: 1, vasijas: 1, medallon: 1, cristal: 1, mercado: 1, cacaotal: 1, fermentacion: 1, tueste: 1, molienda: 1, tributo: 1, cenote: 1, observatorio: 1, calendario: 1, eclipse: 1, puente: 1, cupula: 1 };
 const SUBF = { chico: 'sub_chico', chica: 'sub_chica', alux: 'sub_alux', cacao: 'sub_cacao', jade: 'sub_jade', santuario: 'sub_santuario', finSol: 'sub_finsol', finJade: 'sub_finjade' };
-let vozA = null, subA = null, subVozK = '';
-function paraVoces() { try { if (vozA) { vozA.pause(); vozA = null; } } catch (e) {} try { if (subA) { subA.pause(); subA = null; } } catch (e) {} subVozK = ''; try { speechSynthesis.cancel(); } catch (e) {} }
-function suenaVoz(f) { const a = new Audio('../packs/ekchuah/voces/' + LG + '/' + f + '.mp3?v=' + VQ); a.play().catch(() => {}); return a; }
-function habla(k) { try { if (MUDO() || (EMB && parent.MS_VOCES === false)) return; if (VOZGRAB[k]) { try { speechSynthesis.cancel(); } catch (e) {} if (vozA) try { vozA.pause(); } catch (e) {} vozA = suenaVoz(k); vozA.onerror = () => hablaTTS(k); return; } hablaTTS(k); } catch (e) {} }
-function hablaTTS(k) { try { if (MUDO() || (EMB && parent.MS_VOCES === false) || !window.speechSynthesis || LG === 'ca') return;   /* v36.3 · NORMA: en catalán, ninguna voz sintética del navegador (solo grabaciones revisadas); la instrucción se lee en pantalla */ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String((TX[LG] || TX.es)[k] || TX.es[k] || '').replace(/[«»¡!¿]/g, '')), v = vozDe(LG); if (v) u.voice = v; u.lang = v ? v.lang : ({ es: 'es-ES', en: 'en-GB', ca: 'ca-ES' })[LG] || 'es-ES'; u.rate = 1.02; speechSynthesis.speak(u); } catch (e) {} }   /* NORMA de voces: el texto de origen (es, en o ca) con su voz */
+/* v39 · CANAL ÚNICO DE VOZ: instrucciones (habla) y diálogos de vídeo (SUBF) pasan por la MISMA cola; una línea no empieza hasta que la anterior termina — nunca dos voces a la vez en ninguna escena ni transición. Mientras suena una voz, la música baja (duckVoz) y vuelve al terminar. */
+let subA = null, subVozK = '', colaVoz = [], vozBusy = false, vozCur = null, vozFin = null;
+function paraVoces() { colaVoz = []; if (vozCur) { try { vozCur.pause(); } catch (e) {} } if (vozFin) { const f = vozFin; vozFin = null; vozCur = null; f(false); } subVozK = ''; try { speechSynthesis.cancel(); } catch (e) {} duckVoz(false); }
+function vozSuena(src) { return new Promise(res => { try { speechSynthesis.cancel(); } catch (e) {} const a = new Audio(src); vozCur = a; duckVoz(true); let done = false; vozFin = ok => { if (done) return; done = true; if (vozCur === a) vozCur = null; vozFin = null; duckVoz(false); res(ok); }; a.onended = () => vozFin(true); a.onerror = () => vozFin(false); a.play().catch(() => vozFin(false)); }); }
+function ttsSuena(k) { return new Promise(res => { if (!window.speechSynthesis || LG === 'ca') { res(false); return; } try { speechSynthesis.cancel(); const txt = String((TX[LG] || TX.es)[k] || TX.es[k] || ''); const u = new SpeechSynthesisUtterance(txt.replace(/[«»¡!¿]/g, '')), v = vozDe(LG); if (v) u.voice = v; u.lang = v ? v.lang : ({ es: 'es-ES', en: 'en-GB', ca: 'ca-ES' })[LG] || 'es-ES'; u.rate = 1.02; duckVoz(true); let done = false; const fin = () => { if (done) return; done = true; duckVoz(false); res(true); }; u.onend = fin; u.onerror = fin; setTimeout(fin, Math.min(12000, 2500 + txt.length * 90)); speechSynthesis.speak(u); } catch (e) { duckVoz(false); res(false); } }); }
+async function procesaCola() { if (vozBusy) return; vozBusy = true; while (colaVoz.length) { const it = colaVoz.shift(); if (it.f) { const ok = await vozSuena(it.f); if (!ok && it.tts) await ttsSuena(it.tts); } else if (it.tts) await ttsSuena(it.tts); } vozBusy = false; }
+function encolaVoz(f, tts) { colaVoz.push({ f: f ? '../packs/ekchuah/voces/' + LG + '/' + f + '.mp3?v=' + VQ : null, tts: tts || null }); procesaCola(); }
+function habla(k) { try { if (MUDO() || (EMB && parent.MS_VOCES === false)) return; if (VOZGRAB[k]) encolaVoz(k, k); else encolaVoz(null, k); } catch (e) {} }
 function instruccion() { const on = E.esc === 'prueba' && E.armado && !E.pausa, P = on && PRUEBA[E.prueba], k = on ? E.prueba + LG : ''; $('ins').classList.toggle('on', !!on); if (k !== vozK) { vozK = k; if (on) { $('insT').textContent = T(P.msg); pictograma((P.zonas.find(z => !z.mal) || {}).col || '#ffd23f'); } } }
 function arma() { E.armado = true; vozK = ''; habla(PRUEBA[E.prueba].msg); }
 let avT = 0; function aviso(t, ms) { const a = $('aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(avT); avT = setTimeout(() => a.classList.remove('on'), ms || 2200); }
@@ -326,17 +333,17 @@ function saltar(on, fn, clave) { const b = $('saltar'); b.dataset.t = clave || '
 const manda = m => { if (EMB) try { parent.postMessage(m, location.origin); } catch (e) {} };
 
 /* ---------- escenas ---------- */
-function inicio() { E.esc = 'ini'; E.armado = false; panel('ini'); $('hud').classList.remove('on'); $('aviso').classList.remove('on'); try { speechSynthesis.cancel(); } catch (e) {} relevo();   /* v31.2 · portada limpia: sin avisos ni rótulos de la partida anterior */ $('bg').style.backgroundImage = 'url(../juegos/ekchuah/templo.webp)'; $('bg').classList.add('on'); saltar(false); portadaMus(); }
+function inicio() { E.esc = 'ini'; E.armado = false; panel('ini'); $('hud').classList.remove('on'); $('aviso').classList.remove('on'); try { speechSynthesis.cancel(); } catch (e) {} relevo();   /* v31.2 · portada limpia: sin avisos ni rótulos de la partida anterior */ Object.values(POOL).forEach(v => { v.classList.remove('on'); try { v.pause(); } catch (e) {} }); $('bg').classList.remove('on'); fondoPuerta(true); saltar(false); portadaMus(); }
+/* v39 · DECISIÓN 1A (Josep, 20-12-2026): pantalla ÚNICA de apertura — la escena de la puerta del templo (clip 00_intro_titulo) vive como fondo de la pantalla inicial, con el título y la elección de guía DENTRO de la escena; sin menú separado. El bucle usa el tramo de la puerta (desde 3,2 s) porque los primeros segundos del clip ya llevan el título incrustado y duplicaría el rótulo. */
+function fondoPuerta(on) { const b = $('bgv'); if (!b) return; if (on) { if (!b.src) { b.src = '../juegos/ekchuah/' + VID.intro + '.mp4?v=' + VQ; b.addEventListener('loadedmetadata', () => { try { b.currentTime = 3.2; } catch (e) {} }); b.addEventListener('timeupdate', () => { if (b.duration && b.currentTime >= b.duration - .12) { try { b.currentTime = 3.2; } catch (e) {} } }); } b.classList.add('on'); const p = b.play(); if (p) p.catch(() => { const go = () => { b.play().catch(() => {}); }; addEventListener('pointerdown', go, { once: true }); }); } else { b.classList.remove('on'); try { b.pause(); } catch (e) {} } }
 /* v18.1 · en la pantalla del rótulo ya suena la portada en bucle (antes no sonaba nada hasta pulsar EMPEZAR); si el navegador aún no deja sonar, arranca con el primer toque o tecla */
 function portadaMus() { if (MUDO()) return; mus('portada', 1.2); const c = AC; if (c && c.state === 'suspended') { const go = () => { ac(); }; addEventListener('pointerdown', go, { once: true, capture: true }); addEventListener('keydown', go, { once: true, capture: true }); } }
-function intro() { mus('portada', .4); panel(''); E.esc = 'video'; reproduce('intro', eligeGuia); saltar(true, () => { const v = vid('intro'); v.currentTime = Math.max(0, v.duration - .05); }, 'saltarIntro'); }
 function relevo() { const j = E.jug, r = $('relevo'), on = !!(j && j.v && j.v.length > 1 && j.n); r.classList.toggle('on', on); if (on) { $('relevoN').textContent = j.n; r.style.setProperty('--c', j.c || '#ffe08a'); } $('nombre').textContent = j && j.v && j.v.length > 1 ? j.n || '' : ''; }   /* v31.2 · relevo de turno: cada jugador ve su nombre y su color en la portada y en el marcador */
 function nivel() { const c = { facil: '#7dff9a', normal: '#ffe08a', dificil: '#ff8a6a' }[NIV]; const n = $('nivel'); n.textContent = T(NIV); n.style.color = c; }
-function eligeGuia() { saltar(false); E.esc = 'guias'; panel('guias'); }
-function conGuia(gu) { E.guia = gu; $('reNom').textContent = T(gu) + ': '; SND.boton(); panel(''); const im = '../juegos/ekchuah/guia-' + gu + '.webp'; $('hudGui').style.backgroundImage = 'url(' + im + ')'; $('reGui').src = im; $('finGui').src = im;
+function conGuia(gu) { fondoPuerta(false); E.guia = gu; $('reNom').textContent = T(gu) + ': '; SND.boton(); panel(''); const im = '../juegos/ekchuah/guia-' + gu + '.webp'; $('hudGui').style.backgroundImage = 'url(' + im + ')'; $('reGui').src = im; $('finGui').src = im;
   E.esc = 'video'; reproduce(gu, () => { E.esc = 'video'; reproduce('tunel', () => empiezaJuego()); saltar(true, () => { const v = vid('tunel'); v.currentTime = Math.max(0, v.duration - .05); }, 'saltarIntro'); }); saltar(true, () => { const v = vid(gu); v.currentTime = Math.max(0, v.duration - .05); }, 'saltarIntro'); }
 function empiezaJuego() { try { MSCRED.quita(); } catch (e) {} saltar(false); E.tIni = performance.now(); E.ant = 3; antorchas(); puntos(0); $('hud').classList.add('on'); prueba('alux'); }
-function prueba(k) { mus(TRAMO[k] || 'acertijo'); const P = PRUEBA[k]; E.prueba = k; E.armado = false; E.tPrueba = 0; E.tMax = P.t; E.esc = 'prueba'; saltar(false); marcosCal();
+function prueba(k) { mus(TRAMO[k] || 'temploBajo'); const P = PRUEBA[k]; E.prueba = k; E.armado = false; E.tPrueba = 0; E.tMax = P.t; E.esc = 'prueba'; saltar(false); marcosCal();
   const v = reproduce(k, () => { if (!E.armado) arma(); E.congelado = true; });
   E.congelado = false; v.ontimeupdate = () => { if (actual === v && E.prueba === k && !E.armado && v.duration && v.currentTime >= v.duration - 3) arma(); }; }
 function acierto(z) { const P = PRUEBA[E.prueba]; E.armado = false; SND.bien(); smp('tesoro-arpa', .7); puntos(z.pts || 0); estallido(z, z.col || '#ffd23f', 90); if (z.ruta) E.ruta = z.ruta;
@@ -349,7 +356,6 @@ function final() { mus('cierre', 2.5); saltar(false); E.esc = 'fin'; E.armado = 
   /* v36.0 · récord por ruta (puntos y tiempo) en este aparato, para rejugar */ { const KR = 'MSGAME_EKCHUAH_REC', ru = E.ruta === 'jade' ? 'jade' : 'sol', seg = E.tIni ? Math.round((performance.now() - E.tIni) / 1000) : 0, mm = v => Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'); let R0 = {}; try { R0 = JSON.parse(localStorage.getItem(KR) || '{}') || {}; } catch (e) {} const r = R0[ru], nuevo = !r || E.pts > r.p || (E.pts === r.p && seg && seg < r.t); if (nuevo) { R0[ru] = { p: E.pts, t: seg }; try { localStorage.setItem(KR, JSON.stringify(R0)); } catch (e) {} } const q = R0[ru], el = $('finRec') || (() => { const d = document.createElement('p'); d.id = 'finRec'; d.className = 'finRec'; const dl = $('finRuta').closest('.res'); dl.parentNode.insertBefore(d, dl.nextSibling); return d; })(); el.textContent = T(nuevo ? 'nuevoRec' : 'record').replace('{p}', q.p).replace('{t}', mm(q.t)); el.classList.toggle('nuevo', nuevo); }
   E.best = Math.max(E.best, E.pts); $('finTit').textContent = T(E.ruta === 'jade' ? 'rangoJade' : 'rangoSol');   /* v18.40 · el rango lo da la ruta (antes, cuatro títulos según los puntos) */ panel('fin'); SND.bien(); try { MSCRED.ficha(LG, { titulo: 'EK CHUAH', puntos: E.pts, color: '#ffe08a', color2: '#f3e7c4', ancho: 20, refs: { es: ['La mitología maya', 'Ek Chuah, dios del cacao y de los mercaderes', 'Las ciudades mayas de la selva'], en: ['Maya mythology', 'Ek Chuah, god of cacao and merchants', 'The Maya cities of the jungle'], ca: ['La mitologia maia', 'Ek Chuah, déu del cacau i dels mercaders', 'Les ciutats maies de la selva'] }, ilus: ['mediaservi'], musica: ['«The Jungle Citadel» · onecinematicstudio · Pixabay', '«Temple of the Sun» · onecinematicstudio · Pixabay'], fx: ['sergequadrado · fronbondi_skegs · freesound_community · Pixabay'] }); } catch (e) {}   /* v23.6 · títulos de crédito finales */ manda({ t: 'pts', v: E.pts }); }
 function otraVez() { SND.boton(); E.tIni = performance.now(); E.best = Math.max(E.best, E.pts); E.pts = 0; E.ruta = ''; puntos(0); E.ant = 3; antorchas(); panel(''); prueba('alux'); }
-$('empezar').addEventListener('click', e => { e.stopPropagation(); ac(); SND.boton(); intro(); });
 document.querySelectorAll('.card').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); conGuia(b.dataset.g); }));
 $('recarga').addEventListener('click', e => { e.stopPropagation(); recarga(); });
 $('otra').addEventListener('click', e => { e.stopPropagation(); otraVez(); });
@@ -364,14 +370,14 @@ addEventListener('resize', mide);
 function cetro() { const px = W * .92, py = H * 1.04, L = H * .5, a = Math.max(-1.25, Math.min(.35, Math.atan2(PTR.x * W - px, -(PTR.y * H - py)))); return { px, py, L, a, tx: px + Math.sin(a) * L * .96, ty: py - Math.cos(a) * L * .96 }; }
 function enZona(z, u, v) { const r = z.r; return u * 100 >= r[0] && u * 100 <= r[2] && v * 100 >= r[1] && v * 100 <= r[3]; }
 function estallido(z, col, n) { const cx = (z.r[0] + z.r[2]) / 200 * W, cy = (z.r[1] + z.r[3]) / 200 * H; for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, s = (.2 + Math.random()) * H * .5; PAR.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, d: .7 + Math.random() * .8, c: Math.random() < .5 ? col : '#fff8d8', r: 1.5 + Math.random() * 3.5 }); } }
-function dispara(u, v) { if (E.esc === 'ini' || E.esc === 'fin' || E.esc === 'reint' || E.esc === 'guias' || E.pausa) return; ac(); PTR.x = u; PTR.y = v; const c = cetro(); RAY.push({ x0: c.tx, y0: c.ty, x1: u * W, y1: v * H, t: 0 }); SND.tiro();
+function dispara(u, v) { if (E.esc === 'ini' || E.esc === 'fin' || E.esc === 'reint' || E.pausa) return; ac(); PTR.x = u; PTR.y = v; const c = cetro(); RAY.push({ x0: c.tx, y0: c.ty, x1: u * W, y1: v * H, t: 0 }); SND.tiro();
   for (let i = 0; i < 18; i++) { const a = Math.random() * 6.283, s = Math.random() * H * .25; PAR.push({ x: u * W, y: v * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, d: .4 + Math.random() * .4, c: Math.random() < .6 ? '#ffd23f' : '#fff', r: 1 + Math.random() * 2.5 }); }
   if (E.esc !== 'prueba' || !E.armado || E.bloq > 0) return; const P = PRUEBA[E.prueba], z = P.zonas.find(q => enZona(q, u, v));
   if (z) { if (z.mal) fallo(z.mal); else acierto(z); } else if (P.malFuera) fallo(P.malFuera); }
 /* v24.0 · MODO DEMO: la consola pregunta aquí adónde apuntaría un buen jugador (0..1) y si toca disparar. En las pruebas apunta a la zona buena; fuera de ellas, pasa las pantallas (empezar, guía y saltar el vídeo tras unos segundos) */
 { let tb = 0, tv = 0, era = ''; window.MSBOT = () => { const n = performance.now(); if (E.esc !== era) { era = E.esc; tv = n; }
   if (E.esc === 'prueba') { const P = PRUEBA[E.prueba], z = P && P.zonas.find(q => !q.mal); if (z) return { x: (z.r[0] + z.r[2]) / 200, y: (z.r[1] + z.r[3]) / 200, f: E.armado && !(E.bloq > 0) && n - tv > 1400 ? 1 : 0, cada: 900 }; }
-  if (n - tb > 1800) { const vis = b => b && b.offsetParent, b = [$('empezar'), document.querySelector('button.card[data-g]')].find(vis) || (n - tv > 6000 && $('saltar').classList.contains('on') ? $('saltar') : null); if (b) { tb = n; try { b.click(); } catch (e) {} } }
+  if (n - tb > 1800) { const vis = b => b && b.offsetParent, b = [document.querySelector('button.card[data-g]')].find(vis) || (n - tv > 6000 && $('saltar').classList.contains('on') ? $('saltar') : null); if (b) { tb = n; try { b.click(); } catch (e) {} } }
   return { x: .5 + .2 * Math.sin(n / 1300), y: .55 + .1 * Math.sin(n / 900), f: 0 }; }; }
 /* un toque en un botón lo pulsa; en el resto de la pantalla, dispara el cetro */
 function toque(cx, cy, btn) { const r = st.getBoundingClientRect(), u = (cx - r.left) / r.width, v = (cy - r.top) / r.height; if (btn) { const b = document.elementFromPoint(cx, cy); const bt = b && b.closest ? b.closest('button') : null; if (bt && bt.offsetParent) { bt.click(); return; } } if (u < 0 || u > 1 || v < 0 || v > 1) return; dispara(u, v); }

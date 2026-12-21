@@ -1,5 +1,5 @@
 {
- "nota": "Música de EL MISTERIO DE EK CHUAH, repartida por la aventura (v17.6). Cada tramo: [archivo, empieza, bucle desde, bucle hasta]; sin bucle = suena una vez.",
+ "nota": "Música de EL MISTERIO DE EK CHUAH, repartida por la aventura (v17.6; rev. v39 2026-12-21). Cada tramo: [archivo, empieza, bucle desde, bucle hasta, factor de volumen opcional]; sin bucle = suena una vez. v39: la pista de la introducción (aventura) suena SOLO en la pantalla de apertura (tramo portada); los tramos acertijo/galerias quedan sin uso. El interior usa temploBajo (tema del templo, tramo 82-102, factor 0.55). HUECO: en el repo no existe ninguna pista ambiental interior suave; si se quiere una, hay que producirla.",
  "fuentes": {
   "aventura": "«The Jungle Citadel · Epic Tribal & Adventure Music» de onecinematicstudio (Pixabay, 529077)",
   "templo": "«Temple of the Sun · Grand Ethnic & Solar Orchestral Music» de onecinematicstudio (Pixabay, 529083)"
@@ -9,6 +9,7 @@
   "acertijo": ["aventura", 102.231, 102.231, 186.847],
   "galerias": ["aventura", 197.282, 197.282, 233.91],
   "santuario": ["templo", 0, 41.285, 80.256],
+  "temploBajo": ["templo", 82, 82, 102, 0.55],
   "final": ["templo", 104, null, null],
   "cierre": ["templo", 192, null, null]
  }
