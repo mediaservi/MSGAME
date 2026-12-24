@@ -387,6 +387,16 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - **Referencias e inspiración:** la mitología maya, Ek Chuah (dios del cacao y de los mercaderes) y las ciudades mayas de la selva.
 - **Assets:** vídeos e ilustraciones · mediaservi. Música (Pixabay): «The Jungle Citadel» y «Temple of the Sun» · onecinematicstudio. Efectos de sonido (Pixabay) · sergequadrado, fronbondi_skegs y freesound_community; detalle en `packs/comun/fx/fx.json`.
 
+### WONDERWALK
+- **Dirección directa:** [msgame.mediaservi.com/wonderwalk/](https://msgame.mediaservi.com/wonderwalk/)
+- **Sellos:** 👤 1–4 jugadores · edad recomendada +3
+- **De qué va:** un cuento interactivo en 3D: Mevi recorre el camino hasta un castillo inspirado en el de Cardona para recuperar, varita en mano, todo lo que los ladrones han escondido antes del gran banquete. Por el camino aparecen la Torre de la Minyona, la leyenda de Adalés y las cuevas de sal.
+- **Jugadores y controles:** de 1 a 4, por turnos, con tres niveles (Fácil, Normal y Difícil); ratón, dedo, teclado o el móvil como varita mágica, conectado por código QR. El cuento inicial se puede escuchar narrado en español, catalán e inglés, con voces sintéticas.
+- **Una idea de:** Josep · mediaservi.com
+- **Coworker:** Diferentes IAs o Superinteligencias.
+- **Referencias e inspiración:** el castillo de Cardona (Bages), la Torre de la Minyona, la leyenda de Adalés y la Muntanya de Sal, en recreación libre.
+- **Assets:** personajes y modelos 3D propios · mediaservi; detalle en `packs/wonderwalk/CREDITOS.md`. Dossier de prensa: [mediaservi.com/premsa/wonderwalk/](https://mediaservi.com/premsa/wonderwalk/)
+
 ### MEVILAND
 - **Dirección directa:** [msgame.mediaservi.com/meviland/](https://msgame.mediaservi.com/meviland/)
 - **Sellos:** 👤 1–4 jugadores · edad recomendada +3
