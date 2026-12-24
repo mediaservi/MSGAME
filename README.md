@@ -2,7 +2,7 @@
 
 Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, con el móvil como mando.
 
-**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.84 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://msgame.mediaservi.com · **Versión actual:** v53.85 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Videoclub en 3D como menú: eliges un cartucho de la estantería y juegas.
@@ -12,7 +12,9 @@ Juegos de fiesta sencillos y clásicos para una pantalla o una sala inmersiva, c
 - Más de veinte juegos y concursos; las fichas, con sus créditos, están más abajo.
 - Funciona sin conexión («modo feria») e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v53.84)
+## Cambios de la versión actual (v53.85)
+- HOLIDAY WORLD · rediseño parcial, solo en beta: sin rótulos duplicados en el hall, textos v2 de las fiestas, túneles de piedra y menos triángulos en pantalla plana (detalle en el CHANGELOG).
+- (anterior v53.84)
 - Créditos · el «coworker» pasa a decir «diferentes IAs o Superinteligencias» en todos los juegos (es/en/ca), README y fichas; sello nuevo «IAs + MEDIASERVI» (logos/sello-ias.png/svg) y cinta BITIAS en la sala.
 - (anterior v53.83)
 - VULKAN · correcciones de memoria y cueva, solo en beta (nota real 40/100, no terminado): libera mipmaps al cerrar, debug solo con ?vdebug=1, ménsulas finas sin tirantes, cueva más clara, buggy decimado a 2,6 MB.

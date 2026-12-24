@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.85
+- HOLIDAY WORLD · rediseño parcial, SOLO EN BETA (HW-24, HW-61, HW-48, HW-40 y presupuesto de triángulos): sin rótulo duplicado ni «LAS FIESTAS» en el hall, textos v2 de las 7 fiestas en el pergamino (la voz sigue siendo la anterior), túneles de los portales con sillares de piedra y ventana corta de zonas vecinas en pantalla plana con hall (picos de 770 k a 450 k). Quedan sin desarrollar las 8 puertas por hilos, escenas hobbit y taller, póster en la pared y banderas (ver informe en REVISION_IAS).
+
 ## v53.84
 - Créditos · el «coworker» pasa a decir «diferentes IAs o Superinteligencias» en todos los juegos (es/en/ca), README y fichas; sello nuevo «IAs + MEDIASERVI» (logos/sello-ias.png/svg) y cinta BITIAS en la sala.
 
