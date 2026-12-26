@@ -86,13 +86,21 @@
   #guias{justify-content:flex-start;padding-top:calc(var(--u)*2.2)}
   #guias h2{background:rgba(10,8,4,.55);padding:calc(var(--u)*.5) calc(var(--u)*1.6);border-radius:calc(var(--u)*1);text-shadow:0 2px 0 #000,0 0 calc(var(--u)*1.2) rgba(0,0,0,.95),0 0 calc(var(--u)*2.4) rgba(0,0,0,.8)}
   #guias .cards{position:absolute;inset:0}
-  #guias .card{position:absolute;top:20%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(var(--u)*.4);background:linear-gradient(transparent 58%,rgba(5,10,4,.62));border:0;border-radius:0;box-shadow:none;padding:0 calc(var(--u)*.6) calc(var(--u)*2.6);color:#ffe9a8;text-transform:none}
+  #guias .card{position:absolute;top:20%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;background:linear-gradient(transparent 58%,rgba(5,10,4,.62));border:0;border-radius:0;box-shadow:none;padding:0 calc(var(--u)*.6) calc(var(--u)*2.6);color:#ffe9a8;text-transform:none}
   #guias .card[data-g="chico"]{left:22%;width:27%}
   #guias .card[data-g="chica"]{left:48%;width:24%}
   #guias .card:hover,#guias .card:focus-visible{background:radial-gradient(ellipse 62% 55% at 50% 62%,rgba(255,220,120,.22),transparent 70%),linear-gradient(transparent 58%,rgba(5,10,4,.62));outline:none}
   #guias .card:active{transform:none;box-shadow:none}
-  #guias .card b{font-size:max(19px,calc(var(--u)*3.2));white-space:normal;text-shadow:0 2px 0 #000,0 0 calc(var(--u)*1.4) rgba(0,0,0,.95)}
-  #guias .card span{font-size:max(12px,calc(var(--u)*1.5));line-height:1.2;text-align:center;white-space:normal;text-shadow:0 1px 0 #000,0 0 calc(var(--u)*1) rgba(0,0,0,.95)}
+  #guias .card b{font-size:max(19px,calc(var(--u)*3.2));white-space:normal;text-shadow:0 2px 0 #000,0 0 calc(var(--u)*1.4) rgba(0,0,0,.95);background:rgba(7,11,5,.62);padding:calc(var(--u)*.5) calc(var(--u)*1.1) calc(var(--u)*.12);border-radius:calc(var(--u)*1) calc(var(--u)*1) 0 0;width:88%;box-sizing:border-box}
+  #guias .card span{font-size:max(12px,calc(var(--u)*1.5));line-height:1.22;text-align:center;white-space:normal;text-shadow:0 1px 0 #000,0 0 calc(var(--u)*1) rgba(0,0,0,.95);background:rgba(7,11,5,.62);padding:calc(var(--u)*.12) calc(var(--u)*1.1) calc(var(--u)*.55);border-radius:0 0 calc(var(--u)*1) calc(var(--u)*1);width:88%;box-sizing:border-box}
+  /* v46.17 · maquetación de la elección de guía (solo presentación; textos y zonas de toque intactos): nombre y descripción de cada guía forman una sola etiqueta con fondo oscuro semitransparente — antes el texto iba suelto sobre el vídeo en dos columnas estrechas que se tocaban en el centro y se montaban entre sí y sobre los personajes —; la etiqueta queda centrada en su zona, con la descripción en líneas compactas sobre la etiqueta, y en pantallas estrechas cada etiqueta se pega a su lado exterior y baja un punto el cuerpo, para que los dos bloques queden claramente separados */
+  @media (max-width:600px){
+    #guias .card{padding-left:calc(var(--u)*.25);padding-right:calc(var(--u)*.25)}
+    #guias .card[data-g="chico"] b,#guias .card[data-g="chico"] span{margin-right:auto;width:92%}
+    #guias .card[data-g="chica"] b,#guias .card[data-g="chica"] span{margin-left:auto;width:96%}
+    #guias .card b{font-size:max(18px,calc(var(--u)*3.2));padding-left:calc(var(--u)*.8);padding-right:calc(var(--u)*.8)}
+    #guias .card span{font-size:max(10.5px,calc(var(--u)*1.5));padding-left:calc(var(--u)*.8);padding-right:calc(var(--u)*.8)}
+  }
   .card{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6);background:linear-gradient(rgba(20,40,20,.72),rgba(10,20,8,.86));border:calc(var(--u)*.3) solid #c9a13a;border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.2) calc(var(--u)*2.4) calc(var(--u)*1.4);box-shadow:0 0 calc(var(--u)*3) rgba(255,200,80,.35);text-transform:none;color:#ffe9a8}
   .card img{height:calc(var(--u)*24);filter:drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.8) rgba(0,0,0,.7))}
   .card b{font-size:calc(var(--u)*2.2)}
