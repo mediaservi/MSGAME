@@ -14,10 +14,11 @@
   "cierre": ["templo", 192, null, null]
  },
  "ambiente": {
-  "nota": "v41 (fabrica 2026-12-22): canal de ambiente separado de la musica, cableado en el HTML (AMB/TRAMOAMB). Temple Echoes: interiores con eco (templo bajo, galeria de jade, cenote, santuario y resto de interiores). Eclipse Rising: eclipse, cupula y climax (tributo y finales). Niveles: echoes 0,20 (-14 dB rel.), eclipse 0,10 (-20 dB rel.); ducking bajo voz x0,32 (-10 dB).",
+  "nota": "v41 (fabrica 2026-12-22): canal de ambiente separado de la musica, cableado en el HTML (AMB/TRAMOAMB). Temple Echoes: interiores con eco (templo bajo, galeria de jade, cenote, santuario y resto de interiores). Eclipse Rising: eclipse, cupula y climax (tributo y finales). Niveles: echoes 0,20 (-14 dB rel.), eclipse 0,10 (-20 dB rel.); ducking bajo voz x0,32 (-10 dB). v46.3 (2026-12-26): Jungle Ambience entra como lecho de la PORTADA/INTRO, en bucle bajo el tema aventura (The Jungle Citadel), a 0,30 (-10,5 dB rel.; la pista viene ~6 dB mas baja que Temple Echoes y el lecho queda en ≈-34,7 dBFS medios, unos 10 dB por debajo de la musica de portada); arranca con la portada y se desvanece al empezar la intro del guia. La pista nace en bucle limpio (empieza y acaba en 0,00 en ambos canales: union sin clic, verificada), sin fundido cruzado anadido. ambiente_jungla: recurso FX compartido, Josep 26-12-2026, usable en otros tramos y juegos.",
   "pistas": {
    "echoes": ["audio/temple-echoes.mp3", "Temple Echoes de Mohamed Hassan (Pixabay 338505), 90 s"],
-   "eclipse": ["audio/eclipse-rising.mp3", "Eclipse Rising (Pixabay 392560), 175 s"]
+   "eclipse": ["audio/eclipse-rising.mp3", "Eclipse Rising (Pixabay 392560), 175 s"],
+   "jungla": ["audio/jungle-ambience.mp3", "Jungle Ambience de emycutiepants (Pixabay 339096), 213 s — recurso FX compartido (ambiente_jungla), Josep 26-12-2026"]
   }
  }
 }
