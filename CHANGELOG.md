@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.89
+- EK CHUAH v47.4 en producción: las huérfanas quedan conectadas. Clips nuevos del pasadizo del cacao (las tres vasijas: agua, sol y luna) y de la piedra de moler (los tres canales con sus compuertas), con las zonas recalibradas sobre los fotogramas finales de los clips: disparar a la vasija del agua o a la lunar suena noAgua/noLuna, y a los canales laterales del metate, noMolienda; el canal del sol con la compuerta cerrada sigue dando noPuerta y, al agotarse el tiempo en cada escena, noVasija/noMoliendaFin. Verificado jugando sobre el árbol fusionado: ruta Sol completa (2670 pts con las interceptaciones) y ruta Jade completa (2350 pts).
+
 ## v53.88
 - Fusión de las ramas main y beta (27-12-2026): todo el trabajo de beta pasa a producción reconciliado con lo publicado en main, sin perder ningún cambio de ninguna rama. EK CHUAH v47–v47.3 completo en la consola (apertura con el cetro del guía elegido, puerta-rampa, tributo Zoomorfo, cierre de voces con la línea del túnel y el arreglo de la tecla «D»), carátulas aprobadas del 26-12 en la home (Paloterapia, Puntería y sus variantes, Zombieland v3), sello «IAs + MEDIASERVI», canonical SEO y service worker en v53.88. Las grabaciones noAgua/noLuna/noMolienda quedan en el pack sin conectar (los clips de vasijas y molienda no muestran los objetos que las harían sonar; pendiente de decisión).
 
