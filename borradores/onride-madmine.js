@@ -500,7 +500,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
     pausa = false; arranca();
 
     const mt = new T.Matrix4(), mr = new T.Matrix4(), ry = new T.Matrix4(), pos = new T.Vector3(), fw = new T.Vector3(), up = new T.Vector3(), sd = new T.Vector3(), qx = new T.Quaternion(), qz = new T.Quaternion(), qy = new T.Quaternion();
-    const salF = [false, false, false, false]; let salDuck = false;
+    const salF = [false, false, false, false]; let salDuck = false, cadDuck = false;
     let hAnt = 0, vAnt = 0, tPrev = -1, sAnt = 0, aire = false, sacude = 0, tCad = 0, tCamp = 0, velAnt = 0, acel = 0;
     const railV = new T.Vector3(), fwN = new T.Vector3(), ST = {}, cerca = [], porD = (a, b) => a.d - b.d;   /* se reutilizan: nada de basura por fotograma */
     const XRK = () => op.R && op.R.xr && op.R.xr.isPresenting ? .45 : 1;   /* v52.6 · en las gafas, la mitad de bamboleo y de giros */
@@ -550,7 +550,8 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
         /* v50.7 · cadena: los eslabones corren a la velocidad de la vagoneta; el trinquete marca un «clac» por diente (1,2 m), así que su ritmo es la velocidad */
         if (CAD) { const cerc = st.s > CAD.s0 - 45 && st.s < CAD.s1 + 8, eng = st.s > CAD.sg - .4 && st.s < CAD.sh + .6; if (cerc !== CAD.on) { CAD.on = cerc; CAD.vis(cerc); } if (cerc) CAD.anima(pausa ? 0 : dt, st.v);
           GAN.visible = eng; if (eng && !CAD.eng && !pausa && SN) { SN.engancha(); dCad = 0; } CAD.eng = eng;
-          if (eng && !pausa && st.v > .2) { dCad += st.v * dt; if (dCad >= CAD.DIENTE) { dCad %= CAD.DIENTE; if (SN) SN.trinq(st.v, 1); } } if (SN) SN.cadena(eng && !pausa ? (0.011 + 0.008 * cl(st.v / 6, 0, 1)) : 0); }
+          if (eng && !pausa && st.v > .2) { dCad += st.v * dt; if (dCad >= CAD.DIENTE) { dCad %= CAD.DIENTE; if (SN) SN.trinq(st.v, 1); } } if (SN) SN.cadena(eng && !pausa ? (0.011 + 0.008 * cl(st.v / 6, 0, 1)) : 0);
+          if (eng !== cadDuck) { cadDuck = eng; try { if (window.ORMUSICA && ORMUSICA.agacha) ORMUSICA.agacha(eng ? .5 : 1); } catch (e) {} } }   /* v53.21 · MM-64 · mientras la cadena tira, la música se agacha 6 dB: la intro a pelo enmascara amb-cadena y «no se oía nunca» (Josep 27-12, «la cadena debería sonar desde este frame») */
         /* aterrizajes */
         const V1 = R.vuelo, vh = (st.h - hAnt) / Math.max(dt, 1e-3), enVu = V1 && st.t > V1.tA - 1 && st.t < V1.tB + 1.7;
         /* v52.4 · el gran salto, por ESTADO del reloj (no por cruce entre dos fotogramas): suena aunque se salte con currentTime dentro de la ventana, no se repite al seguir en ella, se rearma al volver atrás («otra vez») y calla en pausa */

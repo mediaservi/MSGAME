@@ -127,10 +127,11 @@
    ],
    "f": "../../fx/amb-cadena.m4a",
    "dur": 28.0,
-   "desde": "cadena",
+   "desde": "cadena-2",
    "hasta": "cadena.b",
-   "vol": 0.45,
-   "o": "buzón FX"
+   "vol": 0.9,
+   "o": "buzón FX",
+   "nota": "MM-64 (27-12): entra 2 s antes del enganche (la vagoneta al pie de la subida, el frame de Josep) para estar a pleno nivel al enganchar, porque el fundido de capa del motor dura 2 s; vol 0,9 y ducking de la música en onride-madmine.js (cadDuck) para que se oiga sobre la intro"
   },
   {
    "lazo": [

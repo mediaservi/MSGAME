@@ -69,12 +69,13 @@ Reglas: `regresion/reglas-madmine.json` (52 reglas `MM-R01…MM-R52`; los IDs `M
 | MM-61 | 2026-12-12 14:24 | «Cuando la barca vuelve a subir la colina, igual que en la mina, tendría que tener un rail central de cadena… clac, clac, clac» | HECHO-MAIN | La petición es para JUNGLE BOAT; MADMINE es la referencia: `CAD = hazCadena(T…` en `onride-madmine.js` debe conservarse. | MM-R41 |
 | MM-62 | 2026-12-12 13:08 | «¿Cómo puede ser que una cascada nazca desde el aire, desde el cielo?» | NO-VERIFICABLE | Queja general de auditoría (la imagen era de otro viaje). En MADMINE la cascada del pozo tiene «tubería de desagüe» en el techo real (v52.0, `escenas:535`). Comprobar en captura s 432–560. | MM-R42 (aviso) |
 | MM-63 | 2026-12-27 13:59 | «El rodar de la vagoneta esta mal y el de las cadenas no lo oi sonar nunca» + «busco uno nuevo para el traqueteo que sea tal vez uno o varios golpes pero tu lo integras que sea adaptativo mayor o menor intensidad segun el tramo y la velocidad» | SOLO-BETA | v53.20 (solo beta): fuera de `musica.json` las 2 capas `amb-rodar` (cama continua) y los 3 `fx-traqueteo` sueltos; TRAQUETEO ADAPTATIVO en `onride-madmine.js` (config `TRAQ`: 6 golpes `fx-traqueteo2-*.m4a` recortados del «ancient mechanical gears» de Dragon Studio que pasó Josep; disparo por distancia —junta 2,4 m + segundo eje—, intensidad velocidad × tramo, eco en caverna, calla en pausa/aire/ascensor/subida de cadena); la rodadura conserva rumor, chirrido y gravilla pero ya no sintetiza los golpes de junta (`junta: 1e6`). La cadena queda confinada a su mecanismo: `amb-cadena` solo desde `cadena` hasta `cadena.b` y lo procedural (`cadn`/`trinq`) solo con el enganche. Diagnóstico de por qué no se oía la cadena: el montaje era correcto, pero su ventana (t 10,2–27,2 s) coincide con la intro cinematográfica a pleno nivel y la capa queda ≈27 dB por debajo (enmascarada). Verificación jugada pendiente (sin node/playwright accesible en la sesión del 27-12). | MM-R53 (nueva) · MM-R28 (enmendada) |
+| MM-64 | 2026-12-27 20:10 | «la cadena debería sonar desde este frame» (captura: la vagoneta al pie de la subida, con la viga de la cadena ya a la vista y la intro sonando) | SOLO-BETA | v53.21 (solo beta): el frame es s≈16 m / t≈8,2 s (la viga de la cadena empieza en s=21 y el enganche en s=22, t=10,2 s). `amb-cadena` se adelanta a `cadena-2` (entra al pie de la subida y, con el fundido de capa de 2 s del motor, está a pleno nivel al enganchar), sube de vol 0,45 a 0,9 y, mientras dura el enganche, `onride-madmine.js` agacha la música −6 dB (`cadDuck` + `ORMUSICA.agacha(0,5)`, el mismo mecanismo del salto). Medido: intro en la ventana (t 10,2–27,2 s) RMS −21,3 dB; la cadena a 0,45 quedaba ≈6 dB por debajo en RMS y con los clancs al nivel de los transitorios de la propia música en su banda (1,8–5 kHz): enmascarada, por eso «no se oía nunca». Con el cambio, la cadena queda ≈+7 dB sobre la intro en su banda y los clancs ≈13 dB por encima de la música agachada. La ventana sigue siendo única y confinada a la subida: [cadena-2, cadena.b]. TRAQ y la cadena procedural, intactos. Verificación jugada pendiente (la escucha de Josep). | MM-R53 (enmendada) |
 
 ## Resumen
 
-- Total de instrucciones: **63**
+- Total de instrucciones: **64**
 - HECHO-MAIN: **48**
-- SOLO-BETA: **1**
+- SOLO-BETA: **2**
 - PENDIENTE: **3**
 - REVERTIDO: **0**
 - NO-VERIFICABLE: **10**
@@ -86,8 +87,9 @@ Reglas: `regresion/reglas-madmine.json` (52 reglas `MM-R01…MM-R52`; los IDs `M
 - **MM-26** (PENDIENTE) «me faltan cactus en este recorrido y assets de una vieja mina, un carro, una caravana» (2026-12-08 13:58)
 - **MM-60** (PENDIENTE) «el track de vía está separado de los soportes / El rail no está conectado a los soportes se ve Flotando (17:05)» (2026-12-13 21:21)
 - **MM-63** (SOLO-BETA) «el rodar de la vagoneta está mal… traqueteo adaptativo según el tramo y la velocidad» (2026-12-27): hecho en beta v53.20; faltan la verificación jugada y la fusión a main.
+- **MM-64** (SOLO-BETA) «la cadena debería sonar desde este frame» (2026-12-27): hecho en beta v53.21 (anticipo a cadena-2, vol 0,9 y ducking de la música en el enganche); faltan la escucha de Josep y la fusión a main.
 
-No hay ningún REVERTIDO abierto. Lo que estaba solo en beta (v52.3–v52.60) pasó a main en las integraciones del 13-12 (7478d5f) y la campana y el monstruo en el agua entraron en main y beta a la vez (6863d26 / 8b57c54). El único SOLO-BETA abierto es MM-63 (27-12).
+No hay ningún REVERTIDO abierto. Lo que estaba solo en beta (v52.3–v52.60) pasó a main en las integraciones del 13-12 (7478d5f) y la campana y el monstruo en el agua entraron en main y beta a la vez (6863d26 / 8b57c54). Los SOLO-BETA abiertos son MM-63 y MM-64 (27-12).
 
 ## Otras notas
 
