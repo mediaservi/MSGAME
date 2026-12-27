@@ -75,30 +75,6 @@
   {
    "lazo": [
     0,
-    3.703
-   ],
-   "f": "amb-rodar.m4a",
-   "dur": 3.703,
-   "desde": 0,
-   "hasta": "ascensor-1",
-   "vol": 0.9,
-   "o": "buzón FX"
-  },
-  {
-   "lazo": [
-    0,
-    3.703
-   ],
-   "f": "amb-rodar.m4a",
-   "dur": 3.703,
-   "desde": "salida",
-   "hasta": "llegada.b-2",
-   "vol": 0.9,
-   "o": "buzón FX"
-  },
-  {
-   "lazo": [
-    0,
     6.093
    ],
    "f": "amb-gotas.m4a",
@@ -314,13 +290,6 @@
    "o": "buzón FX"
   },
   {
-   "f": "fx-traqueteo.m4a",
-   "dur": 1.553,
-   "en": "portal-0.5",
-   "vol": 0.5,
-   "o": "buzón FX"
-  },
-  {
    "f": "fx-murcielagos.m4a",
    "dur": 2.353,
    "en": "portal+1.5",
@@ -384,13 +353,6 @@
    "o": "buzón FX"
   },
   {
-   "f": "fx-traqueteo.m4a",
-   "dur": 1.553,
-   "en": "tunel+1",
-   "vol": 0.5,
-   "o": "buzón FX"
-  },
-  {
    "f": "fx-chirrido.m4a",
    "dur": 4.1,
    "en": "freno",
@@ -402,13 +364,6 @@
    "dur": 1.353,
    "en": "ascensor-0.1",
    "vol": 0.6,
-   "o": "buzón FX"
-  },
-  {
-   "f": "fx-traqueteo.m4a",
-   "dur": 1.553,
-   "en": "salida+2",
-   "vol": 0.45,
    "o": "buzón FX"
   },
   {

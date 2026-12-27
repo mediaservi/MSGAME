@@ -389,9 +389,10 @@
     "packs/onride/madmine/musica/musica.json",
     "borradores/onride-madmine.js"
    ],
-   "expr": "\nconst j = JSON.parse(leer('packs/onride/madmine/musica/musica.json')); const c = (j.amb || []).filter(a => /amb-rodar|amb-ruedas/.test(a.f));\nif (c.length < 2) return 'faltan capas de rodadura (amb-rodar) en musica.json: ' + c.length;\nif (c.some(a => a.vol < 0.5)) return 'rodadura demasiado baja: ' + c.map(a => a.vol).join(',');\nif (!/ORMUNDOS\\.rodadura/.test(leer('borradores/onride-madmine.js')) || !/\\brodC\\b/.test(leer('borradores/onride-madmine.js'))) return 'el motor ya no crea ORMUNDOS.rodadura (ruedas sobre raíl, gravilla, chirridos)';\nreturn true;",
+   "expr": "\nconst j = JSON.parse(leer('packs/onride/madmine/musica/musica.json')); if (!/ORMUNDOS\\.rodadura/.test(leer('borradores/onride-madmine.js')) || !/\\brodC\\b/.test(leer('borradores/onride-madmine.js'))) return 'el motor ya no crea ORMUNDOS.rodadura (ruedas sobre raíl, gravilla, chirridos)';\nreturn true;",
    "area": "madmine",
-   "nivel": "bloquea"
+   "nivel": "bloquea",
+   "nota": "Enmendada el 2026-12-27 (MM-63): Josep retiró amb-rodar como cama continua («el rodar de la vagoneta está mal»); el requisito original de las 2 capas amb-rodar queda sustituido por MM-R53 (que exige lo contrario). Se conserva la exigencia de ORMUNDOS.rodadura."
   },
   {
    "id": "MM-R29",
@@ -727,6 +728,19 @@
    "flags": "",
    "min": 1,
    "nota": "Sin ORMUNDOS.fila el desplazamiento es 0 = primera fila. Si alguien cambia el valor por defecto a 2, esto falla.",
+   "area": "madmine",
+   "nivel": "bloquea"
+  },
+  {
+   "id": "MM-R53",
+   "cita": "el rodar de la vagoneta esta mal y el de las cadenas no lo oi sonar nunca · busco uno nuevo para el traqueteo que sea tal vez uno o varios golpes pero tu lo integras que sea adaptativo mayor o menor intensidad segun el tramo y la velocidad",
+   "fecha": "2026-12-27",
+   "tipo": "exprJs",
+   "archivos": [
+    "packs/onride/madmine/musica/musica.json",
+    "borradores/onride-madmine.js"
+   ],
+   "expr": "\nconst j = JSON.parse(leer('packs/onride/madmine/musica/musica.json')); const c = (j.amb || []).filter(a => /amb-rodar/.test(a.f));\nif (c.length) return 'amb-rodar ha vuelto como cama continua en musica.json (retirado el 2026-12-27, MM-63): ' + c.length;\nconst m = leer('borradores/onride-madmine.js');\nif (!/TRAQ/.test(m) || !/fx-traqueteo2-/.test(m) || !/SN\\.traq\\(dt, st\\)/.test(m)) return 'falta el TRAQUETEO ADAPTATIVO (TRAQ + SN.traq) en onride-madmine.js (MM-63)';\nconst cad = (j.amb || []).find(a => /amb-cadena/.test(a.f));\nif (!cad || cad.desde !== 'cadena' || cad.hasta !== 'cadena.b') return 'la cadena (amb-cadena) debe sonar solo en su tramo: desde cadena hasta cadena.b (MM-63)';\nreturn true;",
    "area": "madmine",
    "nivel": "bloquea"
   }
