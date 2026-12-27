@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v53.90
+- MADMINE · traqueteo adaptativo: los golpes de engranaje que eligió Josep (6 muestras recortadas de su archivo) suenan por distancia recorrida, con intensidad y ritmo según la velocidad y el tramo (más en la caverna y con eco, menos en el pozo), y callan en paradas, en el aire, en el ascensor y en la subida de cadena. El bucle amb-rodar sale del montaje (era el ruido continuo de fondo) y la cadena queda confinada a su mecanismo. La audición fina queda para Josep.
+- DUSTY RUN · las flechas del teclado ya llegan al juego cuando se juega embebido en la consola: el juego reclama el foco (canvas con tabindex) al mostrar el menú, en cada gesto dentro del juego y al empezar la cuenta atrás, sin tocar WASD, el táctil ni el resto de escenas.
+
 ## v53.89
 - EK CHUAH v47.4 en producción: las huérfanas quedan conectadas. Clips nuevos del pasadizo del cacao (las tres vasijas: agua, sol y luna) y de la piedra de moler (los tres canales con sus compuertas), con las zonas recalibradas sobre los fotogramas finales de los clips: disparar a la vasija del agua o a la lunar suena noAgua/noLuna, y a los canales laterales del metate, noMolienda; el canal del sol con la compuerta cerrada sigue dando noPuerta y, al agotarse el tiempo en cada escena, noVasija/noMoliendaFin. Verificado jugando sobre el árbol fusionado: ruta Sol completa (2670 pts con las interceptaciones) y ruta Jade completa (2350 pts).
 
