@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.91
+- EK CHUAH v47.5.1 en producción: revisión de los fallos que Josep encontró jugando la v47.4. Solape de voces cerrado (cada voz resuelve su propia promesa y un rechazo tardío al cambiar de escena ya no duplica la voz siguiente ni cuelga el canal); la apertura del templo suena con su tema (tramo santuario, «Temple of the Sun», desde que entra el vídeo de la puerta, no la música inicial); el audio nativo del vídeo de la puerta vuelve (el fichero integrado había perdido la pista de sonido: sustituido por el máster aprobado, con el golpe de la piedra); salto de vídeo sin excepciones al pulsar «Saltar» antes de que carguen los metadatos; y nivel FÁCIL rehecho para niños de 5-6 años (secuencias más cortas y lentas — el Simón de Jade pasa a 2 rondas de 2/3 a 1400 ms —, tiempo ×2, fallar no quita antorcha y agotar el tiempo reinicia el reloj sin fallo). MEDIA y DIFÍCIL, sin cambios. Verificado jugando en beta: 5 rutas completas, 0 solapes de voz y 0 excepciones.
+
 ## v53.90
 - MADMINE · traqueteo adaptativo: los golpes de engranaje que eligió Josep (6 muestras recortadas de su archivo) suenan por distancia recorrida, con intensidad y ritmo según la velocidad y el tramo (más en la caverna y con eco, menos en el pozo), y callan en paradas, en el aire, en el ascensor y en la subida de cadena. El bucle amb-rodar sale del montaje (era el ruido continuo de fondo) y la cadena queda confinada a su mecanismo. La audición fina queda para Josep.
 - DUSTY RUN · las flechas del teclado ya llegan al juego cuando se juega embebido en la consola: el juego reclama el foco (canvas con tabindex) al mostrar el menú, en cada gesto dentro del juego y al empezar la cuenta atrás, sin tocar WASD, el táctil ni el resto de escenas.
