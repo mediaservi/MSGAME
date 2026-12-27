@@ -68,12 +68,13 @@ Reglas: `regresion/reglas-madmine.json` (52 reglas `MM-R01…MM-R52`; los IDs `M
 | MM-60 | 2026-12-13 21:21 | «el track de vía está separado de los soportes / El rail no está conectado a los soportes se ve Flotando (17:05)» | PENDIENTE | REABIERTO: se «arregló» (v52.15/17 «caballetes pegados a las traviesas», `top.y -= .29 + …`) pero Josep lo sigue viendo a las 21:21. Réplica numérica de la colocación (`onride-madmine.js:405-442`): raíl sin soporte a ≤ 4,5 m en s 414–417 (rampa, hasta 3,4 m del suelo), s 432–456 (pozo, 24 m tras el aterrizaje) y s 906–909 (salida del ascensor, 15,9 m de altura); puntos menores en s 381, 798, 804. Se ignora el recorte por gálibo (`libre()`), así que puede haber más huecos. Un hilo debe hacer auditoría por tramos con captura y comprobar la distancia raíl–soporte. | MM-R15, MM-R16 |
 | MM-61 | 2026-12-12 14:24 | «Cuando la barca vuelve a subir la colina, igual que en la mina, tendría que tener un rail central de cadena… clac, clac, clac» | HECHO-MAIN | La petición es para JUNGLE BOAT; MADMINE es la referencia: `CAD = hazCadena(T…` en `onride-madmine.js` debe conservarse. | MM-R41 |
 | MM-62 | 2026-12-12 13:08 | «¿Cómo puede ser que una cascada nazca desde el aire, desde el cielo?» | NO-VERIFICABLE | Queja general de auditoría (la imagen era de otro viaje). En MADMINE la cascada del pozo tiene «tubería de desagüe» en el techo real (v52.0, `escenas:535`). Comprobar en captura s 432–560. | MM-R42 (aviso) |
+| MM-63 | 2026-12-27 13:59 | «El rodar de la vagoneta esta mal y el de las cadenas no lo oi sonar nunca» + «busco uno nuevo para el traqueteo que sea tal vez uno o varios golpes pero tu lo integras que sea adaptativo mayor o menor intensidad segun el tramo y la velocidad» | SOLO-BETA | v53.20 (solo beta): fuera de `musica.json` las 2 capas `amb-rodar` (cama continua) y los 3 `fx-traqueteo` sueltos; TRAQUETEO ADAPTATIVO en `onride-madmine.js` (config `TRAQ`: 6 golpes `fx-traqueteo2-*.m4a` recortados del «ancient mechanical gears» de Dragon Studio que pasó Josep; disparo por distancia —junta 2,4 m + segundo eje—, intensidad velocidad × tramo, eco en caverna, calla en pausa/aire/ascensor/subida de cadena); la rodadura conserva rumor, chirrido y gravilla pero ya no sintetiza los golpes de junta (`junta: 1e6`). La cadena queda confinada a su mecanismo: `amb-cadena` solo desde `cadena` hasta `cadena.b` y lo procedural (`cadn`/`trinq`) solo con el enganche. Diagnóstico de por qué no se oía la cadena: el montaje era correcto, pero su ventana (t 10,2–27,2 s) coincide con la intro cinematográfica a pleno nivel y la capa queda ≈27 dB por debajo (enmascarada). Verificación jugada pendiente (sin node/playwright accesible en la sesión del 27-12). | MM-R53 (nueva) · MM-R28 (enmendada) |
 
 ## Resumen
 
-- Total de instrucciones: **62**
+- Total de instrucciones: **63**
 - HECHO-MAIN: **48**
-- SOLO-BETA: **0**
+- SOLO-BETA: **1**
 - PENDIENTE: **3**
 - REVERTIDO: **0**
 - NO-VERIFICABLE: **10**
@@ -84,8 +85,9 @@ Reglas: `regresion/reglas-madmine.json` (52 reglas `MM-R01…MM-R52`; los IDs `M
 - **MM-25** (PENDIENTE) «ponle un candil de exterior como la muestra» (2026-12-08 13:58)
 - **MM-26** (PENDIENTE) «me faltan cactus en este recorrido y assets de una vieja mina, un carro, una caravana» (2026-12-08 13:58)
 - **MM-60** (PENDIENTE) «el track de vía está separado de los soportes / El rail no está conectado a los soportes se ve Flotando (17:05)» (2026-12-13 21:21)
+- **MM-63** (SOLO-BETA) «el rodar de la vagoneta está mal… traqueteo adaptativo según el tramo y la velocidad» (2026-12-27): hecho en beta v53.20; faltan la verificación jugada y la fusión a main.
 
-No hay ningún REVERTIDO ni SOLO-BETA abierto: lo que estaba solo en beta (v52.3–v52.60) pasó a main en las integraciones del 13-12 (7478d5f) y la campana y el monstruo en el agua entraron en main y beta a la vez (6863d26 / 8b57c54).
+No hay ningún REVERTIDO abierto. Lo que estaba solo en beta (v52.3–v52.60) pasó a main en las integraciones del 13-12 (7478d5f) y la campana y el monstruo en el agua entraron en main y beta a la vez (6863d26 / 8b57c54). El único SOLO-BETA abierto es MM-63 (27-12).
 
 ## Otras notas
 

@@ -199,8 +199,29 @@
       exT(t + .1, .5, 'sine', 3400, 1400, .14 * v, .02, pan); exR(t + .08, .35, 'bandpass', 4200, 1300, 3, .28 * v, .03, pan); };
     const silbido = (vol, pan) => { const t = A.currentTime + .003; exT(t, .24, 'sine', 5600, 2400, .3 * (vol || 1), .03, pan); exR(t, .22, 'bandpass', 4800, 2000, 2.5, .22 * (vol || 1), .04, pan); };
     /* v52.3 · rodadura común (ORMUNDOS.rodadura): ruedas de hierro sobre el raíl, juntas, chirrido en curva, gravilla del cañón y tablones de la mina */
-    const rodC = window.ORMUNDOS && ORMUNDOS.rodadura ? ORMUNDOS.rodadura(A, M, { tipo: 'metal', nivel: .2, techo: -10 }) : null;
-    return { A, rodC, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, M, .9) : null, aleteo, chillido, mecha, explosion, disparo, arcoSuelta, hachaVuela, clava, rebote, silbido, saltoRampa, saltoDespegue, saltoVuelo, saltoAterriza, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
+    const rodC = window.ORMUNDOS && ORMUNDOS.rodadura ? ORMUNDOS.rodadura(A, M, { tipo: 'metal', nivel: .2, techo: -10, junta: 1e6 }) : null;   /* v53.20 · junta a 1e6: los golpes de junta dejan de sintetizarse en la rodadura; los da el TRAQUETEO ADAPTATIVO con muestras reales. Quedan su rumor, el chirrido en curva y la gravilla */
+    /* v53.20 · TRAQUETEO ADAPTATIVO (Josep 27-12: «el rodar de la vagoneta está mal»; el traqueteo debe ser «uno o varios golpes»
+       con «mayor o menor intensidad según el tramo y la velocidad»): golpes REALES disparados por DISTANCIA — una junta cada TRAQ.junta m
+       y su segundo eje TRAQ.eje m detrás —, nunca un bucle de fondo. Las muestras son 6 clancs recortados del cuerpo del mecanismo
+       de engranajes que pasó Josep (fx-traqueteo-nuevo-josep.mp3, «ancient mechanical gears» de Dragon Studio), en rotación.
+       Intensidad = velocidad (0,3 + 0,7·v/16,5) × factor de tramo TRAQ.zona (0 cañón, 1 mina, 2 pozo, 3 caverna, 4 túnel/ascensor, 5 cañón de vuelta);
+       en la caverna se añade un eco corto. Calla en pausa, en el aire del salto, en el ascensor y en la subida de la cadena (ahí manda la cadena)
+       y por debajo de 0,5 m/s. Si las muestras no cargan, vuelve el doble golpe sintetizado de antes.
+       PUNTO ÚNICO DE CONFIGURACIÓN: TRAQ (ficheros, junta, eje, nivel y factores de tramo). */
+    const TRAQ = { f: ['fx-traqueteo2-1.m4a', 'fx-traqueteo2-2.m4a', 'fx-traqueteo2-3.m4a', 'fx-traqueteo2-4.m4a', 'fx-traqueteo2-5.m4a', 'fx-traqueteo2-6.m4a'], junta: 2.4, eje: 1.35, nivel: .85, zona: [1, .85, .8, 1.15, .9, 1] };
+    const TQB = [];
+    TRAQ.f.forEach((n, i) => { try { fetch(RAIZ + 'packs/onride/madmine/musica/' + n).then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).then(x => { TQB[i] = x; }).catch(() => {}); } catch (e) {} });
+    let tqS = null, tqD = 0, tqN = 0;
+    const tqUno = (b, vol, pan, rate, dt2, lp) => { const t = A.currentTime + .003 + (dt2 || 0), s_ = A.createBufferSource(), fl = A.createBiquadFilter(), g = A.createGain(), pn = A.createStereoPanner(); s_.buffer = b; s_.playbackRate.value = rate; fl.type = 'lowpass'; fl.frequency.value = lp || 9500; g.gain.value = vol; pn.pan.value = cl(pan, -1, 1); s_.connect(fl); fl.connect(g); g.connect(pn); pn.connect(M); s_.start(t); };
+    const tqGolpe = (vol, pan, rate, eco) => { const bs = TQB.filter(Boolean); if (!bs.length) return false; const b = bs[tqN++ % bs.length]; tqUno(b, vol, pan, rate, 0); if (eco) tqUno(b, vol * .22, -pan * .6, rate, .13, 1700); return true; };
+    const traq = (dt, st) => { const v = st.v || 0; if (st.pausa || st.aire || st.enAsc || v < .5 || A.state === 'closed') { tqS = null; return; }
+      if (tqS === null) { tqS = st.s; return; }
+      let ds = st.s - tqS; tqS = st.s; if (ds < 0) ds = 0; if (ds > 2) { tqD = 0; return; }   /* salto del reloj («otra vez»): se rearma sin disparar */
+      tqD += ds; if (tqD < TRAQ.junta) return; tqD %= TRAQ.junta;
+      const sp = cl(v / 16.5, 0, 1), zk = TRAQ.zona[st.z] != null ? TRAQ.zona[st.z] : 1, vol = TRAQ.nivel * (.3 + .7 * sp) * zk, rate = .92 + .16 * sp + Math.random() * .05, eco = st.z === 3, pan = tqN % 2 ? .16 : -.16;
+      if (!tqGolpe(vol, pan, rate, eco)) { golpe(.6 + sp * .5, 1700, .06, -.2); setTimeout(() => { try { golpe(.5 + sp * .4, 1500, .06, .2); } catch (e) {} }, 1.4 / Math.max(v, 1) * 1000); return; }
+      const v2 = vol * .68, d2 = cl(TRAQ.eje / v, .05, .3) * 1000; setTimeout(() => { if (A.state !== 'closed') tqGolpe(v2, -pan, rate * .97, eco); }, d2); };
+    return { A, rodC, traq, fin: window.ORMUNDOS && ORMUNDOS.finSonido ? ORMUNDOS.finSonido(A, M, .9) : null, aleteo, chillido, mecha, explosion, disparo, arcoSuelta, hachaVuela, clava, rebote, silbido, saltoRampa, saltoDespegue, saltoVuelo, saltoAterriza, crujido, impacto, grito, aire, trinq, engancha, cadena(v) { pon(cadn, v, 2200); }, retumbo, viento, chirrido, derr, agua, eco, vapor, cascada, golpe, bum, nota, campana, pico, gota, silbato, pon, para() { try { M.gain.setTargetAtTime(0, A.currentTime, .1); setTimeout(() => A.close(), 400); } catch (e) {} } }; }
 
   /* ---------- acumulador de piezas: muchas cajas, cilindros o mallas en una sola geometría (una llamada de dibujo) ---------- */
   function hazAcum(T) { const pos = [], nor = [], uv = [], idx = [], m4 = new T.Matrix4(), n3 = new T.Matrix3(), v = new T.Vector3(), e = new T.Euler(), q = new T.Quaternion(), s1 = new T.Vector3(1, 1, 1);
@@ -552,7 +573,7 @@ totalEmissiveRadiance+=diffuseColor.rgb*luzMM(on,vOP,vec3(vAO.g,vAO.a,wC))+EMI;}
           SN.pon(SN.chirrido, aire || st.enAsc ? 0 : cl((1 - Math.abs(R.U[st.lo].y)) * 2.2, 0, 1) * .12 * sp);
           if (SN.fin) SN.fin(t >= R.dur);
           if (SN.rodC) SN.rodC.tick(dt, { v: st.enAsc ? 0 : st.v, s: st.s, fx: R.F[st.lo].x, fz: R.F[st.lo].z, pausa, aire: aire ? 1 : 0, suelo: { grava: st.z === 0 || st.z === 5 ? .9 : st.z === 2 ? .3 : 0, madera: st.z === 1 ? .6 : 0 }, tunel: st.z === 1 || st.z === 4 ? 1 : st.z === 3 ? .8 : st.z === 2 ? .4 : 0 });
-          if (!aire && !st.enAsc && Math.floor(st.s / 1.8) !== Math.floor(sAnt / 1.8)) { SN.golpe(.6 + sp * .5, 1700, .06, -.2); setTimeout(() => SN && SN.golpe(.5 + sp * .4, 1500, .06, .2), 1.4 / Math.max(st.v, 1) * 1000); }
+          if (SN.traq) SN.traq(dt, st);   /* v53.20 · TRAQUETEO ADAPTATIVO: golpes reales por distancia (sustituye al doble golpe sintetizado cada 1,8 m) */
           if (((st.s > E.gemas.a && st.s < E.gemas.b) || wCav > .5) && (tCamp -= dt) < 0) { tCamp = .35 + Math.random() * 1.1; }
           if (wExt < .5 && Math.random() < dt * 1.5) SN.gota(.08, Math.random() * 2 - 1); }
         /* frenos: chispas en las ruedas antes del ascensor y al llegar */
