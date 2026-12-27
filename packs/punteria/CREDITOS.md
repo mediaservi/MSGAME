@@ -4,7 +4,6 @@ Todos descargados de Pixabay (licencia de contenido de Pixabay: uso libre, tambi
 
 | Archivo | Original (Pixabay) | Autor |
 |---|---|---|
-| revolver | single-pistol-gunshot-33-37187 | freesound_community |
 | revolver-recarga | revolver-spin-96947 | freesound_community |
 | lata-1/2/3 | bullet-ricochet-108110 | freesound_community |
 | vaca | cow-moo-122255 | universfield |

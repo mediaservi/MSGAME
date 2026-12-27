@@ -7,7 +7,7 @@ Los audios los monta fuentes/onride-musica/monta.py (temas y ambientes) y salen 
 import json, os
 T = {"rampa": 19.2, "rio": 20.4, "idolo": 40.9, "cocodrilos": 55.3, "cadena": 61.7, "cima": 88.3, "copas": 90.6, "rapidos": 104.2, "borde": 121.3, "caida": 125.7,
      "chapuzon": 128.6, "laguna": 130.2, "bahia": 142.5, "galeon": 147.9, "boca": 173, "tesoro": 183.1, "kraken": 194.9, "salida": 212.1, "velo": 215.2, "llegada": 225, "dur": 232.3}   # pasada 7 · cascada: la barca se asoma ~3 s al labio antes de caer (M.tiempos())
-# p6 · los seis cañonazos ya NO van en la línea de tiempo: los dispara el decorado a la vez que el fogonazo (SN.canon / SN.bala / SN.plof, fx-canon-*, fx-bala, fx-plof-*; fuentes/onride-wildwaters/sonido_fx.py)
+# p6 · los seis cañonazos ya NO van en la línea de tiempo: los dispara el decorado a la vez que el fogonazo (SN.canon / SN.bala / SN.plof, fx-canon-*, fx-silbido — el whizz grabado del banco desde el 27-12; antes fx-bala sintetizado —, fx-plof-*; fuentes/onride-wildwaters/sonido_fx.py)
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../packs/onride/wildwaters/musica')
 amb = lambda f, dur, desde, hasta, vol, lazo=None: {"lazo": lazo or [0, dur], "f": f, "dur": dur, "desde": desde, "hasta": hasta, "vol": vol}
 j = {

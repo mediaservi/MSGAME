@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WILD WATERS p6 · FX sintetizados (cañonazo del galeón, bala al agua, chapuzón de la barca, silbido de la bala).
+"""WILD WATERS p6 · FX sintetizados (cañonazo del galeón, bala al agua, chapuzón de la barca).
 Todo sale de ruido, senos y filtros (sin muestras de terceros): numpy/scipy + ffmpeg.  Uso:  python3 sonido_fx.py [carpeta_salida]
 Diseño: el cuerpo del cañón vive entre 120 y 400 Hz (el bus ORBUS corta por debajo de 100 Hz) con armónicos por saturación, ataque seco de banda ancha,
 crujido de madera del afuste y cola de eco de bahía (rebotes en los acantilados). La bala al agua: golpe + «bloop» de cavidad, columna que cae, gotas y gluglú."""
@@ -65,12 +65,6 @@ def canon(seed, f0=1.0, dur=4.2):
     y[int(.05 * SR):] += hp(N(n, r), 2500)[int(.05 * SR):] * np.exp(-(t[int(.05 * SR):] - .05) / .25) * .012
     y *= np.minimum(1, (dur - t) / .15)
     return norm(y, -3.0)
-def silbido(seed=7, dur=1.25):
-    r = rng(seed); n = int(dur * SR); t = T(n); u = t / dur
-    f = 2400 - 1500 * u ** .8  # el tono baja al acercarse (efecto doppler al pasar rozando)
-    ph = np.cumsum(2 * np.pi * f / SR); w = np.sin(ph) * .35 + bp(N(n, r), 900, 3800, 2) * 1.0
-    w = bp(w, 700, 4200, 2) * (.12 + .88 * u ** 2.2) * np.minimum(1, (dur - t) / .04)
-    return norm(w, -8)
 def splash_bala(seed, f0=1.0, dur=2.8):
     r = rng(seed); n = int(dur * SR); t = T(n); y = np.zeros(n)
     thud = np.tanh(1.8 * sweep(n, 360 * f0, 128 * f0, .045)) * ex(n, .09, .0008) * 1.0 + bp(N(n, r), 140, 900, 2) * ex(n, .06, .0008) * .9
@@ -113,6 +107,6 @@ if __name__ == '__main__':
     D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../packs/onride/wildwaters/musica')
     os.makedirs(D, exist_ok=True)
     for k, (s, f) in enumerate(((11, 1.0), (23, .93), (37, 1.07))): print('fx-canon-' + 'abc'[k], escribe(canon(s, f), os.path.join(D, 'fx-canon-%s.m4a' % 'abc'[k])))
-    print('fx-bala', escribe(silbido(), os.path.join(D, 'fx-bala.m4a')))
+    # fx-bala RETIRADO (Josep 27-12): el silbido de la bala ya no se sintetiza; es el whizz grabado del banco (sonidos/fx_bullet_whizz.mp3 -> packs/onride/wildwaters/musica/fx-silbido.m4a)
     for k, (s, f) in enumerate(((5, 1.0), (9, .9), (14, 1.12))): print('fx-plof-' + 'abc'[k], escribe(splash_bala(s, f), os.path.join(D, 'fx-plof-%s.m4a' % 'abc'[k])))
     print('fx-splash-barca', escribe(splash_barca(3), os.path.join(D, 'fx-splash-barca.m4a')))
