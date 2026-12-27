@@ -622,6 +622,118 @@
    "min": 1,
    "nivel": "aviso",
    "nota": "La prueba de presupuesto de dibujo (node fuentes/onride-wildwaters/presupuesto.js) conserva los topes de Quest 3. Solo comprueba que la prueba y sus topes existen; la medida necesita navegador y se lanza a mano (sale con 1 si un punto del viaje los supera)."
+  },
+  {
+   "id": "WW-53",
+   "area": "wildwaters",
+   "fecha": "2026-12-17",
+   "cita": "En la barca aparece un doble halo hasta el pivote del frontal… se ve el fondo transparente",
+   "tipo": "ausente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "Las dos cintas claras en V y la media luna de espuma de proa (vK/tK2) no deben volver.",
+   "patron": "tK2|cintas en V"
+  },
+  {
+   "id": "WW-54",
+   "area": "wildwaters",
+   "fecha": "2026-12-17",
+   "cita": "Los nenúfares tienen que apartarse menos, incluso chocar con la proa. No como imanes",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "Empuje de los nenúfares 0,26 (antes 1,1).",
+   "patron": "fis: 2, fisK: \\.26",
+   "min": 1
+  },
+  {
+   "id": "WW-55",
+   "area": "wildwaters",
+   "fecha": "2026-12-17",
+   "cita": "La vegetación crece delante de tus ojos de forma instantánea / las piedras aparecen y desaparecen",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "Lo sembrado se funde con la bruma en el borde del alcance (uAlcF) en vez de encoger o aparecer de golpe.",
+   "patron": "uAlcF",
+   "min": 1
+  },
+  {
+   "id": "WW-56",
+   "area": "wildwaters",
+   "fecha": "2026-12-17",
+   "cita": "Los guacamayos o los pájaros cuando pasan no hacen sonido de pájaros / las gaviotas no hacen ruido de gaviota",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters.js",
+    "borradores/onride-wildwaters-escenas.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "Grito posicional de las bandadas de guacamayos; gaviotas de la bahía en musica.json.",
+   "patron": "grito\\(n, p, d\\)|sn\\.grito\\(",
+   "min": 1
+  },
+  {
+   "id": "WW-57",
+   "area": "wildwaters",
+   "fecha": "2026-12-17",
+   "cita": "Los cañonazos del barco pirata no suenan, solo suena cuando las bolas caen al agua",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "Cañonazo más fuerte y sin paso bajo por distancia.",
+   "patron": "1\\.25 \\* dist\\(d, 150\\)",
+   "min": 1
+  },
+  {
+   "id": "WW-58",
+   "area": "wildwaters",
+   "fecha": "2026-12-17",
+   "cita": "En la bajada no hay un fuerte splash en el momento correcto; va con retraso y muy separado",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "El chapuzón de la gran caída suena cuando la proa toca la poza (tPie).",
+   "patron": "CAIDA\\.sono",
+   "min": 1
+  },
+  {
+   "id": "WW-59",
+   "area": "wildwaters",
+   "fecha": "2026-12-17",
+   "cita": "En los momentos importantes, subida y bajada, la música debería intensificarse",
+   "tipo": "presente",
+   "archivos": [
+    "packs/onride/wildwaters/musica/musica.json"
+   ],
+   "nivel": "bloquea",
+   "nota": "Riser de la subida (62-88 s) y golpe de la caída (123 s) en la línea de tiempo.",
+   "patron": "fx-subida\\.m4a",
+   "min": 1
+  },
+  {
+   "id": "WW-60",
+   "area": "wildwaters",
+   "fecha": "2026-12-17",
+   "cita": "Los piratas son muy grandes y las físicas no corresponden",
+   "tipo": "presente",
+   "archivos": [
+    "borradores/onride-wildwaters-cueva.js"
+   ],
+   "nivel": "bloquea",
+   "nota": "Duelistas a escala 1,3 y guardias 1,05-1,1 (antes 1,6 y 1,3-1,4).",
+   "patron": "const ESD = 1\\.3",
+   "min": 1
   }
  ]
 }

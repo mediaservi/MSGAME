@@ -130,14 +130,14 @@ window.ORWILD_CUEVA = function (c, X) {
       x.fillStyle = '#110c10'; [-1, 1].forEach(s => { x.beginPath(); x.ellipse(cx + s * 15 * u, cy - 1 * u, 10 * u, 11.5 * u, s * .12, 0, TAU); x.fill(); }); x.beginPath(); x.moveTo(cx, cy + 6 * u); x.lineTo(cx - 5 * u, cy + 18 * u); x.lineTo(cx + 5 * u, cy + 18 * u); x.fill();
       x.fillStyle = '#fffdf2'; for (let k = 0; k < 6; k++) { x.fillRect(cx - 21 * u + k * 7.2 * u, cy + 21 * u, 5.4 * u, 12 * u); } x.strokeStyle = '#4a4438'; x.lineWidth = 1.5 * u; for (let k = 0; k <= 6; k++) { x.beginPath(); x.moveTo(cx - 21.6 * u + k * 7.2 * u, cy + 21 * u); x.lineTo(cx - 21.6 * u + k * 7.2 * u, cy + 33 * u); x.stroke(); } x.beginPath(); x.moveTo(cx - 22 * u, cy + 27 * u); x.lineTo(cx + 22 * u, cy + 27 * u); x.stroke(); };
   const tFla = lienzo(512, 320, (x, w, h) => jolly(x, w, h, '#1b1a22', '#c9b36a'));
-  const mFla = ondea({ tex: tFla, tinte: [1.5, 1.5, 1.5], lados: 1, cueva: 1, brillo: .1, rep: 1 }, 'lp.xyz+=ln*sin(uT*4.4+uv.x*6.5+lp.y*1.3)*.1*uv.x;');
+  const mFla = ondea({ tex: tFla, tinte: [1.5, 1.5, 1.5], lados: 1, cueva: 1, brillo: .1, rep: 1 }, 'lp.xyz+=ln*(sin(uT*4.4+uv.x*6.5+lp.y*1.3)*.1+sin(uT*7.1+uv.x*13.+lp.y*2.9)*.025)*uv.x; lp.y-=uv.x*uv.x*.05;');
   /* telaraña de esquina: hilos blancos sobre negro (el negro se descarta) */
   const tWeb = lienzo(256, 256, (x, w, h) => { x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.strokeStyle = '#d9dde0'; x.lineWidth = 2; x.lineCap = 'round'; const n = 7; for (let k = 0; k <= n; k++) { const a = k / n * Math.PI / 2; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a) * w * 1.05, Math.sin(a) * h * 1.05); x.stroke(); }
     for (let r = 1; r <= 8; r++) { const R0 = r * w * .125; x.beginPath(); for (let k = 0; k <= n; k++) { const a = k / n * Math.PI / 2, rr0 = R0 * (k % 2 ? .93 : 1); const px = Math.cos(a) * rr0, py = Math.sin(a) * rr0; if (k) x.quadraticCurveTo(Math.cos(a - Math.PI / 4 / n) * R0 * .8, Math.sin(a - Math.PI / 4 / n) * R0 * .8, px, py); else x.moveTo(px, py); } x.stroke(); } });
   const mWeb = c.objeto({ tex: tWeb, recorte: 1, tinte: [1.5, 1.55, 1.6], lados: 1, cueva: 1, brillo: .1 });
   { const LF = [], LB = [];
     /* mástil con bandera en el poste de cada muelle; el paño sale hacia un lado */
-    [['guardia', -1, 3.4], ['duelo', 1, 3.8], ['capitan', 1, 3.6]].forEach(a => { const U = MU[a[0]], x = a[1] * (U.w / 2 - .12), z = -U.d / 2 + .2; U.Lm.push(P(cil(.05, .06, 1.5, 6), MAD2, x, a[2] + .7, z)); SKP.push([a[0], x, a[2] + 1.62, z, (a[1] > 0 ? -.5 : .5), .34, 0]); const g = new T.PlaneGeometry(1.5, .95, 6, 3); g.translate(.75, -.475, 0); const p = U.mundo(x, z); LF.push(P(g, [1, 1, 1], p.x, .55 + a[2] + 1.35, p.z, 0, U.ry - a[1] * Math.PI / 2, 0)); });
+    [['guardia', -1, 3.4], ['duelo', 1, 3.8], ['capitan', 1, 3.6]].forEach(a => { const U = MU[a[0]], x = a[1] * (U.w / 2 - .12), z = -U.d / 2 + .2; U.Lm.push(P(cil(.05, .06, 1.5, 6), MAD2, x, a[2] + .7, z)); SKP.push([a[0], x, a[2] + 1.62, z, (a[1] > 0 ? -.5 : .5), .34, 0]); const g = new T.PlaneGeometry(1.5, .95, 18, 8); g.translate(.75, -.475, 0); const p = U.mundo(x, z); LF.push(P(g, [1, 1, 1], p.x, .55 + a[2] + 1.35, p.z, 0, U.ry - a[1] * Math.PI / 2, 0)); });
     /* banderolas verticales colgadas del techo: entrada, tesoro y salida del tesoro */
     [[30.9, 4.6, 0], [32.0, -3.8, .3], [33.6, 4.2, 0]].forEach(a => { const i = R.iDe(sK(a[0])), o = enI(i, a[1], 0), g = new T.PlaneGeometry(1.4, 3.0, 4, 8); g.translate(.7, -1.5, 0); const yT = 1.3 + R.RH[i] * Math.sqrt(Math.max(0, 1 - Math.pow(a[1] / R.RW[i], 2))) * .86; LF.push(P(g, [1, 1, 1], o.x, yT - .2, o.z, 0, mira2(o, R.P[i]) + Math.PI / 2 + a[2], 0)); });
     const i0 = R.iDe(sK(32)), mF = new T.Mesh(c.fusion(T, K, LF, true), mFla); geos.push(mF.geometry); mF.frustumCulled = false; c.pon(mF, R.P[i0].x, R.P[i0].z, 90, 1); GRUPOS.push(mF);
@@ -155,7 +155,7 @@ window.ORWILD_CUEVA = function (c, X) {
     x.beginPath(); x.moveTo(w, 0); for (let y = 0; y <= h; y += 14) x.lineTo(w - 24 - r() * 78, y); x.lineTo(w, h); x.closePath(); x.fill();   /* el borde libre, deshilachado */
     [[.2, .2], [.78, .78], [.3, .86]].forEach(q => { const px = w * q[0], py = h * q[1], rad = 16 + r() * 18; x.beginPath(); for (let a = 0; a < TAU; a += .45) { const r0 = rad * (.55 + r() * .7); x.lineTo(px + Math.cos(a) * r0, py + Math.sin(a) * r0); } x.closePath(); x.fill(); });
     x.beginPath(); x.moveTo(w * .58, h); x.lineTo(w * .66, h * .64); x.lineTo(w * .74, h); x.closePath(); x.fill(); });
-  const mFlaR = ondea({ tex: tFlaR, recorte: 1, tinte: [1.5, 1.5, 1.5], lados: 1, cueva: 1, brillo: .1, rep: 1 }, 'lp.xyz+=ln*sin(uT*3.1+uv.x*6.5+lp.y*1.3)*.09*uv.x;');
+  const mFlaR = ondea({ tex: tFlaR, recorte: 1, tinte: [1.5, 1.5, 1.5], lados: 1, cueva: 1, brillo: .1, rep: 1 }, 'lp.xyz+=ln*(sin(uT*3.1+uv.x*6.5+lp.y*1.3)*.09+sin(uT*6.3+uv.x*13.+lp.y*2.9)*.025)*uv.x; lp.y-=uv.x*uv.x*.05;');
   const mRubi = emi(1.6, .04, .07, 1);
   /* antorcha de poste: palo, cesto de hierro y llama; su luz es cálida y algo trémula (quieta en modo confort) */
   const antorcha = (U, lx, lz, h) => { U.Lm.push(P(cil(.06, .08, h, 6), MAD2, lx, h / 2, lz)); U.Lc.push(P(cil(.17, .09, .28, 7), HIERRO, lx, h + .1, lz), P(new T.TorusGeometry(.17, .025, 4, 10), HIERRO, lx, h + .24, lz, Math.PI / 2));
@@ -169,7 +169,7 @@ window.ORWILD_CUEVA = function (c, X) {
     U.Lc.push(...mueve(hueso(), lx + .1, yJ - .6, zc + .05, .4, .9), ...mueve(hueso(), lx - .12, yJ - .58, zc - .1, 2.1, .8)); return [lx, yJ - .63, zc]; };
   /* bandera rota en mástil propio (se funde con el muelle: el mástil sale en su malla) */
   const LFR = [], LWR = [];
-  const banderaRota = (U, lx, lz, h, lado) => { U.Lm.push(P(cil(.05, .07, h, 6), MAD2, lx, h / 2, lz)); const g = new T.PlaneGeometry(1.6, 1.0, 6, 3); g.translate(.8, -.5, 0); const p = U.mundo(lx, lz); LFR.push(P(g, [1, 1, 1], p.x, .55 + h - .05, p.z, 0, U.ry - lado * Math.PI / 2, 0)); };
+  const banderaRota = (U, lx, lz, h, lado) => { U.Lm.push(P(cil(.05, .07, h, 6), MAD2, lx, h / 2, lz)); const g = new T.PlaneGeometry(1.6, 1.0, 18, 8); g.translate(.8, -.5, 0); const p = U.mundo(lx, lz); LFR.push(P(g, [1, 1, 1], p.x, .55 + h - .05, p.z, 0, U.ry - lado * Math.PI / 2, 0)); };
   const telar = (U, lx, ly, lz, dir, sz) => { const g = new T.PlaneGeometry(sz, sz); g.translate(sz / 2, -sz / 2, 0); const p = U.mundo(lx, lz); LWR.push(P(g, [1, 1, 1], p.x, ly + .55, p.z, 0, U.ry, 0, dir, 1, 1)); };
   const balas = (x, z) => { const L = []; [[0, 0, 0], [.22, 0, 0], [-.22, 0, 0], [.11, 0, .19], [-.11, 0, .19], [0, 0, -.19], [.11, .18, .06], [-.11, .18, .06], [0, .18, -.12], [0, .34, 0]].forEach(q => L.push(P(esf(.11, 1, 1, 1, 7), HIERRO, x + q[0], .11 + q[1], z + q[2]))); return L; };
   const PUESTOS = [];
@@ -214,7 +214,7 @@ window.ORWILD_CUEVA = function (c, X) {
     [-1, 1].forEach(s => { const sb = sable(2.2).map(p => { const f = p[2]; return [p[0], p[1], o => { f(o); o.quaternion.premultiply(qy.setFromAxisAngle(V3(0, 0, 1), s * .75)); o.position.applyAxisAngle(V3(0, 0, 1), s * .75); o.position.y += 1.1; o.position.z += -.7; }]; }); L.push(...sb); });
     malla(L, mColC, G); GRUPOS.push(G);
     /* ojos de rubí que alumbran */
-    /* v53.18 · P8 · reajustados a la calavera de ZOMBIELAND (escala 1,5 sobre y = 2,2): sus órbitas están en x = ±.19, y = 0 y fondo z = .22 (en unidades de la malla) → el rubí queda hundido en la cuenca, con la luz por delante */
+    /* v53.19 · P8 · reajustados a la calavera de ZOMBIELAND (escala 1,5 sobre y = 2,2): sus órbitas están en x = ±.19, y = 0 y fondo z = .22 (en unidades de la malla) → el rubí queda hundido en la cuenca, con la luz por delante */
     const mRu = emi(.8, 0, .015, 1); [-1, 1].forEach(s => { const e = new T.Mesh(esf(.105, 1, 1.12, .9, 10), mRu); geos.push(e.geometry); e.position.set(s * .285, 2.2 + .01, .5); G.add(e); const hl = new T.Mesh(esf(.028, 1, 1, 1, 6), emi(6, 4.5, 4, 1)); geos.push(hl.geometry); hl.position.set(s * .285 - .035, 2.2 + .05, .6); G.add(hl); }); c.luz(x, 4.5, z, [.9, .2, .15], 13, 2.2); return G; }
 
   /* ============================================================ personajes: esqueletos y capitán ============================================================ */
@@ -230,7 +230,7 @@ window.ORWILD_CUEVA = function (c, X) {
      aquí cortado a cráneo y mandíbula, soldado, decimado con meshoptimizer y con el color del hueso en los vértices: calavera_alta (4,6 k tri, ídolo) y calavera_baja (1,1 k, el resto).
      Si el GLB no llega, se vuelve al cráneo procedural de siempre. Todo lo que la usa se coloca aquí, cuando ya está cargada. */
   const hash3 = (x, y, z) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return v - Math.floor(v); };
-  /* v53.18 · P8 · hueso de cartón-piedra, no esponja: el color se calcula en el espacio LOCAL de la malla (la variación es de baja frecuencia respecto al cráneo, ya no depende de dónde se coloque ni de su escala),
+  /* v53.19 · P8 · hueso de cartón-piedra, no esponja: el color se calcula en el espacio LOCAL de la malla (la variación es de baja frecuencia respecto al cráneo, ya no depende de dónde se coloque ni de su escala),
      con oclusión de cavidades por vértice (órbitas, nariz, dientes y juntas más oscuras y sucias) y un matiz marfil cálido como el esqueleto cartoon de ZOMBIELAND. El color se sirve por orden de vértice (fusion lo pide uno a uno). */
   const cavidad = g => { if (g.userData.cav) return g.userData.cav; const p = g.attributes.position, nn = g.attributes.normal, n = p.count, sx = new Float32Array(n * 3), cn = new Float32Array(n), ix = g.index.array;
     for (let i = 0; i < ix.length; i += 3) for (let k = 0; k < 3; k++) { const a = ix[i + k], b = ix[i + (k + 1) % 3], d = ix[i + (k + 2) % 3]; sx[a * 3] += p.getX(b) + p.getX(d); sx[a * 3 + 1] += p.getY(b) + p.getY(d); sx[a * 3 + 2] += p.getZ(b) + p.getZ(d); cn[a] += 2; }
@@ -310,7 +310,7 @@ window.ORWILD_CUEVA = function (c, X) {
     let mapa = null; PG.scene.traverse(o => { if (o.isSkinnedMesh && o.name === 'Skeleton_Minion_1') mapa = o.material.map; });
     if (mapa) { mapa.encoding = T.LinearEncoding; mapa.needsUpdate = true; tira.push(mapa); }
     /* v53.5 · P7 · los esqueletos ya no son blancos quemados y lisos: hueso viejo con manchas, grietas y mugre (textura propia por triplanar en el espacio local del modelo, así sigue a los huesos) y menos luz */
-    /* v53.18 · P8 · hueso mate y limpio (el de antes, con 300 manchas, grietas y 900 motas, se leía como cortezas de pan arrugadas): base marfil, manchas muy grandes y suaves de poca opacidad y solo un puñado de pelos de grieta */
+    /* v53.19 · P8 · hueso mate y limpio (el de antes, con 300 manchas, grietas y 900 motas, se leía como cortezas de pan arrugadas): base marfil, manchas muy grandes y suaves de poca opacidad y solo un puñado de pelos de grieta */
     const tHueso = lienzo(256, 256, (x, w, h) => { const r = c.semilla(4411); x.fillStyle = '#d6ccb0'; x.fillRect(0, 0, w, h);
       for (let i = 0; i < 26; i++) { const px = r() * w, py = r() * h, rad = 40 + r() * 70, osc = r() < .6, g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, osc ? 'rgba(112,88,52,' + (.05 + r() * .07) + ')' : 'rgba(255,248,226,' + (.07 + r() * .08) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g;
         for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { x.save(); x.translate(dx, dy); x.fillRect(px - rad, py - rad, rad * 2, rad * 2); x.restore(); } }
@@ -347,7 +347,7 @@ window.ORWILD_CUEVA = function (c, X) {
     /* duelo: A (sable, pañuelo azul) y B (tricornio, parche); ciclo de 12 s sincronizado con el paso de la barca */
     const U = MU.duelo, LZ = .8, YD = Math.atan2(.7, 1.6);   /* v53.3 · P5: la barca llega por el lado +x y los ve en un ángulo de 30-70° respecto al tablado: la víctima (B) va delante, junto a la vía, y el espadachín (A) 1,6 m más atrás y al otro lado; la línea que los une queda siempre cruzada a la visual */
     /* v53.19 · P10 · a escala legible (1,2 → 1,6), con tricornio grande de color (granate con galón y negro con galón: se recortan sobre la roca) y capa */
-    const ESD = 1.6, dA = esqueleto('Skeleton_Minion', ESD, 0), dB = esqueleto('Skeleton_Minion', ESD, 1);
+    const ESD = 1.3,   /* v53.75 · Josep 17-12: piratas demasiado grandes (1,6 → 1,3; guardias 1,3-1,4 → 1,05-1,1) */  dA = esqueleto('Skeleton_Minion', ESD, 0), dB = esqueleto('Skeleton_Minion', ESD, 1);
     daCabeza(dA, sube(tricornio(0x6e1c24), .3).concat(parche()), .42, 1.25); daCabeza(dB, sube(tricornio(0x1d1a26), .28).concat([P(esf(.17, 1, 1, .35, 8), 0x0a0a0c, -.16, 0, .35)]), .42, 1.25);
     daCapa(dA, 0x8e1d1d, 1); daCapa(dB, 0x23345e, 1);
     daSable(dA); daSable(dB); prepara(dA); prepara(dB);
@@ -369,10 +369,10 @@ window.ORWILD_CUEVA = function (c, X) {
     /* v53.19 · P10 · esqueletos de guardia de los puestos nuevos: el de la horca de pie con sable y tricornio, el artillero de la avanzada, y en el fondo uno sentado y otro que se burla de la barca */
     DBG.clips = Object.keys(clipsP);
     const guarda = (nom, lx, lz, ly, ry, esc, vari, seg, cab, off) => { const A = esqueleto('Skeleton_Minion', esc, vari); if (cab) daCabeza(A, cab, .42, 1.2); prepara(A); A.seg = seg; A.P = 12; A.sin = 1; A.off = off || 0; pon(A, MU[nom], lx, lz, ly || 0, ry || 0, 40); return A; };
-    { const A = guarda('horca', -.3, .5, 0, .35, 1.4, 0, [[0, 'Idle_B', { l: 1, v: .7 }], [6, 'Taunt', { l: 1, v: .8 }], [8.5, 'Idle_B', { l: 1, v: .7 }]], sube(tricornio(0x3a2416), .3), .4); daSable(A); daCapa(A, 0x5a1414, .95); }
-    guarda('avanzada', .0, .1, 0, -.6, 1.35, 2, [[0, 'Idle', { l: 1 }], [3, 'Cheer', { l: 1, v: .8 }], [5.5, 'Idle', { l: 1 }]], sube(panuelo(ROJO), .32).concat(parche()), 2.1);
-    guarda('guardia2', 1.4, -1.0, .85, Math.PI * .85, 1.3, 1, [[0, 'Sit_Chair_Idle', { l: 1 }]], sube(panuelo(AZUL), .32), 0);
-    { const A = guarda('guardia2', -.4, .5, 0, .2, 1.4, 0, [[0, 'Taunt', { l: 1, v: .9 }], [4, 'Idle_B', { l: 1 }], [7, 'Cheer', { l: 1 }], [9.5, 'Idle_B', { l: 1 }]], sube(tricornio(0x1d1a26), .28), 3.3); daSable(A); }
+    { const A = guarda('horca', -.3, .5, 0, .35, 1.1, 0, [[0, 'Idle_B', { l: 1, v: .7 }], [6, 'Taunt', { l: 1, v: .8 }], [8.5, 'Idle_B', { l: 1, v: .7 }]], sube(tricornio(0x3a2416), .3), .4); daSable(A); daCapa(A, 0x5a1414, .95); }
+    guarda('avanzada', .0, .1, 0, -.6, 1.08, 2, [[0, 'Idle', { l: 1 }], [3, 'Cheer', { l: 1, v: .8 }], [5.5, 'Idle', { l: 1 }]], sube(panuelo(ROJO), .32).concat(parche()), 2.1);
+    guarda('guardia2', 1.4, -1.0, .85, Math.PI * .85, 1.05, 1, [[0, 'Sit_Chair_Idle', { l: 1 }]], sube(panuelo(AZUL), .32), 0);
+    { const A = guarda('guardia2', -.4, .5, 0, .2, 1.1, 0, [[0, 'Taunt', { l: 1, v: .9 }], [4, 'Idle_B', { l: 1 }], [7, 'Cheer', { l: 1 }], [9.5, 'Idle_B', { l: 1 }]], sube(tricornio(0x1d1a26), .28), 3.3); daSable(A); }
 
     /* el capitán: el herrero con otra pintura (casaca roja y camisa de rayas, barba y pelo negros), sombrero de tres picos, parche y sable; sentado en su trono */
     if (HG) { const H = T.SkeletonUtils.clone(HG.scene), G = new T.Group(); let sm = null; H.traverse(o => { if (o.isSkinnedMesh) sm = o; });

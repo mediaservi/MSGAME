@@ -29,6 +29,7 @@
       const cart = new T.Group(); g.add(cart);
       cart.add(box(1.7, .2, 2.3, mn, 0, .95, 0), box(.1, .5, 2.3, mn, .85, 1.25, 0), box(.1, .5, 2.3, mn, -.85, 1.25, 0), box(1.7, .5, .1, mn, 0, 1.25, -1.15), box(1.7, .5, .1, mn, 0, 1.25, 1.15), esf(.95, .6, 1.2, 0xf0d060, 0, 1.55, 0), esf(.4, .3, .5, 0xe8c040, .3, 1.95, .3), box(.1, .1, 2.6, 0x7a4b2a, .4, 1.0, 2.3), box(.1, .1, 2.6, 0x7a4b2a, -.4, 1.0, 2.3));
       A.rue = []; [[.95, .15], [-.95, .15]].forEach(([x, z]) => { const w = new T.Group(); w.position.set(x, .55, z); const sp = new T.Group(); w.add(sp); const r = new T.Mesh(G(new T.TorusGeometry(.5, .07, 6, 14)), mc(0x6b4a2e)); r.rotation.y = Math.PI / 2; sp.add(r, box(.06, 1.0, .07, 0x6b4a2e), box(.06, .07, 1.0, 0x6b4a2e)); cart.add(w); A.rue.push(sp); });
+      if (window.ORQ && ORQ.gafas && ORQ.funde) ORQ.funde(A.pata.concat(A.rue), { auto: true, color: true });   /* gafas (fase 3): cada pata y cada rueda, sus piezas en una malla (se siguen moviendo enteras) */
       g.userData.A = A; g.scale.setScalar(1.35); return g;
     };
     const CARROS = [{ isla: c.GRANJA, a: [-300, -440], b: [-340, -420] }, { isla: c.CASA, a: [30, 30], b: [30, -45] }].map((P, i) => {
@@ -66,11 +67,16 @@
     const bandada = (E, n, cx, cy, cz, radio, w) => {
       const mk = geo => { const m = new T.InstancedMesh(geo, mVC, n); m.frustumCulled = false; m.visible = false; W.add(m); raices.push(m); return m; }; const IB = mk(E.b), IL = mk(E.l), IR = mk(E.r); AVES.push(IB);
       const B = Array.from({ length: n }, (_, i) => ({ r: radio * (.75 + rnd() * .5), y: (rnd() - .5) * 8, an: i / n * TAU + rnd() * .6, ph: rnd() * 6.28, k: .85 + rnd() * .3 }));
-      act.push((dt, reloj, pos) => { const d = Math.hypot(cx - pos.x, cz - pos.z), ver = d < 240; IB.visible = IL.visible = IR.visible = ver; if (!ver) return; const sg = Math.sign(w);
+      /* gafas (fase 3): los pájaros de malla densa, de lejos (>18 m) con la misma malla aligerada de silueta suave; de cerca, la completa */
+      let F = null; const triE = g => (g.index ? g.index.count : g.attributes.position.count) / 3;
+      if (window.ORQ && ORQ.gafas && ORQ.geoLigera && triE(E.b) >= 3000) ORQ.simplificador(raiz).then(ok => { if (!ok || (c.fin && c.fin())) return; const lg = g => E.lig && E.lig.get(g) || (E.lig = E.lig || new Map()).set(g, ORQ.geoLigera(g, .15, .02)).get(g), gb = lg(E.b); if (gb === E.b) return; F = { IB: mk(gb), IL: mk(lg(E.l)), IR: mk(lg(E.r)) }; });
+      act.push((dt, reloj, pos) => { const d = Math.hypot(cx - pos.x, cz - pos.z), ver = d < 240; IB.visible = IL.visible = IR.visible = ver; if (F) F.IB.visible = F.IL.visible = F.IR.visible = ver; if (!ver) return; const sg = Math.sign(w); let a = 0, l = 0;
         B.forEach((o, i) => { const an = o.an + w * o.k * reloj, x = cx + Math.cos(an) * o.r, z = cz + Math.sin(an) * o.r, y = cy + o.y + Math.sin(reloj * .7 + o.ph) * 2.5, ry = Math.atan2(-Math.sin(an) * sg, Math.cos(an) * sg);
-          qa.setFromAxisAngle(UPY, ry); qb.setFromAxisAngle(UPZ, -sg * .22); qa.multiply(qb); ss.setScalar(E.esc); pp.set(x, y, z); MB.compose(pp, qa, ss); IB.setMatrixAt(i, MB);
-          const f = Math.sin(reloj * E.fr * o.k + o.ph) * .75; ala(IL, E.pl, -f, i); ala(IR, E.pr, f, i); });
-        IB.instanceMatrix.needsUpdate = IL.instanceMatrix.needsUpdate = IR.instanceMatrix.needsUpdate = true; });
+          const lej = F && (x - pos.x) ** 2 + (y - pos.y) ** 2 + (z - pos.z) ** 2 > 324, Q = lej ? F : null, j = lej ? l++ : a++;
+          qa.setFromAxisAngle(UPY, ry); qb.setFromAxisAngle(UPZ, -sg * .22); qa.multiply(qb); ss.setScalar(E.esc); pp.set(x, y, z); MB.compose(pp, qa, ss); (Q ? Q.IB : IB).setMatrixAt(j, MB);
+          const f = Math.sin(reloj * E.fr * o.k + o.ph) * .75; ala(Q ? Q.IL : IL, E.pl, -f, j); ala(Q ? Q.IR : IR, E.pr, f, j); });
+        IB.count = IL.count = IR.count = a; IB.visible = IL.visible = IR.visible = a > 0; IB.instanceMatrix.needsUpdate = IL.instanceMatrix.needsUpdate = IR.instanceMatrix.needsUpdate = true;
+        if (F) { F.IB.count = F.IL.count = F.IR.count = l; F.IB.visible = F.IL.visible = F.IR.visible = l > 0; F.IB.instanceMatrix.needsUpdate = F.IL.instanceMatrix.needsUpdate = F.IR.instanceMatrix.needsUpdate = true; } });
     };
     const cG = [-345, -480], cC = [0, 90], cR = [-338, 282], yG = sitio(c.GRANJA, cG[0], cG[1]), yC = sitio(c.CASA, cC[0], cC[1]), yR = sitio(c.REINO, cR[0], cR[1]);
     const pal = paloma(); bandada(pal, 7, cG[0], yG + 20, cG[1], 34, .55); bandada(pal, 7, cC[0], yC + 22, cC[1], 40, -.5); bandada(pal, 5, cR[0], yR + 70, cR[1], 60, .4);

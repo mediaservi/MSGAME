@@ -14,6 +14,7 @@ else node fuentes/regresion/regresion.mjs "$RAIZ" --solo-bloquea || fallo=1; fi
 echo "== 1a/4 Sin marcas de conflicto de fusión (<<<<<<< / >>>>>>>) en el árbol"
 if git grep -nE '^(<<<<<<<|>>>>>>>) ' -- . ':!fuentes/regresion' >/dev/null 2>&1; then git grep -nE '^(<<<<<<<|>>>>>>>) ' -- . ':!fuentes/regresion' | head -5; echo "   ✗ quedan marcas de conflicto"; fallo=1; else echo "   OK: ninguna"; fi
 echo "== 1b/4 Versiones: APP_VERSION = sw.js = ?v= de onride-*.js = VER/VERM (y lib/msxr.js?v= igual en todas las páginas)"; node fuentes/regresion/versiones.mjs "$RAIZ" || { echo "   ✗ desajuste de versiones: node fuentes/regresion/versiones.mjs . --arregla"; fallo=1; }
+echo "== 1c/4 Clips del monitor (juegos/demo/*.mp4) al día con su juego (AVISO: no bloquea; si lista clips, regrábalos en beta)"; node tools/clips/clips.mjs comprobar "$RAIZ" || true
 if git rev-parse --git-dir >/dev/null 2>&1; then
   git fetch -q origin main beta 2>/dev/null || echo "   (aviso: no pude hacer fetch; uso lo que haya en local)"
   echo "== 2/4 ¿Lo que se publica contiene todo lo que ya hay en origin/main?"

@@ -1,0 +1,18 @@
+{
+  "_ayuda": "La IA solo rellena este JSON (~50 lineas). Unidades en metros, Z hacia arriba (Blender). Tipos de objeto: cubo, esfera, cilindro, cono, plano. 'pos'=[x,y,z], 'esc'=[sx,sy,sz] (tamano final en m), 'rot'=[rx,ry,rz] en grados, 'color'=[r,g,b] 0-1, 'rug'=rugosidad, 'met'=metalico, 'emi'=[r,g,b,fuerza] opcional. Luces: sol, punto, foco, area. Presupuesto Quest 3: <=150 llamadas de dibujo (un objeto = 1 llamada) y <=500k triangulos.",
+  "nombre": "escena_ejemplo",
+  "ambiente": { "color": [0.05, 0.07, 0.12], "fuerza": 0.6 },
+  "camara": { "pos": [6, -6, 3.5], "mira": [0, 0, 1], "lente": 35 },
+  "luces": [
+    { "tipo": "sol",   "rot": [50, 0, 30], "color": [1.0, 0.95, 0.85], "fuerza": 3.0 },
+    { "tipo": "punto", "pos": [0, 0, 3],   "color": [1.0, 0.6, 0.3],   "fuerza": 400 },
+    { "tipo": "foco",  "pos": [-3, 3, 4],  "mira": [0, 0, 0], "color": [0.6, 0.8, 1.0], "fuerza": 600, "angulo": 45 }
+  ],
+  "objetos": [
+    { "id": "suelo",   "tipo": "plano",    "pos": [0, 0, 0],   "esc": [20, 20, 1],   "color": [0.25, 0.3, 0.2], "rug": 0.9 },
+    { "id": "torre",   "tipo": "cilindro", "pos": [0, 0, 1.5], "esc": [1.2, 1.2, 3], "color": [0.7, 0.7, 0.75], "rug": 0.5, "met": 0.2 },
+    { "id": "techo",   "tipo": "cono",     "pos": [0, 0, 3.75],"esc": [1.6, 1.6, 1.5], "color": [0.8, 0.15, 0.1], "rug": 0.6 },
+    { "id": "bola",    "tipo": "esfera",   "pos": [2.5, 1, 0.5], "esc": [1, 1, 1],   "color": [0.1, 0.4, 0.9],  "rug": 0.2, "met": 0.8 },
+    { "id": "farol",   "tipo": "esfera",   "pos": [-2, 1, 1],  "esc": [0.3, 0.3, 0.3], "color": [1, 0.9, 0.5], "emi": [1, 0.8, 0.4, 5] }
+  ]
+}

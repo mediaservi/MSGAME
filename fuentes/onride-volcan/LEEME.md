@@ -33,3 +33,29 @@ El exterior se dibuja con `borradores/onride-vulkan-isla.js`, que `onride-volcan
 Para ver un instante del viaje sin gafas: copia `_pv.html` a `borradores/`, sirve el repositorio desde la raíz y llama en la consola a `ir(t, giro, inclinacion)` con los segundos del viaje (la isla va de 0 a 70, el interior de 70 a 147 y la vuelta de 147 a 205; `ir2` avanza segundo y medio antes de la foto, para ver las explosiones), o a `corre(t0, t1, n)`.
 
 Los recursos CC0 en bruto no van en el repositorio: se bajan de Poly Haven y ambientCG con los enlaces de los créditos.
+
+## Perfil del interior (v53.21)
+`ruta.py` ahora remuestrea el interior a **1609 muestras fijas** (804,5 m de etiqueta) y escala la velocidad: así nada de lo que va por distancia fuera del interior (isla, pantalán, fauna, luau) se mueve. Para cambiar solo el interior de un `ruta.json` ya unido, sin la isla (que no está en el repositorio): `ruta.py` → `cueva.py` → `python3 une_interior.py <cueva>/ruta.json packs/onride/volcan/ruta.json <salida>` y copiar `cueva.glb`, `luz.png` y el `ruta.json` unido. Si cambia el número de muestras, el script se niega.
+
+## Tubo final, rejilla y luces (v53.25)
+- `ruta.py`: el tubo final da una vuelta hacia el oeste (x hasta -148) para subir a ≤~20° (antes 27°). `cueva.py`: rejilla `LO=[-158,-82,-248]` (si el tubo sale de la rejilla, la cueva queda vacía) y grietas de lava a pie de pared en galerías/gruta (`LE*7`).
+- `une_interior.py` toma `vol` (lo/n del volumen de luz) de la cueva nueva: si se conserva el viejo, `luz.png` se lee desalineada (error de v53.25 detectado por QA).
+- Comprobación rápida tras regenerar: `ruta.json['vol']['lo'][0]` debe ser -158 y `n[0]` = 108; el tubo (zona 7) debe quedar dentro del volumen.
+
+## Prueba ejecutable (v53.27)
+`python3 fuentes/onride-volcan/prueba_ruta.py .` comprueba sobre ruta.json: volumen de luz que cubre el interior, pendientes ≤21°, que el chirrido se dispara y la frecuencia de los baches. Correrla tras regenerar la cueva.
+
+## Modo confort y viñeta (v53.27-28)
+`?confort=1` (o prefers-reduced-motion) activa el modo confort; `?confort=0` lo apaga. Constantes: `SUSP` (baches), `CONF` (×.5 baches, ×.6 cabeceo/balanceo, viñeta base .4), viñeta base .12 en gafas + curvas/salto/sacudidas. La viñeta es una esfera negra que sigue la cabeza (op.cam) y se libera en quita().
+
+## v53.29
+`SOFT` (gafas o confort) suaviza el descarrilamiento (rampa 26 % del evento) y el salto (×.55). Mirada al núcleo de lava: `cab -= …` en s 676–728 (desde v53.43; antes 645–715) de donde(). `VIN` agrupa las constantes de la viñeta.
+
+## Núcleo de lava y confort (vigente desde v53.45; reubicado en v53.41)
+- `NU = { x: 3, z: -89, rx: 8, h: 15, ext: 10.2 }` (onride-volcan.js, junto a `lamparas`): `ext` = radio máximo (perfil con ruido ×1,23 = 9,8 m; costra 10,2 m). `prueba_ruta.py` lo lee y exige ≥8 m desde `ext` hasta el eje de la vía en TODO el recorrido (hoy 8,5 m, mínimo global en s≈515). Queda delante de la vía a ≈30° del rumbo en s 680–715 (hasta ≈80° hacia s 728; comprobado sobre ruta.json). Rodea la columna horneada más próxima (las columnas van de la lava al techo).
+- La cámara gira hacia el núcleo en s 676–728 (`MIRA`, rampa de 24 m; fuera de salto s 636–661, botes 661–674 y derrumbe 730,5): `SOFTK.gira` 1, tope 1,05 rad (60°) en pantalla; `giraS` .5, `topeS` .4 rad (23°) en gafas o confort (son topes: el giro real medido es ≈28° y ≈14°). Costra y 7 bloques = una sola malla (`mc`, 0x120502); halos x3.
+- `soft()` = `CONF || XRON` (`xr.isPresenting`); `SOFTK` agrupa el modo suave (salto .5, rampa descarrila .32, botes .2, pulso .5, mirada .06). `DON.kurv`: aceleración lateral con signo que `donde()` deja para la viñeta y el chirrido.
+- Cifras de g: son ESTIMACIONES analíticas (segunda derivada de h(t) y x(t) de la cámara sobre `ruta.json`, sin cabeceo/balanceo; no hay acelerómetro ni medida en gafas, y `prueba_ruta.py` no las verifica). Modo SUAVE (gafas/confort, `SOFTK`): salto ≈1,1 g, descarrila lateral 0,7–0,9 g, botes ≈0,75 g sobre 0,1 s (3,7 g de pantalla plana × `SOFTK.botes` .2; estimación lineal). Pantalla plana (modo normal, sin suavizar): salto ≈2,2 g y botes ≈3,7 g. Los picos de 3,8–4,5 g en ventanas de 0,025–0,05 s son del traqueteo de alta frecuencia (baches 1,9 Hz) y no cuentan como aceleración sostenida.
+- Reglas VK-F1..F22 y regresion.mjs viven fuera de este repositorio (carpeta de instrucciones de Josep del proyecto).
+- Domo y costra (v53.66–68): domo `SphereGeometry(1,96,40)` ≈7,6 k tri, anillo `Torus(24×96)` ≈4,6 k, 7 bloques `Sphere(40×26)` ≈14 k (≈26 k en total, 2 llamadas; la costra va sin índice y con `MeshBasicMaterial` + color por vértice). Reglas de regresión asociadas: VK-F10 (posición/radio del domo), VK-F12 (JOIN 15 m), VK-F13/F14 (poses de ukelele e ipu; `prueba_luau.js`), VK-F15 (traviesas), VK-F16 (fragmento s10012), VK-F17 (confort VR), VK-F18 (postes de antorcha) y VK-F19 (piedras en la base de las antorchas), VK-F20 (pilar s10011 descartado) y VK-F21 (anillo de costra deformado centrado) y VK-F22 (cúpula de roca de radio 100 m que rellena el hueco sin caras de la malla de cueva junto al núcleo; solo se dibuja con la cámara a <85 m de su centro).
+- v53.68–70: rocas de lava de la isla (`rocaB`), cimientos y piedras `gP` son `SphereGeometry` indexadas (normales suaves, ya no icosaedros planos); `SOFTK.sala` (.5) atenúa peralte/cabeceo de las salas con gafas/confort; el cabeceo del salto también va por `SOFTK.salto`; cada antorcha de la isla lleva un montón de piedras en la base (1 llamada instanciada).

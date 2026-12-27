@@ -95,3 +95,19 @@ Todas son PENDIENTE (hechas en `claude/ww-integracion` / `claude/ww-p3-cueva`, n
 - WW-48 «No sé qué pinta ahí el mono de oro» · PENDIENTE
 - WW-49 «el pulpo… no da nada de miedo» · PENDIENTE
 - WW-51 «Hay que darle una segunda pasada…» (2.ª pasada auditada) · PENDIENTE
+
+## Lista de Josep del 17-12 (26 puntos; texto íntegro en /mnt/project-files/instrucciones-josep/wildwaters-lista-17-12.md)
+Confirmada por Josep el 19-12 («Sí, arréglalo aquí»): toda sigue viva. Tanda v53.75 (solo beta).
+
+| ID | Cita corta | Estado | Dónde / cómo comprobarlo | Regla |
+|---|---|---|---|---|
+| WW-53 | «doble halo hasta el pivote del frontal… fondo transparente» | SOLO-BETA | Quitadas las cintas en V y la media luna de proa de `escenas.js`; estela de espuma estrechada en `onride-wildwaters.js`. Captura t=136 antes/después | WW-53 |
+| WW-54 | «nenúfares… apartarse menos, incluso chocar con la proa» | SOLO-BETA | `fisK: .26` en `escenas.js` | WW-54 |
+| WW-55 | «la vegetación crece delante de tus ojos / piedras aparecen» | SOLO-BETA | `uAlcF`: bruma de alcance en objetos y follaje; sin encogimiento al borde. Falta medir con vídeo | WW-55 |
+| WW-56 | «pájaros y gaviotas no hacen sonido» | SOLO-BETA (no oído) | `sn.grito`, `fx-loro-grito-a/b/c.m4a`, `fx-gaviotas.m4a` en `musica.json` | WW-56 |
+| WW-57 | «los cañonazos no suenan» | SOLO-BETA (no oído) | Volumen ×1,5 y sin paso bajo. Comprobado que se dispara (4 estampidos + silbido t=118-158) | WW-57 |
+| WW-58 | «splash de la bajada con retraso» | SOLO-BETA (no oído) | `CAIDA.sono`: suena en `tPie` | WW-58 |
+| WW-59 | «música que se intensifica en subidas y bajadas» | SOLO-BETA (no oído) | `fx-subida.m4a` (62 s), `fx-bajada.m4a` (123 s); sintetizados | WW-59 |
+| WW-60 | «piratas muy grandes» | SOLO-BETA | Escalas bajadas en `cueva.js`; sigue pendiente su aspecto (arcilla) | WW-60 |
+
+Sin arreglar todavía (sin regla): puntos 1, 2, 4, 5, 8, 9, 10, 11 (parcial), 14, 15, 16, 17, 18, 19 (luchar legible), 20, 21, 22 y la pasada visual de realismo de fauna.

@@ -14,7 +14,7 @@ const orden = ['hk', 'sy', 'tk', 'db', 'md', 'ld', 'rj', 'ny', 'bc'];
     const p = await b.newPage({ viewport: { width: 640, height: 360 } }), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
     await p.goto('http://127.0.0.1:' + PORT + '/borradores/_pv.html?hub=1');
-    await p.waitForFunction('window.M && M.listo', null, { timeout: 90000 });
+    await p.waitForFunction('window.M && M.listo && M.dragonListo && M.dragonListo()', null, { timeout: 90000 });
     const r = await p.evaluate(() => { M.irDragon(); M.ctrl.play(); const seq = [], camp = {}; let maxC = 0, tipoOk = false, t = 0;
       for (let i = 0; i < 900 && t < 360; i++) { M.avanza(.4, null); t += .4; const F = M.FASE; if (F.tipo === 'dragon') { tipoOk = true; const c = F.ciu || 0; if (seq[seq.length - 1] !== c) seq.push(c); const d = M.Z.dragon.dbg && M.Z.dragon.dbg(); if (d) camp[c] = Math.max(camp[c] || 0, d.nCamp); if (i % 25 === 0) { M.avanza(0, null); cam.position.set(0, 0, 0); R.render(S, cam); maxC = Math.max(maxC, R.info.render.calls); } } else if (tipoOk) break; }
       return { camp, seq, maxC, tipoOk, fin: M.FASE.tipo, t }; });

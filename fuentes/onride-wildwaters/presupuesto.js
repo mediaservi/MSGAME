@@ -3,7 +3,7 @@
 // (los efectos por eventos solo nacen así) y lo compara con el tope de Quest 3: 150 llamadas y 500 000 triángulos. NO mide fps (swiftshader no los da).
 // uso: node presupuesto.js [--viaje=wildwaters] [--t=3,30,100,122,126,225] [--llamadas=150] [--tri=500000] [--json=ruta] [--aviso]
 //        --t admite negativos: -4 = «duración − 4 s» (llegada a la estación), p. ej. --viaje=volcan --t=3,-4
-//        --xr: mide con el perfil de gafas activado (simulado en escritorio: mismos recuentos de geometría, sin estéreo)
+//        --xr: mide con el MODO GAFAS (?q=gafas: onride-gafas.js decide el dibujo de las gafas al montar) y con isPresenting simulado (escritorio: mismos recuentos de geometría, sin estéreo)
 //        --aviso: lista y sale con 0 aunque pase del tope (para usarla sin bloquear); sin él sale con 1 si algún punto lo supera. Código 2 = error de la prueba.
 // necesita playwright (NODE_PATH) y sirve el repo desde la carpeta superior de fuentes/. Los puntos por defecto son los peores medidos (estaciones, entrada al agua, rápidos, cascada).
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -22,7 +22,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
   const filas = []; let fallo = false;
   try {
     await pg.addInitScript('window.ORDEBUG=true');
-    await pg.goto(`http://localhost:${port}/borradores/onride.html?emb=1`); await pg.waitForTimeout(1500);
+    await pg.goto(`http://localhost:${port}/borradores/onride.html?emb=1${op.xr || op.q ? '&q=' + (op.q === true || !op.q ? 'gafas' : op.q) : ''}`);   /* --xr (o --q): MODO GAFAS del motor (onride-gafas.js, ?q=gafas) */ await pg.waitForTimeout(1500);
     await pg.evaluate(async (id) => { const d = document.createElement('div'); d.id = 'tv'; d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#000'; document.body.appendChild(d);
       window.V = await ORXR.mundo(d, id, { nivel: 'alto' }); V.ctrl.pause(); const R = ORREND.R, o = R.render.bind(R); window.__N = 0; R.render = function (a, c) { const r = o(a, c); window.__N++; window.__I = { c: R.info.render.calls, t: R.info.render.triangles }; return r; }; }, VIAJE);
     for (let i = 0; i < 100; i++) { if (+(await pg.evaluate(() => +V.ctrl.readyState || 0)) >= 4) break; await pg.waitForTimeout(1500); }

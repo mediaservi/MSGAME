@@ -97,6 +97,8 @@ Soltados por Josep en el «Buzón FX OnRide» y montados con `fuentes/onride-mus
 
 | Viaje | Tema o sonido | Autor | Id Pixabay | Archivos (en packs/onride/) |
 |---|---|---|---|---|
+| HOLIDAY WORLD | The Forgotten Relic (Gommage Edit) (hall) | Turning_Pages | 492095 | `holidayworld/musica/hall2.m4a` |
+| HOLIDAY WORLD | Documentary Cinematic (túneles) | The_Mountain | 645583 | `holidayworld/musica/tunel.m4a` |
 | HOLIDAY WORLD | Spooky Season (mansión, cementerio y vuelta) | the_mountain | 618234 | `holidayworld/musica/mansion.m4a, mansion-outro.m4a` |
 | HOLIDAY WORLD | Organ Religious Majestic Church (órgano del salón) | tunetank | 348337 | `holidayworld/musica/fx-organo.m4a` |
 | HOLIDAY WORLD | Witch Laugh | freesound_community | 28961 | `holidayworld/musica/fx-risa.m4a` |
