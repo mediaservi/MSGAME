@@ -32,7 +32,7 @@
   const TEMA = {
     volcan: { logo: 'vulkan', estilo: 'tiki', opDz: -2.1, opDd: .45,  gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-herrero-lite.glb'], lado: 1, ox: .27, suelo: -1.62, xMin: 1.75, xMax: 4.05, zA: -8.5, zB: 5, techo: 2.6, espera: 0,
       luz: [0xffd6a0, 0x7a4a7a], guirnalda: [0xff5a3c, 0xffc23a, 0x2fc4a8, 0xff7ac0, 0x8fe04a], confeti: [0xff5a3c, 0xffc23a, 0x2fc4a8, 0xff7ac0, 0xffffff], globo: 0xff5a3c },
-    madmine: { logo: 'madmine', estilo: 'mina', gente: ['packs/modelos/a3D-herrero-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb'], lado: 1, ox: .27, suelo: -1.21, xMin: 1.75, xMax: 5.4, zA: -9, zB: 5.5, techo: 2.45, espera: 0,
+    madmine: { logo: 'madmine', estilo: 'mina', puertasSeguras: 1, gente: ['packs/modelos/a3D-herrero-lite.glb', 'packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb'], lado: 1, ox: .27, suelo: -1.21, xMin: 1.75, xMax: 5.4, zA: -9, zB: 5.5, techo: 2.45, espera: 0,
       luz: [0xffe2b8, 0x6a4a3a], guirnalda: [0xe63b2e, 0xffc23a, 0x2f8fd8, 0x3fbf5a, 0xffffff], confeti: [0xe63b2e, 0xffc23a, 0x9a5cff, 0x2fd08a, 0xffffff], globo: 0x9a5cff },
     wildwaters: { logo: 'wildwaters', estilo: 'barco', gente: ['packs/modelos/a3D-aldeano-lite.glb', 'packs/modelos/a3D-sirvienta-lite.glb', 'packs/modelos/a3D-herrero-lite.glb', 'packs/modelos/a3D-aldeana-lite.glb'], lado: 1, ox: .27, suelo: -.9, xMin: 1.75, xMax: 4.6, zA: -9, zB: 2.5, techo: 2.5, espera: 3,
       luz: [0xfff2d8, 0x2a5a4a], guirnalda: [0x1fb5c0, 0xffd23a, 0xff6a3a, 0xffffff, 0x7a4ad8], confeti: [0x1fb5c0, 0xffd23a, 0xff6a3a, 0xffffff, 0x3fdf8a], globo: 0x1fb5c0 },
@@ -131,7 +131,7 @@
     const d1 = a + (ancho > 3 ? 1.45 : 1.25), d2 = Math.min(b - .15, d1 + (ancho > 3 ? 1.15 : .95)), dm = (d1 + d2) / 2;
     const PL = {
       puertas: [-1.85, -.55, .75],          /* z de los postes de las puertas del andén (dos hojas) */
-      embarque: [[a + .95, -1.25], [a + .95, .2]],
+      embarque: tm.puertasSeguras ? [[a + 1.75, -1.25], [a + 1.75, .2]] : [[a + .95, -1.25], [a + .95, .2]],   /* v53.22 · MM-76 · con puertasSeguras el público espera TRAS la franja de peligro (a+1,75), fuera del barrido de las hojas (1,18 m) */
       cola: [[dm, .75], [dm, 1.85], [dm, 2.95]], colaZ: [-.6, Math.min(tm.zB - .4, 4.6)],
       torno: [dm, -.75], consola: [a + .5 + (tm.opDd || 0), -4.7 + (tm.opDz || 0)], operador: [a + .7 + (tm.opDd || 0), -3.25 + (tm.opDz || 0)],   /* v53.19 · P8 · opDd/opDz: desplazan operador y consola (lateral / a lo largo) en los viajes donde se perdía de vista */   /* v53.5 · P7 · el operador ya no se esconde tras la caseta: la caseta pasa 1,2 m hacia delante y él se queda de pie en el andén, 1,45 m por detrás de ella (a ~34° de la mirada de frente y a 3,9 m), mirando al viajero */
       salida: [-5.9, a + .55, Math.min(b - .1, a + 2.3)], semaforo: [a + .15, -7.4], arco: Math.min(tm.zB - .3, 4.4)
@@ -216,6 +216,8 @@
     if (ROPE.P.length) { const gr = geo(cuerdaMalla(T, ROPE)), tC = lienzo(256, 256), tR = lienzo(256, 256); cuerdaTexDib(tC.x, 256, false); cuerdaTexDib(tR.x, 256, true); [tC.t, tR.t].forEach(t => { t.wrapS = t.wrapT = T.RepeatWrapping; t.needsUpdate = true; }); tR.t.encoding = T.LinearEncoding;
       const mr = mm(0xffffff, { vertexColors: true, map: tC.t, bumpMap: tR.t, bumpScale: 3 }); const mc = new T.Mesh(gr, mr); E.add(mc); }   /* pasada 3 · cuerda con textura de cáñamo trenzado y relieve */
 
+    /* v53.22 · MM-76 · FRANJA DE PELIGRO negra/amarilla (solo viajes con puertasSeguras, hoy MADMINE): banda en el suelo a a+1,22…a+1,46, z −2,05…0,95 — el barrido de las hojas (1,18 m desde a) queda DELANTE de ella y el público espera detrás (embarque a a+1,75) */
+    if (tm.puertasSeguras) { const lzF = lienzo(128, 128), xf = lzF.x; xf.fillStyle = '#f7c948'; xf.fillRect(0, 0, 128, 128); xf.fillStyle = '#151310'; for (let i = -2; i < 6; i++) { xf.save(); xf.translate(i * 32, 0); xf.rotate(Math.PI / 4); xf.fillRect(0, -40, 16, 220); xf.restore(); } lzF.t.wrapS = lzF.t.wrapT = T.RepeatWrapping; lzF.t.repeat.set(1, 6); lzF.t.needsUpdate = true; caja(.24, .012, 3.0, mm(0xffffff, { map: lzF.t }), s * (a + 1.34), .012, -.55, null); }
     /* ---------- puertas del andén: dos hojas que se abren hacia dentro (nunca hacia la vía) ---------- */
     const hojas = [], luces = [];
     const vidrio = mm(tm.estilo === 'neon' ? 0x5a6aa8 : 0xbfd8e8, { transparent: true, opacity: .38, depthWrite: false });
@@ -876,7 +878,8 @@
     function preparaOP(R0) { if (!OP) return; const ca = ((R0.fam[0] && R0.fam[0].animations) || []).find(c => c.name === 'anda');
       if (ca && OP.mixer) { const c2 = ca.clone(); c2.tracks = c2.tracks.filter(t => !/Hips\.(position|quaternion)/.test(t.name));   /* v50.8 · sin el giro de la cadera del clip: el esqueleto del golfista tiene otra cadera en reposo y lo dejaba tumbado al andar */ OP.ac.anda = OP.mixer.clipAction(c2); OP.ac.anda.play(); OP.ac.anda.setEffectiveWeight(0); } }
     function planea() { const H = AY.home, dT = a + .4, zT = ZD + (tm.opZ != null ? tm.opZ : .55), pts = [[H.d, H.z]]; if (H.z < -2.7) pts.push([H.d, -2.7]);
-      const q = pts[pts.length - 1]; pts.push([dT, Math.min(zT - .3, q[1] + .5)]); pts.push([dT, zT]);
+      if (tm.puertasSeguras) { pts.push([a + 1.55, -2.95], [a + 1.55, .75], [dT, zT]); }   /* v53.22 · MM-76 · corredor seguro a a+1,55: fuera del barrido de las hojas abiertas Y cerradas en todo momento; el operador ya no atraviesa las puertas como un fantasma (Josep 27-12) */
+      else { const q = pts[pts.length - 1]; pts.push([dT, Math.min(zT - .3, q[1] + .5)]); pts.push([dT, zT]); }
       const L = mkLens(pts), tW = L[L.length - 1] / V_OP, uArr = -.45, Q = P(a - .1, 0, ZD), Tp = P(dT, 0, zT);
       return { pts, L, uOp0: uArr - tW, uArr, yawQ: Math.atan2(Q.x - Tp.x, Q.z - Tp.z), T: [dT, zT] }; }
     /* v50.8 · altura del vehículo bajo el camino de Mevi (rayos hacia abajo contra sus mallas): pisa la borda en vez de atravesarla y baja siguiendo su costado */
