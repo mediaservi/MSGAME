@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.92
+- EK CHUAH v47.5.2 en producción: corregido el orden de la secuencia del cetro en la apertura (error de línea de tiempo cazado por Josep jugando la beta con Naomi). Ahora primero suena la intro del guía -«¡Mira! El templo de Ek Chuah se está abriendo. Toma el cetro solar…»- y después se ve la entrega del cetro; antes el jugador recibía el cetro antes de que el guía se lo ofreciera. La cadena de apertura es compartida, así que el arreglo vale igual para Naomi y para Eduardo. Mapa de precarga alineado al nuevo orden; nada más de la v47.5.1 se ha tocado. Verificado jugando en beta con los dos guías: orden intro (oferta) → entrega → puerta → antorcha → descenso, 0 excepciones.
+
 ## v53.91
 - EK CHUAH v47.5.1 en producción: revisión de los fallos que Josep encontró jugando la v47.4. Solape de voces cerrado (cada voz resuelve su propia promesa y un rechazo tardío al cambiar de escena ya no duplica la voz siguiente ni cuelga el canal); la apertura del templo suena con su tema (tramo santuario, «Temple of the Sun», desde que entra el vídeo de la puerta, no la música inicial); el audio nativo del vídeo de la puerta vuelve (el fichero integrado había perdido la pista de sonido: sustituido por el máster aprobado, con el golpe de la piedra); salto de vídeo sin excepciones al pulsar «Saltar» antes de que carguen los metadatos; y nivel FÁCIL rehecho para niños de 5-6 años (secuencias más cortas y lentas — el Simón de Jade pasa a 2 rondas de 2/3 a 1400 ms —, tiempo ×2, fallar no quita antorcha y agotar el tiempo reinicia el reloj sin fallo). MEDIA y DIFÍCIL, sin cambios. Verificado jugando en beta: 5 rutas completas, 0 solapes de voz y 0 excepciones.
 
