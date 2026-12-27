@@ -531,7 +531,7 @@ $('bPausa').addEventListener('click', e => { e.stopPropagation(); pausa(!E.pausa
 $('bMudo').addEventListener('click', e => { e.stopPropagation(); mudo(!MUDOL); });
 $('giraSigue').addEventListener('click', e => { e.stopPropagation(); document.body.classList.add('vertical'); });   /* v28.1 · la pausa, también con la tecla P cuando se juega suelto */
 /* modo calibración (tecla D): las zonas de disparo con sus coordenadas en % */
-function marcosCal() { document.querySelectorAll('.cal').forEach(n => n.remove()); if (!document.body.classList.contains('cal') || !E.prueba) return; PRUEBA[E.prueba].zonas.forEach(z => { const d = document.createElement('div'); d.className = 'cal'; d.style.left = z.r[0] + '%'; d.style.top = z.r[1] + '%'; d.style.width = (z.r[2] - z.r[0]) + '%'; d.style.height = (z.r[3] - z.r[1]) + '%'; d.textContent = E.prueba + '.' + z.id + ' [' + z.r.join(', ') + ']'; st.appendChild(d); }); }
+function marcosCal() { document.querySelectorAll('.cal:not(body)').forEach(n => n.remove()); if (!document.body.classList.contains('cal') || !E.prueba) return; PRUEBA[E.prueba].zonas.forEach(z => { const d = document.createElement('div'); d.className = 'cal'; d.style.left = z.r[0] + '%'; d.style.top = z.r[1] + '%'; d.style.width = (z.r[2] - z.r[0]) + '%'; d.style.height = (z.r[3] - z.r[1]) + '%'; d.textContent = E.prueba + '.' + z.id + ' [' + z.r.join(', ') + ']'; st.appendChild(d); }); }
 
 /* ---------- bucle ---------- */
 let t0 = performance.now();
