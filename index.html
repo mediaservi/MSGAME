@@ -2023,6 +2023,139 @@ body.gm-modos #gmUI{display:none!important}
       d.innerHTML = '<div style="font-size:4vmin;font-weight:800;color:#ff2bd6;margin-bottom:3vmin"></div><div style="font-size:2.6vmin;line-height:1.45;max-width:78vw"></div><div style="font-size:1.6vmin;opacity:.55;margin-top:4vmin;font-family:monospace;max-width:86vw;word-break:break-word"></div>';
       d.children[0].textContent = T[0]; d.children[1].textContent = T[1]; d.children[2].textContent = e ? e + ' · ' + navigator.userAgent : navigator.userAgent; document.body.appendChild(d); }, 12000); });
   })();</script>
+  <script>/* v53.0 · PILOTO LIGHT · doble perfil ligero/completo (diseño aprobado por Josep, 2026-12-28).
+   Bloque ADITIVO: no toca la ruta del perfil completo. Aporta lo que faltaba:
+   1) micro-prueba REAL de render (WebGL) y de CPU al cargar -> window.__MSBENCH (liteMotivo lo consulta);
+   2) al activarse la ligera: carrusel horizontal de carátulas SIEMPRE (también en pantallas grandes/TV),
+      aviso permanente y discreto, barra de progreso de carga, vídeos del documento principal en pausa
+      mientras se está en la home ligera, y apertura automática del enlace directo ?juego= en ligera. */
+(function () {
+  if (window.__ESPAD || /[?&]pad=/.test(location.search)) return;   /* la página del mando, no */
+  var B = window.__MSBENCH = { listo: false, lento: false, fps: 0, marcoMs: 0, cpuIps: 0, motivo: '' };
+
+  /* ---------- 1 · micro-prueba de capacidad real ---------- */
+  function mediana(a) { var s = a.slice().sort(function (x, y) { return x - y; }); return s.length ? s[Math.floor(s.length / 2)] : 0; }
+  function cpuTest() {
+    /* ritmo de cálculo sostenido durante ~350 ms (iteraciones/segundo), sin bloquear más que eso */
+    var t0 = performance.now(), n = 0, x = 0, t1 = t0, i;
+    do { for (i = 0; i < 50000; i++) { x += Math.sqrt(i % 977) * Math.sin(i % 360); } n += 50000; t1 = performance.now(); } while (t1 - t0 < 350);
+    B.cpuIps = Math.round(n / ((t1 - t0) / 1000));
+    if (x === 424242) B.cpuIps = -1;   /* que el bucle no se optimice fuera */
+  }
+  function glTest() {
+    var c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+    var gl = null;
+    try { gl = c.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' }) || c.getContext('experimental-webgl'); } catch (e) {}
+    if (!gl) { B.listo = true; return; }   /* sin WebGL ya decide MSCAP (motivo 'sin3d') */
+    var vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+    var fs = 'precision mediump float; uniform float t; void main(){ vec2 uv = gl_FragCoord.xy / 1024.0; float v = 0.0; for (int i = 0; i < 48; i++) { v += sin(uv.x * 40.0 + t + float(i)) * cos(uv.y * 34.0 - t * 1.3 + float(i) * 0.7); } gl_FragColor = vec4(vec3(v * 0.08 + 0.5), 1.0); }';
+    function sh(tp, src) { var s = gl.createShader(tp); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uT = gl.getUniformLocation(pr, 't');
+    /* se mide el tiempo REAL de dibujo, sin la cuantización del vsync: draw + readPixels (leer píxeles
+       obliga al motor a renderizar de verdad; sin esa lectura, un lienzo nunca mostrado puede ni dibujarse).
+       Una GPU de verdad tarda 1-3 ms; un render por software o una gráfica de tele floja, 40-200 ms.
+       Primero 2 dibujos de calentamiento SIN contar (ahí va la compilación del shader, que puede tardar). */
+    var tiempos = [], k, a, px = new Uint8Array(128 * 128 * 4);
+    function dibuja(t) { gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.readPixels(0, 0, 128, 128, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.finish(); }
+    for (k = 0; k < 2; k++) { try { dibuja(k * 0.37); } catch (e) { break; } }
+    var tIni = performance.now();
+    for (k = 0; k < 24; k++) {
+      a = performance.now();
+      try { dibuja((k + 2) * 0.37); } catch (e) { break; }
+      tiempos.push(performance.now() - a);
+      if (k >= 3 && mediana(tiempos) > 60) break;   /* ya es evidente: no seguir gastando tiempo */
+      if (performance.now() - tIni > 3000) break;
+    }
+    if (tiempos.length >= 3) {
+      var m = mediana(tiempos);
+      B.marcoMs = Math.round(m * 10) / 10; B.fps = m ? Math.round(1000 / m) : 0;
+      if (m > 25) { B.lento = true; B.motivo = 'render'; }   /* la sala 3D se arrastraría en este aparato */
+    }
+    if (!B.lento && B.cpuIps > 0 && B.cpuIps < 15000000) { B.lento = true; B.motivo = 'cpu'; }
+    B.listo = true;
+    try { var l = gl.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); } catch (e) {}
+  }
+  function arranca() { try { cpuTest(); } catch (e) {} try { glTest(); } catch (e) { B.listo = true; } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(arranca, 60); });
+  else setTimeout(arranca, 60);
+
+  /* ---------- 2 · al activarse la ligera ---------- */
+  var TXT = {
+    es: 'Versión ligera para este aparato · La versión completa, con la sala 3D, está en aparatos más potentes',
+    en: 'Light version for this device · The full version, with the 3D room, runs on more powerful devices',
+    ca: 'Versió lleugera per a aquest aparell · La versió completa, amb la sala 3D, és en aparells més potents'
+  };
+  function idioma() {
+    var l = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
+    if (!l) { try { l = localStorage.getItem('VJSHOW_LANG'); } catch (e) {} }
+    l = String(l || document.documentElement.lang || navigator.language || 'es').slice(0, 2);
+    return TXT[l] ? l : 'es';
+  }
+  var hecho = false;
+  function alSerLigera() {
+    if (hecho || !window.MSGAME_LITE) return; hecho = true;
+    /* estilo del piloto: el carrusel es horizontal SIEMPRE (la hoja original solo lo hace en pantallas pequeñas) */
+    var st = document.createElement('style'); st.id = 'msLitePilotCss';
+    st.textContent =
+      '#msLite .ml-fila{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}' +
+      '#msLite .ml-fila::-webkit-scrollbar{display:none}' +
+      '#msLite .ml-c{scroll-snap-align:center;width:clamp(6rem,10.5vw,10.5rem)!important}' +
+      '@media (max-height:500px){#msLite .ml-c{width:15vh!important}}' +
+      '#msLiteAviso{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:2147482500;max-width:min(78vw,34rem);padding:.45rem .7rem;border-radius:.55rem;background:rgba(8,6,14,.72);color:#e8e4f5;font:500 clamp(11px,1.35vh,14px)/1.35 system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.45)}' +
+      '#msLiteProg{position:fixed;left:0;top:0;right:0;z-index:2147482600;height:4px;background:rgba(255,255,255,.12);pointer-events:none}' +
+      '#msLiteProg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e100ff,#ffd23f);transition:width .3s ease}' +
+      '#msLiteProg span{position:fixed;top:10px;left:50%;transform:translateX(-50%);padding:.3rem .8rem;border-radius:2rem;background:rgba(8,6,14,.78);color:#fff;font:700 clamp(11px,1.5vh,14px)/1 system-ui,sans-serif;letter-spacing:.06em}';
+    document.head.appendChild(st);
+    /* aviso permanente y discreto (sigue el idioma de la página) */
+    var av = document.createElement('div'); av.id = 'msLiteAviso'; av.setAttribute('data-noi18n', '');
+    av.textContent = TXT[idioma()]; document.body.appendChild(av);
+    new MutationObserver(function () { av.textContent = TXT[idioma()]; }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    /* progreso de carga visible hasta que el carrusel está montado y usable */
+    var pg = document.createElement('div'); pg.id = 'msLiteProg'; pg.setAttribute('role', 'progressbar');
+    pg.innerHTML = '<i></i><span>0 %</span>'; document.body.appendChild(pg);
+    var barra = pg.querySelector('i'), pct = pg.querySelector('span'), t0 = Date.now();
+    var iv = setInterval(function () {
+      var covers = document.querySelectorAll('#msLite .ml-c').length, t = (Date.now() - t0) / 1000;
+      var p = covers ? 100 : Math.max(92 * (1 - Math.exp(-t / 6)), Math.min(90, (window.MSDIAG ? MSDIAG.pasos.length : 0) * 14));
+      barra.style.width = p + '%'; pct.textContent = Math.round(p) + ' %';
+      if (covers || t > 120) { clearInterval(iv); if (covers) setTimeout(function () { if (pg.parentNode) pg.parentNode.removeChild(pg); }, 450); else if (pg.parentNode) pg.parentNode.removeChild(pg); }
+    }, 200);
+    /* vídeos perezosos: mientras la home ligera está visible, ningún vídeo del documento principal precarga ni suena */
+    var frena = function () {
+      var w = document.getElementById('msLite');
+      if (!w || w.hidden || document.body.classList.contains('crt-open')) return;
+      var vs = document.querySelectorAll('video'), i, v;
+      for (i = 0; i < vs.length; i++) { v = vs[i]; try { v.preload = 'none'; v.autoplay = false; if (!v.paused) v.pause(); } catch (e) {} }
+    };
+    frena();
+    new MutationObserver(frena).observe(document.body, { childList: true, subtree: true });
+    /* el foco (mando/teclado) centra la carátula enfocada dentro del carrusel */
+    document.addEventListener('focusin', function (e) { var b = e.target; if (b && b.classList && b.classList.contains('ml-c')) { try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (x) {} } });
+    /* enlace directo ?juego= en ligera: abrir ese juego (en la completa lo abre CLUB.pick al montar la sala) */
+    var jg = ''; try { jg = (new URLSearchParams(location.search).get('juego') || '').toLowerCase(); } catch (e) {}
+    if (jg) {
+      var NOM = { wonderwalk: 'WONDERWALK', krazygolf: 'KRAZYGOLF', shateki: 'SHATEKI', fortuna: 'LA FORTUNA', bolera: 'BOLERA', luckyduck: 'LUCKY DUCK', patopesca: 'LUCKY DUCK', graffer: 'GRAFFER', ekchuah: 'EK CHUAH', diana: 'DIANA', runas: 'RUNAS', meviland: 'MEVILAND', traca: 'TRACA', verdad: 'TV SHOW', tvshow: 'TV SHOW', pared: 'LA PARED', plop: 'PLOP', burbujas: 'PLOP', onride: 'ONRIDE', cityrunner: 'CITY RUNNER', race: 'CITY RUNNER', beatracer: 'CITY RUNNER', dustyrun: 'DUSTY RUN', runner: 'CITY RUNNER', dirty: 'DUSTY RUN', paloterapia: 'PALOTERAPIA', halloween: 'PALOTERAPIA', zombies: 'PALOTERAPIA', aliens: 'PALOTERAPIA', sports: 'PALOTERAPIA', disco: 'PALOTERAPIA', punteria: 'PUNTERÍA', western: 'PUNTERÍA', galaxy: 'PUNTERÍA', zombieland: 'PUNTERÍA', haunted: 'PUNTERÍA', alpine: 'PUNTERÍA', warfront: 'PUNTERÍA', encesta: 'ENCESTA', ballhop: 'ENCESTA', basket: 'ENCESTA' };
+      var nom = NOM[jg];
+      if (nom) {
+        var ivj = setInterval(function () {
+          var bs = document.querySelectorAll('#msLite .ml-c'), b = null, i, a;
+          for (i = 0; i < bs.length; i++) { a = (bs[i].getAttribute('aria-label') || '').toUpperCase(); if (a === nom || a.indexOf(nom + ' ·') === 0 || a.indexOf(nom + ' ') === 0) { b = bs[i]; break; } }
+          if (b) { clearInterval(ivj); setTimeout(function () { try { b.click(); } catch (e) {} }, 350); }
+        }, 400);
+        setTimeout(function () { clearInterval(ivj); }, 30000);
+      }
+    }
+  }
+  var ivl = setInterval(function () { if (window.MSGAME_LITE) { alSerLigera(); clearInterval(ivl); } }, 150);
+  setTimeout(function () { clearInterval(ivl); }, 90000);
+})();
+</script>
   <script>/* v12.58 · ?diag: en pantalla, qué tiene el aparato y en qué paso del arranque está (para teles y proyectores que no llegan a cargar) */
   (function () { var P = window.MSDIAG = { t0: Date.now(), pasos: [], err: [], paso: function (n) { P.pasos.push([n, ((Date.now() - P.t0) / 1000).toFixed(1)]); } };
     addEventListener('error', function (e) { P.err.push(String(e.message || e.type) + (e.filename ? ' · ' + String(e.filename).split('/').pop() + ':' + e.lineno : '')); });
@@ -12121,6 +12254,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
         if (q.has('full')) { try { localStorage.removeItem(LITE_K); } catch (e) {} return ''; }
         if (q.has('lite')) return 'pedida';
         try { const t = +localStorage.getItem(LITE_K) || 0; if (t && Date.now() - t < 14 * 864e5) return 'lento'; } catch (e) {}
+        if (window.__MSBENCH && window.__MSBENCH.lento) return 'lento';   /* v53.0 · piloto light: la micro-prueba real de render/CPU tambien puede pedir la ligera */
         return MSCAP.datos().motivo;   /* v12.88 · el detector de capacidad es uno solo para toda la app (MSCAP, al principio de la página) */
       }
       let liteOn = false;
