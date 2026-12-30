@@ -4235,7 +4235,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '53.93';
+    const APP_VERSION = '53.94';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -12264,7 +12264,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
         const q = new URLSearchParams(location.search);
         if (q.has('full')) { try { localStorage.removeItem(LITE_K); } catch (e) {} return ''; }
         if (q.has('lite')) return 'pedida';
-        try { const t = +localStorage.getItem(LITE_K) || 0; if (t && Date.now() - t < 14 * 864e5) return 'lento'; } catch (e) {}
+        try { const t = +localStorage.getItem(LITE_K) || 0; if (t && Date.now() - t < 14 * 864e5) { if (MSCAP.datos().motivo || (window.__MSBENCH && window.__MSBENCH.lento)) return 'lento'; try { localStorage.removeItem(LITE_K); } catch (e) {} } } catch (e) {}   /* v53.94 · una sola carga lenta (p. ej. la primera tras publicar, con la caché fría) ya no condena al aparato 14 días: si las pruebas de ESTA carga (detector MSCAP y micro-prueba) dicen que puede con la sala, el recuerdo se borra y se monta la completa; en un aparato flojo de verdad, el recuerdo sigue mandando */
         if (window.__MSBENCH && window.__MSBENCH.lento) return 'lento';   /* v53.0 · piloto light: la micro-prueba real de render/CPU tambien puede pedir la ligera */
         return MSCAP.datos().motivo;   /* v12.88 · el detector de capacidad es uno solo para toda la app (MSCAP, al principio de la página) */
       }
