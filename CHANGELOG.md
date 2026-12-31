@@ -1,5 +1,9 @@
 # MSGAME · historial de cambios
 
+## v53.98
+- Caratulas de la home rehechas con la norma de Josep: una sola master vertical 2:3 (848x1264) por juego y el hueco de la estanteria ajustado a esa proporcion. Fuera la banda negra superior: el cartel ocupa la tarjeta entera y el logo MS y la pegatina de jugadores bajan a la fila inferior, alineados con el sello de edad. La marca BETA ya no va horneada sobre el cartel ni tapa el logo de ONRIDE: la dibuja la composicion en la fila inferior (o como cinta lateral fina si no cabe). Masters normalizadas a 2:3 sin estirar: EK CHUAH, MEVILAND y RUNAS adoptan su cartel completo; LA FORTUNA y ENCESTA extendidas por reflejo inferior, LA PARED y ENCESTA BASKET reencuadradas, ONRIDE LAB extendida; las variantes de PUNTERIA y PALOTERAPIA tienen por fin master 2:3 propia (el 9:16 queda como derivado de redes). Viveza corregida en la propia master de MEVI SKY, PLOP!, CRUZADAS y WILD WATERS, y derivados regenerados desde cada master nueva. Todo en beta, pendiente del OK de Josep.
+
+
 ## v53.92
 - EK CHUAH v47.5.2 en producción: corregido el orden de la secuencia del cetro en la apertura (error de línea de tiempo cazado por Josep jugando la beta con Naomi). Ahora primero suena la intro del guía -«¡Mira! El templo de Ek Chuah se está abriendo. Toma el cetro solar…»- y después se ve la entrega del cetro; antes el jugador recibía el cetro antes de que el guía se lo ofreciera. La cadena de apertura es compartida, así que el arreglo vale igual para Naomi y para Eduardo. Mapa de precarga alineado al nuevo orden; nada más de la v47.5.1 se ha tocado. Verificado jugando en beta con los dos guías: orden intro (oferta) → entrega → puerta → antorcha → descenso, 0 excepciones.
 
