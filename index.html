@@ -4235,7 +4235,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '53.96';
+    const APP_VERSION = '53.97';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -10165,7 +10165,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
           /* globo de información al pasar el cursor (o el foco del mando) por un cartucho */
           const TICO = { race_runner: '🏃', race_dirty: '🚙' };   /* v18.53 · CITY RUNNER y DUSTY RUN son juegos separados: cada uno con su descripción y su icono */
           const tipShow = b => { const k = b.dataset.gv, kv = b.dataset.v && GSUM[k + '_' + b.dataset.v] ? k + '_' + b.dataset.v : k, card = views.find(c => c.dataset.cart === k); if (!card || !GSUM[kv] || CRT.cur) return; const ico = card.querySelector('.cart-ico'), pl = card.querySelector('.cart-pl');
-              tip.innerHTML = `<div class="tp-h"><span>${TICO[kv] || (ico ? ico.textContent : '')}</span><b>${esc(b.getAttribute('aria-label') || '')}</b><em>${pl ? esc(pl.textContent) : ''}</em>${(() => { try { const e = window.__edad({ g: k, val: b.dataset.v || '' }); return `<i class="tp-ed" style="background:${{ 3: '#3fb800', 7: '#8ab000', 12: '#e08a00', 18: '#e0193f' }[e]}">+${e}</i>`; } catch (x) { return ''; } })()}</div><p>${esc(TT(GSUM[kv]))}</p><small>▶ ${esc(TT('Pulsa para insertar el cartucho'))}</small>`;
+              tip.innerHTML = `<div class="tp-h"><span>${TICO[kv] || (ico ? ico.textContent : '')}</span><b>${esc(b.getAttribute('aria-label') || '')}</b><em>${pl ? esc(pl.textContent) : ''}</em>${(() => { try { const e = window.__edad({ g: k, val: b.dataset.v || '' }); return `<i class="tp-ed" style="background:${{ 3: '#3fb800', 7: '#8ab000', 10: '#e0a800', 12: '#e08a00', 18: '#e0193f' }[e]}">+${e}</i>`; } catch (x) { return ''; } })()}</div><p>${esc(TT(GSUM[kv]))}</p><small>▶ ${esc(TT('Pulsa para insertar el cartucho'))}</small>`;
               ['--c1', '--c2'].forEach(p => tip.style.setProperty(p, card.style.getPropertyValue(p)));
               const r = b.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, cx = r.left + r.width / 2, left = Math.max(8, Math.min(innerWidth - tw - 8, cx - tw / 2)); let top = r.top - th - 14, below = false; if (top < 8) { top = r.bottom + 14; below = true; }
               tip.style.left = left + 'px'; tip.style.top = Math.min(innerHeight - th - 8, top) + 'px'; tip.style.setProperty('--ax', Math.max(14, Math.min(tw - 14, cx - left)) + 'px'); tip.classList.toggle('below', below); tip.classList.add('on'); },
