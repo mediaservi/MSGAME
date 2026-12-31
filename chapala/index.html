@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>CHAPALA ADVENTURE · Escena 1 · MSGAME</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#79c7e3;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:#fff}
+  #vista{position:fixed;inset:0} canvas{display:block}
+  #carga{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#8fd4ee,#1fb6b0);z-index:40;text-align:center;padding:20px}
+  #carga .caja{max-width:420px;width:92%}
+  #carga h1{font-size:clamp(22px,5vw,34px);margin:0 0 6px;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,60,80,.35)}
+  #carga p{margin:4px 0 14px;opacity:.95}
+  #barra{height:16px;border:2px solid #fff;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.18)}
+  #relleno{height:100%;width:0%;background:linear-gradient(90deg,#ffd23f,#ff7ab6)}
+  #pct{font-weight:700;margin-top:8px}
+  #hud{position:fixed;top:10px;right:10px;display:flex;gap:8px;z-index:20}
+  .hueco{width:58px;padding:6px 2px 4px;text-align:center;border:2px dashed rgba(255,255,255,.75);border-radius:12px;background:rgba(10,40,60,.35);font-size:10px;line-height:1.15}
+  .hueco .ico{font-size:22px;display:block;filter:grayscale(1);opacity:.45}
+  #volver{position:fixed;top:10px;left:10px;z-index:20;background:rgba(10,40,60,.55);color:#fff;text-decoration:none;font-weight:700;padding:9px 13px;border-radius:11px;border:2px solid rgba(255,255,255,.6);font-size:14px}
+  #dialogo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(680px,94vw);background:rgba(12,32,48,.88);border:2px solid #ffd23f;border-radius:16px;padding:12px 16px 10px;z-index:25;cursor:pointer;box-sizing:border-box}
+  #dialogo .nombre{color:#ffd23f;font-weight:800;letter-spacing:.08em;font-size:13px;margin-bottom:3px}
+  #dialogo .texto{font-size:clamp(15px,2.6vw,18px);line-height:1.35}
+  #dialogo .sigue{text-align:right;font-size:12px;opacity:.8;margin-top:4px}
+  .oculto{display:none!important}
+  #zarpar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom));z-index:26;font:800 clamp(19px,4vw,26px) system-ui;padding:14px 34px;border-radius:99px;border:3px solid #fff;background:linear-gradient(180deg,#ffb300,#ff7043);color:#fff;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35);animation:latido 1.1s infinite}
+  @keyframes latido{50%{transform:translateX(-50%) scale(1.06)}}
+  #nota,#final{position:fixed;inset:0;display:grid;place-items:center;z-index:30;background:rgba(8,25,40,.55);padding:18px;box-sizing:border-box}
+  #nota .papel{background:linear-gradient(#fff8dc,#f7e7ae);color:#4a3410;max-width:520px;width:94%;border-radius:8px;padding:24px 26px;box-shadow:0 12px 40px rgba(0,0,0,.4);transform:rotate(-1.2deg)}
+  #nota h2{margin:0 0 10px;font-size:20px} #nota p{font-size:16.5px;line-height:1.5;margin:0 0 10px} #nota .firma{text-align:right;font-weight:800}
+  #nota button,#final button{font:700 16px system-ui;padding:11px 22px;border-radius:99px;border:0;background:#ff7043;color:#fff;cursor:pointer}
+  #final .tarjeta{background:rgba(12,32,48,.92);border:3px solid #ffd23f;border-radius:20px;padding:30px 34px;text-align:center;max-width:520px}
+  #final h2{margin:0 0 8px;font-size:clamp(22px,5vw,30px)} #final p{opacity:.9;margin:0 0 16px}
+  #pista{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:19;background:rgba(10,40,60,.55);padding:7px 14px;border-radius:99px;font-size:13.5px;font-weight:600}
+</style></head><body>
+<div id="vista"></div>
+<a id="volver" href="../">← MSGAME</a>
+<div id="hud" title="Prendas mágicas">
+  <div class="hueco"><span class="ico">❤️</span>Corazón<br>vacío</div>
+  <div class="hueco"><span class="ico">🎤</span>Voz<br>vacío</div>
+  <div class="hueco"><span class="ico">🥁</span>Ritmo<br>vacío</div>
+</div>
+<div id="pista" class="oculto">✨ Toca el pergamino brillante junto al faro ✨</div>
+<div id="dialogo" class="oculto"><div class="nombre"></div><div class="texto"></div><div class="sigue">toca para seguir ▸</div></div>
+<button id="zarpar" class="oculto">¡ZARPAR!</button>
+<div id="nota" class="oculto"><div class="papel"><h2>📜 Nota del alebrije</h2>
+<p>La canción del lago se está rompiendo, nota a nota…</p>
+<p>Me he llevado a <b>Dulcinea</b> a la <b>Isla de los Alacranes</b>. Si queréis que la libere, traedme las <b>tres prendas mágicas del lago</b>.</p>
+<p class="firma">— El Alebrije</p>
+<p style="text-align:center"><button id="cerrarNota">¡A rescatarla!</button></p></div></div>
+<div id="final" class="oculto"><div class="tarjeta"><h2>⛵ Escena 1 completada</h2><p>La trajinera navega rumbo a la Isla de los Alacranes…<br><b>Continuará…</b></p><button onclick="location.reload()">↻ Volver a jugar la escena</button></div></div>
+<div id="carga"><div class="caja"><h1>🌺 CHAPALA ADVENTURE</h1><p>Escena 1 · El Faro del Malecón<br>Cargando la trajinera y la tripulación…</p><div id="barra"><div id="relleno"></div></div><div id="pct">0 %</div></div></div>
+
+<script src="../lib/three.min.js"></script>
+<script src="../lib/meshopt.js"></script>
+<script src="../lib/gltf.js"></script>
+<script>
+(function(){
+'use strict';
+window.__errores=[]; addEventListener('error',function(e){window.__errores.push(String(e.message||e.error));});
+var Q=new URLSearchParams(location.search);
+var FOTO=Q.has('foto'); var framesFoto=0;
+var vista=document.getElementById('vista');
+var R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(2,devicePixelRatio)); R.outputEncoding=THREE.sRGBEncoding;
+R.shadowMap.enabled=true; vista.appendChild(R.domElement);
+var E=new THREE.Scene();
+(function(){var c=document.createElement('canvas');c.width=16;c.height=256;var g=c.getContext('2d');var gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#6ec3ee');gr.addColorStop(.55,'#aee3f7');gr.addColorStop(.78,'#ffe9bd');gr.addColorStop(1,'#ffd9a0');g.fillStyle=gr;g.fillRect(0,0,16,256);var t=new THREE.CanvasTexture(c);E.background=t;})();
+E.fog=new THREE.Fog(0xcfe8ef,55,160);
+var cam=new THREE.PerspectiveCamera(55,1,.1,400);
+cam.position.set(11.5,5.2,12.5);
+E.add(new THREE.HemisphereLight(0xeaf7ff,0x2e7f7a,0.95));
+var sol=new THREE.DirectionalLight(0xffd9a0,1.35); sol.position.set(-18,26,14); sol.castShadow=true; E.add(sol);
+var contra=new THREE.DirectionalLight(0xbfe6ff,0.35); contra.position.set(15,10,-18); E.add(contra);
+function tam(){var w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',tam); tam();
+
+function mat(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:(r==null?.8:r)});}
+function caja(w,h,d,c,x,y,z,parent){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||E).add(m);return m;}
+function cil(rt,rb,h,c,x,y,z,parent,seg){var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20),mat(c));m.position.set(x,y,z);m.castShadow=true;(parent||E).add(m);return m;}
+function textoCanvas(txt,ancho,alto,fondo,color,fuente){var c=document.createElement('canvas');c.width=512;c.height=Math.round(512*alto/ancho);var g=c.getContext('2d');g.fillStyle=fondo;g.fillRect(0,0,c.width,c.height);g.fillStyle=color;g.font=fuente||'900 120px system-ui,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,c.width/2,c.height/2+4);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
+
+/* ---------- Entorno: agua, malecón, faro, isla ---------- */
+var agua=new THREE.Mesh(new THREE.CircleGeometry(220,48),new THREE.MeshStandardMaterial({color:0x17a8a2,roughness:.35,metalness:.05}));
+agua.rotation.x=-Math.PI/2; agua.position.y=0; agua.receiveShadow=true; E.add(agua);
+for(var wi=0;wi<26;wi++){var ola=caja(2+Math.random()*3,.05,.28,0x9fe8e2,(Math.random()-.5)*90,.03,(Math.random()-.5)*90);ola.material.transparent=true;ola.material.opacity=.5;ola.castShadow=false;}
+/* malecón de piedra (lado -Z) */
+var malecon=caja(46,1.4,7,0x9a8f7d,0,.7,-6.6); malecon.material=mat(0x9a8f7d,.95);
+for(var si=0;si<12;si++) caja(.18,1.5,.18,0x6e675c,-20+si*3.6,1.6,-3.4);
+caja(46,.5,.5,0x7c7466,0,1.55,-3.4);
+/* FARO: cilindro con franjas rojas/blancas */
+var faro=new THREE.Group(); faro.position.set(-7.5,1.4,-7.5); E.add(faro);
+(function(){var c=document.createElement('canvas');c.width=64;c.height=256;var g=c.getContext('2d');for(var i=0;i<8;i++){g.fillStyle=i%2?'#e33f33':'#ffffff';g.fillRect(0,i*32,64,32);}var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;var cuerpo=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.45,9,24),new THREE.MeshStandardMaterial({map:t,roughness:.7}));cuerpo.position.y=4.5;cuerpo.castShadow=true;faro.add(cuerpo);})();
+cil(1.5,1.7,.5,0x5a5348,0,.25,0,faro);
+cil(.85,.85,.9,0x37474f,0,9.45,0,faro);
+var foco=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),new THREE.MeshStandardMaterial({color:0xffe082,emissive:0xffca28,emissiveIntensity:1.6}));foco.position.y=9.45;faro.add(foco);
+cil(.1,1.15,.8,0xe33f33,0,10.3,0,faro);
+/* isla lejana en silueta (Isla de los Alacranes) */
+var isla=new THREE.Group(); isla.position.set(78,0,-34); E.add(isla);
+var monte=new THREE.Mesh(new THREE.ConeGeometry(13,6.5,7),mat(0x3d7a68,.95));monte.position.y=3;isla.add(monte);
+var monte2=new THREE.Mesh(new THREE.ConeGeometry(8,4,7),mat(0x356857,.95));monte2.position.set(9,1.8,4);isla.add(monte2);
+cil(16,18,.8,0x8a9a5b,0,.3,0,isla,24);
+
+/* ---------- Trajinera (canon) ---------- */
+var barca=new THREE.Group(); E.add(barca);
+var CUBIERTA=0.62;
+(function(){
+  var colores=[0xe91e63,0xff9800,0xffeb3b,0x00bfa5,0x7c4dff,0x2196f3];
+  /* casco plano y largo, colores vivos */
+  var casco=caja(9.4,.55,2.5,0x00acc1,0,.32,0,barca);
+  colores.forEach(function(c,i){caja(9.42,.13,2.52,c,0,.12+i*.13,0,barca);});
+  caja(9.0,.08,2.2,0x8d5a33,0,CUBIERTA,0,barca); /* cubierta de madera */
+  var proa=caja(1.1,.5,2.3,0xe91e63,5.05,.55,0,barca); proa.rotation.z=.5;
+  var popa=caja(1.1,.5,2.3,0x7c4dff,-5.05,.55,0,barca); popa.rotation.z=-.5;
+  /* arco de flores en proa con letrero CHAPALA */
+  var arco=new THREE.Group(); arco.position.set(3.9,CUBIERTA,0); barca.add(arco);
+  cil(.07,.07,2.5,0x2e7d32,-0,1.25,-1.05,arco,8); cil(.07,.07,2.5,0x2e7d32,0,1.25,1.05,arco,8);
+  var curva=new THREE.Mesh(new THREE.TorusGeometry(1.05,0.07,8,20,Math.PI),mat(0x2e7d32));curva.position.y=2.5;curva.rotation.z=0;curva.rotation.y=Math.PI/2;arco.add(curva);
+  var florC=[0xff4081,0xff9800,0xffeb3b,0xffffff,0xab47bc];
+  for(var fi=0;fi<15;fi++){var a=(fi/14)*Math.PI;var f=new THREE.Mesh(new THREE.SphereGeometry(.11,8,8),mat(florC[fi%5],.6));f.position.set(0,2.5+Math.sin(a)*1.05,Math.cos(a)*1.05);arco.add(f);}
+  [-1.05,1.05].forEach(function(z){for(var k=0;k<4;k++){var f2=new THREE.Mesh(new THREE.SphereGeometry(.1,8,8),mat(florC[(k+z*7+9)%5],.6));f2.position.set(0,.5+k*.6,z);arco.add(f2);}});
+  var letrero=new THREE.Mesh(new THREE.BoxGeometry(.08,.62,1.7),new THREE.MeshStandardMaterial({map:textoCanvas('CHAPALA',1.7,.62,'#fff8e1','#d81b60','900 92px system-ui,Arial'),roughness:.6}));
+  letrero.position.set(0,2.06,0); arco.add(letrero);
+  /* piano vertical ROSA bajo el arco */
+  var piano=new THREE.Group(); piano.position.set(2.95,CUBIERTA,0.18); piano.rotation.y=-Math.PI/2; barca.add(piano);
+  caja(.62,1.25,1.25,0xec407a,0,.62,0,piano);
+  caja(.66,.3,1.29,0xd81b60,0,1.38,0,piano);
+  var teclas=caja(.1,.06,.95,0xffffff,.34,.78,0,piano);
+  for(var ti=0;ti<7;ti++) caja(.1,.065,.07,0x212121,.34,.785,-.36+ti*.12,piano);
+  caja(.5,.08,.3,0x8d5a33,-.55,.04,0,piano); /* banqueta */
+  /* techo de tablones sobre los 2/3 traseros, sobre postes */
+  var techo=new THREE.Group(); barca.add(techo);
+  [-4.3,-1.2,1.9].forEach(function(x){[-1.08,1.08].forEach(function(z){cil(.06,.06,1.85,0x6d4c2f,x,CUBIERTA+.92,z,techo,8);});});
+  for(var pi=0;pi<9;pi++) caja(6.6,.07,.3,pi%2?0xa9743f:0x8d5a33,-1.2,2.62,-1.05+pi*.26,techo);
+  /* papel picado bajo el techo */
+  var ppC=[0xff4081,0x40c4ff,0xffeb3b,0x69f0ae,0xff9800];
+  for(var qi=0;qi<8;qi++){var pp=new THREE.Mesh(new THREE.PlaneGeometry(.42,.3),new THREE.MeshStandardMaterial({color:ppC[qi%5],side:THREE.DoubleSide,roughness:.9}));pp.position.set(-3.9+qi*.85,2.32,0);pp.rotation.y=.3;techo.add(pp);}
+  /* sillas con respaldo de sarape junto a los bordes · CENTRO LIBRE */
+  var sarape=textoCanvas('|||||',.55,.6,'#c62828','#ffffff','900 60px monospace');
+  [-3.6,-2.2,-0.8,0.6].forEach(function(x){[-1,1].forEach(function(lado){
+    var s=new THREE.Group(); s.position.set(x,CUBIERTA,lado*.82); s.rotation.y=lado>0?Math.PI:0; barca.add(s);
+    caja(.55,.07,.5,0x8d5a33,0,.42,0,s);
+    var resp=new THREE.Mesh(new THREE.BoxGeometry(.55,.6,.07),new THREE.MeshStandardMaterial({map:sarape,roughness:.85}));resp.position.set(0,.78,-.22);s.add(resp);
+    [[-.22,-.18],[.22,-.18],[-.22,.18],[.22,.18]].forEach(function(p){cil(.03,.03,.42,0x6d4c2f,p[0],.21,p[1],s,6);});
+  });});
+  /* EXACTAMENTE 4 farolillos por lado en postes: arco, tras el arco, mitad del techo, popa */
+  window.__farolillos=0;
+  [3.9,2.55,-1.2,-4.35].forEach(function(x){[-1,1].forEach(function(lado){
+    cil(.045,.045,1.6,0x4e342e,x,CUBIERTA+.8,lado*1.18,barca,8);
+    var fl=new THREE.Mesh(new THREE.BoxGeometry(.2,.28,.2),new THREE.MeshStandardMaterial({color:0xffecb3,emissive:0xffb300,emissiveIntensity:.9,roughness:.4}));
+    fl.position.set(x,CUBIERTA+1.72,lado*1.18); barca.add(fl); window.__farolillos++;
+    caja(.26,.05,.26,0x4e342e,x,CUBIERTA+1.9,lado*1.18,barca);
+  });});
+})();
+
+/* ---------- Pergamino junto a la base del faro ---------- */
+var pergamino=new THREE.Group(); pergamino.position.set(-6.2,3.0,-4.2); pergamino.scale.setScalar(1.6); pergamino.visible=false; E.add(pergamino);
+var rollo=cil(.1,.1,.85,0xfff3c4,0,0,0,pergamino,12); rollo.rotation.z=Math.PI/2.4;
+rollo.material=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffb300,emissiveIntensity:.85,roughness:.5});
+var halo=new THREE.Mesh(new THREE.SphereGeometry(.68,16,12),new THREE.MeshBasicMaterial({color:0xffd54f,transparent:true,opacity:.45})); pergamino.add(halo);
+var luzPerg=new THREE.PointLight(0xffd54f,1.2,6); pergamino.add(luzPerg);
+
+/* ---------- Carga de modelos (patrón del repo) ---------- */
+var manager=new THREE.LoadingManager();
+var pctPor={};
+manager.onProgress=function(url,loaded,total){};
+var L=new THREE.GLTFLoader(manager); L.setMeshoptDecoder(MeshoptDecoder);
+var TOTAL_MB=45;
+function progreso(nombre,ev){if(ev&&ev.lengthComputable){pctPor[nombre]=ev.loaded/1048576;}var suma=0;for(var k in pctPor)suma+=pctPor[k];var p=Math.min(99,Math.round(suma/ (14+15+16) *100));document.getElementById('relleno').style.width=p+'%';document.getElementById('pct').textContent=p+' %';}
+function cargar(nombre,url){return new Promise(function(ok,mal){L.load(url,function(g){ok(g);},function(ev){progreso(nombre,ev);},mal);});}
+function colocar(gltf,altura){
+  var o=gltf.scene; var box=new THREE.Box3().setFromObject(o); var size=new THREE.Vector3(); box.getSize(size);
+  var s=altura/size.y; o.scale.setScalar(s);
+  var box2=new THREE.Box3().setFromObject(o); var c=new THREE.Vector3(); box2.getCenter(c);
+  var piv=new THREE.Group(); o.position.set(-c.x,-box2.min.y,-c.z); piv.add(o);
+  o.traverse(function(k){if(k.isMesh){k.frustumCulled=false;k.castShadow=true;}});
+  return piv;
+}
+var noamPiv=null,danielPiv=null,alebrijePiv=null;
+Promise.all([cargar('noam','modelos/noam.glb'),cargar('daniel','modelos/daniel.glb'),cargar('alebrije','modelos/alebrije.glb')]).then(function(gs){
+  noamPiv=colocar(gs[0],1.68); noamPiv.position.set(4.35,CUBIERTA,-0.55); noamPiv.rotation.y=1.1; barca.add(noamPiv);
+  /* Daniel sentado ante el piano: el piano (a proa de él) le oculta las piernas desde la cámara principal, pero cabeza y hombros asoman sobre el cuerpo del piano */
+  danielPiv=colocar(gs[1],1.62); danielPiv.position.set(2.28,CUBIERTA-0.24,0.42); danielPiv.rotation.y=Math.PI/2; barca.add(danielPiv);
+  alebrijePiv=colocar(gs[2],1.15); alebrijePiv.visible=true; E.add(alebrijePiv);
+  document.getElementById('relleno').style.width='100%'; document.getElementById('pct').textContent='100 %';
+  setTimeout(function(){document.getElementById('carga').remove(); empezar();},250);
+}).catch(function(e){document.getElementById('pct').textContent='Error de carga: '+e; window.__errores.push('carga: '+e);});
+
+/* ---------- Flujo de la escena 1 ---------- */
+var DIALOGOS=[
+ {n:'NOAM',t:'¡Bienvenidos a bordo! Soy Noam, vuestro guía. Estoy revisando el mapa del Lago de Chapala… ¡hoy el paseo promete!'},
+ {n:'DANIEL',t:'¡Y yo soy Daniel, al piano! Escuchad qué alegre suena la canción del lago al amanecer…'},
+ {n:'NOAM',t:'Un momento… ¿lo oís? La canción se apaga a mitad de frase. Algo le está pasando a la música del lago.'},
+ {n:'DANIEL',t:'¡Mirad! Junto a la base del faro brilla algo entre polvo de colores… ¡Es un pergamino!'}
+];
+var estado='carga', iDlg=0, tVuelo=0, tNav=0, durNav=16;
+var elDlg=document.getElementById('dialogo'), elNom=elDlg.querySelector('.nombre'), elTxt=elDlg.querySelector('.texto');
+var elPista=document.getElementById('pista'), elZarpar=document.getElementById('zarpar');
+function mostrarDlg(){elNom.textContent=DIALOGOS[iDlg].n; elTxt.textContent=DIALOGOS[iDlg].t; elDlg.classList.remove('oculto'); estado='dialogo';}
+function empezar(){estado='vuelo'; tVuelo=0; setTimeout(function(){ if(estado==='vuelo'){estado='dialogo'; iDlg=0; mostrarDlg();} },6500);
+  var salto=Q.get('estado'); if(salto) irA(salto);}
+function irA(s){
+  if(s==='dialogo'){estado='dialogo'; iDlg=1; mostrarDlg(); if(alebrijePiv) alebrijePiv.visible=false;}
+  else if(s==='pergamino'){estado='pergamino'; pergamino.visible=true; elPista.classList.remove('oculto'); if(alebrijePiv) alebrijePiv.visible=false;}
+  else if(s==='zarpar'){estado='listo'; elZarpar.classList.remove('oculto'); if(alebrijePiv) alebrijePiv.visible=false;}
+  else if(s==='navegando'){estado='navegando'; tNav=durNav*.45; if(alebrijePiv) alebrijePiv.visible=false;}
+  else if(s==='final'){estado='navegando'; tNav=durNav; if(alebrijePiv) alebrijePiv.visible=false;}
+  window.__estado=estado;
+}
+elDlg.addEventListener('click',function(){
+  if(estado!=='dialogo')return;
+  iDlg++;
+  if(iDlg<DIALOGOS.length){elNom.textContent=DIALOGOS[iDlg].n; elTxt.textContent=DIALOGOS[iDlg].t;}
+  else{elDlg.classList.add('oculto'); estado='pergamino'; pergamino.visible=true; elPista.classList.remove('oculto');}
+  window.__estado=estado;
+});
+var ray=new THREE.Raycaster(), puntero=new THREE.Vector2();
+addEventListener('pointerdown',function(ev){
+  if(estado!=='pergamino')return;
+  if(ev.target!==R.domElement)return;
+  puntero.x=(ev.clientX/innerWidth)*2-1; puntero.y=-(ev.clientY/innerHeight)*2+1;
+  ray.setFromCamera(puntero,cam);
+  if(ray.intersectObject(pergamino,true).length){abrirNota();}
+});
+function abrirNota(){estado='nota'; elPista.classList.add('oculto'); document.getElementById('nota').classList.remove('oculto'); window.__estado=estado;}
+document.getElementById('cerrarNota').addEventListener('click',function(){
+  document.getElementById('nota').classList.add('oculto'); pergamino.visible=false;
+  estado='listo'; elZarpar.classList.remove('oculto'); window.__estado=estado;
+});
+elZarpar.addEventListener('click',function(){elZarpar.classList.add('oculto'); estado='navegando'; tNav=0; window.__estado=estado;});
+window.__abrirNota=abrirNota;
+
+/* ---------- Animación ---------- */
+var reloj=new THREE.Clock();
+var ruta=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(16,0,-4),new THREE.Vector3(36,0,-13),new THREE.Vector3(56,0,-24),new THREE.Vector3(64,0,-28)]);
+function bucle(){
+  if(window.__fotoFin) return;
+  requestAnimationFrame(bucle);
+  var dt=Math.min(.05,reloj.getDelta()), t=reloj.elapsedTime;
+  /* mecido suave de la trajinera entera */
+  barca.rotation.z=Math.sin(t*0.9)*0.012; barca.rotation.x=Math.sin(t*0.7+1)*0.008;
+  if(estado!=='navegando' && estado!=='final') barca.position.y=Math.sin(t*0.9)*0.05;
+  /* alebrije: una vuelta alrededor del faro y se aleja */
+  if(alebrijePiv && estado==='vuelo'){
+    tVuelo+=dt; var p=tVuelo/8;
+    if(p<1){var a=p*Math.PI*2 - Math.PI/2; alebrijePiv.position.set(-7.5+Math.cos(a)*4.2, 8.2+Math.sin(t*2)*.3, -7.5+Math.sin(a)*4.2); alebrijePiv.rotation.y=-a;}
+    else{alebrijePiv.position.x+=dt*14; alebrijePiv.position.y+=dt*5; alebrijePiv.position.z-=dt*8; if(alebrijePiv.position.x>45) alebrijePiv.visible=false;}
+  }
+  if(pergamino.visible){halo.scale.setScalar(1+Math.sin(t*4)*.18); luzPerg.intensity=1+Math.sin(t*4)*.5; pergamino.rotation.y+=dt;}
+  /* navegación hacia la isla */
+  if(estado==='navegando'){
+    tNav+=dt; var np=Math.min(1,tNav/durNav);
+    var pos=ruta.getPoint(np), tan=ruta.getTangent(np);
+    barca.position.set(pos.x,Math.sin(t*1.3)*0.05,pos.z);
+    barca.rotation.y=-Math.atan2(tan.z,tan.x);
+    /* cámara a bordo: sobre la popa, mirando por encima del techo hacia la proa y la isla */
+    var atras=new THREE.Vector3(-3.4,3.1,0).applyEuler(barca.rotation).add(barca.position);
+    cam.position.lerp(atras,.08);
+    var delante=new THREE.Vector3(14,1.2,0).applyEuler(barca.rotation).add(barca.position);
+    cam.lookAt(delante);
+    if(np>=1){estado='final'; document.getElementById('final').classList.remove('oculto');}
+    window.__estado=estado; window.__nav=np;
+  } else if(estado==='final'){
+    var atrasF=new THREE.Vector3(-3.4,3.1,0).applyEuler(barca.rotation).add(barca.position);
+    cam.position.copy(atrasF);
+    var delanteF=new THREE.Vector3(14,1.2,0).applyEuler(barca.rotation).add(barca.position);
+    cam.lookAt(delanteF);
+  } else if(estado!=='carga'){
+    cam.lookAt(0,1.5,0);
+  }
+  R.render(E,cam);
+  if(FOTO && estado!=='carga'){ framesFoto++; var objetivo=(estado==='vuelo'?110:50); if(framesFoto>=objetivo){ window.__fotoFin=true; document.title='FOTO-LISTA'; } }
+}
+bucle();
+window.__chapala={get estado(){return estado;}};
+})();
+</script>
+</body></html>
