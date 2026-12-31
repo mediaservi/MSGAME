@@ -4235,7 +4235,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '53.95';
+    const APP_VERSION = '53.96';
     /* v18.88 · versión nueva = copia limpia: la primera vez que arranca una versión distinta de la última vista, se vacía lo guardado en este equipo y la página se recarga una sola vez, para que todo (carátulas, sonidos, fondos) sea lo nuevo */
     try { const K = 'msgame_ver', pv = localStorage.getItem(K); if (pv !== APP_VERSION) { localStorage.setItem(K, APP_VERSION); if (pv && window.caches && navigator.onLine && localStorage.getItem(K) === APP_VERSION) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload()).catch(() => {}); } } catch (e) {}
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
@@ -11813,7 +11813,7 @@ window.MS_VOZ_K = function (l, h) { var v = window.MS_LOUD.v[l], L = v && v[h]; 
           const [cv, x] = canvas(768, 256); if (!fondoTira(x, c, 768, 256)) return null; return (FONU[c.i] = cv.toDataURL('image/jpeg', .86)); } catch (e) { return null; } }
       /* v18.7 · edad recomendada de cada juego: sello propio en la etiqueta del cartucho (no el de PEGI, que solo puede usar quien pasa su clasificación) */
       const EDAD = { bowl: 3, duck: 3, golf: 3, walk: 3, paint: 3, hoop: 3, race: 3, runas: 3, meviland: 3, hit: 7, traca: 7, verdad: 7, pared: 3, burbujas: 3, onride: 10, diana: 7, osaka: 7, ekchuah: 7, shoot: 7, 'shoot:warfront': 12, 'shoot:zombieland': 12, wheel: 18 }   /* v39.0 · PUNTERÍA WESTERN y ALPINE, +7 (como en LEGAL.md); WARFRONT y ZOMBIELAND siguen +12 */;
-      const edadDe = c => (c.hits && c.g === 'shoot' ? 12 : 0) || EDAD[c.g + ':' + c.val] || EDAD[c.g] || 3, EDCOL = { 3: ['#56f700', '#1f5c00'], 7: ['#b8f000', '#3d5200'], 10: ['#ffd400', '#5c4a00'], 12: ['#ffb020', '#6b3a00'], 18: ['#ff3355', '#5c0014'] };
+      const edadDe = c => (c.hits && c.g === 'shoot' ? 12 : 0) || EDAD[c.g + ':' + c.val] || EDAD[c.g] || 3, EDCOL = { 3: ['#56f700', '#1f5c00'], 7: ['#b8f000', '#3d5200'], 10: ['#ffd400', '#b57e00'], 12: ['#ffb020', '#6b3a00'], 18: ['#ff3355', '#5c0014'] };
       function selloEdad(x, c, X, Y, L) { const e = edadDe(c), [c1, c2] = EDCOL[e], r = L * .18; x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = L * .12; x.shadowOffsetY = L * .04; x.beginPath(); x.roundRect ? x.roundRect(X, Y, L, L, r) : x.rect(X, Y, L, L); const g = x.createLinearGradient(0, Y, 0, Y + L); g.addColorStop(0, c1); g.addColorStop(1, c2); x.fillStyle = g; x.fill(); x.shadowColor = 'transparent'; x.lineWidth = L * .06; x.strokeStyle = 'rgba(255,255,255,.9)'; x.stroke();
         x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 ' + Math.round(L * (e > 9 ? .44 : .52)) + 'px "Arial Black",Arial,sans-serif'; x.lineWidth = L * .07; x.strokeStyle = 'rgba(0,0,0,.55)'; x.strokeText('+' + e, X + L / 2, Y + L * .54); x.fillText('+' + e, X + L / 2, Y + L * .54); x.restore(); }
       window.__edad = edadDe;
