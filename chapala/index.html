@@ -2,10 +2,37 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>CHAPALA ADVENTURE · Escenas 1–2 · MSGAME</title>
+<title>CHAPALA ADVENTURE · Piloto 2.5D · Escena 1 · MSGAME</title>
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#79c7e3;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:#fff}
-  #vista{position:fixed;inset:0} canvas{display:block}
+  #escena{position:fixed;inset:0;overflow:hidden;background:#79c7e3}
+  #fondo{position:absolute;top:0;left:0;height:100%;width:auto;z-index:1;will-change:transform;transform-origin:55% 45%}
+  #aguaWrap{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:2;overflow:hidden}
+  #aguaTrack{display:flex;width:200%;height:100%;will-change:transform}
+  #aguaTrack img{flex:0 0 50%;width:50%;height:100%;object-fit:cover;display:block}
+  #destellos{position:absolute;inset:0;width:100%;height:100%}
+  #faro{--faroW:35.4vw;position:absolute;left:2%;width:var(--faroW);top:calc(55vh - 1.2015 * var(--faroW));z-index:3;will-change:transform;transform-origin:50% 80%}
+  #faroImg{width:100%;display:block}
+  #pergamino{position:absolute;left:36%;top:62%;width:30%;cursor:pointer;background:none;border:0;padding:0;opacity:0;visibility:hidden;transition:opacity .5s;z-index:5}
+  #pergamino.visible{opacity:1;visibility:visible}
+  #pergamino img{width:100%;display:block;animation:haloPerg 1.6s ease-in-out infinite}
+  @keyframes haloPerg{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px rgba(255,200,40,.85)) drop-shadow(0 0 18px rgba(255,170,0,.5))}50%{transform:scale(1.08);filter:drop-shadow(0 0 14px rgba(255,215,80,1)) drop-shadow(0 0 30px rgba(255,180,0,.75))}}
+  #barca{position:absolute;inset:0;z-index:4;pointer-events:none;will-change:transform;transform-origin:50% 85%}
+  #marcoAbajo{position:absolute;width:145%;left:-22.5%;bottom:0;display:block}
+  #danielWrap{--danW:36vw;position:absolute;left:12%;width:var(--danW);bottom:calc(21vh - .074 * var(--danW));transform-origin:50% 100%}
+  #danielWrap img{width:100%;display:block;transition:filter .4s}
+  #noamWrap{position:absolute;left:66%;width:33vh;bottom:10vh;transform-origin:50% 100%}
+  #noamWrap img{width:100%;display:block;transition:filter .4s}
+  .sombra{position:absolute;left:10%;right:10%;height:7%;background:radial-gradient(ellipse at center,rgba(35,22,4,.40),rgba(35,22,4,0) 70%);border-radius:50%;pointer-events:none}
+  #danielWrap .sombra{bottom:7%}
+  #noamWrap .sombra{bottom:1%}
+  img.brilla{filter:brightness(1.07) saturate(1.05)}
+  img.apagado{filter:brightness(.92)}
+  #marcoArriba{position:absolute;width:100%;left:0;top:-3%;display:block}
+  #flores{position:absolute;width:118%;left:-9%;bottom:0;height:32%;object-fit:cover;object-position:50% 100%;display:block;filter:blur(2px);pointer-events:none}
+  #notas{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .notaMus{position:absolute;font-weight:900;color:#fff;text-shadow:0 0 8px rgba(255,150,180,.95),0 2px 4px rgba(120,0,60,.5);animation:notaFlota 1.9s ease-out forwards}
+  @keyframes notaFlota{0%{opacity:0;transform:translateY(0) rotate(-6deg) scale(.7)}12%{opacity:1}100%{opacity:0;transform:translateY(-17vh) rotate(14deg) scale(1.25)}}
   #carga{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#8fd4ee,#1fb6b0);z-index:40;text-align:center;padding:20px}
   #carga .caja{max-width:420px;width:92%}
   #carga h1{font-size:clamp(22px,5vw,34px);margin:0 0 6px;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,60,80,.35)}
@@ -27,23 +54,38 @@
   .oculto{display:none!important}
   #zarpar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom));z-index:26;font:800 clamp(19px,4vw,26px) system-ui;padding:14px 34px;border-radius:99px;border:3px solid #fff;background:linear-gradient(180deg,#ffb300,#ff7043);color:#fff;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35);animation:latido 1.1s infinite}
   @keyframes latido{50%{transform:translateX(-50%) scale(1.06)}}
-  #nota,#final,#final2{position:fixed;inset:0;display:grid;place-items:center;z-index:30;background:rgba(8,25,40,.55);padding:18px;box-sizing:border-box}
+  #nota,#final{position:fixed;inset:0;display:grid;place-items:center;z-index:30;background:rgba(8,25,40,.55);padding:18px;box-sizing:border-box}
   #nota .papel{background:linear-gradient(#fff8dc,#f7e7ae);color:#4a3410;max-width:520px;width:94%;border-radius:8px;padding:24px 26px;box-shadow:0 12px 40px rgba(0,0,0,.4);transform:rotate(-1.2deg)}
   #nota h2{margin:0 0 10px;font-size:20px} #nota p{font-size:16.5px;line-height:1.5;margin:0 0 10px} #nota .firma{text-align:right;font-weight:800}
-  #nota button,#final button,#final2 button{font:700 16px system-ui;padding:11px 22px;border-radius:99px;border:0;background:#ff7043;color:#fff;cursor:pointer}
-  #final .tarjeta,#final2 .tarjeta{background:rgba(12,32,48,.92);border:3px solid #ffd23f;border-radius:20px;padding:30px 34px;text-align:center;max-width:520px}
-  #final h2,#final2 h2{margin:0 0 8px;font-size:clamp(22px,5vw,30px)} #final p,#final2 p{opacity:.9;margin:0 0 16px}
-  #seguirE2{background:linear-gradient(180deg,#ffb300,#ff7043)!important;border:2px solid #fff!important;margin-bottom:10px}
-  #ronda{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:22;background:rgba(10,40,60,.72);padding:9px 18px;border-radius:99px;font-size:15px;font-weight:700;border:2px solid rgba(255,210,63,.8);white-space:nowrap}
-  #teclas{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:24;display:flex;gap:12px}
-  .tecla{width:clamp(64px,15vw,92px);height:clamp(64px,15vw,92px);border-radius:18px;border:3px solid rgba(255,255,255,.85);background:var(--c);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 5px 16px rgba(0,0,0,.35);transition:transform .08s,filter .08s;filter:saturate(.65) brightness(.82)}
-  .tecla .nota{font:900 clamp(17px,4vw,24px) system-ui;text-shadow:0 2px 4px rgba(0,0,0,.4)}
-  .tecla .num{font:700 12px system-ui;opacity:.9}
-  .tecla.activa{filter:none;transform:scale(1.14)}
-  .tecla:disabled{cursor:default}
+  #nota button,#final button{font:700 16px system-ui;padding:11px 22px;border-radius:99px;border:0;background:#ff7043;color:#fff;cursor:pointer}
+  #final .tarjeta{background:rgba(12,32,48,.92);border:3px solid #ffd23f;border-radius:20px;padding:30px 34px;text-align:center;max-width:520px}
+  #final h2{margin:0 0 8px;font-size:clamp(22px,5vw,30px)} #final p{opacity:.9;margin:0 0 16px}
   #pista{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:19;background:rgba(10,40,60,.55);padding:7px 14px;border-radius:99px;font-size:13.5px;font-weight:600}
+  @media (orientation:portrait){
+    #faro{--faroW:46vw;top:calc(52vh - 1.2015 * var(--faroW));left:1%}
+    #danielWrap{--danW:52vw;left:1%;bottom:calc(30vh - .074 * var(--danW))}
+    #noamWrap{width:27vh;left:47%;bottom:16vh}
+    #marcoAbajo{width:230%;left:-65%}
+    #marcoArriba{width:150%;left:-25%;top:-6%}
+    #flores{width:100%;left:0}
+    #aguaWrap{height:50%}
+  }
 </style></head><body>
-<div id="vista"></div>
+<div id="escena">
+  <img id="fondo" src="arte25d/fondo-lejano.png" alt="">
+  <div id="aguaWrap"><div id="aguaTrack"><img src="arte25d/agua.png" alt=""><img src="arte25d/agua.png" alt=""></div><canvas id="destellos"></canvas></div>
+  <div id="faro"><img id="faroImg" src="arte25d/faro-malecon.png" alt="">
+    <button id="pergamino" aria-label="Pergamino junto al faro"><img src="arte25d/pergamino.png" alt=""></button>
+  </div>
+  <div id="barca">
+    <img id="marcoAbajo" src="arte25d/marco-abajo.png" alt="">
+    <div id="danielWrap"><div class="sombra"></div><img id="daniel" src="arte25d/daniel-piano.png" alt=""></div>
+    <div id="noamWrap"><div class="sombra"></div><img id="noam" src="arte25d/noam.png" alt=""></div>
+    <img id="marcoArriba" src="arte25d/marco-arriba.png" alt="">
+    <div id="notas"></div>
+    <img id="flores" src="arte25d/flores-frente.png" alt="">
+  </div>
+</div>
 <a id="volver" href="../">← MSGAME</a>
 <button id="silencio" title="Silencio / sonido">🔊</button>
 <div id="hud" title="Prendas mágicas">
@@ -58,358 +100,16 @@
 <p>Tengo a vuestra mamá <b>Dulcinea</b> en la <b>Cueva de la Piedra Barrenada</b>. Si queréis que la libere, traedme las <b>tres prendas mágicas del lago</b>.</p>
 <p class="firma">— El Alebrije</p>
 <p style="text-align:center"><button id="cerrarNota">¡A rescatarla!</button></p></div></div>
-<div id="final" class="oculto"><div class="tarjeta"><h2>⛵ Escena 1 completada</h2><p>La trajinera navega rumbo a la Isla de los Alacranes…</p><button id="seguirE2">Seguir a la Isla de los Alacranes ▸</button><br><button onclick="location.reload()">↻ Volver a jugar la escena</button></div></div>
-<div id="ronda" class="oculto"></div>
-<div id="teclas" class="oculto">
-  <button class="tecla" data-n="0" style="--c:#ef5350"><span class="nota">DO</span><span class="num">tecla 1</span></button>
-  <button class="tecla" data-n="1" style="--c:#ffa726"><span class="nota">MI</span><span class="num">tecla 2</span></button>
-  <button class="tecla" data-n="2" style="--c:#66bb6a"><span class="nota">SOL</span><span class="num">tecla 3</span></button>
-  <button class="tecla" data-n="3" style="--c:#42a5f5"><span class="nota">LA</span><span class="num">tecla 4</span></button>
-</div>
-<div id="final2" class="oculto"><div class="tarjeta"><h2>🏝️ Escena 2 completada</h2><p>¡Prenda 1 conseguida: <b>El Colgante de Ámbar</b> 🧡!<br>Próxima parada: El Fuerte de la Isla de Mezcala…<br><b>Continuará…</b></p><button id="otraE2">↻ Repetir el minijuego</button> <button onclick="location.reload()">↺ Volver a la escena 1</button></div></div>
+<div id="final" class="oculto"><div class="tarjeta"><h2>Fin del piloto — escena 1</h2><p>La trajinera se aleja del malecón rumbo a la Isla de los Alacranes…</p><button onclick="location.reload()">↻ Volver a jugar</button></div></div>
 <div id="carga"><div class="caja"><h1>🌺 CHAPALA ADVENTURE</h1><p>Escena 1 · El Faro del Malecón<br>Cargando la trajinera y la tripulación…</p><div id="barra"><div id="relleno"></div></div><div id="pct">0 %</div></div></div>
 
-<script src="../lib/three.min.js"></script>
-<script src="../lib/meshopt.js"></script>
-<script src="../lib/gltf.js"></script>
 <script>
 (function(){
 'use strict';
 window.__errores=[]; addEventListener('error',function(e){window.__errores.push(String(e.message||e.error));});
 var Q=new URLSearchParams(location.search);
-var FOTO=Q.has('foto'); var framesFoto=0;
-var vista=document.getElementById('vista');
-var R=new THREE.WebGLRenderer({antialias:true});
-R.setPixelRatio(Math.min(2,devicePixelRatio)); R.outputEncoding=THREE.sRGBEncoding;
-R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.0;
-R.shadowMap.enabled=true; vista.appendChild(R.domElement);
-var E=new THREE.Scene();
-(function(){var c=document.createElement('canvas');c.width=16;c.height=256;var g=c.getContext('2d');var gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#6ec3ee');gr.addColorStop(.55,'#aee3f7');gr.addColorStop(.78,'#ffe9bd');gr.addColorStop(1,'#ffd9a0');g.fillStyle=gr;g.fillRect(0,0,16,256);var t=new THREE.CanvasTexture(c);E.background=t;})();
-E.fog=new THREE.Fog(0xcfe8ef,60,215);
-var cam=new THREE.PerspectiveCamera(58,1,.1,500);
-cam.position.set(-2.15,2.06,0.55);
-E.add(new THREE.HemisphereLight(0xd8f0ff,0x9a8a68,0.95));
-var sol=new THREE.DirectionalLight(0xffd9a0,1.18); sol.position.set(-18,26,14); sol.castShadow=true; E.add(sol);
-var contra=new THREE.DirectionalLight(0xbfe6ff,0.35); contra.position.set(15,10,-18); E.add(contra);
-/* relleno cálido desde el lado de la cámara inicial: los personajes se leen de frente, sin contraluz oscuro */
-var relleno=new THREE.DirectionalLight(0xfff1d6,0.7); relleno.position.set(18,9,20); E.add(relleno);
-function tam(){var w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
-addEventListener('resize',tam); tam();
 
-function mat(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:(r==null?.8:r)});}
-function caja(w,h,d,c,x,y,z,parent,material){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material||mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||E).add(m);return m;}
-function cil(rt,rb,h,c,x,y,z,parent,seg){var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20),mat(c));m.position.set(x,y,z);m.castShadow=true;(parent||E).add(m);return m;}
-function textoCanvas(txt,ancho,alto,fondo,color,fuente){var c=document.createElement('canvas');c.width=512;c.height=Math.round(512*alto/ancho);var g=c.getContext('2d');g.fillStyle=fondo;g.fillRect(0,0,c.width,c.height);g.fillStyle=color;g.font=fuente||'900 120px system-ui,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,c.width/2,c.height/2+4);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
-/* ---------- Texturas dibujadas (madera, sarape, papel picado, agua) ---------- */
-function lienzo(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')];}
-function texDe(c,rx,ry){var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rx)t.repeat.set(rx,ry||1);return t;}
-function maderaTex(claro,oscuro,rx,ry){
-  var cv=lienzo(256,256),g=cv[1];
-  g.fillStyle=claro;g.fillRect(0,0,256,256);
-  for(var f=0;f<4;f++){var y=f*64;
-    g.fillStyle='rgba(0,0,0,.16)';g.fillRect(0,y,256,3);
-    for(var v=0;v<26;v++){g.strokeStyle='rgba(90,50,20,'+(0.05+Math.random()*0.10)+')';g.lineWidth=1+Math.random()*1.6;g.beginPath();var yy=y+6+Math.random()*52;g.moveTo(0,yy);g.bezierCurveTo(80,yy+Math.random()*4-2,170,yy+Math.random()*4-2,256,yy);g.stroke();}
-    g.fillStyle=oscuro;g.beginPath();g.arc(30+Math.random()*190,y+18+Math.random()*28,3.2,0,7);g.fill();
-  }
-  return texDe(cv[0],rx||1,ry||1);
-}
-var MAT_MADERA=new THREE.MeshStandardMaterial({map:maderaTex('#a9763f','#7c5228',3,1),roughness:.9});
-var MAT_MADERA_CLARA=new THREE.MeshStandardMaterial({map:maderaTex('#bd8a4c','#8d6234',3,1),roughness:.9});
-var MAT_CUBIERTA=new THREE.MeshStandardMaterial({map:maderaTex('#96682f','#6e4520',6,2),roughness:.95});
-function sarapeTex(){
-  var cv=lienzo(128,128),g=cv[1];
-  var bandas=['#c62828','#c62828','#f9a825','#ffffff','#1565c0','#f9a825','#c62828','#2e7d32','#ffffff','#6a1b9a'];
-  var x=0;bandas.forEach(function(b,i){var w=(i%3===0)?20:11;g.fillStyle=b;g.fillRect(x,0,w,128);x+=w;});
-  g.fillStyle='rgba(255,255,255,.85)';for(var y=10;y<128;y+=22)g.fillRect(0,y,128,3);
-  return texDe(cv[0],2,1);
-}
-function papelPicadoTex(color){
-  var cv=lienzo(128,96),g=cv[1];
-  g.fillStyle=color;g.fillRect(0,0,128,96);
-  g.globalCompositeOperation='destination-out';
-  for(var f=0;f<3;f++)for(var cix=0;cix<4;cix++){g.beginPath();g.arc(18+cix*32,20+f*28,6.5,0,7);g.fill();}
-  for(var s=0;s<4;s++){g.beginPath();g.arc(16+s*32,96,9,0,7);g.fill();}
-  g.globalCompositeOperation='source-over';
-  var t=texDe(cv[0],1,1);return t;
-}
-function aguaTex(){
-  var cv=lienzo(256,256),g=cv[1];
-  g.fillStyle='#8fc9bf';g.fillRect(0,0,256,256);
-  for(var i=0;i<900;i++){g.fillStyle='rgba(30,140,135,'+(0.05+Math.random()*0.12)+')';g.beginPath();g.arc(Math.random()*256,Math.random()*256,2+Math.random()*9,0,7);g.fill();}
-  for(var j=0;j<260;j++){g.fillStyle='rgba(235,255,255,'+(0.05+Math.random()*0.13)+')';g.beginPath();g.arc(Math.random()*256,Math.random()*256,1+Math.random()*3.4,0,7);g.fill();}
-  return texDe(cv[0],26,26);
-}
-
-/* ---------- Entorno: agua viva, malecón, pueblo, faro, isla ---------- */
-var AGUA_TEX=aguaTex();
-var aguaGeo=new THREE.PlaneGeometry(380,380,92,92); aguaGeo.rotateX(-Math.PI/2);
-var aguaBase=aguaGeo.attributes.position.array.slice();
-var agua=new THREE.Mesh(aguaGeo,new THREE.MeshPhongMaterial({map:AGUA_TEX,color:0x1f9e93,specular:0xa8d8e0,shininess:70}));
-agua.position.y=0; agua.receiveShadow=true; E.add(agua);
-/* pétalos y flores a la deriva sobre el agua */
-var petalos=[];
-(function(){var cols=[0xff8fb5,0xffd54f,0xffffff,0xffab40];
-for(var pi3=0;pi3<26;pi3++){var p=new THREE.Mesh(new THREE.CircleGeometry(.07+Math.random()*.06,7),new THREE.MeshBasicMaterial({color:cols[pi3%4],transparent:true,opacity:.85}));
-p.rotation.x=-Math.PI/2;var px=(Math.random()-.5)*130,pz=(Math.random()-.5)*130;p.position.set(px,.05,pz);E.add(p);petalos.push({m:p,x:px,z:pz,v:.14+Math.random()*.25,f:Math.random()*6.28});}})();
-/* malecón de piedra (lado -Z), más largo y con vida */
-var malecon=caja(110,1.4,7,0x9a8f7d,0,.7,-6.6); malecon.material=mat(0x9a8f7d,.95);
-for(var si=0;si<26;si++) caja(.18,1.5,.18,0x6e675c,-48+si*3.8,1.6,-3.4);
-caja(110,.5,.5,0x7c7466,0,1.55,-3.4);
-/* farolas y bancos del paseo */
-for(var li=0;li<9;li++){var lx=-44+li*11;
-  cil(.07,.09,3.1,0x37474f,lx,2.9,-4.4,E,8);
-  var bomb=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffca28,emissiveIntensity:.55}));bomb.position.set(lx,4.55,-4.4);E.add(bomb);
-  if(li%2===0){caja(1.7,.09,.5,0x8d5a33,lx+2.6,1.85,-4.1,E,MAT_MADERA);caja(1.7,.5,.08,0x8d5a33,lx+2.6,2.2,-4.32,E,MAT_MADERA);}
-}
-/* árboles del paseo y del pueblo */
-function arbol(x,y,z,s){
-  var g=new THREE.Group(); g.position.set(x,y,z); g.scale.setScalar(s||1); E.add(g);
-  cil(.14,.2,1.6,0x6d4c2f,0,.8,0,g,7);
-  var copas=[[0,2.3,0,1.25],[.75,1.8,.3,.85],[-.7,1.9,-.25,.8]];
-  copas.forEach(function(c,ix){var m=new THREE.Mesh(new THREE.IcosahedronGeometry(c[3],1),mat(ix%2?0x2e7d32:0x388e3c,.95));m.position.set(c[0],c[1],c[2]);m.castShadow=true;g.add(m);});
-  return g;
-}
-[-46,-33.5,-21,-8.5,1,20,29,41.5].forEach(function(tx,ai){arbol(tx,1.4,-5.4,.95+((ai*37)%10)/22);});
-arbol(-20,1.4,-13,1.3); arbol(24,1.4,-14,1.2); arbol(38,1.4,-12.5,1.35); arbol(-38,1.4,-13.5,1.25);
-/* pueblo de Chapala tras el malecón: casas de colores con tejado e iglesia */
-function casa(x,z,w,h,c,tej){
-  var g=new THREE.Group(); g.position.set(x,1.4,z); E.add(g);
-  caja(w,h,4.4,c,0,h/2,0,g);
-  var techoC=new THREE.Mesh(new THREE.ConeGeometry(w*.72,h*.42,4),mat(tej||0xb5533c,.95));techoC.position.y=h+h*.21;techoC.rotation.y=Math.PI/4;techoC.scale.z=.62;techoC.castShadow=true;g.add(techoC);
-  var nV=Math.max(2,Math.floor(w/1.5));
-  for(var vi=0;vi<nV;vi++){var ven=new THREE.Mesh(new THREE.PlaneGeometry(.52,.72),new THREE.MeshBasicMaterial({color:0xffe9a8}));ven.position.set(-w/2+.8+vi*(w-1.6)/Math.max(1,nV-1),h*.55,2.21);g.add(ven);}
-  var puerta=new THREE.Mesh(new THREE.PlaneGeometry(.7,1.25),new THREE.MeshBasicMaterial({color:0x4e342e}));puerta.position.set(w*.22,.64,2.21);g.add(puerta);
-  return g;
-}
-var coloresCasa=[0xf6e3b4,0xf8bbd0,0xfff9c4,0xc5e1a5,0xffe0b2,0xd1c4e9,0xffccbc,0xb2dfdb,0xf0f4c3,0xfce4ec];
-[-44,-35.5,-27,-18,-9.5,-1,7.5,16,25,34,43].forEach(function(cx,ix){casa(cx,-16.5-((ix*29)%7),6.4+((ix*13)%3),3.4+((ix*17)%10)/4.2,coloresCasa[ix%10]);});
-[-30,-13,3,20,37].forEach(function(cx,ix){casa(cx,-23.5-((ix*23)%6),7.2,4.1,coloresCasa[(ix+4)%10],0x9e4a32);});
-(function(){ /* iglesia: torre blanca con campanario */
-  var g=new THREE.Group(); g.position.set(-23.5,1.4,-19); E.add(g);
-  caja(4.6,4.2,4.4,0xfdfdf8,0,2.1,0,g);
-  caja(1.9,7.6,1.9,0xfdfdf8,-1.1,3.8,0,g);
-  var tp=new THREE.Mesh(new THREE.ConeGeometry(1.65,1.7,4),mat(0xb5533c,.95));tp.position.set(-1.1,8.45,0);tp.rotation.y=Math.PI/4;g.add(tp);
-  var arcoI=new THREE.Mesh(new THREE.PlaneGeometry(.85,1.5),new THREE.MeshBasicMaterial({color:0x37474f}));arcoI.position.set(-1.1,5.6,.97);g.add(arcoI);
-  var cruz=caja(.12,.8,.12,0xffd54f,-1.1,9.7,0,g); cruz.castShadow=false;
-})();
-/* sierra al fondo (capas de profundidad) */
-[[ -35,-125,95,26,0x5d8a74],[65,-112,80,20,0x6d9c82],[155,-45,85,22,0x749f88],[40,135,100,24,0x67917c],[-120,-60,80,19,0x6d9c82]].forEach(function(m){
-  var mm=new THREE.Mesh(new THREE.ConeGeometry(m[2],m[3],7),mat(m[4],1));mm.position.set(m[0],m[3]*.32,m[1]);mm.scale.z=.55;E.add(mm);
-});
-/* nubes bajas y redondas */
-for(var ni=0;ni<6;ni++){var nube=new THREE.Group();nube.position.set(-70+ni*26,27+((ni*13)%9),-70+((ni*31)%50));E.add(nube);
-  [[0,0,0,3.4],[2.6,-.3,.6,2.4],[-2.5,-.2,-.4,2.2],[.8,.5,-.8,2.0]].forEach(function(b){var s=new THREE.Mesh(new THREE.SphereGeometry(b[3],10,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.82}));s.position.set(b[0],b[1],b[2]);s.scale.y=.42;nube.add(s);});
-}
-/* trajineras vecinas amarradas (sin tripulación) */
-function trajineraVecina(x,z,rot,c1,c2){
-  var g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=rot; E.add(g);
-  caja(9,.5,2.4,c1,0,.3,0,g);
-  caja(8.8,.07,2.1,0x8d5a33,0,.58,0,g,MAT_MADERA);
-  [-4.2,-1.3,1.8].forEach(function(px){[-1.02,1.02].forEach(function(pz){cil(.055,.055,1.8,0x6d4c2f,px,1.5,pz,g,7);});});
-  for(var pi4=0;pi4<9;pi4++) caja(6.4,.06,.28,pi4%2?0xa9743f:0x8d5a33,-1.25,2.48,-1.0+pi4*.25,g,MAT_MADERA_CLARA);
-  var arcoV=new THREE.Mesh(new THREE.TorusGeometry(1.0,.06,8,18,Math.PI),mat(c2,.7));arcoV.position.set(3.8,2.35,0);arcoV.rotation.y=Math.PI/2;g.add(arcoV);
-  cil(.06,.06,2.3,0x2e7d32,3.8,1.15,-1.0,g,7); cil(.06,.06,2.3,0x2e7d32,3.8,1.15,1.0,g,7);
-  return g;
-}
-trajineraVecina(-15.5,-4.3,.04,0x00897b,0xff7043);
-trajineraVecina(21.5,-4.3,-.03,0x5e35b1,0xffca28);
-trajineraVecina(-28,-4.5,.08,0xc2185b,0x4fc3f7);
-trajineraVecina(38,-19,.55,0x2e7d32,0xff4081);
-/* pelícanos en postes sobre el agua, a lo largo de la ruta */
-function pelicanoPalo(x,z){
-  cil(.08,.1,1.6,0x6d4c2f,x,.7,z,E,8);
-  var g=new THREE.Group(); g.position.set(x,1.72,z); g.rotation.y=Math.random()*6.28; E.add(g);
-  var cuerpo=new THREE.Mesh(new THREE.SphereGeometry(.32,12,10),mat(0xf7f7f2,.7)); cuerpo.scale.set(1,.85,1.35); cuerpo.castShadow=true; g.add(cuerpo);
-  var cabeza=new THREE.Mesh(new THREE.SphereGeometry(.15,10,8),mat(0xffffff,.7)); cabeza.position.set(0,.26,.3); g.add(cabeza);
-  var pico=new THREE.Mesh(new THREE.ConeGeometry(.07,.52,8),mat(0xff9800,.6)); pico.position.set(0,.14,.58); pico.rotation.x=1.95; g.add(pico);
-  return g;
-}
-pelicanoPalo(9.5,-8.5); pelicanoPalo(23,-11.5); pelicanoPalo(43,-19); pelicanoPalo(57,-25.5);
-/* juncos en la orilla */
-for(var ji=0;ji<22;ji++){var jx=-52+ji*4.6+((ji*17)%3),jz=-3.6-((ji*13)%10)/9;
-  cil(.022,.03,.9+((ji*7)%5)*.16,0x558b2f,jx,.45,jz,E,5);
-  if(ji%3===0) cil(.05,.05,.34,0x795548,jx,1.12,jz,E,6);
-}
-/* FARO reubicado: al final del malecón, a proa de la trajinera y visible desde a bordo */
-caja(8,1.4,6.5,0x8a8172,16.5,.7,-10.5);
-var faro=new THREE.Group(); faro.position.set(16.5,1.4,-10.5); E.add(faro);
-(function(){var c=document.createElement('canvas');c.width=64;c.height=256;var g=c.getContext('2d');for(var i=0;i<8;i++){g.fillStyle=i%2?'#e33f33':'#ffffff';g.fillRect(0,i*32,64,32);}var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;var cuerpo=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.45,9,24),new THREE.MeshStandardMaterial({map:t,roughness:.7}));cuerpo.position.y=4.5;cuerpo.castShadow=true;faro.add(cuerpo);})();
-cil(1.5,1.7,.5,0x5a5348,0,.25,0,faro);
-cil(.85,.85,.9,0x37474f,0,9.45,0,faro);
-var foco=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),new THREE.MeshStandardMaterial({color:0xffe082,emissive:0xffca28,emissiveIntensity:1.6}));foco.position.y=9.45;faro.add(foco);
-cil(.1,1.15,.8,0xe33f33,0,10.3,0,faro);
-var barandilla=new THREE.Mesh(new THREE.TorusGeometry(1.32,.045,8,24),mat(0x37474f,.6));barandilla.rotation.x=Math.PI/2;barandilla.position.y=8.95;faro.add(barandilla);
-/* isla lejana (Isla de los Alacranes): silueta con vegetación, en el mismo sitio que la isla de la escena 2 */
-var isla=new THREE.Group(); isla.position.set(78,0,-34); E.add(isla);
-cil(16,18,.8,0xd9b26a,0,.3,0,isla,24);
-[[0,1.6,0,7.5,4.2,0x3f7d5c],[8,1.2,3.5,5.5,3.0,0x35704f],[-7.5,1.1,-2.5,4.6,2.6,0x47875f],[3.5,.9,-6,3.8,2.0,0x3f7d5c]].forEach(function(m){
-  var mm=new THREE.Mesh(new THREE.IcosahedronGeometry(m[3],1),mat(m[5],.95));mm.position.set(m[0],m[1],m[2]);mm.scale.y=m[4]/m[3];mm.castShadow=true;isla.add(mm);
-});
-arbol(74.5,.6,-30.5,1.15); arbol(82,.6,-37,1.0);
-
-/* ---------- Trajinera (canon) ---------- */
-var barca=new THREE.Group(); E.add(barca);
-var CUBIERTA=0.62;
-(function(){
-  var colores=[0xe91e63,0xff9800,0xffeb3b,0x00bfa5,0x7c4dff,0x2196f3];
-  /* casco plano y largo, colores vivos */
-  var casco=caja(9.4,.55,2.5,0x00acc1,0,.32,0,barca);
-  colores.forEach(function(c,i){caja(9.42,.09,2.52,c,0,.075+i*.09,0,barca);}); /* bandas del casco: 6 × 0,09 = 0,54 de alto; la última queda en 0,57, BAJO la cubierta (0,58–0,66) */
-  caja(9.0,.08,2.2,0x8d5a33,0,CUBIERTA,0,barca,MAT_CUBIERTA); /* cubierta de madera */
-  var proa=caja(1.1,.5,2.3,0xe91e63,5.05,.55,0,barca); proa.rotation.z=.5;
-  var popa=caja(1.1,.5,2.3,0x7c4dff,-5.05,.55,0,barca); popa.rotation.z=-.5;
-  /* arco de flores en proa con letrero CHAPALA */
-  var arco=new THREE.Group(); arco.position.set(3.9,CUBIERTA,0); barca.add(arco);
-  cil(.07,.07,2.5,0x2e7d32,-0,1.25,-1.05,arco,8); cil(.07,.07,2.5,0x2e7d32,0,1.25,1.05,arco,8);
-  var curva=new THREE.Mesh(new THREE.TorusGeometry(1.05,0.07,8,20,Math.PI),mat(0x2e7d32));curva.position.y=2.5;curva.rotation.z=0;curva.rotation.y=Math.PI/2;arco.add(curva);
-  var florC=[0xff4081,0xff9800,0xffeb3b,0xffffff,0xab47bc];
-  for(var fi=0;fi<15;fi++){var a=(fi/14)*Math.PI;var f=new THREE.Mesh(new THREE.SphereGeometry(.11,8,8),mat(florC[fi%5],.6));f.position.set(0,2.5+Math.sin(a)*1.05,Math.cos(a)*1.05);arco.add(f);}
-  [-1.05,1.05].forEach(function(z){for(var k=0;k<4;k++){var f2=new THREE.Mesh(new THREE.SphereGeometry(.1,8,8),mat(florC[(k+z*7+9)%5],.6));f2.position.set(0,.5+k*.6,z);arco.add(f2);}});
-  var letrero=new THREE.Mesh(new THREE.BoxGeometry(.08,.62,1.7),new THREE.MeshStandardMaterial({map:textoCanvas('CHAPALA',1.7,.62,'#fff8e1','#d81b60','900 92px system-ui,Arial'),roughness:.6}));
-  letrero.position.set(0,2.06,0); arco.add(letrero);
-  /* piano vertical ROSA bajo el arco */
-  var piano=new THREE.Group(); piano.position.set(2.95,CUBIERTA,0.18); piano.rotation.y=-Math.PI/2; barca.add(piano);
-  caja(.62,1.25,1.25,0xec407a,0,.62,0,piano);
-  caja(.66,.3,1.29,0xd81b60,0,1.38,0,piano);
-  var teclas=caja(.95,.06,.1,0xffffff,0,.78,.34,piano);
-  for(var ti=0;ti<7;ti++) caja(.07,.065,.1,0x212121,-.36+ti*.12,.785,.34,piano);
-  /* frontal decorado del piano: flores pintadas sobre el rosa */
-  (function(){var cv=lienzo(256,160),g=cv[1];g.fillStyle='#ec407a';g.fillRect(0,0,256,160);
-    var fc=['#ffd54f','#ffffff','#ff9800','#f8bbd0'];
-    for(var fi2=0;fi2<9;fi2++){var fx=22+(fi2%3)*104+((fi2/3)|0)*14,fy=28+((fi2/3)|0)*52;g.fillStyle=fc[fi2%4];
-      for(var pt=0;pt<5;pt++){var an=pt/5*Math.PI*2;g.beginPath();g.arc(fx+Math.cos(an)*9,fy+Math.sin(an)*9,6.5,0,7);g.fill();}
-      g.fillStyle='#fdd835';g.beginPath();g.arc(fx,fy,4.6,0,7);g.fill();}
-    var t=texDe(cv[0],1,1);var panel=new THREE.Mesh(new THREE.PlaneGeometry(1.16,.62),new THREE.MeshStandardMaterial({map:t,roughness:.6}));
-    panel.position.set(0,.95,.315);piano.add(panel);})();
-  caja(.5,.08,.3,0x8d5a33,0,.04,.58,piano); /* banqueta */
-  /* techo de tablones sobre los 2/3 traseros, sobre postes */
-  var techo=new THREE.Group(); barca.add(techo);
-  [-4.3,-1.2,1.9].forEach(function(x){[-1.08,1.08].forEach(function(z){cil(.06,.06,1.85,0x6d4c2f,x,CUBIERTA+.92,z,techo,8);});});
-  for(var pi=0;pi<9;pi++) caja(6.6,.07,.3,0,-1.2,2.62,-1.05+pi*.26,techo,pi%2?MAT_MADERA:MAT_MADERA_CLARA);
-  /* papel picado en dos hileras laterales bajo el techo (fuera del paso de la cámara) */
-  var ppC=[0xff4081,0x40c4ff,0xffeb3b,0x69f0ae,0xff9800];
-  [-0.92,0.92].forEach(function(pz){for(var qi=0;qi<8;qi++){var pp=new THREE.Mesh(new THREE.PlaneGeometry(.42,.3),new THREE.MeshStandardMaterial({map:papelPicadoTex('#'+new THREE.Color(ppC[qi%5]).getHexString()),transparent:true,alphaTest:.45,side:THREE.DoubleSide,roughness:.9}));pp.position.set(-3.9+qi*.85,2.4,pz);pp.rotation.y=.3;techo.add(pp);}});
-  /* sillas con respaldo de sarape junto a los bordes · CENTRO LIBRE */
-  var sarape=sarapeTex();
-  [-3.6,-2.2,-0.8,0.6].forEach(function(x){[-1,1].forEach(function(lado){
-    var s=new THREE.Group(); s.position.set(x,CUBIERTA,lado*.82); s.rotation.y=lado>0?Math.PI:0; barca.add(s);
-    caja(.55,.07,.5,0x8d5a33,0,.42,0,s);
-    var resp=new THREE.Mesh(new THREE.BoxGeometry(.55,.6,.07),new THREE.MeshStandardMaterial({map:sarape,roughness:.85}));resp.position.set(0,.78,-.22);s.add(resp);
-    [[-.22,-.18],[.22,-.18],[-.22,.18],[.22,.18]].forEach(function(p){cil(.03,.03,.42,0x6d4c2f,p[0],.21,p[1],s,6);});
-  });});
-  /* EXACTAMENTE 4 farolillos por lado en postes: arco, tras el arco, mitad del techo, popa */
-  window.__farolillos=0;
-  [3.9,2.55,-1.2,-4.35].forEach(function(x){[-1,1].forEach(function(lado){
-    cil(.045,.045,1.6,0x4e342e,x,CUBIERTA+.8,lado*1.18,barca,8);
-    var fl=new THREE.Mesh(new THREE.BoxGeometry(.2,.28,.2),new THREE.MeshStandardMaterial({color:0xffecb3,emissive:0xffb300,emissiveIntensity:.9,roughness:.4}));
-    fl.position.set(x,CUBIERTA+1.72,lado*1.18); barca.add(fl); window.__farolillos++;
-    caja(.26,.05,.26,0x4e342e,x,CUBIERTA+1.9,lado*1.18,barca);
-  });});
-  /* luz cálida propia sobre la cubierta: los personajes se leen en todos los encuadres */
-  var luzBarca=new THREE.PointLight(0xffd9a0,1.25,10,1); luzBarca.position.set(.3,2.38,0); barca.add(luzBarca);
-  var luzProa=new THREE.PointLight(0xfff1d6,.38,7,1.2); luzProa.position.set(3.6,2.3,0); barca.add(luzProa);
-})();
-
-/* ---------- Pergamino ATADO a un poste junto a la base del faro, visible desde a bordo ---------- */
-cil(.06,.07,2.1,0x6d4c2f,13.6,2.35,-7.8,E,8);
-var pergamino=new THREE.Group(); pergamino.position.set(13.6,2.95,-7.8); pergamino.scale.setScalar(2.2); pergamino.rotation.set(.22,0,-.18); pergamino.visible=false; E.add(pergamino);
-var rollo=cil(.1,.1,.85,0xfff3c4,0,0,0,pergamino,12); rollo.rotation.z=Math.PI/2.4;
-rollo.material=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffb300,emissiveIntensity:.85,roughness:.5});
-var halo=new THREE.Mesh(new THREE.SphereGeometry(.68,16,12),new THREE.MeshBasicMaterial({color:0xffd54f,transparent:true,opacity:.55})); pergamino.add(halo);
-var luzPerg=new THREE.PointLight(0xffd54f,1.2,6); pergamino.add(luzPerg);
-
-/* ---------- ESCENA 2: Isla de los Alacranes (muelle, palapas, pelícanos, alacranes, colgante) ---------- */
-var isla2=new THREE.Group(); isla2.visible=false; E.add(isla2);
-var pelicanos=[], alacranes=[], prenda=null, prendaBase=null, PRENDA_ESC=1.45;
-(function(){
-  cil(12.5,14,1.1,0xcfa14e,77,.1,-33.5,isla2,28);            /* base de arena */
-  cil(12.3,12.3,.25,0x3d8a37,77,.68,-33.5,isla2,28);          /* alfombra verde */
-  /* muelle de madera hacia la trajinera */
-  for(var pi2=0;pi2<7;pi2++) caja(.95,.12,2.6,pi2%2?0xa9743f:0x8d5a33,65.9+pi2*1.0,.62,-30.3,isla2);
-  [[65.6,-29.2],[65.6,-31.4],[71.6,-29.2],[71.6,-31.4]].forEach(function(p){cil(.09,.09,1.3,0x6d4c2f,p[0],0,p[1],isla2,8);});
-  /* palapas */
-  function palapa(x,z){
-    var g=new THREE.Group(); g.position.set(x,.8,z); isla2.add(g);
-    [[-.9,-.9],[.9,-.9],[-.9,.9],[.9,.9]].forEach(function(p){cil(.09,.09,2.2,0x8d5a33,p[0],1.1,p[1],g,8);});
-    var techoP=new THREE.Mesh(new THREE.ConeGeometry(2.1,1.15,10),mat(0x9c7434,.95)); techoP.position.y=2.85; techoP.castShadow=true; g.add(techoP);
-    caja(1.3,.09,.8,0xa9743f,0,1.0,0,g);
-  }
-  palapa(74.5,-27.6); palapa(80.5,-37.8);
-  /* rocas de la orilla */
-  function roca(x,y,z,r,c){var m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,0),mat(c||0x75756c,.95));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;isla2.add(m);return m;}
-  roca(69.8,.75,-32.2,1.0); roca(68.7,.55,-33.3,.7); roca(71.0,.5,-31.2,.62); roca(70.4,.45,-34.1,.55); roca(73.2,.5,-29.6,.8); roca(75.8,.45,-39.6,.9);
-  /* PRENDA 1: el Colgante de Ámbar sobre la roca mayor */
-  prenda=new THREE.Group(); prenda.position.set(69.3,2.3,-31.6); isla2.add(prenda);
-  var aro=new THREE.Mesh(new THREE.TorusGeometry(.17,.045,10,22),new THREE.MeshStandardMaterial({color:0xffc107,metalness:.75,roughness:.3,emissive:0x664400,emissiveIntensity:.5}));
-  prenda.add(aro);
-  var ambar=new THREE.Mesh(new THREE.SphereGeometry(.13,14,12),new THREE.MeshStandardMaterial({color:0xff8f00,emissive:0xff6f00,emissiveIntensity:1.1,roughness:.25}));
-  ambar.position.y=-.05; prenda.add(ambar);
-  var haloP=new THREE.Mesh(new THREE.SphereGeometry(.34,14,10),new THREE.MeshBasicMaterial({color:0xffca28,transparent:true,opacity:.35})); prenda.add(haloP);
-  var luzP=new THREE.PointLight(0xffa726,.9,5.5); prenda.add(luzP);
-  prenda.scale.setScalar(PRENDA_ESC);
-  prendaBase=prenda.position.clone();
-  /* pelícanos traviesos en los postes del muelle */
-  function pelicano(x,z){
-    cil(.07,.09,1.5,0x6d4c2f,x,.75,z,isla2,8);
-    var g=new THREE.Group(); g.position.set(x,1.62,z); g.rotation.y=Math.random()*6.28; isla2.add(g);
-    var cuerpo=new THREE.Mesh(new THREE.SphereGeometry(.3,12,10),mat(0xf5f5f5,.7)); cuerpo.scale.set(1,.85,1.35); cuerpo.castShadow=true; g.add(cuerpo);
-    var cabeza=new THREE.Mesh(new THREE.SphereGeometry(.14,10,8),mat(0xffffff,.7)); cabeza.position.set(0,.24,.3); g.add(cabeza);
-    var pico=new THREE.Mesh(new THREE.ConeGeometry(.07,.5,8),mat(0xff9800,.6)); pico.position.set(0,.13,.55); pico.rotation.x=1.95; g.add(pico);
-    var bolsa=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),mat(0xffcc80,.7)); bolsa.position.set(0,.06,.42); bolsa.scale.set(.8,1.1,.9); g.add(bolsa);
-    pelicanos.push({g:g,y:1.62,fase:Math.random()*6.28});
-    return g;
-  }
-  pelicano(66.2,-28.4); pelicano(68.4,-33.6); pelicano(70.7,-28.7);
-  /* alacranes brillantes y coloridos: cuerpo, cola arqueada y dos pinzas móviles */
-  function alacran(x,y,z,color,rot){
-    var g=new THREE.Group(); g.position.set(x,y,z); g.rotation.y=rot; isla2.add(g);
-    var cuerpoA=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),mat(color,.5)); cuerpoA.scale.set(1,.62,1.45); cuerpoA.castShadow=true; g.add(cuerpoA);
-    for(var s2=0;s2<4;s2++){var seg=new THREE.Mesh(new THREE.SphereGeometry(.075-s2*.011,8,6),mat(color,.5)); seg.position.set(0,.06+s2*.075,-.2-s2*.045); g.add(seg);}
-    var aguijon=new THREE.Mesh(new THREE.ConeGeometry(.035,.11,6),mat(0xfff59d,.4)); aguijon.position.set(0,.42,-.36); aguijon.rotation.x=-.7; g.add(aguijon);
-    var pinzas=[];
-    [-1,1].forEach(function(lado){
-      var p=new THREE.Group(); p.position.set(lado*.13,.02,.2); g.add(p);
-      var munon=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),mat(color,.5)); munon.scale.set(.8,.7,1.5); munon.position.z=.05; p.add(munon);
-      var garra=new THREE.Mesh(new THREE.ConeGeometry(.045,.14,6),mat(color,.45)); garra.position.set(lado*.03,0,.16); garra.rotation.x=Math.PI/2; p.add(garra);
-      pinzas.push(p);
-    });
-    alacranes.push({g:g,pinzas:pinzas,fase:Math.random()*6.28});
-    return g;
-  }
-  alacran(69.1,1.32,-31.4,0xff4081,.6);
-  alacran(70.7,1.22,-33.2,0x00e5ff,-.5);
-  alacran(67.8,.74,-29.5,0xffea00,2.4);
-  alacran(71.9,.74,-31.3,0x76ff03,-2.0);
-  alacran(72.7,.86,-29.9,0xff9100,1.2);
-})();
-
-/* ---------- Carga de modelos (patrón del repo) ---------- */
-var manager=new THREE.LoadingManager();
-var pctPor={};
-manager.onProgress=function(url,loaded,total){};
-var L=new THREE.GLTFLoader(manager); L.setMeshoptDecoder(MeshoptDecoder);
-var TOTAL_MB=45;
-function progreso(nombre,ev){if(ev&&ev.lengthComputable){pctPor[nombre]=ev.loaded/1048576;}var suma=0;for(var k in pctPor)suma+=pctPor[k];var p=Math.min(99,Math.round(suma/ (14+15+16) *100));document.getElementById('relleno').style.width=p+'%';document.getElementById('pct').textContent=p+' %';}
-function cargar(nombre,url){return new Promise(function(ok,mal){L.load(url,function(g){ok(g);},function(ev){progreso(nombre,ev);},mal);});}
-function colocar(gltf,altura){
-  var o=gltf.scene; var box=new THREE.Box3().setFromObject(o); var size=new THREE.Vector3(); box.getSize(size);
-  var s=altura/size.y; o.scale.setScalar(s);
-  var box2=new THREE.Box3().setFromObject(o); var c=new THREE.Vector3(); box2.getCenter(c);
-  var piv=new THREE.Group(); o.position.set(-c.x,-box2.min.y,-c.z); piv.add(o);
-  o.traverse(function(k){if(k.isMesh){k.frustumCulled=false;k.castShadow=true;}});
-  return piv;
-}
-var noamPiv=null,danielPiv=null,alebrijePiv=null;
-Promise.all([cargar('noam','modelos/noam.glb'),cargar('daniel','modelos/daniel.glb'),cargar('alebrije','modelos/alebrije.glb')]).then(function(gs){
-  noamPiv=colocar(gs[0],1.68); noamPiv.position.set(4.15,CUBIERTA,-0.88); noamPiv.rotation.y=-1.25; barca.add(noamPiv); /* de cara a los pasajeros y fuera del eje del piano: es el guía y les habla */
-  /* Daniel sentado ante el piano, de espaldas al pasaje como todo pianista, con el teclado hacia él */
-  danielPiv=colocar(gs[1],1.62); danielPiv.position.set(2.28,CUBIERTA-0.24,0.20); danielPiv.rotation.y=Math.PI/2; barca.add(danielPiv);
-  alebrijePiv=colocar(gs[2],1.15); alebrijePiv.visible=false; E.add(alebrijePiv); /* el alebrije NO aparece en la escena 1 (canon: sale en la 5) */
-  document.getElementById('relleno').style.width='100%'; document.getElementById('pct').textContent='100 %';
-  setTimeout(function(){document.getElementById('carga').remove(); empezar();},250);
-}).catch(function(e){document.getElementById('pct').textContent='Error de carga: '+e; window.__errores.push('carga: '+e);});
-
-/* ---------- Flujo de la escena 1 (textos del GUION-INTERACTIVO, con voces Azure) ---------- */
+/* ---------- Textos EXACTOS del guion (escena 1) ---------- */
 var DIALOGOS=[
  {n:'NOAM',t:'¡Bienvenidos a bordo! Soy Noam, vuestro guía, y él es mi hermano Daniel, al piano. Íbamos a dar un paseo tranquilo por el Lago de Chapala, pero… ¡mirad lo que hemos encontrado atado al faro!',voz:'audio/voz-e1-noam-1.mp3'},
  {n:'DANIEL',t:'¡Hola a todos! Escuchad… así suena la canción del lago cuando todo va bien.',voz:'audio/voz-e1-daniel-1.mp3',piano:true}
@@ -418,59 +118,12 @@ var DIALOGOS_NOTA=[
  {n:'NOAM',t:'«Tengo a vuestra mamá Dulcinea en la Cueva de la Piedra Barrenada. Si queréis que la libere, traedme tres prendas mágicas del lago». ¡Firmado: el Alebrije! ¡Tenemos una misión! ¿Nos ayudáis a rescatarla?',voz:'audio/voz-e1-noam-2.mp3'},
  {n:'DANIEL',t:'¡Subid todos! ¡Si tocamos juntos, ese alebrije no tendrá ninguna oportunidad! ¡Zarpamos!',voz:'audio/voz-e1-daniel-2.mp3',piano:true}
 ];
-var serieDlg=DIALOGOS, trasNota=false, hablante='NOAM';
-var estado='carga', iDlg=0, tVuelo=0, tNav=0, durNav=16;
-var elDlg=document.getElementById('dialogo'), elNom=elDlg.querySelector('.nombre'), elTxt=elDlg.querySelector('.texto');
-var elPista=document.getElementById('pista'), elZarpar=document.getElementById('zarpar');
-function acordePiano(){ [0,1,2,3].forEach(function(n,k){ setTimeout(function(){ notaPiano(n); },k*95); }); }
-function mostrarDlg(){ var d=serieDlg[iDlg]; hablante=d.n; elNom.textContent=d.n; elTxt.textContent=d.t; elDlg.classList.remove('oculto'); estado='dialogo'; sonarVoz(d.voz); if(d.piano) acordePiano(); window.__estado=estado; }
-function empezar(){ setTimeout(function(){ if(estado==='carga'||estado==='dialogo'){ iDlg=0; mostrarDlg(); } },1400);
-  var salto=Q.get('estado'); if(salto) irA(salto);}
-function irA(s){
-  if(s==='dialogo'){serieDlg=DIALOGOS; trasNota=false; iDlg=0; mostrarDlg(); if(alebrijePiv) alebrijePiv.visible=false;}
-  else if(s==='pergamino'){estado='pergamino'; pergamino.visible=true; elPista.classList.remove('oculto'); if(alebrijePiv) alebrijePiv.visible=false;}
-  else if(s==='zarpar'){estado='listo'; elZarpar.classList.remove('oculto'); if(alebrijePiv) alebrijePiv.visible=false;}
-  else if(s==='navegando'){estado='navegando'; tNav=durNav*.45; if(alebrijePiv) alebrijePiv.visible=false;}
-  else if(s==='final'){estado='navegando'; tNav=durNav; if(alebrijePiv) alebrijePiv.visible=false;}
-  else if(s==='e2dialogo'){atracar(); dlg2Fin=false; iDlg2=0; mostrarDlg2();}
-  else if(s==='e2juego'){atracar(); iniciarJuego();}
-  else if(s==='e2victoria'){atracar(); elTeclas.classList.remove('oculto'); victoriaE2();}
-  window.__estado=estado;
-}
-elDlg.addEventListener('click',function(){
-  if(estado==='e2dialogo'){ avanzarDlg2(); return; }
-  if(estado!=='dialogo')return;
-  iniciarAmbiente();
-  iDlg++;
-  if(iDlg<serieDlg.length){ var d=serieDlg[iDlg]; hablante=d.n; elNom.textContent=d.n; elTxt.textContent=d.t; sonarVoz(d.voz); if(d.piano) acordePiano(); }
-  else{ elDlg.classList.add('oculto'); sonarVoz(null);
-    if(!trasNota){ estado='pergamino'; pergamino.visible=true; elPista.classList.remove('oculto'); }
-    else{ estado='listo'; elZarpar.classList.remove('oculto'); }
-  }
-  window.__estado=estado;
-});
-var ray=new THREE.Raycaster(), puntero=new THREE.Vector2();
-addEventListener('pointerdown',function(ev){
-  if(estado!=='pergamino')return;
-  if(ev.target!==R.domElement)return;
-  puntero.x=(ev.clientX/innerWidth)*2-1; puntero.y=-(ev.clientY/innerHeight)*2+1;
-  ray.setFromCamera(puntero,cam);
-  if(ray.intersectObject(pergamino,true).length){abrirNota();}
-});
-function abrirNota(){estado='nota'; elPista.classList.add('oculto'); document.getElementById('nota').classList.remove('oculto'); window.__estado=estado;}
-document.getElementById('cerrarNota').addEventListener('click',function(){
-  document.getElementById('nota').classList.add('oculto'); pergamino.visible=false;
-  trasNota=true; serieDlg=DIALOGOS_NOTA; iDlg=0; mostrarDlg();
-});
-elZarpar.addEventListener('click',function(){elZarpar.classList.add('oculto'); sonarVoz(null); iniciarAmbiente(); estado='navegando'; tNav=0; window.__estado=estado;});
-window.__abrirNota=abrirNota;
 
-/* ---------- ESCENA 2: voces, piano del juego y flujo ---------- */
+/* ---------- Audio (copiado tal cual del build 47bcd86a) ---------- */
 var vozEl=new Audio(); vozEl.preload='auto';
 function sonarVoz(src){ try{ vozEl.pause(); if(src){ vozEl.src=src; var p=vozEl.play(); if(p&&p.catch)p.catch(function(){}); } }catch(e){} }
 var AC=null;
 function ctxAudio(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC){ AC._master=AC.createGain(); AC._master.gain.value=silencio?0:1; AC._master.connect(AC.destination); } }catch(e){} } if(AC&&AC.state==='suspended')AC.resume(); return AC; }
-/* ambiente de agua generado por WebAudio (ruido marrón filtrado con oleaje lento) */
 var silencio=false, ambIniciado=false, ambGain=null;
 function iniciarAmbiente(){
   if(ambIniciado) return; var ac=ctxAudio(); if(!ac) return; ambIniciado=true;
@@ -500,174 +153,165 @@ function notaPiano(i){
     o.connect(g); g.connect(ac._master||ac.destination); o.start(t0); o.stop(t0+1.2);
   });
 }
-function brilloPrenda(){ [0,1,2,3,2].forEach(function(n,k){ setTimeout(function(){ notaPiano(n); },k*110); }); }
+function acordePiano(){ [0,1,2,3].forEach(function(n,k){ setTimeout(function(){ notaPiano(n); },k*95); }); }
 
-var DIALOGOS2=[
- {n:'NOAM',t:'¡Atención, tripulación! Hemos llegado a la famosa Isla de los Alacranes. No os asustéis, estos pequeños guardianes son muy tímidos… pero tienen la primera prenda que pide el alebrije.',voz:'audio/voz-e2-noam-1.mp3'},
- {n:'DANIEL',t:'¡Fijaos en cómo mueven las pinzas cuando suena el piano! Si seguimos su ritmo, seguro que nos la dan. ¡Preparados para tocar conmigo!',voz:'audio/voz-e2-daniel-1.mp3'}
-];
-var DLG2FIN=[{n:'NOAM',t:'¡Lo conseguimos! ¡Primera prenda a salvo! ¡Rumbo a la siguiente isla!',voz:'audio/voz-e2-noam-2.mp3'}];
-var iDlg2=0, dlg2Fin=false;
-function mostrarDlg2(){ var d=(dlg2Fin?DLG2FIN:DIALOGOS2)[iDlg2]; elNom.textContent=d.n; elTxt.textContent=d.t; elDlg.classList.remove('oculto'); estado='e2dialogo'; sonarVoz(d.voz); window.__estado=estado; }
-function avanzarDlg2(){
-  var arr=dlg2Fin?DLG2FIN:DIALOGOS2; iDlg2++;
-  if(iDlg2<arr.length){ var d=arr[iDlg2]; elNom.textContent=d.n; elTxt.textContent=d.t; sonarVoz(d.voz); }
-  else{ elDlg.classList.add('oculto'); sonarVoz(null);
-    if(dlg2Fin){ estado='e2final'; document.getElementById('final2').classList.remove('oculto'); }
-    else iniciarJuego();
-  }
-  window.__estado=estado;
+/* ---------- Elementos y estado ---------- */
+var elFondo=document.getElementById('fondo'), elAguaTrack=document.getElementById('aguaTrack'),
+    elAguaWrap=document.getElementById('aguaWrap'), elDest=document.getElementById('destellos'),
+    elFaro=document.getElementById('faro'), elBarca=document.getElementById('barca'),
+    elPerg=document.getElementById('pergamino'),
+    elDanielW=document.getElementById('danielWrap'), elNoamW=document.getElementById('noamWrap'),
+    elDaniel=document.getElementById('daniel'), elNoam=document.getElementById('noam'),
+    elNotas=document.getElementById('notas');
+var elDlg=document.getElementById('dialogo'), elNom=elDlg.querySelector('.nombre'), elTxt=elDlg.querySelector('.texto');
+var elPista=document.getElementById('pista'), elZarpar=document.getElementById('zarpar');
+var estado='carga', serieDlg=DIALOGOS, trasNota=false, iDlg=0, hablante='';
+var tNav=0, DUR_NAV=9, navP=0, pushIn=0, tDlgInicio=0, tPianoHasta=0;
+function setEstado(s){ estado=s; window.__estado=s; }
+window.__estado=estado;
+
+/* ---------- Flujo de la escena 1 ---------- */
+function destacar(){
+  elNoam.className = hablante==='NOAM' ? 'brilla' : (hablante==='DANIEL' ? 'apagado' : '');
+  elDaniel.className = hablante==='DANIEL' ? 'brilla' : (hablante==='NOAM' ? 'apagado' : '');
 }
-
-var CAM_E2_POS=new THREE.Vector3(56.5,8.5,-18.5), CAM_E2_MIRA=new THREE.Vector3(70,1.0,-31.5);
-var tNav2=0, durNav2=6;
-var ruta2=new THREE.CatmullRomCurve3([new THREE.Vector3(64,0,-28),new THREE.Vector3(64.6,0,-28.8),new THREE.Vector3(63.8,0,-29.6)]);
-function prepararE2(){ isla.visible=false; isla2.visible=true; if(alebrijePiv)alebrijePiv.visible=false; pergamino.visible=false; elPista.classList.add('oculto'); }
-function atracar(){ prepararE2(); barca.position.set(63.8,0,-29.6); barca.rotation.set(0,0.12,0); }
-document.getElementById('seguirE2').addEventListener('click',function(){
-  document.getElementById('final').classList.add('oculto');
-  prepararE2(); tNav2=0; estado='e2nav'; window.__estado=estado;
-});
-
-/* ---------- Minijuego 1 · El Coro de la Isla ---------- */
-var elTeclas=document.getElementById('teclas'), elRonda=document.getElementById('ronda');
-var teclasEls=[].slice.call(elTeclas.querySelectorAll('.tecla'));
-var ronda=0, secActual=[], pasoJugador=0, demoToken=0;
-var LARGOS=[3,4,5];
-function textoRonda(txt){ elRonda.textContent=txt; elRonda.classList.remove('oculto'); }
-function iluminarTecla(i,ms){ var el=teclasEls[i]; el.classList.add('activa'); setTimeout(function(){ el.classList.remove('activa'); },ms||420); }
-function nuevaSecuencia(){ var L=LARGOS[ronda]; secActual=[]; var prev=-1; for(var k=0;k<L;k++){ var n; do{ n=Math.floor(Math.random()*4); }while(n===prev); secActual.push(n); prev=n; } }
-function iniciarJuego(){ ronda=0; document.getElementById('final2').classList.add('oculto'); elTeclas.classList.remove('oculto'); jugarRonda(); }
-function jugarRonda(){ nuevaSecuencia(); pasoJugador=0; demoSecuencia(false); }
-function demoSecuencia(repetir){
-  estado='e2demo'; window.__estado=estado;
-  textoRonda('🎹 Ronda '+(ronda+1)+' de 3 · '+(repetir?'Escucha otra vez la secuencia…':'Escucha la secuencia de Daniel'));
-  var tk=++demoToken;
-  secActual.forEach(function(n,k){ setTimeout(function(){ if(tk!==demoToken)return; iluminarTecla(n,480); notaPiano(n); },700+k*780); });
-  setTimeout(function(){ if(tk!==demoToken)return; estado='e2turno'; window.__estado=estado; pasoJugador=0; textoRonda('🎹 Ronda '+(ronda+1)+' de 3 · ¡Tu turno! Repite la secuencia'); },700+secActual.length*780+250);
-}
-function pulsarTecla(i){
-  iluminarTecla(i,300); notaPiano(i);
-  if(estado!=='e2turno')return;
-  if(i===secActual[pasoJugador]){
-    pasoJugador++;
-    if(pasoJugador>=secActual.length){
-      ronda++;
-      if(ronda>=3){ victoriaE2(); }
-      else{ textoRonda('✨ ¡Muy bien! Una ronda más…'); estado='e2entre'; window.__estado=estado; setTimeout(jugarRonda,1150); }
-    }
-  }else{
-    textoRonda('🙂 Casi… Daniel sonríe y repite la secuencia');
-    estado='e2entre'; window.__estado=estado;
-    setTimeout(function(){ demoSecuencia(true); },1050);
+function notasDesdePiano(){
+  var sim=['♪','♫','♪','♩','♫'];
+  for(var k=0;k<5;k++){
+    (function(k){
+      setTimeout(function(){
+        var s=document.createElement('span'); s.className='notaMus'; s.textContent=sim[k%sim.length];
+        s.style.left=(34+Math.random()*10)+'%'; s.style.top=(46+Math.random()*5)+'%';
+        s.style.fontSize=(20+Math.random()*16)+'px';
+        s.addEventListener('animationend',function(){ s.remove(); });
+        elNotas.appendChild(s);
+      },k*210);
+    })(k);
   }
 }
-teclasEls.forEach(function(el){ el.addEventListener('click',function(){ pulsarTecla(+el.getAttribute('data-n')); }); });
-addEventListener('keydown',function(ev){ if(estado==='e2turno'){ var k={'1':0,'2':1,'3':2,'4':3}[ev.key]; if(k!=null)pulsarTecla(k); } });
-
-var tCeleb=0, faseCeleb='', prendaDestino=null;
-function victoriaE2(){
-  demoToken++;
-  prendaDestino=prendaBase.clone().lerp(cam.position,.8); prendaDestino.y+=.3;
-  estado='e2celebracion'; faseCeleb='vuelo'; tCeleb=0; window.__estado=estado;
-  textoRonda('🎉 ¡El coro de la isla canta! Los guardianes entregan el Colgante de Ámbar');
+function mostrarDlg(){
+  var d=serieDlg[iDlg]; hablante=d.n;
+  elNom.textContent=d.n; elTxt.textContent=d.t;
+  elDlg.classList.remove('oculto'); destacar();
+  setEstado('dialogo'); tDlgInicio=performance.now();
+  sonarVoz(d.voz);
+  if(d.piano){ acordePiano(); notasDesdePiano(); tPianoHasta=performance.now()+1700; }
 }
-document.getElementById('otraE2').addEventListener('click',function(){
-  document.getElementById('final2').classList.add('oculto');
-  prenda.visible=true; prenda.position.copy(prendaBase); prenda.scale.setScalar(PRENDA_ESC);
-  document.getElementById('hueco1').classList.remove('ganada');
-  iniciarJuego();
+function irA(s){
+  elDlg.classList.add('oculto'); elZarpar.classList.add('oculto'); elPista.classList.add('oculto');
+  document.getElementById('nota').classList.add('oculto');
+  elPerg.classList.remove('visible'); hablante=''; destacar();
+  if(s==='dialogo'){ serieDlg=DIALOGOS; trasNota=false; iDlg=0; mostrarDlg(); }
+  else if(s==='pergamino'){ setEstado('pergamino'); elPerg.classList.add('visible'); elPista.classList.remove('oculto'); }
+  else if(s==='nota'){ setEstado('nota'); elPerg.classList.add('visible'); document.getElementById('nota').classList.remove('oculto'); }
+  else if(s==='zarpar'){ setEstado('listo'); elZarpar.classList.remove('oculto'); }
+  else if(s==='navegando'){ setEstado('navegando'); tNav=0; }
+  else if(s==='final'){ navP=1; setEstado('final'); document.getElementById('final').classList.remove('oculto'); }
+}
+elDlg.addEventListener('click',function(){
+  if(estado!=='dialogo')return;
+  iniciarAmbiente();
+  iDlg++;
+  if(iDlg<serieDlg.length){ mostrarDlg(); }
+  else{ elDlg.classList.add('oculto'); sonarVoz(null); hablante=''; destacar();
+    if(!trasNota){ setEstado('pergamino'); elPerg.classList.add('visible'); elPista.classList.remove('oculto'); }
+    else{ setEstado('listo'); elZarpar.classList.remove('oculto'); }
+  }
 });
-window.__e2={irA:irA,secuencia:function(){return secActual.slice();},ronda:function(){return ronda;},pulsar:pulsarTecla,victoria:victoriaE2};
+function abrirNota(){
+  if(estado!=='pergamino')return;
+  setEstado('nota'); elPista.classList.add('oculto');
+  document.getElementById('nota').classList.remove('oculto');
+}
+elPerg.addEventListener('click',abrirNota);
+window.__abrirNota=abrirNota;
+document.getElementById('cerrarNota').addEventListener('click',function(){
+  document.getElementById('nota').classList.add('oculto'); elPerg.classList.remove('visible');
+  trasNota=true; serieDlg=DIALOGOS_NOTA; iDlg=0; mostrarDlg();
+});
+elZarpar.addEventListener('click',function(){
+  elZarpar.classList.add('oculto'); sonarVoz(null); iniciarAmbiente();
+  tNav=0; setEstado('navegando');
+});
 
-/* ---------- Animación ---------- */
-var reloj=new THREE.Clock();
-var miraSuave=new THREE.Vector3(4.3,1.95,-.5), frameAgua=0;
-var ruta=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(16,0,-4),new THREE.Vector3(36,0,-13),new THREE.Vector3(56,0,-24),new THREE.Vector3(64,0,-28)]);
-function bucle(){
-  if(window.__fotoFin) return;
+/* ---------- Carga real por imágenes ---------- */
+var SRCS=['arte25d/fondo-lejano.png','arte25d/agua.png','arte25d/faro-malecon.png','arte25d/marco-arriba.png','arte25d/marco-abajo.png','arte25d/noam.png','arte25d/pergamino.png','arte25d/flores-frente.png','arte25d/daniel-piano.png'];
+var cargadas=0, cargaLista=false;
+function progresoCarga(){
+  var p=Math.round(cargadas/SRCS.length*100);
+  document.getElementById('relleno').style.width=p+'%';
+  document.getElementById('pct').textContent=p+' %';
+  if(cargadas>=SRCS.length && !cargaLista){ cargaLista=true; setTimeout(empezar,250); }
+}
+SRCS.forEach(function(src){
+  var im=new Image();
+  im.onload=function(){ cargadas++; progresoCarga(); };
+  im.onerror=function(){ cargadas++; window.__errores.push('img: '+src); progresoCarga(); };
+  im.src=src;
+});
+setTimeout(function(){ if(!cargaLista){ cargaLista=true; window.__errores.push('carga: tiempo agotado'); empezar(); } },25000);
+function empezar(){
+  var c=document.getElementById('carga'); if(c) c.remove();
+  var salto=Q.get('estado');
+  if(salto) irA(salto); else { iDlg=0; serieDlg=DIALOGOS; mostrarDlg(); }
+}
+
+/* ---------- Destellos sobre el agua ---------- */
+var ctxD=elDest.getContext('2d'), estrellas=[];
+for(var ei=0;ei<80;ei++) estrellas.push({x:Math.random(),y:Math.random(),r:.7+Math.random()*1.7,f:Math.random()*6.28,v:.6+Math.random()*1.8,g:Math.random()<.3});
+function tamDest(){ elDest.width=elAguaWrap.clientWidth; elDest.height=elAguaWrap.clientHeight; }
+addEventListener('resize',tamDest); tamDest();
+
+/* ---------- Parallax con el puntero ---------- */
+var punX=0, punY=0, punTX=0, punTY=0;
+addEventListener('pointermove',function(ev){ punTX=(ev.clientX/innerWidth-.5)*2; punTY=(ev.clientY/innerHeight-.5)*2; });
+
+/* ---------- Bucle de animación 2.5D ---------- */
+var ultimo=performance.now(), aguaOff=0;
+function bucle(ahora){
   requestAnimationFrame(bucle);
-  var dt=Math.min(.05,reloj.getDelta()), t=reloj.elapsedTime;
-  /* mecido suave de la trajinera entera */
-  barca.rotation.z=Math.sin(t*0.9)*0.012; barca.rotation.x=Math.sin(t*0.7+1)*0.008;
-  if(estado!=='navegando') barca.position.y=Math.sin(t*0.9)*0.05;
-  /* alebrije: una vuelta alrededor del faro y se aleja */
-  if(alebrijePiv && estado==='vuelo'){
-    tVuelo+=dt; var p=tVuelo/8;
-    if(p<1){var a=p*Math.PI*2 - Math.PI/2; alebrijePiv.position.set(-7.5+Math.cos(a)*4.2, 8.2+Math.sin(t*2)*.3, -7.5+Math.sin(a)*4.2); alebrijePiv.rotation.y=-a;}
-    else{alebrijePiv.position.x+=dt*14; alebrijePiv.position.y+=dt*5; alebrijePiv.position.z-=dt*8; if(alebrijePiv.position.x>45) alebrijePiv.visible=false;}
-  }
-  if(pergamino.visible){halo.scale.setScalar(1+Math.sin(t*4)*.18); luzPerg.intensity=1+Math.sin(t*4)*.5; pergamino.rotation.y+=dt;}
-  /* ESCENA 2: atraque en el muelle de la isla */
-  if(estado==='e2nav'){
-    tNav2+=dt; var np2=Math.min(1,tNav2/durNav2);
-    var pos2=ruta2.getPoint(np2), tan2=ruta2.getTangent(np2);
-    barca.position.set(pos2.x,Math.sin(t*1.3)*0.05,pos2.z);
-    barca.rotation.y=-Math.atan2(tan2.z,tan2.x);
-    if(np2>=1){ dlg2Fin=false; iDlg2=0; mostrarDlg2(); }
-    window.__estado=estado;
-  }
-  /* ESCENA 2: vida de la isla (colgante en su roca, pinzas en la demo, baile de victoria) */
-  if(isla2.visible&&prenda&&prenda.visible&&estado!=='e2celebracion'){
-    prenda.rotation.y+=dt*1.2; prenda.position.y=prendaBase.y+Math.sin(t*2)*.07;
-  }
-  if(estado==='e2demo'){ alacranes.forEach(function(a){ a.pinzas.forEach(function(p,ix){ p.rotation.y=Math.sin(t*11+a.fase+ix*1.7)*.45; }); }); }
-  if(estado==='e2celebracion'){
-    tCeleb+=dt;
-    if(faseCeleb==='vuelo'){
-      var pv=Math.min(1,tCeleb/1.6);
-      prenda.position.lerpVectors(prendaBase,prendaDestino,pv*pv*(3-2*pv));
-      prenda.scale.setScalar(PRENDA_ESC*(1-.45*pv)); prenda.rotation.y+=dt*6;
-      if(pv>=1){ prenda.visible=false; document.getElementById('hueco1').classList.add('ganada'); brilloPrenda(); faseCeleb='baile'; tCeleb=0; }
-    }else if(faseCeleb==='baile'){
-      pelicanos.forEach(function(p){ p.g.position.y=p.y+Math.abs(Math.sin(t*7+p.fase))*.2; p.g.rotation.z=Math.sin(t*7+p.fase)*.16; });
-      alacranes.forEach(function(a){ if(a.y0==null)a.y0=a.g.position.y; a.g.position.y=a.y0+Math.abs(Math.sin(t*8+a.fase))*.06; a.pinzas.forEach(function(p,ix){ p.rotation.y=Math.sin(t*13+a.fase+ix)*.5; }); });
-      if(tCeleb>2.3){ pelicanos.forEach(function(p){ p.g.position.y=p.y; p.g.rotation.z=0; }); elTeclas.classList.add('oculto'); elRonda.classList.add('oculto'); faseCeleb=''; dlg2Fin=true; iDlg2=0; mostrarDlg2(); }
-    }
-  }
-  /* navegación hacia la isla (la cámara la lleva el bloque A BORDO de abajo) */
+  var dt=Math.min(.05,(ahora-ultimo)/1000); ultimo=ahora;
+  var t=ahora/1000;
+  punX+=(punTX-punX)*.04; punY+=(punTY-punY)*.04;
+  /* navegación: progreso y easing */
   if(estado==='navegando'){
-    tNav+=dt; var np=Math.min(1,tNav/durNav);
-    var pos=ruta.getPoint(np), tan=ruta.getTangent(np);
-    barca.position.set(pos.x,Math.sin(t*1.3)*0.05,pos.z);
-    barca.rotation.y=-Math.atan2(tan.z,tan.x);
-    if(np>=1){estado='final'; document.getElementById('final').classList.remove('oculto');}
-    window.__estado=estado; window.__nav=np;
+    tNav+=dt; var p=Math.min(1,tNav/DUR_NAV); navP=p*p*(3-2*p);
+    if(p>=1){ setEstado('final'); document.getElementById('final').classList.remove('oculto'); }
   }
-  /* ---------- CÁMARA A BORDO: el jugador es un pasajero sentado en la trajinera ---------- */
-  if(estado!=='carga'){
-    var cPos=null, cMira=null, kCam=.07;
-    if(estado==='dialogo'){
-      cPos=barca.localToWorld(new THREE.Vector3(-2.15,2.06,.55));
-      cMira=barca.localToWorld(hablante==='DANIEL'?new THREE.Vector3(2.35,1.95,.35):new THREE.Vector3(4.3,1.95,-.5));
-    } else if(estado==='pergamino'||estado==='nota'){
-      cPos=barca.localToWorld(new THREE.Vector3(-2.15,2.06,.55));
-      cMira=new THREE.Vector3(13.6,2.7,-7.8);
-    } else if(estado==='listo'){
-      cPos=barca.localToWorld(new THREE.Vector3(-2.15,2.06,.55));
-      cMira=barca.localToWorld(new THREE.Vector3(18,1.3,-3));
-    } else if(estado==='navegando'||estado==='final'||estado==='e2nav'){
-      cPos=barca.localToWorld(new THREE.Vector3(-2.3,2.06,.4));
-      cMira=new THREE.Vector3(78,2.6,-33.5); kCam=.1;
-    } else if(estado==='e2dialogo'||estado==='e2demo'||estado==='e2turno'||estado==='e2entre'||estado==='e2celebracion'||estado==='e2final'){
-      cPos=barca.localToWorld(new THREE.Vector3(-2.5,2.1,.5));
-      cMira=new THREE.Vector3(72.5,1.9,-32.2);
+  if(estado==='dialogo'||estado==='pergamino'||estado==='nota'||estado==='listo') pushIn=Math.min(1,pushIn+dt/24);
+  var ampNav = estado==='navegando' ? 1.7 : 1;
+  /* fondo: ventana segura (empieza en el 17 % y solo se desplaza a la izquierda) + push-in */
+  var deriva=Math.sin(t*.05)*.8;
+  elFondo.style.transform='translateX('+(-(17+deriva+navP*13))+'%) scale('+(1+.04*pushIn)+') translate('+(punX*-4)+'px,'+(punY*-2)+'px)';
+  /* agua: deriva horizontal en bucle, más rápida navegando */
+  var mitad=elAguaWrap.clientWidth;
+  aguaOff=(aguaOff+dt*(estado==='navegando'?55:10))%(mitad||1);
+  elAguaTrack.style.transform='translateX('+(-aguaOff)+'px)';
+  /* destellos */
+  if(elDest.width){
+    ctxD.clearRect(0,0,elDest.width,elDest.height);
+    for(var i=0;i<estrellas.length;i++){ var e=estrellas[i];
+      var a=.18+.72*Math.abs(Math.sin(t*e.v+e.f));
+      ctxD.beginPath(); ctxD.arc(e.x*elDest.width,e.y*elDest.height,e.r,0,7);
+      ctxD.fillStyle=e.g?('rgba(255,215,120,'+a+')'):('rgba(255,255,255,'+a+')'); ctxD.fill();
     }
-    if(cPos&&cMira){ cam.position.lerp(cPos,.09); miraSuave.lerp(cMira,kCam); cam.lookAt(miraSuave); }
   }
-  /* ---------- Agua viva: oleaje por vértices y pétalos a la deriva ---------- */
-  frameAgua++;
-  var wp=aguaGeo.attributes.position;
-  for(var wi2=0;wi2<wp.count;wi2++){var bx=aguaBase[wi2*3],bz=aguaBase[wi2*3+2];
-    wp.array[wi2*3+1]=Math.sin(bx*.30+t*1.15)*.055+Math.cos(bz*.26+t*.85)*.055+Math.sin((bx+bz)*.105+t*.5)*.045;}
-  wp.needsUpdate=true; if(frameAgua%2===0) aguaGeo.computeVertexNormals();
-  AGUA_TEX.offset.set(t*.0045,t*.0028);
-  for(var pi5=0;pi5<petalos.length;pi5++){var pt5=petalos[pi5];pt5.x+=pt5.v*dt;if(pt5.x>95)pt5.x=-95;pt5.m.position.x=pt5.x;pt5.m.position.y=.05+Math.sin(t*1.4+pt5.f)*.03;}
-  R.render(E,cam);
-  if(FOTO && estado!=='carga'){ framesFoto++; var objetivo=(estado==='vuelo'?110:50); if(framesFoto>=objetivo){ window.__fotoFin=true; document.title='FOTO-LISTA'; } }
+  /* faro: parallax menor; navegando se aleja (izquierda, baja, escala 0,55) */
+  elFaro.style.transform='translate('+(punX*5 - navP*innerWidth*.34)+'px,'+(punY*3 + navP*innerHeight*.05)+'px) scale('+(1-.45*navP)+')';
+  /* barca: balanceo con senos desfasados + parallax mayor */
+  var bobY=Math.sin(t*.9)*.5*ampNav, bobR=Math.sin(t*.63)*.35*ampNav;
+  elBarca.style.transform='translate('+(punX*12)+'px,'+(bobY+punY*5)+'vh) rotate('+bobR+'deg)';
+  /* hablante destacado: escala del que habla */
+  var escN = hablante==='NOAM'?1.03:1, escD = hablante==='DANIEL'?1.03:1;
+  /* Noam en reposo: balanceo de saludo las primeras 2 s de su primera línea */
+  var saludo=0;
+  if(hablante==='NOAM' && !trasNota && iDlg===0 && (ahora-tDlgInicio)<2200) saludo=Math.sin((ahora-tDlgInicio)/1000*6)*1*(1-(ahora-tDlgInicio)/2200);
+  elNoamW.style.transform='scale('+escN+') rotate('+saludo+'deg)';
+  /* Daniel: balanceo rítmico breve mientras «toca» */
+  var ritmo = ahora<tPianoHasta ? Math.sin(t*10)*.012 : 0;
+  elDanielW.style.transform='scale('+escD+') translateY('+(ritmo*100)+'%) rotate('+(ritmo*57)+'deg)';
 }
-bucle();
-window.__chapala={get estado(){return estado;}};
+requestAnimationFrame(bucle);
 })();
 </script>
 </body></html>
