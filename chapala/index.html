@@ -6,30 +6,30 @@
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#79c7e3;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:#fff}
   #escena{position:fixed;inset:0;overflow:hidden;background:#79c7e3}
-  #fondo{position:absolute;top:0;left:0;height:100%;width:auto;z-index:1;will-change:transform;transform-origin:55% 45%}
-  #aguaWrap{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:2;overflow:hidden}
-  #aguaTrack{display:flex;width:200%;height:100%;will-change:transform}
+  #fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%;z-index:1;will-change:transform,object-position;transform-origin:55% 45%}
+  #aguaWrap{position:absolute;left:0;right:0;top:52%;height:20%;z-index:2;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent,black 25%,black 75%,transparent);mask-image:linear-gradient(to bottom,transparent,black 25%,black 75%,transparent)}
+  #aguaTrack{display:flex;width:200%;height:100%;will-change:transform;opacity:.55}
   #aguaTrack img{flex:0 0 50%;width:50%;height:100%;object-fit:cover;display:block}
   #destellos{position:absolute;inset:0;width:100%;height:100%}
-  #faro{--faroW:35.4vw;position:absolute;left:2%;width:var(--faroW);top:calc(55vh - 1.2015 * var(--faroW));z-index:3;will-change:transform;transform-origin:50% 80%}
-  #faroImg{width:100%;display:block}
-  #pergamino{position:absolute;left:36%;top:62%;width:30%;cursor:pointer;background:none;border:0;padding:0;opacity:0;visibility:hidden;transition:opacity .5s;z-index:5}
+  #faro{position:absolute;left:3.5%;height:94%;top:-13.5%;z-index:3;will-change:transform;transform-origin:50% 92%}
+  #faroImg{height:100%;width:auto;display:block}
+  #pergamino{position:absolute;left:55%;top:54%;width:34%;cursor:pointer;background:none;border:0;padding:0;opacity:0;visibility:hidden;transition:opacity .5s;z-index:5}
   #pergamino.visible{opacity:1;visibility:visible}
   #pergamino img{width:100%;display:block;animation:haloPerg 1.6s ease-in-out infinite}
   @keyframes haloPerg{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px rgba(255,200,40,.85)) drop-shadow(0 0 18px rgba(255,170,0,.5))}50%{transform:scale(1.08);filter:drop-shadow(0 0 14px rgba(255,215,80,1)) drop-shadow(0 0 30px rgba(255,180,0,.75))}}
   #barca{position:absolute;inset:0;z-index:4;pointer-events:none;will-change:transform;transform-origin:50% 85%}
-  #marcoAbajo{position:absolute;width:145%;left:-22.5%;bottom:0;display:block}
-  #danielWrap{--danW:36vw;position:absolute;left:12%;width:var(--danW);bottom:calc(21vh - .074 * var(--danW));transform-origin:50% 100%}
+  #marcoAbajo{position:absolute;width:100%;height:auto;left:0;bottom:0;display:block}
+  #danielWrap{--danW:33vw;position:absolute;left:12%;width:var(--danW);bottom:14vh;transform-origin:50% 100%}
   #danielWrap img{width:100%;display:block;transition:filter .4s}
-  #noamWrap{position:absolute;left:66%;width:33vh;bottom:10vh;transform-origin:50% 100%}
+  #noamWrap{position:absolute;left:59%;width:30vh;bottom:9.5vh;transform-origin:50% 100%}
   #noamWrap img{width:100%;display:block;transition:filter .4s}
   .sombra{position:absolute;left:10%;right:10%;height:7%;background:radial-gradient(ellipse at center,rgba(35,22,4,.40),rgba(35,22,4,0) 70%);border-radius:50%;pointer-events:none}
   #danielWrap .sombra{bottom:7%}
   #noamWrap .sombra{bottom:1%}
   img.brilla{filter:brightness(1.07) saturate(1.05)}
   img.apagado{filter:brightness(.92)}
-  #marcoArriba{position:absolute;width:100%;left:0;top:-3%;display:block}
-  #flores{position:absolute;width:118%;left:-9%;bottom:0;height:32%;object-fit:cover;object-position:50% 100%;display:block;filter:blur(2px);pointer-events:none}
+  #marcoArriba{position:absolute;width:100%;height:auto;left:0;top:0;display:block}
+  #flores{position:absolute;width:135%;left:-17.5%;bottom:0;height:16%;object-fit:cover;object-position:50% 100%;display:block;filter:blur(2px);pointer-events:none}
   #notas{position:absolute;inset:0;pointer-events:none;overflow:hidden}
   .notaMus{position:absolute;font-weight:900;color:#fff;text-shadow:0 0 8px rgba(255,150,180,.95),0 2px 4px rgba(120,0,60,.5);animation:notaFlota 1.9s ease-out forwards}
   @keyframes notaFlota{0%{opacity:0;transform:translateY(0) rotate(-6deg) scale(.7)}12%{opacity:1}100%{opacity:0;transform:translateY(-17vh) rotate(14deg) scale(1.25)}}
@@ -62,13 +62,13 @@
   #final h2{margin:0 0 8px;font-size:clamp(22px,5vw,30px)} #final p{opacity:.9;margin:0 0 16px}
   #pista{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:19;background:rgba(10,40,60,.55);padding:7px 14px;border-radius:99px;font-size:13.5px;font-weight:600}
   @media (orientation:portrait){
-    #faro{--faroW:46vw;top:calc(52vh - 1.2015 * var(--faroW));left:1%}
-    #danielWrap{--danW:52vw;left:1%;bottom:calc(30vh - .074 * var(--danW))}
-    #noamWrap{width:27vh;left:47%;bottom:16vh}
-    #marcoAbajo{width:230%;left:-65%}
-    #marcoArriba{width:150%;left:-25%;top:-6%}
-    #flores{width:100%;left:0}
-    #aguaWrap{height:50%}
+    #faro{height:82%;top:-11%;left:-6%}
+    #danielWrap{--danW:52vw;left:1%;bottom:14vh}
+    #noamWrap{width:27vh;left:50%;bottom:9.5vh}
+    #marcoAbajo{width:100%;left:0}
+    #marcoArriba{width:100%;left:0;top:0}
+    #flores{width:135%;left:-17.5%}
+    #aguaWrap{top:52%;height:20%}
   }
 </style></head><body>
 <div id="escena">
@@ -280,9 +280,11 @@ function bucle(ahora){
   }
   if(estado==='dialogo'||estado==='pergamino'||estado==='nota'||estado==='listo') pushIn=Math.min(1,pushIn+dt/24);
   var ampNav = estado==='navegando' ? 1.7 : 1;
-  /* fondo: ventana segura (empieza en el 17 % y solo se desplaza a la izquierda) + push-in */
+  /* fondo: object-position en la ventana segura (~74-81 %, el faro pintado del borde
+     izquierdo queda siempre fuera) + push-in; al navegar la vista se desplaza a la izquierda */
   var deriva=Math.sin(t*.05)*.8;
-  elFondo.style.transform='translateX('+(-(17+deriva+navP*13))+'%) scale('+(1+.04*pushIn)+') translate('+(punX*-4)+'px,'+(punY*-2)+'px)';
+  elFondo.style.objectPosition=(80+deriva-navP*6)+'% 50%';
+  elFondo.style.transform='scale('+(1.03+.04*pushIn)+') translate('+(punX*-4)+'px,'+(punY*-2)+'px)';
   /* agua: deriva horizontal en bucle, más rápida navegando */
   var mitad=elAguaWrap.clientWidth;
   aguaOff=(aguaOff+dt*(estado==='navegando'?55:10))%(mitad||1);
@@ -297,7 +299,7 @@ function bucle(ahora){
     }
   }
   /* faro: parallax menor; navegando se aleja (izquierda, baja, escala 0,55) */
-  elFaro.style.transform='translate('+(punX*5 - navP*innerWidth*.34)+'px,'+(punY*3 + navP*innerHeight*.05)+'px) scale('+(1-.45*navP)+')';
+  elFaro.style.transform='translate('+(punX*5 - navP*innerWidth*.34)+'px,'+(punY*3 + navP*innerHeight*.08)+'px) scale('+(1-.45*navP)+')';
   /* barca: balanceo con senos desfasados + parallax mayor */
   var bobY=Math.sin(t*.9)*.5*ampNav, bobR=Math.sin(t*.63)*.35*ampNav;
   elBarca.style.transform='translate('+(punX*12)+'px,'+(bobY+punY*5)+'vh) rotate('+bobR+'deg)';
