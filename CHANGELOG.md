@@ -1,5 +1,8 @@
 # MSGAME · historial de cambios
 
+## v53.99
+- MADMINE · carátula corregida como máster nueva (aprobada por Josep el 02-01-2027): el logo ONRIDE limpio recolocado sobre la máster elimina la mancha marrón que tapaba la «D»; resto de la ilustración intacto. Derivadas regeneradas desde la máster nueva (cuadrada 1024×1024, 4:5 1080×1350, 16:9 1280×720, 9:16 con bandas difuminadas y la variante -beta con su pegatina). Los carteles de packs/onride/carteles/ ya llevaban el logo limpio y no se tocan.
+
 ## v53.98
 - Caratulas de la home rehechas con la norma de Josep: una sola master vertical 2:3 (848x1264) por juego y el hueco de la estanteria ajustado a esa proporcion. Fuera la banda negra superior: el cartel ocupa la tarjeta entera y el logo MS y la pegatina de jugadores bajan a la fila inferior, alineados con el sello de edad. La marca BETA ya no va horneada sobre el cartel ni tapa el logo de ONRIDE: la dibuja la composicion en la fila inferior (o como cinta lateral fina si no cabe). Masters normalizadas a 2:3 sin estirar: EK CHUAH, MEVILAND y RUNAS adoptan su cartel completo; LA FORTUNA y ENCESTA extendidas por reflejo inferior, LA PARED y ENCESTA BASKET reencuadradas, ONRIDE LAB extendida; las variantes de PUNTERIA y PALOTERAPIA tienen por fin master 2:3 propia (el 9:16 queda como derivado de redes). Viveza corregida en la propia master de MEVI SKY, PLOP!, CRUZADAS y WILD WATERS, y derivados regenerados desde cada master nueva. Todo en beta, pendiente del OK de Josep.
 
