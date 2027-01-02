@@ -8,54 +8,34 @@
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overflow:hidden;background:#06222b;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#fff}
   /* Fondo ambiental fuera del escenario (rellena el retrato sin deformar la composición) */
-  #ambiente{position:fixed;inset:0;background:url('arte-v3/fondo-v3.jpg') center/cover no-repeat;filter:blur(26px) brightness(.55) saturate(1.1);transform:scale(1.15);z-index:0}
+  #ambiente{position:fixed;inset:0;background:url('arte-v4/marco-reposo.jpg') center/cover no-repeat;filter:blur(26px) brightness(.55) saturate(1.1);transform:scale(1.15);z-index:0}
   /* ---------- ESCENARIO 16:9 (la composición aprobada, íntegra en horizontal y en vertical) ---------- */
   #escenario{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.78vh);aspect-ratio:16/9;overflow:hidden;background:#0a2e3a;box-shadow:0 0 60px rgba(0,0,0,.55);z-index:1}
-  #fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
   /* mundo: todas las capas de la escena; durante el diálogo se reencuadra (empuje de cámara)
      para que los personajes queden por encima de la caja de diálogo */
   #mundo{position:absolute;inset:0;will-change:transform;transition:transform .7s ease;transform-origin:0% 50%}
   #escenario.reframe #mundo{transform:translateY(-25%) scale(1.26)}
+  /* ---------- ILUSTRACIÓN VIVA: marcos completos con fundido cruzado ----------
+     Cada estado de la escena es una ilustración ENTERA (fondo + trajinera + personajes).
+     Ningún personaje es una capa recortada: los cambios de pose son fundidos entre marcos. */
+  #marcos{position:absolute;inset:0;will-change:transform}
+  .marco{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;pointer-events:none}
+  .marco.activo{opacity:1}
   #destellos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   /* resplandores de los farolillos pintados en la placa */
   .farol{position:absolute;width:4.2%;aspect-ratio:1;border-radius:50%;pointer-events:none;
     background:radial-gradient(circle,rgba(255,196,92,.85) 0%,rgba(255,166,48,.34) 42%,rgba(255,166,48,0) 70%);
     mix-blend-mode:screen;animation:tembla 3s ease-in-out infinite}
   @keyframes tiembla{0%,100%{opacity:.55;transform:scale(1)}22%{opacity:.95;transform:scale(1.13)}41%{opacity:.62;transform:scale(.96)}63%{opacity:1;transform:scale(1.18)}82%{opacity:.7;transform:scale(1.04)}}
-  /* guirnalda de papel picado ondeando sobre la escena */
+  /* resplandor cálido sobre el personaje que habla (luz, no una capa de personaje) */
+  .resplandor{position:absolute;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s ease;mix-blend-mode:screen;
+    background:radial-gradient(circle,rgba(255,214,130,.38) 0%,rgba(255,180,80,.14) 45%,rgba(255,180,80,0) 70%)}
+  #luzNoam{left:29%;top:58%;width:27%;aspect-ratio:1}
+  #luzDaniel{left:50%;top:52%;width:30%;aspect-ratio:1}
+  /* guirnalda de papel picado ondeando sobre la escena (entorno) */
   #guirnalda{position:absolute;left:4%;top:-4.5%;width:92%;pointer-events:none;transform-origin:50% 0;animation:ondea 5.2s ease-in-out infinite;will-change:transform;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
   @keyframes ondea{0%,100%{transform:rotate(.55deg) skewX(-1.1deg)}50%{transform:rotate(-.55deg) skewX(1.1deg)}}
-  /* ---------- Personajes puppet 2D (capas articuladas del arte aprobado) ---------- */
-  .personaje{position:absolute;will-change:transform,filter}
-  .personaje img.capa{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .balanceo,.respira{position:absolute;inset:0;will-change:transform}
-  .respira{animation:respira 3.1s ease-in-out infinite;transform-origin:50% 100%}
-  @keyframes respira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.013)}}
-  .sombra{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,rgba(20,10,0,.38) 0%,rgba(20,10,0,0) 68%);pointer-events:none}
-  /* NOAM: lienzo 1024x1536 · grupo 12.6% x 35.6% / 78.5% */
-  #noam{left:35.6%;top:78.5%;width:12.6%;aspect-ratio:1024/1536;z-index:6}
-  #noamCabeza{position:absolute;inset:0;transform-origin:47.07% 32.42%;animation:cabeceo 4.3s ease-in-out infinite alternate;will-change:transform}
-  @keyframes cabeceo{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg) translateY(.35%)}}
-  #noam.hablando #noamCabeza{animation:enfasis 1.05s ease-in-out infinite alternate}
-  @keyframes enfasis{from{transform:rotate(-2.6deg) translateY(0)}to{transform:rotate(2.6deg) translateY(-.8%)}}
-  #noamBrazo{position:absolute;inset:0;transform-origin:27.15% 33.98%;animation:brazoReposo 3.4s ease-in-out infinite alternate;will-change:transform}
-  @keyframes brazoReposo{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
-  #noam.saluda #noamBrazo{animation:saluda .88s ease-in-out infinite}
-  @keyframes saluda{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(14deg)}}
-  #noamCerrada{opacity:0}
-  /* DANIEL: lienzo 1536x1024 · grupo 21% x 55.4% / 75.5% */
-  #daniel{left:55.4%;top:75.5%;width:21%;aspect-ratio:1536/1024;z-index:5}
-  #daniel .respira{animation-duration:1.36s;animation-name:balanceoTorso}
-  @keyframes balanceoTorso{0%,100%{transform:rotate(-.55deg)}50%{transform:rotate(.55deg)}}
-  #danielCabeza{position:absolute;inset:0;transform-origin:33.98% 39.84%;will-change:transform}
-  #danielBrazos{position:absolute;inset:0;transform-origin:34.38% 49.02%;will-change:transform}
-  #daniel.tocando #danielBrazos{animation:tocarTeclas .34s ease-in-out infinite alternate}
-  @keyframes tocarTeclas{from{transform:rotate(-2.4deg) translate(-.45%,.5%)}to{transform:rotate(2.1deg) translate(.45%,-.3%)}}
-  #daniel.tocando #danielCabeza{animation:bobCabeza .68s ease-in-out infinite alternate}
-  @keyframes bobCabeza{from{transform:rotate(-1.25deg) translateY(0)}to{transform:rotate(1.25deg) translateY(.8%)}}
-  .brilla{filter:brightness(1.07) saturate(1.05)}
-  .apagado{filter:brightness(.84) saturate(.92)}
-  /* notas musicales flotantes */
+  /* notas musicales flotantes (entorno) */
   #notas{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:7}
   .notaMus{position:absolute;color:#ffe9a8;text-shadow:0 1px 6px rgba(120,60,0,.55);animation:subeNota 2.4s ease-out forwards;font-weight:700}
   @keyframes subeNota{0%{opacity:0;transform:translateY(6px) rotate(-6deg) scale(.8)}14%{opacity:1}100%{opacity:0;transform:translateY(-64px) rotate(9deg) scale(1.12)}}
@@ -115,38 +95,19 @@
 
 <div id="escenario">
  <div id="mundo">
-  <img id="fondo" src="arte-v3/fondo-v3.jpg" alt="">
+  <div id="marcos">
+   <img class="marco" id="marco-saludo" src="arte-v4/marco-saludo.jpg" alt="">
+   <img class="marco" id="marco-reposo" src="arte-v4/marco-reposo.jpg" alt="">
+   <img class="marco" id="marco-piano" src="arte-v4/marco-piano.jpg" alt="">
+  </div>
   <canvas id="destellos"></canvas>
   <div class="farol" style="left:46.6%;top:76.6%"></div>
   <div class="farol" style="left:55.9%;top:75.7%;animation-duration:3.7s"></div>
   <div class="farol" style="left:66.9%;top:77.8%;animation-duration:2.4s"></div>
   <div class="farol" style="left:39.9%;top:76.9%;animation-duration:4.3s"></div>
-  <img id="guirnalda" src="arte-v3/guirnalda.webp" alt="">
-
-  <div class="sombra" style="left:56.5%;top:95.2%;width:19%;height:4.6%;z-index:4"></div>
-  <div id="daniel" class="personaje">
-    <div class="balanceo">
-      <div class="respira">
-        <img class="capa" src="arte-v3/daniel-cuerpo.png" alt="">
-        <div id="danielCabeza"><img class="capa" src="arte-v3/daniel-cabeza.png" alt=""></div>
-        <div id="danielBrazos"><img class="capa" src="arte-v3/daniel-brazos.png" alt=""></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sombra" style="left:37.2%;top:97.4%;width:9.5%;height:3.2%;z-index:5"></div>
-  <div id="noam" class="personaje">
-    <div class="balanceo">
-      <div class="respira">
-        <img class="capa" src="arte-v3/noam-cuerpo.png" alt="">
-        <div id="noamCabeza">
-          <img class="capa" src="arte-v3/noam-cabeza.png" alt="">
-          <img class="capa" id="noamCerrada" src="arte-v3/noam-cabeza-cerrada.png" alt="">
-        </div>
-        <div id="noamBrazo"><img class="capa" src="arte-v3/noam-brazo.png" alt=""></div>
-      </div>
-    </div>
-  </div>
+  <div class="resplandor" id="luzNoam"></div>
+  <div class="resplandor" id="luzDaniel"></div>
+  <img id="guirnalda" src="arte-v4/guirnalda.webp" alt="">
 
   <div id="notas"></div>
   <button id="pergamino" aria-label="Pergamino junto al faro"><span class="halo"></span></button>
@@ -223,11 +184,10 @@ function notaPiano(i){
 function acordePiano(){ [0,1,2,3].forEach(function(n,k){ setTimeout(function(){ notaPiano(n); },k*95); }); }
 
 /* ---------- Elementos y estado ---------- */
-var elEsc=document.getElementById('escenario'), elFondo=document.getElementById('fondo'),
+var elEsc=document.getElementById('escenario'), elMarcos=document.getElementById('marcos'),
     elDest=document.getElementById('destellos'), elPerg=document.getElementById('pergamino'),
-    elNoam=document.getElementById('noam'), elDaniel=document.getElementById('daniel'),
-    elNoamBal=elNoam.querySelector('.balanceo'), elDanielBal=elDaniel.querySelector('.balanceo'),
-    elNotas=document.getElementById('notas');
+    elNotas=document.getElementById('notas'),
+    elLuzN=document.getElementById('luzNoam'), elLuzD=document.getElementById('luzDaniel');
 var elDlg=document.getElementById('dialogo'), elNom=elDlg.querySelector('.nombre'), elTxt=elDlg.querySelector('.texto');
 var elPista=document.getElementById('pista'), elZarpar=document.getElementById('zarpar');
 var estado='carga', serieDlg=DIALOGOS, trasNota=false, iDlg=0, hablante='';
@@ -235,22 +195,28 @@ var tNav=0, DUR_NAV=6.5, navP=0, tDlgInicio=0;
 function setEstado(s){ estado=s; window.__estado=s; }
 window.__estado=estado;
 
-/* ---------- Animación de personajes según el flujo ---------- */
-var saludoHasta=0, parpTimer=null;
-function programarParpadeo(){
-  clearTimeout(parpTimer);
-  parpTimer=setTimeout(function(){
-    var c=document.getElementById('noamCerrada'); if(!c) return;
-    c.style.opacity='1';
-    setTimeout(function(){ c.style.opacity='0'; programarParpadeo(); },130);
-  }, 2400+Math.random()*2200);
+/* ---------- Marcos completos (ilustración viva) ----------
+   saludo = la composición v3 aprobada tal cual (Noam saluda, Daniel al piano)
+   reposo = Noam con el brazo bajado, Daniel con las manos en el regazo
+   piano  = Noam en reposo, Daniel tocando el piano DENTRO de la barca      */
+var MARCOS={saludo:document.getElementById('marco-saludo'),
+            reposo:document.getElementById('marco-reposo'),
+            piano:document.getElementById('marco-piano')};
+var marcoActual='';
+function irMarco(nombre){
+  if(!MARCOS[nombre] || nombre===marcoActual) return;
+  for(var k in MARCOS) MARCOS[k].classList.toggle('activo', k===nombre);
+  marcoActual=nombre; window.__marco=nombre;
+}
+window.__irMarco=irMarco;
+function marcoDeDlg(d){
+  if(d.piano) return 'piano';
+  if(d.n==='NOAM') return trasNota ? 'reposo' : 'saludo';
+  return 'reposo';
 }
 function destacar(){
-  elNoam.classList.toggle('brilla', hablante==='NOAM');
-  elNoam.classList.toggle('apagado', hablante==='DANIEL');
-  elNoam.classList.toggle('hablando', hablante==='NOAM');
-  elDaniel.classList.toggle('brilla', hablante==='DANIEL');
-  elDaniel.classList.toggle('apagado', hablante==='NOAM');
+  elLuzN.style.opacity = hablante==='NOAM' ? '1' : '0';
+  elLuzD.style.opacity = hablante==='DANIEL' ? '1' : '0';
 }
 function notasDesdePiano(){
   var sim=['♪','♫','♪','♩','♫'];
@@ -258,7 +224,7 @@ function notasDesdePiano(){
     (function(k){
       setTimeout(function(){
         var s=document.createElement('span'); s.className='notaMus'; s.textContent=sim[k%sim.length];
-        s.style.left=(58+Math.random()*9)+'%'; s.style.top=(68+Math.random()*5)+'%';
+        s.style.left=(59+Math.random()*7)+'%'; s.style.top=(70+Math.random()*5)+'%';
         s.style.fontSize=(18+Math.random()*15)+'px';
         s.addEventListener('animationend',function(){ s.remove(); });
         elNotas.appendChild(s);
@@ -271,25 +237,24 @@ function mostrarDlg(){
   elNom.textContent=d.n; elTxt.textContent=d.t;
   elDlg.classList.remove('oculto'); destacar();
   elEsc.classList.add('reframe');
+  irMarco(marcoDeDlg(d));
   setEstado('dialogo'); tDlgInicio=performance.now();
   sonarVoz(d.voz);
-  if(d.n==='NOAM' && iDlg===0){ saludoHasta=performance.now()+(trasNota?2600:5000); elNoam.classList.add('saluda'); }
-  if(d.piano){ acordePiano(); notasDesdePiano(); elDaniel.classList.add('tocando'); }
-  else if(d.n==='NOAM'){ elDaniel.classList.remove('tocando'); }
+  if(d.piano){ acordePiano(); notasDesdePiano(); }
 }
 function irA(s){
   elDlg.classList.add('oculto'); elZarpar.classList.add('oculto'); elPista.classList.add('oculto');
   elEsc.classList.remove('reframe');
   document.getElementById('nota').classList.add('oculto');
   elPerg.classList.remove('visible'); hablante=''; destacar();
-  elDaniel.classList.remove('tocando'); elNoam.classList.remove('saluda');
   if(s==='dialogo'){ serieDlg=DIALOGOS; trasNota=false; iDlg=0; mostrarDlg(); }
-  else if(s==='pergamino'){ setEstado('pergamino'); elPerg.classList.add('visible'); elPista.classList.remove('oculto'); }
-  else if(s==='nota'){ setEstado('nota'); elPerg.classList.add('visible'); document.getElementById('nota').classList.remove('oculto'); }
-  else if(s==='zarpar'){ setEstado('listo'); elZarpar.classList.remove('oculto'); }
-  else if(s==='navegando'){ setEstado('navegando'); tNav=0; elDaniel.classList.add('tocando'); elNoam.classList.add('saluda'); acordePiano(); notasDesdePiano(); }
-  else if(s==='final'){ navP=1; setEstado('final'); document.getElementById('final').classList.remove('oculto'); }
+  else if(s==='pergamino'){ irMarco('reposo'); setEstado('pergamino'); elPerg.classList.add('visible'); elPista.classList.remove('oculto'); }
+  else if(s==='nota'){ irMarco('reposo'); setEstado('nota'); elPerg.classList.add('visible'); document.getElementById('nota').classList.remove('oculto'); }
+  else if(s==='zarpar'){ irMarco('reposo'); setEstado('listo'); elZarpar.classList.remove('oculto'); }
+  else if(s==='navegando'){ irMarco('saludo'); setEstado('navegando'); tNav=0; acordePiano(); notasDesdePiano(); }
+  else if(s==='final'){ irMarco('reposo'); navP=1; setEstado('final'); document.getElementById('final').classList.remove('oculto'); }
 }
+window.__irA=irA;
 elDlg.addEventListener('click',function(){
   if(estado!=='dialogo')return;
   iniciarAmbiente();
@@ -297,9 +262,8 @@ elDlg.addEventListener('click',function(){
   if(iDlg<serieDlg.length){ mostrarDlg(); }
   else{ elDlg.classList.add('oculto'); sonarVoz(null); hablante=''; destacar();
     elEsc.classList.remove('reframe');
-    elDaniel.classList.remove('tocando'); elNoam.classList.remove('saluda');
-    if(!trasNota){ setEstado('pergamino'); elPerg.classList.add('visible'); elPista.classList.remove('oculto'); }
-    else{ setEstado('listo'); elZarpar.classList.remove('oculto'); }
+    if(!trasNota){ irMarco('reposo'); setEstado('pergamino'); elPerg.classList.add('visible'); elPista.classList.remove('oculto'); }
+    else{ irMarco('reposo'); setEstado('listo'); elZarpar.classList.remove('oculto'); }
   }
 });
 function abrirNota(){
@@ -315,13 +279,12 @@ document.getElementById('cerrarNota').addEventListener('click',function(){
 });
 elZarpar.addEventListener('click',function(){
   elZarpar.classList.add('oculto'); sonarVoz(null); iniciarAmbiente();
-  tNav=0; setEstado('navegando');
-  elDaniel.classList.add('tocando'); elNoam.classList.add('saluda');
+  tNav=0; irMarco('saludo'); setEstado('navegando');
   acordePiano(); notasDesdePiano();
 });
 
 /* ---------- Carga real por imágenes ---------- */
-var SRCS=['arte-v3/fondo-v3.jpg','arte-v3/noam-cuerpo.png','arte-v3/noam-cabeza.png','arte-v3/noam-cabeza-cerrada.png','arte-v3/noam-brazo.png','arte-v3/daniel-cuerpo.png','arte-v3/daniel-cabeza.png','arte-v3/daniel-brazos.png','arte-v3/guirnalda.webp'];
+var SRCS=['arte-v4/marco-saludo.jpg','arte-v4/marco-reposo.jpg','arte-v4/marco-piano.jpg','arte-v4/guirnalda.webp'];
 var cargadas=0, cargaLista=false;
 function progresoCarga(){
   var p=Math.round(cargadas/SRCS.length*100);
@@ -338,7 +301,7 @@ SRCS.forEach(function(src){
 setTimeout(function(){ if(!cargaLista){ cargaLista=true; window.__errores.push('carga: tiempo agotado'); empezar(); } },25000);
 function empezar(){
   var c=document.getElementById('carga'); if(c) c.remove();
-  programarParpadeo();
+  irMarco('saludo');
   var salto=Q.get('estado');
   if(salto) irA(salto); else { iDlg=0; serieDlg=DIALOGOS; mostrarDlg(); }
 }
@@ -370,18 +333,11 @@ function bucle(ahora){
   punX+=(punTX-punX)*.04; punY+=(punTY-punY)*.04;
   if(estado==='navegando'){
     tNav+=dt; var p=Math.min(1,tNav/DUR_NAV); navP=p*p*(3-2*p);
-    if(p>=1){ elDaniel.classList.remove('tocando'); elNoam.classList.remove('saluda'); irA('final'); }
+    if(p>=1){ irA('final'); }
   }
-  if(elNoam.classList.contains('saluda') && performance.now()>saludoHasta && estado!=='navegando'){
-    elNoam.classList.remove('saluda');
-  }
-  /* fondo: parallax suave; navegando, empuje hacia la escena */
-  elFondo.style.transform='scale('+(1.015+navP*.055)+') translate('+(punX*-4-navP*10)+'px,'+(punY*-2)+'px)';
-  /* balanceo de la barca: los dos tripulantes suben y bajan con la misma ola */
-  var amp = estado==='navegando' ? 1.8 : 1;
-  var bobY=Math.sin(t*.9)*.16*amp, bobR=Math.sin(t*.63)*.22*amp;
-  var tr='translateY('+bobY+'%) rotate('+bobR+'deg)';
-  elNoamBal.style.transform=tr; elDanielBal.style.transform=tr;
+  /* marcos: parallax suave de cámara; navegando, empuje hacia la escena
+     (movimiento de la ilustración ENTERA, nunca de personajes por capas) */
+  elMarcos.style.transform='scale('+(1.015+navP*.055)+') translate('+(punX*-4-navP*10)+'px,'+(punY*-2)+'px)';
   /* destellos */
   if(elDest.width){
     ctxD.clearRect(0,0,elDest.width,elDest.height);
