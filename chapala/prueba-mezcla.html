@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>CHAPALA — Prueba B · Mezcla Meviland (fondos pintados + personajes 3D rigueados)</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#0b2a3f;overflow:hidden;font-family:Georgia,'Times New Roman',serif;}
+  #stage{position:fixed;inset:0;overflow:hidden;}
+  #bob{position:absolute;inset:0;will-change:transform;}
+  #plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;}
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  #front{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;opacity:.9;}
+  /* ---- diálogo, estilo del juego ---- */
+  #dlg{position:absolute;left:2.2%;bottom:2.2%;width:min(600px,94vw);
+       background:linear-gradient(180deg,rgba(38,22,10,.92),rgba(24,13,5,.94));
+       border:2px solid #c9a86a;border-radius:14px;padding:9px 18px 11px;color:#f7ead2;
+       box-shadow:0 8px 30px rgba(0,0,0,.5);display:none;}
+  #dlg .nom{font-weight:bold;letter-spacing:.14em;color:#ffd98a;font-size:13.5px;margin-bottom:3px;}
+  #dlg .txt{font-size:clamp(15px,2vw,19px);line-height:1.38;min-height:2.7em;}
+  #start{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:5;
+         background:linear-gradient(180deg,#a4712f,#7c531f);color:#fff7e6;border:2px solid #e8c987;
+         font-family:inherit;font-size:clamp(17px,2.6vw,23px);padding:14px 34px;border-radius:999px;cursor:pointer;
+         box-shadow:0 10px 28px rgba(0,0,0,.55);letter-spacing:.04em;}
+  #start:active{transform:translate(-50%,-50%) scale(.97);}
+  #tag{position:absolute;top:10px;left:12px;z-index:4;color:#fff;background:rgba(10,25,35,.55);
+       padding:5px 12px;border-radius:999px;font-size:12.5px;letter-spacing:.06em;}
+  #diag{display:none;white-space:pre-wrap;font:11px monospace;color:#0f0;background:#000;position:absolute;top:0;left:0;z-index:99;max-width:60vw;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bob">
+    <img id="plate" src="arte-v3/fondo-v3.jpg" alt="">
+    <canvas id="gl"></canvas>
+  </div>
+</div>
+<div id="tag">PRUEBA B · MEZCLA — fondos pintados + 3D rigueado</div>
+<button id="start">▶&nbsp; Empezar</button>
+<div id="dlg"><div class="nom">NOAM</div><div class="txt" id="dtxt"></div></div>
+<audio id="voz" src="audio/voz-e1-noam-1.mp3" preload="auto"></audio>
+<pre id="diag"></pre>
+
+<script src="../lib/three.min.js"></script>
+<script src="../lib/meshopt.js"></script>
+<script src="../lib/gltf.js"></script>
+<script>
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var VERIFY = Q.has('verify');
+var ERRORS = [];
+window.addEventListener('error', function(e){ ERRORS.push(String(e.message||e.error)); });
+console.error = (function(orig){ return function(){ ERRORS.push([].map.call(arguments,String).join(' ')); orig.apply(console,arguments); }; })(console.error);
+
+var LINEA_NOAM = '¡Bienvenidos a bordo! Soy Noam, vuestro guía, y él es mi hermano Daniel, al piano. Íbamos a dar un paseo tranquilo por el Lago de Chapala, pero… ¡mirad lo que hemos encontrado atado al faro!';
+
+/* ================= renderer / escena ================= */
+var canvas = document.getElementById('gl');
+var renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(34, 16/9, 0.1, 100);
+camera.position.set(0, 0.62, 6.6);
+
+var hemi = new THREE.HemisphereLight(0xcfe5ff, 0xffdfae, 0.95); scene.add(hemi);
+var sun = new THREE.DirectionalLight(0xffd9a3, 1.15); sun.position.set(-4,5,6); scene.add(sun);
+var fill = new THREE.DirectionalLight(0xbfe0ff, 0.30); fill.position.set(5,2,4); scene.add(fill);
+
+var boat = new THREE.Group(); scene.add(boat);
+
+/* ---------- utilidades ---------- */
+function shadowTex(){
+  var c=document.createElement('canvas'); c.width=c.height=128;
+  var g=c.getContext('2d'); var gr=g.createRadialGradient(64,64,4,64,64,62);
+  gr.addColorStop(0,'rgba(20,10,4,0.50)'); gr.addColorStop(0.7,'rgba(20,10,4,0.28)'); gr.addColorStop(1,'rgba(20,10,4,0)');
+  g.fillStyle=gr; g.fillRect(0,0,128,128);
+  return new THREE.CanvasTexture(c);
+}
+var SHADOW_TEX = shadowTex();
+function contactShadow(w, d){
+  var m = new THREE.Mesh(new THREE.PlaneGeometry(w,d),
+    new THREE.MeshBasicMaterial({map:SHADOW_TEX, transparent:true, depthWrite:false}));
+  m.rotation.x = -Math.PI/2; m.renderOrder = 1; return m;
+}
+function box(w,h,d,color,x,y,z,parent){
+  var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
+    new THREE.MeshStandardMaterial({color:color, roughness:0.62, metalness:0.05}));
+  m.position.set(x,y,z); (parent||boat).add(m); return m;
+}
+
+/* ---------- piano 3D (anclado a la cubierta, delante de Daniel) ---------- */
+function keysTexture(){
+  var c=document.createElement('canvas'); c.width=512; c.height=64;
+  var g=c.getContext('2d');
+  g.fillStyle='#f8f4e8'; g.fillRect(0,0,512,64);
+  g.fillStyle='#151312';
+  var pat=[1,1,0,1,1,1,0];
+  for(var i=0;i<36;i++){ if(pat[i%7]) g.fillRect(8+i*14,0,8,38); }
+  g.strokeStyle='rgba(0,0,0,.25)'; for(var j=0;j<=36;j++){ g.beginPath(); g.moveTo(4+j*14,40); g.lineTo(4+j*14,64); g.stroke(); }
+  return new THREE.CanvasTexture(c);
+}
+function buildPiano(){
+  var g = new THREE.Group();
+  var ROSA=0xa8264f, ROSA_D=0x77193a, MADERA=0x7a4a26;
+  box(0.68,0.92,0.30,ROSA, 0,0.55,0, g);                 // cuerpo vertical
+  box(0.72,0.06,0.34,MADERA, 0,1.04,0, g);               // tapa superior de madera
+  box(0.72,0.10,0.36,MADERA, 0,0.10,0, g);               // base
+  box(0.06,0.55,0.26,ROSA_D, -0.30,0.30,0, g);           // pata izq
+  box(0.06,0.55,0.26,ROSA_D,  0.30,0.30,0, g);           // pata der
+  // frontal decorativo (hacia la cámara)
+  box(0.56,0.34,0.02,0xe8b64c, 0,0.80,0.16, g);
+  box(0.48,0.26,0.02,ROSA,     0,0.80,0.175, g);
+  // teclado hacia Daniel (-Z local del piano: Daniel está detrás)
+  var kb = box(0.66,0.05,0.22, MADERA, 0,0.66,-0.24, g);
+  var keys = new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.16),
+    new THREE.MeshStandardMaterial({map:keysTexture(), roughness:0.4}));
+  keys.rotation.x = -Math.PI/2 + 0.10; keys.position.set(0,0.695,-0.24); g.add(keys);
+  box(0.66,0.16,0.03, ROSA_D, 0,0.56,-0.315, g);          // respaldo bajo el teclado
+  return g;
+}
+function buildStool(){
+  var g = new THREE.Group();
+  var seat = new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.05,20),
+    new THREE.MeshStandardMaterial({color:0x8a5427, roughness:0.8}));
+  seat.position.y = 0.335; g.add(seat);
+  var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.05,0.32,10),
+    new THREE.MeshStandardMaterial({color:0x5f3a1a, roughness:0.85}));
+  leg.position.y = 0.16; g.add(leg);
+  var base = new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.15,0.03,16),
+    new THREE.MeshStandardMaterial({color:0x5f3a1a, roughness:0.85}));
+  base.position.y = 0.015; g.add(base);
+  return g;
+}
+
+/* ================= carga de modelos rigueados ================= */
+var loader = new THREE.GLTFLoader();
+var noam=null, daniel=null, danielGroup=null;
+var bones = {noam:{}, daniel:{}};
+var BONE_NAMES = ['pelvis','spine','chest','neck','head','clavicleR','upperarmR','forearmR','handR',
+                  'clavicleL','upperarmL','forearmL','handL','thighR','shinR','thighL','shinL'];
+function grabBones(root, store){
+  BONE_NAMES.forEach(function(n){ var b = root.getObjectByName(n); if(b) store[n]=b; });
+}
+var loaded = 0;
+function onLoad(){ loaded++; if(loaded===2) layout(); }
+loader.load('modelos/mezcla/noam-rig.glb', function(gltf){
+  noam = gltf.scene; grabBones(noam, bones.noam); boat.add(noam); onLoad();
+}, undefined, function(e){ ERRORS.push('noam load: '+e.message); });
+loader.load('modelos/mezcla/daniel-rig.glb', function(gltf){
+  daniel = gltf.scene; grabBones(daniel, bones.daniel);
+  // Grupo de Daniel en unidades del modelo (él mide 2): taburete bajo la
+  // pelvis, piano DELANTE anclado a la misma cubierta, teclas hacia él.
+  danielGroup = new THREE.Group();
+  daniel.position.set(0, 0.58, 0.02);
+  danielGroup.add(daniel);
+  var stool = buildStool(); stool.position.set(0, 0, -0.02); danielGroup.add(stool);
+  var piano = buildPiano(); piano.position.set(0.05, 0, 0.88); danielGroup.add(piano);
+  var s1 = contactShadow(1.30,0.80); s1.position.set(0,0.012,0.05); danielGroup.add(s1);
+  var s2 = contactShadow(1.05,0.60); s2.position.set(0.05,0.012,0.88); danielGroup.add(s2);
+  danielGroup.rotation.y = 0.52;   // vista 3/4: se le ven las manos sobre las teclas
+  boat.add(danielGroup);
+  onLoad();
+}, undefined, function(e){ ERRORS.push('daniel load: '+e.message); });
+var shNoam = contactShadow(0.85,0.5); boat.add(shNoam);
+
+/* ================= composición (fracciones de pantalla) =================
+   Objetivo: reproducir la composición aprobada v3 — Noam de pie a la
+   izquierda saludando; Daniel sentado al piano a la derecha, más lejos. */
+var LAY = {
+  landscape: { noam:{fx:0.385, fy:0.990, h:0.310, z:0.55}, daniel:{fx:0.655, fy:0.965, h:0.250, z:-0.75} },
+  portrait:  { noam:{fx:0.320, fy:1.000, h:0.300, z:0.55}, daniel:{fx:0.700, fy:0.945, h:0.255, z:-0.75} }
+};
+function visibleAt(z){ var d = camera.position.z - z; var h = 2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*d; return {h:h, w:h*camera.aspect, d:d}; }
+function centerY(z){ return camera.position.y + (0.28-camera.position.y)*((camera.position.z - z)/camera.position.z); }
+function worldFromScreen(fx, fy, z){ var v = visibleAt(z); return {x:(fx-0.5)*v.w, y: centerY(z) + (0.5-fy)*v.h, v:v}; }
+function placeStanding(obj, spec){
+  var v = visibleAt(spec.z);
+  var s = spec.h * v.h / 2;                       // el modelo mide 2 unidades
+  var f = worldFromScreen(spec.fx, spec.fy, spec.z);
+  obj.scale.setScalar(s);
+  obj.position.set(f.x, f.y + s*1.0, spec.z);     // pies locales en y=-1
+  return {s:s, feetY:f.y, wx:f.x};
+}
+function layout(){
+  if(!noam || !daniel) return;
+  var w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+  var L = camera.aspect >= 1.05 ? LAY.landscape : LAY.portrait;
+  var pn = placeStanding(noam, L.noam);
+  shNoam.position.set(pn.wx, pn.feetY+0.012, L.noam.z+0.02);
+  shNoam.scale.setScalar(pn.s*1.05);
+  // Daniel: el grupo (él + taburete + piano) se apoya en el punto de cubierta
+  var v = visibleAt(L.daniel.z);
+  var s = L.daniel.h * v.h / 2;
+  var fd = worldFromScreen(L.daniel.fx, L.daniel.fy, L.daniel.z);
+  danielGroup.scale.setScalar(s);
+  danielGroup.position.set(fd.x, fd.y, L.daniel.z);
+  camera.lookAt(0, 0.28, 0);
+}
+
+/* ================= poses esqueléticas ================= */
+function raiseZ(side, a){ return side * a; }       // levantar el brazo (rotación Z)
+function fwdX(a){ return a; }                      // balanceo adelante (rotación X)
+function poseNoam(t){
+  var b = bones.noam; if(!b.upperarmL) return;
+  var onda = Math.sin(t*5.0), onda2 = Math.sin(t*5.0+0.7);
+  // Saludo con el brazo izquierdo del modelo (el que se ve a la izquierda en la composición)
+  b.clavicleL.rotation.z = raiseZ(-1, 0.36);
+  b.upperarmL.rotation.z = raiseZ(-1, 1.28);
+  b.forearmL.rotation.z  = raiseZ(-1, 0.55 + onda*0.34);
+  b.handL.rotation.z     = raiseZ(-1, onda2*0.24);
+  b.upperarmL.rotation.x = -0.10; b.forearmL.rotation.x = -0.06;
+  // Brazo derecho relajado, leve balanceo
+  b.clavicleR.rotation.z = raiseZ(1, 0.05);
+  b.upperarmR.rotation.z = raiseZ(1, 0.07 + Math.sin(t*0.9)*0.02);
+  b.forearmR.rotation.z  = raiseZ(1, 0.12);
+  // Respiración y cabeza viva
+  b.chest.rotation.x = Math.sin(t*1.6)*0.014;
+  b.chest.rotation.z = Math.sin(t*0.8)*0.010;
+  b.head.rotation.z  = Math.sin(t*0.8+0.4)*0.035;
+  b.head.rotation.x  = 0.03 + Math.sin(t*1.1)*0.015;
+  b.neck.rotation.z  = Math.sin(t*0.8)*0.015;
+}
+function poseDaniel(t){
+  var b = bones.daniel; if(!b.upperarmL) return;
+  // Sentado: muslos hacia adelante, espinillas colgando
+  b.thighR.rotation.x = -1.42; b.thighL.rotation.x = -1.42;
+  b.shinR.rotation.x  =  1.38; b.shinL.rotation.x  =  1.38;
+  // Brazos hacia el teclado
+  b.upperarmR.rotation.x = fwdX(-1.02); b.upperarmL.rotation.x = fwdX(-1.02);
+  b.upperarmR.rotation.z = raiseZ(1, -0.14); b.upperarmL.rotation.z = raiseZ(-1, -0.14);
+  b.clavicleR.rotation.x = -0.18; b.clavicleL.rotation.x = -0.18;
+  // Manos que tocan, alternas
+  b.forearmR.rotation.x = fwdX(-0.78 + Math.sin(t*4.4)*0.19);
+  b.forearmL.rotation.x = fwdX(-0.78 + Math.sin(t*4.4+Math.PI)*0.19);
+  b.forearmR.rotation.z = raiseZ(1, -0.06); b.forearmL.rotation.z = raiseZ(-1, -0.06);
+  b.handR.rotation.x = fwdX(-0.35 + Math.sin(t*4.4+0.5)*0.10);
+  b.handL.rotation.x = fwdX(-0.35 + Math.sin(t*4.4+Math.PI+0.5)*0.10);
+  // Cabeza y torso al compás
+  b.head.rotation.x = 0.15 + Math.sin(t*2.2)*0.05;
+  b.head.rotation.z = Math.sin(t*1.1)*0.02;
+  b.chest.rotation.x = 0.10 + Math.sin(t*2.2+0.3)*0.012;
+}
+
+/* ================= parallax + balanceo ================= */
+var par = {x:0, y:0, tx:0, ty:0};
+window.addEventListener('mousemove', function(e){
+  par.tx = (e.clientX/window.innerWidth)*2-1;
+  par.ty = (e.clientY/window.innerHeight)*2-1;
+});
+var plate = document.getElementById('plate'), bob = document.getElementById('bob');
+
+/* ================= diálogo + voz ================= */
+var started=false, typeT0=0;
+var voz = document.getElementById('voz');
+function start(){
+  if(started) return; started = true;
+  document.getElementById('start').style.display='none';
+  document.getElementById('dlg').style.display='block';
+  typeT0 = perfNow();
+  var p = voz.play(); if(p && p.catch) p.catch(function(){});
+}
+document.getElementById('start').addEventListener('click', start);
+function perfNow(){ return performance.now()/1000; }
+
+/* ================= bucle ================= */
+var clock = new THREE.Clock();
+function frame(){
+  requestAnimationFrame(frame);
+  var t = VERIFY ? parseFloat(Q.get('t')||'2.0') : clock.getElapsedTime();
+  poseNoam(t); poseDaniel(t);
+  // balanceo suave de la barca (placa + lienzo juntos)
+  var bobY = Math.sin(t*1.05)*4.5, bobR = Math.sin(t*0.66)*0.14;
+  bob.style.transform = 'translateY('+bobY.toFixed(2)+'px) rotate('+bobR.toFixed(3)+'deg)';
+  // parallax
+  if(!VERIFY){
+    par.x += (par.tx-par.x)*0.045; par.y += (par.ty-par.y)*0.045;
+  }
+  plate.style.transform = 'translate('+(-par.x*7).toFixed(2)+'px,'+(-par.y*4).toFixed(2)+'px) scale(1.035)';
+  camera.position.x = par.x*0.15;
+  camera.position.y = 0.62 - par.y*0.09;
+  camera.lookAt(0,0.28,0);
+  // texto mecanografiado
+  if(started){
+    var n = Math.min(LINEA_NOAM.length, Math.floor((perfNow()-typeT0)*30));
+    document.getElementById('dtxt').textContent = LINEA_NOAM.slice(0,n);
+  }
+  renderer.render(scene, camera);
+}
+
+/* ================= verificación ================= */
+function boneAngle(root, a, b, c){ // ángulo en 'b' entre a-b-c en el plano XY (mundo)
+  var pa=new THREE.Vector3(), pb=new THREE.Vector3(), pc=new THREE.Vector3();
+  a.getWorldPosition(pa); b.getWorldPosition(pb); c.getWorldPosition(pc);
+  var v1=pa.sub(pb), v2=pc.sub(pb);
+  return Math.round(Math.atan2(v2.y,v2.x)*180/Math.PI*10)/10;
+}
+function handY(root, name){ var o=root.getObjectByName(name); var v=new THREE.Vector3(); o.getWorldPosition(v); return Math.round(v.y*1000)/1000; }
+function snapshotDiag(t){
+  poseNoam(t); poseDaniel(t);
+  scene.updateMatrixWorld(true);
+  renderer.render(scene,camera);
+  return {
+    t: t,
+    noam_upperarmL_dir_deg: boneAngle(noam, bones.noam.clavicleL, bones.noam.upperarmL, bones.noam.forearmL),
+    noam_forearmL_dir_deg: boneAngle(noam, bones.noam.upperarmL, bones.noam.forearmL, bones.noam.handL),
+    daniel_handR_y: handY(danielGroup,'handR'), daniel_handL_y: handY(danielGroup,'handL'),
+    bonesNoam: Object.keys(bones.noam).length, bonesDaniel: Object.keys(bones.daniel).length
+  };
+}
+function runVerify(){
+  var t0 = parseFloat(Q.get('t')||'2.0');
+  var iv = setInterval(function(){
+    if(noam && daniel){
+      clearInterval(iv);
+      layout();
+      var d1 = snapshotDiag(t0), d2 = snapshotDiag(t0+0.45);
+      var diag = {errors: ERRORS, muestra1: d1, muestra2: d2,
+                  voz: {paused: voz.paused, src: voz.getAttribute('src')}};
+      document.getElementById('diag').textContent = JSON.stringify(diag, null, 1);
+      document.title = 'VERIFY-DONE';
+      window.__diag = diag;
+    }
+  }, 200);
+  setTimeout(function(){ if(!window.__diag){ document.title='VERIFY-TIMEOUT'; 
+    document.getElementById('diag').textContent = JSON.stringify({errors:ERRORS, timeout:true}); } }, 25000);
+}
+
+window.addEventListener('resize', layout);
+layout();
+if(VERIFY){ if(Q.has('clean')){ document.getElementById('tag').style.display='none'; } else { start(); } runVerify(); }
+frame();
+})();
+</script>
+</body>
+</html>
